@@ -42,7 +42,8 @@ Vocabulary for the wayfinder map. This file defines terms only; decisions live i
 
 ## World and presentation
 
-- **2.5D** — colored pixel art in a top-down/three-quarter perspective with depth sorting, height, and lighting; not a 3D camera or 3D models. The visual direction is tested in [2.5D visual direction and battle presentation prototype](https://github.com/Kedy1ykh/pokemon_world/issues/13).
+- **2.5D** — colored pixel art in a top-down/three-quarter perspective with depth sorting, height, and lighting; not a 3D camera or 3D models. The chosen look is the **Visual direction** below.
+- **Visual direction** — the hybrid look chosen in [2.5D visual direction and battle presentation prototype](https://github.com/Kedy1ykh/pokemon_world/issues/13): GBA-era clarity for the battle UI, DS-era depth cues in the world, and HD-2D-style lighting and atmosphere, shown on a single full-screen view with no two-screen split. Detail lives in the ticket.
 - **Open world / "Skyrim-style"** — free exploration with optional side quests, an optional main quest, and an optional league, where the player can ignore the main story. The world is **soft-open** (see below); side-quest density is decided in [Side-quest system and open-world narrative density](https://github.com/Kedy1ykh/pokemon_world/issues/22).
 - **Soft-open** — the world's gate model: no region is locked by badges, story flags, or league progress, and the whole mainland is reachable on foot from the start. Fixed authored zone level bands make danger the only mainland barrier; a few special sites need field abilities. See [Open-world exploration, traversal, and soft gating](https://github.com/Kedy1ykh/pokemon_world/issues/12).
 - **Level band** — the fixed authored range of wild-Pokémon and trainer levels for a zone, shown on the map and on entry; there is no level scaling. See [Open-world exploration, traversal, and soft gating](https://github.com/Kedy1ykh/pokemon_world/issues/12).
