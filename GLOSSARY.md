@@ -34,3 +34,11 @@ Vocabulary for the wayfinder map. This file defines terms only; decisions live i
 - **Open world / "Skyrim-style"** — free exploration with optional side quests, an optional main quest, and an optional league, where the player can ignore the main story. Traversal, gating, and side-quest density are decided in the open-world and side-quest tickets.
 - **Region-inspired zone** — an original zone on the new continent that draws motifs from classic regions without recreating a canon map. The 14 zone proposals are research inputs, not canon or decisions.
 - **Canonical reference** — Bulbapedia for Pokémon facts, categories, lore, and evolution details; PokeAPI and Showdown are data sources, with Bulbapedia as tiebreaker.
+
+## Project and assets
+
+- **PokéWorld** — the internal codename for this blueprint, repository, and map. Public builds use a neutral title that avoids Pokémon trade dress. See [Fan-project asset stance and distribution](https://github.com/Kedy1ykh/pokemon_world/issues/10).
+- **Public build** — a released build of the game: a free, non-commercial static web build/PWA with no ads, donations, or paid distribution, carrying an unofficial/unaffiliated disclaimer, credits, and a takedown contact. See [Fan-project asset stance and distribution](https://github.com/Kedy1ykh/pokemon_world/issues/10).
+- **Canon identity asset** — a Pokémon-owned element that defines the game's subject matter: species names, battle/dex sprites, and cries. Used as unlicensed fan-project material under accepted risk, never as licensed content. See [Fan-project asset stance and distribution](https://github.com/Kedy1ykh/pokemon_world/issues/10).
+- **Asset tier** — the provenance/risk class of a third-party asset: **T0** original or open-licensed, **T1** canon identity (unlicensed Pokémon IP), **T2** community-licensed with attribution terms, **T3** ripped or unknown provenance. T0–T2 may ship; T3 never ships. See [Fan-project asset stance and distribution](https://github.com/Kedy1ykh/pokemon_world/issues/10).
+- **Asset pack** — a replaceable bundle of assets addressed by stable logical IDs so it can be swapped or removed without changing game code. See [Fan-project asset stance and distribution](https://github.com/Kedy1ykh/pokemon_world/issues/10).
