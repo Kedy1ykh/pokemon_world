@@ -39,4 +39,11 @@ Everything visual: trainer, the two invented species (SPROUTLE / CINDERPUP), til
 
 ## Verdict
 
-Recorded on the ticket when the user picks a direction (or a mix).
+Chosen on 2026-12-19: **A's battle UI with B depth and C lighting**, clarified as depth cues only (no lower screen).
+
+- **Battle UI:** A (GBA-era clarity) — single-screen fixed battle layout, HP/EXP boxes, message + command panel.
+- **World depth:** B's depth cues — taller props, drop shadows, layered platforms, larger sprites — on a single full-screen view.
+- **Lighting and atmosphere:** C (HD-2D lighting) — dynamic point lights, long shadows, depth of field, particles.
+- **Not part of this direction:** B's two-screen split. Overworld HUD/chrome details were not settled by this verdict.
+
+The verdict is recorded on the ticket. This prototype stays on its throwaway branch.
