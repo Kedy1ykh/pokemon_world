@@ -28,6 +28,18 @@ Vocabulary for the wayfinder map. This file defines terms only; decisions live i
 - **Starter options** — six distinct starter-eligible Basic species rolled at the start of a new save and fixed for that save; no reroll is in the charter. Exact pool membership, sampling, and presentation are decided in [Starter randomizer and selection experience](https://github.com/Kedy1ykh/pokemon_world/issues/16).
 - **Starter-eligible pool** — originally "any Basic species with at least one evolution"; roster research counts the literal pool at 336, with a recommended 313 after excluding babies, Ultra Beast Poipole, and default-form-only non-evolvers. The final rule is the starter ticket's decision.
 
+## Main quest and league
+
+- **Main quest** — the optional narrative spine of the new continent: **the unfinished bargain**, five chapters plus an epilogue. It is complete with zero badges, no Legendary, and an incomplete Pokédex, and it never gates or is gated by the league. See [Main quest premise, tone, and optional league](https://github.com/Kedy1ykh/pokemon_world/issues/11).
+- **The unfinished bargain** — the old civilization's promise of restraint toward the land, broken by a modern infrastructure project and renewed by the player. It is the main quest's premise and in-world truth.
+- **Concord** — the chartered infrastructure authority modernizing the continent's old routes and energy veins; its Director and field lead are the main quest's human antagonists. Not a criminal team. (Working name.)
+- **Archivist** — the professor/mentor figure who keeps the continent's small archive, anchors the Pokédex and the main quest's first lead, and documents the renewed bargain at the end. (Working name.)
+- **Gym** — one of eight optional battle venues across the main zones, each with a fixed leader team and a **Badge**.
+- **Badge** — proof of a gym victory; the only gate on **League** entry, and irrelevant to the main quest and the Pokédex.
+- **League** — the optional challenge of eight gyms, the Elite Four, and the Champion, challengeable in any order; it concludes in its own short celebration. See [Main quest premise, tone, and optional league](https://github.com/Kedy1ykh/pokemon_world/issues/11).
+- **Completion track** — one of three independent ways a save is acknowledged complete: the main quest (mark **Renewed Bargain**), the league (mark **Champion**), or the full Pokédex (mark **Pokédex Complete**). Any order; none is a prerequisite for another.
+- **Credits** — the shared optional credits roll offered when any **Completion track** finishes; skippable, replayable, and never closes the save. See [Full-Pokédex completion and Legendary optionality](https://github.com/Kedy1ykh/pokemon_world/issues/9) and [Main quest premise, tone, and optional league](https://github.com/Kedy1ykh/pokemon_world/issues/11).
+
 ## World and presentation
 
 - **2.5D** — colored pixel art in a top-down/three-quarter perspective with depth sorting, height, and lighting; not a 3D camera or 3D models. The visual direction is tested in [2.5D visual direction and battle presentation prototype](https://github.com/Kedy1ykh/pokemon_world/issues/13).
