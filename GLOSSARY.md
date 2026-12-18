@@ -1,0 +1,36 @@
+# PokéWorld glossary
+
+Vocabulary for the wayfinder map. This file defines terms only; decisions live in their tickets, and open rulings are linked rather than assumed. Roster counts are researched facts from the 2026-12-18 inventory.
+
+## Roster and species
+
+- **Species** — one National Pokédex entry. The locked roster is **#0001–#1025** (1,025 species, Generations I–IX). A form is not a separate species. See [Canonical roster and evolution inventory](https://github.com/Kedy1ykh/pokemon_world/issues/2) and [Full-Pokédex completion and Legendary optionality](https://github.com/Kedy1ykh/pokemon_world/issues/9) for the Gen X boundary.
+- **"All Pokémon"** — in this effort, all 1,025 species in the locked roster plus included regional forms. The three revealed Gen X starters (Browt, Pombon, Gecqua; games due 2027) are outside the locked scope unless the completion ticket rules otherwise.
+- **Basic Pokémon** — a species with no pre-evolution. There are 541 in the locked roster.
+- **Baby Pokémon** — a Basic Pokémon in the special baby category; there are 19. Starter eligibility is ruled in [Starter randomizer and selection experience](https://github.com/Kedy1ykh/pokemon_world/issues/16).
+- **Evolving Basic** — the user's "basic Pokémon that can evolve into stage 2" was clarified to mean any Basic species with at least one evolution, not only three-stage lines. The exact eligible pool is ruled in the starter ticket.
+- **Regional form** — an Alolan, Galarian, Hisuian, or Paldean variant of an existing species. There are 57 canonical regional forms across 54 species; 58/55 if White-Striped Basculin is counted. Regional forms are variants, not separate species. See [Alternate forms](https://github.com/Kedy1ykh/pokemon_world/issues/18).
+- **Regional evolution** — a new species that evolves from a regional form (for example Galarian Meowth → Perrserker); nine such species exist, plus the borderline White-Striped Basculin → Basculegion.
+
+## Special Pokémon and uniqueness
+
+- **Legendary Pokémon** — Bulbapedia's Legendary category: 71 species. Galarian Articuno, Zapdos, and Moltres are Legendary regional forms, not additional species. On this map, Legendary species are unique per save and have individual storylines. See [Legendary Pokémon lore dossier](https://github.com/Kedy1ykh/pokemon_world/issues/4) and [Legendary and Mythical quest framework](https://github.com/Kedy1ykh/pokemon_world/issues/17).
+- **Mythical Pokémon** — Bulbapedia's Mythical category: 23 species. On this map, Mythical species follow the same unique-per-save and storyline rule as Legendaries. See [Mythical Pokémon lore dossier](https://github.com/Kedy1ykh/pokemon_world/issues/8).
+- **Ultra Beast** — one of 11 species classified separately from Legendary; rare and repeatable on this map.
+- **Paradox Pokémon** — 22 species total: 20 non-Legendary species that are rare and repeatable, plus Koraidon and Miraidon, which are both Legendary and Paradox and therefore follow the Legendary rule.
+- **One-per-save** — at most one obtainable instance of a Legendary or Mythical per save. Whether uniqueness is tracked per species or per form, and how battle-form changes share an instance, is ruled in the quest-framework, alternate-forms, and save tickets.
+- **Legendary/Mythical quest** — an individual 3–5 beat storyline tied to one unique species, ending in its capture. The framework, discovery model, failure/retry rules, and per-species outlines are decided in the quest framework ticket.
+- **Full Pokédex** — the game's stated completion goal. Whether it requires Legendary/Mythical species, how regional forms count, and whether Gen X is included are open in [Full-Pokédex completion and Legendary optionality](https://github.com/Kedy1ykh/pokemon_world/issues/9).
+- **Catchable / findable** — every in-scope species must be obtainable offline. The split between wild capture, evolution, gifts, and quests is open in [Habitat and acquisition design for all species](https://github.com/Kedy1ykh/pokemon_world/issues/19).
+
+## Starters and progression
+
+- **Starter options** — six distinct starter-eligible Basic species rolled at the start of a new save and fixed for that save; no reroll is in the charter. Exact pool membership, sampling, and presentation are decided in [Starter randomizer and selection experience](https://github.com/Kedy1ykh/pokemon_world/issues/16).
+- **Starter-eligible pool** — originally "any Basic species with at least one evolution"; roster research counts the literal pool at 336, with a recommended 313 after excluding babies, Ultra Beast Poipole, and default-form-only non-evolvers. The final rule is the starter ticket's decision.
+
+## World and presentation
+
+- **2.5D** — colored pixel art in a top-down/three-quarter perspective with depth sorting, height, and lighting; not a 3D camera or 3D models. The visual direction is tested in [2.5D visual direction and battle presentation prototype](https://github.com/Kedy1ykh/pokemon_world/issues/13).
+- **Open world / "Skyrim-style"** — free exploration with optional side quests, an optional main quest, and an optional league, where the player can ignore the main story. Traversal, gating, and side-quest density are decided in the open-world and side-quest tickets.
+- **Region-inspired zone** — an original zone on the new continent that draws motifs from classic regions without recreating a canon map. The 14 zone proposals are research inputs, not canon or decisions.
+- **Canonical reference** — Bulbapedia for Pokémon facts, categories, lore, and evolution details; PokeAPI and Showdown are data sources, with Bulbapedia as tiebreaker.
