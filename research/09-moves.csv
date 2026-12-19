@@ -1,0 +1,779 @@
+move_identifier,move_name,move_id,methods,tm,machine_only,reminder,notes
+pound,Pound,1,LV,false,false,true,Move Reminder
+karate-chop,Karate Chop,2,V,false,false,true,legacy Virtual Console flag; Move Reminder covers
+double-slap,Double Slap,3,LV,false,false,true,Move Reminder
+comet-punch,Comet Punch,4,LV,false,false,true,Move Reminder
+mega-punch,Mega Punch,5,ELMSV,true,false,true,available from both TM and Move Reminder
+pay-day,Pay Day,6,LMV,true,false,true,available from both TM and Move Reminder
+fire-punch,Fire Punch,7,ELMTV,true,false,true,available from both TM and Move Reminder
+ice-punch,Ice Punch,8,ELMTV,true,false,true,available from both TM and Move Reminder
+thunder-punch,Thunder Punch,9,ELMSTV,true,false,true,available from both TM and Move Reminder
+scratch,Scratch,10,LV,false,false,true,Move Reminder
+vice-grip,Vise Grip,11,LV,false,false,true,Move Reminder
+guillotine,Guillotine,12,LV,false,false,true,Move Reminder
+razor-wind,Razor Wind,13,V,false,false,true,legacy Virtual Console flag; Move Reminder covers
+swords-dance,Swords Dance,14,LMSV,true,false,true,available from both TM and Move Reminder
+cut,Cut,15,LV,false,false,true,Move Reminder
+gust,Gust,16,ELV,false,false,true,Move Reminder
+wing-attack,Wing Attack,17,ELV,false,false,true,Move Reminder
+whirlwind,Whirlwind,18,ELV,false,false,true,Move Reminder
+fly,Fly,19,LMV,true,false,true,available from both TM and Move Reminder
+bind,Bind,20,ELSTV,false,false,true,Move Reminder
+slam,Slam,21,ELV,false,false,true,Move Reminder
+vine-whip,Vine Whip,22,ELV,false,false,true,Move Reminder
+stomp,Stomp,23,ELV,false,false,true,Move Reminder
+double-kick,Double Kick,24,ELV,false,false,true,Move Reminder
+mega-kick,Mega Kick,25,LM,true,false,true,available from both TM and Move Reminder
+sand-attack,Sand Attack,28,ELV,false,false,true,Move Reminder
+headbutt,Headbutt,29,ELV,false,false,true,Move Reminder
+horn-attack,Horn Attack,30,LV,false,false,true,Move Reminder
+fury-attack,Fury Attack,31,ELSV,false,false,true,Move Reminder
+horn-drill,Horn Drill,32,ELV,false,false,true,Move Reminder
+tackle,Tackle,33,LSV,false,false,true,Move Reminder
+body-slam,Body Slam,34,ELMV,true,false,true,available from both TM and Move Reminder
+wrap,Wrap,35,LV,false,false,true,Move Reminder
+take-down,Take Down,36,ELMSV,true,false,true,available from both TM and Move Reminder
+thrash,Thrash,37,ELV,false,false,true,Move Reminder
+double-edge,Double-Edge,38,ELMSV,true,false,true,available from both TM and Move Reminder
+tail-whip,Tail Whip,39,ELV,false,false,true,Move Reminder
+poison-sting,Poison Sting,40,ELV,false,false,true,Move Reminder
+twineedle,Twineedle,41,V,false,false,true,legacy Virtual Console flag; Move Reminder covers
+pin-missile,Pin Missile,42,ELMV,true,false,true,available from both TM and Move Reminder
+leer,Leer,43,ELV,false,false,true,Move Reminder
+bite,Bite,44,ELV,false,false,true,Move Reminder
+growl,Growl,45,LSV,false,false,true,Move Reminder
+roar,Roar,46,ELMV,true,false,true,available from both TM and Move Reminder
+sing,Sing,47,EL,false,false,true,Move Reminder
+supersonic,Supersonic,48,ELV,false,false,true,Move Reminder
+disable,Disable,50,ELSV,false,false,true,Move Reminder
+acid,Acid,51,ELSV,false,false,true,Move Reminder
+ember,Ember,52,LV,false,false,true,Move Reminder
+flamethrower,Flamethrower,53,LMV,true,false,true,available from both TM and Move Reminder
+mist,Mist,54,EL,false,false,true,Move Reminder
+water-gun,Water Gun,55,LSV,false,false,true,Move Reminder
+hydro-pump,Hydro Pump,56,ELMRV,true,false,true,available from both TM and Move Reminder
+surf,Surf,57,LMV,true,false,true,available from both TM and Move Reminder
+ice-beam,Ice Beam,58,LMV,true,false,true,available from both TM and Move Reminder
+blizzard,Blizzard,59,LMRV,true,false,true,available from both TM and Move Reminder
+psybeam,Psybeam,60,ELMV,true,false,true,available from both TM and Move Reminder
+bubble-beam,Bubble Beam,61,ELV,false,false,true,Move Reminder
+aurora-beam,Aurora Beam,62,EL,false,false,true,Move Reminder
+hyper-beam,Hyper Beam,63,LMSV,true,false,true,available from both TM and Move Reminder
+peck,Peck,64,ELV,false,false,true,Move Reminder
+drill-peck,Drill Peck,65,ELV,false,false,true,Move Reminder
+submission,Submission,66,ELV,false,false,true,Move Reminder
+low-kick,Low Kick,67,ELMTV,true,false,true,available from both TM and Move Reminder
+counter,Counter,68,ELV,false,false,true,Move Reminder
+seismic-toss,Seismic Toss,69,ELV,false,false,true,Move Reminder
+strength,Strength,70,ELV,false,false,true,Move Reminder
+absorb,Absorb,71,ELV,false,false,true,Move Reminder
+mega-drain,Mega Drain,72,ELV,false,false,true,Move Reminder
+leech-seed,Leech Seed,73,ELSV,false,false,true,Move Reminder
+growth,Growth,74,ELV,false,false,true,Move Reminder
+razor-leaf,Razor Leaf,75,ELV,false,false,true,Move Reminder
+solar-beam,Solar Beam,76,LMV,true,false,true,available from both TM and Move Reminder
+poison-powder,Poison Powder,77,ELV,false,false,true,Move Reminder
+stun-spore,Stun Spore,78,ELV,false,false,true,Move Reminder
+sleep-powder,Sleep Powder,79,ELV,false,false,true,Move Reminder
+petal-dance,Petal Dance,80,EL,false,false,true,Move Reminder
+string-shot,String Shot,81,LV,false,false,true,Move Reminder
+fire-spin,Fire Spin,83,ELMV,true,false,true,available from both TM and Move Reminder
+thunder-shock,Thunder Shock,84,LSV,false,false,true,Move Reminder
+thunderbolt,Thunderbolt,85,LMSV,true,false,true,available from both TM and Move Reminder
+thunder-wave,Thunder Wave,86,LMV,true,false,true,available from both TM and Move Reminder
+thunder,Thunder,87,LMV,true,false,true,available from both TM and Move Reminder
+rock-throw,Rock Throw,88,ELV,false,false,true,Move Reminder
+earthquake,Earthquake,89,LMSV,true,false,true,available from both TM and Move Reminder
+fissure,Fissure,90,EL,false,false,true,Move Reminder
+dig,Dig,91,LMV,true,false,true,available from both TM and Move Reminder
+toxic,Toxic,92,ELMV,true,false,true,available from both TM and Move Reminder
+confusion,Confusion,93,ELSV,false,false,true,Move Reminder
+psychic,Psychic,94,LMSV,true,false,true,available from both TM and Move Reminder
+hypnosis,Hypnosis,95,ELV,false,false,true,Move Reminder
+meditate,Meditate,96,V,false,false,true,legacy Virtual Console flag; Move Reminder covers
+agility,Agility,97,ELMV,true,false,true,available from both TM and Move Reminder
+quick-attack,Quick Attack,98,ELSV,false,false,true,Move Reminder
+rage,Rage,99,ELV,false,false,true,Move Reminder
+teleport,Teleport,100,LV,false,false,true,Move Reminder
+night-shade,Night Shade,101,ELMV,true,false,true,available from both TM and Move Reminder
+mimic,Mimic,102,ELV,false,false,true,Move Reminder
+screech,Screech,103,ELMV,true,false,true,available from both TM and Move Reminder
+double-team,Double Team,104,ELMV,true,false,true,available from both TM and Move Reminder
+recover,Recover,105,ELV,false,false,true,Move Reminder
+harden,Harden,106,ELV,false,false,true,Move Reminder
+minimize,Minimize,107,LV,false,false,true,Move Reminder
+smokescreen,Smokescreen,108,EL,false,false,true,Move Reminder
+confuse-ray,Confuse Ray,109,ELMV,true,false,true,available from both TM and Move Reminder
+withdraw,Withdraw,110,LV,false,false,true,Move Reminder
+defense-curl,Defense Curl,111,EL,false,false,true,Move Reminder
+barrier,Barrier,112,EV,false,false,true,Move Reminder
+light-screen,Light Screen,113,LMV,true,false,true,available from both TM and Move Reminder
+haze,Haze,114,ELMV,true,false,true,available from both TM and Move Reminder
+reflect,Reflect,115,LMV,true,false,true,available from both TM and Move Reminder
+focus-energy,Focus Energy,116,ELMV,true,false,true,available from both TM and Move Reminder
+bide,Bide,117,ELV,false,false,true,Move Reminder
+metronome,Metronome,118,LM,true,false,true,available from both TM and Move Reminder
+mirror-move,Mirror Move,119,ELV,false,false,true,Move Reminder
+self-destruct,Self-Destruct,120,ELMV,true,false,true,available from both TM and Move Reminder
+lick,Lick,122,ELV,false,false,true,Move Reminder
+smog,Smog,123,EL,false,false,true,Move Reminder
+sludge,Sludge,124,EL,false,false,true,Move Reminder
+bone-club,Bone Club,125,V,false,false,true,legacy Virtual Console flag; Move Reminder covers
+fire-blast,Fire Blast,126,LMSV,true,false,true,available from both TM and Move Reminder
+waterfall,Waterfall,127,LMV,true,false,true,available from both TM and Move Reminder
+clamp,Clamp,128,L,false,false,true,Move Reminder
+swift,Swift,129,ELMSV,true,false,true,available from both TM and Move Reminder
+skull-bash,Skull Bash,130,ELV,false,false,true,Move Reminder
+spike-cannon,Spike Cannon,131,V,false,false,true,legacy Virtual Console flag; Move Reminder covers
+constrict,Constrict,132,V,false,false,true,legacy Virtual Console flag; Move Reminder covers
+amnesia,Amnesia,133,ELMV,true,false,true,available from both TM and Move Reminder
+kinesis,Kinesis,134,LV,false,false,true,Move Reminder
+soft-boiled,Soft-Boiled,135,L,false,false,true,Move Reminder
+high-jump-kick,High Jump Kick,136,ELS,false,false,true,Move Reminder
+glare,Glare,137,EL,false,false,true,Move Reminder
+dream-eater,Dream Eater,138,ELMV,true,false,true,available from both TM and Move Reminder
+poison-gas,Poison Gas,139,L,false,false,true,Move Reminder
+leech-life,Leech Life,141,LMSV,true,false,true,available from both TM and Move Reminder
+lovely-kiss,Lovely Kiss,142,LV,false,false,true,Move Reminder
+sky-attack,Sky Attack,143,ELTV,false,false,true,Move Reminder
+transform,Transform,144,L,false,false,true,Move Reminder
+bubble,Bubble,145,V,false,false,true,legacy Virtual Console flag; Move Reminder covers
+dizzy-punch,Dizzy Punch,146,ELV,false,false,true,Move Reminder
+spore,Spore,147,LV,false,false,true,Move Reminder
+flash,Flash,148,V,false,false,true,legacy Virtual Console flag; Move Reminder covers
+psywave,Psywave,149,V,false,false,true,legacy Virtual Console flag; Move Reminder covers
+splash,Splash,150,EL,false,false,true,Move Reminder
+acid-armor,Acid Armor,151,ELV,false,false,true,Move Reminder
+crabhammer,Crabhammer,152,ELV,false,false,true,Move Reminder
+explosion,Explosion,153,EL,false,false,true,Move Reminder
+fury-swipes,Fury Swipes,154,ELV,false,false,true,Move Reminder
+bonemerang,Bonemerang,155,LV,false,false,true,Move Reminder
+rest,Rest,156,LMV,true,false,true,available from both TM and Move Reminder
+rock-slide,Rock Slide,157,LMSV,true,false,true,available from both TM and Move Reminder
+hyper-fang,Hyper Fang,158,LV,false,false,true,Move Reminder
+conversion,Conversion,160,L,false,false,true,Move Reminder
+tri-attack,Tri Attack,161,LMSV,true,false,true,available from both TM and Move Reminder
+super-fang,Super Fang,162,ELMTV,true,false,true,available from both TM and Move Reminder
+slash,Slash,163,ELV,false,false,true,Move Reminder
+substitute,Substitute,164,LMV,true,false,true,available from both TM and Move Reminder
+sketch,Sketch,166,L,false,false,true,Move Reminder
+triple-kick,Triple Kick,167,L,false,false,true,Move Reminder
+thief,Thief,168,LMV,true,false,true,available from both TM and Move Reminder
+mind-reader,Mind Reader,170,EL,false,false,true,Move Reminder
+flame-wheel,Flame Wheel,172,EL,false,false,true,Move Reminder
+snore,Snore,173,ELMTV,true,false,true,available from both TM and Move Reminder
+curse,Curse,174,ELMV,true,false,true,available from both TM and Move Reminder
+flail,Flail,175,EL,false,false,true,Move Reminder
+conversion-2,Conversion 2,176,L,false,false,true,Move Reminder
+aeroblast,Aeroblast,177,L,false,false,true,Move Reminder
+cotton-spore,Cotton Spore,178,EL,false,false,true,Move Reminder
+reversal,Reversal,179,ELM,true,false,true,available from both TM and Move Reminder
+spite,Spite,180,ELMS,true,false,true,available from both TM and Move Reminder
+powder-snow,Powder Snow,181,LS,false,false,true,Move Reminder
+protect,Protect,182,LMSV,true,false,true,available from both TM and Move Reminder
+mach-punch,Mach Punch,183,EL,false,false,true,Move Reminder
+scary-face,Scary Face,184,ELMS,true,false,true,available from both TM and Move Reminder
+feint-attack,Feint Attack,185,L,false,false,true,Move Reminder
+sweet-kiss,Sweet Kiss,186,EL,false,false,true,Move Reminder
+belly-drum,Belly Drum,187,EL,false,false,true,Move Reminder
+sludge-bomb,Sludge Bomb,188,LMV,true,false,true,available from both TM and Move Reminder
+mud-slap,Mud-Slap,189,ELM,true,false,true,available from both TM and Move Reminder
+octazooka,Octazooka,190,EL,false,false,true,Move Reminder
+spikes,Spikes,191,ELM,true,false,true,available from both TM and Move Reminder
+zap-cannon,Zap Cannon,192,EL,false,false,true,Move Reminder
+foresight,Foresight,193,EL,false,false,true,Move Reminder
+destiny-bond,Destiny Bond,194,EL,false,false,true,Move Reminder
+perish-song,Perish Song,195,EL,false,false,true,Move Reminder
+icy-wind,Icy Wind,196,ELMT,true,false,true,available from both TM and Move Reminder
+detect,Detect,197,ELS,false,false,true,Move Reminder
+bone-rush,Bone Rush,198,L,false,false,true,Move Reminder
+lock-on,Lock-On,199,L,false,false,true,Move Reminder
+outrage,Outrage,200,ELMSV,true,false,true,available from both TM and Move Reminder
+sandstorm,Sandstorm,201,LM,true,false,true,available from both TM and Move Reminder
+giga-drain,Giga Drain,202,ELMTV,true,false,true,available from both TM and Move Reminder
+endure,Endure,203,ELMV,true,false,true,available from both TM and Move Reminder
+charm,Charm,204,ELMS,true,false,true,available from both TM and Move Reminder
+rollout,Rollout,205,ELV,false,false,true,Move Reminder
+false-swipe,False Swipe,206,LM,true,false,true,available from both TM and Move Reminder
+swagger,Swagger,207,ELMV,true,false,true,available from both TM and Move Reminder
+milk-drink,Milk Drink,208,EL,false,false,true,Move Reminder
+spark,Spark,209,EL,false,false,true,Move Reminder
+fury-cutter,Fury Cutter,210,ELS,false,false,true,Move Reminder
+steel-wing,Steel Wing,211,ELM,true,false,true,available from both TM and Move Reminder
+mean-look,Mean Look,212,EL,false,false,true,Move Reminder
+attract,Attract,213,ELMV,true,false,true,available from both TM and Move Reminder
+sleep-talk,Sleep Talk,214,ELMV,true,false,true,available from both TM and Move Reminder
+heal-bell,Heal Bell,215,ELST,false,false,true,Move Reminder
+present,Present,217,EL,false,false,true,Move Reminder
+safeguard,Safeguard,219,ELMV,true,false,true,available from both TM and Move Reminder
+pain-split,Pain Split,220,ELM,true,false,true,available from both TM and Move Reminder
+sacred-fire,Sacred Fire,221,L,false,false,true,Move Reminder
+dynamic-punch,Dynamic Punch,223,ELSV,false,false,true,Move Reminder
+megahorn,Megahorn,224,ELMSV,true,false,true,available from both TM and Move Reminder
+dragon-breath,Dragon Breath,225,EL,false,false,true,Move Reminder
+baton-pass,Baton Pass,226,ELMV,true,false,true,available from both TM and Move Reminder
+encore,Encore,227,ELMSV,true,false,true,available from both TM and Move Reminder
+pursuit,Pursuit,228,E,false,false,true,Move Reminder
+rapid-spin,Rapid Spin,229,EL,false,false,true,Move Reminder
+sweet-scent,Sweet Scent,230,ELV,false,false,true,Move Reminder
+iron-tail,Iron Tail,231,ELMTV,true,false,true,available from both TM and Move Reminder
+metal-claw,Metal Claw,232,ELMS,true,false,true,available from both TM and Move Reminder
+vital-throw,Vital Throw,233,L,false,false,true,Move Reminder
+morning-sun,Morning Sun,234,EL,false,false,true,Move Reminder
+synthesis,Synthesis,235,ELT,false,false,true,Move Reminder
+moonlight,Moonlight,236,EL,false,false,true,Move Reminder
+cross-chop,Cross Chop,238,EL,false,false,true,Move Reminder
+twister,Twister,239,EL,false,false,true,Move Reminder
+rain-dance,Rain Dance,240,LM,true,false,true,available from both TM and Move Reminder
+sunny-day,Sunny Day,241,LMV,true,false,true,available from both TM and Move Reminder
+crunch,Crunch,242,ELMV,true,false,true,available from both TM and Move Reminder
+mirror-coat,Mirror Coat,243,EL,false,false,true,Move Reminder
+psych-up,Psych Up,244,ELM,true,false,true,available from both TM and Move Reminder
+extreme-speed,Extreme Speed,245,EL,false,false,true,Move Reminder
+ancient-power,Ancient Power,246,EL,false,false,true,Move Reminder
+shadow-ball,Shadow Ball,247,LMV,true,false,true,available from both TM and Move Reminder
+future-sight,Future Sight,248,ELMS,true,false,true,available from both TM and Move Reminder
+rock-smash,Rock Smash,249,EL,false,false,true,Move Reminder
+whirlpool,Whirlpool,250,LMS,true,false,true,available from both TM and Move Reminder
+beat-up,Beat Up,251,ELM,true,false,true,available from both TM and Move Reminder
+fake-out,Fake Out,252,ELV,false,false,true,Move Reminder
+uproar,Uproar,253,ELMT,true,false,true,available from both TM and Move Reminder
+stockpile,Stockpile,254,EL,false,false,true,Move Reminder
+spit-up,Spit Up,255,EL,false,false,true,Move Reminder
+swallow,Swallow,256,EL,false,false,true,Move Reminder
+heat-wave,Heat Wave,257,ELMTV,true,false,true,available from both TM and Move Reminder
+torment,Torment,259,ELM,true,false,true,available from both TM and Move Reminder
+flatter,Flatter,260,EL,false,false,true,Move Reminder
+will-o-wisp,Will-O-Wisp,261,LMV,true,false,true,available from both TM and Move Reminder
+memento,Memento,262,EL,false,false,true,Move Reminder
+facade,Facade,263,LMV,true,false,true,available from both TM and Move Reminder
+focus-punch,Focus Punch,264,ELMT,true,false,true,available from both TM and Move Reminder
+smelling-salts,Smelling Salts,265,E,false,false,true,Move Reminder
+follow-me,Follow Me,266,EL,false,false,true,Move Reminder
+nature-power,Nature Power,267,ELM,true,false,true,available from both TM and Move Reminder
+charge,Charge,268,ELMS,true,false,true,available from both TM and Move Reminder
+taunt,Taunt,269,LMSV,true,false,true,available from both TM and Move Reminder
+trick,Trick,271,ELMT,true,false,true,available from both TM and Move Reminder
+role-play,Role Play,272,ELT,false,false,true,Move Reminder
+wish,Wish,273,EL,false,false,true,Move Reminder
+assist,Assist,274,EL,false,false,true,Move Reminder
+ingrain,Ingrain,275,ELS,false,false,true,Move Reminder
+superpower,Superpower,276,ELMSTV,true,false,true,available from both TM and Move Reminder
+magic-coat,Magic Coat,277,ELT,false,false,true,Move Reminder
+recycle,Recycle,278,ELT,false,false,true,Move Reminder
+revenge,Revenge,279,ELM,true,false,true,available from both TM and Move Reminder
+brick-break,Brick Break,280,LMV,true,false,true,available from both TM and Move Reminder
+yawn,Yawn,281,EL,false,false,true,Move Reminder
+knock-off,Knock Off,282,ELMT,true,false,true,available from both TM and Move Reminder
+endeavor,Endeavor,283,ELMT,true,false,true,available from both TM and Move Reminder
+eruption,Eruption,284,L,false,false,true,Move Reminder
+skill-swap,Skill Swap,285,ELMT,true,false,true,available from both TM and Move Reminder
+imprison,Imprison,286,ELM,true,false,true,available from both TM and Move Reminder
+refresh,Refresh,287,E,false,false,true,Move Reminder
+grudge,Grudge,288,L,false,false,true,Move Reminder
+snatch,Snatch,289,ET,false,false,true,Move Reminder
+dive,Dive,291,ELM,true,false,true,available from both TM and Move Reminder
+arm-thrust,Arm Thrust,292,L,false,false,true,Move Reminder
+camouflage,Camouflage,293,EL,false,false,true,Move Reminder
+tail-glow,Tail Glow,294,L,false,false,true,Move Reminder
+luster-purge,Luster Purge,295,L,false,false,true,Move Reminder
+mist-ball,Mist Ball,296,L,false,false,true,Move Reminder
+feather-dance,Feather Dance,297,ELM,true,false,true,available from both TM and Move Reminder
+teeter-dance,Teeter Dance,298,EL,false,false,true,Move Reminder
+blaze-kick,Blaze Kick,299,LMS,true,false,true,available from both TM and Move Reminder
+mud-sport,Mud Sport,300,E,false,false,true,Move Reminder
+slack-off,Slack Off,303,EL,false,false,true,Move Reminder
+hyper-voice,Hyper Voice,304,LMT,true,false,true,available from both TM and Move Reminder
+poison-fang,Poison Fang,305,EL,false,false,true,Move Reminder
+crush-claw,Crush Claw,306,EL,false,false,true,Move Reminder
+blast-burn,Blast Burn,307,M,true,true,false,machine-only; TM is the only route
+hydro-cannon,Hydro Cannon,308,M,true,true,false,machine-only; TM is the only route
+meteor-mash,Meteor Mash,309,L,false,false,true,Move Reminder
+astonish,Astonish,310,ELS,false,false,true,Move Reminder
+weather-ball,Weather Ball,311,ELM,true,false,true,available from both TM and Move Reminder
+aromatherapy,Aromatherapy,312,EL,false,false,true,Move Reminder
+fake-tears,Fake Tears,313,ELM,true,false,true,available from both TM and Move Reminder
+air-cutter,Air Cutter,314,ELMS,true,false,true,available from both TM and Move Reminder
+overheat,Overheat,315,LMR,true,false,true,available from both TM and Move Reminder
+odor-sleuth,Odor Sleuth,316,EL,false,false,true,Move Reminder
+rock-tomb,Rock Tomb,317,LM,true,false,true,available from both TM and Move Reminder
+silver-wind,Silver Wind,318,EL,false,false,true,Move Reminder
+metal-sound,Metal Sound,319,ELM,true,false,true,available from both TM and Move Reminder
+grass-whistle,Grass Whistle,320,E,false,false,true,Move Reminder
+tickle,Tickle,321,EL,false,false,true,Move Reminder
+cosmic-power,Cosmic Power,322,ELM,true,false,true,available from both TM and Move Reminder
+water-spout,Water Spout,323,EL,false,false,true,Move Reminder
+signal-beam,Signal Beam,324,T,false,false,true,Move Reminder
+shadow-punch,Shadow Punch,325,EL,false,false,true,Move Reminder
+extrasensory,Extrasensory,326,EL,false,false,true,Move Reminder
+sand-tomb,Sand Tomb,328,ELM,true,false,true,available from both TM and Move Reminder
+sheer-cold,Sheer Cold,329,L,false,false,true,Move Reminder
+muddy-water,Muddy Water,330,ELM,true,false,true,available from both TM and Move Reminder
+bullet-seed,Bullet Seed,331,ELM,true,false,true,available from both TM and Move Reminder
+aerial-ace,Aerial Ace,332,ELM,true,false,true,available from both TM and Move Reminder
+icicle-spear,Icicle Spear,333,ELM,true,false,true,available from both TM and Move Reminder
+iron-defense,Iron Defense,334,ELMT,true,false,true,available from both TM and Move Reminder
+block,Block,335,EL,false,false,true,Move Reminder
+howl,Howl,336,EL,false,false,true,Move Reminder
+dragon-claw,Dragon Claw,337,LM,true,false,true,available from both TM and Move Reminder
+frenzy-plant,Frenzy Plant,338,M,true,true,false,machine-only; TM is the only route
+bulk-up,Bulk Up,339,LMV,true,false,true,available from both TM and Move Reminder
+bounce,Bounce,340,ELMT,true,false,true,available from both TM and Move Reminder
+mud-shot,Mud Shot,341,ELM,true,false,true,available from both TM and Move Reminder
+poison-tail,Poison Tail,342,ELM,true,false,true,available from both TM and Move Reminder
+covet,Covet,343,ELT,false,false,true,Move Reminder
+volt-tackle,Volt Tackle,344,R,false,false,true,Move Reminder
+magical-leaf,Magical Leaf,345,ELMS,true,false,true,available from both TM and Move Reminder
+water-sport,Water Sport,346,EL,false,false,true,Move Reminder
+calm-mind,Calm Mind,347,LMV,true,false,true,available from both TM and Move Reminder
+leaf-blade,Leaf Blade,348,ELMS,true,false,true,available from both TM and Move Reminder
+dragon-dance,Dragon Dance,349,ELM,true,false,true,available from both TM and Move Reminder
+rock-blast,Rock Blast,350,LM,true,false,true,available from both TM and Move Reminder
+shock-wave,Shock Wave,351,ELT,false,false,true,Move Reminder
+water-pulse,Water Pulse,352,ELMST,true,false,true,available from both TM and Move Reminder
+doom-desire,Doom Desire,353,L,false,false,true,Move Reminder
+psycho-boost,Psycho Boost,354,L,false,false,true,Move Reminder
+roost,Roost,355,ELMV,true,false,true,available from both TM and Move Reminder
+gravity,Gravity,356,ELM,true,false,true,available from both TM and Move Reminder
+wake-up-slap,Wake-Up Slap,358,EL,false,false,true,Move Reminder
+hammer-arm,Hammer Arm,359,EL,false,false,true,Move Reminder
+gyro-ball,Gyro Ball,360,LMS,true,false,true,available from both TM and Move Reminder
+healing-wish,Healing Wish,361,EL,false,false,true,Move Reminder
+brine,Brine,362,ELMS,true,false,true,available from both TM and Move Reminder
+natural-gift,Natural Gift,363,L,false,false,true,Move Reminder
+feint,Feint,364,ELV,false,false,true,Move Reminder
+pluck,Pluck,365,EL,false,false,true,Move Reminder
+tailwind,Tailwind,366,ELMT,true,false,true,available from both TM and Move Reminder
+acupressure,Acupressure,367,EL,false,false,true,Move Reminder
+metal-burst,Metal Burst,368,EL,false,false,true,Move Reminder
+u-turn,U-turn,369,LMV,true,false,true,available from both TM and Move Reminder
+close-combat,Close Combat,370,ELMS,true,false,true,available from both TM and Move Reminder
+payback,Payback,371,LM,true,false,true,available from both TM and Move Reminder
+assurance,Assurance,372,ELM,true,false,true,available from both TM and Move Reminder
+fling,Fling,374,LM,true,false,true,available from both TM and Move Reminder
+psycho-shift,Psycho Shift,375,EL,false,false,true,Move Reminder
+wring-out,Wring Out,378,L,false,false,true,Move Reminder
+power-trick,Power Trick,379,EL,false,false,true,Move Reminder
+gastro-acid,Gastro Acid,380,ELT,false,false,true,Move Reminder
+lucky-chant,Lucky Chant,381,E,false,false,true,Move Reminder
+copycat,Copycat,383,ELS,false,false,true,Move Reminder
+power-swap,Power Swap,384,ELM,true,false,true,available from both TM and Move Reminder
+guard-swap,Guard Swap,385,ELM,true,false,true,available from both TM and Move Reminder
+last-resort,Last Resort,387,ELT,false,false,true,Move Reminder
+worry-seed,Worry Seed,388,ELT,false,false,true,Move Reminder
+sucker-punch,Sucker Punch,389,ELSV,false,false,true,Move Reminder
+toxic-spikes,Toxic Spikes,390,ELM,true,false,true,available from both TM and Move Reminder
+heart-swap,Heart Swap,391,L,false,false,true,Move Reminder
+aqua-ring,Aqua Ring,392,EL,false,false,true,Move Reminder
+magnet-rise,Magnet Rise,393,ELT,false,false,true,Move Reminder
+flare-blitz,Flare Blitz,394,ELMV,true,false,true,available from both TM and Move Reminder
+force-palm,Force Palm,395,ELS,false,false,true,Move Reminder
+aura-sphere,Aura Sphere,396,LM,true,false,true,available from both TM and Move Reminder
+rock-polish,Rock Polish,397,EL,false,false,true,Move Reminder
+poison-jab,Poison Jab,398,LMV,true,false,true,available from both TM and Move Reminder
+dark-pulse,Dark Pulse,399,LMV,true,false,true,available from both TM and Move Reminder
+night-slash,Night Slash,400,EL,false,false,true,Move Reminder
+aqua-tail,Aqua Tail,401,ELT,false,false,true,Move Reminder
+seed-bomb,Seed Bomb,402,ELMT,true,false,true,available from both TM and Move Reminder
+air-slash,Air Slash,403,ELMRV,true,false,true,available from both TM and Move Reminder
+x-scissor,X-Scissor,404,LMSV,true,false,true,available from both TM and Move Reminder
+bug-buzz,Bug Buzz,405,ELMV,true,false,true,available from both TM and Move Reminder
+dragon-pulse,Dragon Pulse,406,LMSV,true,false,true,available from both TM and Move Reminder
+dragon-rush,Dragon Rush,407,ELS,false,false,true,Move Reminder
+power-gem,Power Gem,408,ELM,true,false,true,available from both TM and Move Reminder
+drain-punch,Drain Punch,409,ELMST,true,false,true,available from both TM and Move Reminder
+vacuum-wave,Vacuum Wave,410,ELMS,true,false,true,available from both TM and Move Reminder
+focus-blast,Focus Blast,411,LM,true,false,true,available from both TM and Move Reminder
+energy-ball,Energy Ball,412,LM,true,false,true,available from both TM and Move Reminder
+brave-bird,Brave Bird,413,ELMS,true,false,true,available from both TM and Move Reminder
+earth-power,Earth Power,414,LMT,true,false,true,available from both TM and Move Reminder
+switcheroo,Switcheroo,415,EL,false,false,true,Move Reminder
+giga-impact,Giga Impact,416,LM,true,false,true,available from both TM and Move Reminder
+nasty-plot,Nasty Plot,417,ELM,true,false,true,available from both TM and Move Reminder
+bullet-punch,Bullet Punch,418,EL,false,false,true,Move Reminder
+avalanche,Avalanche,419,LM,true,false,true,available from both TM and Move Reminder
+ice-shard,Ice Shard,420,ELS,false,false,true,Move Reminder
+shadow-claw,Shadow Claw,421,LMS,true,false,true,available from both TM and Move Reminder
+thunder-fang,Thunder Fang,422,ELM,true,false,true,available from both TM and Move Reminder
+ice-fang,Ice Fang,423,ELMS,true,false,true,available from both TM and Move Reminder
+fire-fang,Fire Fang,424,ELM,true,false,true,available from both TM and Move Reminder
+shadow-sneak,Shadow Sneak,425,ELS,false,false,true,Move Reminder
+mud-bomb,Mud Bomb,426,E,false,false,true,Move Reminder
+psycho-cut,Psycho Cut,427,ELM,true,false,true,available from both TM and Move Reminder
+zen-headbutt,Zen Headbutt,428,ELMST,true,false,true,available from both TM and Move Reminder
+mirror-shot,Mirror Shot,429,L,false,false,true,required by an admitted form; admitted in #20 coverage extension; Move Reminder
+flash-cannon,Flash Cannon,430,LMV,true,false,true,available from both TM and Move Reminder
+rock-climb,Rock Climb,431,E,false,false,true,Move Reminder
+defog,Defog,432,ELT,false,false,true,Move Reminder
+trick-room,Trick Room,433,LM,true,false,true,available from both TM and Move Reminder
+draco-meteor,Draco Meteor,434,MT,true,false,true,available from both TM and Move Reminder
+discharge,Discharge,435,ELS,false,false,true,Move Reminder
+lava-plume,Lava Plume,436,L,false,false,true,Move Reminder
+leaf-storm,Leaf Storm,437,ELMR,true,false,true,available from both TM and Move Reminder
+power-whip,Power Whip,438,ELMSV,true,false,true,available from both TM and Move Reminder
+rock-wrecker,Rock Wrecker,439,L,false,false,true,Move Reminder
+cross-poison,Cross Poison,440,ELM,true,false,true,available from both TM and Move Reminder
+gunk-shot,Gunk Shot,441,ELMT,true,false,true,available from both TM and Move Reminder
+iron-head,Iron Head,442,ELMST,true,false,true,available from both TM and Move Reminder
+stone-edge,Stone Edge,444,LM,true,false,true,available from both TM and Move Reminder
+captivate,Captivate,445,EL,false,false,true,Move Reminder
+stealth-rock,Stealth Rock,446,LMTV,true,false,true,available from both TM and Move Reminder
+grass-knot,Grass Knot,447,LM,true,false,true,available from both TM and Move Reminder
+chatter,Chatter,448,L,false,false,true,Move Reminder
+judgment,Judgment,449,L,false,false,true,Move Reminder
+bug-bite,Bug Bite,450,ELMT,true,false,true,available from both TM and Move Reminder
+charge-beam,Charge Beam,451,LM,true,false,true,available from both TM and Move Reminder
+wood-hammer,Wood Hammer,452,ELS,false,false,true,Move Reminder
+aqua-jet,Aqua Jet,453,ELV,false,false,true,Move Reminder
+attack-order,Attack Order,454,L,false,false,true,Move Reminder
+defend-order,Defend Order,455,L,false,false,true,Move Reminder
+head-smash,Head Smash,457,EL,false,false,true,Move Reminder
+double-hit,Double Hit,458,EL,false,false,true,Move Reminder
+roar-of-time,Roar of Time,459,L,false,false,true,Move Reminder
+spacial-rend,Spacial Rend,460,L,false,false,true,Move Reminder
+lunar-dance,Lunar Dance,461,L,false,false,true,Move Reminder
+crush-grip,Crush Grip,462,L,false,false,true,Move Reminder
+magma-storm,Magma Storm,463,L,false,false,true,Move Reminder
+dark-void,Dark Void,464,L,false,false,true,Move Reminder
+seed-flare,Seed Flare,465,L,false,false,true,Move Reminder
+ominous-wind,Ominous Wind,466,E,false,false,true,Move Reminder
+shadow-force,Shadow Force,467,L,false,false,true,Move Reminder
+hone-claws,Hone Claws,468,EL,false,false,true,Move Reminder
+wide-guard,Wide Guard,469,EL,false,false,true,Move Reminder
+guard-split,Guard Split,470,EL,false,false,true,Move Reminder
+power-split,Power Split,471,EL,false,false,true,Move Reminder
+wonder-room,Wonder Room,472,ELMST,true,false,true,available from both TM and Move Reminder
+psyshock,Psyshock,473,LM,true,false,true,available from both TM and Move Reminder
+venoshock,Venoshock,474,ELM,true,false,true,available from both TM and Move Reminder
+autotomize,Autotomize,475,ELS,false,false,true,Move Reminder
+rage-powder,Rage Powder,476,EL,false,false,true,Move Reminder
+telekinesis,Telekinesis,477,T,false,false,true,Move Reminder
+magic-room,Magic Room,478,ELMS,true,false,true,available from both TM and Move Reminder
+smack-down,Smack Down,479,ELMS,true,false,true,available from both TM and Move Reminder
+storm-throw,Storm Throw,480,EL,false,false,true,Move Reminder
+flame-burst,Flame Burst,481,L,false,false,true,Move Reminder
+sludge-wave,Sludge Wave,482,LMS,true,false,true,available from both TM and Move Reminder
+quiver-dance,Quiver Dance,483,ELV,false,false,true,Move Reminder
+heavy-slam,Heavy Slam,484,ELM,true,false,true,available from both TM and Move Reminder
+synchronoise,Synchronoise,485,L,false,false,true,Move Reminder
+electro-ball,Electro Ball,486,LM,true,false,true,available from both TM and Move Reminder
+soak,Soak,487,EL,false,false,true,Move Reminder
+flame-charge,Flame Charge,488,ELMS,true,false,true,available from both TM and Move Reminder
+coil,Coil,489,EL,false,false,true,Move Reminder
+low-sweep,Low Sweep,490,LM,true,false,true,available from both TM and Move Reminder
+acid-spray,Acid Spray,491,ELMS,true,false,true,available from both TM and Move Reminder
+foul-play,Foul Play,492,ELMTV,true,false,true,available from both TM and Move Reminder
+simple-beam,Simple Beam,493,EL,false,false,true,Move Reminder
+entrainment,Entrainment,494,EL,false,false,true,Move Reminder
+after-you,After You,495,ELT,false,false,true,Move Reminder
+round,Round,496,LM,true,false,true,available from both TM and Move Reminder
+echoed-voice,Echoed Voice,497,LM,true,false,true,available from both TM and Move Reminder
+clear-smog,Clear Smog,499,EL,false,false,true,Move Reminder
+stored-power,Stored Power,500,LM,true,false,true,available from both TM and Move Reminder
+quick-guard,Quick Guard,501,EL,false,false,true,Move Reminder
+ally-switch,Ally Switch,502,ELMT,true,false,true,available from both TM and Move Reminder
+scald,Scald,503,LMV,true,false,true,available from both TM and Move Reminder
+shell-smash,Shell Smash,504,ELV,false,false,true,Move Reminder
+heal-pulse,Heal Pulse,505,EL,false,false,true,Move Reminder
+hex,Hex,506,ELM,true,false,true,available from both TM and Move Reminder
+shift-gear,Shift Gear,508,L,false,false,true,Move Reminder
+circle-throw,Circle Throw,509,EL,false,false,true,Move Reminder
+incinerate,Incinerate,510,EL,false,false,true,Move Reminder
+quash,Quash,511,EL,false,false,true,Move Reminder
+acrobatics,Acrobatics,512,LM,true,false,true,available from both TM and Move Reminder
+reflect-type,Reflect Type,513,EL,false,false,true,Move Reminder
+retaliate,Retaliate,514,ELM,true,false,true,available from both TM and Move Reminder
+final-gambit,Final Gambit,515,EL,false,false,true,Move Reminder
+inferno,Inferno,517,EL,false,false,true,Move Reminder
+water-pledge,Water Pledge,518,MT,true,false,true,available from both TM and Move Reminder
+fire-pledge,Fire Pledge,519,MT,true,false,true,available from both TM and Move Reminder
+grass-pledge,Grass Pledge,520,MT,true,false,true,available from both TM and Move Reminder
+volt-switch,Volt Switch,521,LM,true,false,true,available from both TM and Move Reminder
+struggle-bug,Struggle Bug,522,ELM,true,false,true,available from both TM and Move Reminder
+bulldoze,Bulldoze,523,LM,true,false,true,available from both TM and Move Reminder
+frost-breath,Frost Breath,524,EL,false,false,true,Move Reminder
+dragon-tail,Dragon Tail,525,ELMV,true,false,true,available from both TM and Move Reminder
+work-up,Work Up,526,ELMS,true,false,true,available from both TM and Move Reminder
+electroweb,Electroweb,527,ELMT,true,false,true,available from both TM and Move Reminder
+wild-charge,Wild Charge,528,LM,true,false,true,available from both TM and Move Reminder
+drill-run,Drill Run,529,LMV,true,false,true,available from both TM and Move Reminder
+dual-chop,Dual Chop,530,L,false,false,true,Move Reminder
+horn-leech,Horn Leech,532,LS,false,false,true,Move Reminder
+sacred-sword,Sacred Sword,533,EL,false,false,true,Move Reminder
+razor-shell,Razor Shell,534,LM,true,false,true,available from both TM and Move Reminder
+heat-crash,Heat Crash,535,LM,true,false,true,available from both TM and Move Reminder
+leaf-tornado,Leaf Tornado,536,L,false,false,true,Move Reminder
+cotton-guard,Cotton Guard,538,EL,false,false,true,Move Reminder
+night-daze,Night Daze,539,L,false,false,true,Move Reminder
+psystrike,Psystrike,540,L,false,false,true,Move Reminder
+tail-slap,Tail Slap,541,LM,true,false,true,available from both TM and Move Reminder
+hurricane,Hurricane,542,ELM,true,false,true,available from both TM and Move Reminder
+head-charge,Head Charge,543,L,false,false,true,Move Reminder
+gear-grind,Gear Grind,544,L,false,false,true,Move Reminder
+searing-shot,Searing Shot,545,L,false,false,true,Move Reminder
+techno-blast,Techno Blast,546,LS,false,false,true,Move Reminder
+relic-song,Relic Song,547,L,false,false,true,Move Reminder
+secret-sword,Secret Sword,548,L,false,false,true,Move Reminder
+glaciate,Glaciate,549,L,false,false,true,Move Reminder
+bolt-strike,Bolt Strike,550,L,false,false,true,Move Reminder
+blue-flare,Blue Flare,551,L,false,false,true,Move Reminder
+fiery-dance,Fiery Dance,552,L,false,false,true,Move Reminder
+snarl,Snarl,555,LM,true,false,true,available from both TM and Move Reminder
+icicle-crash,Icicle Crash,556,EL,false,false,true,Move Reminder
+v-create,V-create,557,LS,false,false,true,Move Reminder
+fusion-flare,Fusion Flare,558,L,false,false,true,Move Reminder
+fusion-bolt,Fusion Bolt,559,L,false,false,true,Move Reminder
+flying-press,Flying Press,560,L,false,false,true,Move Reminder
+belch,Belch,562,EL,false,false,true,Move Reminder
+rototiller,Rototiller,563,L,false,false,true,Move Reminder
+sticky-web,Sticky Web,564,EL,false,false,true,Move Reminder
+fell-stinger,Fell Stinger,565,ELS,false,false,true,Move Reminder
+phantom-force,Phantom Force,566,LM,true,false,true,available from both TM and Move Reminder
+trick-or-treat,Trick-or-Treat,567,L,false,false,true,Move Reminder
+noble-roar,Noble Roar,568,L,false,false,true,Move Reminder
+parabolic-charge,Parabolic Charge,570,EL,false,false,true,Move Reminder
+forests-curse,Forest’s Curse,571,L,false,false,true,Move Reminder
+petal-blizzard,Petal Blizzard,572,ELM,true,false,true,available from both TM and Move Reminder
+freeze-dry,Freeze-Dry,573,EL,false,false,true,Move Reminder
+disarming-voice,Disarming Voice,574,ELM,true,false,true,available from both TM and Move Reminder
+parting-shot,Parting Shot,575,EL,false,false,true,Move Reminder
+topsy-turvy,Topsy-Turvy,576,L,false,false,true,Move Reminder
+draining-kiss,Draining Kiss,577,LM,true,false,true,available from both TM and Move Reminder
+crafty-shield,Crafty Shield,578,L,false,false,true,Move Reminder
+flower-shield,Flower Shield,579,EL,false,false,true,Move Reminder
+grassy-terrain,Grassy Terrain,580,ELM,true,false,true,available from both TM and Move Reminder
+misty-terrain,Misty Terrain,581,LM,true,false,true,available from both TM and Move Reminder
+electrify,Electrify,582,L,false,false,true,Move Reminder
+play-rough,Play Rough,583,ELMS,true,false,true,available from both TM and Move Reminder
+fairy-wind,Fairy Wind,584,ELS,false,false,true,Move Reminder
+moonblast,Moonblast,585,ELS,false,false,true,Move Reminder
+boomburst,Boomburst,586,EL,false,false,true,Move Reminder
+fairy-lock,Fairy Lock,587,L,false,false,true,Move Reminder
+kings-shield,King’s Shield,588,L,false,false,true,Move Reminder
+play-nice,Play Nice,589,L,false,false,true,Move Reminder
+confide,Confide,590,LM,true,false,true,available from both TM and Move Reminder
+diamond-storm,Diamond Storm,591,L,false,false,true,Move Reminder
+steam-eruption,Steam Eruption,592,L,false,false,true,Move Reminder
+hyperspace-hole,Hyperspace Hole,593,L,false,false,true,Move Reminder
+water-shuriken,Water Shuriken,594,L,false,false,true,Move Reminder
+mystical-fire,Mystical Fire,595,ELM,true,false,true,available from both TM and Move Reminder
+spiky-shield,Spiky Shield,596,EL,false,false,true,Move Reminder
+eerie-impulse,Eerie Impulse,598,ELMS,true,false,true,available from both TM and Move Reminder
+venom-drench,Venom Drench,599,LM,true,false,true,available from both TM and Move Reminder
+geomancy,Geomancy,601,L,false,false,true,Move Reminder
+magnetic-flux,Magnetic Flux,602,L,false,false,true,Move Reminder
+electric-terrain,Electric Terrain,604,ELM,true,false,true,available from both TM and Move Reminder
+dazzling-gleam,Dazzling Gleam,605,LMSV,true,false,true,available from both TM and Move Reminder
+baby-doll-eyes,Baby-Doll Eyes,608,EL,false,false,true,Move Reminder
+nuzzle,Nuzzle,609,EL,false,false,true,Move Reminder
+infestation,Infestation,611,ELM,true,false,true,available from both TM and Move Reminder
+power-up-punch,Power-Up Punch,612,ELS,false,false,true,Move Reminder
+oblivion-wing,Oblivion Wing,613,LS,false,false,true,Move Reminder
+thousand-arrows,Thousand Arrows,614,LS,false,false,true,Move Reminder
+thousand-waves,Thousand Waves,615,L,false,false,true,Move Reminder
+lands-wrath,Land’s Wrath,616,LS,false,false,true,Move Reminder
+origin-pulse,Origin Pulse,618,L,false,false,true,Move Reminder
+precipice-blades,Precipice Blades,619,L,false,false,true,Move Reminder
+dragon-ascent,Dragon Ascent,620,L,false,false,true,Move Reminder
+hyperspace-fury,Hyperspace Fury,621,L,false,false,true,Move Reminder
+shore-up,Shore Up,659,L,false,false,true,Move Reminder
+first-impression,First Impression,660,EL,false,false,true,Move Reminder
+baneful-bunker,Baneful Bunker,661,L,false,false,true,Move Reminder
+spirit-shackle,Spirit Shackle,662,L,false,false,true,Move Reminder
+darkest-lariat,Darkest Lariat,663,LM,true,false,true,available from both TM and Move Reminder
+sparkling-aria,Sparkling Aria,664,EL,false,false,true,Move Reminder
+ice-hammer,Ice Hammer,665,EL,false,false,true,Move Reminder
+floral-healing,Floral Healing,666,L,false,false,true,Move Reminder
+high-horsepower,High Horsepower,667,ELM,true,false,true,available from both TM and Move Reminder
+strength-sap,Strength Sap,668,EL,false,false,true,Move Reminder
+solar-blade,Solar Blade,669,LM,true,false,true,available from both TM and Move Reminder
+leafage,Leafage,670,L,false,false,true,Move Reminder
+spotlight,Spotlight,671,E,false,false,true,Move Reminder
+toxic-thread,Toxic Thread,672,L,false,false,true,Move Reminder
+laser-focus,Laser Focus,673,LT,false,false,true,Move Reminder
+gear-up,Gear Up,674,L,false,false,true,Move Reminder
+throat-chop,Throat Chop,675,LMST,true,false,true,available from both TM and Move Reminder
+pollen-puff,Pollen Puff,676,LM,true,false,true,available from both TM and Move Reminder
+anchor-shot,Anchor Shot,677,L,false,false,true,Move Reminder
+psychic-terrain,Psychic Terrain,678,LM,true,false,true,available from both TM and Move Reminder
+lunge,Lunge,679,ELMS,true,false,true,available from both TM and Move Reminder
+fire-lash,Fire Lash,680,L,false,false,true,Move Reminder
+power-trip,Power Trip,681,EL,false,false,true,Move Reminder
+burn-up,Burn Up,682,L,false,false,true,Move Reminder
+speed-swap,Speed Swap,683,LM,true,false,true,available from both TM and Move Reminder
+smart-strike,Smart Strike,684,LM,true,false,true,available from both TM and Move Reminder
+purify,Purify,685,L,false,false,true,Move Reminder
+revelation-dance,Revelation Dance,686,L,false,false,true,Move Reminder
+core-enforcer,Core Enforcer,687,L,false,false,true,Move Reminder
+trop-kick,Trop Kick,688,L,false,false,true,Move Reminder
+instruct,Instruct,689,L,false,false,true,Move Reminder
+beak-blast,Beak Blast,690,L,false,false,true,Move Reminder
+clanging-scales,Clanging Scales,691,L,false,false,true,Move Reminder
+dragon-hammer,Dragon Hammer,692,L,false,false,true,Move Reminder
+brutal-swing,Brutal Swing,693,LMS,true,false,true,available from both TM and Move Reminder
+aurora-veil,Aurora Veil,694,EL,false,false,true,Move Reminder
+shell-trap,Shell Trap,704,L,false,false,true,Move Reminder
+fleur-cannon,Fleur Cannon,705,L,false,false,true,Move Reminder
+psychic-fangs,Psychic Fangs,706,LM,true,false,true,available from both TM and Move Reminder
+stomping-tantrum,Stomping Tantrum,707,LMST,true,false,true,available from both TM and Move Reminder
+shadow-bone,Shadow Bone,708,L,false,false,true,Move Reminder
+accelerock,Accelerock,709,L,false,false,true,Move Reminder
+liquidation,Liquidation,710,LMT,true,false,true,available from both TM and Move Reminder
+prismatic-laser,Prismatic Laser,711,L,false,false,true,Move Reminder
+spectral-thief,Spectral Thief,712,LS,false,false,true,Move Reminder
+sunsteel-strike,Sunsteel Strike,713,L,false,false,true,Move Reminder
+moongeist-beam,Moongeist Beam,714,L,false,false,true,Move Reminder
+tearful-look,Tearful Look,715,EL,false,false,true,Move Reminder
+zing-zap,Zing Zap,716,L,false,false,true,Move Reminder
+natures-madness,Nature’s Madness,717,L,false,false,true,Move Reminder
+multi-attack,Multi-Attack,718,L,false,false,true,Move Reminder
+mind-blown,Mind Blown,720,L,false,false,true,Move Reminder
+plasma-fists,Plasma Fists,721,LS,false,false,true,Move Reminder
+photon-geyser,Photon Geyser,722,L,false,false,true,Move Reminder
+double-iron-bash,Double Iron Bash,742,LSV,false,false,true,Move Reminder
+dynamax-cannon,Dynamax Cannon,744,L,false,false,true,Move Reminder
+snipe-shot,Snipe Shot,745,L,false,false,true,Move Reminder
+jaw-lock,Jaw Lock,746,L,false,false,true,Move Reminder
+stuff-cheeks,Stuff Cheeks,747,EL,false,false,true,Move Reminder
+no-retreat,No Retreat,748,L,false,false,true,Move Reminder
+tar-shot,Tar Shot,749,L,false,false,true,Move Reminder
+magic-powder,Magic Powder,750,L,false,false,true,Move Reminder
+dragon-darts,Dragon Darts,751,L,false,false,true,Move Reminder
+teatime,Teatime,752,L,false,false,true,Move Reminder
+octolock,Octolock,753,L,false,false,true,Move Reminder
+bolt-beak,Bolt Beak,754,L,false,false,true,Move Reminder
+fishious-rend,Fishious Rend,755,LS,false,false,true,Move Reminder
+court-change,Court Change,756,L,false,false,true,Move Reminder
+clangorous-soul,Clangorous Soul,775,L,false,false,true,Move Reminder
+body-press,Body Press,776,LM,true,false,true,available from both TM and Move Reminder
+decorate,Decorate,777,L,false,false,true,Move Reminder
+drum-beating,Drum Beating,778,L,false,false,true,Move Reminder
+snap-trap,Snap Trap,779,L,false,false,true,Move Reminder
+pyro-ball,Pyro Ball,780,L,false,false,true,Move Reminder
+behemoth-blade,Behemoth Blade,781,R,false,false,true,required by an admitted form; admitted in #20 coverage extension; Move Reminder
+behemoth-bash,Behemoth Bash,782,R,false,false,true,required by an admitted form; admitted in #20 coverage extension; Move Reminder
+aura-wheel,Aura Wheel,783,L,false,false,true,Move Reminder
+breaking-swipe,Breaking Swipe,784,LM,true,false,true,available from both TM and Move Reminder
+branch-poke,Branch Poke,785,L,false,false,true,Move Reminder
+overdrive,Overdrive,786,L,false,false,true,Move Reminder
+apple-acid,Apple Acid,787,L,false,false,true,Move Reminder
+grav-apple,Grav Apple,788,L,false,false,true,Move Reminder
+spirit-break,Spirit Break,789,L,false,false,true,Move Reminder
+strange-steam,Strange Steam,790,L,false,false,true,Move Reminder
+life-dew,Life Dew,791,ELS,false,false,true,Move Reminder
+obstruct,Obstruct,792,L,false,false,true,Move Reminder
+false-surrender,False Surrender,793,L,false,false,true,Move Reminder
+meteor-assault,Meteor Assault,794,LS,false,false,true,Move Reminder
+steel-beam,Steel Beam,796,MT,true,false,true,available from both TM and Move Reminder
+expanding-force,Expanding Force,797,LMT,true,false,true,available from both TM and Move Reminder
+steel-roller,Steel Roller,798,LT,false,false,true,Move Reminder
+scale-shot,Scale Shot,799,LMT,true,false,true,available from both TM and Move Reminder
+meteor-beam,Meteor Beam,800,MT,true,false,true,available from both TM and Move Reminder
+shell-side-arm,Shell Side Arm,801,L,false,false,true,Move Reminder
+misty-explosion,Misty Explosion,802,MT,true,false,true,available from both TM and Move Reminder
+grassy-glide,Grassy Glide,803,MT,true,false,true,available from both TM and Move Reminder
+rising-voltage,Rising Voltage,804,LT,false,false,true,Move Reminder
+terrain-pulse,Terrain Pulse,805,LT,false,false,true,Move Reminder
+skitter-smack,Skitter Smack,806,ELMT,true,false,true,available from both TM and Move Reminder
+burning-jealousy,Burning Jealousy,807,MT,true,false,true,available from both TM and Move Reminder
+lash-out,Lash Out,808,MT,true,false,true,available from both TM and Move Reminder
+poltergeist,Poltergeist,809,MT,true,false,true,available from both TM and Move Reminder
+corrosive-gas,Corrosive Gas,810,T,false,false,true,Move Reminder
+flip-turn,Flip Turn,812,LMT,true,false,true,available from both TM and Move Reminder
+triple-axel,Triple Axel,813,MT,true,false,true,available from both TM and Move Reminder
+dual-wingbeat,Dual Wingbeat,814,LMT,true,false,true,available from both TM and Move Reminder
+scorching-sands,Scorching Sands,815,MT,true,false,true,available from both TM and Move Reminder
+jungle-healing,Jungle Healing,816,L,false,false,true,Move Reminder
+wicked-blow,Wicked Blow,817,L,false,false,true,Move Reminder
+surging-strikes,Surging Strikes,818,L,false,false,true,required by an admitted form; admitted in #20 coverage extension; Move Reminder
+thunder-cage,Thunder Cage,819,L,false,false,true,Move Reminder
+dragon-energy,Dragon Energy,820,L,false,false,true,Move Reminder
+freezing-glare,Freezing Glare,821,L,false,false,true,Move Reminder
+fiery-wrath,Fiery Wrath,822,L,false,false,true,Move Reminder
+thunderous-kick,Thunderous Kick,823,L,false,false,true,Move Reminder
+eerie-spell,Eerie Spell,826,L,false,false,true,Move Reminder
+dire-claw,Dire Claw,827,L,false,false,true,Move Reminder
+psyshield-bash,Psyshield Bash,828,EL,false,false,true,Move Reminder
+stone-axe,Stone Axe,830,L,false,false,true,Move Reminder
+springtide-storm,Springtide Storm,831,L,false,false,true,Move Reminder
+mystical-power,Mystical Power,832,L,false,false,true,Move Reminder
+raging-fury,Raging Fury,833,EL,false,false,true,Move Reminder
+wave-crash,Wave Crash,834,L,false,false,true,Move Reminder
+chloroblast,Chloroblast,835,L,false,false,true,Move Reminder
+mountain-gale,Mountain Gale,836,L,false,false,true,Move Reminder
+victory-dance,Victory Dance,837,L,false,false,true,Move Reminder
+headlong-rush,Headlong Rush,838,L,false,false,true,Move Reminder
+barb-barrage,Barb Barrage,839,EL,false,false,true,Move Reminder
+esper-wing,Esper Wing,840,L,false,false,true,Move Reminder
+bitter-malice,Bitter Malice,841,L,false,false,true,Move Reminder
+shelter,Shelter,842,L,false,false,true,Move Reminder
+triple-arrows,Triple Arrows,843,L,false,false,true,Move Reminder
+infernal-parade,Infernal Parade,844,L,false,false,true,Move Reminder
+ceaseless-edge,Ceaseless Edge,845,L,false,false,true,Move Reminder
+bleakwind-storm,Bleakwind Storm,846,L,false,false,true,Move Reminder
+wildbolt-storm,Wildbolt Storm,847,L,false,false,true,Move Reminder
+sandsear-storm,Sandsear Storm,848,L,false,false,true,Move Reminder
+lunar-blessing,Lunar Blessing,849,L,false,false,true,Move Reminder
+take-heart,Take Heart,850,L,false,false,true,Move Reminder
+silk-trap,Silk Trap,852,L,false,false,true,Move Reminder
+axe-kick,Axe Kick,853,L,false,false,true,Move Reminder
+last-respects,Last Respects,854,EL,false,false,true,Move Reminder
+lumina-crash,Lumina Crash,855,L,false,false,true,Move Reminder
+order-up,Order Up,856,L,false,false,true,Move Reminder
+jet-punch,Jet Punch,857,L,false,false,true,Move Reminder
+spicy-extract,Spicy Extract,858,L,false,false,true,Move Reminder
+spin-out,Spin Out,859,L,false,false,true,Move Reminder
+population-bomb,Population Bomb,860,L,false,false,true,Move Reminder
+ice-spinner,Ice Spinner,861,LM,true,false,true,available from both TM and Move Reminder
+glaive-rush,Glaive Rush,862,L,false,false,true,Move Reminder
+revival-blessing,Revival Blessing,863,L,false,false,true,Move Reminder
+salt-cure,Salt Cure,864,L,false,false,true,Move Reminder
+triple-dive,Triple Dive,865,L,false,false,true,Move Reminder
+mortal-spin,Mortal Spin,866,L,false,false,true,Move Reminder
+doodle,Doodle,867,L,false,false,true,Move Reminder
+fillet-away,Fillet Away,868,L,false,false,true,Move Reminder
+kowtow-cleave,Kowtow Cleave,869,L,false,false,true,Move Reminder
+flower-trick,Flower Trick,870,L,false,false,true,Move Reminder
+torch-song,Torch Song,871,L,false,false,true,Move Reminder
+aqua-step,Aqua Step,872,L,false,false,true,Move Reminder
+raging-bull,Raging Bull,873,L,false,false,true,Move Reminder
+make-it-rain,Make It Rain,874,L,false,false,true,Move Reminder
+psyblade,Psyblade,875,L,false,false,true,Move Reminder
+hydro-steam,Hydro Steam,876,L,false,false,true,Move Reminder
+ruination,Ruination,877,L,false,false,true,Move Reminder
+collision-course,Collision Course,878,L,false,false,true,Move Reminder
+electro-drift,Electro Drift,879,L,false,false,true,Move Reminder
+shed-tail,Shed Tail,880,L,false,false,true,Move Reminder
+chilly-reception,Chilly Reception,881,L,false,false,true,Move Reminder
+tidy-up,Tidy Up,882,EL,false,false,true,Move Reminder
+snowscape,Snowscape,883,LM,true,false,true,available from both TM and Move Reminder
+pounce,Pounce,884,M,true,true,false,machine-only; TM is the only route
+trailblaze,Trailblaze,885,M,true,true,false,machine-only; TM is the only route
+chilling-water,Chilling Water,886,M,true,true,false,machine-only; TM is the only route
+hyper-drill,Hyper Drill,887,L,false,false,true,Move Reminder
+twin-beam,Twin Beam,888,L,false,false,true,Move Reminder
+rage-fist,Rage Fist,889,L,false,false,true,Move Reminder
+armor-cannon,Armor Cannon,890,L,false,false,true,Move Reminder
+bitter-blade,Bitter Blade,891,L,false,false,true,Move Reminder
+double-shock,Double Shock,892,L,false,false,true,Move Reminder
+gigaton-hammer,Gigaton Hammer,893,L,false,false,true,Move Reminder
+comeuppance,Comeuppance,894,EL,false,false,true,Move Reminder
+aqua-cutter,Aqua Cutter,895,EL,false,false,true,Move Reminder
+blood-moon,Blood Moon,901,L,false,false,true,required by an admitted form; admitted in #20 coverage extension; Move Reminder
+matcha-gotcha,Matcha Gotcha,902,L,false,false,true,Move Reminder
+syrup-bomb,Syrup Bomb,903,L,false,false,true,Move Reminder
+ivy-cudgel,Ivy Cudgel,904,L,false,false,true,Move Reminder
+electro-shot,Electro Shot,905,L,false,false,true,Move Reminder
+tera-starstorm,Tera Starstorm,906,L,false,false,true,Move Reminder
+fickle-beam,Fickle Beam,907,L,false,false,true,Move Reminder
+burning-bulwark,Burning Bulwark,908,L,false,false,true,Move Reminder
+thunderclap,Thunderclap,909,L,false,false,true,Move Reminder
+mighty-cleave,Mighty Cleave,910,L,false,false,true,Move Reminder
+tachyon-cutter,Tachyon Cutter,911,L,false,false,true,Move Reminder
+hard-press,Hard Press,912,M,true,true,false,machine-only; TM is the only route
+alluring-voice,Alluring Voice,914,M,true,true,false,machine-only; TM is the only route
+temper-flare,Temper Flare,915,M,true,true,false,machine-only; TM is the only route
+supercell-slam,Supercell Slam,916,M,true,true,false,machine-only; TM is the only route
+psychic-noise,Psychic Noise,917,M,true,true,false,machine-only; TM is the only route
+upper-hand,Upper Hand,918,M,true,true,false,machine-only; TM is the only route
+malignant-chain,Malignant Chain,919,L,false,false,true,Move Reminder

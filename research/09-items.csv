@@ -1,0 +1,601 @@
+item_id,name,roles,group,shop_tier,vendor,buy_price,sell_price,sold,obtainable,implemented,reusable,source,notes,move_identifier
+ability-capsule,Ability Capsule,ability,ability,T4,Cloudspire Observatory research shop,10000,5000,true,true,true,false,Cloudspire Observatory research shop (no badge gate),,
+ability-patch,Ability Patch,ability,ability,T4,Cloudspire Observatory research shop,30000,15000,true,true,true,false,Cloudspire Observatory research shop (no badge gate),,
+beast-ball,Beast Ball,ball,ball,T4,General shops (T4+),5000,2500,true,true,true,false,General shops (T4+),see 09-balls.csv for the Gen IX catch modifier,
+dive-ball,Dive Ball,ball,ball,T2,General shops (T2+),1000,500,true,true,true,false,General shops (T2+),see 09-balls.csv for the Gen IX catch modifier,
+dream-ball,Dream Ball,ball,ball,T3,General shops (T3+); Harborline Ball Artisan (city bonus),3000,1500,true,true,true,false,General shops (T3+),see 09-balls.csv for the Gen IX catch modifier,
+dusk-ball,Dusk Ball,ball,ball,T2,General shops (T2+),1000,500,true,true,true,false,General shops (T2+),see 09-balls.csv for the Gen IX catch modifier,
+fast-ball,Fast Ball,ball,ball,T2,Harborline Ball Artisan (city bonus),1000,500,true,true,true,false,Harborline Ball Artisan (city bonus),see 09-balls.csv for the Gen IX catch modifier,
+friend-ball,Friend Ball,ball,ball,T2,Harborline Ball Artisan (city bonus),1000,500,true,true,true,false,Harborline Ball Artisan (city bonus),see 09-balls.csv for the Gen IX catch modifier,
+great-ball,Great Ball,ball,ball,T1,General shops (T1+),600,300,true,true,true,false,General shops (T1+),see 09-balls.csv for the Gen IX catch modifier,
+heal-ball,Heal Ball,ball,ball,T2,General shops (T2+),300,150,true,true,true,false,General shops (T2+),see 09-balls.csv for the Gen IX catch modifier,
+heavy-ball,Heavy Ball,ball,ball,T2,Harborline Ball Artisan (city bonus),1000,500,true,true,true,false,Harborline Ball Artisan (city bonus),see 09-balls.csv for the Gen IX catch modifier,
+level-ball,Level Ball,ball,ball,T2,Harborline Ball Artisan (city bonus),1000,500,true,true,true,false,Harborline Ball Artisan (city bonus),see 09-balls.csv for the Gen IX catch modifier,
+love-ball,Love Ball,ball,ball,T2,Harborline Ball Artisan (city bonus),1000,500,true,true,true,false,Harborline Ball Artisan (city bonus),see 09-balls.csv for the Gen IX catch modifier,
+lure-ball,Lure Ball,ball,ball,T2,Harborline Ball Artisan (city bonus),1000,500,true,true,true,false,Harborline Ball Artisan (city bonus),see 09-balls.csv for the Gen IX catch modifier,
+luxury-ball,Luxury Ball,ball,ball,T2,General shops (T2+),3000,1500,true,true,true,false,General shops (T2+),see 09-balls.csv for the Gen IX catch modifier,
+master-ball,Master Ball,ball,ball,—,—,,,false,true,true,false,Fixed pickup in the sealed chamber of the Tombs (Wayfarer Ruins),one per save; not sold; guaranteed capture,
+moon-ball,Moon Ball,ball,ball,T2,Harborline Ball Artisan (city bonus),1000,500,true,true,true,false,Harborline Ball Artisan (city bonus),see 09-balls.csv for the Gen IX catch modifier,
+nest-ball,Nest Ball,ball,ball,T2,General shops (T2+),1000,500,true,true,true,false,General shops (T2+),see 09-balls.csv for the Gen IX catch modifier,
+net-ball,Net Ball,ball,ball,T2,General shops (T2+),1000,500,true,true,true,false,General shops (T2+),see 09-balls.csv for the Gen IX catch modifier,
+poke-ball,Poké Ball,ball,ball,T1,General shops (T1+),200,100,true,true,true,false,General shops (T1+),see 09-balls.csv for the Gen IX catch modifier,
+premier-ball,Premier Ball,ball,ball,T2,General shops (T2+),20,10,true,true,true,false,General shops (T2+),see 09-balls.csv for the Gen IX catch modifier,
+quick-ball,Quick Ball,ball,ball,T2,General shops (T2+),1000,500,true,true,true,false,General shops (T2+),see 09-balls.csv for the Gen IX catch modifier,
+repeat-ball,Repeat Ball,ball,ball,T2,General shops (T2+),1000,500,true,true,true,false,General shops (T2+),see 09-balls.csv for the Gen IX catch modifier,
+timer-ball,Timer Ball,ball,ball,T2,General shops (T2+),1000,500,true,true,true,false,General shops (T2+),see 09-balls.csv for the Gen IX catch modifier,
+ultra-ball,Ultra Ball,ball,ball,T2,General shops (T2+),800,400,true,true,true,false,General shops (T2+),see 09-balls.csv for the Gen IX catch modifier,
+dire-hit,Dire Hit,battle_use,battle_use,T1,General shops,1000,500,true,true,true,false,General shops (T1+),,
+guard-spec,Guard Spec.,battle_use,battle_use,T1,General shops,1500,750,true,true,true,false,General shops (T1+),,
+x-accuracy,X Accuracy,battle_use,battle_use,T1,General shops,1000,500,true,true,true,false,General shops (T1+),,
+x-attack,X Attack,battle_use,battle_use,T1,General shops,1000,500,true,true,true,false,General shops (T1+),,
+x-defense,X Defense,battle_use,battle_use,T1,General shops,2000,1000,true,true,true,false,General shops (T1+),,
+x-sp-atk,X Sp. Atk,battle_use,battle_use,T1,General shops,1000,500,true,true,true,false,General shops (T1+),,
+x-sp-def,X Sp. Def,battle_use,battle_use,T1,General shops,2000,1000,true,true,true,false,General shops (T1+),,
+x-speed,X Speed,battle_use,battle_use,T1,General shops,1000,500,true,true,true,false,General shops (T1+),,
+auspicious-armor,Auspicious Armor,evolution,evolution,T2,General shops,3000,1500,true,true,true,false,General shops (T2+),,
+black-augurite,Black Augurite,evolution,evolution,T3,General shops,3000,1500,true,true,true,false,General shops (T3+),"authored 3,000₽",
+cracked-pot,Cracked Pot,evolution,evolution,T2,General shops,1600,800,true,true,true,false,General shops (T2+),,
+dawn-stone,Dawn Stone,evolution,evolution,T2,General shops,3000,1500,true,true,true,false,General shops (T2+),,
+dragon-scale,Dragon Scale,evolution,evolution,T2,General shops,2000,1000,true,true,true,false,General shops (T2+),,
+dubious-disc,Dubious Disc,evolution,evolution,T2,General shops,2000,1000,true,true,true,false,General shops (T2+),,
+dusk-stone,Dusk Stone,evolution,evolution,T2,General shops,3000,1500,true,true,true,false,General shops (T2+),,
+electirizer,Electirizer,evolution,evolution,T2,General shops,2000,1000,true,true,true,false,General shops (T2+),,
+everstone,Everstone,evolution,evolution,T2,General shops,3000,1500,true,true,true,true,General shops (T2+),suppresses evolution; not consumed,
+fire-stone,Fire Stone,evolution,evolution,T2,General shops,3000,1500,true,true,true,false,General shops (T2+),,
+galarica-cuff,Galarica Cuff,evolution,evolution,T2,General shops,3000,1500,true,true,true,false,General shops (T2+),,
+galarica-wreath,Galarica Wreath,evolution,evolution,T2,General shops,3000,1500,true,true,true,false,General shops (T2+),,
+gimmighoul-coin,Gimmighoul Coin,evolution,evolution,—,—,,,false,true,true,false,Gimmighoul Chest defeat/capture (100 per chest; respawns); 999 needed for Gholdengo,coins are not sold,
+ice-stone,Ice Stone,evolution,evolution,T2,General shops,3000,1500,true,true,true,false,General shops (T2+),,
+leaf-stone,Leaf Stone,evolution,evolution,T2,General shops,3000,1500,true,true,true,false,General shops (T2+),,
+linking-cord,Linking Cord,evolution,evolution,T3,General shops,8000,4000,true,true,true,false,General shops (T3+),,
+magmarizer,Magmarizer,evolution,evolution,T2,General shops,2000,1000,true,true,true,false,General shops (T2+),,
+malicious-armor,Malicious Armor,evolution,evolution,T2,General shops,750,375,true,true,true,false,General shops (T2+),,
+meltan-candy,Meltan Candy,evolution,evolution,—,—,,,false,true,true,false,Generation VII Legendary/Mythical quest (Meltan/Melmetal),,
+metal-alloy,Metal Alloy,evolution,evolution,T3,General shops,3000,1500,true,true,true,false,General shops (T3+),"authored 3,000₽",
+moon-stone,Moon Stone,evolution,evolution,T2,General shops,3000,1500,true,true,true,false,General shops (T2+),,
+oval-stone,Oval Stone,evolution,evolution,T2,General shops,2000,1000,true,true,true,false,General shops (T2+),,
+peat-block,Peat Block,evolution,evolution,T3,General shops,3000,1500,true,true,true,false,General shops (T3+),"authored 3,000₽",
+prism-scale,Prism Scale,evolution,evolution,T2,General shops,2000,1000,true,true,true,false,General shops (T2+),,
+protector,Protector,evolution,evolution,T2,General shops,2000,1000,true,true,true,false,General shops (T2+),,
+reaper-cloth,Reaper Cloth,evolution,evolution,T2,General shops,2000,1000,true,true,true,false,General shops (T2+),,
+sachet,Sachet,evolution,evolution,T2,General shops,2000,1000,true,true,true,false,General shops (T2+),,
+scroll-of-darkness,Scroll of Darkness,evolution,evolution,—,—,,,false,true,true,false,Generation VIII Legendary/Mythical quest (Kubfu/Urshifu); one Scroll per save,,
+scroll-of-waters,Scroll of Waters,evolution,evolution,—,—,,,false,true,true,false,Generation VIII Legendary/Mythical quest (Kubfu/Urshifu); one Scroll per save,,
+shiny-stone,Shiny Stone,evolution,evolution,T2,General shops,3000,1500,true,true,true,false,General shops (T2+),,
+strawberry-sweet,Strawberry Sweet,evolution,evolution,T2,General shops,500,250,true,true,true,false,General shops (T2+),,
+sun-stone,Sun Stone,evolution,evolution,T2,General shops,3000,1500,true,true,true,false,General shops (T2+),,
+sweet-apple,Sweet Apple,evolution,evolution,T2,General shops,2200,1100,true,true,true,false,General shops (T2+),,
+syrupy-apple,Syrupy Apple,evolution,evolution,T2,General shops,500,250,true,true,true,false,General shops (T2+),,
+tart-apple,Tart Apple,evolution,evolution,T2,General shops,2200,1100,true,true,true,false,General shops (T2+),,
+thunder-stone,Thunder Stone,evolution,evolution,T2,General shops,3000,1500,true,true,true,false,General shops (T2+),,
+unremarkable-teacup,Unremarkable Teacup,evolution,evolution,T2,General shops,400,200,true,true,true,false,General shops (T2+),,
+up-grade,Upgrade,evolution,evolution,T2,General shops,2000,1000,true,true,true,false,General shops (T2+),,
+water-stone,Water Stone,evolution,evolution,T2,General shops,3000,1500,true,true,true,false,General shops (T2+),,
+whipped-dream,Whipped Dream,evolution,evolution,T2,General shops,2000,1000,true,true,true,false,General shops (T2+),,
+gracidea,Gracidea,form_change,form_change,—,—,,,false,true,true,true,Shaymin quest (#17/#19),,
+meteorite,Meteorite,form_change,form_change,—,—,,,false,true,true,true,Deoxys quest (#17/#19),,
+oricorio-nectar,Oricorio Nectar,form_change,form_change,—,—,,,false,true,true,true,"Fixed world item, Hearthplain flower meadow (#19)",,
+prison-bottle,Prison Bottle,form_change,form_change,—,—,,,false,true,true,true,Hoopa quest (#17/#19),,
+reveal-glass,Reveal Glass,form_change,form_change,—,—,,,false,true,true,true,Forces of Nature species quests (#17/#19),,
+rotom-catalog,Rotom Catalog,form_change,form_change,—,—,,,false,true,true,true,"Fixed world item, Cinderworks (Steamheart/works) (#19)",,
+zygarde-cube,Zygarde Cube,form_change,form_change,—,—,,,false,true,true,true,Zygarde quest (#17/#19),,
+ability-shield,Ability Shield,held,held,T4,General shops,20000,10000,true,true,true,false,General shops (T4+),,
+absorb-bulb,Absorb Bulb,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+adamant-crystal,Adamant Crystal,"form_change,held",held,—,—,,,false,true,true,true,Species quest (#17) / form-change item (#19),not sold,
+adamant-orb,Adamant Orb,held,held,T3,General shops,10000,5000,true,true,true,false,General shops (T3+),,
+adrenaline-orb,Adrenaline Orb,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+aguav-berry,Aguav Berry,held,held,T2,General shops,80,40,true,true,true,false,General shops (T2+),,
+air-balloon,Air Balloon,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+apicot-berry,Apicot Berry,held,held,T2,General shops,80,40,true,true,true,false,General shops (T2+),,
+aspear-berry,Aspear Berry,held,held,T2,General shops,80,40,true,true,true,false,General shops (T2+),,
+assault-vest,Assault Vest,held,held,T2,General shops,1000,500,true,true,true,false,General shops (T2+),,
+babiri-berry,Babiri Berry,held,held,T2,General shops,80,40,true,true,true,false,General shops (T2+),,
+big-root,Big Root,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+binding-band,Binding Band,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+black-belt,Black Belt,held,held,T2,General shops,1000,500,true,true,true,false,General shops (T2+),,
+black-glasses,Black Glasses,held,held,T2,General shops,1000,500,true,true,true,false,General shops (T2+),,
+black-sludge,Black Sludge,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+blunder-policy,Blunder Policy,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+booster-energy,Booster Energy,held,held,T4,General shops,10000,5000,true,true,true,false,General shops (T4+),,
+bright-powder,Bright Powder,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+bug-memory,Bug Memory,held,held,T3,General shops,10000,5000,true,true,true,false,General shops (T3+),,
+burn-drive,Burn Drive,held,held,T3,General shops,10000,5000,true,true,true,false,General shops (T3+),,
+cell-battery,Cell Battery,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+charcoal,Charcoal,held,held,T2,General shops,1000,500,true,true,true,false,General shops (T2+),,
+charti-berry,Charti Berry,held,held,T2,General shops,80,40,true,true,true,false,General shops (T2+),,
+cheri-berry,Cheri Berry,held,held,T2,General shops,80,40,true,true,true,false,General shops (T2+),,
+chesto-berry,Chesto Berry,held,held,T2,General shops,80,40,true,true,true,false,General shops (T2+),,
+chilan-berry,Chilan Berry,held,held,T2,General shops,80,40,true,true,true,false,General shops (T2+),,
+chill-drive,Chill Drive,held,held,T3,General shops,10000,5000,true,true,true,false,General shops (T3+),,
+choice-band,Choice Band,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+choice-scarf,Choice Scarf,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+choice-specs,Choice Specs,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+chople-berry,Chople Berry,held,held,T2,General shops,80,40,true,true,true,false,General shops (T2+),,
+clear-amulet,Clear Amulet,held,held,T4,General shops,30000,15000,true,true,true,false,General shops (T4+),,
+coba-berry,Coba Berry,held,held,T2,General shops,80,40,true,true,true,false,General shops (T2+),,
+colbur-berry,Colbur Berry,held,held,T2,General shops,80,40,true,true,true,false,General shops (T2+),,
+cornerstone-mask,Cornerstone Mask,"form_change,held",held,—,—,,,false,true,true,true,Species quest (#17) / form-change item (#19),not sold,
+covert-cloak,Covert Cloak,held,held,T4,General shops,20000,10000,true,true,true,false,General shops (T4+),,
+custap-berry,Custap Berry,held,held,T2,General shops,80,40,true,true,true,false,General shops (T2+),,
+damp-rock,Damp Rock,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+dark-memory,Dark Memory,held,held,T3,General shops,10000,5000,true,true,true,false,General shops (T3+),,
+deep-sea-scale,Deep Sea Scale,"evolution,held",held,T2,General shops,2000,1000,true,true,true,false,General shops (T2+),,
+deep-sea-tooth,Deep Sea Tooth,"evolution,held",held,T2,General shops,2000,1000,true,true,true,false,General shops (T2+),,
+destiny-knot,Destiny Knot,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+douse-drive,Douse Drive,held,held,T3,General shops,10000,5000,true,true,true,false,General shops (T3+),,
+draco-plate,Draco Plate,held,held,T3,General shops,10000,5000,true,true,true,false,General shops (T3+),,
+dragon-fang,Dragon Fang,held,held,T2,General shops,1000,500,true,true,true,false,General shops (T2+),,
+dragon-memory,Dragon Memory,held,held,T3,General shops,10000,5000,true,true,true,false,General shops (T3+),,
+dread-plate,Dread Plate,held,held,T3,General shops,10000,5000,true,true,true,false,General shops (T3+),,
+earth-plate,Earth Plate,held,held,T3,General shops,10000,5000,true,true,true,false,General shops (T3+),,
+eject-button,Eject Button,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+eject-pack,Eject Pack,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+electric-memory,Electric Memory,held,held,T3,General shops,10000,5000,true,true,true,false,General shops (T3+),,
+electric-seed,Electric Seed,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+enigma-berry,Enigma Berry,held,held,T2,General shops,80,40,true,true,true,false,General shops (T2+),,
+eviolite,Eviolite,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+expert-belt,Expert Belt,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+fairy-feather,Fairy Feather,held,held,T2,General shops,750,375,true,true,true,false,General shops (T2+),,
+fairy-memory,Fairy Memory,held,held,T3,General shops,10000,5000,true,true,true,false,General shops (T3+),,
+fighting-memory,Fighting Memory,held,held,T3,General shops,10000,5000,true,true,true,false,General shops (T3+),,
+figy-berry,Figy Berry,held,held,T2,General shops,80,40,true,true,true,false,General shops (T2+),,
+fire-memory,Fire Memory,held,held,T3,General shops,10000,5000,true,true,true,false,General shops (T3+),,
+fist-plate,Fist Plate,held,held,T3,General shops,10000,5000,true,true,true,false,General shops (T3+),,
+flame-orb,Flame Orb,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+flame-plate,Flame Plate,held,held,T3,General shops,10000,5000,true,true,true,false,General shops (T3+),,
+float-stone,Float Stone,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+flying-memory,Flying Memory,held,held,T3,General shops,10000,5000,true,true,true,false,General shops (T3+),,
+focus-band,Focus Band,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+focus-sash,Focus Sash,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+ganlon-berry,Ganlon Berry,held,held,T2,General shops,80,40,true,true,true,false,General shops (T2+),,
+ghost-memory,Ghost Memory,held,held,T3,General shops,10000,5000,true,true,true,false,General shops (T3+),,
+grass-memory,Grass Memory,held,held,T3,General shops,10000,5000,true,true,true,false,General shops (T3+),,
+grassy-seed,Grassy Seed,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+grip-claw,Grip Claw,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+griseous-core,Griseous Core,"form_change,held",held,—,—,,,false,true,true,true,Species quest (#17) / form-change item (#19),not sold,
+griseous-orb,Griseous Orb,held,held,T3,General shops,10000,5000,true,true,true,false,General shops (T3+),,
+ground-memory,Ground Memory,held,held,T3,General shops,10000,5000,true,true,true,false,General shops (T3+),,
+haban-berry,Haban Berry,held,held,T2,General shops,80,40,true,true,true,false,General shops (T2+),,
+hard-stone,Hard Stone,held,held,T2,General shops,1000,500,true,true,true,false,General shops (T2+),,
+hearthflame-mask,Hearthflame Mask,"form_change,held",held,—,—,,,false,true,true,true,Species quest (#17) / form-change item (#19),not sold,
+heat-rock,Heat Rock,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+heavy-duty-boots,Heavy-Duty Boots,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+iapapa-berry,Iapapa Berry,held,held,T2,General shops,80,40,true,true,true,false,General shops (T2+),,
+ice-memory,Ice Memory,held,held,T3,General shops,10000,5000,true,true,true,false,General shops (T3+),,
+icicle-plate,Icicle Plate,held,held,T3,General shops,10000,5000,true,true,true,false,General shops (T3+),,
+icy-rock,Icy Rock,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+insect-plate,Insect Plate,held,held,T3,General shops,10000,5000,true,true,true,false,General shops (T3+),,
+iron-ball,Iron Ball,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+iron-plate,Iron Plate,held,held,T3,General shops,10000,5000,true,true,true,false,General shops (T3+),,
+jaboca-berry,Jaboca Berry,held,held,T2,General shops,80,40,true,true,true,false,General shops (T2+),,
+kasib-berry,Kasib Berry,held,held,T2,General shops,80,40,true,true,true,false,General shops (T2+),,
+kebia-berry,Kebia Berry,held,held,T2,General shops,80,40,true,true,true,false,General shops (T2+),,
+kee-berry,Kee Berry,held,held,T2,General shops,80,40,true,true,true,false,General shops (T2+),,
+kings-rock,King’s Rock,"evolution,held",held,T2,General shops,5000,2500,true,true,true,false,General shops (T2+),,
+lagging-tail,Lagging Tail,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+lansat-berry,Lansat Berry,held,held,T2,General shops,80,40,true,true,true,false,General shops (T2+),,
+stick,Leek,held,held,T2,General shops,1000,500,true,true,true,false,General shops (T2+),,
+leftovers,Leftovers,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+leppa-berry,Leppa Berry,held,held,T2,General shops,80,40,true,true,true,false,General shops (T2+),,
+liechi-berry,Liechi Berry,held,held,T2,General shops,80,40,true,true,true,false,General shops (T2+),,
+life-orb,Life Orb,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+light-ball,Light Ball,held,held,T2,General shops,1000,500,true,true,true,false,General shops (T2+),,
+light-clay,Light Clay,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+loaded-dice,Loaded Dice,held,held,T4,General shops,20000,10000,true,true,true,false,General shops (T4+),,
+lucky-punch,Lucky Punch,held,held,T2,General shops,1000,500,true,true,true,false,General shops (T2+),,
+lum-berry,Lum Berry,held,held,T2,General shops,80,40,true,true,true,false,General shops (T2+),,
+luminous-moss,Luminous Moss,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+lustrous-globe,Lustrous Globe,"form_change,held",held,—,—,,,false,true,true,true,Species quest (#17) / form-change item (#19),not sold,
+lustrous-orb,Lustrous Orb,held,held,T3,General shops,10000,5000,true,true,true,false,General shops (T3+),,
+magnet,Magnet,held,held,T2,General shops,1000,500,true,true,true,false,General shops (T2+),,
+mago-berry,Mago Berry,held,held,T2,General shops,80,40,true,true,true,false,General shops (T2+),,
+maranga-berry,Maranga Berry,held,held,T2,General shops,80,40,true,true,true,false,General shops (T2+),,
+meadow-plate,Meadow Plate,held,held,T3,General shops,10000,5000,true,true,true,false,General shops (T3+),,
+mental-herb,Mental Herb,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+metal-coat,Metal Coat,"evolution,held",held,T2,General shops,2000,1000,true,true,true,false,General shops (T2+),,
+metal-powder,Metal Powder,held,held,T2,General shops,1000,500,true,true,true,false,General shops (T2+),,
+metronome,Metronome,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+micle-berry,Micle Berry,held,held,T2,General shops,80,40,true,true,true,false,General shops (T2+),,
+mind-plate,Mind Plate,held,held,T3,General shops,10000,5000,true,true,true,false,General shops (T3+),,
+miracle-seed,Miracle Seed,held,held,T2,General shops,1000,500,true,true,true,false,General shops (T2+),,
+mirror-herb,Mirror Herb,held,held,T4,General shops,30000,15000,true,true,true,false,General shops (T4+),,
+misty-seed,Misty Seed,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+muscle-band,Muscle Band,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+mystic-water,Mystic Water,held,held,T2,General shops,1000,500,true,true,true,false,General shops (T2+),,
+never-melt-ice,Never-Melt Ice,held,held,T2,General shops,1000,500,true,true,true,false,General shops (T2+),,
+normal-gem,Normal Gem,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+occa-berry,Occa Berry,held,held,T2,General shops,80,40,true,true,true,false,General shops (T2+),,
+oran-berry,Oran Berry,held,held,T2,General shops,80,40,true,true,true,false,General shops (T2+),,
+passho-berry,Passho Berry,held,held,T2,General shops,80,40,true,true,true,false,General shops (T2+),,
+payapa-berry,Payapa Berry,held,held,T2,General shops,80,40,true,true,true,false,General shops (T2+),,
+pecha-berry,Pecha Berry,held,held,T2,General shops,80,40,true,true,true,false,General shops (T2+),,
+persim-berry,Persim Berry,held,held,T2,General shops,80,40,true,true,true,false,General shops (T2+),,
+petaya-berry,Petaya Berry,held,held,T2,General shops,80,40,true,true,true,false,General shops (T2+),,
+pixie-plate,Pixie Plate,held,held,T3,General shops,10000,5000,true,true,true,false,General shops (T3+),,
+poison-barb,Poison Barb,held,held,T2,General shops,1000,500,true,true,true,false,General shops (T2+),,
+poison-memory,Poison Memory,held,held,T3,General shops,10000,5000,true,true,true,false,General shops (T3+),,
+power-anklet,Power Anklet,held,held,—,—,,,false,false,true,false,Unobtainable on this map; excluded from the obtainable set by Q24 (EV item),battle Speed-halving effect is implemented; no acquisition route,
+power-band,Power Band,held,held,—,—,,,false,false,true,false,Unobtainable on this map; excluded from the obtainable set by Q24 (EV item),battle Speed-halving effect is implemented; no acquisition route,
+power-belt,Power Belt,held,held,—,—,,,false,false,true,false,Unobtainable on this map; excluded from the obtainable set by Q24 (EV item),battle Speed-halving effect is implemented; no acquisition route,
+power-bracer,Power Bracer,held,held,—,—,,,false,false,true,false,Unobtainable on this map; excluded from the obtainable set by Q24 (EV item),battle Speed-halving effect is implemented; no acquisition route,
+power-herb,Power Herb,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+power-lens,Power Lens,held,held,—,—,,,false,false,true,false,Unobtainable on this map; excluded from the obtainable set by Q24 (EV item),battle Speed-halving effect is implemented; no acquisition route,
+power-weight,Power Weight,held,held,—,—,,,false,false,true,false,Unobtainable on this map; excluded from the obtainable set by Q24 (EV item),battle Speed-halving effect is implemented; no acquisition route,
+protective-pads,Protective Pads,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+psychic-memory,Psychic Memory,held,held,T3,General shops,10000,5000,true,true,true,false,General shops (T3+),,
+psychic-seed,Psychic Seed,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+punching-glove,Punching Glove,held,held,T4,General shops,15000,7500,true,true,true,false,General shops (T4+),,
+quick-claw,Quick Claw,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+quick-powder,Quick Powder,held,held,T2,General shops,1000,500,true,true,true,false,General shops (T2+),,
+rawst-berry,Rawst Berry,held,held,T2,General shops,80,40,true,true,true,false,General shops (T2+),,
+razor-claw,Razor Claw,"evolution,held",held,T2,General shops,5000,2500,true,true,true,false,General shops (T2+),,
+razor-fang,Razor Fang,"evolution,held",held,T2,General shops,5000,2500,true,true,true,false,General shops (T2+),,
+red-card,Red Card,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+rindo-berry,Rindo Berry,held,held,T2,General shops,80,40,true,true,true,false,General shops (T2+),,
+ring-target,Ring Target,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+rock-memory,Rock Memory,held,held,T3,General shops,10000,5000,true,true,true,false,General shops (T3+),,
+rocky-helmet,Rocky Helmet,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+room-service,Room Service,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+roseli-berry,Roseli Berry,held,held,T2,General shops,200,100,true,true,true,false,General shops (T2+),,
+rowap-berry,Rowap Berry,held,held,T2,General shops,80,40,true,true,true,false,General shops (T2+),,
+rusted-shield,Rusted Shield,held,held,—,—,,,false,true,true,false,Species quest (#17) / form-change item (#19),not sold,
+rusted-sword,Rusted Sword,held,held,—,—,,,false,true,true,false,Species quest (#17) / form-change item (#19),not sold,
+safety-goggles,Safety Goggles,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+salac-berry,Salac Berry,held,held,T2,General shops,80,40,true,true,true,false,General shops (T2+),,
+scope-lens,Scope Lens,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+sharp-beak,Sharp Beak,held,held,T2,General shops,1000,500,true,true,true,false,General shops (T2+),,
+shed-shell,Shed Shell,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+shell-bell,Shell Bell,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+shock-drive,Shock Drive,held,held,T3,General shops,10000,5000,true,true,true,false,General shops (T3+),,
+shuca-berry,Shuca Berry,held,held,T2,General shops,80,40,true,true,true,false,General shops (T2+),,
+silk-scarf,Silk Scarf,held,held,T2,General shops,1000,500,true,true,true,false,General shops (T2+),,
+silver-powder,Silver Powder,held,held,T2,General shops,1000,500,true,true,true,false,General shops (T2+),,
+sitrus-berry,Sitrus Berry,held,held,T2,General shops,80,40,true,true,true,false,General shops (T2+),,
+sky-plate,Sky Plate,held,held,T3,General shops,10000,5000,true,true,true,false,General shops (T3+),,
+smooth-rock,Smooth Rock,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+snowball,Snowball,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+soft-sand,Soft Sand,held,held,T2,General shops,1000,500,true,true,true,false,General shops (T2+),,
+soul-dew,Soul Dew,held,held,T3,General shops,10000,5000,true,true,true,false,General shops (T3+),,
+spell-tag,Spell Tag,held,held,T2,General shops,1000,500,true,true,true,false,General shops (T2+),,
+splash-plate,Splash Plate,held,held,T3,General shops,10000,5000,true,true,true,false,General shops (T3+),,
+spooky-plate,Spooky Plate,held,held,T3,General shops,10000,5000,true,true,true,false,General shops (T3+),,
+starf-berry,Starf Berry,held,held,T2,General shops,80,40,true,true,true,false,General shops (T2+),,
+steel-memory,Steel Memory,held,held,T3,General shops,10000,5000,true,true,true,false,General shops (T3+),,
+old-stick,Stick,held,held,T2,General shops,1000,500,true,true,true,false,General shops (T2+),,
+sticky-barb,Sticky Barb,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+stone-plate,Stone Plate,held,held,T3,General shops,10000,5000,true,true,true,false,General shops (T3+),,
+tanga-berry,Tanga Berry,held,held,T2,General shops,80,40,true,true,true,false,General shops (T2+),,
+terrain-extender,Terrain Extender,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+thick-club,Thick Club,held,held,T2,General shops,1000,500,true,true,true,false,General shops (T2+),,
+throat-spray,Throat Spray,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+toxic-orb,Toxic Orb,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+toxic-plate,Toxic Plate,held,held,T3,General shops,10000,5000,true,true,true,false,General shops (T3+),,
+twisted-spoon,Twisted Spoon,held,held,T2,General shops,1000,500,true,true,true,false,General shops (T2+),,
+utility-umbrella,Utility Umbrella,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+wacan-berry,Wacan Berry,held,held,T2,General shops,80,40,true,true,true,false,General shops (T2+),,
+water-memory,Water Memory,held,held,T3,General shops,10000,5000,true,true,true,false,General shops (T3+),,
+weakness-policy,Weakness Policy,held,held,T2,General shops,1000,500,true,true,true,false,General shops (T2+),,
+wellspring-mask,Wellspring Mask,"form_change,held",held,—,—,,,false,true,true,true,Species quest (#17) / form-change item (#19),not sold,
+white-herb,White Herb,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+wide-lens,Wide Lens,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+wiki-berry,Wiki Berry,held,held,T2,General shops,80,40,true,true,true,false,General shops (T2+),,
+wise-glasses,Wise Glasses,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+yache-berry,Yache Berry,held,held,T2,General shops,80,40,true,true,true,false,General shops (T2+),,
+zap-plate,Zap Plate,held,held,T3,General shops,10000,5000,true,true,true,false,General shops (T3+),,
+zoom-lens,Zoom Lens,held,held,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+antidote,Antidote,medicine,medicine,T1,General shops,200,100,true,true,true,false,General shops (T1+),,
+awakening,Awakening,medicine,medicine,T1,General shops,200,100,true,true,true,false,General shops (T1+),,
+burn-heal,Burn Heal,medicine,medicine,T1,General shops,200,100,true,true,true,false,General shops (T1+),,
+elixir,Elixir,medicine,medicine,T2,General shops,3000,1500,true,true,true,false,General shops (T2+),,
+ether,Ether,medicine,medicine,T2,General shops,1200,600,true,true,true,false,General shops (T2+),,
+full-heal,Full Heal,medicine,medicine,T2,General shops,400,200,true,true,true,false,General shops (T2+),,
+full-restore,Full Restore,medicine,medicine,T2,General shops,3000,1500,true,true,true,false,General shops (T2+),,
+hyper-potion,Hyper Potion,medicine,medicine,T2,General shops,1500,750,true,true,true,false,General shops (T2+),,
+ice-heal,Ice Heal,medicine,medicine,T1,General shops,200,100,true,true,true,false,General shops (T1+),,
+max-elixir,Max Elixir,medicine,medicine,T2,General shops,4500,2250,true,true,true,false,General shops (T2+),,
+max-ether,Max Ether,medicine,medicine,T2,General shops,2000,1000,true,true,true,false,General shops (T2+),,
+max-potion,Max Potion,medicine,medicine,T2,General shops,2500,1250,true,true,true,false,General shops (T2+),,
+max-revive,Max Revive,medicine,medicine,T2,General shops,4000,2000,true,true,true,false,General shops (T2+),,
+paralyze-heal,Paralyze Heal,medicine,medicine,T1,General shops,200,100,true,true,true,false,General shops (T1+),,
+potion,Potion,medicine,medicine,T1,General shops,200,100,true,true,true,false,General shops (T1+),,
+rare-candy,Rare Candy,medicine,medicine,—,—,,,false,true,true,false,Finite authored pickups and quest rewards (placement in #28/content tickets); not sold,bounded set; no repeatable source,
+revive,Revive,medicine,medicine,T2,General shops,2000,1000,true,true,true,false,General shops (T2+),,
+super-potion,Super Potion,medicine,medicine,T1,General shops,700,350,true,true,true,false,General shops (T1+),,
+adamant-mint,Adamant Mint,nature,nature,T4,Cloudspire Observatory research shop,20000,10000,true,true,true,false,Cloudspire Observatory research shop (no badge gate),,
+bold-mint,Bold Mint,nature,nature,T4,Cloudspire Observatory research shop,20000,10000,true,true,true,false,Cloudspire Observatory research shop (no badge gate),,
+brave-mint,Brave Mint,nature,nature,T4,Cloudspire Observatory research shop,20000,10000,true,true,true,false,Cloudspire Observatory research shop (no badge gate),,
+calm-mint,Calm Mint,nature,nature,T4,Cloudspire Observatory research shop,20000,10000,true,true,true,false,Cloudspire Observatory research shop (no badge gate),,
+careful-mint,Careful Mint,nature,nature,T4,Cloudspire Observatory research shop,20000,10000,true,true,true,false,Cloudspire Observatory research shop (no badge gate),,
+gentle-mint,Gentle Mint,nature,nature,T4,Cloudspire Observatory research shop,20000,10000,true,true,true,false,Cloudspire Observatory research shop (no badge gate),,
+hasty-mint,Hasty Mint,nature,nature,T4,Cloudspire Observatory research shop,20000,10000,true,true,true,false,Cloudspire Observatory research shop (no badge gate),,
+impish-mint,Impish Mint,nature,nature,T4,Cloudspire Observatory research shop,20000,10000,true,true,true,false,Cloudspire Observatory research shop (no badge gate),,
+jolly-mint,Jolly Mint,nature,nature,T4,Cloudspire Observatory research shop,20000,10000,true,true,true,false,Cloudspire Observatory research shop (no badge gate),,
+lax-mint,Lax Mint,nature,nature,T4,Cloudspire Observatory research shop,20000,10000,true,true,true,false,Cloudspire Observatory research shop (no badge gate),,
+lonely-mint,Lonely Mint,nature,nature,T4,Cloudspire Observatory research shop,20000,10000,true,true,true,false,Cloudspire Observatory research shop (no badge gate),,
+mild-mint,Mild Mint,nature,nature,T4,Cloudspire Observatory research shop,20000,10000,true,true,true,false,Cloudspire Observatory research shop (no badge gate),,
+modest-mint,Modest Mint,nature,nature,T4,Cloudspire Observatory research shop,20000,10000,true,true,true,false,Cloudspire Observatory research shop (no badge gate),,
+naive-mint,Naive Mint,nature,nature,T4,Cloudspire Observatory research shop,20000,10000,true,true,true,false,Cloudspire Observatory research shop (no badge gate),,
+naughty-mint,Naughty Mint,nature,nature,T4,Cloudspire Observatory research shop,20000,10000,true,true,true,false,Cloudspire Observatory research shop (no badge gate),,
+quiet-mint,Quiet Mint,nature,nature,T4,Cloudspire Observatory research shop,20000,10000,true,true,true,false,Cloudspire Observatory research shop (no badge gate),,
+rash-mint,Rash Mint,nature,nature,T4,Cloudspire Observatory research shop,20000,10000,true,true,true,false,Cloudspire Observatory research shop (no badge gate),,
+relaxed-mint,Relaxed Mint,nature,nature,T4,Cloudspire Observatory research shop,20000,10000,true,true,true,false,Cloudspire Observatory research shop (no badge gate),,
+sassy-mint,Sassy Mint,nature,nature,T4,Cloudspire Observatory research shop,20000,10000,true,true,true,false,Cloudspire Observatory research shop (no badge gate),,
+serious-mint,Serious Mint,nature,nature,T4,Cloudspire Observatory research shop,20000,10000,true,true,true,false,Cloudspire Observatory research shop (no badge gate),,
+timid-mint,Timid Mint,nature,nature,T4,Cloudspire Observatory research shop,20000,10000,true,true,true,false,Cloudspire Observatory research shop (no badge gate),,
+tm-acid-spray,TM: Acid Spray,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,acid-spray
+tm-acrobatics,TM: Acrobatics,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,acrobatics
+tm-aerial-ace,TM: Aerial Ace,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,aerial-ace
+tm-agility,TM: Agility,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,agility
+tm-air-cutter,TM: Air Cutter,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,air-cutter
+tm-air-slash,TM: Air Slash,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,air-slash
+tm-alluring-voice,TM: Alluring Voice,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,alluring-voice
+tm-ally-switch,TM: Ally Switch,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,ally-switch
+tm-amnesia,TM: Amnesia,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,amnesia
+tm-assurance,TM: Assurance,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,assurance
+tm-attract,TM: Attract,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,attract
+tm-aura-sphere,TM: Aura Sphere,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,aura-sphere
+tm-avalanche,TM: Avalanche,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,avalanche
+tm-baton-pass,TM: Baton Pass,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,baton-pass
+tm-beat-up,TM: Beat Up,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,beat-up
+tm-blast-burn,TM: Blast Burn,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,blast-burn
+tm-blaze-kick,TM: Blaze Kick,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,blaze-kick
+tm-blizzard,TM: Blizzard,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,blizzard
+tm-body-press,TM: Body Press,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,body-press
+tm-body-slam,TM: Body Slam,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,body-slam
+tm-bounce,TM: Bounce,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,bounce
+tm-brave-bird,TM: Brave Bird,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,brave-bird
+tm-breaking-swipe,TM: Breaking Swipe,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,breaking-swipe
+tm-brick-break,TM: Brick Break,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,brick-break
+tm-brine,TM: Brine,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,brine
+tm-brutal-swing,TM: Brutal Swing,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,brutal-swing
+tm-bug-bite,TM: Bug Bite,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,bug-bite
+tm-bug-buzz,TM: Bug Buzz,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,bug-buzz
+tm-bulk-up,TM: Bulk Up,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,bulk-up
+tm-bulldoze,TM: Bulldoze,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,bulldoze
+tm-bullet-seed,TM: Bullet Seed,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,bullet-seed
+tm-burning-jealousy,TM: Burning Jealousy,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,burning-jealousy
+tm-calm-mind,TM: Calm Mind,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,calm-mind
+tm-charge,TM: Charge,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,charge
+tm-charge-beam,TM: Charge Beam,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,charge-beam
+tm-charm,TM: Charm,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,charm
+tm-chilling-water,TM: Chilling Water,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,chilling-water
+tm-close-combat,TM: Close Combat,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,close-combat
+tm-confide,TM: Confide,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,confide
+tm-confuse-ray,TM: Confuse Ray,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,confuse-ray
+tm-cosmic-power,TM: Cosmic Power,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,cosmic-power
+tm-cross-poison,TM: Cross Poison,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,cross-poison
+tm-crunch,TM: Crunch,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,crunch
+tm-curse,TM: Curse,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,curse
+tm-dark-pulse,TM: Dark Pulse,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,dark-pulse
+tm-darkest-lariat,TM: Darkest Lariat,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,darkest-lariat
+tm-dazzling-gleam,TM: Dazzling Gleam,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,dazzling-gleam
+tm-dig,TM: Dig,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,dig
+tm-disarming-voice,TM: Disarming Voice,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,disarming-voice
+tm-dive,TM: Dive,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,dive
+tm-double-team,TM: Double Team,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,double-team
+tm-double-edge,TM: Double-Edge,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,double-edge
+tm-draco-meteor,TM: Draco Meteor,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,draco-meteor
+tm-dragon-claw,TM: Dragon Claw,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,dragon-claw
+tm-dragon-dance,TM: Dragon Dance,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,dragon-dance
+tm-dragon-pulse,TM: Dragon Pulse,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,dragon-pulse
+tm-dragon-tail,TM: Dragon Tail,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,dragon-tail
+tm-drain-punch,TM: Drain Punch,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,drain-punch
+tm-draining-kiss,TM: Draining Kiss,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,draining-kiss
+tm-dream-eater,TM: Dream Eater,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,dream-eater
+tm-drill-run,TM: Drill Run,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,drill-run
+tm-dual-wingbeat,TM: Dual Wingbeat,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,dual-wingbeat
+tm-earth-power,TM: Earth Power,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,earth-power
+tm-earthquake,TM: Earthquake,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,earthquake
+tm-echoed-voice,TM: Echoed Voice,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,echoed-voice
+tm-eerie-impulse,TM: Eerie Impulse,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,eerie-impulse
+tm-electric-terrain,TM: Electric Terrain,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,electric-terrain
+tm-electro-ball,TM: Electro Ball,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,electro-ball
+tm-electroweb,TM: Electroweb,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,electroweb
+tm-encore,TM: Encore,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,encore
+tm-endeavor,TM: Endeavor,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,endeavor
+tm-endure,TM: Endure,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,endure
+tm-energy-ball,TM: Energy Ball,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,energy-ball
+tm-expanding-force,TM: Expanding Force,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,expanding-force
+tm-facade,TM: Facade,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,facade
+tm-fake-tears,TM: Fake Tears,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,fake-tears
+tm-false-swipe,TM: False Swipe,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,false-swipe
+tm-feather-dance,TM: Feather Dance,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,feather-dance
+tm-fire-blast,TM: Fire Blast,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,fire-blast
+tm-fire-fang,TM: Fire Fang,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,fire-fang
+tm-fire-pledge,TM: Fire Pledge,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,fire-pledge
+tm-fire-punch,TM: Fire Punch,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,fire-punch
+tm-fire-spin,TM: Fire Spin,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,fire-spin
+tm-flame-charge,TM: Flame Charge,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,flame-charge
+tm-flamethrower,TM: Flamethrower,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,flamethrower
+tm-flare-blitz,TM: Flare Blitz,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,flare-blitz
+tm-flash-cannon,TM: Flash Cannon,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,flash-cannon
+tm-fling,TM: Fling,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,fling
+tm-flip-turn,TM: Flip Turn,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,flip-turn
+tm-fly,TM: Fly,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,fly
+tm-focus-blast,TM: Focus Blast,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,focus-blast
+tm-focus-energy,TM: Focus Energy,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,focus-energy
+tm-focus-punch,TM: Focus Punch,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,focus-punch
+tm-foul-play,TM: Foul Play,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,foul-play
+tm-frenzy-plant,TM: Frenzy Plant,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,frenzy-plant
+tm-future-sight,TM: Future Sight,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,future-sight
+tm-giga-drain,TM: Giga Drain,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,giga-drain
+tm-giga-impact,TM: Giga Impact,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,giga-impact
+tm-grass-knot,TM: Grass Knot,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,grass-knot
+tm-grass-pledge,TM: Grass Pledge,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,grass-pledge
+tm-grassy-glide,TM: Grassy Glide,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,grassy-glide
+tm-grassy-terrain,TM: Grassy Terrain,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,grassy-terrain
+tm-gravity,TM: Gravity,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,gravity
+tm-guard-swap,TM: Guard Swap,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,guard-swap
+tm-gunk-shot,TM: Gunk Shot,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,gunk-shot
+tm-gyro-ball,TM: Gyro Ball,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,gyro-ball
+tm-hard-press,TM: Hard Press,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,hard-press
+tm-haze,TM: Haze,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,haze
+tm-heat-crash,TM: Heat Crash,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,heat-crash
+tm-heat-wave,TM: Heat Wave,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,heat-wave
+tm-heavy-slam,TM: Heavy Slam,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,heavy-slam
+tm-hex,TM: Hex,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,hex
+tm-high-horsepower,TM: High Horsepower,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,high-horsepower
+tm-hurricane,TM: Hurricane,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,hurricane
+tm-hydro-cannon,TM: Hydro Cannon,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,hydro-cannon
+tm-hydro-pump,TM: Hydro Pump,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,hydro-pump
+tm-hyper-beam,TM: Hyper Beam,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,hyper-beam
+tm-hyper-voice,TM: Hyper Voice,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,hyper-voice
+tm-ice-beam,TM: Ice Beam,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,ice-beam
+tm-ice-fang,TM: Ice Fang,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,ice-fang
+tm-ice-punch,TM: Ice Punch,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,ice-punch
+tm-ice-spinner,TM: Ice Spinner,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,ice-spinner
+tm-icicle-spear,TM: Icicle Spear,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,icicle-spear
+tm-icy-wind,TM: Icy Wind,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,icy-wind
+tm-imprison,TM: Imprison,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,imprison
+tm-infestation,TM: Infestation,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,infestation
+tm-iron-defense,TM: Iron Defense,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,iron-defense
+tm-iron-head,TM: Iron Head,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,iron-head
+tm-iron-tail,TM: Iron Tail,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,iron-tail
+tm-knock-off,TM: Knock Off,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,knock-off
+tm-lash-out,TM: Lash Out,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,lash-out
+tm-leaf-blade,TM: Leaf Blade,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,leaf-blade
+tm-leaf-storm,TM: Leaf Storm,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,leaf-storm
+tm-leech-life,TM: Leech Life,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,leech-life
+tm-light-screen,TM: Light Screen,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,light-screen
+tm-liquidation,TM: Liquidation,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,liquidation
+tm-low-kick,TM: Low Kick,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,low-kick
+tm-low-sweep,TM: Low Sweep,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,low-sweep
+tm-lunge,TM: Lunge,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,lunge
+tm-magic-room,TM: Magic Room,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,magic-room
+tm-magical-leaf,TM: Magical Leaf,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,magical-leaf
+tm-mega-kick,TM: Mega Kick,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,mega-kick
+tm-mega-punch,TM: Mega Punch,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,mega-punch
+tm-megahorn,TM: Megahorn,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,megahorn
+tm-metal-claw,TM: Metal Claw,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,metal-claw
+tm-metal-sound,TM: Metal Sound,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,metal-sound
+tm-meteor-beam,TM: Meteor Beam,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,meteor-beam
+tm-metronome,TM: Metronome,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,metronome
+tm-misty-explosion,TM: Misty Explosion,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,misty-explosion
+tm-misty-terrain,TM: Misty Terrain,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,misty-terrain
+tm-mud-shot,TM: Mud Shot,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,mud-shot
+tm-mud-slap,TM: Mud-Slap,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,mud-slap
+tm-muddy-water,TM: Muddy Water,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,muddy-water
+tm-mystical-fire,TM: Mystical Fire,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,mystical-fire
+tm-nasty-plot,TM: Nasty Plot,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,nasty-plot
+tm-nature-power,TM: Nature Power,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,nature-power
+tm-night-shade,TM: Night Shade,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,night-shade
+tm-outrage,TM: Outrage,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,outrage
+tm-overheat,TM: Overheat,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,overheat
+tm-pain-split,TM: Pain Split,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,pain-split
+tm-pay-day,TM: Pay Day,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,pay-day
+tm-payback,TM: Payback,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,payback
+tm-petal-blizzard,TM: Petal Blizzard,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,petal-blizzard
+tm-phantom-force,TM: Phantom Force,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,phantom-force
+tm-pin-missile,TM: Pin Missile,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,pin-missile
+tm-play-rough,TM: Play Rough,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,play-rough
+tm-poison-jab,TM: Poison Jab,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,poison-jab
+tm-poison-tail,TM: Poison Tail,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,poison-tail
+tm-pollen-puff,TM: Pollen Puff,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,pollen-puff
+tm-poltergeist,TM: Poltergeist,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,poltergeist
+tm-pounce,TM: Pounce,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,pounce
+tm-power-gem,TM: Power Gem,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,power-gem
+tm-power-swap,TM: Power Swap,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,power-swap
+tm-power-whip,TM: Power Whip,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,power-whip
+tm-protect,TM: Protect,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,protect
+tm-psybeam,TM: Psybeam,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,psybeam
+tm-psych-up,TM: Psych Up,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,psych-up
+tm-psychic,TM: Psychic,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,psychic
+tm-psychic-fangs,TM: Psychic Fangs,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,psychic-fangs
+tm-psychic-noise,TM: Psychic Noise,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,psychic-noise
+tm-psychic-terrain,TM: Psychic Terrain,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,psychic-terrain
+tm-psycho-cut,TM: Psycho Cut,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,psycho-cut
+tm-psyshock,TM: Psyshock,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,psyshock
+tm-rain-dance,TM: Rain Dance,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,rain-dance
+tm-razor-shell,TM: Razor Shell,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,razor-shell
+tm-reflect,TM: Reflect,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,reflect
+tm-rest,TM: Rest,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,rest
+tm-retaliate,TM: Retaliate,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,retaliate
+tm-revenge,TM: Revenge,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,revenge
+tm-reversal,TM: Reversal,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,reversal
+tm-roar,TM: Roar,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,roar
+tm-rock-blast,TM: Rock Blast,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,rock-blast
+tm-rock-slide,TM: Rock Slide,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,rock-slide
+tm-rock-tomb,TM: Rock Tomb,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,rock-tomb
+tm-roost,TM: Roost,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,roost
+tm-round,TM: Round,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,round
+tm-safeguard,TM: Safeguard,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,safeguard
+tm-sand-tomb,TM: Sand Tomb,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,sand-tomb
+tm-sandstorm,TM: Sandstorm,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,sandstorm
+tm-scald,TM: Scald,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,scald
+tm-scale-shot,TM: Scale Shot,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,scale-shot
+tm-scary-face,TM: Scary Face,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,scary-face
+tm-scorching-sands,TM: Scorching Sands,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,scorching-sands
+tm-screech,TM: Screech,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,screech
+tm-seed-bomb,TM: Seed Bomb,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,seed-bomb
+tm-self-destruct,TM: Self-Destruct,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,self-destruct
+tm-shadow-ball,TM: Shadow Ball,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,shadow-ball
+tm-shadow-claw,TM: Shadow Claw,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,shadow-claw
+tm-skill-swap,TM: Skill Swap,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,skill-swap
+tm-skitter-smack,TM: Skitter Smack,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,skitter-smack
+tm-sleep-talk,TM: Sleep Talk,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,sleep-talk
+tm-sludge-bomb,TM: Sludge Bomb,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,sludge-bomb
+tm-sludge-wave,TM: Sludge Wave,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,sludge-wave
+tm-smack-down,TM: Smack Down,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,smack-down
+tm-smart-strike,TM: Smart Strike,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,smart-strike
+tm-snarl,TM: Snarl,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,snarl
+tm-snore,TM: Snore,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,snore
+tm-snowscape,TM: Snowscape,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,snowscape
+tm-solar-beam,TM: Solar Beam,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,solar-beam
+tm-solar-blade,TM: Solar Blade,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,solar-blade
+tm-speed-swap,TM: Speed Swap,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,speed-swap
+tm-spikes,TM: Spikes,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,spikes
+tm-spite,TM: Spite,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,spite
+tm-stealth-rock,TM: Stealth Rock,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,stealth-rock
+tm-steel-beam,TM: Steel Beam,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,steel-beam
+tm-steel-wing,TM: Steel Wing,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,steel-wing
+tm-stomping-tantrum,TM: Stomping Tantrum,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,stomping-tantrum
+tm-stone-edge,TM: Stone Edge,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,stone-edge
+tm-stored-power,TM: Stored Power,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,stored-power
+tm-struggle-bug,TM: Struggle Bug,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,struggle-bug
+tm-substitute,TM: Substitute,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,substitute
+tm-sunny-day,TM: Sunny Day,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,sunny-day
+tm-super-fang,TM: Super Fang,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,super-fang
+tm-supercell-slam,TM: Supercell Slam,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,supercell-slam
+tm-superpower,TM: Superpower,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,superpower
+tm-surf,TM: Surf,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,surf
+tm-swagger,TM: Swagger,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,swagger
+tm-swift,TM: Swift,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,swift
+tm-swords-dance,TM: Swords Dance,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,swords-dance
+tm-tail-slap,TM: Tail Slap,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,tail-slap
+tm-tailwind,TM: Tailwind,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,tailwind
+tm-take-down,TM: Take Down,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,take-down
+tm-taunt,TM: Taunt,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,taunt
+tm-temper-flare,TM: Temper Flare,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,temper-flare
+tm-thief,TM: Thief,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,thief
+tm-throat-chop,TM: Throat Chop,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,throat-chop
+tm-thunder,TM: Thunder,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,thunder
+tm-thunder-fang,TM: Thunder Fang,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,thunder-fang
+tm-thunder-punch,TM: Thunder Punch,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,thunder-punch
+tm-thunder-wave,TM: Thunder Wave,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,thunder-wave
+tm-thunderbolt,TM: Thunderbolt,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,thunderbolt
+tm-torment,TM: Torment,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,torment
+tm-toxic,TM: Toxic,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,toxic
+tm-toxic-spikes,TM: Toxic Spikes,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,toxic-spikes
+tm-trailblaze,TM: Trailblaze,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,trailblaze
+tm-tri-attack,TM: Tri Attack,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,tri-attack
+tm-trick,TM: Trick,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,trick
+tm-trick-room,TM: Trick Room,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,trick-room
+tm-triple-axel,TM: Triple Axel,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,triple-axel
+tm-u-turn,TM: U-turn,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,u-turn
+tm-upper-hand,TM: Upper Hand,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,upper-hand
+tm-uproar,TM: Uproar,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,uproar
+tm-vacuum-wave,TM: Vacuum Wave,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,vacuum-wave
+tm-venom-drench,TM: Venom Drench,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,venom-drench
+tm-venoshock,TM: Venoshock,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,venoshock
+tm-volt-switch,TM: Volt Switch,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,volt-switch
+tm-water-pledge,TM: Water Pledge,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,water-pledge
+tm-water-pulse,TM: Water Pulse,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,water-pulse
+tm-waterfall,TM: Waterfall,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,waterfall
+tm-weather-ball,TM: Weather Ball,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,weather-ball
+tm-whirlpool,TM: Whirlpool,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,whirlpool
+tm-wild-charge,TM: Wild Charge,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,wild-charge
+tm-will-o-wisp,TM: Will-O-Wisp,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,will-o-wisp
+tm-wonder-room,TM: Wonder Room,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,wonder-room
+tm-work-up,TM: Work Up,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,work-up
+tm-x-scissor,TM: X-Scissor,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,x-scissor
+tm-zen-headbutt,TM: Zen Headbutt,tm,tm,T2+,General shops (T2+),3000,1500,true,true,true,true,General shops (T2+); optional early authored pickups (placement in #28),reusable; every TM restocks; no TM is world/quest-only,zen-headbutt

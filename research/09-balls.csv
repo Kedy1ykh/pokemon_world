@@ -1,0 +1,24 @@
+ball,item_identifier,price,shop_tier,vendor,base_multiplier,condition,ultra_beast_modifier,post_catch_effect,notes,source_url
+Poké Ball,poke-ball,200,T1,General shops (T1+),1×,—,0.1×,—,,https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9_Ball
+Great Ball,great-ball,600,T1,General shops (T1+),1.5×,—,0.1×,—,,https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9_Ball
+Ultra Ball,ultra-ball,800,T2,General shops (T2+),2×,—,0.1×,—,,https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9_Ball
+Master Ball,master-ball,,—,—,guaranteed,—,guaranteed,—,one per save; not sold,https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9_Ball
+Net Ball,net-ball,1000,T2,General shops (T2+),3.5×,target is Water- or Bug-type; 1× otherwise,0.1×,—,,https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9_Ball
+Dive Ball,dive-ball,1000,T2,General shops (T2+),3.5×,water encounter (swim/surf/dive/underwater); 1× otherwise,0.1×,—,,https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9_Ball
+Nest Ball,nest-ball,1000,T2,General shops (T2+),((41 − target level) ÷ 10)×,target level 1–29; 1× otherwise,0.1×,—,,https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9_Ball
+Repeat Ball,repeat-ball,1000,T2,General shops (T2+),3.5×,species already registered as caught; 1× otherwise,0.1×,—,,https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9_Ball
+Timer Ball,timer-ball,1000,T2,General shops (T2+),(1 + turns × 1229/4096)×,maximum 4× at 10 turns,0.1×,—,,https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9_Ball
+Luxury Ball,luxury-ball,3000,T2,General shops (T2+),1×,—,0.1×,friendship growth boost excluded by Q24,catch modifier only; post-catch effects excluded by Q24,https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9_Ball
+Premier Ball,premier-ball,20,T2,General shops (T2+),1×,—,0.1×,—,,https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9_Ball
+Dusk Ball,dusk-ball,1000,T2,General shops (T2+),3×,in a cave/underground habitat or at night (dusk or night); 1× otherwise,0.1×,—,,https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9_Ball
+Heal Ball,heal-ball,300,T2,General shops (T2+),1×,—,0.1×,post-catch restore excluded by Q24,catch modifier only; post-catch effects excluded by Q24,https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9_Ball
+Quick Ball,quick-ball,1000,T2,General shops (T2+),5×,first turn of the battle; 1× otherwise,0.1×,—,,https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9_Ball
+Fast Ball,fast-ball,1000,T2,Harborline Ball Artisan (city bonus),4×,target base Speed ≥ 100; 1× otherwise,0.1×,—,,https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9_Ball
+Friend Ball,friend-ball,1000,T2,Harborline Ball Artisan (city bonus),1×,—,0.1×,post-catch friendship set excluded by Q24,catch modifier only; post-catch effects excluded by Q24,https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9_Ball
+Heavy Ball,heavy-ball,1000,T2,Harborline Ball Artisan (city bonus),additive to catch rate: −20 / 0 / +20 / +30,−20 if target ≤99.9 kg; 0 if 100.0–199.9 kg; +20 if 200.0–299.9 kg; +30 if ≥300.0 kg,0.1×,—,,https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9_Ball
+Level Ball,level-ball,1000,T2,Harborline Ball Artisan (city bonus),1× / 2× / 4× / 8×,1× if player level ≤ wild; 2× if player > wild but < 2× wild; 4× if ≥2× but <4× wild; 8× if ≥4× wild,0.1×,—,,https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9_Ball
+Love Ball,love-ball,1000,T2,Harborline Ball Artisan (city bonus),8×,same species and opposite gender of the player’s active Pokémon; 1× otherwise,0.1×,—,,https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9_Ball
+Lure Ball,lure-ball,1000,T2,Harborline Ball Artisan (city bonus),4×,target is on or in water (Gen IX); 1× otherwise,0.1×,—,,https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9_Ball
+Moon Ball,moon-ball,1000,T2,Harborline Ball Artisan (city bonus),4×,target evolves using a Moon Stone; 1× otherwise,0.1×,—,,https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9_Ball
+Dream Ball,dream-ball,3000,T3,General shops (T3+); Harborline Ball Artisan (city bonus),4×,target is asleep or drowsy; 1× otherwise,0.1×,—,,https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9_Ball
+Beast Ball,beast-ball,5000,T4,General shops (T4+),5×,target is an Ultra Beast; 0.1× otherwise,— (no UB penalty),—,,https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9_Ball

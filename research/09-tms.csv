@@ -1,0 +1,278 @@
+tm_item_id,move_identifier,move_name,move_id,price,shop_tier,vendor,reusable,source,notes
+tm-mega-punch,mega-punch,Mega Punch,5,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-pay-day,pay-day,Pay Day,6,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-fire-punch,fire-punch,Fire Punch,7,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-ice-punch,ice-punch,Ice Punch,8,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-thunder-punch,thunder-punch,Thunder Punch,9,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-swords-dance,swords-dance,Swords Dance,14,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-fly,fly,Fly,19,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-mega-kick,mega-kick,Mega Kick,25,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-body-slam,body-slam,Body Slam,34,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-take-down,take-down,Take Down,36,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-double-edge,double-edge,Double-Edge,38,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-pin-missile,pin-missile,Pin Missile,42,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-roar,roar,Roar,46,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-flamethrower,flamethrower,Flamethrower,53,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-hydro-pump,hydro-pump,Hydro Pump,56,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-surf,surf,Surf,57,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-ice-beam,ice-beam,Ice Beam,58,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-blizzard,blizzard,Blizzard,59,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-psybeam,psybeam,Psybeam,60,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-hyper-beam,hyper-beam,Hyper Beam,63,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-low-kick,low-kick,Low Kick,67,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-solar-beam,solar-beam,Solar Beam,76,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-fire-spin,fire-spin,Fire Spin,83,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-thunderbolt,thunderbolt,Thunderbolt,85,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-thunder-wave,thunder-wave,Thunder Wave,86,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-thunder,thunder,Thunder,87,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-earthquake,earthquake,Earthquake,89,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-dig,dig,Dig,91,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-toxic,toxic,Toxic,92,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-psychic,psychic,Psychic,94,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-agility,agility,Agility,97,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-night-shade,night-shade,Night Shade,101,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-screech,screech,Screech,103,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-double-team,double-team,Double Team,104,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-confuse-ray,confuse-ray,Confuse Ray,109,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-light-screen,light-screen,Light Screen,113,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-haze,haze,Haze,114,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-reflect,reflect,Reflect,115,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-focus-energy,focus-energy,Focus Energy,116,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-metronome,metronome,Metronome,118,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-self-destruct,self-destruct,Self-Destruct,120,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-fire-blast,fire-blast,Fire Blast,126,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-waterfall,waterfall,Waterfall,127,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-swift,swift,Swift,129,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-amnesia,amnesia,Amnesia,133,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-dream-eater,dream-eater,Dream Eater,138,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-leech-life,leech-life,Leech Life,141,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-rest,rest,Rest,156,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-rock-slide,rock-slide,Rock Slide,157,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-tri-attack,tri-attack,Tri Attack,161,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-super-fang,super-fang,Super Fang,162,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-substitute,substitute,Substitute,164,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-thief,thief,Thief,168,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-snore,snore,Snore,173,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-curse,curse,Curse,174,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-reversal,reversal,Reversal,179,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-spite,spite,Spite,180,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-protect,protect,Protect,182,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-scary-face,scary-face,Scary Face,184,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-sludge-bomb,sludge-bomb,Sludge Bomb,188,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-mud-slap,mud-slap,Mud-Slap,189,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-spikes,spikes,Spikes,191,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-icy-wind,icy-wind,Icy Wind,196,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-outrage,outrage,Outrage,200,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-sandstorm,sandstorm,Sandstorm,201,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-giga-drain,giga-drain,Giga Drain,202,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-endure,endure,Endure,203,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-charm,charm,Charm,204,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-false-swipe,false-swipe,False Swipe,206,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-swagger,swagger,Swagger,207,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-steel-wing,steel-wing,Steel Wing,211,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-attract,attract,Attract,213,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-sleep-talk,sleep-talk,Sleep Talk,214,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-safeguard,safeguard,Safeguard,219,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-pain-split,pain-split,Pain Split,220,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-megahorn,megahorn,Megahorn,224,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-baton-pass,baton-pass,Baton Pass,226,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-encore,encore,Encore,227,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-iron-tail,iron-tail,Iron Tail,231,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-metal-claw,metal-claw,Metal Claw,232,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-rain-dance,rain-dance,Rain Dance,240,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-sunny-day,sunny-day,Sunny Day,241,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-crunch,crunch,Crunch,242,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-psych-up,psych-up,Psych Up,244,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-shadow-ball,shadow-ball,Shadow Ball,247,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-future-sight,future-sight,Future Sight,248,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-whirlpool,whirlpool,Whirlpool,250,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-beat-up,beat-up,Beat Up,251,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-uproar,uproar,Uproar,253,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-heat-wave,heat-wave,Heat Wave,257,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-torment,torment,Torment,259,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-will-o-wisp,will-o-wisp,Will-O-Wisp,261,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-facade,facade,Facade,263,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-focus-punch,focus-punch,Focus Punch,264,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-nature-power,nature-power,Nature Power,267,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-charge,charge,Charge,268,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-taunt,taunt,Taunt,269,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-trick,trick,Trick,271,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-superpower,superpower,Superpower,276,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-revenge,revenge,Revenge,279,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-brick-break,brick-break,Brick Break,280,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-knock-off,knock-off,Knock Off,282,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-endeavor,endeavor,Endeavor,283,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-skill-swap,skill-swap,Skill Swap,285,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-imprison,imprison,Imprison,286,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-dive,dive,Dive,291,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-feather-dance,feather-dance,Feather Dance,297,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-blaze-kick,blaze-kick,Blaze Kick,299,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-hyper-voice,hyper-voice,Hyper Voice,304,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-blast-burn,blast-burn,Blast Burn,307,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-hydro-cannon,hydro-cannon,Hydro Cannon,308,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-weather-ball,weather-ball,Weather Ball,311,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-fake-tears,fake-tears,Fake Tears,313,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-air-cutter,air-cutter,Air Cutter,314,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-overheat,overheat,Overheat,315,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-rock-tomb,rock-tomb,Rock Tomb,317,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-metal-sound,metal-sound,Metal Sound,319,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-cosmic-power,cosmic-power,Cosmic Power,322,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-sand-tomb,sand-tomb,Sand Tomb,328,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-muddy-water,muddy-water,Muddy Water,330,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-bullet-seed,bullet-seed,Bullet Seed,331,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-aerial-ace,aerial-ace,Aerial Ace,332,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-icicle-spear,icicle-spear,Icicle Spear,333,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-iron-defense,iron-defense,Iron Defense,334,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-dragon-claw,dragon-claw,Dragon Claw,337,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-frenzy-plant,frenzy-plant,Frenzy Plant,338,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-bulk-up,bulk-up,Bulk Up,339,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-bounce,bounce,Bounce,340,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-mud-shot,mud-shot,Mud Shot,341,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-poison-tail,poison-tail,Poison Tail,342,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-magical-leaf,magical-leaf,Magical Leaf,345,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-calm-mind,calm-mind,Calm Mind,347,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-leaf-blade,leaf-blade,Leaf Blade,348,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-dragon-dance,dragon-dance,Dragon Dance,349,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-rock-blast,rock-blast,Rock Blast,350,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-water-pulse,water-pulse,Water Pulse,352,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-roost,roost,Roost,355,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-gravity,gravity,Gravity,356,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-gyro-ball,gyro-ball,Gyro Ball,360,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-brine,brine,Brine,362,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-tailwind,tailwind,Tailwind,366,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-u-turn,u-turn,U-turn,369,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-close-combat,close-combat,Close Combat,370,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-payback,payback,Payback,371,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-assurance,assurance,Assurance,372,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-fling,fling,Fling,374,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-power-swap,power-swap,Power Swap,384,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-guard-swap,guard-swap,Guard Swap,385,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-toxic-spikes,toxic-spikes,Toxic Spikes,390,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-flare-blitz,flare-blitz,Flare Blitz,394,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-aura-sphere,aura-sphere,Aura Sphere,396,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-poison-jab,poison-jab,Poison Jab,398,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-dark-pulse,dark-pulse,Dark Pulse,399,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-seed-bomb,seed-bomb,Seed Bomb,402,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-air-slash,air-slash,Air Slash,403,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-x-scissor,x-scissor,X-Scissor,404,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-bug-buzz,bug-buzz,Bug Buzz,405,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-dragon-pulse,dragon-pulse,Dragon Pulse,406,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-power-gem,power-gem,Power Gem,408,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-drain-punch,drain-punch,Drain Punch,409,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-vacuum-wave,vacuum-wave,Vacuum Wave,410,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-focus-blast,focus-blast,Focus Blast,411,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-energy-ball,energy-ball,Energy Ball,412,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-brave-bird,brave-bird,Brave Bird,413,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-earth-power,earth-power,Earth Power,414,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-giga-impact,giga-impact,Giga Impact,416,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-nasty-plot,nasty-plot,Nasty Plot,417,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-avalanche,avalanche,Avalanche,419,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-shadow-claw,shadow-claw,Shadow Claw,421,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-thunder-fang,thunder-fang,Thunder Fang,422,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-ice-fang,ice-fang,Ice Fang,423,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-fire-fang,fire-fang,Fire Fang,424,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-psycho-cut,psycho-cut,Psycho Cut,427,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-zen-headbutt,zen-headbutt,Zen Headbutt,428,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-flash-cannon,flash-cannon,Flash Cannon,430,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-trick-room,trick-room,Trick Room,433,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-draco-meteor,draco-meteor,Draco Meteor,434,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-leaf-storm,leaf-storm,Leaf Storm,437,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-power-whip,power-whip,Power Whip,438,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-cross-poison,cross-poison,Cross Poison,440,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-gunk-shot,gunk-shot,Gunk Shot,441,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-iron-head,iron-head,Iron Head,442,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-stone-edge,stone-edge,Stone Edge,444,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-stealth-rock,stealth-rock,Stealth Rock,446,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-grass-knot,grass-knot,Grass Knot,447,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-bug-bite,bug-bite,Bug Bite,450,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-charge-beam,charge-beam,Charge Beam,451,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-wonder-room,wonder-room,Wonder Room,472,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-psyshock,psyshock,Psyshock,473,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-venoshock,venoshock,Venoshock,474,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-magic-room,magic-room,Magic Room,478,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-smack-down,smack-down,Smack Down,479,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-sludge-wave,sludge-wave,Sludge Wave,482,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-heavy-slam,heavy-slam,Heavy Slam,484,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-electro-ball,electro-ball,Electro Ball,486,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-flame-charge,flame-charge,Flame Charge,488,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-low-sweep,low-sweep,Low Sweep,490,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-acid-spray,acid-spray,Acid Spray,491,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-foul-play,foul-play,Foul Play,492,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-round,round,Round,496,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-echoed-voice,echoed-voice,Echoed Voice,497,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-stored-power,stored-power,Stored Power,500,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-ally-switch,ally-switch,Ally Switch,502,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-scald,scald,Scald,503,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-hex,hex,Hex,506,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-acrobatics,acrobatics,Acrobatics,512,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-retaliate,retaliate,Retaliate,514,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-water-pledge,water-pledge,Water Pledge,518,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-fire-pledge,fire-pledge,Fire Pledge,519,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-grass-pledge,grass-pledge,Grass Pledge,520,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-volt-switch,volt-switch,Volt Switch,521,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-struggle-bug,struggle-bug,Struggle Bug,522,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-bulldoze,bulldoze,Bulldoze,523,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-dragon-tail,dragon-tail,Dragon Tail,525,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-work-up,work-up,Work Up,526,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-electroweb,electroweb,Electroweb,527,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-wild-charge,wild-charge,Wild Charge,528,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-drill-run,drill-run,Drill Run,529,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-razor-shell,razor-shell,Razor Shell,534,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-heat-crash,heat-crash,Heat Crash,535,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-tail-slap,tail-slap,Tail Slap,541,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-hurricane,hurricane,Hurricane,542,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-snarl,snarl,Snarl,555,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-phantom-force,phantom-force,Phantom Force,566,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-petal-blizzard,petal-blizzard,Petal Blizzard,572,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-disarming-voice,disarming-voice,Disarming Voice,574,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-draining-kiss,draining-kiss,Draining Kiss,577,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-grassy-terrain,grassy-terrain,Grassy Terrain,580,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-misty-terrain,misty-terrain,Misty Terrain,581,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-play-rough,play-rough,Play Rough,583,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-confide,confide,Confide,590,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-mystical-fire,mystical-fire,Mystical Fire,595,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-eerie-impulse,eerie-impulse,Eerie Impulse,598,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-venom-drench,venom-drench,Venom Drench,599,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-electric-terrain,electric-terrain,Electric Terrain,604,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-dazzling-gleam,dazzling-gleam,Dazzling Gleam,605,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-infestation,infestation,Infestation,611,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-darkest-lariat,darkest-lariat,Darkest Lariat,663,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-high-horsepower,high-horsepower,High Horsepower,667,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-solar-blade,solar-blade,Solar Blade,669,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-throat-chop,throat-chop,Throat Chop,675,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-pollen-puff,pollen-puff,Pollen Puff,676,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-psychic-terrain,psychic-terrain,Psychic Terrain,678,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-lunge,lunge,Lunge,679,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-speed-swap,speed-swap,Speed Swap,683,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-smart-strike,smart-strike,Smart Strike,684,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-brutal-swing,brutal-swing,Brutal Swing,693,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-psychic-fangs,psychic-fangs,Psychic Fangs,706,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-stomping-tantrum,stomping-tantrum,Stomping Tantrum,707,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-liquidation,liquidation,Liquidation,710,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-body-press,body-press,Body Press,776,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-breaking-swipe,breaking-swipe,Breaking Swipe,784,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-steel-beam,steel-beam,Steel Beam,796,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-expanding-force,expanding-force,Expanding Force,797,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-scale-shot,scale-shot,Scale Shot,799,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-meteor-beam,meteor-beam,Meteor Beam,800,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-misty-explosion,misty-explosion,Misty Explosion,802,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-grassy-glide,grassy-glide,Grassy Glide,803,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-skitter-smack,skitter-smack,Skitter Smack,806,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-burning-jealousy,burning-jealousy,Burning Jealousy,807,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-lash-out,lash-out,Lash Out,808,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-poltergeist,poltergeist,Poltergeist,809,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-flip-turn,flip-turn,Flip Turn,812,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-triple-axel,triple-axel,Triple Axel,813,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-dual-wingbeat,dual-wingbeat,Dual Wingbeat,814,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-scorching-sands,scorching-sands,Scorching Sands,815,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-ice-spinner,ice-spinner,Ice Spinner,861,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-snowscape,snowscape,Snowscape,883,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-pounce,pounce,Pounce,884,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-trailblaze,trailblaze,Trailblaze,885,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-chilling-water,chilling-water,Chilling Water,886,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-hard-press,hard-press,Hard Press,912,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-alluring-voice,alluring-voice,Alluring Voice,914,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-temper-flare,temper-flare,Temper Flare,915,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-supercell-slam,supercell-slam,Supercell Slam,916,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-psychic-noise,psychic-noise,Psychic Noise,917,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
+tm-upper-hand,upper-hand,Upper Hand,918,3000,T2+,General shops (T2+),true,General shops T2+; optional early authored pickups (placement in #28),Every TM restocks; no TM is world/quest-only
