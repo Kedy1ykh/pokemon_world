@@ -80,7 +80,7 @@ The catch formula is the Gen IX formula in #15 (species catch rate, HP factor, b
 - **Master Ball:** one per save, never sold, fixed pickup in the sealed chamber of **the Tombs in Wayfarer Ruins** (band 34–44), independent of main quest, side quests, badges, dex count, and Legendary state.
 - **Beast Ball:** 5× on Ultra Beasts, 0.1× otherwise; it is the only ball besides Master Ball without the Ultra Beast 0.1× penalty.
 - **Apricorn balls:** seven, sold by the Harborline Ball Artisan at 1,000₽ each. Dream Ball is 3,000₽ at the Harborline Ball Artisan and at T3 general shops; Beast Ball is 5,000₽ at T4.
-- **Water-dependent balls:** Dive Ball is 3.5× on water encounters (swim/surf/dive/underwater); Lure Ball is 4× on a Pokémon on or in water (Gen IX). There is no separate fishing minigame; these conditions use the existing water-encounter situations.
+- **Water-dependent balls:** Dive Ball is 3.5× on water encounters (swim/surf/dive/underwater); Lure Ball is 4× on a Pokémon on or in water (Gen IX). These conditions use the existing water-encounter situations.
 - **Time/cave-dependent balls:** Dusk Ball is 3× in a cave/underground habitat or at night (dusk or night).
 
 ## 5. Economy, items, and shops
