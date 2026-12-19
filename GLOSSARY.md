@@ -92,6 +92,17 @@ Vocabulary for the wayfinder map. This file defines terms only; decisions live i
 - **The Crown** — the highest plateau of the Spireward Range and the site of the League complex. See [Continent geography, biomes, and region-inspired zones](https://github.com/Kedy1ykh/pokemon_world/issues/14).
 - **Canonical reference** — Bulbapedia for Pokémon facts, categories, lore, and evolution details; PokeAPI and Showdown are data sources, with Bulbapedia as tiebreaker.
 
+## Sound and music
+
+- **Troth leitmotif** — the score's shared musical theme, stated in the title and credits cues and worked into all 14 **Field cues**. See [Audio direction and sourcing](https://github.com/Kedy1ykh/pokemon_world/issues/21).
+- **Field cue** — the looping music cue for one **Zone**; one per zone, built from the **Troth leitmotif** and the zone's region-inspired motifs. See [Audio direction and sourcing](https://github.com/Kedy1ykh/pokemon_world/issues/21).
+- **Battle cue** — one of five shared looping music cues: wild, trainer, League/Champion, Legendary/Mythical, and Seam. See [Audio direction and sourcing](https://github.com/Kedy1ykh/pokemon_world/issues/21).
+- **Music stinger** — a short non-looping music cue for battle victory, Legendary/Mythical acquisition, or a **Completion track**; level-up and item-get are **Signature SFX**. See [Audio direction and sourcing](https://github.com/Kedy1ykh/pokemon_world/issues/21).
+- **Signature SFX** — original or synthesized non-cry sound effects authored for the game's interface, battles, and progression, as distinct from the CC0 incidental and ambience sounds. See [Audio direction and sourcing](https://github.com/Kedy1ykh/pokemon_world/issues/21).
+- **Canon cry** — a species cry from TPC audio accepted as a **Canon identity asset** (T1); a **Cry fallback bank** stands behind it. See [Audio direction and sourcing](https://github.com/Kedy1ykh/pokemon_world/issues/21).
+- **Cry fallback bank** — the original synthesized species cries kept as the takedown fallback for the canon cry pack. See [Audio direction and sourcing](https://github.com/Kedy1ykh/pokemon_world/issues/21).
+- **Audio channel** — one of the three player-controlled mix channels: Music, SFX, and Pokémon Cries, plus a master mute. See [Audio direction and sourcing](https://github.com/Kedy1ykh/pokemon_world/issues/21).
+
 ## Battles
 
 - **Battle ruleset** — the single canonical mechanics contract for every battle: Generation IX (Scarlet/Violet + DLC), with the 18-type chart, physical/special split, modern damage, turn order, critical hits, accuracy/evasion, statuses, stat stages, weather (Snow, not Hail), terrain, entry hazards, abilities, and held items; single battles only, with no gimmicks and no Battle Facilities. Decided in [Battle ruleset and move/ability coverage](https://github.com/Kedy1ykh/pokemon_world/issues/15).
