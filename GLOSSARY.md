@@ -7,8 +7,8 @@ Vocabulary for the wayfinder map. This file defines terms only; decisions live i
 - **Species** — one National Pokédex entry. The locked roster is **#0001–#1025** (1,025 species, Generations I–IX). A form is not a separate species. See [Canonical roster and evolution inventory](https://github.com/Kedy1ykh/pokemon_world/issues/2) and [Full-Pokédex completion and Legendary optionality](https://github.com/Kedy1ykh/pokemon_world/issues/9) for the Gen X boundary.
 - **"All Pokémon"** — in this effort, all 1,025 species in the locked roster plus included regional forms. The three revealed Gen X starters (Browt, Pombon, Gecqua; games due 2027) are outside the locked scope unless the completion ticket rules otherwise.
 - **Basic Pokémon** — a species with no pre-evolution. There are 541 in the locked roster.
-- **Baby Pokémon** — a Basic Pokémon in the special baby category; there are 19. Starter eligibility is ruled in [Starter randomizer and selection experience](https://github.com/Kedy1ykh/pokemon_world/issues/16).
-- **Evolving Basic** — the user's "basic Pokémon that can evolve into stage 2" was clarified to mean any Basic species with at least one evolution, not only three-stage lines. The exact eligible pool is ruled in the starter ticket.
+- **Baby Pokémon** — a Basic Pokémon in the special baby category; there are 19. Excluded from the starter-eligible pool; see [Starter randomizer and selection experience](https://github.com/Kedy1ykh/pokemon_world/issues/16).
+- **Evolving Basic** — any Basic species with at least one evolution, not only three-stage lines. The starter pool narrows this further (see **Starter-eligible pool**); the ruling is in [Starter randomizer and selection experience](https://github.com/Kedy1ykh/pokemon_world/issues/16).
 - **Regional form** — an Alolan, Galarian, Hisuian, or Paldean variant of an existing species. There are 57 canonical regional forms across 54 species; 58/55 if White-Striped Basculin is counted. Regional forms are variants, not separate species. See [Alternate forms](https://github.com/Kedy1ykh/pokemon_world/issues/18).
 - **Regional evolution** — a new species that evolves from a regional form (for example Galarian Meowth → Perrserker); nine such species exist, plus the borderline White-Striped Basculin → Basculegion.
 
@@ -25,8 +25,10 @@ Vocabulary for the wayfinder map. This file defines terms only; decisions live i
 
 ## Starters and progression
 
-- **Starter options** — six distinct starter-eligible Basic species rolled at the start of a new save and fixed for that save; no reroll is in the charter. Exact pool membership, sampling, and presentation are decided in [Starter randomizer and selection experience](https://github.com/Kedy1ykh/pokemon_world/issues/16).
-- **Starter-eligible pool** — originally "any Basic species with at least one evolution"; roster research counts the literal pool at 336, with a recommended 313 after excluding babies, Ultra Beast Poipole, and default-form-only non-evolvers. The final rule is the starter ticket's decision.
+- **Starter options** — six distinct species drawn at new-game creation from the **312**-species starter-eligible pool, shown together on a single screen and fixed for the save; no reroll. See [Starter randomizer and selection experience](https://github.com/Kedy1ykh/pokemon_world/issues/16).
+- **Starter-eligible pool** — the 312 species that are Basic, non-Legendary, non-Mythical, non-baby, non-Ultra-Beast, and whose default form has an evolution that does not require a regional form. Excludes the 19 baby Pokémon, Poipole, Farfetch'd, Corsola, Qwilfish, and Basculin; keeps the 14 branching species. Regional forms are not separate candidates. Decided in [Starter randomizer and selection experience](https://github.com/Kedy1ykh/pokemon_world/issues/16).
+- **Starter handoff** — the required onboarding beat in which the Archivist presents the six starter options and the Pokédex in the Hearthplain archive/starter lab; the rival gets a separate starter rolled after the player's choice. See [Starter randomizer and selection experience](https://github.com/Kedy1ykh/pokemon_world/issues/16).
+- **First-hour onboarding** — the first hour in Hearthplain and its two adjacent low-level zones, taught through contextual, dismissible prompts with a skip option and no forced corridor; the starter handoff is the only required beat. Route and content are open in [First-hour route and tutorial content](https://github.com/Kedy1ykh/pokemon_world/issues/30); the teaching rule is in [Starter randomizer and selection experience](https://github.com/Kedy1ykh/pokemon_world/issues/16).
 
 ## Main quest and league
 
