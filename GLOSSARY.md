@@ -60,6 +60,17 @@ Vocabulary for the wayfinder map. This file defines terms only; decisions live i
 - **The Crown** — the highest plateau of the Spireward Range and the site of the League complex. See [Continent geography, biomes, and region-inspired zones](https://github.com/Kedy1ykh/pokemon_world/issues/14).
 - **Canonical reference** — Bulbapedia for Pokémon facts, categories, lore, and evolution details; PokeAPI and Showdown are data sources, with Bulbapedia as tiebreaker.
 
+## Battles
+
+- **Battle ruleset** — the single canonical mechanics contract for every battle: Generation IX (Scarlet/Violet + DLC), with the 18-type chart, physical/special split, modern damage, turn order, critical hits, accuracy/evasion, statuses, stat stages, weather (Snow, not Hail), terrain, entry hazards, abilities, and held items; single battles only, with no gimmicks and no Battle Facilities. Decided in [Battle ruleset and move/ability coverage](https://github.com/Kedy1ykh/pokemon_world/issues/15).
+- **Canonical learnset** — the legal movepool of a species or form: its latest available Showdown learnset, limited to the moves in the battle ruleset's coverage. Decided in [Battle ruleset and move/ability coverage](https://github.com/Kedy1ykh/pokemon_world/issues/15).
+- **Flat stats** — every Pokémon has fixed 31 IVs and 0 EVs; natures still modify stats, and there is no IV/EV training, Hyper Training, or breeding. Decided in [Battle ruleset and move/ability coverage](https://github.com/Kedy1ykh/pokemon_world/issues/15).
+- **Catch formula** — the standard Generation IX catch resolution: species catch rate, HP, ball and status modifiers, three shake checks, and critical capture; a failed catch never removes a unique instance. Decided in [Battle ruleset and move/ability coverage](https://github.com/Kedy1ykh/pokemon_world/issues/15).
+- **Battle style** — **Shift** (a free switch prompt after knocking out a trainer's Pokémon; the default) or **Set** (no prompt). Decided in [Battle ruleset and move/ability coverage](https://github.com/Kedy1ykh/pokemon_world/issues/15).
+- **Battle AI tier** — the opponent profile for a battle: **Wild** (random, no switching), **Trainer** (type-aware greedy), or **Boss** (Trainer plus an authored battle plan). Decided in [Battle ruleset and move/ability coverage](https://github.com/Kedy1ykh/pokemon_world/issues/15).
+- **In-battle form change** — a form change triggered by a battle effect, such as Stance Change; it stays on the same instance, and the admitted forms are decided in [Alternate forms: acquisition, battle behavior, and Pokédex treatment](https://github.com/Kedy1ykh/pokemon_world/issues/18).
+- **Battle feedback** — the display, animation, and pacing cues for battle state and outcomes, including the catch sequence. Decided in [Battle animation, catch sequence, and feedback](https://github.com/Kedy1ykh/pokemon_world/issues/29).
+
 ## Project and assets
 
 - **PokéWorld** — the internal codename for this blueprint, repository, and map. Public builds use a neutral title that avoids Pokémon trade dress. See [Fan-project asset stance and distribution](https://github.com/Kedy1ykh/pokemon_world/issues/10).
