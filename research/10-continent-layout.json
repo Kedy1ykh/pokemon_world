@@ -1,0 +1,2070 @@
+{
+  "meta": {
+    "title": "Continent layout, route graph, and point-of-interest list",
+    "ticket": "https://github.com/Kedy1ykh/pokemon_world/issues/28",
+    "status": "resolved 2026-12-20",
+    "subject": "Troth"
+  },
+  "zones": [
+    {
+      "id": "hearthplain",
+      "name": "Hearthplain",
+      "band": "5-10",
+      "signature_landmark": "The Hearthmark",
+      "sub_areas": [
+        {
+          "id": "starter-town",
+          "name": "Starter Town",
+          "hub": true,
+          "kind": "town",
+          "role": "Hearthplain starter town: the Hearthmark, the Archivist's archive, starter lab, gym, healing/shops.",
+          "links": [
+            "millrace-run",
+            "quarry-stair",
+            "old-barrow"
+          ]
+        },
+        {
+          "id": "millrace-run",
+          "name": "Millrace Run",
+          "hub": false,
+          "kind": "wild",
+          "role": "Millrace/river, mill, flower meadow; bike/dash task; Millrace Cave lair; bridge to Mirewood; rail to Cinderworks.",
+          "links": [
+            "starter-town"
+          ]
+        },
+        {
+          "id": "quarry-stair",
+          "name": "Quarry Stair",
+          "hub": false,
+          "kind": "wild",
+          "role": "Quarry and stair; Climb task; primary lair Quarry Stair (wild annex of the Hearthmark).",
+          "links": [
+            "starter-town"
+          ]
+        },
+        {
+          "id": "old-barrow",
+          "name": "Old Barrow",
+          "hub": false,
+          "kind": "wild",
+          "role": "Old barrow, orchards/olive terraces, prairie; secondary lair Old Barrow; road to Glimmerwood.",
+          "links": [
+            "starter-town"
+          ]
+        }
+      ],
+      "lairs": [
+        {
+          "name": "Quarry Stair",
+          "slot": "primary",
+          "sub_area": "quarry-stair",
+          "gates": []
+        },
+        {
+          "name": "Old Barrow",
+          "slot": "secondary",
+          "sub_area": "old-barrow",
+          "gates": []
+        },
+        {
+          "name": "Millrace Cave",
+          "slot": "secondary",
+          "sub_area": "millrace-run",
+          "gates": []
+        }
+      ]
+    },
+    {
+      "id": "glimmerwood",
+      "name": "Glimmerwood",
+      "band": "8-14",
+      "signature_landmark": "The Hollowheart",
+      "sub_areas": [
+        {
+          "id": "hollowheart",
+          "name": "Hollowheart",
+          "hub": true,
+          "kind": "town",
+          "role": "Hollowheart treehouse town: gym, healing/shops; Canopy Sail (Glide task); signature landmark; Root Caves below.",
+          "links": [
+            "root-caves",
+            "moss-shrines",
+            "haunted-grove"
+          ]
+        },
+        {
+          "id": "root-caves",
+          "name": "Root Caves",
+          "hub": false,
+          "kind": "wild",
+          "role": "Root Caves under the Hollowheart; primary lair.",
+          "links": [
+            "hollowheart"
+          ]
+        },
+        {
+          "id": "moss-shrines",
+          "name": "Moss Shrines",
+          "hub": false,
+          "kind": "wild",
+          "role": "Moss Shrines; secondary lair; roads to Frostveil and Wayfarer Ruins.",
+          "links": [
+            "hollowheart"
+          ]
+        },
+        {
+          "id": "haunted-grove",
+          "name": "Haunted Grove",
+          "hub": false,
+          "kind": "wild",
+          "role": "Haunted Grove; secondary lair.",
+          "links": [
+            "hollowheart"
+          ]
+        }
+      ],
+      "lairs": [
+        {
+          "name": "Root Caves",
+          "slot": "primary",
+          "sub_area": "root-caves",
+          "gates": []
+        },
+        {
+          "name": "Moss Shrines",
+          "slot": "secondary",
+          "sub_area": "moss-shrines",
+          "gates": []
+        },
+        {
+          "name": "Haunted Grove",
+          "slot": "secondary",
+          "sub_area": "haunted-grove",
+          "gates": []
+        }
+      ]
+    },
+    {
+      "id": "mirewood",
+      "name": "Mirewood Basin",
+      "band": "8-14",
+      "signature_landmark": "The Drowned Bell",
+      "sub_areas": [
+        {
+          "id": "stilt-hamlet",
+          "name": "Stilt Hamlet",
+          "hub": true,
+          "kind": "outpost",
+          "role": "Stilt-hamlet service outpost: healing/shop; delta causeway to Harborline.",
+          "links": [
+            "drowned-bell",
+            "sunken-lock",
+            "bog-sinkhole"
+          ]
+        },
+        {
+          "id": "drowned-bell",
+          "name": "Drowned Bell",
+          "hub": false,
+          "kind": "wild",
+          "role": "The Drowned Bell sunken bog shrine; primary lair; signature landmark.",
+          "links": [
+            "stilt-hamlet"
+          ]
+        },
+        {
+          "id": "sunken-lock",
+          "name": "Sunken Lock",
+          "hub": false,
+          "kind": "wild",
+          "role": "The Sunken Lock sluice; secondary lair; Swim/Dive task site; river bridge to Hearthplain.",
+          "links": [
+            "stilt-hamlet"
+          ]
+        },
+        {
+          "id": "bog-sinkhole",
+          "name": "Bog Sinkhole",
+          "hub": false,
+          "kind": "wild",
+          "role": "The Bog Sinkhole; secondary lair; Bloodmoon Fen apex; route to Cinderworks.",
+          "links": [
+            "stilt-hamlet"
+          ]
+        }
+      ],
+      "lairs": [
+        {
+          "name": "Drowned Bell",
+          "slot": "primary",
+          "sub_area": "drowned-bell",
+          "gates": []
+        },
+        {
+          "name": "Sunken Lock",
+          "slot": "secondary",
+          "sub_area": "sunken-lock",
+          "gates": []
+        },
+        {
+          "name": "Bog Sinkhole",
+          "slot": "secondary",
+          "sub_area": "bog-sinkhole",
+          "gates": []
+        }
+      ]
+    },
+    {
+      "id": "harborline",
+      "name": "Harborline",
+      "band": "12-18",
+      "signature_landmark": "The Harborlight",
+      "sub_areas": [
+        {
+          "id": "market-port",
+          "name": "Market/Port",
+          "hub": true,
+          "kind": "city",
+          "role": "Harborline city: market/port, gym, healing/shops, Ball Artisan; bay/beach; roads to Mirewood and Canopy Reach; harbor to Tideglass.",
+          "links": [
+            "harborlight",
+            "academy-library",
+            "sewers-works"
+          ]
+        },
+        {
+          "id": "harborlight",
+          "name": "Harborlight",
+          "hub": false,
+          "kind": "coast",
+          "role": "The Harborlight lighthouse, dunes/tidepools/cliffs; signature landmark; Sea Caves primary lair (Swim/Dive).",
+          "links": [
+            "market-port"
+          ]
+        },
+        {
+          "id": "academy-library",
+          "name": "Academy/Library",
+          "hub": false,
+          "kind": "city",
+          "role": "Harborline Academy lab and library; Glasshouse entrance; Old Cemetery secondary lair.",
+          "links": [
+            "market-port"
+          ]
+        },
+        {
+          "id": "sewers-works",
+          "name": "Sewers/Works",
+          "hub": false,
+          "kind": "city",
+          "role": "Sewers/works; Drowned Tier secondary lair; road/rail to Cinderworks.",
+          "links": [
+            "market-port"
+          ]
+        }
+      ],
+      "lairs": [
+        {
+          "name": "Sea Caves",
+          "slot": "primary",
+          "sub_area": "harborlight",
+          "gates": [
+            "Swim/Dive"
+          ]
+        },
+        {
+          "name": "Old Cemetery",
+          "slot": "secondary",
+          "sub_area": "academy-library",
+          "gates": []
+        },
+        {
+          "name": "Drowned Tier",
+          "slot": "secondary",
+          "sub_area": "sewers-works",
+          "gates": []
+        }
+      ]
+    },
+    {
+      "id": "cinderworks",
+      "name": "Cinderworks",
+      "band": "15-22",
+      "signature_landmark": "The Steamheart",
+      "sub_areas": [
+        {
+          "id": "industrial-town",
+          "name": "Industrial Town",
+          "hub": true,
+          "kind": "town",
+          "role": "Cinderworks industrial town: gym, healing/shops, rail station.",
+          "links": [
+            "steamheart",
+            "spoil-mines",
+            "dead-line"
+          ]
+        },
+        {
+          "id": "steamheart",
+          "name": "Steamheart",
+          "hub": false,
+          "kind": "wild",
+          "role": "The Steamheart geothermal engine tower; signature landmark; Works Tunnels primary lair; road to Cinder Caldera.",
+          "links": [
+            "industrial-town"
+          ]
+        },
+        {
+          "id": "spoil-mines",
+          "name": "Spoil Mines",
+          "hub": false,
+          "kind": "wild",
+          "role": "Spoil heaps/mines; Spoil Mines secondary lair; route to Mirewood.",
+          "links": [
+            "industrial-town"
+          ]
+        },
+        {
+          "id": "dead-line",
+          "name": "Dead Line",
+          "hub": false,
+          "kind": "wild",
+          "role": "Abandoned rail line; Dead Line secondary lair; abandoned rail bed to Sunscar.",
+          "links": [
+            "industrial-town"
+          ]
+        }
+      ],
+      "lairs": [
+        {
+          "name": "Works Tunnels",
+          "slot": "primary",
+          "sub_area": "steamheart",
+          "gates": []
+        },
+        {
+          "name": "Spoil Mines",
+          "slot": "secondary",
+          "sub_area": "spoil-mines",
+          "gates": []
+        },
+        {
+          "name": "Dead Line",
+          "slot": "secondary",
+          "sub_area": "dead-line",
+          "gates": []
+        }
+      ]
+    },
+    {
+      "id": "cinder-caldera",
+      "name": "Cinder Caldera",
+      "band": "20-28",
+      "signature_landmark": "The Boiling Crown",
+      "sub_areas": [
+        {
+          "id": "hot-springs-town",
+          "name": "Hot-Springs Town",
+          "hub": true,
+          "kind": "town",
+          "role": "Cinder Caldera hot-springs town: gym, healing/shops; roads to Cinderworks, Sunscar, Spireward.",
+          "links": [
+            "boiling-crown",
+            "lava-tubes",
+            "ash-shrine"
+          ]
+        },
+        {
+          "id": "boiling-crown",
+          "name": "Boiling Crown",
+          "hub": false,
+          "kind": "wild",
+          "role": "The Boiling Crown caldera rim; primary lair; signature landmark; Climb up/Glide down; crater lake.",
+          "links": [
+            "hot-springs-town"
+          ]
+        },
+        {
+          "id": "lava-tubes",
+          "name": "Lava Tubes",
+          "hub": false,
+          "kind": "wild",
+          "role": "Lava Tubes; secondary lair; ash fields.",
+          "links": [
+            "hot-springs-town"
+          ]
+        },
+        {
+          "id": "ash-shrine",
+          "name": "Ash Shrine",
+          "hub": false,
+          "kind": "wild",
+          "role": "Ash Shrine; secondary lair; old shrine-road to Wayfarer Ruins.",
+          "links": [
+            "hot-springs-town"
+          ]
+        }
+      ],
+      "lairs": [
+        {
+          "name": "Boiling Crown",
+          "slot": "primary",
+          "sub_area": "boiling-crown",
+          "gates": [
+            "Climb (rim)",
+            "Glide (rim descent)"
+          ]
+        },
+        {
+          "name": "Lava Tubes",
+          "slot": "secondary",
+          "sub_area": "lava-tubes",
+          "gates": []
+        },
+        {
+          "name": "Ash Shrine",
+          "slot": "secondary",
+          "sub_area": "ash-shrine",
+          "gates": []
+        }
+      ]
+    },
+    {
+      "id": "sunscar",
+      "name": "Sunscar Badlands",
+      "band": "18-26",
+      "signature_landmark": "The Starfall Sinkhole",
+      "sub_areas": [
+        {
+          "id": "oasis-town",
+          "name": "Oasis Town",
+          "hub": true,
+          "kind": "town",
+          "role": "Sunscar oasis town: gym, Sunscar Fossil Lab, healing/shops; roads to Cinder Caldera and Canopy Reach.",
+          "links": [
+            "starfall-sinkhole",
+            "sun-tombs",
+            "bone-quarry"
+          ]
+        },
+        {
+          "id": "starfall-sinkhole",
+          "name": "Starfall Sinkhole",
+          "hub": false,
+          "kind": "wild",
+          "role": "The Starfall Sinkhole under the star observatory; primary lair; signature landmark.",
+          "links": [
+            "oasis-town"
+          ]
+        },
+        {
+          "id": "sun-tombs",
+          "name": "Sun-Tombs",
+          "hub": false,
+          "kind": "wild",
+          "role": "The Sun-Tombs; secondary lair.",
+          "links": [
+            "oasis-town"
+          ]
+        },
+        {
+          "id": "bone-quarry",
+          "name": "Bone Quarry",
+          "hub": false,
+          "kind": "wild",
+          "role": "The Bone Quarry/fossil dig/abandoned mine; secondary lair; routes to Cinderworks and Spireward.",
+          "links": [
+            "oasis-town"
+          ]
+        }
+      ],
+      "lairs": [
+        {
+          "name": "Starfall Sinkhole",
+          "slot": "primary",
+          "sub_area": "starfall-sinkhole",
+          "gates": []
+        },
+        {
+          "name": "Sun-Tombs",
+          "slot": "secondary",
+          "sub_area": "sun-tombs",
+          "gates": []
+        },
+        {
+          "name": "Bone Quarry",
+          "slot": "secondary",
+          "sub_area": "bone-quarry",
+          "gates": []
+        }
+      ]
+    },
+    {
+      "id": "frostveil",
+      "name": "Frostveil Highlands",
+      "band": "28-36",
+      "signature_landmark": "The Aurora Spire",
+      "sub_areas": [
+        {
+          "id": "ice-fishing-town",
+          "name": "Ice-Fishing Town",
+          "hub": true,
+          "kind": "town",
+          "role": "Frostveil ice-fishing town: gym, healing/shops; hot springs; frozen lake.",
+          "links": [
+            "aurora-spire",
+            "ice-caves",
+            "snowbound-ruins"
+          ]
+        },
+        {
+          "id": "aurora-spire",
+          "name": "Aurora Spire",
+          "hub": false,
+          "kind": "wild",
+          "role": "The Aurora Spire glacier peak; primary lair; signature landmark; Climb (glacier shelves).",
+          "links": [
+            "ice-fishing-town"
+          ]
+        },
+        {
+          "id": "ice-caves",
+          "name": "Ice Caves",
+          "hub": false,
+          "kind": "wild",
+          "role": "Ice Caves; secondary lair; fjord coast/boreal forest.",
+          "links": [
+            "ice-fishing-town"
+          ]
+        },
+        {
+          "id": "snowbound-ruins",
+          "name": "Snowbound Ruins",
+          "hub": false,
+          "kind": "wild",
+          "role": "Snowbound Ruins; secondary lair; roads to Glimmerwood, Wayfarer Ruins, Spireward, Skyreach.",
+          "links": [
+            "ice-fishing-town"
+          ]
+        }
+      ],
+      "lairs": [
+        {
+          "name": "Aurora Spire",
+          "slot": "primary",
+          "sub_area": "aurora-spire",
+          "gates": [
+            "Climb (glacier shelves)"
+          ]
+        },
+        {
+          "name": "Ice Caves",
+          "slot": "secondary",
+          "sub_area": "ice-caves",
+          "gates": []
+        },
+        {
+          "name": "Snowbound Ruins",
+          "slot": "secondary",
+          "sub_area": "snowbound-ruins",
+          "gates": []
+        }
+      ]
+    },
+    {
+      "id": "canopy",
+      "name": "Canopy Reach",
+      "band": "24-32",
+      "signature_landmark": "The Tanglefall",
+      "sub_areas": [
+        {
+          "id": "terraced-camp",
+          "name": "Terraced Camp",
+          "hub": true,
+          "kind": "outpost",
+          "role": "Terraced-camp service outpost: healing/shop; terraced farms; roads to Harborline and Sunscar.",
+          "links": [
+            "tanglefall",
+            "canopy-cave",
+            "overgrown-temple"
+          ]
+        },
+        {
+          "id": "tanglefall",
+          "name": "Tanglefall",
+          "hub": false,
+          "kind": "wild",
+          "role": "The Tanglefall waterfall staircase; primary lair; signature landmark.",
+          "links": [
+            "terraced-camp"
+          ]
+        },
+        {
+          "id": "canopy-cave",
+          "name": "Canopy Cave",
+          "hub": false,
+          "kind": "wild",
+          "role": "Canopy Cave; secondary lair.",
+          "links": [
+            "terraced-camp"
+          ]
+        },
+        {
+          "id": "overgrown-temple",
+          "name": "Overgrown Temple",
+          "hub": false,
+          "kind": "wild",
+          "role": "Overgrown Temple; secondary lair.",
+          "links": [
+            "terraced-camp"
+          ]
+        }
+      ],
+      "lairs": [
+        {
+          "name": "Tanglefall",
+          "slot": "primary",
+          "sub_area": "tanglefall",
+          "gates": []
+        },
+        {
+          "name": "Canopy Cave",
+          "slot": "secondary",
+          "sub_area": "canopy-cave",
+          "gates": []
+        },
+        {
+          "name": "Overgrown Temple",
+          "slot": "secondary",
+          "sub_area": "overgrown-temple",
+          "gates": []
+        }
+      ]
+    },
+    {
+      "id": "wayfarer",
+      "name": "Wayfarer Ruins",
+      "band": "34-44",
+      "signature_landmark": "The Written Stair",
+      "sub_areas": [
+        {
+          "id": "dig-camp",
+          "name": "Dig Camp",
+          "hub": true,
+          "kind": "outpost",
+          "role": "Wayfarer Ruins dig-camp service outpost: healing/shop.",
+          "links": [
+            "written-stair",
+            "tombs",
+            "lunar-solar-observatory"
+          ]
+        },
+        {
+          "id": "written-stair",
+          "name": "Written Stair",
+          "hub": false,
+          "kind": "wild",
+          "role": "The Written Stair script ascent to the summit altar; primary lair; signature landmark; roads to Glimmerwood, Frostveil, Spireward.",
+          "links": [
+            "dig-camp"
+          ]
+        },
+        {
+          "id": "tombs",
+          "name": "Tombs",
+          "hub": false,
+          "kind": "wild",
+          "role": "The Tombs; secondary lair; road to Cinder Caldera.",
+          "links": [
+            "dig-camp"
+          ]
+        },
+        {
+          "id": "lunar-solar-observatory",
+          "name": "Lunar/Solar Observatory",
+          "hub": false,
+          "kind": "wild",
+          "role": "Lunar/Solar Observatory terrace; secondary lair; dream/psychic anchor.",
+          "links": [
+            "dig-camp"
+          ]
+        }
+      ],
+      "lairs": [
+        {
+          "name": "Written Stair",
+          "slot": "primary",
+          "sub_area": "written-stair",
+          "gates": []
+        },
+        {
+          "name": "Tombs",
+          "slot": "secondary",
+          "sub_area": "tombs",
+          "gates": []
+        },
+        {
+          "name": "Lunar/Solar Observatory",
+          "slot": "secondary",
+          "sub_area": "lunar-solar-observatory",
+          "gates": []
+        }
+      ]
+    },
+    {
+      "id": "spireward",
+      "name": "Spireward Range",
+      "band": "40-50",
+      "signature_landmark": "The Crown",
+      "sub_areas": [
+        {
+          "id": "south-foot",
+          "name": "South Foot",
+          "hub": true,
+          "kind": "wild",
+          "role": "South Foot approach: First Marker secondary lair; Deepreach entrance post; roads to Cinder Caldera and Wayfarer Ruins.",
+          "links": [
+            "pass"
+          ]
+        },
+        {
+          "id": "pass",
+          "name": "Pass",
+          "hub": false,
+          "kind": "pass",
+          "role": "Spireward Pass: walkable east-west crossing; pass field-healing point; Pass Caves secondary lair; roads to Sunscar, Frostveil, Skyreach.",
+          "links": [
+            "south-foot",
+            "upper-range"
+          ]
+        },
+        {
+          "id": "upper-range",
+          "name": "Upper Range",
+          "hub": false,
+          "kind": "wild",
+          "role": "Upper Range: Climb-gated; Crown Shrine primary lair.",
+          "links": [
+            "pass",
+            "crown"
+          ]
+        },
+        {
+          "id": "crown",
+          "name": "Crown",
+          "hub": false,
+          "kind": "league",
+          "role": "The Crown: highest plateau; League complex, healing/shop; badges gate entry; Climb-gated approach.",
+          "links": [
+            "upper-range"
+          ]
+        }
+      ],
+      "lairs": [
+        {
+          "name": "Crown Shrine",
+          "slot": "primary",
+          "sub_area": "upper-range",
+          "gates": [
+            "Climb (upper range)"
+          ]
+        },
+        {
+          "name": "Pass Caves",
+          "slot": "secondary",
+          "sub_area": "pass",
+          "gates": []
+        },
+        {
+          "name": "First Marker",
+          "slot": "secondary",
+          "sub_area": "south-foot",
+          "gates": []
+        }
+      ]
+    },
+    {
+      "id": "deepreach",
+      "name": "Deepreach",
+      "band": "52-64",
+      "signature_landmark": "The Underthroat",
+      "sub_areas": [
+        {
+          "id": "entrance-post",
+          "name": "Entrance Post",
+          "hub": true,
+          "kind": "outpost",
+          "role": "Entrance research-post service outpost: healing/shop; surface mouth at the Spireward's South Foot.",
+          "links": [
+            "underthroat"
+          ]
+        },
+        {
+          "id": "underthroat",
+          "name": "Underthroat",
+          "hub": false,
+          "kind": "wild",
+          "role": "The Underthroat vertical descent; primary lair; signature landmark; Climb-gated.",
+          "links": [
+            "entrance-post",
+            "crystal-gallery"
+          ]
+        },
+        {
+          "id": "crystal-gallery",
+          "name": "Crystal Gallery",
+          "hub": false,
+          "kind": "wild",
+          "role": "Crystal Gallery; secondary lair; chargestone/limestone crystals.",
+          "links": [
+            "underthroat",
+            "underground-lake",
+            "sealed-ruin"
+          ]
+        },
+        {
+          "id": "underground-lake",
+          "name": "Underground Lake",
+          "hub": false,
+          "kind": "wild",
+          "role": "Underground Lake; secondary lair; flooded levels require Swim/Dive.",
+          "links": [
+            "crystal-gallery"
+          ]
+        },
+        {
+          "id": "sealed-ruin",
+          "name": "Sealed Ruin/Seam Approach",
+          "hub": false,
+          "kind": "wild",
+          "role": "Sealed Ruin and Seam Approach; sealed ruin (route stone); chasm to the Seam (Glide).",
+          "links": [
+            "crystal-gallery"
+          ]
+        }
+      ],
+      "lairs": [
+        {
+          "name": "Underthroat",
+          "slot": "primary",
+          "sub_area": "underthroat",
+          "gates": [
+            "Climb"
+          ]
+        },
+        {
+          "name": "Crystal Gallery",
+          "slot": "secondary",
+          "sub_area": "crystal-gallery",
+          "gates": [
+            "Climb (via Underthroat)"
+          ]
+        },
+        {
+          "name": "Underground Lake",
+          "slot": "secondary",
+          "sub_area": "underground-lake",
+          "gates": [
+            "Climb (via Underthroat)",
+            "Swim/Dive (flooded levels)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "skyreach",
+      "name": "Skyreach Spires",
+      "band": "48-58",
+      "signature_landmark": "The Cloudspire",
+      "sub_areas": [
+        {
+          "id": "cloudspire-observatory",
+          "name": "Cloudspire Observatory",
+          "hub": true,
+          "kind": "observatory",
+          "role": "Cloudspire Observatory: base approach, eighth gym, healing/shop; roads to Frostveil and Spireward.",
+          "links": [
+            "cloudspire",
+            "meteor-field",
+            "sky-ruins"
+          ]
+        },
+        {
+          "id": "cloudspire",
+          "name": "Cloudspire",
+          "hub": false,
+          "kind": "wild",
+          "role": "The Cloudspire wild spire; primary lair; signature landmark; Climb (spires).",
+          "links": [
+            "cloudspire-observatory"
+          ]
+        },
+        {
+          "id": "meteor-field",
+          "name": "Meteor Field",
+          "hub": false,
+          "kind": "wild",
+          "role": "Meteor Field; secondary lair; Glide.",
+          "links": [
+            "cloudspire-observatory"
+          ]
+        },
+        {
+          "id": "sky-ruins",
+          "name": "Sky Ruins",
+          "hub": false,
+          "kind": "wild",
+          "role": "Sky Ruins; secondary lair; Glide.",
+          "links": [
+            "cloudspire-observatory"
+          ]
+        }
+      ],
+      "lairs": [
+        {
+          "name": "Cloudspire",
+          "slot": "primary",
+          "sub_area": "cloudspire",
+          "gates": [
+            "Climb (spires)"
+          ]
+        },
+        {
+          "name": "Meteor Field",
+          "slot": "secondary",
+          "sub_area": "meteor-field",
+          "gates": [
+            "Glide"
+          ]
+        },
+        {
+          "name": "Sky Ruins",
+          "slot": "secondary",
+          "sub_area": "sky-ruins",
+          "gates": [
+            "Glide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tideglass",
+      "name": "Tideglass Archipelago",
+      "band": "36-46",
+      "signature_landmark": "The Tideglass Deep",
+      "sub_areas": [
+        {
+          "id": "fishing-hamlet",
+          "name": "Fishing Hamlet",
+          "hub": true,
+          "kind": "outpost",
+          "role": "Fishing-hamlet service outpost: healing/shop; open-sea arrival.",
+          "links": [
+            "tideglass-deep",
+            "island-shrines",
+            "storm-wreck"
+          ]
+        },
+        {
+          "id": "tideglass-deep",
+          "name": "Tideglass Deep",
+          "hub": false,
+          "kind": "wild",
+          "role": "The Tideglass Deep blue hole/trench; primary lair; signature landmark; Dive.",
+          "links": [
+            "fishing-hamlet"
+          ]
+        },
+        {
+          "id": "island-shrines",
+          "name": "Island Shrines",
+          "hub": false,
+          "kind": "wild",
+          "role": "Island Shrines; secondary lair; Swim/Dive (zone).",
+          "links": [
+            "fishing-hamlet"
+          ]
+        },
+        {
+          "id": "storm-wreck",
+          "name": "Storm-Wreck",
+          "hub": false,
+          "kind": "wild",
+          "role": "Storm-Wreck and storm-island overlook; secondary lair; Swim/Dive (zone); overlook Glide.",
+          "links": [
+            "fishing-hamlet"
+          ]
+        }
+      ],
+      "lairs": [
+        {
+          "name": "Tideglass Deep",
+          "slot": "primary",
+          "sub_area": "tideglass-deep",
+          "gates": [
+            "Swim/Dive (zone)",
+            "Dive (deep water)"
+          ]
+        },
+        {
+          "name": "Island Shrines",
+          "slot": "secondary",
+          "sub_area": "island-shrines",
+          "gates": [
+            "Swim/Dive (zone)"
+          ]
+        },
+        {
+          "name": "Storm-Wreck",
+          "slot": "secondary",
+          "sub_area": "storm-wreck",
+          "gates": [
+            "Swim/Dive (zone)"
+          ]
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "R1",
+      "from_zone": "hearthplain",
+      "from_sub_area": "old-barrow",
+      "to_zone": "glimmerwood",
+      "to_sub_area": "hollowheart",
+      "type": "road",
+      "gates": [],
+      "notes": "streams bridged/forded"
+    },
+    {
+      "id": "R2",
+      "from_zone": "hearthplain",
+      "from_sub_area": "millrace-run",
+      "to_zone": "mirewood",
+      "to_sub_area": "sunken-lock",
+      "type": "road/bridge",
+      "gates": [],
+      "notes": "Millrace river bridge/sluice"
+    },
+    {
+      "id": "R3",
+      "from_zone": "hearthplain",
+      "from_sub_area": "millrace-run",
+      "to_zone": "cinderworks",
+      "to_sub_area": "industrial-town",
+      "type": "road/rail",
+      "gates": [],
+      "notes": "old rail corridor; walkable alongside"
+    },
+    {
+      "id": "R4",
+      "from_zone": "glimmerwood",
+      "from_sub_area": "moss-shrines",
+      "to_zone": "frostveil",
+      "to_sub_area": "snowbound-ruins",
+      "type": "trail",
+      "gates": [],
+      "notes": "road/trail into the snowline"
+    },
+    {
+      "id": "R5",
+      "from_zone": "glimmerwood",
+      "from_sub_area": "moss-shrines",
+      "to_zone": "wayfarer",
+      "to_sub_area": "written-stair",
+      "type": "old road",
+      "gates": [],
+      "notes": "shrine-road up to the plateau"
+    },
+    {
+      "id": "R6",
+      "from_zone": "mirewood",
+      "from_sub_area": "stilt-hamlet",
+      "to_zone": "harborline",
+      "to_sub_area": "market-port",
+      "type": "causeway",
+      "gates": [],
+      "notes": "delta causeway/bridge"
+    },
+    {
+      "id": "R7",
+      "from_zone": "mirewood",
+      "from_sub_area": "bog-sinkhole",
+      "to_zone": "cinderworks",
+      "to_sub_area": "spoil-mines",
+      "type": "trail",
+      "gates": [],
+      "notes": "bog/works edge path"
+    },
+    {
+      "id": "R8",
+      "from_zone": "harborline",
+      "from_sub_area": "sewers-works",
+      "to_zone": "cinderworks",
+      "to_sub_area": "industrial-town",
+      "type": "road/rail",
+      "gates": [],
+      "notes": "works road + rail"
+    },
+    {
+      "id": "R9",
+      "from_zone": "harborline",
+      "from_sub_area": "market-port",
+      "to_zone": "canopy",
+      "to_sub_area": "terraced-camp",
+      "type": "road",
+      "gates": [],
+      "notes": "coastal road"
+    },
+    {
+      "id": "R10",
+      "from_zone": "cinderworks",
+      "from_sub_area": "steamheart",
+      "to_zone": "cinder-caldera",
+      "to_sub_area": "hot-springs-town",
+      "type": "road",
+      "gates": [],
+      "notes": ""
+    },
+    {
+      "id": "R11",
+      "from_zone": "cinderworks",
+      "from_sub_area": "dead-line",
+      "to_zone": "sunscar",
+      "to_sub_area": "bone-quarry",
+      "type": "old rail bed",
+      "gates": [],
+      "notes": "abandoned Dead Line spur"
+    },
+    {
+      "id": "R12",
+      "from_zone": "cinder-caldera",
+      "from_sub_area": "hot-springs-town",
+      "to_zone": "sunscar",
+      "to_sub_area": "oasis-town",
+      "type": "road",
+      "gates": [],
+      "notes": "across the ash fields"
+    },
+    {
+      "id": "R13",
+      "from_zone": "cinder-caldera",
+      "from_sub_area": "hot-springs-town",
+      "to_zone": "spireward",
+      "to_sub_area": "south-foot",
+      "type": "road",
+      "gates": [],
+      "notes": "up to the range's south foot"
+    },
+    {
+      "id": "R14",
+      "from_zone": "cinder-caldera",
+      "from_sub_area": "ash-shrine",
+      "to_zone": "wayfarer",
+      "to_sub_area": "tombs",
+      "type": "old road",
+      "gates": [],
+      "notes": "shrine-road up the plateau"
+    },
+    {
+      "id": "R15",
+      "from_zone": "sunscar",
+      "from_sub_area": "bone-quarry",
+      "to_zone": "spireward",
+      "to_sub_area": "pass",
+      "type": "canyon trail",
+      "gates": [],
+      "notes": ""
+    },
+    {
+      "id": "R16",
+      "from_zone": "sunscar",
+      "from_sub_area": "oasis-town",
+      "to_zone": "canopy",
+      "to_sub_area": "terraced-camp",
+      "type": "road/trail",
+      "gates": [],
+      "notes": ""
+    },
+    {
+      "id": "R17",
+      "from_zone": "frostveil",
+      "from_sub_area": "snowbound-ruins",
+      "to_zone": "wayfarer",
+      "to_sub_area": "written-stair",
+      "type": "high trail",
+      "gates": [],
+      "notes": ""
+    },
+    {
+      "id": "R18",
+      "from_zone": "frostveil",
+      "from_sub_area": "snowbound-ruins",
+      "to_zone": "spireward",
+      "to_sub_area": "pass",
+      "type": "high trail",
+      "gates": [],
+      "notes": ""
+    },
+    {
+      "id": "R19",
+      "from_zone": "frostveil",
+      "from_sub_area": "snowbound-ruins",
+      "to_zone": "skyreach",
+      "to_sub_area": "cloudspire-observatory",
+      "type": "high trail",
+      "gates": [],
+      "notes": "to the Skyreach base"
+    },
+    {
+      "id": "R20",
+      "from_zone": "wayfarer",
+      "from_sub_area": "written-stair",
+      "to_zone": "spireward",
+      "to_sub_area": "south-foot",
+      "type": "old road",
+      "gates": [],
+      "notes": ""
+    },
+    {
+      "id": "R21",
+      "from_zone": "spireward",
+      "from_sub_area": "pass",
+      "to_zone": "skyreach",
+      "to_sub_area": "cloudspire-observatory",
+      "type": "high trail",
+      "gates": [],
+      "notes": "to the Skyreach base"
+    },
+    {
+      "id": "R22",
+      "from_zone": "harborline",
+      "from_sub_area": "market-port",
+      "to_zone": "tideglass",
+      "to_sub_area": "fishing-hamlet",
+      "type": "sea",
+      "gates": [
+        "Swim/Dive"
+      ],
+      "notes": "open-sea crossing; whole-zone gate; no ferry"
+    },
+    {
+      "id": "R23",
+      "from_zone": "spireward",
+      "from_sub_area": "south-foot",
+      "to_zone": "deepreach",
+      "to_sub_area": "entrance-post",
+      "type": "underground",
+      "gates": [],
+      "notes": "surface mouth; Underthroat Climb-gated inside Deepreach"
+    },
+    {
+      "id": "R24",
+      "from_zone": "deepreach",
+      "from_sub_area": "sealed-ruin",
+      "to_zone": "seam",
+      "to_sub_area": "entrance",
+      "type": "chasm",
+      "gates": [
+        "Glide"
+      ],
+      "notes": "chasm crossing to the Seam; Seam layers instanced"
+    }
+  ],
+  "settlements": [
+    {
+      "name": "Harborline",
+      "kind": "city",
+      "zone": "harborline",
+      "sub_area": "market-port",
+      "gym": true,
+      "lab": null,
+      "notes": "Ball Artisan; harbor to Tideglass; city sub-areas Market/Port, Harborlight, Academy/Library, Sewers/Works."
+    },
+    {
+      "name": "Hearthplain starter town",
+      "kind": "town",
+      "zone": "hearthplain",
+      "sub_area": "starter-town",
+      "gym": true,
+      "lab": "The Archivist's archive and starter lab",
+      "notes": "The Hearthmark."
+    },
+    {
+      "name": "Hollowheart treehouse town",
+      "kind": "town",
+      "zone": "glimmerwood",
+      "sub_area": "hollowheart",
+      "gym": true,
+      "lab": null,
+      "notes": "The Canopy Sail (Glide task)."
+    },
+    {
+      "name": "Cinderworks industrial town",
+      "kind": "town",
+      "zone": "cinderworks",
+      "sub_area": "industrial-town",
+      "gym": true,
+      "lab": null,
+      "notes": "Rail station."
+    },
+    {
+      "name": "Cinder Caldera hot-springs town",
+      "kind": "town",
+      "zone": "cinder-caldera",
+      "sub_area": "hot-springs-town",
+      "gym": true,
+      "lab": null,
+      "notes": ""
+    },
+    {
+      "name": "Sunscar oasis town",
+      "kind": "town",
+      "zone": "sunscar",
+      "sub_area": "oasis-town",
+      "gym": true,
+      "lab": "Sunscar Fossil Lab",
+      "notes": ""
+    },
+    {
+      "name": "Frostveil ice-fishing town",
+      "kind": "town",
+      "zone": "frostveil",
+      "sub_area": "ice-fishing-town",
+      "gym": true,
+      "lab": null,
+      "notes": ""
+    },
+    {
+      "name": "Mirewood stilt hamlet",
+      "kind": "outpost",
+      "zone": "mirewood",
+      "sub_area": "stilt-hamlet",
+      "gym": false,
+      "lab": null,
+      "notes": ""
+    },
+    {
+      "name": "Canopy Reach terraced camp",
+      "kind": "outpost",
+      "zone": "canopy",
+      "sub_area": "terraced-camp",
+      "gym": false,
+      "lab": null,
+      "notes": ""
+    },
+    {
+      "name": "Wayfarer Ruins dig camp",
+      "kind": "outpost",
+      "zone": "wayfarer",
+      "sub_area": "dig-camp",
+      "gym": false,
+      "lab": null,
+      "notes": ""
+    },
+    {
+      "name": "Deepreach entrance post",
+      "kind": "outpost",
+      "zone": "deepreach",
+      "sub_area": "entrance-post",
+      "gym": false,
+      "lab": null,
+      "notes": "Surface mouth at the Spireward's South Foot."
+    },
+    {
+      "name": "Tideglass fishing hamlet",
+      "kind": "outpost",
+      "zone": "tideglass",
+      "sub_area": "fishing-hamlet",
+      "gym": false,
+      "lab": null,
+      "notes": "Open-sea arrival."
+    },
+    {
+      "name": "Cloudspire Observatory",
+      "kind": "observatory",
+      "zone": "skyreach",
+      "sub_area": "cloudspire-observatory",
+      "gym": true,
+      "lab": null,
+      "notes": "Research shop (Ability Capsule/Patch and the 21 mints)."
+    },
+    {
+      "name": "The Crown (League complex)",
+      "kind": "league",
+      "zone": "spireward",
+      "sub_area": "crown",
+      "gym": false,
+      "lab": null,
+      "notes": "Fixed 55-70 League challenge; badges gate entry."
+    }
+  ],
+  "labs": [
+    {
+      "name": "The Archivist's archive",
+      "zone": "hearthplain",
+      "sub_area": "starter-town",
+      "instanced": false
+    },
+    {
+      "name": "Harborline Academy",
+      "zone": "harborline",
+      "sub_area": "academy-library",
+      "instanced": false
+    },
+    {
+      "name": "Sunscar Fossil Lab",
+      "zone": "sunscar",
+      "sub_area": "oasis-town",
+      "instanced": false
+    },
+    {
+      "name": "The Glasshouse",
+      "zone": "harborline",
+      "sub_area": "academy-library",
+      "instanced": true
+    }
+  ],
+  "route_stones": [
+    {
+      "zone": "hearthplain",
+      "site": "The Hearthmark",
+      "sub_area": "starter-town",
+      "notes": "Founding-era waystone in the starter town."
+    },
+    {
+      "zone": "glimmerwood",
+      "site": "The Moss Shrines",
+      "sub_area": "moss-shrines",
+      "notes": "Ancient mossy shrines."
+    },
+    {
+      "zone": "mirewood",
+      "site": "The Drowned Bell",
+      "sub_area": "drowned-bell",
+      "notes": "Sunken bog shrine."
+    },
+    {
+      "zone": "harborline",
+      "site": "The Old Cemetery",
+      "sub_area": "academy-library",
+      "notes": "Old burial ground at the city's edge."
+    },
+    {
+      "zone": "cinderworks",
+      "site": "The Works Tunnels",
+      "sub_area": "steamheart",
+      "notes": "Old energy vein under the Steamheart."
+    },
+    {
+      "zone": "cinder-caldera",
+      "site": "The Ash Shrine",
+      "sub_area": "ash-shrine",
+      "notes": "Ancient shrine on the ash fields."
+    },
+    {
+      "zone": "sunscar",
+      "site": "The Sun-Tombs",
+      "sub_area": "sun-tombs",
+      "notes": "Ancient tombs."
+    },
+    {
+      "zone": "frostveil",
+      "site": "The Snowbound Ruins",
+      "sub_area": "snowbound-ruins",
+      "notes": "Ancient ruins in the snowfield."
+    },
+    {
+      "zone": "canopy",
+      "site": "The Overgrown Temple",
+      "sub_area": "overgrown-temple",
+      "notes": "Ancient jungle temple."
+    },
+    {
+      "zone": "wayfarer",
+      "site": "The Written Stair",
+      "sub_area": "written-stair",
+      "notes": "Script-carved ascent."
+    },
+    {
+      "zone": "spireward",
+      "site": "The First Marker",
+      "sub_area": "south-foot",
+      "notes": "Ancient marker at the range's south foot."
+    },
+    {
+      "zone": "deepreach",
+      "site": "The Sealed Ruin",
+      "sub_area": "sealed-ruin",
+      "notes": "Sealed ruin in the deep underdepths."
+    },
+    {
+      "zone": "skyreach",
+      "site": "The Sky Ruins",
+      "sub_area": "sky-ruins",
+      "notes": "Ancient ruins of the sky."
+    },
+    {
+      "zone": "tideglass",
+      "site": "The Island Shrines",
+      "sub_area": "island-shrines",
+      "notes": "Ancient shrines of the archipelago."
+    }
+  ],
+  "field_healing_points": [
+    {
+      "zone": "hearthplain",
+      "site": "The Hearthmark",
+      "sub_area": "starter-town",
+      "position": "at the landmark in the starter town"
+    },
+    {
+      "zone": "glimmerwood",
+      "site": "The Hollowheart",
+      "sub_area": "hollowheart",
+      "position": "at the treehouse town"
+    },
+    {
+      "zone": "mirewood",
+      "site": "The Drowned Bell",
+      "sub_area": "drowned-bell",
+      "position": "at the shrine's approach"
+    },
+    {
+      "zone": "harborline",
+      "site": "The Harborlight",
+      "sub_area": "harborlight",
+      "position": "at the lighthouse"
+    },
+    {
+      "zone": "cinderworks",
+      "site": "The Steamheart",
+      "sub_area": "steamheart",
+      "position": "at the engine tower's base"
+    },
+    {
+      "zone": "cinder-caldera",
+      "site": "The Boiling Crown",
+      "sub_area": "boiling-crown",
+      "position": "at the walkable foot of the rim"
+    },
+    {
+      "zone": "sunscar",
+      "site": "The Starfall Sinkhole",
+      "sub_area": "starfall-sinkhole",
+      "position": "at the sinkhole/observatory rim"
+    },
+    {
+      "zone": "frostveil",
+      "site": "The Aurora Spire",
+      "sub_area": "aurora-spire",
+      "position": "at the foot of the glacier shelves"
+    },
+    {
+      "zone": "canopy",
+      "site": "The Tanglefall",
+      "sub_area": "tanglefall",
+      "position": "at the waterfall-stair foot"
+    },
+    {
+      "zone": "wayfarer",
+      "site": "The Written Stair",
+      "sub_area": "written-stair",
+      "position": "at the stair's foot"
+    },
+    {
+      "zone": "spireward",
+      "site": "The pass field-healing point",
+      "sub_area": "pass",
+      "position": "at the Spireward Pass (fixed)"
+    },
+    {
+      "zone": "deepreach",
+      "site": "The Underthroat",
+      "sub_area": "underthroat",
+      "position": "at the top landing/entrance"
+    },
+    {
+      "zone": "skyreach",
+      "site": "The Cloudspire",
+      "sub_area": "cloudspire",
+      "position": "at the spire's foot (base approach)"
+    },
+    {
+      "zone": "tideglass",
+      "site": "The Tideglass Deep",
+      "sub_area": "tideglass-deep",
+      "position": "at the reef-island shelter"
+    }
+  ],
+  "waypoints": [
+    {
+      "site": "Harborline",
+      "category": "settlement/facility",
+      "zone": "harborline",
+      "sub_area": "market-port"
+    },
+    {
+      "site": "Hearthplain starter town",
+      "category": "settlement/facility",
+      "zone": "hearthplain",
+      "sub_area": "starter-town"
+    },
+    {
+      "site": "Hollowheart treehouse town",
+      "category": "settlement/facility",
+      "zone": "glimmerwood",
+      "sub_area": "hollowheart"
+    },
+    {
+      "site": "Cinderworks industrial town",
+      "category": "settlement/facility",
+      "zone": "cinderworks",
+      "sub_area": "industrial-town"
+    },
+    {
+      "site": "Cinder Caldera hot-springs town",
+      "category": "settlement/facility",
+      "zone": "cinder-caldera",
+      "sub_area": "hot-springs-town"
+    },
+    {
+      "site": "Sunscar oasis town",
+      "category": "settlement/facility",
+      "zone": "sunscar",
+      "sub_area": "oasis-town"
+    },
+    {
+      "site": "Frostveil ice-fishing town",
+      "category": "settlement/facility",
+      "zone": "frostveil",
+      "sub_area": "ice-fishing-town"
+    },
+    {
+      "site": "Mirewood stilt hamlet",
+      "category": "settlement/facility",
+      "zone": "mirewood",
+      "sub_area": "stilt-hamlet"
+    },
+    {
+      "site": "Canopy Reach terraced camp",
+      "category": "settlement/facility",
+      "zone": "canopy",
+      "sub_area": "terraced-camp"
+    },
+    {
+      "site": "Wayfarer Ruins dig camp",
+      "category": "settlement/facility",
+      "zone": "wayfarer",
+      "sub_area": "dig-camp"
+    },
+    {
+      "site": "Deepreach entrance post",
+      "category": "settlement/facility",
+      "zone": "deepreach",
+      "sub_area": "entrance-post"
+    },
+    {
+      "site": "Tideglass fishing hamlet",
+      "category": "settlement/facility",
+      "zone": "tideglass",
+      "sub_area": "fishing-hamlet"
+    },
+    {
+      "site": "Cloudspire Observatory",
+      "category": "settlement/facility",
+      "zone": "skyreach",
+      "sub_area": "cloudspire-observatory"
+    },
+    {
+      "site": "The Crown (League complex)",
+      "category": "settlement/facility",
+      "zone": "spireward",
+      "sub_area": "crown"
+    },
+    {
+      "site": "Quarry Stair",
+      "category": "lair",
+      "zone": "hearthplain",
+      "sub_area": "quarry-stair"
+    },
+    {
+      "site": "Old Barrow",
+      "category": "lair",
+      "zone": "hearthplain",
+      "sub_area": "old-barrow"
+    },
+    {
+      "site": "Millrace Cave",
+      "category": "lair",
+      "zone": "hearthplain",
+      "sub_area": "millrace-run"
+    },
+    {
+      "site": "Root Caves",
+      "category": "lair",
+      "zone": "glimmerwood",
+      "sub_area": "root-caves"
+    },
+    {
+      "site": "Moss Shrines",
+      "category": "lair",
+      "zone": "glimmerwood",
+      "sub_area": "moss-shrines"
+    },
+    {
+      "site": "Haunted Grove",
+      "category": "lair",
+      "zone": "glimmerwood",
+      "sub_area": "haunted-grove"
+    },
+    {
+      "site": "Drowned Bell",
+      "category": "lair",
+      "zone": "mirewood",
+      "sub_area": "drowned-bell"
+    },
+    {
+      "site": "Sunken Lock",
+      "category": "lair",
+      "zone": "mirewood",
+      "sub_area": "sunken-lock"
+    },
+    {
+      "site": "Bog Sinkhole",
+      "category": "lair",
+      "zone": "mirewood",
+      "sub_area": "bog-sinkhole"
+    },
+    {
+      "site": "Sea Caves",
+      "category": "lair",
+      "zone": "harborline",
+      "sub_area": "harborlight"
+    },
+    {
+      "site": "Old Cemetery",
+      "category": "lair",
+      "zone": "harborline",
+      "sub_area": "academy-library"
+    },
+    {
+      "site": "Drowned Tier",
+      "category": "lair",
+      "zone": "harborline",
+      "sub_area": "sewers-works"
+    },
+    {
+      "site": "Works Tunnels",
+      "category": "lair",
+      "zone": "cinderworks",
+      "sub_area": "steamheart"
+    },
+    {
+      "site": "Spoil Mines",
+      "category": "lair",
+      "zone": "cinderworks",
+      "sub_area": "spoil-mines"
+    },
+    {
+      "site": "Dead Line",
+      "category": "lair",
+      "zone": "cinderworks",
+      "sub_area": "dead-line"
+    },
+    {
+      "site": "Boiling Crown",
+      "category": "lair",
+      "zone": "cinder-caldera",
+      "sub_area": "boiling-crown"
+    },
+    {
+      "site": "Lava Tubes",
+      "category": "lair",
+      "zone": "cinder-caldera",
+      "sub_area": "lava-tubes"
+    },
+    {
+      "site": "Ash Shrine",
+      "category": "lair",
+      "zone": "cinder-caldera",
+      "sub_area": "ash-shrine"
+    },
+    {
+      "site": "Starfall Sinkhole",
+      "category": "lair",
+      "zone": "sunscar",
+      "sub_area": "starfall-sinkhole"
+    },
+    {
+      "site": "Sun-Tombs",
+      "category": "lair",
+      "zone": "sunscar",
+      "sub_area": "sun-tombs"
+    },
+    {
+      "site": "Bone Quarry",
+      "category": "lair",
+      "zone": "sunscar",
+      "sub_area": "bone-quarry"
+    },
+    {
+      "site": "Aurora Spire",
+      "category": "lair",
+      "zone": "frostveil",
+      "sub_area": "aurora-spire"
+    },
+    {
+      "site": "Ice Caves",
+      "category": "lair",
+      "zone": "frostveil",
+      "sub_area": "ice-caves"
+    },
+    {
+      "site": "Snowbound Ruins",
+      "category": "lair",
+      "zone": "frostveil",
+      "sub_area": "snowbound-ruins"
+    },
+    {
+      "site": "Tanglefall",
+      "category": "lair",
+      "zone": "canopy",
+      "sub_area": "tanglefall"
+    },
+    {
+      "site": "Canopy Cave",
+      "category": "lair",
+      "zone": "canopy",
+      "sub_area": "canopy-cave"
+    },
+    {
+      "site": "Overgrown Temple",
+      "category": "lair",
+      "zone": "canopy",
+      "sub_area": "overgrown-temple"
+    },
+    {
+      "site": "Written Stair",
+      "category": "lair",
+      "zone": "wayfarer",
+      "sub_area": "written-stair"
+    },
+    {
+      "site": "Tombs",
+      "category": "lair",
+      "zone": "wayfarer",
+      "sub_area": "tombs"
+    },
+    {
+      "site": "Lunar/Solar Observatory",
+      "category": "lair",
+      "zone": "wayfarer",
+      "sub_area": "lunar-solar-observatory"
+    },
+    {
+      "site": "Crown Shrine",
+      "category": "lair",
+      "zone": "spireward",
+      "sub_area": "upper-range"
+    },
+    {
+      "site": "Pass Caves",
+      "category": "lair",
+      "zone": "spireward",
+      "sub_area": "pass"
+    },
+    {
+      "site": "First Marker",
+      "category": "lair",
+      "zone": "spireward",
+      "sub_area": "south-foot"
+    },
+    {
+      "site": "Underthroat",
+      "category": "lair",
+      "zone": "deepreach",
+      "sub_area": "underthroat"
+    },
+    {
+      "site": "Crystal Gallery",
+      "category": "lair",
+      "zone": "deepreach",
+      "sub_area": "crystal-gallery"
+    },
+    {
+      "site": "Underground Lake",
+      "category": "lair",
+      "zone": "deepreach",
+      "sub_area": "underground-lake"
+    },
+    {
+      "site": "Cloudspire",
+      "category": "lair",
+      "zone": "skyreach",
+      "sub_area": "cloudspire"
+    },
+    {
+      "site": "Meteor Field",
+      "category": "lair",
+      "zone": "skyreach",
+      "sub_area": "meteor-field"
+    },
+    {
+      "site": "Sky Ruins",
+      "category": "lair",
+      "zone": "skyreach",
+      "sub_area": "sky-ruins"
+    },
+    {
+      "site": "Tideglass Deep",
+      "category": "lair",
+      "zone": "tideglass",
+      "sub_area": "tideglass-deep"
+    },
+    {
+      "site": "Island Shrines",
+      "category": "lair",
+      "zone": "tideglass",
+      "sub_area": "island-shrines"
+    },
+    {
+      "site": "Storm-Wreck",
+      "category": "lair",
+      "zone": "tideglass",
+      "sub_area": "storm-wreck"
+    },
+    {
+      "site": "The Sealed Ruin",
+      "category": "route stone",
+      "zone": "deepreach",
+      "sub_area": "sealed-ruin"
+    },
+    {
+      "site": "The Harborlight",
+      "category": "signature landmark",
+      "zone": "harborline",
+      "sub_area": "harborlight"
+    },
+    {
+      "site": "The Steamheart",
+      "category": "signature landmark",
+      "zone": "cinderworks",
+      "sub_area": "steamheart"
+    },
+    {
+      "site": "The Seam entrance",
+      "category": "seam entrance",
+      "zone": "deepreach",
+      "sub_area": "sealed-ruin"
+    }
+  ],
+  "field_abilities": [
+    {
+      "ability": "Bike/dash",
+      "task_site": "the Millrace Run",
+      "zone": "hearthplain",
+      "sub_area": "millrace-run",
+      "gates": []
+    },
+    {
+      "ability": "Climb",
+      "task_site": "the Quarry Stair",
+      "zone": "hearthplain",
+      "sub_area": "quarry-stair",
+      "gates": [
+        "Spireward Upper Range and Crown approach (Crown Shrine lair; League complex approach)",
+        "Skyreach's spires (Cloudspire lair; Cloudspire Observatory gym)",
+        "Deepreach's Underthroat descent (Underthroat lair; Crystal Gallery, Underground Lake and Sealed Ruin below it)",
+        "Frostveil's glacier shelves (Aurora Spire lair)",
+        "Cinder Caldera's rim (Boiling Crown lair)"
+      ]
+    },
+    {
+      "ability": "Swim/Dive",
+      "task_site": "the Sunken Lock",
+      "zone": "mirewood",
+      "sub_area": "sunken-lock",
+      "gates": [
+        "Tideglass Archipelago's whole zone (open-sea crossing) and its reef/blue-hole/trench and sea caves (Tideglass Deep, Island Shrines, Storm-Wreck)",
+        "Deepreach's flooded lower levels (Underground Lake)",
+        "Harborline's sea caves (Sea Caves lair)",
+        "the Warp's deep-sea pod"
+      ]
+    },
+    {
+      "ability": "Glide",
+      "task_site": "the Canopy Sail at the Hollowheart",
+      "zone": "glimmerwood",
+      "sub_area": "hollowheart",
+      "gates": [
+        "Skyreach's far sky ruins and Meteor Field (Sky Ruins and Meteor Field lairs)",
+        "Deepreach's chasm crossing to the Seam (Seam entrance)",
+        "Cinder Caldera's rim descent (Boiling Crown sub-area)",
+        "Tideglass's storm-island overlook (Storm-Wreck sub-area)"
+      ]
+    }
+  ],
+  "instanced_interiors": [
+    {
+      "name": "The Glasshouse",
+      "kind": "conservatory",
+      "zone": "harborline",
+      "entrance_sub_area": "academy-library",
+      "notes": "Four curated biomes (savanna, coastal, canyon, polar); eight fixed-level exhibits."
+    },
+    {
+      "name": "The Warp",
+      "kind": "Seam layer",
+      "zone": "deepreach",
+      "entrance_sub_area": "sealed-ruin",
+      "notes": "Ultra Space breach; 10 Ultra Beast wild roots; the deep-sea pod needs Dive."
+    },
+    {
+      "name": "The Rift",
+      "kind": "Seam layer",
+      "zone": "deepreach",
+      "entrance_sub_area": "sealed-ruin",
+      "notes": "Time/space rift; 20 Paradox wild roots."
+    },
+    {
+      "name": "The Inverse",
+      "kind": "Seam layer",
+      "zone": "deepreach",
+      "entrance_sub_area": "sealed-ruin",
+      "notes": "Reverse/otherworld; unique-quest encounters only; no wild roots."
+    }
+  ],
+  "seam": {
+    "name": "The Seam",
+    "band": "60-70",
+    "entrance": {
+      "zone": "deepreach",
+      "sub_area": "sealed-ruin",
+      "gates": [
+        "Glide (chasm)"
+      ],
+      "waypoint": true
+    },
+    "layers": [
+      "The Warp",
+      "The Rift",
+      "The Inverse"
+    ],
+    "shop": "none; Deepreach stocks for it",
+    "note": "The Seam is not a zone; it adds no overworld sub-areas. Its three layers are instanced."
+  },
+  "rail_corridor": {
+    "line": [
+      "Harborline port (Market/Port)",
+      "Mirewood north causeway (Stilt Hamlet/Sunken Lock)",
+      "Hearthplain millrace (Millrace Run)",
+      "Cinderworks works (Industrial Town)"
+    ],
+    "spur": "Cinderworks Dead Line to Sunscar Bone Quarry (abandoned Dead Line spur)",
+    "player_transit": false,
+    "note": "Scenery and walkable corridor only. The line crosses Mirewood because Harborline and Hearthplain do not share a border."
+  }
+}
