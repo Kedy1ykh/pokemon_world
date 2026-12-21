@@ -1,0 +1,65 @@
+{
+  "id": "side.lantern-in-the-flower-glade",
+  "kind": "side",
+  "shape": "mystery",
+  "zoneId": "glimmerwood",
+  "title": "The Lantern in the Flower Glade",
+  "journal": {
+    "lead": "A note in the Hollowheart tells of a lamplighter and a hooded lantern at the edge of the flower glade. The lantern hangs silent, missing its wind-chime."
+  },
+  "leads": [
+    {
+      "id": "hollowheart-note",
+      "kind": "environmental",
+      "source": { "interactionId": "hollowheart-lamplighter-note" }
+    }
+  ],
+  "beats": [
+    {
+      "id": "follow-note",
+      "title": "Follow the note",
+      "goal": "Read the lamplighter's note and find the lantern without its wind-chime in the flower glade.",
+      "objectives": [
+        {
+          "id": "follow-note",
+          "text": "Follow the lamplighter's note",
+          "doneWhen": {
+            "all": [
+              { "flag": "world.lantern.note-read" },
+              { "flag": "world.lantern.lantern-examined" }
+            ]
+          },
+          "assistHint": "Look for the hooded lantern at the edge of the flower glade."
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.lantern-in-the-flower-glade.lantern-found" }
+      ]
+    },
+    {
+      "id": "find-missing",
+      "title": "Find what it is missing",
+      "goal": "Recover the wind-chime from the hollow stump and refit it.",
+      "objectives": [
+        {
+          "id": "find-missing",
+          "text": "Find what the lantern is missing",
+          "doneWhen": {
+            "all": [
+              { "flag": "world.lantern.wind-chime-recovered" },
+              { "flag": "world.lantern.wind-chime-refitted" }
+            ]
+          },
+          "assistHint": "The hollow stump near the glade may hold the lantern's missing piece."
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.lantern-in-the-flower-glade.lantern-lit" }
+      ]
+    }
+  ],
+  "rewards": [
+    { "recordDiscovery": "lamplighter-lantern" },
+    { "setFlag": "side.lantern-in-the-flower-glade.encounter-assist" }
+  ]
+}

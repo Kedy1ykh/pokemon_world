@@ -1,0 +1,10 @@
+{
+  "discoveries": [
+    {
+      "id": "lamplighter-lantern",
+      "title": "The Lamplighter's Lantern",
+      "prose": "The Hollowheart's old lamplighter kept a hooded lantern at the edge of the flower glade, tuned to the wind-chime that hung from its ring. When the chime went silent, the lantern stopped answering the dusk.",
+      "site": { "zoneId": "glimmerwood", "subAreaId": "hollowheart" }
+    }
+  ]
+}

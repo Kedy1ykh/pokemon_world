@@ -1,0 +1,177 @@
+{
+  "interactions": [
+    {
+      "id": "orris-orchard-lead",
+      "target": { "kind": "npc", "castId": "orris" },
+      "event": "interact",
+      "effects": [{ "discoverQuest": "side.orchard-second-harvest" }]
+    },
+    {
+      "id": "orchard-crate-1",
+      "target": { "kind": "object", "objectId": "orchard-seed-crate-1", "site": { "zoneId": "hearthplain", "subAreaId": "millrace-run" } },
+      "event": "interact",
+      "condition": {
+        "all": [
+          { "questStatus": "side.orchard-second-harvest", "status": "active", "beatId": "recover-crates" },
+          { "not": { "flag": "world.orchard.crate.1" } }
+        ]
+      },
+      "effects": [{ "setFlag": "world.orchard.crate.1" }]
+    },
+    {
+      "id": "orchard-crate-2",
+      "target": { "kind": "object", "objectId": "orchard-seed-crate-2", "site": { "zoneId": "hearthplain", "subAreaId": "millrace-run" } },
+      "event": "interact",
+      "condition": {
+        "all": [
+          { "questStatus": "side.orchard-second-harvest", "status": "active", "beatId": "recover-crates" },
+          { "not": { "flag": "world.orchard.crate.2" } }
+        ]
+      },
+      "effects": [{ "setFlag": "world.orchard.crate.2" }]
+    },
+    {
+      "id": "orchard-crate-3",
+      "target": { "kind": "object", "objectId": "orchard-seed-crate-3", "site": { "zoneId": "hearthplain", "subAreaId": "millrace-run" } },
+      "event": "interact",
+      "condition": {
+        "all": [
+          { "questStatus": "side.orchard-second-harvest", "status": "active", "beatId": "recover-crates" },
+          { "not": { "flag": "world.orchard.crate.3" } }
+        ]
+      },
+      "effects": [{ "setFlag": "world.orchard.crate.3" }]
+    },
+    {
+      "id": "orris-orchard-return",
+      "target": { "kind": "npc", "castId": "orris" },
+      "event": "interact",
+      "condition": {
+        "all": [
+          { "questStatus": "side.orchard-second-harvest", "status": "active", "beatId": "return-crates" },
+          { "not": { "flag": "world.orchard.crates-returned" } }
+        ]
+      },
+      "effects": [{ "setFlag": "world.orchard.crates-returned" }]
+    },
+
+    {
+      "id": "hollowheart-lamplighter-note",
+      "target": { "kind": "object", "objectId": "hollowheart-lamplighter-note", "site": { "zoneId": "glimmerwood", "subAreaId": "hollowheart" } },
+      "event": "interact",
+      "effects": [
+        { "discoverQuest": "side.lantern-in-the-flower-glade" },
+        { "setFlag": "world.lantern.note-read" }
+      ]
+    },
+    {
+      "id": "flower-glade-lantern-examine",
+      "target": { "kind": "object", "objectId": "flower-glade-lantern", "site": { "zoneId": "glimmerwood", "subAreaId": "hollowheart" } },
+      "event": "interact",
+      "condition": {
+        "all": [
+          { "questStatus": "side.lantern-in-the-flower-glade", "status": "active", "beatId": "follow-note" },
+          { "not": { "flag": "world.lantern.lantern-examined" } }
+        ]
+      },
+      "effects": [{ "setFlag": "world.lantern.lantern-examined" }]
+    },
+    {
+      "id": "flower-glade-wind-chime",
+      "target": { "kind": "object", "objectId": "flower-glade-hollow-stump", "site": { "zoneId": "glimmerwood", "subAreaId": "hollowheart" } },
+      "event": "interact",
+      "condition": {
+        "all": [
+          {
+            "any": [
+              { "questStatus": "side.lantern-in-the-flower-glade", "status": "active", "beatId": "follow-note" },
+              { "questStatus": "side.lantern-in-the-flower-glade", "status": "active", "beatId": "find-missing" }
+            ]
+          },
+          { "not": { "flag": "world.lantern.wind-chime-recovered" } }
+        ]
+      },
+      "effects": [{ "setFlag": "world.lantern.wind-chime-recovered" }]
+    },
+    {
+      "id": "flower-glade-lantern-refit",
+      "target": { "kind": "object", "objectId": "flower-glade-lantern", "site": { "zoneId": "glimmerwood", "subAreaId": "hollowheart" } },
+      "event": "interact",
+      "condition": {
+        "all": [
+          { "questStatus": "side.lantern-in-the-flower-glade", "status": "active", "beatId": "find-missing" },
+          { "flag": "world.lantern.wind-chime-recovered" },
+          { "not": { "flag": "world.lantern.wind-chime-refitted" } }
+        ]
+      },
+      "effects": [{ "setFlag": "world.lantern.wind-chime-refitted" }]
+    },
+
+    {
+      "id": "orris-siding-lead",
+      "target": { "kind": "npc", "castId": "orris" },
+      "event": "interact",
+      "effects": [{ "discoverQuest": "side.siding-signal" }]
+    },
+    {
+      "id": "siding-lever",
+      "target": { "kind": "object", "objectId": "siding-semaphore-lever", "site": { "zoneId": "hearthplain", "subAreaId": "millrace-run" } },
+      "event": "interact",
+      "condition": {
+        "all": [
+          { "questStatus": "side.siding-signal", "status": "active", "beatId": "free-signal-box" },
+          { "not": { "flag": "world.siding.lever-reset" } }
+        ]
+      },
+      "effects": [{ "setFlag": "world.siding.lever-reset" }]
+    },
+    {
+      "id": "siding-crank",
+      "target": { "kind": "object", "objectId": "siding-signal-crank", "site": { "zoneId": "hearthplain", "subAreaId": "millrace-run" } },
+      "event": "interact",
+      "condition": {
+        "all": [
+          { "questStatus": "side.siding-signal", "status": "active", "beatId": "free-signal-box" },
+          { "not": { "flag": "world.siding.crank-freed" } }
+        ]
+      },
+      "effects": [{ "setFlag": "world.siding.crank-freed" }]
+    },
+    {
+      "id": "dabney-siding",
+      "target": { "kind": "npc", "castId": "dabney" },
+      "event": "interact",
+      "condition": { "questStatus": "side.siding-signal", "status": "active", "beatId": "settle-siding" },
+      "handlerId": "side.siding-signal.miniboss"
+    },
+
+    {
+      "id": "frostveil-winter-guide-articuno",
+      "target": { "kind": "npc", "castId": "hedda" },
+      "event": "interact",
+      "effects": [
+        { "discoverQuest": "legendary.articuno" },
+        { "setFlag": "world.articuno.winter-guide-heard" }
+      ]
+    },
+    {
+      "id": "aurora-keystone-ring-articuno",
+      "target": { "kind": "object", "objectId": "aurora-keystone-ring", "site": { "zoneId": "frostveil", "subAreaId": "aurora-spire" } },
+      "event": "interact",
+      "effects": [
+        { "discoverQuest": "legendary.articuno" },
+        { "setFlag": "world.articuno.keystone-ring-examined" }
+      ]
+    },
+
+    {
+      "id": "starter-town-hearthmark",
+      "target": { "kind": "object", "objectId": "cracked-hearthmark", "site": { "zoneId": "hearthplain", "subAreaId": "starter-town" } },
+      "event": "interact",
+      "effects": [
+        { "discoverQuest": "main.unfinished-bargain" },
+        { "setFlag": "world.main.hearthmark-inspected" }
+      ]
+    }
+  ]
+}

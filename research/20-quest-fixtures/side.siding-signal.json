@@ -1,0 +1,73 @@
+{
+  "id": "side.siding-signal",
+  "kind": "side",
+  "shape": "site-trial",
+  "zoneId": "hearthplain",
+  "title": "The Siding Signal",
+  "journal": {
+    "lead": "Orris says the old Millrace rail siding's signal lamp has gone dark, and a tinker named Dabney has camped there."
+  },
+  "leads": [
+    {
+      "id": "orris-siding-site-trial",
+      "kind": "social",
+      "source": { "interactionId": "orris-siding-lead" }
+    }
+  ],
+  "miniBoss": {
+    "castId": "dabney",
+    "trainerClassId": "tinker",
+    "roster": { "tier": "T1", "variant": "rematch" },
+    "level": 10,
+    "aiTier": "boss"
+  },
+  "beats": [
+    {
+      "id": "free-signal-box",
+      "title": "Free the signal-box",
+      "goal": "Reach the old siding and clear the jammed signal-box.",
+      "objectives": [
+        {
+          "id": "free-signal-box",
+          "text": "Free the siding signal-box",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": ["world.siding.lever-reset", "world.siding.crank-freed"],
+              "n": 2
+            }
+          },
+          "progress": {
+            "flags": ["world.siding.lever-reset", "world.siding.crank-freed"],
+            "target": 2
+          },
+          "assistHint": "Reset the semaphore lever and free the seized signal crank at the old siding."
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.siding-signal.signal-box-freed" }
+      ]
+    },
+    {
+      "id": "settle-siding",
+      "title": "Settle the siding",
+      "goal": "Face Dabney, the siding's tinker, in an optional mini-boss battle.",
+      "objectives": [
+        {
+          "id": "settle-siding",
+          "text": "Settle the siding with Dabney",
+          "doneWhen": { "flag": "world.siding.miniboss-defeated" },
+          "assistHint": "Dabney is camped at the old siding; face the tinker when ready."
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.siding-signal.miniboss-beaten" },
+        { "setFlag": "side.siding-signal.signal-lamp-lit" },
+        { "setFlag": "side.siding-signal.lineside-walk-open" }
+      ],
+      "handlerId": "side.siding-signal.miniboss"
+    }
+  ],
+  "rewards": [
+    { "grantItem": { "itemId": "magnet", "quantity": 1 } }
+  ]
+}
