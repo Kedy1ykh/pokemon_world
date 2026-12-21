@@ -1,0 +1,27 @@
+team_id,cast_id,category,league_order,type,slot,species,form,level,item,ability,nature,move_1,move_2,move_3,move_4,ace
+e4-ghost,hale,elite_four,1,ghost,1,Mimikyu,,55,Life Orb,Disguise,Jolly,play-rough,shadow-claw,shadow-sneak,swords-dance,no
+e4-ghost,hale,elite_four,1,ghost,2,Aegislash,,55,Leftovers,Stance Change,Quiet,shadow-ball,flash-cannon,sacred-sword,kings-shield,no
+e4-ghost,hale,elite_four,1,ghost,3,Chandelure,,55,Life Orb,Flash Fire,Modest,shadow-ball,fire-blast,energy-ball,calm-mind,no
+e4-ghost,hale,elite_four,1,ghost,4,Mismagius,,55,Spell Tag,Levitate,Timid,shadow-ball,dazzling-gleam,thunderbolt,nasty-plot,no
+e4-ghost,hale,elite_four,1,ghost,5,Gengar,,55,Life Orb,Cursed Body,Timid,shadow-ball,sludge-wave,thunderbolt,nasty-plot,yes
+e4-steel,rook,elite_four,2,steel,1,Corviknight,,59,Leftovers,Pressure,Impish,brave-bird,iron-head,body-press,bulk-up,no
+e4-steel,rook,elite_four,2,steel,2,Magnezone,,59,Air Balloon,Magnet Pull,Modest,thunderbolt,flash-cannon,volt-switch,thunder-wave,no
+e4-steel,rook,elite_four,2,steel,3,Excadrill,,59,Life Orb,Mold Breaker,Jolly,earthquake,iron-head,rock-slide,swords-dance,no
+e4-steel,rook,elite_four,2,steel,4,Scizor,,59,Life Orb,Technician,Adamant,bullet-punch,x-scissor,iron-head,swords-dance,no
+e4-steel,rook,elite_four,2,steel,5,Metagross,,59,Life Orb,Clear Body,Adamant,meteor-mash,zen-headbutt,earthquake,agility,yes
+e4-dragon,oriel,elite_four,3,dragon,1,Garchomp,,63,Life Orb,Rough Skin,Jolly,outrage,earthquake,stone-edge,swords-dance,no
+e4-dragon,oriel,elite_four,3,dragon,2,Salamence,,63,Lum Berry,Intimidate,Jolly,outrage,earthquake,fire-blast,dragon-dance,no
+e4-dragon,oriel,elite_four,3,dragon,3,Dragonite,,63,Leftovers,Multiscale,Adamant,outrage,extreme-speed,earthquake,dragon-dance,no
+e4-dragon,oriel,elite_four,3,dragon,4,Haxorus,,63,Focus Sash,Mold Breaker,Jolly,outrage,earthquake,iron-head,dragon-dance,no
+e4-dragon,oriel,elite_four,3,dragon,5,Dragapult,,63,Life Orb,Clear Body,Jolly,dragon-darts,shadow-ball,thunderbolt,dragon-dance,yes
+e4-fairy,linnet,elite_four,4,fairy,1,Grimmsnarl,,67,Light Clay,Prankster,Adamant,play-rough,sucker-punch,bulk-up,reflect,no
+e4-fairy,linnet,elite_four,4,fairy,2,Clefable,,67,Leftovers,Magic Guard,Bold,moonblast,fire-blast,thunderbolt,moonlight,no
+e4-fairy,linnet,elite_four,4,fairy,3,Hatterene,,67,Leftovers,Magic Bounce,Modest,psychic,dazzling-gleam,shadow-ball,calm-mind,no
+e4-fairy,linnet,elite_four,4,fairy,4,Sylveon,,67,Fairy Feather,Pixilate,Modest,moonblast,hyper-voice,psychic,calm-mind,no
+e4-fairy,linnet,elite_four,4,fairy,5,Togekiss,,67,Leftovers,Serene Grace,Timid,air-slash,dazzling-gleam,aura-sphere,nasty-plot,yes
+champion,tarn,champion,5,mixed,1,Rotom,,68,Leftovers,Levitate,Timid,thunderbolt,shadow-ball,volt-switch,nasty-plot,no
+champion,tarn,champion,5,mixed,2,Milotic,,69,Leftovers,Marvel Scale,Bold,surf,ice-beam,dragon-pulse,recover,no
+champion,tarn,champion,5,mixed,3,Lucario,,69,Life Orb,Justified,Timid,aura-sphere,flash-cannon,shadow-ball,nasty-plot,no
+champion,tarn,champion,5,mixed,4,Goodra,,69,Assault Vest,Gooey,Modest,dragon-pulse,flamethrower,thunderbolt,sludge-wave,no
+champion,tarn,champion,5,mixed,5,Volcarona,,69,Heavy-Duty Boots,Flame Body,Timid,bug-buzz,fiery-dance,giga-drain,quiver-dance,no
+champion,tarn,champion,5,mixed,6,Tyranitar,,70,Life Orb,Sand Stream,Adamant,stone-edge,crunch,earthquake,dragon-dance,yes

@@ -1,0 +1,289 @@
+class_id,class_name,tier,variant,slot,species,form,item,level_rule
+ridgewalker,Ridgewalker,T1,base,1,Wooper,,,zone band high - 2
+ridgewalker,Ridgewalker,T1,base,2,Doduo,,,zone band high - 2
+ridgewalker,Ridgewalker,T1,rematch,1,Wooper,,,zone band high
+ridgewalker,Ridgewalker,T1,rematch,2,Doduo,,,zone band high
+ridgewalker,Ridgewalker,T1,rematch,3,Rookidee,,,zone band high
+ridgewalker,Ridgewalker,T2,base,1,Sandshrew,,,zone band high - 2
+ridgewalker,Ridgewalker,T2,base,2,Starly,,,zone band high - 2
+ridgewalker,Ridgewalker,T2,rematch,1,Sandshrew,,,zone band high
+ridgewalker,Ridgewalker,T2,rematch,2,Staravia,,,zone band high
+ridgewalker,Ridgewalker,T2,rematch,3,Rhyhorn,,Soft Sand,zone band high
+ridgewalker,Ridgewalker,T3,base,1,Dwebble,,,zone band high - 2
+ridgewalker,Ridgewalker,T3,base,2,Nosepass,,,zone band high - 2
+ridgewalker,Ridgewalker,T3,base,3,Swinub,,,zone band high - 2
+ridgewalker,Ridgewalker,T3,rematch,1,Dwebble,,,zone band high
+ridgewalker,Ridgewalker,T3,rematch,2,Nosepass,,,zone band high
+ridgewalker,Ridgewalker,T3,rematch,3,Swinub,,,zone band high
+ridgewalker,Ridgewalker,T3,rematch,4,Lileep,,Hard Stone,zone band high
+ridgewalker,Ridgewalker,T4,base,1,Golem,,,zone band high - 2
+ridgewalker,Ridgewalker,T4,base,2,Rhydon,,,zone band high - 2
+ridgewalker,Ridgewalker,T4,base,3,Steelix,,,zone band high - 2
+ridgewalker,Ridgewalker,T4,rematch,1,Golem,,,zone band high
+ridgewalker,Ridgewalker,T4,rematch,2,Rhydon,,,zone band high
+ridgewalker,Ridgewalker,T4,rematch,3,Steelix,,,zone band high
+ridgewalker,Ridgewalker,T4,rematch,4,Aerodactyl,,Hard Stone,zone band high
+campsite-keeper,Campsite keeper,T1,base,1,Lillipup,,,zone band high - 2
+campsite-keeper,Campsite keeper,T1,base,2,Bunnelby,,,zone band high - 2
+campsite-keeper,Campsite keeper,T1,rematch,1,Lillipup,,,zone band high
+campsite-keeper,Campsite keeper,T1,rematch,2,Bunnelby,,,zone band high
+campsite-keeper,Campsite keeper,T1,rematch,3,Deerling,,,zone band high
+campsite-keeper,Campsite keeper,T2,base,1,Lillipup,,,zone band high - 2
+campsite-keeper,Campsite keeper,T2,base,2,Bunnelby,,,zone band high - 2
+campsite-keeper,Campsite keeper,T2,rematch,1,Herdier,,,zone band high
+campsite-keeper,Campsite keeper,T2,rematch,2,Bunnelby,,,zone band high
+campsite-keeper,Campsite keeper,T2,rematch,3,Deerling,,Silk Scarf,zone band high
+campsite-keeper,Campsite keeper,T3,base,1,Bidoof,,,zone band high - 2
+campsite-keeper,Campsite keeper,T3,base,2,Bunnelby,,,zone band high - 2
+campsite-keeper,Campsite keeper,T3,base,3,Applin,,,zone band high - 2
+campsite-keeper,Campsite keeper,T3,rematch,1,Bibarel,,,zone band high
+campsite-keeper,Campsite keeper,T3,rematch,2,Diggersby,,,zone band high
+campsite-keeper,Campsite keeper,T3,rematch,3,Applin,,,zone band high
+campsite-keeper,Campsite keeper,T3,rematch,4,Bounsweet,,Miracle Seed,zone band high
+campsite-keeper,Campsite keeper,T4,base,1,Lillipup,,,zone band high - 2
+campsite-keeper,Campsite keeper,T4,base,2,Deerling,,,zone band high - 2
+campsite-keeper,Campsite keeper,T4,base,3,Skwovet,,,zone band high - 2
+campsite-keeper,Campsite keeper,T4,rematch,1,Stoutland,,,zone band high
+campsite-keeper,Campsite keeper,T4,rematch,2,Sawsbuck,,,zone band high
+campsite-keeper,Campsite keeper,T4,rematch,3,Greedent,,,zone band high
+campsite-keeper,Campsite keeper,T4,rematch,4,Dubwool,,Silk Scarf,zone band high
+angler,Angler,T1,base,1,Magikarp,,,zone band high - 2
+angler,Angler,T1,base,2,Goldeen,,,zone band high - 2
+angler,Angler,T1,rematch,1,Magikarp,,,zone band high
+angler,Angler,T1,rematch,2,Goldeen,,,zone band high
+angler,Angler,T1,rematch,3,Barboach,,,zone band high
+angler,Angler,T2,base,1,Tympole,,,zone band high - 2
+angler,Angler,T2,base,2,Tentacool,,,zone band high - 2
+angler,Angler,T2,rematch,1,Tympole,,,zone band high
+angler,Angler,T2,rematch,2,Tentacool,,,zone band high
+angler,Angler,T2,rematch,3,Wishiwashi,,Mystic Water,zone band high
+angler,Angler,T3,base,1,Gyarados,,,zone band high - 2
+angler,Angler,T3,base,2,Tentacruel,,,zone band high - 2
+angler,Angler,T3,base,3,Poliwhirl,,,zone band high - 2
+angler,Angler,T3,rematch,1,Gyarados,,,zone band high
+angler,Angler,T3,rematch,2,Tentacruel,,,zone band high
+angler,Angler,T3,rematch,3,Poliwhirl,,,zone band high
+angler,Angler,T3,rematch,4,Tympole,,Mystic Water,zone band high
+angler,Angler,T4,base,1,Walrein,,,zone band high - 2
+angler,Angler,T4,base,2,Kabutops,,,zone band high - 2
+angler,Angler,T4,base,3,Omastar,,,zone band high - 2
+angler,Angler,T4,rematch,1,Walrein,,,zone band high
+angler,Angler,T4,rematch,2,Kabutops,,,zone band high
+angler,Angler,T4,rematch,3,Omastar,,,zone band high
+angler,Angler,T4,rematch,4,Carracosta,,Mystic Water,zone band high
+concord-surveyor,Concord surveyor,T1,base,1,Electrike,,,zone band high - 2
+concord-surveyor,Concord surveyor,T1,base,2,Mareep,,,zone band high - 2
+concord-surveyor,Concord surveyor,T1,rematch,1,Electrike,,,zone band high
+concord-surveyor,Concord surveyor,T1,rematch,2,Mareep,,,zone band high
+concord-surveyor,Concord surveyor,T1,rematch,3,Wooper,,,zone band high
+concord-surveyor,Concord surveyor,T2,base,1,Magnemite,,,zone band high - 2
+concord-surveyor,Concord surveyor,T2,base,2,Shinx,,,zone band high - 2
+concord-surveyor,Concord surveyor,T2,rematch,1,Magnemite,,,zone band high
+concord-surveyor,Concord surveyor,T2,rematch,2,Luxio,,,zone band high
+concord-surveyor,Concord surveyor,T2,rematch,3,Voltorb,,Magnet,zone band high
+concord-surveyor,Concord surveyor,T3,base,1,Boltund,,,zone band high - 2
+concord-surveyor,Concord surveyor,T3,base,2,Lanturn,,,zone band high - 2
+concord-surveyor,Concord surveyor,T3,base,3,Morpeko,,,zone band high - 2
+concord-surveyor,Concord surveyor,T3,rematch,1,Boltund,,,zone band high
+concord-surveyor,Concord surveyor,T3,rematch,2,Lanturn,,,zone band high
+concord-surveyor,Concord surveyor,T3,rematch,3,Morpeko,,,zone band high
+concord-surveyor,Concord surveyor,T3,rematch,4,Golett,,Soft Sand,zone band high
+concord-surveyor,Concord surveyor,T4,base,1,Manectric,,,zone band high - 2
+concord-surveyor,Concord surveyor,T4,base,2,Ampharos,,,zone band high - 2
+concord-surveyor,Concord surveyor,T4,base,3,Morpeko,,,zone band high - 2
+concord-surveyor,Concord surveyor,T4,rematch,1,Manectric,,,zone band high
+concord-surveyor,Concord surveyor,T4,rematch,2,Ampharos,,,zone band high
+concord-surveyor,Concord surveyor,T4,rematch,3,Morpeko,,,zone band high
+concord-surveyor,Concord surveyor,T4,rematch,4,Arctozolt,,Magnet,zone band high
+archive-student,Archive student,T1,base,1,Drowzee,,,zone band high - 2
+archive-student,Archive student,T1,base,2,Togepi,,,zone band high - 2
+archive-student,Archive student,T1,rematch,1,Drowzee,,,zone band high
+archive-student,Archive student,T1,rematch,2,Togepi,,,zone band high
+archive-student,Archive student,T1,rematch,3,Slowpoke,,,zone band high
+archive-student,Archive student,T2,base,1,Spoink,,,zone band high - 2
+archive-student,Archive student,T2,base,2,Snubbull,,,zone band high - 2
+archive-student,Archive student,T2,rematch,1,Spoink,,,zone band high
+archive-student,Archive student,T2,rematch,2,Snubbull,,,zone band high
+archive-student,Archive student,T2,rematch,3,Klefki,,Metal Coat,zone band high
+archive-student,Archive student,T3,base,1,Kadabra,,,zone band high - 2
+archive-student,Archive student,T3,base,2,Kirlia,,,zone band high - 2
+archive-student,Archive student,T3,base,3,Gothita,,,zone band high - 2
+archive-student,Archive student,T3,rematch,1,Kadabra,,,zone band high
+archive-student,Archive student,T3,rematch,2,Gardevoir,,,zone band high
+archive-student,Archive student,T3,rematch,3,Gothorita,,,zone band high
+archive-student,Archive student,T3,rematch,4,Solosis,,Twisted Spoon,zone band high
+archive-student,Archive student,T4,base,1,Reuniclus,,,zone band high - 2
+archive-student,Archive student,T4,base,2,Meowstic,,,zone band high - 2
+archive-student,Archive student,T4,base,3,Metagross,,,zone band high - 2
+archive-student,Archive student,T4,rematch,1,Reuniclus,,,zone band high
+archive-student,Archive student,T4,rematch,2,Meowstic,,,zone band high
+archive-student,Archive student,T4,rematch,3,Metagross,,,zone band high
+archive-student,Archive student,T4,rematch,4,Bronzong,,Metal Coat,zone band high
+field-naturalist,Field naturalist,T1,base,1,Caterpie,,,zone band high - 2
+field-naturalist,Field naturalist,T1,base,2,Weedle,,,zone band high - 2
+field-naturalist,Field naturalist,T1,rematch,1,Butterfree,,,zone band high
+field-naturalist,Field naturalist,T1,rematch,2,Beedrill,,,zone band high
+field-naturalist,Field naturalist,T1,rematch,3,Wurmple,,,zone band high
+field-naturalist,Field naturalist,T2,base,1,Starly,,,zone band high - 2
+field-naturalist,Field naturalist,T2,base,2,Cacnea,,,zone band high - 2
+field-naturalist,Field naturalist,T2,rematch,1,Staravia,,,zone band high
+field-naturalist,Field naturalist,T2,rematch,2,Cacnea,,,zone band high
+field-naturalist,Field naturalist,T2,rematch,3,Sprigatito,,Miracle Seed,zone band high
+field-naturalist,Field naturalist,T3,base,1,Scyther,,,zone band high - 2
+field-naturalist,Field naturalist,T3,base,2,Heracross,,,zone band high - 2
+field-naturalist,Field naturalist,T3,base,3,Gloom,,,zone band high - 2
+field-naturalist,Field naturalist,T3,rematch,1,Scyther,,,zone band high
+field-naturalist,Field naturalist,T3,rematch,2,Heracross,,,zone band high
+field-naturalist,Field naturalist,T3,rematch,3,Gloom,,,zone band high
+field-naturalist,Field naturalist,T3,rematch,4,Pinsir,,Silver Powder,zone band high
+field-naturalist,Field naturalist,T4,base,1,Corviknight,,,zone band high - 2
+field-naturalist,Field naturalist,T4,base,2,Crustle,,,zone band high - 2
+field-naturalist,Field naturalist,T4,base,3,Abomasnow,,,zone band high - 2
+field-naturalist,Field naturalist,T4,rematch,1,Corviknight,,,zone band high
+field-naturalist,Field naturalist,T4,rematch,2,Crustle,,,zone band high
+field-naturalist,Field naturalist,T4,rematch,3,Abomasnow,,,zone band high
+field-naturalist,Field naturalist,T4,rematch,4,Noivern,,Sharp Beak,zone band high
+relic-collector,Relic collector,T1,base,1,Anorith,,,zone band high - 2
+relic-collector,Relic collector,T1,base,2,Poltchageist,,,zone band high - 2
+relic-collector,Relic collector,T1,rematch,1,Anorith,,,zone band high
+relic-collector,Relic collector,T1,rematch,2,Poltchageist,,,zone band high
+relic-collector,Relic collector,T1,rematch,3,Wooper,,,zone band high
+relic-collector,Relic collector,T2,base,1,Litwick,,,zone band high - 2
+relic-collector,Relic collector,T2,base,2,Dwebble,,,zone band high - 2
+relic-collector,Relic collector,T2,rematch,1,Litwick,,,zone band high
+relic-collector,Relic collector,T2,rematch,2,Dwebble,,,zone band high
+relic-collector,Relic collector,T2,rematch,3,Drilbur,,Soft Sand,zone band high
+relic-collector,Relic collector,T3,base,1,Spiritomb,,,zone band high - 2
+relic-collector,Relic collector,T3,base,2,Dhelmise,,,zone band high - 2
+relic-collector,Relic collector,T3,base,3,Golett,,,zone band high - 2
+relic-collector,Relic collector,T3,rematch,1,Spiritomb,,,zone band high
+relic-collector,Relic collector,T3,rematch,2,Dhelmise,,,zone band high
+relic-collector,Relic collector,T3,rematch,3,Golett,,,zone band high
+relic-collector,Relic collector,T3,rematch,4,Mimikyu,,Spell Tag,zone band high
+relic-collector,Relic collector,T4,base,1,Cradily,,,zone band high - 2
+relic-collector,Relic collector,T4,base,2,Kabutops,,,zone band high - 2
+relic-collector,Relic collector,T4,base,3,Aggron,,,zone band high - 2
+relic-collector,Relic collector,T4,rematch,1,Cradily,,,zone band high
+relic-collector,Relic collector,T4,rematch,2,Kabutops,,,zone band high
+relic-collector,Relic collector,T4,rematch,3,Aggron,,,zone band high
+relic-collector,Relic collector,T4,rematch,4,Claydol,,Soft Sand,zone band high
+duelist,Duelist,T1,base,1,Croagunk,,,zone band high - 2
+duelist,Duelist,T1,base,2,Murkrow,,,zone band high - 2
+duelist,Duelist,T1,rematch,1,Croagunk,,,zone band high
+duelist,Duelist,T1,rematch,2,Murkrow,,,zone band high
+duelist,Duelist,T1,rematch,3,Eevee,,,zone band high
+duelist,Duelist,T2,base,1,Houndour,,,zone band high - 2
+duelist,Duelist,T2,base,2,Scraggy,,,zone band high - 2
+duelist,Duelist,T2,rematch,1,Houndour,,,zone band high
+duelist,Duelist,T2,rematch,2,Scraggy,,,zone band high
+duelist,Duelist,T2,rematch,3,Pawniard,,Black Glasses,zone band high
+duelist,Duelist,T3,base,1,Sharpedo,,,zone band high - 2
+duelist,Duelist,T3,base,2,Heracross,,,zone band high - 2
+duelist,Duelist,T3,base,3,Clobbopus,,,zone band high - 2
+duelist,Duelist,T3,rematch,1,Sharpedo,,,zone band high
+duelist,Duelist,T3,rematch,2,Heracross,,,zone band high
+duelist,Duelist,T3,rematch,3,Clobbopus,,,zone band high
+duelist,Duelist,T3,rematch,4,Passimian,,Black Belt,zone band high
+duelist,Duelist,T4,base,1,Pangoro,,,zone band high - 2
+duelist,Duelist,T4,base,2,Scrafty,,,zone band high - 2
+duelist,Duelist,T4,base,3,Mienfoo,,,zone band high - 2
+duelist,Duelist,T4,rematch,1,Pangoro,,,zone band high
+duelist,Duelist,T4,rematch,2,Scrafty,,,zone band high
+duelist,Duelist,T4,rematch,3,Mienshao,,,zone band high
+duelist,Duelist,T4,rematch,4,Hawlucha,,Black Belt,zone band high
+road-carrier,Road carrier,T1,base,1,Pidgey,,,zone band high - 2
+road-carrier,Road carrier,T1,base,2,Pikipek,,,zone band high - 2
+road-carrier,Road carrier,T1,rematch,1,Pidgey,,,zone band high
+road-carrier,Road carrier,T1,rematch,2,Pikipek,,,zone band high
+road-carrier,Road carrier,T1,rematch,3,Rookidee,,,zone band high
+road-carrier,Road carrier,T2,base,1,Starly,,,zone band high - 2
+road-carrier,Road carrier,T2,base,2,Pidove,,,zone band high - 2
+road-carrier,Road carrier,T2,rematch,1,Staravia,,,zone band high
+road-carrier,Road carrier,T2,rematch,2,Pidove,,,zone band high
+road-carrier,Road carrier,T2,rematch,3,Spearow,,Silk Scarf,zone band high
+road-carrier,Road carrier,T3,base,1,Staravia,,,zone band high - 2
+road-carrier,Road carrier,T3,base,2,Noctowl,,,zone band high - 2
+road-carrier,Road carrier,T3,base,3,Corvisquire,,,zone band high - 2
+road-carrier,Road carrier,T3,rematch,1,Staravia,,,zone band high
+road-carrier,Road carrier,T3,rematch,2,Noctowl,,,zone band high
+road-carrier,Road carrier,T3,rematch,3,Corvisquire,,,zone band high
+road-carrier,Road carrier,T3,rematch,4,Cramorant,,Sharp Beak,zone band high
+road-carrier,Road carrier,T4,base,1,Skarmory,,,zone band high - 2
+road-carrier,Road carrier,T4,base,2,Noctowl,,,zone band high - 2
+road-carrier,Road carrier,T4,base,3,Pelipper,,,zone band high - 2
+road-carrier,Road carrier,T4,rematch,1,Skarmory,,,zone band high
+road-carrier,Road carrier,T4,rematch,2,Noctowl,,,zone band high
+road-carrier,Road carrier,T4,rematch,3,Pelipper,,,zone band high
+road-carrier,Road carrier,T4,rematch,4,Noivern,,Sharp Beak,zone band high
+storyteller,Storyteller,T1,base,1,Drowzee,,,zone band high - 2
+storyteller,Storyteller,T1,base,2,Frillish,,,zone band high - 2
+storyteller,Storyteller,T1,rematch,1,Drowzee,,,zone band high
+storyteller,Storyteller,T1,rematch,2,Frillish,,,zone band high
+storyteller,Storyteller,T1,rematch,3,Exeggcute,,,zone band high
+storyteller,Storyteller,T2,base,1,Litwick,,,zone band high - 2
+storyteller,Storyteller,T2,base,2,Spoink,,,zone band high - 2
+storyteller,Storyteller,T2,rematch,1,Litwick,,,zone band high
+storyteller,Storyteller,T2,rematch,2,Spoink,,,zone band high
+storyteller,Storyteller,T2,rematch,3,Klefki,,Metal Coat,zone band high
+storyteller,Storyteller,T3,base,1,Mimikyu,,,zone band high - 2
+storyteller,Storyteller,T3,base,2,Spiritomb,,,zone band high - 2
+storyteller,Storyteller,T3,base,3,Dhelmise,,,zone band high - 2
+storyteller,Storyteller,T3,rematch,1,Mimikyu,,,zone band high
+storyteller,Storyteller,T3,rematch,2,Spiritomb,,,zone band high
+storyteller,Storyteller,T3,rematch,3,Dhelmise,,,zone band high
+storyteller,Storyteller,T3,rematch,4,Sinistea,,Spell Tag,zone band high
+storyteller,Storyteller,T4,base,1,Gardevoir,,,zone band high - 2
+storyteller,Storyteller,T4,base,2,Drifblim,,,zone band high - 2
+storyteller,Storyteller,T4,base,3,Sableye,,,zone band high - 2
+storyteller,Storyteller,T4,rematch,1,Gardevoir,,,zone band high
+storyteller,Storyteller,T4,rematch,2,Drifblim,,,zone band high
+storyteller,Storyteller,T4,rematch,3,Sableye,,,zone band high
+storyteller,Storyteller,T4,rematch,4,Bronzong,,Metal Coat,zone band high
+shrine-pilgrim,Shrine pilgrim,T1,base,1,Bellsprout,,,zone band high - 2
+shrine-pilgrim,Shrine pilgrim,T1,base,2,Budew,,,zone band high - 2
+shrine-pilgrim,Shrine pilgrim,T1,rematch,1,Bellsprout,,,zone band high
+shrine-pilgrim,Shrine pilgrim,T1,rematch,2,Budew,,,zone band high
+shrine-pilgrim,Shrine pilgrim,T1,rematch,3,Cottonee,,,zone band high
+shrine-pilgrim,Shrine pilgrim,T2,base,1,Cacnea,,,zone band high - 2
+shrine-pilgrim,Shrine pilgrim,T2,base,2,Capsakid,,,zone band high - 2
+shrine-pilgrim,Shrine pilgrim,T2,rematch,1,Cacnea,,,zone band high
+shrine-pilgrim,Shrine pilgrim,T2,rematch,2,Capsakid,,,zone band high
+shrine-pilgrim,Shrine pilgrim,T2,rematch,3,Deerling,,Silk Scarf,zone band high
+shrine-pilgrim,Shrine pilgrim,T3,base,1,Breloom,,,zone band high - 2
+shrine-pilgrim,Shrine pilgrim,T3,base,2,Vileplume,,,zone band high - 2
+shrine-pilgrim,Shrine pilgrim,T3,base,3,Hatenna,,,zone band high - 2
+shrine-pilgrim,Shrine pilgrim,T3,rematch,1,Breloom,,,zone band high
+shrine-pilgrim,Shrine pilgrim,T3,rematch,2,Vileplume,,,zone band high
+shrine-pilgrim,Shrine pilgrim,T3,rematch,3,Hattrem,,,zone band high
+shrine-pilgrim,Shrine pilgrim,T3,rematch,4,Morgrem,,Black Glasses,zone band high
+shrine-pilgrim,Shrine pilgrim,T4,base,1,Abomasnow,,,zone band high - 2
+shrine-pilgrim,Shrine pilgrim,T4,base,2,Clefable,,,zone band high - 2
+shrine-pilgrim,Shrine pilgrim,T4,base,3,Gardevoir,,,zone band high - 2
+shrine-pilgrim,Shrine pilgrim,T4,rematch,1,Abomasnow,,,zone band high
+shrine-pilgrim,Shrine pilgrim,T4,rematch,2,Clefable,,,zone band high
+shrine-pilgrim,Shrine pilgrim,T4,rematch,3,Gardevoir,,,zone band high
+shrine-pilgrim,Shrine pilgrim,T4,rematch,4,Mawile,,Metal Coat,zone band high
+tinker,Tinker,T1,base,1,Totodile,,,zone band high - 2
+tinker,Tinker,T1,base,2,Mareep,,,zone band high - 2
+tinker,Tinker,T1,rematch,1,Totodile,,,zone band high
+tinker,Tinker,T1,rematch,2,Mareep,,,zone band high
+tinker,Tinker,T1,rematch,3,Krabby,,,zone band high
+tinker,Tinker,T2,base,1,Frogadier,,,zone band high - 2
+tinker,Tinker,T2,base,2,Magnemite,,,zone band high - 2
+tinker,Tinker,T2,rematch,1,Frogadier,,,zone band high
+tinker,Tinker,T2,rematch,2,Magnemite,,,zone band high
+tinker,Tinker,T2,rematch,3,Luxio,,Magnet,zone band high
+tinker,Tinker,T3,base,1,Lanturn,,,zone band high - 2
+tinker,Tinker,T3,base,2,Boltund,,,zone band high - 2
+tinker,Tinker,T3,base,3,Porygon,,,zone band high - 2
+tinker,Tinker,T3,rematch,1,Lanturn,,,zone band high
+tinker,Tinker,T3,rematch,2,Boltund,,,zone band high
+tinker,Tinker,T3,rematch,3,Porygon,,,zone band high
+tinker,Tinker,T3,rematch,4,Starmie,,Mystic Water,zone band high
+tinker,Tinker,T4,base,1,Manectric,,,zone band high - 2
+tinker,Tinker,T4,base,2,Ampharos,,,zone band high - 2
+tinker,Tinker,T4,base,3,Eelektross,,,zone band high - 2
+tinker,Tinker,T4,rematch,1,Manectric,,,zone band high
+tinker,Tinker,T4,rematch,2,Ampharos,,,zone band high
+tinker,Tinker,T4,rematch,3,Eelektross,,,zone band high
+tinker,Tinker,T4,rematch,4,Boltund,,Magnet,zone band high

@@ -1,0 +1,7 @@
+team_id,cast_id,category,slot,species,form,level,item,ability,nature,move_1,move_2,move_3,move_4,ace
+field-lead,concord-field-lead,field_lead,1,Galvantula,,46,Focus Sash,Compound Eyes,Timid,discharge,bug-buzz,sticky-web,thunder-wave,no
+field-lead,concord-field-lead,field_lead,2,Crobat,,46,Sharp Beak,Inner Focus,Jolly,brave-bird,cross-poison,u-turn,taunt,no
+field-lead,concord-field-lead,field_lead,3,Gyarados,,47,Life Orb,Intimidate,Jolly,waterfall,earthquake,ice-fang,dragon-dance,no
+field-lead,concord-field-lead,field_lead,4,Steelix,,47,Leftovers,Rock Head,Impish,earthquake,iron-head,stealth-rock,curse,no
+field-lead,concord-field-lead,field_lead,5,Conkeldurr,,48,Flame Orb,Guts,Adamant,drain-punch,stone-edge,knock-off,bulk-up,no
+field-lead,concord-field-lead,field_lead,6,Copperajah,,48,Life Orb,Sheer Force,Adamant,heavy-slam,earthquake,play-rough,stealth-rock,yes

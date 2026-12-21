@@ -1,0 +1,33 @@
+team_id,cast_id,venue_zone,venue_site,gym_type,team_level,slot,species,form,level,item,ability,nature,move_1,move_2,move_3,move_4,ace
+gym-hearthplain,marlow,Hearthplain,Hearthplain starter town,normal,10,1,Lillipup,,10,Oran Berry,Vital Spirit,Adamant,tackle,leer,bite,work-up,no
+gym-hearthplain,marlow,Hearthplain,Hearthplain starter town,normal,10,2,Wooloo,,10,Oran Berry,Fluffy,Impish,tackle,growl,defense-curl,copycat,no
+gym-hearthplain,marlow,Hearthplain,Hearthplain starter town,normal,10,3,Eevee,,10,Silk Scarf,Adaptability,Jolly,tackle,growl,sand-attack,quick-attack,yes
+gym-glimmerwood,tansy,Glimmerwood,Hollowheart treehouse town,bug,14,1,Butterfree,,14,Sitrus Berry,Compound Eyes,Timid,confusion,gust,poison-powder,sleep-powder,no
+gym-glimmerwood,tansy,Glimmerwood,Hollowheart treehouse town,bug,14,2,Beautifly,,14,Sitrus Berry,Swarm,Modest,absorb,gust,stun-spore,morning-sun,no
+gym-glimmerwood,tansy,Glimmerwood,Hollowheart treehouse town,bug,14,3,Beedrill,,14,Silver Powder,Sniper,Jolly,rage,fury-attack,twineedle,focus-energy,yes
+gym-harborline,maren,Harborline,Harborline city,water,18,1,Drizzile,,18,Mystic Water,Torrent,Modest,water-pulse,bind,growl,pound,no
+gym-harborline,maren,Harborline,Harborline city,water,18,2,Qwilfish,,18,Black Sludge,Intimidate,Adamant,water-gun,minimize,fell-stinger,harden,no
+gym-harborline,maren,Harborline,Harborline city,water,18,3,Alomomola,,18,Leftovers,Regenerator,Bold,wide-guard,aqua-jet,aqua-ring,play-nice,no
+gym-harborline,maren,Harborline,Harborline city,water,18,4,Wartortle,,18,Mystic Water,Torrent,Modest,water-pulse,bite,rapid-spin,tackle,yes
+gym-cinderworks,kett,Cinderworks,Cinderworks industrial town,electric,22,1,Luxio,,22,Magnet,Intimidate,Adamant,spark,bite,charge,leer,no
+gym-cinderworks,kett,Cinderworks,Cinderworks industrial town,electric,22,2,Magnemite,,22,Eviolite,Sturdy,Modest,spark,gyro-ball,electro-ball,thunder-wave,no
+gym-cinderworks,kett,Cinderworks,Cinderworks industrial town,electric,22,3,Togedemaru,,22,Rocky Helmet,Iron Barbs,Adamant,thunder-shock,fell-stinger,charge,defense-curl,no
+gym-cinderworks,kett,Cinderworks,Cinderworks industrial town,electric,22,4,Raichu,,22,Life Orb,Static,Timid,thunderbolt,agility,charm,discharge,yes
+gym-sunscar,bram,Sunscar Badlands,Sunscar oasis town,ground,26,1,Mudbray,,26,Eviolite,Stamina,Impish,bulldoze,stomp,strength,counter,no
+gym-sunscar,bram,Sunscar Badlands,Sunscar oasis town,ground,26,2,Donphan,,26,Soft Sand,Sturdy,Adamant,bulldoze,knock-off,assurance,rollout,no
+gym-sunscar,bram,Sunscar Badlands,Sunscar oasis town,ground,26,3,Hippopotas,,26,Eviolite,Sand Stream,Impish,dig,crunch,sand-tomb,sandstorm,no
+gym-sunscar,bram,Sunscar Badlands,Sunscar oasis town,ground,26,4,Dugtrio,Alolan,26,Soft Sand,Tangling Hair,Jolly,iron-head,bulldoze,sucker-punch,mud-slap,yes
+gym-cinder-caldera,rhea,Cinder Caldera,Cinder Caldera hot-springs town,fire,28,1,Magby,,28,Eviolite,Flame Body,Adamant,fire-punch,flame-wheel,confuse-ray,scary-face,no
+gym-cinder-caldera,rhea,Cinder Caldera,Cinder Caldera hot-springs town,fire,28,2,Torkoal,,28,Heat Rock,Drought,Bold,lava-plume,flame-wheel,protect,clear-smog,no
+gym-cinder-caldera,rhea,Cinder Caldera,Cinder Caldera hot-springs town,fire,28,3,Growlithe,Hisuian,28,Eviolite,Intimidate,Adamant,fire-fang,flame-wheel,bite,retaliate,no
+gym-cinder-caldera,rhea,Cinder Caldera,Cinder Caldera hot-springs town,fire,28,4,Ceruledge,,28,Charcoal,Flash Fire,Adamant,incinerate,flame-charge,night-shade,will-o-wisp,yes
+gym-frostveil,niv,Frostveil Highlands,Frostveil ice-fishing town,ice,36,1,Ninetales,Alolan,36,Light Clay,Snow Warning,Timid,blizzard,aurora-beam,aurora-veil,confuse-ray,no
+gym-frostveil,niv,Frostveil Highlands,Frostveil ice-fishing town,ice,36,2,Sandslash,Alolan,36,Never-Melt Ice,Slush Rush,Adamant,blizzard,icicle-crash,iron-head,slash,no
+gym-frostveil,niv,Frostveil Highlands,Frostveil ice-fishing town,ice,36,3,Darmanitan,Galarian,36,Choice Scarf,Gorilla Tactics,Jolly,ice-punch,ice-fang,headbutt,uproar,no
+gym-frostveil,niv,Frostveil Highlands,Frostveil ice-fishing town,ice,36,4,Lapras,,36,Leftovers,Water Absorb,Modest,ice-beam,surf,confuse-ray,ice-shard,no
+gym-frostveil,niv,Frostveil Highlands,Frostveil ice-fishing town,ice,36,5,Mamoswine,,36,Life Orb,Thick Fat,Adamant,earthquake,ice-shard,ancient-power,mist,yes
+gym-cloudspire,ciel,Skyreach Spires,Cloudspire Observatory,psychic,58,1,Alakazam,,58,Life Orb,Magic Guard,Timid,psychic,calm-mind,shadow-ball,energy-ball,no
+gym-cloudspire,ciel,Skyreach Spires,Cloudspire Observatory,psychic,58,2,Reuniclus,,58,Leftovers,Magic Guard,Modest,psychic,focus-blast,shadow-ball,recover,no
+gym-cloudspire,ciel,Skyreach Spires,Cloudspire Observatory,psychic,58,3,Bronzong,,58,Leftovers,Levitate,Relaxed,gyro-ball,heavy-slam,psychic,stealth-rock,no
+gym-cloudspire,ciel,Skyreach Spires,Cloudspire Observatory,psychic,58,4,Sigilyph,,58,Twisted Spoon,Magic Guard,Timid,air-slash,psychic,shadow-ball,calm-mind,no
+gym-cloudspire,ciel,Skyreach Spires,Cloudspire Observatory,psychic,58,5,Gardevoir,,58,Twisted Spoon,Trace,Timid,psychic,moonblast,calm-mind,thunderbolt,yes
