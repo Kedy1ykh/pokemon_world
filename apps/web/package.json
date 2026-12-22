@@ -1,0 +1,29 @@
+{
+  "name": "@pokeworld/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite"
+  },
+  "dependencies": {
+    "@pokeworld/adapters": "workspace:*",
+    "@pokeworld/application": "workspace:*",
+    "@pokeworld/core": "workspace:*",
+    "idb": "8.0.4",
+    "phaser": "4.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@testing-library/react": "16.3.3",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "fake-indexeddb": "6.2.9",
+    "playwright": "1.66.1",
+    "vite": "8.4.4",
+    "vite-plugin-pwa": "2.0.0"
+  }
+}

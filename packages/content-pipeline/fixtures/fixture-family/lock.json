@@ -1,0 +1,14 @@
+{
+  "family": "fixture-records",
+  "schemaVersion": 1,
+  "snapshotDate": "2026-12-23",
+  "sources": [
+    {
+      "name": "fixture-snapshot",
+      "revision": "fixture-pin-1",
+      "files": {
+        "snapshot/fixture-records.json": "sha256-32dbd69ac85bd2f6671dcbe249f30d10ea37158bc6ac4ffeed95890bb0778c02"
+      }
+    }
+  ]
+}

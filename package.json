@@ -1,0 +1,34 @@
+{
+  "name": "pokemon-world",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": ">=22.12.0 <23.0.0",
+    "pnpm": ">=12.30.1 <13.0.0"
+  },
+  "scripts": {
+    "typecheck": "tsc -b --pretty false",
+    "arch:check": "tsx tools/arch-check.ts",
+    "validate": "pnpm run content:fixture:validate",
+    "test": "vitest run",
+    "content:fixture:build": "tsx packages/content-pipeline/src/cli.ts build-fixture",
+    "content:fixture:validate": "tsx packages/content-pipeline/src/cli.ts validate-fixture",
+    "build:web": "pnpm --filter @pokeworld/web build",
+    "build": "pnpm run build:web && pnpm run content:fixture:build && pnpm run size:check",
+    "size:check": "tsx tools/size-check.ts --dist apps/web/dist --content .generated/fixture-content"
+  },
+  "devDependencies": {
+    "@pokeworld/adapters": "workspace:*",
+    "@pokeworld/application": "workspace:*",
+    "@pokeworld/content-pipeline": "workspace:*",
+    "@pokeworld/core": "workspace:*",
+    "@types/node": "22.20.8",
+    "fast-check": "5.0.1",
+    "jsdom": "31.3.0",
+    "tsx": "4.23.16",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  }
+}

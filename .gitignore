@@ -1,2 +1,11 @@
 .scratch/
 research/_sources/
+node_modules/
+dist/
+dist-types/
+dist-tools/
+.generated/
+.tmp-*
+*.tsbuildinfo
+.pnpm-store/
+coverage/

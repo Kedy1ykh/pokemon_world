@@ -1,0 +1,16 @@
+{
+  "name": "@pokeworld/adapters",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./src/index.ts"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "dependencies": {
+    "@pokeworld/core": "workspace:*"
+  }
+}
