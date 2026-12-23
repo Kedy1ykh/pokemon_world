@@ -3,6 +3,10 @@ import {
   abilityRecordSchema,
   battleRulesSchema,
   formRecordSchema,
+  itemBallModifiersSchema,
+  itemEconomyRecordSchema,
+  itemIdSchema,
+  itemRecordSchema,
   moveRecordSchema,
   natureSchema,
   speciesRecordSchema,
@@ -216,6 +220,80 @@ export const battleRulesDesignFileSchema = z.object({
   records: z.array(battleRulesSchema).min(1),
 });
 
+
+export const canonicalItemsFileSchema = z.object({
+  schemaVersion: z.literal(CANONICAL_SCHEMA_VERSION),
+  family: z.literal('items'),
+  records: z.record(z.string().min(1), itemRecordSchema),
+});
+
+export const crosswalkItemEntrySchema = z.strictObject({
+  pokeapi: z
+    .strictObject({
+      id: z.number().int().positive(),
+      identifier: z.string().min(1),
+    })
+    .optional(),
+  showdown: z
+    .strictObject({
+      key: z.string().min(1),
+    })
+    .optional(),
+});
+
+export const crosswalkItemsFileSchema = z.object({
+  schemaVersion: z.literal(CROSSWALK_SCHEMA_VERSION),
+  family: z.literal('items'),
+  records: z.record(z.string().min(1), crosswalkItemEntrySchema),
+});
+
+export const ITEM_ROLE_IDS = [
+  'ability',
+  'ball',
+  'battle_use',
+  'evolution',
+  'form_change',
+  'held',
+  'medicine',
+  'nature',
+  'tm',
+] as const;
+
+export const ITEM_GROUP_IDS = [
+  'ability',
+  'ball',
+  'battle_use',
+  'evolution',
+  'form_change',
+  'held',
+  'medicine',
+  'nature',
+  'tm',
+] as const;
+
+export const itemDesignEntrySchema = z.strictObject({
+  id: itemIdSchema,
+  roles: z.array(z.enum(ITEM_ROLE_IDS)).min(1),
+  group: z.enum(ITEM_GROUP_IDS),
+  holdable: z.boolean(),
+  consumable: z.boolean(),
+  name: z.string().min(1).optional(),
+  ball: itemBallModifiersSchema.optional(),
+});
+
+export const itemsDesignFileSchema = z.object({
+  schemaVersion: z.literal(DESIGN_SCHEMA_VERSION),
+  family: z.literal('items'),
+  records: z.array(itemDesignEntrySchema).min(1),
+  outOfScope: z.array(typeOutOfScopeEntrySchema).optional(),
+});
+
+export const itemEconomyDesignFileSchema = z.object({
+  schemaVersion: z.literal(DESIGN_SCHEMA_VERSION),
+  family: z.literal('item-economy'),
+  records: z.array(itemEconomyRecordSchema).min(1),
+});
+
 export const rejectionRecordSchema = z.object({
   family: z.string().regex(/^[a-z][a-z0-9-]*$/),
   source: z.string().regex(/^[a-z][a-z0-9-]*$/),
@@ -263,6 +341,9 @@ export const overridesFileSchema = z.object({
 export type RejectionRecord = z.infer<typeof rejectionRecordSchema>;
 export type RejectionReport = z.infer<typeof rejectionReportSchema>;
 export type TypesDesignFile = z.infer<typeof typesDesignFileSchema>;
+export type ItemDesignEntry = z.infer<typeof itemDesignEntrySchema>;
+export type ItemsDesignFile = z.infer<typeof itemsDesignFileSchema>;
+export type ItemEconomyDesignFile = z.infer<typeof itemEconomyDesignFileSchema>;
 export type MovesDesignFile = z.infer<typeof movesDesignFileSchema>;
 export type AbilitiesDesignFile = z.infer<typeof abilitiesDesignFileSchema>;
 export type RosterDesignFile = z.infer<typeof rosterDesignFileSchema>;

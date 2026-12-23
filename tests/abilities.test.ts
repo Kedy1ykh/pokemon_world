@@ -302,12 +302,25 @@ describe('production abilities import', () => {
     for (const relativePath of [
       'canonical/abilities.json',
       'crosswalk/abilities.json',
-      'rejection-report.json',
     ]) {
       expect(readFileSync(path.join(firstContent, relativePath), 'utf8')).toBe(
         readFileSync(path.join(productionContent, relativePath), 'utf8'),
       );
     }
+    const importedRejection = readJson(path.join(firstContent, 'rejection-report.json'));
+    const committedRejection = readJson(
+      path.join(productionContent, 'rejection-report.json'),
+    );
+    const importedFamilies = new Set(['types', 'moves', 'abilities']);
+    expect(
+      importedRejection.records.filter((record: any) =>
+        importedFamilies.has(record.family),
+      ),
+    ).toEqual(
+      committedRejection.records.filter((record: any) =>
+        importedFamilies.has(record.family),
+      ),
+    );
   });
 });
 
@@ -320,7 +333,7 @@ describe('production abilities validation', () => {
       ok: true,
       scope: 'production',
       issues: [],
-      counts: { abilities: 295, rejections: 447 },
+      counts: { abilities: 295, rejections: 2674 },
     });
     expect(report.contentVersion).toMatch(/^sha256-[0-9a-f]{64}$/);
 
@@ -477,6 +490,8 @@ describe('production abilities bundle and loader', () => {
       'abilities',
       'battle-rules',
       'forms',
+      'item-economy',
+      'items',
       'moves',
       'natures',
       'species',
@@ -487,6 +502,8 @@ describe('production abilities bundle and loader', () => {
       'abilities-boot',
       'battle-rules-boot',
       'forms-boot',
+      'item-economy-boot',
+      'items-boot',
       'moves-boot',
       'natures-boot',
       'species-boot',
@@ -520,7 +537,7 @@ describe('production abilities bundle and loader', () => {
     await expect(session.getAbility('missing')).rejects.toMatchObject({
       code: 'CONTENT-UNKNOWN-RECORD',
     });
-    for (const familyId of ['items', 'learnsets']) {
+    for (const familyId of ['learnsets']) {
       expect(() => session.listRecordIds(familyId)).toThrowError(
         expect.objectContaining({ code: 'CONTENT-UNKNOWN-FAMILY' }),
       );

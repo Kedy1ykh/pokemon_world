@@ -2,7 +2,7 @@
 
 This note records the M0 production pipeline: pinned PokeAPI and Pokémon Showdown snapshots become the generated content that later families build on. It is an implementation note for the M1 implementer, not a new design decision.
 
-M0-02 admitted the base tables: the 18 types, the 18×18 type chart, the 25 natures, and the battle-rules input facts. M0-03 adds the 778 in-scope moves and the shared handler contract. M0-04 adds the 295 in-scope abilities with a handler id or an explicit inert-in-singles marker. M0-05 adds the 1,025 species and their 1,025 default forms. Alternate forms, items, learnsets, evolutions, and encounters are still out of scope.
+M0-02 admitted the base tables: the 18 types, the 18×18 type chart, the 25 natures, and the battle-rules input facts. M0-03 adds the 778 in-scope moves and the shared handler contract. M0-04 adds the 295 in-scope abilities with a handler id or an explicit inert-in-singles marker. M0-05 adds the 1,025 species and their 1,025 default forms. M0-08 adds the 600 items and their item economy. Alternate forms, learnsets, evolutions, and encounters are still out of scope.
 
 ## Layers and merge order
 
@@ -16,7 +16,8 @@ One merge order, applied in this sequence:
   - `canonical/abilities.json` (295 in-scope abilities)
   - `canonical/species/gen-01.json` … `canonical/species/gen-09.json` (1,025 species, one file per generation)
   - `canonical/forms/gen-01.json` … `canonical/forms/gen-09.json` (1,025 default forms, one file per generation)
-  - `crosswalk/types.json`, `crosswalk/natures.json`, `crosswalk/moves.json`, `crosswalk/abilities.json`, `crosswalk/species.json`, and `crosswalk/forms.json` (upstream source ids; never runtime)
+  - `canonical/items.json` (600 in-scope items)
+  - `crosswalk/types.json`, `crosswalk/natures.json`, `crosswalk/moves.json`, `crosswalk/abilities.json`, `crosswalk/species.json`, `crosswalk/forms.json`, and `crosswalk/items.json` (upstream source ids; never runtime)
    - `rejection-report.json` (out-of-scope upstream content with counts and reasons)
 2. **Canonical override** — hand-authored, sourced field-level corrections in `overrides/<family>.json`. Each override names one entity, one dot-separated field path, a `set` or `remove` operation, a source with a retrieval date, and a reason. Duplicate `(entity, path)` overrides fail. An override that sets the value already present, or removes an absent field, fails as stale. Whole-record replacement is unsupported. Paths beginning with `design` are rejected. The merged record is revalidated with the family schema.
 3. **Design** — hand-authored Troth rulings. Design data currently contains:
@@ -24,6 +25,7 @@ One merge order, applied in this sequence:
   - `design/moves.json` — the 778-move allowlist with per-move method/coverage flags and the out-of-scope reason catalogue.
   - `design/abilities.json` — the 295-ability allowlist, the ally-only inert-in-singles rulings, and the out-of-scope reason catalogue.
   - `design/roster.json` — the 1,025-species allowlist used as the admission filter at import.
+  - `design/items.json` and `design/item-economy.json` — the 600-item allowlist/role table and the 600-row item economy.
    - `design/battle-rules.json` — the accepted battle-rules input facts. Design-only families are merged after overrides and revalidated.
 
 The merged result is revalidated after the layers are applied. `pnpm validate` and `pnpm content:build` emit nothing when validation has any error.
@@ -41,12 +43,14 @@ content/pokemon/
   canonical/abilities.json                   # generated
   canonical/species/gen-01.json … gen-09.json # generated
   canonical/forms/gen-01.json … gen-09.json   # generated
+  canonical/items.json                       # generated
   crosswalk/types.json                       # generated, never runtime
   crosswalk/natures.json                     # generated, never runtime
   crosswalk/moves.json                       # generated, never runtime
   crosswalk/abilities.json                   # generated, never runtime
   crosswalk/species.json                     # generated, never runtime
   crosswalk/forms.json                       # generated, never runtime
+  crosswalk/items.json                       # generated, never runtime
   overrides/types.json
   overrides/type-chart.json
   overrides/natures.json
@@ -55,6 +59,8 @@ content/pokemon/
   design/moves.json                          # 778-move allowlist + coverage flags + out-of-scope reasons
   design/abilities.json                      # 295-ability allowlist + inert rulings + out-of-scope reasons
   design/roster.json                         # 1,025-species admission allowlist
+  design/items.json                          # 600-item allowlist + roles + out-of-scope reasons
+  design/item-economy.json                   # 600-row item economy
   design/battle-rules.json
 ```
 
@@ -73,7 +79,7 @@ The current pins are PokeAPI commit `b5b860c21d16c158c53cf5a26bc576fac17ea1e9`, 
 Raw snapshots live at `.cache/upstream/<sourceId>/<repo-relative-path>` and are ignored by git. They are not needed by `pnpm validate`, `pnpm content:build`, `pnpm test`, or `pnpm build`.
 
 - `pnpm data:fetch` is the **only** command that uses the network. It reads the lock, downloads each pinned file from `https://raw.githubusercontent.com/<repository>/<commit>/<path>`, verifies the SHA-256, and writes it to the cache. A missing file, HTTP error, unsafe path, or hash mismatch fails with a `PROVENANCE-*` code.
-- `pnpm data:import` is offline. It verifies every locked cache file, reads the design allowlists, and regenerates the canonical files, crosswalks, and rejection report. When `design/moves.json` is present it imports the moves family, when `design/abilities.json` is present it imports the abilities family, and when `design/roster.json` is present it imports the species and default-form families; otherwise the earlier families keep their existing behaviour. Missing or drifted cache files fail with `PROVENANCE-CACHE-MISSING` or `PROVENANCE-HASH-MISMATCH` and nothing is written.
+- `pnpm data:import` is offline. It verifies every locked cache file, reads the design allowlists, and regenerates the canonical files, crosswalks, and rejection report. When `design/moves.json` is present it imports the moves family, when `design/abilities.json` is present it imports the abilities family, when `design/roster.json` is present it imports the species and default-form families, and when `design/items.json` is present it imports the item family and item economy; otherwise the earlier families keep their existing behaviour. Missing or drifted cache files fail with `PROVENANCE-CACHE-MISSING` or `PROVENANCE-HASH-MISMATCH` and nothing is written.
 - `pnpm validate` is offline and does not need the cache. It checks the lock shape and that the base-table source files are pinned (`PROVENANCE-SOURCE-MISSING` if not), then validates the committed merged content.
 - A refresh is a deliberate PR: update `upstream.lock.json`, run `pnpm data:fetch`, run `pnpm data:import`, review the generated diff, then run the gate.
 
@@ -112,7 +118,7 @@ Raw snapshots live at `.cache/upstream/<sourceId>/<repo-relative-path>` and are 
 
 Scope filtering happens at import against the design allowlist. Any upstream type outside the allowlist is rejected and recorded in `rejection-report.json`; the importer derives all counts from the data and does not hardcode the final counts.
 
-For the base-table family and current pins, PokeAPI `types.csv` has 21 entries and Showdown `typechart.ts` has 19, producing four type rejection records: `stellar`, `unknown`, and `shadow` from PokeAPI, and `stellar` from Showdown. Rejection reasons and details come from `design/types.json` `outOfScope` (falling back to a generic `TYPE-OUT-OF-SCOPE` reason for an unlisted extra). After M0-04 the combined production report contains 447 records: 4 types, 336 moves, and 107 abilities. The type-family shape is:
+For the base-table family and current pins, PokeAPI `types.csv` has 21 entries and Showdown `typechart.ts` has 19, producing four type rejection records: `stellar`, `unknown`, and `shadow` from PokeAPI, and `stellar` from Showdown. Rejection reasons and details come from `design/types.json` `outOfScope` (falling back to a generic `TYPE-OUT-OF-SCOPE` reason for an unlisted extra). After M0-08 the combined production report contains 2,674 records: 4 types, 336 moves, 107 abilities, and 2,227 items. The type-family shape is:
 
 ```json
 {
@@ -142,7 +148,7 @@ Records are sorted deterministically. Validation checks that the counts match th
   chunks/<sha256-hex>.json
 ```
 
-Until M0-13 replaces the partition, the bundle is one boot chunk per family (`types-boot`, `type-chart-boot`, `natures-boot`, `battle-rules-boot`, `moves-boot`, `abilities-boot`, `species-boot`, `forms-boot`) plus the manifest. A chunk's file name is the hex digest of its canonical JSON bytes. The manifest records each chunk's logical chunk id, `sha256-<hex>` content hash, UTF-8 byte size, and sorted dependencies, plus each family's record-id → chunk-id index, sorted boot chunks, and the deterministic `contentVersion`. `contentVersion` is `sha256-` plus the SHA-256 of the canonical JSON of the manifest body.
+Until M0-13 replaces the partition, the bundle is one boot chunk per family (`types-boot`, `type-chart-boot`, `natures-boot`, `battle-rules-boot`, `moves-boot`, `abilities-boot`, `species-boot`, `forms-boot`, `items-boot`, `item-economy-boot`) plus the manifest. A chunk's file name is the hex digest of its canonical JSON bytes. The manifest records each chunk's logical chunk id, `sha256-<hex>` content hash, UTF-8 byte size, and sorted dependencies, plus each family's record-id → chunk-id index, sorted boot chunks, and the deterministic `contentVersion`. `contentVersion` is `sha256-` plus the SHA-256 of the canonical JSON of the manifest body.
 
 The one runtime seam is the headless loader, exposed through `@pokeworld/application`:
 
@@ -161,6 +167,10 @@ await session.getSpeciesByDexNumber(25);
 await session.listSpecies();
 await session.getForm('bulbasaur');
 await session.listForms();
+await session.getItem('leftovers');
+await session.listItems();
+await session.getItemEconomyRow('leftovers');
+await session.listItemEconomy();
 await session.getBattleRules();
 session.listRecordIds('natures');
 ```
@@ -203,7 +213,7 @@ The M0-01 walking-skeleton fixture remains at `packages/content-pipeline/fixture
 
 The fixture is **not admitted game content**. Production commands (`fetch`, `import`, `validate`, `content:build`, `build`, `size:check`) never read it. The fixture pipeline still proves generic canonical → override → design layering and the boot/lazy chunk edge for the M0-01 seam tests.
 
-A small pinned base-table cache lives at `packages/content-pipeline/fixtures/upstream-base-tables/` for offline base-table importer tests, a pinned moves source fixture lives at `packages/content-pipeline/fixtures/upstream-moves/` for the moves importer tests, a pinned abilities source fixture lives at `packages/content-pipeline/fixtures/upstream-abilities/` for the combined base-table/moves/abilities importer tests, and a pinned species source fixture lives at `packages/content-pipeline/fixtures/upstream-species/` for the species/default-form importer tests. All are test-only and are not the production snapshot. The production cache is `.cache/upstream/`.
+A small pinned base-table cache lives at `packages/content-pipeline/fixtures/upstream-base-tables/` for offline base-table importer tests, a pinned moves source fixture lives at `packages/content-pipeline/fixtures/upstream-moves/` for the moves importer tests, a pinned abilities source fixture lives at `packages/content-pipeline/fixtures/upstream-abilities/` for the combined base-table/moves/abilities importer tests, a pinned species source fixture lives at `packages/content-pipeline/fixtures/upstream-species/` for the species/default-form importer tests, and a pinned items source fixture lives at `packages/content-pipeline/fixtures/upstream-items/` for the items importer tests. All are test-only and are not the production snapshot. The production cache is `.cache/upstream/`.
 
 ## Quest and dialogue schema scaffold (M0-12)
 

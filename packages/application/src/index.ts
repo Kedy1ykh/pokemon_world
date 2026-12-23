@@ -5,11 +5,15 @@ import {
   FORM_FAMILY_ID,
   ContentLoader,
   ContentLoaderError,
+  ITEM_ECONOMY_FAMILY_ID,
+  ITEM_FAMILY_ID,
   MOVE_FAMILY_ID,
   SPECIES_FAMILY_ID,
   abilityRecordSchema,
   battleRulesSchema,
   formRecordSchema,
+  itemEconomyRecordSchema,
+  itemRecordSchema,
   moveRecordSchema,
   natureSchema,
   speciesRecordSchema,
@@ -20,6 +24,8 @@ import {
   type ContentRecordCodec,
   type AbilityRecord,
   type FormRecord,
+  type ItemEconomyRecord,
+  type ItemRecord,
   type MoveRecord,
   type Nature,
   type SpeciesRecord,
@@ -47,6 +53,10 @@ export interface ContentSession {
   listSpecies(): Promise<readonly SpeciesRecord[]>;
   getForm(key: string): Promise<FormRecord>;
   listForms(): Promise<readonly FormRecord[]>;
+  getItem(id: string): Promise<ItemRecord>;
+  listItems(): Promise<readonly ItemRecord[]>;
+  getItemEconomyRow(itemId: string): Promise<ItemEconomyRecord>;
+  listItemEconomy(): Promise<readonly ItemEconomyRecord[]>;
   getBattleRules(): Promise<BattleRules>;
 }
 
@@ -122,6 +132,11 @@ export async function openContent(
     listSpecies: async () => (await loadSpeciesIndex()).sorted,
     getForm: (key) => loader.getRecord(FORM_FAMILY_ID, key, formRecordSchema),
     listForms: () => listFamily(FORM_FAMILY_ID, formRecordSchema),
+    getItem: (id) => loader.getRecord(ITEM_FAMILY_ID, id, itemRecordSchema),
+    listItems: () => listFamily(ITEM_FAMILY_ID, itemRecordSchema),
+    getItemEconomyRow: (itemId) =>
+      loader.getRecord(ITEM_ECONOMY_FAMILY_ID, itemId, itemEconomyRecordSchema),
+    listItemEconomy: () => listFamily(ITEM_ECONOMY_FAMILY_ID, itemEconomyRecordSchema),
     getBattleRules: () =>
       loader.getRecord(BASE_TABLE_FAMILY_IDS.battleRules, BATTLE_RULES_ID, battleRulesSchema),
   };
