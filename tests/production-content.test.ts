@@ -25,9 +25,9 @@ const baseFixture = path.join(
   repoRoot,
   'packages/content-pipeline/fixtures/upstream-base-tables',
 );
-const movesFixture = path.join(
+const abilitiesFixture = path.join(
   repoRoot,
-  'packages/content-pipeline/fixtures/upstream-moves',
+  'packages/content-pipeline/fixtures/upstream-abilities',
 );
 const tempDirs: string[] = [];
 
@@ -114,7 +114,11 @@ function importContentDirWithMoves(): string {
     path.join(dir, 'design/moves.json'),
   );
   cpSync(
-    path.join(movesFixture, 'upstream.lock.json'),
+    path.join(productionContent, 'design/abilities.json'),
+    path.join(dir, 'design/abilities.json'),
+  );
+  cpSync(
+    path.join(abilitiesFixture, 'upstream.lock.json'),
     path.join(dir, 'upstream.lock.json'),
   );
   return dir;
@@ -255,7 +259,7 @@ describe('production base-table import', () => {
       '--content-dir',
       contentDir,
       '--cache-dir',
-      path.join(movesFixture, 'cache'),
+      path.join(abilitiesFixture, 'cache'),
     ]);
     expect(result.status).toBe(0);
     for (const relativePath of [
@@ -263,9 +267,11 @@ describe('production base-table import', () => {
       'canonical/type-chart.json',
       'canonical/natures.json',
       'canonical/moves.json',
+      'canonical/abilities.json',
       'crosswalk/types.json',
       'crosswalk/natures.json',
       'crosswalk/moves.json',
+      'crosswalk/abilities.json',
       'rejection-report.json',
     ]) {
       expect(readFileSync(path.join(contentDir, relativePath), 'utf8')).toBe(
@@ -329,7 +335,7 @@ describe('production content validation', () => {
         natures: 25,
         moves: 778,
         battleRules: 1,
-        rejections: 340,
+        rejections: 447,
       },
     });
     expect(report.contentVersion).toMatch(/^sha256-[0-9a-f]{64}$/);
@@ -747,6 +753,7 @@ describe('production bundle and loader', () => {
     const manifest = readJson<ContentManifest>(path.join(outDir, 'manifest.json'));
     expect(manifest.contentVersion).toBe(report.contentVersion);
     expect(manifest.families.map((family) => family.id)).toEqual([
+      'abilities',
       'battle-rules',
       'moves',
       'natures',
@@ -754,6 +761,7 @@ describe('production bundle and loader', () => {
       'types',
     ]);
     expect(manifest.chunks.map((chunk) => chunk.id)).toEqual([
+      'abilities-boot',
       'battle-rules-boot',
       'moves-boot',
       'natures-boot',

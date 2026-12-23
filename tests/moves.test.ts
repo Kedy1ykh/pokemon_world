@@ -23,6 +23,10 @@ const movesFixture = path.join(
   repoRoot,
   'packages/content-pipeline/fixtures/upstream-moves',
 );
+const abilitiesFixture = path.join(
+  repoRoot,
+  'packages/content-pipeline/fixtures/upstream-abilities',
+);
 const EXCLUDED_MOVES = [
   'aromatic-mist',
   'celebrate',
@@ -100,6 +104,20 @@ function importContentDir(): string {
   );
   cpSync(
     path.join(movesFixture, 'upstream.lock.json'),
+    path.join(dir, 'upstream.lock.json'),
+  );
+  return dir;
+}
+
+/** Content dir for the combined base-table, moves, and abilities import. */
+function importCombinedContentDir(): string {
+  const dir = importContentDir();
+  cpSync(
+    path.join(productionContent, 'design/abilities.json'),
+    path.join(dir, 'design/abilities.json'),
+  );
+  cpSync(
+    path.join(abilitiesFixture, 'upstream.lock.json'),
     path.join(dir, 'upstream.lock.json'),
   );
   return dir;
@@ -248,9 +266,9 @@ describe('production moves import', () => {
   });
 
   it('is byte-identical on repeat and reproduces the committed generated files', () => {
-    const cacheDir = path.join(movesFixture, 'cache');
-    const firstContent = importContentDir();
-    const secondContent = importContentDir();
+    const cacheDir = path.join(abilitiesFixture, 'cache');
+    const firstContent = importCombinedContentDir();
+    const secondContent = importCombinedContentDir();
     const first = runCli('import', [
       '--content-dir',
       firstContent,
@@ -408,6 +426,7 @@ describe('production moves bundle and loader', () => {
 
     const manifest = readJson<ContentManifest>(path.join(outDir, 'manifest.json'));
     expect(manifest.families.map((family) => family.id)).toEqual([
+      'abilities',
       'battle-rules',
       'moves',
       'natures',
@@ -415,6 +434,7 @@ describe('production moves bundle and loader', () => {
       'types',
     ]);
     expect(manifest.chunks.map((chunk) => chunk.id)).toEqual([
+      'abilities-boot',
       'battle-rules-boot',
       'moves-boot',
       'natures-boot',
@@ -448,7 +468,7 @@ describe('production moves bundle and loader', () => {
     await expect(session.getMove('missing')).rejects.toMatchObject({
       code: 'CONTENT-UNKNOWN-RECORD',
     });
-    for (const familyId of ['abilities', 'items', 'learnsets']) {
+    for (const familyId of ['forms', 'items', 'learnsets']) {
       expect(() => session.listRecordIds(familyId)).toThrowError(
         expect.objectContaining({ code: 'CONTENT-UNKNOWN-FAMILY' }),
       );

@@ -1,8 +1,8 @@
 # PokéWorld
 
-PokéWorld is a fan-made, offline-capable Pokémon game project. The repository currently contains the blueprint/research notes and **M0 Foundation** work in progress: the pinned toolchain, package boundaries, an architecture check, the content pipeline with pinned PokeAPI/Showdown snapshots, the production base tables (types, 18×18 type chart, natures, battle rules), the 778 in-scope moves and their handler contract, the headless content loader, deterministic content addressing, a minimal production shell, and the offline PR gate.
+PokéWorld is a fan-made, offline-capable Pokémon game project. The repository currently contains the blueprint/research notes and **M0 Foundation** work in progress: the pinned toolchain, package boundaries, an architecture check, the content pipeline with pinned PokeAPI/Showdown snapshots, the production base tables (types, 18×18 type chart, natures, battle rules), the 778 in-scope moves and their handler contract, the 295 in-scope abilities and their handler or inert-in-singles declarations, the headless content loader, deterministic content addressing, a minimal production shell, and the offline PR gate.
 
-M0 adds no player-facing content, game rules, maps, quests, saves, art, or audio. M0-03 admits the base tables plus moves; species, forms, abilities, items, learnsets, evolutions, and encounters arrive in later M0 tickets.
+M0 adds no player-facing content, game rules, maps, quests, saves, art, or audio. M0-04 admits the base tables plus moves and abilities; species, forms, items, learnsets, evolutions, and encounters arrive in later M0 tickets.
 
 ## Toolchain
 
@@ -62,8 +62,8 @@ Dependencies point inward:
   -> @pokeworld/core
 ```
 
-- `@pokeworld/core` — headless domain: content records (base tables and moves), the code-owned handler registry, manifest schema, content loader, validation report types, content-addressing primitives. It may import only `zod`; it has no Phaser, DOM, IndexedDB, Node, or network access.
-- `@pokeworld/application` — headless orchestration: opens content by loading boot chunks and exposing typed lookups (types, type chart, natures, battle rules, moves). Also environment-free.
+- `@pokeworld/core` — headless domain: content records (base tables, moves, and abilities), the code-owned handler registry, manifest schema, content loader, validation report types, content-addressing primitives. It may import only `zod`; it has no Phaser, DOM, IndexedDB, Node, or network access.
+- `@pokeworld/application` — headless orchestration: opens content by loading boot chunks and exposing typed lookups (types, type chart, natures, battle rules, moves, abilities). Also environment-free.
 - `@pokeworld/adapters` — environment-facing adapters such as chunk sources (in-memory and directory-backed).
 - `@pokeworld/content-pipeline` — the authoring/build side: snapshot fetch and lock verification, canonical import, rejection reporting, overrides, design merge, validation, and bundle emission.
 - `apps/web` — the minimal production shell. It builds through Vite but renders no game screen.
@@ -72,7 +72,7 @@ Dependencies point inward:
 
 ## Content pipeline seam
 
-See [docs/content-pipeline.md](docs/content-pipeline.md) for the upstream lock and cache, the record shapes for base tables and moves, the move effect and handler contract, scope filtering and the rejection report, the canonical → override → design layering, the generated-output boundary, the typed loader lookups, and the test-only fixture contract.
+See [docs/content-pipeline.md](docs/content-pipeline.md) for the upstream lock and cache, the record shapes for base tables, moves, and abilities, the move effect and handler contract, the ability declarations, scope filtering and the rejection report, the canonical → override → design layering, the generated-output boundary, the typed loader lookups, and the test-only fixture contract.
 
 Production content lives under `content/pokemon/`: `upstream.lock.json`, generated `canonical/` and `crosswalk/` files, generated `rejection-report.json`, hand-authored `overrides/`, and hand-authored `design/`. Canonical data is generated and never hand-edited. The fixture under `packages/content-pipeline/fixtures/fixture-family/` is **not admitted game content** and is not read by production commands.
 

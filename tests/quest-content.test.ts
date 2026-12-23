@@ -122,6 +122,7 @@ describe('quest content family registration', () => {
     expect(built.status).toBe(0);
     const manifest = readJson<ContentManifest>(path.join(outDir, 'manifest.json'));
     expect(manifest.families.map((family) => family.id)).toEqual([
+      'abilities',
       'battle-rules',
       'moves',
       'natures',
@@ -129,6 +130,7 @@ describe('quest content family registration', () => {
       'types',
     ]);
     expect(manifest.chunks.map((chunk) => chunk.id)).toEqual([
+      'abilities-boot',
       'battle-rules-boot',
       'moves-boot',
       'natures-boot',
@@ -178,6 +180,7 @@ describe('quest content family registration', () => {
     const manifest = readJson<ContentManifest>(path.join(outDir, 'manifest.json'));
     expect(manifest.contentVersion).toBe(report.contentVersion);
     expect(manifest.families.map((family) => family.id)).toEqual([
+      'abilities',
       'battle-rules',
       'cast',
       'dialogue',
@@ -209,6 +212,7 @@ describe('quest content family registration', () => {
       'side.fixture-site-trial',
     ]);
     expect(manifest.bootChunks).toEqual([
+      'abilities-boot',
       'battle-rules-boot',
       'moves-boot',
       'natures-boot',

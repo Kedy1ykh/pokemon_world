@@ -1,0 +1,1352 @@
+{
+  "family": "abilities",
+  "outOfScope": [
+    {
+      "detail": "Only available to Mega or Primal forms, which are excluded from the Generation IX singles scope.",
+      "id": "aerilate",
+      "reason": "ABILITY-MEGA-PRIMAL-ONLY"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "aqua-boost",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "Only available to a battle or gimmick form that is not admitted in the Generation IX singles scope.",
+      "id": "as-one-glastrier",
+      "reason": "ABILITY-GIMMICK-FORM"
+    },
+    {
+      "detail": "Only available to a battle or gimmick form that is not admitted in the Generation IX singles scope.",
+      "id": "as-one-spectrier",
+      "reason": "ABILITY-GIMMICK-FORM"
+    },
+    {
+      "detail": "Only available to a battle or gimmick form that is not admitted in the Generation IX singles scope.",
+      "id": "asoneglastrier",
+      "reason": "ABILITY-GIMMICK-FORM"
+    },
+    {
+      "detail": "Only available to a battle or gimmick form that is not admitted in the Generation IX singles scope.",
+      "id": "asonespectrier",
+      "reason": "ABILITY-GIMMICK-FORM"
+    },
+    {
+      "detail": "Marked Future (post-Generation IX) in the pinned Showdown snapshot.",
+      "id": "aura-guard",
+      "reason": "ABILITY-FUTURE"
+    },
+    {
+      "detail": "Only available to a battle or gimmick form that is not admitted in the Generation IX singles scope.",
+      "id": "battle-bond",
+      "reason": "ABILITY-GIMMICK-FORM"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "black-hole",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "bodyguard",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "bonanza",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "calming",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "celebrate",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "climber",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "confidence",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "conqueror",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "daze",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "decoy",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "deep-sleep",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "Only available to Mega or Primal forms, which are excluded from the Generation IX singles scope.",
+      "id": "delta-stream",
+      "reason": "ABILITY-MEGA-PRIMAL-ONLY"
+    },
+    {
+      "detail": "Only available to Mega or Primal forms, which are excluded from the Generation IX singles scope.",
+      "id": "desolate-land",
+      "reason": "ABILITY-MEGA-PRIMAL-ONLY"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "disgust",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "dodge",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "Marked Future (post-Generation IX) in the pinned Showdown snapshot.",
+      "id": "dragonize",
+      "reason": "ABILITY-FUTURE"
+    },
+    {
+      "detail": "Marked Future (post-Generation IX) in the pinned Showdown snapshot.",
+      "id": "eelevate",
+      "reason": "ABILITY-FUTURE"
+    },
+    {
+      "detail": "Only available to a battle or gimmick form that is not admitted in the Generation IX singles scope.",
+      "id": "embody-aspect",
+      "reason": "ABILITY-GIMMICK-FORM"
+    },
+    {
+      "detail": "Only available to a battle or gimmick form that is not admitted in the Generation IX singles scope.",
+      "id": "embodyaspectcornerstone",
+      "reason": "ABILITY-GIMMICK-FORM"
+    },
+    {
+      "detail": "Only available to a battle or gimmick form that is not admitted in the Generation IX singles scope.",
+      "id": "embodyaspecthearthflame",
+      "reason": "ABILITY-GIMMICK-FORM"
+    },
+    {
+      "detail": "Only available to a battle or gimmick form that is not admitted in the Generation IX singles scope.",
+      "id": "embodyaspectteal",
+      "reason": "ABILITY-GIMMICK-FORM"
+    },
+    {
+      "detail": "Only available to a battle or gimmick form that is not admitted in the Generation IX singles scope.",
+      "id": "embodyaspectwellspring",
+      "reason": "ABILITY-GIMMICK-FORM"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "explode",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "Marked Future (post-Generation IX) in the pinned Showdown snapshot.",
+      "id": "fire-mane",
+      "reason": "ABILITY-FUTURE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "flame-boost",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "fortune",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "frighten",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "frostbite",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "grass-cloak",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "gulp",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "herbivore",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "hero",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "high-rise",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "hot-blooded",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "instinct",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "interference",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "jagged-edge",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "last-bastion",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "life-force",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "lullaby",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "lunchbox",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "medic",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "Marked Future (post-Generation IX) in the pinned Showdown snapshot.",
+      "id": "mega-sol",
+      "reason": "ABILITY-FUTURE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "melee",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "mood-maker",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "CAP/non-mainline ability; CAP content is excluded from the Generation IX singles scope.",
+      "id": "mountaineer",
+      "reason": "ABILITY-CAP"
+    },
+    {
+      "detail": "Only available to a battle or gimmick form that is not admitted in the Generation IX singles scope.",
+      "id": "neuroforce",
+      "reason": "ABILITY-GIMMICK-FORM"
+    },
+    {
+      "detail": "Placeholder for a Pokémon with no Ability; not an admitted ability.",
+      "id": "noability",
+      "reason": "ABILITY-NO-ABILITY"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "nomad",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "nurse",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "omnipotent",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "Only available to Mega or Primal forms, which are excluded from the Generation IX singles scope.",
+      "id": "parental-bond",
+      "reason": "ABILITY-MEGA-PRIMAL-ONLY"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "parry",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "perception",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "CAP ability; CAP content is excluded from the Generation IX singles scope.",
+      "id": "persistent",
+      "reason": "ABILITY-CAP"
+    },
+    {
+      "detail": "Marked Future (post-Generation IX) in the pinned Showdown snapshot.",
+      "id": "piercing-drill",
+      "reason": "ABILITY-FUTURE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "power-nap",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "pride",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "Only available to Mega or Primal forms, which are excluded from the Generation IX singles scope.",
+      "id": "primordial-sea",
+      "reason": "ABILITY-MEGA-PRIMAL-ONLY"
+    },
+    {
+      "detail": "CAP ability; CAP content is excluded from the Generation IX singles scope.",
+      "id": "rebound",
+      "reason": "ABILITY-CAP"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "run-up",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "sandpit",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "sequence",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "shackle",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "shadow-dash",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "share",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "shield",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "skater",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "Marked Future (post-Generation IX) in the pinned Showdown snapshot.",
+      "id": "special-order",
+      "reason": "ABILITY-FUTURE"
+    },
+    {
+      "detail": "Marked Future (post-Generation IX) in the pinned Showdown snapshot.",
+      "id": "spicy-spray",
+      "reason": "ABILITY-FUTURE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "spirit",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "sponge",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "sprint",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "stealth",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "tenacity",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "Only available to a battle or gimmick form that is not admitted in the Generation IX singles scope.",
+      "id": "tera-shell",
+      "reason": "ABILITY-GIMMICK-FORM"
+    },
+    {
+      "detail": "Only available to a battle or gimmick form that is not admitted in the Generation IX singles scope.",
+      "id": "teraform-zero",
+      "reason": "ABILITY-GIMMICK-FORM"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "thrust",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "vanguard",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "warm-blanket",
+      "reason": "ABILITY-NON-MAINLINE"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "id": "wave-rider",
+      "reason": "ABILITY-NON-MAINLINE"
+    }
+  ],
+  "records": [
+    {
+      "id": "adaptability"
+    },
+    {
+      "id": "aftermath"
+    },
+    {
+      "id": "air-lock"
+    },
+    {
+      "id": "analytic"
+    },
+    {
+      "id": "anger-point"
+    },
+    {
+      "id": "anger-shell"
+    },
+    {
+      "id": "anticipation"
+    },
+    {
+      "id": "arena-trap"
+    },
+    {
+      "id": "armor-tail"
+    },
+    {
+      "id": "aroma-veil"
+    },
+    {
+      "id": "aura-break"
+    },
+    {
+      "id": "bad-dreams"
+    },
+    {
+      "id": "ball-fetch"
+    },
+    {
+      "id": "battery",
+      "inertInSingles": true
+    },
+    {
+      "id": "battle-armor"
+    },
+    {
+      "id": "beads-of-ruin"
+    },
+    {
+      "id": "beast-boost"
+    },
+    {
+      "id": "berserk"
+    },
+    {
+      "id": "big-pecks"
+    },
+    {
+      "id": "blaze"
+    },
+    {
+      "id": "bulletproof"
+    },
+    {
+      "id": "cheek-pouch"
+    },
+    {
+      "id": "chilling-neigh"
+    },
+    {
+      "id": "chlorophyll"
+    },
+    {
+      "id": "clear-body"
+    },
+    {
+      "id": "cloud-nine"
+    },
+    {
+      "id": "color-change"
+    },
+    {
+      "id": "comatose"
+    },
+    {
+      "id": "commander",
+      "inertInSingles": true
+    },
+    {
+      "id": "competitive"
+    },
+    {
+      "id": "compound-eyes"
+    },
+    {
+      "id": "contrary"
+    },
+    {
+      "id": "corrosion"
+    },
+    {
+      "id": "costar",
+      "inertInSingles": true
+    },
+    {
+      "id": "cotton-down"
+    },
+    {
+      "id": "cud-chew"
+    },
+    {
+      "id": "curious-medicine",
+      "inertInSingles": true
+    },
+    {
+      "id": "cursed-body"
+    },
+    {
+      "id": "cute-charm"
+    },
+    {
+      "id": "damp"
+    },
+    {
+      "id": "dancer"
+    },
+    {
+      "id": "dark-aura"
+    },
+    {
+      "id": "dauntless-shield"
+    },
+    {
+      "id": "dazzling"
+    },
+    {
+      "id": "defeatist"
+    },
+    {
+      "id": "defiant"
+    },
+    {
+      "id": "disguise"
+    },
+    {
+      "id": "download"
+    },
+    {
+      "id": "dragons-maw"
+    },
+    {
+      "id": "drizzle"
+    },
+    {
+      "id": "drought"
+    },
+    {
+      "id": "dry-skin"
+    },
+    {
+      "id": "early-bird"
+    },
+    {
+      "id": "earth-eater"
+    },
+    {
+      "id": "effect-spore"
+    },
+    {
+      "id": "electric-surge"
+    },
+    {
+      "id": "electromorphosis"
+    },
+    {
+      "id": "emergency-exit"
+    },
+    {
+      "id": "fairy-aura"
+    },
+    {
+      "id": "filter"
+    },
+    {
+      "id": "flame-body"
+    },
+    {
+      "id": "flare-boost"
+    },
+    {
+      "id": "flash-fire"
+    },
+    {
+      "id": "flower-gift"
+    },
+    {
+      "id": "flower-veil"
+    },
+    {
+      "id": "fluffy"
+    },
+    {
+      "id": "forecast"
+    },
+    {
+      "id": "forewarn"
+    },
+    {
+      "id": "friend-guard",
+      "inertInSingles": true
+    },
+    {
+      "id": "frisk"
+    },
+    {
+      "id": "full-metal-body"
+    },
+    {
+      "id": "fur-coat"
+    },
+    {
+      "id": "gale-wings"
+    },
+    {
+      "id": "galvanize"
+    },
+    {
+      "id": "gluttony"
+    },
+    {
+      "id": "good-as-gold"
+    },
+    {
+      "id": "gooey"
+    },
+    {
+      "id": "gorilla-tactics"
+    },
+    {
+      "id": "grass-pelt"
+    },
+    {
+      "id": "grassy-surge"
+    },
+    {
+      "id": "grim-neigh"
+    },
+    {
+      "id": "guard-dog"
+    },
+    {
+      "id": "gulp-missile"
+    },
+    {
+      "id": "guts"
+    },
+    {
+      "id": "hadron-engine"
+    },
+    {
+      "id": "harvest"
+    },
+    {
+      "id": "healer",
+      "inertInSingles": true
+    },
+    {
+      "id": "heatproof"
+    },
+    {
+      "id": "heavy-metal"
+    },
+    {
+      "id": "honey-gather"
+    },
+    {
+      "id": "hospitality",
+      "inertInSingles": true
+    },
+    {
+      "id": "huge-power"
+    },
+    {
+      "id": "hunger-switch"
+    },
+    {
+      "id": "hustle"
+    },
+    {
+      "id": "hydration"
+    },
+    {
+      "id": "hyper-cutter"
+    },
+    {
+      "id": "ice-body"
+    },
+    {
+      "id": "ice-face"
+    },
+    {
+      "id": "ice-scales"
+    },
+    {
+      "id": "illuminate"
+    },
+    {
+      "id": "illusion"
+    },
+    {
+      "id": "immunity"
+    },
+    {
+      "id": "imposter"
+    },
+    {
+      "id": "infiltrator"
+    },
+    {
+      "id": "innards-out"
+    },
+    {
+      "id": "inner-focus"
+    },
+    {
+      "id": "insomnia"
+    },
+    {
+      "id": "intimidate"
+    },
+    {
+      "id": "intrepid-sword"
+    },
+    {
+      "id": "iron-barbs"
+    },
+    {
+      "id": "iron-fist"
+    },
+    {
+      "id": "justified"
+    },
+    {
+      "id": "keen-eye"
+    },
+    {
+      "id": "klutz"
+    },
+    {
+      "id": "leaf-guard"
+    },
+    {
+      "id": "levitate"
+    },
+    {
+      "id": "libero"
+    },
+    {
+      "id": "light-metal"
+    },
+    {
+      "id": "lightning-rod"
+    },
+    {
+      "id": "limber"
+    },
+    {
+      "id": "lingering-aroma"
+    },
+    {
+      "id": "liquid-ooze"
+    },
+    {
+      "id": "liquid-voice"
+    },
+    {
+      "id": "long-reach"
+    },
+    {
+      "id": "magic-bounce"
+    },
+    {
+      "id": "magic-guard"
+    },
+    {
+      "id": "magician"
+    },
+    {
+      "id": "magma-armor"
+    },
+    {
+      "id": "magnet-pull"
+    },
+    {
+      "id": "marvel-scale"
+    },
+    {
+      "id": "mega-launcher"
+    },
+    {
+      "id": "merciless"
+    },
+    {
+      "id": "mimicry"
+    },
+    {
+      "id": "minds-eye"
+    },
+    {
+      "id": "minus",
+      "inertInSingles": true
+    },
+    {
+      "id": "mirror-armor"
+    },
+    {
+      "id": "misty-surge"
+    },
+    {
+      "id": "mold-breaker"
+    },
+    {
+      "id": "moody"
+    },
+    {
+      "id": "motor-drive"
+    },
+    {
+      "id": "moxie"
+    },
+    {
+      "id": "multiscale"
+    },
+    {
+      "id": "multitype"
+    },
+    {
+      "id": "mummy"
+    },
+    {
+      "id": "mycelium-might"
+    },
+    {
+      "id": "natural-cure"
+    },
+    {
+      "id": "neutralizing-gas"
+    },
+    {
+      "id": "no-guard"
+    },
+    {
+      "id": "normalize"
+    },
+    {
+      "id": "oblivious"
+    },
+    {
+      "id": "opportunist"
+    },
+    {
+      "id": "orichalcum-pulse"
+    },
+    {
+      "id": "overcoat"
+    },
+    {
+      "id": "overgrow"
+    },
+    {
+      "id": "own-tempo"
+    },
+    {
+      "id": "pastel-veil"
+    },
+    {
+      "id": "perish-body"
+    },
+    {
+      "id": "pickpocket"
+    },
+    {
+      "id": "pickup"
+    },
+    {
+      "id": "pixilate"
+    },
+    {
+      "id": "plus",
+      "inertInSingles": true
+    },
+    {
+      "id": "poison-heal"
+    },
+    {
+      "id": "poison-point"
+    },
+    {
+      "id": "poison-puppeteer"
+    },
+    {
+      "id": "poison-touch"
+    },
+    {
+      "id": "power-construct"
+    },
+    {
+      "id": "power-of-alchemy",
+      "inertInSingles": true
+    },
+    {
+      "id": "power-spot",
+      "inertInSingles": true
+    },
+    {
+      "id": "prankster"
+    },
+    {
+      "id": "pressure"
+    },
+    {
+      "id": "prism-armor"
+    },
+    {
+      "id": "propeller-tail"
+    },
+    {
+      "id": "protean"
+    },
+    {
+      "id": "protosynthesis"
+    },
+    {
+      "id": "psychic-surge"
+    },
+    {
+      "id": "punk-rock"
+    },
+    {
+      "id": "pure-power"
+    },
+    {
+      "id": "purifying-salt"
+    },
+    {
+      "id": "quark-drive"
+    },
+    {
+      "id": "queenly-majesty"
+    },
+    {
+      "id": "quick-draw"
+    },
+    {
+      "id": "quick-feet"
+    },
+    {
+      "id": "rain-dish"
+    },
+    {
+      "id": "rattled"
+    },
+    {
+      "id": "receiver",
+      "inertInSingles": true
+    },
+    {
+      "id": "reckless"
+    },
+    {
+      "id": "refrigerate"
+    },
+    {
+      "id": "regenerator"
+    },
+    {
+      "id": "ripen"
+    },
+    {
+      "id": "rivalry"
+    },
+    {
+      "id": "rks-system"
+    },
+    {
+      "id": "rock-head"
+    },
+    {
+      "id": "rocky-payload"
+    },
+    {
+      "id": "rough-skin"
+    },
+    {
+      "id": "run-away"
+    },
+    {
+      "id": "sand-force"
+    },
+    {
+      "id": "sand-rush"
+    },
+    {
+      "id": "sand-spit"
+    },
+    {
+      "id": "sand-stream"
+    },
+    {
+      "id": "sand-veil"
+    },
+    {
+      "id": "sap-sipper"
+    },
+    {
+      "id": "schooling"
+    },
+    {
+      "id": "scrappy"
+    },
+    {
+      "id": "screen-cleaner"
+    },
+    {
+      "id": "seed-sower"
+    },
+    {
+      "id": "serene-grace"
+    },
+    {
+      "id": "shadow-shield"
+    },
+    {
+      "id": "shadow-tag"
+    },
+    {
+      "id": "sharpness"
+    },
+    {
+      "id": "shed-skin"
+    },
+    {
+      "id": "sheer-force"
+    },
+    {
+      "id": "shell-armor"
+    },
+    {
+      "id": "shield-dust"
+    },
+    {
+      "id": "shields-down"
+    },
+    {
+      "id": "simple"
+    },
+    {
+      "id": "skill-link"
+    },
+    {
+      "id": "slow-start"
+    },
+    {
+      "id": "slush-rush"
+    },
+    {
+      "id": "sniper"
+    },
+    {
+      "id": "snow-cloak"
+    },
+    {
+      "id": "snow-warning"
+    },
+    {
+      "id": "solar-power"
+    },
+    {
+      "id": "solid-rock"
+    },
+    {
+      "id": "soul-heart"
+    },
+    {
+      "id": "soundproof"
+    },
+    {
+      "id": "speed-boost"
+    },
+    {
+      "id": "stakeout"
+    },
+    {
+      "id": "stall"
+    },
+    {
+      "id": "stalwart"
+    },
+    {
+      "id": "stamina"
+    },
+    {
+      "id": "stance-change"
+    },
+    {
+      "id": "static"
+    },
+    {
+      "id": "steadfast"
+    },
+    {
+      "id": "steam-engine"
+    },
+    {
+      "id": "steelworker"
+    },
+    {
+      "id": "steely-spirit"
+    },
+    {
+      "id": "stench"
+    },
+    {
+      "id": "sticky-hold"
+    },
+    {
+      "id": "storm-drain"
+    },
+    {
+      "id": "strong-jaw"
+    },
+    {
+      "id": "sturdy"
+    },
+    {
+      "id": "suction-cups"
+    },
+    {
+      "id": "super-luck"
+    },
+    {
+      "id": "supersweet-syrup"
+    },
+    {
+      "id": "supreme-overlord"
+    },
+    {
+      "id": "surge-surfer"
+    },
+    {
+      "id": "swarm"
+    },
+    {
+      "id": "sweet-veil"
+    },
+    {
+      "id": "swift-swim"
+    },
+    {
+      "id": "sword-of-ruin"
+    },
+    {
+      "id": "symbiosis",
+      "inertInSingles": true
+    },
+    {
+      "id": "synchronize"
+    },
+    {
+      "id": "tablets-of-ruin"
+    },
+    {
+      "id": "tangled-feet"
+    },
+    {
+      "id": "tangling-hair"
+    },
+    {
+      "id": "technician"
+    },
+    {
+      "id": "telepathy",
+      "inertInSingles": true
+    },
+    {
+      "id": "tera-shift"
+    },
+    {
+      "id": "teravolt"
+    },
+    {
+      "id": "thermal-exchange"
+    },
+    {
+      "id": "thick-fat"
+    },
+    {
+      "id": "tinted-lens"
+    },
+    {
+      "id": "torrent"
+    },
+    {
+      "id": "tough-claws"
+    },
+    {
+      "id": "toxic-boost"
+    },
+    {
+      "id": "toxic-chain"
+    },
+    {
+      "id": "toxic-debris"
+    },
+    {
+      "id": "trace"
+    },
+    {
+      "id": "transistor"
+    },
+    {
+      "id": "triage"
+    },
+    {
+      "id": "truant"
+    },
+    {
+      "id": "turboblaze"
+    },
+    {
+      "id": "unaware"
+    },
+    {
+      "id": "unburden"
+    },
+    {
+      "id": "unnerve"
+    },
+    {
+      "id": "unseen-fist"
+    },
+    {
+      "id": "vessel-of-ruin"
+    },
+    {
+      "id": "victory-star"
+    },
+    {
+      "id": "vital-spirit"
+    },
+    {
+      "id": "volt-absorb"
+    },
+    {
+      "id": "wandering-spirit"
+    },
+    {
+      "id": "water-absorb"
+    },
+    {
+      "id": "water-bubble"
+    },
+    {
+      "id": "water-compaction"
+    },
+    {
+      "id": "water-veil"
+    },
+    {
+      "id": "weak-armor"
+    },
+    {
+      "id": "well-baked-body"
+    },
+    {
+      "id": "white-smoke"
+    },
+    {
+      "id": "wimp-out"
+    },
+    {
+      "id": "wind-power"
+    },
+    {
+      "id": "wind-rider"
+    },
+    {
+      "id": "wonder-guard"
+    },
+    {
+      "id": "wonder-skin"
+    },
+    {
+      "id": "zen-mode"
+    },
+    {
+      "id": "zero-to-hero"
+    }
+  ],
+  "schemaVersion": 1
+}

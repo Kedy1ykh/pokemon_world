@@ -1,10 +1,17 @@
 {
   "counts": {
     "byFamily": {
+      "abilities": 107,
       "moves": 336,
       "types": 4
     },
     "byReason": {
+      "ABILITY-CAP": 4,
+      "ABILITY-FUTURE": 16,
+      "ABILITY-GIMMICK-FORM": 17,
+      "ABILITY-MEGA-PRIMAL-ONLY": 10,
+      "ABILITY-NO-ABILITY": 1,
+      "ABILITY-NON-MAINLINE": 59,
       "MOVE-DOUBLES-ONLY": 8,
       "MOVE-EVENT-ONLY": 4,
       "MOVE-GIMMICK": 2,
@@ -13,13 +20,762 @@
       "TYPE-OUT-OF-SCOPE": 4
     },
     "bySource": {
-      "pokeapi": 163,
-      "showdown": 177
+      "pokeapi": 243,
+      "showdown": 204
     },
-    "total": 340
+    "total": 447
   },
   "family": "rejection-report",
   "records": [
+    {
+      "detail": "Only available to Mega or Primal forms, which are excluded from the Generation IX singles scope.",
+      "family": "abilities",
+      "id": "aerilate",
+      "reason": "ABILITY-MEGA-PRIMAL-ONLY",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Only available to Mega or Primal forms, which are excluded from the Generation IX singles scope.",
+      "family": "abilities",
+      "id": "aerilate",
+      "reason": "ABILITY-MEGA-PRIMAL-ONLY",
+      "source": "showdown"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "aqua-boost",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Only available to a battle or gimmick form that is not admitted in the Generation IX singles scope.",
+      "family": "abilities",
+      "id": "as-one-glastrier",
+      "reason": "ABILITY-GIMMICK-FORM",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Only available to a battle or gimmick form that is not admitted in the Generation IX singles scope.",
+      "family": "abilities",
+      "id": "as-one-spectrier",
+      "reason": "ABILITY-GIMMICK-FORM",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Only available to a battle or gimmick form that is not admitted in the Generation IX singles scope.",
+      "family": "abilities",
+      "id": "asoneglastrier",
+      "reason": "ABILITY-GIMMICK-FORM",
+      "source": "showdown"
+    },
+    {
+      "detail": "Only available to a battle or gimmick form that is not admitted in the Generation IX singles scope.",
+      "family": "abilities",
+      "id": "asonespectrier",
+      "reason": "ABILITY-GIMMICK-FORM",
+      "source": "showdown"
+    },
+    {
+      "detail": "Marked Future (post-Generation IX) in the pinned Showdown snapshot.",
+      "family": "abilities",
+      "id": "aura-guard",
+      "reason": "ABILITY-FUTURE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Marked Future (post-Generation IX) in the pinned Showdown snapshot.",
+      "family": "abilities",
+      "id": "auraguard",
+      "reason": "ABILITY-FUTURE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Only available to a battle or gimmick form that is not admitted in the Generation IX singles scope.",
+      "family": "abilities",
+      "id": "battle-bond",
+      "reason": "ABILITY-GIMMICK-FORM",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Only available to a battle or gimmick form that is not admitted in the Generation IX singles scope.",
+      "family": "abilities",
+      "id": "battlebond",
+      "reason": "ABILITY-GIMMICK-FORM",
+      "source": "showdown"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "black-hole",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "bodyguard",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "bonanza",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "calming",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "celebrate",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "climber",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "confidence",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "conqueror",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "daze",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "decoy",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "deep-sleep",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Only available to Mega or Primal forms, which are excluded from the Generation IX singles scope.",
+      "family": "abilities",
+      "id": "delta-stream",
+      "reason": "ABILITY-MEGA-PRIMAL-ONLY",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Only available to Mega or Primal forms, which are excluded from the Generation IX singles scope.",
+      "family": "abilities",
+      "id": "deltastream",
+      "reason": "ABILITY-MEGA-PRIMAL-ONLY",
+      "source": "showdown"
+    },
+    {
+      "detail": "Only available to Mega or Primal forms, which are excluded from the Generation IX singles scope.",
+      "family": "abilities",
+      "id": "desolate-land",
+      "reason": "ABILITY-MEGA-PRIMAL-ONLY",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Only available to Mega or Primal forms, which are excluded from the Generation IX singles scope.",
+      "family": "abilities",
+      "id": "desolateland",
+      "reason": "ABILITY-MEGA-PRIMAL-ONLY",
+      "source": "showdown"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "disgust",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "dodge",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Marked Future (post-Generation IX) in the pinned Showdown snapshot.",
+      "family": "abilities",
+      "id": "dragonize",
+      "reason": "ABILITY-FUTURE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Marked Future (post-Generation IX) in the pinned Showdown snapshot.",
+      "family": "abilities",
+      "id": "dragonize",
+      "reason": "ABILITY-FUTURE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Marked Future (post-Generation IX) in the pinned Showdown snapshot.",
+      "family": "abilities",
+      "id": "eelevate",
+      "reason": "ABILITY-FUTURE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Marked Future (post-Generation IX) in the pinned Showdown snapshot.",
+      "family": "abilities",
+      "id": "eelevate",
+      "reason": "ABILITY-FUTURE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Only available to a battle or gimmick form that is not admitted in the Generation IX singles scope.",
+      "family": "abilities",
+      "id": "embody-aspect",
+      "reason": "ABILITY-GIMMICK-FORM",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Only available to a battle or gimmick form that is not admitted in the Generation IX singles scope.",
+      "family": "abilities",
+      "id": "embodyaspectcornerstone",
+      "reason": "ABILITY-GIMMICK-FORM",
+      "source": "showdown"
+    },
+    {
+      "detail": "Only available to a battle or gimmick form that is not admitted in the Generation IX singles scope.",
+      "family": "abilities",
+      "id": "embodyaspecthearthflame",
+      "reason": "ABILITY-GIMMICK-FORM",
+      "source": "showdown"
+    },
+    {
+      "detail": "Only available to a battle or gimmick form that is not admitted in the Generation IX singles scope.",
+      "family": "abilities",
+      "id": "embodyaspectteal",
+      "reason": "ABILITY-GIMMICK-FORM",
+      "source": "showdown"
+    },
+    {
+      "detail": "Only available to a battle or gimmick form that is not admitted in the Generation IX singles scope.",
+      "family": "abilities",
+      "id": "embodyaspectwellspring",
+      "reason": "ABILITY-GIMMICK-FORM",
+      "source": "showdown"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "explode",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Marked Future (post-Generation IX) in the pinned Showdown snapshot.",
+      "family": "abilities",
+      "id": "fire-mane",
+      "reason": "ABILITY-FUTURE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Marked Future (post-Generation IX) in the pinned Showdown snapshot.",
+      "family": "abilities",
+      "id": "firemane",
+      "reason": "ABILITY-FUTURE",
+      "source": "showdown"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "flame-boost",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "fortune",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "frighten",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "frostbite",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "grass-cloak",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "gulp",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "herbivore",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "hero",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "high-rise",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "hot-blooded",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "instinct",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "interference",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "jagged-edge",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "last-bastion",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "life-force",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "lullaby",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "lunchbox",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "medic",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Marked Future (post-Generation IX) in the pinned Showdown snapshot.",
+      "family": "abilities",
+      "id": "mega-sol",
+      "reason": "ABILITY-FUTURE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Marked Future (post-Generation IX) in the pinned Showdown snapshot.",
+      "family": "abilities",
+      "id": "megasol",
+      "reason": "ABILITY-FUTURE",
+      "source": "showdown"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "melee",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "mood-maker",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "CAP/non-mainline ability; CAP content is excluded from the Generation IX singles scope.",
+      "family": "abilities",
+      "id": "mountaineer",
+      "reason": "ABILITY-CAP",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "CAP/non-mainline ability; CAP content is excluded from the Generation IX singles scope.",
+      "family": "abilities",
+      "id": "mountaineer",
+      "reason": "ABILITY-CAP",
+      "source": "showdown"
+    },
+    {
+      "detail": "Only available to a battle or gimmick form that is not admitted in the Generation IX singles scope.",
+      "family": "abilities",
+      "id": "neuroforce",
+      "reason": "ABILITY-GIMMICK-FORM",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Only available to a battle or gimmick form that is not admitted in the Generation IX singles scope.",
+      "family": "abilities",
+      "id": "neuroforce",
+      "reason": "ABILITY-GIMMICK-FORM",
+      "source": "showdown"
+    },
+    {
+      "detail": "Placeholder for a Pokémon with no Ability; not an admitted ability.",
+      "family": "abilities",
+      "id": "noability",
+      "reason": "ABILITY-NO-ABILITY",
+      "source": "showdown"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "nomad",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "nurse",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "omnipotent",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Only available to Mega or Primal forms, which are excluded from the Generation IX singles scope.",
+      "family": "abilities",
+      "id": "parental-bond",
+      "reason": "ABILITY-MEGA-PRIMAL-ONLY",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Only available to Mega or Primal forms, which are excluded from the Generation IX singles scope.",
+      "family": "abilities",
+      "id": "parentalbond",
+      "reason": "ABILITY-MEGA-PRIMAL-ONLY",
+      "source": "showdown"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "parry",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "perception",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "CAP ability; CAP content is excluded from the Generation IX singles scope.",
+      "family": "abilities",
+      "id": "persistent",
+      "reason": "ABILITY-CAP",
+      "source": "showdown"
+    },
+    {
+      "detail": "Marked Future (post-Generation IX) in the pinned Showdown snapshot.",
+      "family": "abilities",
+      "id": "piercing-drill",
+      "reason": "ABILITY-FUTURE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Marked Future (post-Generation IX) in the pinned Showdown snapshot.",
+      "family": "abilities",
+      "id": "piercingdrill",
+      "reason": "ABILITY-FUTURE",
+      "source": "showdown"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "power-nap",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "pride",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Only available to Mega or Primal forms, which are excluded from the Generation IX singles scope.",
+      "family": "abilities",
+      "id": "primordial-sea",
+      "reason": "ABILITY-MEGA-PRIMAL-ONLY",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Only available to Mega or Primal forms, which are excluded from the Generation IX singles scope.",
+      "family": "abilities",
+      "id": "primordialsea",
+      "reason": "ABILITY-MEGA-PRIMAL-ONLY",
+      "source": "showdown"
+    },
+    {
+      "detail": "CAP ability; CAP content is excluded from the Generation IX singles scope.",
+      "family": "abilities",
+      "id": "rebound",
+      "reason": "ABILITY-CAP",
+      "source": "showdown"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "run-up",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "sandpit",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "sequence",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "shackle",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "shadow-dash",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "share",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "shield",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "skater",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Marked Future (post-Generation IX) in the pinned Showdown snapshot.",
+      "family": "abilities",
+      "id": "special-order",
+      "reason": "ABILITY-FUTURE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Marked Future (post-Generation IX) in the pinned Showdown snapshot.",
+      "family": "abilities",
+      "id": "specialorder",
+      "reason": "ABILITY-FUTURE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Marked Future (post-Generation IX) in the pinned Showdown snapshot.",
+      "family": "abilities",
+      "id": "spicy-spray",
+      "reason": "ABILITY-FUTURE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Marked Future (post-Generation IX) in the pinned Showdown snapshot.",
+      "family": "abilities",
+      "id": "spicyspray",
+      "reason": "ABILITY-FUTURE",
+      "source": "showdown"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "spirit",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "sponge",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "sprint",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "stealth",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "tenacity",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Only available to a battle or gimmick form that is not admitted in the Generation IX singles scope.",
+      "family": "abilities",
+      "id": "tera-shell",
+      "reason": "ABILITY-GIMMICK-FORM",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Only available to a battle or gimmick form that is not admitted in the Generation IX singles scope.",
+      "family": "abilities",
+      "id": "teraform-zero",
+      "reason": "ABILITY-GIMMICK-FORM",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Only available to a battle or gimmick form that is not admitted in the Generation IX singles scope.",
+      "family": "abilities",
+      "id": "teraformzero",
+      "reason": "ABILITY-GIMMICK-FORM",
+      "source": "showdown"
+    },
+    {
+      "detail": "Only available to a battle or gimmick form that is not admitted in the Generation IX singles scope.",
+      "family": "abilities",
+      "id": "terashell",
+      "reason": "ABILITY-GIMMICK-FORM",
+      "source": "showdown"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "thrust",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "vanguard",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "warm-blanket",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "PokeAPI non-main-series ability from a spin-off; only mainline Generation I-IX content is in scope.",
+      "family": "abilities",
+      "id": "wave-rider",
+      "reason": "ABILITY-NON-MAINLINE",
+      "source": "pokeapi"
+    },
     {
       "detail": "Not in the in-scope move allowlist in design/moves.json.",
       "family": "moves",

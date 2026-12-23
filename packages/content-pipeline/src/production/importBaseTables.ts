@@ -13,6 +13,10 @@ import {
   type ValidationIssue,
 } from '@pokeworld/core';
 import { validateUpstreamLock } from './baseSources';
+import {
+  importAbilities,
+  validateAbilitiesRequiredFiles,
+} from './importAbilities';
 import { contentJson, loadJsonFile } from './json';
 import { importMoves, validateMovesRequiredFiles } from './importMoves';
 import { parseCsv, parseShowdownTable, type CsvRow } from './parsers';
@@ -576,6 +580,20 @@ export async function runProductionImport(
     moveCount = moves.moveCount;
   }
 
+  let abilityFiles: Map<string, string> | undefined;
+  let abilityCount: number | undefined;
+  if (existsSync(path.join(contentDir, 'design/abilities.json'))) {
+    issues.push(...validateAbilitiesRequiredFiles(lock));
+    if (issues.length > 0) return release();
+    const abilities = await importAbilities(contentDir, cacheDir);
+    issues.push(...abilities.issues);
+    if (issues.length > 0) return release();
+    rejections.push(...abilities.rejections);
+    rejections.sort(compareRejections);
+    abilityFiles = abilities.files;
+    abilityCount = abilities.abilityCount;
+  }
+
   const rejectionReport = {
     schemaVersion: REJECTION_REPORT_SCHEMA_VERSION,
     family: 'rejection-report',
@@ -613,12 +631,18 @@ export async function runProductionImport(
       files.set(relativePath, content);
     }
   }
+  if (abilityFiles) {
+    for (const [relativePath, content] of abilityFiles) {
+      files.set(relativePath, content);
+    }
+  }
   files.set('rejection-report.json', contentJson(rejectionReport));
 
   counts.types = Object.keys(canonicalTypes).length;
   counts.typeChartRows = Object.keys(canonicalTypeChart).length;
   counts.natures = Object.keys(canonicalNatures).length;
   if (moveCount !== undefined) counts.moves = moveCount;
+  if (abilityCount !== undefined) counts.abilities = abilityCount;
   counts.rejections = rejections.length;
 
   return { report: productionReport(issues, counts), files };
