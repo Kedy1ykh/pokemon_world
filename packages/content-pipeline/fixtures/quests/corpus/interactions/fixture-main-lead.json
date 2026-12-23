@@ -1,0 +1,13 @@
+{
+  "id": "fixture-main-lead",
+  "target": {
+    "kind": "object",
+    "objectId": "fixture-main-hearthmark",
+    "site": { "zoneId": "hearthplain", "subAreaId": "starter-town" }
+  },
+  "event": "interact",
+  "effects": [
+    { "discoverQuest": "main.fixture-bargain" },
+    { "setFlag": "world.fixture.main-start" }
+  ]
+}

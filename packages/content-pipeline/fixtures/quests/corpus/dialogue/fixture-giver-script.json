@@ -1,0 +1,19 @@
+{
+  "id": "fixture-giver-script",
+  "variants": [
+    {
+      "id": "request",
+      "condition": { "questStatus": "side.fixture-lost-lamp", "status": "active" },
+      "budgetFor": [{ "questId": "side.fixture-lost-lamp" }],
+      "statements": [
+        { "kind": "line", "speakerId": "fixture-giver", "text": "The fixture lamp is missing." }
+      ]
+    },
+    {
+      "budgetFor": [{ "questId": "side.fixture-lost-lamp" }],
+      "statements": [
+        { "kind": "line", "speakerId": "fixture-giver", "text": "The fixture lamp waits." }
+      ]
+    }
+  ]
+}

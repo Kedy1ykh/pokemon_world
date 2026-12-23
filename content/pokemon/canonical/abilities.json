@@ -1,0 +1,1481 @@
+{
+  "family": "abilities",
+  "records": {
+    "adaptability": {
+      "handlerId": "adaptability",
+      "id": "adaptability",
+      "name": "Adaptability"
+    },
+    "aftermath": {
+      "handlerId": "aftermath",
+      "id": "aftermath",
+      "name": "Aftermath"
+    },
+    "air-lock": {
+      "handlerId": "air-lock",
+      "id": "air-lock",
+      "name": "Air Lock"
+    },
+    "analytic": {
+      "handlerId": "analytic",
+      "id": "analytic",
+      "name": "Analytic"
+    },
+    "anger-point": {
+      "handlerId": "anger-point",
+      "id": "anger-point",
+      "name": "Anger Point"
+    },
+    "anger-shell": {
+      "handlerId": "anger-shell",
+      "id": "anger-shell",
+      "name": "Anger Shell"
+    },
+    "anticipation": {
+      "handlerId": "anticipation",
+      "id": "anticipation",
+      "name": "Anticipation"
+    },
+    "arena-trap": {
+      "handlerId": "arena-trap",
+      "id": "arena-trap",
+      "name": "Arena Trap"
+    },
+    "armor-tail": {
+      "handlerId": "armor-tail",
+      "id": "armor-tail",
+      "name": "Armor Tail"
+    },
+    "aroma-veil": {
+      "handlerId": "aroma-veil",
+      "id": "aroma-veil",
+      "name": "Aroma Veil"
+    },
+    "aura-break": {
+      "handlerId": "aura-break",
+      "id": "aura-break",
+      "name": "Aura Break"
+    },
+    "bad-dreams": {
+      "handlerId": "bad-dreams",
+      "id": "bad-dreams",
+      "name": "Bad Dreams"
+    },
+    "ball-fetch": {
+      "handlerId": "ball-fetch",
+      "id": "ball-fetch",
+      "name": "Ball Fetch"
+    },
+    "battery": {
+      "id": "battery",
+      "inertInSingles": true,
+      "name": "Battery"
+    },
+    "battle-armor": {
+      "handlerId": "battle-armor",
+      "id": "battle-armor",
+      "name": "Battle Armor"
+    },
+    "beads-of-ruin": {
+      "handlerId": "beads-of-ruin",
+      "id": "beads-of-ruin",
+      "name": "Beads of Ruin"
+    },
+    "beast-boost": {
+      "handlerId": "beast-boost",
+      "id": "beast-boost",
+      "name": "Beast Boost"
+    },
+    "berserk": {
+      "handlerId": "berserk",
+      "id": "berserk",
+      "name": "Berserk"
+    },
+    "big-pecks": {
+      "handlerId": "big-pecks",
+      "id": "big-pecks",
+      "name": "Big Pecks"
+    },
+    "blaze": {
+      "handlerId": "blaze",
+      "id": "blaze",
+      "name": "Blaze"
+    },
+    "bulletproof": {
+      "handlerId": "bulletproof",
+      "id": "bulletproof",
+      "name": "Bulletproof"
+    },
+    "cheek-pouch": {
+      "handlerId": "cheek-pouch",
+      "id": "cheek-pouch",
+      "name": "Cheek Pouch"
+    },
+    "chilling-neigh": {
+      "handlerId": "chilling-neigh",
+      "id": "chilling-neigh",
+      "name": "Chilling Neigh"
+    },
+    "chlorophyll": {
+      "handlerId": "chlorophyll",
+      "id": "chlorophyll",
+      "name": "Chlorophyll"
+    },
+    "clear-body": {
+      "handlerId": "clear-body",
+      "id": "clear-body",
+      "name": "Clear Body"
+    },
+    "cloud-nine": {
+      "handlerId": "cloud-nine",
+      "id": "cloud-nine",
+      "name": "Cloud Nine"
+    },
+    "color-change": {
+      "handlerId": "color-change",
+      "id": "color-change",
+      "name": "Color Change"
+    },
+    "comatose": {
+      "handlerId": "comatose",
+      "id": "comatose",
+      "name": "Comatose"
+    },
+    "commander": {
+      "id": "commander",
+      "inertInSingles": true,
+      "name": "Commander"
+    },
+    "competitive": {
+      "handlerId": "competitive",
+      "id": "competitive",
+      "name": "Competitive"
+    },
+    "compound-eyes": {
+      "handlerId": "compound-eyes",
+      "id": "compound-eyes",
+      "name": "Compound Eyes"
+    },
+    "contrary": {
+      "handlerId": "contrary",
+      "id": "contrary",
+      "name": "Contrary"
+    },
+    "corrosion": {
+      "handlerId": "corrosion",
+      "id": "corrosion",
+      "name": "Corrosion"
+    },
+    "costar": {
+      "id": "costar",
+      "inertInSingles": true,
+      "name": "Costar"
+    },
+    "cotton-down": {
+      "handlerId": "cotton-down",
+      "id": "cotton-down",
+      "name": "Cotton Down"
+    },
+    "cud-chew": {
+      "handlerId": "cud-chew",
+      "id": "cud-chew",
+      "name": "Cud Chew"
+    },
+    "curious-medicine": {
+      "id": "curious-medicine",
+      "inertInSingles": true,
+      "name": "Curious Medicine"
+    },
+    "cursed-body": {
+      "handlerId": "cursed-body",
+      "id": "cursed-body",
+      "name": "Cursed Body"
+    },
+    "cute-charm": {
+      "handlerId": "cute-charm",
+      "id": "cute-charm",
+      "name": "Cute Charm"
+    },
+    "damp": {
+      "handlerId": "damp",
+      "id": "damp",
+      "name": "Damp"
+    },
+    "dancer": {
+      "handlerId": "dancer",
+      "id": "dancer",
+      "name": "Dancer"
+    },
+    "dark-aura": {
+      "handlerId": "dark-aura",
+      "id": "dark-aura",
+      "name": "Dark Aura"
+    },
+    "dauntless-shield": {
+      "handlerId": "dauntless-shield",
+      "id": "dauntless-shield",
+      "name": "Dauntless Shield"
+    },
+    "dazzling": {
+      "handlerId": "dazzling",
+      "id": "dazzling",
+      "name": "Dazzling"
+    },
+    "defeatist": {
+      "handlerId": "defeatist",
+      "id": "defeatist",
+      "name": "Defeatist"
+    },
+    "defiant": {
+      "handlerId": "defiant",
+      "id": "defiant",
+      "name": "Defiant"
+    },
+    "disguise": {
+      "handlerId": "disguise",
+      "id": "disguise",
+      "name": "Disguise"
+    },
+    "download": {
+      "handlerId": "download",
+      "id": "download",
+      "name": "Download"
+    },
+    "dragons-maw": {
+      "handlerId": "dragons-maw",
+      "id": "dragons-maw",
+      "name": "Dragon’s Maw"
+    },
+    "drizzle": {
+      "handlerId": "drizzle",
+      "id": "drizzle",
+      "name": "Drizzle"
+    },
+    "drought": {
+      "handlerId": "drought",
+      "id": "drought",
+      "name": "Drought"
+    },
+    "dry-skin": {
+      "handlerId": "dry-skin",
+      "id": "dry-skin",
+      "name": "Dry Skin"
+    },
+    "early-bird": {
+      "handlerId": "early-bird",
+      "id": "early-bird",
+      "name": "Early Bird"
+    },
+    "earth-eater": {
+      "handlerId": "earth-eater",
+      "id": "earth-eater",
+      "name": "Earth Eater"
+    },
+    "effect-spore": {
+      "handlerId": "effect-spore",
+      "id": "effect-spore",
+      "name": "Effect Spore"
+    },
+    "electric-surge": {
+      "handlerId": "electric-surge",
+      "id": "electric-surge",
+      "name": "Electric Surge"
+    },
+    "electromorphosis": {
+      "handlerId": "electromorphosis",
+      "id": "electromorphosis",
+      "name": "Electromorphosis"
+    },
+    "emergency-exit": {
+      "handlerId": "emergency-exit",
+      "id": "emergency-exit",
+      "name": "Emergency Exit"
+    },
+    "fairy-aura": {
+      "handlerId": "fairy-aura",
+      "id": "fairy-aura",
+      "name": "Fairy Aura"
+    },
+    "filter": {
+      "handlerId": "filter",
+      "id": "filter",
+      "name": "Filter"
+    },
+    "flame-body": {
+      "handlerId": "flame-body",
+      "id": "flame-body",
+      "name": "Flame Body"
+    },
+    "flare-boost": {
+      "handlerId": "flare-boost",
+      "id": "flare-boost",
+      "name": "Flare Boost"
+    },
+    "flash-fire": {
+      "handlerId": "flash-fire",
+      "id": "flash-fire",
+      "name": "Flash Fire"
+    },
+    "flower-gift": {
+      "handlerId": "flower-gift",
+      "id": "flower-gift",
+      "name": "Flower Gift"
+    },
+    "flower-veil": {
+      "handlerId": "flower-veil",
+      "id": "flower-veil",
+      "name": "Flower Veil"
+    },
+    "fluffy": {
+      "handlerId": "fluffy",
+      "id": "fluffy",
+      "name": "Fluffy"
+    },
+    "forecast": {
+      "handlerId": "forecast",
+      "id": "forecast",
+      "name": "Forecast"
+    },
+    "forewarn": {
+      "handlerId": "forewarn",
+      "id": "forewarn",
+      "name": "Forewarn"
+    },
+    "friend-guard": {
+      "id": "friend-guard",
+      "inertInSingles": true,
+      "name": "Friend Guard"
+    },
+    "frisk": {
+      "handlerId": "frisk",
+      "id": "frisk",
+      "name": "Frisk"
+    },
+    "full-metal-body": {
+      "handlerId": "full-metal-body",
+      "id": "full-metal-body",
+      "name": "Full Metal Body"
+    },
+    "fur-coat": {
+      "handlerId": "fur-coat",
+      "id": "fur-coat",
+      "name": "Fur Coat"
+    },
+    "gale-wings": {
+      "handlerId": "gale-wings",
+      "id": "gale-wings",
+      "name": "Gale Wings"
+    },
+    "galvanize": {
+      "handlerId": "galvanize",
+      "id": "galvanize",
+      "name": "Galvanize"
+    },
+    "gluttony": {
+      "handlerId": "gluttony",
+      "id": "gluttony",
+      "name": "Gluttony"
+    },
+    "good-as-gold": {
+      "handlerId": "good-as-gold",
+      "id": "good-as-gold",
+      "name": "Good as Gold"
+    },
+    "gooey": {
+      "handlerId": "gooey",
+      "id": "gooey",
+      "name": "Gooey"
+    },
+    "gorilla-tactics": {
+      "handlerId": "gorilla-tactics",
+      "id": "gorilla-tactics",
+      "name": "Gorilla Tactics"
+    },
+    "grass-pelt": {
+      "handlerId": "grass-pelt",
+      "id": "grass-pelt",
+      "name": "Grass Pelt"
+    },
+    "grassy-surge": {
+      "handlerId": "grassy-surge",
+      "id": "grassy-surge",
+      "name": "Grassy Surge"
+    },
+    "grim-neigh": {
+      "handlerId": "grim-neigh",
+      "id": "grim-neigh",
+      "name": "Grim Neigh"
+    },
+    "guard-dog": {
+      "handlerId": "guard-dog",
+      "id": "guard-dog",
+      "name": "Guard Dog"
+    },
+    "gulp-missile": {
+      "handlerId": "gulp-missile",
+      "id": "gulp-missile",
+      "name": "Gulp Missile"
+    },
+    "guts": {
+      "handlerId": "guts",
+      "id": "guts",
+      "name": "Guts"
+    },
+    "hadron-engine": {
+      "handlerId": "hadron-engine",
+      "id": "hadron-engine",
+      "name": "Hadron Engine"
+    },
+    "harvest": {
+      "handlerId": "harvest",
+      "id": "harvest",
+      "name": "Harvest"
+    },
+    "healer": {
+      "id": "healer",
+      "inertInSingles": true,
+      "name": "Healer"
+    },
+    "heatproof": {
+      "handlerId": "heatproof",
+      "id": "heatproof",
+      "name": "Heatproof"
+    },
+    "heavy-metal": {
+      "handlerId": "heavy-metal",
+      "id": "heavy-metal",
+      "name": "Heavy Metal"
+    },
+    "honey-gather": {
+      "handlerId": "honey-gather",
+      "id": "honey-gather",
+      "name": "Honey Gather"
+    },
+    "hospitality": {
+      "id": "hospitality",
+      "inertInSingles": true,
+      "name": "Hospitality"
+    },
+    "huge-power": {
+      "handlerId": "huge-power",
+      "id": "huge-power",
+      "name": "Huge Power"
+    },
+    "hunger-switch": {
+      "handlerId": "hunger-switch",
+      "id": "hunger-switch",
+      "name": "Hunger Switch"
+    },
+    "hustle": {
+      "handlerId": "hustle",
+      "id": "hustle",
+      "name": "Hustle"
+    },
+    "hydration": {
+      "handlerId": "hydration",
+      "id": "hydration",
+      "name": "Hydration"
+    },
+    "hyper-cutter": {
+      "handlerId": "hyper-cutter",
+      "id": "hyper-cutter",
+      "name": "Hyper Cutter"
+    },
+    "ice-body": {
+      "handlerId": "ice-body",
+      "id": "ice-body",
+      "name": "Ice Body"
+    },
+    "ice-face": {
+      "handlerId": "ice-face",
+      "id": "ice-face",
+      "name": "Ice Face"
+    },
+    "ice-scales": {
+      "handlerId": "ice-scales",
+      "id": "ice-scales",
+      "name": "Ice Scales"
+    },
+    "illuminate": {
+      "handlerId": "illuminate",
+      "id": "illuminate",
+      "name": "Illuminate"
+    },
+    "illusion": {
+      "handlerId": "illusion",
+      "id": "illusion",
+      "name": "Illusion"
+    },
+    "immunity": {
+      "handlerId": "immunity",
+      "id": "immunity",
+      "name": "Immunity"
+    },
+    "imposter": {
+      "handlerId": "imposter",
+      "id": "imposter",
+      "name": "Imposter"
+    },
+    "infiltrator": {
+      "handlerId": "infiltrator",
+      "id": "infiltrator",
+      "name": "Infiltrator"
+    },
+    "innards-out": {
+      "handlerId": "innards-out",
+      "id": "innards-out",
+      "name": "Innards Out"
+    },
+    "inner-focus": {
+      "handlerId": "inner-focus",
+      "id": "inner-focus",
+      "name": "Inner Focus"
+    },
+    "insomnia": {
+      "handlerId": "insomnia",
+      "id": "insomnia",
+      "name": "Insomnia"
+    },
+    "intimidate": {
+      "handlerId": "intimidate",
+      "id": "intimidate",
+      "name": "Intimidate"
+    },
+    "intrepid-sword": {
+      "handlerId": "intrepid-sword",
+      "id": "intrepid-sword",
+      "name": "Intrepid Sword"
+    },
+    "iron-barbs": {
+      "handlerId": "iron-barbs",
+      "id": "iron-barbs",
+      "name": "Iron Barbs"
+    },
+    "iron-fist": {
+      "handlerId": "iron-fist",
+      "id": "iron-fist",
+      "name": "Iron Fist"
+    },
+    "justified": {
+      "handlerId": "justified",
+      "id": "justified",
+      "name": "Justified"
+    },
+    "keen-eye": {
+      "handlerId": "keen-eye",
+      "id": "keen-eye",
+      "name": "Keen Eye"
+    },
+    "klutz": {
+      "handlerId": "klutz",
+      "id": "klutz",
+      "name": "Klutz"
+    },
+    "leaf-guard": {
+      "handlerId": "leaf-guard",
+      "id": "leaf-guard",
+      "name": "Leaf Guard"
+    },
+    "levitate": {
+      "handlerId": "levitate",
+      "id": "levitate",
+      "name": "Levitate"
+    },
+    "libero": {
+      "handlerId": "libero",
+      "id": "libero",
+      "name": "Libero"
+    },
+    "light-metal": {
+      "handlerId": "light-metal",
+      "id": "light-metal",
+      "name": "Light Metal"
+    },
+    "lightning-rod": {
+      "handlerId": "lightning-rod",
+      "id": "lightning-rod",
+      "name": "Lightning Rod"
+    },
+    "limber": {
+      "handlerId": "limber",
+      "id": "limber",
+      "name": "Limber"
+    },
+    "lingering-aroma": {
+      "handlerId": "lingering-aroma",
+      "id": "lingering-aroma",
+      "name": "Lingering Aroma"
+    },
+    "liquid-ooze": {
+      "handlerId": "liquid-ooze",
+      "id": "liquid-ooze",
+      "name": "Liquid Ooze"
+    },
+    "liquid-voice": {
+      "handlerId": "liquid-voice",
+      "id": "liquid-voice",
+      "name": "Liquid Voice"
+    },
+    "long-reach": {
+      "handlerId": "long-reach",
+      "id": "long-reach",
+      "name": "Long Reach"
+    },
+    "magic-bounce": {
+      "handlerId": "magic-bounce",
+      "id": "magic-bounce",
+      "name": "Magic Bounce"
+    },
+    "magic-guard": {
+      "handlerId": "magic-guard",
+      "id": "magic-guard",
+      "name": "Magic Guard"
+    },
+    "magician": {
+      "handlerId": "magician",
+      "id": "magician",
+      "name": "Magician"
+    },
+    "magma-armor": {
+      "handlerId": "magma-armor",
+      "id": "magma-armor",
+      "name": "Magma Armor"
+    },
+    "magnet-pull": {
+      "handlerId": "magnet-pull",
+      "id": "magnet-pull",
+      "name": "Magnet Pull"
+    },
+    "marvel-scale": {
+      "handlerId": "marvel-scale",
+      "id": "marvel-scale",
+      "name": "Marvel Scale"
+    },
+    "mega-launcher": {
+      "handlerId": "mega-launcher",
+      "id": "mega-launcher",
+      "name": "Mega Launcher"
+    },
+    "merciless": {
+      "handlerId": "merciless",
+      "id": "merciless",
+      "name": "Merciless"
+    },
+    "mimicry": {
+      "handlerId": "mimicry",
+      "id": "mimicry",
+      "name": "Mimicry"
+    },
+    "minds-eye": {
+      "handlerId": "minds-eye",
+      "id": "minds-eye",
+      "name": "Mind’s Eye"
+    },
+    "minus": {
+      "id": "minus",
+      "inertInSingles": true,
+      "name": "Minus"
+    },
+    "mirror-armor": {
+      "handlerId": "mirror-armor",
+      "id": "mirror-armor",
+      "name": "Mirror Armor"
+    },
+    "misty-surge": {
+      "handlerId": "misty-surge",
+      "id": "misty-surge",
+      "name": "Misty Surge"
+    },
+    "mold-breaker": {
+      "handlerId": "mold-breaker",
+      "id": "mold-breaker",
+      "name": "Mold Breaker"
+    },
+    "moody": {
+      "handlerId": "moody",
+      "id": "moody",
+      "name": "Moody"
+    },
+    "motor-drive": {
+      "handlerId": "motor-drive",
+      "id": "motor-drive",
+      "name": "Motor Drive"
+    },
+    "moxie": {
+      "handlerId": "moxie",
+      "id": "moxie",
+      "name": "Moxie"
+    },
+    "multiscale": {
+      "handlerId": "multiscale",
+      "id": "multiscale",
+      "name": "Multiscale"
+    },
+    "multitype": {
+      "handlerId": "multitype",
+      "id": "multitype",
+      "name": "Multitype"
+    },
+    "mummy": {
+      "handlerId": "mummy",
+      "id": "mummy",
+      "name": "Mummy"
+    },
+    "mycelium-might": {
+      "handlerId": "mycelium-might",
+      "id": "mycelium-might",
+      "name": "Mycelium Might"
+    },
+    "natural-cure": {
+      "handlerId": "natural-cure",
+      "id": "natural-cure",
+      "name": "Natural Cure"
+    },
+    "neutralizing-gas": {
+      "handlerId": "neutralizing-gas",
+      "id": "neutralizing-gas",
+      "name": "Neutralizing Gas"
+    },
+    "no-guard": {
+      "handlerId": "no-guard",
+      "id": "no-guard",
+      "name": "No Guard"
+    },
+    "normalize": {
+      "handlerId": "normalize",
+      "id": "normalize",
+      "name": "Normalize"
+    },
+    "oblivious": {
+      "handlerId": "oblivious",
+      "id": "oblivious",
+      "name": "Oblivious"
+    },
+    "opportunist": {
+      "handlerId": "opportunist",
+      "id": "opportunist",
+      "name": "Opportunist"
+    },
+    "orichalcum-pulse": {
+      "handlerId": "orichalcum-pulse",
+      "id": "orichalcum-pulse",
+      "name": "Orichalcum Pulse"
+    },
+    "overcoat": {
+      "handlerId": "overcoat",
+      "id": "overcoat",
+      "name": "Overcoat"
+    },
+    "overgrow": {
+      "handlerId": "overgrow",
+      "id": "overgrow",
+      "name": "Overgrow"
+    },
+    "own-tempo": {
+      "handlerId": "own-tempo",
+      "id": "own-tempo",
+      "name": "Own Tempo"
+    },
+    "pastel-veil": {
+      "handlerId": "pastel-veil",
+      "id": "pastel-veil",
+      "name": "Pastel Veil"
+    },
+    "perish-body": {
+      "handlerId": "perish-body",
+      "id": "perish-body",
+      "name": "Perish Body"
+    },
+    "pickpocket": {
+      "handlerId": "pickpocket",
+      "id": "pickpocket",
+      "name": "Pickpocket"
+    },
+    "pickup": {
+      "handlerId": "pickup",
+      "id": "pickup",
+      "name": "Pickup"
+    },
+    "pixilate": {
+      "handlerId": "pixilate",
+      "id": "pixilate",
+      "name": "Pixilate"
+    },
+    "plus": {
+      "id": "plus",
+      "inertInSingles": true,
+      "name": "Plus"
+    },
+    "poison-heal": {
+      "handlerId": "poison-heal",
+      "id": "poison-heal",
+      "name": "Poison Heal"
+    },
+    "poison-point": {
+      "handlerId": "poison-point",
+      "id": "poison-point",
+      "name": "Poison Point"
+    },
+    "poison-puppeteer": {
+      "handlerId": "poison-puppeteer",
+      "id": "poison-puppeteer",
+      "name": "Poison Puppeteer"
+    },
+    "poison-touch": {
+      "handlerId": "poison-touch",
+      "id": "poison-touch",
+      "name": "Poison Touch"
+    },
+    "power-construct": {
+      "handlerId": "power-construct",
+      "id": "power-construct",
+      "name": "Power Construct"
+    },
+    "power-of-alchemy": {
+      "id": "power-of-alchemy",
+      "inertInSingles": true,
+      "name": "Power of Alchemy"
+    },
+    "power-spot": {
+      "id": "power-spot",
+      "inertInSingles": true,
+      "name": "Power Spot"
+    },
+    "prankster": {
+      "handlerId": "prankster",
+      "id": "prankster",
+      "name": "Prankster"
+    },
+    "pressure": {
+      "handlerId": "pressure",
+      "id": "pressure",
+      "name": "Pressure"
+    },
+    "prism-armor": {
+      "handlerId": "prism-armor",
+      "id": "prism-armor",
+      "name": "Prism Armor"
+    },
+    "propeller-tail": {
+      "handlerId": "propeller-tail",
+      "id": "propeller-tail",
+      "name": "Propeller Tail"
+    },
+    "protean": {
+      "handlerId": "protean",
+      "id": "protean",
+      "name": "Protean"
+    },
+    "protosynthesis": {
+      "handlerId": "protosynthesis",
+      "id": "protosynthesis",
+      "name": "Protosynthesis"
+    },
+    "psychic-surge": {
+      "handlerId": "psychic-surge",
+      "id": "psychic-surge",
+      "name": "Psychic Surge"
+    },
+    "punk-rock": {
+      "handlerId": "punk-rock",
+      "id": "punk-rock",
+      "name": "Punk Rock"
+    },
+    "pure-power": {
+      "handlerId": "pure-power",
+      "id": "pure-power",
+      "name": "Pure Power"
+    },
+    "purifying-salt": {
+      "handlerId": "purifying-salt",
+      "id": "purifying-salt",
+      "name": "Purifying Salt"
+    },
+    "quark-drive": {
+      "handlerId": "quark-drive",
+      "id": "quark-drive",
+      "name": "Quark Drive"
+    },
+    "queenly-majesty": {
+      "handlerId": "queenly-majesty",
+      "id": "queenly-majesty",
+      "name": "Queenly Majesty"
+    },
+    "quick-draw": {
+      "handlerId": "quick-draw",
+      "id": "quick-draw",
+      "name": "Quick Draw"
+    },
+    "quick-feet": {
+      "handlerId": "quick-feet",
+      "id": "quick-feet",
+      "name": "Quick Feet"
+    },
+    "rain-dish": {
+      "handlerId": "rain-dish",
+      "id": "rain-dish",
+      "name": "Rain Dish"
+    },
+    "rattled": {
+      "handlerId": "rattled",
+      "id": "rattled",
+      "name": "Rattled"
+    },
+    "receiver": {
+      "id": "receiver",
+      "inertInSingles": true,
+      "name": "Receiver"
+    },
+    "reckless": {
+      "handlerId": "reckless",
+      "id": "reckless",
+      "name": "Reckless"
+    },
+    "refrigerate": {
+      "handlerId": "refrigerate",
+      "id": "refrigerate",
+      "name": "Refrigerate"
+    },
+    "regenerator": {
+      "handlerId": "regenerator",
+      "id": "regenerator",
+      "name": "Regenerator"
+    },
+    "ripen": {
+      "handlerId": "ripen",
+      "id": "ripen",
+      "name": "Ripen"
+    },
+    "rivalry": {
+      "handlerId": "rivalry",
+      "id": "rivalry",
+      "name": "Rivalry"
+    },
+    "rks-system": {
+      "handlerId": "rks-system",
+      "id": "rks-system",
+      "name": "RKS System"
+    },
+    "rock-head": {
+      "handlerId": "rock-head",
+      "id": "rock-head",
+      "name": "Rock Head"
+    },
+    "rocky-payload": {
+      "handlerId": "rocky-payload",
+      "id": "rocky-payload",
+      "name": "Rocky Payload"
+    },
+    "rough-skin": {
+      "handlerId": "rough-skin",
+      "id": "rough-skin",
+      "name": "Rough Skin"
+    },
+    "run-away": {
+      "handlerId": "run-away",
+      "id": "run-away",
+      "name": "Run Away"
+    },
+    "sand-force": {
+      "handlerId": "sand-force",
+      "id": "sand-force",
+      "name": "Sand Force"
+    },
+    "sand-rush": {
+      "handlerId": "sand-rush",
+      "id": "sand-rush",
+      "name": "Sand Rush"
+    },
+    "sand-spit": {
+      "handlerId": "sand-spit",
+      "id": "sand-spit",
+      "name": "Sand Spit"
+    },
+    "sand-stream": {
+      "handlerId": "sand-stream",
+      "id": "sand-stream",
+      "name": "Sand Stream"
+    },
+    "sand-veil": {
+      "handlerId": "sand-veil",
+      "id": "sand-veil",
+      "name": "Sand Veil"
+    },
+    "sap-sipper": {
+      "handlerId": "sap-sipper",
+      "id": "sap-sipper",
+      "name": "Sap Sipper"
+    },
+    "schooling": {
+      "handlerId": "schooling",
+      "id": "schooling",
+      "name": "Schooling"
+    },
+    "scrappy": {
+      "handlerId": "scrappy",
+      "id": "scrappy",
+      "name": "Scrappy"
+    },
+    "screen-cleaner": {
+      "handlerId": "screen-cleaner",
+      "id": "screen-cleaner",
+      "name": "Screen Cleaner"
+    },
+    "seed-sower": {
+      "handlerId": "seed-sower",
+      "id": "seed-sower",
+      "name": "Seed Sower"
+    },
+    "serene-grace": {
+      "handlerId": "serene-grace",
+      "id": "serene-grace",
+      "name": "Serene Grace"
+    },
+    "shadow-shield": {
+      "handlerId": "shadow-shield",
+      "id": "shadow-shield",
+      "name": "Shadow Shield"
+    },
+    "shadow-tag": {
+      "handlerId": "shadow-tag",
+      "id": "shadow-tag",
+      "name": "Shadow Tag"
+    },
+    "sharpness": {
+      "handlerId": "sharpness",
+      "id": "sharpness",
+      "name": "Sharpness"
+    },
+    "shed-skin": {
+      "handlerId": "shed-skin",
+      "id": "shed-skin",
+      "name": "Shed Skin"
+    },
+    "sheer-force": {
+      "handlerId": "sheer-force",
+      "id": "sheer-force",
+      "name": "Sheer Force"
+    },
+    "shell-armor": {
+      "handlerId": "shell-armor",
+      "id": "shell-armor",
+      "name": "Shell Armor"
+    },
+    "shield-dust": {
+      "handlerId": "shield-dust",
+      "id": "shield-dust",
+      "name": "Shield Dust"
+    },
+    "shields-down": {
+      "handlerId": "shields-down",
+      "id": "shields-down",
+      "name": "Shields Down"
+    },
+    "simple": {
+      "handlerId": "simple",
+      "id": "simple",
+      "name": "Simple"
+    },
+    "skill-link": {
+      "handlerId": "skill-link",
+      "id": "skill-link",
+      "name": "Skill Link"
+    },
+    "slow-start": {
+      "handlerId": "slow-start",
+      "id": "slow-start",
+      "name": "Slow Start"
+    },
+    "slush-rush": {
+      "handlerId": "slush-rush",
+      "id": "slush-rush",
+      "name": "Slush Rush"
+    },
+    "sniper": {
+      "handlerId": "sniper",
+      "id": "sniper",
+      "name": "Sniper"
+    },
+    "snow-cloak": {
+      "handlerId": "snow-cloak",
+      "id": "snow-cloak",
+      "name": "Snow Cloak"
+    },
+    "snow-warning": {
+      "handlerId": "snow-warning",
+      "id": "snow-warning",
+      "name": "Snow Warning"
+    },
+    "solar-power": {
+      "handlerId": "solar-power",
+      "id": "solar-power",
+      "name": "Solar Power"
+    },
+    "solid-rock": {
+      "handlerId": "solid-rock",
+      "id": "solid-rock",
+      "name": "Solid Rock"
+    },
+    "soul-heart": {
+      "handlerId": "soul-heart",
+      "id": "soul-heart",
+      "name": "Soul-Heart"
+    },
+    "soundproof": {
+      "handlerId": "soundproof",
+      "id": "soundproof",
+      "name": "Soundproof"
+    },
+    "speed-boost": {
+      "handlerId": "speed-boost",
+      "id": "speed-boost",
+      "name": "Speed Boost"
+    },
+    "stakeout": {
+      "handlerId": "stakeout",
+      "id": "stakeout",
+      "name": "Stakeout"
+    },
+    "stall": {
+      "handlerId": "stall",
+      "id": "stall",
+      "name": "Stall"
+    },
+    "stalwart": {
+      "handlerId": "stalwart",
+      "id": "stalwart",
+      "name": "Stalwart"
+    },
+    "stamina": {
+      "handlerId": "stamina",
+      "id": "stamina",
+      "name": "Stamina"
+    },
+    "stance-change": {
+      "handlerId": "stance-change",
+      "id": "stance-change",
+      "name": "Stance Change"
+    },
+    "static": {
+      "handlerId": "static",
+      "id": "static",
+      "name": "Static"
+    },
+    "steadfast": {
+      "handlerId": "steadfast",
+      "id": "steadfast",
+      "name": "Steadfast"
+    },
+    "steam-engine": {
+      "handlerId": "steam-engine",
+      "id": "steam-engine",
+      "name": "Steam Engine"
+    },
+    "steelworker": {
+      "handlerId": "steelworker",
+      "id": "steelworker",
+      "name": "Steelworker"
+    },
+    "steely-spirit": {
+      "handlerId": "steely-spirit",
+      "id": "steely-spirit",
+      "name": "Steely Spirit"
+    },
+    "stench": {
+      "handlerId": "stench",
+      "id": "stench",
+      "name": "Stench"
+    },
+    "sticky-hold": {
+      "handlerId": "sticky-hold",
+      "id": "sticky-hold",
+      "name": "Sticky Hold"
+    },
+    "storm-drain": {
+      "handlerId": "storm-drain",
+      "id": "storm-drain",
+      "name": "Storm Drain"
+    },
+    "strong-jaw": {
+      "handlerId": "strong-jaw",
+      "id": "strong-jaw",
+      "name": "Strong Jaw"
+    },
+    "sturdy": {
+      "handlerId": "sturdy",
+      "id": "sturdy",
+      "name": "Sturdy"
+    },
+    "suction-cups": {
+      "handlerId": "suction-cups",
+      "id": "suction-cups",
+      "name": "Suction Cups"
+    },
+    "super-luck": {
+      "handlerId": "super-luck",
+      "id": "super-luck",
+      "name": "Super Luck"
+    },
+    "supersweet-syrup": {
+      "handlerId": "supersweet-syrup",
+      "id": "supersweet-syrup",
+      "name": "Supersweet Syrup"
+    },
+    "supreme-overlord": {
+      "handlerId": "supreme-overlord",
+      "id": "supreme-overlord",
+      "name": "Supreme Overlord"
+    },
+    "surge-surfer": {
+      "handlerId": "surge-surfer",
+      "id": "surge-surfer",
+      "name": "Surge Surfer"
+    },
+    "swarm": {
+      "handlerId": "swarm",
+      "id": "swarm",
+      "name": "Swarm"
+    },
+    "sweet-veil": {
+      "handlerId": "sweet-veil",
+      "id": "sweet-veil",
+      "name": "Sweet Veil"
+    },
+    "swift-swim": {
+      "handlerId": "swift-swim",
+      "id": "swift-swim",
+      "name": "Swift Swim"
+    },
+    "sword-of-ruin": {
+      "handlerId": "sword-of-ruin",
+      "id": "sword-of-ruin",
+      "name": "Sword of Ruin"
+    },
+    "symbiosis": {
+      "id": "symbiosis",
+      "inertInSingles": true,
+      "name": "Symbiosis"
+    },
+    "synchronize": {
+      "handlerId": "synchronize",
+      "id": "synchronize",
+      "name": "Synchronize"
+    },
+    "tablets-of-ruin": {
+      "handlerId": "tablets-of-ruin",
+      "id": "tablets-of-ruin",
+      "name": "Tablets of Ruin"
+    },
+    "tangled-feet": {
+      "handlerId": "tangled-feet",
+      "id": "tangled-feet",
+      "name": "Tangled Feet"
+    },
+    "tangling-hair": {
+      "handlerId": "tangling-hair",
+      "id": "tangling-hair",
+      "name": "Tangling Hair"
+    },
+    "technician": {
+      "handlerId": "technician",
+      "id": "technician",
+      "name": "Technician"
+    },
+    "telepathy": {
+      "id": "telepathy",
+      "inertInSingles": true,
+      "name": "Telepathy"
+    },
+    "tera-shift": {
+      "handlerId": "tera-shift",
+      "id": "tera-shift",
+      "name": "Tera Shift"
+    },
+    "teravolt": {
+      "handlerId": "teravolt",
+      "id": "teravolt",
+      "name": "Teravolt"
+    },
+    "thermal-exchange": {
+      "handlerId": "thermal-exchange",
+      "id": "thermal-exchange",
+      "name": "Thermal Exchange"
+    },
+    "thick-fat": {
+      "handlerId": "thick-fat",
+      "id": "thick-fat",
+      "name": "Thick Fat"
+    },
+    "tinted-lens": {
+      "handlerId": "tinted-lens",
+      "id": "tinted-lens",
+      "name": "Tinted Lens"
+    },
+    "torrent": {
+      "handlerId": "torrent",
+      "id": "torrent",
+      "name": "Torrent"
+    },
+    "tough-claws": {
+      "handlerId": "tough-claws",
+      "id": "tough-claws",
+      "name": "Tough Claws"
+    },
+    "toxic-boost": {
+      "handlerId": "toxic-boost",
+      "id": "toxic-boost",
+      "name": "Toxic Boost"
+    },
+    "toxic-chain": {
+      "handlerId": "toxic-chain",
+      "id": "toxic-chain",
+      "name": "Toxic Chain"
+    },
+    "toxic-debris": {
+      "handlerId": "toxic-debris",
+      "id": "toxic-debris",
+      "name": "Toxic Debris"
+    },
+    "trace": {
+      "handlerId": "trace",
+      "id": "trace",
+      "name": "Trace"
+    },
+    "transistor": {
+      "handlerId": "transistor",
+      "id": "transistor",
+      "name": "Transistor"
+    },
+    "triage": {
+      "handlerId": "triage",
+      "id": "triage",
+      "name": "Triage"
+    },
+    "truant": {
+      "handlerId": "truant",
+      "id": "truant",
+      "name": "Truant"
+    },
+    "turboblaze": {
+      "handlerId": "turboblaze",
+      "id": "turboblaze",
+      "name": "Turboblaze"
+    },
+    "unaware": {
+      "handlerId": "unaware",
+      "id": "unaware",
+      "name": "Unaware"
+    },
+    "unburden": {
+      "handlerId": "unburden",
+      "id": "unburden",
+      "name": "Unburden"
+    },
+    "unnerve": {
+      "handlerId": "unnerve",
+      "id": "unnerve",
+      "name": "Unnerve"
+    },
+    "unseen-fist": {
+      "handlerId": "unseen-fist",
+      "id": "unseen-fist",
+      "name": "Unseen Fist"
+    },
+    "vessel-of-ruin": {
+      "handlerId": "vessel-of-ruin",
+      "id": "vessel-of-ruin",
+      "name": "Vessel of Ruin"
+    },
+    "victory-star": {
+      "handlerId": "victory-star",
+      "id": "victory-star",
+      "name": "Victory Star"
+    },
+    "vital-spirit": {
+      "handlerId": "vital-spirit",
+      "id": "vital-spirit",
+      "name": "Vital Spirit"
+    },
+    "volt-absorb": {
+      "handlerId": "volt-absorb",
+      "id": "volt-absorb",
+      "name": "Volt Absorb"
+    },
+    "wandering-spirit": {
+      "handlerId": "wandering-spirit",
+      "id": "wandering-spirit",
+      "name": "Wandering Spirit"
+    },
+    "water-absorb": {
+      "handlerId": "water-absorb",
+      "id": "water-absorb",
+      "name": "Water Absorb"
+    },
+    "water-bubble": {
+      "handlerId": "water-bubble",
+      "id": "water-bubble",
+      "name": "Water Bubble"
+    },
+    "water-compaction": {
+      "handlerId": "water-compaction",
+      "id": "water-compaction",
+      "name": "Water Compaction"
+    },
+    "water-veil": {
+      "handlerId": "water-veil",
+      "id": "water-veil",
+      "name": "Water Veil"
+    },
+    "weak-armor": {
+      "handlerId": "weak-armor",
+      "id": "weak-armor",
+      "name": "Weak Armor"
+    },
+    "well-baked-body": {
+      "handlerId": "well-baked-body",
+      "id": "well-baked-body",
+      "name": "Well-Baked Body"
+    },
+    "white-smoke": {
+      "handlerId": "white-smoke",
+      "id": "white-smoke",
+      "name": "White Smoke"
+    },
+    "wimp-out": {
+      "handlerId": "wimp-out",
+      "id": "wimp-out",
+      "name": "Wimp Out"
+    },
+    "wind-power": {
+      "handlerId": "wind-power",
+      "id": "wind-power",
+      "name": "Wind Power"
+    },
+    "wind-rider": {
+      "handlerId": "wind-rider",
+      "id": "wind-rider",
+      "name": "Wind Rider"
+    },
+    "wonder-guard": {
+      "handlerId": "wonder-guard",
+      "id": "wonder-guard",
+      "name": "Wonder Guard"
+    },
+    "wonder-skin": {
+      "handlerId": "wonder-skin",
+      "id": "wonder-skin",
+      "name": "Wonder Skin"
+    },
+    "zen-mode": {
+      "handlerId": "zen-mode",
+      "id": "zen-mode",
+      "name": "Zen Mode"
+    },
+    "zero-to-hero": {
+      "handlerId": "zero-to-hero",
+      "id": "zero-to-hero",
+      "name": "Zero to Hero"
+    }
+  },
+  "schemaVersion": 1
+}

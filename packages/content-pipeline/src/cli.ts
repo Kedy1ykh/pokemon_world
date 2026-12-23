@@ -3,28 +3,57 @@ import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { canonicalJson, validationIssue } from '@pokeworld/core';
 import { runFixturePipeline } from './pipeline';
+import {
+  runProductionContentBuild,
+  runProductionValidation,
+} from './production/content';
+import { runProductionFetch } from './production/fetch';
+import { runProductionImport } from './production/importBaseTables';
+import type { ProductionReport } from './production/report';
 
 const USAGE = `Usage:
+  tsx packages/content-pipeline/src/cli.ts fetch [--content-dir <dir>] [--cache-dir <dir>]
+  tsx packages/content-pipeline/src/cli.ts import [--content-dir <dir>] [--cache-dir <dir>]
+  tsx packages/content-pipeline/src/cli.ts validate [--content-dir <dir>] [--quests-dir <dir>]
+  tsx packages/content-pipeline/src/cli.ts build-content [--content-dir <dir>] [--quests-dir <dir>] [--out <dir>]
   tsx packages/content-pipeline/src/cli.ts build-fixture [--fixture-dir <dir>] [--out <dir>]
   tsx packages/content-pipeline/src/cli.ts validate-fixture [--fixture-dir <dir>]
 
 Commands:
-  build-fixture     Validate the test-only fixture family and write manifest.json and content-addressed chunks.
-  validate-fixture  Validate the test-only fixture family without writing output.
+  fetch            Download every file pinned by upstream.lock.json into the snapshot cache.
+                   This is the only command that uses the network.
+  import           Offline. Verify the snapshot cache against the lock and write canonical data,
+                   the upstream crosswalk, and the rejection report.
+  validate         Offline. Merge canonical, overrides, and design, then validate the result.
+  build-content    Offline. Validate and write manifest.json plus content-addressed chunks.
+  build-fixture    Validate the test-only fixture family and write its bundle.
+  validate-fixture Validate the test-only fixture family without writing output.
 
 Defaults:
+  --content-dir  content/pokemon
+  --quests-dir   content/quests (sibling of --content-dir by default)
+  --cache-dir    .cache/upstream
   --fixture-dir  packages/content-pipeline/fixtures/fixture-family
-  --out          .generated/fixture-content
+  --out          .generated/content (build-content) or .generated/fixture-content (build-fixture)
 
 The fixture family is test-only and is not admitted game content.
 `;
 
-function errorReport(message: string) {
+function fixtureErrorReport(message: string) {
   return {
     ok: false,
     scope: 'test-fixture' as const,
     issues: [validationIssue('FIXTURE-IO', 'fixture', message)],
     counts: { records: 0, chunks: 0, bootChunks: 0 },
+  };
+}
+
+function productionErrorReport(message: string): ProductionReport {
+  return {
+    ok: false,
+    scope: 'production',
+    issues: [validationIssue('CONTENT-IO', 'content', message)],
+    counts: {},
   };
 }
 
@@ -39,6 +68,9 @@ async function main(): Promise<number> {
     allowPositionals: true,
     options: {
       'fixture-dir': { type: 'string' },
+      'content-dir': { type: 'string' },
+      'quests-dir': { type: 'string' },
+      'cache-dir': { type: 'string' },
       out: { type: 'string' },
       help: { type: 'boolean', short: 'h' },
     },
@@ -48,7 +80,14 @@ async function main(): Promise<number> {
     process.stdout.write(USAGE);
     return 0;
   }
-  if (command !== 'build-fixture' && command !== 'validate-fixture') {
+  if (
+    command !== 'fetch' &&
+    command !== 'import' &&
+    command !== 'validate' &&
+    command !== 'build-content' &&
+    command !== 'build-fixture' &&
+    command !== 'validate-fixture'
+  ) {
     if (command !== undefined) process.stderr.write(`Unknown command: ${command}\n`);
     process.stderr.write(USAGE);
     return 1;
@@ -58,13 +97,64 @@ async function main(): Promise<number> {
     process.cwd(),
     parsed.values['fixture-dir'] ?? 'packages/content-pipeline/fixtures/fixture-family',
   );
+  const contentDir = path.resolve(
+    process.cwd(),
+    parsed.values['content-dir'] ?? 'content/pokemon',
+  );
+  const cacheDir = path.resolve(process.cwd(), parsed.values['cache-dir'] ?? '.cache/upstream');
+  const questsDir = path.resolve(
+    process.cwd(),
+    parsed.values['quests-dir'] ?? path.join(path.dirname(contentDir), 'quests'),
+  );
+
+  if (command === 'fetch') {
+    const report = await runProductionFetch(contentDir, cacheDir);
+    process.stdout.write(`${canonicalJson(report)}\n`);
+    return report.ok ? 0 : 1;
+  }
+  if (command === 'import') {
+    const result = await runProductionImport(contentDir, cacheDir);
+    if (result.report.ok && result.files) {
+      for (const [relativePath, content] of result.files) {
+        const absolutePath = path.join(contentDir, relativePath);
+        await mkdir(path.dirname(absolutePath), { recursive: true });
+        await writeFile(absolutePath, content, 'utf8');
+      }
+    }
+    process.stdout.write(`${canonicalJson(result.report)}\n`);
+    return result.report.ok ? 0 : 1;
+  }
+  if (command === 'validate') {
+    const report = await runProductionValidation(contentDir, { questsDir });
+    process.stdout.write(`${canonicalJson(report)}\n`);
+    return report.ok ? 0 : 1;
+  }
+  if (command === 'build-content') {
+    const outDir = path.resolve(
+      process.cwd(),
+      parsed.values.out ?? '.generated/content',
+    );
+    if (outDir === path.parse(outDir).root) {
+      process.stdout.write(
+        `${canonicalJson(
+          productionErrorReport('Refusing to write generated content at the filesystem root.'),
+        )}\n`,
+      );
+      return 1;
+    }
+    await clearGeneratedOutput(outDir);
+    const report = await runProductionContentBuild(contentDir, outDir, { questsDir });
+    process.stdout.write(`${canonicalJson(report)}\n`);
+    return report.ok ? 0 : 1;
+  }
+
   const outDir = path.resolve(
     process.cwd(),
     parsed.values.out ?? '.generated/fixture-content',
   );
   if (command === 'build-fixture' && outDir === path.parse(outDir).root) {
     process.stdout.write(
-      `${canonicalJson(errorReport('Refusing to write generated content at the filesystem root.'))}\n`,
+      `${canonicalJson(fixtureErrorReport('Refusing to write generated content at the filesystem root.'))}\n`,
     );
     return 1;
   }
@@ -98,7 +188,7 @@ main()
   .catch((error: unknown) => {
     process.stdout.write(
       `${canonicalJson(
-        errorReport(error instanceof Error ? error.message : String(error)),
+        productionErrorReport(error instanceof Error ? error.message : String(error)),
       )}\n`,
     );
     process.exitCode = 1;

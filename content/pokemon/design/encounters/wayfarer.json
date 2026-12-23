@@ -1,0 +1,804 @@
+{
+  "appearances": [
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "pf-0710-large",
+      "habitatId": "sacred_grove_ancient_tree",
+      "id": "pf-0710-large-wayfarer-ruins-primary",
+      "level": 36,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 30,
+      "timeGate": "night",
+      "zoneId": "wayfarer"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "pf-0710-small",
+      "habitatId": "sacred_grove_ancient_tree",
+      "id": "pf-0710-small-wayfarer-ruins-primary",
+      "level": 36,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 30,
+      "timeGate": "night",
+      "zoneId": "wayfarer"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "pf-0710-super",
+      "habitatId": "sacred_grove_ancient_tree",
+      "id": "pf-0710-super-wayfarer-ruins-primary",
+      "level": 43,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.875,
+      "tierWeight": 15,
+      "timeGate": "night",
+      "zoneId": "wayfarer"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "pf-0999-roaming",
+      "habitatId": "ruins_ancient_sites",
+      "id": "pf-0999-roaming-wayfarer-ruins-primary",
+      "level": 43,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.875,
+      "tierWeight": 15,
+      "timeGate": "night",
+      "zoneId": "wayfarer"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "rf-0562-galarian",
+      "habitatId": "ruins_ancient_sites",
+      "id": "rf-0562-galarian-wayfarer-ruins-primary",
+      "level": 36,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 30,
+      "timeGate": "night",
+      "zoneId": "wayfarer"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0063",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0063-wayfarer-ruins-primary",
+      "level": 34,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.381,
+      "tierWeight": 50,
+      "zoneId": "wayfarer"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0175",
+      "habitatId": "sacred_grove_ancient_tree",
+      "id": "sp-0175-wayfarer-ruins-secondary",
+      "level": 36,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 30,
+      "timeGate": "dawn",
+      "zoneId": "wayfarer"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 1,
+        "min": 1
+      },
+      "entryId": "sp-0198",
+      "habitatId": "cemetery_haunted_site",
+      "id": "sp-0198-wayfarer-ruins-secondary",
+      "level": 44,
+      "placement": "secondary",
+      "rarity": "very_rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.5,
+      "tierWeight": 5,
+      "timeGate": "night",
+      "zoneId": "wayfarer"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0201",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0201-wayfarer-ruins-primary",
+      "level": 34,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.381,
+      "tierWeight": 50,
+      "zoneId": "wayfarer"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0203",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0203-wayfarer-ruins-primary",
+      "level": 43,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.875,
+      "tierWeight": 15,
+      "zoneId": "wayfarer"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0209",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0209-wayfarer-ruins-secondary",
+      "level": 34,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.381,
+      "tierWeight": 50,
+      "zoneId": "wayfarer"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0261",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0261-wayfarer-ruins-secondary",
+      "level": 34,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.381,
+      "tierWeight": 50,
+      "timeGate": "night",
+      "zoneId": "wayfarer"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0280",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0280-wayfarer-ruins-primary",
+      "level": 34,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.381,
+      "tierWeight": 50,
+      "zoneId": "wayfarer"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0325",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0325-wayfarer-ruins-secondary",
+      "level": 34,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.381,
+      "tierWeight": 50,
+      "zoneId": "wayfarer"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0343",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "sp-0343-wayfarer-ruins-primary",
+      "level": 34,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.381,
+      "tierWeight": 50,
+      "zoneId": "wayfarer"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0353",
+      "habitatId": "cemetery_haunted_site",
+      "id": "sp-0353-wayfarer-ruins-primary",
+      "level": 34,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.381,
+      "tierWeight": 50,
+      "timeGate": "night",
+      "zoneId": "wayfarer"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0355",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0355-wayfarer-ruins-secondary",
+      "level": 34,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.381,
+      "tierWeight": 50,
+      "timeGate": "night",
+      "zoneId": "wayfarer"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0360",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0360-wayfarer-ruins-primary",
+      "level": 36,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 30,
+      "zoneId": "wayfarer"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0433",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0433-wayfarer-ruins-primary",
+      "level": 36,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 30,
+      "zoneId": "wayfarer"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0439",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0439-wayfarer-ruins-primary",
+      "level": 36,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 30,
+      "zoneId": "wayfarer"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0442",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0442-wayfarer-ruins-primary",
+      "level": 43,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.875,
+      "tierWeight": 15,
+      "timeGate": "night",
+      "zoneId": "wayfarer"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0509",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0509-wayfarer-ruins-primary",
+      "level": 34,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.381,
+      "tierWeight": 50,
+      "timeGate": "night",
+      "zoneId": "wayfarer"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0517",
+      "habitatId": "dream_psychic_otherworld",
+      "id": "sp-0517-wayfarer-ruins-primary",
+      "level": 34,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.381,
+      "tierWeight": 50,
+      "weatherGate": "lunar",
+      "zoneId": "wayfarer"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0562",
+      "habitatId": "cemetery_haunted_site",
+      "id": "sp-0562-wayfarer-ruins-primary",
+      "level": 34,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.381,
+      "tierWeight": 50,
+      "timeGate": "night",
+      "zoneId": "wayfarer"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0570",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0570-wayfarer-ruins-primary",
+      "level": 43,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.875,
+      "tierWeight": 15,
+      "timeGate": "night",
+      "zoneId": "wayfarer"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0574",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0574-wayfarer-ruins-primary",
+      "level": 34,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.381,
+      "tierWeight": 50,
+      "zoneId": "wayfarer"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0577",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0577-wayfarer-ruins-primary",
+      "level": 34,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.381,
+      "tierWeight": 50,
+      "zoneId": "wayfarer"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0607",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0607-wayfarer-ruins-secondary",
+      "level": 34,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.381,
+      "tierWeight": 50,
+      "timeGate": "night",
+      "zoneId": "wayfarer"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0622",
+      "habitatId": "cemetery_haunted_site",
+      "id": "sp-0622-wayfarer-ruins-primary",
+      "level": 34,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.381,
+      "tierWeight": 50,
+      "zoneId": "wayfarer"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0677",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0677-wayfarer-ruins-primary",
+      "level": 34,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.381,
+      "tierWeight": 50,
+      "zoneId": "wayfarer"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0707",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0707-wayfarer-ruins-secondary",
+      "level": 36,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 30,
+      "zoneId": "wayfarer"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0708",
+      "habitatId": "sacred_grove_ancient_tree",
+      "id": "sp-0708-wayfarer-ruins-primary",
+      "level": 36,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 30,
+      "timeGate": "night",
+      "zoneId": "wayfarer"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0710",
+      "habitatId": "sacred_grove_ancient_tree",
+      "id": "sp-0710-wayfarer-ruins-primary",
+      "level": 36,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 30,
+      "timeGate": "night",
+      "zoneId": "wayfarer"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0764",
+      "habitatId": "sacred_grove_ancient_tree",
+      "id": "sp-0764-wayfarer-ruins-secondary",
+      "level": 43,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.875,
+      "tierWeight": 15,
+      "timeGate": "day",
+      "zoneId": "wayfarer"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0778",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0778-wayfarer-ruins-primary",
+      "level": 43,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.875,
+      "tierWeight": 15,
+      "timeGate": "night",
+      "zoneId": "wayfarer"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0827",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0827-wayfarer-ruins-primary",
+      "level": 34,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.381,
+      "tierWeight": 50,
+      "timeGate": "night",
+      "zoneId": "wayfarer"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0854",
+      "habitatId": "cemetery_haunted_site",
+      "id": "sp-0854-wayfarer-ruins-primary",
+      "level": 36,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 30,
+      "timeGate": "night",
+      "zoneId": "wayfarer"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0856",
+      "habitatId": "dream_psychic_otherworld",
+      "id": "sp-0856-wayfarer-ruins-primary",
+      "level": 34,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.381,
+      "tierWeight": 50,
+      "weatherGate": "lunar",
+      "zoneId": "wayfarer"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0859",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0859-wayfarer-ruins-primary",
+      "level": 34,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.381,
+      "tierWeight": 50,
+      "zoneId": "wayfarer"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 1,
+        "min": 1
+      },
+      "entryId": "sp-0876",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0876-wayfarer-ruins-primary",
+      "level": 44,
+      "placement": "primary",
+      "rarity": "very_rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.5,
+      "tierWeight": 5,
+      "zoneId": "wayfarer"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0942",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0942-wayfarer-ruins-secondary",
+      "level": 36,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 30,
+      "zoneId": "wayfarer"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0946",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "sp-0946-wayfarer-ruins-primary",
+      "level": 36,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 30,
+      "weatherGate": "dry_wind",
+      "zoneId": "wayfarer"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0948",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0948-wayfarer-ruins-secondary",
+      "level": 34,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.381,
+      "tierWeight": 50,
+      "zoneId": "wayfarer"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0955",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0955-wayfarer-ruins-primary",
+      "level": 36,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 30,
+      "zoneId": "wayfarer"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0971",
+      "habitatId": "cemetery_haunted_site",
+      "id": "sp-0971-wayfarer-ruins-primary",
+      "level": 36,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 30,
+      "timeGate": "night",
+      "zoneId": "wayfarer"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0999",
+      "habitatId": "cemetery_haunted_site",
+      "id": "sp-0999-wayfarer-ruins-primary",
+      "level": 43,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.875,
+      "tierWeight": 15,
+      "timeGate": "night",
+      "zoneId": "wayfarer"
+    }
+  ],
+  "family": "zones",
+  "records": [
+    {
+      "firstHourBelt": false,
+      "habitats": [
+        "cave_cavern_crystal_magnetic",
+        "cemetery_haunted_site",
+        "dream_psychic_otherworld",
+        "grassland_prairie_savanna",
+        "mountain_highlands_canyon_badlands",
+        "ruins_ancient_sites",
+        "sacred_grove_ancient_tree",
+        "town_city_port_market"
+      ],
+      "id": "wayfarer",
+      "levelBand": {
+        "max": 44,
+        "min": 34
+      },
+      "name": "Wayfarer Ruins",
+      "signatureHabitats": [
+        "cave_cavern_crystal_magnetic",
+        "cemetery_haunted_site",
+        "dream_psychic_otherworld",
+        "mountain_highlands_canyon_badlands",
+        "ruins_ancient_sites",
+        "sacred_grove_ancient_tree",
+        "town_city_port_market"
+      ],
+      "weatherCycle": {
+        "dawn": "clear",
+        "day": "dry_wind",
+        "dusk": "clear",
+        "night": "lunar"
+      }
+    }
+  ],
+  "schemaVersion": 1
+}

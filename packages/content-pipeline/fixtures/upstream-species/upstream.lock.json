@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "snapshotDate": "2026-12-18",
+  "sources": [
+    {
+      "commit": "0000000000000000000000000000000000000000",
+      "files": {
+        "data/v2/csv/abilities.csv": "sha256-cdbb24eef35c25b60d0b8d11c444e5463b2265625db7dc4e81095ac12b3fdddc",
+        "data/v2/csv/evolution_triggers.csv": "sha256-ac533d1b8bbf792c73d6740de23a10c7c4e2e205f574590d3a4b5cde72f47eb2",
+        "data/v2/csv/pokemon.csv": "sha256-7d592861bc132c0195949c288d32a3f6ee6c2c812f66b61f40612c349ae16078",
+        "data/v2/csv/pokemon_abilities.csv": "sha256-5ae219468b8291d95e777f4eb562e2e049bf76f60dad5b5d3dc3a82ab9d40f82",
+        "data/v2/csv/pokemon_evolution.csv": "sha256-066155aef9b53f78ede5c2dac89914683cfba0570dd59168c3540213ddd85a66",
+        "data/v2/csv/pokemon_form_names.csv": "sha256-b3ebeda7d8837bafca27d0d7ffad2cb3783a24acdb6c80a2c523ad4257701751",
+        "data/v2/csv/pokemon_forms.csv": "sha256-6299583f5f49edd4beff7fde6c66968777733b323164dfc10c2c26f20f665291",
+        "data/v2/csv/pokemon_species.csv": "sha256-57b8bf4353ced65e632def1585679ab3fae1d92b6d352cdedbb661b2c5cc6d68",
+        "data/v2/csv/pokemon_species_names.csv": "sha256-fe31ceef861b3abd96dcb959aed455e3c0a3b4ef67296e11a63d8484283af4d9",
+        "data/v2/csv/pokemon_stats.csv": "sha256-510b799bb88d93d94fbab99ee84e6def891dc667e7f01a8a95a153bb781bba03",
+        "data/v2/csv/pokemon_types.csv": "sha256-5da1e102de1efd526146524054e310cb5259842764c9a7a75e386ea3605a36e3",
+        "data/v2/csv/type_efficacy.csv": "sha256-cdd7de4066680414d0a2433af805f139f425d6350cbf998ecab559a0fe8ff587",
+        "data/v2/csv/types.csv": "sha256-37f039c8d722f47d51ba1c5c5ecf9b7007235b1a9a1af2827645c777b70307c8"
+      },
+      "id": "pokeapi",
+      "repository": "PokeAPI/pokeapi"
+    },
+    {
+      "commit": "0000000000000000000000000000000000000000",
+      "files": {
+        "data/natures.ts": "sha256-5cfefee4c23dd19f629deb9a67f75361226bd24fe34cefe9a13d30d985428416",
+        "data/pokedex.ts": "sha256-0c24402279d013f9a36340bee1191c0e201984f0b84a2f383f953e796a33541f",
+        "data/typechart.ts": "sha256-9b4cd632118111e4f3154e2ad50e752e07463fbae655e85f44304101bd90b1ad"
+      },
+      "id": "showdown",
+      "repository": "smogon/pokemon-showdown"
+    }
+  ]
+}

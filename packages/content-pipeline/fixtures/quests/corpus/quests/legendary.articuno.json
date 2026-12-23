@@ -1,0 +1,95 @@
+{
+  "id": "legendary.articuno",
+  "kind": "legendary-mythical",
+  "title": "Fixture Spirit",
+  "speciesId": "articuno",
+  "journal": {
+    "lead": "Fixture journal lead for the fixture spirit."
+  },
+  "uniqueEncounter": {
+    "speciesId": "articuno",
+    "site": { "lairId": "fixture-lair" },
+    "level": 70,
+    "formChoice": {
+      "groupId": "fixture-spirit-form",
+      "options": [
+        { "formKey": "fixture-spirit", "flagId": "legendary.articuno.form.base" },
+        { "formKey": "fixture-spirit-other", "flagId": "legendary.articuno.form.other" }
+      ]
+    },
+    "acquisition": "capture"
+  },
+  "leads": [
+    {
+      "id": "fixture-spirit-social",
+      "kind": "social",
+      "source": { "interactionId": "fixture-spirit-social" }
+    },
+    {
+      "id": "fixture-spirit-environmental",
+      "kind": "environmental",
+      "source": { "interactionId": "fixture-spirit-env" }
+    }
+  ],
+  "beats": [
+    {
+      "id": "lead",
+      "role": "lead",
+      "title": "Fixture Lead",
+      "goal": "Hear the fixture echo.",
+      "objectives": [
+        {
+          "id": "hear-echo",
+          "text": "Hear the fixture echo.",
+          "doneWhen": { "flag": "world.fixture.echo-heard" }
+        }
+      ],
+      "effects": [
+        { "setFlag": "legendary.articuno.lead-complete" }
+      ]
+    },
+    {
+      "id": "trial",
+      "role": "trial",
+      "signatureId": "fixture-spirit-signature",
+      "title": "Fixture Trial",
+      "goal": "Clear the fixture spirit trial.",
+      "objectives": [
+        {
+          "id": "clear-spirit-trial",
+          "text": "Clear the fixture spirit trial.",
+          "doneWhen": {
+            "all": [
+              { "flag": "world.fixture.trial-cleared" },
+              {
+                "any": [
+                  { "flag": "legendary.articuno.form.base" },
+                  { "flag": "legendary.articuno.form.other" }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "confrontation",
+      "role": "confrontation",
+      "title": "Fixture Confrontation",
+      "goal": "Meet the fixture spirit.",
+      "objectives": [
+        {
+          "id": "acquire-spirit",
+          "text": "Acquire the fixture spirit.",
+          "doneWhen": {
+            "uniqueSlot": { "speciesId": "articuno", "state": "acquired" }
+          }
+        }
+      ],
+      "effects": [
+        { "acquireUnique": { "speciesId": "articuno" } }
+      ]
+    }
+  ],
+  "rewards": []
+}

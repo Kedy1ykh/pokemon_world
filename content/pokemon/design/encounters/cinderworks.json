@@ -1,0 +1,711 @@
+{
+  "appearances": [
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "rf-0052-galarian",
+      "habitatId": "industrial_power_factory_sewer_rail",
+      "id": "rf-0052-galarian-cinderworks-primary",
+      "level": 17,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 30,
+      "zoneId": "cinderworks"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "rf-0074-alolan",
+      "habitatId": "wasteland_mine_quarry",
+      "id": "rf-0074-alolan-cinderworks-primary",
+      "level": 15,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.5,
+      "tierWeight": 50,
+      "zoneId": "cinderworks"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0052",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0052-cinderworks-primary",
+      "level": 15,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.5,
+      "tierWeight": 50,
+      "zoneId": "cinderworks"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0081",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0081-cinderworks-primary",
+      "level": 15,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.5,
+      "tierWeight": 50,
+      "weatherGate": "steam",
+      "zoneId": "cinderworks"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0100",
+      "habitatId": "industrial_power_factory_sewer_rail",
+      "id": "sp-0100-cinderworks-primary",
+      "level": 15,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.5,
+      "tierWeight": 50,
+      "zoneId": "cinderworks"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0109",
+      "habitatId": "industrial_power_factory_sewer_rail",
+      "id": "sp-0109-cinderworks-secondary",
+      "level": 15,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.5,
+      "tierWeight": 50,
+      "zoneId": "cinderworks"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0132",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0132-cinderworks-secondary",
+      "level": 21,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.5,
+      "tierWeight": 15,
+      "zoneId": "cinderworks"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0137",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0137-cinderworks-secondary",
+      "level": 17,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 30,
+      "zoneId": "cinderworks"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0172",
+      "habitatId": "industrial_power_factory_sewer_rail",
+      "id": "sp-0172-cinderworks-primary",
+      "level": 15,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.5,
+      "tierWeight": 50,
+      "zoneId": "cinderworks"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0235",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0235-cinderworks-secondary",
+      "level": 17,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 30,
+      "zoneId": "cinderworks"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0239",
+      "habitatId": "industrial_power_factory_sewer_rail",
+      "id": "sp-0239-cinderworks-primary",
+      "level": 21,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.5,
+      "tierWeight": 15,
+      "zoneId": "cinderworks"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0311",
+      "habitatId": "industrial_power_factory_sewer_rail",
+      "id": "sp-0311-cinderworks-primary",
+      "level": 15,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.5,
+      "tierWeight": 50,
+      "zoneId": "cinderworks"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0312",
+      "habitatId": "industrial_power_factory_sewer_rail",
+      "id": "sp-0312-cinderworks-primary",
+      "level": 15,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.5,
+      "tierWeight": 50,
+      "zoneId": "cinderworks"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0403",
+      "habitatId": "industrial_power_factory_sewer_rail",
+      "id": "sp-0403-cinderworks-primary",
+      "level": 15,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.5,
+      "tierWeight": 50,
+      "zoneId": "cinderworks"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0417",
+      "habitatId": "industrial_power_factory_sewer_rail",
+      "id": "sp-0417-cinderworks-primary",
+      "level": 15,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.5,
+      "tierWeight": 50,
+      "zoneId": "cinderworks"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0434",
+      "habitatId": "wasteland_mine_quarry",
+      "id": "sp-0434-cinderworks-primary",
+      "level": 15,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.5,
+      "tierWeight": 50,
+      "weatherGate": "smog",
+      "zoneId": "cinderworks"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0522",
+      "habitatId": "industrial_power_factory_sewer_rail",
+      "id": "sp-0522-cinderworks-primary",
+      "level": 15,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.5,
+      "tierWeight": 50,
+      "zoneId": "cinderworks"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0531",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0531-cinderworks-secondary",
+      "level": 15,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.5,
+      "tierWeight": 50,
+      "zoneId": "cinderworks"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0568",
+      "habitatId": "wasteland_mine_quarry",
+      "id": "sp-0568-cinderworks-primary",
+      "level": 15,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.5,
+      "tierWeight": 50,
+      "weatherGate": "smog",
+      "zoneId": "cinderworks"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0595",
+      "habitatId": "industrial_power_factory_sewer_rail",
+      "id": "sp-0595-cinderworks-primary",
+      "level": 15,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.5,
+      "tierWeight": 50,
+      "zoneId": "cinderworks"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0597",
+      "habitatId": "wasteland_mine_quarry",
+      "id": "sp-0597-cinderworks-primary",
+      "level": 15,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.5,
+      "tierWeight": 50,
+      "zoneId": "cinderworks"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0602",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0602-cinderworks-primary",
+      "level": 15,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.5,
+      "tierWeight": 50,
+      "zoneId": "cinderworks"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0618",
+      "habitatId": "industrial_power_factory_sewer_rail",
+      "id": "sp-0618-cinderworks-primary",
+      "level": 21,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.5,
+      "tierWeight": 15,
+      "zoneId": "cinderworks"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0624",
+      "habitatId": "wasteland_mine_quarry",
+      "id": "sp-0624-cinderworks-primary",
+      "level": 21,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.5,
+      "tierWeight": 15,
+      "zoneId": "cinderworks"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0659",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0659-cinderworks-secondary",
+      "level": 15,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.5,
+      "tierWeight": 50,
+      "zoneId": "cinderworks"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0676",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0676-cinderworks-secondary",
+      "level": 17,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 30,
+      "zoneId": "cinderworks"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0694",
+      "habitatId": "industrial_power_factory_sewer_rail",
+      "id": "sp-0694-cinderworks-primary",
+      "level": 17,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 30,
+      "zoneId": "cinderworks"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0702",
+      "habitatId": "industrial_power_factory_sewer_rail",
+      "id": "sp-0702-cinderworks-primary",
+      "level": 17,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 30,
+      "zoneId": "cinderworks"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0707",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0707-cinderworks-secondary",
+      "level": 17,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 30,
+      "zoneId": "cinderworks"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0777",
+      "habitatId": "industrial_power_factory_sewer_rail",
+      "id": "sp-0777-cinderworks-primary",
+      "level": 17,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 30,
+      "zoneId": "cinderworks"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0835",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0835-cinderworks-primary",
+      "level": 15,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.5,
+      "tierWeight": 50,
+      "zoneId": "cinderworks"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0848",
+      "habitatId": "industrial_power_factory_sewer_rail",
+      "id": "sp-0848-cinderworks-primary",
+      "level": 21,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.5,
+      "tierWeight": 15,
+      "zoneId": "cinderworks"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0871",
+      "habitatId": "industrial_power_factory_sewer_rail",
+      "id": "sp-0871-cinderworks-primary",
+      "level": 21,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.5,
+      "tierWeight": 15,
+      "zoneId": "cinderworks"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0877",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0877-cinderworks-primary",
+      "level": 17,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 30,
+      "zoneId": "cinderworks"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0878",
+      "habitatId": "wasteland_mine_quarry",
+      "id": "sp-0878-cinderworks-primary",
+      "level": 17,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 30,
+      "zoneId": "cinderworks"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 1,
+        "min": 1
+      },
+      "entryId": "sp-0884",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0884-cinderworks-primary",
+      "level": 22,
+      "placement": "primary",
+      "rarity": "very_rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 5.0,
+      "tierWeight": 5,
+      "zoneId": "cinderworks"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0921",
+      "habitatId": "industrial_power_factory_sewer_rail",
+      "id": "sp-0921-cinderworks-primary",
+      "level": 17,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 30,
+      "zoneId": "cinderworks"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0938",
+      "habitatId": "industrial_power_factory_sewer_rail",
+      "id": "sp-0938-cinderworks-primary",
+      "level": 17,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 30,
+      "zoneId": "cinderworks"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0944",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0944-cinderworks-secondary",
+      "level": 15,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.5,
+      "tierWeight": 50,
+      "zoneId": "cinderworks"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0957",
+      "habitatId": "wasteland_mine_quarry",
+      "id": "sp-0957-cinderworks-primary",
+      "level": 17,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 30,
+      "zoneId": "cinderworks"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0965",
+      "habitatId": "wasteland_mine_quarry",
+      "id": "sp-0965-cinderworks-primary",
+      "level": 17,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 30,
+      "zoneId": "cinderworks"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0967",
+      "habitatId": "industrial_power_factory_sewer_rail",
+      "id": "sp-0967-cinderworks-secondary",
+      "level": 17,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 30,
+      "zoneId": "cinderworks"
+    }
+  ],
+  "family": "zones",
+  "records": [
+    {
+      "firstHourBelt": false,
+      "habitats": [
+        "cave_cavern_crystal_magnetic",
+        "industrial_power_factory_sewer_rail",
+        "ruins_ancient_sites",
+        "town_city_port_market",
+        "wasteland_mine_quarry"
+      ],
+      "id": "cinderworks",
+      "levelBand": {
+        "max": 22,
+        "min": 15
+      },
+      "name": "Cinderworks",
+      "signatureHabitats": [
+        "cave_cavern_crystal_magnetic",
+        "industrial_power_factory_sewer_rail",
+        "town_city_port_market",
+        "wasteland_mine_quarry"
+      ],
+      "weatherCycle": {
+        "dawn": "steam",
+        "day": "clear",
+        "dusk": "steam",
+        "night": "smog"
+      }
+    }
+  ],
+  "schemaVersion": 1
+}

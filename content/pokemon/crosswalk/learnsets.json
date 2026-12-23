@@ -1,0 +1,3321 @@
+{
+  "family": "learnsets",
+  "records": {
+    "abomasnow": {
+      "showdown": "abomasnow"
+    },
+    "abra": {
+      "showdown": "abra"
+    },
+    "absol": {
+      "showdown": "absol"
+    },
+    "accelgor": {
+      "showdown": "accelgor"
+    },
+    "aegislash": {
+      "showdown": "aegislash"
+    },
+    "aerodactyl": {
+      "showdown": "aerodactyl"
+    },
+    "aggron": {
+      "showdown": "aggron"
+    },
+    "aipom": {
+      "showdown": "aipom"
+    },
+    "alakazam": {
+      "showdown": "alakazam"
+    },
+    "alcremie": {
+      "showdown": "alcremie"
+    },
+    "alomomola": {
+      "showdown": "alomomola"
+    },
+    "altaria": {
+      "showdown": "altaria"
+    },
+    "amaura": {
+      "showdown": "amaura"
+    },
+    "ambipom": {
+      "showdown": "ambipom"
+    },
+    "amoonguss": {
+      "showdown": "amoonguss"
+    },
+    "ampharos": {
+      "showdown": "ampharos"
+    },
+    "annihilape": {
+      "showdown": "annihilape"
+    },
+    "anorith": {
+      "showdown": "anorith"
+    },
+    "appletun": {
+      "showdown": "appletun"
+    },
+    "applin": {
+      "showdown": "applin"
+    },
+    "araquanid": {
+      "showdown": "araquanid"
+    },
+    "arbok": {
+      "showdown": "arbok"
+    },
+    "arboliva": {
+      "showdown": "arboliva"
+    },
+    "arcanine": {
+      "showdown": "arcanine"
+    },
+    "arcanine-hisui": {
+      "showdown": "arcaninehisui"
+    },
+    "arceus": {
+      "showdown": "arceus"
+    },
+    "archaludon": {
+      "showdown": "archaludon"
+    },
+    "archen": {
+      "showdown": "archen"
+    },
+    "archeops": {
+      "showdown": "archeops"
+    },
+    "arctibax": {
+      "showdown": "arctibax"
+    },
+    "arctovish": {
+      "showdown": "arctovish"
+    },
+    "arctozolt": {
+      "showdown": "arctozolt"
+    },
+    "ariados": {
+      "showdown": "ariados"
+    },
+    "armaldo": {
+      "showdown": "armaldo"
+    },
+    "armarouge": {
+      "showdown": "armarouge"
+    },
+    "aromatisse": {
+      "showdown": "aromatisse"
+    },
+    "aron": {
+      "showdown": "aron"
+    },
+    "arrokuda": {
+      "showdown": "arrokuda"
+    },
+    "articuno": {
+      "showdown": "articuno"
+    },
+    "articuno-galar": {
+      "showdown": "articunogalar"
+    },
+    "audino": {
+      "showdown": "audino"
+    },
+    "aurorus": {
+      "showdown": "aurorus"
+    },
+    "avalugg": {
+      "showdown": "avalugg"
+    },
+    "avalugg-hisui": {
+      "showdown": "avalugghisui"
+    },
+    "axew": {
+      "showdown": "axew"
+    },
+    "azelf": {
+      "showdown": "azelf"
+    },
+    "azumarill": {
+      "showdown": "azumarill"
+    },
+    "azurill": {
+      "showdown": "azurill"
+    },
+    "bagon": {
+      "showdown": "bagon"
+    },
+    "baltoy": {
+      "showdown": "baltoy"
+    },
+    "banette": {
+      "showdown": "banette"
+    },
+    "barbaracle": {
+      "showdown": "barbaracle"
+    },
+    "barboach": {
+      "showdown": "barboach"
+    },
+    "barraskewda": {
+      "showdown": "barraskewda"
+    },
+    "basculegion": {
+      "showdown": "basculegion"
+    },
+    "basculin": {
+      "showdown": "basculin"
+    },
+    "basculin-white-striped": {
+      "showdown": "basculinwhitestriped"
+    },
+    "bastiodon": {
+      "showdown": "bastiodon"
+    },
+    "baxcalibur": {
+      "showdown": "baxcalibur"
+    },
+    "bayleef": {
+      "showdown": "bayleef"
+    },
+    "beartic": {
+      "showdown": "beartic"
+    },
+    "beautifly": {
+      "showdown": "beautifly"
+    },
+    "beedrill": {
+      "showdown": "beedrill"
+    },
+    "beheeyem": {
+      "showdown": "beheeyem"
+    },
+    "beldum": {
+      "showdown": "beldum"
+    },
+    "bellibolt": {
+      "showdown": "bellibolt"
+    },
+    "bellossom": {
+      "showdown": "bellossom"
+    },
+    "bellsprout": {
+      "showdown": "bellsprout"
+    },
+    "bergmite": {
+      "showdown": "bergmite"
+    },
+    "bewear": {
+      "showdown": "bewear"
+    },
+    "bibarel": {
+      "showdown": "bibarel"
+    },
+    "bidoof": {
+      "showdown": "bidoof"
+    },
+    "binacle": {
+      "showdown": "binacle"
+    },
+    "bisharp": {
+      "showdown": "bisharp"
+    },
+    "blacephalon": {
+      "showdown": "blacephalon"
+    },
+    "blastoise": {
+      "showdown": "blastoise"
+    },
+    "blaziken": {
+      "showdown": "blaziken"
+    },
+    "blipbug": {
+      "showdown": "blipbug"
+    },
+    "blissey": {
+      "showdown": "blissey"
+    },
+    "blitzle": {
+      "showdown": "blitzle"
+    },
+    "boldore": {
+      "showdown": "boldore"
+    },
+    "boltund": {
+      "showdown": "boltund"
+    },
+    "bombirdier": {
+      "showdown": "bombirdier"
+    },
+    "bonsly": {
+      "showdown": "bonsly"
+    },
+    "bouffalant": {
+      "showdown": "bouffalant"
+    },
+    "bounsweet": {
+      "showdown": "bounsweet"
+    },
+    "braixen": {
+      "showdown": "braixen"
+    },
+    "brambleghast": {
+      "showdown": "brambleghast"
+    },
+    "bramblin": {
+      "showdown": "bramblin"
+    },
+    "braviary": {
+      "showdown": "braviary"
+    },
+    "braviary-hisui": {
+      "showdown": "braviaryhisui"
+    },
+    "breloom": {
+      "showdown": "breloom"
+    },
+    "brionne": {
+      "showdown": "brionne"
+    },
+    "bronzong": {
+      "showdown": "bronzong"
+    },
+    "bronzor": {
+      "showdown": "bronzor"
+    },
+    "brute-bonnet": {
+      "showdown": "brutebonnet"
+    },
+    "bruxish": {
+      "showdown": "bruxish"
+    },
+    "budew": {
+      "showdown": "budew"
+    },
+    "buizel": {
+      "showdown": "buizel"
+    },
+    "bulbasaur": {
+      "showdown": "bulbasaur"
+    },
+    "buneary": {
+      "showdown": "buneary"
+    },
+    "bunnelby": {
+      "showdown": "bunnelby"
+    },
+    "burmy": {
+      "showdown": "burmy"
+    },
+    "butterfree": {
+      "showdown": "butterfree"
+    },
+    "buzzwole": {
+      "showdown": "buzzwole"
+    },
+    "cacnea": {
+      "showdown": "cacnea"
+    },
+    "cacturne": {
+      "showdown": "cacturne"
+    },
+    "calyrex": {
+      "showdown": "calyrex"
+    },
+    "camerupt": {
+      "showdown": "camerupt"
+    },
+    "capsakid": {
+      "showdown": "capsakid"
+    },
+    "carbink": {
+      "showdown": "carbink"
+    },
+    "carkol": {
+      "showdown": "carkol"
+    },
+    "carnivine": {
+      "showdown": "carnivine"
+    },
+    "carracosta": {
+      "showdown": "carracosta"
+    },
+    "carvanha": {
+      "showdown": "carvanha"
+    },
+    "cascoon": {
+      "showdown": "cascoon"
+    },
+    "castform": {
+      "showdown": "castform"
+    },
+    "caterpie": {
+      "showdown": "caterpie"
+    },
+    "celebi": {
+      "showdown": "celebi"
+    },
+    "celesteela": {
+      "showdown": "celesteela"
+    },
+    "centiskorch": {
+      "showdown": "centiskorch"
+    },
+    "ceruledge": {
+      "showdown": "ceruledge"
+    },
+    "cetitan": {
+      "showdown": "cetitan"
+    },
+    "cetoddle": {
+      "showdown": "cetoddle"
+    },
+    "chandelure": {
+      "showdown": "chandelure"
+    },
+    "chansey": {
+      "showdown": "chansey"
+    },
+    "charcadet": {
+      "showdown": "charcadet"
+    },
+    "charizard": {
+      "showdown": "charizard"
+    },
+    "charjabug": {
+      "showdown": "charjabug"
+    },
+    "charmander": {
+      "showdown": "charmander"
+    },
+    "charmeleon": {
+      "showdown": "charmeleon"
+    },
+    "chatot": {
+      "showdown": "chatot"
+    },
+    "cherrim": {
+      "showdown": "cherrim"
+    },
+    "cherubi": {
+      "showdown": "cherubi"
+    },
+    "chesnaught": {
+      "showdown": "chesnaught"
+    },
+    "chespin": {
+      "showdown": "chespin"
+    },
+    "chewtle": {
+      "showdown": "chewtle"
+    },
+    "chi-yu": {
+      "showdown": "chiyu"
+    },
+    "chien-pao": {
+      "showdown": "chienpao"
+    },
+    "chikorita": {
+      "showdown": "chikorita"
+    },
+    "chimchar": {
+      "showdown": "chimchar"
+    },
+    "chimecho": {
+      "showdown": "chimecho"
+    },
+    "chinchou": {
+      "showdown": "chinchou"
+    },
+    "chingling": {
+      "showdown": "chingling"
+    },
+    "cinccino": {
+      "showdown": "cinccino"
+    },
+    "cinderace": {
+      "showdown": "cinderace"
+    },
+    "clamperl": {
+      "showdown": "clamperl"
+    },
+    "clauncher": {
+      "showdown": "clauncher"
+    },
+    "clawitzer": {
+      "showdown": "clawitzer"
+    },
+    "claydol": {
+      "showdown": "claydol"
+    },
+    "clefable": {
+      "showdown": "clefable"
+    },
+    "clefairy": {
+      "showdown": "clefairy"
+    },
+    "cleffa": {
+      "showdown": "cleffa"
+    },
+    "clobbopus": {
+      "showdown": "clobbopus"
+    },
+    "clodsire": {
+      "showdown": "clodsire"
+    },
+    "cloyster": {
+      "showdown": "cloyster"
+    },
+    "coalossal": {
+      "showdown": "coalossal"
+    },
+    "cobalion": {
+      "showdown": "cobalion"
+    },
+    "cofagrigus": {
+      "showdown": "cofagrigus"
+    },
+    "combee": {
+      "showdown": "combee"
+    },
+    "combusken": {
+      "showdown": "combusken"
+    },
+    "comfey": {
+      "showdown": "comfey"
+    },
+    "conkeldurr": {
+      "showdown": "conkeldurr"
+    },
+    "copperajah": {
+      "showdown": "copperajah"
+    },
+    "corphish": {
+      "showdown": "corphish"
+    },
+    "corsola": {
+      "showdown": "corsola"
+    },
+    "corsola-galar": {
+      "showdown": "corsolagalar"
+    },
+    "corviknight": {
+      "showdown": "corviknight"
+    },
+    "corvisquire": {
+      "showdown": "corvisquire"
+    },
+    "cosmoem": {
+      "showdown": "cosmoem"
+    },
+    "cosmog": {
+      "showdown": "cosmog"
+    },
+    "cottonee": {
+      "showdown": "cottonee"
+    },
+    "crabominable": {
+      "showdown": "crabominable"
+    },
+    "crabrawler": {
+      "showdown": "crabrawler"
+    },
+    "cradily": {
+      "showdown": "cradily"
+    },
+    "cramorant": {
+      "showdown": "cramorant"
+    },
+    "cranidos": {
+      "showdown": "cranidos"
+    },
+    "crawdaunt": {
+      "showdown": "crawdaunt"
+    },
+    "cresselia": {
+      "showdown": "cresselia"
+    },
+    "croagunk": {
+      "showdown": "croagunk"
+    },
+    "crobat": {
+      "showdown": "crobat"
+    },
+    "crocalor": {
+      "showdown": "crocalor"
+    },
+    "croconaw": {
+      "showdown": "croconaw"
+    },
+    "crustle": {
+      "showdown": "crustle"
+    },
+    "cryogonal": {
+      "showdown": "cryogonal"
+    },
+    "cubchoo": {
+      "showdown": "cubchoo"
+    },
+    "cubone": {
+      "showdown": "cubone"
+    },
+    "cufant": {
+      "showdown": "cufant"
+    },
+    "cursola": {
+      "showdown": "cursola"
+    },
+    "cutiefly": {
+      "showdown": "cutiefly"
+    },
+    "cyclizar": {
+      "showdown": "cyclizar"
+    },
+    "cyndaquil": {
+      "showdown": "cyndaquil"
+    },
+    "dachsbun": {
+      "showdown": "dachsbun"
+    },
+    "darkrai": {
+      "showdown": "darkrai"
+    },
+    "darmanitan": {
+      "showdown": "darmanitan"
+    },
+    "darmanitan-galar": {
+      "showdown": "darmanitangalar"
+    },
+    "dartrix": {
+      "showdown": "dartrix"
+    },
+    "darumaka": {
+      "showdown": "darumaka"
+    },
+    "darumaka-galar": {
+      "showdown": "darumakagalar"
+    },
+    "decidueye": {
+      "showdown": "decidueye"
+    },
+    "decidueye-hisui": {
+      "showdown": "decidueyehisui"
+    },
+    "dedenne": {
+      "showdown": "dedenne"
+    },
+    "deerling": {
+      "showdown": "deerling"
+    },
+    "deino": {
+      "showdown": "deino"
+    },
+    "delcatty": {
+      "showdown": "delcatty"
+    },
+    "delibird": {
+      "showdown": "delibird"
+    },
+    "delphox": {
+      "showdown": "delphox"
+    },
+    "deoxys": {
+      "showdown": "deoxys"
+    },
+    "dewgong": {
+      "showdown": "dewgong"
+    },
+    "dewott": {
+      "showdown": "dewott"
+    },
+    "dewpider": {
+      "showdown": "dewpider"
+    },
+    "dhelmise": {
+      "showdown": "dhelmise"
+    },
+    "dialga": {
+      "showdown": "dialga"
+    },
+    "diancie": {
+      "showdown": "diancie"
+    },
+    "diggersby": {
+      "showdown": "diggersby"
+    },
+    "diglett": {
+      "showdown": "diglett"
+    },
+    "diglett-alola": {
+      "showdown": "diglettalola"
+    },
+    "dipplin": {
+      "showdown": "dipplin"
+    },
+    "ditto": {
+      "showdown": "ditto"
+    },
+    "dodrio": {
+      "showdown": "dodrio"
+    },
+    "doduo": {
+      "showdown": "doduo"
+    },
+    "dolliv": {
+      "showdown": "dolliv"
+    },
+    "dondozo": {
+      "showdown": "dondozo"
+    },
+    "donphan": {
+      "showdown": "donphan"
+    },
+    "dottler": {
+      "showdown": "dottler"
+    },
+    "doublade": {
+      "showdown": "doublade"
+    },
+    "dracovish": {
+      "showdown": "dracovish"
+    },
+    "dracozolt": {
+      "showdown": "dracozolt"
+    },
+    "dragalge": {
+      "showdown": "dragalge"
+    },
+    "dragapult": {
+      "showdown": "dragapult"
+    },
+    "dragonair": {
+      "showdown": "dragonair"
+    },
+    "dragonite": {
+      "showdown": "dragonite"
+    },
+    "drakloak": {
+      "showdown": "drakloak"
+    },
+    "drampa": {
+      "showdown": "drampa"
+    },
+    "drapion": {
+      "showdown": "drapion"
+    },
+    "dratini": {
+      "showdown": "dratini"
+    },
+    "drednaw": {
+      "showdown": "drednaw"
+    },
+    "dreepy": {
+      "showdown": "dreepy"
+    },
+    "drifblim": {
+      "showdown": "drifblim"
+    },
+    "drifloon": {
+      "showdown": "drifloon"
+    },
+    "drilbur": {
+      "showdown": "drilbur"
+    },
+    "drizzile": {
+      "showdown": "drizzile"
+    },
+    "drowzee": {
+      "showdown": "drowzee"
+    },
+    "druddigon": {
+      "showdown": "druddigon"
+    },
+    "dubwool": {
+      "showdown": "dubwool"
+    },
+    "ducklett": {
+      "showdown": "ducklett"
+    },
+    "dudunsparce": {
+      "showdown": "dudunsparce"
+    },
+    "dugtrio": {
+      "showdown": "dugtrio"
+    },
+    "dugtrio-alola": {
+      "showdown": "dugtrioalola"
+    },
+    "dunsparce": {
+      "showdown": "dunsparce"
+    },
+    "duosion": {
+      "showdown": "duosion"
+    },
+    "duraludon": {
+      "showdown": "duraludon"
+    },
+    "durant": {
+      "showdown": "durant"
+    },
+    "dusclops": {
+      "showdown": "dusclops"
+    },
+    "dusknoir": {
+      "showdown": "dusknoir"
+    },
+    "duskull": {
+      "showdown": "duskull"
+    },
+    "dustox": {
+      "showdown": "dustox"
+    },
+    "dwebble": {
+      "showdown": "dwebble"
+    },
+    "eelektrik": {
+      "showdown": "eelektrik"
+    },
+    "eelektross": {
+      "showdown": "eelektross"
+    },
+    "eevee": {
+      "showdown": "eevee"
+    },
+    "eiscue": {
+      "showdown": "eiscue"
+    },
+    "ekans": {
+      "showdown": "ekans"
+    },
+    "eldegoss": {
+      "showdown": "eldegoss"
+    },
+    "electabuzz": {
+      "showdown": "electabuzz"
+    },
+    "electivire": {
+      "showdown": "electivire"
+    },
+    "electrike": {
+      "showdown": "electrike"
+    },
+    "electrode": {
+      "showdown": "electrode"
+    },
+    "electrode-hisui": {
+      "showdown": "electrodehisui"
+    },
+    "elekid": {
+      "showdown": "elekid"
+    },
+    "elgyem": {
+      "showdown": "elgyem"
+    },
+    "emboar": {
+      "showdown": "emboar"
+    },
+    "emolga": {
+      "showdown": "emolga"
+    },
+    "empoleon": {
+      "showdown": "empoleon"
+    },
+    "enamorus": {
+      "showdown": "enamorus"
+    },
+    "entei": {
+      "showdown": "entei"
+    },
+    "escavalier": {
+      "showdown": "escavalier"
+    },
+    "espathra": {
+      "showdown": "espathra"
+    },
+    "espeon": {
+      "showdown": "espeon"
+    },
+    "espurr": {
+      "showdown": "espurr"
+    },
+    "eternatus": {
+      "showdown": "eternatus"
+    },
+    "excadrill": {
+      "showdown": "excadrill"
+    },
+    "exeggcute": {
+      "showdown": "exeggcute"
+    },
+    "exeggutor": {
+      "showdown": "exeggutor"
+    },
+    "exeggutor-alola": {
+      "showdown": "exeggutoralola"
+    },
+    "exploud": {
+      "showdown": "exploud"
+    },
+    "falinks": {
+      "showdown": "falinks"
+    },
+    "farfetchd": {
+      "showdown": "farfetchd"
+    },
+    "farfetchd-galar": {
+      "showdown": "farfetchdgalar"
+    },
+    "farigiraf": {
+      "showdown": "farigiraf"
+    },
+    "fearow": {
+      "showdown": "fearow"
+    },
+    "feebas": {
+      "showdown": "feebas"
+    },
+    "fennekin": {
+      "showdown": "fennekin"
+    },
+    "feraligatr": {
+      "showdown": "feraligatr"
+    },
+    "ferroseed": {
+      "showdown": "ferroseed"
+    },
+    "ferrothorn": {
+      "showdown": "ferrothorn"
+    },
+    "fezandipiti": {
+      "showdown": "fezandipiti"
+    },
+    "fidough": {
+      "showdown": "fidough"
+    },
+    "finizen": {
+      "showdown": "finizen"
+    },
+    "finneon": {
+      "showdown": "finneon"
+    },
+    "flaaffy": {
+      "showdown": "flaaffy"
+    },
+    "flabebe": {
+      "showdown": "flabebe"
+    },
+    "flamigo": {
+      "showdown": "flamigo"
+    },
+    "flapple": {
+      "showdown": "flapple"
+    },
+    "flareon": {
+      "showdown": "flareon"
+    },
+    "fletchinder": {
+      "showdown": "fletchinder"
+    },
+    "fletchling": {
+      "showdown": "fletchling"
+    },
+    "flittle": {
+      "showdown": "flittle"
+    },
+    "floatzel": {
+      "showdown": "floatzel"
+    },
+    "floette": {
+      "showdown": "floette"
+    },
+    "floragato": {
+      "showdown": "floragato"
+    },
+    "florges": {
+      "showdown": "florges"
+    },
+    "flutter-mane": {
+      "showdown": "fluttermane"
+    },
+    "flygon": {
+      "showdown": "flygon"
+    },
+    "fomantis": {
+      "showdown": "fomantis"
+    },
+    "foongus": {
+      "showdown": "foongus"
+    },
+    "forretress": {
+      "showdown": "forretress"
+    },
+    "fraxure": {
+      "showdown": "fraxure"
+    },
+    "frigibax": {
+      "showdown": "frigibax"
+    },
+    "frillish": {
+      "showdown": "frillish"
+    },
+    "froakie": {
+      "showdown": "froakie"
+    },
+    "frogadier": {
+      "showdown": "frogadier"
+    },
+    "froslass": {
+      "showdown": "froslass"
+    },
+    "frosmoth": {
+      "showdown": "frosmoth"
+    },
+    "fuecoco": {
+      "showdown": "fuecoco"
+    },
+    "furfrou": {
+      "showdown": "furfrou"
+    },
+    "furret": {
+      "showdown": "furret"
+    },
+    "gabite": {
+      "showdown": "gabite"
+    },
+    "gallade": {
+      "showdown": "gallade"
+    },
+    "galvantula": {
+      "showdown": "galvantula"
+    },
+    "garbodor": {
+      "showdown": "garbodor"
+    },
+    "garchomp": {
+      "showdown": "garchomp"
+    },
+    "gardevoir": {
+      "showdown": "gardevoir"
+    },
+    "garganacl": {
+      "showdown": "garganacl"
+    },
+    "gastly": {
+      "showdown": "gastly"
+    },
+    "gastrodon": {
+      "showdown": "gastrodon"
+    },
+    "genesect": {
+      "showdown": "genesect"
+    },
+    "gengar": {
+      "showdown": "gengar"
+    },
+    "geodude": {
+      "showdown": "geodude"
+    },
+    "geodude-alola": {
+      "showdown": "geodudealola"
+    },
+    "gholdengo": {
+      "showdown": "gholdengo"
+    },
+    "gible": {
+      "showdown": "gible"
+    },
+    "gigalith": {
+      "showdown": "gigalith"
+    },
+    "gimmighoul": {
+      "showdown": "gimmighoul"
+    },
+    "girafarig": {
+      "showdown": "girafarig"
+    },
+    "giratina": {
+      "showdown": "giratina"
+    },
+    "glaceon": {
+      "showdown": "glaceon"
+    },
+    "glalie": {
+      "showdown": "glalie"
+    },
+    "glameow": {
+      "showdown": "glameow"
+    },
+    "glastrier": {
+      "showdown": "glastrier"
+    },
+    "gligar": {
+      "showdown": "gligar"
+    },
+    "glimmet": {
+      "showdown": "glimmet"
+    },
+    "glimmora": {
+      "showdown": "glimmora"
+    },
+    "gliscor": {
+      "showdown": "gliscor"
+    },
+    "gloom": {
+      "showdown": "gloom"
+    },
+    "gogoat": {
+      "showdown": "gogoat"
+    },
+    "golbat": {
+      "showdown": "golbat"
+    },
+    "goldeen": {
+      "showdown": "goldeen"
+    },
+    "golduck": {
+      "showdown": "golduck"
+    },
+    "golem": {
+      "showdown": "golem"
+    },
+    "golem-alola": {
+      "showdown": "golemalola"
+    },
+    "golett": {
+      "showdown": "golett"
+    },
+    "golisopod": {
+      "showdown": "golisopod"
+    },
+    "golurk": {
+      "showdown": "golurk"
+    },
+    "goodra": {
+      "showdown": "goodra"
+    },
+    "goodra-hisui": {
+      "showdown": "goodrahisui"
+    },
+    "goomy": {
+      "showdown": "goomy"
+    },
+    "gorebyss": {
+      "showdown": "gorebyss"
+    },
+    "gossifleur": {
+      "showdown": "gossifleur"
+    },
+    "gothita": {
+      "showdown": "gothita"
+    },
+    "gothitelle": {
+      "showdown": "gothitelle"
+    },
+    "gothorita": {
+      "showdown": "gothorita"
+    },
+    "gouging-fire": {
+      "showdown": "gougingfire"
+    },
+    "gourgeist": {
+      "showdown": "gourgeist"
+    },
+    "gourgeist-super": {
+      "showdown": "gourgeistsuper"
+    },
+    "grafaiai": {
+      "showdown": "grafaiai"
+    },
+    "granbull": {
+      "showdown": "granbull"
+    },
+    "grapploct": {
+      "showdown": "grapploct"
+    },
+    "graveler": {
+      "showdown": "graveler"
+    },
+    "graveler-alola": {
+      "showdown": "graveleralola"
+    },
+    "great-tusk": {
+      "showdown": "greattusk"
+    },
+    "greavard": {
+      "showdown": "greavard"
+    },
+    "greedent": {
+      "showdown": "greedent"
+    },
+    "greninja": {
+      "showdown": "greninja"
+    },
+    "grimer": {
+      "showdown": "grimer"
+    },
+    "grimer-alola": {
+      "showdown": "grimeralola"
+    },
+    "grimmsnarl": {
+      "showdown": "grimmsnarl"
+    },
+    "grookey": {
+      "showdown": "grookey"
+    },
+    "grotle": {
+      "showdown": "grotle"
+    },
+    "groudon": {
+      "showdown": "groudon"
+    },
+    "grovyle": {
+      "showdown": "grovyle"
+    },
+    "growlithe": {
+      "showdown": "growlithe"
+    },
+    "growlithe-hisui": {
+      "showdown": "growlithehisui"
+    },
+    "grubbin": {
+      "showdown": "grubbin"
+    },
+    "grumpig": {
+      "showdown": "grumpig"
+    },
+    "gulpin": {
+      "showdown": "gulpin"
+    },
+    "gumshoos": {
+      "showdown": "gumshoos"
+    },
+    "gurdurr": {
+      "showdown": "gurdurr"
+    },
+    "guzzlord": {
+      "showdown": "guzzlord"
+    },
+    "gyarados": {
+      "showdown": "gyarados"
+    },
+    "hakamo-o": {
+      "showdown": "hakamoo"
+    },
+    "happiny": {
+      "showdown": "happiny"
+    },
+    "hariyama": {
+      "showdown": "hariyama"
+    },
+    "hatenna": {
+      "showdown": "hatenna"
+    },
+    "hatterene": {
+      "showdown": "hatterene"
+    },
+    "hattrem": {
+      "showdown": "hattrem"
+    },
+    "haunter": {
+      "showdown": "haunter"
+    },
+    "hawlucha": {
+      "showdown": "hawlucha"
+    },
+    "haxorus": {
+      "showdown": "haxorus"
+    },
+    "heatmor": {
+      "showdown": "heatmor"
+    },
+    "heatran": {
+      "showdown": "heatran"
+    },
+    "heliolisk": {
+      "showdown": "heliolisk"
+    },
+    "helioptile": {
+      "showdown": "helioptile"
+    },
+    "heracross": {
+      "showdown": "heracross"
+    },
+    "herdier": {
+      "showdown": "herdier"
+    },
+    "hippopotas": {
+      "showdown": "hippopotas"
+    },
+    "hippowdon": {
+      "showdown": "hippowdon"
+    },
+    "hitmonchan": {
+      "showdown": "hitmonchan"
+    },
+    "hitmonlee": {
+      "showdown": "hitmonlee"
+    },
+    "hitmontop": {
+      "showdown": "hitmontop"
+    },
+    "ho-oh": {
+      "showdown": "hooh"
+    },
+    "honchkrow": {
+      "showdown": "honchkrow"
+    },
+    "honedge": {
+      "showdown": "honedge"
+    },
+    "hoopa": {
+      "showdown": "hoopa"
+    },
+    "hoothoot": {
+      "showdown": "hoothoot"
+    },
+    "hoppip": {
+      "showdown": "hoppip"
+    },
+    "horsea": {
+      "showdown": "horsea"
+    },
+    "houndoom": {
+      "showdown": "houndoom"
+    },
+    "houndour": {
+      "showdown": "houndour"
+    },
+    "houndstone": {
+      "showdown": "houndstone"
+    },
+    "huntail": {
+      "showdown": "huntail"
+    },
+    "hydrapple": {
+      "showdown": "hydrapple"
+    },
+    "hydreigon": {
+      "showdown": "hydreigon"
+    },
+    "hypno": {
+      "showdown": "hypno"
+    },
+    "igglybuff": {
+      "showdown": "igglybuff"
+    },
+    "illumise": {
+      "showdown": "illumise"
+    },
+    "impidimp": {
+      "showdown": "impidimp"
+    },
+    "incineroar": {
+      "showdown": "incineroar"
+    },
+    "indeedee": {
+      "showdown": "indeedee"
+    },
+    "indeedee-female": {
+      "showdown": "indeedeef"
+    },
+    "infernape": {
+      "showdown": "infernape"
+    },
+    "inkay": {
+      "showdown": "inkay"
+    },
+    "inteleon": {
+      "showdown": "inteleon"
+    },
+    "iron-boulder": {
+      "showdown": "ironboulder"
+    },
+    "iron-bundle": {
+      "showdown": "ironbundle"
+    },
+    "iron-crown": {
+      "showdown": "ironcrown"
+    },
+    "iron-hands": {
+      "showdown": "ironhands"
+    },
+    "iron-jugulis": {
+      "showdown": "ironjugulis"
+    },
+    "iron-leaves": {
+      "showdown": "ironleaves"
+    },
+    "iron-moth": {
+      "showdown": "ironmoth"
+    },
+    "iron-thorns": {
+      "showdown": "ironthorns"
+    },
+    "iron-treads": {
+      "showdown": "irontreads"
+    },
+    "iron-valiant": {
+      "showdown": "ironvaliant"
+    },
+    "ivysaur": {
+      "showdown": "ivysaur"
+    },
+    "jangmo-o": {
+      "showdown": "jangmoo"
+    },
+    "jellicent": {
+      "showdown": "jellicent"
+    },
+    "jigglypuff": {
+      "showdown": "jigglypuff"
+    },
+    "jirachi": {
+      "showdown": "jirachi"
+    },
+    "jolteon": {
+      "showdown": "jolteon"
+    },
+    "joltik": {
+      "showdown": "joltik"
+    },
+    "jumpluff": {
+      "showdown": "jumpluff"
+    },
+    "jynx": {
+      "showdown": "jynx"
+    },
+    "kabuto": {
+      "showdown": "kabuto"
+    },
+    "kabutops": {
+      "showdown": "kabutops"
+    },
+    "kadabra": {
+      "showdown": "kadabra"
+    },
+    "kakuna": {
+      "showdown": "kakuna"
+    },
+    "kangaskhan": {
+      "showdown": "kangaskhan"
+    },
+    "karrablast": {
+      "showdown": "karrablast"
+    },
+    "kartana": {
+      "showdown": "kartana"
+    },
+    "kecleon": {
+      "showdown": "kecleon"
+    },
+    "keldeo": {
+      "showdown": "keldeo"
+    },
+    "kilowattrel": {
+      "showdown": "kilowattrel"
+    },
+    "kingambit": {
+      "showdown": "kingambit"
+    },
+    "kingdra": {
+      "showdown": "kingdra"
+    },
+    "kingler": {
+      "showdown": "kingler"
+    },
+    "kirlia": {
+      "showdown": "kirlia"
+    },
+    "klang": {
+      "showdown": "klang"
+    },
+    "klawf": {
+      "showdown": "klawf"
+    },
+    "kleavor": {
+      "showdown": "kleavor"
+    },
+    "klefki": {
+      "showdown": "klefki"
+    },
+    "klink": {
+      "showdown": "klink"
+    },
+    "klinklang": {
+      "showdown": "klinklang"
+    },
+    "koffing": {
+      "showdown": "koffing"
+    },
+    "komala": {
+      "showdown": "komala"
+    },
+    "kommo-o": {
+      "showdown": "kommoo"
+    },
+    "koraidon": {
+      "showdown": "koraidon"
+    },
+    "krabby": {
+      "showdown": "krabby"
+    },
+    "kricketot": {
+      "showdown": "kricketot"
+    },
+    "kricketune": {
+      "showdown": "kricketune"
+    },
+    "krokorok": {
+      "showdown": "krokorok"
+    },
+    "krookodile": {
+      "showdown": "krookodile"
+    },
+    "kubfu": {
+      "showdown": "kubfu"
+    },
+    "kyogre": {
+      "showdown": "kyogre"
+    },
+    "kyurem": {
+      "showdown": "kyurem"
+    },
+    "lairon": {
+      "showdown": "lairon"
+    },
+    "lampent": {
+      "showdown": "lampent"
+    },
+    "landorus": {
+      "showdown": "landorus"
+    },
+    "lanturn": {
+      "showdown": "lanturn"
+    },
+    "lapras": {
+      "showdown": "lapras"
+    },
+    "larvesta": {
+      "showdown": "larvesta"
+    },
+    "larvitar": {
+      "showdown": "larvitar"
+    },
+    "latias": {
+      "showdown": "latias"
+    },
+    "latios": {
+      "showdown": "latios"
+    },
+    "leafeon": {
+      "showdown": "leafeon"
+    },
+    "leavanny": {
+      "showdown": "leavanny"
+    },
+    "lechonk": {
+      "showdown": "lechonk"
+    },
+    "ledian": {
+      "showdown": "ledian"
+    },
+    "ledyba": {
+      "showdown": "ledyba"
+    },
+    "lickilicky": {
+      "showdown": "lickilicky"
+    },
+    "lickitung": {
+      "showdown": "lickitung"
+    },
+    "liepard": {
+      "showdown": "liepard"
+    },
+    "lileep": {
+      "showdown": "lileep"
+    },
+    "lilligant": {
+      "showdown": "lilligant"
+    },
+    "lilligant-hisui": {
+      "showdown": "lilliganthisui"
+    },
+    "lillipup": {
+      "showdown": "lillipup"
+    },
+    "linoone": {
+      "showdown": "linoone"
+    },
+    "linoone-galar": {
+      "showdown": "linoonegalar"
+    },
+    "litleo": {
+      "showdown": "litleo"
+    },
+    "litten": {
+      "showdown": "litten"
+    },
+    "litwick": {
+      "showdown": "litwick"
+    },
+    "lokix": {
+      "showdown": "lokix"
+    },
+    "lombre": {
+      "showdown": "lombre"
+    },
+    "lopunny": {
+      "showdown": "lopunny"
+    },
+    "lotad": {
+      "showdown": "lotad"
+    },
+    "loudred": {
+      "showdown": "loudred"
+    },
+    "lucario": {
+      "showdown": "lucario"
+    },
+    "ludicolo": {
+      "showdown": "ludicolo"
+    },
+    "lugia": {
+      "showdown": "lugia"
+    },
+    "lumineon": {
+      "showdown": "lumineon"
+    },
+    "lunala": {
+      "showdown": "lunala"
+    },
+    "lunatone": {
+      "showdown": "lunatone"
+    },
+    "lurantis": {
+      "showdown": "lurantis"
+    },
+    "luvdisc": {
+      "showdown": "luvdisc"
+    },
+    "luxio": {
+      "showdown": "luxio"
+    },
+    "luxray": {
+      "showdown": "luxray"
+    },
+    "lycanroc": {
+      "showdown": "lycanroc"
+    },
+    "lycanroc-dusk": {
+      "showdown": "lycanrocdusk"
+    },
+    "lycanroc-midnight": {
+      "showdown": "lycanrocmidnight"
+    },
+    "mabosstiff": {
+      "showdown": "mabosstiff"
+    },
+    "machamp": {
+      "showdown": "machamp"
+    },
+    "machoke": {
+      "showdown": "machoke"
+    },
+    "machop": {
+      "showdown": "machop"
+    },
+    "magby": {
+      "showdown": "magby"
+    },
+    "magcargo": {
+      "showdown": "magcargo"
+    },
+    "magearna": {
+      "showdown": "magearna"
+    },
+    "magikarp": {
+      "showdown": "magikarp"
+    },
+    "magmar": {
+      "showdown": "magmar"
+    },
+    "magmortar": {
+      "showdown": "magmortar"
+    },
+    "magnemite": {
+      "showdown": "magnemite"
+    },
+    "magneton": {
+      "showdown": "magneton"
+    },
+    "magnezone": {
+      "showdown": "magnezone"
+    },
+    "makuhita": {
+      "showdown": "makuhita"
+    },
+    "malamar": {
+      "showdown": "malamar"
+    },
+    "mamoswine": {
+      "showdown": "mamoswine"
+    },
+    "manaphy": {
+      "showdown": "manaphy"
+    },
+    "mandibuzz": {
+      "showdown": "mandibuzz"
+    },
+    "manectric": {
+      "showdown": "manectric"
+    },
+    "mankey": {
+      "showdown": "mankey"
+    },
+    "mantine": {
+      "showdown": "mantine"
+    },
+    "mantyke": {
+      "showdown": "mantyke"
+    },
+    "maractus": {
+      "showdown": "maractus"
+    },
+    "mareanie": {
+      "showdown": "mareanie"
+    },
+    "mareep": {
+      "showdown": "mareep"
+    },
+    "marill": {
+      "showdown": "marill"
+    },
+    "marowak": {
+      "showdown": "marowak"
+    },
+    "marowak-alola": {
+      "showdown": "marowakalola"
+    },
+    "marshadow": {
+      "showdown": "marshadow"
+    },
+    "marshtomp": {
+      "showdown": "marshtomp"
+    },
+    "maschiff": {
+      "showdown": "maschiff"
+    },
+    "masquerain": {
+      "showdown": "masquerain"
+    },
+    "maushold": {
+      "showdown": "maushold"
+    },
+    "mawile": {
+      "showdown": "mawile"
+    },
+    "medicham": {
+      "showdown": "medicham"
+    },
+    "meditite": {
+      "showdown": "meditite"
+    },
+    "meganium": {
+      "showdown": "meganium"
+    },
+    "melmetal": {
+      "showdown": "melmetal"
+    },
+    "meloetta": {
+      "showdown": "meloetta"
+    },
+    "meltan": {
+      "showdown": "meltan"
+    },
+    "meowscarada": {
+      "showdown": "meowscarada"
+    },
+    "meowstic": {
+      "showdown": "meowstic"
+    },
+    "meowstic-female": {
+      "showdown": "meowsticf"
+    },
+    "meowth": {
+      "showdown": "meowth"
+    },
+    "meowth-alola": {
+      "showdown": "meowthalola"
+    },
+    "meowth-galar": {
+      "showdown": "meowthgalar"
+    },
+    "mesprit": {
+      "showdown": "mesprit"
+    },
+    "metagross": {
+      "showdown": "metagross"
+    },
+    "metang": {
+      "showdown": "metang"
+    },
+    "metapod": {
+      "showdown": "metapod"
+    },
+    "mew": {
+      "showdown": "mew"
+    },
+    "mewtwo": {
+      "showdown": "mewtwo"
+    },
+    "mienfoo": {
+      "showdown": "mienfoo"
+    },
+    "mienshao": {
+      "showdown": "mienshao"
+    },
+    "mightyena": {
+      "showdown": "mightyena"
+    },
+    "milcery": {
+      "showdown": "milcery"
+    },
+    "milotic": {
+      "showdown": "milotic"
+    },
+    "miltank": {
+      "showdown": "miltank"
+    },
+    "mime-jr": {
+      "showdown": "mimejr"
+    },
+    "mimikyu": {
+      "showdown": "mimikyu"
+    },
+    "minccino": {
+      "showdown": "minccino"
+    },
+    "minior": {
+      "showdown": "minior"
+    },
+    "minior-core": {
+      "showdown": "minior"
+    },
+    "minun": {
+      "showdown": "minun"
+    },
+    "miraidon": {
+      "showdown": "miraidon"
+    },
+    "misdreavus": {
+      "showdown": "misdreavus"
+    },
+    "mismagius": {
+      "showdown": "mismagius"
+    },
+    "moltres": {
+      "showdown": "moltres"
+    },
+    "moltres-galar": {
+      "showdown": "moltresgalar"
+    },
+    "monferno": {
+      "showdown": "monferno"
+    },
+    "morelull": {
+      "showdown": "morelull"
+    },
+    "morgrem": {
+      "showdown": "morgrem"
+    },
+    "morpeko": {
+      "showdown": "morpeko"
+    },
+    "mothim": {
+      "showdown": "mothim"
+    },
+    "mr-mime": {
+      "showdown": "mrmime"
+    },
+    "mr-mime-galar": {
+      "showdown": "mrmimegalar"
+    },
+    "mr-rime": {
+      "showdown": "mrrime"
+    },
+    "mudbray": {
+      "showdown": "mudbray"
+    },
+    "mudkip": {
+      "showdown": "mudkip"
+    },
+    "mudsdale": {
+      "showdown": "mudsdale"
+    },
+    "muk": {
+      "showdown": "muk"
+    },
+    "muk-alola": {
+      "showdown": "mukalola"
+    },
+    "munchlax": {
+      "showdown": "munchlax"
+    },
+    "munkidori": {
+      "showdown": "munkidori"
+    },
+    "munna": {
+      "showdown": "munna"
+    },
+    "murkrow": {
+      "showdown": "murkrow"
+    },
+    "musharna": {
+      "showdown": "musharna"
+    },
+    "nacli": {
+      "showdown": "nacli"
+    },
+    "naclstack": {
+      "showdown": "naclstack"
+    },
+    "naganadel": {
+      "showdown": "naganadel"
+    },
+    "natu": {
+      "showdown": "natu"
+    },
+    "necrozma": {
+      "showdown": "necrozma"
+    },
+    "nickit": {
+      "showdown": "nickit"
+    },
+    "nidoking": {
+      "showdown": "nidoking"
+    },
+    "nidoqueen": {
+      "showdown": "nidoqueen"
+    },
+    "nidoran-f": {
+      "showdown": "nidoranf"
+    },
+    "nidoran-m": {
+      "showdown": "nidoranm"
+    },
+    "nidorina": {
+      "showdown": "nidorina"
+    },
+    "nidorino": {
+      "showdown": "nidorino"
+    },
+    "nihilego": {
+      "showdown": "nihilego"
+    },
+    "nincada": {
+      "showdown": "nincada"
+    },
+    "ninetales": {
+      "showdown": "ninetales"
+    },
+    "ninetales-alola": {
+      "showdown": "ninetalesalola"
+    },
+    "ninjask": {
+      "showdown": "ninjask"
+    },
+    "noctowl": {
+      "showdown": "noctowl"
+    },
+    "noibat": {
+      "showdown": "noibat"
+    },
+    "noivern": {
+      "showdown": "noivern"
+    },
+    "nosepass": {
+      "showdown": "nosepass"
+    },
+    "numel": {
+      "showdown": "numel"
+    },
+    "nuzleaf": {
+      "showdown": "nuzleaf"
+    },
+    "nymble": {
+      "showdown": "nymble"
+    },
+    "obstagoon": {
+      "showdown": "obstagoon"
+    },
+    "octillery": {
+      "showdown": "octillery"
+    },
+    "oddish": {
+      "showdown": "oddish"
+    },
+    "ogerpon": {
+      "showdown": "ogerpon"
+    },
+    "oinkologne": {
+      "showdown": "oinkologne"
+    },
+    "oinkologne-female": {
+      "showdown": "oinkolognef"
+    },
+    "okidogi": {
+      "showdown": "okidogi"
+    },
+    "omanyte": {
+      "showdown": "omanyte"
+    },
+    "omastar": {
+      "showdown": "omastar"
+    },
+    "onix": {
+      "showdown": "onix"
+    },
+    "oranguru": {
+      "showdown": "oranguru"
+    },
+    "orbeetle": {
+      "showdown": "orbeetle"
+    },
+    "oricorio": {
+      "showdown": "oricorio"
+    },
+    "orthworm": {
+      "showdown": "orthworm"
+    },
+    "oshawott": {
+      "showdown": "oshawott"
+    },
+    "overqwil": {
+      "showdown": "overqwil"
+    },
+    "pachirisu": {
+      "showdown": "pachirisu"
+    },
+    "palafin": {
+      "showdown": "palafin"
+    },
+    "palkia": {
+      "showdown": "palkia"
+    },
+    "palossand": {
+      "showdown": "palossand"
+    },
+    "palpitoad": {
+      "showdown": "palpitoad"
+    },
+    "pancham": {
+      "showdown": "pancham"
+    },
+    "pangoro": {
+      "showdown": "pangoro"
+    },
+    "panpour": {
+      "showdown": "panpour"
+    },
+    "pansage": {
+      "showdown": "pansage"
+    },
+    "pansear": {
+      "showdown": "pansear"
+    },
+    "paras": {
+      "showdown": "paras"
+    },
+    "parasect": {
+      "showdown": "parasect"
+    },
+    "passimian": {
+      "showdown": "passimian"
+    },
+    "patrat": {
+      "showdown": "patrat"
+    },
+    "pawmi": {
+      "showdown": "pawmi"
+    },
+    "pawmo": {
+      "showdown": "pawmo"
+    },
+    "pawmot": {
+      "showdown": "pawmot"
+    },
+    "pawniard": {
+      "showdown": "pawniard"
+    },
+    "pecharunt": {
+      "showdown": "pecharunt"
+    },
+    "pelipper": {
+      "showdown": "pelipper"
+    },
+    "perrserker": {
+      "showdown": "perrserker"
+    },
+    "persian": {
+      "showdown": "persian"
+    },
+    "persian-alola": {
+      "showdown": "persianalola"
+    },
+    "petilil": {
+      "showdown": "petilil"
+    },
+    "phanpy": {
+      "showdown": "phanpy"
+    },
+    "phantump": {
+      "showdown": "phantump"
+    },
+    "pheromosa": {
+      "showdown": "pheromosa"
+    },
+    "phione": {
+      "showdown": "phione"
+    },
+    "pichu": {
+      "showdown": "pichu"
+    },
+    "pidgeot": {
+      "showdown": "pidgeot"
+    },
+    "pidgeotto": {
+      "showdown": "pidgeotto"
+    },
+    "pidgey": {
+      "showdown": "pidgey"
+    },
+    "pidove": {
+      "showdown": "pidove"
+    },
+    "pignite": {
+      "showdown": "pignite"
+    },
+    "pikachu": {
+      "showdown": "pikachu"
+    },
+    "pikipek": {
+      "showdown": "pikipek"
+    },
+    "piloswine": {
+      "showdown": "piloswine"
+    },
+    "pincurchin": {
+      "showdown": "pincurchin"
+    },
+    "pineco": {
+      "showdown": "pineco"
+    },
+    "pinsir": {
+      "showdown": "pinsir"
+    },
+    "piplup": {
+      "showdown": "piplup"
+    },
+    "plusle": {
+      "showdown": "plusle"
+    },
+    "poipole": {
+      "showdown": "poipole"
+    },
+    "politoed": {
+      "showdown": "politoed"
+    },
+    "poliwag": {
+      "showdown": "poliwag"
+    },
+    "poliwhirl": {
+      "showdown": "poliwhirl"
+    },
+    "poliwrath": {
+      "showdown": "poliwrath"
+    },
+    "poltchageist": {
+      "showdown": "poltchageist"
+    },
+    "polteageist": {
+      "showdown": "polteageist"
+    },
+    "ponyta": {
+      "showdown": "ponyta"
+    },
+    "ponyta-galar": {
+      "showdown": "ponytagalar"
+    },
+    "poochyena": {
+      "showdown": "poochyena"
+    },
+    "popplio": {
+      "showdown": "popplio"
+    },
+    "porygon": {
+      "showdown": "porygon"
+    },
+    "porygon-z": {
+      "showdown": "porygonz"
+    },
+    "porygon2": {
+      "showdown": "porygon2"
+    },
+    "primarina": {
+      "showdown": "primarina"
+    },
+    "primeape": {
+      "showdown": "primeape"
+    },
+    "prinplup": {
+      "showdown": "prinplup"
+    },
+    "probopass": {
+      "showdown": "probopass"
+    },
+    "psyduck": {
+      "showdown": "psyduck"
+    },
+    "pumpkaboo": {
+      "showdown": "pumpkaboo"
+    },
+    "pumpkaboo-super": {
+      "showdown": "pumpkaboosuper"
+    },
+    "pupitar": {
+      "showdown": "pupitar"
+    },
+    "purrloin": {
+      "showdown": "purrloin"
+    },
+    "purugly": {
+      "showdown": "purugly"
+    },
+    "pyroar": {
+      "showdown": "pyroar"
+    },
+    "pyukumuku": {
+      "showdown": "pyukumuku"
+    },
+    "quagsire": {
+      "showdown": "quagsire"
+    },
+    "quaquaval": {
+      "showdown": "quaquaval"
+    },
+    "quaxly": {
+      "showdown": "quaxly"
+    },
+    "quaxwell": {
+      "showdown": "quaxwell"
+    },
+    "quilava": {
+      "showdown": "quilava"
+    },
+    "quilladin": {
+      "showdown": "quilladin"
+    },
+    "qwilfish": {
+      "showdown": "qwilfish"
+    },
+    "qwilfish-hisui": {
+      "showdown": "qwilfishhisui"
+    },
+    "raboot": {
+      "showdown": "raboot"
+    },
+    "rabsca": {
+      "showdown": "rabsca"
+    },
+    "raging-bolt": {
+      "showdown": "ragingbolt"
+    },
+    "raichu": {
+      "showdown": "raichu"
+    },
+    "raichu-alola": {
+      "showdown": "raichualola"
+    },
+    "raikou": {
+      "showdown": "raikou"
+    },
+    "ralts": {
+      "showdown": "ralts"
+    },
+    "rampardos": {
+      "showdown": "rampardos"
+    },
+    "rapidash": {
+      "showdown": "rapidash"
+    },
+    "rapidash-galar": {
+      "showdown": "rapidashgalar"
+    },
+    "raticate": {
+      "showdown": "raticate"
+    },
+    "raticate-alola": {
+      "showdown": "raticatealola"
+    },
+    "rattata": {
+      "showdown": "rattata"
+    },
+    "rattata-alola": {
+      "showdown": "rattataalola"
+    },
+    "rayquaza": {
+      "showdown": "rayquaza"
+    },
+    "regice": {
+      "showdown": "regice"
+    },
+    "regidrago": {
+      "showdown": "regidrago"
+    },
+    "regieleki": {
+      "showdown": "regieleki"
+    },
+    "regigigas": {
+      "showdown": "regigigas"
+    },
+    "regirock": {
+      "showdown": "regirock"
+    },
+    "registeel": {
+      "showdown": "registeel"
+    },
+    "relicanth": {
+      "showdown": "relicanth"
+    },
+    "rellor": {
+      "showdown": "rellor"
+    },
+    "remoraid": {
+      "showdown": "remoraid"
+    },
+    "reshiram": {
+      "showdown": "reshiram"
+    },
+    "reuniclus": {
+      "showdown": "reuniclus"
+    },
+    "revavroom": {
+      "showdown": "revavroom"
+    },
+    "rhydon": {
+      "showdown": "rhydon"
+    },
+    "rhyhorn": {
+      "showdown": "rhyhorn"
+    },
+    "rhyperior": {
+      "showdown": "rhyperior"
+    },
+    "ribombee": {
+      "showdown": "ribombee"
+    },
+    "rillaboom": {
+      "showdown": "rillaboom"
+    },
+    "riolu": {
+      "showdown": "riolu"
+    },
+    "roaring-moon": {
+      "showdown": "roaringmoon"
+    },
+    "rockruff": {
+      "showdown": "rockruff"
+    },
+    "roggenrola": {
+      "showdown": "roggenrola"
+    },
+    "rolycoly": {
+      "showdown": "rolycoly"
+    },
+    "rookidee": {
+      "showdown": "rookidee"
+    },
+    "roselia": {
+      "showdown": "roselia"
+    },
+    "roserade": {
+      "showdown": "roserade"
+    },
+    "rotom": {
+      "showdown": "rotom"
+    },
+    "rotom-fan": {
+      "showdown": "rotomfan"
+    },
+    "rotom-frost": {
+      "showdown": "rotomfrost"
+    },
+    "rotom-heat": {
+      "showdown": "rotomheat"
+    },
+    "rotom-mow": {
+      "showdown": "rotommow"
+    },
+    "rotom-wash": {
+      "showdown": "rotomwash"
+    },
+    "rowlet": {
+      "showdown": "rowlet"
+    },
+    "rufflet": {
+      "showdown": "rufflet"
+    },
+    "runerigus": {
+      "showdown": "runerigus"
+    },
+    "sableye": {
+      "showdown": "sableye"
+    },
+    "salamence": {
+      "showdown": "salamence"
+    },
+    "salandit": {
+      "showdown": "salandit"
+    },
+    "salazzle": {
+      "showdown": "salazzle"
+    },
+    "samurott": {
+      "showdown": "samurott"
+    },
+    "samurott-hisui": {
+      "showdown": "samurotthisui"
+    },
+    "sandaconda": {
+      "showdown": "sandaconda"
+    },
+    "sandile": {
+      "showdown": "sandile"
+    },
+    "sandshrew": {
+      "showdown": "sandshrew"
+    },
+    "sandshrew-alola": {
+      "showdown": "sandshrewalola"
+    },
+    "sandslash": {
+      "showdown": "sandslash"
+    },
+    "sandslash-alola": {
+      "showdown": "sandslashalola"
+    },
+    "sandy-shocks": {
+      "showdown": "sandyshocks"
+    },
+    "sandygast": {
+      "showdown": "sandygast"
+    },
+    "sawk": {
+      "showdown": "sawk"
+    },
+    "sawsbuck": {
+      "showdown": "sawsbuck"
+    },
+    "scatterbug": {
+      "showdown": "scatterbug"
+    },
+    "sceptile": {
+      "showdown": "sceptile"
+    },
+    "scizor": {
+      "showdown": "scizor"
+    },
+    "scolipede": {
+      "showdown": "scolipede"
+    },
+    "scorbunny": {
+      "showdown": "scorbunny"
+    },
+    "scovillain": {
+      "showdown": "scovillain"
+    },
+    "scrafty": {
+      "showdown": "scrafty"
+    },
+    "scraggy": {
+      "showdown": "scraggy"
+    },
+    "scream-tail": {
+      "showdown": "screamtail"
+    },
+    "scyther": {
+      "showdown": "scyther"
+    },
+    "seadra": {
+      "showdown": "seadra"
+    },
+    "seaking": {
+      "showdown": "seaking"
+    },
+    "sealeo": {
+      "showdown": "sealeo"
+    },
+    "seedot": {
+      "showdown": "seedot"
+    },
+    "seel": {
+      "showdown": "seel"
+    },
+    "seismitoad": {
+      "showdown": "seismitoad"
+    },
+    "sentret": {
+      "showdown": "sentret"
+    },
+    "serperior": {
+      "showdown": "serperior"
+    },
+    "servine": {
+      "showdown": "servine"
+    },
+    "seviper": {
+      "showdown": "seviper"
+    },
+    "sewaddle": {
+      "showdown": "sewaddle"
+    },
+    "sharpedo": {
+      "showdown": "sharpedo"
+    },
+    "shaymin": {
+      "showdown": "shaymin"
+    },
+    "shedinja": {
+      "showdown": "shedinja"
+    },
+    "shelgon": {
+      "showdown": "shelgon"
+    },
+    "shellder": {
+      "showdown": "shellder"
+    },
+    "shellos": {
+      "showdown": "shellos"
+    },
+    "shelmet": {
+      "showdown": "shelmet"
+    },
+    "shieldon": {
+      "showdown": "shieldon"
+    },
+    "shiftry": {
+      "showdown": "shiftry"
+    },
+    "shiinotic": {
+      "showdown": "shiinotic"
+    },
+    "shinx": {
+      "showdown": "shinx"
+    },
+    "shroodle": {
+      "showdown": "shroodle"
+    },
+    "shroomish": {
+      "showdown": "shroomish"
+    },
+    "shuckle": {
+      "showdown": "shuckle"
+    },
+    "shuppet": {
+      "showdown": "shuppet"
+    },
+    "sigilyph": {
+      "showdown": "sigilyph"
+    },
+    "silcoon": {
+      "showdown": "silcoon"
+    },
+    "silicobra": {
+      "showdown": "silicobra"
+    },
+    "silvally": {
+      "showdown": "silvally"
+    },
+    "simipour": {
+      "showdown": "simipour"
+    },
+    "simisage": {
+      "showdown": "simisage"
+    },
+    "simisear": {
+      "showdown": "simisear"
+    },
+    "sinistcha": {
+      "showdown": "sinistcha"
+    },
+    "sinistea": {
+      "showdown": "sinistea"
+    },
+    "sirfetchd": {
+      "showdown": "sirfetchd"
+    },
+    "sizzlipede": {
+      "showdown": "sizzlipede"
+    },
+    "skarmory": {
+      "showdown": "skarmory"
+    },
+    "skeledirge": {
+      "showdown": "skeledirge"
+    },
+    "skiddo": {
+      "showdown": "skiddo"
+    },
+    "skiploom": {
+      "showdown": "skiploom"
+    },
+    "skitty": {
+      "showdown": "skitty"
+    },
+    "skorupi": {
+      "showdown": "skorupi"
+    },
+    "skrelp": {
+      "showdown": "skrelp"
+    },
+    "skuntank": {
+      "showdown": "skuntank"
+    },
+    "skwovet": {
+      "showdown": "skwovet"
+    },
+    "slaking": {
+      "showdown": "slaking"
+    },
+    "slakoth": {
+      "showdown": "slakoth"
+    },
+    "sliggoo": {
+      "showdown": "sliggoo"
+    },
+    "sliggoo-hisui": {
+      "showdown": "sliggoohisui"
+    },
+    "slither-wing": {
+      "showdown": "slitherwing"
+    },
+    "slowbro": {
+      "showdown": "slowbro"
+    },
+    "slowbro-galar": {
+      "showdown": "slowbrogalar"
+    },
+    "slowking": {
+      "showdown": "slowking"
+    },
+    "slowking-galar": {
+      "showdown": "slowkinggalar"
+    },
+    "slowpoke": {
+      "showdown": "slowpoke"
+    },
+    "slowpoke-galar": {
+      "showdown": "slowpokegalar"
+    },
+    "slugma": {
+      "showdown": "slugma"
+    },
+    "slurpuff": {
+      "showdown": "slurpuff"
+    },
+    "smeargle": {
+      "showdown": "smeargle"
+    },
+    "smoliv": {
+      "showdown": "smoliv"
+    },
+    "smoochum": {
+      "showdown": "smoochum"
+    },
+    "sneasel": {
+      "showdown": "sneasel"
+    },
+    "sneasel-hisui": {
+      "showdown": "sneaselhisui"
+    },
+    "sneasler": {
+      "showdown": "sneasler"
+    },
+    "snivy": {
+      "showdown": "snivy"
+    },
+    "snom": {
+      "showdown": "snom"
+    },
+    "snorlax": {
+      "showdown": "snorlax"
+    },
+    "snorunt": {
+      "showdown": "snorunt"
+    },
+    "snover": {
+      "showdown": "snover"
+    },
+    "snubbull": {
+      "showdown": "snubbull"
+    },
+    "sobble": {
+      "showdown": "sobble"
+    },
+    "solgaleo": {
+      "showdown": "solgaleo"
+    },
+    "solosis": {
+      "showdown": "solosis"
+    },
+    "solrock": {
+      "showdown": "solrock"
+    },
+    "spearow": {
+      "showdown": "spearow"
+    },
+    "spectrier": {
+      "showdown": "spectrier"
+    },
+    "spewpa": {
+      "showdown": "spewpa"
+    },
+    "spheal": {
+      "showdown": "spheal"
+    },
+    "spidops": {
+      "showdown": "spidops"
+    },
+    "spinarak": {
+      "showdown": "spinarak"
+    },
+    "spinda": {
+      "showdown": "spinda"
+    },
+    "spiritomb": {
+      "showdown": "spiritomb"
+    },
+    "spoink": {
+      "showdown": "spoink"
+    },
+    "sprigatito": {
+      "showdown": "sprigatito"
+    },
+    "spritzee": {
+      "showdown": "spritzee"
+    },
+    "squawkabilly": {
+      "showdown": "squawkabilly"
+    },
+    "squirtle": {
+      "showdown": "squirtle"
+    },
+    "stakataka": {
+      "showdown": "stakataka"
+    },
+    "stantler": {
+      "showdown": "stantler"
+    },
+    "staraptor": {
+      "showdown": "staraptor"
+    },
+    "staravia": {
+      "showdown": "staravia"
+    },
+    "starly": {
+      "showdown": "starly"
+    },
+    "starmie": {
+      "showdown": "starmie"
+    },
+    "staryu": {
+      "showdown": "staryu"
+    },
+    "steelix": {
+      "showdown": "steelix"
+    },
+    "steenee": {
+      "showdown": "steenee"
+    },
+    "stonjourner": {
+      "showdown": "stonjourner"
+    },
+    "stoutland": {
+      "showdown": "stoutland"
+    },
+    "stufful": {
+      "showdown": "stufful"
+    },
+    "stunfisk": {
+      "showdown": "stunfisk"
+    },
+    "stunfisk-galar": {
+      "showdown": "stunfiskgalar"
+    },
+    "stunky": {
+      "showdown": "stunky"
+    },
+    "sudowoodo": {
+      "showdown": "sudowoodo"
+    },
+    "suicune": {
+      "showdown": "suicune"
+    },
+    "sunflora": {
+      "showdown": "sunflora"
+    },
+    "sunkern": {
+      "showdown": "sunkern"
+    },
+    "surskit": {
+      "showdown": "surskit"
+    },
+    "swablu": {
+      "showdown": "swablu"
+    },
+    "swadloon": {
+      "showdown": "swadloon"
+    },
+    "swalot": {
+      "showdown": "swalot"
+    },
+    "swampert": {
+      "showdown": "swampert"
+    },
+    "swanna": {
+      "showdown": "swanna"
+    },
+    "swellow": {
+      "showdown": "swellow"
+    },
+    "swinub": {
+      "showdown": "swinub"
+    },
+    "swirlix": {
+      "showdown": "swirlix"
+    },
+    "swoobat": {
+      "showdown": "swoobat"
+    },
+    "sylveon": {
+      "showdown": "sylveon"
+    },
+    "tadbulb": {
+      "showdown": "tadbulb"
+    },
+    "taillow": {
+      "showdown": "taillow"
+    },
+    "talonflame": {
+      "showdown": "talonflame"
+    },
+    "tandemaus": {
+      "showdown": "tandemaus"
+    },
+    "tangela": {
+      "showdown": "tangela"
+    },
+    "tangrowth": {
+      "showdown": "tangrowth"
+    },
+    "tapu-bulu": {
+      "showdown": "tapubulu"
+    },
+    "tapu-fini": {
+      "showdown": "tapufini"
+    },
+    "tapu-koko": {
+      "showdown": "tapukoko"
+    },
+    "tapu-lele": {
+      "showdown": "tapulele"
+    },
+    "tarountula": {
+      "showdown": "tarountula"
+    },
+    "tatsugiri": {
+      "showdown": "tatsugiri"
+    },
+    "tatsugiri-stretchy": {
+      "showdown": "tatsugiristretchy"
+    },
+    "tauros": {
+      "showdown": "tauros"
+    },
+    "tauros-paldea-aqua-breed": {
+      "showdown": "taurospaldeaaqua"
+    },
+    "tauros-paldea-blaze-breed": {
+      "showdown": "taurospaldeablaze"
+    },
+    "tauros-paldea-combat-breed": {
+      "showdown": "taurospaldeacombat"
+    },
+    "teddiursa": {
+      "showdown": "teddiursa"
+    },
+    "tentacool": {
+      "showdown": "tentacool"
+    },
+    "tentacruel": {
+      "showdown": "tentacruel"
+    },
+    "tepig": {
+      "showdown": "tepig"
+    },
+    "terapagos": {
+      "showdown": "terapagos"
+    },
+    "terrakion": {
+      "showdown": "terrakion"
+    },
+    "thievul": {
+      "showdown": "thievul"
+    },
+    "throh": {
+      "showdown": "throh"
+    },
+    "thundurus": {
+      "showdown": "thundurus"
+    },
+    "thwackey": {
+      "showdown": "thwackey"
+    },
+    "timburr": {
+      "showdown": "timburr"
+    },
+    "ting-lu": {
+      "showdown": "tinglu"
+    },
+    "tinkatink": {
+      "showdown": "tinkatink"
+    },
+    "tinkaton": {
+      "showdown": "tinkaton"
+    },
+    "tinkatuff": {
+      "showdown": "tinkatuff"
+    },
+    "tirtouga": {
+      "showdown": "tirtouga"
+    },
+    "toedscool": {
+      "showdown": "toedscool"
+    },
+    "toedscruel": {
+      "showdown": "toedscruel"
+    },
+    "togedemaru": {
+      "showdown": "togedemaru"
+    },
+    "togekiss": {
+      "showdown": "togekiss"
+    },
+    "togepi": {
+      "showdown": "togepi"
+    },
+    "togetic": {
+      "showdown": "togetic"
+    },
+    "torchic": {
+      "showdown": "torchic"
+    },
+    "torkoal": {
+      "showdown": "torkoal"
+    },
+    "tornadus": {
+      "showdown": "tornadus"
+    },
+    "torracat": {
+      "showdown": "torracat"
+    },
+    "torterra": {
+      "showdown": "torterra"
+    },
+    "totodile": {
+      "showdown": "totodile"
+    },
+    "toucannon": {
+      "showdown": "toucannon"
+    },
+    "toxapex": {
+      "showdown": "toxapex"
+    },
+    "toxel": {
+      "showdown": "toxel"
+    },
+    "toxicroak": {
+      "showdown": "toxicroak"
+    },
+    "toxtricity": {
+      "showdown": "toxtricity"
+    },
+    "toxtricity-low-key": {
+      "showdown": "toxtricitylowkey"
+    },
+    "tranquill": {
+      "showdown": "tranquill"
+    },
+    "trapinch": {
+      "showdown": "trapinch"
+    },
+    "treecko": {
+      "showdown": "treecko"
+    },
+    "trevenant": {
+      "showdown": "trevenant"
+    },
+    "tropius": {
+      "showdown": "tropius"
+    },
+    "trubbish": {
+      "showdown": "trubbish"
+    },
+    "trumbeak": {
+      "showdown": "trumbeak"
+    },
+    "tsareena": {
+      "showdown": "tsareena"
+    },
+    "turtonator": {
+      "showdown": "turtonator"
+    },
+    "turtwig": {
+      "showdown": "turtwig"
+    },
+    "tympole": {
+      "showdown": "tympole"
+    },
+    "tynamo": {
+      "showdown": "tynamo"
+    },
+    "type-null": {
+      "showdown": "typenull"
+    },
+    "typhlosion": {
+      "showdown": "typhlosion"
+    },
+    "typhlosion-hisui": {
+      "showdown": "typhlosionhisui"
+    },
+    "tyranitar": {
+      "showdown": "tyranitar"
+    },
+    "tyrantrum": {
+      "showdown": "tyrantrum"
+    },
+    "tyrogue": {
+      "showdown": "tyrogue"
+    },
+    "tyrunt": {
+      "showdown": "tyrunt"
+    },
+    "umbreon": {
+      "showdown": "umbreon"
+    },
+    "unfezant": {
+      "showdown": "unfezant"
+    },
+    "unown": {
+      "showdown": "unown"
+    },
+    "ursaluna": {
+      "showdown": "ursaluna"
+    },
+    "ursaluna-bloodmoon": {
+      "showdown": "ursalunabloodmoon"
+    },
+    "ursaring": {
+      "showdown": "ursaring"
+    },
+    "urshifu": {
+      "showdown": "urshifu"
+    },
+    "urshifu-rapid-strike": {
+      "showdown": "urshifurapidstrike"
+    },
+    "uxie": {
+      "showdown": "uxie"
+    },
+    "vanillish": {
+      "showdown": "vanillish"
+    },
+    "vanillite": {
+      "showdown": "vanillite"
+    },
+    "vanilluxe": {
+      "showdown": "vanilluxe"
+    },
+    "vaporeon": {
+      "showdown": "vaporeon"
+    },
+    "varoom": {
+      "showdown": "varoom"
+    },
+    "veluza": {
+      "showdown": "veluza"
+    },
+    "venipede": {
+      "showdown": "venipede"
+    },
+    "venomoth": {
+      "showdown": "venomoth"
+    },
+    "venonat": {
+      "showdown": "venonat"
+    },
+    "venusaur": {
+      "showdown": "venusaur"
+    },
+    "vespiquen": {
+      "showdown": "vespiquen"
+    },
+    "vibrava": {
+      "showdown": "vibrava"
+    },
+    "victini": {
+      "showdown": "victini"
+    },
+    "victreebel": {
+      "showdown": "victreebel"
+    },
+    "vigoroth": {
+      "showdown": "vigoroth"
+    },
+    "vikavolt": {
+      "showdown": "vikavolt"
+    },
+    "vileplume": {
+      "showdown": "vileplume"
+    },
+    "virizion": {
+      "showdown": "virizion"
+    },
+    "vivillon": {
+      "showdown": "vivillon"
+    },
+    "volbeat": {
+      "showdown": "volbeat"
+    },
+    "volcanion": {
+      "showdown": "volcanion"
+    },
+    "volcarona": {
+      "showdown": "volcarona"
+    },
+    "voltorb": {
+      "showdown": "voltorb"
+    },
+    "voltorb-hisui": {
+      "showdown": "voltorbhisui"
+    },
+    "vullaby": {
+      "showdown": "vullaby"
+    },
+    "vulpix": {
+      "showdown": "vulpix"
+    },
+    "vulpix-alola": {
+      "showdown": "vulpixalola"
+    },
+    "wailmer": {
+      "showdown": "wailmer"
+    },
+    "wailord": {
+      "showdown": "wailord"
+    },
+    "walking-wake": {
+      "showdown": "walkingwake"
+    },
+    "walrein": {
+      "showdown": "walrein"
+    },
+    "wartortle": {
+      "showdown": "wartortle"
+    },
+    "watchog": {
+      "showdown": "watchog"
+    },
+    "wattrel": {
+      "showdown": "wattrel"
+    },
+    "weavile": {
+      "showdown": "weavile"
+    },
+    "weedle": {
+      "showdown": "weedle"
+    },
+    "weepinbell": {
+      "showdown": "weepinbell"
+    },
+    "weezing": {
+      "showdown": "weezing"
+    },
+    "weezing-galar": {
+      "showdown": "weezinggalar"
+    },
+    "whimsicott": {
+      "showdown": "whimsicott"
+    },
+    "whirlipede": {
+      "showdown": "whirlipede"
+    },
+    "whiscash": {
+      "showdown": "whiscash"
+    },
+    "whismur": {
+      "showdown": "whismur"
+    },
+    "wigglytuff": {
+      "showdown": "wigglytuff"
+    },
+    "wiglett": {
+      "showdown": "wiglett"
+    },
+    "wimpod": {
+      "showdown": "wimpod"
+    },
+    "wingull": {
+      "showdown": "wingull"
+    },
+    "wishiwashi": {
+      "showdown": "wishiwashi"
+    },
+    "wo-chien": {
+      "showdown": "wochien"
+    },
+    "wobbuffet": {
+      "showdown": "wobbuffet"
+    },
+    "woobat": {
+      "showdown": "woobat"
+    },
+    "wooloo": {
+      "showdown": "wooloo"
+    },
+    "wooper": {
+      "showdown": "wooper"
+    },
+    "wooper-paldea": {
+      "showdown": "wooperpaldea"
+    },
+    "wormadam": {
+      "showdown": "wormadam"
+    },
+    "wormadam-sandy": {
+      "showdown": "wormadamsandy"
+    },
+    "wormadam-trash": {
+      "showdown": "wormadamtrash"
+    },
+    "wugtrio": {
+      "showdown": "wugtrio"
+    },
+    "wurmple": {
+      "showdown": "wurmple"
+    },
+    "wynaut": {
+      "showdown": "wynaut"
+    },
+    "wyrdeer": {
+      "showdown": "wyrdeer"
+    },
+    "xatu": {
+      "showdown": "xatu"
+    },
+    "xerneas": {
+      "showdown": "xerneas"
+    },
+    "xurkitree": {
+      "showdown": "xurkitree"
+    },
+    "yamask": {
+      "showdown": "yamask"
+    },
+    "yamask-galar": {
+      "showdown": "yamaskgalar"
+    },
+    "yamper": {
+      "showdown": "yamper"
+    },
+    "yanma": {
+      "showdown": "yanma"
+    },
+    "yanmega": {
+      "showdown": "yanmega"
+    },
+    "yungoos": {
+      "showdown": "yungoos"
+    },
+    "yveltal": {
+      "showdown": "yveltal"
+    },
+    "zacian": {
+      "showdown": "zacian"
+    },
+    "zacian-crowned": {
+      "showdown": "zaciancrowned"
+    },
+    "zamazenta": {
+      "showdown": "zamazenta"
+    },
+    "zamazenta-crowned": {
+      "showdown": "zamazentacrowned"
+    },
+    "zangoose": {
+      "showdown": "zangoose"
+    },
+    "zapdos": {
+      "showdown": "zapdos"
+    },
+    "zapdos-galar": {
+      "showdown": "zapdosgalar"
+    },
+    "zarude": {
+      "showdown": "zarude"
+    },
+    "zebstrika": {
+      "showdown": "zebstrika"
+    },
+    "zekrom": {
+      "showdown": "zekrom"
+    },
+    "zeraora": {
+      "showdown": "zeraora"
+    },
+    "zigzagoon": {
+      "showdown": "zigzagoon"
+    },
+    "zigzagoon-galar": {
+      "showdown": "zigzagoongalar"
+    },
+    "zoroark": {
+      "showdown": "zoroark"
+    },
+    "zoroark-hisui": {
+      "showdown": "zoroarkhisui"
+    },
+    "zorua": {
+      "showdown": "zorua"
+    },
+    "zorua-hisui": {
+      "showdown": "zoruahisui"
+    },
+    "zubat": {
+      "showdown": "zubat"
+    },
+    "zweilous": {
+      "showdown": "zweilous"
+    },
+    "zygarde": {
+      "showdown": "zygarde"
+    },
+    "zygarde-10": {
+      "showdown": "zygarde10"
+    }
+  },
+  "schemaVersion": 1
+}

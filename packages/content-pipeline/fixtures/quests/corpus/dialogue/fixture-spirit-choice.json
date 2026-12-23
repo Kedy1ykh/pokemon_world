@@ -1,0 +1,18 @@
+{
+  "id": "fixture-spirit-choice",
+  "variants": [
+    {
+      "budgetFor": [{ "questId": "legendary.articuno", "beatId": "trial" }],
+      "statements": [
+        {
+          "kind": "prompt",
+          "prompt": "Choose the fixture form.",
+          "options": [
+            { "label": "Base form", "effects": [{ "choose": "legendary.articuno.form.base" }] },
+            { "label": "Other form", "effects": [{ "choose": "legendary.articuno.form.other" }] }
+          ]
+        }
+      ]
+    }
+  ]
+}

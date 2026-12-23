@@ -1,0 +1,69 @@
+{
+  "id": "side.orchard-second-harvest",
+  "kind": "side",
+  "shape": "request",
+  "zoneId": "hearthplain",
+  "title": "The Orchard's Second Harvest",
+  "journal": {
+    "lead": "The storm scattered the new orchard's seed crates along the Millrace. Orris needs them back before the orchard's second harvest can be planted."
+  },
+  "leads": [
+    {
+      "id": "orris-orchard-request",
+      "kind": "social",
+      "source": { "interactionId": "orris-orchard-lead" }
+    }
+  ],
+  "beats": [
+    {
+      "id": "recover-crates",
+      "title": "Recover the seed crates",
+      "goal": "Recover the three seed crates scattered along Millrace Run.",
+      "objectives": [
+        {
+          "id": "recover-crates",
+          "text": "Recover the seed crates",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": ["world.orchard.crate.1", "world.orchard.crate.2", "world.orchard.crate.3"],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": ["world.orchard.crate.1", "world.orchard.crate.2", "world.orchard.crate.3"],
+            "target": 3
+          },
+          "assistHint": "Search the Millrace Run riverside for three seed crates."
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.orchard-second-harvest.crates-recovered" }
+      ]
+    },
+    {
+      "id": "return-crates",
+      "title": "Return them",
+      "goal": "Bring the seed crates back to Orris in Starter Town.",
+      "objectives": [
+        {
+          "id": "return-crates",
+          "text": "Return the seed crates to Orris",
+          "doneWhen": {
+            "all": [
+              { "flag": "side.orchard-second-harvest.crates-recovered" },
+              { "flag": "world.orchard.crates-returned" }
+            ]
+          },
+          "assistHint": "Bring the seed crates to Orris in Starter Town."
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.orchard-second-harvest.orchard-replanted" }
+      ]
+    }
+  ],
+  "rewards": [
+    { "grantMoney": 1000 },
+    { "grantItem": { "itemId": "miracle-seed", "quantity": 1 } }
+  ]
+}

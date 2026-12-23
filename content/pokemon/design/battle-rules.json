@@ -1,0 +1,23 @@
+{
+  "family": "battle-rules",
+  "records": [
+    {
+      "expShare": {
+        "alwaysOn": true
+      },
+      "format": "singles",
+      "friendship": {
+        "starting": 70
+      },
+      "generation": 9,
+      "id": "gen-ix",
+      "levelCap": 100,
+      "obedienceCap": null,
+      "stats": {
+        "evs": 0,
+        "ivs": 31
+      }
+    }
+  ],
+  "schemaVersion": 1
+}

@@ -1,0 +1,3942 @@
+{
+  "family": "forms",
+  "generation": 8,
+  "records": {
+    "alcremie": {
+      "abilitySlots": [
+        {
+          "abilityId": "sweet-veil",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "aroma-veil",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:alcremie",
+        "dex": "dex:alcremie",
+        "overworld": "overworld:alcremie"
+      },
+      "baseStats": {
+        "atk": 60,
+        "def": 75,
+        "hp": 65,
+        "spa": 110,
+        "spd": 121,
+        "spe": 64
+      },
+      "key": "alcremie",
+      "label": "Alcremie",
+      "learnsetId": "alcremie",
+      "speciesId": "alcremie",
+      "types": [
+        "fairy"
+      ],
+      "weightKg": 0.5
+    },
+    "appletun": {
+      "abilitySlots": [
+        {
+          "abilityId": "ripen",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "gluttony",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "thick-fat",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:appletun",
+        "dex": "dex:appletun",
+        "overworld": "overworld:appletun"
+      },
+      "baseStats": {
+        "atk": 85,
+        "def": 80,
+        "hp": 110,
+        "spa": 100,
+        "spd": 80,
+        "spe": 30
+      },
+      "key": "appletun",
+      "label": "Appletun",
+      "learnsetId": "appletun",
+      "speciesId": "appletun",
+      "types": [
+        "grass",
+        "dragon"
+      ],
+      "weightKg": 13
+    },
+    "applin": {
+      "abilitySlots": [
+        {
+          "abilityId": "ripen",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "gluttony",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "bulletproof",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:applin",
+        "dex": "dex:applin",
+        "overworld": "overworld:applin"
+      },
+      "baseStats": {
+        "atk": 40,
+        "def": 80,
+        "hp": 40,
+        "spa": 40,
+        "spd": 40,
+        "spe": 20
+      },
+      "key": "applin",
+      "label": "Applin",
+      "learnsetId": "applin",
+      "speciesId": "applin",
+      "types": [
+        "grass",
+        "dragon"
+      ],
+      "weightKg": 0.5
+    },
+    "arctovish": {
+      "abilitySlots": [
+        {
+          "abilityId": "water-absorb",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "ice-body",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "slush-rush",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:arctovish",
+        "dex": "dex:arctovish",
+        "overworld": "overworld:arctovish"
+      },
+      "baseStats": {
+        "atk": 90,
+        "def": 100,
+        "hp": 90,
+        "spa": 80,
+        "spd": 90,
+        "spe": 55
+      },
+      "key": "arctovish",
+      "label": "Arctovish",
+      "learnsetId": "arctovish",
+      "speciesId": "arctovish",
+      "types": [
+        "water",
+        "ice"
+      ],
+      "weightKg": 175
+    },
+    "arctozolt": {
+      "abilitySlots": [
+        {
+          "abilityId": "volt-absorb",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "static",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "slush-rush",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:arctozolt",
+        "dex": "dex:arctozolt",
+        "overworld": "overworld:arctozolt"
+      },
+      "baseStats": {
+        "atk": 100,
+        "def": 90,
+        "hp": 90,
+        "spa": 90,
+        "spd": 80,
+        "spe": 55
+      },
+      "key": "arctozolt",
+      "label": "Arctozolt",
+      "learnsetId": "arctozolt",
+      "speciesId": "arctozolt",
+      "types": [
+        "electric",
+        "ice"
+      ],
+      "weightKg": 150
+    },
+    "arrokuda": {
+      "abilitySlots": [
+        {
+          "abilityId": "swift-swim",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "propeller-tail",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:arrokuda",
+        "dex": "dex:arrokuda",
+        "overworld": "overworld:arrokuda"
+      },
+      "baseStats": {
+        "atk": 63,
+        "def": 40,
+        "hp": 41,
+        "spa": 40,
+        "spd": 30,
+        "spe": 66
+      },
+      "key": "arrokuda",
+      "label": "Arrokuda",
+      "learnsetId": "arrokuda",
+      "speciesId": "arrokuda",
+      "types": [
+        "water"
+      ],
+      "weightKg": 1
+    },
+    "barraskewda": {
+      "abilitySlots": [
+        {
+          "abilityId": "swift-swim",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "propeller-tail",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:barraskewda",
+        "dex": "dex:barraskewda",
+        "overworld": "overworld:barraskewda"
+      },
+      "baseStats": {
+        "atk": 123,
+        "def": 60,
+        "hp": 61,
+        "spa": 60,
+        "spd": 50,
+        "spe": 136
+      },
+      "key": "barraskewda",
+      "label": "Barraskewda",
+      "learnsetId": "barraskewda",
+      "speciesId": "barraskewda",
+      "types": [
+        "water"
+      ],
+      "weightKg": 30
+    },
+    "basculegion": {
+      "abilitySlots": [
+        {
+          "abilityId": "swift-swim",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "adaptability",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "mold-breaker",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:basculegion",
+        "dex": "dex:basculegion",
+        "overworld": "overworld:basculegion"
+      },
+      "baseStats": {
+        "atk": 112,
+        "def": 65,
+        "hp": 120,
+        "spa": 80,
+        "spd": 75,
+        "spe": 78
+      },
+      "genderOverrides": {
+        "female": {
+          "baseStats": {
+            "atk": 92,
+            "def": 65,
+            "hp": 120,
+            "spa": 100,
+            "spd": 75,
+            "spe": 78
+          }
+        }
+      },
+      "key": "basculegion",
+      "label": "Basculegion",
+      "learnsetId": "basculegion",
+      "speciesId": "basculegion",
+      "types": [
+        "water",
+        "ghost"
+      ],
+      "weightKg": 110
+    },
+    "blipbug": {
+      "abilitySlots": [
+        {
+          "abilityId": "swarm",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "compound-eyes",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "telepathy",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:blipbug",
+        "dex": "dex:blipbug",
+        "overworld": "overworld:blipbug"
+      },
+      "baseStats": {
+        "atk": 20,
+        "def": 20,
+        "hp": 25,
+        "spa": 25,
+        "spd": 45,
+        "spe": 45
+      },
+      "key": "blipbug",
+      "label": "Blipbug",
+      "learnsetId": "blipbug",
+      "speciesId": "blipbug",
+      "types": [
+        "bug"
+      ],
+      "weightKg": 8
+    },
+    "boltund": {
+      "abilitySlots": [
+        {
+          "abilityId": "strong-jaw",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "competitive",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:boltund",
+        "dex": "dex:boltund",
+        "overworld": "overworld:boltund"
+      },
+      "baseStats": {
+        "atk": 90,
+        "def": 60,
+        "hp": 69,
+        "spa": 90,
+        "spd": 60,
+        "spe": 121
+      },
+      "key": "boltund",
+      "label": "Boltund",
+      "learnsetId": "boltund",
+      "speciesId": "boltund",
+      "types": [
+        "electric"
+      ],
+      "weightKg": 34
+    },
+    "calyrex": {
+      "abilitySlots": [
+        {
+          "abilityId": "unnerve",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:calyrex",
+        "dex": "dex:calyrex",
+        "overworld": "overworld:calyrex"
+      },
+      "baseStats": {
+        "atk": 80,
+        "def": 80,
+        "hp": 100,
+        "spa": 80,
+        "spd": 80,
+        "spe": 80
+      },
+      "key": "calyrex",
+      "label": "Calyrex",
+      "learnsetId": "calyrex",
+      "speciesId": "calyrex",
+      "types": [
+        "psychic",
+        "grass"
+      ],
+      "weightKg": 7.7
+    },
+    "carkol": {
+      "abilitySlots": [
+        {
+          "abilityId": "steam-engine",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "flame-body",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "flash-fire",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:carkol",
+        "dex": "dex:carkol",
+        "overworld": "overworld:carkol"
+      },
+      "baseStats": {
+        "atk": 60,
+        "def": 90,
+        "hp": 80,
+        "spa": 60,
+        "spd": 70,
+        "spe": 50
+      },
+      "key": "carkol",
+      "label": "Carkol",
+      "learnsetId": "carkol",
+      "speciesId": "carkol",
+      "types": [
+        "rock",
+        "fire"
+      ],
+      "weightKg": 78
+    },
+    "centiskorch": {
+      "abilitySlots": [
+        {
+          "abilityId": "flash-fire",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "white-smoke",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "flame-body",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:centiskorch",
+        "dex": "dex:centiskorch",
+        "overworld": "overworld:centiskorch"
+      },
+      "baseStats": {
+        "atk": 115,
+        "def": 65,
+        "hp": 100,
+        "spa": 90,
+        "spd": 90,
+        "spe": 65
+      },
+      "key": "centiskorch",
+      "label": "Centiskorch",
+      "learnsetId": "centiskorch",
+      "speciesId": "centiskorch",
+      "types": [
+        "fire",
+        "bug"
+      ],
+      "weightKg": 120
+    },
+    "chewtle": {
+      "abilitySlots": [
+        {
+          "abilityId": "strong-jaw",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "shell-armor",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "swift-swim",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:chewtle",
+        "dex": "dex:chewtle",
+        "overworld": "overworld:chewtle"
+      },
+      "baseStats": {
+        "atk": 64,
+        "def": 50,
+        "hp": 50,
+        "spa": 38,
+        "spd": 38,
+        "spe": 44
+      },
+      "key": "chewtle",
+      "label": "Chewtle",
+      "learnsetId": "chewtle",
+      "speciesId": "chewtle",
+      "types": [
+        "water"
+      ],
+      "weightKg": 8.5
+    },
+    "cinderace": {
+      "abilitySlots": [
+        {
+          "abilityId": "blaze",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "libero",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:cinderace",
+        "dex": "dex:cinderace",
+        "overworld": "overworld:cinderace"
+      },
+      "baseStats": {
+        "atk": 116,
+        "def": 75,
+        "hp": 80,
+        "spa": 65,
+        "spd": 75,
+        "spe": 119
+      },
+      "key": "cinderace",
+      "label": "Cinderace",
+      "learnsetId": "cinderace",
+      "speciesId": "cinderace",
+      "types": [
+        "fire"
+      ],
+      "weightKg": 33
+    },
+    "clobbopus": {
+      "abilitySlots": [
+        {
+          "abilityId": "limber",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "technician",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:clobbopus",
+        "dex": "dex:clobbopus",
+        "overworld": "overworld:clobbopus"
+      },
+      "baseStats": {
+        "atk": 68,
+        "def": 60,
+        "hp": 50,
+        "spa": 50,
+        "spd": 50,
+        "spe": 32
+      },
+      "key": "clobbopus",
+      "label": "Clobbopus",
+      "learnsetId": "clobbopus",
+      "speciesId": "clobbopus",
+      "types": [
+        "fighting"
+      ],
+      "weightKg": 4
+    },
+    "coalossal": {
+      "abilitySlots": [
+        {
+          "abilityId": "steam-engine",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "flame-body",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "flash-fire",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:coalossal",
+        "dex": "dex:coalossal",
+        "overworld": "overworld:coalossal"
+      },
+      "baseStats": {
+        "atk": 80,
+        "def": 120,
+        "hp": 110,
+        "spa": 80,
+        "spd": 90,
+        "spe": 30
+      },
+      "key": "coalossal",
+      "label": "Coalossal",
+      "learnsetId": "coalossal",
+      "speciesId": "coalossal",
+      "types": [
+        "rock",
+        "fire"
+      ],
+      "weightKg": 310.5
+    },
+    "copperajah": {
+      "abilitySlots": [
+        {
+          "abilityId": "sheer-force",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "heavy-metal",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:copperajah",
+        "dex": "dex:copperajah",
+        "overworld": "overworld:copperajah"
+      },
+      "baseStats": {
+        "atk": 130,
+        "def": 69,
+        "hp": 122,
+        "spa": 80,
+        "spd": 69,
+        "spe": 30
+      },
+      "key": "copperajah",
+      "label": "Copperajah",
+      "learnsetId": "copperajah",
+      "speciesId": "copperajah",
+      "types": [
+        "steel"
+      ],
+      "weightKg": 650
+    },
+    "corviknight": {
+      "abilitySlots": [
+        {
+          "abilityId": "pressure",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "unnerve",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "mirror-armor",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:corviknight",
+        "dex": "dex:corviknight",
+        "overworld": "overworld:corviknight"
+      },
+      "baseStats": {
+        "atk": 87,
+        "def": 105,
+        "hp": 98,
+        "spa": 53,
+        "spd": 85,
+        "spe": 67
+      },
+      "key": "corviknight",
+      "label": "Corviknight",
+      "learnsetId": "corviknight",
+      "speciesId": "corviknight",
+      "types": [
+        "flying",
+        "steel"
+      ],
+      "weightKg": 75
+    },
+    "corvisquire": {
+      "abilitySlots": [
+        {
+          "abilityId": "keen-eye",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "unnerve",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "big-pecks",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:corvisquire",
+        "dex": "dex:corvisquire",
+        "overworld": "overworld:corvisquire"
+      },
+      "baseStats": {
+        "atk": 67,
+        "def": 55,
+        "hp": 68,
+        "spa": 43,
+        "spd": 55,
+        "spe": 77
+      },
+      "key": "corvisquire",
+      "label": "Corvisquire",
+      "learnsetId": "corvisquire",
+      "speciesId": "corvisquire",
+      "types": [
+        "flying"
+      ],
+      "weightKg": 16
+    },
+    "cramorant": {
+      "abilitySlots": [
+        {
+          "abilityId": "gulp-missile",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:cramorant",
+        "dex": "dex:cramorant",
+        "overworld": "overworld:cramorant"
+      },
+      "baseStats": {
+        "atk": 85,
+        "def": 55,
+        "hp": 70,
+        "spa": 85,
+        "spd": 95,
+        "spe": 85
+      },
+      "key": "cramorant",
+      "label": "Cramorant",
+      "learnsetId": "cramorant",
+      "speciesId": "cramorant",
+      "types": [
+        "flying",
+        "water"
+      ],
+      "weightKg": 18
+    },
+    "cramorant-gorging": {
+      "abilitySlots": [
+        {
+          "abilityId": "gulp-missile",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:cramorant-gorging",
+        "dex": "dex:cramorant-gorging",
+        "overworld": "overworld:cramorant-gorging"
+      },
+      "baseStats": {
+        "atk": 85,
+        "def": 55,
+        "hp": 70,
+        "spa": 85,
+        "spd": 95,
+        "spe": 85
+      },
+      "key": "cramorant-gorging",
+      "label": "Gorging Form",
+      "learnsetId": "cramorant",
+      "speciesId": "cramorant",
+      "types": [
+        "flying",
+        "water"
+      ],
+      "weightKg": 18
+    },
+    "cramorant-gulping": {
+      "abilitySlots": [
+        {
+          "abilityId": "gulp-missile",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:cramorant-gulping",
+        "dex": "dex:cramorant-gulping",
+        "overworld": "overworld:cramorant-gulping"
+      },
+      "baseStats": {
+        "atk": 85,
+        "def": 55,
+        "hp": 70,
+        "spa": 85,
+        "spd": 95,
+        "spe": 85
+      },
+      "key": "cramorant-gulping",
+      "label": "Gulping Form",
+      "learnsetId": "cramorant",
+      "speciesId": "cramorant",
+      "types": [
+        "flying",
+        "water"
+      ],
+      "weightKg": 18
+    },
+    "cufant": {
+      "abilitySlots": [
+        {
+          "abilityId": "sheer-force",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "heavy-metal",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:cufant",
+        "dex": "dex:cufant",
+        "overworld": "overworld:cufant"
+      },
+      "baseStats": {
+        "atk": 80,
+        "def": 49,
+        "hp": 72,
+        "spa": 40,
+        "spd": 49,
+        "spe": 40
+      },
+      "key": "cufant",
+      "label": "Cufant",
+      "learnsetId": "cufant",
+      "speciesId": "cufant",
+      "types": [
+        "steel"
+      ],
+      "weightKg": 100
+    },
+    "cursola": {
+      "abilitySlots": [
+        {
+          "abilityId": "weak-armor",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "perish-body",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:cursola",
+        "dex": "dex:cursola",
+        "overworld": "overworld:cursola"
+      },
+      "baseStats": {
+        "atk": 95,
+        "def": 50,
+        "hp": 60,
+        "spa": 145,
+        "spd": 130,
+        "spe": 30
+      },
+      "key": "cursola",
+      "label": "Cursola",
+      "learnsetId": "cursola",
+      "speciesId": "cursola",
+      "types": [
+        "ghost"
+      ],
+      "weightKg": 0.4
+    },
+    "dottler": {
+      "abilitySlots": [
+        {
+          "abilityId": "swarm",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "compound-eyes",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "telepathy",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:dottler",
+        "dex": "dex:dottler",
+        "overworld": "overworld:dottler"
+      },
+      "baseStats": {
+        "atk": 35,
+        "def": 80,
+        "hp": 50,
+        "spa": 50,
+        "spd": 90,
+        "spe": 30
+      },
+      "key": "dottler",
+      "label": "Dottler",
+      "learnsetId": "dottler",
+      "speciesId": "dottler",
+      "types": [
+        "bug",
+        "psychic"
+      ],
+      "weightKg": 19.5
+    },
+    "dracovish": {
+      "abilitySlots": [
+        {
+          "abilityId": "water-absorb",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "strong-jaw",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "sand-rush",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:dracovish",
+        "dex": "dex:dracovish",
+        "overworld": "overworld:dracovish"
+      },
+      "baseStats": {
+        "atk": 90,
+        "def": 100,
+        "hp": 90,
+        "spa": 70,
+        "spd": 80,
+        "spe": 75
+      },
+      "key": "dracovish",
+      "label": "Dracovish",
+      "learnsetId": "dracovish",
+      "speciesId": "dracovish",
+      "types": [
+        "water",
+        "dragon"
+      ],
+      "weightKg": 215
+    },
+    "dracozolt": {
+      "abilitySlots": [
+        {
+          "abilityId": "volt-absorb",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "hustle",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "sand-rush",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:dracozolt",
+        "dex": "dex:dracozolt",
+        "overworld": "overworld:dracozolt"
+      },
+      "baseStats": {
+        "atk": 100,
+        "def": 90,
+        "hp": 90,
+        "spa": 80,
+        "spd": 70,
+        "spe": 75
+      },
+      "key": "dracozolt",
+      "label": "Dracozolt",
+      "learnsetId": "dracozolt",
+      "speciesId": "dracozolt",
+      "types": [
+        "electric",
+        "dragon"
+      ],
+      "weightKg": 190
+    },
+    "dragapult": {
+      "abilitySlots": [
+        {
+          "abilityId": "clear-body",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "infiltrator",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "cursed-body",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:dragapult",
+        "dex": "dex:dragapult",
+        "overworld": "overworld:dragapult"
+      },
+      "baseStats": {
+        "atk": 120,
+        "def": 75,
+        "hp": 88,
+        "spa": 100,
+        "spd": 75,
+        "spe": 142
+      },
+      "key": "dragapult",
+      "label": "Dragapult",
+      "learnsetId": "dragapult",
+      "speciesId": "dragapult",
+      "types": [
+        "dragon",
+        "ghost"
+      ],
+      "weightKg": 50
+    },
+    "drakloak": {
+      "abilitySlots": [
+        {
+          "abilityId": "clear-body",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "infiltrator",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "cursed-body",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:drakloak",
+        "dex": "dex:drakloak",
+        "overworld": "overworld:drakloak"
+      },
+      "baseStats": {
+        "atk": 80,
+        "def": 50,
+        "hp": 68,
+        "spa": 60,
+        "spd": 50,
+        "spe": 102
+      },
+      "key": "drakloak",
+      "label": "Drakloak",
+      "learnsetId": "drakloak",
+      "speciesId": "drakloak",
+      "types": [
+        "dragon",
+        "ghost"
+      ],
+      "weightKg": 11
+    },
+    "drednaw": {
+      "abilitySlots": [
+        {
+          "abilityId": "strong-jaw",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "shell-armor",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "swift-swim",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:drednaw",
+        "dex": "dex:drednaw",
+        "overworld": "overworld:drednaw"
+      },
+      "baseStats": {
+        "atk": 115,
+        "def": 90,
+        "hp": 90,
+        "spa": 48,
+        "spd": 68,
+        "spe": 74
+      },
+      "key": "drednaw",
+      "label": "Drednaw",
+      "learnsetId": "drednaw",
+      "speciesId": "drednaw",
+      "types": [
+        "water",
+        "rock"
+      ],
+      "weightKg": 115.5
+    },
+    "dreepy": {
+      "abilitySlots": [
+        {
+          "abilityId": "clear-body",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "infiltrator",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "cursed-body",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:dreepy",
+        "dex": "dex:dreepy",
+        "overworld": "overworld:dreepy"
+      },
+      "baseStats": {
+        "atk": 60,
+        "def": 30,
+        "hp": 28,
+        "spa": 40,
+        "spd": 30,
+        "spe": 82
+      },
+      "key": "dreepy",
+      "label": "Dreepy",
+      "learnsetId": "dreepy",
+      "speciesId": "dreepy",
+      "types": [
+        "dragon",
+        "ghost"
+      ],
+      "weightKg": 2
+    },
+    "drizzile": {
+      "abilitySlots": [
+        {
+          "abilityId": "torrent",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "sniper",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:drizzile",
+        "dex": "dex:drizzile",
+        "overworld": "overworld:drizzile"
+      },
+      "baseStats": {
+        "atk": 60,
+        "def": 55,
+        "hp": 65,
+        "spa": 95,
+        "spd": 55,
+        "spe": 90
+      },
+      "key": "drizzile",
+      "label": "Drizzile",
+      "learnsetId": "drizzile",
+      "speciesId": "drizzile",
+      "types": [
+        "water"
+      ],
+      "weightKg": 11.5
+    },
+    "dubwool": {
+      "abilitySlots": [
+        {
+          "abilityId": "fluffy",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "steadfast",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "bulletproof",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:dubwool",
+        "dex": "dex:dubwool",
+        "overworld": "overworld:dubwool"
+      },
+      "baseStats": {
+        "atk": 80,
+        "def": 100,
+        "hp": 72,
+        "spa": 60,
+        "spd": 90,
+        "spe": 88
+      },
+      "key": "dubwool",
+      "label": "Dubwool",
+      "learnsetId": "dubwool",
+      "speciesId": "dubwool",
+      "types": [
+        "normal"
+      ],
+      "weightKg": 43
+    },
+    "duraludon": {
+      "abilitySlots": [
+        {
+          "abilityId": "light-metal",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "heavy-metal",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "stalwart",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:duraludon",
+        "dex": "dex:duraludon",
+        "overworld": "overworld:duraludon"
+      },
+      "baseStats": {
+        "atk": 95,
+        "def": 115,
+        "hp": 70,
+        "spa": 120,
+        "spd": 50,
+        "spe": 85
+      },
+      "key": "duraludon",
+      "label": "Duraludon",
+      "learnsetId": "duraludon",
+      "speciesId": "duraludon",
+      "types": [
+        "steel",
+        "dragon"
+      ],
+      "weightKg": 40
+    },
+    "eiscue": {
+      "abilitySlots": [
+        {
+          "abilityId": "ice-face",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:eiscue",
+        "dex": "dex:eiscue",
+        "overworld": "overworld:eiscue"
+      },
+      "baseStats": {
+        "atk": 80,
+        "def": 110,
+        "hp": 75,
+        "spa": 65,
+        "spd": 90,
+        "spe": 50
+      },
+      "key": "eiscue",
+      "label": "Eiscue",
+      "learnsetId": "eiscue",
+      "speciesId": "eiscue",
+      "types": [
+        "ice"
+      ],
+      "weightKg": 89
+    },
+    "eiscue-noice": {
+      "abilitySlots": [
+        {
+          "abilityId": "ice-face",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:eiscue-noice",
+        "dex": "dex:eiscue-noice",
+        "overworld": "overworld:eiscue-noice"
+      },
+      "baseStats": {
+        "atk": 80,
+        "def": 70,
+        "hp": 75,
+        "spa": 65,
+        "spd": 50,
+        "spe": 130
+      },
+      "key": "eiscue-noice",
+      "label": "Noice Face",
+      "learnsetId": "eiscue",
+      "speciesId": "eiscue",
+      "types": [
+        "ice"
+      ],
+      "weightKg": 89
+    },
+    "eldegoss": {
+      "abilitySlots": [
+        {
+          "abilityId": "cotton-down",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "regenerator",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "effect-spore",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:eldegoss",
+        "dex": "dex:eldegoss",
+        "overworld": "overworld:eldegoss"
+      },
+      "baseStats": {
+        "atk": 50,
+        "def": 90,
+        "hp": 60,
+        "spa": 80,
+        "spd": 120,
+        "spe": 60
+      },
+      "key": "eldegoss",
+      "label": "Eldegoss",
+      "learnsetId": "eldegoss",
+      "speciesId": "eldegoss",
+      "types": [
+        "grass"
+      ],
+      "weightKg": 2.5
+    },
+    "enamorus": {
+      "abilitySlots": [
+        {
+          "abilityId": "cute-charm",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "contrary",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:enamorus",
+        "dex": "dex:enamorus",
+        "overworld": "overworld:enamorus"
+      },
+      "baseStats": {
+        "atk": 115,
+        "def": 70,
+        "hp": 74,
+        "spa": 135,
+        "spd": 80,
+        "spe": 106
+      },
+      "key": "enamorus",
+      "label": "Enamorus",
+      "learnsetId": "enamorus",
+      "speciesId": "enamorus",
+      "types": [
+        "fairy",
+        "flying"
+      ],
+      "weightKg": 48
+    },
+    "enamorus-therian": {
+      "abilitySlots": [
+        {
+          "abilityId": "overcoat",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:enamorus-therian",
+        "dex": "dex:enamorus-therian",
+        "overworld": "overworld:enamorus-therian"
+      },
+      "baseStats": {
+        "atk": 115,
+        "def": 110,
+        "hp": 74,
+        "spa": 135,
+        "spd": 100,
+        "spe": 46
+      },
+      "key": "enamorus-therian",
+      "label": "Therian Forme",
+      "learnsetId": "enamorus",
+      "speciesId": "enamorus",
+      "types": [
+        "fairy",
+        "flying"
+      ],
+      "weightKg": 48
+    },
+    "eternatus": {
+      "abilitySlots": [
+        {
+          "abilityId": "pressure",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:eternatus",
+        "dex": "dex:eternatus",
+        "overworld": "overworld:eternatus"
+      },
+      "baseStats": {
+        "atk": 85,
+        "def": 95,
+        "hp": 140,
+        "spa": 145,
+        "spd": 95,
+        "spe": 130
+      },
+      "key": "eternatus",
+      "label": "Eternatus",
+      "learnsetId": "eternatus",
+      "speciesId": "eternatus",
+      "types": [
+        "poison",
+        "dragon"
+      ],
+      "weightKg": 950
+    },
+    "falinks": {
+      "abilitySlots": [
+        {
+          "abilityId": "battle-armor",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "defiant",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:falinks",
+        "dex": "dex:falinks",
+        "overworld": "overworld:falinks"
+      },
+      "baseStats": {
+        "atk": 100,
+        "def": 100,
+        "hp": 65,
+        "spa": 70,
+        "spd": 60,
+        "spe": 75
+      },
+      "key": "falinks",
+      "label": "Falinks",
+      "learnsetId": "falinks",
+      "speciesId": "falinks",
+      "types": [
+        "fighting"
+      ],
+      "weightKg": 62
+    },
+    "flapple": {
+      "abilitySlots": [
+        {
+          "abilityId": "ripen",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "gluttony",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "hustle",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:flapple",
+        "dex": "dex:flapple",
+        "overworld": "overworld:flapple"
+      },
+      "baseStats": {
+        "atk": 110,
+        "def": 80,
+        "hp": 70,
+        "spa": 95,
+        "spd": 60,
+        "spe": 70
+      },
+      "key": "flapple",
+      "label": "Flapple",
+      "learnsetId": "flapple",
+      "speciesId": "flapple",
+      "types": [
+        "grass",
+        "dragon"
+      ],
+      "weightKg": 1
+    },
+    "frosmoth": {
+      "abilitySlots": [
+        {
+          "abilityId": "shield-dust",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "ice-scales",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:frosmoth",
+        "dex": "dex:frosmoth",
+        "overworld": "overworld:frosmoth"
+      },
+      "baseStats": {
+        "atk": 65,
+        "def": 60,
+        "hp": 70,
+        "spa": 125,
+        "spd": 90,
+        "spe": 65
+      },
+      "key": "frosmoth",
+      "label": "Frosmoth",
+      "learnsetId": "frosmoth",
+      "speciesId": "frosmoth",
+      "types": [
+        "ice",
+        "bug"
+      ],
+      "weightKg": 42
+    },
+    "glastrier": {
+      "abilitySlots": [
+        {
+          "abilityId": "chilling-neigh",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:glastrier",
+        "dex": "dex:glastrier",
+        "overworld": "overworld:glastrier"
+      },
+      "baseStats": {
+        "atk": 145,
+        "def": 130,
+        "hp": 100,
+        "spa": 65,
+        "spd": 110,
+        "spe": 30
+      },
+      "key": "glastrier",
+      "label": "Glastrier",
+      "learnsetId": "glastrier",
+      "speciesId": "glastrier",
+      "types": [
+        "ice"
+      ],
+      "weightKg": 800
+    },
+    "gossifleur": {
+      "abilitySlots": [
+        {
+          "abilityId": "cotton-down",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "regenerator",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "effect-spore",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:gossifleur",
+        "dex": "dex:gossifleur",
+        "overworld": "overworld:gossifleur"
+      },
+      "baseStats": {
+        "atk": 40,
+        "def": 60,
+        "hp": 40,
+        "spa": 40,
+        "spd": 60,
+        "spe": 10
+      },
+      "key": "gossifleur",
+      "label": "Gossifleur",
+      "learnsetId": "gossifleur",
+      "speciesId": "gossifleur",
+      "types": [
+        "grass"
+      ],
+      "weightKg": 2.2
+    },
+    "grapploct": {
+      "abilitySlots": [
+        {
+          "abilityId": "limber",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "technician",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:grapploct",
+        "dex": "dex:grapploct",
+        "overworld": "overworld:grapploct"
+      },
+      "baseStats": {
+        "atk": 118,
+        "def": 90,
+        "hp": 80,
+        "spa": 70,
+        "spd": 80,
+        "spe": 42
+      },
+      "key": "grapploct",
+      "label": "Grapploct",
+      "learnsetId": "grapploct",
+      "speciesId": "grapploct",
+      "types": [
+        "fighting"
+      ],
+      "weightKg": 39
+    },
+    "greedent": {
+      "abilitySlots": [
+        {
+          "abilityId": "cheek-pouch",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "gluttony",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:greedent",
+        "dex": "dex:greedent",
+        "overworld": "overworld:greedent"
+      },
+      "baseStats": {
+        "atk": 95,
+        "def": 95,
+        "hp": 120,
+        "spa": 55,
+        "spd": 75,
+        "spe": 20
+      },
+      "key": "greedent",
+      "label": "Greedent",
+      "learnsetId": "greedent",
+      "speciesId": "greedent",
+      "types": [
+        "normal"
+      ],
+      "weightKg": 6
+    },
+    "grimmsnarl": {
+      "abilitySlots": [
+        {
+          "abilityId": "prankster",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "frisk",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "pickpocket",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:grimmsnarl",
+        "dex": "dex:grimmsnarl",
+        "overworld": "overworld:grimmsnarl"
+      },
+      "baseStats": {
+        "atk": 120,
+        "def": 65,
+        "hp": 95,
+        "spa": 95,
+        "spd": 75,
+        "spe": 60
+      },
+      "key": "grimmsnarl",
+      "label": "Grimmsnarl",
+      "learnsetId": "grimmsnarl",
+      "speciesId": "grimmsnarl",
+      "types": [
+        "dark",
+        "fairy"
+      ],
+      "weightKg": 61
+    },
+    "grookey": {
+      "abilitySlots": [
+        {
+          "abilityId": "overgrow",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "grassy-surge",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:grookey",
+        "dex": "dex:grookey",
+        "overworld": "overworld:grookey"
+      },
+      "baseStats": {
+        "atk": 65,
+        "def": 50,
+        "hp": 50,
+        "spa": 40,
+        "spd": 40,
+        "spe": 65
+      },
+      "key": "grookey",
+      "label": "Grookey",
+      "learnsetId": "grookey",
+      "speciesId": "grookey",
+      "types": [
+        "grass"
+      ],
+      "weightKg": 5
+    },
+    "hatenna": {
+      "abilitySlots": [
+        {
+          "abilityId": "healer",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "anticipation",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "magic-bounce",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:hatenna",
+        "dex": "dex:hatenna",
+        "overworld": "overworld:hatenna"
+      },
+      "baseStats": {
+        "atk": 30,
+        "def": 45,
+        "hp": 42,
+        "spa": 56,
+        "spd": 53,
+        "spe": 39
+      },
+      "key": "hatenna",
+      "label": "Hatenna",
+      "learnsetId": "hatenna",
+      "speciesId": "hatenna",
+      "types": [
+        "psychic"
+      ],
+      "weightKg": 3.4
+    },
+    "hatterene": {
+      "abilitySlots": [
+        {
+          "abilityId": "healer",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "anticipation",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "magic-bounce",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:hatterene",
+        "dex": "dex:hatterene",
+        "overworld": "overworld:hatterene"
+      },
+      "baseStats": {
+        "atk": 90,
+        "def": 95,
+        "hp": 57,
+        "spa": 136,
+        "spd": 103,
+        "spe": 29
+      },
+      "key": "hatterene",
+      "label": "Hatterene",
+      "learnsetId": "hatterene",
+      "speciesId": "hatterene",
+      "types": [
+        "psychic",
+        "fairy"
+      ],
+      "weightKg": 5.1
+    },
+    "hattrem": {
+      "abilitySlots": [
+        {
+          "abilityId": "healer",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "anticipation",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "magic-bounce",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:hattrem",
+        "dex": "dex:hattrem",
+        "overworld": "overworld:hattrem"
+      },
+      "baseStats": {
+        "atk": 40,
+        "def": 65,
+        "hp": 57,
+        "spa": 86,
+        "spd": 73,
+        "spe": 49
+      },
+      "key": "hattrem",
+      "label": "Hattrem",
+      "learnsetId": "hattrem",
+      "speciesId": "hattrem",
+      "types": [
+        "psychic"
+      ],
+      "weightKg": 4.8
+    },
+    "impidimp": {
+      "abilitySlots": [
+        {
+          "abilityId": "prankster",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "frisk",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "pickpocket",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:impidimp",
+        "dex": "dex:impidimp",
+        "overworld": "overworld:impidimp"
+      },
+      "baseStats": {
+        "atk": 45,
+        "def": 30,
+        "hp": 45,
+        "spa": 55,
+        "spd": 40,
+        "spe": 50
+      },
+      "key": "impidimp",
+      "label": "Impidimp",
+      "learnsetId": "impidimp",
+      "speciesId": "impidimp",
+      "types": [
+        "dark",
+        "fairy"
+      ],
+      "weightKg": 5.5
+    },
+    "indeedee": {
+      "abilitySlots": [
+        {
+          "abilityId": "inner-focus",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "synchronize",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "psychic-surge",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:indeedee",
+        "dex": "dex:indeedee",
+        "overworld": "overworld:indeedee"
+      },
+      "baseStats": {
+        "atk": 65,
+        "def": 55,
+        "hp": 60,
+        "spa": 105,
+        "spd": 95,
+        "spe": 95
+      },
+      "genderOverrides": {
+        "female": {
+          "abilitySlots": [
+            {
+              "abilityId": "own-tempo",
+              "hidden": false,
+              "slot": 1
+            },
+            {
+              "abilityId": "synchronize",
+              "hidden": false,
+              "slot": 2
+            },
+            {
+              "abilityId": "psychic-surge",
+              "hidden": true,
+              "slot": 3
+            }
+          ],
+          "baseStats": {
+            "atk": 55,
+            "def": 65,
+            "hp": 70,
+            "spa": 95,
+            "spd": 105,
+            "spe": 85
+          },
+          "learnsetId": "indeedee-female"
+        }
+      },
+      "key": "indeedee",
+      "label": "Indeedee",
+      "learnsetId": "indeedee",
+      "speciesId": "indeedee",
+      "types": [
+        "psychic",
+        "normal"
+      ],
+      "weightKg": 28
+    },
+    "inteleon": {
+      "abilitySlots": [
+        {
+          "abilityId": "torrent",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "sniper",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:inteleon",
+        "dex": "dex:inteleon",
+        "overworld": "overworld:inteleon"
+      },
+      "baseStats": {
+        "atk": 85,
+        "def": 65,
+        "hp": 70,
+        "spa": 125,
+        "spd": 65,
+        "spe": 120
+      },
+      "key": "inteleon",
+      "label": "Inteleon",
+      "learnsetId": "inteleon",
+      "speciesId": "inteleon",
+      "types": [
+        "water"
+      ],
+      "weightKg": 45.2
+    },
+    "kleavor": {
+      "abilitySlots": [
+        {
+          "abilityId": "swarm",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "sheer-force",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "sharpness",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:kleavor",
+        "dex": "dex:kleavor",
+        "overworld": "overworld:kleavor"
+      },
+      "baseStats": {
+        "atk": 135,
+        "def": 95,
+        "hp": 70,
+        "spa": 45,
+        "spd": 70,
+        "spe": 85
+      },
+      "key": "kleavor",
+      "label": "Kleavor",
+      "learnsetId": "kleavor",
+      "speciesId": "kleavor",
+      "types": [
+        "bug",
+        "rock"
+      ],
+      "weightKg": 89
+    },
+    "kubfu": {
+      "abilitySlots": [
+        {
+          "abilityId": "inner-focus",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:kubfu",
+        "dex": "dex:kubfu",
+        "overworld": "overworld:kubfu"
+      },
+      "baseStats": {
+        "atk": 90,
+        "def": 60,
+        "hp": 60,
+        "spa": 53,
+        "spd": 50,
+        "spe": 72
+      },
+      "key": "kubfu",
+      "label": "Kubfu",
+      "learnsetId": "kubfu",
+      "speciesId": "kubfu",
+      "types": [
+        "fighting"
+      ],
+      "weightKg": 12
+    },
+    "milcery": {
+      "abilitySlots": [
+        {
+          "abilityId": "sweet-veil",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "aroma-veil",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:milcery",
+        "dex": "dex:milcery",
+        "overworld": "overworld:milcery"
+      },
+      "baseStats": {
+        "atk": 40,
+        "def": 40,
+        "hp": 45,
+        "spa": 50,
+        "spd": 61,
+        "spe": 34
+      },
+      "key": "milcery",
+      "label": "Milcery",
+      "learnsetId": "milcery",
+      "speciesId": "milcery",
+      "types": [
+        "fairy"
+      ],
+      "weightKg": 0.3
+    },
+    "morgrem": {
+      "abilitySlots": [
+        {
+          "abilityId": "prankster",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "frisk",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "pickpocket",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:morgrem",
+        "dex": "dex:morgrem",
+        "overworld": "overworld:morgrem"
+      },
+      "baseStats": {
+        "atk": 60,
+        "def": 45,
+        "hp": 65,
+        "spa": 75,
+        "spd": 55,
+        "spe": 70
+      },
+      "key": "morgrem",
+      "label": "Morgrem",
+      "learnsetId": "morgrem",
+      "speciesId": "morgrem",
+      "types": [
+        "dark",
+        "fairy"
+      ],
+      "weightKg": 12.5
+    },
+    "morpeko": {
+      "abilitySlots": [
+        {
+          "abilityId": "hunger-switch",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:morpeko",
+        "dex": "dex:morpeko",
+        "overworld": "overworld:morpeko"
+      },
+      "baseStats": {
+        "atk": 95,
+        "def": 58,
+        "hp": 58,
+        "spa": 70,
+        "spd": 58,
+        "spe": 97
+      },
+      "key": "morpeko",
+      "label": "Morpeko",
+      "learnsetId": "morpeko",
+      "speciesId": "morpeko",
+      "types": [
+        "electric",
+        "dark"
+      ],
+      "weightKg": 3
+    },
+    "morpeko-hangry": {
+      "abilitySlots": [
+        {
+          "abilityId": "hunger-switch",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:morpeko-hangry",
+        "dex": "dex:morpeko-hangry",
+        "overworld": "overworld:morpeko-hangry"
+      },
+      "baseStats": {
+        "atk": 95,
+        "def": 58,
+        "hp": 58,
+        "spa": 70,
+        "spd": 58,
+        "spe": 97
+      },
+      "key": "morpeko-hangry",
+      "label": "Hangry Mode",
+      "learnsetId": "morpeko",
+      "speciesId": "morpeko",
+      "types": [
+        "electric",
+        "dark"
+      ],
+      "weightKg": 3
+    },
+    "mr-rime": {
+      "abilitySlots": [
+        {
+          "abilityId": "tangled-feet",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "screen-cleaner",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "ice-body",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:mr-rime",
+        "dex": "dex:mr-rime",
+        "overworld": "overworld:mr-rime"
+      },
+      "baseStats": {
+        "atk": 85,
+        "def": 75,
+        "hp": 80,
+        "spa": 110,
+        "spd": 100,
+        "spe": 70
+      },
+      "key": "mr-rime",
+      "label": "Mr. Rime",
+      "learnsetId": "mr-rime",
+      "speciesId": "mr-rime",
+      "types": [
+        "ice",
+        "psychic"
+      ],
+      "weightKg": 58.2
+    },
+    "nickit": {
+      "abilitySlots": [
+        {
+          "abilityId": "run-away",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "unburden",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "stakeout",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:nickit",
+        "dex": "dex:nickit",
+        "overworld": "overworld:nickit"
+      },
+      "baseStats": {
+        "atk": 28,
+        "def": 28,
+        "hp": 40,
+        "spa": 47,
+        "spd": 52,
+        "spe": 50
+      },
+      "key": "nickit",
+      "label": "Nickit",
+      "learnsetId": "nickit",
+      "speciesId": "nickit",
+      "types": [
+        "dark"
+      ],
+      "weightKg": 8.9
+    },
+    "obstagoon": {
+      "abilitySlots": [
+        {
+          "abilityId": "reckless",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "guts",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "defiant",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:obstagoon",
+        "dex": "dex:obstagoon",
+        "overworld": "overworld:obstagoon"
+      },
+      "baseStats": {
+        "atk": 90,
+        "def": 101,
+        "hp": 93,
+        "spa": 60,
+        "spd": 81,
+        "spe": 95
+      },
+      "key": "obstagoon",
+      "label": "Obstagoon",
+      "learnsetId": "obstagoon",
+      "speciesId": "obstagoon",
+      "types": [
+        "dark",
+        "normal"
+      ],
+      "weightKg": 46
+    },
+    "orbeetle": {
+      "abilitySlots": [
+        {
+          "abilityId": "swarm",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "frisk",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "telepathy",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:orbeetle",
+        "dex": "dex:orbeetle",
+        "overworld": "overworld:orbeetle"
+      },
+      "baseStats": {
+        "atk": 45,
+        "def": 110,
+        "hp": 60,
+        "spa": 80,
+        "spd": 120,
+        "spe": 90
+      },
+      "key": "orbeetle",
+      "label": "Orbeetle",
+      "learnsetId": "orbeetle",
+      "speciesId": "orbeetle",
+      "types": [
+        "bug",
+        "psychic"
+      ],
+      "weightKg": 40.8
+    },
+    "overqwil": {
+      "abilitySlots": [
+        {
+          "abilityId": "poison-point",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "swift-swim",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "intimidate",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:overqwil",
+        "dex": "dex:overqwil",
+        "overworld": "overworld:overqwil"
+      },
+      "baseStats": {
+        "atk": 115,
+        "def": 95,
+        "hp": 85,
+        "spa": 65,
+        "spd": 65,
+        "spe": 85
+      },
+      "key": "overqwil",
+      "label": "Overqwil",
+      "learnsetId": "overqwil",
+      "speciesId": "overqwil",
+      "types": [
+        "dark",
+        "poison"
+      ],
+      "weightKg": 60.5
+    },
+    "perrserker": {
+      "abilitySlots": [
+        {
+          "abilityId": "battle-armor",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "tough-claws",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "steely-spirit",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:perrserker",
+        "dex": "dex:perrserker",
+        "overworld": "overworld:perrserker"
+      },
+      "baseStats": {
+        "atk": 110,
+        "def": 100,
+        "hp": 70,
+        "spa": 50,
+        "spd": 60,
+        "spe": 50
+      },
+      "key": "perrserker",
+      "label": "Perrserker",
+      "learnsetId": "perrserker",
+      "speciesId": "perrserker",
+      "types": [
+        "steel"
+      ],
+      "weightKg": 28
+    },
+    "pincurchin": {
+      "abilitySlots": [
+        {
+          "abilityId": "lightning-rod",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "electric-surge",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:pincurchin",
+        "dex": "dex:pincurchin",
+        "overworld": "overworld:pincurchin"
+      },
+      "baseStats": {
+        "atk": 101,
+        "def": 95,
+        "hp": 48,
+        "spa": 91,
+        "spd": 85,
+        "spe": 15
+      },
+      "key": "pincurchin",
+      "label": "Pincurchin",
+      "learnsetId": "pincurchin",
+      "speciesId": "pincurchin",
+      "types": [
+        "electric"
+      ],
+      "weightKg": 1
+    },
+    "polteageist": {
+      "abilitySlots": [
+        {
+          "abilityId": "weak-armor",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "cursed-body",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:polteageist",
+        "dex": "dex:polteageist",
+        "overworld": "overworld:polteageist"
+      },
+      "baseStats": {
+        "atk": 65,
+        "def": 65,
+        "hp": 60,
+        "spa": 134,
+        "spd": 114,
+        "spe": 70
+      },
+      "key": "polteageist",
+      "label": "Polteageist",
+      "learnsetId": "polteageist",
+      "speciesId": "polteageist",
+      "types": [
+        "ghost"
+      ],
+      "weightKg": 0.4
+    },
+    "raboot": {
+      "abilitySlots": [
+        {
+          "abilityId": "blaze",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "libero",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:raboot",
+        "dex": "dex:raboot",
+        "overworld": "overworld:raboot"
+      },
+      "baseStats": {
+        "atk": 86,
+        "def": 60,
+        "hp": 65,
+        "spa": 55,
+        "spd": 60,
+        "spe": 94
+      },
+      "key": "raboot",
+      "label": "Raboot",
+      "learnsetId": "raboot",
+      "speciesId": "raboot",
+      "types": [
+        "fire"
+      ],
+      "weightKg": 9
+    },
+    "regidrago": {
+      "abilitySlots": [
+        {
+          "abilityId": "dragons-maw",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:regidrago",
+        "dex": "dex:regidrago",
+        "overworld": "overworld:regidrago"
+      },
+      "baseStats": {
+        "atk": 100,
+        "def": 50,
+        "hp": 200,
+        "spa": 100,
+        "spd": 50,
+        "spe": 80
+      },
+      "key": "regidrago",
+      "label": "Regidrago",
+      "learnsetId": "regidrago",
+      "speciesId": "regidrago",
+      "types": [
+        "dragon"
+      ],
+      "weightKg": 200
+    },
+    "regieleki": {
+      "abilitySlots": [
+        {
+          "abilityId": "transistor",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:regieleki",
+        "dex": "dex:regieleki",
+        "overworld": "overworld:regieleki"
+      },
+      "baseStats": {
+        "atk": 100,
+        "def": 50,
+        "hp": 80,
+        "spa": 100,
+        "spd": 50,
+        "spe": 200
+      },
+      "key": "regieleki",
+      "label": "Regieleki",
+      "learnsetId": "regieleki",
+      "speciesId": "regieleki",
+      "types": [
+        "electric"
+      ],
+      "weightKg": 145
+    },
+    "rillaboom": {
+      "abilitySlots": [
+        {
+          "abilityId": "overgrow",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "grassy-surge",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:rillaboom",
+        "dex": "dex:rillaboom",
+        "overworld": "overworld:rillaboom"
+      },
+      "baseStats": {
+        "atk": 125,
+        "def": 90,
+        "hp": 100,
+        "spa": 60,
+        "spd": 70,
+        "spe": 85
+      },
+      "key": "rillaboom",
+      "label": "Rillaboom",
+      "learnsetId": "rillaboom",
+      "speciesId": "rillaboom",
+      "types": [
+        "grass"
+      ],
+      "weightKg": 90
+    },
+    "rolycoly": {
+      "abilitySlots": [
+        {
+          "abilityId": "steam-engine",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "heatproof",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "flash-fire",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:rolycoly",
+        "dex": "dex:rolycoly",
+        "overworld": "overworld:rolycoly"
+      },
+      "baseStats": {
+        "atk": 40,
+        "def": 50,
+        "hp": 30,
+        "spa": 40,
+        "spd": 50,
+        "spe": 30
+      },
+      "key": "rolycoly",
+      "label": "Rolycoly",
+      "learnsetId": "rolycoly",
+      "speciesId": "rolycoly",
+      "types": [
+        "rock"
+      ],
+      "weightKg": 12
+    },
+    "rookidee": {
+      "abilitySlots": [
+        {
+          "abilityId": "keen-eye",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "unnerve",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "big-pecks",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:rookidee",
+        "dex": "dex:rookidee",
+        "overworld": "overworld:rookidee"
+      },
+      "baseStats": {
+        "atk": 47,
+        "def": 35,
+        "hp": 38,
+        "spa": 33,
+        "spd": 35,
+        "spe": 57
+      },
+      "key": "rookidee",
+      "label": "Rookidee",
+      "learnsetId": "rookidee",
+      "speciesId": "rookidee",
+      "types": [
+        "flying"
+      ],
+      "weightKg": 1.8
+    },
+    "runerigus": {
+      "abilitySlots": [
+        {
+          "abilityId": "wandering-spirit",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:runerigus",
+        "dex": "dex:runerigus",
+        "overworld": "overworld:runerigus"
+      },
+      "baseStats": {
+        "atk": 95,
+        "def": 145,
+        "hp": 58,
+        "spa": 50,
+        "spd": 105,
+        "spe": 30
+      },
+      "key": "runerigus",
+      "label": "Runerigus",
+      "learnsetId": "runerigus",
+      "speciesId": "runerigus",
+      "types": [
+        "ground",
+        "ghost"
+      ],
+      "weightKg": 66.6
+    },
+    "sandaconda": {
+      "abilitySlots": [
+        {
+          "abilityId": "sand-spit",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "shed-skin",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "sand-veil",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:sandaconda",
+        "dex": "dex:sandaconda",
+        "overworld": "overworld:sandaconda"
+      },
+      "baseStats": {
+        "atk": 107,
+        "def": 125,
+        "hp": 72,
+        "spa": 65,
+        "spd": 70,
+        "spe": 71
+      },
+      "key": "sandaconda",
+      "label": "Sandaconda",
+      "learnsetId": "sandaconda",
+      "speciesId": "sandaconda",
+      "types": [
+        "ground"
+      ],
+      "weightKg": 65.5
+    },
+    "scorbunny": {
+      "abilitySlots": [
+        {
+          "abilityId": "blaze",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "libero",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:scorbunny",
+        "dex": "dex:scorbunny",
+        "overworld": "overworld:scorbunny"
+      },
+      "baseStats": {
+        "atk": 71,
+        "def": 40,
+        "hp": 50,
+        "spa": 40,
+        "spd": 40,
+        "spe": 69
+      },
+      "key": "scorbunny",
+      "label": "Scorbunny",
+      "learnsetId": "scorbunny",
+      "speciesId": "scorbunny",
+      "types": [
+        "fire"
+      ],
+      "weightKg": 4.5
+    },
+    "silicobra": {
+      "abilitySlots": [
+        {
+          "abilityId": "sand-spit",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "shed-skin",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "sand-veil",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:silicobra",
+        "dex": "dex:silicobra",
+        "overworld": "overworld:silicobra"
+      },
+      "baseStats": {
+        "atk": 57,
+        "def": 75,
+        "hp": 52,
+        "spa": 35,
+        "spd": 50,
+        "spe": 46
+      },
+      "key": "silicobra",
+      "label": "Silicobra",
+      "learnsetId": "silicobra",
+      "speciesId": "silicobra",
+      "types": [
+        "ground"
+      ],
+      "weightKg": 7.6
+    },
+    "sinistea": {
+      "abilitySlots": [
+        {
+          "abilityId": "weak-armor",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "cursed-body",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:sinistea",
+        "dex": "dex:sinistea",
+        "overworld": "overworld:sinistea"
+      },
+      "baseStats": {
+        "atk": 45,
+        "def": 45,
+        "hp": 40,
+        "spa": 74,
+        "spd": 54,
+        "spe": 50
+      },
+      "key": "sinistea",
+      "label": "Sinistea",
+      "learnsetId": "sinistea",
+      "speciesId": "sinistea",
+      "types": [
+        "ghost"
+      ],
+      "weightKg": 0.2
+    },
+    "sirfetchd": {
+      "abilitySlots": [
+        {
+          "abilityId": "steadfast",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "scrappy",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:sirfetchd",
+        "dex": "dex:sirfetchd",
+        "overworld": "overworld:sirfetchd"
+      },
+      "baseStats": {
+        "atk": 135,
+        "def": 95,
+        "hp": 62,
+        "spa": 68,
+        "spd": 82,
+        "spe": 65
+      },
+      "key": "sirfetchd",
+      "label": "Sirfetch’d",
+      "learnsetId": "sirfetchd",
+      "speciesId": "sirfetchd",
+      "types": [
+        "fighting"
+      ],
+      "weightKg": 117
+    },
+    "sizzlipede": {
+      "abilitySlots": [
+        {
+          "abilityId": "flash-fire",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "white-smoke",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "flame-body",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:sizzlipede",
+        "dex": "dex:sizzlipede",
+        "overworld": "overworld:sizzlipede"
+      },
+      "baseStats": {
+        "atk": 65,
+        "def": 45,
+        "hp": 50,
+        "spa": 50,
+        "spd": 50,
+        "spe": 45
+      },
+      "key": "sizzlipede",
+      "label": "Sizzlipede",
+      "learnsetId": "sizzlipede",
+      "speciesId": "sizzlipede",
+      "types": [
+        "fire",
+        "bug"
+      ],
+      "weightKg": 1
+    },
+    "skwovet": {
+      "abilitySlots": [
+        {
+          "abilityId": "cheek-pouch",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "gluttony",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:skwovet",
+        "dex": "dex:skwovet",
+        "overworld": "overworld:skwovet"
+      },
+      "baseStats": {
+        "atk": 55,
+        "def": 55,
+        "hp": 70,
+        "spa": 35,
+        "spd": 35,
+        "spe": 25
+      },
+      "key": "skwovet",
+      "label": "Skwovet",
+      "learnsetId": "skwovet",
+      "speciesId": "skwovet",
+      "types": [
+        "normal"
+      ],
+      "weightKg": 2.5
+    },
+    "sneasler": {
+      "abilitySlots": [
+        {
+          "abilityId": "pressure",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "unburden",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "poison-touch",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:sneasler",
+        "dex": "dex:sneasler",
+        "overworld": "overworld:sneasler"
+      },
+      "baseStats": {
+        "atk": 130,
+        "def": 60,
+        "hp": 80,
+        "spa": 40,
+        "spd": 80,
+        "spe": 120
+      },
+      "key": "sneasler",
+      "label": "Sneasler",
+      "learnsetId": "sneasler",
+      "speciesId": "sneasler",
+      "types": [
+        "fighting",
+        "poison"
+      ],
+      "weightKg": 43
+    },
+    "snom": {
+      "abilitySlots": [
+        {
+          "abilityId": "shield-dust",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "ice-scales",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:snom",
+        "dex": "dex:snom",
+        "overworld": "overworld:snom"
+      },
+      "baseStats": {
+        "atk": 25,
+        "def": 35,
+        "hp": 30,
+        "spa": 45,
+        "spd": 30,
+        "spe": 20
+      },
+      "key": "snom",
+      "label": "Snom",
+      "learnsetId": "snom",
+      "speciesId": "snom",
+      "types": [
+        "ice",
+        "bug"
+      ],
+      "weightKg": 3.8
+    },
+    "sobble": {
+      "abilitySlots": [
+        {
+          "abilityId": "torrent",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "sniper",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:sobble",
+        "dex": "dex:sobble",
+        "overworld": "overworld:sobble"
+      },
+      "baseStats": {
+        "atk": 40,
+        "def": 40,
+        "hp": 50,
+        "spa": 70,
+        "spd": 40,
+        "spe": 70
+      },
+      "key": "sobble",
+      "label": "Sobble",
+      "learnsetId": "sobble",
+      "speciesId": "sobble",
+      "types": [
+        "water"
+      ],
+      "weightKg": 4
+    },
+    "spectrier": {
+      "abilitySlots": [
+        {
+          "abilityId": "grim-neigh",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:spectrier",
+        "dex": "dex:spectrier",
+        "overworld": "overworld:spectrier"
+      },
+      "baseStats": {
+        "atk": 65,
+        "def": 60,
+        "hp": 100,
+        "spa": 145,
+        "spd": 80,
+        "spe": 130
+      },
+      "key": "spectrier",
+      "label": "Spectrier",
+      "learnsetId": "spectrier",
+      "speciesId": "spectrier",
+      "types": [
+        "ghost"
+      ],
+      "weightKg": 44.5
+    },
+    "stonjourner": {
+      "abilitySlots": [
+        {
+          "abilityId": "power-spot",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:stonjourner",
+        "dex": "dex:stonjourner",
+        "overworld": "overworld:stonjourner"
+      },
+      "baseStats": {
+        "atk": 125,
+        "def": 135,
+        "hp": 100,
+        "spa": 20,
+        "spd": 20,
+        "spe": 70
+      },
+      "key": "stonjourner",
+      "label": "Stonjourner",
+      "learnsetId": "stonjourner",
+      "speciesId": "stonjourner",
+      "types": [
+        "rock"
+      ],
+      "weightKg": 520
+    },
+    "thievul": {
+      "abilitySlots": [
+        {
+          "abilityId": "run-away",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "unburden",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "stakeout",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:thievul",
+        "dex": "dex:thievul",
+        "overworld": "overworld:thievul"
+      },
+      "baseStats": {
+        "atk": 58,
+        "def": 58,
+        "hp": 70,
+        "spa": 87,
+        "spd": 92,
+        "spe": 90
+      },
+      "key": "thievul",
+      "label": "Thievul",
+      "learnsetId": "thievul",
+      "speciesId": "thievul",
+      "types": [
+        "dark"
+      ],
+      "weightKg": 19.9
+    },
+    "thwackey": {
+      "abilitySlots": [
+        {
+          "abilityId": "overgrow",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "grassy-surge",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:thwackey",
+        "dex": "dex:thwackey",
+        "overworld": "overworld:thwackey"
+      },
+      "baseStats": {
+        "atk": 85,
+        "def": 70,
+        "hp": 70,
+        "spa": 55,
+        "spd": 60,
+        "spe": 80
+      },
+      "key": "thwackey",
+      "label": "Thwackey",
+      "learnsetId": "thwackey",
+      "speciesId": "thwackey",
+      "types": [
+        "grass"
+      ],
+      "weightKg": 14
+    },
+    "toxel": {
+      "abilitySlots": [
+        {
+          "abilityId": "rattled",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "static",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "klutz",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:toxel",
+        "dex": "dex:toxel",
+        "overworld": "overworld:toxel"
+      },
+      "baseStats": {
+        "atk": 38,
+        "def": 35,
+        "hp": 40,
+        "spa": 54,
+        "spd": 35,
+        "spe": 40
+      },
+      "key": "toxel",
+      "label": "Toxel",
+      "learnsetId": "toxel",
+      "speciesId": "toxel",
+      "types": [
+        "electric",
+        "poison"
+      ],
+      "weightKg": 11
+    },
+    "toxtricity": {
+      "abilitySlots": [
+        {
+          "abilityId": "punk-rock",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "plus",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "technician",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:toxtricity",
+        "dex": "dex:toxtricity",
+        "overworld": "overworld:toxtricity"
+      },
+      "baseStats": {
+        "atk": 98,
+        "def": 70,
+        "hp": 75,
+        "spa": 114,
+        "spd": 70,
+        "spe": 75
+      },
+      "key": "toxtricity",
+      "label": "Toxtricity",
+      "learnsetId": "toxtricity",
+      "speciesId": "toxtricity",
+      "types": [
+        "electric",
+        "poison"
+      ],
+      "weightKg": 40
+    },
+    "toxtricity-low-key": {
+      "abilitySlots": [
+        {
+          "abilityId": "punk-rock",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "minus",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "technician",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:toxtricity-low-key",
+        "dex": "dex:toxtricity-low-key",
+        "overworld": "overworld:toxtricity-low-key"
+      },
+      "baseStats": {
+        "atk": 98,
+        "def": 70,
+        "hp": 75,
+        "spa": 114,
+        "spd": 70,
+        "spe": 75
+      },
+      "key": "toxtricity-low-key",
+      "label": "Low Key Form",
+      "learnsetId": "toxtricity-low-key",
+      "speciesId": "toxtricity",
+      "types": [
+        "electric",
+        "poison"
+      ],
+      "weightKg": 40
+    },
+    "ursaluna": {
+      "abilitySlots": [
+        {
+          "abilityId": "guts",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "bulletproof",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "unnerve",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:ursaluna",
+        "dex": "dex:ursaluna",
+        "overworld": "overworld:ursaluna"
+      },
+      "baseStats": {
+        "atk": 140,
+        "def": 105,
+        "hp": 130,
+        "spa": 45,
+        "spd": 80,
+        "spe": 50
+      },
+      "key": "ursaluna",
+      "label": "Ursaluna",
+      "learnsetId": "ursaluna",
+      "speciesId": "ursaluna",
+      "types": [
+        "ground",
+        "normal"
+      ],
+      "weightKg": 290
+    },
+    "ursaluna-bloodmoon": {
+      "abilitySlots": [
+        {
+          "abilityId": "minds-eye",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:ursaluna-bloodmoon",
+        "dex": "dex:ursaluna-bloodmoon",
+        "overworld": "overworld:ursaluna-bloodmoon"
+      },
+      "baseStats": {
+        "atk": 70,
+        "def": 120,
+        "hp": 113,
+        "spa": 135,
+        "spd": 65,
+        "spe": 52
+      },
+      "key": "ursaluna-bloodmoon",
+      "label": "Bloodmoon",
+      "learnsetId": "ursaluna-bloodmoon",
+      "speciesId": "ursaluna",
+      "types": [
+        "ground",
+        "normal"
+      ],
+      "weightKg": 290
+    },
+    "urshifu": {
+      "abilitySlots": [
+        {
+          "abilityId": "unseen-fist",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:urshifu",
+        "dex": "dex:urshifu",
+        "overworld": "overworld:urshifu"
+      },
+      "baseStats": {
+        "atk": 130,
+        "def": 100,
+        "hp": 100,
+        "spa": 63,
+        "spd": 60,
+        "spe": 97
+      },
+      "key": "urshifu",
+      "label": "Urshifu",
+      "learnsetId": "urshifu",
+      "speciesId": "urshifu",
+      "types": [
+        "fighting",
+        "dark"
+      ],
+      "weightKg": 105
+    },
+    "urshifu-rapid-strike": {
+      "abilitySlots": [
+        {
+          "abilityId": "unseen-fist",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:urshifu-rapid-strike",
+        "dex": "dex:urshifu-rapid-strike",
+        "overworld": "overworld:urshifu-rapid-strike"
+      },
+      "baseStats": {
+        "atk": 130,
+        "def": 100,
+        "hp": 100,
+        "spa": 63,
+        "spd": 60,
+        "spe": 97
+      },
+      "key": "urshifu-rapid-strike",
+      "label": "Rapid Strike Style",
+      "learnsetId": "urshifu-rapid-strike",
+      "speciesId": "urshifu",
+      "types": [
+        "fighting",
+        "water"
+      ],
+      "weightKg": 105
+    },
+    "wooloo": {
+      "abilitySlots": [
+        {
+          "abilityId": "fluffy",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "run-away",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "bulletproof",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:wooloo",
+        "dex": "dex:wooloo",
+        "overworld": "overworld:wooloo"
+      },
+      "baseStats": {
+        "atk": 40,
+        "def": 55,
+        "hp": 42,
+        "spa": 40,
+        "spd": 45,
+        "spe": 48
+      },
+      "key": "wooloo",
+      "label": "Wooloo",
+      "learnsetId": "wooloo",
+      "speciesId": "wooloo",
+      "types": [
+        "normal"
+      ],
+      "weightKg": 6
+    },
+    "wyrdeer": {
+      "abilitySlots": [
+        {
+          "abilityId": "intimidate",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "frisk",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "sap-sipper",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:wyrdeer",
+        "dex": "dex:wyrdeer",
+        "overworld": "overworld:wyrdeer"
+      },
+      "baseStats": {
+        "atk": 105,
+        "def": 72,
+        "hp": 103,
+        "spa": 105,
+        "spd": 75,
+        "spe": 65
+      },
+      "key": "wyrdeer",
+      "label": "Wyrdeer",
+      "learnsetId": "wyrdeer",
+      "speciesId": "wyrdeer",
+      "types": [
+        "normal",
+        "psychic"
+      ],
+      "weightKg": 95.1
+    },
+    "yamper": {
+      "abilitySlots": [
+        {
+          "abilityId": "ball-fetch",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "rattled",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:yamper",
+        "dex": "dex:yamper",
+        "overworld": "overworld:yamper"
+      },
+      "baseStats": {
+        "atk": 45,
+        "def": 50,
+        "hp": 59,
+        "spa": 40,
+        "spd": 50,
+        "spe": 26
+      },
+      "key": "yamper",
+      "label": "Yamper",
+      "learnsetId": "yamper",
+      "speciesId": "yamper",
+      "types": [
+        "electric"
+      ],
+      "weightKg": 13.5
+    },
+    "zacian": {
+      "abilitySlots": [
+        {
+          "abilityId": "intrepid-sword",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:zacian",
+        "dex": "dex:zacian",
+        "overworld": "overworld:zacian"
+      },
+      "baseStats": {
+        "atk": 120,
+        "def": 115,
+        "hp": 92,
+        "spa": 80,
+        "spd": 115,
+        "spe": 138
+      },
+      "key": "zacian",
+      "label": "Zacian",
+      "learnsetId": "zacian",
+      "speciesId": "zacian",
+      "types": [
+        "fairy"
+      ],
+      "weightKg": 110
+    },
+    "zacian-crowned": {
+      "abilitySlots": [
+        {
+          "abilityId": "intrepid-sword",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:zacian-crowned",
+        "dex": "dex:zacian-crowned",
+        "overworld": "overworld:zacian-crowned"
+      },
+      "baseStats": {
+        "atk": 150,
+        "def": 115,
+        "hp": 92,
+        "spa": 80,
+        "spd": 115,
+        "spe": 148
+      },
+      "key": "zacian-crowned",
+      "label": "Crowned Sword",
+      "learnsetId": "zacian-crowned",
+      "speciesId": "zacian",
+      "types": [
+        "fairy",
+        "steel"
+      ],
+      "weightKg": 355
+    },
+    "zamazenta": {
+      "abilitySlots": [
+        {
+          "abilityId": "dauntless-shield",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:zamazenta",
+        "dex": "dex:zamazenta",
+        "overworld": "overworld:zamazenta"
+      },
+      "baseStats": {
+        "atk": 120,
+        "def": 115,
+        "hp": 92,
+        "spa": 80,
+        "spd": 115,
+        "spe": 138
+      },
+      "key": "zamazenta",
+      "label": "Zamazenta",
+      "learnsetId": "zamazenta",
+      "speciesId": "zamazenta",
+      "types": [
+        "fighting"
+      ],
+      "weightKg": 210
+    },
+    "zamazenta-crowned": {
+      "abilitySlots": [
+        {
+          "abilityId": "dauntless-shield",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:zamazenta-crowned",
+        "dex": "dex:zamazenta-crowned",
+        "overworld": "overworld:zamazenta-crowned"
+      },
+      "baseStats": {
+        "atk": 120,
+        "def": 140,
+        "hp": 92,
+        "spa": 80,
+        "spd": 140,
+        "spe": 128
+      },
+      "key": "zamazenta-crowned",
+      "label": "Crowned Shield",
+      "learnsetId": "zamazenta-crowned",
+      "speciesId": "zamazenta",
+      "types": [
+        "fighting",
+        "steel"
+      ],
+      "weightKg": 785
+    },
+    "zarude": {
+      "abilitySlots": [
+        {
+          "abilityId": "leaf-guard",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:zarude",
+        "dex": "dex:zarude",
+        "overworld": "overworld:zarude"
+      },
+      "baseStats": {
+        "atk": 120,
+        "def": 105,
+        "hp": 105,
+        "spa": 70,
+        "spd": 95,
+        "spe": 105
+      },
+      "key": "zarude",
+      "label": "Zarude",
+      "learnsetId": "zarude",
+      "speciesId": "zarude",
+      "types": [
+        "dark",
+        "grass"
+      ],
+      "weightKg": 70
+    }
+  },
+  "schemaVersion": 1
+}

@@ -1,0 +1,10 @@
+id,identifier,species_id,height,weight,base_experience,order,is_default
+1,bulbasaur,1,7,69,64,1,1
+2,ivysaur,2,10,130,142,2,1
+555,darmanitan-standard,555,13,929,168,673,1
+1007,koraidon,1007,25,3030,335,998,1
+678,meowstic-male,678,6,85,163,811,1
+10017,darmanitan-zen,555,13,929,189,674,0
+10025,meowstic-female,678,6,85,163,812,0
+10177,darmanitan-galar-standard,555,17,1200,168,675,0
+10178,darmanitan-galar-zen,555,17,1200,189,676,0

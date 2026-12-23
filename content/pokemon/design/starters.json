@@ -1,0 +1,945 @@
+{
+  "family": "starters",
+  "records": [
+    {
+      "id": "bulbasaur"
+    },
+    {
+      "id": "charmander"
+    },
+    {
+      "id": "squirtle"
+    },
+    {
+      "id": "caterpie"
+    },
+    {
+      "id": "weedle"
+    },
+    {
+      "id": "pidgey"
+    },
+    {
+      "id": "rattata"
+    },
+    {
+      "id": "spearow"
+    },
+    {
+      "id": "ekans"
+    },
+    {
+      "id": "sandshrew"
+    },
+    {
+      "id": "nidoran-f"
+    },
+    {
+      "id": "nidoran-m"
+    },
+    {
+      "id": "vulpix"
+    },
+    {
+      "id": "zubat"
+    },
+    {
+      "id": "oddish"
+    },
+    {
+      "id": "paras"
+    },
+    {
+      "id": "venonat"
+    },
+    {
+      "id": "diglett"
+    },
+    {
+      "id": "meowth"
+    },
+    {
+      "id": "psyduck"
+    },
+    {
+      "id": "mankey"
+    },
+    {
+      "id": "growlithe"
+    },
+    {
+      "id": "poliwag"
+    },
+    {
+      "id": "abra"
+    },
+    {
+      "id": "machop"
+    },
+    {
+      "id": "bellsprout"
+    },
+    {
+      "id": "tentacool"
+    },
+    {
+      "id": "geodude"
+    },
+    {
+      "id": "ponyta"
+    },
+    {
+      "id": "slowpoke"
+    },
+    {
+      "id": "magnemite"
+    },
+    {
+      "id": "doduo"
+    },
+    {
+      "id": "seel"
+    },
+    {
+      "id": "grimer"
+    },
+    {
+      "id": "shellder"
+    },
+    {
+      "id": "gastly"
+    },
+    {
+      "id": "onix"
+    },
+    {
+      "id": "drowzee"
+    },
+    {
+      "id": "krabby"
+    },
+    {
+      "id": "voltorb"
+    },
+    {
+      "id": "exeggcute"
+    },
+    {
+      "id": "cubone"
+    },
+    {
+      "id": "lickitung"
+    },
+    {
+      "id": "koffing"
+    },
+    {
+      "id": "rhyhorn"
+    },
+    {
+      "id": "tangela"
+    },
+    {
+      "id": "horsea"
+    },
+    {
+      "id": "goldeen"
+    },
+    {
+      "id": "staryu"
+    },
+    {
+      "id": "scyther"
+    },
+    {
+      "id": "magikarp"
+    },
+    {
+      "id": "eevee"
+    },
+    {
+      "id": "porygon"
+    },
+    {
+      "id": "omanyte"
+    },
+    {
+      "id": "kabuto"
+    },
+    {
+      "id": "dratini"
+    },
+    {
+      "id": "chikorita"
+    },
+    {
+      "id": "cyndaquil"
+    },
+    {
+      "id": "totodile"
+    },
+    {
+      "id": "sentret"
+    },
+    {
+      "id": "hoothoot"
+    },
+    {
+      "id": "ledyba"
+    },
+    {
+      "id": "spinarak"
+    },
+    {
+      "id": "chinchou"
+    },
+    {
+      "id": "natu"
+    },
+    {
+      "id": "mareep"
+    },
+    {
+      "id": "hoppip"
+    },
+    {
+      "id": "aipom"
+    },
+    {
+      "id": "sunkern"
+    },
+    {
+      "id": "yanma"
+    },
+    {
+      "id": "wooper"
+    },
+    {
+      "id": "murkrow"
+    },
+    {
+      "id": "misdreavus"
+    },
+    {
+      "id": "girafarig"
+    },
+    {
+      "id": "pineco"
+    },
+    {
+      "id": "dunsparce"
+    },
+    {
+      "id": "gligar"
+    },
+    {
+      "id": "snubbull"
+    },
+    {
+      "id": "sneasel"
+    },
+    {
+      "id": "teddiursa"
+    },
+    {
+      "id": "slugma"
+    },
+    {
+      "id": "swinub"
+    },
+    {
+      "id": "remoraid"
+    },
+    {
+      "id": "houndour"
+    },
+    {
+      "id": "phanpy"
+    },
+    {
+      "id": "stantler"
+    },
+    {
+      "id": "larvitar"
+    },
+    {
+      "id": "treecko"
+    },
+    {
+      "id": "torchic"
+    },
+    {
+      "id": "mudkip"
+    },
+    {
+      "id": "poochyena"
+    },
+    {
+      "id": "zigzagoon"
+    },
+    {
+      "id": "wurmple"
+    },
+    {
+      "id": "lotad"
+    },
+    {
+      "id": "seedot"
+    },
+    {
+      "id": "taillow"
+    },
+    {
+      "id": "wingull"
+    },
+    {
+      "id": "ralts"
+    },
+    {
+      "id": "surskit"
+    },
+    {
+      "id": "shroomish"
+    },
+    {
+      "id": "slakoth"
+    },
+    {
+      "id": "nincada"
+    },
+    {
+      "id": "whismur"
+    },
+    {
+      "id": "makuhita"
+    },
+    {
+      "id": "nosepass"
+    },
+    {
+      "id": "skitty"
+    },
+    {
+      "id": "aron"
+    },
+    {
+      "id": "meditite"
+    },
+    {
+      "id": "electrike"
+    },
+    {
+      "id": "gulpin"
+    },
+    {
+      "id": "carvanha"
+    },
+    {
+      "id": "wailmer"
+    },
+    {
+      "id": "numel"
+    },
+    {
+      "id": "spoink"
+    },
+    {
+      "id": "trapinch"
+    },
+    {
+      "id": "cacnea"
+    },
+    {
+      "id": "swablu"
+    },
+    {
+      "id": "barboach"
+    },
+    {
+      "id": "corphish"
+    },
+    {
+      "id": "baltoy"
+    },
+    {
+      "id": "lileep"
+    },
+    {
+      "id": "anorith"
+    },
+    {
+      "id": "feebas"
+    },
+    {
+      "id": "shuppet"
+    },
+    {
+      "id": "duskull"
+    },
+    {
+      "id": "snorunt"
+    },
+    {
+      "id": "spheal"
+    },
+    {
+      "id": "clamperl"
+    },
+    {
+      "id": "bagon"
+    },
+    {
+      "id": "beldum"
+    },
+    {
+      "id": "turtwig"
+    },
+    {
+      "id": "chimchar"
+    },
+    {
+      "id": "piplup"
+    },
+    {
+      "id": "starly"
+    },
+    {
+      "id": "bidoof"
+    },
+    {
+      "id": "kricketot"
+    },
+    {
+      "id": "shinx"
+    },
+    {
+      "id": "cranidos"
+    },
+    {
+      "id": "shieldon"
+    },
+    {
+      "id": "burmy"
+    },
+    {
+      "id": "combee"
+    },
+    {
+      "id": "buizel"
+    },
+    {
+      "id": "cherubi"
+    },
+    {
+      "id": "shellos"
+    },
+    {
+      "id": "drifloon"
+    },
+    {
+      "id": "buneary"
+    },
+    {
+      "id": "glameow"
+    },
+    {
+      "id": "stunky"
+    },
+    {
+      "id": "bronzor"
+    },
+    {
+      "id": "gible"
+    },
+    {
+      "id": "hippopotas"
+    },
+    {
+      "id": "skorupi"
+    },
+    {
+      "id": "croagunk"
+    },
+    {
+      "id": "finneon"
+    },
+    {
+      "id": "snover"
+    },
+    {
+      "id": "snivy"
+    },
+    {
+      "id": "tepig"
+    },
+    {
+      "id": "oshawott"
+    },
+    {
+      "id": "patrat"
+    },
+    {
+      "id": "lillipup"
+    },
+    {
+      "id": "purrloin"
+    },
+    {
+      "id": "pansage"
+    },
+    {
+      "id": "pansear"
+    },
+    {
+      "id": "panpour"
+    },
+    {
+      "id": "munna"
+    },
+    {
+      "id": "pidove"
+    },
+    {
+      "id": "blitzle"
+    },
+    {
+      "id": "roggenrola"
+    },
+    {
+      "id": "woobat"
+    },
+    {
+      "id": "drilbur"
+    },
+    {
+      "id": "timburr"
+    },
+    {
+      "id": "tympole"
+    },
+    {
+      "id": "sewaddle"
+    },
+    {
+      "id": "venipede"
+    },
+    {
+      "id": "cottonee"
+    },
+    {
+      "id": "petilil"
+    },
+    {
+      "id": "sandile"
+    },
+    {
+      "id": "darumaka"
+    },
+    {
+      "id": "dwebble"
+    },
+    {
+      "id": "scraggy"
+    },
+    {
+      "id": "yamask"
+    },
+    {
+      "id": "tirtouga"
+    },
+    {
+      "id": "archen"
+    },
+    {
+      "id": "trubbish"
+    },
+    {
+      "id": "zorua"
+    },
+    {
+      "id": "minccino"
+    },
+    {
+      "id": "gothita"
+    },
+    {
+      "id": "solosis"
+    },
+    {
+      "id": "ducklett"
+    },
+    {
+      "id": "vanillite"
+    },
+    {
+      "id": "deerling"
+    },
+    {
+      "id": "karrablast"
+    },
+    {
+      "id": "foongus"
+    },
+    {
+      "id": "frillish"
+    },
+    {
+      "id": "joltik"
+    },
+    {
+      "id": "ferroseed"
+    },
+    {
+      "id": "klink"
+    },
+    {
+      "id": "tynamo"
+    },
+    {
+      "id": "elgyem"
+    },
+    {
+      "id": "litwick"
+    },
+    {
+      "id": "axew"
+    },
+    {
+      "id": "cubchoo"
+    },
+    {
+      "id": "shelmet"
+    },
+    {
+      "id": "mienfoo"
+    },
+    {
+      "id": "golett"
+    },
+    {
+      "id": "pawniard"
+    },
+    {
+      "id": "rufflet"
+    },
+    {
+      "id": "vullaby"
+    },
+    {
+      "id": "deino"
+    },
+    {
+      "id": "larvesta"
+    },
+    {
+      "id": "chespin"
+    },
+    {
+      "id": "fennekin"
+    },
+    {
+      "id": "froakie"
+    },
+    {
+      "id": "bunnelby"
+    },
+    {
+      "id": "fletchling"
+    },
+    {
+      "id": "scatterbug"
+    },
+    {
+      "id": "litleo"
+    },
+    {
+      "id": "flabebe"
+    },
+    {
+      "id": "skiddo"
+    },
+    {
+      "id": "pancham"
+    },
+    {
+      "id": "espurr"
+    },
+    {
+      "id": "honedge"
+    },
+    {
+      "id": "spritzee"
+    },
+    {
+      "id": "swirlix"
+    },
+    {
+      "id": "inkay"
+    },
+    {
+      "id": "binacle"
+    },
+    {
+      "id": "skrelp"
+    },
+    {
+      "id": "clauncher"
+    },
+    {
+      "id": "helioptile"
+    },
+    {
+      "id": "tyrunt"
+    },
+    {
+      "id": "amaura"
+    },
+    {
+      "id": "goomy"
+    },
+    {
+      "id": "phantump"
+    },
+    {
+      "id": "pumpkaboo"
+    },
+    {
+      "id": "bergmite"
+    },
+    {
+      "id": "noibat"
+    },
+    {
+      "id": "rowlet"
+    },
+    {
+      "id": "litten"
+    },
+    {
+      "id": "popplio"
+    },
+    {
+      "id": "pikipek"
+    },
+    {
+      "id": "yungoos"
+    },
+    {
+      "id": "grubbin"
+    },
+    {
+      "id": "crabrawler"
+    },
+    {
+      "id": "cutiefly"
+    },
+    {
+      "id": "rockruff"
+    },
+    {
+      "id": "mareanie"
+    },
+    {
+      "id": "mudbray"
+    },
+    {
+      "id": "dewpider"
+    },
+    {
+      "id": "fomantis"
+    },
+    {
+      "id": "morelull"
+    },
+    {
+      "id": "salandit"
+    },
+    {
+      "id": "stufful"
+    },
+    {
+      "id": "bounsweet"
+    },
+    {
+      "id": "wimpod"
+    },
+    {
+      "id": "sandygast"
+    },
+    {
+      "id": "jangmo-o"
+    },
+    {
+      "id": "grookey"
+    },
+    {
+      "id": "scorbunny"
+    },
+    {
+      "id": "sobble"
+    },
+    {
+      "id": "skwovet"
+    },
+    {
+      "id": "rookidee"
+    },
+    {
+      "id": "blipbug"
+    },
+    {
+      "id": "nickit"
+    },
+    {
+      "id": "gossifleur"
+    },
+    {
+      "id": "wooloo"
+    },
+    {
+      "id": "chewtle"
+    },
+    {
+      "id": "yamper"
+    },
+    {
+      "id": "rolycoly"
+    },
+    {
+      "id": "applin"
+    },
+    {
+      "id": "silicobra"
+    },
+    {
+      "id": "arrokuda"
+    },
+    {
+      "id": "sizzlipede"
+    },
+    {
+      "id": "clobbopus"
+    },
+    {
+      "id": "sinistea"
+    },
+    {
+      "id": "hatenna"
+    },
+    {
+      "id": "impidimp"
+    },
+    {
+      "id": "milcery"
+    },
+    {
+      "id": "snom"
+    },
+    {
+      "id": "cufant"
+    },
+    {
+      "id": "duraludon"
+    },
+    {
+      "id": "dreepy"
+    },
+    {
+      "id": "sprigatito"
+    },
+    {
+      "id": "fuecoco"
+    },
+    {
+      "id": "quaxly"
+    },
+    {
+      "id": "lechonk"
+    },
+    {
+      "id": "tarountula"
+    },
+    {
+      "id": "nymble"
+    },
+    {
+      "id": "pawmi"
+    },
+    {
+      "id": "tandemaus"
+    },
+    {
+      "id": "fidough"
+    },
+    {
+      "id": "smoliv"
+    },
+    {
+      "id": "nacli"
+    },
+    {
+      "id": "charcadet"
+    },
+    {
+      "id": "tadbulb"
+    },
+    {
+      "id": "wattrel"
+    },
+    {
+      "id": "maschiff"
+    },
+    {
+      "id": "shroodle"
+    },
+    {
+      "id": "bramblin"
+    },
+    {
+      "id": "toedscool"
+    },
+    {
+      "id": "capsakid"
+    },
+    {
+      "id": "rellor"
+    },
+    {
+      "id": "flittle"
+    },
+    {
+      "id": "tinkatink"
+    },
+    {
+      "id": "wiglett"
+    },
+    {
+      "id": "finizen"
+    },
+    {
+      "id": "varoom"
+    },
+    {
+      "id": "glimmet"
+    },
+    {
+      "id": "greavard"
+    },
+    {
+      "id": "cetoddle"
+    },
+    {
+      "id": "frigibax"
+    },
+    {
+      "id": "gimmighoul"
+    },
+    {
+      "id": "poltchageist"
+    }
+  ],
+  "schemaVersion": 1,
+  "selection": {
+    "kind": "all"
+  }
+}

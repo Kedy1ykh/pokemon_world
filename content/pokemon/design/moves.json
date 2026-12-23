@@ -1,0 +1,8044 @@
+{
+  "family": "moves",
+  "outOfScope": [
+    {
+      "detail": "Ally-target-only doubles move; single battles are the only format.",
+      "id": "aromatic-mist",
+      "reason": "MOVE-DOUBLES-ONLY"
+    },
+    {
+      "detail": "Event-only move; event learnset rows are stripped and event-only moves are excluded from the Generation IX scope.",
+      "id": "celebrate",
+      "reason": "MOVE-EVENT-ONLY"
+    },
+    {
+      "detail": "Ally-target-only doubles move; single battles are the only format.",
+      "id": "coaching",
+      "reason": "MOVE-DOUBLES-ONLY"
+    },
+    {
+      "detail": "Ally-target-only doubles move; single battles are the only format.",
+      "id": "dragon-cheer",
+      "reason": "MOVE-DOUBLES-ONLY"
+    },
+    {
+      "detail": "Legacy-system move whose power depends on friendship; the fixed friendship ruleset has no variation.",
+      "id": "frustration",
+      "reason": "MOVE-LEGACY-SYSTEM"
+    },
+    {
+      "detail": "Legacy-system weather replaced by Snow in Generation IX.",
+      "id": "hail",
+      "reason": "MOVE-LEGACY-SYSTEM"
+    },
+    {
+      "detail": "Event-only move; event learnset rows are stripped and event-only moves are excluded from the Generation IX scope.",
+      "id": "happy-hour",
+      "reason": "MOVE-EVENT-ONLY"
+    },
+    {
+      "detail": "Ally-target-only doubles move; single battles are the only format.",
+      "id": "helping-hand",
+      "reason": "MOVE-DOUBLES-ONLY"
+    },
+    {
+      "detail": "Legacy-system move whose type and power depend on IVs; the flat-stat ruleset has no IV variation.",
+      "id": "hidden-power",
+      "reason": "MOVE-LEGACY-SYSTEM"
+    },
+    {
+      "detail": "Legacy-system move whose power depends on friendship; the fixed friendship ruleset has no variation.",
+      "id": "return",
+      "reason": "MOVE-LEGACY-SYSTEM"
+    },
+    {
+      "detail": "Gimmick identity move tied to Terastallization, which is excluded.",
+      "id": "tera-blast",
+      "reason": "MOVE-GIMMICK"
+    }
+  ],
+  "records": [
+    {
+      "id": "absorb",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "accelerock",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "acid",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "S",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "acid-armor",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "acid-spray",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "S"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "acrobatics",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "acupressure",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "aerial-ace",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "aeroblast",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "after-you",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "T"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "agility",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "air-cutter",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "S"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "air-slash",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "R",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "alluring-voice",
+      "machineOnly": true,
+      "methods": [
+        "M"
+      ],
+      "reminder": false,
+      "tm": true
+    },
+    {
+      "id": "ally-switch",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "T"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "amnesia",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "anchor-shot",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "ancient-power",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "apple-acid",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "aqua-cutter",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "aqua-jet",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "aqua-ring",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "aqua-step",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "aqua-tail",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "T"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "arm-thrust",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "armor-cannon",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "aromatherapy",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "assist",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "assurance",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "astonish",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "S"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "attack-order",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "attract",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "aura-sphere",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "aura-wheel",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "aurora-beam",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "aurora-veil",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "autotomize",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "S"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "avalanche",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "axe-kick",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "baby-doll-eyes",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "baneful-bunker",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "barb-barrage",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "barrier",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "baton-pass",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "beak-blast",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "beat-up",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "behemoth-bash",
+      "machineOnly": false,
+      "methods": [
+        "R"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "behemoth-blade",
+      "machineOnly": false,
+      "methods": [
+        "R"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "belch",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "belly-drum",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "bide",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "bind",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "S",
+        "T",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "bite",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "bitter-blade",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "bitter-malice",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "blast-burn",
+      "machineOnly": true,
+      "methods": [
+        "M"
+      ],
+      "reminder": false,
+      "tm": true
+    },
+    {
+      "id": "blaze-kick",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "S"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "bleakwind-storm",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "blizzard",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "R",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "block",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "blood-moon",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "blue-flare",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "body-press",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "body-slam",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "bolt-beak",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "bolt-strike",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "bone-club",
+      "machineOnly": false,
+      "methods": [
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "bone-rush",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "bonemerang",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "boomburst",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "bounce",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "T"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "branch-poke",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "brave-bird",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "S"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "breaking-swipe",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "brick-break",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "brine",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "S"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "brutal-swing",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "S"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "bubble",
+      "machineOnly": false,
+      "methods": [
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "bubble-beam",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "bug-bite",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "T"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "bug-buzz",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "bulk-up",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "bulldoze",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "bullet-punch",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "bullet-seed",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "burn-up",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "burning-bulwark",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "burning-jealousy",
+      "machineOnly": false,
+      "methods": [
+        "M",
+        "T"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "calm-mind",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "camouflage",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "captivate",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "ceaseless-edge",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "charge",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "S"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "charge-beam",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "charm",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "S"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "chatter",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "chilling-water",
+      "machineOnly": true,
+      "methods": [
+        "M"
+      ],
+      "reminder": false,
+      "tm": true
+    },
+    {
+      "id": "chilly-reception",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "chloroblast",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "circle-throw",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "clamp",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "clanging-scales",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "clangorous-soul",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "clear-smog",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "close-combat",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "S"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "coil",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "collision-course",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "comet-punch",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "comeuppance",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "confide",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "confuse-ray",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "confusion",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "S",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "constrict",
+      "machineOnly": false,
+      "methods": [
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "conversion",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "conversion-2",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "copycat",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "S"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "core-enforcer",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "corrosive-gas",
+      "machineOnly": false,
+      "methods": [
+        "T"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "cosmic-power",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "cotton-guard",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "cotton-spore",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "counter",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "court-change",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "covet",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "T"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "crabhammer",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "crafty-shield",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "cross-chop",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "cross-poison",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "crunch",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "crush-claw",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "crush-grip",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "curse",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "cut",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "dark-pulse",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "dark-void",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "darkest-lariat",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "dazzling-gleam",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "S",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "decorate",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "defend-order",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "defense-curl",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "defog",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "T"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "destiny-bond",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "detect",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "S"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "diamond-storm",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "dig",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "dire-claw",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "disable",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "S",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "disarming-voice",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "discharge",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "S"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "dive",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "dizzy-punch",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "doodle",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "doom-desire",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "double-edge",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "S",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "double-hit",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "double-iron-bash",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "S",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "double-kick",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "double-shock",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "double-slap",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "double-team",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "draco-meteor",
+      "machineOnly": false,
+      "methods": [
+        "M",
+        "T"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "dragon-ascent",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "dragon-breath",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "dragon-claw",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "dragon-dance",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "dragon-darts",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "dragon-energy",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "dragon-hammer",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "dragon-pulse",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "S",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "dragon-rush",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "S"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "dragon-tail",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "drain-punch",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "S",
+        "T"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "draining-kiss",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "dream-eater",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "drill-peck",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "drill-run",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "drum-beating",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "dual-chop",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "dual-wingbeat",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "T"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "dynamax-cannon",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "dynamic-punch",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "S",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "earth-power",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "T"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "earthquake",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "S",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "echoed-voice",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "eerie-impulse",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "S"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "eerie-spell",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "electric-terrain",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "electrify",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "electro-ball",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "electro-drift",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "electro-shot",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "electroweb",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "T"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "ember",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "encore",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "S",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "endeavor",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "T"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "endure",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "energy-ball",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "entrainment",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "eruption",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "esper-wing",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "expanding-force",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "T"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "explosion",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "extrasensory",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "extreme-speed",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "facade",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "fairy-lock",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "fairy-wind",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "S"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "fake-out",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "fake-tears",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "false-surrender",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "false-swipe",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "feather-dance",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "feint",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "feint-attack",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "fell-stinger",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "S"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "fickle-beam",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "fiery-dance",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "fiery-wrath",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "fillet-away",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "final-gambit",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "fire-blast",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "S",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "fire-fang",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "fire-lash",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "fire-pledge",
+      "machineOnly": false,
+      "methods": [
+        "M",
+        "T"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "fire-punch",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "T",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "fire-spin",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "first-impression",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "fishious-rend",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "S"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "fissure",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "flail",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "flame-burst",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "flame-charge",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "S"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "flame-wheel",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "flamethrower",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "flare-blitz",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "flash",
+      "machineOnly": false,
+      "methods": [
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "flash-cannon",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "flatter",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "fleur-cannon",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "fling",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "flip-turn",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "T"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "floral-healing",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "flower-shield",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "flower-trick",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "fly",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "flying-press",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "focus-blast",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "focus-energy",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "focus-punch",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "T"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "follow-me",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "force-palm",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "S"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "foresight",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "forests-curse",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "foul-play",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "T",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "freeze-dry",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "freezing-glare",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "frenzy-plant",
+      "machineOnly": true,
+      "methods": [
+        "M"
+      ],
+      "reminder": false,
+      "tm": true
+    },
+    {
+      "id": "frost-breath",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "fury-attack",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "S",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "fury-cutter",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "S"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "fury-swipes",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "fusion-bolt",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "fusion-flare",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "future-sight",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "S"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "gastro-acid",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "T"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "gear-grind",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "gear-up",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "geomancy",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "giga-drain",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "T",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "giga-impact",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "gigaton-hammer",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "glaciate",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "glaive-rush",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "glare",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "grass-knot",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "grass-pledge",
+      "machineOnly": false,
+      "methods": [
+        "M",
+        "T"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "grass-whistle",
+      "machineOnly": false,
+      "methods": [
+        "E"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "grassy-glide",
+      "machineOnly": false,
+      "methods": [
+        "M",
+        "T"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "grassy-terrain",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "grav-apple",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "gravity",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "growl",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "S",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "growth",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "grudge",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "guard-split",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "guard-swap",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "guillotine",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "gunk-shot",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "T"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "gust",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "gyro-ball",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "S"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "hammer-arm",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "hard-press",
+      "machineOnly": true,
+      "methods": [
+        "M"
+      ],
+      "reminder": false,
+      "tm": true
+    },
+    {
+      "id": "harden",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "haze",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "head-charge",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "head-smash",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "headbutt",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "headlong-rush",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "heal-bell",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "S",
+        "T"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "heal-pulse",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "healing-wish",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "heart-swap",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "heat-crash",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "heat-wave",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "T",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "heavy-slam",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "hex",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "high-horsepower",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "high-jump-kick",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "S"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "hone-claws",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "horn-attack",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "horn-drill",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "horn-leech",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "S"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "howl",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "hurricane",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "hydro-cannon",
+      "machineOnly": true,
+      "methods": [
+        "M"
+      ],
+      "reminder": false,
+      "tm": true
+    },
+    {
+      "id": "hydro-pump",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "R",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "hydro-steam",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "hyper-beam",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "S",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "hyper-drill",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "hyper-fang",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "hyper-voice",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "T"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "hyperspace-fury",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "hyperspace-hole",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "hypnosis",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "ice-beam",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "ice-fang",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "S"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "ice-hammer",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "ice-punch",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "T",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "ice-shard",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "S"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "ice-spinner",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "icicle-crash",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "icicle-spear",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "icy-wind",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "T"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "imprison",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "incinerate",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "infernal-parade",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "inferno",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "infestation",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "ingrain",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "S"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "instruct",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "iron-defense",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "T"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "iron-head",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "S",
+        "T"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "iron-tail",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "T",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "ivy-cudgel",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "jaw-lock",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "jet-punch",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "judgment",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "jungle-healing",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "karate-chop",
+      "machineOnly": false,
+      "methods": [
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "kinesis",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "kings-shield",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "knock-off",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "T"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "kowtow-cleave",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "lands-wrath",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "S"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "laser-focus",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "T"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "lash-out",
+      "machineOnly": false,
+      "methods": [
+        "M",
+        "T"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "last-resort",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "T"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "last-respects",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "lava-plume",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "leaf-blade",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "S"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "leaf-storm",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "R"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "leaf-tornado",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "leafage",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "leech-life",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "S",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "leech-seed",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "S",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "leer",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "lick",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "life-dew",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "S"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "light-screen",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "liquidation",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "T"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "lock-on",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "lovely-kiss",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "low-kick",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "T",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "low-sweep",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "lucky-chant",
+      "machineOnly": false,
+      "methods": [
+        "E"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "lumina-crash",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "lunar-blessing",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "lunar-dance",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "lunge",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "S"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "luster-purge",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "mach-punch",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "magic-coat",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "T"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "magic-powder",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "magic-room",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "S"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "magical-leaf",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "S"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "magma-storm",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "magnet-rise",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "T"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "magnetic-flux",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "make-it-rain",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "malignant-chain",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "matcha-gotcha",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "mean-look",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "meditate",
+      "machineOnly": false,
+      "methods": [
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "mega-drain",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "mega-kick",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "mega-punch",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "S",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "megahorn",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "S",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "memento",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "metal-burst",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "metal-claw",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "S"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "metal-sound",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "meteor-assault",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "S"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "meteor-beam",
+      "machineOnly": false,
+      "methods": [
+        "M",
+        "T"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "meteor-mash",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "metronome",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "mighty-cleave",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "milk-drink",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "mimic",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "mind-blown",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "mind-reader",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "minimize",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "mirror-coat",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "mirror-move",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "mirror-shot",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "mist",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "mist-ball",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "misty-explosion",
+      "machineOnly": false,
+      "methods": [
+        "M",
+        "T"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "misty-terrain",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "moonblast",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "S"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "moongeist-beam",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "moonlight",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "morning-sun",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "mortal-spin",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "mountain-gale",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "mud-bomb",
+      "machineOnly": false,
+      "methods": [
+        "E"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "mud-shot",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "mud-slap",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "mud-sport",
+      "machineOnly": false,
+      "methods": [
+        "E"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "muddy-water",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "multi-attack",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "mystical-fire",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "mystical-power",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "nasty-plot",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "natural-gift",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "nature-power",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "natures-madness",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "night-daze",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "night-shade",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "night-slash",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "no-retreat",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "noble-roar",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "nuzzle",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "oblivion-wing",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "S"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "obstruct",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "octazooka",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "octolock",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "odor-sleuth",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "ominous-wind",
+      "machineOnly": false,
+      "methods": [
+        "E"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "order-up",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "origin-pulse",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "outrage",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "S",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "overdrive",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "overheat",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "R"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "pain-split",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "parabolic-charge",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "parting-shot",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "pay-day",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "payback",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "peck",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "perish-song",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "petal-blizzard",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "petal-dance",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "phantom-force",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "photon-geyser",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "pin-missile",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "plasma-fists",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "S"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "play-nice",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "play-rough",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "S"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "pluck",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "poison-fang",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "poison-gas",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "poison-jab",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "poison-powder",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "poison-sting",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "poison-tail",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "pollen-puff",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "poltergeist",
+      "machineOnly": false,
+      "methods": [
+        "M",
+        "T"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "population-bomb",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "pounce",
+      "machineOnly": true,
+      "methods": [
+        "M"
+      ],
+      "reminder": false,
+      "tm": true
+    },
+    {
+      "id": "pound",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "powder-snow",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "S"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "power-gem",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "power-split",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "power-swap",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "power-trick",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "power-trip",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "power-up-punch",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "S"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "power-whip",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "S",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "precipice-blades",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "present",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "prismatic-laser",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "protect",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "S",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "psybeam",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "psyblade",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "psych-up",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "psychic",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "S",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "psychic-fangs",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "psychic-noise",
+      "machineOnly": true,
+      "methods": [
+        "M"
+      ],
+      "reminder": false,
+      "tm": true
+    },
+    {
+      "id": "psychic-terrain",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "psycho-boost",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "psycho-cut",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "psycho-shift",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "psyshield-bash",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "psyshock",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "psystrike",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "psywave",
+      "machineOnly": false,
+      "methods": [
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "purify",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "pursuit",
+      "machineOnly": false,
+      "methods": [
+        "E"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "pyro-ball",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "quash",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "quick-attack",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "S",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "quick-guard",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "quiver-dance",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "rage",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "rage-fist",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "rage-powder",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "raging-bull",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "raging-fury",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "rain-dance",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "rapid-spin",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "razor-leaf",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "razor-shell",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "razor-wind",
+      "machineOnly": false,
+      "methods": [
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "recover",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "recycle",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "T"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "reflect",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "reflect-type",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "refresh",
+      "machineOnly": false,
+      "methods": [
+        "E"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "relic-song",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "rest",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "retaliate",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "revelation-dance",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "revenge",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "reversal",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "revival-blessing",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "rising-voltage",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "T"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "roar",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "roar-of-time",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "rock-blast",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "rock-climb",
+      "machineOnly": false,
+      "methods": [
+        "E"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "rock-polish",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "rock-slide",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "S",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "rock-smash",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "rock-throw",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "rock-tomb",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "rock-wrecker",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "role-play",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "T"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "rollout",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "roost",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "rototiller",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "round",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "ruination",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "sacred-fire",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "sacred-sword",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "safeguard",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "salt-cure",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "sand-attack",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "sand-tomb",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "sandsear-storm",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "sandstorm",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "scald",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "scale-shot",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "T"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "scary-face",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "S"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "scorching-sands",
+      "machineOnly": false,
+      "methods": [
+        "M",
+        "T"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "scratch",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "screech",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "searing-shot",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "secret-sword",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "seed-bomb",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "T"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "seed-flare",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "seismic-toss",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "self-destruct",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "shadow-ball",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "shadow-bone",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "shadow-claw",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "S"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "shadow-force",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "shadow-punch",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "shadow-sneak",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "S"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "shed-tail",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "sheer-cold",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "shell-side-arm",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "shell-smash",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "shell-trap",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "shelter",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "shift-gear",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "shock-wave",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "T"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "shore-up",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "signal-beam",
+      "machineOnly": false,
+      "methods": [
+        "T"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "silk-trap",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "silver-wind",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "simple-beam",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "sing",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "sketch",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "skill-swap",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "T"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "skitter-smack",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "T"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "skull-bash",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "sky-attack",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "T",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "slack-off",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "slam",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "slash",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "sleep-powder",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "sleep-talk",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "sludge",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "sludge-bomb",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "sludge-wave",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "S"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "smack-down",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "S"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "smart-strike",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "smelling-salts",
+      "machineOnly": false,
+      "methods": [
+        "E"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "smog",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "smokescreen",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "snap-trap",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "snarl",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "snatch",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "T"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "snipe-shot",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "snore",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "T",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "snowscape",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "soak",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "soft-boiled",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "solar-beam",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "solar-blade",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "spacial-rend",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "spark",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "sparkling-aria",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "spectral-thief",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "S"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "speed-swap",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "spicy-extract",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "spike-cannon",
+      "machineOnly": false,
+      "methods": [
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "spikes",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "spiky-shield",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "spin-out",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "spirit-break",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "spirit-shackle",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "spit-up",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "spite",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "S"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "splash",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "spore",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "spotlight",
+      "machineOnly": false,
+      "methods": [
+        "E"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "springtide-storm",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "stealth-rock",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "T",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "steam-eruption",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "steel-beam",
+      "machineOnly": false,
+      "methods": [
+        "M",
+        "T"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "steel-roller",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "T"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "steel-wing",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "sticky-web",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "stockpile",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "stomp",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "stomping-tantrum",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "S",
+        "T"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "stone-axe",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "stone-edge",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "stored-power",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "storm-throw",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "strange-steam",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "strength",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "strength-sap",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "string-shot",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "struggle-bug",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "stuff-cheeks",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "stun-spore",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "submission",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "substitute",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "sucker-punch",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "S",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "sunny-day",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "sunsteel-strike",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "super-fang",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "T",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "supercell-slam",
+      "machineOnly": true,
+      "methods": [
+        "M"
+      ],
+      "reminder": false,
+      "tm": true
+    },
+    {
+      "id": "superpower",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "S",
+        "T",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "supersonic",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "surf",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "surging-strikes",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "swagger",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "swallow",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "sweet-kiss",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "sweet-scent",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "swift",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "S",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "switcheroo",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "swords-dance",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "S",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "synchronoise",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "synthesis",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "T"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "syrup-bomb",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "tachyon-cutter",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "tackle",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "S",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "tail-glow",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "tail-slap",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "tail-whip",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "tailwind",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "T"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "take-down",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "S",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "take-heart",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "tar-shot",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "taunt",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "S",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "tearful-look",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "teatime",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "techno-blast",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "S"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "teeter-dance",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "telekinesis",
+      "machineOnly": false,
+      "methods": [
+        "T"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "teleport",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "temper-flare",
+      "machineOnly": true,
+      "methods": [
+        "M"
+      ],
+      "reminder": false,
+      "tm": true
+    },
+    {
+      "id": "tera-starstorm",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "terrain-pulse",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "T"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "thief",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "thousand-arrows",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "S"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "thousand-waves",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "thrash",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "throat-chop",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "S",
+        "T"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "thunder",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "thunder-cage",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "thunder-fang",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "thunder-punch",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "S",
+        "T",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "thunder-shock",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "S",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "thunder-wave",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "thunderbolt",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "S",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "thunderclap",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "thunderous-kick",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "tickle",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "tidy-up",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "topsy-turvy",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "torch-song",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "torment",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "toxic",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "toxic-spikes",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "toxic-thread",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "trailblaze",
+      "machineOnly": true,
+      "methods": [
+        "M"
+      ],
+      "reminder": false,
+      "tm": true
+    },
+    {
+      "id": "transform",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "tri-attack",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "S",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "trick",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "T"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "trick-or-treat",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "trick-room",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "triple-arrows",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "triple-axel",
+      "machineOnly": false,
+      "methods": [
+        "M",
+        "T"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "triple-dive",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "triple-kick",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "trop-kick",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "twin-beam",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "twineedle",
+      "machineOnly": false,
+      "methods": [
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "twister",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "u-turn",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "upper-hand",
+      "machineOnly": true,
+      "methods": [
+        "M"
+      ],
+      "reminder": false,
+      "tm": true
+    },
+    {
+      "id": "uproar",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "T"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "v-create",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "S"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "vacuum-wave",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "S"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "venom-drench",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "venoshock",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "vice-grip",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "victory-dance",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "vine-whip",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "vital-throw",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "volt-switch",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "volt-tackle",
+      "machineOnly": false,
+      "methods": [
+        "R"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "wake-up-slap",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "water-gun",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "S",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "water-pledge",
+      "machineOnly": false,
+      "methods": [
+        "M",
+        "T"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "water-pulse",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "S",
+        "T"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "water-shuriken",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "water-sport",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "water-spout",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "waterfall",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "wave-crash",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "weather-ball",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "whirlpool",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "S"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "whirlwind",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "wicked-blow",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "wide-guard",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "wild-charge",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "wildbolt-storm",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "will-o-wisp",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "wing-attack",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "wish",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "withdraw",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "wonder-room",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "S",
+        "T"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "wood-hammer",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "S"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "work-up",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "S"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "worry-seed",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "T"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "wrap",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "V"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "wring-out",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "x-scissor",
+      "machineOnly": false,
+      "methods": [
+        "L",
+        "M",
+        "S",
+        "V"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "yawn",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "zap-cannon",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    },
+    {
+      "id": "zen-headbutt",
+      "machineOnly": false,
+      "methods": [
+        "E",
+        "L",
+        "M",
+        "S",
+        "T"
+      ],
+      "reminder": true,
+      "tm": true
+    },
+    {
+      "id": "zing-zap",
+      "machineOnly": false,
+      "methods": [
+        "L"
+      ],
+      "reminder": true,
+      "tm": false
+    }
+  ],
+  "schemaVersion": 1
+}

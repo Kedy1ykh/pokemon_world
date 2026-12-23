@@ -1,0 +1,509 @@
+{
+  "appearances": [
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0793",
+      "habitatId": "ultra_space_wormhole_alien_world",
+      "id": "sp-0793-the-seam-primary",
+      "level": 60,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 3.3333,
+      "tierWeight": 50,
+      "zoneId": "seam"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0794",
+      "habitatId": "ultra_space_wormhole_alien_world",
+      "id": "sp-0794-the-seam-primary",
+      "level": 60,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 3.3333,
+      "tierWeight": 50,
+      "zoneId": "seam"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0795",
+      "habitatId": "ultra_space_wormhole_alien_world",
+      "id": "sp-0795-the-seam-primary",
+      "level": 60,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 3.3333,
+      "tierWeight": 50,
+      "zoneId": "seam"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0796",
+      "habitatId": "ultra_space_wormhole_alien_world",
+      "id": "sp-0796-the-seam-primary",
+      "level": 60,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 3.3333,
+      "tierWeight": 50,
+      "zoneId": "seam"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0797",
+      "habitatId": "ultra_space_wormhole_alien_world",
+      "id": "sp-0797-the-seam-primary",
+      "level": 60,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 3.3333,
+      "tierWeight": 50,
+      "zoneId": "seam"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0798",
+      "habitatId": "ultra_space_wormhole_alien_world",
+      "id": "sp-0798-the-seam-primary",
+      "level": 60,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 3.3333,
+      "tierWeight": 50,
+      "zoneId": "seam"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0799",
+      "habitatId": "ultra_space_wormhole_alien_world",
+      "id": "sp-0799-the-seam-primary",
+      "level": 60,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 3.3333,
+      "tierWeight": 50,
+      "zoneId": "seam"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0803",
+      "habitatId": "ultra_space_wormhole_alien_world",
+      "id": "sp-0803-the-seam-primary",
+      "level": 60,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 3.3333,
+      "tierWeight": 50,
+      "zoneId": "seam"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0805",
+      "habitatId": "ultra_space_wormhole_alien_world",
+      "id": "sp-0805-the-seam-primary",
+      "level": 60,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 3.3333,
+      "tierWeight": 50,
+      "zoneId": "seam"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0806",
+      "habitatId": "ultra_space_wormhole_alien_world",
+      "id": "sp-0806-the-seam-primary",
+      "level": 60,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 3.3333,
+      "tierWeight": 50,
+      "zoneId": "seam"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0984",
+      "habitatId": "time_space_anomalies",
+      "id": "sp-0984-the-seam-primary",
+      "level": 60,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 3.3333,
+      "tierWeight": 50,
+      "zoneId": "seam"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0985",
+      "habitatId": "time_space_anomalies",
+      "id": "sp-0985-the-seam-primary",
+      "level": 60,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 3.3333,
+      "tierWeight": 50,
+      "zoneId": "seam"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0986",
+      "habitatId": "time_space_anomalies",
+      "id": "sp-0986-the-seam-primary",
+      "level": 60,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 3.3333,
+      "tierWeight": 50,
+      "zoneId": "seam"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0987",
+      "habitatId": "time_space_anomalies",
+      "id": "sp-0987-the-seam-primary",
+      "level": 62,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 3.3333,
+      "tierWeight": 30,
+      "zoneId": "seam"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0988",
+      "habitatId": "time_space_anomalies",
+      "id": "sp-0988-the-seam-primary",
+      "level": 62,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 3.3333,
+      "tierWeight": 30,
+      "zoneId": "seam"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0989",
+      "habitatId": "time_space_anomalies",
+      "id": "sp-0989-the-seam-primary",
+      "level": 62,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 3.3333,
+      "tierWeight": 30,
+      "zoneId": "seam"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0990",
+      "habitatId": "time_space_anomalies",
+      "id": "sp-0990-the-seam-primary",
+      "level": 62,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 3.3333,
+      "tierWeight": 30,
+      "zoneId": "seam"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0991",
+      "habitatId": "time_space_anomalies",
+      "id": "sp-0991-the-seam-primary",
+      "level": 60,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 3.3333,
+      "tierWeight": 50,
+      "zoneId": "seam"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0992",
+      "habitatId": "time_space_anomalies",
+      "id": "sp-0992-the-seam-primary",
+      "level": 60,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 3.3333,
+      "tierWeight": 50,
+      "zoneId": "seam"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0993",
+      "habitatId": "time_space_anomalies",
+      "id": "sp-0993-the-seam-primary",
+      "level": 62,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 3.3333,
+      "tierWeight": 30,
+      "zoneId": "seam"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0994",
+      "habitatId": "time_space_anomalies",
+      "id": "sp-0994-the-seam-primary",
+      "level": 62,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 3.3333,
+      "tierWeight": 30,
+      "zoneId": "seam"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0995",
+      "habitatId": "time_space_anomalies",
+      "id": "sp-0995-the-seam-primary",
+      "level": 62,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 3.3333,
+      "tierWeight": 30,
+      "zoneId": "seam"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-1005",
+      "habitatId": "time_space_anomalies",
+      "id": "sp-1005-the-seam-primary",
+      "level": 62,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 3.3333,
+      "tierWeight": 30,
+      "zoneId": "seam"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-1006",
+      "habitatId": "time_space_anomalies",
+      "id": "sp-1006-the-seam-primary",
+      "level": 62,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 3.3333,
+      "tierWeight": 30,
+      "zoneId": "seam"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-1009",
+      "habitatId": "time_space_anomalies",
+      "id": "sp-1009-the-seam-primary",
+      "level": 69,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 3.0,
+      "tierWeight": 15,
+      "zoneId": "seam"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 1,
+        "min": 1
+      },
+      "entryId": "sp-1010",
+      "habitatId": "time_space_anomalies",
+      "id": "sp-1010-the-seam-primary",
+      "level": 70,
+      "placement": "primary",
+      "rarity": "very_rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 5.0,
+      "tierWeight": 5,
+      "zoneId": "seam"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-1020",
+      "habitatId": "time_space_anomalies",
+      "id": "sp-1020-the-seam-primary",
+      "level": 69,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 3.0,
+      "tierWeight": 15,
+      "zoneId": "seam"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-1021",
+      "habitatId": "time_space_anomalies",
+      "id": "sp-1021-the-seam-primary",
+      "level": 69,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 3.0,
+      "tierWeight": 15,
+      "zoneId": "seam"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-1022",
+      "habitatId": "time_space_anomalies",
+      "id": "sp-1022-the-seam-primary",
+      "level": 69,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 3.0,
+      "tierWeight": 15,
+      "zoneId": "seam"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-1023",
+      "habitatId": "time_space_anomalies",
+      "id": "sp-1023-the-seam-primary",
+      "level": 69,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 3.0,
+      "tierWeight": 15,
+      "zoneId": "seam"
+    }
+  ],
+  "family": "zones",
+  "records": [
+    {
+      "firstHourBelt": false,
+      "habitats": [
+        "distortion_reverse_world",
+        "time_space_anomalies",
+        "ultra_space_wormhole_alien_world"
+      ],
+      "id": "seam",
+      "levelBand": {
+        "max": 70,
+        "min": 60
+      },
+      "name": "The Seam",
+      "signatureHabitats": [],
+      "weatherCycle": {
+        "dawn": "anomaly",
+        "day": "anomaly",
+        "dusk": "anomaly",
+        "night": "anomaly"
+      }
+    }
+  ],
+  "schemaVersion": 1
+}

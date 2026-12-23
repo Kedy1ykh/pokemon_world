@@ -1,0 +1,156 @@
+{
+  "family": "natures",
+  "records": {
+    "adamant": {
+      "decreasedStat": "spa",
+      "id": "adamant",
+      "increasedStat": "atk",
+      "name": "Adamant"
+    },
+    "bashful": {
+      "decreasedStat": null,
+      "id": "bashful",
+      "increasedStat": null,
+      "name": "Bashful"
+    },
+    "bold": {
+      "decreasedStat": "atk",
+      "id": "bold",
+      "increasedStat": "def",
+      "name": "Bold"
+    },
+    "brave": {
+      "decreasedStat": "spe",
+      "id": "brave",
+      "increasedStat": "atk",
+      "name": "Brave"
+    },
+    "calm": {
+      "decreasedStat": "atk",
+      "id": "calm",
+      "increasedStat": "spd",
+      "name": "Calm"
+    },
+    "careful": {
+      "decreasedStat": "spa",
+      "id": "careful",
+      "increasedStat": "spd",
+      "name": "Careful"
+    },
+    "docile": {
+      "decreasedStat": null,
+      "id": "docile",
+      "increasedStat": null,
+      "name": "Docile"
+    },
+    "gentle": {
+      "decreasedStat": "def",
+      "id": "gentle",
+      "increasedStat": "spd",
+      "name": "Gentle"
+    },
+    "hardy": {
+      "decreasedStat": null,
+      "id": "hardy",
+      "increasedStat": null,
+      "name": "Hardy"
+    },
+    "hasty": {
+      "decreasedStat": "def",
+      "id": "hasty",
+      "increasedStat": "spe",
+      "name": "Hasty"
+    },
+    "impish": {
+      "decreasedStat": "spa",
+      "id": "impish",
+      "increasedStat": "def",
+      "name": "Impish"
+    },
+    "jolly": {
+      "decreasedStat": "spa",
+      "id": "jolly",
+      "increasedStat": "spe",
+      "name": "Jolly"
+    },
+    "lax": {
+      "decreasedStat": "spd",
+      "id": "lax",
+      "increasedStat": "def",
+      "name": "Lax"
+    },
+    "lonely": {
+      "decreasedStat": "def",
+      "id": "lonely",
+      "increasedStat": "atk",
+      "name": "Lonely"
+    },
+    "mild": {
+      "decreasedStat": "def",
+      "id": "mild",
+      "increasedStat": "spa",
+      "name": "Mild"
+    },
+    "modest": {
+      "decreasedStat": "atk",
+      "id": "modest",
+      "increasedStat": "spa",
+      "name": "Modest"
+    },
+    "naive": {
+      "decreasedStat": "spd",
+      "id": "naive",
+      "increasedStat": "spe",
+      "name": "Naive"
+    },
+    "naughty": {
+      "decreasedStat": "spd",
+      "id": "naughty",
+      "increasedStat": "atk",
+      "name": "Naughty"
+    },
+    "quiet": {
+      "decreasedStat": "spe",
+      "id": "quiet",
+      "increasedStat": "spa",
+      "name": "Quiet"
+    },
+    "quirky": {
+      "decreasedStat": null,
+      "id": "quirky",
+      "increasedStat": null,
+      "name": "Quirky"
+    },
+    "rash": {
+      "decreasedStat": "spd",
+      "id": "rash",
+      "increasedStat": "spa",
+      "name": "Rash"
+    },
+    "relaxed": {
+      "decreasedStat": "spe",
+      "id": "relaxed",
+      "increasedStat": "def",
+      "name": "Relaxed"
+    },
+    "sassy": {
+      "decreasedStat": "spe",
+      "id": "sassy",
+      "increasedStat": "spd",
+      "name": "Sassy"
+    },
+    "serious": {
+      "decreasedStat": null,
+      "id": "serious",
+      "increasedStat": null,
+      "name": "Serious"
+    },
+    "timid": {
+      "decreasedStat": "atk",
+      "id": "timid",
+      "increasedStat": "spe",
+      "name": "Timid"
+    }
+  },
+  "schemaVersion": 1
+}

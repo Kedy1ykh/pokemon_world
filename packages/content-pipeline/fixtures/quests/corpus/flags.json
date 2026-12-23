@@ -1,0 +1,21 @@
+{
+  "flags": [
+    { "id": "world.fixture.note-read", "owner": "world", "initial": false },
+    { "id": "world.fixture.lamp-recovered", "owner": "world", "initial": false },
+    { "id": "world.fixture.site-cleared", "owner": "world", "initial": false },
+    { "id": "world.fixture.echo-heard", "owner": "world", "initial": false },
+    { "id": "world.fixture.trial-cleared", "owner": "world", "initial": false },
+    { "id": "world.fixture.main-start", "owner": "world", "initial": false },
+    { "id": "side.fixture-lost-lamp.lamp-found", "owner": "side.fixture-lost-lamp", "initial": false },
+    { "id": "side.fixture-lost-lamp.lamp-returned", "owner": "side.fixture-lost-lamp", "initial": false },
+    { "id": "side.fixture-site-trial.trial-done", "owner": "side.fixture-site-trial", "initial": false },
+    { "id": "legendary.articuno.lead-complete", "owner": "legendary.articuno", "initial": false },
+    { "id": "legendary.articuno.form.base", "owner": "legendary.articuno", "initial": false, "group": "fixture-spirit-form" },
+    { "id": "legendary.articuno.form.other", "owner": "legendary.articuno", "initial": false, "group": "fixture-spirit-form" },
+    { "id": "main.fixture-bargain.chapter-1-open", "owner": "main.fixture-bargain", "initial": false },
+    { "id": "main.fixture-bargain.chapter-2-open", "owner": "main.fixture-bargain", "initial": false },
+    { "id": "main.fixture-bargain.chapter-3-open", "owner": "main.fixture-bargain", "initial": false },
+    { "id": "main.fixture-bargain.chapter-4-open", "owner": "main.fixture-bargain", "initial": false },
+    { "id": "main.fixture-bargain.chapter-5-open", "owner": "main.fixture-bargain", "initial": false }
+  ]
+}

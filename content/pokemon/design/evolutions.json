@@ -1,0 +1,7639 @@
+{
+  "schemaVersion": 1,
+  "family": "evolutions",
+  "records": [
+    {
+      "id": "evo-abomasnow",
+      "sourceFormKey": "snover",
+      "targetFormKey": "abomasnow",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 40
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 40"
+    },
+    {
+      "id": "evo-accelgor",
+      "sourceFormKey": "shelmet",
+      "targetFormKey": "accelgor",
+      "method": "use-item",
+      "conditions": [
+        {
+          "kind": "party",
+          "requirement": {
+            "kind": "species",
+            "speciesId": "karrablast"
+          }
+        }
+      ],
+      "cancellable": true,
+      "designText": "use a Linking Cord while Karrablast is in the party",
+      "itemUse": {
+        "itemId": "linking-cord",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-aegislash",
+      "sourceFormKey": "doublade",
+      "targetFormKey": "aegislash",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Dusk Stone",
+      "itemUse": {
+        "itemId": "dusk-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-aggron",
+      "sourceFormKey": "lairon",
+      "targetFormKey": "aggron",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 42
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 42"
+    },
+    {
+      "id": "evo-alakazam",
+      "sourceFormKey": "kadabra",
+      "targetFormKey": "alakazam",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Linking Cord",
+      "itemUse": {
+        "itemId": "linking-cord",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-alcremie",
+      "sourceFormKey": "milcery",
+      "targetFormKey": "alcremie",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use a Strawberry Sweet",
+      "itemUse": {
+        "itemId": "strawberry-sweet",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-altaria",
+      "sourceFormKey": "swablu",
+      "targetFormKey": "altaria",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 35
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 35"
+    },
+    {
+      "id": "evo-ambipom",
+      "sourceFormKey": "aipom",
+      "targetFormKey": "ambipom",
+      "method": "level-up-move",
+      "conditions": [
+        {
+          "kind": "known-move",
+          "moveId": "double-hit"
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up; while knowing Double Hit"
+    },
+    {
+      "id": "evo-amoonguss",
+      "sourceFormKey": "foongus",
+      "targetFormKey": "amoonguss",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 39
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 39"
+    },
+    {
+      "id": "evo-ampharos",
+      "sourceFormKey": "flaaffy",
+      "targetFormKey": "ampharos",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 30
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 30"
+    },
+    {
+      "id": "evo-annihilape",
+      "sourceFormKey": "primeape",
+      "targetFormKey": "annihilape",
+      "method": "level-up-move",
+      "conditions": [
+        {
+          "kind": "known-move",
+          "moveId": "rage-fist"
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up while knowing Rage Fist"
+    },
+    {
+      "id": "evo-appletun",
+      "sourceFormKey": "applin",
+      "targetFormKey": "appletun",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Sweet Apple",
+      "itemUse": {
+        "itemId": "sweet-apple",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-araquanid",
+      "sourceFormKey": "dewpider",
+      "targetFormKey": "araquanid",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 22
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 22"
+    },
+    {
+      "id": "evo-arbok",
+      "sourceFormKey": "ekans",
+      "targetFormKey": "arbok",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 22
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 22"
+    },
+    {
+      "id": "evo-arboliva",
+      "sourceFormKey": "dolliv",
+      "targetFormKey": "arboliva",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 35
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 35"
+    },
+    {
+      "id": "evo-arcanine",
+      "sourceFormKey": "growlithe",
+      "targetFormKey": "arcanine",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Fire Stone",
+      "itemUse": {
+        "itemId": "fire-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-arcanine-hisui",
+      "sourceFormKey": "growlithe-hisui",
+      "targetFormKey": "arcanine-hisui",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Fire Stone",
+      "itemUse": {
+        "itemId": "fire-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-archaludon",
+      "sourceFormKey": "duraludon",
+      "targetFormKey": "archaludon",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Metal Alloy",
+      "itemUse": {
+        "itemId": "metal-alloy",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-archeops",
+      "sourceFormKey": "archen",
+      "targetFormKey": "archeops",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 37
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 37"
+    },
+    {
+      "id": "evo-arctibax",
+      "sourceFormKey": "frigibax",
+      "targetFormKey": "arctibax",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 35
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 35"
+    },
+    {
+      "id": "evo-ariados",
+      "sourceFormKey": "spinarak",
+      "targetFormKey": "ariados",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 22
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 22"
+    },
+    {
+      "id": "evo-armaldo",
+      "sourceFormKey": "anorith",
+      "targetFormKey": "armaldo",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 40
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 40"
+    },
+    {
+      "id": "evo-armarouge",
+      "sourceFormKey": "charcadet",
+      "targetFormKey": "armarouge",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Auspicious Armor",
+      "itemUse": {
+        "itemId": "auspicious-armor",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-aromatisse",
+      "sourceFormKey": "spritzee",
+      "targetFormKey": "aromatisse",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Sachet",
+      "itemUse": {
+        "itemId": "sachet",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-aurorus",
+      "sourceFormKey": "amaura",
+      "targetFormKey": "aurorus",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 39
+        },
+        {
+          "kind": "time",
+          "phases": [
+            "dusk",
+            "night"
+          ]
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 39; during the night (dusk or night)"
+    },
+    {
+      "id": "evo-avalugg",
+      "sourceFormKey": "bergmite",
+      "targetFormKey": "avalugg",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 37
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 37"
+    },
+    {
+      "id": "evo-avalugg-hisui",
+      "sourceFormKey": "bergmite",
+      "targetFormKey": "avalugg-hisui",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 37
+        },
+        {
+          "kind": "zone",
+          "zoneId": "frostveil"
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 37; while in Frostveil Highlands"
+    },
+    {
+      "id": "evo-azumarill",
+      "sourceFormKey": "marill",
+      "targetFormKey": "azumarill",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 18
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 18"
+    },
+    {
+      "id": "evo-banette",
+      "sourceFormKey": "shuppet",
+      "targetFormKey": "banette",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 37
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 37"
+    },
+    {
+      "id": "evo-barbaracle",
+      "sourceFormKey": "binacle",
+      "targetFormKey": "barbaracle",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 39
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 39"
+    },
+    {
+      "id": "evo-barraskewda",
+      "sourceFormKey": "arrokuda",
+      "targetFormKey": "barraskewda",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 26
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 26"
+    },
+    {
+      "id": "evo-basculegion",
+      "sourceFormKey": "basculin-white-striped",
+      "targetFormKey": "basculegion",
+      "method": "special",
+      "conditions": [
+        {
+          "kind": "recoil-damage",
+          "minimum": 294
+        }
+      ],
+      "cancellable": true,
+      "designText": "after 294 recoil damage, level up"
+    },
+    {
+      "id": "evo-bastiodon",
+      "sourceFormKey": "shieldon",
+      "targetFormKey": "bastiodon",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 30
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 30"
+    },
+    {
+      "id": "evo-baxcalibur",
+      "sourceFormKey": "arctibax",
+      "targetFormKey": "baxcalibur",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 54
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 54"
+    },
+    {
+      "id": "evo-bayleef",
+      "sourceFormKey": "chikorita",
+      "targetFormKey": "bayleef",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 16
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 16"
+    },
+    {
+      "id": "evo-beartic",
+      "sourceFormKey": "cubchoo",
+      "targetFormKey": "beartic",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 37
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 37"
+    },
+    {
+      "id": "evo-beautifly",
+      "sourceFormKey": "silcoon",
+      "targetFormKey": "beautifly",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 10
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 10"
+    },
+    {
+      "id": "evo-beedrill",
+      "sourceFormKey": "kakuna",
+      "targetFormKey": "beedrill",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 10
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 10"
+    },
+    {
+      "id": "evo-beheeyem",
+      "sourceFormKey": "elgyem",
+      "targetFormKey": "beheeyem",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 42
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 42"
+    },
+    {
+      "id": "evo-bellibolt",
+      "sourceFormKey": "tadbulb",
+      "targetFormKey": "bellibolt",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Thunder Stone",
+      "itemUse": {
+        "itemId": "thunder-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-bellossom",
+      "sourceFormKey": "gloom",
+      "targetFormKey": "bellossom",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Sun Stone",
+      "itemUse": {
+        "itemId": "sun-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-bewear",
+      "sourceFormKey": "stufful",
+      "targetFormKey": "bewear",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 27
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 27"
+    },
+    {
+      "id": "evo-bibarel",
+      "sourceFormKey": "bidoof",
+      "targetFormKey": "bibarel",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 15
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 15"
+    },
+    {
+      "id": "evo-bisharp",
+      "sourceFormKey": "pawniard",
+      "targetFormKey": "bisharp",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 52
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 52"
+    },
+    {
+      "id": "evo-blastoise",
+      "sourceFormKey": "wartortle",
+      "targetFormKey": "blastoise",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 36
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 36"
+    },
+    {
+      "id": "evo-blaziken",
+      "sourceFormKey": "combusken",
+      "targetFormKey": "blaziken",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 36
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 36"
+    },
+    {
+      "id": "evo-blissey",
+      "sourceFormKey": "chansey",
+      "targetFormKey": "blissey",
+      "method": "friendship",
+      "conditions": [
+        {
+          "kind": "friendship",
+          "minimum": 160
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up; with friendship ≥ 160"
+    },
+    {
+      "id": "evo-boldore",
+      "sourceFormKey": "roggenrola",
+      "targetFormKey": "boldore",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 25
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 25"
+    },
+    {
+      "id": "evo-boltund",
+      "sourceFormKey": "yamper",
+      "targetFormKey": "boltund",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 25
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 25"
+    },
+    {
+      "id": "evo-braixen",
+      "sourceFormKey": "fennekin",
+      "targetFormKey": "braixen",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 16
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 16"
+    },
+    {
+      "id": "evo-brambleghast",
+      "sourceFormKey": "bramblin",
+      "targetFormKey": "brambleghast",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "steps",
+          "minimum": 1000,
+          "inParty": true
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up after 1,000 steps with the Pokémon in the party"
+    },
+    {
+      "id": "evo-braviary",
+      "sourceFormKey": "rufflet",
+      "targetFormKey": "braviary",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 54
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 54"
+    },
+    {
+      "id": "evo-braviary-hisui",
+      "sourceFormKey": "rufflet",
+      "targetFormKey": "braviary-hisui",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 54
+        },
+        {
+          "kind": "zone",
+          "zoneId": "spireward"
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 54; while in Spireward Range"
+    },
+    {
+      "id": "evo-breloom",
+      "sourceFormKey": "shroomish",
+      "targetFormKey": "breloom",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 23
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 23"
+    },
+    {
+      "id": "evo-brionne",
+      "sourceFormKey": "popplio",
+      "targetFormKey": "brionne",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 17
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 17"
+    },
+    {
+      "id": "evo-bronzong",
+      "sourceFormKey": "bronzor",
+      "targetFormKey": "bronzong",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 33
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 33"
+    },
+    {
+      "id": "evo-butterfree",
+      "sourceFormKey": "metapod",
+      "targetFormKey": "butterfree",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 10
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 10"
+    },
+    {
+      "id": "evo-cacturne",
+      "sourceFormKey": "cacnea",
+      "targetFormKey": "cacturne",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 32
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 32"
+    },
+    {
+      "id": "evo-camerupt",
+      "sourceFormKey": "numel",
+      "targetFormKey": "camerupt",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 33
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 33"
+    },
+    {
+      "id": "evo-carkol",
+      "sourceFormKey": "rolycoly",
+      "targetFormKey": "carkol",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 18
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 18"
+    },
+    {
+      "id": "evo-carracosta",
+      "sourceFormKey": "tirtouga",
+      "targetFormKey": "carracosta",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 37
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 37"
+    },
+    {
+      "id": "evo-cascoon",
+      "sourceFormKey": "wurmple",
+      "targetFormKey": "cascoon",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 7
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 7"
+    },
+    {
+      "id": "evo-centiskorch",
+      "sourceFormKey": "sizzlipede",
+      "targetFormKey": "centiskorch",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 28
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 28"
+    },
+    {
+      "id": "evo-ceruledge",
+      "sourceFormKey": "charcadet",
+      "targetFormKey": "ceruledge",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Malicious Armor",
+      "itemUse": {
+        "itemId": "malicious-armor",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-cetitan",
+      "sourceFormKey": "cetoddle",
+      "targetFormKey": "cetitan",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Ice Stone",
+      "itemUse": {
+        "itemId": "ice-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-chandelure",
+      "sourceFormKey": "lampent",
+      "targetFormKey": "chandelure",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Dusk Stone",
+      "itemUse": {
+        "itemId": "dusk-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-chansey",
+      "sourceFormKey": "happiny",
+      "targetFormKey": "chansey",
+      "method": "use-item",
+      "conditions": [
+        {
+          "kind": "time",
+          "phases": [
+            "dawn",
+            "day"
+          ]
+        }
+      ],
+      "cancellable": true,
+      "designText": "use the Oval Stone at day (dawn or day)",
+      "itemUse": {
+        "itemId": "oval-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-charizard",
+      "sourceFormKey": "charmeleon",
+      "targetFormKey": "charizard",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 36
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 36"
+    },
+    {
+      "id": "evo-charjabug",
+      "sourceFormKey": "grubbin",
+      "targetFormKey": "charjabug",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 20
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 20"
+    },
+    {
+      "id": "evo-charmeleon",
+      "sourceFormKey": "charmander",
+      "targetFormKey": "charmeleon",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 16
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 16"
+    },
+    {
+      "id": "evo-cherrim",
+      "sourceFormKey": "cherubi",
+      "targetFormKey": "cherrim",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 25
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 25"
+    },
+    {
+      "id": "evo-chesnaught",
+      "sourceFormKey": "quilladin",
+      "targetFormKey": "chesnaught",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 36
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 36"
+    },
+    {
+      "id": "evo-chimecho",
+      "sourceFormKey": "chingling",
+      "targetFormKey": "chimecho",
+      "method": "friendship",
+      "conditions": [
+        {
+          "kind": "friendship",
+          "minimum": 220
+        },
+        {
+          "kind": "time",
+          "phases": [
+            "dusk",
+            "night"
+          ]
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up; with friendship ≥ 220; during the night (dusk or night)"
+    },
+    {
+      "id": "evo-cinccino",
+      "sourceFormKey": "minccino",
+      "targetFormKey": "cinccino",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Shiny Stone",
+      "itemUse": {
+        "itemId": "shiny-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-cinderace",
+      "sourceFormKey": "raboot",
+      "targetFormKey": "cinderace",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 35
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 35"
+    },
+    {
+      "id": "evo-clawitzer",
+      "sourceFormKey": "clauncher",
+      "targetFormKey": "clawitzer",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 37
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 37"
+    },
+    {
+      "id": "evo-claydol",
+      "sourceFormKey": "baltoy",
+      "targetFormKey": "claydol",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 36
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 36"
+    },
+    {
+      "id": "evo-clefable",
+      "sourceFormKey": "clefairy",
+      "targetFormKey": "clefable",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Moon Stone",
+      "itemUse": {
+        "itemId": "moon-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-clefairy",
+      "sourceFormKey": "cleffa",
+      "targetFormKey": "clefairy",
+      "method": "friendship",
+      "conditions": [
+        {
+          "kind": "friendship",
+          "minimum": 160
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up; with friendship ≥ 160"
+    },
+    {
+      "id": "evo-clodsire",
+      "sourceFormKey": "wooper-paldea",
+      "targetFormKey": "clodsire",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 20
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 20"
+    },
+    {
+      "id": "evo-cloyster",
+      "sourceFormKey": "shellder",
+      "targetFormKey": "cloyster",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Water Stone",
+      "itemUse": {
+        "itemId": "water-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-coalossal",
+      "sourceFormKey": "carkol",
+      "targetFormKey": "coalossal",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 34
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 34"
+    },
+    {
+      "id": "evo-cofagrigus",
+      "sourceFormKey": "yamask",
+      "targetFormKey": "cofagrigus",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 34
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 34"
+    },
+    {
+      "id": "evo-combusken",
+      "sourceFormKey": "torchic",
+      "targetFormKey": "combusken",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 16
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 16"
+    },
+    {
+      "id": "evo-conkeldurr",
+      "sourceFormKey": "gurdurr",
+      "targetFormKey": "conkeldurr",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use a Linking Cord",
+      "itemUse": {
+        "itemId": "linking-cord",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-copperajah",
+      "sourceFormKey": "cufant",
+      "targetFormKey": "copperajah",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 34
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 34"
+    },
+    {
+      "id": "evo-corviknight",
+      "sourceFormKey": "corvisquire",
+      "targetFormKey": "corviknight",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 38
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 38"
+    },
+    {
+      "id": "evo-corvisquire",
+      "sourceFormKey": "rookidee",
+      "targetFormKey": "corvisquire",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 18
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 18"
+    },
+    {
+      "id": "evo-cosmoem",
+      "sourceFormKey": "cosmog",
+      "targetFormKey": "cosmoem",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 43
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 43",
+      "uniqueSlotRule": "fills-if-free"
+    },
+    {
+      "id": "evo-crabominable",
+      "sourceFormKey": "crabrawler",
+      "targetFormKey": "crabominable",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Ice Stone",
+      "itemUse": {
+        "itemId": "ice-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-cradily",
+      "sourceFormKey": "lileep",
+      "targetFormKey": "cradily",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 40
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 40"
+    },
+    {
+      "id": "evo-crawdaunt",
+      "sourceFormKey": "corphish",
+      "targetFormKey": "crawdaunt",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 30
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 30"
+    },
+    {
+      "id": "evo-crobat",
+      "sourceFormKey": "golbat",
+      "targetFormKey": "crobat",
+      "method": "friendship",
+      "conditions": [
+        {
+          "kind": "friendship",
+          "minimum": 160
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up; with friendship ≥ 160"
+    },
+    {
+      "id": "evo-crocalor",
+      "sourceFormKey": "fuecoco",
+      "targetFormKey": "crocalor",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 16
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 16"
+    },
+    {
+      "id": "evo-croconaw",
+      "sourceFormKey": "totodile",
+      "targetFormKey": "croconaw",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 18
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 18"
+    },
+    {
+      "id": "evo-crustle",
+      "sourceFormKey": "dwebble",
+      "targetFormKey": "crustle",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 34
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 34"
+    },
+    {
+      "id": "evo-cursola",
+      "sourceFormKey": "corsola-galar",
+      "targetFormKey": "cursola",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 38
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 38"
+    },
+    {
+      "id": "evo-dachsbun",
+      "sourceFormKey": "fidough",
+      "targetFormKey": "dachsbun",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 26
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 26"
+    },
+    {
+      "id": "evo-darmanitan",
+      "sourceFormKey": "darumaka",
+      "targetFormKey": "darmanitan",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 35
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 35"
+    },
+    {
+      "id": "evo-darmanitan-galar",
+      "sourceFormKey": "darumaka-galar",
+      "targetFormKey": "darmanitan-galar",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Ice Stone",
+      "itemUse": {
+        "itemId": "ice-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-dartrix",
+      "sourceFormKey": "rowlet",
+      "targetFormKey": "dartrix",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 17
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 17"
+    },
+    {
+      "id": "evo-decidueye",
+      "sourceFormKey": "dartrix",
+      "targetFormKey": "decidueye",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 34
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 34"
+    },
+    {
+      "id": "evo-decidueye-hisui",
+      "sourceFormKey": "dartrix",
+      "targetFormKey": "decidueye-hisui",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 36
+        },
+        {
+          "kind": "zone",
+          "zoneId": "glimmerwood"
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 36; while in Glimmerwood"
+    },
+    {
+      "id": "evo-delcatty",
+      "sourceFormKey": "skitty",
+      "targetFormKey": "delcatty",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Moon Stone",
+      "itemUse": {
+        "itemId": "moon-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-delphox",
+      "sourceFormKey": "braixen",
+      "targetFormKey": "delphox",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 36
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 36"
+    },
+    {
+      "id": "evo-dewgong",
+      "sourceFormKey": "seel",
+      "targetFormKey": "dewgong",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 34
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 34"
+    },
+    {
+      "id": "evo-dewott",
+      "sourceFormKey": "oshawott",
+      "targetFormKey": "dewott",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 17
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 17"
+    },
+    {
+      "id": "evo-diggersby",
+      "sourceFormKey": "bunnelby",
+      "targetFormKey": "diggersby",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 20
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 20"
+    },
+    {
+      "id": "evo-dipplin",
+      "sourceFormKey": "applin",
+      "targetFormKey": "dipplin",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Syrupy Apple",
+      "itemUse": {
+        "itemId": "syrupy-apple",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-dodrio",
+      "sourceFormKey": "doduo",
+      "targetFormKey": "dodrio",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 31
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 31"
+    },
+    {
+      "id": "evo-dolliv",
+      "sourceFormKey": "smoliv",
+      "targetFormKey": "dolliv",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 25
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 25"
+    },
+    {
+      "id": "evo-donphan",
+      "sourceFormKey": "phanpy",
+      "targetFormKey": "donphan",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 25
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 25"
+    },
+    {
+      "id": "evo-dottler",
+      "sourceFormKey": "blipbug",
+      "targetFormKey": "dottler",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 10
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 10"
+    },
+    {
+      "id": "evo-doublade",
+      "sourceFormKey": "honedge",
+      "targetFormKey": "doublade",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 35
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 35"
+    },
+    {
+      "id": "evo-dragalge",
+      "sourceFormKey": "skrelp",
+      "targetFormKey": "dragalge",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 48
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 48"
+    },
+    {
+      "id": "evo-dragapult",
+      "sourceFormKey": "drakloak",
+      "targetFormKey": "dragapult",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 60
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 60"
+    },
+    {
+      "id": "evo-dragonair",
+      "sourceFormKey": "dratini",
+      "targetFormKey": "dragonair",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 30
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 30"
+    },
+    {
+      "id": "evo-dragonite",
+      "sourceFormKey": "dragonair",
+      "targetFormKey": "dragonite",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 55
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 55"
+    },
+    {
+      "id": "evo-drakloak",
+      "sourceFormKey": "dreepy",
+      "targetFormKey": "drakloak",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 50
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 50"
+    },
+    {
+      "id": "evo-drapion",
+      "sourceFormKey": "skorupi",
+      "targetFormKey": "drapion",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 40
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 40"
+    },
+    {
+      "id": "evo-drednaw",
+      "sourceFormKey": "chewtle",
+      "targetFormKey": "drednaw",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 22
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 22"
+    },
+    {
+      "id": "evo-drifblim",
+      "sourceFormKey": "drifloon",
+      "targetFormKey": "drifblim",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 28
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 28"
+    },
+    {
+      "id": "evo-drizzile",
+      "sourceFormKey": "sobble",
+      "targetFormKey": "drizzile",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 16
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 16"
+    },
+    {
+      "id": "evo-dubwool",
+      "sourceFormKey": "wooloo",
+      "targetFormKey": "dubwool",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 24
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 24"
+    },
+    {
+      "id": "evo-dudunsparce",
+      "sourceFormKey": "dunsparce",
+      "targetFormKey": "dudunsparce",
+      "method": "level-up-move",
+      "conditions": [
+        {
+          "kind": "known-move",
+          "moveId": "hyper-drill"
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up while knowing Hyper Drill"
+    },
+    {
+      "id": "evo-dugtrio",
+      "sourceFormKey": "diglett",
+      "targetFormKey": "dugtrio",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 26
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 26"
+    },
+    {
+      "id": "evo-dugtrio-alola",
+      "sourceFormKey": "diglett-alola",
+      "targetFormKey": "dugtrio-alola",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 26
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 26"
+    },
+    {
+      "id": "evo-duosion",
+      "sourceFormKey": "solosis",
+      "targetFormKey": "duosion",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 32
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 32"
+    },
+    {
+      "id": "evo-dusclops",
+      "sourceFormKey": "duskull",
+      "targetFormKey": "dusclops",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 37
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 37"
+    },
+    {
+      "id": "evo-dusknoir",
+      "sourceFormKey": "dusclops",
+      "targetFormKey": "dusknoir",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Reaper Cloth",
+      "itemUse": {
+        "itemId": "reaper-cloth",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-dustox",
+      "sourceFormKey": "cascoon",
+      "targetFormKey": "dustox",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 10
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 10"
+    },
+    {
+      "id": "evo-eelektrik",
+      "sourceFormKey": "tynamo",
+      "targetFormKey": "eelektrik",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 39
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 39"
+    },
+    {
+      "id": "evo-eelektross",
+      "sourceFormKey": "eelektrik",
+      "targetFormKey": "eelektross",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Thunder Stone",
+      "itemUse": {
+        "itemId": "thunder-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-eldegoss",
+      "sourceFormKey": "gossifleur",
+      "targetFormKey": "eldegoss",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 20
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 20"
+    },
+    {
+      "id": "evo-electabuzz",
+      "sourceFormKey": "elekid",
+      "targetFormKey": "electabuzz",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 30
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 30"
+    },
+    {
+      "id": "evo-electivire",
+      "sourceFormKey": "electabuzz",
+      "targetFormKey": "electivire",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Electirizer",
+      "itemUse": {
+        "itemId": "electirizer",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-electrode",
+      "sourceFormKey": "voltorb",
+      "targetFormKey": "electrode",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 30
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 30"
+    },
+    {
+      "id": "evo-electrode-hisui",
+      "sourceFormKey": "voltorb-hisui",
+      "targetFormKey": "electrode-hisui",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Leaf Stone",
+      "itemUse": {
+        "itemId": "leaf-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-emboar",
+      "sourceFormKey": "pignite",
+      "targetFormKey": "emboar",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 36
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 36"
+    },
+    {
+      "id": "evo-empoleon",
+      "sourceFormKey": "prinplup",
+      "targetFormKey": "empoleon",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 36
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 36"
+    },
+    {
+      "id": "evo-escavalier",
+      "sourceFormKey": "karrablast",
+      "targetFormKey": "escavalier",
+      "method": "use-item",
+      "conditions": [
+        {
+          "kind": "party",
+          "requirement": {
+            "kind": "species",
+            "speciesId": "shelmet"
+          }
+        }
+      ],
+      "cancellable": true,
+      "designText": "use a Linking Cord while Shelmet is in the party",
+      "itemUse": {
+        "itemId": "linking-cord",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-espathra",
+      "sourceFormKey": "flittle",
+      "targetFormKey": "espathra",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 35
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 35"
+    },
+    {
+      "id": "evo-espeon",
+      "sourceFormKey": "eevee",
+      "targetFormKey": "espeon",
+      "method": "friendship",
+      "conditions": [
+        {
+          "kind": "friendship",
+          "minimum": 160
+        },
+        {
+          "kind": "time",
+          "phases": [
+            "dawn",
+            "day"
+          ]
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up; with friendship ≥ 160; during the day (dawn or day)"
+    },
+    {
+      "id": "evo-excadrill",
+      "sourceFormKey": "drilbur",
+      "targetFormKey": "excadrill",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 31
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 31"
+    },
+    {
+      "id": "evo-exeggutor",
+      "sourceFormKey": "exeggcute",
+      "targetFormKey": "exeggutor",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Leaf Stone",
+      "itemUse": {
+        "itemId": "leaf-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-exeggutor-alola",
+      "sourceFormKey": "exeggcute",
+      "targetFormKey": "exeggutor-alola",
+      "method": "use-item",
+      "conditions": [
+        {
+          "kind": "zone",
+          "zoneId": "tideglass"
+        }
+      ],
+      "cancellable": true,
+      "designText": "use the Leaf Stone while in Tideglass Archipelago",
+      "itemUse": {
+        "itemId": "leaf-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-exploud",
+      "sourceFormKey": "loudred",
+      "targetFormKey": "exploud",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 40
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 40"
+    },
+    {
+      "id": "evo-farigiraf",
+      "sourceFormKey": "girafarig",
+      "targetFormKey": "farigiraf",
+      "method": "level-up-move",
+      "conditions": [
+        {
+          "kind": "known-move",
+          "moveId": "twin-beam"
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up; while knowing Twin Beam"
+    },
+    {
+      "id": "evo-fearow",
+      "sourceFormKey": "spearow",
+      "targetFormKey": "fearow",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 20
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 20"
+    },
+    {
+      "id": "evo-feraligatr",
+      "sourceFormKey": "croconaw",
+      "targetFormKey": "feraligatr",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 30
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 30"
+    },
+    {
+      "id": "evo-ferrothorn",
+      "sourceFormKey": "ferroseed",
+      "targetFormKey": "ferrothorn",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 40
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 40"
+    },
+    {
+      "id": "evo-flaaffy",
+      "sourceFormKey": "mareep",
+      "targetFormKey": "flaaffy",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 15
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 15"
+    },
+    {
+      "id": "evo-flapple",
+      "sourceFormKey": "applin",
+      "targetFormKey": "flapple",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Tart Apple",
+      "itemUse": {
+        "itemId": "tart-apple",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-flareon",
+      "sourceFormKey": "eevee",
+      "targetFormKey": "flareon",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Fire Stone",
+      "itemUse": {
+        "itemId": "fire-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-fletchinder",
+      "sourceFormKey": "fletchling",
+      "targetFormKey": "fletchinder",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 17
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 17"
+    },
+    {
+      "id": "evo-floatzel",
+      "sourceFormKey": "buizel",
+      "targetFormKey": "floatzel",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 26
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 26"
+    },
+    {
+      "id": "evo-floette",
+      "sourceFormKey": "flabebe",
+      "targetFormKey": "floette",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 19
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 19"
+    },
+    {
+      "id": "evo-floragato",
+      "sourceFormKey": "sprigatito",
+      "targetFormKey": "floragato",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 16
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 16"
+    },
+    {
+      "id": "evo-florges",
+      "sourceFormKey": "floette",
+      "targetFormKey": "florges",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Shiny Stone",
+      "itemUse": {
+        "itemId": "shiny-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-flygon",
+      "sourceFormKey": "vibrava",
+      "targetFormKey": "flygon",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 45
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 45"
+    },
+    {
+      "id": "evo-forretress",
+      "sourceFormKey": "pineco",
+      "targetFormKey": "forretress",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 31
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 31"
+    },
+    {
+      "id": "evo-fraxure",
+      "sourceFormKey": "axew",
+      "targetFormKey": "fraxure",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 38
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 38"
+    },
+    {
+      "id": "evo-frogadier",
+      "sourceFormKey": "froakie",
+      "targetFormKey": "frogadier",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 16
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 16"
+    },
+    {
+      "id": "evo-froslass",
+      "sourceFormKey": "snorunt",
+      "targetFormKey": "froslass",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Dawn Stone",
+      "itemUse": {
+        "itemId": "dawn-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-frosmoth",
+      "sourceFormKey": "snom",
+      "targetFormKey": "frosmoth",
+      "method": "friendship",
+      "conditions": [
+        {
+          "kind": "friendship",
+          "minimum": 160
+        },
+        {
+          "kind": "time",
+          "phases": [
+            "dusk",
+            "night"
+          ]
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up; with friendship ≥ 160; during the night (dusk or night)"
+    },
+    {
+      "id": "evo-furret",
+      "sourceFormKey": "sentret",
+      "targetFormKey": "furret",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 15
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 15"
+    },
+    {
+      "id": "evo-gabite",
+      "sourceFormKey": "gible",
+      "targetFormKey": "gabite",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 24
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 24"
+    },
+    {
+      "id": "evo-gallade",
+      "sourceFormKey": "kirlia",
+      "targetFormKey": "gallade",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Dawn Stone",
+      "itemUse": {
+        "itemId": "dawn-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-galvantula",
+      "sourceFormKey": "joltik",
+      "targetFormKey": "galvantula",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 36
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 36"
+    },
+    {
+      "id": "evo-garbodor",
+      "sourceFormKey": "trubbish",
+      "targetFormKey": "garbodor",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 36
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 36"
+    },
+    {
+      "id": "evo-garchomp",
+      "sourceFormKey": "gabite",
+      "targetFormKey": "garchomp",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 48
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 48"
+    },
+    {
+      "id": "evo-gardevoir",
+      "sourceFormKey": "kirlia",
+      "targetFormKey": "gardevoir",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 30
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 30"
+    },
+    {
+      "id": "evo-garganacl",
+      "sourceFormKey": "naclstack",
+      "targetFormKey": "garganacl",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 38
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 38"
+    },
+    {
+      "id": "evo-gastrodon",
+      "sourceFormKey": "shellos",
+      "targetFormKey": "gastrodon",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 30
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 30"
+    },
+    {
+      "id": "evo-gengar",
+      "sourceFormKey": "haunter",
+      "targetFormKey": "gengar",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Linking Cord",
+      "itemUse": {
+        "itemId": "linking-cord",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-gholdengo",
+      "sourceFormKey": "gimmighoul",
+      "targetFormKey": "gholdengo",
+      "method": "use-item",
+      "conditions": [
+        {
+          "kind": "coins",
+          "itemId": "gimmighoul-coin",
+          "minimum": 999
+        }
+      ],
+      "cancellable": true,
+      "designText": "use 999 Gimmighoul Coins",
+      "itemUse": {
+        "itemId": "gimmighoul-coin",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-gigalith",
+      "sourceFormKey": "boldore",
+      "targetFormKey": "gigalith",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use a Linking Cord",
+      "itemUse": {
+        "itemId": "linking-cord",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-glaceon",
+      "sourceFormKey": "eevee",
+      "targetFormKey": "glaceon",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Ice Stone",
+      "itemUse": {
+        "itemId": "ice-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-glalie",
+      "sourceFormKey": "snorunt",
+      "targetFormKey": "glalie",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 42
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 42"
+    },
+    {
+      "id": "evo-glimmora",
+      "sourceFormKey": "glimmet",
+      "targetFormKey": "glimmora",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 35
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 35"
+    },
+    {
+      "id": "evo-gliscor",
+      "sourceFormKey": "gligar",
+      "targetFormKey": "gliscor",
+      "method": "use-item",
+      "conditions": [
+        {
+          "kind": "time",
+          "phases": [
+            "dusk",
+            "night"
+          ]
+        }
+      ],
+      "cancellable": true,
+      "designText": "use the Razor Fang at night (dusk or night)",
+      "itemUse": {
+        "itemId": "razor-fang",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-gloom",
+      "sourceFormKey": "oddish",
+      "targetFormKey": "gloom",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 21
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 21"
+    },
+    {
+      "id": "evo-gogoat",
+      "sourceFormKey": "skiddo",
+      "targetFormKey": "gogoat",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 32
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 32"
+    },
+    {
+      "id": "evo-golbat",
+      "sourceFormKey": "zubat",
+      "targetFormKey": "golbat",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 22
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 22"
+    },
+    {
+      "id": "evo-golduck",
+      "sourceFormKey": "psyduck",
+      "targetFormKey": "golduck",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 33
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 33"
+    },
+    {
+      "id": "evo-golem",
+      "sourceFormKey": "graveler",
+      "targetFormKey": "golem",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Linking Cord",
+      "itemUse": {
+        "itemId": "linking-cord",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-golem-alola",
+      "sourceFormKey": "graveler-alola",
+      "targetFormKey": "golem-alola",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use a Linking Cord",
+      "itemUse": {
+        "itemId": "linking-cord",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-golisopod",
+      "sourceFormKey": "wimpod",
+      "targetFormKey": "golisopod",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 30
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 30"
+    },
+    {
+      "id": "evo-golurk",
+      "sourceFormKey": "golett",
+      "targetFormKey": "golurk",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 43
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 43"
+    },
+    {
+      "id": "evo-goodra",
+      "sourceFormKey": "sliggoo",
+      "targetFormKey": "goodra",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 50
+        },
+        {
+          "kind": "weather",
+          "states": [
+            "rain"
+          ]
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 50; during rain"
+    },
+    {
+      "id": "evo-goodra-hisui",
+      "sourceFormKey": "sliggoo-hisui",
+      "targetFormKey": "goodra-hisui",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 50
+        },
+        {
+          "kind": "weather",
+          "states": [
+            "rain"
+          ]
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 50; during rain"
+    },
+    {
+      "id": "evo-gorebyss",
+      "sourceFormKey": "clamperl",
+      "targetFormKey": "gorebyss",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Deep Sea Scale",
+      "itemUse": {
+        "itemId": "deep-sea-scale",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-gothitelle",
+      "sourceFormKey": "gothorita",
+      "targetFormKey": "gothitelle",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 41
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 41"
+    },
+    {
+      "id": "evo-gothorita",
+      "sourceFormKey": "gothita",
+      "targetFormKey": "gothorita",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 32
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 32"
+    },
+    {
+      "id": "evo-gourgeist",
+      "sourceFormKey": "pumpkaboo",
+      "targetFormKey": "gourgeist",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use a Linking Cord; Pumpkaboo's size is preserved (this outcome: Average)",
+      "itemUse": {
+        "itemId": "linking-cord",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-gourgeist-large",
+      "sourceFormKey": "pumpkaboo-large",
+      "targetFormKey": "gourgeist-large",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use a Linking Cord; Pumpkaboo's size is preserved (this outcome: Large)",
+      "itemUse": {
+        "itemId": "linking-cord",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-gourgeist-small",
+      "sourceFormKey": "pumpkaboo-small",
+      "targetFormKey": "gourgeist-small",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use a Linking Cord; Pumpkaboo's size is preserved (this outcome: Small)",
+      "itemUse": {
+        "itemId": "linking-cord",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-gourgeist-super",
+      "sourceFormKey": "pumpkaboo-super",
+      "targetFormKey": "gourgeist-super",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use a Linking Cord; Pumpkaboo's size is preserved (this outcome: Super)",
+      "itemUse": {
+        "itemId": "linking-cord",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-grafaiai",
+      "sourceFormKey": "shroodle",
+      "targetFormKey": "grafaiai",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 28
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 28"
+    },
+    {
+      "id": "evo-granbull",
+      "sourceFormKey": "snubbull",
+      "targetFormKey": "granbull",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 23
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 23"
+    },
+    {
+      "id": "evo-grapploct",
+      "sourceFormKey": "clobbopus",
+      "targetFormKey": "grapploct",
+      "method": "level-up-move",
+      "conditions": [
+        {
+          "kind": "known-move",
+          "moveId": "taunt"
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up; while knowing Taunt"
+    },
+    {
+      "id": "evo-graveler",
+      "sourceFormKey": "geodude",
+      "targetFormKey": "graveler",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 25
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 25"
+    },
+    {
+      "id": "evo-graveler-alola",
+      "sourceFormKey": "geodude-alola",
+      "targetFormKey": "graveler-alola",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 25
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 25"
+    },
+    {
+      "id": "evo-greedent",
+      "sourceFormKey": "skwovet",
+      "targetFormKey": "greedent",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 24
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 24"
+    },
+    {
+      "id": "evo-greninja",
+      "sourceFormKey": "frogadier",
+      "targetFormKey": "greninja",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 36
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 36"
+    },
+    {
+      "id": "evo-grimmsnarl",
+      "sourceFormKey": "morgrem",
+      "targetFormKey": "grimmsnarl",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 42
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 42"
+    },
+    {
+      "id": "evo-grotle",
+      "sourceFormKey": "turtwig",
+      "targetFormKey": "grotle",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 18
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 18"
+    },
+    {
+      "id": "evo-grovyle",
+      "sourceFormKey": "treecko",
+      "targetFormKey": "grovyle",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 16
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 16"
+    },
+    {
+      "id": "evo-grumpig",
+      "sourceFormKey": "spoink",
+      "targetFormKey": "grumpig",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 32
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 32"
+    },
+    {
+      "id": "evo-gumshoos",
+      "sourceFormKey": "yungoos",
+      "targetFormKey": "gumshoos",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 20
+        },
+        {
+          "kind": "time",
+          "phases": [
+            "dawn",
+            "day"
+          ]
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 20; during the day (dawn or day)"
+    },
+    {
+      "id": "evo-gurdurr",
+      "sourceFormKey": "timburr",
+      "targetFormKey": "gurdurr",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 25
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 25"
+    },
+    {
+      "id": "evo-gyarados",
+      "sourceFormKey": "magikarp",
+      "targetFormKey": "gyarados",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 20
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 20"
+    },
+    {
+      "id": "evo-hakamo-o",
+      "sourceFormKey": "jangmo-o",
+      "targetFormKey": "hakamo-o",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 35
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 35"
+    },
+    {
+      "id": "evo-hariyama",
+      "sourceFormKey": "makuhita",
+      "targetFormKey": "hariyama",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 24
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 24"
+    },
+    {
+      "id": "evo-hatterene",
+      "sourceFormKey": "hattrem",
+      "targetFormKey": "hatterene",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 42
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 42"
+    },
+    {
+      "id": "evo-hattrem",
+      "sourceFormKey": "hatenna",
+      "targetFormKey": "hattrem",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 32
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 32"
+    },
+    {
+      "id": "evo-haunter",
+      "sourceFormKey": "gastly",
+      "targetFormKey": "haunter",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 25
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 25"
+    },
+    {
+      "id": "evo-haxorus",
+      "sourceFormKey": "fraxure",
+      "targetFormKey": "haxorus",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 48
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 48"
+    },
+    {
+      "id": "evo-heliolisk",
+      "sourceFormKey": "helioptile",
+      "targetFormKey": "heliolisk",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Sun Stone",
+      "itemUse": {
+        "itemId": "sun-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-herdier",
+      "sourceFormKey": "lillipup",
+      "targetFormKey": "herdier",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 16
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 16"
+    },
+    {
+      "id": "evo-hippowdon",
+      "sourceFormKey": "hippopotas",
+      "targetFormKey": "hippowdon",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 34
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 34"
+    },
+    {
+      "id": "evo-hitmonchan",
+      "sourceFormKey": "tyrogue",
+      "targetFormKey": "hitmonchan",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 20
+        },
+        {
+          "kind": "stat-compare",
+          "left": "atk",
+          "right": "def",
+          "relation": "less"
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 20; with Attack < Defense"
+    },
+    {
+      "id": "evo-hitmonlee",
+      "sourceFormKey": "tyrogue",
+      "targetFormKey": "hitmonlee",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 20
+        },
+        {
+          "kind": "stat-compare",
+          "left": "atk",
+          "right": "def",
+          "relation": "greater"
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 20; with Attack > Defense"
+    },
+    {
+      "id": "evo-hitmontop",
+      "sourceFormKey": "tyrogue",
+      "targetFormKey": "hitmontop",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 20
+        },
+        {
+          "kind": "stat-compare",
+          "left": "atk",
+          "right": "def",
+          "relation": "equal"
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 20; with Attack = Defense"
+    },
+    {
+      "id": "evo-honchkrow",
+      "sourceFormKey": "murkrow",
+      "targetFormKey": "honchkrow",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Dusk Stone",
+      "itemUse": {
+        "itemId": "dusk-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-houndoom",
+      "sourceFormKey": "houndour",
+      "targetFormKey": "houndoom",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 24
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 24"
+    },
+    {
+      "id": "evo-houndstone",
+      "sourceFormKey": "greavard",
+      "targetFormKey": "houndstone",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 30
+        },
+        {
+          "kind": "time",
+          "phases": [
+            "dusk",
+            "night"
+          ]
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 30; during the night (dusk or night)"
+    },
+    {
+      "id": "evo-huntail",
+      "sourceFormKey": "clamperl",
+      "targetFormKey": "huntail",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Deep Sea Tooth",
+      "itemUse": {
+        "itemId": "deep-sea-tooth",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-hydrapple",
+      "sourceFormKey": "dipplin",
+      "targetFormKey": "hydrapple",
+      "method": "level-up-move",
+      "conditions": [
+        {
+          "kind": "known-move",
+          "moveId": "dragon-pulse"
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up while knowing Dragon Pulse"
+    },
+    {
+      "id": "evo-hydreigon",
+      "sourceFormKey": "zweilous",
+      "targetFormKey": "hydreigon",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 64
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 64"
+    },
+    {
+      "id": "evo-hypno",
+      "sourceFormKey": "drowzee",
+      "targetFormKey": "hypno",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 26
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 26"
+    },
+    {
+      "id": "evo-incineroar",
+      "sourceFormKey": "torracat",
+      "targetFormKey": "incineroar",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 34
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 34"
+    },
+    {
+      "id": "evo-infernape",
+      "sourceFormKey": "monferno",
+      "targetFormKey": "infernape",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 36
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 36"
+    },
+    {
+      "id": "evo-inteleon",
+      "sourceFormKey": "drizzile",
+      "targetFormKey": "inteleon",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 35
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 35"
+    },
+    {
+      "id": "evo-ivysaur",
+      "sourceFormKey": "bulbasaur",
+      "targetFormKey": "ivysaur",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 16
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 16"
+    },
+    {
+      "id": "evo-jellicent",
+      "sourceFormKey": "frillish",
+      "targetFormKey": "jellicent",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 40
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 40"
+    },
+    {
+      "id": "evo-jigglypuff",
+      "sourceFormKey": "igglybuff",
+      "targetFormKey": "jigglypuff",
+      "method": "friendship",
+      "conditions": [
+        {
+          "kind": "friendship",
+          "minimum": 160
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up; with friendship ≥ 160"
+    },
+    {
+      "id": "evo-jolteon",
+      "sourceFormKey": "eevee",
+      "targetFormKey": "jolteon",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Thunder Stone",
+      "itemUse": {
+        "itemId": "thunder-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-jumpluff",
+      "sourceFormKey": "skiploom",
+      "targetFormKey": "jumpluff",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 27
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 27"
+    },
+    {
+      "id": "evo-jynx",
+      "sourceFormKey": "smoochum",
+      "targetFormKey": "jynx",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 30
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 30"
+    },
+    {
+      "id": "evo-kabutops",
+      "sourceFormKey": "kabuto",
+      "targetFormKey": "kabutops",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 40
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 40"
+    },
+    {
+      "id": "evo-kadabra",
+      "sourceFormKey": "abra",
+      "targetFormKey": "kadabra",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 16
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 16"
+    },
+    {
+      "id": "evo-kakuna",
+      "sourceFormKey": "weedle",
+      "targetFormKey": "kakuna",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 7
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 7"
+    },
+    {
+      "id": "evo-kilowattrel",
+      "sourceFormKey": "wattrel",
+      "targetFormKey": "kilowattrel",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 25
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 25"
+    },
+    {
+      "id": "evo-kingambit",
+      "sourceFormKey": "bisharp",
+      "targetFormKey": "kingambit",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "party",
+          "requirement": {
+            "kind": "leader",
+            "speciesId": "bisharp"
+          }
+        },
+        {
+          "kind": "defeated-species",
+          "speciesId": "bisharp",
+          "count": 3
+        }
+      ],
+      "cancellable": true,
+      "designText": "defeat 3 Bisharp with Bisharp leading the party, then level up"
+    },
+    {
+      "id": "evo-kingdra",
+      "sourceFormKey": "seadra",
+      "targetFormKey": "kingdra",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Dragon Scale",
+      "itemUse": {
+        "itemId": "dragon-scale",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-kingler",
+      "sourceFormKey": "krabby",
+      "targetFormKey": "kingler",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 28
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 28"
+    },
+    {
+      "id": "evo-kirlia",
+      "sourceFormKey": "ralts",
+      "targetFormKey": "kirlia",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 20
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 20"
+    },
+    {
+      "id": "evo-klang",
+      "sourceFormKey": "klink",
+      "targetFormKey": "klang",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 38
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 38"
+    },
+    {
+      "id": "evo-kleavor",
+      "sourceFormKey": "scyther",
+      "targetFormKey": "kleavor",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Black Augurite",
+      "itemUse": {
+        "itemId": "black-augurite",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-klinklang",
+      "sourceFormKey": "klang",
+      "targetFormKey": "klinklang",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 49
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 49"
+    },
+    {
+      "id": "evo-kommo-o",
+      "sourceFormKey": "hakamo-o",
+      "targetFormKey": "kommo-o",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 45
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 45"
+    },
+    {
+      "id": "evo-kricketune",
+      "sourceFormKey": "kricketot",
+      "targetFormKey": "kricketune",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 10
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 10"
+    },
+    {
+      "id": "evo-krokorok",
+      "sourceFormKey": "sandile",
+      "targetFormKey": "krokorok",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 29
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 29"
+    },
+    {
+      "id": "evo-krookodile",
+      "sourceFormKey": "krokorok",
+      "targetFormKey": "krookodile",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 40
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 40"
+    },
+    {
+      "id": "evo-lairon",
+      "sourceFormKey": "aron",
+      "targetFormKey": "lairon",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 32
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 32"
+    },
+    {
+      "id": "evo-lampent",
+      "sourceFormKey": "litwick",
+      "targetFormKey": "lampent",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 41
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 41"
+    },
+    {
+      "id": "evo-lanturn",
+      "sourceFormKey": "chinchou",
+      "targetFormKey": "lanturn",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 27
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 27"
+    },
+    {
+      "id": "evo-leafeon",
+      "sourceFormKey": "eevee",
+      "targetFormKey": "leafeon",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Leaf Stone",
+      "itemUse": {
+        "itemId": "leaf-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-leavanny",
+      "sourceFormKey": "swadloon",
+      "targetFormKey": "leavanny",
+      "method": "friendship",
+      "conditions": [
+        {
+          "kind": "friendship",
+          "minimum": 220
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up; with friendship ≥ 220"
+    },
+    {
+      "id": "evo-ledian",
+      "sourceFormKey": "ledyba",
+      "targetFormKey": "ledian",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 18
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 18"
+    },
+    {
+      "id": "evo-lickilicky",
+      "sourceFormKey": "lickitung",
+      "targetFormKey": "lickilicky",
+      "method": "level-up-move",
+      "conditions": [
+        {
+          "kind": "known-move",
+          "moveId": "rollout"
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up; while knowing Rollout"
+    },
+    {
+      "id": "evo-liepard",
+      "sourceFormKey": "purrloin",
+      "targetFormKey": "liepard",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 20
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 20"
+    },
+    {
+      "id": "evo-lilligant",
+      "sourceFormKey": "petilil",
+      "targetFormKey": "lilligant",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Sun Stone",
+      "itemUse": {
+        "itemId": "sun-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-lilligant-hisui",
+      "sourceFormKey": "petilil",
+      "targetFormKey": "lilligant-hisui",
+      "method": "use-item",
+      "conditions": [
+        {
+          "kind": "zone",
+          "zoneId": "sunscar"
+        }
+      ],
+      "cancellable": true,
+      "designText": "use the Sun Stone while in Sunscar Badlands",
+      "itemUse": {
+        "itemId": "sun-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-linoone",
+      "sourceFormKey": "zigzagoon",
+      "targetFormKey": "linoone",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 20
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 20"
+    },
+    {
+      "id": "evo-linoone-galar",
+      "sourceFormKey": "zigzagoon-galar",
+      "targetFormKey": "linoone-galar",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 20
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 20"
+    },
+    {
+      "id": "evo-lokix",
+      "sourceFormKey": "nymble",
+      "targetFormKey": "lokix",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 24
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 24"
+    },
+    {
+      "id": "evo-lombre",
+      "sourceFormKey": "lotad",
+      "targetFormKey": "lombre",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 14
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 14"
+    },
+    {
+      "id": "evo-lopunny",
+      "sourceFormKey": "buneary",
+      "targetFormKey": "lopunny",
+      "method": "friendship",
+      "conditions": [
+        {
+          "kind": "friendship",
+          "minimum": 160
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up; with friendship ≥ 160"
+    },
+    {
+      "id": "evo-loudred",
+      "sourceFormKey": "whismur",
+      "targetFormKey": "loudred",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 20
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 20"
+    },
+    {
+      "id": "evo-lucario",
+      "sourceFormKey": "riolu",
+      "targetFormKey": "lucario",
+      "method": "friendship",
+      "conditions": [
+        {
+          "kind": "friendship",
+          "minimum": 160
+        },
+        {
+          "kind": "time",
+          "phases": [
+            "dawn",
+            "day"
+          ]
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up; with friendship ≥ 160; during the day (dawn or day)"
+    },
+    {
+      "id": "evo-ludicolo",
+      "sourceFormKey": "lombre",
+      "targetFormKey": "ludicolo",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Water Stone",
+      "itemUse": {
+        "itemId": "water-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-lumineon",
+      "sourceFormKey": "finneon",
+      "targetFormKey": "lumineon",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 31
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 31"
+    },
+    {
+      "id": "evo-lunala",
+      "sourceFormKey": "cosmoem",
+      "targetFormKey": "lunala",
+      "method": "choice",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 53
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 53; the player chooses Solgaleo or Lunala at the prompt",
+      "choiceGroup": {
+        "id": "cosmoem-level-53",
+        "options": [
+          "solgaleo",
+          "lunala"
+        ]
+      },
+      "uniqueSlotRule": "fills-if-free"
+    },
+    {
+      "id": "evo-lurantis",
+      "sourceFormKey": "fomantis",
+      "targetFormKey": "lurantis",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 34
+        },
+        {
+          "kind": "time",
+          "phases": [
+            "dawn",
+            "day"
+          ]
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 34; during the day (dawn or day)"
+    },
+    {
+      "id": "evo-luxio",
+      "sourceFormKey": "shinx",
+      "targetFormKey": "luxio",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 15
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 15"
+    },
+    {
+      "id": "evo-luxray",
+      "sourceFormKey": "luxio",
+      "targetFormKey": "luxray",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 30
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 30"
+    },
+    {
+      "id": "evo-lycanroc",
+      "sourceFormKey": "rockruff",
+      "targetFormKey": "lycanroc",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 25
+        },
+        {
+          "kind": "time",
+          "phases": [
+            "dawn",
+            "day"
+          ]
+        },
+        {
+          "kind": "ability",
+          "abilityId": "own-tempo",
+          "present": false
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 25 during the day (dawn or day); pre-evolution is Rockruff without Own Tempo"
+    },
+    {
+      "id": "evo-lycanroc-dusk",
+      "sourceFormKey": "rockruff",
+      "targetFormKey": "lycanroc-dusk",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 25
+        },
+        {
+          "kind": "time",
+          "phases": [
+            "dusk"
+          ]
+        },
+        {
+          "kind": "ability",
+          "abilityId": "own-tempo",
+          "present": true
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 25 at dusk; pre-evolution is Rockruff with Own Tempo"
+    },
+    {
+      "id": "evo-lycanroc-midnight",
+      "sourceFormKey": "rockruff",
+      "targetFormKey": "lycanroc-midnight",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 25
+        },
+        {
+          "kind": "time",
+          "phases": [
+            "dusk",
+            "night"
+          ]
+        },
+        {
+          "kind": "ability",
+          "abilityId": "own-tempo",
+          "present": false
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 25 during the night (dusk or night); pre-evolution is Rockruff without Own Tempo"
+    },
+    {
+      "id": "evo-mabosstiff",
+      "sourceFormKey": "maschiff",
+      "targetFormKey": "mabosstiff",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 30
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 30"
+    },
+    {
+      "id": "evo-machamp",
+      "sourceFormKey": "machoke",
+      "targetFormKey": "machamp",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Linking Cord",
+      "itemUse": {
+        "itemId": "linking-cord",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-machoke",
+      "sourceFormKey": "machop",
+      "targetFormKey": "machoke",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 28
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 28"
+    },
+    {
+      "id": "evo-magcargo",
+      "sourceFormKey": "slugma",
+      "targetFormKey": "magcargo",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 38
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 38"
+    },
+    {
+      "id": "evo-magmar",
+      "sourceFormKey": "magby",
+      "targetFormKey": "magmar",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 30
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 30"
+    },
+    {
+      "id": "evo-magmortar",
+      "sourceFormKey": "magmar",
+      "targetFormKey": "magmortar",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Magmarizer",
+      "itemUse": {
+        "itemId": "magmarizer",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-magneton",
+      "sourceFormKey": "magnemite",
+      "targetFormKey": "magneton",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 30
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 30"
+    },
+    {
+      "id": "evo-magnezone",
+      "sourceFormKey": "magneton",
+      "targetFormKey": "magnezone",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Thunder Stone",
+      "itemUse": {
+        "itemId": "thunder-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-malamar",
+      "sourceFormKey": "inkay",
+      "targetFormKey": "malamar",
+      "method": "level-up-move",
+      "conditions": [
+        {
+          "kind": "known-move",
+          "moveId": "topsy-turvy"
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up while knowing Topsy-Turvy"
+    },
+    {
+      "id": "evo-mamoswine",
+      "sourceFormKey": "piloswine",
+      "targetFormKey": "mamoswine",
+      "method": "level-up-move",
+      "conditions": [
+        {
+          "kind": "known-move",
+          "moveId": "ancient-power"
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up; while knowing Ancient Power"
+    },
+    {
+      "id": "evo-mandibuzz",
+      "sourceFormKey": "vullaby",
+      "targetFormKey": "mandibuzz",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 54
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 54"
+    },
+    {
+      "id": "evo-manectric",
+      "sourceFormKey": "electrike",
+      "targetFormKey": "manectric",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 26
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 26"
+    },
+    {
+      "id": "evo-mantine",
+      "sourceFormKey": "mantyke",
+      "targetFormKey": "mantine",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "party",
+          "requirement": {
+            "kind": "species",
+            "speciesId": "remoraid"
+          }
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up; with Remoraid in the party"
+    },
+    {
+      "id": "evo-marill",
+      "sourceFormKey": "azurill",
+      "targetFormKey": "marill",
+      "method": "friendship",
+      "conditions": [
+        {
+          "kind": "friendship",
+          "minimum": 160
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up; with friendship ≥ 160"
+    },
+    {
+      "id": "evo-marowak",
+      "sourceFormKey": "cubone",
+      "targetFormKey": "marowak",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 28
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 28"
+    },
+    {
+      "id": "evo-marowak-alola",
+      "sourceFormKey": "cubone",
+      "targetFormKey": "marowak-alola",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 28
+        },
+        {
+          "kind": "time",
+          "phases": [
+            "dusk",
+            "night"
+          ]
+        },
+        {
+          "kind": "zone",
+          "zoneId": "tideglass"
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 28; during the night (dusk or night); while in Tideglass Archipelago"
+    },
+    {
+      "id": "evo-marshtomp",
+      "sourceFormKey": "mudkip",
+      "targetFormKey": "marshtomp",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 16
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 16"
+    },
+    {
+      "id": "evo-masquerain",
+      "sourceFormKey": "surskit",
+      "targetFormKey": "masquerain",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 22
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 22"
+    },
+    {
+      "id": "evo-maushold",
+      "sourceFormKey": "tandemaus",
+      "targetFormKey": "maushold",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 25
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 25"
+    },
+    {
+      "id": "evo-medicham",
+      "sourceFormKey": "meditite",
+      "targetFormKey": "medicham",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 37
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 37"
+    },
+    {
+      "id": "evo-meganium",
+      "sourceFormKey": "bayleef",
+      "targetFormKey": "meganium",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 32
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 32"
+    },
+    {
+      "id": "evo-melmetal",
+      "sourceFormKey": "meltan",
+      "targetFormKey": "melmetal",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Meltan Candy quest item",
+      "itemUse": {
+        "itemId": "meltan-candy",
+        "consumed": true
+      },
+      "uniqueSlotRule": "fills-if-free"
+    },
+    {
+      "id": "evo-meowscarada",
+      "sourceFormKey": "floragato",
+      "targetFormKey": "meowscarada",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 36
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 36"
+    },
+    {
+      "id": "evo-meowstic",
+      "sourceFormKey": "espurr",
+      "targetFormKey": "meowstic",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 25
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 25"
+    },
+    {
+      "id": "evo-metagross",
+      "sourceFormKey": "metang",
+      "targetFormKey": "metagross",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 45
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 45"
+    },
+    {
+      "id": "evo-metang",
+      "sourceFormKey": "beldum",
+      "targetFormKey": "metang",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 20
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 20"
+    },
+    {
+      "id": "evo-metapod",
+      "sourceFormKey": "caterpie",
+      "targetFormKey": "metapod",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 7
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 7"
+    },
+    {
+      "id": "evo-mienshao",
+      "sourceFormKey": "mienfoo",
+      "targetFormKey": "mienshao",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 50
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 50"
+    },
+    {
+      "id": "evo-mightyena",
+      "sourceFormKey": "poochyena",
+      "targetFormKey": "mightyena",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 18
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 18"
+    },
+    {
+      "id": "evo-milotic",
+      "sourceFormKey": "feebas",
+      "targetFormKey": "milotic",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Prism Scale",
+      "itemUse": {
+        "itemId": "prism-scale",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-mismagius",
+      "sourceFormKey": "misdreavus",
+      "targetFormKey": "mismagius",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Dusk Stone",
+      "itemUse": {
+        "itemId": "dusk-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-monferno",
+      "sourceFormKey": "chimchar",
+      "targetFormKey": "monferno",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 14
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 14"
+    },
+    {
+      "id": "evo-morgrem",
+      "sourceFormKey": "impidimp",
+      "targetFormKey": "morgrem",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 32
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 32"
+    },
+    {
+      "id": "evo-mothim",
+      "sourceFormKey": "burmy",
+      "targetFormKey": "mothim",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 20
+        },
+        {
+          "kind": "gender",
+          "gender": "male"
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 20; pre-evolution is male"
+    },
+    {
+      "id": "evo-mr-mime",
+      "sourceFormKey": "mime-jr",
+      "targetFormKey": "mr-mime",
+      "method": "level-up-move",
+      "conditions": [
+        {
+          "kind": "known-move",
+          "moveId": "mimic"
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up; while knowing Mimic"
+    },
+    {
+      "id": "evo-mr-mime-galar",
+      "sourceFormKey": "mime-jr",
+      "targetFormKey": "mr-mime-galar",
+      "method": "level-up-move",
+      "conditions": [
+        {
+          "kind": "known-move",
+          "moveId": "mimic"
+        },
+        {
+          "kind": "zone",
+          "zoneId": "frostveil"
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up; while knowing Mimic; while in Frostveil Highlands"
+    },
+    {
+      "id": "evo-mr-rime",
+      "sourceFormKey": "mr-mime-galar",
+      "targetFormKey": "mr-rime",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 42
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 42"
+    },
+    {
+      "id": "evo-mudsdale",
+      "sourceFormKey": "mudbray",
+      "targetFormKey": "mudsdale",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 30
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 30"
+    },
+    {
+      "id": "evo-muk",
+      "sourceFormKey": "grimer",
+      "targetFormKey": "muk",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 38
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 38"
+    },
+    {
+      "id": "evo-muk-alola",
+      "sourceFormKey": "grimer-alola",
+      "targetFormKey": "muk-alola",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 38
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 38"
+    },
+    {
+      "id": "evo-musharna",
+      "sourceFormKey": "munna",
+      "targetFormKey": "musharna",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Moon Stone",
+      "itemUse": {
+        "itemId": "moon-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-naclstack",
+      "sourceFormKey": "nacli",
+      "targetFormKey": "naclstack",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 24
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 24"
+    },
+    {
+      "id": "evo-naganadel",
+      "sourceFormKey": "poipole",
+      "targetFormKey": "naganadel",
+      "method": "level-up-move",
+      "conditions": [
+        {
+          "kind": "known-move",
+          "moveId": "dragon-pulse"
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up; while knowing Dragon Pulse"
+    },
+    {
+      "id": "evo-nidoking",
+      "sourceFormKey": "nidorino",
+      "targetFormKey": "nidoking",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Moon Stone",
+      "itemUse": {
+        "itemId": "moon-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-nidoqueen",
+      "sourceFormKey": "nidorina",
+      "targetFormKey": "nidoqueen",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Moon Stone",
+      "itemUse": {
+        "itemId": "moon-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-nidorina",
+      "sourceFormKey": "nidoran-f",
+      "targetFormKey": "nidorina",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 16
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 16"
+    },
+    {
+      "id": "evo-nidorino",
+      "sourceFormKey": "nidoran-m",
+      "targetFormKey": "nidorino",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 16
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 16"
+    },
+    {
+      "id": "evo-ninetales",
+      "sourceFormKey": "vulpix",
+      "targetFormKey": "ninetales",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Fire Stone",
+      "itemUse": {
+        "itemId": "fire-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-ninetales-alola",
+      "sourceFormKey": "vulpix-alola",
+      "targetFormKey": "ninetales-alola",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Ice Stone",
+      "itemUse": {
+        "itemId": "ice-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-ninjask",
+      "sourceFormKey": "nincada",
+      "targetFormKey": "ninjask",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 20
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 20"
+    },
+    {
+      "id": "evo-noctowl",
+      "sourceFormKey": "hoothoot",
+      "targetFormKey": "noctowl",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 20
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 20"
+    },
+    {
+      "id": "evo-noivern",
+      "sourceFormKey": "noibat",
+      "targetFormKey": "noivern",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 48
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 48"
+    },
+    {
+      "id": "evo-nuzleaf",
+      "sourceFormKey": "seedot",
+      "targetFormKey": "nuzleaf",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 14
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 14"
+    },
+    {
+      "id": "evo-obstagoon",
+      "sourceFormKey": "linoone-galar",
+      "targetFormKey": "obstagoon",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 35
+        },
+        {
+          "kind": "time",
+          "phases": [
+            "dusk",
+            "night"
+          ]
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 35; during the night (dusk or night)"
+    },
+    {
+      "id": "evo-octillery",
+      "sourceFormKey": "remoraid",
+      "targetFormKey": "octillery",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 25
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 25"
+    },
+    {
+      "id": "evo-oinkologne",
+      "sourceFormKey": "lechonk",
+      "targetFormKey": "oinkologne",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 18
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 18"
+    },
+    {
+      "id": "evo-omastar",
+      "sourceFormKey": "omanyte",
+      "targetFormKey": "omastar",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 40
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 40"
+    },
+    {
+      "id": "evo-orbeetle",
+      "sourceFormKey": "dottler",
+      "targetFormKey": "orbeetle",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 30
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 30"
+    },
+    {
+      "id": "evo-overqwil",
+      "sourceFormKey": "qwilfish-hisui",
+      "targetFormKey": "overqwil",
+      "method": "level-up-move",
+      "conditions": [
+        {
+          "kind": "known-move",
+          "moveId": "barb-barrage"
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up while knowing Barb Barrage"
+    },
+    {
+      "id": "evo-palafin",
+      "sourceFormKey": "finizen",
+      "targetFormKey": "palafin",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 38
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 38"
+    },
+    {
+      "id": "evo-palossand",
+      "sourceFormKey": "sandygast",
+      "targetFormKey": "palossand",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 42
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 42"
+    },
+    {
+      "id": "evo-palpitoad",
+      "sourceFormKey": "tympole",
+      "targetFormKey": "palpitoad",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 25
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 25"
+    },
+    {
+      "id": "evo-pangoro",
+      "sourceFormKey": "pancham",
+      "targetFormKey": "pangoro",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 32
+        },
+        {
+          "kind": "party",
+          "requirement": {
+            "kind": "type",
+            "typeId": "dark"
+          }
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 32; with a Dark-type Pokémon in the party"
+    },
+    {
+      "id": "evo-parasect",
+      "sourceFormKey": "paras",
+      "targetFormKey": "parasect",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 24
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 24"
+    },
+    {
+      "id": "evo-pawmo",
+      "sourceFormKey": "pawmi",
+      "targetFormKey": "pawmo",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 18
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 18"
+    },
+    {
+      "id": "evo-pawmot",
+      "sourceFormKey": "pawmo",
+      "targetFormKey": "pawmot",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "steps",
+          "minimum": 1000,
+          "inParty": true
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up after 1,000 steps with the Pokémon in the party"
+    },
+    {
+      "id": "evo-pelipper",
+      "sourceFormKey": "wingull",
+      "targetFormKey": "pelipper",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 25
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 25"
+    },
+    {
+      "id": "evo-perrserker",
+      "sourceFormKey": "meowth-galar",
+      "targetFormKey": "perrserker",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 28
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 28"
+    },
+    {
+      "id": "evo-persian",
+      "sourceFormKey": "meowth",
+      "targetFormKey": "persian",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 28
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 28"
+    },
+    {
+      "id": "evo-persian-alola",
+      "sourceFormKey": "meowth-alola",
+      "targetFormKey": "persian-alola",
+      "method": "friendship",
+      "conditions": [
+        {
+          "kind": "friendship",
+          "minimum": 160
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up; with friendship ≥ 160"
+    },
+    {
+      "id": "evo-pidgeot",
+      "sourceFormKey": "pidgeotto",
+      "targetFormKey": "pidgeot",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 36
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 36"
+    },
+    {
+      "id": "evo-pidgeotto",
+      "sourceFormKey": "pidgey",
+      "targetFormKey": "pidgeotto",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 18
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 18"
+    },
+    {
+      "id": "evo-pignite",
+      "sourceFormKey": "tepig",
+      "targetFormKey": "pignite",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 17
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 17"
+    },
+    {
+      "id": "evo-pikachu",
+      "sourceFormKey": "pichu",
+      "targetFormKey": "pikachu",
+      "method": "friendship",
+      "conditions": [
+        {
+          "kind": "friendship",
+          "minimum": 220
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up; with friendship ≥ 220"
+    },
+    {
+      "id": "evo-piloswine",
+      "sourceFormKey": "swinub",
+      "targetFormKey": "piloswine",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 33
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 33"
+    },
+    {
+      "id": "evo-politoed",
+      "sourceFormKey": "poliwhirl",
+      "targetFormKey": "politoed",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the King’s Rock",
+      "itemUse": {
+        "itemId": "kings-rock",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-poliwhirl",
+      "sourceFormKey": "poliwag",
+      "targetFormKey": "poliwhirl",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 25
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 25"
+    },
+    {
+      "id": "evo-poliwrath",
+      "sourceFormKey": "poliwhirl",
+      "targetFormKey": "poliwrath",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Water Stone",
+      "itemUse": {
+        "itemId": "water-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-polteageist",
+      "sourceFormKey": "sinistea",
+      "targetFormKey": "polteageist",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Cracked Pot",
+      "itemUse": {
+        "itemId": "cracked-pot",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-porygon-z",
+      "sourceFormKey": "porygon2",
+      "targetFormKey": "porygon-z",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Dubious Disc",
+      "itemUse": {
+        "itemId": "dubious-disc",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-porygon2",
+      "sourceFormKey": "porygon",
+      "targetFormKey": "porygon2",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Upgrade",
+      "itemUse": {
+        "itemId": "up-grade",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-primarina",
+      "sourceFormKey": "brionne",
+      "targetFormKey": "primarina",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 34
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 34"
+    },
+    {
+      "id": "evo-primeape",
+      "sourceFormKey": "mankey",
+      "targetFormKey": "primeape",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 28
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 28"
+    },
+    {
+      "id": "evo-prinplup",
+      "sourceFormKey": "piplup",
+      "targetFormKey": "prinplup",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 16
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 16"
+    },
+    {
+      "id": "evo-probopass",
+      "sourceFormKey": "nosepass",
+      "targetFormKey": "probopass",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Thunder Stone",
+      "itemUse": {
+        "itemId": "thunder-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-pupitar",
+      "sourceFormKey": "larvitar",
+      "targetFormKey": "pupitar",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 30
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 30"
+    },
+    {
+      "id": "evo-purugly",
+      "sourceFormKey": "glameow",
+      "targetFormKey": "purugly",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 38
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 38"
+    },
+    {
+      "id": "evo-pyroar",
+      "sourceFormKey": "litleo",
+      "targetFormKey": "pyroar",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 35
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 35"
+    },
+    {
+      "id": "evo-quagsire",
+      "sourceFormKey": "wooper",
+      "targetFormKey": "quagsire",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 20
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 20"
+    },
+    {
+      "id": "evo-quaquaval",
+      "sourceFormKey": "quaxwell",
+      "targetFormKey": "quaquaval",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 36
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 36"
+    },
+    {
+      "id": "evo-quaxwell",
+      "sourceFormKey": "quaxly",
+      "targetFormKey": "quaxwell",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 16
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 16"
+    },
+    {
+      "id": "evo-quilava",
+      "sourceFormKey": "cyndaquil",
+      "targetFormKey": "quilava",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 14
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 14"
+    },
+    {
+      "id": "evo-quilladin",
+      "sourceFormKey": "chespin",
+      "targetFormKey": "quilladin",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 16
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 16"
+    },
+    {
+      "id": "evo-raboot",
+      "sourceFormKey": "scorbunny",
+      "targetFormKey": "raboot",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 16
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 16"
+    },
+    {
+      "id": "evo-rabsca",
+      "sourceFormKey": "rellor",
+      "targetFormKey": "rabsca",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "steps",
+          "minimum": 1000,
+          "inParty": true
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up after 1,000 steps with the Pokémon in the party"
+    },
+    {
+      "id": "evo-raichu",
+      "sourceFormKey": "pikachu",
+      "targetFormKey": "raichu",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Thunder Stone",
+      "itemUse": {
+        "itemId": "thunder-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-raichu-alola",
+      "sourceFormKey": "pikachu",
+      "targetFormKey": "raichu-alola",
+      "method": "use-item",
+      "conditions": [
+        {
+          "kind": "zone",
+          "zoneId": "tideglass"
+        }
+      ],
+      "cancellable": true,
+      "designText": "use the Thunder Stone while in Tideglass Archipelago",
+      "itemUse": {
+        "itemId": "thunder-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-rampardos",
+      "sourceFormKey": "cranidos",
+      "targetFormKey": "rampardos",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 30
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 30"
+    },
+    {
+      "id": "evo-rapidash",
+      "sourceFormKey": "ponyta",
+      "targetFormKey": "rapidash",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 40
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 40"
+    },
+    {
+      "id": "evo-rapidash-galar",
+      "sourceFormKey": "ponyta-galar",
+      "targetFormKey": "rapidash-galar",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 40
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 40"
+    },
+    {
+      "id": "evo-raticate",
+      "sourceFormKey": "rattata",
+      "targetFormKey": "raticate",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 20
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 20"
+    },
+    {
+      "id": "evo-raticate-alola",
+      "sourceFormKey": "rattata-alola",
+      "targetFormKey": "raticate-alola",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 20
+        },
+        {
+          "kind": "time",
+          "phases": [
+            "dusk",
+            "night"
+          ]
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 20; during the night (dusk or night)"
+    },
+    {
+      "id": "evo-reuniclus",
+      "sourceFormKey": "duosion",
+      "targetFormKey": "reuniclus",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 41
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 41"
+    },
+    {
+      "id": "evo-revavroom",
+      "sourceFormKey": "varoom",
+      "targetFormKey": "revavroom",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 40
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 40"
+    },
+    {
+      "id": "evo-rhydon",
+      "sourceFormKey": "rhyhorn",
+      "targetFormKey": "rhydon",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 42
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 42"
+    },
+    {
+      "id": "evo-rhyperior",
+      "sourceFormKey": "rhydon",
+      "targetFormKey": "rhyperior",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Protector",
+      "itemUse": {
+        "itemId": "protector",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-ribombee",
+      "sourceFormKey": "cutiefly",
+      "targetFormKey": "ribombee",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 25
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 25"
+    },
+    {
+      "id": "evo-rillaboom",
+      "sourceFormKey": "thwackey",
+      "targetFormKey": "rillaboom",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 35
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 35"
+    },
+    {
+      "id": "evo-roselia",
+      "sourceFormKey": "budew",
+      "targetFormKey": "roselia",
+      "method": "friendship",
+      "conditions": [
+        {
+          "kind": "friendship",
+          "minimum": 160
+        },
+        {
+          "kind": "time",
+          "phases": [
+            "dawn",
+            "day"
+          ]
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up; with friendship ≥ 160; during the day (dawn or day)"
+    },
+    {
+      "id": "evo-roserade",
+      "sourceFormKey": "roselia",
+      "targetFormKey": "roserade",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Shiny Stone",
+      "itemUse": {
+        "itemId": "shiny-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-runerigus",
+      "sourceFormKey": "yamask-galar",
+      "targetFormKey": "runerigus",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "zone",
+          "zoneId": "wayfarer"
+        },
+        {
+          "kind": "damage-taken",
+          "minimum": 49,
+          "zoneId": "wayfarer",
+          "site": "written-stair"
+        }
+      ],
+      "cancellable": true,
+      "designText": "take a single hit of at least 49 damage at the Written Stair in Wayfarer Ruins, then level up"
+    },
+    {
+      "id": "evo-salamence",
+      "sourceFormKey": "shelgon",
+      "targetFormKey": "salamence",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 50
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 50"
+    },
+    {
+      "id": "evo-salazzle",
+      "sourceFormKey": "salandit",
+      "targetFormKey": "salazzle",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 33
+        },
+        {
+          "kind": "gender",
+          "gender": "female"
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 33; pre-evolution is female"
+    },
+    {
+      "id": "evo-samurott",
+      "sourceFormKey": "dewott",
+      "targetFormKey": "samurott",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 36
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 36"
+    },
+    {
+      "id": "evo-samurott-hisui",
+      "sourceFormKey": "dewott",
+      "targetFormKey": "samurott-hisui",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 36
+        },
+        {
+          "kind": "zone",
+          "zoneId": "mirewood"
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 36; while in Mirewood Basin"
+    },
+    {
+      "id": "evo-sandaconda",
+      "sourceFormKey": "silicobra",
+      "targetFormKey": "sandaconda",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 36
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 36"
+    },
+    {
+      "id": "evo-sandslash",
+      "sourceFormKey": "sandshrew",
+      "targetFormKey": "sandslash",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 22
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 22"
+    },
+    {
+      "id": "evo-sandslash-alola",
+      "sourceFormKey": "sandshrew-alola",
+      "targetFormKey": "sandslash-alola",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Ice Stone",
+      "itemUse": {
+        "itemId": "ice-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-sawsbuck",
+      "sourceFormKey": "deerling",
+      "targetFormKey": "sawsbuck",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 34
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 34"
+    },
+    {
+      "id": "evo-sceptile",
+      "sourceFormKey": "grovyle",
+      "targetFormKey": "sceptile",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 36
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 36"
+    },
+    {
+      "id": "evo-scizor",
+      "sourceFormKey": "scyther",
+      "targetFormKey": "scizor",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Metal Coat",
+      "itemUse": {
+        "itemId": "metal-coat",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-scolipede",
+      "sourceFormKey": "whirlipede",
+      "targetFormKey": "scolipede",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 30
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 30"
+    },
+    {
+      "id": "evo-scovillain",
+      "sourceFormKey": "capsakid",
+      "targetFormKey": "scovillain",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Fire Stone",
+      "itemUse": {
+        "itemId": "fire-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-scrafty",
+      "sourceFormKey": "scraggy",
+      "targetFormKey": "scrafty",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 39
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 39"
+    },
+    {
+      "id": "evo-seadra",
+      "sourceFormKey": "horsea",
+      "targetFormKey": "seadra",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 32
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 32"
+    },
+    {
+      "id": "evo-seaking",
+      "sourceFormKey": "goldeen",
+      "targetFormKey": "seaking",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 33
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 33"
+    },
+    {
+      "id": "evo-sealeo",
+      "sourceFormKey": "spheal",
+      "targetFormKey": "sealeo",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 32
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 32"
+    },
+    {
+      "id": "evo-seismitoad",
+      "sourceFormKey": "palpitoad",
+      "targetFormKey": "seismitoad",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 36
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 36"
+    },
+    {
+      "id": "evo-serperior",
+      "sourceFormKey": "servine",
+      "targetFormKey": "serperior",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 36
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 36"
+    },
+    {
+      "id": "evo-servine",
+      "sourceFormKey": "snivy",
+      "targetFormKey": "servine",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 17
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 17"
+    },
+    {
+      "id": "evo-sharpedo",
+      "sourceFormKey": "carvanha",
+      "targetFormKey": "sharpedo",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 30
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 30"
+    },
+    {
+      "id": "evo-shedinja",
+      "sourceFormKey": "nincada",
+      "targetFormKey": "shedinja",
+      "method": "special",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 20
+        },
+        {
+          "kind": "party",
+          "requirement": {
+            "kind": "free-slot"
+          }
+        }
+      ],
+      "cancellable": true,
+      "designText": "when Nincada evolves into Ninjask at level 20, a Shedinja also joins if a party slot is free and a Poké Ball is in the bag (the ball is consumed)",
+      "itemUse": {
+        "itemId": "poke-ball",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-shelgon",
+      "sourceFormKey": "bagon",
+      "targetFormKey": "shelgon",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 30
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 30"
+    },
+    {
+      "id": "evo-shiftry",
+      "sourceFormKey": "nuzleaf",
+      "targetFormKey": "shiftry",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Leaf Stone",
+      "itemUse": {
+        "itemId": "leaf-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-shiinotic",
+      "sourceFormKey": "morelull",
+      "targetFormKey": "shiinotic",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 24
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 24"
+    },
+    {
+      "id": "evo-silcoon",
+      "sourceFormKey": "wurmple",
+      "targetFormKey": "silcoon",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 7
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 7"
+    },
+    {
+      "id": "evo-silvally",
+      "sourceFormKey": "type-null",
+      "targetFormKey": "silvally",
+      "method": "friendship",
+      "conditions": [
+        {
+          "kind": "friendship",
+          "minimum": 160
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up with friendship ≥ 160",
+      "uniqueSlotRule": "fills-if-free"
+    },
+    {
+      "id": "evo-simipour",
+      "sourceFormKey": "panpour",
+      "targetFormKey": "simipour",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Water Stone",
+      "itemUse": {
+        "itemId": "water-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-simisage",
+      "sourceFormKey": "pansage",
+      "targetFormKey": "simisage",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Leaf Stone",
+      "itemUse": {
+        "itemId": "leaf-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-simisear",
+      "sourceFormKey": "pansear",
+      "targetFormKey": "simisear",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Fire Stone",
+      "itemUse": {
+        "itemId": "fire-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-sinistcha",
+      "sourceFormKey": "poltchageist",
+      "targetFormKey": "sinistcha",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Unremarkable Teacup",
+      "itemUse": {
+        "itemId": "unremarkable-teacup",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-sirfetchd",
+      "sourceFormKey": "farfetchd-galar",
+      "targetFormKey": "sirfetchd",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "critical-hits",
+          "count": 3,
+          "inOneBattle": true
+        }
+      ],
+      "cancellable": true,
+      "designText": "land 3 critical hits in one battle, then level up"
+    },
+    {
+      "id": "evo-skeledirge",
+      "sourceFormKey": "crocalor",
+      "targetFormKey": "skeledirge",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 36
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 36"
+    },
+    {
+      "id": "evo-skiploom",
+      "sourceFormKey": "hoppip",
+      "targetFormKey": "skiploom",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 18
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 18"
+    },
+    {
+      "id": "evo-skuntank",
+      "sourceFormKey": "stunky",
+      "targetFormKey": "skuntank",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 34
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 34"
+    },
+    {
+      "id": "evo-slaking",
+      "sourceFormKey": "vigoroth",
+      "targetFormKey": "slaking",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 36
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 36"
+    },
+    {
+      "id": "evo-sliggoo",
+      "sourceFormKey": "goomy",
+      "targetFormKey": "sliggoo",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 40
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 40"
+    },
+    {
+      "id": "evo-sliggoo-hisui",
+      "sourceFormKey": "goomy",
+      "targetFormKey": "sliggoo-hisui",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 40
+        },
+        {
+          "kind": "zone",
+          "zoneId": "mirewood"
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 40; while in Mirewood Basin"
+    },
+    {
+      "id": "evo-slowbro",
+      "sourceFormKey": "slowpoke",
+      "targetFormKey": "slowbro",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 37
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 37"
+    },
+    {
+      "id": "evo-slowbro-galar",
+      "sourceFormKey": "slowpoke-galar",
+      "targetFormKey": "slowbro-galar",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Galarica Cuff",
+      "itemUse": {
+        "itemId": "galarica-cuff",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-slowking",
+      "sourceFormKey": "slowpoke",
+      "targetFormKey": "slowking",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the King’s Rock",
+      "itemUse": {
+        "itemId": "kings-rock",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-slowking-galar",
+      "sourceFormKey": "slowpoke-galar",
+      "targetFormKey": "slowking-galar",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Galarica Wreath",
+      "itemUse": {
+        "itemId": "galarica-wreath",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-slurpuff",
+      "sourceFormKey": "swirlix",
+      "targetFormKey": "slurpuff",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Whipped Dream",
+      "itemUse": {
+        "itemId": "whipped-dream",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-sneasler",
+      "sourceFormKey": "sneasel-hisui",
+      "targetFormKey": "sneasler",
+      "method": "use-item",
+      "conditions": [
+        {
+          "kind": "time",
+          "phases": [
+            "dawn",
+            "day"
+          ]
+        }
+      ],
+      "cancellable": true,
+      "designText": "use the Razor Claw at day (dawn or day)",
+      "itemUse": {
+        "itemId": "razor-claw",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-snorlax",
+      "sourceFormKey": "munchlax",
+      "targetFormKey": "snorlax",
+      "method": "friendship",
+      "conditions": [
+        {
+          "kind": "friendship",
+          "minimum": 160
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up; with friendship ≥ 160"
+    },
+    {
+      "id": "evo-solgaleo",
+      "sourceFormKey": "cosmoem",
+      "targetFormKey": "solgaleo",
+      "method": "choice",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 53
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 53; the player chooses Solgaleo or Lunala at the prompt",
+      "choiceGroup": {
+        "id": "cosmoem-level-53",
+        "options": [
+          "solgaleo",
+          "lunala"
+        ]
+      },
+      "uniqueSlotRule": "fills-if-free"
+    },
+    {
+      "id": "evo-spewpa",
+      "sourceFormKey": "scatterbug",
+      "targetFormKey": "spewpa",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 9
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 9"
+    },
+    {
+      "id": "evo-spidops",
+      "sourceFormKey": "tarountula",
+      "targetFormKey": "spidops",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 15
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 15"
+    },
+    {
+      "id": "evo-staraptor",
+      "sourceFormKey": "staravia",
+      "targetFormKey": "staraptor",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 34
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 34"
+    },
+    {
+      "id": "evo-staravia",
+      "sourceFormKey": "starly",
+      "targetFormKey": "staravia",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 14
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 14"
+    },
+    {
+      "id": "evo-starmie",
+      "sourceFormKey": "staryu",
+      "targetFormKey": "starmie",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Water Stone",
+      "itemUse": {
+        "itemId": "water-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-steelix",
+      "sourceFormKey": "onix",
+      "targetFormKey": "steelix",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Metal Coat",
+      "itemUse": {
+        "itemId": "metal-coat",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-steenee",
+      "sourceFormKey": "bounsweet",
+      "targetFormKey": "steenee",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 18
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 18"
+    },
+    {
+      "id": "evo-stoutland",
+      "sourceFormKey": "herdier",
+      "targetFormKey": "stoutland",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 32
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 32"
+    },
+    {
+      "id": "evo-sudowoodo",
+      "sourceFormKey": "bonsly",
+      "targetFormKey": "sudowoodo",
+      "method": "level-up-move",
+      "conditions": [
+        {
+          "kind": "known-move",
+          "moveId": "mimic"
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up; while knowing Mimic"
+    },
+    {
+      "id": "evo-sunflora",
+      "sourceFormKey": "sunkern",
+      "targetFormKey": "sunflora",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Sun Stone",
+      "itemUse": {
+        "itemId": "sun-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-swadloon",
+      "sourceFormKey": "sewaddle",
+      "targetFormKey": "swadloon",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 20
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 20"
+    },
+    {
+      "id": "evo-swalot",
+      "sourceFormKey": "gulpin",
+      "targetFormKey": "swalot",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 26
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 26"
+    },
+    {
+      "id": "evo-swampert",
+      "sourceFormKey": "marshtomp",
+      "targetFormKey": "swampert",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 36
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 36"
+    },
+    {
+      "id": "evo-swanna",
+      "sourceFormKey": "ducklett",
+      "targetFormKey": "swanna",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 35
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 35"
+    },
+    {
+      "id": "evo-swellow",
+      "sourceFormKey": "taillow",
+      "targetFormKey": "swellow",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 22
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 22"
+    },
+    {
+      "id": "evo-swoobat",
+      "sourceFormKey": "woobat",
+      "targetFormKey": "swoobat",
+      "method": "friendship",
+      "conditions": [
+        {
+          "kind": "friendship",
+          "minimum": 160
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up; with friendship ≥ 160"
+    },
+    {
+      "id": "evo-sylveon",
+      "sourceFormKey": "eevee",
+      "targetFormKey": "sylveon",
+      "method": "friendship",
+      "conditions": [
+        {
+          "kind": "friendship",
+          "minimum": 160
+        },
+        {
+          "kind": "known-move-type",
+          "typeId": "fairy"
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up with friendship ≥ 160 while knowing a Fairy-type move"
+    },
+    {
+      "id": "evo-talonflame",
+      "sourceFormKey": "fletchinder",
+      "targetFormKey": "talonflame",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 35
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 35"
+    },
+    {
+      "id": "evo-tangrowth",
+      "sourceFormKey": "tangela",
+      "targetFormKey": "tangrowth",
+      "method": "level-up-move",
+      "conditions": [
+        {
+          "kind": "known-move",
+          "moveId": "ancient-power"
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up; while knowing Ancient Power"
+    },
+    {
+      "id": "evo-tentacruel",
+      "sourceFormKey": "tentacool",
+      "targetFormKey": "tentacruel",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 30
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 30"
+    },
+    {
+      "id": "evo-thievul",
+      "sourceFormKey": "nickit",
+      "targetFormKey": "thievul",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 18
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 18"
+    },
+    {
+      "id": "evo-thwackey",
+      "sourceFormKey": "grookey",
+      "targetFormKey": "thwackey",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 16
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 16"
+    },
+    {
+      "id": "evo-tinkaton",
+      "sourceFormKey": "tinkatuff",
+      "targetFormKey": "tinkaton",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 38
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 38"
+    },
+    {
+      "id": "evo-tinkatuff",
+      "sourceFormKey": "tinkatink",
+      "targetFormKey": "tinkatuff",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 24
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 24"
+    },
+    {
+      "id": "evo-toedscruel",
+      "sourceFormKey": "toedscool",
+      "targetFormKey": "toedscruel",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 30
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 30"
+    },
+    {
+      "id": "evo-togekiss",
+      "sourceFormKey": "togetic",
+      "targetFormKey": "togekiss",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Shiny Stone",
+      "itemUse": {
+        "itemId": "shiny-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-togetic",
+      "sourceFormKey": "togepi",
+      "targetFormKey": "togetic",
+      "method": "friendship",
+      "conditions": [
+        {
+          "kind": "friendship",
+          "minimum": 160
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up; with friendship ≥ 160"
+    },
+    {
+      "id": "evo-torracat",
+      "sourceFormKey": "litten",
+      "targetFormKey": "torracat",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 17
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 17"
+    },
+    {
+      "id": "evo-torterra",
+      "sourceFormKey": "grotle",
+      "targetFormKey": "torterra",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 32
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 32"
+    },
+    {
+      "id": "evo-toucannon",
+      "sourceFormKey": "trumbeak",
+      "targetFormKey": "toucannon",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 28
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 28"
+    },
+    {
+      "id": "evo-toxapex",
+      "sourceFormKey": "mareanie",
+      "targetFormKey": "toxapex",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 38
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 38"
+    },
+    {
+      "id": "evo-toxicroak",
+      "sourceFormKey": "croagunk",
+      "targetFormKey": "toxicroak",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 37
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 37"
+    },
+    {
+      "id": "evo-toxtricity",
+      "sourceFormKey": "toxel",
+      "targetFormKey": "toxtricity",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 30
+        },
+        {
+          "kind": "nature",
+          "natures": [
+            "adamant",
+            "brave",
+            "docile",
+            "hardy",
+            "hasty",
+            "impish",
+            "jolly",
+            "lax",
+            "naive",
+            "naughty",
+            "quirky",
+            "rash",
+            "sassy"
+          ]
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 30 with a nature in the Amped set: hardy, docile, hasty, adamant, impish, rash, jolly, naughty, lax, quirky, naive, brave, sassy"
+    },
+    {
+      "id": "evo-toxtricity-low-key",
+      "sourceFormKey": "toxel",
+      "targetFormKey": "toxtricity-low-key",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 30
+        },
+        {
+          "kind": "nature",
+          "natures": [
+            "bashful",
+            "bold",
+            "calm",
+            "careful",
+            "gentle",
+            "lonely",
+            "mild",
+            "modest",
+            "quiet",
+            "relaxed",
+            "serious",
+            "timid"
+          ]
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 30 with a nature in the Low Key set: bold, modest, calm, timid, lonely, mild, gentle, bashful, careful, relaxed, quiet, serious"
+    },
+    {
+      "id": "evo-tranquill",
+      "sourceFormKey": "pidove",
+      "targetFormKey": "tranquill",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 21
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 21"
+    },
+    {
+      "id": "evo-trevenant",
+      "sourceFormKey": "phantump",
+      "targetFormKey": "trevenant",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use a Linking Cord",
+      "itemUse": {
+        "itemId": "linking-cord",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-trumbeak",
+      "sourceFormKey": "pikipek",
+      "targetFormKey": "trumbeak",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 14
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 14"
+    },
+    {
+      "id": "evo-tsareena",
+      "sourceFormKey": "steenee",
+      "targetFormKey": "tsareena",
+      "method": "level-up-move",
+      "conditions": [
+        {
+          "kind": "known-move",
+          "moveId": "stomp"
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up; while knowing Stomp"
+    },
+    {
+      "id": "evo-typhlosion",
+      "sourceFormKey": "quilava",
+      "targetFormKey": "typhlosion",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 36
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 36"
+    },
+    {
+      "id": "evo-typhlosion-hisui",
+      "sourceFormKey": "quilava",
+      "targetFormKey": "typhlosion-hisui",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 36
+        },
+        {
+          "kind": "zone",
+          "zoneId": "cinder-caldera"
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 36; while in Cinder Caldera"
+    },
+    {
+      "id": "evo-tyranitar",
+      "sourceFormKey": "pupitar",
+      "targetFormKey": "tyranitar",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 55
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 55"
+    },
+    {
+      "id": "evo-tyrantrum",
+      "sourceFormKey": "tyrunt",
+      "targetFormKey": "tyrantrum",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 39
+        },
+        {
+          "kind": "time",
+          "phases": [
+            "dawn",
+            "day"
+          ]
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 39; during the day (dawn or day)"
+    },
+    {
+      "id": "evo-umbreon",
+      "sourceFormKey": "eevee",
+      "targetFormKey": "umbreon",
+      "method": "friendship",
+      "conditions": [
+        {
+          "kind": "friendship",
+          "minimum": 160
+        },
+        {
+          "kind": "time",
+          "phases": [
+            "dusk",
+            "night"
+          ]
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up; with friendship ≥ 160; during the night (dusk or night)"
+    },
+    {
+      "id": "evo-unfezant",
+      "sourceFormKey": "tranquill",
+      "targetFormKey": "unfezant",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 32
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 32"
+    },
+    {
+      "id": "evo-ursaluna",
+      "sourceFormKey": "ursaring",
+      "targetFormKey": "ursaluna",
+      "method": "use-item",
+      "conditions": [
+        {
+          "kind": "time",
+          "phases": [
+            "dusk",
+            "night"
+          ]
+        },
+        {
+          "kind": "zone",
+          "zoneId": "wayfarer"
+        },
+        {
+          "kind": "weather",
+          "states": [
+            "lunar"
+          ]
+        }
+      ],
+      "cancellable": true,
+      "designText": "use the Peat Block at night at the Lunar/Solar Observatory in Wayfarer Ruins during lunar weather",
+      "itemUse": {
+        "itemId": "peat-block",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-ursaring",
+      "sourceFormKey": "teddiursa",
+      "targetFormKey": "ursaring",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 30
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 30"
+    },
+    {
+      "id": "evo-urshifu",
+      "sourceFormKey": "kubfu",
+      "targetFormKey": "urshifu",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Scroll of Darkness",
+      "itemUse": {
+        "itemId": "scroll-of-darkness",
+        "consumed": true
+      },
+      "uniqueSlotRule": "fills-if-free"
+    },
+    {
+      "id": "evo-urshifu-rapid-strike",
+      "sourceFormKey": "kubfu",
+      "targetFormKey": "urshifu-rapid-strike",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Scroll of Waters",
+      "itemUse": {
+        "itemId": "scroll-of-waters",
+        "consumed": true
+      },
+      "uniqueSlotRule": "fills-if-free"
+    },
+    {
+      "id": "evo-vanillish",
+      "sourceFormKey": "vanillite",
+      "targetFormKey": "vanillish",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 35
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 35"
+    },
+    {
+      "id": "evo-vanilluxe",
+      "sourceFormKey": "vanillish",
+      "targetFormKey": "vanilluxe",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 47
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 47"
+    },
+    {
+      "id": "evo-vaporeon",
+      "sourceFormKey": "eevee",
+      "targetFormKey": "vaporeon",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Water Stone",
+      "itemUse": {
+        "itemId": "water-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-venomoth",
+      "sourceFormKey": "venonat",
+      "targetFormKey": "venomoth",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 31
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 31"
+    },
+    {
+      "id": "evo-venusaur",
+      "sourceFormKey": "ivysaur",
+      "targetFormKey": "venusaur",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 32
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 32"
+    },
+    {
+      "id": "evo-vespiquen",
+      "sourceFormKey": "combee",
+      "targetFormKey": "vespiquen",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 21
+        },
+        {
+          "kind": "gender",
+          "gender": "female"
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 21; pre-evolution is female"
+    },
+    {
+      "id": "evo-vibrava",
+      "sourceFormKey": "trapinch",
+      "targetFormKey": "vibrava",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 35
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 35"
+    },
+    {
+      "id": "evo-victreebel",
+      "sourceFormKey": "weepinbell",
+      "targetFormKey": "victreebel",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Leaf Stone",
+      "itemUse": {
+        "itemId": "leaf-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-vigoroth",
+      "sourceFormKey": "slakoth",
+      "targetFormKey": "vigoroth",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 18
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 18"
+    },
+    {
+      "id": "evo-vikavolt",
+      "sourceFormKey": "charjabug",
+      "targetFormKey": "vikavolt",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Thunder Stone",
+      "itemUse": {
+        "itemId": "thunder-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-vileplume",
+      "sourceFormKey": "gloom",
+      "targetFormKey": "vileplume",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Leaf Stone",
+      "itemUse": {
+        "itemId": "leaf-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-vivillon",
+      "sourceFormKey": "spewpa",
+      "targetFormKey": "vivillon",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 12
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 12"
+    },
+    {
+      "id": "evo-volcarona",
+      "sourceFormKey": "larvesta",
+      "targetFormKey": "volcarona",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 59
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 59"
+    },
+    {
+      "id": "evo-wailord",
+      "sourceFormKey": "wailmer",
+      "targetFormKey": "wailord",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 40
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 40"
+    },
+    {
+      "id": "evo-walrein",
+      "sourceFormKey": "sealeo",
+      "targetFormKey": "walrein",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 44
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 44"
+    },
+    {
+      "id": "evo-wartortle",
+      "sourceFormKey": "squirtle",
+      "targetFormKey": "wartortle",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 16
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 16"
+    },
+    {
+      "id": "evo-watchog",
+      "sourceFormKey": "patrat",
+      "targetFormKey": "watchog",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 20
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 20"
+    },
+    {
+      "id": "evo-weavile",
+      "sourceFormKey": "sneasel",
+      "targetFormKey": "weavile",
+      "method": "use-item",
+      "conditions": [
+        {
+          "kind": "time",
+          "phases": [
+            "dusk",
+            "night"
+          ]
+        }
+      ],
+      "cancellable": true,
+      "designText": "use the Razor Claw at night (dusk or night)",
+      "itemUse": {
+        "itemId": "razor-claw",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-weepinbell",
+      "sourceFormKey": "bellsprout",
+      "targetFormKey": "weepinbell",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 21
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 21"
+    },
+    {
+      "id": "evo-weezing",
+      "sourceFormKey": "koffing",
+      "targetFormKey": "weezing",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 35
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 35"
+    },
+    {
+      "id": "evo-weezing-galar",
+      "sourceFormKey": "koffing",
+      "targetFormKey": "weezing-galar",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 35
+        },
+        {
+          "kind": "zone",
+          "zoneId": "cinderworks"
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 35; while in Cinderworks"
+    },
+    {
+      "id": "evo-whimsicott",
+      "sourceFormKey": "cottonee",
+      "targetFormKey": "whimsicott",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Sun Stone",
+      "itemUse": {
+        "itemId": "sun-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-whirlipede",
+      "sourceFormKey": "venipede",
+      "targetFormKey": "whirlipede",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 22
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 22"
+    },
+    {
+      "id": "evo-whiscash",
+      "sourceFormKey": "barboach",
+      "targetFormKey": "whiscash",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 30
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 30"
+    },
+    {
+      "id": "evo-wigglytuff",
+      "sourceFormKey": "jigglypuff",
+      "targetFormKey": "wigglytuff",
+      "method": "use-item",
+      "conditions": [],
+      "cancellable": true,
+      "designText": "use the Moon Stone",
+      "itemUse": {
+        "itemId": "moon-stone",
+        "consumed": true
+      }
+    },
+    {
+      "id": "evo-wobbuffet",
+      "sourceFormKey": "wynaut",
+      "targetFormKey": "wobbuffet",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 15
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 15"
+    },
+    {
+      "id": "evo-wormadam",
+      "sourceFormKey": "burmy",
+      "targetFormKey": "wormadam",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 20
+        },
+        {
+          "kind": "gender",
+          "gender": "female"
+        }
+      ],
+      "cancellable": true,
+      "designText": "female Burmy at level 20; the player chooses Plant, Sandy, or Trash cloak at evolution (this outcome: Plant)",
+      "choiceGroup": {
+        "id": "burmy-level-20-cloak",
+        "options": [
+          "wormadam",
+          "wormadam-sandy",
+          "wormadam-trash"
+        ]
+      }
+    },
+    {
+      "id": "evo-wormadam-sandy",
+      "sourceFormKey": "burmy",
+      "targetFormKey": "wormadam-sandy",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 20
+        },
+        {
+          "kind": "gender",
+          "gender": "female"
+        }
+      ],
+      "cancellable": true,
+      "designText": "female Burmy at level 20; the player chooses Plant, Sandy, or Trash cloak at evolution (this outcome: Sandy)",
+      "choiceGroup": {
+        "id": "burmy-level-20-cloak",
+        "options": [
+          "wormadam",
+          "wormadam-sandy",
+          "wormadam-trash"
+        ]
+      }
+    },
+    {
+      "id": "evo-wormadam-trash",
+      "sourceFormKey": "burmy",
+      "targetFormKey": "wormadam-trash",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 20
+        },
+        {
+          "kind": "gender",
+          "gender": "female"
+        }
+      ],
+      "cancellable": true,
+      "designText": "female Burmy at level 20; the player chooses Plant, Sandy, or Trash cloak at evolution (this outcome: Trash)",
+      "choiceGroup": {
+        "id": "burmy-level-20-cloak",
+        "options": [
+          "wormadam",
+          "wormadam-sandy",
+          "wormadam-trash"
+        ]
+      }
+    },
+    {
+      "id": "evo-wugtrio",
+      "sourceFormKey": "wiglett",
+      "targetFormKey": "wugtrio",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 26
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 26"
+    },
+    {
+      "id": "evo-wyrdeer",
+      "sourceFormKey": "stantler",
+      "targetFormKey": "wyrdeer",
+      "method": "level-up-move",
+      "conditions": [
+        {
+          "kind": "known-move",
+          "moveId": "psyshield-bash"
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up while knowing Psyshield Bash"
+    },
+    {
+      "id": "evo-xatu",
+      "sourceFormKey": "natu",
+      "targetFormKey": "xatu",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 25
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 25"
+    },
+    {
+      "id": "evo-yanmega",
+      "sourceFormKey": "yanma",
+      "targetFormKey": "yanmega",
+      "method": "level-up-move",
+      "conditions": [
+        {
+          "kind": "known-move",
+          "moveId": "ancient-power"
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up; while knowing Ancient Power"
+    },
+    {
+      "id": "evo-zebstrika",
+      "sourceFormKey": "blitzle",
+      "targetFormKey": "zebstrika",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 27
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 27"
+    },
+    {
+      "id": "evo-zoroark",
+      "sourceFormKey": "zorua",
+      "targetFormKey": "zoroark",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 30
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 30"
+    },
+    {
+      "id": "evo-zoroark-hisui",
+      "sourceFormKey": "zorua-hisui",
+      "targetFormKey": "zoroark-hisui",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 30
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 30"
+    },
+    {
+      "id": "evo-zweilous",
+      "sourceFormKey": "deino",
+      "targetFormKey": "zweilous",
+      "method": "level-up",
+      "conditions": [
+        {
+          "kind": "level",
+          "level": 50
+        }
+      ],
+      "cancellable": true,
+      "designText": "level up at level 50"
+    }
+  ]
+}

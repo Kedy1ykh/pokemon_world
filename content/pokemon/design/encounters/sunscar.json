@@ -1,0 +1,884 @@
+{
+  "appearances": [
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "rf-0050-alolan",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "rf-0050-alolan-sunscar-badlands-primary",
+      "level": 20,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.875,
+      "tierWeight": 30,
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0019",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0019-sunscar-badlands-secondary",
+      "level": 18,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 50,
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0021",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0021-sunscar-badlands-primary",
+      "level": 18,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 50,
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0027",
+      "habitatId": "desert_dunes_oasis",
+      "id": "sp-0027-sunscar-badlands-primary",
+      "level": 18,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 50,
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0052",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0052-sunscar-badlands-secondary",
+      "level": 18,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 50,
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0108",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0108-sunscar-badlands-primary",
+      "level": 25,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1429,
+      "tierWeight": 15,
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0111",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "sp-0111-sunscar-badlands-primary",
+      "level": 20,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.875,
+      "tierWeight": 30,
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0115",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0115-sunscar-badlands-primary",
+      "level": 25,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1429,
+      "tierWeight": 15,
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0128",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0128-sunscar-badlands-primary",
+      "level": 25,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1429,
+      "tierWeight": 15,
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0161",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0161-sunscar-badlands-primary",
+      "level": 18,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 50,
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0174",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0174-sunscar-badlands-secondary",
+      "level": 20,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.875,
+      "tierWeight": 30,
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0228",
+      "habitatId": "desert_dunes_oasis",
+      "id": "sp-0228-sunscar-badlands-primary",
+      "level": 20,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.875,
+      "tierWeight": 30,
+      "timeGate": "night",
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0231",
+      "habitatId": "desert_dunes_oasis",
+      "id": "sp-0231-sunscar-badlands-primary",
+      "level": 20,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.875,
+      "tierWeight": 30,
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0241",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0241-sunscar-badlands-primary",
+      "level": 25,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1429,
+      "tierWeight": 15,
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0261",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0261-sunscar-badlands-primary",
+      "level": 18,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 50,
+      "timeGate": "night",
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0263",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0263-sunscar-badlands-primary",
+      "level": 18,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 50,
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0325",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0325-sunscar-badlands-primary",
+      "level": 18,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 50,
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0328",
+      "habitatId": "desert_dunes_oasis",
+      "id": "sp-0328-sunscar-badlands-primary",
+      "level": 18,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 50,
+      "weatherGate": "sandstorm",
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0331",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0331-sunscar-badlands-primary",
+      "level": 18,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 50,
+      "weatherGate": "sandstorm",
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0335",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0335-sunscar-badlands-primary",
+      "level": 25,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1429,
+      "tierWeight": 15,
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 1,
+        "min": 1
+      },
+      "entryId": "sp-0347",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0347-sunscar-badlands-secondary",
+      "level": 26,
+      "placement": "secondary",
+      "rarity": "very_rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 5,
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 1,
+        "min": 1
+      },
+      "entryId": "sp-0359",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "sp-0359-sunscar-badlands-primary",
+      "level": 26,
+      "placement": "primary",
+      "rarity": "very_rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 5,
+      "timeGate": "night",
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0440",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0440-sunscar-badlands-secondary",
+      "level": 25,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1429,
+      "tierWeight": 15,
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0449",
+      "habitatId": "desert_dunes_oasis",
+      "id": "sp-0449-sunscar-badlands-primary",
+      "level": 20,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.875,
+      "tierWeight": 30,
+      "weatherGate": "sandstorm",
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0504",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0504-sunscar-badlands-secondary",
+      "level": 18,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 50,
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0506",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0506-sunscar-badlands-secondary",
+      "level": 18,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 50,
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0529",
+      "habitatId": "desert_dunes_oasis",
+      "id": "sp-0529-sunscar-badlands-primary",
+      "level": 20,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.875,
+      "tierWeight": 30,
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0551",
+      "habitatId": "desert_dunes_oasis",
+      "id": "sp-0551-sunscar-badlands-primary",
+      "level": 20,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.875,
+      "tierWeight": 30,
+      "weatherGate": "sandstorm",
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0557",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "sp-0557-sunscar-badlands-primary",
+      "level": 18,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 50,
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0559",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "sp-0559-sunscar-badlands-primary",
+      "level": 20,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.875,
+      "tierWeight": 30,
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0572",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0572-sunscar-badlands-secondary",
+      "level": 18,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 50,
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0585",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0585-sunscar-badlands-secondary",
+      "level": 20,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.875,
+      "tierWeight": 30,
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0597",
+      "habitatId": "wasteland_mine_quarry",
+      "id": "sp-0597-sunscar-badlands-secondary",
+      "level": 18,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 50,
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0624",
+      "habitatId": "wasteland_mine_quarry",
+      "id": "sp-0624-sunscar-badlands-secondary",
+      "level": 25,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1429,
+      "tierWeight": 15,
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 1,
+        "min": 1
+      },
+      "entryId": "sp-0626",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0626-sunscar-badlands-primary",
+      "level": 26,
+      "placement": "primary",
+      "rarity": "very_rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 5,
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0667",
+      "habitatId": "desert_dunes_oasis",
+      "id": "sp-0667-sunscar-badlands-primary",
+      "level": 18,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 50,
+      "timeGate": "day",
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0734",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0734-sunscar-badlands-primary",
+      "level": 18,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 50,
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0749",
+      "habitatId": "desert_dunes_oasis",
+      "id": "sp-0749-sunscar-badlands-primary",
+      "level": 18,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 50,
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0819",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0819-sunscar-badlands-secondary",
+      "level": 18,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 50,
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0831",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0831-sunscar-badlands-secondary",
+      "level": 18,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 50,
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0843",
+      "habitatId": "desert_dunes_oasis",
+      "id": "sp-0843-sunscar-badlands-primary",
+      "level": 18,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 50,
+      "weatherGate": "sandstorm",
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0878",
+      "habitatId": "wasteland_mine_quarry",
+      "id": "sp-0878-sunscar-badlands-secondary",
+      "level": 20,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.875,
+      "tierWeight": 30,
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 1,
+        "min": 1
+      },
+      "entryId": "sp-0906",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0906-sunscar-badlands-secondary",
+      "level": 26,
+      "placement": "secondary",
+      "rarity": "very_rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 5,
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0915",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0915-sunscar-badlands-primary",
+      "level": 18,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 50,
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0919",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0919-sunscar-badlands-primary",
+      "level": 18,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 50,
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0924",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0924-sunscar-badlands-primary",
+      "level": 20,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.875,
+      "tierWeight": 30,
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0942",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0942-sunscar-badlands-primary",
+      "level": 20,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.875,
+      "tierWeight": 30,
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0948",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0948-sunscar-badlands-primary",
+      "level": 18,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 50,
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0951",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0951-sunscar-badlands-primary",
+      "level": 18,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 50,
+      "timeGate": "day",
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0953",
+      "habitatId": "wasteland_mine_quarry",
+      "id": "sp-0953-sunscar-badlands-primary",
+      "level": 20,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.875,
+      "tierWeight": 30,
+      "weatherGate": "sandstorm",
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0957",
+      "habitatId": "wasteland_mine_quarry",
+      "id": "sp-0957-sunscar-badlands-secondary",
+      "level": 20,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.875,
+      "tierWeight": 30,
+      "zoneId": "sunscar"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0965",
+      "habitatId": "wasteland_mine_quarry",
+      "id": "sp-0965-sunscar-badlands-secondary",
+      "level": 20,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.875,
+      "tierWeight": 30,
+      "zoneId": "sunscar"
+    }
+  ],
+  "family": "zones",
+  "records": [
+    {
+      "firstHourBelt": false,
+      "habitats": [
+        "cave_cavern_crystal_magnetic",
+        "cave_water_underground_lake",
+        "desert_dunes_oasis",
+        "grassland_prairie_savanna",
+        "mountain_highlands_canyon_badlands",
+        "ruins_ancient_sites",
+        "town_city_port_market",
+        "wasteland_mine_quarry"
+      ],
+      "id": "sunscar",
+      "levelBand": {
+        "max": 26,
+        "min": 18
+      },
+      "name": "Sunscar Badlands",
+      "signatureHabitats": [
+        "cave_cavern_crystal_magnetic",
+        "desert_dunes_oasis",
+        "grassland_prairie_savanna",
+        "mountain_highlands_canyon_badlands",
+        "ruins_ancient_sites",
+        "wasteland_mine_quarry"
+      ],
+      "weatherCycle": {
+        "dawn": "clear",
+        "day": "heat_haze",
+        "dusk": "sandstorm",
+        "night": "clear"
+      }
+    }
+  ],
+  "schemaVersion": 1
+}

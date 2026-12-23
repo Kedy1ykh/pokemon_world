@@ -1,17 +1,18 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { runArchitectureCheck } from '../tools/arch-check';
+import {
+  cleanupTempDirs,
+  makeTempDir,
+} from './support/content-fixtures';
 
-const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+afterEach(cleanupTempDirs);
 
 function makeWorkspace(
   packages: Record<string, { manifest: unknown; source: string }>,
 ): string {
-  const parent = path.join(repoRoot, '.generated', 'tests');
-  mkdirSync(parent, { recursive: true });
-  const root = mkdtempSync(path.join(parent, 'arch-'));
+  const root = makeTempDir('arch');
   for (const [directory, contents] of Object.entries(packages)) {
     const packageDirectory = path.join(root, 'packages', directory);
     mkdirSync(path.join(packageDirectory, 'src'), { recursive: true });
@@ -59,22 +60,18 @@ describe('package architecture', () => {
         source: 'export const value = 1;',
       },
     });
-    try {
-      const result = runArchitectureCheck(root);
-      expect(result.ok).toBe(false);
-      expect(result.issues.map((issue) => issue.code)).toEqual(
-        expect.arrayContaining([
-          'ARCH-HEADLESS-FORBIDDEN-DEPENDENCY',
-          'ARCH-HEADLESS-FORBIDDEN-IMPORT',
-          'ARCH-HEADLESS-FORBIDDEN-GLOBAL',
-          'ARCH-DEPENDENCY-DIRECTION',
-        ]),
-      );
-      expect(
-        result.issues.filter((issue) => issue.code === 'ARCH-HEADLESS-FORBIDDEN-IMPORT'),
-      ).toHaveLength(2);
-    } finally {
-      rmSync(root, { recursive: true, force: true });
-    }
+    const result = runArchitectureCheck(root);
+    expect(result.ok).toBe(false);
+    expect(result.issues.map((issue) => issue.code)).toEqual(
+      expect.arrayContaining([
+        'ARCH-HEADLESS-FORBIDDEN-DEPENDENCY',
+        'ARCH-HEADLESS-FORBIDDEN-IMPORT',
+        'ARCH-HEADLESS-FORBIDDEN-GLOBAL',
+        'ARCH-DEPENDENCY-DIRECTION',
+      ]),
+    );
+    expect(
+      result.issues.filter((issue) => issue.code === 'ARCH-HEADLESS-FORBIDDEN-IMPORT'),
+    ).toHaveLength(2);
   });
 });

@@ -1,0 +1,9 @@
+{
+  "id": "fixture-spirit-social",
+  "target": { "kind": "npc", "castId": "fixture-sage" },
+  "event": "interact",
+  "effects": [
+    { "discoverQuest": "legendary.articuno" },
+    { "setFlag": "world.fixture.echo-heard" }
+  ]
+}

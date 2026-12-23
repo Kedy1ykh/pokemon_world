@@ -1,0 +1,629 @@
+import { cpSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+import { afterEach, describe, expect, it } from 'vitest';
+import { DirectoryChunkSource } from '@pokeworld/adapters';
+import { openContent } from '@pokeworld/application';
+import {
+  loadQuestContent,
+  validateQuestManifestPlacement,
+} from '@pokeworld/content-pipeline';
+import {
+  PRODUCTION_QUEST_HANDLER_REGISTRY,
+  questSchema,
+  type ContentManifest,
+} from '@pokeworld/core';
+import {
+  cleanupTempDirs,
+  editJson,
+  expectIssue,
+  makeTempDir,
+  productionContentPath as productionContent,
+  readJson,
+  repoRoot,
+  runCli,
+  snapshotTree,
+} from './support/content-fixtures';
+
+const questCorpus = path.join(repoRoot, 'packages/content-pipeline/fixtures/quests/corpus');
+afterEach(cleanupTempDirs);
+
+function copyQuestCorpus(): string {
+  const dir = makeTempDir();
+  cpSync(questCorpus, dir, { recursive: true });
+  return dir;
+}
+
+function validateCorpus(dir: string) {
+  return runCli('validate', [
+    '--content-dir',
+    productionContent,
+    '--quests-dir',
+    dir,
+  ]);
+}
+
+describe('quest content family registration', () => {
+  it('validates M0 production with no quest corpus and adds no quest boot chunk', () => {
+    const validated = runCli('validate', ['--content-dir', productionContent]);
+    expect(validated.status).toBe(0);
+    const report = JSON.parse(validated.stdout);
+    expect(report).toMatchObject({ ok: true, scope: 'production', issues: [] });
+    expect(report.counts).toMatchObject({
+      quests: 0,
+      cast: 0,
+      flags: 0,
+      dialogue: 0,
+      discoveries: 0,
+      interactions: 0,
+    });
+
+    const outDir = makeTempDir();
+    const built = runCli('build-content', [
+      '--content-dir',
+      productionContent,
+      '--out',
+      outDir,
+    ]);
+    expect(built.status).toBe(0);
+    const manifest = readJson<ContentManifest>(path.join(outDir, 'manifest.json'));
+    expect(manifest.families.map((family) => family.id)).toEqual([
+      'abilities',
+      'battle-rules',
+      'cast',
+      'dialogue',
+      'discoveries',
+      'evolution-graph',
+      'evolutions',
+      'flags',
+      'form-index',
+      'forms',
+      'glasshouse-exhibits',
+      'habitats',
+      'interactions',
+      'item-economy',
+      'items',
+      'learnsets',
+      'limits',
+      'moves',
+      'natures',
+      'quests',
+      'species',
+      'species-index',
+      'starter-selection',
+      'starters',
+      'type-chart',
+      'types',
+      'unique-species',
+      'variant-forms',
+      'wild-entries',
+      'zone-appearances',
+      'zones',
+    ]);
+    const familyRecords = (familyId: string): Record<string, string> => {
+      const family = manifest.families.find(
+        (candidate) => candidate.id === familyId,
+      );
+      expect(family, familyId).toBeDefined();
+      return family!.records;
+    };
+    for (const familyId of [
+      'quests',
+      'cast',
+      'flags',
+      'dialogue',
+      'discoveries',
+      'interactions',
+    ]) {
+      expect(familyRecords(familyId), familyId).toEqual({});
+    }
+    const referenced = new Set(manifest.bootChunks);
+    for (const family of manifest.families) {
+      for (const chunkId of Object.values(family.records)) {
+        referenced.add(chunkId);
+      }
+    }
+    for (const chunk of manifest.chunks) {
+      expect(referenced.has(chunk.id), chunk.id).toBe(true);
+    }
+  });
+
+  it('validates the small quest fixture corpus against the merged content', () => {
+    const result = runCli('validate', [
+      '--content-dir',
+      productionContent,
+      '--quests-dir',
+      questCorpus,
+    ]);
+    const report = JSON.parse(result.stdout);
+    expect(report.issues).toEqual([]);
+    expect(result.status).toBe(0);
+    expect(report).toMatchObject({
+      ok: true,
+      scope: 'production',
+      counts: {
+        quests: 4,
+        cast: 4,
+        flags: 17,
+        dialogue: 2,
+        discoveries: 1,
+        interactions: 9,
+      },
+    });
+  });
+
+  it('indexes every quest record into lazy chunks, keeps boot quest-free, and loads by ID', async () => {
+    const outDir = makeTempDir();
+    const built = runCli('build-content', [
+      '--content-dir',
+      productionContent,
+      '--quests-dir',
+      questCorpus,
+      '--out',
+      outDir,
+    ]);
+    expect(built.status).toBe(0);
+    const report = JSON.parse(built.stdout);
+    expect(report.ok).toBe(true);
+
+    const manifest = readJson<ContentManifest>(path.join(outDir, 'manifest.json'));
+    expect(manifest.contentVersion).toBe(report.contentVersion);
+    expect(manifest.families.map((family) => family.id)).toEqual([
+      'abilities',
+      'battle-rules',
+      'cast',
+      'dialogue',
+      'discoveries',
+      'evolution-graph',
+      'evolutions',
+      'flags',
+      'form-index',
+      'forms',
+      'glasshouse-exhibits',
+      'habitats',
+      'interactions',
+      'item-economy',
+      'items',
+      'learnsets',
+      'limits',
+      'moves',
+      'natures',
+      'quests',
+      'species',
+      'species-index',
+      'starter-selection',
+      'starters',
+      'type-chart',
+      'types',
+      'unique-species',
+      'variant-forms',
+      'wild-entries',
+      'zone-appearances',
+      'zones',
+    ]);
+    const questFamilies = ['cast', 'dialogue', 'discoveries', 'flags', 'interactions', 'quests'];
+    const chunkIds = new Set(manifest.chunks.map((chunk) => chunk.id));
+    const bootChunks = new Set(manifest.bootChunks);
+    for (const familyId of questFamilies) {
+      const family = manifest.families.find((candidate) => candidate.id === familyId);
+      expect(family).toBeDefined();
+      for (const [recordId, recordChunkId] of Object.entries(family!.records)) {
+        expect(chunkIds.has(recordChunkId), recordId).toBe(true);
+        expect(bootChunks.has(recordChunkId), recordId).toBe(false);
+      }
+    }
+    const questFamily = manifest.families.find((family) => family.id === 'quests')!;
+    expect(Object.keys(questFamily.records)).toEqual([
+      'legendary.articuno',
+      'main.fixture-bargain',
+      'side.fixture-lost-lamp',
+      'side.fixture-site-trial',
+    ]);
+    for (const chunkId of manifest.bootChunks) {
+      expect(chunkIds.has(chunkId), chunkId).toBe(true);
+    }
+    for (const familyId of questFamilies) {
+      const family = manifest.families.find((candidate) => candidate.id === familyId)!;
+      for (const recordId of Object.keys(family.records)) {
+        expect(
+          bootChunks.has(family.records[recordId]!),
+          `${familyId}.${recordId}`,
+        ).toBe(false);
+      }
+    }
+
+    const source = new DirectoryChunkSource(path.join(outDir, 'chunks'));
+    const session = await openContent(manifest, source);
+    await expect(
+      session.getRecord('quests', 'side.fixture-lost-lamp', questSchema),
+    ).resolves.toMatchObject({ id: 'side.fixture-lost-lamp', kind: 'side' });
+    await expect(
+      session.getRecord('quests', 'missing.quest', questSchema),
+    ).rejects.toMatchObject({ code: 'CONTENT-UNKNOWN-RECORD' });
+  });
+
+  it('builds quest content deterministically', () => {
+    const firstOut = makeTempDir();
+    const secondOut = makeTempDir();
+    const args = [
+      '--content-dir',
+      productionContent,
+      '--quests-dir',
+      questCorpus,
+    ];
+    const first = runCli('build-content', [...args, '--out', firstOut]);
+    const second = runCli('build-content', [...args, '--out', secondOut]);
+    expect(first.status).toBe(0);
+    expect(second.status).toBe(0);
+    expect(JSON.parse(second.stdout).contentVersion).toBe(
+      JSON.parse(first.stdout).contentVersion,
+    );
+    expect(snapshotTree(secondOut)).toEqual(snapshotTree(firstOut));
+  });
+});
+
+describe('quest blocking codes', () => {
+  it('emits QST-SCHEMA for a record that fails its schema, with a content location', () => {
+    const dir = copyQuestCorpus();
+    editJson(path.join(dir, 'quests/side.fixture-lost-lamp.json'), (value) => {
+      delete value.title;
+    });
+    const result = validateCorpus(dir);
+    expect(result.status).toBe(1);
+    expectIssue(
+      JSON.parse(result.stdout),
+      'QST-SCHEMA',
+      'quests/side.fixture-lost-lamp.json.title',
+    );
+  });
+
+  it('emits QST-ID for an unresolved typed reference', () => {
+    const dir = copyQuestCorpus();
+    editJson(path.join(dir, 'quests/side.fixture-lost-lamp.json'), (value) => {
+      value.leads[0].source.interactionId = 'fixture-missing-lead';
+    });
+    const result = validateCorpus(dir);
+    expect(result.status).toBe(1);
+    expectIssue(
+      JSON.parse(result.stdout),
+      'QST-ID',
+      'quests/side.fixture-lost-lamp.json.leads[0].source.interactionId',
+    );
+  });
+
+  it('emits QST-BEAT for a side beat with more than one objective', () => {
+    const dir = copyQuestCorpus();
+    editJson(path.join(dir, 'quests/side.fixture-lost-lamp.json'), (value) => {
+      value.beats[0].objectives.push({
+        id: 'extra-objective',
+        text: 'Extra objective.',
+        doneWhen: { flag: 'world.fixture.note-read' },
+      });
+    });
+    const result = validateCorpus(dir);
+    expect(result.status).toBe(1);
+    expectIssue(
+      JSON.parse(result.stdout),
+      'QST-BEAT',
+      'quests/side.fixture-lost-lamp.json.beats[0].objectives',
+    );
+  });
+
+  it('emits QST-SIGNATURE when a Legendary/Mythical quest lacks a signature beat', () => {
+    const dir = copyQuestCorpus();
+    editJson(path.join(dir, 'quests/legendary.articuno.json'), (value) => {
+      delete value.beats[1].signatureId;
+    });
+    const result = validateCorpus(dir);
+    expect(result.status).toBe(1);
+    expectIssue(
+      JSON.parse(result.stdout),
+      'QST-SIGNATURE',
+      'quests/legendary.articuno.json.beats',
+    );
+  });
+
+  it('emits QST-LEAD when a Legendary/Mythical quest lacks an environmental lead', () => {
+    const dir = copyQuestCorpus();
+    editJson(path.join(dir, 'quests/legendary.articuno.json'), (value) => {
+      value.leads = value.leads.filter((lead: any) => lead.kind === 'social');
+    });
+    const result = validateCorpus(dir);
+    expect(result.status).toBe(1);
+    expectIssue(
+      JSON.parse(result.stdout),
+      'QST-LEAD',
+      'quests/legendary.articuno.json.leads',
+    );
+  });
+
+  it('emits QST-UNIQUE when the quest species and unique encounter disagree', () => {
+    const dir = copyQuestCorpus();
+    editJson(path.join(dir, 'quests/legendary.articuno.json'), (value) => {
+      value.uniqueEncounter.speciesId = 'fixture-other-species';
+    });
+    const result = validateCorpus(dir);
+    expect(result.status).toBe(1);
+    expectIssue(
+      JSON.parse(result.stdout),
+      'QST-UNIQUE',
+      'quests/legendary.articuno.json.uniqueEncounter.speciesId',
+    );
+  });
+
+  it('emits QST-SIDE when a non-Site-trial side quest declares a mini-boss', () => {
+    const dir = copyQuestCorpus();
+    editJson(path.join(dir, 'quests/side.fixture-site-trial.json'), (value) => {
+      value.shape = 'request';
+    });
+    const result = validateCorpus(dir);
+    expect(result.status).toBe(1);
+    expectIssue(
+      JSON.parse(result.stdout),
+      'QST-SIDE',
+      'quests/side.fixture-site-trial.json.miniBoss',
+    );
+  });
+
+  it('emits QST-MAIN when the main quest does not close with Renewed Bargain', () => {
+    const dir = copyQuestCorpus();
+    editJson(path.join(dir, 'quests/main.fixture-bargain.json'), (value) => {
+      value.beats[5].effects = [];
+    });
+    const result = validateCorpus(dir);
+    expect(result.status).toBe(1);
+    expectIssue(
+      JSON.parse(result.stdout),
+      'QST-MAIN',
+      'quests/main.fixture-bargain.json.beats[5].effects',
+    );
+  });
+
+  it('emits QST-DIALOGUE for two unconditional dialogue variants', () => {
+    const dir = copyQuestCorpus();
+    editJson(path.join(dir, 'dialogue/fixture-giver-script.json'), (value) => {
+      delete value.variants[0].condition;
+    });
+    const result = validateCorpus(dir);
+    expect(result.status).toBe(1);
+    expectIssue(
+      JSON.parse(result.stdout),
+      'QST-DIALOGUE',
+      'dialogue/fixture-giver-script.json.variants',
+    );
+  });
+
+  it('emits QST-JOURNAL when a main chapter beat lacks its journal lead', () => {
+    const dir = copyQuestCorpus();
+    editJson(path.join(dir, 'quests/main.fixture-bargain.json'), (value) => {
+      delete value.beats[0].journalLead;
+    });
+    const result = validateCorpus(dir);
+    expect(result.status).toBe(1);
+    expectIssue(
+      JSON.parse(result.stdout),
+      'QST-JOURNAL',
+      'quests/main.fixture-bargain.json.beats[0].journalLead',
+    );
+  });
+
+  it('emits QST-FLAG for a condition reading an undeclared flag', () => {
+    const dir = copyQuestCorpus();
+    editJson(path.join(dir, 'quests/side.fixture-lost-lamp.json'), (value) => {
+      value.beats[0].objectives[0].doneWhen = { flag: 'world.fixture.undeclared' };
+    });
+    const result = validateCorpus(dir);
+    expect(result.status).toBe(1);
+    expectIssue(
+      JSON.parse(result.stdout),
+      'QST-FLAG',
+      'quests/side.fixture-lost-lamp.json.beats[0].objectives[0].doneWhen.flag',
+    );
+  });
+
+  it('emits QST-EFFECT when a quest beat uses discoverQuest', () => {
+    const dir = copyQuestCorpus();
+    editJson(path.join(dir, 'quests/side.fixture-lost-lamp.json'), (value) => {
+      value.beats[0].effects.push({ discoverQuest: 'side.fixture-lost-lamp' });
+    });
+    const result = validateCorpus(dir);
+    expect(result.status).toBe(1);
+    expectIssue(
+      JSON.parse(result.stdout),
+      'QST-EFFECT',
+      'quests/side.fixture-lost-lamp.json.beats[0].effects[1]',
+    );
+  });
+
+  it('emits QST-HANDLER when a handler id has no code-owned registration', () => {
+    const dir = copyQuestCorpus();
+    editJson(path.join(dir, 'quests/side.fixture-lost-lamp.json'), (value) => {
+      value.beats[0].handlerId = 'fixture.missing-handler';
+    });
+    const result = validateCorpus(dir);
+    expect(result.status).toBe(1);
+    expectIssue(
+      JSON.parse(result.stdout),
+      'QST-HANDLER',
+      'quests/side.fixture-lost-lamp.json.beats[0].handlerId',
+    );
+  });
+
+  it('emits QST-GATE when quest progression reads another quest state', () => {
+    const dir = copyQuestCorpus();
+    editJson(path.join(dir, 'quests/side.fixture-lost-lamp.json'), (value) => {
+      value.beats[0].objectives[0].doneWhen = {
+        all: [
+          { flag: 'world.fixture.note-read' },
+          { questStatus: 'side.fixture-site-trial' },
+        ],
+      };
+    });
+    const result = validateCorpus(dir);
+    expect(result.status).toBe(1);
+    expectIssue(
+      JSON.parse(result.stdout),
+      'QST-GATE',
+      'quests/side.fixture-lost-lamp.json.beats[0].objectives[0].doneWhen.all[1].questStatus',
+    );
+  });
+
+  it('emits QST-REACH for an objective that can only complete from a later beat', () => {
+    const dir = copyQuestCorpus();
+    editJson(path.join(dir, 'quests/side.fixture-lost-lamp.json'), (value) => {
+      value.beats[0].objectives[0].doneWhen = {
+        flag: 'side.fixture-lost-lamp.lamp-returned',
+      };
+    });
+    const result = validateCorpus(dir);
+    expect(result.status).toBe(1);
+    expectIssue(
+      JSON.parse(result.stdout),
+      'QST-REACH',
+      'quests/side.fixture-lost-lamp.json.beats[0]',
+    );
+  });
+
+  it('emits QST-MANIFEST for an orphan dialogue script', () => {
+    const dir = copyQuestCorpus();
+    writeFileSync(
+      path.join(dir, 'dialogue/orphan-script.json'),
+      `${JSON.stringify(
+        {
+          id: 'orphan-script',
+          variants: [
+            {
+              statements: [
+                { kind: 'line', speakerId: 'fixture-giver', text: 'Orphan line.' },
+              ],
+            },
+          ],
+        },
+        null,
+        2,
+      )}\n`,
+      'utf8',
+    );
+    const result = validateCorpus(dir);
+    expect(result.status).toBe(1);
+    expectIssue(
+      JSON.parse(result.stdout),
+      'QST-MANIFEST',
+      'dialogue/orphan-script.json',
+    );
+  });
+});
+
+describe('quest handler registration and corpus-scale scaffolding', () => {
+  it('keeps the production handler registry empty and resolves test-only handlers', () => {
+    expect(PRODUCTION_QUEST_HANDLER_REGISTRY).toEqual([]);
+
+    const dir = copyQuestCorpus();
+    editJson(path.join(dir, 'quests/side.fixture-lost-lamp.json'), (value) => {
+      value.beats[0].handlerId = 'fixture.lost-lamp-beat';
+    });
+    const registry = [
+      {
+        id: 'fixture.lost-lamp-beat',
+        scope: 'side.fixture-lost-lamp',
+        milestone: 'M1' as const,
+        allowedFlagWrites: [] as string[],
+        allowedEffectKinds: ['setFlag' as const],
+      },
+    ];
+    expect(loadQuestContent(dir, { handlerRegistry: registry }).issues).toEqual([]);
+
+    const wrongScope = loadQuestContent(dir, {
+      handlerRegistry: [{ ...registry[0]!, scope: 'side.fixture-site-trial' }],
+    });
+    expect(wrongScope.issues).toContainEqual(
+      expect.objectContaining({
+        code: 'QST-HANDLER',
+        location: 'quests/side.fixture-lost-lamp.json.beats[0].handlerId',
+      }),
+    );
+
+    const wrongWrite = loadQuestContent(dir, {
+      handlerRegistry: [
+        {
+          ...registry[0]!,
+          allowedFlagWrites: ['world.fixture.note-read'],
+        },
+      ],
+    });
+    expect(wrongWrite.issues).toContainEqual(
+      expect.objectContaining({
+        code: 'QST-HANDLER',
+        location: 'handlers.fixture.lost-lamp-beat.allowedFlagWrites[0]',
+      }),
+    );
+  });
+
+  it('resolves external typed references against the merged content catalog', () => {
+    const dir = copyQuestCorpus();
+    editJson(path.join(dir, 'quests/side.fixture-lost-lamp.json'), (value) => {
+      value.zoneId = 'missing-zone';
+      value.rewards.push({ grantItem: { itemId: 'missing-item' } });
+    });
+    const { issues } = loadQuestContent(dir, {
+      references: {
+        zones: new Set(['hearthplain', 'glimmerwood', 'frostveil']),
+        items: new Set(['fixture-seed']),
+      },
+    });
+    expect(issues).toContainEqual(
+      expect.objectContaining({
+        code: 'QST-ID',
+        location: 'quests/side.fixture-lost-lamp.json.zoneId',
+      }),
+    );
+    expect(issues).toContainEqual(
+      expect.objectContaining({
+        code: 'QST-ID',
+        location:
+          'quests/side.fixture-lost-lamp.json.rewards[2].grantItem.itemId',
+      }),
+    );
+  });
+
+  it('exercises corpus-scale expectations locally without blocking the empty M0 production family', () => {
+    const dir = copyQuestCorpus();
+    const { issues } = loadQuestContent(dir, {
+      expectations: {
+        sideQuestCount: { min: 3, max: 3 },
+        legendaryMythicalSpecies: ['articuno', 'fixture-missing'],
+      },
+    });
+    expect(issues).toContainEqual(
+      expect.objectContaining({ code: 'QST-SIDE', location: 'quests' }),
+    );
+    expect(issues).toContainEqual(
+      expect.objectContaining({ code: 'QST-UNIQUE', location: 'quests' }),
+    );
+  });
+});
+
+describe('quest manifest placement', () => {
+  it('rejects quest-family records placed in a boot chunk', () => {
+    const issues: Parameters<typeof validateQuestManifestPlacement>[1] = [];
+    validateQuestManifestPlacement(
+      {
+        bootChunks: ['quests-lazy'],
+        chunks: [{ id: 'quests-lazy' }],
+        families: [
+          {
+            id: 'quests',
+            records: { 'side.fixture-lost-lamp': 'quests-lazy' },
+          },
+        ],
+      },
+      issues,
+    );
+    expect(issues).toContainEqual(
+      expect.objectContaining({
+        code: 'QST-MANIFEST',
+        severity: 'error',
+        location: 'manifest.families.quests.records.side.fixture-lost-lamp',
+      }),
+    );
+  });
+});

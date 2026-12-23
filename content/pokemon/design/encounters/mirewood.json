@@ -1,0 +1,852 @@
+{
+  "appearances": [
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "pf-0550-blue-striped",
+      "habitatId": "lake_pond",
+      "id": "pf-0550-blue-striped-mirewood-basin-primary",
+      "level": 13,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1429,
+      "tierWeight": 15,
+      "zoneId": "mirewood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 1,
+        "min": 1
+      },
+      "entryId": "pf-0901-bloodmoon",
+      "habitatId": "marsh_swamp",
+      "id": "pf-0901-bloodmoon-mirewood-basin-primary",
+      "level": 40,
+      "placement": "primary",
+      "rarity": "very_rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.5,
+      "tierWeight": 5,
+      "timeGate": "night",
+      "zoneId": "mirewood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "rf-0194-paldean",
+      "habitatId": "marsh_swamp",
+      "id": "rf-0194-paldean-mirewood-basin-primary",
+      "level": 8,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.8519,
+      "tierWeight": 50,
+      "zoneId": "mirewood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "rf-0211-hisuian",
+      "habitatId": "marsh_swamp",
+      "id": "rf-0211-hisuian-mirewood-basin-primary",
+      "level": 10,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1429,
+      "tierWeight": 30,
+      "zoneId": "mirewood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "rf-0618-galarian",
+      "habitatId": "marsh_swamp",
+      "id": "rf-0618-galarian-mirewood-basin-primary",
+      "level": 10,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1429,
+      "tierWeight": 30,
+      "zoneId": "mirewood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0010",
+      "habitatId": "forest",
+      "id": "sp-0010-mirewood-basin-secondary",
+      "level": 8,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.8519,
+      "tierWeight": 50,
+      "zoneId": "mirewood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0013",
+      "habitatId": "forest",
+      "id": "sp-0013-mirewood-basin-secondary",
+      "level": 8,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.8519,
+      "tierWeight": 50,
+      "zoneId": "mirewood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0023",
+      "habitatId": "marsh_swamp",
+      "id": "sp-0023-mirewood-basin-primary",
+      "level": 8,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.8519,
+      "tierWeight": 50,
+      "zoneId": "mirewood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0029",
+      "habitatId": "marsh_swamp",
+      "id": "sp-0029-mirewood-basin-primary",
+      "level": 8,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.8519,
+      "tierWeight": 50,
+      "zoneId": "mirewood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0032",
+      "habitatId": "marsh_swamp",
+      "id": "sp-0032-mirewood-basin-primary",
+      "level": 8,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.8519,
+      "tierWeight": 50,
+      "zoneId": "mirewood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0046",
+      "habitatId": "forest",
+      "id": "sp-0046-mirewood-basin-secondary",
+      "level": 8,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.8519,
+      "tierWeight": 50,
+      "zoneId": "mirewood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0048",
+      "habitatId": "forest",
+      "id": "sp-0048-mirewood-basin-secondary",
+      "level": 8,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.8519,
+      "tierWeight": 50,
+      "zoneId": "mirewood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0054",
+      "habitatId": "river_waterfall",
+      "id": "sp-0054-mirewood-basin-primary",
+      "level": 10,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1429,
+      "tierWeight": 30,
+      "zoneId": "mirewood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0060",
+      "habitatId": "river_waterfall",
+      "id": "sp-0060-mirewood-basin-primary",
+      "level": 8,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.8519,
+      "tierWeight": 50,
+      "weatherGate": "rain",
+      "zoneId": "mirewood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0079",
+      "habitatId": "cave_water_underground_lake",
+      "id": "sp-0079-mirewood-basin-primary",
+      "level": 10,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1429,
+      "tierWeight": 30,
+      "zoneId": "mirewood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0098",
+      "habitatId": "river_waterfall",
+      "id": "sp-0098-mirewood-basin-primary",
+      "level": 8,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.8519,
+      "tierWeight": 50,
+      "zoneId": "mirewood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0102",
+      "habitatId": "forest",
+      "id": "sp-0102-mirewood-basin-secondary",
+      "level": 10,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1429,
+      "tierWeight": 30,
+      "zoneId": "mirewood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0118",
+      "habitatId": "river_waterfall",
+      "id": "sp-0118-mirewood-basin-primary",
+      "level": 8,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.8519,
+      "tierWeight": 50,
+      "zoneId": "mirewood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0127",
+      "habitatId": "forest",
+      "id": "sp-0127-mirewood-basin-secondary",
+      "level": 13,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1429,
+      "tierWeight": 15,
+      "zoneId": "mirewood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0129",
+      "habitatId": "river_waterfall",
+      "id": "sp-0129-mirewood-basin-primary",
+      "level": 8,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.8519,
+      "tierWeight": 50,
+      "zoneId": "mirewood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0158",
+      "habitatId": "river_waterfall",
+      "id": "sp-0158-mirewood-basin-primary",
+      "level": 13,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1429,
+      "tierWeight": 15,
+      "weatherGate": "rain",
+      "zoneId": "mirewood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0165",
+      "habitatId": "forest",
+      "id": "sp-0165-mirewood-basin-secondary",
+      "level": 8,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.8519,
+      "tierWeight": 50,
+      "zoneId": "mirewood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0167",
+      "habitatId": "forest",
+      "id": "sp-0167-mirewood-basin-secondary",
+      "level": 8,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.8519,
+      "tierWeight": 50,
+      "zoneId": "mirewood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0193",
+      "habitatId": "forest",
+      "id": "sp-0193-mirewood-basin-secondary",
+      "level": 13,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1429,
+      "tierWeight": 15,
+      "zoneId": "mirewood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0194",
+      "habitatId": "river_waterfall",
+      "id": "sp-0194-mirewood-basin-primary",
+      "level": 8,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.8519,
+      "tierWeight": 50,
+      "weatherGate": "rain",
+      "zoneId": "mirewood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0204",
+      "habitatId": "forest",
+      "id": "sp-0204-mirewood-basin-secondary",
+      "level": 10,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1429,
+      "tierWeight": 30,
+      "zoneId": "mirewood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0258",
+      "habitatId": "cave_water_underground_lake",
+      "id": "sp-0258-mirewood-basin-primary",
+      "level": 13,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1429,
+      "tierWeight": 15,
+      "zoneId": "mirewood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0265",
+      "habitatId": "forest",
+      "id": "sp-0265-mirewood-basin-secondary",
+      "level": 8,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.8519,
+      "tierWeight": 50,
+      "zoneId": "mirewood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0270",
+      "habitatId": "river_waterfall",
+      "id": "sp-0270-mirewood-basin-primary",
+      "level": 8,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.8519,
+      "tierWeight": 50,
+      "weatherGate": "rain",
+      "zoneId": "mirewood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0283",
+      "habitatId": "forest",
+      "id": "sp-0283-mirewood-basin-primary",
+      "level": 10,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1429,
+      "tierWeight": 30,
+      "weatherGate": "rain",
+      "zoneId": "mirewood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0285",
+      "habitatId": "forest",
+      "id": "sp-0285-mirewood-basin-secondary",
+      "level": 8,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.8519,
+      "tierWeight": 50,
+      "zoneId": "mirewood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0290",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0290-mirewood-basin-secondary",
+      "level": 8,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.8519,
+      "tierWeight": 50,
+      "zoneId": "mirewood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0316",
+      "habitatId": "marsh_swamp",
+      "id": "sp-0316-mirewood-basin-primary",
+      "level": 8,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.8519,
+      "tierWeight": 50,
+      "zoneId": "mirewood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0339",
+      "habitatId": "river_waterfall",
+      "id": "sp-0339-mirewood-basin-primary",
+      "level": 10,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1429,
+      "tierWeight": 30,
+      "weatherGate": "downpour",
+      "zoneId": "mirewood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0341",
+      "habitatId": "river_waterfall",
+      "id": "sp-0341-mirewood-basin-primary",
+      "level": 8,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.8519,
+      "tierWeight": 50,
+      "zoneId": "mirewood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 1,
+        "min": 1
+      },
+      "entryId": "sp-0347",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0347-mirewood-basin-primary",
+      "level": 14,
+      "placement": "primary",
+      "rarity": "very_rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.5,
+      "tierWeight": 5,
+      "zoneId": "mirewood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0349",
+      "habitatId": "lake_pond",
+      "id": "sp-0349-mirewood-basin-primary",
+      "level": 8,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.8519,
+      "tierWeight": 50,
+      "weatherGate": "downpour",
+      "zoneId": "mirewood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0406",
+      "habitatId": "marsh_swamp",
+      "id": "sp-0406-mirewood-basin-primary",
+      "level": 8,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.8519,
+      "tierWeight": 50,
+      "zoneId": "mirewood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0451",
+      "habitatId": "marsh_swamp",
+      "id": "sp-0451-mirewood-basin-primary",
+      "level": 13,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1429,
+      "tierWeight": 15,
+      "zoneId": "mirewood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0453",
+      "habitatId": "marsh_swamp",
+      "id": "sp-0453-mirewood-basin-primary",
+      "level": 10,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1429,
+      "tierWeight": 30,
+      "weatherGate": "rain",
+      "zoneId": "mirewood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0540",
+      "habitatId": "forest",
+      "id": "sp-0540-mirewood-basin-secondary",
+      "level": 8,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.8519,
+      "tierWeight": 50,
+      "zoneId": "mirewood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0543",
+      "habitatId": "marsh_swamp",
+      "id": "sp-0543-mirewood-basin-primary",
+      "level": 8,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.8519,
+      "tierWeight": 50,
+      "zoneId": "mirewood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0590",
+      "habitatId": "marsh_swamp",
+      "id": "sp-0590-mirewood-basin-primary",
+      "level": 10,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1429,
+      "tierWeight": 30,
+      "zoneId": "mirewood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0592",
+      "habitatId": "lake_pond",
+      "id": "sp-0592-mirewood-basin-primary",
+      "level": 10,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1429,
+      "tierWeight": 30,
+      "zoneId": "mirewood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0690",
+      "habitatId": "marsh_swamp",
+      "id": "sp-0690-mirewood-basin-primary",
+      "level": 8,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.8519,
+      "tierWeight": 50,
+      "weatherGate": "rain",
+      "zoneId": "mirewood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0747",
+      "habitatId": "marsh_swamp",
+      "id": "sp-0747-mirewood-basin-primary",
+      "level": 10,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1429,
+      "tierWeight": 30,
+      "zoneId": "mirewood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0751",
+      "habitatId": "forest",
+      "id": "sp-0751-mirewood-basin-primary",
+      "level": 10,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1429,
+      "tierWeight": 30,
+      "weatherGate": "rain",
+      "zoneId": "mirewood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0767",
+      "habitatId": "forest",
+      "id": "sp-0767-mirewood-basin-primary",
+      "level": 13,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1429,
+      "tierWeight": 15,
+      "zoneId": "mirewood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0824",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0824-mirewood-basin-secondary",
+      "level": 8,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.8519,
+      "tierWeight": 50,
+      "zoneId": "mirewood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-1012",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-1012-mirewood-basin-secondary",
+      "level": 10,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1429,
+      "tierWeight": 30,
+      "timeGate": "night",
+      "zoneId": "mirewood"
+    }
+  ],
+  "family": "zones",
+  "records": [
+    {
+      "firstHourBelt": true,
+      "habitats": [
+        "cave_cavern_crystal_magnetic",
+        "cave_water_underground_lake",
+        "forest",
+        "lake_pond",
+        "marsh_swamp",
+        "river_waterfall",
+        "ruins_ancient_sites",
+        "town_city_port_market"
+      ],
+      "id": "mirewood",
+      "levelBand": {
+        "max": 14,
+        "min": 8
+      },
+      "name": "Mirewood Basin",
+      "signatureHabitats": [
+        "cave_cavern_crystal_magnetic",
+        "cave_water_underground_lake",
+        "lake_pond",
+        "marsh_swamp",
+        "river_waterfall"
+      ],
+      "weatherCycle": {
+        "dawn": "rain",
+        "day": "rain",
+        "dusk": "downpour",
+        "night": "bog_mist"
+      }
+    }
+  ],
+  "schemaVersion": 1
+}

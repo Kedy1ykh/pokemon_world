@@ -1,0 +1,485 @@
+import { z } from 'zod';
+import { speciesIdSchema as canonicalSpeciesIdSchema } from './species';
+
+/**
+ * Quest and dialogue content family.
+ *
+ * Zod is the single source of truth for the authored JSON shapes. The schemas
+ * keep the condition, effect, reward, and statement vocabularies closed:
+ * anything outside the accepted union fails parsing rather than being ignored.
+ */
+
+export const QUEST_FAMILY_IDS = {
+  quests: 'quests',
+  cast: 'cast',
+  flags: 'flags',
+  dialogue: 'dialogue',
+  discoveries: 'discoveries',
+  interactions: 'interactions',
+} as const;
+
+export const QUEST_SCHEMA_VERSION = 1 as const;
+
+const kebabSegment = '[a-z0-9][a-z0-9-]*';
+const scopedPattern = new RegExp(`^${kebabSegment}(?:\\.${kebabSegment})*$`);
+const kebabPattern = new RegExp(`^${kebabSegment}$`);
+
+export const questIdSchema = z
+  .string()
+  .regex(/^(main|side|legendary|mythical)\.[a-z][a-z0-9-]*$/, 'expected a namespaced quest id');
+export const beatIdSchema = z.string().regex(kebabPattern, 'expected a kebab-case beat id');
+export const objectiveIdSchema = z
+  .string()
+  .regex(kebabPattern, 'expected a kebab-case objective id');
+export const leadIdSchema = z.string().regex(kebabPattern, 'expected a kebab-case lead id');
+export const castIdSchema = z.string().regex(kebabPattern, 'expected a kebab-case cast id');
+export const scriptIdSchema = z.string().regex(kebabPattern, 'expected a kebab-case script id');
+export const discoveryIdSchema = z
+  .string()
+  .regex(kebabPattern, 'expected a kebab-case discovery id');
+export const interactionIdSchema = z
+  .string()
+  .regex(kebabPattern, 'expected a kebab-case interaction id');
+export const objectIdSchema = z.string().regex(kebabPattern, 'expected a kebab-case object id');
+export const zoneIdSchema = z.string().regex(kebabPattern, 'expected a kebab-case zone id');
+export const subAreaIdSchema = z.string().regex(kebabPattern, 'expected a kebab-case sub-area id');
+export const lairIdSchema = z.string().regex(kebabPattern, 'expected a kebab-case lair id');
+export const waypointIdSchema = z.string().regex(kebabPattern, 'expected a kebab-case waypoint id');
+export const speciesIdSchema = canonicalSpeciesIdSchema;
+export const formKeySchema = z.string().regex(kebabPattern, 'expected a kebab-case form key');
+export const itemIdSchema = z.string().regex(kebabPattern, 'expected a kebab-case item id');
+export const moveIdSchema = z.string().regex(kebabPattern, 'expected a kebab-case move id');
+export const abilityIdSchema = z.string().regex(kebabPattern, 'expected a kebab-case ability id');
+export const trainerClassIdSchema = z
+  .string()
+  .regex(kebabPattern, 'expected a kebab-case trainer class id');
+export const weatherIdSchema = z.string().regex(kebabPattern, 'expected a kebab-case weather id');
+export const poiIdSchema = z.string().regex(kebabPattern, 'expected a kebab-case poi id');
+export const flagIdSchema = z
+  .string()
+  .regex(
+    new RegExp(`${kebabSegment}(?:\\.${kebabSegment})+`),
+    'expected a flag id with an owner namespace',
+  );
+export const handlerIdSchema = z
+  .string()
+  .regex(scopedPattern, 'expected a handler id');
+export const signatureIdSchema = z
+  .string()
+  .regex(scopedPattern, 'expected a signature id');
+export const groupIdSchema = z.string().regex(kebabPattern, 'expected a kebab-case group id');
+export const variantIdSchema = z.string().regex(kebabPattern, 'expected a kebab-case variant id');
+export const rosterRefSchema = z.string().min(1);
+
+export const FIELD_ABILITY_IDS = ['bike-dash', 'climb', 'swim-dive', 'glide'] as const;
+export const fieldAbilityIdSchema = z.enum(FIELD_ABILITY_IDS);
+export type FieldAbilityId = z.infer<typeof fieldAbilityIdSchema>;
+
+export const COMPLETION_MARK_IDS = ['renewed-bargain', 'champion', 'pokedex-complete'] as const;
+export const completionMarkIdSchema = z.enum(COMPLETION_MARK_IDS);
+export type CompletionMarkId = z.infer<typeof completionMarkIdSchema>;
+
+export const TIME_PHASES = ['dawn', 'day', 'dusk', 'night'] as const;
+export const timePhaseSchema = z.enum(TIME_PHASES);
+export type TimePhase = z.infer<typeof timePhaseSchema>;
+
+export const QUEST_KINDS = ['main', 'side', 'legendary-mythical'] as const;
+export type QuestKind = (typeof QUEST_KINDS)[number];
+
+export const SIDE_QUEST_SHAPES = ['request', 'mystery', 'site-trial'] as const;
+export type SideQuestShape = (typeof SIDE_QUEST_SHAPES)[number];
+
+export const BEAT_ROLES = ['lead', 'trial', 'confrontation', 'chapter', 'epilogue'] as const;
+export type BeatRole = (typeof BEAT_ROLES)[number];
+
+export const LEAD_KINDS = ['social', 'environmental'] as const;
+export type LeadKind = (typeof LEAD_KINDS)[number];
+
+export const ACQUISITION_METHODS = ['capture', 'gift', 'choice', 'evolution'] as const;
+export type AcquisitionMethod = (typeof ACQUISITION_METHODS)[number];
+
+export const SEAM_LAYERS = ['warp', 'rift', 'inverse'] as const;
+export type SeamLayer = (typeof SEAM_LAYERS)[number];
+
+export const ROSTER_TIERS = ['T1', 'T2', 'T3', 'T4'] as const;
+export type RosterTier = (typeof ROSTER_TIERS)[number];
+export const ROSTER_VARIANTS = ['base', 'rematch'] as const;
+export type RosterVariant = (typeof ROSTER_VARIANTS)[number];
+
+export const CAST_KINDS = ['supporting', 'battle', 'core', 'one-off'] as const;
+export type CastKind = (typeof CAST_KINDS)[number];
+
+export const SUPPORTING_CAST_ROLES = ['zone-local', 'site-resident', 'arc-role'] as const;
+export type SupportingCastRole = (typeof SUPPORTING_CAST_ROLES)[number];
+
+export const subAreaRefSchema = z.strictObject({
+  zoneId: zoneIdSchema,
+  subAreaId: subAreaIdSchema,
+});
+export type SubAreaRef = z.infer<typeof subAreaRefSchema>;
+
+export const journalSchema = z.strictObject({
+  lead: z.string().min(1),
+});
+export type QuestJournal = z.infer<typeof journalSchema>;
+
+export type Condition =
+  | { all: Condition[] }
+  | { any: Condition[] }
+  | { not: Condition }
+  | { flag: string }
+  | { questStatus: string; status?: 'active' | 'complete'; beatId?: string }
+  | { itemAtLeast: { itemId: string; count: number } }
+  | { moneyAtLeast: number }
+  | { dex: { speciesId: string; state: 'seen' | 'caught' } }
+  | { variantFlag: { speciesId: string; formKey: string } }
+  | { uniqueSlot: { speciesId: string; state: 'acquired' | 'unacquired' } }
+  | { owned: { speciesId: string; formKey?: string } }
+  | { fieldAbility: FieldAbilityId }
+  | { badgeAtLeast: number }
+  | { completionMark: CompletionMarkId }
+  | { zone: string }
+  | { subArea: SubAreaRef }
+  | { timePhase: TimePhase }
+  | { weather: string }
+  | { countAtLeast: { flags?: string[]; objectives?: string[]; n: number } };
+
+export const conditionSchema: z.ZodType<Condition> = z.lazy(() =>
+  z.union([
+    z.strictObject({ all: z.array(conditionSchema) }),
+    z.strictObject({ any: z.array(conditionSchema) }),
+    z.strictObject({ not: conditionSchema }),
+    z.strictObject({ flag: flagIdSchema }),
+    z.strictObject({
+      questStatus: questIdSchema,
+      status: z.enum(['active', 'complete']).optional(),
+      beatId: beatIdSchema.optional(),
+    }),
+    z.strictObject({
+      itemAtLeast: z.strictObject({ itemId: itemIdSchema, count: z.number().int().nonnegative() }),
+    }),
+    z.strictObject({ moneyAtLeast: z.number().int().nonnegative() }),
+    z.strictObject({
+      dex: z.strictObject({
+        speciesId: speciesIdSchema,
+        state: z.enum(['seen', 'caught']),
+      }),
+    }),
+    z.strictObject({
+      variantFlag: z.strictObject({ speciesId: speciesIdSchema, formKey: formKeySchema }),
+    }),
+    z.strictObject({
+      uniqueSlot: z.strictObject({
+        speciesId: speciesIdSchema,
+        state: z.enum(['acquired', 'unacquired']),
+      }),
+    }),
+    z.strictObject({
+      owned: z.strictObject({ speciesId: speciesIdSchema, formKey: formKeySchema.optional() }),
+    }),
+    z.strictObject({ fieldAbility: fieldAbilityIdSchema }),
+    z.strictObject({ badgeAtLeast: z.number().int().nonnegative() }),
+    z.strictObject({ completionMark: completionMarkIdSchema }),
+    z.strictObject({ zone: zoneIdSchema }),
+    z.strictObject({ subArea: subAreaRefSchema }),
+    z.strictObject({ timePhase: timePhaseSchema }),
+    z.strictObject({ weather: weatherIdSchema }),
+    z.strictObject({
+      countAtLeast: z.strictObject({
+        flags: z.array(flagIdSchema).optional(),
+        objectives: z.array(objectiveIdSchema).optional(),
+        n: z.number().int().nonnegative(),
+      }),
+    }),
+  ]),
+);
+
+export const EFFECT_KINDS = [
+  'setFlag',
+  'choose',
+  'grantItem',
+  'grantMoney',
+  'discoverWaypoint',
+  'grantFieldAbility',
+  'recordDiscovery',
+  'acquireUnique',
+  'setCompletionMark',
+  'discoverQuest',
+] as const;
+export type EffectKind = (typeof EFFECT_KINDS)[number];
+export const effectKindSchema = z.enum(EFFECT_KINDS);
+
+export const effectSchema = z.union([
+  z.strictObject({ setFlag: flagIdSchema }),
+  z.strictObject({ choose: flagIdSchema }),
+  z.strictObject({
+    grantItem: z.strictObject({
+      itemId: itemIdSchema,
+      quantity: z.number().int().positive().optional(),
+    }),
+  }),
+  z.strictObject({ grantMoney: z.number().int().nonnegative() }),
+  z.strictObject({ discoverWaypoint: waypointIdSchema }),
+  z.strictObject({ grantFieldAbility: fieldAbilityIdSchema }),
+  z.strictObject({ recordDiscovery: discoveryIdSchema }),
+  z.strictObject({ acquireUnique: z.strictObject({ speciesId: speciesIdSchema }) }),
+  z.strictObject({ setCompletionMark: completionMarkIdSchema }),
+  z.strictObject({ discoverQuest: questIdSchema }),
+]);
+export type Effect = z.infer<typeof effectSchema>;
+
+export const progressSchema = z.strictObject({
+  flags: z.array(flagIdSchema).min(1),
+  target: z.number().int().positive(),
+});
+export type ObjectiveProgress = z.infer<typeof progressSchema>;
+
+export const objectiveSchema = z.strictObject({
+  id: objectiveIdSchema,
+  text: z.string().min(1),
+  doneWhen: conditionSchema,
+  progress: progressSchema.optional(),
+  assistHint: z.string().min(1).optional(),
+});
+export type Objective = z.infer<typeof objectiveSchema>;
+
+export const leadSourceSchema = z.union([
+  z.strictObject({ interactionId: interactionIdSchema }),
+  z.strictObject({ discoveryId: discoveryIdSchema }),
+]);
+export type LeadSource = z.infer<typeof leadSourceSchema>;
+
+export const leadSchema = z.strictObject({
+  id: leadIdSchema,
+  kind: z.enum(LEAD_KINDS),
+  source: leadSourceSchema,
+  condition: conditionSchema.optional(),
+});
+export type Lead = z.infer<typeof leadSchema>;
+
+export const beatSchema = z.strictObject({
+  id: beatIdSchema,
+  role: z.enum(BEAT_ROLES).optional(),
+  title: z.string().min(1),
+  goal: z.string().min(1),
+  journalLead: z.string().min(1).optional(),
+  objectives: z.array(objectiveSchema),
+  completeWhen: conditionSchema.optional(),
+  effects: z.array(effectSchema).optional(),
+  handlerId: handlerIdSchema.optional(),
+  signatureId: signatureIdSchema.optional(),
+});
+export type Beat = z.infer<typeof beatSchema>;
+
+export const miniBossSchema = z.strictObject({
+  castId: castIdSchema,
+  trainerClassId: trainerClassIdSchema,
+  roster: z.strictObject({
+    tier: z.enum(ROSTER_TIERS),
+    variant: z.enum(ROSTER_VARIANTS),
+  }),
+  level: z.number().int().positive(),
+  aiTier: z.literal('boss'),
+});
+export type MiniBoss = z.infer<typeof miniBossSchema>;
+
+export const uniqueSlotSiteSchema = z.union([
+  z.strictObject({ lairId: lairIdSchema }),
+  z.strictObject({ seamLayer: z.enum(SEAM_LAYERS) }),
+]);
+export type UniqueSlotSite = z.infer<typeof uniqueSlotSiteSchema>;
+
+export const formChoiceSchema = z.strictObject({
+  groupId: groupIdSchema,
+  options: z
+    .array(z.strictObject({ formKey: formKeySchema, flagId: flagIdSchema }))
+    .min(1),
+});
+export type FormChoice = z.infer<typeof formChoiceSchema>;
+
+export const uniqueEncounterSchema = z.strictObject({
+  speciesId: speciesIdSchema,
+  site: uniqueSlotSiteSchema,
+  level: z.number().int().positive(),
+  formChoice: formChoiceSchema.optional(),
+  acquisition: z.enum(ACQUISITION_METHODS),
+});
+export type UniqueEncounter = z.infer<typeof uniqueEncounterSchema>;
+
+const questBaseShape = {
+  id: questIdSchema,
+  title: z.string().min(1),
+  journal: journalSchema,
+  leads: z.array(leadSchema),
+  beats: z.array(beatSchema),
+  rewards: z.array(effectSchema).optional(),
+  handlerId: handlerIdSchema.optional(),
+};
+
+export const mainQuestSchema = z.strictObject({
+  ...questBaseShape,
+  kind: z.literal('main'),
+});
+export type MainQuest = z.infer<typeof mainQuestSchema>;
+
+export const sideQuestSchema = z.strictObject({
+  ...questBaseShape,
+  kind: z.literal('side'),
+  shape: z.enum(SIDE_QUEST_SHAPES),
+  zoneId: zoneIdSchema,
+  miniBoss: miniBossSchema.optional(),
+});
+export type SideQuest = z.infer<typeof sideQuestSchema>;
+
+export const legendaryMythicalQuestSchema = z.strictObject({
+  ...questBaseShape,
+  kind: z.literal('legendary-mythical'),
+  speciesId: speciesIdSchema,
+  uniqueEncounter: uniqueEncounterSchema,
+});
+export type LegendaryMythicalQuest = z.infer<typeof legendaryMythicalQuestSchema>;
+
+export const questSchema = z.discriminatedUnion('kind', [
+  mainQuestSchema,
+  sideQuestSchema,
+  legendaryMythicalQuestSchema,
+]);
+export type Quest = z.infer<typeof questSchema>;
+
+export const mainQuestChapterFragmentSchema = z.strictObject({
+  questId: questIdSchema,
+  fragment: z.string().min(1),
+  beat: beatSchema,
+});
+export type MainQuestChapterFragment = z.infer<typeof mainQuestChapterFragmentSchema>;
+
+export const castEntrySchema = z.strictObject({
+  id: castIdSchema,
+  name: z.string().min(1),
+  kind: z.enum(CAST_KINDS),
+  supportingRole: z.enum(SUPPORTING_CAST_ROLES).optional(),
+  scriptId: scriptIdSchema.optional(),
+  rosterRef: rosterRefSchema.optional(),
+});
+export type CastEntry = z.infer<typeof castEntrySchema>;
+
+export const flagDeclarationSchema = z.strictObject({
+  id: flagIdSchema,
+  owner: z.union([z.literal('world'), questIdSchema]),
+  initial: z.boolean(),
+  group: groupIdSchema.optional(),
+});
+export type FlagDeclaration = z.infer<typeof flagDeclarationSchema>;
+
+export const castFileSchema = z.strictObject({
+  cast: z.array(castEntrySchema),
+});
+export type CastFile = z.infer<typeof castFileSchema>;
+
+export const flagRegistryFileSchema = z.strictObject({
+  flags: z.array(flagDeclarationSchema),
+});
+export type FlagRegistryFile = z.infer<typeof flagRegistryFileSchema>;
+
+export const questsVersionFileSchema = z.strictObject({
+  schemaVersion: z.literal(QUEST_SCHEMA_VERSION),
+});
+export type QuestsVersionFile = z.infer<typeof questsVersionFileSchema>;
+
+export const lineStatementSchema = z.strictObject({
+  kind: z.literal('line'),
+  speakerId: castIdSchema.optional(),
+  text: z.string().min(1),
+});
+export const stageActionSchema = z.union([
+  z.strictObject({ enter: castIdSchema }),
+  z.strictObject({ leave: castIdSchema }),
+  z.strictObject({ move: z.strictObject({ actor: castIdSchema, to: z.string().min(1) }) }),
+  z.strictObject({ cameraPan: z.string().min(1) }),
+  z.strictObject({ wait: z.number().nonnegative() }),
+  z.strictObject({ effect: z.string().min(1) }),
+]);
+export const stageStatementSchema = z.strictObject({
+  kind: z.literal('stage'),
+  actions: z.array(stageActionSchema).min(1),
+});
+export const promptOptionSchema = z.strictObject({
+  label: z.string().min(1),
+  effects: z.array(effectSchema),
+});
+export const promptStatementSchema = z.strictObject({
+  kind: z.literal('prompt'),
+  prompt: z.string().min(1),
+  options: z.array(promptOptionSchema).min(1),
+});
+export const statementSchema = z.union([
+  lineStatementSchema,
+  stageStatementSchema,
+  promptStatementSchema,
+]);
+export type Statement = z.infer<typeof statementSchema>;
+
+export const budgetForSchema = z.strictObject({
+  questId: questIdSchema,
+  beatId: beatIdSchema.optional(),
+});
+export type BudgetFor = z.infer<typeof budgetForSchema>;
+
+export const dialogueVariantSchema = z.strictObject({
+  id: variantIdSchema.optional(),
+  condition: conditionSchema.optional(),
+  budgetFor: z.array(budgetForSchema).optional(),
+  statements: z.array(statementSchema).min(1),
+});
+export type DialogueVariant = z.infer<typeof dialogueVariantSchema>;
+
+export const dialogueScriptSchema = z.strictObject({
+  id: scriptIdSchema,
+  variants: z.array(dialogueVariantSchema).min(1),
+});
+export type DialogueScript = z.infer<typeof dialogueScriptSchema>;
+
+export const journalDiscoverySchema = z.strictObject({
+  id: discoveryIdSchema,
+  title: z.string().min(1),
+  prose: z.string().min(1),
+  site: subAreaRefSchema.optional(),
+});
+export type JournalDiscovery = z.infer<typeof journalDiscoverySchema>;
+
+export const interactionTargetSchema = z.discriminatedUnion('kind', [
+  z.strictObject({ kind: z.literal('npc'), castId: castIdSchema }),
+  z.strictObject({
+    kind: z.literal('object'),
+    objectId: objectIdSchema,
+    site: subAreaRefSchema,
+  }),
+  z.strictObject({ kind: z.literal('site'), site: subAreaRefSchema }),
+]);
+export type InteractionTarget = z.infer<typeof interactionTargetSchema>;
+
+export const interactionSchema = z.strictObject({
+  id: interactionIdSchema,
+  target: interactionTargetSchema,
+  event: z.enum(['interact', 'enter']),
+  condition: conditionSchema.optional(),
+  scriptId: scriptIdSchema.optional(),
+  handlerId: handlerIdSchema.optional(),
+  effects: z.array(effectSchema).optional(),
+});
+export type Interaction = z.infer<typeof interactionSchema>;
+
+export const questHandlerDeclarationSchema = z.strictObject({
+  id: handlerIdSchema,
+  scope: z.union([z.literal('world'), questIdSchema]),
+  milestone: z.enum(['M1', 'M2', 'M3', 'M4']),
+  allowedFlagWrites: z.array(flagIdSchema),
+  allowedEffectKinds: z.array(effectKindSchema),
+});
+export type QuestHandlerDeclaration = z.infer<typeof questHandlerDeclarationSchema>;
+
+export const questHandlerRegistrySchema = z.array(questHandlerDeclarationSchema);
+export type QuestHandlerRegistry = z.infer<typeof questHandlerRegistrySchema>;
+
+/** Code-owned production quest handler registry. M0 registers no handlers. */
+export const PRODUCTION_QUEST_HANDLER_REGISTRY: readonly QuestHandlerDeclaration[] = [];

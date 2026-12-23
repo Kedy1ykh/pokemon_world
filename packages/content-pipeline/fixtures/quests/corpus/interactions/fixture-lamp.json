@@ -1,0 +1,15 @@
+{
+  "id": "fixture-lamp",
+  "target": {
+    "kind": "object",
+    "objectId": "fixture-lamp-object",
+    "site": { "zoneId": "hearthplain", "subAreaId": "millrace-run" }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "side.fixture-lost-lamp",
+    "status": "active",
+    "beatId": "return"
+  },
+  "effects": [{ "setFlag": "world.fixture.lamp-recovered" }]
+}
