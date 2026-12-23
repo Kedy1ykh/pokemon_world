@@ -17,11 +17,17 @@ import {
   ITEM_FAMILY_ID,
   LEARNSET_FAMILY_ID,
   LEARNSET_METHOD_IDS,
+  LIMITS_FAMILY_ID,
   MOVE_FAMILY_ID,
   PRODUCTION_QUEST_HANDLER_REGISTRY,
   QUEST_FAMILY_IDS,
   SPECIES_FAMILY_ID,
+  STARTERS_FAMILY_ID,
+  STARTER_SELECTION_FAMILY_ID,
+  STARTER_SELECTION_RECORD_ID,
   TYPE_IDS,
+  UNIQUE_SPECIES_FAMILY_ID,
+  VARIANT_FORMS_FAMILY_ID,
   WILD_ENTRY_FAMILY_ID,
   ZONE_APPEARANCE_FAMILY_ID,
   ZONE_FAMILY_ID,
@@ -37,12 +43,17 @@ import {
   learnsetRecordSchema,
   moveRecordSchema,
   natureSchema,
+  saveLimitRecordSchema,
   sha256Hex,
   speciesRecordSchema,
+  starterPoolEntrySchema,
+  starterSelectionRecordSchema,
   typeChartRowSchema,
   typeRecordSchema,
+  uniqueSpeciesFactSchema,
   utf8ByteLength,
   validateContentManifest,
+  variantFormFactSchema,
   validationIssue,
   type ContentChunk,
   type ContentFamily,
@@ -97,10 +108,12 @@ import {
   formsDesignFileSchema,
   itemEconomyDesignFileSchema,
   itemsDesignFileSchema,
+  limitsDesignFileSchema,
   movesDesignFileSchema,
   overridesFileSchema,
   rejectionReportSchema,
   rosterDesignFileSchema,
+  startersDesignFileSchema,
   typesDesignFileSchema,
   type AbilitiesDesignFile,
   type CanonicalEvolutionFactsFile,
@@ -108,10 +121,12 @@ import {
   type FormsDesignFile,
   type ItemEconomyDesignFile,
   type ItemsDesignFile,
+  type LimitsDesignFile,
   type MovesDesignFile,
   type Override,
   type RejectionReport,
   type RosterDesignFile,
+  type StartersDesignFile,
   type TypesDesignFile,
 } from './schemas';
 import { UPSTREAM_LOCK_FILE, upstreamLockSchema } from './upstream';
@@ -123,6 +138,12 @@ import {
   type QuestCorpusExpectations,
   type QuestReferenceCatalog,
 } from './quests';
+import { validateLimitFacts } from './limits';
+import { validateStarterFacts } from './starters';
+import {
+  buildUniquenessFamilies,
+  validateUniquenessFacts,
+} from './uniqueness';
 
 const EXPECTED_TYPE_IDS = [...TYPE_IDS].sort(compareRecordIds);
 const EXPECTED_NATURE_IDS = [
@@ -340,6 +361,8 @@ interface LoadedProductionContent {
   designItems: ItemsDesignFile | null;
   designItemEconomy: ItemEconomyDesignFile | null;
   designEvolutions: EvolutionsDesignFile | null;
+  designStarters: StartersDesignFile | null;
+  designLimits: LimitsDesignFile | null;
 }
 
 interface BundlePlan {
@@ -763,8 +786,13 @@ function loadDesign(
   designItems: ItemsDesignFile | null;
   designItemEconomy: ItemEconomyDesignFile | null;
   designEvolutions: EvolutionsDesignFile | null;
+  designStarters: StartersDesignFile | null;
+  designLimits: LimitsDesignFile | null;
   battleRulesFamily: FamilyRecords | null;
   itemEconomyFamily: FamilyRecords | null;
+  startersFamily: FamilyRecords | null;
+  starterSelectionFamily: FamilyRecords | null;
+  limitsFamily: FamilyRecords | null;
 } {
   const designTypes = loadJsonFile({
     filePath: path.join(contentDir, 'design/types.json'),
@@ -846,6 +874,44 @@ function loadDesign(
       ),
     );
   }
+  let designStarters: StartersDesignFile | null = null;
+  const designStartersPath = path.join(contentDir, 'design/starters.json');
+  if (existsSync(designStartersPath)) {
+    designStarters = loadJsonFile({
+      filePath: designStartersPath,
+      location: 'design/starters.json',
+      schema: startersDesignFileSchema,
+      schemaCode: 'CONTENT-SCHEMA',
+      issues,
+    });
+  } else {
+    issues.push(
+      validationIssue(
+        'STARTER-DESIGN-MISSING',
+        'design/starters.json',
+        'The design starter pool file is required; it carries the 312-species pool and selection configuration.',
+      ),
+    );
+  }
+  let designLimits: LimitsDesignFile | null = null;
+  const designLimitsPath = path.join(contentDir, 'design/limits.json');
+  if (existsSync(designLimitsPath)) {
+    designLimits = loadJsonFile({
+      filePath: designLimitsPath,
+      location: 'design/limits.json',
+      schema: limitsDesignFileSchema,
+      schemaCode: 'CONTENT-SCHEMA',
+      issues,
+    });
+  } else {
+    issues.push(
+      validationIssue(
+        'LIMIT-DESIGN-MISSING',
+        'design/limits.json',
+        'The design per-save limits file is required; it carries the named item limits and four form alternatives.',
+      ),
+    );
+  }
   const battleRulesFile = loadJsonFile({
     filePath: path.join(contentDir, 'design/battle-rules.json'),
     location: 'design/battle-rules.json',
@@ -899,6 +965,62 @@ function loadDesign(
       records,
     };
   }
+  let startersFamily: FamilyRecords | null = null;
+  let starterSelectionFamily: FamilyRecords | null = null;
+  if (designStarters) {
+    const records: Record<string, Record<string, unknown>> = {};
+    designStarters.records.forEach((record, index) => {
+      if (records[record.id] !== undefined) {
+        issues.push(
+          validationIssue(
+            'CONTENT-DUPLICATE-RECORD',
+            `design/starters.json.records[${index}].id`,
+            `Duplicate starter record "${record.id}".`,
+            'unique species id',
+            record.id,
+          ),
+        );
+        return;
+      }
+      records[record.id] = record as unknown as Record<string, unknown>;
+    });
+    startersFamily = {
+      schemaVersion: designStarters.schemaVersion,
+      records,
+    };
+    starterSelectionFamily = {
+      schemaVersion: designStarters.schemaVersion,
+      records: {
+        [STARTER_SELECTION_RECORD_ID]: {
+          id: STARTER_SELECTION_RECORD_ID,
+          selection: designStarters.selection,
+        },
+      },
+    };
+  }
+  let limitsFamily: FamilyRecords | null = null;
+  if (designLimits) {
+    const records: Record<string, Record<string, unknown>> = {};
+    designLimits.records.forEach((record, index) => {
+      if (records[record.id] !== undefined) {
+        issues.push(
+          validationIssue(
+            'CONTENT-DUPLICATE-RECORD',
+            `design/limits.json.records[${index}].id`,
+            `Duplicate per-save limit record "${record.id}".`,
+            'unique limit id',
+            record.id,
+          ),
+        );
+        return;
+      }
+      records[record.id] = record as unknown as Record<string, unknown>;
+    });
+    limitsFamily = {
+      schemaVersion: designLimits.schemaVersion,
+      records,
+    };
+  }
   return {
     designTypes,
     designMoves,
@@ -908,8 +1030,13 @@ function loadDesign(
     designItems,
     designItemEconomy,
     designEvolutions,
+    designStarters,
+    designLimits,
     battleRulesFamily,
     itemEconomyFamily,
+    startersFamily,
+    starterSelectionFamily,
+    limitsFamily,
   };
 }
 
@@ -3636,23 +3763,46 @@ function validateMergedRecordShapes(
   recordSources: ReadonlyMap<string, string>,
   issues: ValidationIssue[],
 ): void {
+  const designFamilySchemas: ReadonlyMap<string, z.ZodTypeAny> = new Map<
+    string,
+    z.ZodTypeAny
+  >([
+    [STARTERS_FAMILY_ID, starterPoolEntrySchema],
+    [STARTER_SELECTION_FAMILY_ID, starterSelectionRecordSchema],
+    [LIMITS_FAMILY_ID, saveLimitRecordSchema],
+    [UNIQUE_SPECIES_FAMILY_ID, uniqueSpeciesFactSchema],
+    [VARIANT_FORMS_FAMILY_ID, variantFormFactSchema],
+  ]);
+  const designFamilySourceFiles: ReadonlyMap<string, string> = new Map([
+    [STARTERS_FAMILY_ID, 'design/starters.json'],
+    [STARTER_SELECTION_FAMILY_ID, 'design/starters.json'],
+    [LIMITS_FAMILY_ID, 'design/limits.json'],
+    [UNIQUE_SPECIES_FAMILY_ID, 'design/forms.json'],
+    [VARIANT_FORMS_FAMILY_ID, 'design/forms.json'],
+  ]);
   for (const [familyId, family] of families) {
     const definition = CANONICAL_FAMILIES.find(
       (candidate) => candidate.family === familyId,
     );
     const recordSchema =
       definition?.recordSchema ??
-      (familyId === BASE_TABLE_FAMILY_IDS.battleRules ? battleRulesSchema : null);
+      (familyId === BASE_TABLE_FAMILY_IDS.battleRules
+        ? battleRulesSchema
+        : (designFamilySchemas.get(familyId) ?? null));
     const sourceFile =
       familyId === BASE_TABLE_FAMILY_IDS.battleRules
         ? 'design/battle-rules.json'
-        : (definition?.files[0] ?? familyId);
+        : (definition?.files[0] ??
+          designFamilySourceFiles.get(familyId) ??
+          familyId);
     if (!recordSchema) continue;
     for (const [id, record] of Object.entries(family.records)) {
       const recordSourceFile =
         familyId === BASE_TABLE_FAMILY_IDS.battleRules
           ? 'design/battle-rules.json'
-          : (recordSources.get(`${familyId}\u0000${id}`) ?? sourceFile);
+          : (recordSources.get(`${familyId}\u0000${id}`) ??
+            designFamilySourceFiles.get(familyId) ??
+            sourceFile);
       const parsed = recordSchema.safeParse(record);
       if (!parsed.success) {
         for (const issue of parsed.error.issues) {
@@ -3732,8 +3882,13 @@ function loadProductionContent(
     designItems,
     designItemEconomy,
     designEvolutions,
+    designStarters,
+    designLimits,
     battleRulesFamily,
     itemEconomyFamily,
+    startersFamily,
+    starterSelectionFamily,
+    limitsFamily,
   } = loadDesign(contentDir, issues);
   const canonicalEvolutionFacts = loadCanonicalEvolutionFacts(contentDir, issues);
   const encounterDesign = loadEncounterDesign(contentDir, issues);
@@ -3744,6 +3899,15 @@ function loadProductionContent(
   }
   if (itemEconomyFamily) {
     merged.set(ITEM_ECONOMY_FAMILY_ID, itemEconomyFamily);
+  }
+  if (startersFamily) {
+    merged.set(STARTERS_FAMILY_ID, startersFamily);
+  }
+  if (starterSelectionFamily) {
+    merged.set(STARTER_SELECTION_FAMILY_ID, starterSelectionFamily);
+  }
+  if (limitsFamily) {
+    merged.set(LIMITS_FAMILY_ID, limitsFamily);
   }
   if (designEvolutions) {
     const evolutionRecords: Record<string, Record<string, unknown>> = {};
@@ -3769,6 +3933,16 @@ function loadProductionContent(
   }
   for (const [familyId, family] of encounterDesign.families) {
     merged.set(familyId, family);
+  }
+  const uniquenessFamilies = buildUniquenessFamilies(
+    merged,
+    designForms,
+    designEvolutions,
+  );
+  if (uniquenessFamilies) {
+    for (const [familyId, family] of uniquenessFamilies) {
+      merged.set(familyId, family);
+    }
   }
   for (const [familyId, family] of merged) families.set(familyId, family);
 
@@ -3826,6 +4000,15 @@ function loadProductionContent(
     designItems,
     issues,
   );
+  validateStarterFacts(
+    families,
+    designStarters,
+    designForms,
+    designEvolutions,
+    issues,
+  );
+  validateLimitFacts(families, designLimits, designForms, issues);
+  validateUniquenessFacts(families, designForms, designEvolutions, issues);
 
   counts.types = Object.keys(merged.get(BASE_TABLE_FAMILY_IDS.types)?.records ?? {}).length;
   counts.typeChartRows = Object.keys(
@@ -3891,6 +4074,25 @@ function loadProductionContent(
   counts.glasshouseExhibits = Object.keys(
     merged.get(GLASSHOUSE_EXHIBIT_FAMILY_ID)?.records ?? {},
   ).length;
+  counts.starterPool = Object.keys(
+    merged.get(STARTERS_FAMILY_ID)?.records ?? {},
+  ).length;
+  counts.limits = Object.keys(
+    merged.get(LIMITS_FAMILY_ID)?.records ?? {},
+  ).length;
+  const uniqueSpeciesRecords =
+    merged.get(UNIQUE_SPECIES_FAMILY_ID)?.records ?? {};
+  counts.uniqueSpecies = Object.keys(uniqueSpeciesRecords).length;
+  counts.variantFlags = Object.keys(
+    merged.get(VARIANT_FORMS_FAMILY_ID)?.records ?? {},
+  ).length;
+  counts.perSaveAlternatives =
+    designForms?.records.filter(
+      (rule) => rule.perSaveAlternative !== undefined,
+    ).length ?? 0;
+  counts.dualRouteUniqueSpecies = Object.values(uniqueSpeciesRecords).filter(
+    (record) => (record as { hasEvolutionRoute?: boolean }).hasEvolutionRoute === true,
+  ).length;
 
   const questsDir =
     options.questsDir ?? path.join(path.dirname(contentDir), 'quests');
@@ -3924,6 +4126,8 @@ function loadProductionContent(
     designItems,
     designItemEconomy,
     designEvolutions,
+    designStarters,
+    designLimits,
   };
 }
 

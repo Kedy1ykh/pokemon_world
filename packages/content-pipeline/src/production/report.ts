@@ -30,6 +30,12 @@ export interface ProductionCounts {
   wildEntries?: number;
   zoneAppearances?: number;
   glasshouseExhibits?: number;
+  starterPool?: number;
+  limits?: number;
+  uniqueSpecies?: number;
+  variantFlags?: number;
+  perSaveAlternatives?: number;
+  dualRouteUniqueSpecies?: number;
   rejections?: number;
   quests?: number;
   cast?: number;

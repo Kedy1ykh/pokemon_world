@@ -5,6 +5,28 @@ import {
   type ContentChunk,
   type ContentManifest,
 } from './manifest';
+import {
+  STARTER_SELECTION_FAMILY_ID,
+  STARTER_SELECTION_RECORD_ID,
+  STARTERS_FAMILY_ID,
+  starterPoolEntrySchema,
+  starterSelectionRecordSchema,
+  type StarterPoolEntry,
+  type StarterSelectionConfig,
+} from './records/starters';
+import {
+  LIMITS_FAMILY_ID,
+  saveLimitRecordSchema,
+  type SaveLimitRecord,
+} from './records/limits';
+import {
+  UNIQUE_SPECIES_FAMILY_ID,
+  VARIANT_FORMS_FAMILY_ID,
+  uniqueSpeciesFactSchema,
+  variantFormFactSchema,
+  type UniqueSpeciesFact,
+  type VariantFormFact,
+} from './records/uniqueness';
 
 export interface ContentChunkDescriptor {
   id: string;
@@ -142,6 +164,73 @@ export class ContentLoader {
         { cause: error },
       );
     }
+  }
+
+  private async listFamilyRecords<T>(
+    familyId: string,
+    codec: ContentRecordCodec<T>,
+  ): Promise<readonly T[]> {
+    const ids = this.listRecordIds(familyId);
+    return Promise.all(ids.map((id) => this.getRecord(familyId, id, codec)));
+  }
+
+  async getStarter(id: string): Promise<StarterPoolEntry> {
+    return this.getRecord(STARTERS_FAMILY_ID, id, starterPoolEntrySchema);
+  }
+
+  async listStarters(): Promise<readonly StarterPoolEntry[]> {
+    return this.listFamilyRecords(STARTERS_FAMILY_ID, starterPoolEntrySchema);
+  }
+
+  async getStarterPool(): Promise<readonly StarterPoolEntry[]> {
+    return this.listStarters();
+  }
+
+  async getStarterSelection(): Promise<StarterSelectionConfig> {
+    const record = await this.getRecord(
+      STARTER_SELECTION_FAMILY_ID,
+      STARTER_SELECTION_RECORD_ID,
+      starterSelectionRecordSchema,
+    );
+    return record.selection;
+  }
+
+  async getLimit(id: string): Promise<SaveLimitRecord> {
+    return this.getRecord(LIMITS_FAMILY_ID, id, saveLimitRecordSchema);
+  }
+
+  async listLimits(): Promise<readonly SaveLimitRecord[]> {
+    return this.listFamilyRecords(LIMITS_FAMILY_ID, saveLimitRecordSchema);
+  }
+
+  async getUniqueSpecies(id: string): Promise<UniqueSpeciesFact> {
+    return this.getRecord(
+      UNIQUE_SPECIES_FAMILY_ID,
+      id,
+      uniqueSpeciesFactSchema,
+    );
+  }
+
+  async listUniqueSpecies(): Promise<readonly UniqueSpeciesFact[]> {
+    return this.listFamilyRecords(
+      UNIQUE_SPECIES_FAMILY_ID,
+      uniqueSpeciesFactSchema,
+    );
+  }
+
+  async getVariantForm(id: string): Promise<VariantFormFact> {
+    return this.getRecord(
+      VARIANT_FORMS_FAMILY_ID,
+      id,
+      variantFormFactSchema,
+    );
+  }
+
+  async listVariantForms(): Promise<readonly VariantFormFact[]> {
+    return this.listFamilyRecords(
+      VARIANT_FORMS_FAMILY_ID,
+      variantFormFactSchema,
+    );
   }
 
   private async loadChunk(chunkId: string): Promise<void> {

@@ -15,8 +15,11 @@ import {
   learnsetRecordSchema,
   moveRecordSchema,
   natureSchema,
+  saveLimitRecordSchema,
   speciesIdSchema,
   speciesRecordSchema,
+  starterPoolEntrySchema,
+  starterSelectionConfigSchema,
   typeChartRowSchema,
   typeRecordSchema,
   wildEntryRecordSchema,
@@ -259,6 +262,19 @@ export const battleRulesDesignFileSchema = z.object({
   records: z.array(battleRulesSchema).min(1),
 });
 
+export const startersDesignFileSchema = z.object({
+  schemaVersion: z.literal(DESIGN_SCHEMA_VERSION),
+  family: z.literal('starters'),
+  records: z.array(starterPoolEntrySchema).min(1),
+  selection: starterSelectionConfigSchema,
+});
+
+export const limitsDesignFileSchema = z.object({
+  schemaVersion: z.literal(DESIGN_SCHEMA_VERSION),
+  family: z.literal('limits'),
+  records: z.array(saveLimitRecordSchema).min(1),
+});
+
 
 export const canonicalEvolutionFactRecordSchema = z.strictObject({
   id: z.string().regex(/^pe-[0-9]+$/),
@@ -457,6 +473,8 @@ export type AbilitiesDesignFile = z.infer<typeof abilitiesDesignFileSchema>;
 export type RosterDesignFile = z.infer<typeof rosterDesignFileSchema>;
 export type FormsDesignFile = z.infer<typeof formsDesignFileSchema>;
 export type BattleRulesDesignFile = z.infer<typeof battleRulesDesignFileSchema>;
+export type StartersDesignFile = z.infer<typeof startersDesignFileSchema>;
+export type LimitsDesignFile = z.infer<typeof limitsDesignFileSchema>;
 export type EvolutionsDesignFile = z.infer<typeof evolutionsDesignFileSchema>;
 export type CanonicalEvolutionFactsFile = z.infer<typeof canonicalEvolutionFactsFileSchema>;
 export type Override = z.infer<typeof overrideSchema>;

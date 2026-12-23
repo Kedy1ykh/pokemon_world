@@ -269,3 +269,37 @@ export {
   type ValidationReport,
   type ValidationSeverity,
 } from './report';
+export {
+  STARTERS_FAMILY_ID,
+  STARTER_SELECTION_FAMILY_ID,
+  STARTER_SELECTION_RECORD_ID,
+  STARTER_POOL_COUNT,
+  selectStarterPool,
+  starterPoolEntrySchema,
+  starterSelectionConfigSchema,
+  starterSelectionRecordSchema,
+  type StarterPoolEntry,
+  type StarterSelectionConfig,
+  type StarterSelectionRecord,
+} from './records/starters';
+export {
+  LIMITS_FAMILY_ID,
+  LIMIT_RECORD_KINDS,
+  formAlternativeLimitRecordSchema,
+  itemLimitRecordSchema,
+  saveLimitRecordSchema,
+  type FormAlternativeSaveLimit,
+  type ItemSaveLimit,
+  type SaveLimitKind,
+  type SaveLimitRecord,
+} from './records/limits';
+export {
+  UNIQUE_SPECIES_FAMILY_ID,
+  VARIANT_FORMS_FAMILY_ID,
+  uniqueSpeciesEvolutionRouteSchema,
+  uniqueSpeciesFactSchema,
+  variantFormFactSchema,
+  type UniqueSpeciesEvolutionRoute,
+  type UniqueSpeciesFact,
+  type VariantFormFact,
+} from './records/uniqueness';
