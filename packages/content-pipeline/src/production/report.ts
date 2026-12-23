@@ -8,6 +8,7 @@ export interface ProductionCounts {
   types?: number;
   typeChartRows?: number;
   natures?: number;
+  moves?: number;
   battleRules?: number;
   rejections?: number;
 }

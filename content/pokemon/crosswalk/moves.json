@@ -1,0 +1,7786 @@
+{
+  "family": "moves",
+  "records": {
+    "absorb": {
+      "pokeapi": {
+        "id": 71,
+        "identifier": "absorb"
+      },
+      "showdown": {
+        "key": "absorb",
+        "num": 71
+      }
+    },
+    "accelerock": {
+      "pokeapi": {
+        "id": 709,
+        "identifier": "accelerock"
+      },
+      "showdown": {
+        "key": "accelerock",
+        "num": 709
+      }
+    },
+    "acid": {
+      "pokeapi": {
+        "id": 51,
+        "identifier": "acid"
+      },
+      "showdown": {
+        "key": "acid",
+        "num": 51
+      }
+    },
+    "acid-armor": {
+      "pokeapi": {
+        "id": 151,
+        "identifier": "acid-armor"
+      },
+      "showdown": {
+        "key": "acidarmor",
+        "num": 151
+      }
+    },
+    "acid-spray": {
+      "pokeapi": {
+        "id": 491,
+        "identifier": "acid-spray"
+      },
+      "showdown": {
+        "key": "acidspray",
+        "num": 491
+      }
+    },
+    "acrobatics": {
+      "pokeapi": {
+        "id": 512,
+        "identifier": "acrobatics"
+      },
+      "showdown": {
+        "key": "acrobatics",
+        "num": 512
+      }
+    },
+    "acupressure": {
+      "pokeapi": {
+        "id": 367,
+        "identifier": "acupressure"
+      },
+      "showdown": {
+        "key": "acupressure",
+        "num": 367
+      }
+    },
+    "aerial-ace": {
+      "pokeapi": {
+        "id": 332,
+        "identifier": "aerial-ace"
+      },
+      "showdown": {
+        "key": "aerialace",
+        "num": 332
+      }
+    },
+    "aeroblast": {
+      "pokeapi": {
+        "id": 177,
+        "identifier": "aeroblast"
+      },
+      "showdown": {
+        "key": "aeroblast",
+        "num": 177
+      }
+    },
+    "after-you": {
+      "pokeapi": {
+        "id": 495,
+        "identifier": "after-you"
+      },
+      "showdown": {
+        "key": "afteryou",
+        "num": 495
+      }
+    },
+    "agility": {
+      "pokeapi": {
+        "id": 97,
+        "identifier": "agility"
+      },
+      "showdown": {
+        "key": "agility",
+        "num": 97
+      }
+    },
+    "air-cutter": {
+      "pokeapi": {
+        "id": 314,
+        "identifier": "air-cutter"
+      },
+      "showdown": {
+        "key": "aircutter",
+        "num": 314
+      }
+    },
+    "air-slash": {
+      "pokeapi": {
+        "id": 403,
+        "identifier": "air-slash"
+      },
+      "showdown": {
+        "key": "airslash",
+        "num": 403
+      }
+    },
+    "alluring-voice": {
+      "pokeapi": {
+        "id": 914,
+        "identifier": "alluring-voice"
+      },
+      "showdown": {
+        "key": "alluringvoice",
+        "num": 914
+      }
+    },
+    "ally-switch": {
+      "pokeapi": {
+        "id": 502,
+        "identifier": "ally-switch"
+      },
+      "showdown": {
+        "key": "allyswitch",
+        "num": 502
+      }
+    },
+    "amnesia": {
+      "pokeapi": {
+        "id": 133,
+        "identifier": "amnesia"
+      },
+      "showdown": {
+        "key": "amnesia",
+        "num": 133
+      }
+    },
+    "anchor-shot": {
+      "pokeapi": {
+        "id": 677,
+        "identifier": "anchor-shot"
+      },
+      "showdown": {
+        "key": "anchorshot",
+        "num": 677
+      }
+    },
+    "ancient-power": {
+      "pokeapi": {
+        "id": 246,
+        "identifier": "ancient-power"
+      },
+      "showdown": {
+        "key": "ancientpower",
+        "num": 246
+      }
+    },
+    "apple-acid": {
+      "pokeapi": {
+        "id": 787,
+        "identifier": "apple-acid"
+      },
+      "showdown": {
+        "key": "appleacid",
+        "num": 787
+      }
+    },
+    "aqua-cutter": {
+      "pokeapi": {
+        "id": 895,
+        "identifier": "aqua-cutter"
+      },
+      "showdown": {
+        "key": "aquacutter",
+        "num": 895
+      }
+    },
+    "aqua-jet": {
+      "pokeapi": {
+        "id": 453,
+        "identifier": "aqua-jet"
+      },
+      "showdown": {
+        "key": "aquajet",
+        "num": 453
+      }
+    },
+    "aqua-ring": {
+      "pokeapi": {
+        "id": 392,
+        "identifier": "aqua-ring"
+      },
+      "showdown": {
+        "key": "aquaring",
+        "num": 392
+      }
+    },
+    "aqua-step": {
+      "pokeapi": {
+        "id": 872,
+        "identifier": "aqua-step"
+      },
+      "showdown": {
+        "key": "aquastep",
+        "num": 872
+      }
+    },
+    "aqua-tail": {
+      "pokeapi": {
+        "id": 401,
+        "identifier": "aqua-tail"
+      },
+      "showdown": {
+        "key": "aquatail",
+        "num": 401
+      }
+    },
+    "arm-thrust": {
+      "pokeapi": {
+        "id": 292,
+        "identifier": "arm-thrust"
+      },
+      "showdown": {
+        "key": "armthrust",
+        "num": 292
+      }
+    },
+    "armor-cannon": {
+      "pokeapi": {
+        "id": 890,
+        "identifier": "armor-cannon"
+      },
+      "showdown": {
+        "key": "armorcannon",
+        "num": 890
+      }
+    },
+    "aromatherapy": {
+      "pokeapi": {
+        "id": 312,
+        "identifier": "aromatherapy"
+      },
+      "showdown": {
+        "key": "aromatherapy",
+        "num": 312
+      }
+    },
+    "assist": {
+      "pokeapi": {
+        "id": 274,
+        "identifier": "assist"
+      },
+      "showdown": {
+        "key": "assist",
+        "num": 274
+      }
+    },
+    "assurance": {
+      "pokeapi": {
+        "id": 372,
+        "identifier": "assurance"
+      },
+      "showdown": {
+        "key": "assurance",
+        "num": 372
+      }
+    },
+    "astonish": {
+      "pokeapi": {
+        "id": 310,
+        "identifier": "astonish"
+      },
+      "showdown": {
+        "key": "astonish",
+        "num": 310
+      }
+    },
+    "attack-order": {
+      "pokeapi": {
+        "id": 454,
+        "identifier": "attack-order"
+      },
+      "showdown": {
+        "key": "attackorder",
+        "num": 454
+      }
+    },
+    "attract": {
+      "pokeapi": {
+        "id": 213,
+        "identifier": "attract"
+      },
+      "showdown": {
+        "key": "attract",
+        "num": 213
+      }
+    },
+    "aura-sphere": {
+      "pokeapi": {
+        "id": 396,
+        "identifier": "aura-sphere"
+      },
+      "showdown": {
+        "key": "aurasphere",
+        "num": 396
+      }
+    },
+    "aura-wheel": {
+      "pokeapi": {
+        "id": 783,
+        "identifier": "aura-wheel"
+      },
+      "showdown": {
+        "key": "aurawheel",
+        "num": 783
+      }
+    },
+    "aurora-beam": {
+      "pokeapi": {
+        "id": 62,
+        "identifier": "aurora-beam"
+      },
+      "showdown": {
+        "key": "aurorabeam",
+        "num": 62
+      }
+    },
+    "aurora-veil": {
+      "pokeapi": {
+        "id": 694,
+        "identifier": "aurora-veil"
+      },
+      "showdown": {
+        "key": "auroraveil",
+        "num": 694
+      }
+    },
+    "autotomize": {
+      "pokeapi": {
+        "id": 475,
+        "identifier": "autotomize"
+      },
+      "showdown": {
+        "key": "autotomize",
+        "num": 475
+      }
+    },
+    "avalanche": {
+      "pokeapi": {
+        "id": 419,
+        "identifier": "avalanche"
+      },
+      "showdown": {
+        "key": "avalanche",
+        "num": 419
+      }
+    },
+    "axe-kick": {
+      "pokeapi": {
+        "id": 853,
+        "identifier": "axe-kick"
+      },
+      "showdown": {
+        "key": "axekick",
+        "num": 853
+      }
+    },
+    "baby-doll-eyes": {
+      "pokeapi": {
+        "id": 608,
+        "identifier": "baby-doll-eyes"
+      },
+      "showdown": {
+        "key": "babydolleyes",
+        "num": 608
+      }
+    },
+    "baneful-bunker": {
+      "pokeapi": {
+        "id": 661,
+        "identifier": "baneful-bunker"
+      },
+      "showdown": {
+        "key": "banefulbunker",
+        "num": 661
+      }
+    },
+    "barb-barrage": {
+      "pokeapi": {
+        "id": 839,
+        "identifier": "barb-barrage"
+      },
+      "showdown": {
+        "key": "barbbarrage",
+        "num": 839
+      }
+    },
+    "barrier": {
+      "pokeapi": {
+        "id": 112,
+        "identifier": "barrier"
+      },
+      "showdown": {
+        "key": "barrier",
+        "num": 112
+      }
+    },
+    "baton-pass": {
+      "pokeapi": {
+        "id": 226,
+        "identifier": "baton-pass"
+      },
+      "showdown": {
+        "key": "batonpass",
+        "num": 226
+      }
+    },
+    "beak-blast": {
+      "pokeapi": {
+        "id": 690,
+        "identifier": "beak-blast"
+      },
+      "showdown": {
+        "key": "beakblast",
+        "num": 690
+      }
+    },
+    "beat-up": {
+      "pokeapi": {
+        "id": 251,
+        "identifier": "beat-up"
+      },
+      "showdown": {
+        "key": "beatup",
+        "num": 251
+      }
+    },
+    "behemoth-bash": {
+      "pokeapi": {
+        "id": 782,
+        "identifier": "behemoth-bash"
+      },
+      "showdown": {
+        "key": "behemothbash",
+        "num": 782
+      }
+    },
+    "behemoth-blade": {
+      "pokeapi": {
+        "id": 781,
+        "identifier": "behemoth-blade"
+      },
+      "showdown": {
+        "key": "behemothblade",
+        "num": 781
+      }
+    },
+    "belch": {
+      "pokeapi": {
+        "id": 562,
+        "identifier": "belch"
+      },
+      "showdown": {
+        "key": "belch",
+        "num": 562
+      }
+    },
+    "belly-drum": {
+      "pokeapi": {
+        "id": 187,
+        "identifier": "belly-drum"
+      },
+      "showdown": {
+        "key": "bellydrum",
+        "num": 187
+      }
+    },
+    "bide": {
+      "pokeapi": {
+        "id": 117,
+        "identifier": "bide"
+      },
+      "showdown": {
+        "key": "bide",
+        "num": 117
+      }
+    },
+    "bind": {
+      "pokeapi": {
+        "id": 20,
+        "identifier": "bind"
+      },
+      "showdown": {
+        "key": "bind",
+        "num": 20
+      }
+    },
+    "bite": {
+      "pokeapi": {
+        "id": 44,
+        "identifier": "bite"
+      },
+      "showdown": {
+        "key": "bite",
+        "num": 44
+      }
+    },
+    "bitter-blade": {
+      "pokeapi": {
+        "id": 891,
+        "identifier": "bitter-blade"
+      },
+      "showdown": {
+        "key": "bitterblade",
+        "num": 891
+      }
+    },
+    "bitter-malice": {
+      "pokeapi": {
+        "id": 841,
+        "identifier": "bitter-malice"
+      },
+      "showdown": {
+        "key": "bittermalice",
+        "num": 841
+      }
+    },
+    "blast-burn": {
+      "pokeapi": {
+        "id": 307,
+        "identifier": "blast-burn"
+      },
+      "showdown": {
+        "key": "blastburn",
+        "num": 307
+      }
+    },
+    "blaze-kick": {
+      "pokeapi": {
+        "id": 299,
+        "identifier": "blaze-kick"
+      },
+      "showdown": {
+        "key": "blazekick",
+        "num": 299
+      }
+    },
+    "bleakwind-storm": {
+      "pokeapi": {
+        "id": 846,
+        "identifier": "bleakwind-storm"
+      },
+      "showdown": {
+        "key": "bleakwindstorm",
+        "num": 846
+      }
+    },
+    "blizzard": {
+      "pokeapi": {
+        "id": 59,
+        "identifier": "blizzard"
+      },
+      "showdown": {
+        "key": "blizzard",
+        "num": 59
+      }
+    },
+    "block": {
+      "pokeapi": {
+        "id": 335,
+        "identifier": "block"
+      },
+      "showdown": {
+        "key": "block",
+        "num": 335
+      }
+    },
+    "blood-moon": {
+      "pokeapi": {
+        "id": 901,
+        "identifier": "blood-moon"
+      },
+      "showdown": {
+        "key": "bloodmoon",
+        "num": 901
+      }
+    },
+    "blue-flare": {
+      "pokeapi": {
+        "id": 551,
+        "identifier": "blue-flare"
+      },
+      "showdown": {
+        "key": "blueflare",
+        "num": 551
+      }
+    },
+    "body-press": {
+      "pokeapi": {
+        "id": 776,
+        "identifier": "body-press"
+      },
+      "showdown": {
+        "key": "bodypress",
+        "num": 776
+      }
+    },
+    "body-slam": {
+      "pokeapi": {
+        "id": 34,
+        "identifier": "body-slam"
+      },
+      "showdown": {
+        "key": "bodyslam",
+        "num": 34
+      }
+    },
+    "bolt-beak": {
+      "pokeapi": {
+        "id": 754,
+        "identifier": "bolt-beak"
+      },
+      "showdown": {
+        "key": "boltbeak",
+        "num": 754
+      }
+    },
+    "bolt-strike": {
+      "pokeapi": {
+        "id": 550,
+        "identifier": "bolt-strike"
+      },
+      "showdown": {
+        "key": "boltstrike",
+        "num": 550
+      }
+    },
+    "bone-club": {
+      "pokeapi": {
+        "id": 125,
+        "identifier": "bone-club"
+      },
+      "showdown": {
+        "key": "boneclub",
+        "num": 125
+      }
+    },
+    "bone-rush": {
+      "pokeapi": {
+        "id": 198,
+        "identifier": "bone-rush"
+      },
+      "showdown": {
+        "key": "bonerush",
+        "num": 198
+      }
+    },
+    "bonemerang": {
+      "pokeapi": {
+        "id": 155,
+        "identifier": "bonemerang"
+      },
+      "showdown": {
+        "key": "bonemerang",
+        "num": 155
+      }
+    },
+    "boomburst": {
+      "pokeapi": {
+        "id": 586,
+        "identifier": "boomburst"
+      },
+      "showdown": {
+        "key": "boomburst",
+        "num": 586
+      }
+    },
+    "bounce": {
+      "pokeapi": {
+        "id": 340,
+        "identifier": "bounce"
+      },
+      "showdown": {
+        "key": "bounce",
+        "num": 340
+      }
+    },
+    "branch-poke": {
+      "pokeapi": {
+        "id": 785,
+        "identifier": "branch-poke"
+      },
+      "showdown": {
+        "key": "branchpoke",
+        "num": 785
+      }
+    },
+    "brave-bird": {
+      "pokeapi": {
+        "id": 413,
+        "identifier": "brave-bird"
+      },
+      "showdown": {
+        "key": "bravebird",
+        "num": 413
+      }
+    },
+    "breaking-swipe": {
+      "pokeapi": {
+        "id": 784,
+        "identifier": "breaking-swipe"
+      },
+      "showdown": {
+        "key": "breakingswipe",
+        "num": 784
+      }
+    },
+    "brick-break": {
+      "pokeapi": {
+        "id": 280,
+        "identifier": "brick-break"
+      },
+      "showdown": {
+        "key": "brickbreak",
+        "num": 280
+      }
+    },
+    "brine": {
+      "pokeapi": {
+        "id": 362,
+        "identifier": "brine"
+      },
+      "showdown": {
+        "key": "brine",
+        "num": 362
+      }
+    },
+    "brutal-swing": {
+      "pokeapi": {
+        "id": 693,
+        "identifier": "brutal-swing"
+      },
+      "showdown": {
+        "key": "brutalswing",
+        "num": 693
+      }
+    },
+    "bubble": {
+      "pokeapi": {
+        "id": 145,
+        "identifier": "bubble"
+      },
+      "showdown": {
+        "key": "bubble",
+        "num": 145
+      }
+    },
+    "bubble-beam": {
+      "pokeapi": {
+        "id": 61,
+        "identifier": "bubble-beam"
+      },
+      "showdown": {
+        "key": "bubblebeam",
+        "num": 61
+      }
+    },
+    "bug-bite": {
+      "pokeapi": {
+        "id": 450,
+        "identifier": "bug-bite"
+      },
+      "showdown": {
+        "key": "bugbite",
+        "num": 450
+      }
+    },
+    "bug-buzz": {
+      "pokeapi": {
+        "id": 405,
+        "identifier": "bug-buzz"
+      },
+      "showdown": {
+        "key": "bugbuzz",
+        "num": 405
+      }
+    },
+    "bulk-up": {
+      "pokeapi": {
+        "id": 339,
+        "identifier": "bulk-up"
+      },
+      "showdown": {
+        "key": "bulkup",
+        "num": 339
+      }
+    },
+    "bulldoze": {
+      "pokeapi": {
+        "id": 523,
+        "identifier": "bulldoze"
+      },
+      "showdown": {
+        "key": "bulldoze",
+        "num": 523
+      }
+    },
+    "bullet-punch": {
+      "pokeapi": {
+        "id": 418,
+        "identifier": "bullet-punch"
+      },
+      "showdown": {
+        "key": "bulletpunch",
+        "num": 418
+      }
+    },
+    "bullet-seed": {
+      "pokeapi": {
+        "id": 331,
+        "identifier": "bullet-seed"
+      },
+      "showdown": {
+        "key": "bulletseed",
+        "num": 331
+      }
+    },
+    "burn-up": {
+      "pokeapi": {
+        "id": 682,
+        "identifier": "burn-up"
+      },
+      "showdown": {
+        "key": "burnup",
+        "num": 682
+      }
+    },
+    "burning-bulwark": {
+      "pokeapi": {
+        "id": 908,
+        "identifier": "burning-bulwark"
+      },
+      "showdown": {
+        "key": "burningbulwark",
+        "num": 908
+      }
+    },
+    "burning-jealousy": {
+      "pokeapi": {
+        "id": 807,
+        "identifier": "burning-jealousy"
+      },
+      "showdown": {
+        "key": "burningjealousy",
+        "num": 807
+      }
+    },
+    "calm-mind": {
+      "pokeapi": {
+        "id": 347,
+        "identifier": "calm-mind"
+      },
+      "showdown": {
+        "key": "calmmind",
+        "num": 347
+      }
+    },
+    "camouflage": {
+      "pokeapi": {
+        "id": 293,
+        "identifier": "camouflage"
+      },
+      "showdown": {
+        "key": "camouflage",
+        "num": 293
+      }
+    },
+    "captivate": {
+      "pokeapi": {
+        "id": 445,
+        "identifier": "captivate"
+      },
+      "showdown": {
+        "key": "captivate",
+        "num": 445
+      }
+    },
+    "ceaseless-edge": {
+      "pokeapi": {
+        "id": 845,
+        "identifier": "ceaseless-edge"
+      },
+      "showdown": {
+        "key": "ceaselessedge",
+        "num": 845
+      }
+    },
+    "charge": {
+      "pokeapi": {
+        "id": 268,
+        "identifier": "charge"
+      },
+      "showdown": {
+        "key": "charge",
+        "num": 268
+      }
+    },
+    "charge-beam": {
+      "pokeapi": {
+        "id": 451,
+        "identifier": "charge-beam"
+      },
+      "showdown": {
+        "key": "chargebeam",
+        "num": 451
+      }
+    },
+    "charm": {
+      "pokeapi": {
+        "id": 204,
+        "identifier": "charm"
+      },
+      "showdown": {
+        "key": "charm",
+        "num": 204
+      }
+    },
+    "chatter": {
+      "pokeapi": {
+        "id": 448,
+        "identifier": "chatter"
+      },
+      "showdown": {
+        "key": "chatter",
+        "num": 448
+      }
+    },
+    "chilling-water": {
+      "pokeapi": {
+        "id": 886,
+        "identifier": "chilling-water"
+      },
+      "showdown": {
+        "key": "chillingwater",
+        "num": 886
+      }
+    },
+    "chilly-reception": {
+      "pokeapi": {
+        "id": 881,
+        "identifier": "chilly-reception"
+      },
+      "showdown": {
+        "key": "chillyreception",
+        "num": 881
+      }
+    },
+    "chloroblast": {
+      "pokeapi": {
+        "id": 835,
+        "identifier": "chloroblast"
+      },
+      "showdown": {
+        "key": "chloroblast",
+        "num": 835
+      }
+    },
+    "circle-throw": {
+      "pokeapi": {
+        "id": 509,
+        "identifier": "circle-throw"
+      },
+      "showdown": {
+        "key": "circlethrow",
+        "num": 509
+      }
+    },
+    "clamp": {
+      "pokeapi": {
+        "id": 128,
+        "identifier": "clamp"
+      },
+      "showdown": {
+        "key": "clamp",
+        "num": 128
+      }
+    },
+    "clanging-scales": {
+      "pokeapi": {
+        "id": 691,
+        "identifier": "clanging-scales"
+      },
+      "showdown": {
+        "key": "clangingscales",
+        "num": 691
+      }
+    },
+    "clangorous-soul": {
+      "pokeapi": {
+        "id": 775,
+        "identifier": "clangorous-soul"
+      },
+      "showdown": {
+        "key": "clangoroussoul",
+        "num": 775
+      }
+    },
+    "clear-smog": {
+      "pokeapi": {
+        "id": 499,
+        "identifier": "clear-smog"
+      },
+      "showdown": {
+        "key": "clearsmog",
+        "num": 499
+      }
+    },
+    "close-combat": {
+      "pokeapi": {
+        "id": 370,
+        "identifier": "close-combat"
+      },
+      "showdown": {
+        "key": "closecombat",
+        "num": 370
+      }
+    },
+    "coil": {
+      "pokeapi": {
+        "id": 489,
+        "identifier": "coil"
+      },
+      "showdown": {
+        "key": "coil",
+        "num": 489
+      }
+    },
+    "collision-course": {
+      "pokeapi": {
+        "id": 878,
+        "identifier": "collision-course"
+      },
+      "showdown": {
+        "key": "collisioncourse",
+        "num": 878
+      }
+    },
+    "comet-punch": {
+      "pokeapi": {
+        "id": 4,
+        "identifier": "comet-punch"
+      },
+      "showdown": {
+        "key": "cometpunch",
+        "num": 4
+      }
+    },
+    "comeuppance": {
+      "pokeapi": {
+        "id": 894,
+        "identifier": "comeuppance"
+      },
+      "showdown": {
+        "key": "comeuppance",
+        "num": 894
+      }
+    },
+    "confide": {
+      "pokeapi": {
+        "id": 590,
+        "identifier": "confide"
+      },
+      "showdown": {
+        "key": "confide",
+        "num": 590
+      }
+    },
+    "confuse-ray": {
+      "pokeapi": {
+        "id": 109,
+        "identifier": "confuse-ray"
+      },
+      "showdown": {
+        "key": "confuseray",
+        "num": 109
+      }
+    },
+    "confusion": {
+      "pokeapi": {
+        "id": 93,
+        "identifier": "confusion"
+      },
+      "showdown": {
+        "key": "confusion",
+        "num": 93
+      }
+    },
+    "constrict": {
+      "pokeapi": {
+        "id": 132,
+        "identifier": "constrict"
+      },
+      "showdown": {
+        "key": "constrict",
+        "num": 132
+      }
+    },
+    "conversion": {
+      "pokeapi": {
+        "id": 160,
+        "identifier": "conversion"
+      },
+      "showdown": {
+        "key": "conversion",
+        "num": 160
+      }
+    },
+    "conversion-2": {
+      "pokeapi": {
+        "id": 176,
+        "identifier": "conversion-2"
+      },
+      "showdown": {
+        "key": "conversion2",
+        "num": 176
+      }
+    },
+    "copycat": {
+      "pokeapi": {
+        "id": 383,
+        "identifier": "copycat"
+      },
+      "showdown": {
+        "key": "copycat",
+        "num": 383
+      }
+    },
+    "core-enforcer": {
+      "pokeapi": {
+        "id": 687,
+        "identifier": "core-enforcer"
+      },
+      "showdown": {
+        "key": "coreenforcer",
+        "num": 687
+      }
+    },
+    "corrosive-gas": {
+      "pokeapi": {
+        "id": 810,
+        "identifier": "corrosive-gas"
+      },
+      "showdown": {
+        "key": "corrosivegas",
+        "num": 810
+      }
+    },
+    "cosmic-power": {
+      "pokeapi": {
+        "id": 322,
+        "identifier": "cosmic-power"
+      },
+      "showdown": {
+        "key": "cosmicpower",
+        "num": 322
+      }
+    },
+    "cotton-guard": {
+      "pokeapi": {
+        "id": 538,
+        "identifier": "cotton-guard"
+      },
+      "showdown": {
+        "key": "cottonguard",
+        "num": 538
+      }
+    },
+    "cotton-spore": {
+      "pokeapi": {
+        "id": 178,
+        "identifier": "cotton-spore"
+      },
+      "showdown": {
+        "key": "cottonspore",
+        "num": 178
+      }
+    },
+    "counter": {
+      "pokeapi": {
+        "id": 68,
+        "identifier": "counter"
+      },
+      "showdown": {
+        "key": "counter",
+        "num": 68
+      }
+    },
+    "court-change": {
+      "pokeapi": {
+        "id": 756,
+        "identifier": "court-change"
+      },
+      "showdown": {
+        "key": "courtchange",
+        "num": 756
+      }
+    },
+    "covet": {
+      "pokeapi": {
+        "id": 343,
+        "identifier": "covet"
+      },
+      "showdown": {
+        "key": "covet",
+        "num": 343
+      }
+    },
+    "crabhammer": {
+      "pokeapi": {
+        "id": 152,
+        "identifier": "crabhammer"
+      },
+      "showdown": {
+        "key": "crabhammer",
+        "num": 152
+      }
+    },
+    "crafty-shield": {
+      "pokeapi": {
+        "id": 578,
+        "identifier": "crafty-shield"
+      },
+      "showdown": {
+        "key": "craftyshield",
+        "num": 578
+      }
+    },
+    "cross-chop": {
+      "pokeapi": {
+        "id": 238,
+        "identifier": "cross-chop"
+      },
+      "showdown": {
+        "key": "crosschop",
+        "num": 238
+      }
+    },
+    "cross-poison": {
+      "pokeapi": {
+        "id": 440,
+        "identifier": "cross-poison"
+      },
+      "showdown": {
+        "key": "crosspoison",
+        "num": 440
+      }
+    },
+    "crunch": {
+      "pokeapi": {
+        "id": 242,
+        "identifier": "crunch"
+      },
+      "showdown": {
+        "key": "crunch",
+        "num": 242
+      }
+    },
+    "crush-claw": {
+      "pokeapi": {
+        "id": 306,
+        "identifier": "crush-claw"
+      },
+      "showdown": {
+        "key": "crushclaw",
+        "num": 306
+      }
+    },
+    "crush-grip": {
+      "pokeapi": {
+        "id": 462,
+        "identifier": "crush-grip"
+      },
+      "showdown": {
+        "key": "crushgrip",
+        "num": 462
+      }
+    },
+    "curse": {
+      "pokeapi": {
+        "id": 174,
+        "identifier": "curse"
+      },
+      "showdown": {
+        "key": "curse",
+        "num": 174
+      }
+    },
+    "cut": {
+      "pokeapi": {
+        "id": 15,
+        "identifier": "cut"
+      },
+      "showdown": {
+        "key": "cut",
+        "num": 15
+      }
+    },
+    "dark-pulse": {
+      "pokeapi": {
+        "id": 399,
+        "identifier": "dark-pulse"
+      },
+      "showdown": {
+        "key": "darkpulse",
+        "num": 399
+      }
+    },
+    "dark-void": {
+      "pokeapi": {
+        "id": 464,
+        "identifier": "dark-void"
+      },
+      "showdown": {
+        "key": "darkvoid",
+        "num": 464
+      }
+    },
+    "darkest-lariat": {
+      "pokeapi": {
+        "id": 663,
+        "identifier": "darkest-lariat"
+      },
+      "showdown": {
+        "key": "darkestlariat",
+        "num": 663
+      }
+    },
+    "dazzling-gleam": {
+      "pokeapi": {
+        "id": 605,
+        "identifier": "dazzling-gleam"
+      },
+      "showdown": {
+        "key": "dazzlinggleam",
+        "num": 605
+      }
+    },
+    "decorate": {
+      "pokeapi": {
+        "id": 777,
+        "identifier": "decorate"
+      },
+      "showdown": {
+        "key": "decorate",
+        "num": 777
+      }
+    },
+    "defend-order": {
+      "pokeapi": {
+        "id": 455,
+        "identifier": "defend-order"
+      },
+      "showdown": {
+        "key": "defendorder",
+        "num": 455
+      }
+    },
+    "defense-curl": {
+      "pokeapi": {
+        "id": 111,
+        "identifier": "defense-curl"
+      },
+      "showdown": {
+        "key": "defensecurl",
+        "num": 111
+      }
+    },
+    "defog": {
+      "pokeapi": {
+        "id": 432,
+        "identifier": "defog"
+      },
+      "showdown": {
+        "key": "defog",
+        "num": 432
+      }
+    },
+    "destiny-bond": {
+      "pokeapi": {
+        "id": 194,
+        "identifier": "destiny-bond"
+      },
+      "showdown": {
+        "key": "destinybond",
+        "num": 194
+      }
+    },
+    "detect": {
+      "pokeapi": {
+        "id": 197,
+        "identifier": "detect"
+      },
+      "showdown": {
+        "key": "detect",
+        "num": 197
+      }
+    },
+    "diamond-storm": {
+      "pokeapi": {
+        "id": 591,
+        "identifier": "diamond-storm"
+      },
+      "showdown": {
+        "key": "diamondstorm",
+        "num": 591
+      }
+    },
+    "dig": {
+      "pokeapi": {
+        "id": 91,
+        "identifier": "dig"
+      },
+      "showdown": {
+        "key": "dig",
+        "num": 91
+      }
+    },
+    "dire-claw": {
+      "pokeapi": {
+        "id": 827,
+        "identifier": "dire-claw"
+      },
+      "showdown": {
+        "key": "direclaw",
+        "num": 827
+      }
+    },
+    "disable": {
+      "pokeapi": {
+        "id": 50,
+        "identifier": "disable"
+      },
+      "showdown": {
+        "key": "disable",
+        "num": 50
+      }
+    },
+    "disarming-voice": {
+      "pokeapi": {
+        "id": 574,
+        "identifier": "disarming-voice"
+      },
+      "showdown": {
+        "key": "disarmingvoice",
+        "num": 574
+      }
+    },
+    "discharge": {
+      "pokeapi": {
+        "id": 435,
+        "identifier": "discharge"
+      },
+      "showdown": {
+        "key": "discharge",
+        "num": 435
+      }
+    },
+    "dive": {
+      "pokeapi": {
+        "id": 291,
+        "identifier": "dive"
+      },
+      "showdown": {
+        "key": "dive",
+        "num": 291
+      }
+    },
+    "dizzy-punch": {
+      "pokeapi": {
+        "id": 146,
+        "identifier": "dizzy-punch"
+      },
+      "showdown": {
+        "key": "dizzypunch",
+        "num": 146
+      }
+    },
+    "doodle": {
+      "pokeapi": {
+        "id": 867,
+        "identifier": "doodle"
+      },
+      "showdown": {
+        "key": "doodle",
+        "num": 867
+      }
+    },
+    "doom-desire": {
+      "pokeapi": {
+        "id": 353,
+        "identifier": "doom-desire"
+      },
+      "showdown": {
+        "key": "doomdesire",
+        "num": 353
+      }
+    },
+    "double-edge": {
+      "pokeapi": {
+        "id": 38,
+        "identifier": "double-edge"
+      },
+      "showdown": {
+        "key": "doubleedge",
+        "num": 38
+      }
+    },
+    "double-hit": {
+      "pokeapi": {
+        "id": 458,
+        "identifier": "double-hit"
+      },
+      "showdown": {
+        "key": "doublehit",
+        "num": 458
+      }
+    },
+    "double-iron-bash": {
+      "pokeapi": {
+        "id": 742,
+        "identifier": "double-iron-bash"
+      },
+      "showdown": {
+        "key": "doubleironbash",
+        "num": 742
+      }
+    },
+    "double-kick": {
+      "pokeapi": {
+        "id": 24,
+        "identifier": "double-kick"
+      },
+      "showdown": {
+        "key": "doublekick",
+        "num": 24
+      }
+    },
+    "double-shock": {
+      "pokeapi": {
+        "id": 892,
+        "identifier": "double-shock"
+      },
+      "showdown": {
+        "key": "doubleshock",
+        "num": 892
+      }
+    },
+    "double-slap": {
+      "pokeapi": {
+        "id": 3,
+        "identifier": "double-slap"
+      },
+      "showdown": {
+        "key": "doubleslap",
+        "num": 3
+      }
+    },
+    "double-team": {
+      "pokeapi": {
+        "id": 104,
+        "identifier": "double-team"
+      },
+      "showdown": {
+        "key": "doubleteam",
+        "num": 104
+      }
+    },
+    "draco-meteor": {
+      "pokeapi": {
+        "id": 434,
+        "identifier": "draco-meteor"
+      },
+      "showdown": {
+        "key": "dracometeor",
+        "num": 434
+      }
+    },
+    "dragon-ascent": {
+      "pokeapi": {
+        "id": 620,
+        "identifier": "dragon-ascent"
+      },
+      "showdown": {
+        "key": "dragonascent",
+        "num": 620
+      }
+    },
+    "dragon-breath": {
+      "pokeapi": {
+        "id": 225,
+        "identifier": "dragon-breath"
+      },
+      "showdown": {
+        "key": "dragonbreath",
+        "num": 225
+      }
+    },
+    "dragon-claw": {
+      "pokeapi": {
+        "id": 337,
+        "identifier": "dragon-claw"
+      },
+      "showdown": {
+        "key": "dragonclaw",
+        "num": 337
+      }
+    },
+    "dragon-dance": {
+      "pokeapi": {
+        "id": 349,
+        "identifier": "dragon-dance"
+      },
+      "showdown": {
+        "key": "dragondance",
+        "num": 349
+      }
+    },
+    "dragon-darts": {
+      "pokeapi": {
+        "id": 751,
+        "identifier": "dragon-darts"
+      },
+      "showdown": {
+        "key": "dragondarts",
+        "num": 751
+      }
+    },
+    "dragon-energy": {
+      "pokeapi": {
+        "id": 820,
+        "identifier": "dragon-energy"
+      },
+      "showdown": {
+        "key": "dragonenergy",
+        "num": 820
+      }
+    },
+    "dragon-hammer": {
+      "pokeapi": {
+        "id": 692,
+        "identifier": "dragon-hammer"
+      },
+      "showdown": {
+        "key": "dragonhammer",
+        "num": 692
+      }
+    },
+    "dragon-pulse": {
+      "pokeapi": {
+        "id": 406,
+        "identifier": "dragon-pulse"
+      },
+      "showdown": {
+        "key": "dragonpulse",
+        "num": 406
+      }
+    },
+    "dragon-rush": {
+      "pokeapi": {
+        "id": 407,
+        "identifier": "dragon-rush"
+      },
+      "showdown": {
+        "key": "dragonrush",
+        "num": 407
+      }
+    },
+    "dragon-tail": {
+      "pokeapi": {
+        "id": 525,
+        "identifier": "dragon-tail"
+      },
+      "showdown": {
+        "key": "dragontail",
+        "num": 525
+      }
+    },
+    "drain-punch": {
+      "pokeapi": {
+        "id": 409,
+        "identifier": "drain-punch"
+      },
+      "showdown": {
+        "key": "drainpunch",
+        "num": 409
+      }
+    },
+    "draining-kiss": {
+      "pokeapi": {
+        "id": 577,
+        "identifier": "draining-kiss"
+      },
+      "showdown": {
+        "key": "drainingkiss",
+        "num": 577
+      }
+    },
+    "dream-eater": {
+      "pokeapi": {
+        "id": 138,
+        "identifier": "dream-eater"
+      },
+      "showdown": {
+        "key": "dreameater",
+        "num": 138
+      }
+    },
+    "drill-peck": {
+      "pokeapi": {
+        "id": 65,
+        "identifier": "drill-peck"
+      },
+      "showdown": {
+        "key": "drillpeck",
+        "num": 65
+      }
+    },
+    "drill-run": {
+      "pokeapi": {
+        "id": 529,
+        "identifier": "drill-run"
+      },
+      "showdown": {
+        "key": "drillrun",
+        "num": 529
+      }
+    },
+    "drum-beating": {
+      "pokeapi": {
+        "id": 778,
+        "identifier": "drum-beating"
+      },
+      "showdown": {
+        "key": "drumbeating",
+        "num": 778
+      }
+    },
+    "dual-chop": {
+      "pokeapi": {
+        "id": 530,
+        "identifier": "dual-chop"
+      },
+      "showdown": {
+        "key": "dualchop",
+        "num": 530
+      }
+    },
+    "dual-wingbeat": {
+      "pokeapi": {
+        "id": 814,
+        "identifier": "dual-wingbeat"
+      },
+      "showdown": {
+        "key": "dualwingbeat",
+        "num": 814
+      }
+    },
+    "dynamax-cannon": {
+      "pokeapi": {
+        "id": 744,
+        "identifier": "dynamax-cannon"
+      },
+      "showdown": {
+        "key": "dynamaxcannon",
+        "num": 744
+      }
+    },
+    "dynamic-punch": {
+      "pokeapi": {
+        "id": 223,
+        "identifier": "dynamic-punch"
+      },
+      "showdown": {
+        "key": "dynamicpunch",
+        "num": 223
+      }
+    },
+    "earth-power": {
+      "pokeapi": {
+        "id": 414,
+        "identifier": "earth-power"
+      },
+      "showdown": {
+        "key": "earthpower",
+        "num": 414
+      }
+    },
+    "earthquake": {
+      "pokeapi": {
+        "id": 89,
+        "identifier": "earthquake"
+      },
+      "showdown": {
+        "key": "earthquake",
+        "num": 89
+      }
+    },
+    "echoed-voice": {
+      "pokeapi": {
+        "id": 497,
+        "identifier": "echoed-voice"
+      },
+      "showdown": {
+        "key": "echoedvoice",
+        "num": 497
+      }
+    },
+    "eerie-impulse": {
+      "pokeapi": {
+        "id": 598,
+        "identifier": "eerie-impulse"
+      },
+      "showdown": {
+        "key": "eerieimpulse",
+        "num": 598
+      }
+    },
+    "eerie-spell": {
+      "pokeapi": {
+        "id": 826,
+        "identifier": "eerie-spell"
+      },
+      "showdown": {
+        "key": "eeriespell",
+        "num": 826
+      }
+    },
+    "electric-terrain": {
+      "pokeapi": {
+        "id": 604,
+        "identifier": "electric-terrain"
+      },
+      "showdown": {
+        "key": "electricterrain",
+        "num": 604
+      }
+    },
+    "electrify": {
+      "pokeapi": {
+        "id": 582,
+        "identifier": "electrify"
+      },
+      "showdown": {
+        "key": "electrify",
+        "num": 582
+      }
+    },
+    "electro-ball": {
+      "pokeapi": {
+        "id": 486,
+        "identifier": "electro-ball"
+      },
+      "showdown": {
+        "key": "electroball",
+        "num": 486
+      }
+    },
+    "electro-drift": {
+      "pokeapi": {
+        "id": 879,
+        "identifier": "electro-drift"
+      },
+      "showdown": {
+        "key": "electrodrift",
+        "num": 879
+      }
+    },
+    "electro-shot": {
+      "pokeapi": {
+        "id": 905,
+        "identifier": "electro-shot"
+      },
+      "showdown": {
+        "key": "electroshot",
+        "num": 905
+      }
+    },
+    "electroweb": {
+      "pokeapi": {
+        "id": 527,
+        "identifier": "electroweb"
+      },
+      "showdown": {
+        "key": "electroweb",
+        "num": 527
+      }
+    },
+    "ember": {
+      "pokeapi": {
+        "id": 52,
+        "identifier": "ember"
+      },
+      "showdown": {
+        "key": "ember",
+        "num": 52
+      }
+    },
+    "encore": {
+      "pokeapi": {
+        "id": 227,
+        "identifier": "encore"
+      },
+      "showdown": {
+        "key": "encore",
+        "num": 227
+      }
+    },
+    "endeavor": {
+      "pokeapi": {
+        "id": 283,
+        "identifier": "endeavor"
+      },
+      "showdown": {
+        "key": "endeavor",
+        "num": 283
+      }
+    },
+    "endure": {
+      "pokeapi": {
+        "id": 203,
+        "identifier": "endure"
+      },
+      "showdown": {
+        "key": "endure",
+        "num": 203
+      }
+    },
+    "energy-ball": {
+      "pokeapi": {
+        "id": 412,
+        "identifier": "energy-ball"
+      },
+      "showdown": {
+        "key": "energyball",
+        "num": 412
+      }
+    },
+    "entrainment": {
+      "pokeapi": {
+        "id": 494,
+        "identifier": "entrainment"
+      },
+      "showdown": {
+        "key": "entrainment",
+        "num": 494
+      }
+    },
+    "eruption": {
+      "pokeapi": {
+        "id": 284,
+        "identifier": "eruption"
+      },
+      "showdown": {
+        "key": "eruption",
+        "num": 284
+      }
+    },
+    "esper-wing": {
+      "pokeapi": {
+        "id": 840,
+        "identifier": "esper-wing"
+      },
+      "showdown": {
+        "key": "esperwing",
+        "num": 840
+      }
+    },
+    "expanding-force": {
+      "pokeapi": {
+        "id": 797,
+        "identifier": "expanding-force"
+      },
+      "showdown": {
+        "key": "expandingforce",
+        "num": 797
+      }
+    },
+    "explosion": {
+      "pokeapi": {
+        "id": 153,
+        "identifier": "explosion"
+      },
+      "showdown": {
+        "key": "explosion",
+        "num": 153
+      }
+    },
+    "extrasensory": {
+      "pokeapi": {
+        "id": 326,
+        "identifier": "extrasensory"
+      },
+      "showdown": {
+        "key": "extrasensory",
+        "num": 326
+      }
+    },
+    "extreme-speed": {
+      "pokeapi": {
+        "id": 245,
+        "identifier": "extreme-speed"
+      },
+      "showdown": {
+        "key": "extremespeed",
+        "num": 245
+      }
+    },
+    "facade": {
+      "pokeapi": {
+        "id": 263,
+        "identifier": "facade"
+      },
+      "showdown": {
+        "key": "facade",
+        "num": 263
+      }
+    },
+    "fairy-lock": {
+      "pokeapi": {
+        "id": 587,
+        "identifier": "fairy-lock"
+      },
+      "showdown": {
+        "key": "fairylock",
+        "num": 587
+      }
+    },
+    "fairy-wind": {
+      "pokeapi": {
+        "id": 584,
+        "identifier": "fairy-wind"
+      },
+      "showdown": {
+        "key": "fairywind",
+        "num": 584
+      }
+    },
+    "fake-out": {
+      "pokeapi": {
+        "id": 252,
+        "identifier": "fake-out"
+      },
+      "showdown": {
+        "key": "fakeout",
+        "num": 252
+      }
+    },
+    "fake-tears": {
+      "pokeapi": {
+        "id": 313,
+        "identifier": "fake-tears"
+      },
+      "showdown": {
+        "key": "faketears",
+        "num": 313
+      }
+    },
+    "false-surrender": {
+      "pokeapi": {
+        "id": 793,
+        "identifier": "false-surrender"
+      },
+      "showdown": {
+        "key": "falsesurrender",
+        "num": 793
+      }
+    },
+    "false-swipe": {
+      "pokeapi": {
+        "id": 206,
+        "identifier": "false-swipe"
+      },
+      "showdown": {
+        "key": "falseswipe",
+        "num": 206
+      }
+    },
+    "feather-dance": {
+      "pokeapi": {
+        "id": 297,
+        "identifier": "feather-dance"
+      },
+      "showdown": {
+        "key": "featherdance",
+        "num": 297
+      }
+    },
+    "feint": {
+      "pokeapi": {
+        "id": 364,
+        "identifier": "feint"
+      },
+      "showdown": {
+        "key": "feint",
+        "num": 364
+      }
+    },
+    "feint-attack": {
+      "pokeapi": {
+        "id": 185,
+        "identifier": "feint-attack"
+      },
+      "showdown": {
+        "key": "feintattack",
+        "num": 185
+      }
+    },
+    "fell-stinger": {
+      "pokeapi": {
+        "id": 565,
+        "identifier": "fell-stinger"
+      },
+      "showdown": {
+        "key": "fellstinger",
+        "num": 565
+      }
+    },
+    "fickle-beam": {
+      "pokeapi": {
+        "id": 907,
+        "identifier": "fickle-beam"
+      },
+      "showdown": {
+        "key": "ficklebeam",
+        "num": 907
+      }
+    },
+    "fiery-dance": {
+      "pokeapi": {
+        "id": 552,
+        "identifier": "fiery-dance"
+      },
+      "showdown": {
+        "key": "fierydance",
+        "num": 552
+      }
+    },
+    "fiery-wrath": {
+      "pokeapi": {
+        "id": 822,
+        "identifier": "fiery-wrath"
+      },
+      "showdown": {
+        "key": "fierywrath",
+        "num": 822
+      }
+    },
+    "fillet-away": {
+      "pokeapi": {
+        "id": 868,
+        "identifier": "fillet-away"
+      },
+      "showdown": {
+        "key": "filletaway",
+        "num": 868
+      }
+    },
+    "final-gambit": {
+      "pokeapi": {
+        "id": 515,
+        "identifier": "final-gambit"
+      },
+      "showdown": {
+        "key": "finalgambit",
+        "num": 515
+      }
+    },
+    "fire-blast": {
+      "pokeapi": {
+        "id": 126,
+        "identifier": "fire-blast"
+      },
+      "showdown": {
+        "key": "fireblast",
+        "num": 126
+      }
+    },
+    "fire-fang": {
+      "pokeapi": {
+        "id": 424,
+        "identifier": "fire-fang"
+      },
+      "showdown": {
+        "key": "firefang",
+        "num": 424
+      }
+    },
+    "fire-lash": {
+      "pokeapi": {
+        "id": 680,
+        "identifier": "fire-lash"
+      },
+      "showdown": {
+        "key": "firelash",
+        "num": 680
+      }
+    },
+    "fire-pledge": {
+      "pokeapi": {
+        "id": 519,
+        "identifier": "fire-pledge"
+      },
+      "showdown": {
+        "key": "firepledge",
+        "num": 519
+      }
+    },
+    "fire-punch": {
+      "pokeapi": {
+        "id": 7,
+        "identifier": "fire-punch"
+      },
+      "showdown": {
+        "key": "firepunch",
+        "num": 7
+      }
+    },
+    "fire-spin": {
+      "pokeapi": {
+        "id": 83,
+        "identifier": "fire-spin"
+      },
+      "showdown": {
+        "key": "firespin",
+        "num": 83
+      }
+    },
+    "first-impression": {
+      "pokeapi": {
+        "id": 660,
+        "identifier": "first-impression"
+      },
+      "showdown": {
+        "key": "firstimpression",
+        "num": 660
+      }
+    },
+    "fishious-rend": {
+      "pokeapi": {
+        "id": 755,
+        "identifier": "fishious-rend"
+      },
+      "showdown": {
+        "key": "fishiousrend",
+        "num": 755
+      }
+    },
+    "fissure": {
+      "pokeapi": {
+        "id": 90,
+        "identifier": "fissure"
+      },
+      "showdown": {
+        "key": "fissure",
+        "num": 90
+      }
+    },
+    "flail": {
+      "pokeapi": {
+        "id": 175,
+        "identifier": "flail"
+      },
+      "showdown": {
+        "key": "flail",
+        "num": 175
+      }
+    },
+    "flame-burst": {
+      "pokeapi": {
+        "id": 481,
+        "identifier": "flame-burst"
+      },
+      "showdown": {
+        "key": "flameburst",
+        "num": 481
+      }
+    },
+    "flame-charge": {
+      "pokeapi": {
+        "id": 488,
+        "identifier": "flame-charge"
+      },
+      "showdown": {
+        "key": "flamecharge",
+        "num": 488
+      }
+    },
+    "flame-wheel": {
+      "pokeapi": {
+        "id": 172,
+        "identifier": "flame-wheel"
+      },
+      "showdown": {
+        "key": "flamewheel",
+        "num": 172
+      }
+    },
+    "flamethrower": {
+      "pokeapi": {
+        "id": 53,
+        "identifier": "flamethrower"
+      },
+      "showdown": {
+        "key": "flamethrower",
+        "num": 53
+      }
+    },
+    "flare-blitz": {
+      "pokeapi": {
+        "id": 394,
+        "identifier": "flare-blitz"
+      },
+      "showdown": {
+        "key": "flareblitz",
+        "num": 394
+      }
+    },
+    "flash": {
+      "pokeapi": {
+        "id": 148,
+        "identifier": "flash"
+      },
+      "showdown": {
+        "key": "flash",
+        "num": 148
+      }
+    },
+    "flash-cannon": {
+      "pokeapi": {
+        "id": 430,
+        "identifier": "flash-cannon"
+      },
+      "showdown": {
+        "key": "flashcannon",
+        "num": 430
+      }
+    },
+    "flatter": {
+      "pokeapi": {
+        "id": 260,
+        "identifier": "flatter"
+      },
+      "showdown": {
+        "key": "flatter",
+        "num": 260
+      }
+    },
+    "fleur-cannon": {
+      "pokeapi": {
+        "id": 705,
+        "identifier": "fleur-cannon"
+      },
+      "showdown": {
+        "key": "fleurcannon",
+        "num": 705
+      }
+    },
+    "fling": {
+      "pokeapi": {
+        "id": 374,
+        "identifier": "fling"
+      },
+      "showdown": {
+        "key": "fling",
+        "num": 374
+      }
+    },
+    "flip-turn": {
+      "pokeapi": {
+        "id": 812,
+        "identifier": "flip-turn"
+      },
+      "showdown": {
+        "key": "flipturn",
+        "num": 812
+      }
+    },
+    "floral-healing": {
+      "pokeapi": {
+        "id": 666,
+        "identifier": "floral-healing"
+      },
+      "showdown": {
+        "key": "floralhealing",
+        "num": 666
+      }
+    },
+    "flower-shield": {
+      "pokeapi": {
+        "id": 579,
+        "identifier": "flower-shield"
+      },
+      "showdown": {
+        "key": "flowershield",
+        "num": 579
+      }
+    },
+    "flower-trick": {
+      "pokeapi": {
+        "id": 870,
+        "identifier": "flower-trick"
+      },
+      "showdown": {
+        "key": "flowertrick",
+        "num": 870
+      }
+    },
+    "fly": {
+      "pokeapi": {
+        "id": 19,
+        "identifier": "fly"
+      },
+      "showdown": {
+        "key": "fly",
+        "num": 19
+      }
+    },
+    "flying-press": {
+      "pokeapi": {
+        "id": 560,
+        "identifier": "flying-press"
+      },
+      "showdown": {
+        "key": "flyingpress",
+        "num": 560
+      }
+    },
+    "focus-blast": {
+      "pokeapi": {
+        "id": 411,
+        "identifier": "focus-blast"
+      },
+      "showdown": {
+        "key": "focusblast",
+        "num": 411
+      }
+    },
+    "focus-energy": {
+      "pokeapi": {
+        "id": 116,
+        "identifier": "focus-energy"
+      },
+      "showdown": {
+        "key": "focusenergy",
+        "num": 116
+      }
+    },
+    "focus-punch": {
+      "pokeapi": {
+        "id": 264,
+        "identifier": "focus-punch"
+      },
+      "showdown": {
+        "key": "focuspunch",
+        "num": 264
+      }
+    },
+    "follow-me": {
+      "pokeapi": {
+        "id": 266,
+        "identifier": "follow-me"
+      },
+      "showdown": {
+        "key": "followme",
+        "num": 266
+      }
+    },
+    "force-palm": {
+      "pokeapi": {
+        "id": 395,
+        "identifier": "force-palm"
+      },
+      "showdown": {
+        "key": "forcepalm",
+        "num": 395
+      }
+    },
+    "foresight": {
+      "pokeapi": {
+        "id": 193,
+        "identifier": "foresight"
+      },
+      "showdown": {
+        "key": "foresight",
+        "num": 193
+      }
+    },
+    "forests-curse": {
+      "pokeapi": {
+        "id": 571,
+        "identifier": "forests-curse"
+      },
+      "showdown": {
+        "key": "forestscurse",
+        "num": 571
+      }
+    },
+    "foul-play": {
+      "pokeapi": {
+        "id": 492,
+        "identifier": "foul-play"
+      },
+      "showdown": {
+        "key": "foulplay",
+        "num": 492
+      }
+    },
+    "freeze-dry": {
+      "pokeapi": {
+        "id": 573,
+        "identifier": "freeze-dry"
+      },
+      "showdown": {
+        "key": "freezedry",
+        "num": 573
+      }
+    },
+    "freezing-glare": {
+      "pokeapi": {
+        "id": 821,
+        "identifier": "freezing-glare"
+      },
+      "showdown": {
+        "key": "freezingglare",
+        "num": 821
+      }
+    },
+    "frenzy-plant": {
+      "pokeapi": {
+        "id": 338,
+        "identifier": "frenzy-plant"
+      },
+      "showdown": {
+        "key": "frenzyplant",
+        "num": 338
+      }
+    },
+    "frost-breath": {
+      "pokeapi": {
+        "id": 524,
+        "identifier": "frost-breath"
+      },
+      "showdown": {
+        "key": "frostbreath",
+        "num": 524
+      }
+    },
+    "fury-attack": {
+      "pokeapi": {
+        "id": 31,
+        "identifier": "fury-attack"
+      },
+      "showdown": {
+        "key": "furyattack",
+        "num": 31
+      }
+    },
+    "fury-cutter": {
+      "pokeapi": {
+        "id": 210,
+        "identifier": "fury-cutter"
+      },
+      "showdown": {
+        "key": "furycutter",
+        "num": 210
+      }
+    },
+    "fury-swipes": {
+      "pokeapi": {
+        "id": 154,
+        "identifier": "fury-swipes"
+      },
+      "showdown": {
+        "key": "furyswipes",
+        "num": 154
+      }
+    },
+    "fusion-bolt": {
+      "pokeapi": {
+        "id": 559,
+        "identifier": "fusion-bolt"
+      },
+      "showdown": {
+        "key": "fusionbolt",
+        "num": 559
+      }
+    },
+    "fusion-flare": {
+      "pokeapi": {
+        "id": 558,
+        "identifier": "fusion-flare"
+      },
+      "showdown": {
+        "key": "fusionflare",
+        "num": 558
+      }
+    },
+    "future-sight": {
+      "pokeapi": {
+        "id": 248,
+        "identifier": "future-sight"
+      },
+      "showdown": {
+        "key": "futuresight",
+        "num": 248
+      }
+    },
+    "gastro-acid": {
+      "pokeapi": {
+        "id": 380,
+        "identifier": "gastro-acid"
+      },
+      "showdown": {
+        "key": "gastroacid",
+        "num": 380
+      }
+    },
+    "gear-grind": {
+      "pokeapi": {
+        "id": 544,
+        "identifier": "gear-grind"
+      },
+      "showdown": {
+        "key": "geargrind",
+        "num": 544
+      }
+    },
+    "gear-up": {
+      "pokeapi": {
+        "id": 674,
+        "identifier": "gear-up"
+      },
+      "showdown": {
+        "key": "gearup",
+        "num": 674
+      }
+    },
+    "geomancy": {
+      "pokeapi": {
+        "id": 601,
+        "identifier": "geomancy"
+      },
+      "showdown": {
+        "key": "geomancy",
+        "num": 601
+      }
+    },
+    "giga-drain": {
+      "pokeapi": {
+        "id": 202,
+        "identifier": "giga-drain"
+      },
+      "showdown": {
+        "key": "gigadrain",
+        "num": 202
+      }
+    },
+    "giga-impact": {
+      "pokeapi": {
+        "id": 416,
+        "identifier": "giga-impact"
+      },
+      "showdown": {
+        "key": "gigaimpact",
+        "num": 416
+      }
+    },
+    "gigaton-hammer": {
+      "pokeapi": {
+        "id": 893,
+        "identifier": "gigaton-hammer"
+      },
+      "showdown": {
+        "key": "gigatonhammer",
+        "num": 893
+      }
+    },
+    "glaciate": {
+      "pokeapi": {
+        "id": 549,
+        "identifier": "glaciate"
+      },
+      "showdown": {
+        "key": "glaciate",
+        "num": 549
+      }
+    },
+    "glaive-rush": {
+      "pokeapi": {
+        "id": 862,
+        "identifier": "glaive-rush"
+      },
+      "showdown": {
+        "key": "glaiverush",
+        "num": 862
+      }
+    },
+    "glare": {
+      "pokeapi": {
+        "id": 137,
+        "identifier": "glare"
+      },
+      "showdown": {
+        "key": "glare",
+        "num": 137
+      }
+    },
+    "grass-knot": {
+      "pokeapi": {
+        "id": 447,
+        "identifier": "grass-knot"
+      },
+      "showdown": {
+        "key": "grassknot",
+        "num": 447
+      }
+    },
+    "grass-pledge": {
+      "pokeapi": {
+        "id": 520,
+        "identifier": "grass-pledge"
+      },
+      "showdown": {
+        "key": "grasspledge",
+        "num": 520
+      }
+    },
+    "grass-whistle": {
+      "pokeapi": {
+        "id": 320,
+        "identifier": "grass-whistle"
+      },
+      "showdown": {
+        "key": "grasswhistle",
+        "num": 320
+      }
+    },
+    "grassy-glide": {
+      "pokeapi": {
+        "id": 803,
+        "identifier": "grassy-glide"
+      },
+      "showdown": {
+        "key": "grassyglide",
+        "num": 803
+      }
+    },
+    "grassy-terrain": {
+      "pokeapi": {
+        "id": 580,
+        "identifier": "grassy-terrain"
+      },
+      "showdown": {
+        "key": "grassyterrain",
+        "num": 580
+      }
+    },
+    "grav-apple": {
+      "pokeapi": {
+        "id": 788,
+        "identifier": "grav-apple"
+      },
+      "showdown": {
+        "key": "gravapple",
+        "num": 788
+      }
+    },
+    "gravity": {
+      "pokeapi": {
+        "id": 356,
+        "identifier": "gravity"
+      },
+      "showdown": {
+        "key": "gravity",
+        "num": 356
+      }
+    },
+    "growl": {
+      "pokeapi": {
+        "id": 45,
+        "identifier": "growl"
+      },
+      "showdown": {
+        "key": "growl",
+        "num": 45
+      }
+    },
+    "growth": {
+      "pokeapi": {
+        "id": 74,
+        "identifier": "growth"
+      },
+      "showdown": {
+        "key": "growth",
+        "num": 74
+      }
+    },
+    "grudge": {
+      "pokeapi": {
+        "id": 288,
+        "identifier": "grudge"
+      },
+      "showdown": {
+        "key": "grudge",
+        "num": 288
+      }
+    },
+    "guard-split": {
+      "pokeapi": {
+        "id": 470,
+        "identifier": "guard-split"
+      },
+      "showdown": {
+        "key": "guardsplit",
+        "num": 470
+      }
+    },
+    "guard-swap": {
+      "pokeapi": {
+        "id": 385,
+        "identifier": "guard-swap"
+      },
+      "showdown": {
+        "key": "guardswap",
+        "num": 385
+      }
+    },
+    "guillotine": {
+      "pokeapi": {
+        "id": 12,
+        "identifier": "guillotine"
+      },
+      "showdown": {
+        "key": "guillotine",
+        "num": 12
+      }
+    },
+    "gunk-shot": {
+      "pokeapi": {
+        "id": 441,
+        "identifier": "gunk-shot"
+      },
+      "showdown": {
+        "key": "gunkshot",
+        "num": 441
+      }
+    },
+    "gust": {
+      "pokeapi": {
+        "id": 16,
+        "identifier": "gust"
+      },
+      "showdown": {
+        "key": "gust",
+        "num": 16
+      }
+    },
+    "gyro-ball": {
+      "pokeapi": {
+        "id": 360,
+        "identifier": "gyro-ball"
+      },
+      "showdown": {
+        "key": "gyroball",
+        "num": 360
+      }
+    },
+    "hammer-arm": {
+      "pokeapi": {
+        "id": 359,
+        "identifier": "hammer-arm"
+      },
+      "showdown": {
+        "key": "hammerarm",
+        "num": 359
+      }
+    },
+    "hard-press": {
+      "pokeapi": {
+        "id": 912,
+        "identifier": "hard-press"
+      },
+      "showdown": {
+        "key": "hardpress",
+        "num": 912
+      }
+    },
+    "harden": {
+      "pokeapi": {
+        "id": 106,
+        "identifier": "harden"
+      },
+      "showdown": {
+        "key": "harden",
+        "num": 106
+      }
+    },
+    "haze": {
+      "pokeapi": {
+        "id": 114,
+        "identifier": "haze"
+      },
+      "showdown": {
+        "key": "haze",
+        "num": 114
+      }
+    },
+    "head-charge": {
+      "pokeapi": {
+        "id": 543,
+        "identifier": "head-charge"
+      },
+      "showdown": {
+        "key": "headcharge",
+        "num": 543
+      }
+    },
+    "head-smash": {
+      "pokeapi": {
+        "id": 457,
+        "identifier": "head-smash"
+      },
+      "showdown": {
+        "key": "headsmash",
+        "num": 457
+      }
+    },
+    "headbutt": {
+      "pokeapi": {
+        "id": 29,
+        "identifier": "headbutt"
+      },
+      "showdown": {
+        "key": "headbutt",
+        "num": 29
+      }
+    },
+    "headlong-rush": {
+      "pokeapi": {
+        "id": 838,
+        "identifier": "headlong-rush"
+      },
+      "showdown": {
+        "key": "headlongrush",
+        "num": 838
+      }
+    },
+    "heal-bell": {
+      "pokeapi": {
+        "id": 215,
+        "identifier": "heal-bell"
+      },
+      "showdown": {
+        "key": "healbell",
+        "num": 215
+      }
+    },
+    "heal-pulse": {
+      "pokeapi": {
+        "id": 505,
+        "identifier": "heal-pulse"
+      },
+      "showdown": {
+        "key": "healpulse",
+        "num": 505
+      }
+    },
+    "healing-wish": {
+      "pokeapi": {
+        "id": 361,
+        "identifier": "healing-wish"
+      },
+      "showdown": {
+        "key": "healingwish",
+        "num": 361
+      }
+    },
+    "heart-swap": {
+      "pokeapi": {
+        "id": 391,
+        "identifier": "heart-swap"
+      },
+      "showdown": {
+        "key": "heartswap",
+        "num": 391
+      }
+    },
+    "heat-crash": {
+      "pokeapi": {
+        "id": 535,
+        "identifier": "heat-crash"
+      },
+      "showdown": {
+        "key": "heatcrash",
+        "num": 535
+      }
+    },
+    "heat-wave": {
+      "pokeapi": {
+        "id": 257,
+        "identifier": "heat-wave"
+      },
+      "showdown": {
+        "key": "heatwave",
+        "num": 257
+      }
+    },
+    "heavy-slam": {
+      "pokeapi": {
+        "id": 484,
+        "identifier": "heavy-slam"
+      },
+      "showdown": {
+        "key": "heavyslam",
+        "num": 484
+      }
+    },
+    "hex": {
+      "pokeapi": {
+        "id": 506,
+        "identifier": "hex"
+      },
+      "showdown": {
+        "key": "hex",
+        "num": 506
+      }
+    },
+    "high-horsepower": {
+      "pokeapi": {
+        "id": 667,
+        "identifier": "high-horsepower"
+      },
+      "showdown": {
+        "key": "highhorsepower",
+        "num": 667
+      }
+    },
+    "high-jump-kick": {
+      "pokeapi": {
+        "id": 136,
+        "identifier": "high-jump-kick"
+      },
+      "showdown": {
+        "key": "highjumpkick",
+        "num": 136
+      }
+    },
+    "hone-claws": {
+      "pokeapi": {
+        "id": 468,
+        "identifier": "hone-claws"
+      },
+      "showdown": {
+        "key": "honeclaws",
+        "num": 468
+      }
+    },
+    "horn-attack": {
+      "pokeapi": {
+        "id": 30,
+        "identifier": "horn-attack"
+      },
+      "showdown": {
+        "key": "hornattack",
+        "num": 30
+      }
+    },
+    "horn-drill": {
+      "pokeapi": {
+        "id": 32,
+        "identifier": "horn-drill"
+      },
+      "showdown": {
+        "key": "horndrill",
+        "num": 32
+      }
+    },
+    "horn-leech": {
+      "pokeapi": {
+        "id": 532,
+        "identifier": "horn-leech"
+      },
+      "showdown": {
+        "key": "hornleech",
+        "num": 532
+      }
+    },
+    "howl": {
+      "pokeapi": {
+        "id": 336,
+        "identifier": "howl"
+      },
+      "showdown": {
+        "key": "howl",
+        "num": 336
+      }
+    },
+    "hurricane": {
+      "pokeapi": {
+        "id": 542,
+        "identifier": "hurricane"
+      },
+      "showdown": {
+        "key": "hurricane",
+        "num": 542
+      }
+    },
+    "hydro-cannon": {
+      "pokeapi": {
+        "id": 308,
+        "identifier": "hydro-cannon"
+      },
+      "showdown": {
+        "key": "hydrocannon",
+        "num": 308
+      }
+    },
+    "hydro-pump": {
+      "pokeapi": {
+        "id": 56,
+        "identifier": "hydro-pump"
+      },
+      "showdown": {
+        "key": "hydropump",
+        "num": 56
+      }
+    },
+    "hydro-steam": {
+      "pokeapi": {
+        "id": 876,
+        "identifier": "hydro-steam"
+      },
+      "showdown": {
+        "key": "hydrosteam",
+        "num": 876
+      }
+    },
+    "hyper-beam": {
+      "pokeapi": {
+        "id": 63,
+        "identifier": "hyper-beam"
+      },
+      "showdown": {
+        "key": "hyperbeam",
+        "num": 63
+      }
+    },
+    "hyper-drill": {
+      "pokeapi": {
+        "id": 887,
+        "identifier": "hyper-drill"
+      },
+      "showdown": {
+        "key": "hyperdrill",
+        "num": 887
+      }
+    },
+    "hyper-fang": {
+      "pokeapi": {
+        "id": 158,
+        "identifier": "hyper-fang"
+      },
+      "showdown": {
+        "key": "hyperfang",
+        "num": 158
+      }
+    },
+    "hyper-voice": {
+      "pokeapi": {
+        "id": 304,
+        "identifier": "hyper-voice"
+      },
+      "showdown": {
+        "key": "hypervoice",
+        "num": 304
+      }
+    },
+    "hyperspace-fury": {
+      "pokeapi": {
+        "id": 621,
+        "identifier": "hyperspace-fury"
+      },
+      "showdown": {
+        "key": "hyperspacefury",
+        "num": 621
+      }
+    },
+    "hyperspace-hole": {
+      "pokeapi": {
+        "id": 593,
+        "identifier": "hyperspace-hole"
+      },
+      "showdown": {
+        "key": "hyperspacehole",
+        "num": 593
+      }
+    },
+    "hypnosis": {
+      "pokeapi": {
+        "id": 95,
+        "identifier": "hypnosis"
+      },
+      "showdown": {
+        "key": "hypnosis",
+        "num": 95
+      }
+    },
+    "ice-beam": {
+      "pokeapi": {
+        "id": 58,
+        "identifier": "ice-beam"
+      },
+      "showdown": {
+        "key": "icebeam",
+        "num": 58
+      }
+    },
+    "ice-fang": {
+      "pokeapi": {
+        "id": 423,
+        "identifier": "ice-fang"
+      },
+      "showdown": {
+        "key": "icefang",
+        "num": 423
+      }
+    },
+    "ice-hammer": {
+      "pokeapi": {
+        "id": 665,
+        "identifier": "ice-hammer"
+      },
+      "showdown": {
+        "key": "icehammer",
+        "num": 665
+      }
+    },
+    "ice-punch": {
+      "pokeapi": {
+        "id": 8,
+        "identifier": "ice-punch"
+      },
+      "showdown": {
+        "key": "icepunch",
+        "num": 8
+      }
+    },
+    "ice-shard": {
+      "pokeapi": {
+        "id": 420,
+        "identifier": "ice-shard"
+      },
+      "showdown": {
+        "key": "iceshard",
+        "num": 420
+      }
+    },
+    "ice-spinner": {
+      "pokeapi": {
+        "id": 861,
+        "identifier": "ice-spinner"
+      },
+      "showdown": {
+        "key": "icespinner",
+        "num": 861
+      }
+    },
+    "icicle-crash": {
+      "pokeapi": {
+        "id": 556,
+        "identifier": "icicle-crash"
+      },
+      "showdown": {
+        "key": "iciclecrash",
+        "num": 556
+      }
+    },
+    "icicle-spear": {
+      "pokeapi": {
+        "id": 333,
+        "identifier": "icicle-spear"
+      },
+      "showdown": {
+        "key": "iciclespear",
+        "num": 333
+      }
+    },
+    "icy-wind": {
+      "pokeapi": {
+        "id": 196,
+        "identifier": "icy-wind"
+      },
+      "showdown": {
+        "key": "icywind",
+        "num": 196
+      }
+    },
+    "imprison": {
+      "pokeapi": {
+        "id": 286,
+        "identifier": "imprison"
+      },
+      "showdown": {
+        "key": "imprison",
+        "num": 286
+      }
+    },
+    "incinerate": {
+      "pokeapi": {
+        "id": 510,
+        "identifier": "incinerate"
+      },
+      "showdown": {
+        "key": "incinerate",
+        "num": 510
+      }
+    },
+    "infernal-parade": {
+      "pokeapi": {
+        "id": 844,
+        "identifier": "infernal-parade"
+      },
+      "showdown": {
+        "key": "infernalparade",
+        "num": 844
+      }
+    },
+    "inferno": {
+      "pokeapi": {
+        "id": 517,
+        "identifier": "inferno"
+      },
+      "showdown": {
+        "key": "inferno",
+        "num": 517
+      }
+    },
+    "infestation": {
+      "pokeapi": {
+        "id": 611,
+        "identifier": "infestation"
+      },
+      "showdown": {
+        "key": "infestation",
+        "num": 611
+      }
+    },
+    "ingrain": {
+      "pokeapi": {
+        "id": 275,
+        "identifier": "ingrain"
+      },
+      "showdown": {
+        "key": "ingrain",
+        "num": 275
+      }
+    },
+    "instruct": {
+      "pokeapi": {
+        "id": 689,
+        "identifier": "instruct"
+      },
+      "showdown": {
+        "key": "instruct",
+        "num": 689
+      }
+    },
+    "iron-defense": {
+      "pokeapi": {
+        "id": 334,
+        "identifier": "iron-defense"
+      },
+      "showdown": {
+        "key": "irondefense",
+        "num": 334
+      }
+    },
+    "iron-head": {
+      "pokeapi": {
+        "id": 442,
+        "identifier": "iron-head"
+      },
+      "showdown": {
+        "key": "ironhead",
+        "num": 442
+      }
+    },
+    "iron-tail": {
+      "pokeapi": {
+        "id": 231,
+        "identifier": "iron-tail"
+      },
+      "showdown": {
+        "key": "irontail",
+        "num": 231
+      }
+    },
+    "ivy-cudgel": {
+      "pokeapi": {
+        "id": 904,
+        "identifier": "ivy-cudgel"
+      },
+      "showdown": {
+        "key": "ivycudgel",
+        "num": 904
+      }
+    },
+    "jaw-lock": {
+      "pokeapi": {
+        "id": 746,
+        "identifier": "jaw-lock"
+      },
+      "showdown": {
+        "key": "jawlock",
+        "num": 746
+      }
+    },
+    "jet-punch": {
+      "pokeapi": {
+        "id": 857,
+        "identifier": "jet-punch"
+      },
+      "showdown": {
+        "key": "jetpunch",
+        "num": 857
+      }
+    },
+    "judgment": {
+      "pokeapi": {
+        "id": 449,
+        "identifier": "judgment"
+      },
+      "showdown": {
+        "key": "judgment",
+        "num": 449
+      }
+    },
+    "jungle-healing": {
+      "pokeapi": {
+        "id": 816,
+        "identifier": "jungle-healing"
+      },
+      "showdown": {
+        "key": "junglehealing",
+        "num": 816
+      }
+    },
+    "karate-chop": {
+      "pokeapi": {
+        "id": 2,
+        "identifier": "karate-chop"
+      },
+      "showdown": {
+        "key": "karatechop",
+        "num": 2
+      }
+    },
+    "kinesis": {
+      "pokeapi": {
+        "id": 134,
+        "identifier": "kinesis"
+      },
+      "showdown": {
+        "key": "kinesis",
+        "num": 134
+      }
+    },
+    "kings-shield": {
+      "pokeapi": {
+        "id": 588,
+        "identifier": "kings-shield"
+      },
+      "showdown": {
+        "key": "kingsshield",
+        "num": 588
+      }
+    },
+    "knock-off": {
+      "pokeapi": {
+        "id": 282,
+        "identifier": "knock-off"
+      },
+      "showdown": {
+        "key": "knockoff",
+        "num": 282
+      }
+    },
+    "kowtow-cleave": {
+      "pokeapi": {
+        "id": 869,
+        "identifier": "kowtow-cleave"
+      },
+      "showdown": {
+        "key": "kowtowcleave",
+        "num": 869
+      }
+    },
+    "lands-wrath": {
+      "pokeapi": {
+        "id": 616,
+        "identifier": "lands-wrath"
+      },
+      "showdown": {
+        "key": "landswrath",
+        "num": 616
+      }
+    },
+    "laser-focus": {
+      "pokeapi": {
+        "id": 673,
+        "identifier": "laser-focus"
+      },
+      "showdown": {
+        "key": "laserfocus",
+        "num": 673
+      }
+    },
+    "lash-out": {
+      "pokeapi": {
+        "id": 808,
+        "identifier": "lash-out"
+      },
+      "showdown": {
+        "key": "lashout",
+        "num": 808
+      }
+    },
+    "last-resort": {
+      "pokeapi": {
+        "id": 387,
+        "identifier": "last-resort"
+      },
+      "showdown": {
+        "key": "lastresort",
+        "num": 387
+      }
+    },
+    "last-respects": {
+      "pokeapi": {
+        "id": 854,
+        "identifier": "last-respects"
+      },
+      "showdown": {
+        "key": "lastrespects",
+        "num": 854
+      }
+    },
+    "lava-plume": {
+      "pokeapi": {
+        "id": 436,
+        "identifier": "lava-plume"
+      },
+      "showdown": {
+        "key": "lavaplume",
+        "num": 436
+      }
+    },
+    "leaf-blade": {
+      "pokeapi": {
+        "id": 348,
+        "identifier": "leaf-blade"
+      },
+      "showdown": {
+        "key": "leafblade",
+        "num": 348
+      }
+    },
+    "leaf-storm": {
+      "pokeapi": {
+        "id": 437,
+        "identifier": "leaf-storm"
+      },
+      "showdown": {
+        "key": "leafstorm",
+        "num": 437
+      }
+    },
+    "leaf-tornado": {
+      "pokeapi": {
+        "id": 536,
+        "identifier": "leaf-tornado"
+      },
+      "showdown": {
+        "key": "leaftornado",
+        "num": 536
+      }
+    },
+    "leafage": {
+      "pokeapi": {
+        "id": 670,
+        "identifier": "leafage"
+      },
+      "showdown": {
+        "key": "leafage",
+        "num": 670
+      }
+    },
+    "leech-life": {
+      "pokeapi": {
+        "id": 141,
+        "identifier": "leech-life"
+      },
+      "showdown": {
+        "key": "leechlife",
+        "num": 141
+      }
+    },
+    "leech-seed": {
+      "pokeapi": {
+        "id": 73,
+        "identifier": "leech-seed"
+      },
+      "showdown": {
+        "key": "leechseed",
+        "num": 73
+      }
+    },
+    "leer": {
+      "pokeapi": {
+        "id": 43,
+        "identifier": "leer"
+      },
+      "showdown": {
+        "key": "leer",
+        "num": 43
+      }
+    },
+    "lick": {
+      "pokeapi": {
+        "id": 122,
+        "identifier": "lick"
+      },
+      "showdown": {
+        "key": "lick",
+        "num": 122
+      }
+    },
+    "life-dew": {
+      "pokeapi": {
+        "id": 791,
+        "identifier": "life-dew"
+      },
+      "showdown": {
+        "key": "lifedew",
+        "num": 791
+      }
+    },
+    "light-screen": {
+      "pokeapi": {
+        "id": 113,
+        "identifier": "light-screen"
+      },
+      "showdown": {
+        "key": "lightscreen",
+        "num": 113
+      }
+    },
+    "liquidation": {
+      "pokeapi": {
+        "id": 710,
+        "identifier": "liquidation"
+      },
+      "showdown": {
+        "key": "liquidation",
+        "num": 710
+      }
+    },
+    "lock-on": {
+      "pokeapi": {
+        "id": 199,
+        "identifier": "lock-on"
+      },
+      "showdown": {
+        "key": "lockon",
+        "num": 199
+      }
+    },
+    "lovely-kiss": {
+      "pokeapi": {
+        "id": 142,
+        "identifier": "lovely-kiss"
+      },
+      "showdown": {
+        "key": "lovelykiss",
+        "num": 142
+      }
+    },
+    "low-kick": {
+      "pokeapi": {
+        "id": 67,
+        "identifier": "low-kick"
+      },
+      "showdown": {
+        "key": "lowkick",
+        "num": 67
+      }
+    },
+    "low-sweep": {
+      "pokeapi": {
+        "id": 490,
+        "identifier": "low-sweep"
+      },
+      "showdown": {
+        "key": "lowsweep",
+        "num": 490
+      }
+    },
+    "lucky-chant": {
+      "pokeapi": {
+        "id": 381,
+        "identifier": "lucky-chant"
+      },
+      "showdown": {
+        "key": "luckychant",
+        "num": 381
+      }
+    },
+    "lumina-crash": {
+      "pokeapi": {
+        "id": 855,
+        "identifier": "lumina-crash"
+      },
+      "showdown": {
+        "key": "luminacrash",
+        "num": 855
+      }
+    },
+    "lunar-blessing": {
+      "pokeapi": {
+        "id": 849,
+        "identifier": "lunar-blessing"
+      },
+      "showdown": {
+        "key": "lunarblessing",
+        "num": 849
+      }
+    },
+    "lunar-dance": {
+      "pokeapi": {
+        "id": 461,
+        "identifier": "lunar-dance"
+      },
+      "showdown": {
+        "key": "lunardance",
+        "num": 461
+      }
+    },
+    "lunge": {
+      "pokeapi": {
+        "id": 679,
+        "identifier": "lunge"
+      },
+      "showdown": {
+        "key": "lunge",
+        "num": 679
+      }
+    },
+    "luster-purge": {
+      "pokeapi": {
+        "id": 295,
+        "identifier": "luster-purge"
+      },
+      "showdown": {
+        "key": "lusterpurge",
+        "num": 295
+      }
+    },
+    "mach-punch": {
+      "pokeapi": {
+        "id": 183,
+        "identifier": "mach-punch"
+      },
+      "showdown": {
+        "key": "machpunch",
+        "num": 183
+      }
+    },
+    "magic-coat": {
+      "pokeapi": {
+        "id": 277,
+        "identifier": "magic-coat"
+      },
+      "showdown": {
+        "key": "magiccoat",
+        "num": 277
+      }
+    },
+    "magic-powder": {
+      "pokeapi": {
+        "id": 750,
+        "identifier": "magic-powder"
+      },
+      "showdown": {
+        "key": "magicpowder",
+        "num": 750
+      }
+    },
+    "magic-room": {
+      "pokeapi": {
+        "id": 478,
+        "identifier": "magic-room"
+      },
+      "showdown": {
+        "key": "magicroom",
+        "num": 478
+      }
+    },
+    "magical-leaf": {
+      "pokeapi": {
+        "id": 345,
+        "identifier": "magical-leaf"
+      },
+      "showdown": {
+        "key": "magicalleaf",
+        "num": 345
+      }
+    },
+    "magma-storm": {
+      "pokeapi": {
+        "id": 463,
+        "identifier": "magma-storm"
+      },
+      "showdown": {
+        "key": "magmastorm",
+        "num": 463
+      }
+    },
+    "magnet-rise": {
+      "pokeapi": {
+        "id": 393,
+        "identifier": "magnet-rise"
+      },
+      "showdown": {
+        "key": "magnetrise",
+        "num": 393
+      }
+    },
+    "magnetic-flux": {
+      "pokeapi": {
+        "id": 602,
+        "identifier": "magnetic-flux"
+      },
+      "showdown": {
+        "key": "magneticflux",
+        "num": 602
+      }
+    },
+    "make-it-rain": {
+      "pokeapi": {
+        "id": 874,
+        "identifier": "make-it-rain"
+      },
+      "showdown": {
+        "key": "makeitrain",
+        "num": 874
+      }
+    },
+    "malignant-chain": {
+      "pokeapi": {
+        "id": 919,
+        "identifier": "malignant-chain"
+      },
+      "showdown": {
+        "key": "malignantchain",
+        "num": 919
+      }
+    },
+    "matcha-gotcha": {
+      "pokeapi": {
+        "id": 902,
+        "identifier": "matcha-gotcha"
+      },
+      "showdown": {
+        "key": "matchagotcha",
+        "num": 902
+      }
+    },
+    "mean-look": {
+      "pokeapi": {
+        "id": 212,
+        "identifier": "mean-look"
+      },
+      "showdown": {
+        "key": "meanlook",
+        "num": 212
+      }
+    },
+    "meditate": {
+      "pokeapi": {
+        "id": 96,
+        "identifier": "meditate"
+      },
+      "showdown": {
+        "key": "meditate",
+        "num": 96
+      }
+    },
+    "mega-drain": {
+      "pokeapi": {
+        "id": 72,
+        "identifier": "mega-drain"
+      },
+      "showdown": {
+        "key": "megadrain",
+        "num": 72
+      }
+    },
+    "mega-kick": {
+      "pokeapi": {
+        "id": 25,
+        "identifier": "mega-kick"
+      },
+      "showdown": {
+        "key": "megakick",
+        "num": 25
+      }
+    },
+    "mega-punch": {
+      "pokeapi": {
+        "id": 5,
+        "identifier": "mega-punch"
+      },
+      "showdown": {
+        "key": "megapunch",
+        "num": 5
+      }
+    },
+    "megahorn": {
+      "pokeapi": {
+        "id": 224,
+        "identifier": "megahorn"
+      },
+      "showdown": {
+        "key": "megahorn",
+        "num": 224
+      }
+    },
+    "memento": {
+      "pokeapi": {
+        "id": 262,
+        "identifier": "memento"
+      },
+      "showdown": {
+        "key": "memento",
+        "num": 262
+      }
+    },
+    "metal-burst": {
+      "pokeapi": {
+        "id": 368,
+        "identifier": "metal-burst"
+      },
+      "showdown": {
+        "key": "metalburst",
+        "num": 368
+      }
+    },
+    "metal-claw": {
+      "pokeapi": {
+        "id": 232,
+        "identifier": "metal-claw"
+      },
+      "showdown": {
+        "key": "metalclaw",
+        "num": 232
+      }
+    },
+    "metal-sound": {
+      "pokeapi": {
+        "id": 319,
+        "identifier": "metal-sound"
+      },
+      "showdown": {
+        "key": "metalsound",
+        "num": 319
+      }
+    },
+    "meteor-assault": {
+      "pokeapi": {
+        "id": 794,
+        "identifier": "meteor-assault"
+      },
+      "showdown": {
+        "key": "meteorassault",
+        "num": 794
+      }
+    },
+    "meteor-beam": {
+      "pokeapi": {
+        "id": 800,
+        "identifier": "meteor-beam"
+      },
+      "showdown": {
+        "key": "meteorbeam",
+        "num": 800
+      }
+    },
+    "meteor-mash": {
+      "pokeapi": {
+        "id": 309,
+        "identifier": "meteor-mash"
+      },
+      "showdown": {
+        "key": "meteormash",
+        "num": 309
+      }
+    },
+    "metronome": {
+      "pokeapi": {
+        "id": 118,
+        "identifier": "metronome"
+      },
+      "showdown": {
+        "key": "metronome",
+        "num": 118
+      }
+    },
+    "mighty-cleave": {
+      "pokeapi": {
+        "id": 910,
+        "identifier": "mighty-cleave"
+      },
+      "showdown": {
+        "key": "mightycleave",
+        "num": 910
+      }
+    },
+    "milk-drink": {
+      "pokeapi": {
+        "id": 208,
+        "identifier": "milk-drink"
+      },
+      "showdown": {
+        "key": "milkdrink",
+        "num": 208
+      }
+    },
+    "mimic": {
+      "pokeapi": {
+        "id": 102,
+        "identifier": "mimic"
+      },
+      "showdown": {
+        "key": "mimic",
+        "num": 102
+      }
+    },
+    "mind-blown": {
+      "pokeapi": {
+        "id": 720,
+        "identifier": "mind-blown"
+      },
+      "showdown": {
+        "key": "mindblown",
+        "num": 720
+      }
+    },
+    "mind-reader": {
+      "pokeapi": {
+        "id": 170,
+        "identifier": "mind-reader"
+      },
+      "showdown": {
+        "key": "mindreader",
+        "num": 170
+      }
+    },
+    "minimize": {
+      "pokeapi": {
+        "id": 107,
+        "identifier": "minimize"
+      },
+      "showdown": {
+        "key": "minimize",
+        "num": 107
+      }
+    },
+    "mirror-coat": {
+      "pokeapi": {
+        "id": 243,
+        "identifier": "mirror-coat"
+      },
+      "showdown": {
+        "key": "mirrorcoat",
+        "num": 243
+      }
+    },
+    "mirror-move": {
+      "pokeapi": {
+        "id": 119,
+        "identifier": "mirror-move"
+      },
+      "showdown": {
+        "key": "mirrormove",
+        "num": 119
+      }
+    },
+    "mirror-shot": {
+      "pokeapi": {
+        "id": 429,
+        "identifier": "mirror-shot"
+      },
+      "showdown": {
+        "key": "mirrorshot",
+        "num": 429
+      }
+    },
+    "mist": {
+      "pokeapi": {
+        "id": 54,
+        "identifier": "mist"
+      },
+      "showdown": {
+        "key": "mist",
+        "num": 54
+      }
+    },
+    "mist-ball": {
+      "pokeapi": {
+        "id": 296,
+        "identifier": "mist-ball"
+      },
+      "showdown": {
+        "key": "mistball",
+        "num": 296
+      }
+    },
+    "misty-explosion": {
+      "pokeapi": {
+        "id": 802,
+        "identifier": "misty-explosion"
+      },
+      "showdown": {
+        "key": "mistyexplosion",
+        "num": 802
+      }
+    },
+    "misty-terrain": {
+      "pokeapi": {
+        "id": 581,
+        "identifier": "misty-terrain"
+      },
+      "showdown": {
+        "key": "mistyterrain",
+        "num": 581
+      }
+    },
+    "moonblast": {
+      "pokeapi": {
+        "id": 585,
+        "identifier": "moonblast"
+      },
+      "showdown": {
+        "key": "moonblast",
+        "num": 585
+      }
+    },
+    "moongeist-beam": {
+      "pokeapi": {
+        "id": 714,
+        "identifier": "moongeist-beam"
+      },
+      "showdown": {
+        "key": "moongeistbeam",
+        "num": 714
+      }
+    },
+    "moonlight": {
+      "pokeapi": {
+        "id": 236,
+        "identifier": "moonlight"
+      },
+      "showdown": {
+        "key": "moonlight",
+        "num": 236
+      }
+    },
+    "morning-sun": {
+      "pokeapi": {
+        "id": 234,
+        "identifier": "morning-sun"
+      },
+      "showdown": {
+        "key": "morningsun",
+        "num": 234
+      }
+    },
+    "mortal-spin": {
+      "pokeapi": {
+        "id": 866,
+        "identifier": "mortal-spin"
+      },
+      "showdown": {
+        "key": "mortalspin",
+        "num": 866
+      }
+    },
+    "mountain-gale": {
+      "pokeapi": {
+        "id": 836,
+        "identifier": "mountain-gale"
+      },
+      "showdown": {
+        "key": "mountaingale",
+        "num": 836
+      }
+    },
+    "mud-bomb": {
+      "pokeapi": {
+        "id": 426,
+        "identifier": "mud-bomb"
+      },
+      "showdown": {
+        "key": "mudbomb",
+        "num": 426
+      }
+    },
+    "mud-shot": {
+      "pokeapi": {
+        "id": 341,
+        "identifier": "mud-shot"
+      },
+      "showdown": {
+        "key": "mudshot",
+        "num": 341
+      }
+    },
+    "mud-slap": {
+      "pokeapi": {
+        "id": 189,
+        "identifier": "mud-slap"
+      },
+      "showdown": {
+        "key": "mudslap",
+        "num": 189
+      }
+    },
+    "mud-sport": {
+      "pokeapi": {
+        "id": 300,
+        "identifier": "mud-sport"
+      },
+      "showdown": {
+        "key": "mudsport",
+        "num": 300
+      }
+    },
+    "muddy-water": {
+      "pokeapi": {
+        "id": 330,
+        "identifier": "muddy-water"
+      },
+      "showdown": {
+        "key": "muddywater",
+        "num": 330
+      }
+    },
+    "multi-attack": {
+      "pokeapi": {
+        "id": 718,
+        "identifier": "multi-attack"
+      },
+      "showdown": {
+        "key": "multiattack",
+        "num": 718
+      }
+    },
+    "mystical-fire": {
+      "pokeapi": {
+        "id": 595,
+        "identifier": "mystical-fire"
+      },
+      "showdown": {
+        "key": "mysticalfire",
+        "num": 595
+      }
+    },
+    "mystical-power": {
+      "pokeapi": {
+        "id": 832,
+        "identifier": "mystical-power"
+      },
+      "showdown": {
+        "key": "mysticalpower",
+        "num": 832
+      }
+    },
+    "nasty-plot": {
+      "pokeapi": {
+        "id": 417,
+        "identifier": "nasty-plot"
+      },
+      "showdown": {
+        "key": "nastyplot",
+        "num": 417
+      }
+    },
+    "natural-gift": {
+      "pokeapi": {
+        "id": 363,
+        "identifier": "natural-gift"
+      },
+      "showdown": {
+        "key": "naturalgift",
+        "num": 363
+      }
+    },
+    "nature-power": {
+      "pokeapi": {
+        "id": 267,
+        "identifier": "nature-power"
+      },
+      "showdown": {
+        "key": "naturepower",
+        "num": 267
+      }
+    },
+    "natures-madness": {
+      "pokeapi": {
+        "id": 717,
+        "identifier": "natures-madness"
+      },
+      "showdown": {
+        "key": "naturesmadness",
+        "num": 717
+      }
+    },
+    "night-daze": {
+      "pokeapi": {
+        "id": 539,
+        "identifier": "night-daze"
+      },
+      "showdown": {
+        "key": "nightdaze",
+        "num": 539
+      }
+    },
+    "night-shade": {
+      "pokeapi": {
+        "id": 101,
+        "identifier": "night-shade"
+      },
+      "showdown": {
+        "key": "nightshade",
+        "num": 101
+      }
+    },
+    "night-slash": {
+      "pokeapi": {
+        "id": 400,
+        "identifier": "night-slash"
+      },
+      "showdown": {
+        "key": "nightslash",
+        "num": 400
+      }
+    },
+    "no-retreat": {
+      "pokeapi": {
+        "id": 748,
+        "identifier": "no-retreat"
+      },
+      "showdown": {
+        "key": "noretreat",
+        "num": 748
+      }
+    },
+    "noble-roar": {
+      "pokeapi": {
+        "id": 568,
+        "identifier": "noble-roar"
+      },
+      "showdown": {
+        "key": "nobleroar",
+        "num": 568
+      }
+    },
+    "nuzzle": {
+      "pokeapi": {
+        "id": 609,
+        "identifier": "nuzzle"
+      },
+      "showdown": {
+        "key": "nuzzle",
+        "num": 609
+      }
+    },
+    "oblivion-wing": {
+      "pokeapi": {
+        "id": 613,
+        "identifier": "oblivion-wing"
+      },
+      "showdown": {
+        "key": "oblivionwing",
+        "num": 613
+      }
+    },
+    "obstruct": {
+      "pokeapi": {
+        "id": 792,
+        "identifier": "obstruct"
+      },
+      "showdown": {
+        "key": "obstruct",
+        "num": 792
+      }
+    },
+    "octazooka": {
+      "pokeapi": {
+        "id": 190,
+        "identifier": "octazooka"
+      },
+      "showdown": {
+        "key": "octazooka",
+        "num": 190
+      }
+    },
+    "octolock": {
+      "pokeapi": {
+        "id": 753,
+        "identifier": "octolock"
+      },
+      "showdown": {
+        "key": "octolock",
+        "num": 753
+      }
+    },
+    "odor-sleuth": {
+      "pokeapi": {
+        "id": 316,
+        "identifier": "odor-sleuth"
+      },
+      "showdown": {
+        "key": "odorsleuth",
+        "num": 316
+      }
+    },
+    "ominous-wind": {
+      "pokeapi": {
+        "id": 466,
+        "identifier": "ominous-wind"
+      },
+      "showdown": {
+        "key": "ominouswind",
+        "num": 466
+      }
+    },
+    "order-up": {
+      "pokeapi": {
+        "id": 856,
+        "identifier": "order-up"
+      },
+      "showdown": {
+        "key": "orderup",
+        "num": 856
+      }
+    },
+    "origin-pulse": {
+      "pokeapi": {
+        "id": 618,
+        "identifier": "origin-pulse"
+      },
+      "showdown": {
+        "key": "originpulse",
+        "num": 618
+      }
+    },
+    "outrage": {
+      "pokeapi": {
+        "id": 200,
+        "identifier": "outrage"
+      },
+      "showdown": {
+        "key": "outrage",
+        "num": 200
+      }
+    },
+    "overdrive": {
+      "pokeapi": {
+        "id": 786,
+        "identifier": "overdrive"
+      },
+      "showdown": {
+        "key": "overdrive",
+        "num": 786
+      }
+    },
+    "overheat": {
+      "pokeapi": {
+        "id": 315,
+        "identifier": "overheat"
+      },
+      "showdown": {
+        "key": "overheat",
+        "num": 315
+      }
+    },
+    "pain-split": {
+      "pokeapi": {
+        "id": 220,
+        "identifier": "pain-split"
+      },
+      "showdown": {
+        "key": "painsplit",
+        "num": 220
+      }
+    },
+    "parabolic-charge": {
+      "pokeapi": {
+        "id": 570,
+        "identifier": "parabolic-charge"
+      },
+      "showdown": {
+        "key": "paraboliccharge",
+        "num": 570
+      }
+    },
+    "parting-shot": {
+      "pokeapi": {
+        "id": 575,
+        "identifier": "parting-shot"
+      },
+      "showdown": {
+        "key": "partingshot",
+        "num": 575
+      }
+    },
+    "pay-day": {
+      "pokeapi": {
+        "id": 6,
+        "identifier": "pay-day"
+      },
+      "showdown": {
+        "key": "payday",
+        "num": 6
+      }
+    },
+    "payback": {
+      "pokeapi": {
+        "id": 371,
+        "identifier": "payback"
+      },
+      "showdown": {
+        "key": "payback",
+        "num": 371
+      }
+    },
+    "peck": {
+      "pokeapi": {
+        "id": 64,
+        "identifier": "peck"
+      },
+      "showdown": {
+        "key": "peck",
+        "num": 64
+      }
+    },
+    "perish-song": {
+      "pokeapi": {
+        "id": 195,
+        "identifier": "perish-song"
+      },
+      "showdown": {
+        "key": "perishsong",
+        "num": 195
+      }
+    },
+    "petal-blizzard": {
+      "pokeapi": {
+        "id": 572,
+        "identifier": "petal-blizzard"
+      },
+      "showdown": {
+        "key": "petalblizzard",
+        "num": 572
+      }
+    },
+    "petal-dance": {
+      "pokeapi": {
+        "id": 80,
+        "identifier": "petal-dance"
+      },
+      "showdown": {
+        "key": "petaldance",
+        "num": 80
+      }
+    },
+    "phantom-force": {
+      "pokeapi": {
+        "id": 566,
+        "identifier": "phantom-force"
+      },
+      "showdown": {
+        "key": "phantomforce",
+        "num": 566
+      }
+    },
+    "photon-geyser": {
+      "pokeapi": {
+        "id": 722,
+        "identifier": "photon-geyser"
+      },
+      "showdown": {
+        "key": "photongeyser",
+        "num": 722
+      }
+    },
+    "pin-missile": {
+      "pokeapi": {
+        "id": 42,
+        "identifier": "pin-missile"
+      },
+      "showdown": {
+        "key": "pinmissile",
+        "num": 42
+      }
+    },
+    "plasma-fists": {
+      "pokeapi": {
+        "id": 721,
+        "identifier": "plasma-fists"
+      },
+      "showdown": {
+        "key": "plasmafists",
+        "num": 721
+      }
+    },
+    "play-nice": {
+      "pokeapi": {
+        "id": 589,
+        "identifier": "play-nice"
+      },
+      "showdown": {
+        "key": "playnice",
+        "num": 589
+      }
+    },
+    "play-rough": {
+      "pokeapi": {
+        "id": 583,
+        "identifier": "play-rough"
+      },
+      "showdown": {
+        "key": "playrough",
+        "num": 583
+      }
+    },
+    "pluck": {
+      "pokeapi": {
+        "id": 365,
+        "identifier": "pluck"
+      },
+      "showdown": {
+        "key": "pluck",
+        "num": 365
+      }
+    },
+    "poison-fang": {
+      "pokeapi": {
+        "id": 305,
+        "identifier": "poison-fang"
+      },
+      "showdown": {
+        "key": "poisonfang",
+        "num": 305
+      }
+    },
+    "poison-gas": {
+      "pokeapi": {
+        "id": 139,
+        "identifier": "poison-gas"
+      },
+      "showdown": {
+        "key": "poisongas",
+        "num": 139
+      }
+    },
+    "poison-jab": {
+      "pokeapi": {
+        "id": 398,
+        "identifier": "poison-jab"
+      },
+      "showdown": {
+        "key": "poisonjab",
+        "num": 398
+      }
+    },
+    "poison-powder": {
+      "pokeapi": {
+        "id": 77,
+        "identifier": "poison-powder"
+      },
+      "showdown": {
+        "key": "poisonpowder",
+        "num": 77
+      }
+    },
+    "poison-sting": {
+      "pokeapi": {
+        "id": 40,
+        "identifier": "poison-sting"
+      },
+      "showdown": {
+        "key": "poisonsting",
+        "num": 40
+      }
+    },
+    "poison-tail": {
+      "pokeapi": {
+        "id": 342,
+        "identifier": "poison-tail"
+      },
+      "showdown": {
+        "key": "poisontail",
+        "num": 342
+      }
+    },
+    "pollen-puff": {
+      "pokeapi": {
+        "id": 676,
+        "identifier": "pollen-puff"
+      },
+      "showdown": {
+        "key": "pollenpuff",
+        "num": 676
+      }
+    },
+    "poltergeist": {
+      "pokeapi": {
+        "id": 809,
+        "identifier": "poltergeist"
+      },
+      "showdown": {
+        "key": "poltergeist",
+        "num": 809
+      }
+    },
+    "population-bomb": {
+      "pokeapi": {
+        "id": 860,
+        "identifier": "population-bomb"
+      },
+      "showdown": {
+        "key": "populationbomb",
+        "num": 860
+      }
+    },
+    "pounce": {
+      "pokeapi": {
+        "id": 884,
+        "identifier": "pounce"
+      },
+      "showdown": {
+        "key": "pounce",
+        "num": 884
+      }
+    },
+    "pound": {
+      "pokeapi": {
+        "id": 1,
+        "identifier": "pound"
+      },
+      "showdown": {
+        "key": "pound",
+        "num": 1
+      }
+    },
+    "powder-snow": {
+      "pokeapi": {
+        "id": 181,
+        "identifier": "powder-snow"
+      },
+      "showdown": {
+        "key": "powdersnow",
+        "num": 181
+      }
+    },
+    "power-gem": {
+      "pokeapi": {
+        "id": 408,
+        "identifier": "power-gem"
+      },
+      "showdown": {
+        "key": "powergem",
+        "num": 408
+      }
+    },
+    "power-split": {
+      "pokeapi": {
+        "id": 471,
+        "identifier": "power-split"
+      },
+      "showdown": {
+        "key": "powersplit",
+        "num": 471
+      }
+    },
+    "power-swap": {
+      "pokeapi": {
+        "id": 384,
+        "identifier": "power-swap"
+      },
+      "showdown": {
+        "key": "powerswap",
+        "num": 384
+      }
+    },
+    "power-trick": {
+      "pokeapi": {
+        "id": 379,
+        "identifier": "power-trick"
+      },
+      "showdown": {
+        "key": "powertrick",
+        "num": 379
+      }
+    },
+    "power-trip": {
+      "pokeapi": {
+        "id": 681,
+        "identifier": "power-trip"
+      },
+      "showdown": {
+        "key": "powertrip",
+        "num": 681
+      }
+    },
+    "power-up-punch": {
+      "pokeapi": {
+        "id": 612,
+        "identifier": "power-up-punch"
+      },
+      "showdown": {
+        "key": "poweruppunch",
+        "num": 612
+      }
+    },
+    "power-whip": {
+      "pokeapi": {
+        "id": 438,
+        "identifier": "power-whip"
+      },
+      "showdown": {
+        "key": "powerwhip",
+        "num": 438
+      }
+    },
+    "precipice-blades": {
+      "pokeapi": {
+        "id": 619,
+        "identifier": "precipice-blades"
+      },
+      "showdown": {
+        "key": "precipiceblades",
+        "num": 619
+      }
+    },
+    "present": {
+      "pokeapi": {
+        "id": 217,
+        "identifier": "present"
+      },
+      "showdown": {
+        "key": "present",
+        "num": 217
+      }
+    },
+    "prismatic-laser": {
+      "pokeapi": {
+        "id": 711,
+        "identifier": "prismatic-laser"
+      },
+      "showdown": {
+        "key": "prismaticlaser",
+        "num": 711
+      }
+    },
+    "protect": {
+      "pokeapi": {
+        "id": 182,
+        "identifier": "protect"
+      },
+      "showdown": {
+        "key": "protect",
+        "num": 182
+      }
+    },
+    "psybeam": {
+      "pokeapi": {
+        "id": 60,
+        "identifier": "psybeam"
+      },
+      "showdown": {
+        "key": "psybeam",
+        "num": 60
+      }
+    },
+    "psyblade": {
+      "pokeapi": {
+        "id": 875,
+        "identifier": "psyblade"
+      },
+      "showdown": {
+        "key": "psyblade",
+        "num": 875
+      }
+    },
+    "psych-up": {
+      "pokeapi": {
+        "id": 244,
+        "identifier": "psych-up"
+      },
+      "showdown": {
+        "key": "psychup",
+        "num": 244
+      }
+    },
+    "psychic": {
+      "pokeapi": {
+        "id": 94,
+        "identifier": "psychic"
+      },
+      "showdown": {
+        "key": "psychic",
+        "num": 94
+      }
+    },
+    "psychic-fangs": {
+      "pokeapi": {
+        "id": 706,
+        "identifier": "psychic-fangs"
+      },
+      "showdown": {
+        "key": "psychicfangs",
+        "num": 706
+      }
+    },
+    "psychic-noise": {
+      "pokeapi": {
+        "id": 917,
+        "identifier": "psychic-noise"
+      },
+      "showdown": {
+        "key": "psychicnoise",
+        "num": 917
+      }
+    },
+    "psychic-terrain": {
+      "pokeapi": {
+        "id": 678,
+        "identifier": "psychic-terrain"
+      },
+      "showdown": {
+        "key": "psychicterrain",
+        "num": 678
+      }
+    },
+    "psycho-boost": {
+      "pokeapi": {
+        "id": 354,
+        "identifier": "psycho-boost"
+      },
+      "showdown": {
+        "key": "psychoboost",
+        "num": 354
+      }
+    },
+    "psycho-cut": {
+      "pokeapi": {
+        "id": 427,
+        "identifier": "psycho-cut"
+      },
+      "showdown": {
+        "key": "psychocut",
+        "num": 427
+      }
+    },
+    "psycho-shift": {
+      "pokeapi": {
+        "id": 375,
+        "identifier": "psycho-shift"
+      },
+      "showdown": {
+        "key": "psychoshift",
+        "num": 375
+      }
+    },
+    "psyshield-bash": {
+      "pokeapi": {
+        "id": 828,
+        "identifier": "psyshield-bash"
+      },
+      "showdown": {
+        "key": "psyshieldbash",
+        "num": 828
+      }
+    },
+    "psyshock": {
+      "pokeapi": {
+        "id": 473,
+        "identifier": "psyshock"
+      },
+      "showdown": {
+        "key": "psyshock",
+        "num": 473
+      }
+    },
+    "psystrike": {
+      "pokeapi": {
+        "id": 540,
+        "identifier": "psystrike"
+      },
+      "showdown": {
+        "key": "psystrike",
+        "num": 540
+      }
+    },
+    "psywave": {
+      "pokeapi": {
+        "id": 149,
+        "identifier": "psywave"
+      },
+      "showdown": {
+        "key": "psywave",
+        "num": 149
+      }
+    },
+    "purify": {
+      "pokeapi": {
+        "id": 685,
+        "identifier": "purify"
+      },
+      "showdown": {
+        "key": "purify",
+        "num": 685
+      }
+    },
+    "pursuit": {
+      "pokeapi": {
+        "id": 228,
+        "identifier": "pursuit"
+      },
+      "showdown": {
+        "key": "pursuit",
+        "num": 228
+      }
+    },
+    "pyro-ball": {
+      "pokeapi": {
+        "id": 780,
+        "identifier": "pyro-ball"
+      },
+      "showdown": {
+        "key": "pyroball",
+        "num": 780
+      }
+    },
+    "quash": {
+      "pokeapi": {
+        "id": 511,
+        "identifier": "quash"
+      },
+      "showdown": {
+        "key": "quash",
+        "num": 511
+      }
+    },
+    "quick-attack": {
+      "pokeapi": {
+        "id": 98,
+        "identifier": "quick-attack"
+      },
+      "showdown": {
+        "key": "quickattack",
+        "num": 98
+      }
+    },
+    "quick-guard": {
+      "pokeapi": {
+        "id": 501,
+        "identifier": "quick-guard"
+      },
+      "showdown": {
+        "key": "quickguard",
+        "num": 501
+      }
+    },
+    "quiver-dance": {
+      "pokeapi": {
+        "id": 483,
+        "identifier": "quiver-dance"
+      },
+      "showdown": {
+        "key": "quiverdance",
+        "num": 483
+      }
+    },
+    "rage": {
+      "pokeapi": {
+        "id": 99,
+        "identifier": "rage"
+      },
+      "showdown": {
+        "key": "rage",
+        "num": 99
+      }
+    },
+    "rage-fist": {
+      "pokeapi": {
+        "id": 889,
+        "identifier": "rage-fist"
+      },
+      "showdown": {
+        "key": "ragefist",
+        "num": 889
+      }
+    },
+    "rage-powder": {
+      "pokeapi": {
+        "id": 476,
+        "identifier": "rage-powder"
+      },
+      "showdown": {
+        "key": "ragepowder",
+        "num": 476
+      }
+    },
+    "raging-bull": {
+      "pokeapi": {
+        "id": 873,
+        "identifier": "raging-bull"
+      },
+      "showdown": {
+        "key": "ragingbull",
+        "num": 873
+      }
+    },
+    "raging-fury": {
+      "pokeapi": {
+        "id": 833,
+        "identifier": "raging-fury"
+      },
+      "showdown": {
+        "key": "ragingfury",
+        "num": 833
+      }
+    },
+    "rain-dance": {
+      "pokeapi": {
+        "id": 240,
+        "identifier": "rain-dance"
+      },
+      "showdown": {
+        "key": "raindance",
+        "num": 240
+      }
+    },
+    "rapid-spin": {
+      "pokeapi": {
+        "id": 229,
+        "identifier": "rapid-spin"
+      },
+      "showdown": {
+        "key": "rapidspin",
+        "num": 229
+      }
+    },
+    "razor-leaf": {
+      "pokeapi": {
+        "id": 75,
+        "identifier": "razor-leaf"
+      },
+      "showdown": {
+        "key": "razorleaf",
+        "num": 75
+      }
+    },
+    "razor-shell": {
+      "pokeapi": {
+        "id": 534,
+        "identifier": "razor-shell"
+      },
+      "showdown": {
+        "key": "razorshell",
+        "num": 534
+      }
+    },
+    "razor-wind": {
+      "pokeapi": {
+        "id": 13,
+        "identifier": "razor-wind"
+      },
+      "showdown": {
+        "key": "razorwind",
+        "num": 13
+      }
+    },
+    "recover": {
+      "pokeapi": {
+        "id": 105,
+        "identifier": "recover"
+      },
+      "showdown": {
+        "key": "recover",
+        "num": 105
+      }
+    },
+    "recycle": {
+      "pokeapi": {
+        "id": 278,
+        "identifier": "recycle"
+      },
+      "showdown": {
+        "key": "recycle",
+        "num": 278
+      }
+    },
+    "reflect": {
+      "pokeapi": {
+        "id": 115,
+        "identifier": "reflect"
+      },
+      "showdown": {
+        "key": "reflect",
+        "num": 115
+      }
+    },
+    "reflect-type": {
+      "pokeapi": {
+        "id": 513,
+        "identifier": "reflect-type"
+      },
+      "showdown": {
+        "key": "reflecttype",
+        "num": 513
+      }
+    },
+    "refresh": {
+      "pokeapi": {
+        "id": 287,
+        "identifier": "refresh"
+      },
+      "showdown": {
+        "key": "refresh",
+        "num": 287
+      }
+    },
+    "relic-song": {
+      "pokeapi": {
+        "id": 547,
+        "identifier": "relic-song"
+      },
+      "showdown": {
+        "key": "relicsong",
+        "num": 547
+      }
+    },
+    "rest": {
+      "pokeapi": {
+        "id": 156,
+        "identifier": "rest"
+      },
+      "showdown": {
+        "key": "rest",
+        "num": 156
+      }
+    },
+    "retaliate": {
+      "pokeapi": {
+        "id": 514,
+        "identifier": "retaliate"
+      },
+      "showdown": {
+        "key": "retaliate",
+        "num": 514
+      }
+    },
+    "revelation-dance": {
+      "pokeapi": {
+        "id": 686,
+        "identifier": "revelation-dance"
+      },
+      "showdown": {
+        "key": "revelationdance",
+        "num": 686
+      }
+    },
+    "revenge": {
+      "pokeapi": {
+        "id": 279,
+        "identifier": "revenge"
+      },
+      "showdown": {
+        "key": "revenge",
+        "num": 279
+      }
+    },
+    "reversal": {
+      "pokeapi": {
+        "id": 179,
+        "identifier": "reversal"
+      },
+      "showdown": {
+        "key": "reversal",
+        "num": 179
+      }
+    },
+    "revival-blessing": {
+      "pokeapi": {
+        "id": 863,
+        "identifier": "revival-blessing"
+      },
+      "showdown": {
+        "key": "revivalblessing",
+        "num": 863
+      }
+    },
+    "rising-voltage": {
+      "pokeapi": {
+        "id": 804,
+        "identifier": "rising-voltage"
+      },
+      "showdown": {
+        "key": "risingvoltage",
+        "num": 804
+      }
+    },
+    "roar": {
+      "pokeapi": {
+        "id": 46,
+        "identifier": "roar"
+      },
+      "showdown": {
+        "key": "roar",
+        "num": 46
+      }
+    },
+    "roar-of-time": {
+      "pokeapi": {
+        "id": 459,
+        "identifier": "roar-of-time"
+      },
+      "showdown": {
+        "key": "roaroftime",
+        "num": 459
+      }
+    },
+    "rock-blast": {
+      "pokeapi": {
+        "id": 350,
+        "identifier": "rock-blast"
+      },
+      "showdown": {
+        "key": "rockblast",
+        "num": 350
+      }
+    },
+    "rock-climb": {
+      "pokeapi": {
+        "id": 431,
+        "identifier": "rock-climb"
+      },
+      "showdown": {
+        "key": "rockclimb",
+        "num": 431
+      }
+    },
+    "rock-polish": {
+      "pokeapi": {
+        "id": 397,
+        "identifier": "rock-polish"
+      },
+      "showdown": {
+        "key": "rockpolish",
+        "num": 397
+      }
+    },
+    "rock-slide": {
+      "pokeapi": {
+        "id": 157,
+        "identifier": "rock-slide"
+      },
+      "showdown": {
+        "key": "rockslide",
+        "num": 157
+      }
+    },
+    "rock-smash": {
+      "pokeapi": {
+        "id": 249,
+        "identifier": "rock-smash"
+      },
+      "showdown": {
+        "key": "rocksmash",
+        "num": 249
+      }
+    },
+    "rock-throw": {
+      "pokeapi": {
+        "id": 88,
+        "identifier": "rock-throw"
+      },
+      "showdown": {
+        "key": "rockthrow",
+        "num": 88
+      }
+    },
+    "rock-tomb": {
+      "pokeapi": {
+        "id": 317,
+        "identifier": "rock-tomb"
+      },
+      "showdown": {
+        "key": "rocktomb",
+        "num": 317
+      }
+    },
+    "rock-wrecker": {
+      "pokeapi": {
+        "id": 439,
+        "identifier": "rock-wrecker"
+      },
+      "showdown": {
+        "key": "rockwrecker",
+        "num": 439
+      }
+    },
+    "role-play": {
+      "pokeapi": {
+        "id": 272,
+        "identifier": "role-play"
+      },
+      "showdown": {
+        "key": "roleplay",
+        "num": 272
+      }
+    },
+    "rollout": {
+      "pokeapi": {
+        "id": 205,
+        "identifier": "rollout"
+      },
+      "showdown": {
+        "key": "rollout",
+        "num": 205
+      }
+    },
+    "roost": {
+      "pokeapi": {
+        "id": 355,
+        "identifier": "roost"
+      },
+      "showdown": {
+        "key": "roost",
+        "num": 355
+      }
+    },
+    "rototiller": {
+      "pokeapi": {
+        "id": 563,
+        "identifier": "rototiller"
+      },
+      "showdown": {
+        "key": "rototiller",
+        "num": 563
+      }
+    },
+    "round": {
+      "pokeapi": {
+        "id": 496,
+        "identifier": "round"
+      },
+      "showdown": {
+        "key": "round",
+        "num": 496
+      }
+    },
+    "ruination": {
+      "pokeapi": {
+        "id": 877,
+        "identifier": "ruination"
+      },
+      "showdown": {
+        "key": "ruination",
+        "num": 877
+      }
+    },
+    "sacred-fire": {
+      "pokeapi": {
+        "id": 221,
+        "identifier": "sacred-fire"
+      },
+      "showdown": {
+        "key": "sacredfire",
+        "num": 221
+      }
+    },
+    "sacred-sword": {
+      "pokeapi": {
+        "id": 533,
+        "identifier": "sacred-sword"
+      },
+      "showdown": {
+        "key": "sacredsword",
+        "num": 533
+      }
+    },
+    "safeguard": {
+      "pokeapi": {
+        "id": 219,
+        "identifier": "safeguard"
+      },
+      "showdown": {
+        "key": "safeguard",
+        "num": 219
+      }
+    },
+    "salt-cure": {
+      "pokeapi": {
+        "id": 864,
+        "identifier": "salt-cure"
+      },
+      "showdown": {
+        "key": "saltcure",
+        "num": 864
+      }
+    },
+    "sand-attack": {
+      "pokeapi": {
+        "id": 28,
+        "identifier": "sand-attack"
+      },
+      "showdown": {
+        "key": "sandattack",
+        "num": 28
+      }
+    },
+    "sand-tomb": {
+      "pokeapi": {
+        "id": 328,
+        "identifier": "sand-tomb"
+      },
+      "showdown": {
+        "key": "sandtomb",
+        "num": 328
+      }
+    },
+    "sandsear-storm": {
+      "pokeapi": {
+        "id": 848,
+        "identifier": "sandsear-storm"
+      },
+      "showdown": {
+        "key": "sandsearstorm",
+        "num": 848
+      }
+    },
+    "sandstorm": {
+      "pokeapi": {
+        "id": 201,
+        "identifier": "sandstorm"
+      },
+      "showdown": {
+        "key": "sandstorm",
+        "num": 201
+      }
+    },
+    "scald": {
+      "pokeapi": {
+        "id": 503,
+        "identifier": "scald"
+      },
+      "showdown": {
+        "key": "scald",
+        "num": 503
+      }
+    },
+    "scale-shot": {
+      "pokeapi": {
+        "id": 799,
+        "identifier": "scale-shot"
+      },
+      "showdown": {
+        "key": "scaleshot",
+        "num": 799
+      }
+    },
+    "scary-face": {
+      "pokeapi": {
+        "id": 184,
+        "identifier": "scary-face"
+      },
+      "showdown": {
+        "key": "scaryface",
+        "num": 184
+      }
+    },
+    "scorching-sands": {
+      "pokeapi": {
+        "id": 815,
+        "identifier": "scorching-sands"
+      },
+      "showdown": {
+        "key": "scorchingsands",
+        "num": 815
+      }
+    },
+    "scratch": {
+      "pokeapi": {
+        "id": 10,
+        "identifier": "scratch"
+      },
+      "showdown": {
+        "key": "scratch",
+        "num": 10
+      }
+    },
+    "screech": {
+      "pokeapi": {
+        "id": 103,
+        "identifier": "screech"
+      },
+      "showdown": {
+        "key": "screech",
+        "num": 103
+      }
+    },
+    "searing-shot": {
+      "pokeapi": {
+        "id": 545,
+        "identifier": "searing-shot"
+      },
+      "showdown": {
+        "key": "searingshot",
+        "num": 545
+      }
+    },
+    "secret-sword": {
+      "pokeapi": {
+        "id": 548,
+        "identifier": "secret-sword"
+      },
+      "showdown": {
+        "key": "secretsword",
+        "num": 548
+      }
+    },
+    "seed-bomb": {
+      "pokeapi": {
+        "id": 402,
+        "identifier": "seed-bomb"
+      },
+      "showdown": {
+        "key": "seedbomb",
+        "num": 402
+      }
+    },
+    "seed-flare": {
+      "pokeapi": {
+        "id": 465,
+        "identifier": "seed-flare"
+      },
+      "showdown": {
+        "key": "seedflare",
+        "num": 465
+      }
+    },
+    "seismic-toss": {
+      "pokeapi": {
+        "id": 69,
+        "identifier": "seismic-toss"
+      },
+      "showdown": {
+        "key": "seismictoss",
+        "num": 69
+      }
+    },
+    "self-destruct": {
+      "pokeapi": {
+        "id": 120,
+        "identifier": "self-destruct"
+      },
+      "showdown": {
+        "key": "selfdestruct",
+        "num": 120
+      }
+    },
+    "shadow-ball": {
+      "pokeapi": {
+        "id": 247,
+        "identifier": "shadow-ball"
+      },
+      "showdown": {
+        "key": "shadowball",
+        "num": 247
+      }
+    },
+    "shadow-bone": {
+      "pokeapi": {
+        "id": 708,
+        "identifier": "shadow-bone"
+      },
+      "showdown": {
+        "key": "shadowbone",
+        "num": 708
+      }
+    },
+    "shadow-claw": {
+      "pokeapi": {
+        "id": 421,
+        "identifier": "shadow-claw"
+      },
+      "showdown": {
+        "key": "shadowclaw",
+        "num": 421
+      }
+    },
+    "shadow-force": {
+      "pokeapi": {
+        "id": 467,
+        "identifier": "shadow-force"
+      },
+      "showdown": {
+        "key": "shadowforce",
+        "num": 467
+      }
+    },
+    "shadow-punch": {
+      "pokeapi": {
+        "id": 325,
+        "identifier": "shadow-punch"
+      },
+      "showdown": {
+        "key": "shadowpunch",
+        "num": 325
+      }
+    },
+    "shadow-sneak": {
+      "pokeapi": {
+        "id": 425,
+        "identifier": "shadow-sneak"
+      },
+      "showdown": {
+        "key": "shadowsneak",
+        "num": 425
+      }
+    },
+    "shed-tail": {
+      "pokeapi": {
+        "id": 880,
+        "identifier": "shed-tail"
+      },
+      "showdown": {
+        "key": "shedtail",
+        "num": 880
+      }
+    },
+    "sheer-cold": {
+      "pokeapi": {
+        "id": 329,
+        "identifier": "sheer-cold"
+      },
+      "showdown": {
+        "key": "sheercold",
+        "num": 329
+      }
+    },
+    "shell-side-arm": {
+      "pokeapi": {
+        "id": 801,
+        "identifier": "shell-side-arm"
+      },
+      "showdown": {
+        "key": "shellsidearm",
+        "num": 801
+      }
+    },
+    "shell-smash": {
+      "pokeapi": {
+        "id": 504,
+        "identifier": "shell-smash"
+      },
+      "showdown": {
+        "key": "shellsmash",
+        "num": 504
+      }
+    },
+    "shell-trap": {
+      "pokeapi": {
+        "id": 704,
+        "identifier": "shell-trap"
+      },
+      "showdown": {
+        "key": "shelltrap",
+        "num": 704
+      }
+    },
+    "shelter": {
+      "pokeapi": {
+        "id": 842,
+        "identifier": "shelter"
+      },
+      "showdown": {
+        "key": "shelter",
+        "num": 842
+      }
+    },
+    "shift-gear": {
+      "pokeapi": {
+        "id": 508,
+        "identifier": "shift-gear"
+      },
+      "showdown": {
+        "key": "shiftgear",
+        "num": 508
+      }
+    },
+    "shock-wave": {
+      "pokeapi": {
+        "id": 351,
+        "identifier": "shock-wave"
+      },
+      "showdown": {
+        "key": "shockwave",
+        "num": 351
+      }
+    },
+    "shore-up": {
+      "pokeapi": {
+        "id": 659,
+        "identifier": "shore-up"
+      },
+      "showdown": {
+        "key": "shoreup",
+        "num": 659
+      }
+    },
+    "signal-beam": {
+      "pokeapi": {
+        "id": 324,
+        "identifier": "signal-beam"
+      },
+      "showdown": {
+        "key": "signalbeam",
+        "num": 324
+      }
+    },
+    "silk-trap": {
+      "pokeapi": {
+        "id": 852,
+        "identifier": "silk-trap"
+      },
+      "showdown": {
+        "key": "silktrap",
+        "num": 852
+      }
+    },
+    "silver-wind": {
+      "pokeapi": {
+        "id": 318,
+        "identifier": "silver-wind"
+      },
+      "showdown": {
+        "key": "silverwind",
+        "num": 318
+      }
+    },
+    "simple-beam": {
+      "pokeapi": {
+        "id": 493,
+        "identifier": "simple-beam"
+      },
+      "showdown": {
+        "key": "simplebeam",
+        "num": 493
+      }
+    },
+    "sing": {
+      "pokeapi": {
+        "id": 47,
+        "identifier": "sing"
+      },
+      "showdown": {
+        "key": "sing",
+        "num": 47
+      }
+    },
+    "sketch": {
+      "pokeapi": {
+        "id": 166,
+        "identifier": "sketch"
+      },
+      "showdown": {
+        "key": "sketch",
+        "num": 166
+      }
+    },
+    "skill-swap": {
+      "pokeapi": {
+        "id": 285,
+        "identifier": "skill-swap"
+      },
+      "showdown": {
+        "key": "skillswap",
+        "num": 285
+      }
+    },
+    "skitter-smack": {
+      "pokeapi": {
+        "id": 806,
+        "identifier": "skitter-smack"
+      },
+      "showdown": {
+        "key": "skittersmack",
+        "num": 806
+      }
+    },
+    "skull-bash": {
+      "pokeapi": {
+        "id": 130,
+        "identifier": "skull-bash"
+      },
+      "showdown": {
+        "key": "skullbash",
+        "num": 130
+      }
+    },
+    "sky-attack": {
+      "pokeapi": {
+        "id": 143,
+        "identifier": "sky-attack"
+      },
+      "showdown": {
+        "key": "skyattack",
+        "num": 143
+      }
+    },
+    "slack-off": {
+      "pokeapi": {
+        "id": 303,
+        "identifier": "slack-off"
+      },
+      "showdown": {
+        "key": "slackoff",
+        "num": 303
+      }
+    },
+    "slam": {
+      "pokeapi": {
+        "id": 21,
+        "identifier": "slam"
+      },
+      "showdown": {
+        "key": "slam",
+        "num": 21
+      }
+    },
+    "slash": {
+      "pokeapi": {
+        "id": 163,
+        "identifier": "slash"
+      },
+      "showdown": {
+        "key": "slash",
+        "num": 163
+      }
+    },
+    "sleep-powder": {
+      "pokeapi": {
+        "id": 79,
+        "identifier": "sleep-powder"
+      },
+      "showdown": {
+        "key": "sleeppowder",
+        "num": 79
+      }
+    },
+    "sleep-talk": {
+      "pokeapi": {
+        "id": 214,
+        "identifier": "sleep-talk"
+      },
+      "showdown": {
+        "key": "sleeptalk",
+        "num": 214
+      }
+    },
+    "sludge": {
+      "pokeapi": {
+        "id": 124,
+        "identifier": "sludge"
+      },
+      "showdown": {
+        "key": "sludge",
+        "num": 124
+      }
+    },
+    "sludge-bomb": {
+      "pokeapi": {
+        "id": 188,
+        "identifier": "sludge-bomb"
+      },
+      "showdown": {
+        "key": "sludgebomb",
+        "num": 188
+      }
+    },
+    "sludge-wave": {
+      "pokeapi": {
+        "id": 482,
+        "identifier": "sludge-wave"
+      },
+      "showdown": {
+        "key": "sludgewave",
+        "num": 482
+      }
+    },
+    "smack-down": {
+      "pokeapi": {
+        "id": 479,
+        "identifier": "smack-down"
+      },
+      "showdown": {
+        "key": "smackdown",
+        "num": 479
+      }
+    },
+    "smart-strike": {
+      "pokeapi": {
+        "id": 684,
+        "identifier": "smart-strike"
+      },
+      "showdown": {
+        "key": "smartstrike",
+        "num": 684
+      }
+    },
+    "smelling-salts": {
+      "pokeapi": {
+        "id": 265,
+        "identifier": "smelling-salts"
+      },
+      "showdown": {
+        "key": "smellingsalts",
+        "num": 265
+      }
+    },
+    "smog": {
+      "pokeapi": {
+        "id": 123,
+        "identifier": "smog"
+      },
+      "showdown": {
+        "key": "smog",
+        "num": 123
+      }
+    },
+    "smokescreen": {
+      "pokeapi": {
+        "id": 108,
+        "identifier": "smokescreen"
+      },
+      "showdown": {
+        "key": "smokescreen",
+        "num": 108
+      }
+    },
+    "snap-trap": {
+      "pokeapi": {
+        "id": 779,
+        "identifier": "snap-trap"
+      },
+      "showdown": {
+        "key": "snaptrap",
+        "num": 779
+      }
+    },
+    "snarl": {
+      "pokeapi": {
+        "id": 555,
+        "identifier": "snarl"
+      },
+      "showdown": {
+        "key": "snarl",
+        "num": 555
+      }
+    },
+    "snatch": {
+      "pokeapi": {
+        "id": 289,
+        "identifier": "snatch"
+      },
+      "showdown": {
+        "key": "snatch",
+        "num": 289
+      }
+    },
+    "snipe-shot": {
+      "pokeapi": {
+        "id": 745,
+        "identifier": "snipe-shot"
+      },
+      "showdown": {
+        "key": "snipeshot",
+        "num": 745
+      }
+    },
+    "snore": {
+      "pokeapi": {
+        "id": 173,
+        "identifier": "snore"
+      },
+      "showdown": {
+        "key": "snore",
+        "num": 173
+      }
+    },
+    "snowscape": {
+      "pokeapi": {
+        "id": 883,
+        "identifier": "snowscape"
+      },
+      "showdown": {
+        "key": "snowscape",
+        "num": 883
+      }
+    },
+    "soak": {
+      "pokeapi": {
+        "id": 487,
+        "identifier": "soak"
+      },
+      "showdown": {
+        "key": "soak",
+        "num": 487
+      }
+    },
+    "soft-boiled": {
+      "pokeapi": {
+        "id": 135,
+        "identifier": "soft-boiled"
+      },
+      "showdown": {
+        "key": "softboiled",
+        "num": 135
+      }
+    },
+    "solar-beam": {
+      "pokeapi": {
+        "id": 76,
+        "identifier": "solar-beam"
+      },
+      "showdown": {
+        "key": "solarbeam",
+        "num": 76
+      }
+    },
+    "solar-blade": {
+      "pokeapi": {
+        "id": 669,
+        "identifier": "solar-blade"
+      },
+      "showdown": {
+        "key": "solarblade",
+        "num": 669
+      }
+    },
+    "spacial-rend": {
+      "pokeapi": {
+        "id": 460,
+        "identifier": "spacial-rend"
+      },
+      "showdown": {
+        "key": "spacialrend",
+        "num": 460
+      }
+    },
+    "spark": {
+      "pokeapi": {
+        "id": 209,
+        "identifier": "spark"
+      },
+      "showdown": {
+        "key": "spark",
+        "num": 209
+      }
+    },
+    "sparkling-aria": {
+      "pokeapi": {
+        "id": 664,
+        "identifier": "sparkling-aria"
+      },
+      "showdown": {
+        "key": "sparklingaria",
+        "num": 664
+      }
+    },
+    "spectral-thief": {
+      "pokeapi": {
+        "id": 712,
+        "identifier": "spectral-thief"
+      },
+      "showdown": {
+        "key": "spectralthief",
+        "num": 712
+      }
+    },
+    "speed-swap": {
+      "pokeapi": {
+        "id": 683,
+        "identifier": "speed-swap"
+      },
+      "showdown": {
+        "key": "speedswap",
+        "num": 683
+      }
+    },
+    "spicy-extract": {
+      "pokeapi": {
+        "id": 858,
+        "identifier": "spicy-extract"
+      },
+      "showdown": {
+        "key": "spicyextract",
+        "num": 858
+      }
+    },
+    "spike-cannon": {
+      "pokeapi": {
+        "id": 131,
+        "identifier": "spike-cannon"
+      },
+      "showdown": {
+        "key": "spikecannon",
+        "num": 131
+      }
+    },
+    "spikes": {
+      "pokeapi": {
+        "id": 191,
+        "identifier": "spikes"
+      },
+      "showdown": {
+        "key": "spikes",
+        "num": 191
+      }
+    },
+    "spiky-shield": {
+      "pokeapi": {
+        "id": 596,
+        "identifier": "spiky-shield"
+      },
+      "showdown": {
+        "key": "spikyshield",
+        "num": 596
+      }
+    },
+    "spin-out": {
+      "pokeapi": {
+        "id": 859,
+        "identifier": "spin-out"
+      },
+      "showdown": {
+        "key": "spinout",
+        "num": 859
+      }
+    },
+    "spirit-break": {
+      "pokeapi": {
+        "id": 789,
+        "identifier": "spirit-break"
+      },
+      "showdown": {
+        "key": "spiritbreak",
+        "num": 789
+      }
+    },
+    "spirit-shackle": {
+      "pokeapi": {
+        "id": 662,
+        "identifier": "spirit-shackle"
+      },
+      "showdown": {
+        "key": "spiritshackle",
+        "num": 662
+      }
+    },
+    "spit-up": {
+      "pokeapi": {
+        "id": 255,
+        "identifier": "spit-up"
+      },
+      "showdown": {
+        "key": "spitup",
+        "num": 255
+      }
+    },
+    "spite": {
+      "pokeapi": {
+        "id": 180,
+        "identifier": "spite"
+      },
+      "showdown": {
+        "key": "spite",
+        "num": 180
+      }
+    },
+    "splash": {
+      "pokeapi": {
+        "id": 150,
+        "identifier": "splash"
+      },
+      "showdown": {
+        "key": "splash",
+        "num": 150
+      }
+    },
+    "spore": {
+      "pokeapi": {
+        "id": 147,
+        "identifier": "spore"
+      },
+      "showdown": {
+        "key": "spore",
+        "num": 147
+      }
+    },
+    "spotlight": {
+      "pokeapi": {
+        "id": 671,
+        "identifier": "spotlight"
+      },
+      "showdown": {
+        "key": "spotlight",
+        "num": 671
+      }
+    },
+    "springtide-storm": {
+      "pokeapi": {
+        "id": 831,
+        "identifier": "springtide-storm"
+      },
+      "showdown": {
+        "key": "springtidestorm",
+        "num": 831
+      }
+    },
+    "stealth-rock": {
+      "pokeapi": {
+        "id": 446,
+        "identifier": "stealth-rock"
+      },
+      "showdown": {
+        "key": "stealthrock",
+        "num": 446
+      }
+    },
+    "steam-eruption": {
+      "pokeapi": {
+        "id": 592,
+        "identifier": "steam-eruption"
+      },
+      "showdown": {
+        "key": "steameruption",
+        "num": 592
+      }
+    },
+    "steel-beam": {
+      "pokeapi": {
+        "id": 796,
+        "identifier": "steel-beam"
+      },
+      "showdown": {
+        "key": "steelbeam",
+        "num": 796
+      }
+    },
+    "steel-roller": {
+      "pokeapi": {
+        "id": 798,
+        "identifier": "steel-roller"
+      },
+      "showdown": {
+        "key": "steelroller",
+        "num": 798
+      }
+    },
+    "steel-wing": {
+      "pokeapi": {
+        "id": 211,
+        "identifier": "steel-wing"
+      },
+      "showdown": {
+        "key": "steelwing",
+        "num": 211
+      }
+    },
+    "sticky-web": {
+      "pokeapi": {
+        "id": 564,
+        "identifier": "sticky-web"
+      },
+      "showdown": {
+        "key": "stickyweb",
+        "num": 564
+      }
+    },
+    "stockpile": {
+      "pokeapi": {
+        "id": 254,
+        "identifier": "stockpile"
+      },
+      "showdown": {
+        "key": "stockpile",
+        "num": 254
+      }
+    },
+    "stomp": {
+      "pokeapi": {
+        "id": 23,
+        "identifier": "stomp"
+      },
+      "showdown": {
+        "key": "stomp",
+        "num": 23
+      }
+    },
+    "stomping-tantrum": {
+      "pokeapi": {
+        "id": 707,
+        "identifier": "stomping-tantrum"
+      },
+      "showdown": {
+        "key": "stompingtantrum",
+        "num": 707
+      }
+    },
+    "stone-axe": {
+      "pokeapi": {
+        "id": 830,
+        "identifier": "stone-axe"
+      },
+      "showdown": {
+        "key": "stoneaxe",
+        "num": 830
+      }
+    },
+    "stone-edge": {
+      "pokeapi": {
+        "id": 444,
+        "identifier": "stone-edge"
+      },
+      "showdown": {
+        "key": "stoneedge",
+        "num": 444
+      }
+    },
+    "stored-power": {
+      "pokeapi": {
+        "id": 500,
+        "identifier": "stored-power"
+      },
+      "showdown": {
+        "key": "storedpower",
+        "num": 500
+      }
+    },
+    "storm-throw": {
+      "pokeapi": {
+        "id": 480,
+        "identifier": "storm-throw"
+      },
+      "showdown": {
+        "key": "stormthrow",
+        "num": 480
+      }
+    },
+    "strange-steam": {
+      "pokeapi": {
+        "id": 790,
+        "identifier": "strange-steam"
+      },
+      "showdown": {
+        "key": "strangesteam",
+        "num": 790
+      }
+    },
+    "strength": {
+      "pokeapi": {
+        "id": 70,
+        "identifier": "strength"
+      },
+      "showdown": {
+        "key": "strength",
+        "num": 70
+      }
+    },
+    "strength-sap": {
+      "pokeapi": {
+        "id": 668,
+        "identifier": "strength-sap"
+      },
+      "showdown": {
+        "key": "strengthsap",
+        "num": 668
+      }
+    },
+    "string-shot": {
+      "pokeapi": {
+        "id": 81,
+        "identifier": "string-shot"
+      },
+      "showdown": {
+        "key": "stringshot",
+        "num": 81
+      }
+    },
+    "struggle-bug": {
+      "pokeapi": {
+        "id": 522,
+        "identifier": "struggle-bug"
+      },
+      "showdown": {
+        "key": "strugglebug",
+        "num": 522
+      }
+    },
+    "stuff-cheeks": {
+      "pokeapi": {
+        "id": 747,
+        "identifier": "stuff-cheeks"
+      },
+      "showdown": {
+        "key": "stuffcheeks",
+        "num": 747
+      }
+    },
+    "stun-spore": {
+      "pokeapi": {
+        "id": 78,
+        "identifier": "stun-spore"
+      },
+      "showdown": {
+        "key": "stunspore",
+        "num": 78
+      }
+    },
+    "submission": {
+      "pokeapi": {
+        "id": 66,
+        "identifier": "submission"
+      },
+      "showdown": {
+        "key": "submission",
+        "num": 66
+      }
+    },
+    "substitute": {
+      "pokeapi": {
+        "id": 164,
+        "identifier": "substitute"
+      },
+      "showdown": {
+        "key": "substitute",
+        "num": 164
+      }
+    },
+    "sucker-punch": {
+      "pokeapi": {
+        "id": 389,
+        "identifier": "sucker-punch"
+      },
+      "showdown": {
+        "key": "suckerpunch",
+        "num": 389
+      }
+    },
+    "sunny-day": {
+      "pokeapi": {
+        "id": 241,
+        "identifier": "sunny-day"
+      },
+      "showdown": {
+        "key": "sunnyday",
+        "num": 241
+      }
+    },
+    "sunsteel-strike": {
+      "pokeapi": {
+        "id": 713,
+        "identifier": "sunsteel-strike"
+      },
+      "showdown": {
+        "key": "sunsteelstrike",
+        "num": 713
+      }
+    },
+    "super-fang": {
+      "pokeapi": {
+        "id": 162,
+        "identifier": "super-fang"
+      },
+      "showdown": {
+        "key": "superfang",
+        "num": 162
+      }
+    },
+    "supercell-slam": {
+      "pokeapi": {
+        "id": 916,
+        "identifier": "supercell-slam"
+      },
+      "showdown": {
+        "key": "supercellslam",
+        "num": 916
+      }
+    },
+    "superpower": {
+      "pokeapi": {
+        "id": 276,
+        "identifier": "superpower"
+      },
+      "showdown": {
+        "key": "superpower",
+        "num": 276
+      }
+    },
+    "supersonic": {
+      "pokeapi": {
+        "id": 48,
+        "identifier": "supersonic"
+      },
+      "showdown": {
+        "key": "supersonic",
+        "num": 48
+      }
+    },
+    "surf": {
+      "pokeapi": {
+        "id": 57,
+        "identifier": "surf"
+      },
+      "showdown": {
+        "key": "surf",
+        "num": 57
+      }
+    },
+    "surging-strikes": {
+      "pokeapi": {
+        "id": 818,
+        "identifier": "surging-strikes"
+      },
+      "showdown": {
+        "key": "surgingstrikes",
+        "num": 818
+      }
+    },
+    "swagger": {
+      "pokeapi": {
+        "id": 207,
+        "identifier": "swagger"
+      },
+      "showdown": {
+        "key": "swagger",
+        "num": 207
+      }
+    },
+    "swallow": {
+      "pokeapi": {
+        "id": 256,
+        "identifier": "swallow"
+      },
+      "showdown": {
+        "key": "swallow",
+        "num": 256
+      }
+    },
+    "sweet-kiss": {
+      "pokeapi": {
+        "id": 186,
+        "identifier": "sweet-kiss"
+      },
+      "showdown": {
+        "key": "sweetkiss",
+        "num": 186
+      }
+    },
+    "sweet-scent": {
+      "pokeapi": {
+        "id": 230,
+        "identifier": "sweet-scent"
+      },
+      "showdown": {
+        "key": "sweetscent",
+        "num": 230
+      }
+    },
+    "swift": {
+      "pokeapi": {
+        "id": 129,
+        "identifier": "swift"
+      },
+      "showdown": {
+        "key": "swift",
+        "num": 129
+      }
+    },
+    "switcheroo": {
+      "pokeapi": {
+        "id": 415,
+        "identifier": "switcheroo"
+      },
+      "showdown": {
+        "key": "switcheroo",
+        "num": 415
+      }
+    },
+    "swords-dance": {
+      "pokeapi": {
+        "id": 14,
+        "identifier": "swords-dance"
+      },
+      "showdown": {
+        "key": "swordsdance",
+        "num": 14
+      }
+    },
+    "synchronoise": {
+      "pokeapi": {
+        "id": 485,
+        "identifier": "synchronoise"
+      },
+      "showdown": {
+        "key": "synchronoise",
+        "num": 485
+      }
+    },
+    "synthesis": {
+      "pokeapi": {
+        "id": 235,
+        "identifier": "synthesis"
+      },
+      "showdown": {
+        "key": "synthesis",
+        "num": 235
+      }
+    },
+    "syrup-bomb": {
+      "pokeapi": {
+        "id": 903,
+        "identifier": "syrup-bomb"
+      },
+      "showdown": {
+        "key": "syrupbomb",
+        "num": 903
+      }
+    },
+    "tachyon-cutter": {
+      "pokeapi": {
+        "id": 911,
+        "identifier": "tachyon-cutter"
+      },
+      "showdown": {
+        "key": "tachyoncutter",
+        "num": 911
+      }
+    },
+    "tackle": {
+      "pokeapi": {
+        "id": 33,
+        "identifier": "tackle"
+      },
+      "showdown": {
+        "key": "tackle",
+        "num": 33
+      }
+    },
+    "tail-glow": {
+      "pokeapi": {
+        "id": 294,
+        "identifier": "tail-glow"
+      },
+      "showdown": {
+        "key": "tailglow",
+        "num": 294
+      }
+    },
+    "tail-slap": {
+      "pokeapi": {
+        "id": 541,
+        "identifier": "tail-slap"
+      },
+      "showdown": {
+        "key": "tailslap",
+        "num": 541
+      }
+    },
+    "tail-whip": {
+      "pokeapi": {
+        "id": 39,
+        "identifier": "tail-whip"
+      },
+      "showdown": {
+        "key": "tailwhip",
+        "num": 39
+      }
+    },
+    "tailwind": {
+      "pokeapi": {
+        "id": 366,
+        "identifier": "tailwind"
+      },
+      "showdown": {
+        "key": "tailwind",
+        "num": 366
+      }
+    },
+    "take-down": {
+      "pokeapi": {
+        "id": 36,
+        "identifier": "take-down"
+      },
+      "showdown": {
+        "key": "takedown",
+        "num": 36
+      }
+    },
+    "take-heart": {
+      "pokeapi": {
+        "id": 850,
+        "identifier": "take-heart"
+      },
+      "showdown": {
+        "key": "takeheart",
+        "num": 850
+      }
+    },
+    "tar-shot": {
+      "pokeapi": {
+        "id": 749,
+        "identifier": "tar-shot"
+      },
+      "showdown": {
+        "key": "tarshot",
+        "num": 749
+      }
+    },
+    "taunt": {
+      "pokeapi": {
+        "id": 269,
+        "identifier": "taunt"
+      },
+      "showdown": {
+        "key": "taunt",
+        "num": 269
+      }
+    },
+    "tearful-look": {
+      "pokeapi": {
+        "id": 715,
+        "identifier": "tearful-look"
+      },
+      "showdown": {
+        "key": "tearfullook",
+        "num": 715
+      }
+    },
+    "teatime": {
+      "pokeapi": {
+        "id": 752,
+        "identifier": "teatime"
+      },
+      "showdown": {
+        "key": "teatime",
+        "num": 752
+      }
+    },
+    "techno-blast": {
+      "pokeapi": {
+        "id": 546,
+        "identifier": "techno-blast"
+      },
+      "showdown": {
+        "key": "technoblast",
+        "num": 546
+      }
+    },
+    "teeter-dance": {
+      "pokeapi": {
+        "id": 298,
+        "identifier": "teeter-dance"
+      },
+      "showdown": {
+        "key": "teeterdance",
+        "num": 298
+      }
+    },
+    "telekinesis": {
+      "pokeapi": {
+        "id": 477,
+        "identifier": "telekinesis"
+      },
+      "showdown": {
+        "key": "telekinesis",
+        "num": 477
+      }
+    },
+    "teleport": {
+      "pokeapi": {
+        "id": 100,
+        "identifier": "teleport"
+      },
+      "showdown": {
+        "key": "teleport",
+        "num": 100
+      }
+    },
+    "temper-flare": {
+      "pokeapi": {
+        "id": 915,
+        "identifier": "temper-flare"
+      },
+      "showdown": {
+        "key": "temperflare",
+        "num": 915
+      }
+    },
+    "tera-starstorm": {
+      "pokeapi": {
+        "id": 906,
+        "identifier": "tera-starstorm"
+      },
+      "showdown": {
+        "key": "terastarstorm",
+        "num": 906
+      }
+    },
+    "terrain-pulse": {
+      "pokeapi": {
+        "id": 805,
+        "identifier": "terrain-pulse"
+      },
+      "showdown": {
+        "key": "terrainpulse",
+        "num": 805
+      }
+    },
+    "thief": {
+      "pokeapi": {
+        "id": 168,
+        "identifier": "thief"
+      },
+      "showdown": {
+        "key": "thief",
+        "num": 168
+      }
+    },
+    "thousand-arrows": {
+      "pokeapi": {
+        "id": 614,
+        "identifier": "thousand-arrows"
+      },
+      "showdown": {
+        "key": "thousandarrows",
+        "num": 614
+      }
+    },
+    "thousand-waves": {
+      "pokeapi": {
+        "id": 615,
+        "identifier": "thousand-waves"
+      },
+      "showdown": {
+        "key": "thousandwaves",
+        "num": 615
+      }
+    },
+    "thrash": {
+      "pokeapi": {
+        "id": 37,
+        "identifier": "thrash"
+      },
+      "showdown": {
+        "key": "thrash",
+        "num": 37
+      }
+    },
+    "throat-chop": {
+      "pokeapi": {
+        "id": 675,
+        "identifier": "throat-chop"
+      },
+      "showdown": {
+        "key": "throatchop",
+        "num": 675
+      }
+    },
+    "thunder": {
+      "pokeapi": {
+        "id": 87,
+        "identifier": "thunder"
+      },
+      "showdown": {
+        "key": "thunder",
+        "num": 87
+      }
+    },
+    "thunder-cage": {
+      "pokeapi": {
+        "id": 819,
+        "identifier": "thunder-cage"
+      },
+      "showdown": {
+        "key": "thundercage",
+        "num": 819
+      }
+    },
+    "thunder-fang": {
+      "pokeapi": {
+        "id": 422,
+        "identifier": "thunder-fang"
+      },
+      "showdown": {
+        "key": "thunderfang",
+        "num": 422
+      }
+    },
+    "thunder-punch": {
+      "pokeapi": {
+        "id": 9,
+        "identifier": "thunder-punch"
+      },
+      "showdown": {
+        "key": "thunderpunch",
+        "num": 9
+      }
+    },
+    "thunder-shock": {
+      "pokeapi": {
+        "id": 84,
+        "identifier": "thunder-shock"
+      },
+      "showdown": {
+        "key": "thundershock",
+        "num": 84
+      }
+    },
+    "thunder-wave": {
+      "pokeapi": {
+        "id": 86,
+        "identifier": "thunder-wave"
+      },
+      "showdown": {
+        "key": "thunderwave",
+        "num": 86
+      }
+    },
+    "thunderbolt": {
+      "pokeapi": {
+        "id": 85,
+        "identifier": "thunderbolt"
+      },
+      "showdown": {
+        "key": "thunderbolt",
+        "num": 85
+      }
+    },
+    "thunderclap": {
+      "pokeapi": {
+        "id": 909,
+        "identifier": "thunderclap"
+      },
+      "showdown": {
+        "key": "thunderclap",
+        "num": 909
+      }
+    },
+    "thunderous-kick": {
+      "pokeapi": {
+        "id": 823,
+        "identifier": "thunderous-kick"
+      },
+      "showdown": {
+        "key": "thunderouskick",
+        "num": 823
+      }
+    },
+    "tickle": {
+      "pokeapi": {
+        "id": 321,
+        "identifier": "tickle"
+      },
+      "showdown": {
+        "key": "tickle",
+        "num": 321
+      }
+    },
+    "tidy-up": {
+      "pokeapi": {
+        "id": 882,
+        "identifier": "tidy-up"
+      },
+      "showdown": {
+        "key": "tidyup",
+        "num": 882
+      }
+    },
+    "topsy-turvy": {
+      "pokeapi": {
+        "id": 576,
+        "identifier": "topsy-turvy"
+      },
+      "showdown": {
+        "key": "topsyturvy",
+        "num": 576
+      }
+    },
+    "torch-song": {
+      "pokeapi": {
+        "id": 871,
+        "identifier": "torch-song"
+      },
+      "showdown": {
+        "key": "torchsong",
+        "num": 871
+      }
+    },
+    "torment": {
+      "pokeapi": {
+        "id": 259,
+        "identifier": "torment"
+      },
+      "showdown": {
+        "key": "torment",
+        "num": 259
+      }
+    },
+    "toxic": {
+      "pokeapi": {
+        "id": 92,
+        "identifier": "toxic"
+      },
+      "showdown": {
+        "key": "toxic",
+        "num": 92
+      }
+    },
+    "toxic-spikes": {
+      "pokeapi": {
+        "id": 390,
+        "identifier": "toxic-spikes"
+      },
+      "showdown": {
+        "key": "toxicspikes",
+        "num": 390
+      }
+    },
+    "toxic-thread": {
+      "pokeapi": {
+        "id": 672,
+        "identifier": "toxic-thread"
+      },
+      "showdown": {
+        "key": "toxicthread",
+        "num": 672
+      }
+    },
+    "trailblaze": {
+      "pokeapi": {
+        "id": 885,
+        "identifier": "trailblaze"
+      },
+      "showdown": {
+        "key": "trailblaze",
+        "num": 885
+      }
+    },
+    "transform": {
+      "pokeapi": {
+        "id": 144,
+        "identifier": "transform"
+      },
+      "showdown": {
+        "key": "transform",
+        "num": 144
+      }
+    },
+    "tri-attack": {
+      "pokeapi": {
+        "id": 161,
+        "identifier": "tri-attack"
+      },
+      "showdown": {
+        "key": "triattack",
+        "num": 161
+      }
+    },
+    "trick": {
+      "pokeapi": {
+        "id": 271,
+        "identifier": "trick"
+      },
+      "showdown": {
+        "key": "trick",
+        "num": 271
+      }
+    },
+    "trick-or-treat": {
+      "pokeapi": {
+        "id": 567,
+        "identifier": "trick-or-treat"
+      },
+      "showdown": {
+        "key": "trickortreat",
+        "num": 567
+      }
+    },
+    "trick-room": {
+      "pokeapi": {
+        "id": 433,
+        "identifier": "trick-room"
+      },
+      "showdown": {
+        "key": "trickroom",
+        "num": 433
+      }
+    },
+    "triple-arrows": {
+      "pokeapi": {
+        "id": 843,
+        "identifier": "triple-arrows"
+      },
+      "showdown": {
+        "key": "triplearrows",
+        "num": 843
+      }
+    },
+    "triple-axel": {
+      "pokeapi": {
+        "id": 813,
+        "identifier": "triple-axel"
+      },
+      "showdown": {
+        "key": "tripleaxel",
+        "num": 813
+      }
+    },
+    "triple-dive": {
+      "pokeapi": {
+        "id": 865,
+        "identifier": "triple-dive"
+      },
+      "showdown": {
+        "key": "tripledive",
+        "num": 865
+      }
+    },
+    "triple-kick": {
+      "pokeapi": {
+        "id": 167,
+        "identifier": "triple-kick"
+      },
+      "showdown": {
+        "key": "triplekick",
+        "num": 167
+      }
+    },
+    "trop-kick": {
+      "pokeapi": {
+        "id": 688,
+        "identifier": "trop-kick"
+      },
+      "showdown": {
+        "key": "tropkick",
+        "num": 688
+      }
+    },
+    "twin-beam": {
+      "pokeapi": {
+        "id": 888,
+        "identifier": "twin-beam"
+      },
+      "showdown": {
+        "key": "twinbeam",
+        "num": 888
+      }
+    },
+    "twineedle": {
+      "pokeapi": {
+        "id": 41,
+        "identifier": "twineedle"
+      },
+      "showdown": {
+        "key": "twineedle",
+        "num": 41
+      }
+    },
+    "twister": {
+      "pokeapi": {
+        "id": 239,
+        "identifier": "twister"
+      },
+      "showdown": {
+        "key": "twister",
+        "num": 239
+      }
+    },
+    "u-turn": {
+      "pokeapi": {
+        "id": 369,
+        "identifier": "u-turn"
+      },
+      "showdown": {
+        "key": "uturn",
+        "num": 369
+      }
+    },
+    "upper-hand": {
+      "pokeapi": {
+        "id": 918,
+        "identifier": "upper-hand"
+      },
+      "showdown": {
+        "key": "upperhand",
+        "num": 918
+      }
+    },
+    "uproar": {
+      "pokeapi": {
+        "id": 253,
+        "identifier": "uproar"
+      },
+      "showdown": {
+        "key": "uproar",
+        "num": 253
+      }
+    },
+    "v-create": {
+      "pokeapi": {
+        "id": 557,
+        "identifier": "v-create"
+      },
+      "showdown": {
+        "key": "vcreate",
+        "num": 557
+      }
+    },
+    "vacuum-wave": {
+      "pokeapi": {
+        "id": 410,
+        "identifier": "vacuum-wave"
+      },
+      "showdown": {
+        "key": "vacuumwave",
+        "num": 410
+      }
+    },
+    "venom-drench": {
+      "pokeapi": {
+        "id": 599,
+        "identifier": "venom-drench"
+      },
+      "showdown": {
+        "key": "venomdrench",
+        "num": 599
+      }
+    },
+    "venoshock": {
+      "pokeapi": {
+        "id": 474,
+        "identifier": "venoshock"
+      },
+      "showdown": {
+        "key": "venoshock",
+        "num": 474
+      }
+    },
+    "vice-grip": {
+      "pokeapi": {
+        "id": 11,
+        "identifier": "vice-grip"
+      },
+      "showdown": {
+        "key": "visegrip",
+        "num": 11
+      }
+    },
+    "victory-dance": {
+      "pokeapi": {
+        "id": 837,
+        "identifier": "victory-dance"
+      },
+      "showdown": {
+        "key": "victorydance",
+        "num": 837
+      }
+    },
+    "vine-whip": {
+      "pokeapi": {
+        "id": 22,
+        "identifier": "vine-whip"
+      },
+      "showdown": {
+        "key": "vinewhip",
+        "num": 22
+      }
+    },
+    "vital-throw": {
+      "pokeapi": {
+        "id": 233,
+        "identifier": "vital-throw"
+      },
+      "showdown": {
+        "key": "vitalthrow",
+        "num": 233
+      }
+    },
+    "volt-switch": {
+      "pokeapi": {
+        "id": 521,
+        "identifier": "volt-switch"
+      },
+      "showdown": {
+        "key": "voltswitch",
+        "num": 521
+      }
+    },
+    "volt-tackle": {
+      "pokeapi": {
+        "id": 344,
+        "identifier": "volt-tackle"
+      },
+      "showdown": {
+        "key": "volttackle",
+        "num": 344
+      }
+    },
+    "wake-up-slap": {
+      "pokeapi": {
+        "id": 358,
+        "identifier": "wake-up-slap"
+      },
+      "showdown": {
+        "key": "wakeupslap",
+        "num": 358
+      }
+    },
+    "water-gun": {
+      "pokeapi": {
+        "id": 55,
+        "identifier": "water-gun"
+      },
+      "showdown": {
+        "key": "watergun",
+        "num": 55
+      }
+    },
+    "water-pledge": {
+      "pokeapi": {
+        "id": 518,
+        "identifier": "water-pledge"
+      },
+      "showdown": {
+        "key": "waterpledge",
+        "num": 518
+      }
+    },
+    "water-pulse": {
+      "pokeapi": {
+        "id": 352,
+        "identifier": "water-pulse"
+      },
+      "showdown": {
+        "key": "waterpulse",
+        "num": 352
+      }
+    },
+    "water-shuriken": {
+      "pokeapi": {
+        "id": 594,
+        "identifier": "water-shuriken"
+      },
+      "showdown": {
+        "key": "watershuriken",
+        "num": 594
+      }
+    },
+    "water-sport": {
+      "pokeapi": {
+        "id": 346,
+        "identifier": "water-sport"
+      },
+      "showdown": {
+        "key": "watersport",
+        "num": 346
+      }
+    },
+    "water-spout": {
+      "pokeapi": {
+        "id": 323,
+        "identifier": "water-spout"
+      },
+      "showdown": {
+        "key": "waterspout",
+        "num": 323
+      }
+    },
+    "waterfall": {
+      "pokeapi": {
+        "id": 127,
+        "identifier": "waterfall"
+      },
+      "showdown": {
+        "key": "waterfall",
+        "num": 127
+      }
+    },
+    "wave-crash": {
+      "pokeapi": {
+        "id": 834,
+        "identifier": "wave-crash"
+      },
+      "showdown": {
+        "key": "wavecrash",
+        "num": 834
+      }
+    },
+    "weather-ball": {
+      "pokeapi": {
+        "id": 311,
+        "identifier": "weather-ball"
+      },
+      "showdown": {
+        "key": "weatherball",
+        "num": 311
+      }
+    },
+    "whirlpool": {
+      "pokeapi": {
+        "id": 250,
+        "identifier": "whirlpool"
+      },
+      "showdown": {
+        "key": "whirlpool",
+        "num": 250
+      }
+    },
+    "whirlwind": {
+      "pokeapi": {
+        "id": 18,
+        "identifier": "whirlwind"
+      },
+      "showdown": {
+        "key": "whirlwind",
+        "num": 18
+      }
+    },
+    "wicked-blow": {
+      "pokeapi": {
+        "id": 817,
+        "identifier": "wicked-blow"
+      },
+      "showdown": {
+        "key": "wickedblow",
+        "num": 817
+      }
+    },
+    "wide-guard": {
+      "pokeapi": {
+        "id": 469,
+        "identifier": "wide-guard"
+      },
+      "showdown": {
+        "key": "wideguard",
+        "num": 469
+      }
+    },
+    "wild-charge": {
+      "pokeapi": {
+        "id": 528,
+        "identifier": "wild-charge"
+      },
+      "showdown": {
+        "key": "wildcharge",
+        "num": 528
+      }
+    },
+    "wildbolt-storm": {
+      "pokeapi": {
+        "id": 847,
+        "identifier": "wildbolt-storm"
+      },
+      "showdown": {
+        "key": "wildboltstorm",
+        "num": 847
+      }
+    },
+    "will-o-wisp": {
+      "pokeapi": {
+        "id": 261,
+        "identifier": "will-o-wisp"
+      },
+      "showdown": {
+        "key": "willowisp",
+        "num": 261
+      }
+    },
+    "wing-attack": {
+      "pokeapi": {
+        "id": 17,
+        "identifier": "wing-attack"
+      },
+      "showdown": {
+        "key": "wingattack",
+        "num": 17
+      }
+    },
+    "wish": {
+      "pokeapi": {
+        "id": 273,
+        "identifier": "wish"
+      },
+      "showdown": {
+        "key": "wish",
+        "num": 273
+      }
+    },
+    "withdraw": {
+      "pokeapi": {
+        "id": 110,
+        "identifier": "withdraw"
+      },
+      "showdown": {
+        "key": "withdraw",
+        "num": 110
+      }
+    },
+    "wonder-room": {
+      "pokeapi": {
+        "id": 472,
+        "identifier": "wonder-room"
+      },
+      "showdown": {
+        "key": "wonderroom",
+        "num": 472
+      }
+    },
+    "wood-hammer": {
+      "pokeapi": {
+        "id": 452,
+        "identifier": "wood-hammer"
+      },
+      "showdown": {
+        "key": "woodhammer",
+        "num": 452
+      }
+    },
+    "work-up": {
+      "pokeapi": {
+        "id": 526,
+        "identifier": "work-up"
+      },
+      "showdown": {
+        "key": "workup",
+        "num": 526
+      }
+    },
+    "worry-seed": {
+      "pokeapi": {
+        "id": 388,
+        "identifier": "worry-seed"
+      },
+      "showdown": {
+        "key": "worryseed",
+        "num": 388
+      }
+    },
+    "wrap": {
+      "pokeapi": {
+        "id": 35,
+        "identifier": "wrap"
+      },
+      "showdown": {
+        "key": "wrap",
+        "num": 35
+      }
+    },
+    "wring-out": {
+      "pokeapi": {
+        "id": 378,
+        "identifier": "wring-out"
+      },
+      "showdown": {
+        "key": "wringout",
+        "num": 378
+      }
+    },
+    "x-scissor": {
+      "pokeapi": {
+        "id": 404,
+        "identifier": "x-scissor"
+      },
+      "showdown": {
+        "key": "xscissor",
+        "num": 404
+      }
+    },
+    "yawn": {
+      "pokeapi": {
+        "id": 281,
+        "identifier": "yawn"
+      },
+      "showdown": {
+        "key": "yawn",
+        "num": 281
+      }
+    },
+    "zap-cannon": {
+      "pokeapi": {
+        "id": 192,
+        "identifier": "zap-cannon"
+      },
+      "showdown": {
+        "key": "zapcannon",
+        "num": 192
+      }
+    },
+    "zen-headbutt": {
+      "pokeapi": {
+        "id": 428,
+        "identifier": "zen-headbutt"
+      },
+      "showdown": {
+        "key": "zenheadbutt",
+        "num": 428
+      }
+    },
+    "zing-zap": {
+      "pokeapi": {
+        "id": 716,
+        "identifier": "zing-zap"
+      },
+      "showdown": {
+        "key": "zingzap",
+        "num": 716
+      }
+    }
+  },
+  "schemaVersion": 1
+}
