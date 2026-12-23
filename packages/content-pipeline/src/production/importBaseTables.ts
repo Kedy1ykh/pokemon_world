@@ -21,6 +21,7 @@ import {
 import { contentJson, loadJsonFile } from './json';
 import { importItems, validateItemsRequiredFiles } from './importItems';
 import { importMoves, validateMovesRequiredFiles } from './importMoves';
+import { importSpecies, validateSpeciesRequiredFiles } from './importSpecies';
 import { parseCsv, parseShowdownTable, type CsvRow } from './parsers';
 import {
   productionReport,
@@ -612,6 +613,22 @@ export async function runProductionImport(
     abilityCount = abilities.abilityCount;
   }
 
+  let speciesFiles: Map<string, string> | undefined;
+  let speciesCount: number | undefined;
+  let formCount: number | undefined;
+  if (existsSync(path.join(contentDir, 'design/roster.json'))) {
+    issues.push(...validateSpeciesRequiredFiles(lock));
+    if (issues.length > 0) return release();
+    const species = await importSpecies(contentDir, cacheDir);
+    issues.push(...species.issues);
+    if (issues.length > 0) return release();
+    rejections.push(...species.rejections);
+    rejections.sort(compareRejections);
+    speciesFiles = species.files;
+    speciesCount = species.speciesCount;
+    formCount = species.formCount;
+  }
+
   const rejectionReport = {
     schemaVersion: REJECTION_REPORT_SCHEMA_VERSION,
     family: 'rejection-report',
@@ -654,6 +671,11 @@ export async function runProductionImport(
       files.set(relativePath, content);
     }
   }
+  if (speciesFiles) {
+    for (const [relativePath, content] of speciesFiles) {
+      files.set(relativePath, content);
+    }
+  }
   if (itemFiles) {
     for (const [relativePath, content] of itemFiles) {
       files.set(relativePath, content);
@@ -666,6 +688,8 @@ export async function runProductionImport(
   counts.natures = Object.keys(canonicalNatures).length;
   if (moveCount !== undefined) counts.moves = moveCount;
   if (abilityCount !== undefined) counts.abilities = abilityCount;
+  if (speciesCount !== undefined) counts.species = speciesCount;
+  if (formCount !== undefined) counts.forms = formCount;
   if (itemCount !== undefined) counts.items = itemCount;
   counts.rejections = rejections.length;
 

@@ -1,0 +1,402 @@
+{
+  "family": "species",
+  "overrides": [
+    {
+      "entity": "blacephalon",
+      "operation": "set",
+      "path": "isUltraBeast",
+      "reason": "PokeAPI does not carry the Ultra Beast classification; Bulbapedia classifies Blacephalon as an Ultra Beast.",
+      "source": {
+        "name": "Bulbapedia",
+        "retrievedAt": "2026-12-18",
+        "url": "https://bulbapedia.bulbagarden.net/wiki/Ultra_Beast"
+      },
+      "value": true
+    },
+    {
+      "entity": "brute-bonnet",
+      "operation": "set",
+      "path": "isParadox",
+      "reason": "PokeAPI does not carry the Paradox classification; Bulbapedia classifies Brute Bonnet as Paradox.",
+      "source": {
+        "name": "Bulbapedia",
+        "retrievedAt": "2026-12-18",
+        "url": "https://bulbapedia.bulbagarden.net/wiki/Paradox_Pok%C3%A9mon"
+      },
+      "value": true
+    },
+    {
+      "entity": "buzzwole",
+      "operation": "set",
+      "path": "isUltraBeast",
+      "reason": "PokeAPI does not carry the Ultra Beast classification; Bulbapedia classifies Buzzwole as an Ultra Beast.",
+      "source": {
+        "name": "Bulbapedia",
+        "retrievedAt": "2026-12-18",
+        "url": "https://bulbapedia.bulbagarden.net/wiki/Ultra_Beast"
+      },
+      "value": true
+    },
+    {
+      "entity": "celesteela",
+      "operation": "set",
+      "path": "isUltraBeast",
+      "reason": "PokeAPI does not carry the Ultra Beast classification; Bulbapedia classifies Celesteela as an Ultra Beast.",
+      "source": {
+        "name": "Bulbapedia",
+        "retrievedAt": "2026-12-18",
+        "url": "https://bulbapedia.bulbagarden.net/wiki/Ultra_Beast"
+      },
+      "value": true
+    },
+    {
+      "entity": "flutter-mane",
+      "operation": "set",
+      "path": "isParadox",
+      "reason": "PokeAPI does not carry the Paradox classification; Bulbapedia classifies Flutter Mane as Paradox.",
+      "source": {
+        "name": "Bulbapedia",
+        "retrievedAt": "2026-12-18",
+        "url": "https://bulbapedia.bulbagarden.net/wiki/Paradox_Pok%C3%A9mon"
+      },
+      "value": true
+    },
+    {
+      "entity": "gouging-fire",
+      "operation": "set",
+      "path": "isParadox",
+      "reason": "PokeAPI does not carry the Paradox classification; Bulbapedia classifies Gouging Fire as Paradox.",
+      "source": {
+        "name": "Bulbapedia",
+        "retrievedAt": "2026-12-18",
+        "url": "https://bulbapedia.bulbagarden.net/wiki/Paradox_Pok%C3%A9mon"
+      },
+      "value": true
+    },
+    {
+      "entity": "great-tusk",
+      "operation": "set",
+      "path": "isParadox",
+      "reason": "PokeAPI does not carry the Paradox classification; Bulbapedia classifies Great Tusk as Paradox.",
+      "source": {
+        "name": "Bulbapedia",
+        "retrievedAt": "2026-12-18",
+        "url": "https://bulbapedia.bulbagarden.net/wiki/Paradox_Pok%C3%A9mon"
+      },
+      "value": true
+    },
+    {
+      "entity": "guzzlord",
+      "operation": "set",
+      "path": "isUltraBeast",
+      "reason": "PokeAPI does not carry the Ultra Beast classification; Bulbapedia classifies Guzzlord as an Ultra Beast.",
+      "source": {
+        "name": "Bulbapedia",
+        "retrievedAt": "2026-12-18",
+        "url": "https://bulbapedia.bulbagarden.net/wiki/Ultra_Beast"
+      },
+      "value": true
+    },
+    {
+      "entity": "iron-boulder",
+      "operation": "set",
+      "path": "isParadox",
+      "reason": "PokeAPI does not carry the Paradox classification; Bulbapedia classifies Iron Boulder as Paradox.",
+      "source": {
+        "name": "Bulbapedia",
+        "retrievedAt": "2026-12-18",
+        "url": "https://bulbapedia.bulbagarden.net/wiki/Paradox_Pok%C3%A9mon"
+      },
+      "value": true
+    },
+    {
+      "entity": "iron-bundle",
+      "operation": "set",
+      "path": "isParadox",
+      "reason": "PokeAPI does not carry the Paradox classification; Bulbapedia classifies Iron Bundle as Paradox.",
+      "source": {
+        "name": "Bulbapedia",
+        "retrievedAt": "2026-12-18",
+        "url": "https://bulbapedia.bulbagarden.net/wiki/Paradox_Pok%C3%A9mon"
+      },
+      "value": true
+    },
+    {
+      "entity": "iron-crown",
+      "operation": "set",
+      "path": "isParadox",
+      "reason": "PokeAPI does not carry the Paradox classification; Bulbapedia classifies Iron Crown as Paradox.",
+      "source": {
+        "name": "Bulbapedia",
+        "retrievedAt": "2026-12-18",
+        "url": "https://bulbapedia.bulbagarden.net/wiki/Paradox_Pok%C3%A9mon"
+      },
+      "value": true
+    },
+    {
+      "entity": "iron-hands",
+      "operation": "set",
+      "path": "isParadox",
+      "reason": "PokeAPI does not carry the Paradox classification; Bulbapedia classifies Iron Hands as Paradox.",
+      "source": {
+        "name": "Bulbapedia",
+        "retrievedAt": "2026-12-18",
+        "url": "https://bulbapedia.bulbagarden.net/wiki/Paradox_Pok%C3%A9mon"
+      },
+      "value": true
+    },
+    {
+      "entity": "iron-jugulis",
+      "operation": "set",
+      "path": "isParadox",
+      "reason": "PokeAPI does not carry the Paradox classification; Bulbapedia classifies Iron Jugulis as Paradox.",
+      "source": {
+        "name": "Bulbapedia",
+        "retrievedAt": "2026-12-18",
+        "url": "https://bulbapedia.bulbagarden.net/wiki/Paradox_Pok%C3%A9mon"
+      },
+      "value": true
+    },
+    {
+      "entity": "iron-leaves",
+      "operation": "set",
+      "path": "isParadox",
+      "reason": "PokeAPI does not carry the Paradox classification; Bulbapedia classifies Iron Leaves as Paradox.",
+      "source": {
+        "name": "Bulbapedia",
+        "retrievedAt": "2026-12-18",
+        "url": "https://bulbapedia.bulbagarden.net/wiki/Paradox_Pok%C3%A9mon"
+      },
+      "value": true
+    },
+    {
+      "entity": "iron-moth",
+      "operation": "set",
+      "path": "isParadox",
+      "reason": "PokeAPI does not carry the Paradox classification; Bulbapedia classifies Iron Moth as Paradox.",
+      "source": {
+        "name": "Bulbapedia",
+        "retrievedAt": "2026-12-18",
+        "url": "https://bulbapedia.bulbagarden.net/wiki/Paradox_Pok%C3%A9mon"
+      },
+      "value": true
+    },
+    {
+      "entity": "iron-thorns",
+      "operation": "set",
+      "path": "isParadox",
+      "reason": "PokeAPI does not carry the Paradox classification; Bulbapedia classifies Iron Thorns as Paradox.",
+      "source": {
+        "name": "Bulbapedia",
+        "retrievedAt": "2026-12-18",
+        "url": "https://bulbapedia.bulbagarden.net/wiki/Paradox_Pok%C3%A9mon"
+      },
+      "value": true
+    },
+    {
+      "entity": "iron-treads",
+      "operation": "set",
+      "path": "isParadox",
+      "reason": "PokeAPI does not carry the Paradox classification; Bulbapedia classifies Iron Treads as Paradox.",
+      "source": {
+        "name": "Bulbapedia",
+        "retrievedAt": "2026-12-18",
+        "url": "https://bulbapedia.bulbagarden.net/wiki/Paradox_Pok%C3%A9mon"
+      },
+      "value": true
+    },
+    {
+      "entity": "iron-valiant",
+      "operation": "set",
+      "path": "isParadox",
+      "reason": "PokeAPI does not carry the Paradox classification; Bulbapedia classifies Iron Valiant as Paradox.",
+      "source": {
+        "name": "Bulbapedia",
+        "retrievedAt": "2026-12-18",
+        "url": "https://bulbapedia.bulbagarden.net/wiki/Paradox_Pok%C3%A9mon"
+      },
+      "value": true
+    },
+    {
+      "entity": "kartana",
+      "operation": "set",
+      "path": "isUltraBeast",
+      "reason": "PokeAPI does not carry the Ultra Beast classification; Bulbapedia classifies Kartana as an Ultra Beast.",
+      "source": {
+        "name": "Bulbapedia",
+        "retrievedAt": "2026-12-18",
+        "url": "https://bulbapedia.bulbagarden.net/wiki/Ultra_Beast"
+      },
+      "value": true
+    },
+    {
+      "entity": "koraidon",
+      "operation": "set",
+      "path": "isParadox",
+      "reason": "PokeAPI does not carry the Paradox classification; Bulbapedia classifies Koraidon as Paradox.",
+      "source": {
+        "name": "Bulbapedia",
+        "retrievedAt": "2026-12-18",
+        "url": "https://bulbapedia.bulbagarden.net/wiki/Paradox_Pok%C3%A9mon"
+      },
+      "value": true
+    },
+    {
+      "entity": "miraidon",
+      "operation": "set",
+      "path": "isParadox",
+      "reason": "PokeAPI does not carry the Paradox classification; Bulbapedia classifies Miraidon as Paradox.",
+      "source": {
+        "name": "Bulbapedia",
+        "retrievedAt": "2026-12-18",
+        "url": "https://bulbapedia.bulbagarden.net/wiki/Paradox_Pok%C3%A9mon"
+      },
+      "value": true
+    },
+    {
+      "entity": "naganadel",
+      "operation": "set",
+      "path": "isUltraBeast",
+      "reason": "PokeAPI does not carry the Ultra Beast classification; Bulbapedia classifies Naganadel as an Ultra Beast.",
+      "source": {
+        "name": "Bulbapedia",
+        "retrievedAt": "2026-12-18",
+        "url": "https://bulbapedia.bulbagarden.net/wiki/Ultra_Beast"
+      },
+      "value": true
+    },
+    {
+      "entity": "nihilego",
+      "operation": "set",
+      "path": "isUltraBeast",
+      "reason": "PokeAPI does not carry the Ultra Beast classification; Bulbapedia classifies Nihilego as an Ultra Beast.",
+      "source": {
+        "name": "Bulbapedia",
+        "retrievedAt": "2026-12-18",
+        "url": "https://bulbapedia.bulbagarden.net/wiki/Ultra_Beast"
+      },
+      "value": true
+    },
+    {
+      "entity": "pheromosa",
+      "operation": "set",
+      "path": "isUltraBeast",
+      "reason": "PokeAPI does not carry the Ultra Beast classification; Bulbapedia classifies Pheromosa as an Ultra Beast.",
+      "source": {
+        "name": "Bulbapedia",
+        "retrievedAt": "2026-12-18",
+        "url": "https://bulbapedia.bulbagarden.net/wiki/Ultra_Beast"
+      },
+      "value": true
+    },
+    {
+      "entity": "poipole",
+      "operation": "set",
+      "path": "isUltraBeast",
+      "reason": "PokeAPI does not carry the Ultra Beast classification; Bulbapedia classifies Poipole as an Ultra Beast.",
+      "source": {
+        "name": "Bulbapedia",
+        "retrievedAt": "2026-12-18",
+        "url": "https://bulbapedia.bulbagarden.net/wiki/Ultra_Beast"
+      },
+      "value": true
+    },
+    {
+      "entity": "raging-bolt",
+      "operation": "set",
+      "path": "isParadox",
+      "reason": "PokeAPI does not carry the Paradox classification; Bulbapedia classifies Raging Bolt as Paradox.",
+      "source": {
+        "name": "Bulbapedia",
+        "retrievedAt": "2026-12-18",
+        "url": "https://bulbapedia.bulbagarden.net/wiki/Paradox_Pok%C3%A9mon"
+      },
+      "value": true
+    },
+    {
+      "entity": "roaring-moon",
+      "operation": "set",
+      "path": "isParadox",
+      "reason": "PokeAPI does not carry the Paradox classification; Bulbapedia classifies Roaring Moon as Paradox.",
+      "source": {
+        "name": "Bulbapedia",
+        "retrievedAt": "2026-12-18",
+        "url": "https://bulbapedia.bulbagarden.net/wiki/Paradox_Pok%C3%A9mon"
+      },
+      "value": true
+    },
+    {
+      "entity": "sandy-shocks",
+      "operation": "set",
+      "path": "isParadox",
+      "reason": "PokeAPI does not carry the Paradox classification; Bulbapedia classifies Sandy Shocks as Paradox.",
+      "source": {
+        "name": "Bulbapedia",
+        "retrievedAt": "2026-12-18",
+        "url": "https://bulbapedia.bulbagarden.net/wiki/Paradox_Pok%C3%A9mon"
+      },
+      "value": true
+    },
+    {
+      "entity": "scream-tail",
+      "operation": "set",
+      "path": "isParadox",
+      "reason": "PokeAPI does not carry the Paradox classification; Bulbapedia classifies Scream Tail as Paradox.",
+      "source": {
+        "name": "Bulbapedia",
+        "retrievedAt": "2026-12-18",
+        "url": "https://bulbapedia.bulbagarden.net/wiki/Paradox_Pok%C3%A9mon"
+      },
+      "value": true
+    },
+    {
+      "entity": "slither-wing",
+      "operation": "set",
+      "path": "isParadox",
+      "reason": "PokeAPI does not carry the Paradox classification; Bulbapedia classifies Slither Wing as Paradox.",
+      "source": {
+        "name": "Bulbapedia",
+        "retrievedAt": "2026-12-18",
+        "url": "https://bulbapedia.bulbagarden.net/wiki/Paradox_Pok%C3%A9mon"
+      },
+      "value": true
+    },
+    {
+      "entity": "stakataka",
+      "operation": "set",
+      "path": "isUltraBeast",
+      "reason": "PokeAPI does not carry the Ultra Beast classification; Bulbapedia classifies Stakataka as an Ultra Beast.",
+      "source": {
+        "name": "Bulbapedia",
+        "retrievedAt": "2026-12-18",
+        "url": "https://bulbapedia.bulbagarden.net/wiki/Ultra_Beast"
+      },
+      "value": true
+    },
+    {
+      "entity": "walking-wake",
+      "operation": "set",
+      "path": "isParadox",
+      "reason": "PokeAPI does not carry the Paradox classification; Bulbapedia classifies Walking Wake as Paradox.",
+      "source": {
+        "name": "Bulbapedia",
+        "retrievedAt": "2026-12-18",
+        "url": "https://bulbapedia.bulbagarden.net/wiki/Paradox_Pok%C3%A9mon"
+      },
+      "value": true
+    },
+    {
+      "entity": "xurkitree",
+      "operation": "set",
+      "path": "isUltraBeast",
+      "reason": "PokeAPI does not carry the Ultra Beast classification; Bulbapedia classifies Xurkitree as an Ultra Beast.",
+      "source": {
+        "name": "Bulbapedia",
+        "retrievedAt": "2026-12-18",
+        "url": "https://bulbapedia.bulbagarden.net/wiki/Ultra_Beast"
+      },
+      "value": true
+    }
+  ],
+  "schemaVersion": 1
+}

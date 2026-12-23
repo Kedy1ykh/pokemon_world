@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "snapshotDate": "2026-12-18",
+  "sources": [
+    {
+      "commit": "0000000000000000000000000000000000000000",
+      "files": {
+        "data/v2/csv/abilities.csv": "sha256-cdbb24eef35c25b60d0b8d11c444e5463b2265625db7dc4e81095ac12b3fdddc",
+        "data/v2/csv/pokemon.csv": "sha256-2df985b4b1888e1017b7e5dcfc097b5fdb971e9b41451bb674887cc98ac1887f",
+        "data/v2/csv/pokemon_abilities.csv": "sha256-bff4627ce93ae67c37e1990154b70053964de84b35a236e6ae5ee944739d426a",
+        "data/v2/csv/pokemon_species.csv": "sha256-d1bf4e2008b11a771704819f625701037522e005a927154e62e1e44e621281a4",
+        "data/v2/csv/pokemon_species_names.csv": "sha256-63cf32f5251e8ae208201e03dd07de8eb936ffe4f012a9ef60f465366b1e22de",
+        "data/v2/csv/pokemon_stats.csv": "sha256-6bd375a6b66134e0aa984cabe77047a3b10ffd5869450518955fba7edb25f25c",
+        "data/v2/csv/pokemon_types.csv": "sha256-5b14fbb34abb5296aeaaa687551c25362323a1bdaa6119a659d75b922367396b",
+        "data/v2/csv/type_efficacy.csv": "sha256-cdd7de4066680414d0a2433af805f139f425d6350cbf998ecab559a0fe8ff587",
+        "data/v2/csv/types.csv": "sha256-37f039c8d722f47d51ba1c5c5ecf9b7007235b1a9a1af2827645c777b70307c8"
+      },
+      "id": "pokeapi",
+      "repository": "PokeAPI/pokeapi"
+    },
+    {
+      "commit": "0000000000000000000000000000000000000000",
+      "files": {
+        "data/natures.ts": "sha256-5cfefee4c23dd19f629deb9a67f75361226bd24fe34cefe9a13d30d985428416",
+        "data/pokedex.ts": "sha256-d384033c0d7965b83b7dc3a5666f03459ba35fecdab5156d0f5322de006dbd66",
+        "data/typechart.ts": "sha256-9b4cd632118111e4f3154e2ad50e752e07463fbae655e85f44304101bd90b1ad"
+      },
+      "id": "showdown",
+      "repository": "smogon/pokemon-showdown"
+    }
+  ]
+}

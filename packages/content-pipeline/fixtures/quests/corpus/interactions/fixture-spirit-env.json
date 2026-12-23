@@ -7,7 +7,7 @@
   },
   "event": "interact",
   "effects": [
-    { "discoverQuest": "legendary.fixture-spirit" },
+    { "discoverQuest": "legendary.articuno" },
     { "setFlag": "world.fixture.echo-heard" }
   ]
 }

@@ -7,7 +7,7 @@
   },
   "event": "interact",
   "condition": {
-    "questStatus": "legendary.fixture-spirit",
+    "questStatus": "legendary.articuno",
     "status": "active",
     "beatId": "trial"
   },

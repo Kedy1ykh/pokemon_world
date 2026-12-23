@@ -1,0 +1,3081 @@
+{
+  "family": "roster",
+  "records": [
+    {
+      "id": "abomasnow"
+    },
+    {
+      "id": "abra"
+    },
+    {
+      "id": "absol"
+    },
+    {
+      "id": "accelgor"
+    },
+    {
+      "id": "aegislash"
+    },
+    {
+      "id": "aerodactyl"
+    },
+    {
+      "id": "aggron"
+    },
+    {
+      "id": "aipom"
+    },
+    {
+      "id": "alakazam"
+    },
+    {
+      "id": "alcremie"
+    },
+    {
+      "id": "alomomola"
+    },
+    {
+      "id": "altaria"
+    },
+    {
+      "id": "amaura"
+    },
+    {
+      "id": "ambipom"
+    },
+    {
+      "id": "amoonguss"
+    },
+    {
+      "id": "ampharos"
+    },
+    {
+      "id": "annihilape"
+    },
+    {
+      "id": "anorith"
+    },
+    {
+      "id": "appletun"
+    },
+    {
+      "id": "applin"
+    },
+    {
+      "id": "araquanid"
+    },
+    {
+      "id": "arbok"
+    },
+    {
+      "id": "arboliva"
+    },
+    {
+      "id": "arcanine"
+    },
+    {
+      "id": "arceus"
+    },
+    {
+      "id": "archaludon"
+    },
+    {
+      "id": "archen"
+    },
+    {
+      "id": "archeops"
+    },
+    {
+      "id": "arctibax"
+    },
+    {
+      "id": "arctovish"
+    },
+    {
+      "id": "arctozolt"
+    },
+    {
+      "id": "ariados"
+    },
+    {
+      "id": "armaldo"
+    },
+    {
+      "id": "armarouge"
+    },
+    {
+      "id": "aromatisse"
+    },
+    {
+      "id": "aron"
+    },
+    {
+      "id": "arrokuda"
+    },
+    {
+      "id": "articuno"
+    },
+    {
+      "id": "audino"
+    },
+    {
+      "id": "aurorus"
+    },
+    {
+      "id": "avalugg"
+    },
+    {
+      "id": "axew"
+    },
+    {
+      "id": "azelf"
+    },
+    {
+      "id": "azumarill"
+    },
+    {
+      "id": "azurill"
+    },
+    {
+      "id": "bagon"
+    },
+    {
+      "id": "baltoy"
+    },
+    {
+      "id": "banette"
+    },
+    {
+      "id": "barbaracle"
+    },
+    {
+      "id": "barboach"
+    },
+    {
+      "id": "barraskewda"
+    },
+    {
+      "id": "basculegion"
+    },
+    {
+      "id": "basculin"
+    },
+    {
+      "id": "bastiodon"
+    },
+    {
+      "id": "baxcalibur"
+    },
+    {
+      "id": "bayleef"
+    },
+    {
+      "id": "beartic"
+    },
+    {
+      "id": "beautifly"
+    },
+    {
+      "id": "beedrill"
+    },
+    {
+      "id": "beheeyem"
+    },
+    {
+      "id": "beldum"
+    },
+    {
+      "id": "bellibolt"
+    },
+    {
+      "id": "bellossom"
+    },
+    {
+      "id": "bellsprout"
+    },
+    {
+      "id": "bergmite"
+    },
+    {
+      "id": "bewear"
+    },
+    {
+      "id": "bibarel"
+    },
+    {
+      "id": "bidoof"
+    },
+    {
+      "id": "binacle"
+    },
+    {
+      "id": "bisharp"
+    },
+    {
+      "id": "blacephalon"
+    },
+    {
+      "id": "blastoise"
+    },
+    {
+      "id": "blaziken"
+    },
+    {
+      "id": "blipbug"
+    },
+    {
+      "id": "blissey"
+    },
+    {
+      "id": "blitzle"
+    },
+    {
+      "id": "boldore"
+    },
+    {
+      "id": "boltund"
+    },
+    {
+      "id": "bombirdier"
+    },
+    {
+      "id": "bonsly"
+    },
+    {
+      "id": "bouffalant"
+    },
+    {
+      "id": "bounsweet"
+    },
+    {
+      "id": "braixen"
+    },
+    {
+      "id": "brambleghast"
+    },
+    {
+      "id": "bramblin"
+    },
+    {
+      "id": "braviary"
+    },
+    {
+      "id": "breloom"
+    },
+    {
+      "id": "brionne"
+    },
+    {
+      "id": "bronzong"
+    },
+    {
+      "id": "bronzor"
+    },
+    {
+      "id": "brute-bonnet"
+    },
+    {
+      "id": "bruxish"
+    },
+    {
+      "id": "budew"
+    },
+    {
+      "id": "buizel"
+    },
+    {
+      "id": "bulbasaur"
+    },
+    {
+      "id": "buneary"
+    },
+    {
+      "id": "bunnelby"
+    },
+    {
+      "id": "burmy"
+    },
+    {
+      "id": "butterfree"
+    },
+    {
+      "id": "buzzwole"
+    },
+    {
+      "id": "cacnea"
+    },
+    {
+      "id": "cacturne"
+    },
+    {
+      "id": "calyrex"
+    },
+    {
+      "id": "camerupt"
+    },
+    {
+      "id": "capsakid"
+    },
+    {
+      "id": "carbink"
+    },
+    {
+      "id": "carkol"
+    },
+    {
+      "id": "carnivine"
+    },
+    {
+      "id": "carracosta"
+    },
+    {
+      "id": "carvanha"
+    },
+    {
+      "id": "cascoon"
+    },
+    {
+      "id": "castform"
+    },
+    {
+      "id": "caterpie"
+    },
+    {
+      "id": "celebi"
+    },
+    {
+      "id": "celesteela"
+    },
+    {
+      "id": "centiskorch"
+    },
+    {
+      "id": "ceruledge"
+    },
+    {
+      "id": "cetitan"
+    },
+    {
+      "id": "cetoddle"
+    },
+    {
+      "id": "chandelure"
+    },
+    {
+      "id": "chansey"
+    },
+    {
+      "id": "charcadet"
+    },
+    {
+      "id": "charizard"
+    },
+    {
+      "id": "charjabug"
+    },
+    {
+      "id": "charmander"
+    },
+    {
+      "id": "charmeleon"
+    },
+    {
+      "id": "chatot"
+    },
+    {
+      "id": "cherrim"
+    },
+    {
+      "id": "cherubi"
+    },
+    {
+      "id": "chesnaught"
+    },
+    {
+      "id": "chespin"
+    },
+    {
+      "id": "chewtle"
+    },
+    {
+      "id": "chi-yu"
+    },
+    {
+      "id": "chien-pao"
+    },
+    {
+      "id": "chikorita"
+    },
+    {
+      "id": "chimchar"
+    },
+    {
+      "id": "chimecho"
+    },
+    {
+      "id": "chinchou"
+    },
+    {
+      "id": "chingling"
+    },
+    {
+      "id": "cinccino"
+    },
+    {
+      "id": "cinderace"
+    },
+    {
+      "id": "clamperl"
+    },
+    {
+      "id": "clauncher"
+    },
+    {
+      "id": "clawitzer"
+    },
+    {
+      "id": "claydol"
+    },
+    {
+      "id": "clefable"
+    },
+    {
+      "id": "clefairy"
+    },
+    {
+      "id": "cleffa"
+    },
+    {
+      "id": "clobbopus"
+    },
+    {
+      "id": "clodsire"
+    },
+    {
+      "id": "cloyster"
+    },
+    {
+      "id": "coalossal"
+    },
+    {
+      "id": "cobalion"
+    },
+    {
+      "id": "cofagrigus"
+    },
+    {
+      "id": "combee"
+    },
+    {
+      "id": "combusken"
+    },
+    {
+      "id": "comfey"
+    },
+    {
+      "id": "conkeldurr"
+    },
+    {
+      "id": "copperajah"
+    },
+    {
+      "id": "corphish"
+    },
+    {
+      "id": "corsola"
+    },
+    {
+      "id": "corviknight"
+    },
+    {
+      "id": "corvisquire"
+    },
+    {
+      "id": "cosmoem"
+    },
+    {
+      "id": "cosmog"
+    },
+    {
+      "id": "cottonee"
+    },
+    {
+      "id": "crabominable"
+    },
+    {
+      "id": "crabrawler"
+    },
+    {
+      "id": "cradily"
+    },
+    {
+      "id": "cramorant"
+    },
+    {
+      "id": "cranidos"
+    },
+    {
+      "id": "crawdaunt"
+    },
+    {
+      "id": "cresselia"
+    },
+    {
+      "id": "croagunk"
+    },
+    {
+      "id": "crobat"
+    },
+    {
+      "id": "crocalor"
+    },
+    {
+      "id": "croconaw"
+    },
+    {
+      "id": "crustle"
+    },
+    {
+      "id": "cryogonal"
+    },
+    {
+      "id": "cubchoo"
+    },
+    {
+      "id": "cubone"
+    },
+    {
+      "id": "cufant"
+    },
+    {
+      "id": "cursola"
+    },
+    {
+      "id": "cutiefly"
+    },
+    {
+      "id": "cyclizar"
+    },
+    {
+      "id": "cyndaquil"
+    },
+    {
+      "id": "dachsbun"
+    },
+    {
+      "id": "darkrai"
+    },
+    {
+      "id": "darmanitan"
+    },
+    {
+      "id": "dartrix"
+    },
+    {
+      "id": "darumaka"
+    },
+    {
+      "id": "decidueye"
+    },
+    {
+      "id": "dedenne"
+    },
+    {
+      "id": "deerling"
+    },
+    {
+      "id": "deino"
+    },
+    {
+      "id": "delcatty"
+    },
+    {
+      "id": "delibird"
+    },
+    {
+      "id": "delphox"
+    },
+    {
+      "id": "deoxys"
+    },
+    {
+      "id": "dewgong"
+    },
+    {
+      "id": "dewott"
+    },
+    {
+      "id": "dewpider"
+    },
+    {
+      "id": "dhelmise"
+    },
+    {
+      "id": "dialga"
+    },
+    {
+      "id": "diancie"
+    },
+    {
+      "id": "diggersby"
+    },
+    {
+      "id": "diglett"
+    },
+    {
+      "id": "dipplin"
+    },
+    {
+      "id": "ditto"
+    },
+    {
+      "id": "dodrio"
+    },
+    {
+      "id": "doduo"
+    },
+    {
+      "id": "dolliv"
+    },
+    {
+      "id": "dondozo"
+    },
+    {
+      "id": "donphan"
+    },
+    {
+      "id": "dottler"
+    },
+    {
+      "id": "doublade"
+    },
+    {
+      "id": "dracovish"
+    },
+    {
+      "id": "dracozolt"
+    },
+    {
+      "id": "dragalge"
+    },
+    {
+      "id": "dragapult"
+    },
+    {
+      "id": "dragonair"
+    },
+    {
+      "id": "dragonite"
+    },
+    {
+      "id": "drakloak"
+    },
+    {
+      "id": "drampa"
+    },
+    {
+      "id": "drapion"
+    },
+    {
+      "id": "dratini"
+    },
+    {
+      "id": "drednaw"
+    },
+    {
+      "id": "dreepy"
+    },
+    {
+      "id": "drifblim"
+    },
+    {
+      "id": "drifloon"
+    },
+    {
+      "id": "drilbur"
+    },
+    {
+      "id": "drizzile"
+    },
+    {
+      "id": "drowzee"
+    },
+    {
+      "id": "druddigon"
+    },
+    {
+      "id": "dubwool"
+    },
+    {
+      "id": "ducklett"
+    },
+    {
+      "id": "dudunsparce"
+    },
+    {
+      "id": "dugtrio"
+    },
+    {
+      "id": "dunsparce"
+    },
+    {
+      "id": "duosion"
+    },
+    {
+      "id": "duraludon"
+    },
+    {
+      "id": "durant"
+    },
+    {
+      "id": "dusclops"
+    },
+    {
+      "id": "dusknoir"
+    },
+    {
+      "id": "duskull"
+    },
+    {
+      "id": "dustox"
+    },
+    {
+      "id": "dwebble"
+    },
+    {
+      "id": "eelektrik"
+    },
+    {
+      "id": "eelektross"
+    },
+    {
+      "id": "eevee"
+    },
+    {
+      "id": "eiscue"
+    },
+    {
+      "id": "ekans"
+    },
+    {
+      "id": "eldegoss"
+    },
+    {
+      "id": "electabuzz"
+    },
+    {
+      "id": "electivire"
+    },
+    {
+      "id": "electrike"
+    },
+    {
+      "id": "electrode"
+    },
+    {
+      "id": "elekid"
+    },
+    {
+      "id": "elgyem"
+    },
+    {
+      "id": "emboar"
+    },
+    {
+      "id": "emolga"
+    },
+    {
+      "id": "empoleon"
+    },
+    {
+      "id": "enamorus"
+    },
+    {
+      "id": "entei"
+    },
+    {
+      "id": "escavalier"
+    },
+    {
+      "id": "espathra"
+    },
+    {
+      "id": "espeon"
+    },
+    {
+      "id": "espurr"
+    },
+    {
+      "id": "eternatus"
+    },
+    {
+      "id": "excadrill"
+    },
+    {
+      "id": "exeggcute"
+    },
+    {
+      "id": "exeggutor"
+    },
+    {
+      "id": "exploud"
+    },
+    {
+      "id": "falinks"
+    },
+    {
+      "id": "farfetchd"
+    },
+    {
+      "id": "farigiraf"
+    },
+    {
+      "id": "fearow"
+    },
+    {
+      "id": "feebas"
+    },
+    {
+      "id": "fennekin"
+    },
+    {
+      "id": "feraligatr"
+    },
+    {
+      "id": "ferroseed"
+    },
+    {
+      "id": "ferrothorn"
+    },
+    {
+      "id": "fezandipiti"
+    },
+    {
+      "id": "fidough"
+    },
+    {
+      "id": "finizen"
+    },
+    {
+      "id": "finneon"
+    },
+    {
+      "id": "flaaffy"
+    },
+    {
+      "id": "flabebe"
+    },
+    {
+      "id": "flamigo"
+    },
+    {
+      "id": "flapple"
+    },
+    {
+      "id": "flareon"
+    },
+    {
+      "id": "fletchinder"
+    },
+    {
+      "id": "fletchling"
+    },
+    {
+      "id": "flittle"
+    },
+    {
+      "id": "floatzel"
+    },
+    {
+      "id": "floette"
+    },
+    {
+      "id": "floragato"
+    },
+    {
+      "id": "florges"
+    },
+    {
+      "id": "flutter-mane"
+    },
+    {
+      "id": "flygon"
+    },
+    {
+      "id": "fomantis"
+    },
+    {
+      "id": "foongus"
+    },
+    {
+      "id": "forretress"
+    },
+    {
+      "id": "fraxure"
+    },
+    {
+      "id": "frigibax"
+    },
+    {
+      "id": "frillish"
+    },
+    {
+      "id": "froakie"
+    },
+    {
+      "id": "frogadier"
+    },
+    {
+      "id": "froslass"
+    },
+    {
+      "id": "frosmoth"
+    },
+    {
+      "id": "fuecoco"
+    },
+    {
+      "id": "furfrou"
+    },
+    {
+      "id": "furret"
+    },
+    {
+      "id": "gabite"
+    },
+    {
+      "id": "gallade"
+    },
+    {
+      "id": "galvantula"
+    },
+    {
+      "id": "garbodor"
+    },
+    {
+      "id": "garchomp"
+    },
+    {
+      "id": "gardevoir"
+    },
+    {
+      "id": "garganacl"
+    },
+    {
+      "id": "gastly"
+    },
+    {
+      "id": "gastrodon"
+    },
+    {
+      "id": "genesect"
+    },
+    {
+      "id": "gengar"
+    },
+    {
+      "id": "geodude"
+    },
+    {
+      "id": "gholdengo"
+    },
+    {
+      "id": "gible"
+    },
+    {
+      "id": "gigalith"
+    },
+    {
+      "id": "gimmighoul"
+    },
+    {
+      "id": "girafarig"
+    },
+    {
+      "id": "giratina"
+    },
+    {
+      "id": "glaceon"
+    },
+    {
+      "id": "glalie"
+    },
+    {
+      "id": "glameow"
+    },
+    {
+      "id": "glastrier"
+    },
+    {
+      "id": "gligar"
+    },
+    {
+      "id": "glimmet"
+    },
+    {
+      "id": "glimmora"
+    },
+    {
+      "id": "gliscor"
+    },
+    {
+      "id": "gloom"
+    },
+    {
+      "id": "gogoat"
+    },
+    {
+      "id": "golbat"
+    },
+    {
+      "id": "goldeen"
+    },
+    {
+      "id": "golduck"
+    },
+    {
+      "id": "golem"
+    },
+    {
+      "id": "golett"
+    },
+    {
+      "id": "golisopod"
+    },
+    {
+      "id": "golurk"
+    },
+    {
+      "id": "goodra"
+    },
+    {
+      "id": "goomy"
+    },
+    {
+      "id": "gorebyss"
+    },
+    {
+      "id": "gossifleur"
+    },
+    {
+      "id": "gothita"
+    },
+    {
+      "id": "gothitelle"
+    },
+    {
+      "id": "gothorita"
+    },
+    {
+      "id": "gouging-fire"
+    },
+    {
+      "id": "gourgeist"
+    },
+    {
+      "id": "grafaiai"
+    },
+    {
+      "id": "granbull"
+    },
+    {
+      "id": "grapploct"
+    },
+    {
+      "id": "graveler"
+    },
+    {
+      "id": "great-tusk"
+    },
+    {
+      "id": "greavard"
+    },
+    {
+      "id": "greedent"
+    },
+    {
+      "id": "greninja"
+    },
+    {
+      "id": "grimer"
+    },
+    {
+      "id": "grimmsnarl"
+    },
+    {
+      "id": "grookey"
+    },
+    {
+      "id": "grotle"
+    },
+    {
+      "id": "groudon"
+    },
+    {
+      "id": "grovyle"
+    },
+    {
+      "id": "growlithe"
+    },
+    {
+      "id": "grubbin"
+    },
+    {
+      "id": "grumpig"
+    },
+    {
+      "id": "gulpin"
+    },
+    {
+      "id": "gumshoos"
+    },
+    {
+      "id": "gurdurr"
+    },
+    {
+      "id": "guzzlord"
+    },
+    {
+      "id": "gyarados"
+    },
+    {
+      "id": "hakamo-o"
+    },
+    {
+      "id": "happiny"
+    },
+    {
+      "id": "hariyama"
+    },
+    {
+      "id": "hatenna"
+    },
+    {
+      "id": "hatterene"
+    },
+    {
+      "id": "hattrem"
+    },
+    {
+      "id": "haunter"
+    },
+    {
+      "id": "hawlucha"
+    },
+    {
+      "id": "haxorus"
+    },
+    {
+      "id": "heatmor"
+    },
+    {
+      "id": "heatran"
+    },
+    {
+      "id": "heliolisk"
+    },
+    {
+      "id": "helioptile"
+    },
+    {
+      "id": "heracross"
+    },
+    {
+      "id": "herdier"
+    },
+    {
+      "id": "hippopotas"
+    },
+    {
+      "id": "hippowdon"
+    },
+    {
+      "id": "hitmonchan"
+    },
+    {
+      "id": "hitmonlee"
+    },
+    {
+      "id": "hitmontop"
+    },
+    {
+      "id": "ho-oh"
+    },
+    {
+      "id": "honchkrow"
+    },
+    {
+      "id": "honedge"
+    },
+    {
+      "id": "hoopa"
+    },
+    {
+      "id": "hoothoot"
+    },
+    {
+      "id": "hoppip"
+    },
+    {
+      "id": "horsea"
+    },
+    {
+      "id": "houndoom"
+    },
+    {
+      "id": "houndour"
+    },
+    {
+      "id": "houndstone"
+    },
+    {
+      "id": "huntail"
+    },
+    {
+      "id": "hydrapple"
+    },
+    {
+      "id": "hydreigon"
+    },
+    {
+      "id": "hypno"
+    },
+    {
+      "id": "igglybuff"
+    },
+    {
+      "id": "illumise"
+    },
+    {
+      "id": "impidimp"
+    },
+    {
+      "id": "incineroar"
+    },
+    {
+      "id": "indeedee"
+    },
+    {
+      "id": "infernape"
+    },
+    {
+      "id": "inkay"
+    },
+    {
+      "id": "inteleon"
+    },
+    {
+      "id": "iron-boulder"
+    },
+    {
+      "id": "iron-bundle"
+    },
+    {
+      "id": "iron-crown"
+    },
+    {
+      "id": "iron-hands"
+    },
+    {
+      "id": "iron-jugulis"
+    },
+    {
+      "id": "iron-leaves"
+    },
+    {
+      "id": "iron-moth"
+    },
+    {
+      "id": "iron-thorns"
+    },
+    {
+      "id": "iron-treads"
+    },
+    {
+      "id": "iron-valiant"
+    },
+    {
+      "id": "ivysaur"
+    },
+    {
+      "id": "jangmo-o"
+    },
+    {
+      "id": "jellicent"
+    },
+    {
+      "id": "jigglypuff"
+    },
+    {
+      "id": "jirachi"
+    },
+    {
+      "id": "jolteon"
+    },
+    {
+      "id": "joltik"
+    },
+    {
+      "id": "jumpluff"
+    },
+    {
+      "id": "jynx"
+    },
+    {
+      "id": "kabuto"
+    },
+    {
+      "id": "kabutops"
+    },
+    {
+      "id": "kadabra"
+    },
+    {
+      "id": "kakuna"
+    },
+    {
+      "id": "kangaskhan"
+    },
+    {
+      "id": "karrablast"
+    },
+    {
+      "id": "kartana"
+    },
+    {
+      "id": "kecleon"
+    },
+    {
+      "id": "keldeo"
+    },
+    {
+      "id": "kilowattrel"
+    },
+    {
+      "id": "kingambit"
+    },
+    {
+      "id": "kingdra"
+    },
+    {
+      "id": "kingler"
+    },
+    {
+      "id": "kirlia"
+    },
+    {
+      "id": "klang"
+    },
+    {
+      "id": "klawf"
+    },
+    {
+      "id": "kleavor"
+    },
+    {
+      "id": "klefki"
+    },
+    {
+      "id": "klink"
+    },
+    {
+      "id": "klinklang"
+    },
+    {
+      "id": "koffing"
+    },
+    {
+      "id": "komala"
+    },
+    {
+      "id": "kommo-o"
+    },
+    {
+      "id": "koraidon"
+    },
+    {
+      "id": "krabby"
+    },
+    {
+      "id": "kricketot"
+    },
+    {
+      "id": "kricketune"
+    },
+    {
+      "id": "krokorok"
+    },
+    {
+      "id": "krookodile"
+    },
+    {
+      "id": "kubfu"
+    },
+    {
+      "id": "kyogre"
+    },
+    {
+      "id": "kyurem"
+    },
+    {
+      "id": "lairon"
+    },
+    {
+      "id": "lampent"
+    },
+    {
+      "id": "landorus"
+    },
+    {
+      "id": "lanturn"
+    },
+    {
+      "id": "lapras"
+    },
+    {
+      "id": "larvesta"
+    },
+    {
+      "id": "larvitar"
+    },
+    {
+      "id": "latias"
+    },
+    {
+      "id": "latios"
+    },
+    {
+      "id": "leafeon"
+    },
+    {
+      "id": "leavanny"
+    },
+    {
+      "id": "lechonk"
+    },
+    {
+      "id": "ledian"
+    },
+    {
+      "id": "ledyba"
+    },
+    {
+      "id": "lickilicky"
+    },
+    {
+      "id": "lickitung"
+    },
+    {
+      "id": "liepard"
+    },
+    {
+      "id": "lileep"
+    },
+    {
+      "id": "lilligant"
+    },
+    {
+      "id": "lillipup"
+    },
+    {
+      "id": "linoone"
+    },
+    {
+      "id": "litleo"
+    },
+    {
+      "id": "litten"
+    },
+    {
+      "id": "litwick"
+    },
+    {
+      "id": "lokix"
+    },
+    {
+      "id": "lombre"
+    },
+    {
+      "id": "lopunny"
+    },
+    {
+      "id": "lotad"
+    },
+    {
+      "id": "loudred"
+    },
+    {
+      "id": "lucario"
+    },
+    {
+      "id": "ludicolo"
+    },
+    {
+      "id": "lugia"
+    },
+    {
+      "id": "lumineon"
+    },
+    {
+      "id": "lunala"
+    },
+    {
+      "id": "lunatone"
+    },
+    {
+      "id": "lurantis"
+    },
+    {
+      "id": "luvdisc"
+    },
+    {
+      "id": "luxio"
+    },
+    {
+      "id": "luxray"
+    },
+    {
+      "id": "lycanroc"
+    },
+    {
+      "id": "mabosstiff"
+    },
+    {
+      "id": "machamp"
+    },
+    {
+      "id": "machoke"
+    },
+    {
+      "id": "machop"
+    },
+    {
+      "id": "magby"
+    },
+    {
+      "id": "magcargo"
+    },
+    {
+      "id": "magearna"
+    },
+    {
+      "id": "magikarp"
+    },
+    {
+      "id": "magmar"
+    },
+    {
+      "id": "magmortar"
+    },
+    {
+      "id": "magnemite"
+    },
+    {
+      "id": "magneton"
+    },
+    {
+      "id": "magnezone"
+    },
+    {
+      "id": "makuhita"
+    },
+    {
+      "id": "malamar"
+    },
+    {
+      "id": "mamoswine"
+    },
+    {
+      "id": "manaphy"
+    },
+    {
+      "id": "mandibuzz"
+    },
+    {
+      "id": "manectric"
+    },
+    {
+      "id": "mankey"
+    },
+    {
+      "id": "mantine"
+    },
+    {
+      "id": "mantyke"
+    },
+    {
+      "id": "maractus"
+    },
+    {
+      "id": "mareanie"
+    },
+    {
+      "id": "mareep"
+    },
+    {
+      "id": "marill"
+    },
+    {
+      "id": "marowak"
+    },
+    {
+      "id": "marshadow"
+    },
+    {
+      "id": "marshtomp"
+    },
+    {
+      "id": "maschiff"
+    },
+    {
+      "id": "masquerain"
+    },
+    {
+      "id": "maushold"
+    },
+    {
+      "id": "mawile"
+    },
+    {
+      "id": "medicham"
+    },
+    {
+      "id": "meditite"
+    },
+    {
+      "id": "meganium"
+    },
+    {
+      "id": "melmetal"
+    },
+    {
+      "id": "meloetta"
+    },
+    {
+      "id": "meltan"
+    },
+    {
+      "id": "meowscarada"
+    },
+    {
+      "id": "meowstic"
+    },
+    {
+      "id": "meowth"
+    },
+    {
+      "id": "mesprit"
+    },
+    {
+      "id": "metagross"
+    },
+    {
+      "id": "metang"
+    },
+    {
+      "id": "metapod"
+    },
+    {
+      "id": "mew"
+    },
+    {
+      "id": "mewtwo"
+    },
+    {
+      "id": "mienfoo"
+    },
+    {
+      "id": "mienshao"
+    },
+    {
+      "id": "mightyena"
+    },
+    {
+      "id": "milcery"
+    },
+    {
+      "id": "milotic"
+    },
+    {
+      "id": "miltank"
+    },
+    {
+      "id": "mime-jr"
+    },
+    {
+      "id": "mimikyu"
+    },
+    {
+      "id": "minccino"
+    },
+    {
+      "id": "minior"
+    },
+    {
+      "id": "minun"
+    },
+    {
+      "id": "miraidon"
+    },
+    {
+      "id": "misdreavus"
+    },
+    {
+      "id": "mismagius"
+    },
+    {
+      "id": "moltres"
+    },
+    {
+      "id": "monferno"
+    },
+    {
+      "id": "morelull"
+    },
+    {
+      "id": "morgrem"
+    },
+    {
+      "id": "morpeko"
+    },
+    {
+      "id": "mothim"
+    },
+    {
+      "id": "mr-mime"
+    },
+    {
+      "id": "mr-rime"
+    },
+    {
+      "id": "mudbray"
+    },
+    {
+      "id": "mudkip"
+    },
+    {
+      "id": "mudsdale"
+    },
+    {
+      "id": "muk"
+    },
+    {
+      "id": "munchlax"
+    },
+    {
+      "id": "munkidori"
+    },
+    {
+      "id": "munna"
+    },
+    {
+      "id": "murkrow"
+    },
+    {
+      "id": "musharna"
+    },
+    {
+      "id": "nacli"
+    },
+    {
+      "id": "naclstack"
+    },
+    {
+      "id": "naganadel"
+    },
+    {
+      "id": "natu"
+    },
+    {
+      "id": "necrozma"
+    },
+    {
+      "id": "nickit"
+    },
+    {
+      "id": "nidoking"
+    },
+    {
+      "id": "nidoqueen"
+    },
+    {
+      "id": "nidoran-f"
+    },
+    {
+      "id": "nidoran-m"
+    },
+    {
+      "id": "nidorina"
+    },
+    {
+      "id": "nidorino"
+    },
+    {
+      "id": "nihilego"
+    },
+    {
+      "id": "nincada"
+    },
+    {
+      "id": "ninetales"
+    },
+    {
+      "id": "ninjask"
+    },
+    {
+      "id": "noctowl"
+    },
+    {
+      "id": "noibat"
+    },
+    {
+      "id": "noivern"
+    },
+    {
+      "id": "nosepass"
+    },
+    {
+      "id": "numel"
+    },
+    {
+      "id": "nuzleaf"
+    },
+    {
+      "id": "nymble"
+    },
+    {
+      "id": "obstagoon"
+    },
+    {
+      "id": "octillery"
+    },
+    {
+      "id": "oddish"
+    },
+    {
+      "id": "ogerpon"
+    },
+    {
+      "id": "oinkologne"
+    },
+    {
+      "id": "okidogi"
+    },
+    {
+      "id": "omanyte"
+    },
+    {
+      "id": "omastar"
+    },
+    {
+      "id": "onix"
+    },
+    {
+      "id": "oranguru"
+    },
+    {
+      "id": "orbeetle"
+    },
+    {
+      "id": "oricorio"
+    },
+    {
+      "id": "orthworm"
+    },
+    {
+      "id": "oshawott"
+    },
+    {
+      "id": "overqwil"
+    },
+    {
+      "id": "pachirisu"
+    },
+    {
+      "id": "palafin"
+    },
+    {
+      "id": "palkia"
+    },
+    {
+      "id": "palossand"
+    },
+    {
+      "id": "palpitoad"
+    },
+    {
+      "id": "pancham"
+    },
+    {
+      "id": "pangoro"
+    },
+    {
+      "id": "panpour"
+    },
+    {
+      "id": "pansage"
+    },
+    {
+      "id": "pansear"
+    },
+    {
+      "id": "paras"
+    },
+    {
+      "id": "parasect"
+    },
+    {
+      "id": "passimian"
+    },
+    {
+      "id": "patrat"
+    },
+    {
+      "id": "pawmi"
+    },
+    {
+      "id": "pawmo"
+    },
+    {
+      "id": "pawmot"
+    },
+    {
+      "id": "pawniard"
+    },
+    {
+      "id": "pecharunt"
+    },
+    {
+      "id": "pelipper"
+    },
+    {
+      "id": "perrserker"
+    },
+    {
+      "id": "persian"
+    },
+    {
+      "id": "petilil"
+    },
+    {
+      "id": "phanpy"
+    },
+    {
+      "id": "phantump"
+    },
+    {
+      "id": "pheromosa"
+    },
+    {
+      "id": "phione"
+    },
+    {
+      "id": "pichu"
+    },
+    {
+      "id": "pidgeot"
+    },
+    {
+      "id": "pidgeotto"
+    },
+    {
+      "id": "pidgey"
+    },
+    {
+      "id": "pidove"
+    },
+    {
+      "id": "pignite"
+    },
+    {
+      "id": "pikachu"
+    },
+    {
+      "id": "pikipek"
+    },
+    {
+      "id": "piloswine"
+    },
+    {
+      "id": "pincurchin"
+    },
+    {
+      "id": "pineco"
+    },
+    {
+      "id": "pinsir"
+    },
+    {
+      "id": "piplup"
+    },
+    {
+      "id": "plusle"
+    },
+    {
+      "id": "poipole"
+    },
+    {
+      "id": "politoed"
+    },
+    {
+      "id": "poliwag"
+    },
+    {
+      "id": "poliwhirl"
+    },
+    {
+      "id": "poliwrath"
+    },
+    {
+      "id": "poltchageist"
+    },
+    {
+      "id": "polteageist"
+    },
+    {
+      "id": "ponyta"
+    },
+    {
+      "id": "poochyena"
+    },
+    {
+      "id": "popplio"
+    },
+    {
+      "id": "porygon"
+    },
+    {
+      "id": "porygon-z"
+    },
+    {
+      "id": "porygon2"
+    },
+    {
+      "id": "primarina"
+    },
+    {
+      "id": "primeape"
+    },
+    {
+      "id": "prinplup"
+    },
+    {
+      "id": "probopass"
+    },
+    {
+      "id": "psyduck"
+    },
+    {
+      "id": "pumpkaboo"
+    },
+    {
+      "id": "pupitar"
+    },
+    {
+      "id": "purrloin"
+    },
+    {
+      "id": "purugly"
+    },
+    {
+      "id": "pyroar"
+    },
+    {
+      "id": "pyukumuku"
+    },
+    {
+      "id": "quagsire"
+    },
+    {
+      "id": "quaquaval"
+    },
+    {
+      "id": "quaxly"
+    },
+    {
+      "id": "quaxwell"
+    },
+    {
+      "id": "quilava"
+    },
+    {
+      "id": "quilladin"
+    },
+    {
+      "id": "qwilfish"
+    },
+    {
+      "id": "raboot"
+    },
+    {
+      "id": "rabsca"
+    },
+    {
+      "id": "raging-bolt"
+    },
+    {
+      "id": "raichu"
+    },
+    {
+      "id": "raikou"
+    },
+    {
+      "id": "ralts"
+    },
+    {
+      "id": "rampardos"
+    },
+    {
+      "id": "rapidash"
+    },
+    {
+      "id": "raticate"
+    },
+    {
+      "id": "rattata"
+    },
+    {
+      "id": "rayquaza"
+    },
+    {
+      "id": "regice"
+    },
+    {
+      "id": "regidrago"
+    },
+    {
+      "id": "regieleki"
+    },
+    {
+      "id": "regigigas"
+    },
+    {
+      "id": "regirock"
+    },
+    {
+      "id": "registeel"
+    },
+    {
+      "id": "relicanth"
+    },
+    {
+      "id": "rellor"
+    },
+    {
+      "id": "remoraid"
+    },
+    {
+      "id": "reshiram"
+    },
+    {
+      "id": "reuniclus"
+    },
+    {
+      "id": "revavroom"
+    },
+    {
+      "id": "rhydon"
+    },
+    {
+      "id": "rhyhorn"
+    },
+    {
+      "id": "rhyperior"
+    },
+    {
+      "id": "ribombee"
+    },
+    {
+      "id": "rillaboom"
+    },
+    {
+      "id": "riolu"
+    },
+    {
+      "id": "roaring-moon"
+    },
+    {
+      "id": "rockruff"
+    },
+    {
+      "id": "roggenrola"
+    },
+    {
+      "id": "rolycoly"
+    },
+    {
+      "id": "rookidee"
+    },
+    {
+      "id": "roselia"
+    },
+    {
+      "id": "roserade"
+    },
+    {
+      "id": "rotom"
+    },
+    {
+      "id": "rowlet"
+    },
+    {
+      "id": "rufflet"
+    },
+    {
+      "id": "runerigus"
+    },
+    {
+      "id": "sableye"
+    },
+    {
+      "id": "salamence"
+    },
+    {
+      "id": "salandit"
+    },
+    {
+      "id": "salazzle"
+    },
+    {
+      "id": "samurott"
+    },
+    {
+      "id": "sandaconda"
+    },
+    {
+      "id": "sandile"
+    },
+    {
+      "id": "sandshrew"
+    },
+    {
+      "id": "sandslash"
+    },
+    {
+      "id": "sandy-shocks"
+    },
+    {
+      "id": "sandygast"
+    },
+    {
+      "id": "sawk"
+    },
+    {
+      "id": "sawsbuck"
+    },
+    {
+      "id": "scatterbug"
+    },
+    {
+      "id": "sceptile"
+    },
+    {
+      "id": "scizor"
+    },
+    {
+      "id": "scolipede"
+    },
+    {
+      "id": "scorbunny"
+    },
+    {
+      "id": "scovillain"
+    },
+    {
+      "id": "scrafty"
+    },
+    {
+      "id": "scraggy"
+    },
+    {
+      "id": "scream-tail"
+    },
+    {
+      "id": "scyther"
+    },
+    {
+      "id": "seadra"
+    },
+    {
+      "id": "seaking"
+    },
+    {
+      "id": "sealeo"
+    },
+    {
+      "id": "seedot"
+    },
+    {
+      "id": "seel"
+    },
+    {
+      "id": "seismitoad"
+    },
+    {
+      "id": "sentret"
+    },
+    {
+      "id": "serperior"
+    },
+    {
+      "id": "servine"
+    },
+    {
+      "id": "seviper"
+    },
+    {
+      "id": "sewaddle"
+    },
+    {
+      "id": "sharpedo"
+    },
+    {
+      "id": "shaymin"
+    },
+    {
+      "id": "shedinja"
+    },
+    {
+      "id": "shelgon"
+    },
+    {
+      "id": "shellder"
+    },
+    {
+      "id": "shellos"
+    },
+    {
+      "id": "shelmet"
+    },
+    {
+      "id": "shieldon"
+    },
+    {
+      "id": "shiftry"
+    },
+    {
+      "id": "shiinotic"
+    },
+    {
+      "id": "shinx"
+    },
+    {
+      "id": "shroodle"
+    },
+    {
+      "id": "shroomish"
+    },
+    {
+      "id": "shuckle"
+    },
+    {
+      "id": "shuppet"
+    },
+    {
+      "id": "sigilyph"
+    },
+    {
+      "id": "silcoon"
+    },
+    {
+      "id": "silicobra"
+    },
+    {
+      "id": "silvally"
+    },
+    {
+      "id": "simipour"
+    },
+    {
+      "id": "simisage"
+    },
+    {
+      "id": "simisear"
+    },
+    {
+      "id": "sinistcha"
+    },
+    {
+      "id": "sinistea"
+    },
+    {
+      "id": "sirfetchd"
+    },
+    {
+      "id": "sizzlipede"
+    },
+    {
+      "id": "skarmory"
+    },
+    {
+      "id": "skeledirge"
+    },
+    {
+      "id": "skiddo"
+    },
+    {
+      "id": "skiploom"
+    },
+    {
+      "id": "skitty"
+    },
+    {
+      "id": "skorupi"
+    },
+    {
+      "id": "skrelp"
+    },
+    {
+      "id": "skuntank"
+    },
+    {
+      "id": "skwovet"
+    },
+    {
+      "id": "slaking"
+    },
+    {
+      "id": "slakoth"
+    },
+    {
+      "id": "sliggoo"
+    },
+    {
+      "id": "slither-wing"
+    },
+    {
+      "id": "slowbro"
+    },
+    {
+      "id": "slowking"
+    },
+    {
+      "id": "slowpoke"
+    },
+    {
+      "id": "slugma"
+    },
+    {
+      "id": "slurpuff"
+    },
+    {
+      "id": "smeargle"
+    },
+    {
+      "id": "smoliv"
+    },
+    {
+      "id": "smoochum"
+    },
+    {
+      "id": "sneasel"
+    },
+    {
+      "id": "sneasler"
+    },
+    {
+      "id": "snivy"
+    },
+    {
+      "id": "snom"
+    },
+    {
+      "id": "snorlax"
+    },
+    {
+      "id": "snorunt"
+    },
+    {
+      "id": "snover"
+    },
+    {
+      "id": "snubbull"
+    },
+    {
+      "id": "sobble"
+    },
+    {
+      "id": "solgaleo"
+    },
+    {
+      "id": "solosis"
+    },
+    {
+      "id": "solrock"
+    },
+    {
+      "id": "spearow"
+    },
+    {
+      "id": "spectrier"
+    },
+    {
+      "id": "spewpa"
+    },
+    {
+      "id": "spheal"
+    },
+    {
+      "id": "spidops"
+    },
+    {
+      "id": "spinarak"
+    },
+    {
+      "id": "spinda"
+    },
+    {
+      "id": "spiritomb"
+    },
+    {
+      "id": "spoink"
+    },
+    {
+      "id": "sprigatito"
+    },
+    {
+      "id": "spritzee"
+    },
+    {
+      "id": "squawkabilly"
+    },
+    {
+      "id": "squirtle"
+    },
+    {
+      "id": "stakataka"
+    },
+    {
+      "id": "stantler"
+    },
+    {
+      "id": "staraptor"
+    },
+    {
+      "id": "staravia"
+    },
+    {
+      "id": "starly"
+    },
+    {
+      "id": "starmie"
+    },
+    {
+      "id": "staryu"
+    },
+    {
+      "id": "steelix"
+    },
+    {
+      "id": "steenee"
+    },
+    {
+      "id": "stonjourner"
+    },
+    {
+      "id": "stoutland"
+    },
+    {
+      "id": "stufful"
+    },
+    {
+      "id": "stunfisk"
+    },
+    {
+      "id": "stunky"
+    },
+    {
+      "id": "sudowoodo"
+    },
+    {
+      "id": "suicune"
+    },
+    {
+      "id": "sunflora"
+    },
+    {
+      "id": "sunkern"
+    },
+    {
+      "id": "surskit"
+    },
+    {
+      "id": "swablu"
+    },
+    {
+      "id": "swadloon"
+    },
+    {
+      "id": "swalot"
+    },
+    {
+      "id": "swampert"
+    },
+    {
+      "id": "swanna"
+    },
+    {
+      "id": "swellow"
+    },
+    {
+      "id": "swinub"
+    },
+    {
+      "id": "swirlix"
+    },
+    {
+      "id": "swoobat"
+    },
+    {
+      "id": "sylveon"
+    },
+    {
+      "id": "tadbulb"
+    },
+    {
+      "id": "taillow"
+    },
+    {
+      "id": "talonflame"
+    },
+    {
+      "id": "tandemaus"
+    },
+    {
+      "id": "tangela"
+    },
+    {
+      "id": "tangrowth"
+    },
+    {
+      "id": "tapu-bulu"
+    },
+    {
+      "id": "tapu-fini"
+    },
+    {
+      "id": "tapu-koko"
+    },
+    {
+      "id": "tapu-lele"
+    },
+    {
+      "id": "tarountula"
+    },
+    {
+      "id": "tatsugiri"
+    },
+    {
+      "id": "tauros"
+    },
+    {
+      "id": "teddiursa"
+    },
+    {
+      "id": "tentacool"
+    },
+    {
+      "id": "tentacruel"
+    },
+    {
+      "id": "tepig"
+    },
+    {
+      "id": "terapagos"
+    },
+    {
+      "id": "terrakion"
+    },
+    {
+      "id": "thievul"
+    },
+    {
+      "id": "throh"
+    },
+    {
+      "id": "thundurus"
+    },
+    {
+      "id": "thwackey"
+    },
+    {
+      "id": "timburr"
+    },
+    {
+      "id": "ting-lu"
+    },
+    {
+      "id": "tinkatink"
+    },
+    {
+      "id": "tinkaton"
+    },
+    {
+      "id": "tinkatuff"
+    },
+    {
+      "id": "tirtouga"
+    },
+    {
+      "id": "toedscool"
+    },
+    {
+      "id": "toedscruel"
+    },
+    {
+      "id": "togedemaru"
+    },
+    {
+      "id": "togekiss"
+    },
+    {
+      "id": "togepi"
+    },
+    {
+      "id": "togetic"
+    },
+    {
+      "id": "torchic"
+    },
+    {
+      "id": "torkoal"
+    },
+    {
+      "id": "tornadus"
+    },
+    {
+      "id": "torracat"
+    },
+    {
+      "id": "torterra"
+    },
+    {
+      "id": "totodile"
+    },
+    {
+      "id": "toucannon"
+    },
+    {
+      "id": "toxapex"
+    },
+    {
+      "id": "toxel"
+    },
+    {
+      "id": "toxicroak"
+    },
+    {
+      "id": "toxtricity"
+    },
+    {
+      "id": "tranquill"
+    },
+    {
+      "id": "trapinch"
+    },
+    {
+      "id": "treecko"
+    },
+    {
+      "id": "trevenant"
+    },
+    {
+      "id": "tropius"
+    },
+    {
+      "id": "trubbish"
+    },
+    {
+      "id": "trumbeak"
+    },
+    {
+      "id": "tsareena"
+    },
+    {
+      "id": "turtonator"
+    },
+    {
+      "id": "turtwig"
+    },
+    {
+      "id": "tympole"
+    },
+    {
+      "id": "tynamo"
+    },
+    {
+      "id": "type-null"
+    },
+    {
+      "id": "typhlosion"
+    },
+    {
+      "id": "tyranitar"
+    },
+    {
+      "id": "tyrantrum"
+    },
+    {
+      "id": "tyrogue"
+    },
+    {
+      "id": "tyrunt"
+    },
+    {
+      "id": "umbreon"
+    },
+    {
+      "id": "unfezant"
+    },
+    {
+      "id": "unown"
+    },
+    {
+      "id": "ursaluna"
+    },
+    {
+      "id": "ursaring"
+    },
+    {
+      "id": "urshifu"
+    },
+    {
+      "id": "uxie"
+    },
+    {
+      "id": "vanillish"
+    },
+    {
+      "id": "vanillite"
+    },
+    {
+      "id": "vanilluxe"
+    },
+    {
+      "id": "vaporeon"
+    },
+    {
+      "id": "varoom"
+    },
+    {
+      "id": "veluza"
+    },
+    {
+      "id": "venipede"
+    },
+    {
+      "id": "venomoth"
+    },
+    {
+      "id": "venonat"
+    },
+    {
+      "id": "venusaur"
+    },
+    {
+      "id": "vespiquen"
+    },
+    {
+      "id": "vibrava"
+    },
+    {
+      "id": "victini"
+    },
+    {
+      "id": "victreebel"
+    },
+    {
+      "id": "vigoroth"
+    },
+    {
+      "id": "vikavolt"
+    },
+    {
+      "id": "vileplume"
+    },
+    {
+      "id": "virizion"
+    },
+    {
+      "id": "vivillon"
+    },
+    {
+      "id": "volbeat"
+    },
+    {
+      "id": "volcanion"
+    },
+    {
+      "id": "volcarona"
+    },
+    {
+      "id": "voltorb"
+    },
+    {
+      "id": "vullaby"
+    },
+    {
+      "id": "vulpix"
+    },
+    {
+      "id": "wailmer"
+    },
+    {
+      "id": "wailord"
+    },
+    {
+      "id": "walking-wake"
+    },
+    {
+      "id": "walrein"
+    },
+    {
+      "id": "wartortle"
+    },
+    {
+      "id": "watchog"
+    },
+    {
+      "id": "wattrel"
+    },
+    {
+      "id": "weavile"
+    },
+    {
+      "id": "weedle"
+    },
+    {
+      "id": "weepinbell"
+    },
+    {
+      "id": "weezing"
+    },
+    {
+      "id": "whimsicott"
+    },
+    {
+      "id": "whirlipede"
+    },
+    {
+      "id": "whiscash"
+    },
+    {
+      "id": "whismur"
+    },
+    {
+      "id": "wigglytuff"
+    },
+    {
+      "id": "wiglett"
+    },
+    {
+      "id": "wimpod"
+    },
+    {
+      "id": "wingull"
+    },
+    {
+      "id": "wishiwashi"
+    },
+    {
+      "id": "wo-chien"
+    },
+    {
+      "id": "wobbuffet"
+    },
+    {
+      "id": "woobat"
+    },
+    {
+      "id": "wooloo"
+    },
+    {
+      "id": "wooper"
+    },
+    {
+      "id": "wormadam"
+    },
+    {
+      "id": "wugtrio"
+    },
+    {
+      "id": "wurmple"
+    },
+    {
+      "id": "wynaut"
+    },
+    {
+      "id": "wyrdeer"
+    },
+    {
+      "id": "xatu"
+    },
+    {
+      "id": "xerneas"
+    },
+    {
+      "id": "xurkitree"
+    },
+    {
+      "id": "yamask"
+    },
+    {
+      "id": "yamper"
+    },
+    {
+      "id": "yanma"
+    },
+    {
+      "id": "yanmega"
+    },
+    {
+      "id": "yungoos"
+    },
+    {
+      "id": "yveltal"
+    },
+    {
+      "id": "zacian"
+    },
+    {
+      "id": "zamazenta"
+    },
+    {
+      "id": "zangoose"
+    },
+    {
+      "id": "zapdos"
+    },
+    {
+      "id": "zarude"
+    },
+    {
+      "id": "zebstrika"
+    },
+    {
+      "id": "zekrom"
+    },
+    {
+      "id": "zeraora"
+    },
+    {
+      "id": "zigzagoon"
+    },
+    {
+      "id": "zoroark"
+    },
+    {
+      "id": "zorua"
+    },
+    {
+      "id": "zubat"
+    },
+    {
+      "id": "zweilous"
+    },
+    {
+      "id": "zygarde"
+    }
+  ],
+  "schemaVersion": 1
+}

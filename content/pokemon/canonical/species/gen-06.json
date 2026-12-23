@@ -1,0 +1,1642 @@
+{
+  "family": "species",
+  "generation": 6,
+  "records": {
+    "aegislash": {
+      "baseExperience": 234,
+      "baseFriendship": 70,
+      "catchRate": 45,
+      "defaultFormKey": "aegislash",
+      "dexNumber": 681,
+      "formKeys": [
+        "aegislash"
+      ],
+      "genderRatio": {
+        "female": 0.5,
+        "male": 0.5
+      },
+      "generation": 6,
+      "growthRate": "medium-fast",
+      "id": "aegislash",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Aegislash"
+    },
+    "amaura": {
+      "baseExperience": 72,
+      "baseFriendship": 70,
+      "catchRate": 45,
+      "defaultFormKey": "amaura",
+      "dexNumber": 698,
+      "formKeys": [
+        "amaura"
+      ],
+      "genderRatio": {
+        "female": 0.125,
+        "male": 0.875
+      },
+      "generation": 6,
+      "growthRate": "medium-fast",
+      "id": "amaura",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Amaura"
+    },
+    "aromatisse": {
+      "baseExperience": 162,
+      "baseFriendship": 70,
+      "catchRate": 140,
+      "defaultFormKey": "aromatisse",
+      "dexNumber": 683,
+      "formKeys": [
+        "aromatisse"
+      ],
+      "genderRatio": {
+        "female": 0.5,
+        "male": 0.5
+      },
+      "generation": 6,
+      "growthRate": "medium-fast",
+      "id": "aromatisse",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Aromatisse"
+    },
+    "aurorus": {
+      "baseExperience": 104,
+      "baseFriendship": 70,
+      "catchRate": 45,
+      "defaultFormKey": "aurorus",
+      "dexNumber": 699,
+      "formKeys": [
+        "aurorus"
+      ],
+      "genderRatio": {
+        "female": 0.125,
+        "male": 0.875
+      },
+      "generation": 6,
+      "growthRate": "medium-fast",
+      "id": "aurorus",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Aurorus"
+    },
+    "avalugg": {
+      "baseExperience": 180,
+      "baseFriendship": 70,
+      "catchRate": 55,
+      "defaultFormKey": "avalugg",
+      "dexNumber": 713,
+      "formKeys": [
+        "avalugg"
+      ],
+      "genderRatio": {
+        "female": 0.5,
+        "male": 0.5
+      },
+      "generation": 6,
+      "growthRate": "medium-fast",
+      "id": "avalugg",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Avalugg"
+    },
+    "barbaracle": {
+      "baseExperience": 175,
+      "baseFriendship": 70,
+      "catchRate": 45,
+      "defaultFormKey": "barbaracle",
+      "dexNumber": 689,
+      "formKeys": [
+        "barbaracle"
+      ],
+      "genderRatio": {
+        "female": 0.5,
+        "male": 0.5
+      },
+      "generation": 6,
+      "growthRate": "medium-fast",
+      "id": "barbaracle",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Barbaracle"
+    },
+    "bergmite": {
+      "baseExperience": 61,
+      "baseFriendship": 70,
+      "catchRate": 190,
+      "defaultFormKey": "bergmite",
+      "dexNumber": 712,
+      "formKeys": [
+        "bergmite"
+      ],
+      "genderRatio": {
+        "female": 0.5,
+        "male": 0.5
+      },
+      "generation": 6,
+      "growthRate": "medium-fast",
+      "id": "bergmite",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Bergmite"
+    },
+    "binacle": {
+      "baseExperience": 61,
+      "baseFriendship": 70,
+      "catchRate": 120,
+      "defaultFormKey": "binacle",
+      "dexNumber": 688,
+      "formKeys": [
+        "binacle"
+      ],
+      "genderRatio": {
+        "female": 0.5,
+        "male": 0.5
+      },
+      "generation": 6,
+      "growthRate": "medium-fast",
+      "id": "binacle",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Binacle"
+    },
+    "braixen": {
+      "baseExperience": 143,
+      "baseFriendship": 70,
+      "catchRate": 45,
+      "defaultFormKey": "braixen",
+      "dexNumber": 654,
+      "formKeys": [
+        "braixen"
+      ],
+      "genderRatio": {
+        "female": 0.125,
+        "male": 0.875
+      },
+      "generation": 6,
+      "growthRate": "medium-slow",
+      "id": "braixen",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Braixen"
+    },
+    "bunnelby": {
+      "baseExperience": 47,
+      "baseFriendship": 70,
+      "catchRate": 255,
+      "defaultFormKey": "bunnelby",
+      "dexNumber": 659,
+      "formKeys": [
+        "bunnelby"
+      ],
+      "genderRatio": {
+        "female": 0.5,
+        "male": 0.5
+      },
+      "generation": 6,
+      "growthRate": "medium-fast",
+      "id": "bunnelby",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Bunnelby"
+    },
+    "carbink": {
+      "baseExperience": 100,
+      "baseFriendship": 70,
+      "catchRate": 60,
+      "defaultFormKey": "carbink",
+      "dexNumber": 703,
+      "formKeys": [
+        "carbink"
+      ],
+      "genderRatio": null,
+      "generation": 6,
+      "growthRate": "slow",
+      "id": "carbink",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Carbink"
+    },
+    "chesnaught": {
+      "baseExperience": 239,
+      "baseFriendship": 70,
+      "catchRate": 45,
+      "defaultFormKey": "chesnaught",
+      "dexNumber": 652,
+      "formKeys": [
+        "chesnaught"
+      ],
+      "genderRatio": {
+        "female": 0.125,
+        "male": 0.875
+      },
+      "generation": 6,
+      "growthRate": "medium-slow",
+      "id": "chesnaught",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Chesnaught"
+    },
+    "chespin": {
+      "baseExperience": 63,
+      "baseFriendship": 70,
+      "catchRate": 45,
+      "defaultFormKey": "chespin",
+      "dexNumber": 650,
+      "formKeys": [
+        "chespin"
+      ],
+      "genderRatio": {
+        "female": 0.125,
+        "male": 0.875
+      },
+      "generation": 6,
+      "growthRate": "medium-slow",
+      "id": "chespin",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Chespin"
+    },
+    "clauncher": {
+      "baseExperience": 66,
+      "baseFriendship": 70,
+      "catchRate": 225,
+      "defaultFormKey": "clauncher",
+      "dexNumber": 692,
+      "formKeys": [
+        "clauncher"
+      ],
+      "genderRatio": {
+        "female": 0.5,
+        "male": 0.5
+      },
+      "generation": 6,
+      "growthRate": "slow",
+      "id": "clauncher",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Clauncher"
+    },
+    "clawitzer": {
+      "baseExperience": 100,
+      "baseFriendship": 70,
+      "catchRate": 55,
+      "defaultFormKey": "clawitzer",
+      "dexNumber": 693,
+      "formKeys": [
+        "clawitzer"
+      ],
+      "genderRatio": {
+        "female": 0.5,
+        "male": 0.5
+      },
+      "generation": 6,
+      "growthRate": "slow",
+      "id": "clawitzer",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Clawitzer"
+    },
+    "dedenne": {
+      "baseExperience": 151,
+      "baseFriendship": 70,
+      "catchRate": 180,
+      "defaultFormKey": "dedenne",
+      "dexNumber": 702,
+      "formKeys": [
+        "dedenne"
+      ],
+      "genderRatio": {
+        "female": 0.5,
+        "male": 0.5
+      },
+      "generation": 6,
+      "growthRate": "medium-fast",
+      "id": "dedenne",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Dedenne"
+    },
+    "delphox": {
+      "baseExperience": 240,
+      "baseFriendship": 70,
+      "catchRate": 45,
+      "defaultFormKey": "delphox",
+      "dexNumber": 655,
+      "formKeys": [
+        "delphox"
+      ],
+      "genderRatio": {
+        "female": 0.125,
+        "male": 0.875
+      },
+      "generation": 6,
+      "growthRate": "medium-slow",
+      "id": "delphox",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Delphox"
+    },
+    "diancie": {
+      "baseExperience": 270,
+      "baseFriendship": 70,
+      "catchRate": 3,
+      "defaultFormKey": "diancie",
+      "dexNumber": 719,
+      "formKeys": [
+        "diancie"
+      ],
+      "genderRatio": null,
+      "generation": 6,
+      "growthRate": "slow",
+      "id": "diancie",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": true,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Diancie"
+    },
+    "diggersby": {
+      "baseExperience": 148,
+      "baseFriendship": 70,
+      "catchRate": 127,
+      "defaultFormKey": "diggersby",
+      "dexNumber": 660,
+      "formKeys": [
+        "diggersby"
+      ],
+      "genderRatio": {
+        "female": 0.5,
+        "male": 0.5
+      },
+      "generation": 6,
+      "growthRate": "medium-fast",
+      "id": "diggersby",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Diggersby"
+    },
+    "doublade": {
+      "baseExperience": 157,
+      "baseFriendship": 70,
+      "catchRate": 90,
+      "defaultFormKey": "doublade",
+      "dexNumber": 680,
+      "formKeys": [
+        "doublade"
+      ],
+      "genderRatio": {
+        "female": 0.5,
+        "male": 0.5
+      },
+      "generation": 6,
+      "growthRate": "medium-fast",
+      "id": "doublade",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Doublade"
+    },
+    "dragalge": {
+      "baseExperience": 173,
+      "baseFriendship": 70,
+      "catchRate": 55,
+      "defaultFormKey": "dragalge",
+      "dexNumber": 691,
+      "formKeys": [
+        "dragalge"
+      ],
+      "genderRatio": {
+        "female": 0.5,
+        "male": 0.5
+      },
+      "generation": 6,
+      "growthRate": "medium-fast",
+      "id": "dragalge",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Dragalge"
+    },
+    "espurr": {
+      "baseExperience": 71,
+      "baseFriendship": 70,
+      "catchRate": 190,
+      "defaultFormKey": "espurr",
+      "dexNumber": 677,
+      "formKeys": [
+        "espurr"
+      ],
+      "genderRatio": {
+        "female": 0.5,
+        "male": 0.5
+      },
+      "generation": 6,
+      "growthRate": "medium-fast",
+      "id": "espurr",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Espurr"
+    },
+    "fennekin": {
+      "baseExperience": 61,
+      "baseFriendship": 70,
+      "catchRate": 45,
+      "defaultFormKey": "fennekin",
+      "dexNumber": 653,
+      "formKeys": [
+        "fennekin"
+      ],
+      "genderRatio": {
+        "female": 0.125,
+        "male": 0.875
+      },
+      "generation": 6,
+      "growthRate": "medium-slow",
+      "id": "fennekin",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Fennekin"
+    },
+    "flabebe": {
+      "baseExperience": 61,
+      "baseFriendship": 70,
+      "catchRate": 225,
+      "defaultFormKey": "flabebe",
+      "dexNumber": 669,
+      "formKeys": [
+        "flabebe"
+      ],
+      "genderRatio": {
+        "female": 1,
+        "male": 0
+      },
+      "generation": 6,
+      "growthRate": "medium-fast",
+      "id": "flabebe",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Flabébé"
+    },
+    "fletchinder": {
+      "baseExperience": 134,
+      "baseFriendship": 70,
+      "catchRate": 120,
+      "defaultFormKey": "fletchinder",
+      "dexNumber": 662,
+      "formKeys": [
+        "fletchinder"
+      ],
+      "genderRatio": {
+        "female": 0.5,
+        "male": 0.5
+      },
+      "generation": 6,
+      "growthRate": "medium-slow",
+      "id": "fletchinder",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Fletchinder"
+    },
+    "fletchling": {
+      "baseExperience": 56,
+      "baseFriendship": 70,
+      "catchRate": 255,
+      "defaultFormKey": "fletchling",
+      "dexNumber": 661,
+      "formKeys": [
+        "fletchling"
+      ],
+      "genderRatio": {
+        "female": 0.5,
+        "male": 0.5
+      },
+      "generation": 6,
+      "growthRate": "medium-slow",
+      "id": "fletchling",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Fletchling"
+    },
+    "floette": {
+      "baseExperience": 130,
+      "baseFriendship": 70,
+      "catchRate": 120,
+      "defaultFormKey": "floette",
+      "dexNumber": 670,
+      "formKeys": [
+        "floette"
+      ],
+      "genderRatio": {
+        "female": 1,
+        "male": 0
+      },
+      "generation": 6,
+      "growthRate": "medium-fast",
+      "id": "floette",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Floette"
+    },
+    "florges": {
+      "baseExperience": 248,
+      "baseFriendship": 70,
+      "catchRate": 45,
+      "defaultFormKey": "florges",
+      "dexNumber": 671,
+      "formKeys": [
+        "florges"
+      ],
+      "genderRatio": {
+        "female": 1,
+        "male": 0
+      },
+      "generation": 6,
+      "growthRate": "medium-fast",
+      "id": "florges",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Florges"
+    },
+    "froakie": {
+      "baseExperience": 63,
+      "baseFriendship": 70,
+      "catchRate": 45,
+      "defaultFormKey": "froakie",
+      "dexNumber": 656,
+      "formKeys": [
+        "froakie"
+      ],
+      "genderRatio": {
+        "female": 0.125,
+        "male": 0.875
+      },
+      "generation": 6,
+      "growthRate": "medium-slow",
+      "id": "froakie",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Froakie"
+    },
+    "frogadier": {
+      "baseExperience": 142,
+      "baseFriendship": 70,
+      "catchRate": 45,
+      "defaultFormKey": "frogadier",
+      "dexNumber": 657,
+      "formKeys": [
+        "frogadier"
+      ],
+      "genderRatio": {
+        "female": 0.125,
+        "male": 0.875
+      },
+      "generation": 6,
+      "growthRate": "medium-slow",
+      "id": "frogadier",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Frogadier"
+    },
+    "furfrou": {
+      "baseExperience": 165,
+      "baseFriendship": 70,
+      "catchRate": 160,
+      "defaultFormKey": "furfrou",
+      "dexNumber": 676,
+      "formKeys": [
+        "furfrou"
+      ],
+      "genderRatio": {
+        "female": 0.5,
+        "male": 0.5
+      },
+      "generation": 6,
+      "growthRate": "medium-fast",
+      "id": "furfrou",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Furfrou"
+    },
+    "gogoat": {
+      "baseExperience": 186,
+      "baseFriendship": 70,
+      "catchRate": 45,
+      "defaultFormKey": "gogoat",
+      "dexNumber": 673,
+      "formKeys": [
+        "gogoat"
+      ],
+      "genderRatio": {
+        "female": 0.5,
+        "male": 0.5
+      },
+      "generation": 6,
+      "growthRate": "medium-fast",
+      "id": "gogoat",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Gogoat"
+    },
+    "goodra": {
+      "baseExperience": 270,
+      "baseFriendship": 35,
+      "catchRate": 45,
+      "defaultFormKey": "goodra",
+      "dexNumber": 706,
+      "formKeys": [
+        "goodra"
+      ],
+      "genderRatio": {
+        "female": 0.5,
+        "male": 0.5
+      },
+      "generation": 6,
+      "growthRate": "slow",
+      "id": "goodra",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Goodra"
+    },
+    "goomy": {
+      "baseExperience": 60,
+      "baseFriendship": 35,
+      "catchRate": 45,
+      "defaultFormKey": "goomy",
+      "dexNumber": 704,
+      "formKeys": [
+        "goomy"
+      ],
+      "genderRatio": {
+        "female": 0.5,
+        "male": 0.5
+      },
+      "generation": 6,
+      "growthRate": "slow",
+      "id": "goomy",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Goomy"
+    },
+    "gourgeist": {
+      "baseExperience": 173,
+      "baseFriendship": 70,
+      "catchRate": 60,
+      "defaultFormKey": "gourgeist",
+      "dexNumber": 711,
+      "formKeys": [
+        "gourgeist"
+      ],
+      "genderRatio": {
+        "female": 0.5,
+        "male": 0.5
+      },
+      "generation": 6,
+      "growthRate": "medium-fast",
+      "id": "gourgeist",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Gourgeist"
+    },
+    "greninja": {
+      "baseExperience": 239,
+      "baseFriendship": 70,
+      "catchRate": 45,
+      "defaultFormKey": "greninja",
+      "dexNumber": 658,
+      "formKeys": [
+        "greninja"
+      ],
+      "genderRatio": {
+        "female": 0.125,
+        "male": 0.875
+      },
+      "generation": 6,
+      "growthRate": "medium-slow",
+      "id": "greninja",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Greninja"
+    },
+    "hawlucha": {
+      "baseExperience": 175,
+      "baseFriendship": 70,
+      "catchRate": 100,
+      "defaultFormKey": "hawlucha",
+      "dexNumber": 701,
+      "formKeys": [
+        "hawlucha"
+      ],
+      "genderRatio": {
+        "female": 0.5,
+        "male": 0.5
+      },
+      "generation": 6,
+      "growthRate": "medium-fast",
+      "id": "hawlucha",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Hawlucha"
+    },
+    "heliolisk": {
+      "baseExperience": 168,
+      "baseFriendship": 70,
+      "catchRate": 75,
+      "defaultFormKey": "heliolisk",
+      "dexNumber": 695,
+      "formKeys": [
+        "heliolisk"
+      ],
+      "genderRatio": {
+        "female": 0.5,
+        "male": 0.5
+      },
+      "generation": 6,
+      "growthRate": "medium-fast",
+      "id": "heliolisk",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Heliolisk"
+    },
+    "helioptile": {
+      "baseExperience": 58,
+      "baseFriendship": 70,
+      "catchRate": 190,
+      "defaultFormKey": "helioptile",
+      "dexNumber": 694,
+      "formKeys": [
+        "helioptile"
+      ],
+      "genderRatio": {
+        "female": 0.5,
+        "male": 0.5
+      },
+      "generation": 6,
+      "growthRate": "medium-fast",
+      "id": "helioptile",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Helioptile"
+    },
+    "honedge": {
+      "baseExperience": 65,
+      "baseFriendship": 70,
+      "catchRate": 180,
+      "defaultFormKey": "honedge",
+      "dexNumber": 679,
+      "formKeys": [
+        "honedge"
+      ],
+      "genderRatio": {
+        "female": 0.5,
+        "male": 0.5
+      },
+      "generation": 6,
+      "growthRate": "medium-fast",
+      "id": "honedge",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Honedge"
+    },
+    "hoopa": {
+      "baseExperience": 270,
+      "baseFriendship": 100,
+      "catchRate": 3,
+      "defaultFormKey": "hoopa",
+      "dexNumber": 720,
+      "formKeys": [
+        "hoopa"
+      ],
+      "genderRatio": null,
+      "generation": 6,
+      "growthRate": "slow",
+      "id": "hoopa",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": true,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Hoopa"
+    },
+    "inkay": {
+      "baseExperience": 58,
+      "baseFriendship": 70,
+      "catchRate": 190,
+      "defaultFormKey": "inkay",
+      "dexNumber": 686,
+      "formKeys": [
+        "inkay"
+      ],
+      "genderRatio": {
+        "female": 0.5,
+        "male": 0.5
+      },
+      "generation": 6,
+      "growthRate": "medium-fast",
+      "id": "inkay",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Inkay"
+    },
+    "klefki": {
+      "baseExperience": 165,
+      "baseFriendship": 70,
+      "catchRate": 75,
+      "defaultFormKey": "klefki",
+      "dexNumber": 707,
+      "formKeys": [
+        "klefki"
+      ],
+      "genderRatio": {
+        "female": 0.5,
+        "male": 0.5
+      },
+      "generation": 6,
+      "growthRate": "fast",
+      "id": "klefki",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Klefki"
+    },
+    "litleo": {
+      "baseExperience": 74,
+      "baseFriendship": 70,
+      "catchRate": 220,
+      "defaultFormKey": "litleo",
+      "dexNumber": 667,
+      "formKeys": [
+        "litleo"
+      ],
+      "genderRatio": {
+        "female": 0.875,
+        "male": 0.125
+      },
+      "generation": 6,
+      "growthRate": "medium-slow",
+      "id": "litleo",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Litleo"
+    },
+    "malamar": {
+      "baseExperience": 169,
+      "baseFriendship": 70,
+      "catchRate": 80,
+      "defaultFormKey": "malamar",
+      "dexNumber": 687,
+      "formKeys": [
+        "malamar"
+      ],
+      "genderRatio": {
+        "female": 0.5,
+        "male": 0.5
+      },
+      "generation": 6,
+      "growthRate": "medium-fast",
+      "id": "malamar",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Malamar"
+    },
+    "meowstic": {
+      "baseExperience": 163,
+      "baseFriendship": 70,
+      "catchRate": 75,
+      "defaultFormKey": "meowstic",
+      "dexNumber": 678,
+      "formKeys": [
+        "meowstic"
+      ],
+      "genderRatio": {
+        "female": 0.5,
+        "male": 0.5
+      },
+      "generation": 6,
+      "growthRate": "medium-fast",
+      "id": "meowstic",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Meowstic"
+    },
+    "noibat": {
+      "baseExperience": 49,
+      "baseFriendship": 70,
+      "catchRate": 190,
+      "defaultFormKey": "noibat",
+      "dexNumber": 714,
+      "formKeys": [
+        "noibat"
+      ],
+      "genderRatio": {
+        "female": 0.5,
+        "male": 0.5
+      },
+      "generation": 6,
+      "growthRate": "medium-fast",
+      "id": "noibat",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Noibat"
+    },
+    "noivern": {
+      "baseExperience": 187,
+      "baseFriendship": 70,
+      "catchRate": 45,
+      "defaultFormKey": "noivern",
+      "dexNumber": 715,
+      "formKeys": [
+        "noivern"
+      ],
+      "genderRatio": {
+        "female": 0.5,
+        "male": 0.5
+      },
+      "generation": 6,
+      "growthRate": "medium-fast",
+      "id": "noivern",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Noivern"
+    },
+    "pancham": {
+      "baseExperience": 70,
+      "baseFriendship": 70,
+      "catchRate": 220,
+      "defaultFormKey": "pancham",
+      "dexNumber": 674,
+      "formKeys": [
+        "pancham"
+      ],
+      "genderRatio": {
+        "female": 0.5,
+        "male": 0.5
+      },
+      "generation": 6,
+      "growthRate": "medium-fast",
+      "id": "pancham",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Pancham"
+    },
+    "pangoro": {
+      "baseExperience": 173,
+      "baseFriendship": 70,
+      "catchRate": 65,
+      "defaultFormKey": "pangoro",
+      "dexNumber": 675,
+      "formKeys": [
+        "pangoro"
+      ],
+      "genderRatio": {
+        "female": 0.5,
+        "male": 0.5
+      },
+      "generation": 6,
+      "growthRate": "medium-fast",
+      "id": "pangoro",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Pangoro"
+    },
+    "phantump": {
+      "baseExperience": 62,
+      "baseFriendship": 70,
+      "catchRate": 120,
+      "defaultFormKey": "phantump",
+      "dexNumber": 708,
+      "formKeys": [
+        "phantump"
+      ],
+      "genderRatio": {
+        "female": 0.5,
+        "male": 0.5
+      },
+      "generation": 6,
+      "growthRate": "medium-fast",
+      "id": "phantump",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Phantump"
+    },
+    "pumpkaboo": {
+      "baseExperience": 67,
+      "baseFriendship": 70,
+      "catchRate": 120,
+      "defaultFormKey": "pumpkaboo",
+      "dexNumber": 710,
+      "formKeys": [
+        "pumpkaboo"
+      ],
+      "genderRatio": {
+        "female": 0.5,
+        "male": 0.5
+      },
+      "generation": 6,
+      "growthRate": "medium-fast",
+      "id": "pumpkaboo",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Pumpkaboo"
+    },
+    "pyroar": {
+      "baseExperience": 177,
+      "baseFriendship": 70,
+      "catchRate": 65,
+      "defaultFormKey": "pyroar",
+      "dexNumber": 668,
+      "formKeys": [
+        "pyroar"
+      ],
+      "genderRatio": {
+        "female": 0.875,
+        "male": 0.125
+      },
+      "generation": 6,
+      "growthRate": "medium-slow",
+      "id": "pyroar",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Pyroar"
+    },
+    "quilladin": {
+      "baseExperience": 142,
+      "baseFriendship": 70,
+      "catchRate": 45,
+      "defaultFormKey": "quilladin",
+      "dexNumber": 651,
+      "formKeys": [
+        "quilladin"
+      ],
+      "genderRatio": {
+        "female": 0.125,
+        "male": 0.875
+      },
+      "generation": 6,
+      "growthRate": "medium-slow",
+      "id": "quilladin",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Quilladin"
+    },
+    "scatterbug": {
+      "baseExperience": 40,
+      "baseFriendship": 70,
+      "catchRate": 255,
+      "defaultFormKey": "scatterbug",
+      "dexNumber": 664,
+      "formKeys": [
+        "scatterbug"
+      ],
+      "genderRatio": {
+        "female": 0.5,
+        "male": 0.5
+      },
+      "generation": 6,
+      "growthRate": "medium-fast",
+      "id": "scatterbug",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Scatterbug"
+    },
+    "skiddo": {
+      "baseExperience": 70,
+      "baseFriendship": 70,
+      "catchRate": 200,
+      "defaultFormKey": "skiddo",
+      "dexNumber": 672,
+      "formKeys": [
+        "skiddo"
+      ],
+      "genderRatio": {
+        "female": 0.5,
+        "male": 0.5
+      },
+      "generation": 6,
+      "growthRate": "medium-fast",
+      "id": "skiddo",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Skiddo"
+    },
+    "skrelp": {
+      "baseExperience": 64,
+      "baseFriendship": 70,
+      "catchRate": 225,
+      "defaultFormKey": "skrelp",
+      "dexNumber": 690,
+      "formKeys": [
+        "skrelp"
+      ],
+      "genderRatio": {
+        "female": 0.5,
+        "male": 0.5
+      },
+      "generation": 6,
+      "growthRate": "medium-fast",
+      "id": "skrelp",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Skrelp"
+    },
+    "sliggoo": {
+      "baseExperience": 158,
+      "baseFriendship": 35,
+      "catchRate": 45,
+      "defaultFormKey": "sliggoo",
+      "dexNumber": 705,
+      "formKeys": [
+        "sliggoo"
+      ],
+      "genderRatio": {
+        "female": 0.5,
+        "male": 0.5
+      },
+      "generation": 6,
+      "growthRate": "slow",
+      "id": "sliggoo",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Sliggoo"
+    },
+    "slurpuff": {
+      "baseExperience": 168,
+      "baseFriendship": 70,
+      "catchRate": 140,
+      "defaultFormKey": "slurpuff",
+      "dexNumber": 685,
+      "formKeys": [
+        "slurpuff"
+      ],
+      "genderRatio": {
+        "female": 0.5,
+        "male": 0.5
+      },
+      "generation": 6,
+      "growthRate": "medium-fast",
+      "id": "slurpuff",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Slurpuff"
+    },
+    "spewpa": {
+      "baseExperience": 75,
+      "baseFriendship": 70,
+      "catchRate": 120,
+      "defaultFormKey": "spewpa",
+      "dexNumber": 665,
+      "formKeys": [
+        "spewpa"
+      ],
+      "genderRatio": {
+        "female": 0.5,
+        "male": 0.5
+      },
+      "generation": 6,
+      "growthRate": "medium-fast",
+      "id": "spewpa",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Spewpa"
+    },
+    "spritzee": {
+      "baseExperience": 68,
+      "baseFriendship": 70,
+      "catchRate": 200,
+      "defaultFormKey": "spritzee",
+      "dexNumber": 682,
+      "formKeys": [
+        "spritzee"
+      ],
+      "genderRatio": {
+        "female": 0.5,
+        "male": 0.5
+      },
+      "generation": 6,
+      "growthRate": "medium-fast",
+      "id": "spritzee",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Spritzee"
+    },
+    "swirlix": {
+      "baseExperience": 68,
+      "baseFriendship": 70,
+      "catchRate": 200,
+      "defaultFormKey": "swirlix",
+      "dexNumber": 684,
+      "formKeys": [
+        "swirlix"
+      ],
+      "genderRatio": {
+        "female": 0.5,
+        "male": 0.5
+      },
+      "generation": 6,
+      "growthRate": "medium-fast",
+      "id": "swirlix",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Swirlix"
+    },
+    "sylveon": {
+      "baseExperience": 184,
+      "baseFriendship": 70,
+      "catchRate": 45,
+      "defaultFormKey": "sylveon",
+      "dexNumber": 700,
+      "formKeys": [
+        "sylveon"
+      ],
+      "genderRatio": {
+        "female": 0.125,
+        "male": 0.875
+      },
+      "generation": 6,
+      "growthRate": "medium-fast",
+      "id": "sylveon",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Sylveon"
+    },
+    "talonflame": {
+      "baseExperience": 175,
+      "baseFriendship": 70,
+      "catchRate": 45,
+      "defaultFormKey": "talonflame",
+      "dexNumber": 663,
+      "formKeys": [
+        "talonflame"
+      ],
+      "genderRatio": {
+        "female": 0.5,
+        "male": 0.5
+      },
+      "generation": 6,
+      "growthRate": "medium-slow",
+      "id": "talonflame",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Talonflame"
+    },
+    "trevenant": {
+      "baseExperience": 166,
+      "baseFriendship": 70,
+      "catchRate": 60,
+      "defaultFormKey": "trevenant",
+      "dexNumber": 709,
+      "formKeys": [
+        "trevenant"
+      ],
+      "genderRatio": {
+        "female": 0.5,
+        "male": 0.5
+      },
+      "generation": 6,
+      "growthRate": "medium-fast",
+      "id": "trevenant",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Trevenant"
+    },
+    "tyrantrum": {
+      "baseExperience": 182,
+      "baseFriendship": 70,
+      "catchRate": 45,
+      "defaultFormKey": "tyrantrum",
+      "dexNumber": 697,
+      "formKeys": [
+        "tyrantrum"
+      ],
+      "genderRatio": {
+        "female": 0.125,
+        "male": 0.875
+      },
+      "generation": 6,
+      "growthRate": "medium-fast",
+      "id": "tyrantrum",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Tyrantrum"
+    },
+    "tyrunt": {
+      "baseExperience": 72,
+      "baseFriendship": 70,
+      "catchRate": 45,
+      "defaultFormKey": "tyrunt",
+      "dexNumber": 696,
+      "formKeys": [
+        "tyrunt"
+      ],
+      "genderRatio": {
+        "female": 0.125,
+        "male": 0.875
+      },
+      "generation": 6,
+      "growthRate": "medium-fast",
+      "id": "tyrunt",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Tyrunt"
+    },
+    "vivillon": {
+      "baseExperience": 185,
+      "baseFriendship": 70,
+      "catchRate": 45,
+      "defaultFormKey": "vivillon",
+      "dexNumber": 666,
+      "formKeys": [
+        "vivillon"
+      ],
+      "genderRatio": {
+        "female": 0.5,
+        "male": 0.5
+      },
+      "generation": 6,
+      "growthRate": "medium-fast",
+      "id": "vivillon",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Vivillon"
+    },
+    "volcanion": {
+      "baseExperience": 270,
+      "baseFriendship": 100,
+      "catchRate": 3,
+      "defaultFormKey": "volcanion",
+      "dexNumber": 721,
+      "formKeys": [
+        "volcanion"
+      ],
+      "genderRatio": null,
+      "generation": 6,
+      "growthRate": "slow",
+      "id": "volcanion",
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": true,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Volcanion"
+    },
+    "xerneas": {
+      "baseExperience": 306,
+      "baseFriendship": 0,
+      "catchRate": 45,
+      "defaultFormKey": "xerneas",
+      "dexNumber": 716,
+      "formKeys": [
+        "xerneas"
+      ],
+      "genderRatio": null,
+      "generation": 6,
+      "growthRate": "slow",
+      "id": "xerneas",
+      "isBaby": false,
+      "isLegendary": true,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Xerneas"
+    },
+    "yveltal": {
+      "baseExperience": 306,
+      "baseFriendship": 0,
+      "catchRate": 45,
+      "defaultFormKey": "yveltal",
+      "dexNumber": 717,
+      "formKeys": [
+        "yveltal"
+      ],
+      "genderRatio": null,
+      "generation": 6,
+      "growthRate": "slow",
+      "id": "yveltal",
+      "isBaby": false,
+      "isLegendary": true,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Yveltal"
+    },
+    "zygarde": {
+      "baseExperience": 270,
+      "baseFriendship": 0,
+      "catchRate": 3,
+      "defaultFormKey": "zygarde",
+      "dexNumber": 718,
+      "formKeys": [
+        "zygarde"
+      ],
+      "genderRatio": null,
+      "generation": 6,
+      "growthRate": "slow",
+      "id": "zygarde",
+      "isBaby": false,
+      "isLegendary": true,
+      "isMythical": false,
+      "isParadox": false,
+      "isUltraBeast": false,
+      "name": "Zygarde"
+    }
+  },
+  "schemaVersion": 1
+}

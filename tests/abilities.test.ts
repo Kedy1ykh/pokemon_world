@@ -489,20 +489,24 @@ describe('production abilities bundle and loader', () => {
     expect(manifest.families.map((family) => family.id)).toEqual([
       'abilities',
       'battle-rules',
+      'forms',
       'item-economy',
       'items',
       'moves',
       'natures',
+      'species',
       'type-chart',
       'types',
     ]);
     expect(manifest.chunks.map((chunk) => chunk.id)).toEqual([
       'abilities-boot',
       'battle-rules-boot',
+      'forms-boot',
       'item-economy-boot',
       'items-boot',
       'moves-boot',
       'natures-boot',
+      'species-boot',
       'type-chart-boot',
       'types-boot',
     ]);
@@ -533,7 +537,7 @@ describe('production abilities bundle and loader', () => {
     await expect(session.getAbility('missing')).rejects.toMatchObject({
       code: 'CONTENT-UNKNOWN-RECORD',
     });
-    for (const familyId of ['forms', 'learnsets', 'species']) {
+    for (const familyId of ['learnsets']) {
       expect(() => session.listRecordIds(familyId)).toThrowError(
         expect.objectContaining({ code: 'CONTENT-UNKNOWN-FAMILY' }),
       );

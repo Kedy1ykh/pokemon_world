@@ -768,20 +768,24 @@ describe('production bundle and loader', () => {
     expect(manifest.families.map((family) => family.id)).toEqual([
       'abilities',
       'battle-rules',
+      'forms',
       'item-economy',
       'items',
       'moves',
       'natures',
+      'species',
       'type-chart',
       'types',
     ]);
     expect(manifest.chunks.map((chunk) => chunk.id)).toEqual([
       'abilities-boot',
       'battle-rules-boot',
+      'forms-boot',
       'item-economy-boot',
       'items-boot',
       'moves-boot',
       'natures-boot',
+      'species-boot',
       'type-chart-boot',
       'types-boot',
     ]);

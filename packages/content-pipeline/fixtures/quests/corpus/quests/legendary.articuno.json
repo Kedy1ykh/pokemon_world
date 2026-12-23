@@ -1,20 +1,20 @@
 {
-  "id": "legendary.fixture-spirit",
+  "id": "legendary.articuno",
   "kind": "legendary-mythical",
   "title": "Fixture Spirit",
-  "speciesId": "fixture-spirit",
+  "speciesId": "articuno",
   "journal": {
     "lead": "Fixture journal lead for the fixture spirit."
   },
   "uniqueEncounter": {
-    "speciesId": "fixture-spirit",
+    "speciesId": "articuno",
     "site": { "lairId": "fixture-lair" },
     "level": 70,
     "formChoice": {
       "groupId": "fixture-spirit-form",
       "options": [
-        { "formKey": "fixture-spirit", "flagId": "legendary.fixture-spirit.form.base" },
-        { "formKey": "fixture-spirit-other", "flagId": "legendary.fixture-spirit.form.other" }
+        { "formKey": "fixture-spirit", "flagId": "legendary.articuno.form.base" },
+        { "formKey": "fixture-spirit-other", "flagId": "legendary.articuno.form.other" }
       ]
     },
     "acquisition": "capture"
@@ -45,7 +45,7 @@
         }
       ],
       "effects": [
-        { "setFlag": "legendary.fixture-spirit.lead-complete" }
+        { "setFlag": "legendary.articuno.lead-complete" }
       ]
     },
     {
@@ -63,8 +63,8 @@
               { "flag": "world.fixture.trial-cleared" },
               {
                 "any": [
-                  { "flag": "legendary.fixture-spirit.form.base" },
-                  { "flag": "legendary.fixture-spirit.form.other" }
+                  { "flag": "legendary.articuno.form.base" },
+                  { "flag": "legendary.articuno.form.other" }
                 ]
               }
             ]
@@ -82,12 +82,12 @@
           "id": "acquire-spirit",
           "text": "Acquire the fixture spirit.",
           "doneWhen": {
-            "uniqueSlot": { "speciesId": "fixture-spirit", "state": "acquired" }
+            "uniqueSlot": { "speciesId": "articuno", "state": "acquired" }
           }
         }
       ],
       "effects": [
-        { "acquireUnique": { "speciesId": "fixture-spirit" } }
+        { "acquireUnique": { "speciesId": "articuno" } }
       ]
     }
   ],
