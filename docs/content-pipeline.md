@@ -182,7 +182,12 @@ Records are sorted deterministically. Validation checks that the counts match th
   chunks/<sha256-hex>.json
 ```
 
-Until M0-13 replaces the partition, the bundle is one boot chunk per family (`types-boot`, `type-chart-boot`, `natures-boot`, `battle-rules-boot`, `moves-boot`, `abilities-boot`, `species-boot`, `forms-boot`, `items-boot`, `item-economy-boot`, `zones-boot`, `habitats-boot`, `wild-entries-boot`, `zone-appearances-boot`, `glasshouse-exhibits-boot`) plus the manifest. A chunk's file name is the hex digest of its canonical JSON bytes. The manifest records each chunk's logical chunk id, `sha256-<hex>` content hash, UTF-8 byte size, and sorted dependencies, plus each family's record-id → chunk-id index, sorted boot chunks, and the deterministic `contentVersion`. `contentVersion` is `sha256-` plus the SHA-256 of the canonical JSON of the manifest body.
+The bundle uses the accepted M0-13 boot/lazy partition:
+
+- **Boot:** the base tables and shared design families (`types-boot` with `type-chart-boot`, `natures-boot`, `moves-boot`, `abilities-boot`, `items-boot`, `item-economy-boot`, `battle-rules-boot`, `evolution-graph-boot`, `evolutions-boot`, `starters-boot`, `starter-selection-boot`, `limits-boot`, `unique-species-boot`, `variant-forms-boot`), the generated `species-index-boot` and `form-index-boot`, and the first-hour belt's `species-belt`, `forms-belt`, and `learnsets-belt` records. The belt encounter chunks are `encounters-hearthplain`, `encounters-glimmerwood`, and `encounters-mirewood`. Zone metadata (`zones-boot`), habitats (`habitats-boot`), and the complete 487-entry wild-entry table (`wild-entries-boot`) are also booted: zones and habitats are needed to resolve the belt, and the shared wild-entry table is small enough that booting it keeps every per-zone encounter chunk to appearances only. The full wild-entry table is the documented boot choice instead of a belt subset.
+- **Lazy:** the remaining species, forms, and learnsets by species generation as `species-gen-01`…`species-gen-09`, `forms-gen-01`…`forms-gen-09`, and `learnsets-gen-01`…`learnsets-gen-09`; one `encounters-<zone>` chunk per zone outside the belt (12 zones, including `encounters-seam`); `encounters-glasshouse` for the Glasshouse exhibits; and one `<family>-lazy` chunk per non-empty quest family.
+
+The species and form index families are generated from the validated detail families. A species index record carries the slug, dex number, name, generation, default form key, and ordered form keys; a form index record carries the form key, species, label, learnset id, and any gender-keyed learnset ids. Detail remains in the belt or generation chunks. The generated chunk dependencies are empty because each chunk payload is self-contained and the loader always loads the full boot set first; any future dependency must point at an existing chunk and stay minimal. A chunk's file name is the hex digest of its canonical JSON bytes. The manifest records each chunk's logical chunk id, `sha256-<hex>` content hash, UTF-8 byte size, and sorted dependencies, plus each family's record-id → chunk-id index, sorted boot chunks, and the deterministic `contentVersion`. `contentVersion` is `sha256-` plus the SHA-256 of the canonical JSON of the manifest body.
 
 The one runtime seam is the headless loader, exposed through `@pokeworld/application`:
 
@@ -199,8 +204,13 @@ await session.listAbilities();
 await session.getSpecies('bulbasaur');
 await session.getSpeciesByDexNumber(25);
 await session.listSpecies();
+await session.getSpeciesIndex('bulbasaur');
+await session.getSpeciesIndexByDexNumber(25);
+await session.listSpeciesIndex();
 await session.getForm('bulbasaur');
 await session.listForms();
+await session.getFormIndex('bulbasaur');
+await session.listFormIndex();
 await session.getItem('leftovers');
 await session.listItems();
 await session.getItemEconomyRow('leftovers');
@@ -220,7 +230,8 @@ session.listRecordIds('natures');
 ```
 
 - `getRecord` remains the generic lookup; the typed base-table lookups wrap the core record schemas.
-- `listRecordIds(familyId)` reads the manifest's family index and is what `listNatures` / `listMoves` / `listAbilities` / `listSpecies` / `listForms` / `getTypeChart` use.
+- `listRecordIds(familyId)` reads the manifest's family index and is what `listNatures` / `listMoves` / `listAbilities` / `listSpecies` / `listForms` / `getTypeChart` use. `openContent` loads only `bootChunks`; reading a full family through `list*` loads that family's lazy generation chunks on demand.
+- `getSpeciesByDexNumber` resolves the dex number through the boot species index and then loads that species' detail chunk. `getFormLearnset` resolves the learnset id (including a gender override) through the boot form index before loading only the learnset chunk, without loading the form-detail chunk.
 - Encounter lookups are typed by the same pattern: zones, habitats, wild entries, zone appearances, and Glasshouse exhibits resolve by their game-owned ids.
 - `getForm` and `listForms` parse the runtime form view, which is the canonical form record joined with its `design` rule; the canonical files on disk remain rule-free.
 - The loader validates the manifest, verifies each chunk's hash and byte size, resolves dependencies, and fails unknown families/records with `CONTENT-UNKNOWN-FAMILY` / `CONTENT-UNKNOWN-RECORD`. It never scans a directory.

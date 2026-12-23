@@ -106,6 +106,16 @@ export {
   type SpeciesRecord,
 } from './records/species';
 export {
+  CONTENT_INDEX_SCHEMA_VERSION,
+  FORM_INDEX_FAMILY_ID,
+  SPECIES_INDEX_FAMILY_ID,
+  formIndexRecordSchema,
+  speciesIndexRecordSchema,
+  type FormIndexGenderLearnsetIds,
+  type FormIndexRecord,
+  type SpeciesIndexRecord,
+} from './records/indexes';
+export {
   FORM_FAMILY_ID,
   FORM_STAT_IDS,
   FORM_KINDS,
