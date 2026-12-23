@@ -1,0 +1,6 @@
+{
+  "id": "fixture-trial-lead",
+  "target": { "kind": "npc", "castId": "fixture-warden" },
+  "event": "interact",
+  "effects": [{ "discoverQuest": "side.fixture-site-trial" }]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "fixture-spirit-trial",
+  "target": {
+    "kind": "object",
+    "objectId": "fixture-spirit-trial-object",
+    "site": { "zoneId": "frostveil", "subAreaId": "aurora-spire" }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.fixture-spirit",
+    "status": "active",
+    "beatId": "trial"
+  },
+  "effects": [{ "setFlag": "world.fixture.trial-cleared" }]
+}

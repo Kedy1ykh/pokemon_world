@@ -10,6 +10,12 @@ export interface ProductionCounts {
   natures?: number;
   battleRules?: number;
   rejections?: number;
+  quests?: number;
+  cast?: number;
+  flags?: number;
+  dialogue?: number;
+  discoveries?: number;
+  interactions?: number;
 }
 
 export interface ProductionReport extends ValidationReport {

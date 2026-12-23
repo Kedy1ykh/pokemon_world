@@ -1,0 +1,22 @@
+{
+  "questId": "main.unfinished-bargain",
+  "fragment": "chapter-1 beat only; chapters 2–5 and the epilogue remain with the main-quest content",
+  "beat": {
+    "id": "the-cracked-road",
+    "role": "chapter",
+    "title": "The Cracked Road",
+    "goal": "Follow the first founding-era mark.",
+    "journalLead": "The cracked Hearthmark at the heart of Starter Town is older than the town; the old shrine-road may remember what it promised.",
+    "objectives": [
+      {
+        "id": "inspect-hearthmark",
+        "text": "Inspect the cracked Hearthmark in Starter Town",
+        "doneWhen": { "flag": "world.main.hearthmark-inspected" },
+        "assistHint": "The cracked Hearthmark stands in Starter Town."
+      }
+    ],
+    "effects": [
+      { "setFlag": "main.unfinished-bargain.cracked-road-opened" }
+    ]
+  }
+}

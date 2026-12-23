@@ -1,0 +1,13 @@
+{
+  "id": "fixture-note",
+  "target": {
+    "kind": "object",
+    "objectId": "fixture-note-object",
+    "site": { "zoneId": "hearthplain", "subAreaId": "millrace-run" }
+  },
+  "event": "interact",
+  "effects": [
+    { "setFlag": "world.fixture.note-read" },
+    { "recordDiscovery": "fixture-note" }
+  ]
+}

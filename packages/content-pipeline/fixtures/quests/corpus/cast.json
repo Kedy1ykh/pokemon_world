@@ -1,0 +1,8 @@
+{
+  "cast": [
+    { "id": "fixture-giver", "name": "Fixture Giver", "kind": "one-off", "scriptId": "fixture-giver-script" },
+    { "id": "fixture-warden", "name": "Fixture Warden", "kind": "one-off" },
+    { "id": "fixture-sage", "name": "Fixture Sage", "kind": "one-off" },
+    { "id": "fixture-spirit-voice", "name": "Fixture Spirit Voice", "kind": "one-off", "scriptId": "fixture-spirit-choice" }
+  ]
+}

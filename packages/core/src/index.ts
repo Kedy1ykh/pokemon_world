@@ -20,6 +20,7 @@ export {
   type TypeId,
   type TypeRecord,
 } from './content';
+export * from './content/records/quests';
 export { sha256Hex, utf8ByteLength } from './hash';
 export {
   CONTENT_FORMAT_VERSION,

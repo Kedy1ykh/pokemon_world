@@ -1,4 +1,5 @@
 export { contentChunkPayloadSchema, type ContentChunkPayload } from './chunk-payload';
+export * from './records/quests';
 export {
   BASE_TABLE_FAMILY_IDS,
   BATTLE_RULES_ID,
