@@ -2154,7 +2154,7 @@ function validateSpeciesFacts(
   designRoster: RosterDesignFile | null,
   recordSources: ReadonlyMap<string, string>,
   issues: ValidationIssue[],
-): void {
+): Record<keyof typeof EXPECTED_CLASSIFICATION_COUNTS, number> {
   const speciesRecords = families.get(SPECIES_FAMILY_ID)?.records ?? {};
   const formRecords = families.get(FORM_FAMILY_ID)?.records ?? {};
   const speciesIds = Object.keys(speciesRecords).sort(compareRecordIds);
@@ -2505,6 +2505,7 @@ function validateSpeciesFacts(
       }
     }
   }
+  return classification;
 }
 
 function validateBaseTableFacts(
@@ -3428,13 +3429,20 @@ const LEARNSET_METHOD_BY_DESIGN_CODE: Readonly<Record<string, string>> = {
   V: 'virtual-console',
 };
 
+interface LearnsetCoverageCounts {
+  moves: number;
+  tms: number;
+  reminderCovered: number;
+  machineOnly: number;
+}
+
 function validateLearnsetFacts(
   families: ReadonlyMap<string, FamilyRecords>,
   designMoves: MovesDesignFile | null,
   recordSources: ReadonlyMap<string, string>,
   recordGenerations: ReadonlyMap<string, number>,
   issues: ValidationIssue[],
-): void {
+): LearnsetCoverageCounts {
   const formRecords = families.get(FORM_FAMILY_ID)?.records ?? {};
   const learnsetRecords = families.get(LEARNSET_FAMILY_ID)?.records ?? {};
   const moveRecords = families.get(MOVE_FAMILY_ID)?.records ?? {};
@@ -3761,6 +3769,12 @@ function validateLearnsetFacts(
       ),
     );
   }
+  return {
+    moves: unionMoveIds.length,
+    tms: tmCount,
+    reminderCovered: reminderCount,
+    machineOnly: machineOnlyCount,
+  };
 }
 
 function validateMergedRecordShapes(
@@ -3981,14 +3995,19 @@ function loadProductionContent(
   validateBaseTableFacts(families, designTypes, issues);
   validateMoveFacts(families, designMoves, issues);
   validateAbilityFacts(families, designAbilities, issues);
-  validateSpeciesFacts(families, designRoster, canonicalLoad.recordSources, issues);
+  const speciesClassification = validateSpeciesFacts(
+    families,
+    designRoster,
+    canonicalLoad.recordSources,
+    issues,
+  );
   validateFormDesignFacts(
     families,
     designForms,
     designItems,
     issues,
   );
-  validateLearnsetFacts(
+  const learnsetCoverage = validateLearnsetFacts(
     families,
     designMoves,
     canonicalLoad.recordSources,
@@ -4019,6 +4038,16 @@ function loadProductionContent(
   counts.typeChartRows = Object.keys(
     merged.get(BASE_TABLE_FAMILY_IDS.typeChart)?.records ?? {},
   ).length;
+  counts.typeChartCells = Object.values(
+    merged.get(BASE_TABLE_FAMILY_IDS.typeChart)?.records ?? {},
+  ).reduce(
+    (total, raw) =>
+      total +
+      Object.keys(
+        (raw as { multipliers?: Record<string, number> }).multipliers ?? {},
+      ).length,
+    0,
+  );
   counts.natures = Object.keys(merged.get(BASE_TABLE_FAMILY_IDS.natures)?.records ?? {}).length;
   counts.moves = Object.keys(merged.get(MOVE_FAMILY_ID)?.records ?? {}).length;
   counts.abilities = Object.keys(
@@ -4028,9 +4057,30 @@ function loadProductionContent(
     merged.get(SPECIES_FAMILY_ID)?.records ?? {},
   ).length;
   counts.forms = Object.keys(merged.get(FORM_FAMILY_ID)?.records ?? {}).length;
+  const formKinds = { default: 0, regional: 0, persistent: 0, battle: 0 };
+  for (const rule of designForms?.records ?? []) {
+    formKinds[rule.kind] += 1;
+  }
+  counts.defaultForms = formKinds.default;
+  counts.regionalForms = formKinds.regional;
+  counts.persistentForms = formKinds.persistent;
+  counts.battleForms = formKinds.battle;
+  counts.legendarySpecies = speciesClassification.legendary;
+  counts.mythicalSpecies = speciesClassification.mythical;
+  counts.ultraBeastSpecies = speciesClassification.ultraBeast;
+  counts.nonLegendaryParadoxSpecies =
+    speciesClassification.nonLegendaryParadox;
+  counts.legendaryAndParadoxSpecies =
+    speciesClassification.legendaryAndParadox;
+  counts.ordinarySpecies = speciesClassification.ordinary;
+  counts.babySpecies = speciesClassification.baby;
   counts.learnsets = Object.keys(
     merged.get(LEARNSET_FAMILY_ID)?.records ?? {},
   ).length;
+  counts.learnsetMoves = learnsetCoverage.moves;
+  counts.learnsetTms = learnsetCoverage.tms;
+  counts.learnsetReminderCovered = learnsetCoverage.reminderCovered;
+  counts.learnsetMachineOnly = learnsetCoverage.machineOnly;
   counts.evolutionOutcomes = designEvolutions?.records.length ?? 0;
   counts.evolutionGraphEdges = Object.keys(
     merged.get(EVOLUTION_GRAPH_FAMILY_ID)?.records ?? {},
@@ -4069,10 +4119,21 @@ function loadProductionContent(
   counts.habitats = Object.keys(
     merged.get(HABITAT_FAMILY_ID)?.records ?? {},
   ).length;
+  counts.naturalHabitats = Object.values(
+    merged.get(HABITAT_FAMILY_ID)?.records ?? {},
+  ).filter((raw) => (raw as { natural?: boolean }).natural === true).length;
   counts.zones = Object.keys(merged.get(ZONE_FAMILY_ID)?.records ?? {}).length;
-  counts.wildEntries = Object.keys(
-    merged.get(WILD_ENTRY_FAMILY_ID)?.records ?? {},
-  ).length;
+  const wildEntryRecords = merged.get(WILD_ENTRY_FAMILY_ID)?.records ?? {};
+  counts.wildEntries = Object.keys(wildEntryRecords).length;
+  const wildFormCounts = { regional: 0, persistent: 0 };
+  for (const raw of Object.values(wildEntryRecords)) {
+    const kind = (raw as { kind?: string }).kind;
+    if (kind === 'regional-form') wildFormCounts.regional += 1;
+    if (kind === 'persistent-form') wildFormCounts.persistent += 1;
+  }
+  counts.regionalWildForms = wildFormCounts.regional;
+  counts.persistentWildForms = wildFormCounts.persistent;
+  counts.wildForms = wildFormCounts.regional + wildFormCounts.persistent;
   counts.zoneAppearances = Object.keys(
     merged.get(ZONE_APPEARANCE_FAMILY_ID)?.records ?? {},
   ).length;

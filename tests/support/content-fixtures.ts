@@ -1,0 +1,101 @@
+import { spawnSync } from 'node:child_process';
+import {
+  cpSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { expect } from 'vitest';
+
+/** Shared command-surface helpers for production content gate tests. */
+export const repoRoot = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  '..',
+  '..',
+);
+export const cliPath = path.join(
+  repoRoot,
+  'packages/content-pipeline/src/cli.ts',
+);
+export const productionContentPath = path.join(repoRoot, 'content/pokemon');
+
+const tempDirs: string[] = [];
+
+export function makeTempDir(prefix: string): string {
+  const parent = path.join(repoRoot, '.generated', 'tests');
+  mkdirSync(parent, { recursive: true });
+  const dir = mkdtempSync(path.join(parent, `${prefix}-`));
+  tempDirs.push(dir);
+  return dir;
+}
+
+export function cleanupTempDirs(): void {
+  for (const dir of tempDirs.splice(0)) {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+export function runCli(command: string, extra: string[] = []) {
+  return spawnSync(process.execPath, ['--import', 'tsx', cliPath, command, ...extra], {
+    cwd: repoRoot,
+    encoding: 'utf8',
+  });
+}
+
+export function readJson<T = any>(filePath: string): T {
+  return JSON.parse(readFileSync(filePath, 'utf8')) as T;
+}
+
+export function writeJson(filePath: string, value: unknown): void {
+  mkdirSync(path.dirname(filePath), { recursive: true });
+  writeFileSync(filePath, `${JSON.stringify(value, null, 2)}\n`, 'utf8');
+}
+
+export function editJson(filePath: string, edit: (value: any) => void): void {
+  const value = readJson(filePath);
+  edit(value);
+  writeJson(filePath, value);
+}
+
+export function copyProductionContent(): string {
+  const dir = makeTempDir('gate-content');
+  cpSync(productionContentPath, dir, { recursive: true });
+  return dir;
+}
+
+/** Asserts the report is a structured, blocking failure for the intended rule. */
+export function expectIssue(
+  report: any,
+  code: string,
+  location?: string | ReturnType<typeof expect.stringContaining>,
+): void {
+  expect(report.ok).toBe(false);
+  expect(report.issues).toContainEqual(
+    expect.objectContaining({
+      code,
+      severity: 'error',
+      ...(location === undefined ? {} : { location }),
+    }),
+  );
+}
+
+/**
+ * Every reported failure must be actionable on its own: a stable code, the
+ * blocking severity, a content location, and expected/actual values.
+ */
+export function expectStructuredIssues(report: any): void {
+  for (const issue of report.issues) {
+    expect(issue).toMatchObject({
+      code: expect.stringMatching(/^[A-Z][A-Z0-9]*-[A-Z0-9-]+$/),
+      severity: 'error',
+      location: expect.stringMatching(/\S/),
+      message: expect.stringMatching(/\S/),
+    });
+    expect(issue).toHaveProperty('expected');
+    expect(issue).toHaveProperty('actual');
+  }
+}

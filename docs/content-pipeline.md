@@ -2,7 +2,7 @@
 
 This note records the M0 production pipeline: pinned PokeAPI and Pokémon Showdown snapshots become the generated content that later families build on. It is an implementation note for the M1 implementer, not a new design decision.
 
-M0-02 admitted the base tables: the 18 types, the 18×18 type chart, the 25 natures, and the battle-rules input facts. M0-03 adds the 778 in-scope moves and the shared handler contract. M0-04 adds the 295 in-scope abilities with a handler id or an explicit inert-in-singles marker. M0-05 adds the 1,025 species and their default forms. M0-06 admits the 118 alternate forms and their design rules, bringing forms to 1,143. M0-07 resolves one learnset per admitted form, keyed by learnset id, with event rows stripped. M0-08 adds the 600 items and their item economy. M0-09 adds the 15 encounter zones, 487 wild entries, 833 zone appearances, and 8 Glasshouse exhibits. M0-10 adds the 522 offline evolution outcomes. M0-11 adds the 312-species starter pool, the named per-save limits, the unique/variant facts, and the save-facing record shapes.
+M0-02 admitted the base tables: the 18 types, the 18×18 type chart, the 25 natures, and the battle-rules input facts. M0-03 adds the 778 in-scope moves and the shared handler contract. M0-04 adds the 295 in-scope abilities with a handler id or an explicit inert-in-singles marker. M0-05 adds the 1,025 species and their default forms. M0-06 admits the 118 alternate forms and their design rules, bringing forms to 1,143. M0-07 resolves one learnset per admitted form, keyed by learnset id, with event rows stripped. M0-08 adds the 600 items and their item economy. M0-09 adds the 15 encounter zones, 487 wild entries, 833 zone appearances, and 8 Glasshouse exhibits. M0-10 adds the 522 offline evolution outcomes. M0-11 adds the 312-species starter pool, the named per-save limits, the unique/variant facts, and the save-facing record shapes. M0-12 adds the versioned quest/dialogue schema and its 16 `QST-*` codes with no corpus. M0-13 fixes the boot/lazy bundle partition. M0-14 completes the validation gate, the negative suite, offline CI, and this documentation.
 
 ## Layers and merge order
 
@@ -28,7 +28,8 @@ One merge order, applied in this sequence:
   - `design/roster.json` — the 1,025-species allowlist used as the admission filter at import.
   - `design/forms.json` — one design rule for every admitted form, including defaults: kind, variant flag, acquisition and switch rules, battle-form base and trigger, and per-save alternative status.
   - `design/items.json` and `design/item-economy.json` — the 600-item allowlist/role table and the 600-row item economy.
-   - `design/starters.json` — the fixed 312-species starter pool plus the selection configuration (`all` or a `subset` of pool species). The pool is never rewritten to isolate the M1 slice.
+  - `design/evolutions.json` — the 522 offline evolution outcomes with typed conditions, item consumption, cancellability, and player-choice groups. The canonical PokeAPI rows and evolution graph stay for provenance and cross-checking.
+  - `design/starters.json` — the fixed 312-species starter pool plus the selection configuration (`all` or a `subset` of pool species). The pool is never rewritten to isolate the M1 slice.
    - `design/limits.json` — the named per-save limits: one Master Ball, one Kubfu Scroll shared by Scroll of Darkness and Scroll of Waters, 999 Gimmighoul Coins, and the four per-save form alternatives. Item limits must agree with the item economy’s `perSaveLimit`.
    - `design/battle-rules.json` — the accepted battle-rules input facts. Design-only families are merged after overrides and revalidated.
    - `design/encounters/<zone-slug>.json` — one file per encounter zone, carrying that zone's definition and appearances. `design/encounters/habitats.json`, `wild-entries.json`, and `glasshouse.json` carry the habitat table, two-level wild entries, and Glasshouse exhibits. `crosswalk/zone-appearances.json` maps game appearance ids to the exact research appearance ids.
@@ -50,6 +51,8 @@ content/pokemon/
   canonical/forms/gen-01.json … gen-09.json   # generated, 1,143 forms
   canonical/learnsets/gen-01.json … gen-09.json # generated, resolved per form
   canonical/items.json                       # generated
+  canonical/evolutions.json                  # generated, raw PokeAPI provenance rows
+  canonical/evolution-graph.json             # generated, normalized source/target edges
   crosswalk/types.json                       # generated, never runtime
   crosswalk/natures.json                     # generated, never runtime
   crosswalk/moves.json                       # generated, never runtime
@@ -69,6 +72,7 @@ content/pokemon/
   design/forms.json                          # one rule per admitted form
   design/items.json                          # 600-item allowlist + roles + out-of-scope reasons
   design/item-economy.json                   # 600-row item economy
+  design/evolutions.json                     # 522 offline evolution outcomes
   design/starters.json                       # 312-species starter pool + selection configuration
   design/limits.json                         # named per-save item limits + four form alternatives
   design/battle-rules.json
@@ -80,6 +84,13 @@ content/pokemon/
 ```
 
 Generated files use sorted object keys, sorted record ids, no timestamps, no paths, and no build metadata, and end with a newline. Repeated imports are byte-identical.
+
+### Generated-output boundary
+
+- `canonical/`, `crosswalk/`, and `rejection-report.json` are generated from the pinned snapshot and **committed**; they change only by running `pnpm data:import` after an explicit lock refresh. Hand-editing them is never the path for a data change.
+- `overrides/` and `design/` are the hand-authored layers. Every correction or Troth ruling belongs there.
+- `.generated/` is build output, ignored by git, and never hand-edited. `pnpm content:build` / `pnpm build` write `.generated/content/` (manifest plus content-addressed chunks); the runtime loader consumes only that manifest and those chunks.
+- `packages/content-pipeline/fixtures/**` is test-only. No production command reads it.
 
 ## Upstream lock and snapshot cache
 
@@ -147,6 +158,22 @@ Raw snapshots live at `.cache/upstream/<sourceId>/<repo-relative-path>` and are 
 - **Special routes.** Own Tempo Rockruff stays an ability guarantee on the fixed primary Spireward Range mountain appearance at dusk; no Own Tempo form exists. Ursaluna Bloodmoon is the single wild level exception: the fixed level-40 Mirewood Basin marsh night very-rare apex. The 94 Legendary/Mythical confrontations are never wild entries. Respawns refresh after leaving the sub-area or resting; no real-time timer exists.
 - **Glasshouse.** `glasshouse.json` has 8 exhibits, two in each biome: Rhyhorn 22 and Tauros 22 (savanna), Lapras 32 and Dondozo 16 (coastal), Aerodactyl 53 and Klawf 45 (canyon), Eiscue 32 and Cryogonal 32 (polar). Each references an admitted species; every exhibit species also has a standard wild route. The Glasshouse is a venue, not a zone, and its exhibits are not wild appearances.
 - **Validation.** Validation fixes 15 zones, 487 wild entries, 833 appearances, 8 exhibits, the zone level bands and weather cycles, habitat sets, signature-habitat use, the 25-natural-habitat coverage, four rarity tiers per zone, the 25–35 primary-root quota (The Seam exactly 30), the Bloodmoon/Glasshouse level exceptions, gate support against zone weather cycles, tier and spawn weight sums, primary/secondary placement rules, the Seam Ultra Beast/Paradox partition, the Rockruff guarantee, the Glasshouse roster, and the research crosswalk. Stable codes are `ENCOUNTER-*`, including `ENCOUNTER-QUOTA`, `ENCOUNTER-HABITAT`, `ENCOUNTER-RARITY`, `ENCOUNTER-LEVEL`, `ENCOUNTER-CONDITION`, `ENCOUNTER-WEIGHT`, `ENCOUNTER-PLACEMENT`, and `ENCOUNTER-EXHIBIT`.
+
+### Evolution outcomes and offline reachability (M0-10)
+
+- **Design outcomes.** `design/evolutions.json` carries the 522 offline outcomes, one per target form. Each record names `sourceFormKey`, `targetFormKey`, a closed `method` (`level-up`, `use-item`, `friendship`, `level-up-move`, `special`, or `choice`), typed `conditions`, `cancellable`, and optional `itemUse`, `choiceGroup`, and `uniqueSlotRule` fields. `designText` keeps the research prose for audit only.
+- **Typed conditions.** The `EVOLUTION_METHODS` and condition union in `packages/core/src/content/records/evolutions.ts` are closed. Every condition is a fact the shipped game can supply from the owned instance, party, zone, or zone cycle: level, friendship, known move or move type, time phase, zone, weather, gender, stat comparison, party composition or free slot, ability, nature, recoil damage, defeated species, damage taken, critical hits, and coins. Trade, connectivity, a second game, and external clocks are not representable; an external-only condition fails with `EVOLUTION-CONDITION-EXTERNAL`.
+- **Item use, choices, and unique slots.** `itemUse.itemId` must resolve to an admitted item and marks the item consumed; evolution-role items must carry that role. Choice outcomes group their branches so exactly one can be selected. Outcomes that fill a Legendary/Mythical unique slot carry `uniqueSlotRule: "fills-if-free"`; the core `canEvolutionFillUniqueSlot` helper refuses to fill an acquired slot.
+- **Canonical provenance.** `canonical/evolutions.json` retains the raw PokeAPI `pokemon_evolution` rows and `canonical/evolution-graph.json` is the normalized source/target graph (522 edges). Validation cross-checks every design outcome against the graph, rejects missing or unexpected edges, and checks identity, source, and trigger agreement.
+- **Offline routes.** Every species default form and every admitted persistent form resolves through shipped content: 487 wild forms + 522 evolution targets + 91 quest-only forms (88 Legendary/Mythical defaults plus 3 per-save alternative regional birds) + 24 form-change forms + 19 battle forms = 1,143 forms. Battle forms are derived and never acquired. The six unique species with evolution routes use the same species-level slot, and the route classes are validated on both the design and loader surfaces.
+- **Validation codes.** `EVOLUTION-*` covers missing/unexpected outcomes and graph edges, duplicate targets and ids, cycles, form/item/move/zone/ability/nature/party references, item role and consumption, choice groups, condition rules, unique-slot rules, and the route proof for species and persistent forms.
+
+### Starter pool, per-save limits, uniqueness, and save-facing records (M0-11)
+
+- **Starter pool.** `design/starters.json` holds the fixed 312-species pool plus `selection` (`{ "kind": "all" }` or a validated `subset` of pool species). Core's `selectStarterPool` applies the selection, so M1 can isolate the slice from configuration without rewriting the pool. Validation re-derives eligibility from the roster and evolutions (Basic, evolving, not Legendary/Mythical/Baby/Ultra Beast, with no pre-evolution and no regional-only route; Basculin is the explicit extra exclusion), then checks the count, duplicates, admitted-species resolution, and the selection subset.
+- **Per-save limits.** `design/limits.json` has exactly seven records: one `master-ball`, one `kubfu-scroll` shared by Scroll of Darkness and Scroll of Waters, 999 `gimmighoul-coin`, and four form-alternative records. Item limits must agree with the item economy's `perSaveLimit`; `LIMIT-*` covers counts, duplicate ids, unknown items/forms, double-spending, split Kubfu counters, economy mismatch and uncovered economy limits, missing expected limits, and both branches of an alternative.
+- **Unique and variant facts.** The generated `unique-species` family has one fact for each of the 94 Legendary/Mythical species, each listing every form key that shares its species-level slot, its route flag, and its evolution routes. The generated `variant-forms` family lists the 99 admitted persistent forms (58 regional + 41 persistent non-regional). Six unique species have an evolution route; four forms are per-save alternatives. `UNIQUE-*` rejects wrong counts, mismatched forms, dangling routes, invalid variant facts, and a completion rule that would count variant flags.
+- **Save-facing records.** `@pokeworld/core` defines `pokemonInstanceSchema`, `dexRecordSchema`, and `uniqueSlotSchema` and the pure validators `validatePokemonInstance`, `validateDexRecord`, `validateUniqueSlot`, and `validateSaveState`. They resolve every reference against merged content facts and enforce: no battle form persisted; form belongs to the instance species; one species-level unique slot per unique species shared by all its forms; exactly one owned instance for an acquired slot; no owned instance for an unacquired slot; no save holding both branches of a per-save alternative; variant flags only for admitted persistent forms and only on their own species; and a Pokédex completion count of 1,025 species, never variant flags. M0 adds no save storage, slots, autosave, migrations, or recovery.
 
 ### Scope filtering and rejection report
 
@@ -240,7 +267,9 @@ session.listRecordIds('natures');
 
 ## Validation and stable codes
 
-`pnpm validate` (offline) prints one structured JSON report: `{ ok, scope: "production", issues: [...], counts, contentVersion? }`. Every issue has `code`, `severity`, `location`, and `message`, with expected/actual values where useful. Warnings are reserved for non-blocking authoring notes; this ticket emits none.
+`pnpm validate` (offline) prints one structured JSON report: `{ ok, scope: "production", issues: [...], counts, contentVersion? }`. Every failure has a stable `code`, `severity: "error"`, a content `location`, a `message`, and `expected`/`actual` values (serialized as `null` when a side has no meaningful value). Warnings are reserved for non-blocking authoring notes and none are emitted in M0. There is no blanket coverage-percentage gate; each invariant is checked explicitly. Negative tests drive the command surface, mutate a copied content directory, and assert the code and location; `tests/support/content-fixtures.ts` is the shared helper for that pattern.
+
+The report's `counts` carries the full accepted contract: `species` 1,025; `forms` 1,143 with `defaultForms` 1,025, `regionalForms` 58, `persistentForms` 41, `battleForms` 19; `variantFlags` 99; `uniqueSpecies` 94; `perSaveAlternatives` 4; `dualRouteUniqueSpecies` 6; `legendarySpecies` 71, `mythicalSpecies` 23, `ultraBeastSpecies` 11, `nonLegendaryParadoxSpecies` 20, `legendaryAndParadoxSpecies` 2, `ordinarySpecies` 900, `babySpecies` 19; `moves` 778; `abilities` 295; `items` 600 with `itemEconomyRows` 600, `heldItems` 204, `obtainableHeldItems` 198, `balls` 23, `tms` 277, `evolutionItems` 46, `formChangeItems` 13, `mints` 21; `evolutionOutcomes` 522 and `evolutionGraphEdges` 522; `natures` 25; `types` 18, `typeChartRows` 18, `typeChartCells` 324; `wildEntries` 487, `wildForms` 34 (`regionalWildForms` 26 + `persistentWildForms` 8), `zoneAppearances` 833, `glasshouseExhibits` 8, `zones` 15, `habitats` 27, `naturalHabitats` 25; `starterPool` 312; `limits` 7; `learnsets` 1,105 with `learnsetMoves` 778, `learnsetTms` 277, `learnsetReminderCovered` 766, `learnsetMachineOnly` 12.
 
 Stable code families:
 
@@ -255,13 +284,18 @@ Stable code families:
 - `SCOPE-REJECTED-MOVE-ADMITTED` — a rejected move appearing in canonical data.
 - `CONTENT-COUNT-ABILITIES`, `ABILITY-*` — the 295-ability count, excluded-ability absence, exactly-one handler/inert declaration, inert/design agreement, and ability handler resolution.
 - `SCOPE-REJECTED-ABILITY-ADMITTED` — a rejected ability appearing in canonical data.
+- `LEARNSET-*` — form/learnset references and placement, legal levels and methods, event-row absence, duplicate entries, excluded moves, coverage counts, and generation counts.
+- `CONTENT-COUNT-ITEMS`, `ITEM-*` — the 600-item and 600-economy count contract, item-group counts, canonical handler resolution, ball modifiers and prices, TM overlays, item-handler and economy-row consistency, and excluded items.
 - `CONTENT-COUNT-SPECIES`, `CONTENT-COUNT-FORMS`, `SPECIES-*`, `FORM-*`, `CANONICAL-GENERATION-MISMATCH` — the 1,025-species and 1,143-form counts, classification counts, default-form linkage, form reference resolution, asset-key uniqueness and ownership, generation-file placement, form design rules (`FORM-DESIGN-*`, `FORM-COUNT-*`, `FORM-VARIANT-FLAG`, `FORM-ACQUISITION-RULE`, `FORM-SWITCH-RULE`, `FORM-ALTERNATIVE-*`, `FORM-BATTLE-*`, `FORM-CHANGE-ITEM-*`), and the ordered species `formKeys`.
+- `EVOLUTION-*` — the 522-outcome contract, canonical graph cross-check, typed conditions and external-condition rejection, item/move/zone/ability/nature/party references, choice groups, unique-slot rules, acyclicity, and the offline route proof.
 - `STARTER-*`, `LIMIT-*`, `UNIQUE-*` — the 312-species starter pool (count, eligibility, exclusions, selection subset), the named per-save limits (item/form references, item-economy agreement, double-spend, Kubfu Scroll grouping, both alternative branches), and the 94 unique species / 99 variant flags / four per-save alternatives / six dual-route unique species facts.
 - `ENCOUNTER-*` — the encounter-zone, habitat, wild-entry, appearance, Glasshouse, and crosswalk families: counts, zone facts and first-hour belt markers, habitat table and natural coverage, zone quotas, four rarity tiers and share bands, level bands with the Bloodmoon exception, condition gates against zone weather cycles, tier/spawn weight sums, primary/secondary placement, the Seam Ultra Beast/Paradox partition, the Rockruff ability guarantee, the Glasshouse roster and non-wild venue, and the research appearance crosswalk.
+- `SIZE-*` — the deterministic app-shell (≤ 600 KB gzip) and boot-content (≤ 1 MB gzip) budgets, reported separately by `pnpm size:check`.
+- `SAVE-*` — the pure save-facing record validators in `@pokeworld/core` (instance, dex record, unique slot, cross-record invariants). They are not part of the `pnpm validate` content report.
 - `CROSSWALK-SPECIES-MISMATCH` — a species crosswalk row that disagrees with its canonical dex number or slug.
 - `SCOPE-REJECTED-SPECIES-ADMITTED` — a roster-rejected species appearing in canonical data.
 
-Negative tests drive the command surface, mutate a copied content directory, and assert the stable code and location. Tests do not assert on importer internals.
+Negative tests drive the command surface, mutate a copied content directory, and assert the stable code and location. Tests do not assert on importer internals. The shared helper lives in `tests/support/content-fixtures.ts`; `tests/validation-gate.test.ts` covers the report count contract and the missing-economy-row, missing-limit-row, and classification-drift failures, while each family's test file covers its own negative cases.
 
 ## Test-only fixture family
 
@@ -327,7 +361,7 @@ by production commands.
 
 ## Adding a later family
 
-M0-03 onward should extend this pipeline without changing the layer order:
+M1 onward should extend this pipeline without changing the layer order:
 
 1. Add the design allowlist/design files for the new family.
 2. Add the canonical generator and crosswalk in `packages/content-pipeline/src/production/`, reading only pinned cache files and applying the design allowlist at import.
