@@ -29,11 +29,17 @@ jobs:
 
       - name: Set up pinned pnpm
         uses: pnpm/action-setup@v6.1.1
+        env:
+          npm_config_offline: 'false'
+          pnpm_config_offline: 'false'
         with:
           run_install: false
 
       - name: Set up pinned Node
         uses: actions/setup-node@v7.2.0
+        env:
+          npm_config_offline: 'false'
+          pnpm_config_offline: 'false'
         with:
           node-version-file: .nvmrc
           cache: pnpm
