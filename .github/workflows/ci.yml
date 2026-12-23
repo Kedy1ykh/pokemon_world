@@ -1,0 +1,62 @@
+name: Offline PR gate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: offline-pr-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    name: Typecheck, validate, test, build, size
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # Only the frozen install may reach the registry. Every gate step runs
+      # with package fetching disabled and does not touch the network.
+      npm_config_offline: 'true'
+      pnpm_config_offline: 'true'
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up pinned pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          run_install: false
+
+      - name: Set up pinned Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install from frozen lockfile
+        run: pnpm install --frozen-lockfile
+        env:
+          npm_config_offline: 'false'
+          pnpm_config_offline: 'false'
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Architecture boundaries
+        run: pnpm arch:check
+
+      - name: Validate content
+        run: pnpm validate
+
+      - name: Run tests
+        run: pnpm test
+
+      - name: Production build
+        run: pnpm build
+
+      - name: Deterministic size checks
+        run: pnpm size:check

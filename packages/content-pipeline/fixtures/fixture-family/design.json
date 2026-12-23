@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "family": "fixture-records",
+  "records": {
+    "alpha": {
+      "role": "starter"
+    },
+    "beta": {
+      "role": "wild"
+    },
+    "gamma": {
+      "role": "wild"
+    }
+  }
+}

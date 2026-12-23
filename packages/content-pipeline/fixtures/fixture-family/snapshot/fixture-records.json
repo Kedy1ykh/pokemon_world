@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "family": "fixture-records",
+  "entries": [
+    {
+      "rawId": "gamma",
+      "label": "Gamma",
+      "power": 30,
+      "tags": ["thunder"],
+      "extra": "ignored upstream field"
+    },
+    {
+      "rawId": "alpha",
+      "label": "Alpha",
+      "power": 10,
+      "tags": ["ember"],
+      "notes": "Canonical note",
+      "extra": "ignored upstream field"
+    },
+    {
+      "rawId": "beta",
+      "label": "Beta",
+      "power": 20,
+      "tags": ["tide"],
+      "notes": "Removed by override",
+      "extra": "ignored upstream field"
+    }
+  ]
+}

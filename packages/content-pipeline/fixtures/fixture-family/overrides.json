@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "family": "fixture-records",
+  "overrides": [
+    {
+      "entity": "alpha",
+      "field": "power",
+      "operation": "set",
+      "value": 11,
+      "source": {
+        "name": "fixture-tiebreaker",
+        "retrievedAt": "2026-12-23"
+      },
+      "reason": "Fixture proves a field-level canonical override changes one value."
+    },
+    {
+      "entity": "beta",
+      "field": "notes",
+      "operation": "remove",
+      "source": {
+        "name": "fixture-tiebreaker",
+        "retrievedAt": "2026-12-23"
+      },
+      "reason": "Fixture proves a field-level canonical override removes one field."
+    }
+  ]
+}

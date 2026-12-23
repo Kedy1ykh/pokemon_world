@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "bootChunks": ["fixture-records-boot"],
+  "chunks": [
+    {
+      "id": "fixture-records-boot",
+      "records": ["alpha", "beta"],
+      "dependencies": []
+    },
+    {
+      "id": "fixture-records-extra",
+      "records": ["gamma"],
+      "dependencies": ["fixture-records-boot"]
+    }
+  ]
+}
