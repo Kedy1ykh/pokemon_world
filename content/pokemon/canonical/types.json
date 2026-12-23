@@ -1,0 +1,78 @@
+{
+  "family": "types",
+  "records": {
+    "bug": {
+      "id": "bug",
+      "name": "Bug"
+    },
+    "dark": {
+      "id": "dark",
+      "name": "Dark"
+    },
+    "dragon": {
+      "id": "dragon",
+      "name": "Dragon"
+    },
+    "electric": {
+      "id": "electric",
+      "name": "Electric"
+    },
+    "fairy": {
+      "id": "fairy",
+      "name": "Fairy"
+    },
+    "fighting": {
+      "id": "fighting",
+      "name": "Fighting"
+    },
+    "fire": {
+      "id": "fire",
+      "name": "Fire"
+    },
+    "flying": {
+      "id": "flying",
+      "name": "Flying"
+    },
+    "ghost": {
+      "id": "ghost",
+      "name": "Ghost"
+    },
+    "grass": {
+      "id": "grass",
+      "name": "Grass"
+    },
+    "ground": {
+      "id": "ground",
+      "name": "Ground"
+    },
+    "ice": {
+      "id": "ice",
+      "name": "Ice"
+    },
+    "normal": {
+      "id": "normal",
+      "name": "Normal"
+    },
+    "poison": {
+      "id": "poison",
+      "name": "Poison"
+    },
+    "psychic": {
+      "id": "psychic",
+      "name": "Psychic"
+    },
+    "rock": {
+      "id": "rock",
+      "name": "Rock"
+    },
+    "steel": {
+      "id": "steel",
+      "name": "Steel"
+    },
+    "water": {
+      "id": "water",
+      "name": "Water"
+    }
+  },
+  "schemaVersion": 1
+}

@@ -9,3 +9,5 @@ dist-tools/
 *.tsbuildinfo
 .pnpm-store/
 coverage/
+.cache/
+.cache

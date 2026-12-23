@@ -1,0 +1,42 @@
+import {
+  buildValidationReport,
+  type ValidationIssue,
+  type ValidationReport,
+} from '@pokeworld/core';
+
+export interface ProductionCounts {
+  types?: number;
+  typeChartRows?: number;
+  natures?: number;
+  battleRules?: number;
+  rejections?: number;
+}
+
+export interface ProductionReport extends ValidationReport {
+  scope: 'production';
+  counts: ProductionCounts;
+  contentVersion?: string;
+}
+
+export function productionReport(
+  issues: readonly ValidationIssue[],
+  counts: ProductionCounts,
+  contentVersion?: string,
+): ProductionReport {
+  const base = buildValidationReport(issues);
+  const report: ProductionReport = {
+    ok: base.ok,
+    scope: 'production',
+    issues: base.issues,
+    counts,
+  };
+  if (contentVersion !== undefined) report.contentVersion = contentVersion;
+  return report;
+}
+
+export interface FetchReport {
+  ok: boolean;
+  scope: 'upstream-fetch';
+  files: number;
+  issues: ValidationIssue[];
+}

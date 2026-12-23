@@ -1,0 +1,81 @@
+{
+  "family": "natures",
+  "records": {
+    "adamant": {
+      "showdown": "adamant"
+    },
+    "bashful": {
+      "showdown": "bashful"
+    },
+    "bold": {
+      "showdown": "bold"
+    },
+    "brave": {
+      "showdown": "brave"
+    },
+    "calm": {
+      "showdown": "calm"
+    },
+    "careful": {
+      "showdown": "careful"
+    },
+    "docile": {
+      "showdown": "docile"
+    },
+    "gentle": {
+      "showdown": "gentle"
+    },
+    "hardy": {
+      "showdown": "hardy"
+    },
+    "hasty": {
+      "showdown": "hasty"
+    },
+    "impish": {
+      "showdown": "impish"
+    },
+    "jolly": {
+      "showdown": "jolly"
+    },
+    "lax": {
+      "showdown": "lax"
+    },
+    "lonely": {
+      "showdown": "lonely"
+    },
+    "mild": {
+      "showdown": "mild"
+    },
+    "modest": {
+      "showdown": "modest"
+    },
+    "naive": {
+      "showdown": "naive"
+    },
+    "naughty": {
+      "showdown": "naughty"
+    },
+    "quiet": {
+      "showdown": "quiet"
+    },
+    "quirky": {
+      "showdown": "quirky"
+    },
+    "rash": {
+      "showdown": "rash"
+    },
+    "relaxed": {
+      "showdown": "relaxed"
+    },
+    "sassy": {
+      "showdown": "sassy"
+    },
+    "serious": {
+      "showdown": "serious"
+    },
+    "timid": {
+      "showdown": "timid"
+    }
+  },
+  "schemaVersion": 1
+}

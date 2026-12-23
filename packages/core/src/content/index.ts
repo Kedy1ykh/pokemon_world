@@ -1,5 +1,26 @@
 export { contentChunkPayloadSchema, type ContentChunkPayload } from './chunk-payload';
 export {
+  BASE_TABLE_FAMILY_IDS,
+  BATTLE_RULES_ID,
+  STAT_IDS,
+  TYPE_IDS,
+  battleRulesSchema,
+  natureSchema,
+  statIdSchema,
+  typeChartRowSchema,
+  typeEffectivenessSchema,
+  typeIdSchema,
+  typeRecordSchema,
+  type BattleRules,
+  type Nature,
+  type StatId,
+  type TypeChart,
+  type TypeChartRow,
+  type TypeEffectiveness,
+  type TypeId,
+  type TypeRecord,
+} from './records/base-tables';
+export {
   ContentLoader,
   ContentLoaderError,
   type ChunkSource,
