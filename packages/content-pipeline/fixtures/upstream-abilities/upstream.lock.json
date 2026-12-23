@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "snapshotDate": "2026-12-18",
+  "sources": [
+    {
+      "commit": "b5b860c21d16c158c53cf5a26bc576fac17ea1e9",
+      "files": {
+        "data/v2/csv/abilities.csv": "sha256-cdbb24eef35c25b60d0b8d11c444e5463b2265625db7dc4e81095ac12b3fdddc",
+        "data/v2/csv/ability_names.csv": "sha256-3ab56e90e939cc12fb3a351961fa43d7f65339fc812230f8e780af8c689f046c",
+        "data/v2/csv/move_names.csv": "sha256-4c7956f12f3fdbaa6897ac61f8235d2d9ecb78d8428247692b4d56eb486e6ad4",
+        "data/v2/csv/moves.csv": "sha256-bda125c910e66d1117e7c9547f981aa137d9fb70fe1cba417d8c85590618d7eb",
+        "data/v2/csv/type_efficacy.csv": "sha256-cdd7de4066680414d0a2433af805f139f425d6350cbf998ecab559a0fe8ff587",
+        "data/v2/csv/types.csv": "sha256-37f039c8d722f47d51ba1c5c5ecf9b7007235b1a9a1af2827645c777b70307c8"
+      },
+      "id": "pokeapi",
+      "repository": "PokeAPI/pokeapi"
+    },
+    {
+      "commit": "71f3f3178ae50583272f9686a29c6c3a877f3e6f",
+      "files": {
+        "data/abilities.ts": "sha256-f254a559224412c9a46fccb6ee4d18afe31ead87245e8a474552b23a982bf0c3",
+        "data/moves.ts": "sha256-2f65fb16bc8431e14c6032149ae8790b8926562b44eda6cc47a9feee7a922fa2",
+        "data/natures.ts": "sha256-5cfefee4c23dd19f629deb9a67f75361226bd24fe34cefe9a13d30d985428416",
+        "data/typechart.ts": "sha256-9b4cd632118111e4f3154e2ad50e752e07463fbae655e85f44304101bd90b1ad"
+      },
+      "id": "showdown",
+      "repository": "smogon/pokemon-showdown"
+    }
+  ]
+}

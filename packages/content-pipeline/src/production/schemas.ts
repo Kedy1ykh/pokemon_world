@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import {
+  abilityRecordSchema,
   battleRulesSchema,
   moveRecordSchema,
   natureSchema,
@@ -35,6 +36,12 @@ export const canonicalMovesFileSchema = z.object({
   schemaVersion: z.literal(CANONICAL_SCHEMA_VERSION),
   family: z.literal('moves'),
   records: z.record(z.string().min(1), moveRecordSchema),
+});
+
+export const canonicalAbilitiesFileSchema = z.object({
+  schemaVersion: z.literal(CANONICAL_SCHEMA_VERSION),
+  family: z.literal('abilities'),
+  records: z.record(z.string().min(1), abilityRecordSchema),
 });
 
 export const crosswalkEntrySchema = z
@@ -75,6 +82,23 @@ export const crosswalkMovesFileSchema = z.object({
   records: z.record(z.string().min(1), crosswalkMoveEntrySchema),
 });
 
+export const crosswalkAbilityEntrySchema = z.object({
+  pokeapi: z.object({
+    id: z.number().int().positive(),
+    identifier: z.string().min(1),
+  }),
+  showdown: z.object({
+    key: z.string().min(1),
+    num: z.number().int().positive(),
+  }),
+});
+
+export const crosswalkAbilitiesFileSchema = z.object({
+  schemaVersion: z.literal(CROSSWALK_SCHEMA_VERSION),
+  family: z.literal('abilities'),
+  records: z.record(z.string().min(1), crosswalkAbilityEntrySchema),
+});
+
 export const typeAllowlistEntrySchema = z.object({
   id: z.string().regex(/^[a-z][a-z0-9-]*$/),
 });
@@ -113,6 +137,24 @@ export const movesDesignFileSchema = z.object({
   family: z.literal('moves'),
   records: z.array(moveAllowlistEntrySchema).min(1),
   outOfScope: z.array(moveOutOfScopeEntrySchema).optional(),
+});
+
+export const abilityAllowlistEntrySchema = z.strictObject({
+  id: z.string().regex(/^[a-z][a-z0-9-]*$/),
+  inertInSingles: z.literal(true).optional(),
+});
+
+export const abilityOutOfScopeEntrySchema = z.object({
+  id: z.string().regex(/^[a-z][a-z0-9-]*$/),
+  reason: z.string().regex(/^[A-Z][A-Z0-9-]*$/),
+  detail: z.string().min(1).optional(),
+});
+
+export const abilitiesDesignFileSchema = z.object({
+  schemaVersion: z.literal(DESIGN_SCHEMA_VERSION),
+  family: z.literal('abilities'),
+  records: z.array(abilityAllowlistEntrySchema).min(1),
+  outOfScope: z.array(abilityOutOfScopeEntrySchema).optional(),
 });
 
 export const battleRulesDesignFileSchema = z.object({
@@ -169,6 +211,7 @@ export type RejectionRecord = z.infer<typeof rejectionRecordSchema>;
 export type RejectionReport = z.infer<typeof rejectionReportSchema>;
 export type TypesDesignFile = z.infer<typeof typesDesignFileSchema>;
 export type MovesDesignFile = z.infer<typeof movesDesignFileSchema>;
+export type AbilitiesDesignFile = z.infer<typeof abilitiesDesignFileSchema>;
 export type BattleRulesDesignFile = z.infer<typeof battleRulesDesignFileSchema>;
 export type Override = z.infer<typeof overrideSchema>;
 export type OverridesFile = z.infer<typeof overridesFileSchema>;

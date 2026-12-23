@@ -1,0 +1,2956 @@
+{
+  "family": "abilities",
+  "records": {
+    "adaptability": {
+      "pokeapi": {
+        "id": 91,
+        "identifier": "adaptability"
+      },
+      "showdown": {
+        "key": "adaptability",
+        "num": 91
+      }
+    },
+    "aftermath": {
+      "pokeapi": {
+        "id": 106,
+        "identifier": "aftermath"
+      },
+      "showdown": {
+        "key": "aftermath",
+        "num": 106
+      }
+    },
+    "air-lock": {
+      "pokeapi": {
+        "id": 76,
+        "identifier": "air-lock"
+      },
+      "showdown": {
+        "key": "airlock",
+        "num": 76
+      }
+    },
+    "analytic": {
+      "pokeapi": {
+        "id": 148,
+        "identifier": "analytic"
+      },
+      "showdown": {
+        "key": "analytic",
+        "num": 148
+      }
+    },
+    "anger-point": {
+      "pokeapi": {
+        "id": 83,
+        "identifier": "anger-point"
+      },
+      "showdown": {
+        "key": "angerpoint",
+        "num": 83
+      }
+    },
+    "anger-shell": {
+      "pokeapi": {
+        "id": 271,
+        "identifier": "anger-shell"
+      },
+      "showdown": {
+        "key": "angershell",
+        "num": 271
+      }
+    },
+    "anticipation": {
+      "pokeapi": {
+        "id": 107,
+        "identifier": "anticipation"
+      },
+      "showdown": {
+        "key": "anticipation",
+        "num": 107
+      }
+    },
+    "arena-trap": {
+      "pokeapi": {
+        "id": 71,
+        "identifier": "arena-trap"
+      },
+      "showdown": {
+        "key": "arenatrap",
+        "num": 71
+      }
+    },
+    "armor-tail": {
+      "pokeapi": {
+        "id": 296,
+        "identifier": "armor-tail"
+      },
+      "showdown": {
+        "key": "armortail",
+        "num": 296
+      }
+    },
+    "aroma-veil": {
+      "pokeapi": {
+        "id": 165,
+        "identifier": "aroma-veil"
+      },
+      "showdown": {
+        "key": "aromaveil",
+        "num": 165
+      }
+    },
+    "aura-break": {
+      "pokeapi": {
+        "id": 188,
+        "identifier": "aura-break"
+      },
+      "showdown": {
+        "key": "aurabreak",
+        "num": 188
+      }
+    },
+    "bad-dreams": {
+      "pokeapi": {
+        "id": 123,
+        "identifier": "bad-dreams"
+      },
+      "showdown": {
+        "key": "baddreams",
+        "num": 123
+      }
+    },
+    "ball-fetch": {
+      "pokeapi": {
+        "id": 237,
+        "identifier": "ball-fetch"
+      },
+      "showdown": {
+        "key": "ballfetch",
+        "num": 237
+      }
+    },
+    "battery": {
+      "pokeapi": {
+        "id": 217,
+        "identifier": "battery"
+      },
+      "showdown": {
+        "key": "battery",
+        "num": 217
+      }
+    },
+    "battle-armor": {
+      "pokeapi": {
+        "id": 4,
+        "identifier": "battle-armor"
+      },
+      "showdown": {
+        "key": "battlearmor",
+        "num": 4
+      }
+    },
+    "beads-of-ruin": {
+      "pokeapi": {
+        "id": 287,
+        "identifier": "beads-of-ruin"
+      },
+      "showdown": {
+        "key": "beadsofruin",
+        "num": 284
+      }
+    },
+    "beast-boost": {
+      "pokeapi": {
+        "id": 224,
+        "identifier": "beast-boost"
+      },
+      "showdown": {
+        "key": "beastboost",
+        "num": 224
+      }
+    },
+    "berserk": {
+      "pokeapi": {
+        "id": 201,
+        "identifier": "berserk"
+      },
+      "showdown": {
+        "key": "berserk",
+        "num": 201
+      }
+    },
+    "big-pecks": {
+      "pokeapi": {
+        "id": 145,
+        "identifier": "big-pecks"
+      },
+      "showdown": {
+        "key": "bigpecks",
+        "num": 145
+      }
+    },
+    "blaze": {
+      "pokeapi": {
+        "id": 66,
+        "identifier": "blaze"
+      },
+      "showdown": {
+        "key": "blaze",
+        "num": 66
+      }
+    },
+    "bulletproof": {
+      "pokeapi": {
+        "id": 171,
+        "identifier": "bulletproof"
+      },
+      "showdown": {
+        "key": "bulletproof",
+        "num": 171
+      }
+    },
+    "cheek-pouch": {
+      "pokeapi": {
+        "id": 167,
+        "identifier": "cheek-pouch"
+      },
+      "showdown": {
+        "key": "cheekpouch",
+        "num": 167
+      }
+    },
+    "chilling-neigh": {
+      "pokeapi": {
+        "id": 264,
+        "identifier": "chilling-neigh"
+      },
+      "showdown": {
+        "key": "chillingneigh",
+        "num": 264
+      }
+    },
+    "chlorophyll": {
+      "pokeapi": {
+        "id": 34,
+        "identifier": "chlorophyll"
+      },
+      "showdown": {
+        "key": "chlorophyll",
+        "num": 34
+      }
+    },
+    "clear-body": {
+      "pokeapi": {
+        "id": 29,
+        "identifier": "clear-body"
+      },
+      "showdown": {
+        "key": "clearbody",
+        "num": 29
+      }
+    },
+    "cloud-nine": {
+      "pokeapi": {
+        "id": 13,
+        "identifier": "cloud-nine"
+      },
+      "showdown": {
+        "key": "cloudnine",
+        "num": 13
+      }
+    },
+    "color-change": {
+      "pokeapi": {
+        "id": 16,
+        "identifier": "color-change"
+      },
+      "showdown": {
+        "key": "colorchange",
+        "num": 16
+      }
+    },
+    "comatose": {
+      "pokeapi": {
+        "id": 213,
+        "identifier": "comatose"
+      },
+      "showdown": {
+        "key": "comatose",
+        "num": 213
+      }
+    },
+    "commander": {
+      "pokeapi": {
+        "id": 279,
+        "identifier": "commander"
+      },
+      "showdown": {
+        "key": "commander",
+        "num": 279
+      }
+    },
+    "competitive": {
+      "pokeapi": {
+        "id": 172,
+        "identifier": "competitive"
+      },
+      "showdown": {
+        "key": "competitive",
+        "num": 172
+      }
+    },
+    "compound-eyes": {
+      "pokeapi": {
+        "id": 14,
+        "identifier": "compound-eyes"
+      },
+      "showdown": {
+        "key": "compoundeyes",
+        "num": 14
+      }
+    },
+    "contrary": {
+      "pokeapi": {
+        "id": 126,
+        "identifier": "contrary"
+      },
+      "showdown": {
+        "key": "contrary",
+        "num": 126
+      }
+    },
+    "corrosion": {
+      "pokeapi": {
+        "id": 212,
+        "identifier": "corrosion"
+      },
+      "showdown": {
+        "key": "corrosion",
+        "num": 212
+      }
+    },
+    "costar": {
+      "pokeapi": {
+        "id": 294,
+        "identifier": "costar"
+      },
+      "showdown": {
+        "key": "costar",
+        "num": 294
+      }
+    },
+    "cotton-down": {
+      "pokeapi": {
+        "id": 238,
+        "identifier": "cotton-down"
+      },
+      "showdown": {
+        "key": "cottondown",
+        "num": 238
+      }
+    },
+    "cud-chew": {
+      "pokeapi": {
+        "id": 291,
+        "identifier": "cud-chew"
+      },
+      "showdown": {
+        "key": "cudchew",
+        "num": 291
+      }
+    },
+    "curious-medicine": {
+      "pokeapi": {
+        "id": 261,
+        "identifier": "curious-medicine"
+      },
+      "showdown": {
+        "key": "curiousmedicine",
+        "num": 261
+      }
+    },
+    "cursed-body": {
+      "pokeapi": {
+        "id": 130,
+        "identifier": "cursed-body"
+      },
+      "showdown": {
+        "key": "cursedbody",
+        "num": 130
+      }
+    },
+    "cute-charm": {
+      "pokeapi": {
+        "id": 56,
+        "identifier": "cute-charm"
+      },
+      "showdown": {
+        "key": "cutecharm",
+        "num": 56
+      }
+    },
+    "damp": {
+      "pokeapi": {
+        "id": 6,
+        "identifier": "damp"
+      },
+      "showdown": {
+        "key": "damp",
+        "num": 6
+      }
+    },
+    "dancer": {
+      "pokeapi": {
+        "id": 216,
+        "identifier": "dancer"
+      },
+      "showdown": {
+        "key": "dancer",
+        "num": 216
+      }
+    },
+    "dark-aura": {
+      "pokeapi": {
+        "id": 186,
+        "identifier": "dark-aura"
+      },
+      "showdown": {
+        "key": "darkaura",
+        "num": 186
+      }
+    },
+    "dauntless-shield": {
+      "pokeapi": {
+        "id": 235,
+        "identifier": "dauntless-shield"
+      },
+      "showdown": {
+        "key": "dauntlessshield",
+        "num": 235
+      }
+    },
+    "dazzling": {
+      "pokeapi": {
+        "id": 219,
+        "identifier": "dazzling"
+      },
+      "showdown": {
+        "key": "dazzling",
+        "num": 219
+      }
+    },
+    "defeatist": {
+      "pokeapi": {
+        "id": 129,
+        "identifier": "defeatist"
+      },
+      "showdown": {
+        "key": "defeatist",
+        "num": 129
+      }
+    },
+    "defiant": {
+      "pokeapi": {
+        "id": 128,
+        "identifier": "defiant"
+      },
+      "showdown": {
+        "key": "defiant",
+        "num": 128
+      }
+    },
+    "disguise": {
+      "pokeapi": {
+        "id": 209,
+        "identifier": "disguise"
+      },
+      "showdown": {
+        "key": "disguise",
+        "num": 209
+      }
+    },
+    "download": {
+      "pokeapi": {
+        "id": 88,
+        "identifier": "download"
+      },
+      "showdown": {
+        "key": "download",
+        "num": 88
+      }
+    },
+    "dragons-maw": {
+      "pokeapi": {
+        "id": 263,
+        "identifier": "dragons-maw"
+      },
+      "showdown": {
+        "key": "dragonsmaw",
+        "num": 263
+      }
+    },
+    "drizzle": {
+      "pokeapi": {
+        "id": 2,
+        "identifier": "drizzle"
+      },
+      "showdown": {
+        "key": "drizzle",
+        "num": 2
+      }
+    },
+    "drought": {
+      "pokeapi": {
+        "id": 70,
+        "identifier": "drought"
+      },
+      "showdown": {
+        "key": "drought",
+        "num": 70
+      }
+    },
+    "dry-skin": {
+      "pokeapi": {
+        "id": 87,
+        "identifier": "dry-skin"
+      },
+      "showdown": {
+        "key": "dryskin",
+        "num": 87
+      }
+    },
+    "early-bird": {
+      "pokeapi": {
+        "id": 48,
+        "identifier": "early-bird"
+      },
+      "showdown": {
+        "key": "earlybird",
+        "num": 48
+      }
+    },
+    "earth-eater": {
+      "pokeapi": {
+        "id": 297,
+        "identifier": "earth-eater"
+      },
+      "showdown": {
+        "key": "eartheater",
+        "num": 297
+      }
+    },
+    "effect-spore": {
+      "pokeapi": {
+        "id": 27,
+        "identifier": "effect-spore"
+      },
+      "showdown": {
+        "key": "effectspore",
+        "num": 27
+      }
+    },
+    "electric-surge": {
+      "pokeapi": {
+        "id": 226,
+        "identifier": "electric-surge"
+      },
+      "showdown": {
+        "key": "electricsurge",
+        "num": 226
+      }
+    },
+    "electromorphosis": {
+      "pokeapi": {
+        "id": 280,
+        "identifier": "electromorphosis"
+      },
+      "showdown": {
+        "key": "electromorphosis",
+        "num": 280
+      }
+    },
+    "emergency-exit": {
+      "pokeapi": {
+        "id": 194,
+        "identifier": "emergency-exit"
+      },
+      "showdown": {
+        "key": "emergencyexit",
+        "num": 194
+      }
+    },
+    "fairy-aura": {
+      "pokeapi": {
+        "id": 187,
+        "identifier": "fairy-aura"
+      },
+      "showdown": {
+        "key": "fairyaura",
+        "num": 187
+      }
+    },
+    "filter": {
+      "pokeapi": {
+        "id": 111,
+        "identifier": "filter"
+      },
+      "showdown": {
+        "key": "filter",
+        "num": 111
+      }
+    },
+    "flame-body": {
+      "pokeapi": {
+        "id": 49,
+        "identifier": "flame-body"
+      },
+      "showdown": {
+        "key": "flamebody",
+        "num": 49
+      }
+    },
+    "flare-boost": {
+      "pokeapi": {
+        "id": 138,
+        "identifier": "flare-boost"
+      },
+      "showdown": {
+        "key": "flareboost",
+        "num": 138
+      }
+    },
+    "flash-fire": {
+      "pokeapi": {
+        "id": 18,
+        "identifier": "flash-fire"
+      },
+      "showdown": {
+        "key": "flashfire",
+        "num": 18
+      }
+    },
+    "flower-gift": {
+      "pokeapi": {
+        "id": 122,
+        "identifier": "flower-gift"
+      },
+      "showdown": {
+        "key": "flowergift",
+        "num": 122
+      }
+    },
+    "flower-veil": {
+      "pokeapi": {
+        "id": 166,
+        "identifier": "flower-veil"
+      },
+      "showdown": {
+        "key": "flowerveil",
+        "num": 166
+      }
+    },
+    "fluffy": {
+      "pokeapi": {
+        "id": 218,
+        "identifier": "fluffy"
+      },
+      "showdown": {
+        "key": "fluffy",
+        "num": 218
+      }
+    },
+    "forecast": {
+      "pokeapi": {
+        "id": 59,
+        "identifier": "forecast"
+      },
+      "showdown": {
+        "key": "forecast",
+        "num": 59
+      }
+    },
+    "forewarn": {
+      "pokeapi": {
+        "id": 108,
+        "identifier": "forewarn"
+      },
+      "showdown": {
+        "key": "forewarn",
+        "num": 108
+      }
+    },
+    "friend-guard": {
+      "pokeapi": {
+        "id": 132,
+        "identifier": "friend-guard"
+      },
+      "showdown": {
+        "key": "friendguard",
+        "num": 132
+      }
+    },
+    "frisk": {
+      "pokeapi": {
+        "id": 119,
+        "identifier": "frisk"
+      },
+      "showdown": {
+        "key": "frisk",
+        "num": 119
+      }
+    },
+    "full-metal-body": {
+      "pokeapi": {
+        "id": 230,
+        "identifier": "full-metal-body"
+      },
+      "showdown": {
+        "key": "fullmetalbody",
+        "num": 230
+      }
+    },
+    "fur-coat": {
+      "pokeapi": {
+        "id": 169,
+        "identifier": "fur-coat"
+      },
+      "showdown": {
+        "key": "furcoat",
+        "num": 169
+      }
+    },
+    "gale-wings": {
+      "pokeapi": {
+        "id": 177,
+        "identifier": "gale-wings"
+      },
+      "showdown": {
+        "key": "galewings",
+        "num": 177
+      }
+    },
+    "galvanize": {
+      "pokeapi": {
+        "id": 206,
+        "identifier": "galvanize"
+      },
+      "showdown": {
+        "key": "galvanize",
+        "num": 206
+      }
+    },
+    "gluttony": {
+      "pokeapi": {
+        "id": 82,
+        "identifier": "gluttony"
+      },
+      "showdown": {
+        "key": "gluttony",
+        "num": 82
+      }
+    },
+    "good-as-gold": {
+      "pokeapi": {
+        "id": 283,
+        "identifier": "good-as-gold"
+      },
+      "showdown": {
+        "key": "goodasgold",
+        "num": 283
+      }
+    },
+    "gooey": {
+      "pokeapi": {
+        "id": 183,
+        "identifier": "gooey"
+      },
+      "showdown": {
+        "key": "gooey",
+        "num": 183
+      }
+    },
+    "gorilla-tactics": {
+      "pokeapi": {
+        "id": 255,
+        "identifier": "gorilla-tactics"
+      },
+      "showdown": {
+        "key": "gorillatactics",
+        "num": 255
+      }
+    },
+    "grass-pelt": {
+      "pokeapi": {
+        "id": 179,
+        "identifier": "grass-pelt"
+      },
+      "showdown": {
+        "key": "grasspelt",
+        "num": 179
+      }
+    },
+    "grassy-surge": {
+      "pokeapi": {
+        "id": 229,
+        "identifier": "grassy-surge"
+      },
+      "showdown": {
+        "key": "grassysurge",
+        "num": 229
+      }
+    },
+    "grim-neigh": {
+      "pokeapi": {
+        "id": 265,
+        "identifier": "grim-neigh"
+      },
+      "showdown": {
+        "key": "grimneigh",
+        "num": 265
+      }
+    },
+    "guard-dog": {
+      "pokeapi": {
+        "id": 275,
+        "identifier": "guard-dog"
+      },
+      "showdown": {
+        "key": "guarddog",
+        "num": 275
+      }
+    },
+    "gulp-missile": {
+      "pokeapi": {
+        "id": 241,
+        "identifier": "gulp-missile"
+      },
+      "showdown": {
+        "key": "gulpmissile",
+        "num": 241
+      }
+    },
+    "guts": {
+      "pokeapi": {
+        "id": 62,
+        "identifier": "guts"
+      },
+      "showdown": {
+        "key": "guts",
+        "num": 62
+      }
+    },
+    "hadron-engine": {
+      "pokeapi": {
+        "id": 289,
+        "identifier": "hadron-engine"
+      },
+      "showdown": {
+        "key": "hadronengine",
+        "num": 289
+      }
+    },
+    "harvest": {
+      "pokeapi": {
+        "id": 139,
+        "identifier": "harvest"
+      },
+      "showdown": {
+        "key": "harvest",
+        "num": 139
+      }
+    },
+    "healer": {
+      "pokeapi": {
+        "id": 131,
+        "identifier": "healer"
+      },
+      "showdown": {
+        "key": "healer",
+        "num": 131
+      }
+    },
+    "heatproof": {
+      "pokeapi": {
+        "id": 85,
+        "identifier": "heatproof"
+      },
+      "showdown": {
+        "key": "heatproof",
+        "num": 85
+      }
+    },
+    "heavy-metal": {
+      "pokeapi": {
+        "id": 134,
+        "identifier": "heavy-metal"
+      },
+      "showdown": {
+        "key": "heavymetal",
+        "num": 134
+      }
+    },
+    "honey-gather": {
+      "pokeapi": {
+        "id": 118,
+        "identifier": "honey-gather"
+      },
+      "showdown": {
+        "key": "honeygather",
+        "num": 118
+      }
+    },
+    "hospitality": {
+      "pokeapi": {
+        "id": 301,
+        "identifier": "hospitality"
+      },
+      "showdown": {
+        "key": "hospitality",
+        "num": 299
+      }
+    },
+    "huge-power": {
+      "pokeapi": {
+        "id": 37,
+        "identifier": "huge-power"
+      },
+      "showdown": {
+        "key": "hugepower",
+        "num": 37
+      }
+    },
+    "hunger-switch": {
+      "pokeapi": {
+        "id": 258,
+        "identifier": "hunger-switch"
+      },
+      "showdown": {
+        "key": "hungerswitch",
+        "num": 258
+      }
+    },
+    "hustle": {
+      "pokeapi": {
+        "id": 55,
+        "identifier": "hustle"
+      },
+      "showdown": {
+        "key": "hustle",
+        "num": 55
+      }
+    },
+    "hydration": {
+      "pokeapi": {
+        "id": 93,
+        "identifier": "hydration"
+      },
+      "showdown": {
+        "key": "hydration",
+        "num": 93
+      }
+    },
+    "hyper-cutter": {
+      "pokeapi": {
+        "id": 52,
+        "identifier": "hyper-cutter"
+      },
+      "showdown": {
+        "key": "hypercutter",
+        "num": 52
+      }
+    },
+    "ice-body": {
+      "pokeapi": {
+        "id": 115,
+        "identifier": "ice-body"
+      },
+      "showdown": {
+        "key": "icebody",
+        "num": 115
+      }
+    },
+    "ice-face": {
+      "pokeapi": {
+        "id": 248,
+        "identifier": "ice-face"
+      },
+      "showdown": {
+        "key": "iceface",
+        "num": 248
+      }
+    },
+    "ice-scales": {
+      "pokeapi": {
+        "id": 246,
+        "identifier": "ice-scales"
+      },
+      "showdown": {
+        "key": "icescales",
+        "num": 246
+      }
+    },
+    "illuminate": {
+      "pokeapi": {
+        "id": 35,
+        "identifier": "illuminate"
+      },
+      "showdown": {
+        "key": "illuminate",
+        "num": 35
+      }
+    },
+    "illusion": {
+      "pokeapi": {
+        "id": 149,
+        "identifier": "illusion"
+      },
+      "showdown": {
+        "key": "illusion",
+        "num": 149
+      }
+    },
+    "immunity": {
+      "pokeapi": {
+        "id": 17,
+        "identifier": "immunity"
+      },
+      "showdown": {
+        "key": "immunity",
+        "num": 17
+      }
+    },
+    "imposter": {
+      "pokeapi": {
+        "id": 150,
+        "identifier": "imposter"
+      },
+      "showdown": {
+        "key": "imposter",
+        "num": 150
+      }
+    },
+    "infiltrator": {
+      "pokeapi": {
+        "id": 151,
+        "identifier": "infiltrator"
+      },
+      "showdown": {
+        "key": "infiltrator",
+        "num": 151
+      }
+    },
+    "innards-out": {
+      "pokeapi": {
+        "id": 215,
+        "identifier": "innards-out"
+      },
+      "showdown": {
+        "key": "innardsout",
+        "num": 215
+      }
+    },
+    "inner-focus": {
+      "pokeapi": {
+        "id": 39,
+        "identifier": "inner-focus"
+      },
+      "showdown": {
+        "key": "innerfocus",
+        "num": 39
+      }
+    },
+    "insomnia": {
+      "pokeapi": {
+        "id": 15,
+        "identifier": "insomnia"
+      },
+      "showdown": {
+        "key": "insomnia",
+        "num": 15
+      }
+    },
+    "intimidate": {
+      "pokeapi": {
+        "id": 22,
+        "identifier": "intimidate"
+      },
+      "showdown": {
+        "key": "intimidate",
+        "num": 22
+      }
+    },
+    "intrepid-sword": {
+      "pokeapi": {
+        "id": 234,
+        "identifier": "intrepid-sword"
+      },
+      "showdown": {
+        "key": "intrepidsword",
+        "num": 234
+      }
+    },
+    "iron-barbs": {
+      "pokeapi": {
+        "id": 160,
+        "identifier": "iron-barbs"
+      },
+      "showdown": {
+        "key": "ironbarbs",
+        "num": 160
+      }
+    },
+    "iron-fist": {
+      "pokeapi": {
+        "id": 89,
+        "identifier": "iron-fist"
+      },
+      "showdown": {
+        "key": "ironfist",
+        "num": 89
+      }
+    },
+    "justified": {
+      "pokeapi": {
+        "id": 154,
+        "identifier": "justified"
+      },
+      "showdown": {
+        "key": "justified",
+        "num": 154
+      }
+    },
+    "keen-eye": {
+      "pokeapi": {
+        "id": 51,
+        "identifier": "keen-eye"
+      },
+      "showdown": {
+        "key": "keeneye",
+        "num": 51
+      }
+    },
+    "klutz": {
+      "pokeapi": {
+        "id": 103,
+        "identifier": "klutz"
+      },
+      "showdown": {
+        "key": "klutz",
+        "num": 103
+      }
+    },
+    "leaf-guard": {
+      "pokeapi": {
+        "id": 102,
+        "identifier": "leaf-guard"
+      },
+      "showdown": {
+        "key": "leafguard",
+        "num": 102
+      }
+    },
+    "levitate": {
+      "pokeapi": {
+        "id": 26,
+        "identifier": "levitate"
+      },
+      "showdown": {
+        "key": "levitate",
+        "num": 26
+      }
+    },
+    "libero": {
+      "pokeapi": {
+        "id": 236,
+        "identifier": "libero"
+      },
+      "showdown": {
+        "key": "libero",
+        "num": 236
+      }
+    },
+    "light-metal": {
+      "pokeapi": {
+        "id": 135,
+        "identifier": "light-metal"
+      },
+      "showdown": {
+        "key": "lightmetal",
+        "num": 135
+      }
+    },
+    "lightning-rod": {
+      "pokeapi": {
+        "id": 31,
+        "identifier": "lightning-rod"
+      },
+      "showdown": {
+        "key": "lightningrod",
+        "num": 31
+      }
+    },
+    "limber": {
+      "pokeapi": {
+        "id": 7,
+        "identifier": "limber"
+      },
+      "showdown": {
+        "key": "limber",
+        "num": 7
+      }
+    },
+    "lingering-aroma": {
+      "pokeapi": {
+        "id": 268,
+        "identifier": "lingering-aroma"
+      },
+      "showdown": {
+        "key": "lingeringaroma",
+        "num": 268
+      }
+    },
+    "liquid-ooze": {
+      "pokeapi": {
+        "id": 64,
+        "identifier": "liquid-ooze"
+      },
+      "showdown": {
+        "key": "liquidooze",
+        "num": 64
+      }
+    },
+    "liquid-voice": {
+      "pokeapi": {
+        "id": 204,
+        "identifier": "liquid-voice"
+      },
+      "showdown": {
+        "key": "liquidvoice",
+        "num": 204
+      }
+    },
+    "long-reach": {
+      "pokeapi": {
+        "id": 203,
+        "identifier": "long-reach"
+      },
+      "showdown": {
+        "key": "longreach",
+        "num": 203
+      }
+    },
+    "magic-bounce": {
+      "pokeapi": {
+        "id": 156,
+        "identifier": "magic-bounce"
+      },
+      "showdown": {
+        "key": "magicbounce",
+        "num": 156
+      }
+    },
+    "magic-guard": {
+      "pokeapi": {
+        "id": 98,
+        "identifier": "magic-guard"
+      },
+      "showdown": {
+        "key": "magicguard",
+        "num": 98
+      }
+    },
+    "magician": {
+      "pokeapi": {
+        "id": 170,
+        "identifier": "magician"
+      },
+      "showdown": {
+        "key": "magician",
+        "num": 170
+      }
+    },
+    "magma-armor": {
+      "pokeapi": {
+        "id": 40,
+        "identifier": "magma-armor"
+      },
+      "showdown": {
+        "key": "magmaarmor",
+        "num": 40
+      }
+    },
+    "magnet-pull": {
+      "pokeapi": {
+        "id": 42,
+        "identifier": "magnet-pull"
+      },
+      "showdown": {
+        "key": "magnetpull",
+        "num": 42
+      }
+    },
+    "marvel-scale": {
+      "pokeapi": {
+        "id": 63,
+        "identifier": "marvel-scale"
+      },
+      "showdown": {
+        "key": "marvelscale",
+        "num": 63
+      }
+    },
+    "mega-launcher": {
+      "pokeapi": {
+        "id": 178,
+        "identifier": "mega-launcher"
+      },
+      "showdown": {
+        "key": "megalauncher",
+        "num": 178
+      }
+    },
+    "merciless": {
+      "pokeapi": {
+        "id": 196,
+        "identifier": "merciless"
+      },
+      "showdown": {
+        "key": "merciless",
+        "num": 196
+      }
+    },
+    "mimicry": {
+      "pokeapi": {
+        "id": 250,
+        "identifier": "mimicry"
+      },
+      "showdown": {
+        "key": "mimicry",
+        "num": 250
+      }
+    },
+    "minds-eye": {
+      "pokeapi": {
+        "id": 299,
+        "identifier": "minds-eye"
+      },
+      "showdown": {
+        "key": "mindseye",
+        "num": 300
+      }
+    },
+    "minus": {
+      "pokeapi": {
+        "id": 58,
+        "identifier": "minus"
+      },
+      "showdown": {
+        "key": "minus",
+        "num": 58
+      }
+    },
+    "mirror-armor": {
+      "pokeapi": {
+        "id": 240,
+        "identifier": "mirror-armor"
+      },
+      "showdown": {
+        "key": "mirrorarmor",
+        "num": 240
+      }
+    },
+    "misty-surge": {
+      "pokeapi": {
+        "id": 228,
+        "identifier": "misty-surge"
+      },
+      "showdown": {
+        "key": "mistysurge",
+        "num": 228
+      }
+    },
+    "mold-breaker": {
+      "pokeapi": {
+        "id": 104,
+        "identifier": "mold-breaker"
+      },
+      "showdown": {
+        "key": "moldbreaker",
+        "num": 104
+      }
+    },
+    "moody": {
+      "pokeapi": {
+        "id": 141,
+        "identifier": "moody"
+      },
+      "showdown": {
+        "key": "moody",
+        "num": 141
+      }
+    },
+    "motor-drive": {
+      "pokeapi": {
+        "id": 78,
+        "identifier": "motor-drive"
+      },
+      "showdown": {
+        "key": "motordrive",
+        "num": 78
+      }
+    },
+    "moxie": {
+      "pokeapi": {
+        "id": 153,
+        "identifier": "moxie"
+      },
+      "showdown": {
+        "key": "moxie",
+        "num": 153
+      }
+    },
+    "multiscale": {
+      "pokeapi": {
+        "id": 136,
+        "identifier": "multiscale"
+      },
+      "showdown": {
+        "key": "multiscale",
+        "num": 136
+      }
+    },
+    "multitype": {
+      "pokeapi": {
+        "id": 121,
+        "identifier": "multitype"
+      },
+      "showdown": {
+        "key": "multitype",
+        "num": 121
+      }
+    },
+    "mummy": {
+      "pokeapi": {
+        "id": 152,
+        "identifier": "mummy"
+      },
+      "showdown": {
+        "key": "mummy",
+        "num": 152
+      }
+    },
+    "mycelium-might": {
+      "pokeapi": {
+        "id": 298,
+        "identifier": "mycelium-might"
+      },
+      "showdown": {
+        "key": "myceliummight",
+        "num": 298
+      }
+    },
+    "natural-cure": {
+      "pokeapi": {
+        "id": 30,
+        "identifier": "natural-cure"
+      },
+      "showdown": {
+        "key": "naturalcure",
+        "num": 30
+      }
+    },
+    "neutralizing-gas": {
+      "pokeapi": {
+        "id": 256,
+        "identifier": "neutralizing-gas"
+      },
+      "showdown": {
+        "key": "neutralizinggas",
+        "num": 256
+      }
+    },
+    "no-guard": {
+      "pokeapi": {
+        "id": 99,
+        "identifier": "no-guard"
+      },
+      "showdown": {
+        "key": "noguard",
+        "num": 99
+      }
+    },
+    "normalize": {
+      "pokeapi": {
+        "id": 96,
+        "identifier": "normalize"
+      },
+      "showdown": {
+        "key": "normalize",
+        "num": 96
+      }
+    },
+    "oblivious": {
+      "pokeapi": {
+        "id": 12,
+        "identifier": "oblivious"
+      },
+      "showdown": {
+        "key": "oblivious",
+        "num": 12
+      }
+    },
+    "opportunist": {
+      "pokeapi": {
+        "id": 290,
+        "identifier": "opportunist"
+      },
+      "showdown": {
+        "key": "opportunist",
+        "num": 290
+      }
+    },
+    "orichalcum-pulse": {
+      "pokeapi": {
+        "id": 288,
+        "identifier": "orichalcum-pulse"
+      },
+      "showdown": {
+        "key": "orichalcumpulse",
+        "num": 288
+      }
+    },
+    "overcoat": {
+      "pokeapi": {
+        "id": 142,
+        "identifier": "overcoat"
+      },
+      "showdown": {
+        "key": "overcoat",
+        "num": 142
+      }
+    },
+    "overgrow": {
+      "pokeapi": {
+        "id": 65,
+        "identifier": "overgrow"
+      },
+      "showdown": {
+        "key": "overgrow",
+        "num": 65
+      }
+    },
+    "own-tempo": {
+      "pokeapi": {
+        "id": 20,
+        "identifier": "own-tempo"
+      },
+      "showdown": {
+        "key": "owntempo",
+        "num": 20
+      }
+    },
+    "pastel-veil": {
+      "pokeapi": {
+        "id": 257,
+        "identifier": "pastel-veil"
+      },
+      "showdown": {
+        "key": "pastelveil",
+        "num": 257
+      }
+    },
+    "perish-body": {
+      "pokeapi": {
+        "id": 253,
+        "identifier": "perish-body"
+      },
+      "showdown": {
+        "key": "perishbody",
+        "num": 253
+      }
+    },
+    "pickpocket": {
+      "pokeapi": {
+        "id": 124,
+        "identifier": "pickpocket"
+      },
+      "showdown": {
+        "key": "pickpocket",
+        "num": 124
+      }
+    },
+    "pickup": {
+      "pokeapi": {
+        "id": 53,
+        "identifier": "pickup"
+      },
+      "showdown": {
+        "key": "pickup",
+        "num": 53
+      }
+    },
+    "pixilate": {
+      "pokeapi": {
+        "id": 182,
+        "identifier": "pixilate"
+      },
+      "showdown": {
+        "key": "pixilate",
+        "num": 182
+      }
+    },
+    "plus": {
+      "pokeapi": {
+        "id": 57,
+        "identifier": "plus"
+      },
+      "showdown": {
+        "key": "plus",
+        "num": 57
+      }
+    },
+    "poison-heal": {
+      "pokeapi": {
+        "id": 90,
+        "identifier": "poison-heal"
+      },
+      "showdown": {
+        "key": "poisonheal",
+        "num": 90
+      }
+    },
+    "poison-point": {
+      "pokeapi": {
+        "id": 38,
+        "identifier": "poison-point"
+      },
+      "showdown": {
+        "key": "poisonpoint",
+        "num": 38
+      }
+    },
+    "poison-puppeteer": {
+      "pokeapi": {
+        "id": 307,
+        "identifier": "poison-puppeteer"
+      },
+      "showdown": {
+        "key": "poisonpuppeteer",
+        "num": 310
+      }
+    },
+    "poison-touch": {
+      "pokeapi": {
+        "id": 143,
+        "identifier": "poison-touch"
+      },
+      "showdown": {
+        "key": "poisontouch",
+        "num": 143
+      }
+    },
+    "power-construct": {
+      "pokeapi": {
+        "id": 211,
+        "identifier": "power-construct"
+      },
+      "showdown": {
+        "key": "powerconstruct",
+        "num": 211
+      }
+    },
+    "power-of-alchemy": {
+      "pokeapi": {
+        "id": 223,
+        "identifier": "power-of-alchemy"
+      },
+      "showdown": {
+        "key": "powerofalchemy",
+        "num": 223
+      }
+    },
+    "power-spot": {
+      "pokeapi": {
+        "id": 249,
+        "identifier": "power-spot"
+      },
+      "showdown": {
+        "key": "powerspot",
+        "num": 249
+      }
+    },
+    "prankster": {
+      "pokeapi": {
+        "id": 158,
+        "identifier": "prankster"
+      },
+      "showdown": {
+        "key": "prankster",
+        "num": 158
+      }
+    },
+    "pressure": {
+      "pokeapi": {
+        "id": 46,
+        "identifier": "pressure"
+      },
+      "showdown": {
+        "key": "pressure",
+        "num": 46
+      }
+    },
+    "prism-armor": {
+      "pokeapi": {
+        "id": 232,
+        "identifier": "prism-armor"
+      },
+      "showdown": {
+        "key": "prismarmor",
+        "num": 232
+      }
+    },
+    "propeller-tail": {
+      "pokeapi": {
+        "id": 239,
+        "identifier": "propeller-tail"
+      },
+      "showdown": {
+        "key": "propellertail",
+        "num": 239
+      }
+    },
+    "protean": {
+      "pokeapi": {
+        "id": 168,
+        "identifier": "protean"
+      },
+      "showdown": {
+        "key": "protean",
+        "num": 168
+      }
+    },
+    "protosynthesis": {
+      "pokeapi": {
+        "id": 281,
+        "identifier": "protosynthesis"
+      },
+      "showdown": {
+        "key": "protosynthesis",
+        "num": 281
+      }
+    },
+    "psychic-surge": {
+      "pokeapi": {
+        "id": 227,
+        "identifier": "psychic-surge"
+      },
+      "showdown": {
+        "key": "psychicsurge",
+        "num": 227
+      }
+    },
+    "punk-rock": {
+      "pokeapi": {
+        "id": 244,
+        "identifier": "punk-rock"
+      },
+      "showdown": {
+        "key": "punkrock",
+        "num": 244
+      }
+    },
+    "pure-power": {
+      "pokeapi": {
+        "id": 74,
+        "identifier": "pure-power"
+      },
+      "showdown": {
+        "key": "purepower",
+        "num": 74
+      }
+    },
+    "purifying-salt": {
+      "pokeapi": {
+        "id": 272,
+        "identifier": "purifying-salt"
+      },
+      "showdown": {
+        "key": "purifyingsalt",
+        "num": 272
+      }
+    },
+    "quark-drive": {
+      "pokeapi": {
+        "id": 282,
+        "identifier": "quark-drive"
+      },
+      "showdown": {
+        "key": "quarkdrive",
+        "num": 282
+      }
+    },
+    "queenly-majesty": {
+      "pokeapi": {
+        "id": 214,
+        "identifier": "queenly-majesty"
+      },
+      "showdown": {
+        "key": "queenlymajesty",
+        "num": 214
+      }
+    },
+    "quick-draw": {
+      "pokeapi": {
+        "id": 259,
+        "identifier": "quick-draw"
+      },
+      "showdown": {
+        "key": "quickdraw",
+        "num": 259
+      }
+    },
+    "quick-feet": {
+      "pokeapi": {
+        "id": 95,
+        "identifier": "quick-feet"
+      },
+      "showdown": {
+        "key": "quickfeet",
+        "num": 95
+      }
+    },
+    "rain-dish": {
+      "pokeapi": {
+        "id": 44,
+        "identifier": "rain-dish"
+      },
+      "showdown": {
+        "key": "raindish",
+        "num": 44
+      }
+    },
+    "rattled": {
+      "pokeapi": {
+        "id": 155,
+        "identifier": "rattled"
+      },
+      "showdown": {
+        "key": "rattled",
+        "num": 155
+      }
+    },
+    "receiver": {
+      "pokeapi": {
+        "id": 222,
+        "identifier": "receiver"
+      },
+      "showdown": {
+        "key": "receiver",
+        "num": 222
+      }
+    },
+    "reckless": {
+      "pokeapi": {
+        "id": 120,
+        "identifier": "reckless"
+      },
+      "showdown": {
+        "key": "reckless",
+        "num": 120
+      }
+    },
+    "refrigerate": {
+      "pokeapi": {
+        "id": 174,
+        "identifier": "refrigerate"
+      },
+      "showdown": {
+        "key": "refrigerate",
+        "num": 174
+      }
+    },
+    "regenerator": {
+      "pokeapi": {
+        "id": 144,
+        "identifier": "regenerator"
+      },
+      "showdown": {
+        "key": "regenerator",
+        "num": 144
+      }
+    },
+    "ripen": {
+      "pokeapi": {
+        "id": 247,
+        "identifier": "ripen"
+      },
+      "showdown": {
+        "key": "ripen",
+        "num": 247
+      }
+    },
+    "rivalry": {
+      "pokeapi": {
+        "id": 79,
+        "identifier": "rivalry"
+      },
+      "showdown": {
+        "key": "rivalry",
+        "num": 79
+      }
+    },
+    "rks-system": {
+      "pokeapi": {
+        "id": 225,
+        "identifier": "rks-system"
+      },
+      "showdown": {
+        "key": "rkssystem",
+        "num": 225
+      }
+    },
+    "rock-head": {
+      "pokeapi": {
+        "id": 69,
+        "identifier": "rock-head"
+      },
+      "showdown": {
+        "key": "rockhead",
+        "num": 69
+      }
+    },
+    "rocky-payload": {
+      "pokeapi": {
+        "id": 276,
+        "identifier": "rocky-payload"
+      },
+      "showdown": {
+        "key": "rockypayload",
+        "num": 276
+      }
+    },
+    "rough-skin": {
+      "pokeapi": {
+        "id": 24,
+        "identifier": "rough-skin"
+      },
+      "showdown": {
+        "key": "roughskin",
+        "num": 24
+      }
+    },
+    "run-away": {
+      "pokeapi": {
+        "id": 50,
+        "identifier": "run-away"
+      },
+      "showdown": {
+        "key": "runaway",
+        "num": 50
+      }
+    },
+    "sand-force": {
+      "pokeapi": {
+        "id": 159,
+        "identifier": "sand-force"
+      },
+      "showdown": {
+        "key": "sandforce",
+        "num": 159
+      }
+    },
+    "sand-rush": {
+      "pokeapi": {
+        "id": 146,
+        "identifier": "sand-rush"
+      },
+      "showdown": {
+        "key": "sandrush",
+        "num": 146
+      }
+    },
+    "sand-spit": {
+      "pokeapi": {
+        "id": 245,
+        "identifier": "sand-spit"
+      },
+      "showdown": {
+        "key": "sandspit",
+        "num": 245
+      }
+    },
+    "sand-stream": {
+      "pokeapi": {
+        "id": 45,
+        "identifier": "sand-stream"
+      },
+      "showdown": {
+        "key": "sandstream",
+        "num": 45
+      }
+    },
+    "sand-veil": {
+      "pokeapi": {
+        "id": 8,
+        "identifier": "sand-veil"
+      },
+      "showdown": {
+        "key": "sandveil",
+        "num": 8
+      }
+    },
+    "sap-sipper": {
+      "pokeapi": {
+        "id": 157,
+        "identifier": "sap-sipper"
+      },
+      "showdown": {
+        "key": "sapsipper",
+        "num": 157
+      }
+    },
+    "schooling": {
+      "pokeapi": {
+        "id": 208,
+        "identifier": "schooling"
+      },
+      "showdown": {
+        "key": "schooling",
+        "num": 208
+      }
+    },
+    "scrappy": {
+      "pokeapi": {
+        "id": 113,
+        "identifier": "scrappy"
+      },
+      "showdown": {
+        "key": "scrappy",
+        "num": 113
+      }
+    },
+    "screen-cleaner": {
+      "pokeapi": {
+        "id": 251,
+        "identifier": "screen-cleaner"
+      },
+      "showdown": {
+        "key": "screencleaner",
+        "num": 251
+      }
+    },
+    "seed-sower": {
+      "pokeapi": {
+        "id": 269,
+        "identifier": "seed-sower"
+      },
+      "showdown": {
+        "key": "seedsower",
+        "num": 269
+      }
+    },
+    "serene-grace": {
+      "pokeapi": {
+        "id": 32,
+        "identifier": "serene-grace"
+      },
+      "showdown": {
+        "key": "serenegrace",
+        "num": 32
+      }
+    },
+    "shadow-shield": {
+      "pokeapi": {
+        "id": 231,
+        "identifier": "shadow-shield"
+      },
+      "showdown": {
+        "key": "shadowshield",
+        "num": 231
+      }
+    },
+    "shadow-tag": {
+      "pokeapi": {
+        "id": 23,
+        "identifier": "shadow-tag"
+      },
+      "showdown": {
+        "key": "shadowtag",
+        "num": 23
+      }
+    },
+    "sharpness": {
+      "pokeapi": {
+        "id": 292,
+        "identifier": "sharpness"
+      },
+      "showdown": {
+        "key": "sharpness",
+        "num": 292
+      }
+    },
+    "shed-skin": {
+      "pokeapi": {
+        "id": 61,
+        "identifier": "shed-skin"
+      },
+      "showdown": {
+        "key": "shedskin",
+        "num": 61
+      }
+    },
+    "sheer-force": {
+      "pokeapi": {
+        "id": 125,
+        "identifier": "sheer-force"
+      },
+      "showdown": {
+        "key": "sheerforce",
+        "num": 125
+      }
+    },
+    "shell-armor": {
+      "pokeapi": {
+        "id": 75,
+        "identifier": "shell-armor"
+      },
+      "showdown": {
+        "key": "shellarmor",
+        "num": 75
+      }
+    },
+    "shield-dust": {
+      "pokeapi": {
+        "id": 19,
+        "identifier": "shield-dust"
+      },
+      "showdown": {
+        "key": "shielddust",
+        "num": 19
+      }
+    },
+    "shields-down": {
+      "pokeapi": {
+        "id": 197,
+        "identifier": "shields-down"
+      },
+      "showdown": {
+        "key": "shieldsdown",
+        "num": 197
+      }
+    },
+    "simple": {
+      "pokeapi": {
+        "id": 86,
+        "identifier": "simple"
+      },
+      "showdown": {
+        "key": "simple",
+        "num": 86
+      }
+    },
+    "skill-link": {
+      "pokeapi": {
+        "id": 92,
+        "identifier": "skill-link"
+      },
+      "showdown": {
+        "key": "skilllink",
+        "num": 92
+      }
+    },
+    "slow-start": {
+      "pokeapi": {
+        "id": 112,
+        "identifier": "slow-start"
+      },
+      "showdown": {
+        "key": "slowstart",
+        "num": 112
+      }
+    },
+    "slush-rush": {
+      "pokeapi": {
+        "id": 202,
+        "identifier": "slush-rush"
+      },
+      "showdown": {
+        "key": "slushrush",
+        "num": 202
+      }
+    },
+    "sniper": {
+      "pokeapi": {
+        "id": 97,
+        "identifier": "sniper"
+      },
+      "showdown": {
+        "key": "sniper",
+        "num": 97
+      }
+    },
+    "snow-cloak": {
+      "pokeapi": {
+        "id": 81,
+        "identifier": "snow-cloak"
+      },
+      "showdown": {
+        "key": "snowcloak",
+        "num": 81
+      }
+    },
+    "snow-warning": {
+      "pokeapi": {
+        "id": 117,
+        "identifier": "snow-warning"
+      },
+      "showdown": {
+        "key": "snowwarning",
+        "num": 117
+      }
+    },
+    "solar-power": {
+      "pokeapi": {
+        "id": 94,
+        "identifier": "solar-power"
+      },
+      "showdown": {
+        "key": "solarpower",
+        "num": 94
+      }
+    },
+    "solid-rock": {
+      "pokeapi": {
+        "id": 116,
+        "identifier": "solid-rock"
+      },
+      "showdown": {
+        "key": "solidrock",
+        "num": 116
+      }
+    },
+    "soul-heart": {
+      "pokeapi": {
+        "id": 220,
+        "identifier": "soul-heart"
+      },
+      "showdown": {
+        "key": "soulheart",
+        "num": 220
+      }
+    },
+    "soundproof": {
+      "pokeapi": {
+        "id": 43,
+        "identifier": "soundproof"
+      },
+      "showdown": {
+        "key": "soundproof",
+        "num": 43
+      }
+    },
+    "speed-boost": {
+      "pokeapi": {
+        "id": 3,
+        "identifier": "speed-boost"
+      },
+      "showdown": {
+        "key": "speedboost",
+        "num": 3
+      }
+    },
+    "stakeout": {
+      "pokeapi": {
+        "id": 198,
+        "identifier": "stakeout"
+      },
+      "showdown": {
+        "key": "stakeout",
+        "num": 198
+      }
+    },
+    "stall": {
+      "pokeapi": {
+        "id": 100,
+        "identifier": "stall"
+      },
+      "showdown": {
+        "key": "stall",
+        "num": 100
+      }
+    },
+    "stalwart": {
+      "pokeapi": {
+        "id": 242,
+        "identifier": "stalwart"
+      },
+      "showdown": {
+        "key": "stalwart",
+        "num": 242
+      }
+    },
+    "stamina": {
+      "pokeapi": {
+        "id": 192,
+        "identifier": "stamina"
+      },
+      "showdown": {
+        "key": "stamina",
+        "num": 192
+      }
+    },
+    "stance-change": {
+      "pokeapi": {
+        "id": 176,
+        "identifier": "stance-change"
+      },
+      "showdown": {
+        "key": "stancechange",
+        "num": 176
+      }
+    },
+    "static": {
+      "pokeapi": {
+        "id": 9,
+        "identifier": "static"
+      },
+      "showdown": {
+        "key": "static",
+        "num": 9
+      }
+    },
+    "steadfast": {
+      "pokeapi": {
+        "id": 80,
+        "identifier": "steadfast"
+      },
+      "showdown": {
+        "key": "steadfast",
+        "num": 80
+      }
+    },
+    "steam-engine": {
+      "pokeapi": {
+        "id": 243,
+        "identifier": "steam-engine"
+      },
+      "showdown": {
+        "key": "steamengine",
+        "num": 243
+      }
+    },
+    "steelworker": {
+      "pokeapi": {
+        "id": 200,
+        "identifier": "steelworker"
+      },
+      "showdown": {
+        "key": "steelworker",
+        "num": 200
+      }
+    },
+    "steely-spirit": {
+      "pokeapi": {
+        "id": 252,
+        "identifier": "steely-spirit"
+      },
+      "showdown": {
+        "key": "steelyspirit",
+        "num": 252
+      }
+    },
+    "stench": {
+      "pokeapi": {
+        "id": 1,
+        "identifier": "stench"
+      },
+      "showdown": {
+        "key": "stench",
+        "num": 1
+      }
+    },
+    "sticky-hold": {
+      "pokeapi": {
+        "id": 60,
+        "identifier": "sticky-hold"
+      },
+      "showdown": {
+        "key": "stickyhold",
+        "num": 60
+      }
+    },
+    "storm-drain": {
+      "pokeapi": {
+        "id": 114,
+        "identifier": "storm-drain"
+      },
+      "showdown": {
+        "key": "stormdrain",
+        "num": 114
+      }
+    },
+    "strong-jaw": {
+      "pokeapi": {
+        "id": 173,
+        "identifier": "strong-jaw"
+      },
+      "showdown": {
+        "key": "strongjaw",
+        "num": 173
+      }
+    },
+    "sturdy": {
+      "pokeapi": {
+        "id": 5,
+        "identifier": "sturdy"
+      },
+      "showdown": {
+        "key": "sturdy",
+        "num": 5
+      }
+    },
+    "suction-cups": {
+      "pokeapi": {
+        "id": 21,
+        "identifier": "suction-cups"
+      },
+      "showdown": {
+        "key": "suctioncups",
+        "num": 21
+      }
+    },
+    "super-luck": {
+      "pokeapi": {
+        "id": 105,
+        "identifier": "super-luck"
+      },
+      "showdown": {
+        "key": "superluck",
+        "num": 105
+      }
+    },
+    "supersweet-syrup": {
+      "pokeapi": {
+        "id": 300,
+        "identifier": "supersweet-syrup"
+      },
+      "showdown": {
+        "key": "supersweetsyrup",
+        "num": 306
+      }
+    },
+    "supreme-overlord": {
+      "pokeapi": {
+        "id": 293,
+        "identifier": "supreme-overlord"
+      },
+      "showdown": {
+        "key": "supremeoverlord",
+        "num": 293
+      }
+    },
+    "surge-surfer": {
+      "pokeapi": {
+        "id": 207,
+        "identifier": "surge-surfer"
+      },
+      "showdown": {
+        "key": "surgesurfer",
+        "num": 207
+      }
+    },
+    "swarm": {
+      "pokeapi": {
+        "id": 68,
+        "identifier": "swarm"
+      },
+      "showdown": {
+        "key": "swarm",
+        "num": 68
+      }
+    },
+    "sweet-veil": {
+      "pokeapi": {
+        "id": 175,
+        "identifier": "sweet-veil"
+      },
+      "showdown": {
+        "key": "sweetveil",
+        "num": 175
+      }
+    },
+    "swift-swim": {
+      "pokeapi": {
+        "id": 33,
+        "identifier": "swift-swim"
+      },
+      "showdown": {
+        "key": "swiftswim",
+        "num": 33
+      }
+    },
+    "sword-of-ruin": {
+      "pokeapi": {
+        "id": 285,
+        "identifier": "sword-of-ruin"
+      },
+      "showdown": {
+        "key": "swordofruin",
+        "num": 285
+      }
+    },
+    "symbiosis": {
+      "pokeapi": {
+        "id": 180,
+        "identifier": "symbiosis"
+      },
+      "showdown": {
+        "key": "symbiosis",
+        "num": 180
+      }
+    },
+    "synchronize": {
+      "pokeapi": {
+        "id": 28,
+        "identifier": "synchronize"
+      },
+      "showdown": {
+        "key": "synchronize",
+        "num": 28
+      }
+    },
+    "tablets-of-ruin": {
+      "pokeapi": {
+        "id": 286,
+        "identifier": "tablets-of-ruin"
+      },
+      "showdown": {
+        "key": "tabletsofruin",
+        "num": 284
+      }
+    },
+    "tangled-feet": {
+      "pokeapi": {
+        "id": 77,
+        "identifier": "tangled-feet"
+      },
+      "showdown": {
+        "key": "tangledfeet",
+        "num": 77
+      }
+    },
+    "tangling-hair": {
+      "pokeapi": {
+        "id": 221,
+        "identifier": "tangling-hair"
+      },
+      "showdown": {
+        "key": "tanglinghair",
+        "num": 221
+      }
+    },
+    "technician": {
+      "pokeapi": {
+        "id": 101,
+        "identifier": "technician"
+      },
+      "showdown": {
+        "key": "technician",
+        "num": 101
+      }
+    },
+    "telepathy": {
+      "pokeapi": {
+        "id": 140,
+        "identifier": "telepathy"
+      },
+      "showdown": {
+        "key": "telepathy",
+        "num": 140
+      }
+    },
+    "tera-shift": {
+      "pokeapi": {
+        "id": 304,
+        "identifier": "tera-shift"
+      },
+      "showdown": {
+        "key": "terashift",
+        "num": 307
+      }
+    },
+    "teravolt": {
+      "pokeapi": {
+        "id": 164,
+        "identifier": "teravolt"
+      },
+      "showdown": {
+        "key": "teravolt",
+        "num": 164
+      }
+    },
+    "thermal-exchange": {
+      "pokeapi": {
+        "id": 270,
+        "identifier": "thermal-exchange"
+      },
+      "showdown": {
+        "key": "thermalexchange",
+        "num": 270
+      }
+    },
+    "thick-fat": {
+      "pokeapi": {
+        "id": 47,
+        "identifier": "thick-fat"
+      },
+      "showdown": {
+        "key": "thickfat",
+        "num": 47
+      }
+    },
+    "tinted-lens": {
+      "pokeapi": {
+        "id": 110,
+        "identifier": "tinted-lens"
+      },
+      "showdown": {
+        "key": "tintedlens",
+        "num": 110
+      }
+    },
+    "torrent": {
+      "pokeapi": {
+        "id": 67,
+        "identifier": "torrent"
+      },
+      "showdown": {
+        "key": "torrent",
+        "num": 67
+      }
+    },
+    "tough-claws": {
+      "pokeapi": {
+        "id": 181,
+        "identifier": "tough-claws"
+      },
+      "showdown": {
+        "key": "toughclaws",
+        "num": 181
+      }
+    },
+    "toxic-boost": {
+      "pokeapi": {
+        "id": 137,
+        "identifier": "toxic-boost"
+      },
+      "showdown": {
+        "key": "toxicboost",
+        "num": 137
+      }
+    },
+    "toxic-chain": {
+      "pokeapi": {
+        "id": 302,
+        "identifier": "toxic-chain"
+      },
+      "showdown": {
+        "key": "toxicchain",
+        "num": 305
+      }
+    },
+    "toxic-debris": {
+      "pokeapi": {
+        "id": 295,
+        "identifier": "toxic-debris"
+      },
+      "showdown": {
+        "key": "toxicdebris",
+        "num": 295
+      }
+    },
+    "trace": {
+      "pokeapi": {
+        "id": 36,
+        "identifier": "trace"
+      },
+      "showdown": {
+        "key": "trace",
+        "num": 36
+      }
+    },
+    "transistor": {
+      "pokeapi": {
+        "id": 262,
+        "identifier": "transistor"
+      },
+      "showdown": {
+        "key": "transistor",
+        "num": 262
+      }
+    },
+    "triage": {
+      "pokeapi": {
+        "id": 205,
+        "identifier": "triage"
+      },
+      "showdown": {
+        "key": "triage",
+        "num": 205
+      }
+    },
+    "truant": {
+      "pokeapi": {
+        "id": 54,
+        "identifier": "truant"
+      },
+      "showdown": {
+        "key": "truant",
+        "num": 54
+      }
+    },
+    "turboblaze": {
+      "pokeapi": {
+        "id": 163,
+        "identifier": "turboblaze"
+      },
+      "showdown": {
+        "key": "turboblaze",
+        "num": 163
+      }
+    },
+    "unaware": {
+      "pokeapi": {
+        "id": 109,
+        "identifier": "unaware"
+      },
+      "showdown": {
+        "key": "unaware",
+        "num": 109
+      }
+    },
+    "unburden": {
+      "pokeapi": {
+        "id": 84,
+        "identifier": "unburden"
+      },
+      "showdown": {
+        "key": "unburden",
+        "num": 84
+      }
+    },
+    "unnerve": {
+      "pokeapi": {
+        "id": 127,
+        "identifier": "unnerve"
+      },
+      "showdown": {
+        "key": "unnerve",
+        "num": 127
+      }
+    },
+    "unseen-fist": {
+      "pokeapi": {
+        "id": 260,
+        "identifier": "unseen-fist"
+      },
+      "showdown": {
+        "key": "unseenfist",
+        "num": 260
+      }
+    },
+    "vessel-of-ruin": {
+      "pokeapi": {
+        "id": 284,
+        "identifier": "vessel-of-ruin"
+      },
+      "showdown": {
+        "key": "vesselofruin",
+        "num": 284
+      }
+    },
+    "victory-star": {
+      "pokeapi": {
+        "id": 162,
+        "identifier": "victory-star"
+      },
+      "showdown": {
+        "key": "victorystar",
+        "num": 162
+      }
+    },
+    "vital-spirit": {
+      "pokeapi": {
+        "id": 72,
+        "identifier": "vital-spirit"
+      },
+      "showdown": {
+        "key": "vitalspirit",
+        "num": 72
+      }
+    },
+    "volt-absorb": {
+      "pokeapi": {
+        "id": 10,
+        "identifier": "volt-absorb"
+      },
+      "showdown": {
+        "key": "voltabsorb",
+        "num": 10
+      }
+    },
+    "wandering-spirit": {
+      "pokeapi": {
+        "id": 254,
+        "identifier": "wandering-spirit"
+      },
+      "showdown": {
+        "key": "wanderingspirit",
+        "num": 254
+      }
+    },
+    "water-absorb": {
+      "pokeapi": {
+        "id": 11,
+        "identifier": "water-absorb"
+      },
+      "showdown": {
+        "key": "waterabsorb",
+        "num": 11
+      }
+    },
+    "water-bubble": {
+      "pokeapi": {
+        "id": 199,
+        "identifier": "water-bubble"
+      },
+      "showdown": {
+        "key": "waterbubble",
+        "num": 199
+      }
+    },
+    "water-compaction": {
+      "pokeapi": {
+        "id": 195,
+        "identifier": "water-compaction"
+      },
+      "showdown": {
+        "key": "watercompaction",
+        "num": 195
+      }
+    },
+    "water-veil": {
+      "pokeapi": {
+        "id": 41,
+        "identifier": "water-veil"
+      },
+      "showdown": {
+        "key": "waterveil",
+        "num": 41
+      }
+    },
+    "weak-armor": {
+      "pokeapi": {
+        "id": 133,
+        "identifier": "weak-armor"
+      },
+      "showdown": {
+        "key": "weakarmor",
+        "num": 133
+      }
+    },
+    "well-baked-body": {
+      "pokeapi": {
+        "id": 273,
+        "identifier": "well-baked-body"
+      },
+      "showdown": {
+        "key": "wellbakedbody",
+        "num": 273
+      }
+    },
+    "white-smoke": {
+      "pokeapi": {
+        "id": 73,
+        "identifier": "white-smoke"
+      },
+      "showdown": {
+        "key": "whitesmoke",
+        "num": 73
+      }
+    },
+    "wimp-out": {
+      "pokeapi": {
+        "id": 193,
+        "identifier": "wimp-out"
+      },
+      "showdown": {
+        "key": "wimpout",
+        "num": 193
+      }
+    },
+    "wind-power": {
+      "pokeapi": {
+        "id": 277,
+        "identifier": "wind-power"
+      },
+      "showdown": {
+        "key": "windpower",
+        "num": 277
+      }
+    },
+    "wind-rider": {
+      "pokeapi": {
+        "id": 274,
+        "identifier": "wind-rider"
+      },
+      "showdown": {
+        "key": "windrider",
+        "num": 274
+      }
+    },
+    "wonder-guard": {
+      "pokeapi": {
+        "id": 25,
+        "identifier": "wonder-guard"
+      },
+      "showdown": {
+        "key": "wonderguard",
+        "num": 25
+      }
+    },
+    "wonder-skin": {
+      "pokeapi": {
+        "id": 147,
+        "identifier": "wonder-skin"
+      },
+      "showdown": {
+        "key": "wonderskin",
+        "num": 147
+      }
+    },
+    "zen-mode": {
+      "pokeapi": {
+        "id": 161,
+        "identifier": "zen-mode"
+      },
+      "showdown": {
+        "key": "zenmode",
+        "num": 161
+      }
+    },
+    "zero-to-hero": {
+      "pokeapi": {
+        "id": 278,
+        "identifier": "zero-to-hero"
+      },
+      "showdown": {
+        "key": "zerotohero",
+        "num": 278
+      }
+    }
+  },
+  "schemaVersion": 1
+}

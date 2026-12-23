@@ -3,12 +3,14 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { z } from 'zod';
 import {
+  ABILITY_FAMILY_ID,
   BASE_TABLE_FAMILY_IDS,
   BATTLE_RULES_ID,
   CONTENT_FORMAT_VERSION,
   HANDLER_REGISTRY,
   MOVE_FAMILY_ID,
   TYPE_IDS,
+  abilityRecordSchema,
   battleRulesSchema,
   canonicalJson,
   computeContentVersion,
@@ -29,22 +31,27 @@ import {
   type ValidationIssue,
 } from '@pokeworld/core';
 import { validateUpstreamLock } from './baseSources';
+import { validateAbilitiesRequiredFiles } from './importAbilities';
 import { validateMovesRequiredFiles } from './importMoves';
 import { appendPath, compareRecordIds, deepEqual, loadJsonFile } from './json';
 import { productionReport, type ProductionCounts, type ProductionReport } from './report';
 import {
+  abilitiesDesignFileSchema,
   battleRulesDesignFileSchema,
+  canonicalAbilitiesFileSchema,
   canonicalMovesFileSchema,
   canonicalNaturesFileSchema,
   canonicalTypeChartFileSchema,
   canonicalTypesFileSchema,
   crosswalkMovesFileSchema,
+  crosswalkAbilitiesFileSchema,
   crosswalkNaturesFileSchema,
   crosswalkTypesFileSchema,
   movesDesignFileSchema,
   overridesFileSchema,
   rejectionReportSchema,
   typesDesignFileSchema,
+  type AbilitiesDesignFile,
   type MovesDesignFile,
   type Override,
   type RejectionReport,
@@ -81,6 +88,7 @@ const EXPECTED_NATURE_IDS = [
   'timid',
 ];
 const EXPECTED_MOVE_COUNT = 778;
+const EXPECTED_ABILITY_COUNT = 295;
 const EXCLUDED_MOVE_IDS = [
   'aromatic-mist',
   'celebrate',
@@ -147,6 +155,17 @@ const CANONICAL_FAMILIES: readonly CanonicalFamilyDefinition[] = [
       requiredSources: ['pokeapi', 'showdown'],
     },
   },
+  {
+    family: ABILITY_FAMILY_ID,
+    file: 'canonical/abilities.json',
+    envelopeSchema: canonicalAbilitiesFileSchema,
+    recordSchema: abilityRecordSchema,
+    crosswalk: {
+      file: 'crosswalk/abilities.json',
+      schema: crosswalkAbilitiesFileSchema,
+      requiredSources: ['pokeapi', 'showdown'],
+    },
+  },
 ];
 
 interface FamilyRecords {
@@ -160,6 +179,7 @@ interface LoadedProductionContent {
   families: Map<string, FamilyRecords>;
   designTypes: TypesDesignFile | null;
   designMoves: MovesDesignFile | null;
+  designAbilities: AbilitiesDesignFile | null;
 }
 
 interface BundlePlan {
@@ -460,6 +480,7 @@ function loadDesign(
 ): {
   designTypes: TypesDesignFile | null;
   designMoves: MovesDesignFile | null;
+  designAbilities: AbilitiesDesignFile | null;
   battleRulesFamily: FamilyRecords | null;
 } {
   const designTypes = loadJsonFile({
@@ -473,6 +494,13 @@ function loadDesign(
     filePath: path.join(contentDir, 'design/moves.json'),
     location: 'design/moves.json',
     schema: movesDesignFileSchema,
+    schemaCode: 'CONTENT-SCHEMA',
+    issues,
+  });
+  const designAbilities = loadJsonFile({
+    filePath: path.join(contentDir, 'design/abilities.json'),
+    location: 'design/abilities.json',
+    schema: abilitiesDesignFileSchema,
     schemaCode: 'CONTENT-SCHEMA',
     issues,
   });
@@ -506,7 +534,7 @@ function loadDesign(
       records,
     };
   }
-  return { designTypes, designMoves, battleRulesFamily };
+  return { designTypes, designMoves, designAbilities, battleRulesFamily };
 }
 
 function validateCanonicalCrosswalk(
@@ -575,6 +603,8 @@ function validateRejectionReport(
   designTypes: TypesDesignFile | null,
   canonicalMoves: Record<string, Record<string, unknown>>,
   designMoves: MovesDesignFile | null,
+  canonicalAbilities: Record<string, Record<string, unknown>>,
+  designAbilities: AbilitiesDesignFile | null,
   issues: ValidationIssue[],
 ): RejectionReport | null {
   const report = loadJsonFile({
@@ -701,6 +731,16 @@ function validateRejectionReport(
     'design/moves.json',
     'canonical/moves.json',
     'SCOPE-REJECTED-MOVE-ADMITTED',
+  );
+  validateFamily(
+    'abilities',
+    'ability',
+    canonicalAbilities,
+    new Set(designAbilities?.records.map((entry) => entry.id) ?? []),
+    designAbilities?.outOfScope,
+    'design/abilities.json',
+    'canonical/abilities.json',
+    'SCOPE-REJECTED-ABILITY-ADMITTED',
   );
   return report;
 }
@@ -830,6 +870,162 @@ function validateMoveFacts(
           move.basePower,
         ),
       );
+    }
+  }
+}
+
+function validateAbilityFacts(
+  families: ReadonlyMap<string, FamilyRecords>,
+  designAbilities: AbilitiesDesignFile | null,
+  issues: ValidationIssue[],
+): void {
+  const abilityRecords = families.get(ABILITY_FAMILY_ID)?.records ?? {};
+  const abilityIds = Object.keys(abilityRecords).sort(compareRecordIds);
+  if (abilityIds.length !== EXPECTED_ABILITY_COUNT) {
+    issues.push(
+      validationIssue(
+        'CONTENT-COUNT-ABILITIES',
+        'canonical/abilities.json.records',
+        `Expected ${EXPECTED_ABILITY_COUNT} in-scope abilities, found ${abilityIds.length}.`,
+        EXPECTED_ABILITY_COUNT,
+        abilityIds.length,
+      ),
+    );
+  }
+
+  if (designAbilities) {
+    if (designAbilities.records.length !== EXPECTED_ABILITY_COUNT) {
+      issues.push(
+        validationIssue(
+          'CONTENT-COUNT-ABILITY-ALLOWLIST',
+          'design/abilities.json.records',
+          `Expected ${EXPECTED_ABILITY_COUNT} in-scope abilities in the design allowlist, found ${designAbilities.records.length}.`,
+          EXPECTED_ABILITY_COUNT,
+          designAbilities.records.length,
+        ),
+      );
+    }
+    const allowlist = new Map<string, boolean>();
+    designAbilities.records.forEach((entry, index) => {
+      if (allowlist.has(entry.id)) {
+        issues.push(
+          validationIssue(
+            'SCOPE-ALLOWLIST-DUPLICATE',
+            `design/abilities.json.records[${index}].id`,
+            `Duplicate ability "${entry.id}" in the design allowlist.`,
+            'unique ability id',
+            entry.id,
+          ),
+        );
+      }
+      allowlist.set(entry.id, entry.inertInSingles === true);
+    });
+    for (const entry of designAbilities.records) {
+      if (abilityRecords[entry.id] === undefined) {
+        issues.push(
+          validationIssue(
+            'SCOPE-CANONICAL-MISSING',
+            `canonical/abilities.json.records.${entry.id}`,
+            `Allowed ability "${entry.id}" is missing from canonical data.`,
+            'a canonical ability record',
+            undefined,
+          ),
+        );
+      }
+    }
+    for (const id of abilityIds) {
+      if (!allowlist.has(id)) {
+        issues.push(
+          validationIssue(
+            'SCOPE-CANONICAL-OUTSIDE-ALLOWLIST',
+            `canonical/abilities.json.records.${id}`,
+            `Canonical ability "${id}" is outside the design allowlist.`,
+            'an allowed ability id',
+            id,
+          ),
+        );
+      }
+    }
+    for (const entry of designAbilities.records) {
+      const record = abilityRecords[entry.id];
+      if (record === undefined) continue;
+      const expectedInert = entry.inertInSingles === true;
+      const actualInert = record.inertInSingles === true;
+      if (expectedInert !== actualInert) {
+        issues.push(
+          validationIssue(
+            'ABILITY-INERT-MISMATCH',
+            `canonical/abilities.json.records.${entry.id}`,
+            `Ability "${entry.id}" must ${
+              expectedInert ? 'carry an inert-in-singles declaration' : 'carry a handler id'
+            } to match the design allowlist.`,
+            expectedInert ? 'inertInSingles' : 'handlerId',
+            actualInert ? 'inertInSingles' : 'handlerId',
+          ),
+        );
+      }
+    }
+  }
+
+  for (const entry of designAbilities?.outOfScope ?? []) {
+    if (abilityRecords[entry.id] !== undefined) {
+      issues.push(
+        validationIssue(
+          'ABILITY-EXCLUDED-PRESENT',
+          `canonical/abilities.json.records.${entry.id}`,
+          `Excluded ability "${entry.id}" must not be present in canonical data.`,
+          'no canonical record',
+          entry.id,
+        ),
+      );
+    }
+  }
+
+  for (const id of abilityIds) {
+    const record = abilityRecords[id]!;
+    const hasHandler = typeof record.handlerId === 'string';
+    const hasInertField = Object.prototype.hasOwnProperty.call(
+      record,
+      'inertInSingles',
+    );
+    if (hasInertField && record.inertInSingles !== true) {
+      issues.push(
+        validationIssue(
+          'ABILITY-INERT-INVALID',
+          `canonical/abilities.json.records.${id}.inertInSingles`,
+          `Ability "${id}" has an invalid inert-in-singles marker.`,
+          true,
+          record.inertInSingles,
+        ),
+      );
+    }
+    if (hasHandler === hasInertField) {
+      issues.push(
+        validationIssue(
+          'ABILITY-DECLARATION',
+          `canonical/abilities.json.records.${id}`,
+          `Ability "${id}" must declare exactly one of handlerId or inertInSingles.`,
+          'exactly one declaration',
+          {
+            handlerId: hasHandler,
+            inertInSingles: hasInertField,
+          },
+        ),
+      );
+    }
+    if (hasHandler) {
+      const handlerId = record.handlerId as string;
+      if (!HANDLER_REGISTRY.has('ability', handlerId)) {
+        issues.push(
+          validationIssue(
+            'ABILITY-HANDLER-UNREGISTERED',
+            `canonical/abilities.json.records.${id}.handlerId`,
+            `Ability "${id}" handler "${handlerId}" is not declared in the code-owned handler registry.`,
+            'a registered ability handler',
+            handlerId,
+          ),
+        );
+      }
     }
   }
 }
@@ -1219,11 +1415,12 @@ function loadProductionContent(contentDirInput: string): LoadedProductionContent
   if (lock) {
     issues.push(...validateUpstreamLock(lock));
     issues.push(...validateMovesRequiredFiles(lock));
+    issues.push(...validateAbilitiesRequiredFiles(lock));
   }
 
   const canonical = loadCanonicalFamilies(contentDir, issues);
   applyOverrides(contentDir, canonical, issues);
-  const { designTypes, designMoves, battleRulesFamily } = loadDesign(
+  const { designTypes, designMoves, designAbilities, battleRulesFamily } = loadDesign(
     contentDir,
     issues,
   );
@@ -1246,10 +1443,13 @@ function loadProductionContent(contentDirInput: string): LoadedProductionContent
     designTypes,
     merged.get(MOVE_FAMILY_ID)?.records ?? {},
     designMoves,
+    merged.get(ABILITY_FAMILY_ID)?.records ?? {},
+    designAbilities,
     issues,
   );
   validateBaseTableFacts(families, designTypes, issues);
   validateMoveFacts(families, designMoves, issues);
+  validateAbilityFacts(families, designAbilities, issues);
 
   counts.types = Object.keys(merged.get(BASE_TABLE_FAMILY_IDS.types)?.records ?? {}).length;
   counts.typeChartRows = Object.keys(
@@ -1257,12 +1457,22 @@ function loadProductionContent(contentDirInput: string): LoadedProductionContent
   ).length;
   counts.natures = Object.keys(merged.get(BASE_TABLE_FAMILY_IDS.natures)?.records ?? {}).length;
   counts.moves = Object.keys(merged.get(MOVE_FAMILY_ID)?.records ?? {}).length;
+  counts.abilities = Object.keys(
+    merged.get(ABILITY_FAMILY_ID)?.records ?? {},
+  ).length;
   counts.battleRules = Object.keys(
     merged.get(BASE_TABLE_FAMILY_IDS.battleRules)?.records ?? {},
   ).length;
   counts.rejections = rejectionReport?.records.length ?? 0;
 
-  return { issues, counts, families: merged, designTypes, designMoves };
+  return {
+    issues,
+    counts,
+    families: merged,
+    designTypes,
+    designMoves,
+    designAbilities,
+  };
 }
 
 function planContentBundle(

@@ -3,6 +3,7 @@ export {
   HANDLER_KINDS,
   HANDLER_MILESTONES,
   HANDLER_REGISTRY,
+  ABILITY_HANDLER_DECLARATIONS,
   MOVE_HANDLER_DECLARATIONS,
   createHandlerRegistry,
   defineHandlers,
@@ -11,6 +12,11 @@ export {
   type HandlerMilestone,
   type HandlerRegistry,
 } from './handlers';
+export {
+  ABILITY_FAMILY_ID,
+  abilityRecordSchema,
+  type AbilityRecord,
+} from './records/abilities';
 export {
   BASE_TABLE_FAMILY_IDS,
   BATTLE_RULES_ID,

@@ -1,8 +1,10 @@
 import {
+  ABILITY_FAMILY_ID,
   BASE_TABLE_FAMILY_IDS,
   BATTLE_RULES_ID,
   ContentLoader,
   MOVE_FAMILY_ID,
+  abilityRecordSchema,
   battleRulesSchema,
   moveRecordSchema,
   natureSchema,
@@ -11,6 +13,7 @@ import {
   type BattleRules,
   type ChunkSource,
   type ContentRecordCodec,
+  type AbilityRecord,
   type MoveRecord,
   type Nature,
   type TypeChart,
@@ -30,6 +33,8 @@ export interface ContentSession {
   listNatures(): Promise<readonly Nature[]>;
   getMove(id: string): Promise<MoveRecord>;
   listMoves(): Promise<readonly MoveRecord[]>;
+  getAbility(id: string): Promise<AbilityRecord>;
+  listAbilities(): Promise<readonly AbilityRecord[]>;
   getBattleRules(): Promise<BattleRules>;
 }
 
@@ -66,6 +71,9 @@ export async function openContent(
     listNatures: () => listFamily(BASE_TABLE_FAMILY_IDS.natures, natureSchema),
     getMove: (id) => loader.getRecord(MOVE_FAMILY_ID, id, moveRecordSchema),
     listMoves: () => listFamily(MOVE_FAMILY_ID, moveRecordSchema),
+    getAbility: (id) =>
+      loader.getRecord(ABILITY_FAMILY_ID, id, abilityRecordSchema),
+    listAbilities: () => listFamily(ABILITY_FAMILY_ID, abilityRecordSchema),
     getBattleRules: () =>
       loader.getRecord(BASE_TABLE_FAMILY_IDS.battleRules, BATTLE_RULES_ID, battleRulesSchema),
   };
