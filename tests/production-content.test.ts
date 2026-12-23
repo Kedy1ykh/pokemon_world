@@ -25,6 +25,10 @@ const baseFixture = path.join(
   repoRoot,
   'packages/content-pipeline/fixtures/upstream-base-tables',
 );
+const movesFixture = path.join(
+  repoRoot,
+  'packages/content-pipeline/fixtures/upstream-moves',
+);
 const tempDirs: string[] = [];
 
 afterEach(() => {
@@ -95,6 +99,24 @@ function importContentDir(): string {
 function copyProductionContent(): string {
   const dir = makeTempDir();
   cpSync(productionContent, dir, { recursive: true });
+  return dir;
+}
+
+/** Content dir for combined base-table and moves import tests. */
+function importContentDirWithMoves(): string {
+  const dir = makeTempDir();
+  cpSync(
+    path.join(productionContent, 'design/types.json'),
+    path.join(dir, 'design/types.json'),
+  );
+  cpSync(
+    path.join(productionContent, 'design/moves.json'),
+    path.join(dir, 'design/moves.json'),
+  );
+  cpSync(
+    path.join(movesFixture, 'upstream.lock.json'),
+    path.join(dir, 'upstream.lock.json'),
+  );
   return dir;
 }
 
@@ -228,20 +250,22 @@ describe('production base-table import', () => {
   });
 
   it('reproduces the committed canonical, crosswalk, and rejection files byte-for-byte', () => {
-    const contentDir = importContentDir();
+    const contentDir = importContentDirWithMoves();
     const result = runCli('import', [
       '--content-dir',
       contentDir,
       '--cache-dir',
-      path.join(baseFixture, 'cache'),
+      path.join(movesFixture, 'cache'),
     ]);
     expect(result.status).toBe(0);
     for (const relativePath of [
       'canonical/types.json',
       'canonical/type-chart.json',
       'canonical/natures.json',
+      'canonical/moves.json',
       'crosswalk/types.json',
       'crosswalk/natures.json',
+      'crosswalk/moves.json',
       'rejection-report.json',
     ]) {
       expect(readFileSync(path.join(contentDir, relativePath), 'utf8')).toBe(
@@ -303,8 +327,9 @@ describe('production content validation', () => {
         types: 18,
         typeChartRows: 18,
         natures: 25,
+        moves: 778,
         battleRules: 1,
-        rejections: 4,
+        rejections: 340,
       },
     });
     expect(report.contentVersion).toMatch(/^sha256-[0-9a-f]{64}$/);
@@ -710,19 +735,27 @@ describe('production bundle and loader', () => {
     const report = JSON.parse(built.stdout);
     expect(report).toMatchObject({
       ok: true,
-      counts: { types: 18, typeChartRows: 18, natures: 25, battleRules: 1 },
+      counts: {
+        types: 18,
+        typeChartRows: 18,
+        natures: 25,
+        moves: 778,
+        battleRules: 1,
+      },
     });
 
     const manifest = readJson<ContentManifest>(path.join(outDir, 'manifest.json'));
     expect(manifest.contentVersion).toBe(report.contentVersion);
     expect(manifest.families.map((family) => family.id)).toEqual([
       'battle-rules',
+      'moves',
       'natures',
       'type-chart',
       'types',
     ]);
     expect(manifest.chunks.map((chunk) => chunk.id)).toEqual([
       'battle-rules-boot',
+      'moves-boot',
       'natures-boot',
       'type-chart-boot',
       'types-boot',

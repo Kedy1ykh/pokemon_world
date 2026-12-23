@@ -123,12 +123,14 @@ describe('quest content family registration', () => {
     const manifest = readJson<ContentManifest>(path.join(outDir, 'manifest.json'));
     expect(manifest.families.map((family) => family.id)).toEqual([
       'battle-rules',
+      'moves',
       'natures',
       'type-chart',
       'types',
     ]);
     expect(manifest.chunks.map((chunk) => chunk.id)).toEqual([
       'battle-rules-boot',
+      'moves-boot',
       'natures-boot',
       'type-chart-boot',
       'types-boot',
@@ -182,6 +184,7 @@ describe('quest content family registration', () => {
       'discoveries',
       'flags',
       'interactions',
+      'moves',
       'natures',
       'quests',
       'type-chart',
@@ -207,6 +210,7 @@ describe('quest content family registration', () => {
     ]);
     expect(manifest.bootChunks).toEqual([
       'battle-rules-boot',
+      'moves-boot',
       'natures-boot',
       'type-chart-boot',
       'types-boot',

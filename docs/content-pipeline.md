@@ -1,8 +1,8 @@
-# Content pipeline (M0 production base tables)
+# Content pipeline (M0 production content)
 
-This note records the M0-02 production pipeline: pinned PokeAPI and Pokémon Showdown snapshots become the generated base tables that later families build on. It is an implementation note for the M1 implementer, not a new design decision.
+This note records the M0 production pipeline: pinned PokeAPI and Pokémon Showdown snapshots become the generated content that later families build on. It is an implementation note for the M1 implementer, not a new design decision.
 
-M0-02 admits only the base tables: the 18 types, the 18×18 type chart, the 25 natures, and the battle-rules input facts. Species, forms, moves, abilities, items, learnsets, evolutions, and encounters are still out of scope.
+M0-02 admitted the base tables: the 18 types, the 18×18 type chart, the 25 natures, and the battle-rules input facts. M0-03 adds the 778 in-scope moves and the shared handler contract. Species, forms, abilities, items, learnsets, evolutions, and encounters are still out of scope.
 
 ## Layers and merge order
 
@@ -12,11 +12,13 @@ One merge order, applied in this sequence:
    - `canonical/types.json` (18 in-scope types)
    - `canonical/type-chart.json` (18 attacking rows × 18 defending columns)
    - `canonical/natures.json` (25 natures)
-   - `crosswalk/types.json` and `crosswalk/natures.json` (upstream source ids; never runtime)
+   - `canonical/moves.json` (778 in-scope moves)
+   - `crosswalk/types.json`, `crosswalk/natures.json`, and `crosswalk/moves.json` (upstream source ids; never runtime)
    - `rejection-report.json` (out-of-scope upstream content with counts and reasons)
 2. **Canonical override** — hand-authored, sourced field-level corrections in `overrides/<family>.json`. Each override names one entity, one dot-separated field path, a `set` or `remove` operation, a source with a retrieval date, and a reason. Duplicate `(entity, path)` overrides fail. An override that sets the value already present, or removes an absent field, fails as stale. Whole-record replacement is unsupported. Paths beginning with `design` are rejected. The merged record is revalidated with the family schema.
-3. **Design** — hand-authored Troth rulings. For M0-02 design data contains:
+3. **Design** — hand-authored Troth rulings. Design data currently contains:
    - `design/types.json` — the 18-type allowlist used as the scope filter at import, plus the out-of-scope reason catalogue.
+   - `design/moves.json` — the 778-move allowlist with per-move method/coverage flags and the out-of-scope reason catalogue.
    - `design/battle-rules.json` — the accepted battle-rules input facts. Design-only families are merged after overrides and revalidated.
 
 The merged result is revalidated after the layers are applied. `pnpm validate` and `pnpm content:build` emit nothing when validation has any error.
@@ -30,12 +32,15 @@ content/pokemon/
   canonical/types.json                       # generated
   canonical/type-chart.json                  # generated
   canonical/natures.json                     # generated
+  canonical/moves.json                       # generated
   crosswalk/types.json                       # generated, never runtime
   crosswalk/natures.json                     # generated, never runtime
+  crosswalk/moves.json                       # generated, never runtime
   overrides/types.json
   overrides/type-chart.json
   overrides/natures.json
   design/types.json                          # allowlist + out-of-scope reasons
+  design/moves.json                          # 778-move allowlist + coverage flags + out-of-scope reasons
   design/battle-rules.json
 ```
 
@@ -54,7 +59,7 @@ The current pins are PokeAPI commit `b5b860c21d16c158c53cf5a26bc576fac17ea1e9`, 
 Raw snapshots live at `.cache/upstream/<sourceId>/<repo-relative-path>` and are ignored by git. They are not needed by `pnpm validate`, `pnpm content:build`, `pnpm test`, or `pnpm build`.
 
 - `pnpm data:fetch` is the **only** command that uses the network. It reads the lock, downloads each pinned file from `https://raw.githubusercontent.com/<repository>/<commit>/<path>`, verifies the SHA-256, and writes it to the cache. A missing file, HTTP error, unsafe path, or hash mismatch fails with a `PROVENANCE-*` code.
-- `pnpm data:import` is offline. It verifies every locked cache file, reads `design/types.json`, and regenerates the canonical files, crosswalks, and rejection report. Missing or drifted cache files fail with `PROVENANCE-CACHE-MISSING` or `PROVENANCE-HASH-MISMATCH` and nothing is written.
+- `pnpm data:import` is offline. It verifies every locked cache file, reads the design allowlists, and regenerates the canonical files, crosswalks, and rejection report. When `design/moves.json` is present it imports the moves family; otherwise the base-table import keeps its M0-02 behaviour. Missing or drifted cache files fail with `PROVENANCE-CACHE-MISSING` or `PROVENANCE-HASH-MISMATCH` and nothing is written.
 - `pnpm validate` is offline and does not need the cache. It checks the lock shape and that the base-table source files are pinned (`PROVENANCE-SOURCE-MISSING` if not), then validates the committed merged content.
 - A refresh is a deliberate PR: update `upstream.lock.json`, run `pnpm data:fetch`, run `pnpm data:import`, review the generated diff, then run the gate.
 
@@ -64,6 +69,15 @@ Raw snapshots live at `.cache/upstream/<sourceId>/<repo-relative-path>` and are 
 - **Type chart** comes from PokeAPI `type_efficacy.csv`, with an import-time cross-check against Showdown `typechart.ts`. A disagreement fails import with `TYPE-CHART-SOURCE-DISAGREEMENT`. Each row is `{ id, multipliers }` keyed by attacking type and mapping every in-scope defending type to `0`, `0.5`, `1`, or `2`. Neutral entries are explicit; completeness is validated (`TYPE-CHART-COMPLETE`).
 - **Natures** come from Showdown `natures.ts`. Each record is `{ id, name, increasedStat, decreasedStat }` with stats `atk`, `def`, `spa`, `spd`, `spe`, and `null` for neutral natures.
 - **Battle rules** are design data (`design/battle-rules.json`, record id `gen-ix`) carrying the accepted inputs: flat IVs 31 and EVs 0, level cap 100, always-on Exp. Share with participant/other/fainted shares `1 / 0.5 / 0`, starting friendship 70 with `+10` per level and `+5` per battle, no obedience cap, and the Gen IX catch formula inputs with three shake checks, critical capture on, and no pity. Validation pins these accepted values with `RULES-*` codes.
+
+### Moves and the handler contract
+
+- **Admission.** `design/moves.json` lists the 778 in-scope move ids with their `methods` flags (`L`, `E`, `M`, `R`, `S`, `T`, `V`) and the derived `tm`, `machineOnly`, and `reminder` coverage flags. The 11 excluded moves (Aromatic Mist, Celebrate, Coaching, Dragon Cheer, Frustration, Hail, Happy Hour, Helping Hand, Hidden Power, Return, Tera Blast) are in `outOfScope` with reasons and are absent from canonical data. The importer derives its counts from the allowlist and pinned sources; validation fixes the 778-move contract.
+- **Record.** `canonical/moves.json` records carry `id` (the game key aligned with the PokeAPI identifier), English `name`, `type`, `category`, `target`, `basePower`, `accuracy`, `pp`, `priority`, `critStage`, sorted `flags`, and a closed `effect` descriptor. `basePower` is `null` for status and truly variable/fixed-damage moves; `accuracy` is `null` when the move cannot miss. PokeAPI supplies identity and the English name; Showdown supplies Generation IX mechanics.
+- **Effect descriptors.** The closed union is `damage`, `status` (a status condition), `stat-stage` (self or target stat/accuracy/evasion stages), `secondary` (one simple chance-based status/boost/self-boost/flinch), `heal`, `drain`, `recoil`, `multi-hit`, `weather`, `terrain`, `hazard`, `screen`, `forced-switch`, `self-switch`, and `bespoke`. A move that is not cleanly expressible by the common descriptors (including anything with Showdown callbacks, conditional logic, or bespoke mechanics) uses `{ kind: "bespoke", handlerId }`. Showdown callback bodies and function source are never stored.
+- **Handler registry.** `packages/core/src/content/handlers/` is the typed, code-owned registry shared by moves, abilities, and items. `MOVE_HANDLER_DECLARATIONS` records each bespoke move handler's implementation milestone (`M1` or `M2`); M0 declares handlers but implements no behavior. Validation fails with `MOVE-HANDLER-UNREGISTERED` when a bespoke move names an undeclared handler. Later families extend the same registry and milestone contract.
+- **Crosswalk.** `crosswalk/moves.json` maps each game id to `{ pokeapi: { id, identifier }, showdown: { key, num } }`. Import maps Showdown `num` to the PokeAPI move number (for example `vice-grip` ↔ Showdown `visegrip`). Upstream identifiers, keys, numbers, and numeric ids never appear in canonical/runtime records.
+- **Rejections.** PokeAPI rows and Showdown entries outside the allowlist are recorded in the rejection report with reasons from `design/moves.json` `outOfScope` or the generic `MOVE-OUT-OF-SCOPE` fallback.
 
 ### Scope filtering and rejection report
 
@@ -99,7 +113,7 @@ Records are sorted deterministically. Validation checks that the counts match th
   chunks/<sha256-hex>.json
 ```
 
-Until M0-13 replaces the partition, the bundle is one boot chunk per family (`types-boot`, `type-chart-boot`, `natures-boot`, `battle-rules-boot`) plus the manifest. A chunk's file name is the hex digest of its canonical JSON bytes. The manifest records each chunk's logical chunk id, `sha256-<hex>` content hash, UTF-8 byte size, and sorted dependencies, plus each family's record-id → chunk-id index, sorted boot chunks, and the deterministic `contentVersion`. `contentVersion` is `sha256-` plus the SHA-256 of the canonical JSON of the manifest body.
+Until M0-13 replaces the partition, the bundle is one boot chunk per family (`types-boot`, `type-chart-boot`, `natures-boot`, `battle-rules-boot`, `moves-boot`) plus the manifest. A chunk's file name is the hex digest of its canonical JSON bytes. The manifest records each chunk's logical chunk id, `sha256-<hex>` content hash, UTF-8 byte size, and sorted dependencies, plus each family's record-id → chunk-id index, sorted boot chunks, and the deterministic `contentVersion`. `contentVersion` is `sha256-` plus the SHA-256 of the canonical JSON of the manifest body.
 
 The one runtime seam is the headless loader, exposed through `@pokeworld/application`:
 
@@ -109,12 +123,14 @@ await session.getType('fairy');
 await session.getTypeChart();
 await session.getNature('adamant');
 await session.listNatures();
+await session.getMove('tackle');
+await session.listMoves();
 await session.getBattleRules();
 session.listRecordIds('natures');
 ```
 
 - `getRecord` remains the generic lookup; the typed base-table lookups wrap the core record schemas.
-- `listRecordIds(familyId)` reads the manifest's family index and is what `listNatures` / `getTypeChart` use.
+- `listRecordIds(familyId)` reads the manifest's family index and is what `listNatures` / `listMoves` / `getTypeChart` use.
 - The loader validates the manifest, verifies each chunk's hash and byte size, resolves dependencies, and fails unknown families/records with `CONTENT-UNKNOWN-FAMILY` / `CONTENT-UNKNOWN-RECORD`. It never scans a directory.
 
 `DirectoryChunkSource` and `MemoryChunkSource` are adapters. The headless core only knows the `ChunkSource` port.
@@ -132,6 +148,8 @@ Stable code families:
 - `CROSSWALK-*` — missing/extra crosswalk rows and required upstream sources.
 - `CONTENT-OVERRIDE-*` — override schema, duplicates, stale values, targets, paths, whole-record attempts, design-field attempts, and invalid post-override values.
 - `TYPE-CHART-*`, `NATURE-*`, `RULES-*` — base-table completeness and accepted facts.
+- `CONTENT-COUNT-MOVES`, `MOVE-*` — the 778-move count, excluded-move absence, move type references, status base power, and move handler resolution.
+- `SCOPE-REJECTED-MOVE-ADMITTED` — a rejected move appearing in canonical data.
 
 Negative tests drive the command surface, mutate a copied content directory, and assert the stable code and location. Tests do not assert on importer internals.
 
@@ -144,7 +162,7 @@ The M0-01 walking-skeleton fixture remains at `packages/content-pipeline/fixture
 
 The fixture is **not admitted game content**. Production commands (`fetch`, `import`, `validate`, `content:build`, `build`, `size:check`) never read it. The fixture pipeline still proves generic canonical → override → design layering and the boot/lazy chunk edge for the M0-01 seam tests.
 
-A small pinned base-table cache lives at `packages/content-pipeline/fixtures/upstream-base-tables/` for offline importer tests; it is test-only and is not the production snapshot. The production cache is `.cache/upstream/`.
+A small pinned base-table cache lives at `packages/content-pipeline/fixtures/upstream-base-tables/` for offline base-table importer tests, and a pinned moves source fixture lives at `packages/content-pipeline/fixtures/upstream-moves/` for the combined base-table/moves importer tests. Both are test-only and are not the production snapshot. The production cache is `.cache/upstream/`.
 
 ## Quest and dialogue schema scaffold (M0-12)
 

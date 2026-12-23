@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import {
   battleRulesSchema,
+  moveRecordSchema,
   natureSchema,
   typeChartRowSchema,
   typeRecordSchema,
@@ -30,6 +31,12 @@ export const canonicalNaturesFileSchema = z.object({
   records: z.record(z.string().min(1), natureSchema),
 });
 
+export const canonicalMovesFileSchema = z.object({
+  schemaVersion: z.literal(CANONICAL_SCHEMA_VERSION),
+  family: z.literal('moves'),
+  records: z.record(z.string().min(1), moveRecordSchema),
+});
+
 export const crosswalkEntrySchema = z
   .object({
     pokeapi: z.union([z.string().min(1), z.number().int()]).optional(),
@@ -51,6 +58,23 @@ export const crosswalkNaturesFileSchema = z.object({
   records: z.record(z.string().min(1), crosswalkEntrySchema),
 });
 
+export const crosswalkMoveEntrySchema = z.object({
+  pokeapi: z.object({
+    id: z.number().int().positive(),
+    identifier: z.string().min(1),
+  }),
+  showdown: z.object({
+    key: z.string().min(1),
+    num: z.number().int().positive(),
+  }),
+});
+
+export const crosswalkMovesFileSchema = z.object({
+  schemaVersion: z.literal(CROSSWALK_SCHEMA_VERSION),
+  family: z.literal('moves'),
+  records: z.record(z.string().min(1), crosswalkMoveEntrySchema),
+});
+
 export const typeAllowlistEntrySchema = z.object({
   id: z.string().regex(/^[a-z][a-z0-9-]*$/),
 });
@@ -66,6 +90,29 @@ export const typesDesignFileSchema = z.object({
   family: z.literal('types'),
   records: z.array(typeAllowlistEntrySchema).min(1),
   outOfScope: z.array(typeOutOfScopeEntrySchema).optional(),
+});
+
+export const MOVE_METHOD_FLAGS = ['E', 'L', 'M', 'R', 'S', 'T', 'V'] as const;
+
+export const moveAllowlistEntrySchema = z.object({
+  id: z.string().regex(/^[a-z][a-z0-9-]*$/),
+  methods: z.array(z.enum(MOVE_METHOD_FLAGS)).min(1),
+  tm: z.boolean(),
+  machineOnly: z.boolean(),
+  reminder: z.boolean(),
+});
+
+export const moveOutOfScopeEntrySchema = z.object({
+  id: z.string().regex(/^[a-z][a-z0-9-]*$/),
+  reason: z.string().regex(/^[A-Z][A-Z0-9-]*$/),
+  detail: z.string().min(1).optional(),
+});
+
+export const movesDesignFileSchema = z.object({
+  schemaVersion: z.literal(DESIGN_SCHEMA_VERSION),
+  family: z.literal('moves'),
+  records: z.array(moveAllowlistEntrySchema).min(1),
+  outOfScope: z.array(moveOutOfScopeEntrySchema).optional(),
 });
 
 export const battleRulesDesignFileSchema = z.object({
@@ -121,6 +168,7 @@ export const overridesFileSchema = z.object({
 export type RejectionRecord = z.infer<typeof rejectionRecordSchema>;
 export type RejectionReport = z.infer<typeof rejectionReportSchema>;
 export type TypesDesignFile = z.infer<typeof typesDesignFileSchema>;
+export type MovesDesignFile = z.infer<typeof movesDesignFileSchema>;
 export type BattleRulesDesignFile = z.infer<typeof battleRulesDesignFileSchema>;
 export type Override = z.infer<typeof overrideSchema>;
 export type OverridesFile = z.infer<typeof overridesFileSchema>;
