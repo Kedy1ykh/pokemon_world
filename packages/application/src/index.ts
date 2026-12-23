@@ -4,6 +4,7 @@ import {
   BATTLE_RULES_ID,
   EVOLUTION_FAMILY_ID,
   EVOLUTION_GRAPH_FAMILY_ID,
+  FORM_INDEX_FAMILY_ID,
   FORM_FAMILY_ID,
   GLASSHOUSE_EXHIBIT_FAMILY_ID,
   HABITAT_FAMILY_ID,
@@ -14,6 +15,7 @@ import {
   LEARNSET_FAMILY_ID,
   LIMITS_FAMILY_ID,
   MOVE_FAMILY_ID,
+  SPECIES_INDEX_FAMILY_ID,
   SPECIES_FAMILY_ID,
   STARTERS_FAMILY_ID,
   STARTER_SELECTION_FAMILY_ID,
@@ -27,6 +29,7 @@ import {
   battleRulesSchema,
   canonicalEvolutionGraphRecordSchema,
   evolutionOutcomeSchema,
+  formIndexRecordSchema,
   formRuntimeRecordSchema,
   glasshouseExhibitRecordSchema,
   habitatRecordSchema,
@@ -37,6 +40,7 @@ import {
   natureSchema,
   saveLimitRecordSchema,
   selectStarterPool,
+  speciesIndexRecordSchema,
   speciesRecordSchema,
   starterPoolEntrySchema,
   starterSelectionRecordSchema,
@@ -54,6 +58,7 @@ import {
   type CanonicalEvolutionGraphRecord,
   type EvolutionOutcome,
   type FormRuntimeRecord,
+  type FormIndexRecord,
   type GlasshouseExhibitRecord,
   type HabitatRecord,
   type ItemEconomyRecord,
@@ -63,6 +68,7 @@ import {
   type Nature,
   type SaveLimitRecord,
   type SpeciesRecord,
+  type SpeciesIndexRecord,
   type StarterPoolEntry,
   type StarterSelectionConfig,
   type TypeChart,
@@ -92,8 +98,13 @@ export interface ContentSession {
   getSpecies(id: string): Promise<SpeciesRecord>;
   getSpeciesByDexNumber(dexNumber: number): Promise<SpeciesRecord>;
   listSpecies(): Promise<readonly SpeciesRecord[]>;
+  getSpeciesIndex(id: string): Promise<SpeciesIndexRecord>;
+  getSpeciesIndexByDexNumber(dexNumber: number): Promise<SpeciesIndexRecord>;
+  listSpeciesIndex(): Promise<readonly SpeciesIndexRecord[]>;
   getForm(key: string): Promise<FormRuntimeRecord>;
   listForms(): Promise<readonly FormRuntimeRecord[]>;
+  getFormIndex(key: string): Promise<FormIndexRecord>;
+  listFormIndex(): Promise<readonly FormIndexRecord[]>;
   getItem(id: string): Promise<ItemRecord>;
   listItems(): Promise<readonly ItemRecord[]>;
   getItemEconomyRow(itemId: string): Promise<ItemEconomyRecord>;
@@ -175,6 +186,22 @@ export async function openContent(
     }
     return speciesIndexPromise;
   };
+  const findSpeciesIndexByDexNumber = async (
+    dexNumber: number,
+  ): Promise<SpeciesIndexRecord> => {
+    const entries = await listFamily(
+      SPECIES_INDEX_FAMILY_ID,
+      speciesIndexRecordSchema,
+    );
+    const entry = entries.find((candidate) => candidate.dexNumber === dexNumber);
+    if (entry === undefined) {
+      throw new ContentLoaderError(
+        'CONTENT-UNKNOWN-RECORD',
+        `Unknown species dex number "${dexNumber}".`,
+      );
+    }
+    return entry;
+  };
 
   return {
     contentVersion: loader.contentVersion,
@@ -194,19 +221,20 @@ export async function openContent(
     getSpecies: (id) =>
       loader.getRecord(SPECIES_FAMILY_ID, id, speciesRecordSchema),
     getSpeciesByDexNumber: async (dexNumber) => {
-      const index = await loadSpeciesIndex();
-      const species = index.byDexNumber.get(dexNumber);
-      if (species === undefined) {
-        throw new ContentLoaderError(
-          'CONTENT-UNKNOWN-RECORD',
-          `Unknown species dex number "${dexNumber}".`,
-        );
-      }
-      return species;
+      const entry = await findSpeciesIndexByDexNumber(dexNumber);
+      return loader.getRecord(SPECIES_FAMILY_ID, entry.id, speciesRecordSchema);
     },
     listSpecies: async () => (await loadSpeciesIndex()).sorted,
+    getSpeciesIndex: (id) =>
+      loader.getRecord(SPECIES_INDEX_FAMILY_ID, id, speciesIndexRecordSchema),
+    getSpeciesIndexByDexNumber: findSpeciesIndexByDexNumber,
+    listSpeciesIndex: () =>
+      listFamily(SPECIES_INDEX_FAMILY_ID, speciesIndexRecordSchema),
     getForm: (key) => loader.getRecord(FORM_FAMILY_ID, key, formRuntimeRecordSchema),
     listForms: () => listFamily(FORM_FAMILY_ID, formRuntimeRecordSchema),
+    getFormIndex: (key) =>
+      loader.getRecord(FORM_INDEX_FAMILY_ID, key, formIndexRecordSchema),
+    listFormIndex: () => listFamily(FORM_INDEX_FAMILY_ID, formIndexRecordSchema),
     getItem: (id) => loader.getRecord(ITEM_FAMILY_ID, id, itemRecordSchema),
     listItems: () => listFamily(ITEM_FAMILY_ID, itemRecordSchema),
     getItemEconomyRow: (itemId) =>
@@ -217,12 +245,12 @@ export async function openContent(
     listLearnsets: () => listFamily(LEARNSET_FAMILY_ID, learnsetRecordSchema),
     getFormLearnset: async (formKey, gender) => {
       const form = await loader.getRecord(
-        FORM_FAMILY_ID,
+        FORM_INDEX_FAMILY_ID,
         formKey,
-        formRuntimeRecordSchema,
+        formIndexRecordSchema,
       );
       const genderLearnset =
-        gender === undefined ? undefined : form.genderOverrides?.[gender]?.learnsetId;
+        gender === undefined ? undefined : form.genderLearnsetIds?.[gender];
       const learnsetId = genderLearnset ?? form.learnsetId;
       if (learnsetId === undefined) {
         throw new ContentLoaderError(

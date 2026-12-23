@@ -7,8 +7,10 @@ import {
   BASE_TABLE_FAMILY_IDS,
   BATTLE_RULES_ID,
   CONTENT_FORMAT_VERSION,
+  CONTENT_INDEX_SCHEMA_VERSION,
   EVOLUTION_FAMILY_ID,
   EVOLUTION_GRAPH_FAMILY_ID,
+  FORM_INDEX_FAMILY_ID,
   FORM_FAMILY_ID,
   GLASSHOUSE_EXHIBIT_FAMILY_ID,
   HABITAT_FAMILY_ID,
@@ -21,6 +23,7 @@ import {
   MOVE_FAMILY_ID,
   PRODUCTION_QUEST_HANDLER_REGISTRY,
   QUEST_FAMILY_IDS,
+  SPECIES_INDEX_FAMILY_ID,
   SPECIES_FAMILY_ID,
   STARTERS_FAMILY_ID,
   STARTER_SELECTION_FAMILY_ID,
@@ -38,6 +41,7 @@ import {
   computeContentVersion,
   contentHashDigest,
   formRecordSchema,
+  formIndexRecordSchema,
   formRuntimeRecordSchema,
   itemRecordSchema,
   learnsetRecordSchema,
@@ -45,6 +49,7 @@ import {
   natureSchema,
   saveLimitRecordSchema,
   sha256Hex,
+  speciesIndexRecordSchema,
   speciesRecordSchema,
   starterPoolEntrySchema,
   starterSelectionRecordSchema,
@@ -4131,16 +4136,155 @@ function loadProductionContent(
   };
 }
 
+interface PlannedChunk {
+  familyId: string;
+  schemaVersion: number;
+  records: Record<string, Record<string, unknown>>;
+  boot: boolean;
+}
+
+/**
+ * Generated boot indexes. They carry only identity facts; species/form detail
+ * stays in the lazy generation chunks outside the first-hour belt.
+ */
+function addGeneratedIndexFamilies(
+  families: Map<string, FamilyRecords>,
+  issues: ValidationIssue[],
+): void {
+  const speciesFamily = families.get(SPECIES_FAMILY_ID);
+  if (speciesFamily) {
+    const records: Record<string, Record<string, unknown>> = {};
+    for (const id of Object.keys(speciesFamily.records).sort(compareRecordIds)) {
+      const parsed = speciesRecordSchema.safeParse(speciesFamily.records[id]);
+      if (!parsed.success) {
+        for (const issue of parsed.error.issues) {
+          issues.push(
+            validationIssue(
+              'CONTENT-SCHEMA',
+              appendPath(`species.${id}`, issue.path),
+              issue.message,
+            ),
+          );
+        }
+        continue;
+      }
+      const species = parsed.data;
+      records[id] = speciesIndexRecordSchema.parse({
+        id: species.id,
+        dexNumber: species.dexNumber,
+        name: species.name,
+        generation: species.generation,
+        defaultFormKey: species.defaultFormKey,
+        formKeys: species.formKeys,
+      });
+    }
+    families.set(SPECIES_INDEX_FAMILY_ID, {
+      schemaVersion: CONTENT_INDEX_SCHEMA_VERSION,
+      records,
+    });
+  }
+
+  const formsFamily = families.get(FORM_FAMILY_ID);
+  if (formsFamily) {
+    const records: Record<string, Record<string, unknown>> = {};
+    for (const key of Object.keys(formsFamily.records).sort(compareRecordIds)) {
+      const parsed = formRuntimeRecordSchema.safeParse(formsFamily.records[key]);
+      if (!parsed.success) {
+        for (const issue of parsed.error.issues) {
+          issues.push(
+            validationIssue(
+              'CONTENT-SCHEMA',
+              appendPath(`forms.${key}`, issue.path),
+              issue.message,
+            ),
+          );
+        }
+        continue;
+      }
+      const form = parsed.data;
+      const genderLearnsetIds: { male?: string; female?: string } = {};
+      for (const gender of ['male', 'female'] as const) {
+        const learnsetId = form.genderOverrides?.[gender]?.learnsetId;
+        if (learnsetId !== undefined) genderLearnsetIds[gender] = learnsetId;
+      }
+      records[key] = formIndexRecordSchema.parse({
+        key: form.key,
+        speciesId: form.speciesId,
+        label: form.label,
+        ...(form.learnsetId === undefined ? {} : { learnsetId: form.learnsetId }),
+        ...(Object.keys(genderLearnsetIds).length === 0
+          ? {}
+          : { genderLearnsetIds }),
+      });
+    }
+    families.set(FORM_INDEX_FAMILY_ID, {
+      schemaVersion: CONTENT_INDEX_SCHEMA_VERSION,
+      records,
+    });
+  }
+}
+
+interface BeltSelection {
+  zoneIds: Set<string>;
+  speciesIds: Set<string>;
+  formKeys: Set<string>;
+  learnsetIds: Set<string>;
+}
+
+function resolveBeltSelection(families: ReadonlyMap<string, FamilyRecords>): BeltSelection {
+  const zones = families.get(ZONE_FAMILY_ID)?.records ?? {};
+  const appearances = families.get(ZONE_APPEARANCE_FAMILY_ID)?.records ?? {};
+  const wildEntries = families.get(WILD_ENTRY_FAMILY_ID)?.records ?? {};
+  const species = families.get(SPECIES_FAMILY_ID)?.records ?? {};
+  const forms = families.get(FORM_FAMILY_ID)?.records ?? {};
+
+  const zoneIds = new Set<string>();
+  for (const zone of Object.values(zones)) {
+    if (zone.firstHourBelt === true) zoneIds.add(String(zone.id));
+  }
+
+  const formKeys = new Set<string>();
+  const speciesIds = new Set<string>();
+  for (const appearance of Object.values(appearances)) {
+    if (!zoneIds.has(String(appearance.zoneId))) continue;
+    const entry = wildEntries[String(appearance.entryId)];
+    if (entry === undefined) continue;
+    formKeys.add(String(entry.formKey));
+    speciesIds.add(String(entry.speciesId));
+  }
+  for (const speciesId of speciesIds) {
+    const speciesRecord = species[speciesId];
+    if (speciesRecord !== undefined) {
+      formKeys.add(String(speciesRecord.defaultFormKey));
+    }
+  }
+
+  const learnsetIds = new Set<string>();
+  const addLearnset = (value: unknown): void => {
+    if (typeof value === 'string') learnsetIds.add(value);
+  };
+  for (const formKey of formKeys) {
+    const form = forms[formKey];
+    if (form === undefined) continue;
+    addLearnset(form.learnsetId);
+    const genderOverrides = form.genderOverrides as
+      | Record<string, { learnsetId?: unknown } | undefined>
+      | undefined;
+    for (const gender of ['male', 'female'] as const) {
+      addLearnset(genderOverrides?.[gender]?.learnsetId);
+    }
+  }
+
+  return { zoneIds, speciesIds, formKeys, learnsetIds };
+}
+
 function planContentBundle(
   families: ReadonlyMap<string, FamilyRecords>,
   designForms: FormsDesignFile | null,
 ): { plan?: BundlePlan; issues: ValidationIssue[] } {
   const issues: ValidationIssue[] = [];
-  const chunkFiles = new Map<string, string>();
-  const manifestChunks: ContentChunk[] = [];
-  const manifestFamilies: ContentFamily[] = [];
 
-  let runtimeFamilies: Map<string, FamilyRecords> = new Map(families);
+  const runtimeFamilies: Map<string, FamilyRecords> = new Map(families);
   if (designForms) {
     const formsFamily = families.get(FORM_FAMILY_ID);
     if (formsFamily) {
@@ -4172,7 +4316,6 @@ function planContentBundle(
         }
         joinedRecords[key] = parsed.data as unknown as Record<string, unknown>;
       }
-      runtimeFamilies = new Map(families);
       runtimeFamilies.set(FORM_FAMILY_ID, {
         schemaVersion: formsFamily.schemaVersion,
         records: joinedRecords,
@@ -4181,27 +4324,276 @@ function planContentBundle(
   }
   if (issues.length > 0) return { issues };
 
-  const familyIds = [...runtimeFamilies.keys()].sort(compareRecordIds);
+  addGeneratedIndexFamilies(runtimeFamilies, issues);
+  if (issues.length > 0) return { issues };
 
-  const lazyFamilies = new Set<string>(Object.values(QUEST_FAMILY_IDS));
-  const questFamilyIds = lazyFamilies;
-  const bootChunkIds: string[] = [];
-  for (const familyId of familyIds) {
-    const family = runtimeFamilies.get(familyId)!;
-    const lazy = lazyFamilies.has(familyId);
-    const chunkId = `${familyId}-${lazy ? 'lazy' : 'boot'}`;
-    const recordIds = Object.keys(family.records).sort(compareRecordIds);
-    const chunkRecords: Record<string, unknown> = {};
-    const recordIndex: Record<string, string> = {};
-    for (const recordId of recordIds) {
-      chunkRecords[recordId] = family.records[recordId];
-      recordIndex[recordId] = chunkId;
+  const belt = resolveBeltSelection(runtimeFamilies);
+  const questFamilyIds = new Set<string>(Object.values(QUEST_FAMILY_IDS));
+  const chunkPlans = new Map<string, PlannedChunk>();
+  const familyIndexes = new Map<string, Record<string, string>>();
+  const familySchemaVersions = new Map<string, number>();
+
+  const addChunk = (
+    familyId: string,
+    schemaVersion: number,
+    chunkId: string,
+    records: Record<string, Record<string, unknown>>,
+    boot: boolean,
+  ): void => {
+    if (chunkPlans.has(chunkId)) {
+      issues.push(
+        validationIssue(
+          'CONTENT-BUNDLE-CHUNK',
+          `chunks.${chunkId}`,
+          `Chunk id "${chunkId}" is produced more than once.`,
+        ),
+      );
+      return;
     }
+    chunkPlans.set(chunkId, { familyId, schemaVersion, records, boot });
+    const index = familyIndexes.get(familyId) ?? {};
+    familyIndexes.set(familyId, index);
+    familySchemaVersions.set(familyId, schemaVersion);
+    for (const recordId of Object.keys(records)) {
+      if (index[recordId] !== undefined) {
+        issues.push(
+          validationIssue(
+            'CONTENT-BUNDLE-RECORD',
+            `${familyId}.${recordId}`,
+            `Record "${recordId}" is assigned to more than one chunk.`,
+          ),
+        );
+        continue;
+      }
+      index[recordId] = chunkId;
+    }
+  };
+
+  const speciesFamily = runtimeFamilies.get(SPECIES_FAMILY_ID);
+  const formsFamily = runtimeFamilies.get(FORM_FAMILY_ID);
+  const learnsetsFamily = runtimeFamilies.get(LEARNSET_FAMILY_ID);
+  const speciesGeneration = new Map<string, number>();
+  const formGeneration = new Map<string, number>();
+
+  if (speciesFamily) {
+    const bootRecords: Record<string, Record<string, unknown>> = {};
+    const lazyRecords = new Map<number, Record<string, Record<string, unknown>>>();
+    for (const id of Object.keys(speciesFamily.records).sort(compareRecordIds)) {
+      const record = speciesFamily.records[id]!;
+      const generation = Number(record.generation);
+      if (!Number.isInteger(generation) || generation < 1 || generation > 9) {
+        issues.push(
+          validationIssue(
+            'CONTENT-BUNDLE-GENERATION',
+            `species.${id}.generation`,
+            `Species "${id}" has no generation chunk assignment.`,
+          ),
+        );
+        continue;
+      }
+      speciesGeneration.set(id, generation);
+      if (belt.speciesIds.has(id)) {
+        bootRecords[id] = record;
+      } else {
+        const group = lazyRecords.get(generation) ?? {};
+        group[id] = record;
+        lazyRecords.set(generation, group);
+      }
+    }
+    if (Object.keys(bootRecords).length > 0) {
+      addChunk(SPECIES_FAMILY_ID, speciesFamily.schemaVersion, 'species-belt', bootRecords, true);
+    }
+    for (let generation = 1; generation <= 9; generation += 1) {
+      const records = lazyRecords.get(generation);
+      if (records === undefined || Object.keys(records).length === 0) continue;
+      addChunk(
+        SPECIES_FAMILY_ID,
+        speciesFamily.schemaVersion,
+        `species-gen-${String(generation).padStart(2, '0')}`,
+        records,
+        false,
+      );
+    }
+  }
+
+  if (formsFamily) {
+    const bootRecords: Record<string, Record<string, unknown>> = {};
+    const lazyRecords = new Map<number, Record<string, Record<string, unknown>>>();
+    for (const key of Object.keys(formsFamily.records).sort(compareRecordIds)) {
+      const record = formsFamily.records[key]!;
+      const generation = speciesGeneration.get(String(record.speciesId));
+      if (generation === undefined) {
+        issues.push(
+          validationIssue(
+            'CONTENT-BUNDLE-GENERATION',
+            `forms.${key}.speciesId`,
+            `Form "${key}" has no species generation chunk assignment.`,
+          ),
+        );
+        continue;
+      }
+      formGeneration.set(key, generation);
+      if (belt.formKeys.has(key)) {
+        bootRecords[key] = record;
+      } else {
+        const group = lazyRecords.get(generation) ?? {};
+        group[key] = record;
+        lazyRecords.set(generation, group);
+      }
+    }
+    if (Object.keys(bootRecords).length > 0) {
+      addChunk(FORM_FAMILY_ID, formsFamily.schemaVersion, 'forms-belt', bootRecords, true);
+    }
+    for (let generation = 1; generation <= 9; generation += 1) {
+      const records = lazyRecords.get(generation);
+      if (records === undefined || Object.keys(records).length === 0) continue;
+      addChunk(
+        FORM_FAMILY_ID,
+        formsFamily.schemaVersion,
+        `forms-gen-${String(generation).padStart(2, '0')}`,
+        records,
+        false,
+      );
+    }
+  }
+
+  if (learnsetsFamily) {
+    const learnsetGeneration = new Map<string, number>();
+    if (formsFamily) {
+      for (const key of Object.keys(formsFamily.records).sort(compareRecordIds)) {
+        const record = formsFamily.records[key]!;
+        const generation = formGeneration.get(key);
+        if (generation === undefined) continue;
+        const add = (value: unknown): void => {
+          if (typeof value !== 'string') return;
+          const existing = learnsetGeneration.get(value);
+          if (existing === undefined || generation < existing) {
+            learnsetGeneration.set(value, generation);
+          }
+        };
+        add(record.learnsetId);
+        const genderOverrides = record.genderOverrides as
+          | Record<string, { learnsetId?: unknown } | undefined>
+          | undefined;
+        for (const gender of ['male', 'female'] as const) {
+          add(genderOverrides?.[gender]?.learnsetId);
+        }
+      }
+    }
+    const bootRecords: Record<string, Record<string, unknown>> = {};
+    const lazyRecords = new Map<number, Record<string, Record<string, unknown>>>();
+    for (const id of Object.keys(learnsetsFamily.records).sort(compareRecordIds)) {
+      const record = learnsetsFamily.records[id]!;
+      if (belt.learnsetIds.has(id)) {
+        bootRecords[id] = record;
+        continue;
+      }
+      let generation = learnsetGeneration.get(id);
+      if (generation === undefined) {
+        const fallback = Number(record.generation);
+        if (Number.isInteger(fallback) && fallback >= 1 && fallback <= 9) {
+          generation = fallback;
+        }
+      }
+      if (generation === undefined) {
+        issues.push(
+          validationIssue(
+            'CONTENT-BUNDLE-GENERATION',
+            `learnsets.${id}.generation`,
+            `Learnset "${id}" has no generation chunk assignment.`,
+          ),
+        );
+        continue;
+      }
+      const group = lazyRecords.get(generation) ?? {};
+      group[id] = record;
+      lazyRecords.set(generation, group);
+    }
+    if (Object.keys(bootRecords).length > 0) {
+      addChunk(
+        LEARNSET_FAMILY_ID,
+        learnsetsFamily.schemaVersion,
+        'learnsets-belt',
+        bootRecords,
+        true,
+      );
+    }
+    for (let generation = 1; generation <= 9; generation += 1) {
+      const records = lazyRecords.get(generation);
+      if (records === undefined || Object.keys(records).length === 0) continue;
+      addChunk(
+        LEARNSET_FAMILY_ID,
+        learnsetsFamily.schemaVersion,
+        `learnsets-gen-${String(generation).padStart(2, '0')}`,
+        records,
+        false,
+      );
+    }
+  }
+
+  for (const familyId of [...runtimeFamilies.keys()].sort(compareRecordIds)) {
+    const family = runtimeFamilies.get(familyId)!;
+    if (
+      familyId === SPECIES_FAMILY_ID ||
+      familyId === FORM_FAMILY_ID ||
+      familyId === LEARNSET_FAMILY_ID
+    ) {
+      continue;
+    }
+    if (familyId === ZONE_APPEARANCE_FAMILY_ID) {
+      const byZone = new Map<string, Record<string, Record<string, unknown>>>();
+      for (const id of Object.keys(family.records).sort(compareRecordIds)) {
+        const record = family.records[id]!;
+        const zoneId = String(record.zoneId);
+        const group = byZone.get(zoneId) ?? {};
+        group[id] = record;
+        byZone.set(zoneId, group);
+      }
+      for (const zoneId of [...byZone.keys()].sort(compareRecordIds)) {
+        addChunk(
+          familyId,
+          family.schemaVersion,
+          `encounters-${zoneId}`,
+          byZone.get(zoneId)!,
+          belt.zoneIds.has(zoneId),
+        );
+      }
+      continue;
+    }
+    if (familyId === GLASSHOUSE_EXHIBIT_FAMILY_ID) {
+      if (Object.keys(family.records).length > 0) {
+        addChunk(
+          familyId,
+          family.schemaVersion,
+          'encounters-glasshouse',
+          family.records,
+          false,
+        );
+      }
+      continue;
+    }
+    const lazy = questFamilyIds.has(familyId);
+    addChunk(
+      familyId,
+      family.schemaVersion,
+      `${familyId}-${lazy ? 'lazy' : 'boot'}`,
+      family.records,
+      !lazy,
+    );
+  }
+
+  if (issues.length > 0) return { issues };
+
+  const chunkFiles = new Map<string, string>();
+  const manifestChunks: ContentChunk[] = [];
+  const bootChunkIds: string[] = [];
+  for (const chunkId of [...chunkPlans.keys()].sort(compareRecordIds)) {
+    const planned = chunkPlans.get(chunkId)!;
     const payload = {
       chunkId,
-      familyId,
-      schemaVersion: family.schemaVersion,
-      records: chunkRecords,
+      familyId: planned.familyId,
+      schemaVersion: planned.schemaVersion,
+      records: planned.records,
     };
     const text = canonicalJson(payload);
     const contentHash = `sha256-${sha256Hex(text)}`;
@@ -4212,11 +4604,20 @@ function planContentBundle(
       byteSize: utf8ByteLength(text),
       dependencies: [],
     });
-    if (!lazy) bootChunkIds.push(chunkId);
+    if (planned.boot) bootChunkIds.push(chunkId);
+  }
+
+  const manifestFamilies: ContentFamily[] = [];
+  for (const familyId of [...familyIndexes.keys()].sort(compareRecordIds)) {
+    const records = familyIndexes.get(familyId)!;
     manifestFamilies.push({
       id: familyId,
-      schemaVersion: family.schemaVersion,
-      records: recordIndex,
+      schemaVersion: familySchemaVersions.get(familyId)!,
+      records: Object.fromEntries(
+        Object.entries(records).sort(([left], [right]) =>
+          compareRecordIds(left, right),
+        ),
+      ),
     });
   }
 

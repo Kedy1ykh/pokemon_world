@@ -143,6 +143,31 @@ describe('deterministic size checks', () => {
     expect(report.checks.find((check) => check.id === 'boot-content')?.files).toBe(2);
   });
 
+  it('fails with a stable code when boot content exceeds its budget in a temp content dir', () => {
+    const contentDir = makeTempDir();
+    writeContentBundle(contentDir, [
+      {
+        id: 'boot',
+        dependencies: [],
+        records: { payload: { value: randomBytes(2 * 1024 * 1024).toString('base64') } },
+      },
+    ]);
+    const distDir = makeTempDir();
+    writeFileSync(path.join(distDir, 'index.html'), '<!doctype html>', 'utf8');
+    const report = runSizeCheck({ distDir, contentDir });
+    expect(report.ok).toBe(false);
+    expect(report.issues).toContainEqual(
+      expect.objectContaining({
+        code: 'SIZE-BOOT-BUDGET',
+        severity: 'error',
+        expected: BOOT_BUDGET_GZIP_BYTES,
+      }),
+    );
+    expect(
+      report.checks.find((check) => check.id === 'app-shell')?.actualGzipBytes,
+    ).toBeLessThanOrEqual(APP_SHELL_BUDGET_GZIP_BYTES);
+  });
+
   it('fails when the production output or content manifest is missing', () => {
     const missing = path.join(makeTempDir(), 'missing');
     const report = runSizeCheck({ distDir: missing, contentDir: missing });
