@@ -1,19 +1,2377 @@
 {
   "counts": {
     "byFamily": {
+      "moves": 336,
       "types": 4
     },
     "byReason": {
+      "MOVE-DOUBLES-ONLY": 8,
+      "MOVE-EVENT-ONLY": 4,
+      "MOVE-GIMMICK": 2,
+      "MOVE-LEGACY-SYSTEM": 24,
+      "MOVE-OUT-OF-SCOPE": 298,
       "TYPE-OUT-OF-SCOPE": 4
     },
     "bySource": {
-      "pokeapi": 3,
-      "showdown": 1
+      "pokeapi": 163,
+      "showdown": 177
     },
-    "total": 4
+    "total": 340
   },
   "family": "rejection-report",
   "records": [
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "10-000-000-volt-thunderbolt",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "10000000voltthunderbolt",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "acid-downpour--physical",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "acid-downpour--special",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "aciddownpour",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "all-out-pummeling--physical",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "all-out-pummeling--special",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "alloutpummeling",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Ally-target-only doubles move; single battles are the only format.",
+      "family": "moves",
+      "id": "aromatic-mist",
+      "reason": "MOVE-DOUBLES-ONLY",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Ally-target-only doubles move; single battles are the only format.",
+      "family": "moves",
+      "id": "aromaticmist",
+      "reason": "MOVE-DOUBLES-ONLY",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "astral-barrage",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "astralbarrage",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "baddy-bad",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "baddybad",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "barrage",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "barrage",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "bestow",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "bestow",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "black-hole-eclipse--physical",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "black-hole-eclipse--special",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "blackholeeclipse",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "blazing-torque",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "blazingtorque",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "bloom-doom--physical",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "bloom-doom--special",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "bloomdoom",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "bouncy-bubble",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "bouncybubble",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "breakneck-blitz--physical",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "breakneck-blitz--special",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "breakneckblitz",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "buzzy-buzz",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "buzzybuzz",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "catastropika",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "catastropika",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Event-only move; event learnset rows are stripped and event-only moves are excluded from the Generation IX scope.",
+      "family": "moves",
+      "id": "celebrate",
+      "reason": "MOVE-EVENT-ONLY",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Event-only move; event learnset rows are stripped and event-only moves are excluded from the Generation IX scope.",
+      "family": "moves",
+      "id": "celebrate",
+      "reason": "MOVE-EVENT-ONLY",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "chip-away",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "chipaway",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "clangorous-soulblaze",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "clangoroussoulblaze",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Ally-target-only doubles move; single battles are the only format.",
+      "family": "moves",
+      "id": "coaching",
+      "reason": "MOVE-DOUBLES-ONLY",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Ally-target-only doubles move; single battles are the only format.",
+      "family": "moves",
+      "id": "coaching",
+      "reason": "MOVE-DOUBLES-ONLY",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "combat-torque",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "combattorque",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "continental-crush--physical",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "continental-crush--special",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "continentalcrush",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "corkscrew-crash--physical",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "corkscrew-crash--special",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "corkscrewcrash",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "devastating-drake--physical",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "devastating-drake--special",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "devastatingdrake",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Ally-target-only doubles move; single battles are the only format.",
+      "family": "moves",
+      "id": "dragon-cheer",
+      "reason": "MOVE-DOUBLES-ONLY",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "dragon-rage",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Ally-target-only doubles move; single battles are the only format.",
+      "family": "moves",
+      "id": "dragoncheer",
+      "reason": "MOVE-DOUBLES-ONLY",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "dragonrage",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "egg-bomb",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "eggbomb",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "embargo",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "embargo",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "eternabeam",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "eternabeam",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "extreme-evoboost",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "extremeevoboost",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "floaty-fall",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "floatyfall",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "freeze-shock",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "freezeshock",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "freezy-frost",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "freezyfrost",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Legacy-system move whose power depends on friendship; the fixed friendship ruleset has no variation.",
+      "family": "moves",
+      "id": "frustration",
+      "reason": "MOVE-LEGACY-SYSTEM",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Legacy-system move whose power depends on friendship; the fixed friendship ruleset has no variation.",
+      "family": "moves",
+      "id": "frustration",
+      "reason": "MOVE-LEGACY-SYSTEM",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "genesis-supernova",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "genesissupernova",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "gigavolt-havoc--physical",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "gigavolt-havoc--special",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "gigavolthavoc",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "glacial-lance",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "glaciallance",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "glitzy-glow",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "glitzyglow",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "gmaxbefuddle",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "gmaxcannonade",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "gmaxcentiferno",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "gmaxchistrike",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "gmaxcuddle",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "gmaxdepletion",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "gmaxdrumsolo",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "gmaxfinale",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "gmaxfireball",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "gmaxfoamburst",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "gmaxgoldrush",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "gmaxgravitas",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "gmaxhydrosnipe",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "gmaxmalodor",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "gmaxmeltdown",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "gmaxoneblow",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "gmaxrapidflow",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "gmaxreplenish",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "gmaxresonance",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "gmaxsandblast",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "gmaxsmite",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "gmaxsnooze",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "gmaxsteelsurge",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "gmaxstonesurge",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "gmaxstunshock",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "gmaxsweetness",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "gmaxtartness",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "gmaxterror",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "gmaxvinelash",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "gmaxvolcalith",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "gmaxvoltcrash",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "gmaxwildfire",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "gmaxwindrage",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "guardian-of-alola",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "guardianofalola",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Legacy-system weather replaced by Snow in Generation IX.",
+      "family": "moves",
+      "id": "hail",
+      "reason": "MOVE-LEGACY-SYSTEM",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Legacy-system weather replaced by Snow in Generation IX.",
+      "family": "moves",
+      "id": "hail",
+      "reason": "MOVE-LEGACY-SYSTEM",
+      "source": "showdown"
+    },
+    {
+      "detail": "Event-only move; event learnset rows are stripped and event-only moves are excluded from the Generation IX scope.",
+      "family": "moves",
+      "id": "happy-hour",
+      "reason": "MOVE-EVENT-ONLY",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Event-only move; event learnset rows are stripped and event-only moves are excluded from the Generation IX scope.",
+      "family": "moves",
+      "id": "happyhour",
+      "reason": "MOVE-EVENT-ONLY",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "heal-block",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "heal-order",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "healblock",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "healorder",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "heart-stamp",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "heartstamp",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Ally-target-only doubles move; single battles are the only format.",
+      "family": "moves",
+      "id": "helping-hand",
+      "reason": "MOVE-DOUBLES-ONLY",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Ally-target-only doubles move; single battles are the only format.",
+      "family": "moves",
+      "id": "helpinghand",
+      "reason": "MOVE-DOUBLES-ONLY",
+      "source": "showdown"
+    },
+    {
+      "detail": "Legacy-system move whose type and power depend on IVs; the flat-stat ruleset has no IV variation.",
+      "family": "moves",
+      "id": "hidden-power",
+      "reason": "MOVE-LEGACY-SYSTEM",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Legacy-system move whose type and power depend on IVs; the flat-stat ruleset has no IV variation.",
+      "family": "moves",
+      "id": "hiddenpower",
+      "reason": "MOVE-LEGACY-SYSTEM",
+      "source": "showdown"
+    },
+    {
+      "detail": "Legacy-system move whose type and power depend on IVs; the flat-stat ruleset has no IV variation.",
+      "family": "moves",
+      "id": "hiddenpowerbug",
+      "reason": "MOVE-LEGACY-SYSTEM",
+      "source": "showdown"
+    },
+    {
+      "detail": "Legacy-system move whose type and power depend on IVs; the flat-stat ruleset has no IV variation.",
+      "family": "moves",
+      "id": "hiddenpowerdark",
+      "reason": "MOVE-LEGACY-SYSTEM",
+      "source": "showdown"
+    },
+    {
+      "detail": "Legacy-system move whose type and power depend on IVs; the flat-stat ruleset has no IV variation.",
+      "family": "moves",
+      "id": "hiddenpowerdragon",
+      "reason": "MOVE-LEGACY-SYSTEM",
+      "source": "showdown"
+    },
+    {
+      "detail": "Legacy-system move whose type and power depend on IVs; the flat-stat ruleset has no IV variation.",
+      "family": "moves",
+      "id": "hiddenpowerelectric",
+      "reason": "MOVE-LEGACY-SYSTEM",
+      "source": "showdown"
+    },
+    {
+      "detail": "Legacy-system move whose type and power depend on IVs; the flat-stat ruleset has no IV variation.",
+      "family": "moves",
+      "id": "hiddenpowerfighting",
+      "reason": "MOVE-LEGACY-SYSTEM",
+      "source": "showdown"
+    },
+    {
+      "detail": "Legacy-system move whose type and power depend on IVs; the flat-stat ruleset has no IV variation.",
+      "family": "moves",
+      "id": "hiddenpowerfire",
+      "reason": "MOVE-LEGACY-SYSTEM",
+      "source": "showdown"
+    },
+    {
+      "detail": "Legacy-system move whose type and power depend on IVs; the flat-stat ruleset has no IV variation.",
+      "family": "moves",
+      "id": "hiddenpowerflying",
+      "reason": "MOVE-LEGACY-SYSTEM",
+      "source": "showdown"
+    },
+    {
+      "detail": "Legacy-system move whose type and power depend on IVs; the flat-stat ruleset has no IV variation.",
+      "family": "moves",
+      "id": "hiddenpowerghost",
+      "reason": "MOVE-LEGACY-SYSTEM",
+      "source": "showdown"
+    },
+    {
+      "detail": "Legacy-system move whose type and power depend on IVs; the flat-stat ruleset has no IV variation.",
+      "family": "moves",
+      "id": "hiddenpowergrass",
+      "reason": "MOVE-LEGACY-SYSTEM",
+      "source": "showdown"
+    },
+    {
+      "detail": "Legacy-system move whose type and power depend on IVs; the flat-stat ruleset has no IV variation.",
+      "family": "moves",
+      "id": "hiddenpowerground",
+      "reason": "MOVE-LEGACY-SYSTEM",
+      "source": "showdown"
+    },
+    {
+      "detail": "Legacy-system move whose type and power depend on IVs; the flat-stat ruleset has no IV variation.",
+      "family": "moves",
+      "id": "hiddenpowerice",
+      "reason": "MOVE-LEGACY-SYSTEM",
+      "source": "showdown"
+    },
+    {
+      "detail": "Legacy-system move whose type and power depend on IVs; the flat-stat ruleset has no IV variation.",
+      "family": "moves",
+      "id": "hiddenpowerpoison",
+      "reason": "MOVE-LEGACY-SYSTEM",
+      "source": "showdown"
+    },
+    {
+      "detail": "Legacy-system move whose type and power depend on IVs; the flat-stat ruleset has no IV variation.",
+      "family": "moves",
+      "id": "hiddenpowerpsychic",
+      "reason": "MOVE-LEGACY-SYSTEM",
+      "source": "showdown"
+    },
+    {
+      "detail": "Legacy-system move whose type and power depend on IVs; the flat-stat ruleset has no IV variation.",
+      "family": "moves",
+      "id": "hiddenpowerrock",
+      "reason": "MOVE-LEGACY-SYSTEM",
+      "source": "showdown"
+    },
+    {
+      "detail": "Legacy-system move whose type and power depend on IVs; the flat-stat ruleset has no IV variation.",
+      "family": "moves",
+      "id": "hiddenpowersteel",
+      "reason": "MOVE-LEGACY-SYSTEM",
+      "source": "showdown"
+    },
+    {
+      "detail": "Legacy-system move whose type and power depend on IVs; the flat-stat ruleset has no IV variation.",
+      "family": "moves",
+      "id": "hiddenpowerwater",
+      "reason": "MOVE-LEGACY-SYSTEM",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "hold-back",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "hold-hands",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "holdback",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "holdhands",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "hydro-vortex--physical",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "hydro-vortex--special",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "hydrovortex",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "ice-ball",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "ice-burn",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "iceball",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "iceburn",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "inferno-overdrive--physical",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "inferno-overdrive--special",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "infernooverdrive",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "ion-deluge",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "iondeluge",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "jump-kick",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "jumpkick",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "lets-snuggle-forever",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "letssnuggleforever",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "light-of-ruin",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "light-that-burns-the-sky",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "lightofruin",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "lightthatburnsthesky",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "magical-torque",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "magicaltorque",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "magnet-bomb",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "magnetbomb",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "magnitude",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "magnitude",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "malicious-moonsault",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "maliciousmoonsault",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "mat-block",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "matblock",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "max-airstream",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "max-darkness",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "max-flare",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "max-flutterby",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "max-geyser",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "max-guard",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "max-hailstorm",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "max-knuckle",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "max-lightning",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "max-mindstorm",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "max-ooze",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "max-overgrowth",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "max-phantasm",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "max-quake",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "max-rockfall",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "max-starfall",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "max-steelspike",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "max-strike",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "max-wyrmwind",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "maxairstream",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "maxdarkness",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "maxflare",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "maxflutterby",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "maxgeyser",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "maxguard",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "maxhailstorm",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "maxknuckle",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "maxlightning",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "maxmindstorm",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "maxooze",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "maxovergrowth",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "maxphantasm",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "maxquake",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "maxrockfall",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "maxstarfall",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "maxsteelspike",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "maxstrike",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "maxwyrmwind",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "me-first",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "mefirst",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "menacing-moonraze-maelstrom",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "menacingmoonrazemaelstrom",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "miracle-eye",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "miracleeye",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "needle-arm",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "needlearm",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "never-ending-nightmare--physical",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "never-ending-nightmare--special",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "neverendingnightmare",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "nightmare",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "nightmare",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "nihil-light",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "nihillight",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "noxious-torque",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "noxioustorque",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "oceanic-operetta",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "oceanicoperetta",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "paleowave",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "pika-papow",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "pikapapow",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "polarflare",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "powder",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "powder",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "power-shift",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "powershift",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "pulverizing-pancake",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "pulverizingpancake",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "punishment",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "punishment",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Legacy-system move whose power depends on friendship; the fixed friendship ruleset has no variation.",
+      "family": "moves",
+      "id": "return",
+      "reason": "MOVE-LEGACY-SYSTEM",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Legacy-system move whose power depends on friendship; the fixed friendship ruleset has no variation.",
+      "family": "moves",
+      "id": "return",
+      "reason": "MOVE-LEGACY-SYSTEM",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "rolling-kick",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "rollingkick",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "sappy-seed",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "sappyseed",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "savage-spin-out--physical",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "savage-spin-out--special",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "savagespinout",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "searing-sunraze-smash",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "searingsunrazesmash",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "secret-power",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "secretpower",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "shadow-blast",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "shadow-blitz",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "shadow-bolt",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "shadow-break",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "shadow-chill",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "shadow-down",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "shadow-end",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "shadow-fire",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "shadow-half",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "shadow-hold",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "shadow-mist",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "shadow-panic",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "shadow-rave",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "shadow-rush",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "shadow-shed",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "shadow-sky",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "shadow-storm",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "shadow-wave",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "shadowstrike",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "sharpen",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "sharpen",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "shattered-psyche--physical",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "shattered-psyche--special",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "shatteredpsyche",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "sinister-arrow-raid",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "sinisterarrowraid",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "sizzly-slide",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "sizzlyslide",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "sky-drop",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "sky-uppercut",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "skydrop",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "skyuppercut",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "sonic-boom",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "sonicboom",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "soul-stealing-7-star-strike",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "soulstealing7starstrike",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "sparkly-swirl",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "sparklyswirl",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "spider-web",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "spiderweb",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "splintered-stormshards",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "splinteredstormshards",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "splishy-splash",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "splishysplash",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "steamroller",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "steamroller",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "stoked-sparksurfer",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "stokedsparksurfer",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "struggle",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "struggle",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "subzero-slammer--physical",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "subzero-slammer--special",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "subzeroslammer",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "supersonic-skystrike--physical",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "supersonic-skystrike--special",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "supersonicskystrike",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "tectonic-rage--physical",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "tectonic-rage--special",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "tectonicrage",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Gimmick identity move tied to Terastallization, which is excluded.",
+      "family": "moves",
+      "id": "tera-blast",
+      "reason": "MOVE-GIMMICK",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Gimmick identity move tied to Terastallization, which is excluded.",
+      "family": "moves",
+      "id": "terablast",
+      "reason": "MOVE-GIMMICK",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "trump-card",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "trumpcard",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "twinkle-tackle--physical",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "twinkle-tackle--special",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "twinkletackle",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "veevee-volley",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "veeveevolley",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "wicked-torque",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "wickedtorque",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "zippy-zap",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not in the in-scope move allowlist in design/moves.json.",
+      "family": "moves",
+      "id": "zippyzap",
+      "reason": "MOVE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
     {
       "detail": "Shadow types come from the non-mainline GameCube games and are outside the Generation IX scope.",
       "family": "types",

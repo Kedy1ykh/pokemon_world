@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { z } from 'zod';
@@ -13,6 +14,7 @@ import {
 } from '@pokeworld/core';
 import { validateUpstreamLock } from './baseSources';
 import { contentJson, loadJsonFile } from './json';
+import { importMoves, validateMovesRequiredFiles } from './importMoves';
 import { parseCsv, parseShowdownTable, type CsvRow } from './parsers';
 import {
   productionReport,
@@ -560,6 +562,20 @@ export async function runProductionImport(
 
   if (issues.length > 0) return release();
 
+  let moveFiles: Map<string, string> | undefined;
+  let moveCount: number | undefined;
+  if (existsSync(path.join(contentDir, 'design/moves.json'))) {
+    issues.push(...validateMovesRequiredFiles(lock));
+    if (issues.length > 0) return release();
+    const moves = await importMoves(contentDir, cacheDir);
+    issues.push(...moves.issues);
+    if (issues.length > 0) return release();
+    rejections.push(...moves.rejections);
+    rejections.sort(compareRejections);
+    moveFiles = moves.files;
+    moveCount = moves.moveCount;
+  }
+
   const rejectionReport = {
     schemaVersion: REJECTION_REPORT_SCHEMA_VERSION,
     family: 'rejection-report',
@@ -592,11 +608,17 @@ export async function runProductionImport(
     'crosswalk/natures.json',
     contentJson({ schemaVersion: 1, family: 'natures', records: crosswalkNatures }),
   );
+  if (moveFiles) {
+    for (const [relativePath, content] of moveFiles) {
+      files.set(relativePath, content);
+    }
+  }
   files.set('rejection-report.json', contentJson(rejectionReport));
 
   counts.types = Object.keys(canonicalTypes).length;
   counts.typeChartRows = Object.keys(canonicalTypeChart).length;
   counts.natures = Object.keys(canonicalNatures).length;
+  if (moveCount !== undefined) counts.moves = moveCount;
   counts.rejections = rejections.length;
 
   return { report: productionReport(issues, counts), files };

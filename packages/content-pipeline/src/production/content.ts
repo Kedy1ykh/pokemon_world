@@ -6,11 +6,14 @@ import {
   BASE_TABLE_FAMILY_IDS,
   BATTLE_RULES_ID,
   CONTENT_FORMAT_VERSION,
+  HANDLER_REGISTRY,
+  MOVE_FAMILY_ID,
   TYPE_IDS,
   battleRulesSchema,
   canonicalJson,
   computeContentVersion,
   contentHashDigest,
+  moveRecordSchema,
   natureSchema,
   sha256Hex,
   typeChartRowSchema,
@@ -22,21 +25,27 @@ import {
   type ContentFamily,
   type ContentManifest,
   type ContentManifestBody,
+  type MoveRecord,
   type ValidationIssue,
 } from '@pokeworld/core';
 import { validateUpstreamLock } from './baseSources';
+import { validateMovesRequiredFiles } from './importMoves';
 import { appendPath, compareRecordIds, deepEqual, loadJsonFile } from './json';
 import { productionReport, type ProductionCounts, type ProductionReport } from './report';
 import {
   battleRulesDesignFileSchema,
+  canonicalMovesFileSchema,
   canonicalNaturesFileSchema,
   canonicalTypeChartFileSchema,
   canonicalTypesFileSchema,
+  crosswalkMovesFileSchema,
   crosswalkNaturesFileSchema,
   crosswalkTypesFileSchema,
+  movesDesignFileSchema,
   overridesFileSchema,
   rejectionReportSchema,
   typesDesignFileSchema,
+  type MovesDesignFile,
   type Override,
   type RejectionReport,
   type TypesDesignFile,
@@ -71,6 +80,20 @@ const EXPECTED_NATURE_IDS = [
   'serious',
   'timid',
 ];
+const EXPECTED_MOVE_COUNT = 778;
+const EXCLUDED_MOVE_IDS = [
+  'aromatic-mist',
+  'celebrate',
+  'coaching',
+  'dragon-cheer',
+  'frustration',
+  'hail',
+  'happy-hour',
+  'helping-hand',
+  'hidden-power',
+  'return',
+  'tera-blast',
+] as const;
 
 interface CanonicalFamilyDefinition {
   family: string;
@@ -113,6 +136,17 @@ const CANONICAL_FAMILIES: readonly CanonicalFamilyDefinition[] = [
       requiredSources: ['showdown'],
     },
   },
+  {
+    family: MOVE_FAMILY_ID,
+    file: 'canonical/moves.json',
+    envelopeSchema: canonicalMovesFileSchema,
+    recordSchema: moveRecordSchema,
+    crosswalk: {
+      file: 'crosswalk/moves.json',
+      schema: crosswalkMovesFileSchema,
+      requiredSources: ['pokeapi', 'showdown'],
+    },
+  },
 ];
 
 interface FamilyRecords {
@@ -125,6 +159,7 @@ interface LoadedProductionContent {
   counts: ProductionCounts;
   families: Map<string, FamilyRecords>;
   designTypes: TypesDesignFile | null;
+  designMoves: MovesDesignFile | null;
 }
 
 interface BundlePlan {
@@ -424,12 +459,20 @@ function loadDesign(
   issues: ValidationIssue[],
 ): {
   designTypes: TypesDesignFile | null;
+  designMoves: MovesDesignFile | null;
   battleRulesFamily: FamilyRecords | null;
 } {
   const designTypes = loadJsonFile({
     filePath: path.join(contentDir, 'design/types.json'),
     location: 'design/types.json',
     schema: typesDesignFileSchema,
+    schemaCode: 'CONTENT-SCHEMA',
+    issues,
+  });
+  const designMoves = loadJsonFile({
+    filePath: path.join(contentDir, 'design/moves.json'),
+    location: 'design/moves.json',
+    schema: movesDesignFileSchema,
     schemaCode: 'CONTENT-SCHEMA',
     issues,
   });
@@ -463,7 +506,7 @@ function loadDesign(
       records,
     };
   }
-  return { designTypes, battleRulesFamily };
+  return { designTypes, designMoves, battleRulesFamily };
 }
 
 function validateCanonicalCrosswalk(
@@ -530,6 +573,8 @@ function validateRejectionReport(
   contentDir: string,
   canonicalTypes: Record<string, Record<string, unknown>>,
   designTypes: TypesDesignFile | null,
+  canonicalMoves: Record<string, Record<string, unknown>>,
+  designMoves: MovesDesignFile | null,
   issues: ValidationIssue[],
 ): RejectionReport | null {
   const report = loadJsonFile({
@@ -567,63 +612,226 @@ function validateRejectionReport(
       ),
     );
   }
-  const allowlist = new Set(designTypes?.records.map((entry) => entry.id) ?? []);
-  designTypes?.outOfScope?.forEach((entry, index) => {
-    if (
-      !report.records.some(
-        (record) => record.family === 'types' && record.id === entry.id,
-      )
-    ) {
-      issues.push(
-        validationIssue(
-          'REJECTION-MISSING',
-          `rejection-report.json.records`,
-          `Out-of-scope type "${entry.id}" has no rejection record.`,
-          entry.id,
-          undefined,
-        ),
-      );
+  const validateFamily = (
+    family: string,
+    label: string,
+    canonicalRecords: Record<string, Record<string, unknown>>,
+    allowlist: Set<string>,
+    outOfScope: readonly { id: string }[] | undefined,
+    designFile: string,
+    canonicalFile: string,
+    admittedCode: string,
+  ): void => {
+    const capitalised = `${label[0]!.toUpperCase()}${label.slice(1)}`;
+    outOfScope?.forEach((entry, index) => {
+      if (
+        !report.records.some(
+          (record) => record.family === family && record.id === entry.id,
+        )
+      ) {
+        issues.push(
+          validationIssue(
+            'REJECTION-MISSING',
+            `rejection-report.json.records`,
+            `Out-of-scope ${label} "${entry.id}" has no rejection record.`,
+            entry.id,
+            undefined,
+          ),
+        );
+      }
+      if (allowlist.has(entry.id)) {
+        issues.push(
+          validationIssue(
+            'SCOPE-ALLOWLIST-OVERLAP',
+            `${designFile}.outOfScope[${index}].id`,
+            `${capitalised} "${entry.id}" is both in scope and out of scope.`,
+            `out-of-scope ${label}`,
+            entry.id,
+          ),
+        );
+      }
+    });
+    const reportIds = new Set(
+      report.records
+        .filter((record) => record.family === family)
+        .map((record) => record.id),
+    );
+    for (const id of reportIds) {
+      if (allowlist.has(id)) {
+        issues.push(
+          validationIssue(
+            'REJECTION-CONFLICT',
+            `rejection-report.json.records`,
+            `Rejected ${label} "${id}" is in the in-scope allowlist.`,
+            `an out-of-scope ${label} id`,
+            id,
+          ),
+        );
+      }
+      if (canonicalRecords[id] !== undefined) {
+        issues.push(
+          validationIssue(
+            admittedCode,
+            `${canonicalFile}.records.${id}`,
+            `Out-of-scope ${label} "${id}" is present in canonical data.`,
+            'no canonical record',
+            id,
+          ),
+        );
+      }
     }
-    if (allowlist.has(entry.id)) {
-      issues.push(
-        validationIssue(
-          'SCOPE-ALLOWLIST-OVERLAP',
-          `design/types.json.outOfScope[${index}].id`,
-          `Type "${entry.id}" is both in scope and out of scope.`,
-          'out-of-scope type',
-          entry.id,
-        ),
-      );
-    }
-  });
-  const reportIds = new Set(
-    report.records.filter((record) => record.family === 'types').map((record) => record.id),
+  };
+
+  validateFamily(
+    'types',
+    'type',
+    canonicalTypes,
+    new Set(designTypes?.records.map((entry) => entry.id) ?? []),
+    designTypes?.outOfScope,
+    'design/types.json',
+    'canonical/types.json',
+    'SCOPE-REJECTED-TYPE-ADMITTED',
   );
-  for (const id of reportIds) {
-    if (allowlist.has(id)) {
+  validateFamily(
+    'moves',
+    'move',
+    canonicalMoves,
+    new Set(designMoves?.records.map((entry) => entry.id) ?? []),
+    designMoves?.outOfScope,
+    'design/moves.json',
+    'canonical/moves.json',
+    'SCOPE-REJECTED-MOVE-ADMITTED',
+  );
+  return report;
+}
+
+function validateMoveFacts(
+  families: ReadonlyMap<string, FamilyRecords>,
+  designMoves: MovesDesignFile | null,
+  issues: ValidationIssue[],
+): void {
+  const moveRecords = families.get(MOVE_FAMILY_ID)?.records ?? {};
+  const moveIds = Object.keys(moveRecords).sort(compareRecordIds);
+  if (moveIds.length !== EXPECTED_MOVE_COUNT) {
+    issues.push(
+      validationIssue(
+        'CONTENT-COUNT-MOVES',
+        'canonical/moves.json.records',
+        `Expected ${EXPECTED_MOVE_COUNT} in-scope moves, found ${moveIds.length}.`,
+        EXPECTED_MOVE_COUNT,
+        moveIds.length,
+      ),
+    );
+  }
+
+  if (designMoves) {
+    if (designMoves.records.length !== EXPECTED_MOVE_COUNT) {
       issues.push(
         validationIssue(
-          'REJECTION-CONFLICT',
-          `rejection-report.json.records`,
-          `Rejected type "${id}" is in the in-scope allowlist.`,
-          'an out-of-scope type id',
-          id,
+          'CONTENT-COUNT-MOVE-ALLOWLIST',
+          'design/moves.json.records',
+          `Expected ${EXPECTED_MOVE_COUNT} in-scope moves in the design allowlist, found ${designMoves.records.length}.`,
+          EXPECTED_MOVE_COUNT,
+          designMoves.records.length,
         ),
       );
     }
-    if (canonicalTypes[id] !== undefined) {
+    const allowlist = new Set<string>();
+    designMoves.records.forEach((entry, index) => {
+      if (allowlist.has(entry.id)) {
+        issues.push(
+          validationIssue(
+            'SCOPE-ALLOWLIST-DUPLICATE',
+            `design/moves.json.records[${index}].id`,
+            `Duplicate move "${entry.id}" in the design allowlist.`,
+            'unique move id',
+            entry.id,
+          ),
+        );
+      }
+      allowlist.add(entry.id);
+    });
+    for (const entry of designMoves.records) {
+      if (moveRecords[entry.id] === undefined) {
+        issues.push(
+          validationIssue(
+            'SCOPE-CANONICAL-MISSING',
+            `canonical/moves.json.records.${entry.id}`,
+            `Allowed move "${entry.id}" is missing from canonical data.`,
+            'a canonical move record',
+            undefined,
+          ),
+        );
+      }
+    }
+    for (const id of moveIds) {
+      if (!allowlist.has(id)) {
+        issues.push(
+          validationIssue(
+            'SCOPE-CANONICAL-OUTSIDE-ALLOWLIST',
+            `canonical/moves.json.records.${id}`,
+            `Canonical move "${id}" is outside the design allowlist.`,
+            'an allowed move id',
+            id,
+          ),
+        );
+      }
+    }
+  }
+
+  for (const id of EXCLUDED_MOVE_IDS) {
+    if (moveRecords[id] !== undefined) {
       issues.push(
         validationIssue(
-          'SCOPE-REJECTED-TYPE-ADMITTED',
-          `canonical/types.json.records.${id}`,
-          `Out-of-scope type "${id}" is present in canonical data.`,
+          'MOVE-EXCLUDED-PRESENT',
+          `canonical/moves.json.records.${id}`,
+          `Excluded move "${id}" must not be present in canonical data.`,
           'no canonical record',
           id,
         ),
       );
     }
   }
-  return report;
+
+  const typeRecords = families.get(BASE_TABLE_FAMILY_IDS.types)?.records ?? {};
+  for (const id of moveIds) {
+    const move = moveRecords[id] as unknown as MoveRecord;
+    if (typeRecords[move.type] === undefined) {
+      issues.push(
+        validationIssue(
+          'MOVE-TYPE-UNKNOWN',
+          `canonical/moves.json.records.${id}.type`,
+          `Move "${id}" references type "${move.type}" which is absent from the canonical type table.`,
+          'an existing type id',
+          move.type,
+        ),
+      );
+    }
+    if (move.effect.kind === 'bespoke') {
+      if (!HANDLER_REGISTRY.has('move', move.effect.handlerId)) {
+        issues.push(
+          validationIssue(
+            'MOVE-HANDLER-UNREGISTERED',
+            `canonical/moves.json.records.${id}.effect.handlerId`,
+            `Move "${id}" handler "${move.effect.handlerId}" is not declared in the code-owned handler registry.`,
+            'a registered move handler',
+            move.effect.handlerId,
+          ),
+        );
+      }
+    }
+    if (move.category === 'status' && move.basePower !== null) {
+      issues.push(
+        validationIssue(
+          'MOVE-STATUS-BASE-POWER',
+          `canonical/moves.json.records.${id}.basePower`,
+          `Status move "${id}" must have a null base power.`,
+          null,
+          move.basePower,
+        ),
+      );
+    }
+  }
 }
 
 function validateBaseTableFacts(
@@ -1010,11 +1218,15 @@ function loadProductionContent(contentDirInput: string): LoadedProductionContent
   });
   if (lock) {
     issues.push(...validateUpstreamLock(lock));
+    issues.push(...validateMovesRequiredFiles(lock));
   }
 
   const canonical = loadCanonicalFamilies(contentDir, issues);
   applyOverrides(contentDir, canonical, issues);
-  const { designTypes, battleRulesFamily } = loadDesign(contentDir, issues);
+  const { designTypes, designMoves, battleRulesFamily } = loadDesign(
+    contentDir,
+    issues,
+  );
 
   const merged = new Map(canonical);
   if (battleRulesFamily) {
@@ -1032,21 +1244,25 @@ function loadProductionContent(contentDirInput: string): LoadedProductionContent
     contentDir,
     merged.get(BASE_TABLE_FAMILY_IDS.types)?.records ?? {},
     designTypes,
+    merged.get(MOVE_FAMILY_ID)?.records ?? {},
+    designMoves,
     issues,
   );
   validateBaseTableFacts(families, designTypes, issues);
+  validateMoveFacts(families, designMoves, issues);
 
   counts.types = Object.keys(merged.get(BASE_TABLE_FAMILY_IDS.types)?.records ?? {}).length;
   counts.typeChartRows = Object.keys(
     merged.get(BASE_TABLE_FAMILY_IDS.typeChart)?.records ?? {},
   ).length;
   counts.natures = Object.keys(merged.get(BASE_TABLE_FAMILY_IDS.natures)?.records ?? {}).length;
+  counts.moves = Object.keys(merged.get(MOVE_FAMILY_ID)?.records ?? {}).length;
   counts.battleRules = Object.keys(
     merged.get(BASE_TABLE_FAMILY_IDS.battleRules)?.records ?? {},
   ).length;
   counts.rejections = rejectionReport?.records.length ?? 0;
 
-  return { issues, counts, families: merged, designTypes };
+  return { issues, counts, families: merged, designTypes, designMoves };
 }
 
 function planContentBundle(
