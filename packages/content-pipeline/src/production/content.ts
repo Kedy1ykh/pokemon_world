@@ -1,4 +1,4 @@
-import { readdirSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { z } from 'zod';
@@ -7,19 +7,23 @@ import {
   BASE_TABLE_FAMILY_IDS,
   BATTLE_RULES_ID,
   CONTENT_FORMAT_VERSION,
+  FORM_FAMILY_ID,
   HANDLER_REGISTRY,
   MOVE_FAMILY_ID,
   PRODUCTION_QUEST_HANDLER_REGISTRY,
   QUEST_FAMILY_IDS,
+  SPECIES_FAMILY_ID,
   TYPE_IDS,
   abilityRecordSchema,
   battleRulesSchema,
   canonicalJson,
   computeContentVersion,
   contentHashDigest,
+  formRecordSchema,
   moveRecordSchema,
   natureSchema,
   sha256Hex,
+  speciesRecordSchema,
   typeChartRowSchema,
   typeRecordSchema,
   utf8ByteLength,
@@ -29,35 +33,44 @@ import {
   type ContentFamily,
   type ContentManifest,
   type ContentManifestBody,
+  type FormRecord,
   type MoveRecord,
   type QuestHandlerDeclaration,
+  type SpeciesRecord,
   type ValidationIssue,
 } from '@pokeworld/core';
 import { validateUpstreamLock } from './baseSources';
 import { validateAbilitiesRequiredFiles } from './importAbilities';
 import { validateMovesRequiredFiles } from './importMoves';
+import { validateSpeciesRequiredFiles } from './importSpecies';
 import { appendPath, compareRecordIds, deepEqual, loadJsonFile } from './json';
 import { productionReport, type ProductionCounts, type ProductionReport } from './report';
 import {
   abilitiesDesignFileSchema,
   battleRulesDesignFileSchema,
   canonicalAbilitiesFileSchema,
+  canonicalFormsFileSchema,
   canonicalMovesFileSchema,
   canonicalNaturesFileSchema,
+  canonicalSpeciesFileSchema,
   canonicalTypeChartFileSchema,
   canonicalTypesFileSchema,
   crosswalkMovesFileSchema,
   crosswalkAbilitiesFileSchema,
+  crosswalkFormsFileSchema,
   crosswalkNaturesFileSchema,
+  crosswalkSpeciesFileSchema,
   crosswalkTypesFileSchema,
   movesDesignFileSchema,
   overridesFileSchema,
   rejectionReportSchema,
+  rosterDesignFileSchema,
   typesDesignFileSchema,
   type AbilitiesDesignFile,
   type MovesDesignFile,
   type Override,
   type RejectionReport,
+  type RosterDesignFile,
   type TypesDesignFile,
 } from './schemas';
 import { UPSTREAM_LOCK_FILE, upstreamLockSchema } from './upstream';
@@ -100,6 +113,17 @@ const EXPECTED_NATURE_IDS = [
 ];
 const EXPECTED_MOVE_COUNT = 778;
 const EXPECTED_ABILITY_COUNT = 295;
+const EXPECTED_SPECIES_COUNT = 1025;
+const EXPECTED_FORM_COUNT = 1025;
+const EXPECTED_CLASSIFICATION_COUNTS = {
+  legendary: 71,
+  mythical: 23,
+  ultraBeast: 11,
+  nonLegendaryParadox: 20,
+  legendaryAndParadox: 2,
+  ordinary: 900,
+  baby: 19,
+} as const;
 const EXCLUDED_MOVE_IDS = [
   'aromatic-mist',
   'celebrate',
@@ -116,7 +140,7 @@ const EXCLUDED_MOVE_IDS = [
 
 interface CanonicalFamilyDefinition {
   family: string;
-  file: string;
+  files: readonly string[];
   envelopeSchema: z.ZodTypeAny;
   recordSchema: z.ZodTypeAny;
   crosswalk?: {
@@ -126,10 +150,17 @@ interface CanonicalFamilyDefinition {
   };
 }
 
+function canonicalGenerationFiles(family: string): readonly string[] {
+  return Array.from(
+    { length: 9 },
+    (_, index) => `canonical/${family}/gen-${String(index + 1).padStart(2, '0')}.json`,
+  );
+}
+
 const CANONICAL_FAMILIES: readonly CanonicalFamilyDefinition[] = [
   {
     family: BASE_TABLE_FAMILY_IDS.types,
-    file: 'canonical/types.json',
+    files: ['canonical/types.json'],
     envelopeSchema: canonicalTypesFileSchema,
     recordSchema: typeRecordSchema,
     crosswalk: {
@@ -140,13 +171,13 @@ const CANONICAL_FAMILIES: readonly CanonicalFamilyDefinition[] = [
   },
   {
     family: BASE_TABLE_FAMILY_IDS.typeChart,
-    file: 'canonical/type-chart.json',
+    files: ['canonical/type-chart.json'],
     envelopeSchema: canonicalTypeChartFileSchema,
     recordSchema: typeChartRowSchema,
   },
   {
     family: BASE_TABLE_FAMILY_IDS.natures,
-    file: 'canonical/natures.json',
+    files: ['canonical/natures.json'],
     envelopeSchema: canonicalNaturesFileSchema,
     recordSchema: natureSchema,
     crosswalk: {
@@ -157,7 +188,7 @@ const CANONICAL_FAMILIES: readonly CanonicalFamilyDefinition[] = [
   },
   {
     family: MOVE_FAMILY_ID,
-    file: 'canonical/moves.json',
+    files: ['canonical/moves.json'],
     envelopeSchema: canonicalMovesFileSchema,
     recordSchema: moveRecordSchema,
     crosswalk: {
@@ -168,12 +199,34 @@ const CANONICAL_FAMILIES: readonly CanonicalFamilyDefinition[] = [
   },
   {
     family: ABILITY_FAMILY_ID,
-    file: 'canonical/abilities.json',
+    files: ['canonical/abilities.json'],
     envelopeSchema: canonicalAbilitiesFileSchema,
     recordSchema: abilityRecordSchema,
     crosswalk: {
       file: 'crosswalk/abilities.json',
       schema: crosswalkAbilitiesFileSchema,
+      requiredSources: ['pokeapi', 'showdown'],
+    },
+  },
+  {
+    family: SPECIES_FAMILY_ID,
+    files: canonicalGenerationFiles('species'),
+    envelopeSchema: canonicalSpeciesFileSchema,
+    recordSchema: speciesRecordSchema,
+    crosswalk: {
+      file: 'crosswalk/species.json',
+      schema: crosswalkSpeciesFileSchema,
+      requiredSources: ['pokeapi', 'showdown'],
+    },
+  },
+  {
+    family: FORM_FAMILY_ID,
+    files: canonicalGenerationFiles('forms'),
+    envelopeSchema: canonicalFormsFileSchema,
+    recordSchema: formRecordSchema,
+    crosswalk: {
+      file: 'crosswalk/forms.json',
+      schema: crosswalkFormsFileSchema,
       requiredSources: ['pokeapi', 'showdown'],
     },
   },
@@ -186,6 +239,7 @@ interface LoadedProductionContent {
   designTypes: TypesDesignFile | null;
   designMoves: MovesDesignFile | null;
   designAbilities: AbilitiesDesignFile | null;
+  designRoster: RosterDesignFile | null;
 }
 
 interface BundlePlan {
@@ -444,40 +498,122 @@ function applyOverrides(
 function loadCanonicalFamilies(
   contentDir: string,
   issues: ValidationIssue[],
-): Map<string, FamilyRecords> {
+): {
+  families: Map<string, FamilyRecords>;
+  recordSources: Map<string, string>;
+  recordGenerations: Map<string, number>;
+} {
   const canonical = new Map<string, FamilyRecords>();
+  const recordSources = new Map<string, string>();
+  const recordGenerations = new Map<string, number>();
   for (const definition of CANONICAL_FAMILIES) {
-    const parsed = loadJsonFile({
-      filePath: path.join(contentDir, definition.file),
-      location: definition.file,
-      schema: definition.envelopeSchema,
-      schemaCode: 'CONTENT-SCHEMA',
-      issues,
-    });
-    if (!parsed) continue;
-    const familyFile = parsed as {
-      schemaVersion: number;
-      records: Record<string, Record<string, unknown>>;
-    };
-    for (const [id, record] of Object.entries(familyFile.records)) {
-      if (record.id !== id) {
+    let familyRecords: Record<string, Record<string, unknown>> | null = null;
+    let schemaVersion: number | null = null;
+    for (const relativeFile of definition.files) {
+      const parsed = loadJsonFile({
+        filePath: path.join(contentDir, relativeFile),
+        location: relativeFile,
+        schema: definition.envelopeSchema,
+        schemaCode: 'CONTENT-SCHEMA',
+        issues,
+      });
+      if (!parsed) continue;
+      const familyFile = parsed as {
+        schemaVersion: number;
+        generation?: number;
+        records: Record<string, Record<string, unknown>>;
+      };
+      if (schemaVersion === null) schemaVersion = familyFile.schemaVersion;
+      if (familyRecords === null) {
+        familyRecords = {};
+      } else if (familyFile.schemaVersion !== schemaVersion) {
         issues.push(
           validationIssue(
             'CONTENT-SCHEMA',
-            `${definition.file}.records.${id}.id`,
-            `Record key "${id}" does not match its stored id.`,
-            id,
-            record.id,
+            `${relativeFile}.schemaVersion`,
+            `Canonical family "${definition.family}" files must share a schema version.`,
+            schemaVersion,
+            familyFile.schemaVersion,
           ),
         );
       }
+      for (const [id, record] of Object.entries(familyFile.records)) {
+        const identityField = definition.family === FORM_FAMILY_ID ? 'key' : 'id';
+        if (record[identityField] !== id) {
+          issues.push(
+            validationIssue(
+              'CONTENT-SCHEMA',
+              `${relativeFile}.records.${id}.${identityField}`,
+              `Record key "${id}" does not match its stored id.`,
+              id,
+              record[identityField],
+            ),
+          );
+        }
+        const sourceKey = `${definition.family}\u0000${id}`;
+        if (familyRecords[id] !== undefined) {
+          issues.push(
+            validationIssue(
+              'CONTENT-DUPLICATE-RECORD',
+              `${relativeFile}.records.${id}`,
+              `Duplicate ${definition.family} record "${id}".`,
+              'one record per id across canonical files',
+              id,
+            ),
+          );
+          continue;
+        }
+        familyRecords[id] = record;
+        recordSources.set(sourceKey, relativeFile);
+        if (typeof familyFile.generation === 'number') {
+          recordGenerations.set(sourceKey, familyFile.generation);
+          if (
+            definition.family === SPECIES_FAMILY_ID &&
+            record.generation !== familyFile.generation
+          ) {
+            issues.push(
+              validationIssue(
+                'CANONICAL-GENERATION-MISMATCH',
+                `${relativeFile}.records.${id}.generation`,
+                `Species "${id}" is stored under generation ${familyFile.generation} but declares generation ${String(record.generation)}.`,
+                familyFile.generation,
+                record.generation,
+              ),
+            );
+          }
+        }
+      }
     }
-    canonical.set(definition.family, {
-      schemaVersion: familyFile.schemaVersion,
-      records: familyFile.records,
-    });
+    if (familyRecords !== null && schemaVersion !== null) {
+      canonical.set(definition.family, {
+        schemaVersion,
+        records: familyRecords,
+      });
+    }
   }
-  return canonical;
+
+  const speciesRecords = canonical.get(SPECIES_FAMILY_ID)?.records ?? {};
+  const formRecords = canonical.get(FORM_FAMILY_ID)?.records ?? {};
+  for (const [id, form] of Object.entries(formRecords)) {
+    const generation = recordGenerations.get(`${FORM_FAMILY_ID}\u0000${id}`);
+    if (generation === undefined) continue;
+    const species = speciesRecords[String(form.speciesId)];
+    if (species === undefined) continue;
+    if (species.generation !== generation) {
+      const source = recordSources.get(`${FORM_FAMILY_ID}\u0000${id}`) ?? 'canonical/forms';
+      issues.push(
+        validationIssue(
+          'CANONICAL-GENERATION-MISMATCH',
+          `${source}.records.${id}.speciesId`,
+          `Form "${id}" is stored under generation ${generation} but its species declares generation ${String(species.generation)}.`,
+          species.generation,
+          generation,
+        ),
+      );
+    }
+  }
+
+  return { families: canonical, recordSources, recordGenerations };
 }
 
 function loadDesign(
@@ -487,6 +623,7 @@ function loadDesign(
   designTypes: TypesDesignFile | null;
   designMoves: MovesDesignFile | null;
   designAbilities: AbilitiesDesignFile | null;
+  designRoster: RosterDesignFile | null;
   battleRulesFamily: FamilyRecords | null;
 } {
   const designTypes = loadJsonFile({
@@ -507,6 +644,13 @@ function loadDesign(
     filePath: path.join(contentDir, 'design/abilities.json'),
     location: 'design/abilities.json',
     schema: abilitiesDesignFileSchema,
+    schemaCode: 'CONTENT-SCHEMA',
+    issues,
+  });
+  const designRoster = loadJsonFile({
+    filePath: path.join(contentDir, 'design/roster.json'),
+    location: 'design/roster.json',
+    schema: rosterDesignFileSchema,
     schemaCode: 'CONTENT-SCHEMA',
     issues,
   });
@@ -540,7 +684,7 @@ function loadDesign(
       records,
     };
   }
-  return { designTypes, designMoves, designAbilities, battleRulesFamily };
+  return { designTypes, designMoves, designAbilities, designRoster, battleRulesFamily };
 }
 
 function validateCanonicalCrosswalk(
@@ -601,6 +745,30 @@ function validateCanonicalCrosswalk(
       );
     }
   }
+
+  if (definition.family === SPECIES_FAMILY_ID) {
+    for (const id of Object.keys(canonicalRecords).sort(compareRecordIds)) {
+      const entry = records[id] as
+        | { pokeapi?: { id?: unknown; identifier?: unknown } }
+        | undefined;
+      if (!entry?.pokeapi) continue;
+      const record = canonicalRecords[id]!;
+      if (
+        entry.pokeapi.id !== record.dexNumber ||
+        entry.pokeapi.identifier !== id
+      ) {
+        issues.push(
+          validationIssue(
+            'CROSSWALK-SPECIES-MISMATCH',
+            `${crosswalk.file}.records.${id}.pokeapi`,
+            `Species crosswalk row "${id}" must map to PokeAPI species id ${String(record.dexNumber)} and identifier "${id}".`,
+            { id: record.dexNumber, identifier: id },
+            entry.pokeapi,
+          ),
+        );
+      }
+    }
+  }
 }
 
 function validateRejectionReport(
@@ -611,6 +779,8 @@ function validateRejectionReport(
   designMoves: MovesDesignFile | null,
   canonicalAbilities: Record<string, Record<string, unknown>>,
   designAbilities: AbilitiesDesignFile | null,
+  canonicalSpecies: Record<string, Record<string, unknown>>,
+  designRoster: RosterDesignFile | null,
   issues: ValidationIssue[],
 ): RejectionReport | null {
   const report = loadJsonFile({
@@ -747,6 +917,16 @@ function validateRejectionReport(
     'design/abilities.json',
     'canonical/abilities.json',
     'SCOPE-REJECTED-ABILITY-ADMITTED',
+  );
+  validateFamily(
+    'species',
+    'species',
+    canonicalSpecies,
+    new Set(designRoster?.records.map((entry) => entry.id) ?? []),
+    undefined,
+    'design/roster.json',
+    'canonical/species',
+    'SCOPE-REJECTED-SPECIES-ADMITTED',
   );
   return report;
 }
@@ -1031,6 +1211,287 @@ function validateAbilityFacts(
             handlerId,
           ),
         );
+      }
+    }
+  }
+}
+
+function validateSpeciesFacts(
+  families: ReadonlyMap<string, FamilyRecords>,
+  designRoster: RosterDesignFile | null,
+  recordSources: ReadonlyMap<string, string>,
+  issues: ValidationIssue[],
+): void {
+  const speciesRecords = families.get(SPECIES_FAMILY_ID)?.records ?? {};
+  const formRecords = families.get(FORM_FAMILY_ID)?.records ?? {};
+  const speciesIds = Object.keys(speciesRecords).sort(compareRecordIds);
+  const formIds = Object.keys(formRecords).sort(compareRecordIds);
+
+  const speciesSource = (id: string): string =>
+    recordSources.get(`${SPECIES_FAMILY_ID}\u0000${id}`) ?? 'canonical/species';
+  const formSource = (id: string): string =>
+    recordSources.get(`${FORM_FAMILY_ID}\u0000${id}`) ?? 'canonical/forms';
+
+  if (speciesIds.length !== EXPECTED_SPECIES_COUNT) {
+    issues.push(
+      validationIssue(
+        'CONTENT-COUNT-SPECIES',
+        'canonical/species.records',
+        `Expected ${EXPECTED_SPECIES_COUNT} in-scope species, found ${speciesIds.length}.`,
+        EXPECTED_SPECIES_COUNT,
+        speciesIds.length,
+      ),
+    );
+  }
+  if (formIds.length !== EXPECTED_FORM_COUNT) {
+    issues.push(
+      validationIssue(
+        'CONTENT-COUNT-FORMS',
+        'canonical/forms.records',
+        `Expected ${EXPECTED_FORM_COUNT} in-scope forms, found ${formIds.length}.`,
+        EXPECTED_FORM_COUNT,
+        formIds.length,
+      ),
+    );
+  }
+
+  if (designRoster) {
+    if (designRoster.records.length !== EXPECTED_SPECIES_COUNT) {
+      issues.push(
+        validationIssue(
+          'CONTENT-COUNT-SPECIES-ALLOWLIST',
+          'design/roster.json.records',
+          `Expected ${EXPECTED_SPECIES_COUNT} in-scope species in the design roster, found ${designRoster.records.length}.`,
+          EXPECTED_SPECIES_COUNT,
+          designRoster.records.length,
+        ),
+      );
+    }
+    const allowlist = new Set<string>();
+    designRoster.records.forEach((entry, index) => {
+      if (allowlist.has(entry.id)) {
+        issues.push(
+          validationIssue(
+            'SCOPE-ALLOWLIST-DUPLICATE',
+            `design/roster.json.records[${index}].id`,
+            `Duplicate species "${entry.id}" in the design roster.`,
+            'unique species id',
+            entry.id,
+          ),
+        );
+      }
+      allowlist.add(entry.id);
+    });
+    for (const entry of designRoster.records) {
+      if (speciesRecords[entry.id] === undefined) {
+        issues.push(
+          validationIssue(
+            'SCOPE-CANONICAL-MISSING',
+            'canonical/species.records',
+            `Rostered species "${entry.id}" is missing from canonical data.`,
+            'a canonical species record',
+            entry.id,
+          ),
+        );
+      }
+    }
+    for (const id of speciesIds) {
+      if (!allowlist.has(id)) {
+        issues.push(
+          validationIssue(
+            'SCOPE-CANONICAL-OUTSIDE-ALLOWLIST',
+            `${speciesSource(id)}.records.${id}`,
+            `Canonical species "${id}" is outside the design roster.`,
+            'a rostered species id',
+            id,
+          ),
+        );
+      }
+    }
+  }
+
+  const classification = {
+    legendary: 0,
+    mythical: 0,
+    ultraBeast: 0,
+    nonLegendaryParadox: 0,
+    legendaryAndParadox: 0,
+    ordinary: 0,
+    baby: 0,
+  };
+  for (const id of speciesIds) {
+    const species = speciesRecords[id] as Partial<SpeciesRecord>;
+    const legendary = species.isLegendary === true;
+    const mythical = species.isMythical === true;
+    const ultraBeast = species.isUltraBeast === true;
+    const paradox = species.isParadox === true;
+    const baby = species.isBaby === true;
+    if (legendary) classification.legendary += 1;
+    if (mythical) classification.mythical += 1;
+    if (ultraBeast) classification.ultraBeast += 1;
+    if (paradox && legendary) classification.legendaryAndParadox += 1;
+    if (paradox && !legendary) classification.nonLegendaryParadox += 1;
+    if (!legendary && !mythical && !ultraBeast && !paradox) {
+      classification.ordinary += 1;
+    }
+    if (baby) classification.baby += 1;
+  }
+  const classificationChecks: readonly [
+    keyof typeof EXPECTED_CLASSIFICATION_COUNTS,
+    string,
+    string,
+  ][] = [
+    ['legendary', 'SPECIES-COUNT-LEGENDARY', 'Legendary'],
+    ['mythical', 'SPECIES-COUNT-MYTHICAL', 'Mythical'],
+    ['ultraBeast', 'SPECIES-COUNT-ULTRA-BEAST', 'Ultra Beast'],
+    ['nonLegendaryParadox', 'SPECIES-COUNT-PARADOX', 'non-Legendary Paradox'],
+    [
+      'legendaryAndParadox',
+      'SPECIES-COUNT-LEGENDARY-PARADOX',
+      'Legendary and Paradox',
+    ],
+    ['ordinary', 'SPECIES-COUNT-ORDINARY', 'ordinary'],
+    ['baby', 'SPECIES-COUNT-BABY', 'Baby'],
+  ];
+  for (const [key, code, label] of classificationChecks) {
+    const expected = EXPECTED_CLASSIFICATION_COUNTS[key];
+    if (classification[key] !== expected) {
+      issues.push(
+        validationIssue(
+          code,
+          'canonical/species.records',
+          `Expected ${expected} ${label} species, found ${classification[key]}.`,
+          expected,
+          classification[key],
+        ),
+      );
+    }
+  }
+
+  const typeRecords = families.get(BASE_TABLE_FAMILY_IDS.types)?.records ?? {};
+  const chartRecords = families.get(BASE_TABLE_FAMILY_IDS.typeChart)?.records ?? {};
+  const abilityRecords = families.get(ABILITY_FAMILY_ID)?.records ?? {};
+  const assetKeys = new Set<string>();
+
+  for (const id of formIds) {
+    const form = formRecords[id] as Partial<FormRecord>;
+    const location = `${formSource(id)}.records.${id}`;
+    if (typeof form.speciesId === 'string') {
+      const species = speciesRecords[form.speciesId] as Partial<SpeciesRecord> | undefined;
+      if (species === undefined) {
+        issues.push(
+          validationIssue(
+            'FORM-SPECIES-UNKNOWN',
+            `${location}.speciesId`,
+            `Form "${id}" references unknown species "${form.speciesId}".`,
+            'an existing species id',
+            form.speciesId,
+          ),
+        );
+      } else if (
+        !Array.isArray(species.formKeys) ||
+        !species.formKeys.includes(id)
+      ) {
+        issues.push(
+          validationIssue(
+            'FORM-NOT-LISTED',
+            `${location}.speciesId`,
+            `Form "${id}" is not listed in the ordered formKeys of species "${form.speciesId}".`,
+            'a form key listed on the species',
+            id,
+          ),
+        );
+      }
+    }
+    if (Array.isArray(form.types)) {
+      form.types.forEach((type, index) => {
+        if (typeRecords[type] === undefined) {
+          issues.push(
+            validationIssue(
+              'FORM-TYPE-UNKNOWN',
+              `${location}.types[${index}]`,
+              `Form "${id}" references type "${type}" which is absent from the canonical type table.`,
+              'an existing type id',
+              type,
+            ),
+          );
+        }
+        if (chartRecords[type] === undefined) {
+          issues.push(
+            validationIssue(
+              'FORM-TYPE-CHART-MISSING',
+              `${location}.types[${index}]`,
+              `Form "${id}" references type "${type}" which has no canonical type-chart row.`,
+              'an existing type-chart row',
+              type,
+            ),
+          );
+        }
+      });
+    }
+    if (Array.isArray(form.abilitySlots)) {
+      form.abilitySlots.forEach((slot, index) => {
+        if (slot === undefined) return;
+        if (abilityRecords[slot.abilityId] === undefined) {
+          issues.push(
+            validationIssue(
+              'FORM-ABILITY-UNKNOWN',
+              `${location}.abilitySlots[${index}].abilityId`,
+              `Form "${id}" references ability "${slot.abilityId}" which is absent from the canonical ability table.`,
+              'an existing ability id',
+              slot.abilityId,
+            ),
+          );
+        }
+      });
+    }
+    if (form.assetKeys) {
+      for (const kind of ['battle', 'dex', 'overworld'] as const) {
+        const key = (form.assetKeys as Partial<Record<typeof kind, string>>)[kind];
+        if (typeof key !== 'string') continue;
+        if (assetKeys.has(key)) {
+          issues.push(
+            validationIssue(
+              'FORM-ASSET-KEY-DUPLICATE',
+              `${location}.assetKeys.${kind}`,
+              `Asset key "${key}" is used by more than one form.`,
+              'a unique logical asset key',
+              key,
+            ),
+          );
+        }
+        assetKeys.add(key);
+      }
+    }
+  }
+
+  for (const id of speciesIds) {
+    const species = speciesRecords[id] as Partial<SpeciesRecord>;
+    const location = `${speciesSource(id)}.records.${id}`;
+    if (species.defaultFormKey !== id) {
+      issues.push(
+        validationIssue(
+          'SPECIES-DEFAULT-FORM-KEY',
+          `${location}.defaultFormKey`,
+          `Species "${id}" must use its slug as the default form key.`,
+          id,
+          species.defaultFormKey,
+        ),
+      );
+    }
+    if (Array.isArray(species.formKeys)) {
+      for (const formKey of species.formKeys) {
+        if (formRecords[formKey] === undefined) {
+          issues.push(
+            validationIssue(
+              'SPECIES-FORM-KEY-UNKNOWN',
+              `${location}.formKeys`,
+              `Species "${id}" lists form key "${formKey}" with no form record.`,
+              'an existing form key',
+              formKey,
+            ),
+          );
+        }
       }
     }
   }
@@ -1362,6 +1823,7 @@ function validateBaseTableFacts(
 
 function validateMergedRecordShapes(
   families: ReadonlyMap<string, FamilyRecords>,
+  recordSources: ReadonlyMap<string, string>,
   issues: ValidationIssue[],
 ): void {
   for (const [familyId, family] of families) {
@@ -1372,32 +1834,36 @@ function validateMergedRecordShapes(
       definition?.recordSchema ??
       (familyId === BASE_TABLE_FAMILY_IDS.battleRules ? battleRulesSchema : null);
     const sourceFile =
-      definition?.file ??
-      (familyId === BASE_TABLE_FAMILY_IDS.battleRules
+      familyId === BASE_TABLE_FAMILY_IDS.battleRules
         ? 'design/battle-rules.json'
-        : familyId);
+        : (definition?.files[0] ?? familyId);
     if (!recordSchema) continue;
     for (const [id, record] of Object.entries(family.records)) {
+      const recordSourceFile =
+        familyId === BASE_TABLE_FAMILY_IDS.battleRules
+          ? 'design/battle-rules.json'
+          : (recordSources.get(`${familyId}\u0000${id}`) ?? sourceFile);
       const parsed = recordSchema.safeParse(record);
       if (!parsed.success) {
         for (const issue of parsed.error.issues) {
           issues.push(
             validationIssue(
               'CONTENT-SCHEMA',
-              appendPath(`${sourceFile}.records.${id}`, issue.path),
+              appendPath(`${recordSourceFile}.records.${id}`, issue.path),
               issue.message,
             ),
           );
         }
       }
-      if (record.id !== id) {
+      const identityField = familyId === FORM_FAMILY_ID ? 'key' : 'id';
+      if (record[identityField] !== id) {
         issues.push(
           validationIssue(
             'CONTENT-SCHEMA',
-            `${sourceFile}.records.${id}.id`,
+            `${recordSourceFile}.records.${id}.${identityField}`,
             `Record key "${id}" does not match its stored id.`,
             id,
-            record.id,
+            record[identityField],
           ),
         );
       }
@@ -1432,14 +1898,21 @@ function loadProductionContent(
     issues.push(...validateUpstreamLock(lock));
     issues.push(...validateMovesRequiredFiles(lock));
     issues.push(...validateAbilitiesRequiredFiles(lock));
+    if (existsSync(path.join(contentDir, 'design/roster.json'))) {
+      issues.push(...validateSpeciesRequiredFiles(lock));
+    }
   }
 
-  const canonical = loadCanonicalFamilies(contentDir, issues);
+  const canonicalLoad = loadCanonicalFamilies(contentDir, issues);
+  const canonical = canonicalLoad.families;
   applyOverrides(contentDir, canonical, issues);
-  const { designTypes, designMoves, designAbilities, battleRulesFamily } = loadDesign(
-    contentDir,
-    issues,
-  );
+  const {
+    designTypes,
+    designMoves,
+    designAbilities,
+    designRoster,
+    battleRulesFamily,
+  } = loadDesign(contentDir, issues);
 
   const merged = new Map(canonical);
   if (battleRulesFamily) {
@@ -1447,7 +1920,7 @@ function loadProductionContent(
   }
   for (const [familyId, family] of merged) families.set(familyId, family);
 
-  validateMergedRecordShapes(families, issues);
+  validateMergedRecordShapes(families, canonicalLoad.recordSources, issues);
 
   for (const definition of CANONICAL_FAMILIES) {
     const records = merged.get(definition.family)?.records ?? {};
@@ -1461,11 +1934,14 @@ function loadProductionContent(
     designMoves,
     merged.get(ABILITY_FAMILY_ID)?.records ?? {},
     designAbilities,
+    merged.get(SPECIES_FAMILY_ID)?.records ?? {},
+    designRoster,
     issues,
   );
   validateBaseTableFacts(families, designTypes, issues);
   validateMoveFacts(families, designMoves, issues);
   validateAbilityFacts(families, designAbilities, issues);
+  validateSpeciesFacts(families, designRoster, canonicalLoad.recordSources, issues);
 
   counts.types = Object.keys(merged.get(BASE_TABLE_FAMILY_IDS.types)?.records ?? {}).length;
   counts.typeChartRows = Object.keys(
@@ -1476,6 +1952,10 @@ function loadProductionContent(
   counts.abilities = Object.keys(
     merged.get(ABILITY_FAMILY_ID)?.records ?? {},
   ).length;
+  counts.species = Object.keys(
+    merged.get(SPECIES_FAMILY_ID)?.records ?? {},
+  ).length;
+  counts.forms = Object.keys(merged.get(FORM_FAMILY_ID)?.records ?? {}).length;
   counts.battleRules = Object.keys(
     merged.get(BASE_TABLE_FAMILY_IDS.battleRules)?.records ?? {},
   ).length;
@@ -1508,6 +1988,7 @@ function loadProductionContent(
     designTypes,
     designMoves,
     designAbilities,
+    designRoster,
   };
 }
 

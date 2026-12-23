@@ -2,8 +2,10 @@ import { z } from 'zod';
 import {
   abilityRecordSchema,
   battleRulesSchema,
+  formRecordSchema,
   moveRecordSchema,
   natureSchema,
+  speciesRecordSchema,
   typeChartRowSchema,
   typeRecordSchema,
 } from '@pokeworld/core';
@@ -42,6 +44,20 @@ export const canonicalAbilitiesFileSchema = z.object({
   schemaVersion: z.literal(CANONICAL_SCHEMA_VERSION),
   family: z.literal('abilities'),
   records: z.record(z.string().min(1), abilityRecordSchema),
+});
+
+export const canonicalSpeciesFileSchema = z.object({
+  schemaVersion: z.literal(CANONICAL_SCHEMA_VERSION),
+  family: z.literal('species'),
+  generation: z.number().int().min(1).max(9),
+  records: z.record(z.string().min(1), speciesRecordSchema),
+});
+
+export const canonicalFormsFileSchema = z.object({
+  schemaVersion: z.literal(CANONICAL_SCHEMA_VERSION),
+  family: z.literal('forms'),
+  generation: z.number().int().min(1).max(9),
+  records: z.record(z.string().min(1), formRecordSchema),
 });
 
 export const crosswalkEntrySchema = z
@@ -97,6 +113,33 @@ export const crosswalkAbilitiesFileSchema = z.object({
   schemaVersion: z.literal(CROSSWALK_SCHEMA_VERSION),
   family: z.literal('abilities'),
   records: z.record(z.string().min(1), crosswalkAbilityEntrySchema),
+});
+
+export const crosswalkPokeapiRecordSchema = z.object({
+  id: z.number().int().positive(),
+  identifier: z.string().min(1),
+});
+
+export const crosswalkShowdownRecordSchema = z.object({
+  key: z.string().min(1),
+  name: z.string().min(1),
+});
+
+export const crosswalkSpeciesEntrySchema = z.object({
+  pokeapi: crosswalkPokeapiRecordSchema,
+  showdown: crosswalkShowdownRecordSchema,
+});
+
+export const crosswalkSpeciesFileSchema = z.object({
+  schemaVersion: z.literal(CROSSWALK_SCHEMA_VERSION),
+  family: z.literal('species'),
+  records: z.record(z.string().min(1), crosswalkSpeciesEntrySchema),
+});
+
+export const crosswalkFormsFileSchema = z.object({
+  schemaVersion: z.literal(CROSSWALK_SCHEMA_VERSION),
+  family: z.literal('forms'),
+  records: z.record(z.string().min(1), crosswalkSpeciesEntrySchema),
 });
 
 export const typeAllowlistEntrySchema = z.object({
@@ -157,6 +200,16 @@ export const abilitiesDesignFileSchema = z.object({
   outOfScope: z.array(abilityOutOfScopeEntrySchema).optional(),
 });
 
+export const rosterEntrySchema = z.strictObject({
+  id: z.string().regex(/^[a-z][a-z0-9-]*$/),
+});
+
+export const rosterDesignFileSchema = z.object({
+  schemaVersion: z.literal(DESIGN_SCHEMA_VERSION),
+  family: z.literal('roster'),
+  records: z.array(rosterEntrySchema).min(1),
+});
+
 export const battleRulesDesignFileSchema = z.object({
   schemaVersion: z.literal(DESIGN_SCHEMA_VERSION),
   family: z.literal('battle-rules'),
@@ -212,6 +265,7 @@ export type RejectionReport = z.infer<typeof rejectionReportSchema>;
 export type TypesDesignFile = z.infer<typeof typesDesignFileSchema>;
 export type MovesDesignFile = z.infer<typeof movesDesignFileSchema>;
 export type AbilitiesDesignFile = z.infer<typeof abilitiesDesignFileSchema>;
+export type RosterDesignFile = z.infer<typeof rosterDesignFileSchema>;
 export type BattleRulesDesignFile = z.infer<typeof battleRulesDesignFileSchema>;
 export type Override = z.infer<typeof overrideSchema>;
 export type OverridesFile = z.infer<typeof overridesFileSchema>;

@@ -19,6 +19,30 @@ export {
   type AbilityRecord,
 } from './records/abilities';
 export {
+  SPECIES_FAMILY_ID,
+  GROWTH_RATES,
+  genderRatioSchema,
+  growthRateSchema,
+  speciesIdSchema,
+  speciesRecordSchema,
+  type GenderRatio,
+  type GrowthRate,
+  type SpeciesRecord,
+} from './records/species';
+export {
+  FORM_FAMILY_ID,
+  FORM_STAT_IDS,
+  formAbilitySlotSchema,
+  formAssetKeysSchema,
+  formBaseStatsSchema,
+  formRecordSchema,
+  type FormAbilitySlot,
+  type FormAssetKeys,
+  type FormBaseStats,
+  type FormRecord,
+  type FormStatId,
+} from './records/forms';
+export {
   BASE_TABLE_FAMILY_IDS,
   BATTLE_RULES_ID,
   STAT_IDS,

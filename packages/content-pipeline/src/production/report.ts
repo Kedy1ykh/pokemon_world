@@ -10,6 +10,8 @@ export interface ProductionCounts {
   natures?: number;
   moves?: number;
   abilities?: number;
+  species?: number;
+  forms?: number;
   battleRules?: number;
   rejections?: number;
   quests?: number;

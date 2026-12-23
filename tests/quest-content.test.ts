@@ -124,16 +124,20 @@ describe('quest content family registration', () => {
     expect(manifest.families.map((family) => family.id)).toEqual([
       'abilities',
       'battle-rules',
+      'forms',
       'moves',
       'natures',
+      'species',
       'type-chart',
       'types',
     ]);
     expect(manifest.chunks.map((chunk) => chunk.id)).toEqual([
       'abilities-boot',
       'battle-rules-boot',
+      'forms-boot',
       'moves-boot',
       'natures-boot',
+      'species-boot',
       'type-chart-boot',
       'types-boot',
     ]);
@@ -186,10 +190,12 @@ describe('quest content family registration', () => {
       'dialogue',
       'discoveries',
       'flags',
+      'forms',
       'interactions',
       'moves',
       'natures',
       'quests',
+      'species',
       'type-chart',
       'types',
     ]);
@@ -206,7 +212,7 @@ describe('quest content family registration', () => {
     }
     const questFamily = manifest.families.find((family) => family.id === 'quests')!;
     expect(Object.keys(questFamily.records)).toEqual([
-      'legendary.fixture-spirit',
+      'legendary.articuno',
       'main.fixture-bargain',
       'side.fixture-lost-lamp',
       'side.fixture-site-trial',
@@ -214,8 +220,10 @@ describe('quest content family registration', () => {
     expect(manifest.bootChunks).toEqual([
       'abilities-boot',
       'battle-rules-boot',
+      'forms-boot',
       'moves-boot',
       'natures-boot',
+      'species-boot',
       'type-chart-boot',
       'types-boot',
     ]);
@@ -299,7 +307,7 @@ describe('quest blocking codes', () => {
 
   it('emits QST-SIGNATURE when a Legendary/Mythical quest lacks a signature beat', () => {
     const dir = copyQuestCorpus();
-    editJson(path.join(dir, 'quests/legendary.fixture-spirit.json'), (value) => {
+    editJson(path.join(dir, 'quests/legendary.articuno.json'), (value) => {
       delete value.beats[1].signatureId;
     });
     const result = validateCorpus(dir);
@@ -307,13 +315,13 @@ describe('quest blocking codes', () => {
     expectIssue(
       JSON.parse(result.stdout),
       'QST-SIGNATURE',
-      'quests/legendary.fixture-spirit.json.beats',
+      'quests/legendary.articuno.json.beats',
     );
   });
 
   it('emits QST-LEAD when a Legendary/Mythical quest lacks an environmental lead', () => {
     const dir = copyQuestCorpus();
-    editJson(path.join(dir, 'quests/legendary.fixture-spirit.json'), (value) => {
+    editJson(path.join(dir, 'quests/legendary.articuno.json'), (value) => {
       value.leads = value.leads.filter((lead: any) => lead.kind === 'social');
     });
     const result = validateCorpus(dir);
@@ -321,13 +329,13 @@ describe('quest blocking codes', () => {
     expectIssue(
       JSON.parse(result.stdout),
       'QST-LEAD',
-      'quests/legendary.fixture-spirit.json.leads',
+      'quests/legendary.articuno.json.leads',
     );
   });
 
   it('emits QST-UNIQUE when the quest species and unique encounter disagree', () => {
     const dir = copyQuestCorpus();
-    editJson(path.join(dir, 'quests/legendary.fixture-spirit.json'), (value) => {
+    editJson(path.join(dir, 'quests/legendary.articuno.json'), (value) => {
       value.uniqueEncounter.speciesId = 'fixture-other-species';
     });
     const result = validateCorpus(dir);
@@ -335,7 +343,7 @@ describe('quest blocking codes', () => {
     expectIssue(
       JSON.parse(result.stdout),
       'QST-UNIQUE',
-      'quests/legendary.fixture-spirit.json.uniqueEncounter.speciesId',
+      'quests/legendary.articuno.json.uniqueEncounter.speciesId',
     );
   });
 
@@ -579,7 +587,7 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
     const { issues } = loadQuestContent(dir, {
       expectations: {
         sideQuestCount: { min: 3, max: 3 },
-        legendaryMythicalSpecies: ['fixture-spirit', 'fixture-missing'],
+        legendaryMythicalSpecies: ['articuno', 'fixture-missing'],
       },
     });
     expect(issues).toContainEqual(

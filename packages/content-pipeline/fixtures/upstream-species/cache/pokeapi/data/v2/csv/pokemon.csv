@@ -1,0 +1,5 @@
+id,identifier,species_id,height,weight,base_experience,order,is_default
+1,bulbasaur,1,7,69,64,1,1
+2,ivysaur,2,10,130,142,2,1
+555,darmanitan-standard,555,13,929,168,673,1
+1007,koraidon,1007,25,3030,335,998,1

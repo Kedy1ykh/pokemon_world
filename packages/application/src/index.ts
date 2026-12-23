@@ -2,20 +2,27 @@ import {
   ABILITY_FAMILY_ID,
   BASE_TABLE_FAMILY_IDS,
   BATTLE_RULES_ID,
+  FORM_FAMILY_ID,
   ContentLoader,
+  ContentLoaderError,
   MOVE_FAMILY_ID,
+  SPECIES_FAMILY_ID,
   abilityRecordSchema,
   battleRulesSchema,
+  formRecordSchema,
   moveRecordSchema,
   natureSchema,
+  speciesRecordSchema,
   typeChartRowSchema,
   typeRecordSchema,
   type BattleRules,
   type ChunkSource,
   type ContentRecordCodec,
   type AbilityRecord,
+  type FormRecord,
   type MoveRecord,
   type Nature,
+  type SpeciesRecord,
   type TypeChart,
   type TypeChartRow,
   type TypeId,
@@ -35,6 +42,11 @@ export interface ContentSession {
   listMoves(): Promise<readonly MoveRecord[]>;
   getAbility(id: string): Promise<AbilityRecord>;
   listAbilities(): Promise<readonly AbilityRecord[]>;
+  getSpecies(id: string): Promise<SpeciesRecord>;
+  getSpeciesByDexNumber(dexNumber: number): Promise<SpeciesRecord>;
+  listSpecies(): Promise<readonly SpeciesRecord[]>;
+  getForm(key: string): Promise<FormRecord>;
+  listForms(): Promise<readonly FormRecord[]>;
   getBattleRules(): Promise<BattleRules>;
 }
 
@@ -59,6 +71,26 @@ export async function openContent(
     return Promise.all(ids.map((id) => loader.getRecord(familyId, id, codec)));
   };
 
+  let speciesIndexPromise: Promise<{
+    byDexNumber: Map<number, SpeciesRecord>;
+    sorted: readonly SpeciesRecord[];
+  }> | null = null;
+  const loadSpeciesIndex = () => {
+    if (speciesIndexPromise === null) {
+      speciesIndexPromise = listFamily(SPECIES_FAMILY_ID, speciesRecordSchema).then(
+        (records) => {
+          const sorted = [...records].sort(
+            (left, right) => left.dexNumber - right.dexNumber,
+          );
+          const byDexNumber = new Map<number, SpeciesRecord>();
+          for (const species of sorted) byDexNumber.set(species.dexNumber, species);
+          return { byDexNumber, sorted };
+        },
+      );
+    }
+    return speciesIndexPromise;
+  };
+
   return {
     contentVersion: loader.contentVersion,
     getRecord: (familyId, recordId, codec) => loader.getRecord(familyId, recordId, codec),
@@ -74,6 +106,22 @@ export async function openContent(
     getAbility: (id) =>
       loader.getRecord(ABILITY_FAMILY_ID, id, abilityRecordSchema),
     listAbilities: () => listFamily(ABILITY_FAMILY_ID, abilityRecordSchema),
+    getSpecies: (id) =>
+      loader.getRecord(SPECIES_FAMILY_ID, id, speciesRecordSchema),
+    getSpeciesByDexNumber: async (dexNumber) => {
+      const index = await loadSpeciesIndex();
+      const species = index.byDexNumber.get(dexNumber);
+      if (species === undefined) {
+        throw new ContentLoaderError(
+          'CONTENT-UNKNOWN-RECORD',
+          `Unknown species dex number "${dexNumber}".`,
+        );
+      }
+      return species;
+    },
+    listSpecies: async () => (await loadSpeciesIndex()).sorted,
+    getForm: (key) => loader.getRecord(FORM_FAMILY_ID, key, formRecordSchema),
+    listForms: () => listFamily(FORM_FAMILY_ID, formRecordSchema),
     getBattleRules: () =>
       loader.getRecord(BASE_TABLE_FAMILY_IDS.battleRules, BATTLE_RULES_ID, battleRulesSchema),
   };
