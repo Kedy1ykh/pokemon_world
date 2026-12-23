@@ -2,6 +2,8 @@ import { z } from 'zod';
 import {
   abilityRecordSchema,
   battleRulesSchema,
+  canonicalEvolutionGraphRecordSchema,
+  evolutionOutcomeSchema,
   formDesignRuleSchema,
   formRecordSchema,
   glasshouseExhibitRecordSchema,
@@ -13,6 +15,7 @@ import {
   learnsetRecordSchema,
   moveRecordSchema,
   natureSchema,
+  speciesIdSchema,
   speciesRecordSchema,
   typeChartRowSchema,
   typeRecordSchema,
@@ -257,6 +260,32 @@ export const battleRulesDesignFileSchema = z.object({
 });
 
 
+export const canonicalEvolutionFactRecordSchema = z.strictObject({
+  id: z.string().regex(/^pe-[0-9]+$/),
+  sourceFormKey: speciesIdSchema,
+  targetFormKey: speciesIdSchema,
+  trigger: z.string().regex(/^[a-z][a-z0-9-]*$/),
+  raw: z.record(z.string(), z.string()),
+});
+
+export const canonicalEvolutionFactsFileSchema = z.object({
+  schemaVersion: z.literal(CANONICAL_SCHEMA_VERSION),
+  family: z.literal('evolutions'),
+  records: z.record(z.string().min(1), canonicalEvolutionFactRecordSchema),
+});
+
+export const canonicalEvolutionGraphFileSchema = z.object({
+  schemaVersion: z.literal(CANONICAL_SCHEMA_VERSION),
+  family: z.literal('evolution-graph'),
+  records: z.record(z.string().min(1), canonicalEvolutionGraphRecordSchema),
+});
+
+export const evolutionsDesignFileSchema = z.object({
+  schemaVersion: z.literal(DESIGN_SCHEMA_VERSION),
+  family: z.literal('evolutions'),
+  records: z.array(evolutionOutcomeSchema).min(1),
+});
+
 export const canonicalItemsFileSchema = z.object({
   schemaVersion: z.literal(CANONICAL_SCHEMA_VERSION),
   family: z.literal('items'),
@@ -428,5 +457,7 @@ export type AbilitiesDesignFile = z.infer<typeof abilitiesDesignFileSchema>;
 export type RosterDesignFile = z.infer<typeof rosterDesignFileSchema>;
 export type FormsDesignFile = z.infer<typeof formsDesignFileSchema>;
 export type BattleRulesDesignFile = z.infer<typeof battleRulesDesignFileSchema>;
+export type EvolutionsDesignFile = z.infer<typeof evolutionsDesignFileSchema>;
+export type CanonicalEvolutionFactsFile = z.infer<typeof canonicalEvolutionFactsFileSchema>;
 export type Override = z.infer<typeof overrideSchema>;
 export type OverridesFile = z.infer<typeof overridesFileSchema>;

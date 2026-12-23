@@ -6,8 +6,10 @@
       "commit": "0000000000000000000000000000000000000000",
       "files": {
         "data/v2/csv/abilities.csv": "sha256-cdbb24eef35c25b60d0b8d11c444e5463b2265625db7dc4e81095ac12b3fdddc",
+        "data/v2/csv/evolution_triggers.csv": "sha256-ac533d1b8bbf792c73d6740de23a10c7c4e2e205f574590d3a4b5cde72f47eb2",
         "data/v2/csv/pokemon.csv": "sha256-7d592861bc132c0195949c288d32a3f6ee6c2c812f66b61f40612c349ae16078",
         "data/v2/csv/pokemon_abilities.csv": "sha256-5ae219468b8291d95e777f4eb562e2e049bf76f60dad5b5d3dc3a82ab9d40f82",
+        "data/v2/csv/pokemon_evolution.csv": "sha256-066155aef9b53f78ede5c2dac89914683cfba0570dd59168c3540213ddd85a66",
         "data/v2/csv/pokemon_form_names.csv": "sha256-b3ebeda7d8837bafca27d0d7ffad2cb3783a24acdb6c80a2c523ad4257701751",
         "data/v2/csv/pokemon_forms.csv": "sha256-6299583f5f49edd4beff7fde6c66968777733b323164dfc10c2c26f20f665291",
         "data/v2/csv/pokemon_species.csv": "sha256-57b8bf4353ced65e632def1585679ab3fae1d92b6d352cdedbb661b2c5cc6d68",

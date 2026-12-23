@@ -1,0 +1,4209 @@
+{
+  "family": "evolution-graph",
+  "records": {
+    "abomasnow": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "abomasnow",
+      "sourceFormKey": "snover",
+      "targetFormKey": "abomasnow"
+    },
+    "accelgor": {
+      "canonicalTriggers": [
+        "trade"
+      ],
+      "id": "accelgor",
+      "sourceFormKey": "shelmet",
+      "targetFormKey": "accelgor"
+    },
+    "aegislash": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "aegislash",
+      "sourceFormKey": "doublade",
+      "targetFormKey": "aegislash"
+    },
+    "aggron": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "aggron",
+      "sourceFormKey": "lairon",
+      "targetFormKey": "aggron"
+    },
+    "alakazam": {
+      "canonicalTriggers": [
+        "trade",
+        "use-item"
+      ],
+      "id": "alakazam",
+      "sourceFormKey": "kadabra",
+      "targetFormKey": "alakazam"
+    },
+    "alcremie": {
+      "canonicalTriggers": [
+        "spin"
+      ],
+      "id": "alcremie",
+      "sourceFormKey": "milcery",
+      "targetFormKey": "alcremie"
+    },
+    "altaria": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "altaria",
+      "sourceFormKey": "swablu",
+      "targetFormKey": "altaria"
+    },
+    "ambipom": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "ambipom",
+      "sourceFormKey": "aipom",
+      "targetFormKey": "ambipom"
+    },
+    "amoonguss": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "amoonguss",
+      "sourceFormKey": "foongus",
+      "targetFormKey": "amoonguss"
+    },
+    "ampharos": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "ampharos",
+      "sourceFormKey": "flaaffy",
+      "targetFormKey": "ampharos"
+    },
+    "annihilape": {
+      "canonicalTriggers": [
+        "use-move"
+      ],
+      "id": "annihilape",
+      "sourceFormKey": "primeape",
+      "targetFormKey": "annihilape"
+    },
+    "appletun": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "appletun",
+      "sourceFormKey": "applin",
+      "targetFormKey": "appletun"
+    },
+    "araquanid": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "araquanid",
+      "sourceFormKey": "dewpider",
+      "targetFormKey": "araquanid"
+    },
+    "arbok": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "arbok",
+      "sourceFormKey": "ekans",
+      "targetFormKey": "arbok"
+    },
+    "arboliva": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "arboliva",
+      "sourceFormKey": "dolliv",
+      "targetFormKey": "arboliva"
+    },
+    "arcanine": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "arcanine",
+      "sourceFormKey": "growlithe",
+      "targetFormKey": "arcanine"
+    },
+    "arcanine-hisui": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "arcanine-hisui",
+      "sourceFormKey": "growlithe-hisui",
+      "targetFormKey": "arcanine-hisui"
+    },
+    "archaludon": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "archaludon",
+      "sourceFormKey": "duraludon",
+      "targetFormKey": "archaludon"
+    },
+    "archeops": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "archeops",
+      "sourceFormKey": "archen",
+      "targetFormKey": "archeops"
+    },
+    "arctibax": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "arctibax",
+      "sourceFormKey": "frigibax",
+      "targetFormKey": "arctibax"
+    },
+    "ariados": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "ariados",
+      "sourceFormKey": "spinarak",
+      "targetFormKey": "ariados"
+    },
+    "armaldo": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "armaldo",
+      "sourceFormKey": "anorith",
+      "targetFormKey": "armaldo"
+    },
+    "armarouge": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "armarouge",
+      "sourceFormKey": "charcadet",
+      "targetFormKey": "armarouge"
+    },
+    "aromatisse": {
+      "canonicalTriggers": [
+        "trade"
+      ],
+      "id": "aromatisse",
+      "sourceFormKey": "spritzee",
+      "targetFormKey": "aromatisse"
+    },
+    "aurorus": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "aurorus",
+      "sourceFormKey": "amaura",
+      "targetFormKey": "aurorus"
+    },
+    "avalugg": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "avalugg",
+      "sourceFormKey": "bergmite",
+      "targetFormKey": "avalugg"
+    },
+    "avalugg-hisui": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "avalugg-hisui",
+      "sourceFormKey": "bergmite",
+      "targetFormKey": "avalugg-hisui"
+    },
+    "azumarill": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "azumarill",
+      "sourceFormKey": "marill",
+      "targetFormKey": "azumarill"
+    },
+    "banette": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "banette",
+      "sourceFormKey": "shuppet",
+      "targetFormKey": "banette"
+    },
+    "barbaracle": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "barbaracle",
+      "sourceFormKey": "binacle",
+      "targetFormKey": "barbaracle"
+    },
+    "barraskewda": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "barraskewda",
+      "sourceFormKey": "arrokuda",
+      "targetFormKey": "barraskewda"
+    },
+    "basculegion": {
+      "canonicalTriggers": [
+        "recoil-damage"
+      ],
+      "id": "basculegion",
+      "sourceFormKey": "basculin-white-striped",
+      "targetFormKey": "basculegion"
+    },
+    "bastiodon": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "bastiodon",
+      "sourceFormKey": "shieldon",
+      "targetFormKey": "bastiodon"
+    },
+    "baxcalibur": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "baxcalibur",
+      "sourceFormKey": "arctibax",
+      "targetFormKey": "baxcalibur"
+    },
+    "bayleef": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "bayleef",
+      "sourceFormKey": "chikorita",
+      "targetFormKey": "bayleef"
+    },
+    "beartic": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "beartic",
+      "sourceFormKey": "cubchoo",
+      "targetFormKey": "beartic"
+    },
+    "beautifly": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "beautifly",
+      "sourceFormKey": "silcoon",
+      "targetFormKey": "beautifly"
+    },
+    "beedrill": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "beedrill",
+      "sourceFormKey": "kakuna",
+      "targetFormKey": "beedrill"
+    },
+    "beheeyem": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "beheeyem",
+      "sourceFormKey": "elgyem",
+      "targetFormKey": "beheeyem"
+    },
+    "bellibolt": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "bellibolt",
+      "sourceFormKey": "tadbulb",
+      "targetFormKey": "bellibolt"
+    },
+    "bellossom": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "bellossom",
+      "sourceFormKey": "gloom",
+      "targetFormKey": "bellossom"
+    },
+    "bewear": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "bewear",
+      "sourceFormKey": "stufful",
+      "targetFormKey": "bewear"
+    },
+    "bibarel": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "bibarel",
+      "sourceFormKey": "bidoof",
+      "targetFormKey": "bibarel"
+    },
+    "bisharp": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "bisharp",
+      "sourceFormKey": "pawniard",
+      "targetFormKey": "bisharp"
+    },
+    "blastoise": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "blastoise",
+      "sourceFormKey": "wartortle",
+      "targetFormKey": "blastoise"
+    },
+    "blaziken": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "blaziken",
+      "sourceFormKey": "combusken",
+      "targetFormKey": "blaziken"
+    },
+    "blissey": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "blissey",
+      "sourceFormKey": "chansey",
+      "targetFormKey": "blissey"
+    },
+    "boldore": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "boldore",
+      "sourceFormKey": "roggenrola",
+      "targetFormKey": "boldore"
+    },
+    "boltund": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "boltund",
+      "sourceFormKey": "yamper",
+      "targetFormKey": "boltund"
+    },
+    "braixen": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "braixen",
+      "sourceFormKey": "fennekin",
+      "targetFormKey": "braixen"
+    },
+    "brambleghast": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "brambleghast",
+      "sourceFormKey": "bramblin",
+      "targetFormKey": "brambleghast"
+    },
+    "braviary": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "braviary",
+      "sourceFormKey": "rufflet",
+      "targetFormKey": "braviary"
+    },
+    "braviary-hisui": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "braviary-hisui",
+      "sourceFormKey": "rufflet",
+      "targetFormKey": "braviary-hisui"
+    },
+    "breloom": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "breloom",
+      "sourceFormKey": "shroomish",
+      "targetFormKey": "breloom"
+    },
+    "brionne": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "brionne",
+      "sourceFormKey": "popplio",
+      "targetFormKey": "brionne"
+    },
+    "bronzong": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "bronzong",
+      "sourceFormKey": "bronzor",
+      "targetFormKey": "bronzong"
+    },
+    "butterfree": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "butterfree",
+      "sourceFormKey": "metapod",
+      "targetFormKey": "butterfree"
+    },
+    "cacturne": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "cacturne",
+      "sourceFormKey": "cacnea",
+      "targetFormKey": "cacturne"
+    },
+    "camerupt": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "camerupt",
+      "sourceFormKey": "numel",
+      "targetFormKey": "camerupt"
+    },
+    "carkol": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "carkol",
+      "sourceFormKey": "rolycoly",
+      "targetFormKey": "carkol"
+    },
+    "carracosta": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "carracosta",
+      "sourceFormKey": "tirtouga",
+      "targetFormKey": "carracosta"
+    },
+    "cascoon": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "cascoon",
+      "sourceFormKey": "wurmple",
+      "targetFormKey": "cascoon"
+    },
+    "centiskorch": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "centiskorch",
+      "sourceFormKey": "sizzlipede",
+      "targetFormKey": "centiskorch"
+    },
+    "ceruledge": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "ceruledge",
+      "sourceFormKey": "charcadet",
+      "targetFormKey": "ceruledge"
+    },
+    "cetitan": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "cetitan",
+      "sourceFormKey": "cetoddle",
+      "targetFormKey": "cetitan"
+    },
+    "chandelure": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "chandelure",
+      "sourceFormKey": "lampent",
+      "targetFormKey": "chandelure"
+    },
+    "chansey": {
+      "canonicalTriggers": [
+        "level-up",
+        "use-item"
+      ],
+      "id": "chansey",
+      "sourceFormKey": "happiny",
+      "targetFormKey": "chansey"
+    },
+    "charizard": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "charizard",
+      "sourceFormKey": "charmeleon",
+      "targetFormKey": "charizard"
+    },
+    "charjabug": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "charjabug",
+      "sourceFormKey": "grubbin",
+      "targetFormKey": "charjabug"
+    },
+    "charmeleon": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "charmeleon",
+      "sourceFormKey": "charmander",
+      "targetFormKey": "charmeleon"
+    },
+    "cherrim": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "cherrim",
+      "sourceFormKey": "cherubi",
+      "targetFormKey": "cherrim"
+    },
+    "chesnaught": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "chesnaught",
+      "sourceFormKey": "quilladin",
+      "targetFormKey": "chesnaught"
+    },
+    "chimecho": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "chimecho",
+      "sourceFormKey": "chingling",
+      "targetFormKey": "chimecho"
+    },
+    "cinccino": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "cinccino",
+      "sourceFormKey": "minccino",
+      "targetFormKey": "cinccino"
+    },
+    "cinderace": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "cinderace",
+      "sourceFormKey": "raboot",
+      "targetFormKey": "cinderace"
+    },
+    "clawitzer": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "clawitzer",
+      "sourceFormKey": "clauncher",
+      "targetFormKey": "clawitzer"
+    },
+    "claydol": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "claydol",
+      "sourceFormKey": "baltoy",
+      "targetFormKey": "claydol"
+    },
+    "clefable": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "clefable",
+      "sourceFormKey": "clefairy",
+      "targetFormKey": "clefable"
+    },
+    "clefairy": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "clefairy",
+      "sourceFormKey": "cleffa",
+      "targetFormKey": "clefairy"
+    },
+    "clodsire": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "clodsire",
+      "sourceFormKey": "wooper-paldea",
+      "targetFormKey": "clodsire"
+    },
+    "cloyster": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "cloyster",
+      "sourceFormKey": "shellder",
+      "targetFormKey": "cloyster"
+    },
+    "coalossal": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "coalossal",
+      "sourceFormKey": "carkol",
+      "targetFormKey": "coalossal"
+    },
+    "cofagrigus": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "cofagrigus",
+      "sourceFormKey": "yamask",
+      "targetFormKey": "cofagrigus"
+    },
+    "combusken": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "combusken",
+      "sourceFormKey": "torchic",
+      "targetFormKey": "combusken"
+    },
+    "conkeldurr": {
+      "canonicalTriggers": [
+        "trade"
+      ],
+      "id": "conkeldurr",
+      "sourceFormKey": "gurdurr",
+      "targetFormKey": "conkeldurr"
+    },
+    "copperajah": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "copperajah",
+      "sourceFormKey": "cufant",
+      "targetFormKey": "copperajah"
+    },
+    "corviknight": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "corviknight",
+      "sourceFormKey": "corvisquire",
+      "targetFormKey": "corviknight"
+    },
+    "corvisquire": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "corvisquire",
+      "sourceFormKey": "rookidee",
+      "targetFormKey": "corvisquire"
+    },
+    "cosmoem": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "cosmoem",
+      "sourceFormKey": "cosmog",
+      "targetFormKey": "cosmoem"
+    },
+    "crabominable": {
+      "canonicalTriggers": [
+        "level-up",
+        "use-item"
+      ],
+      "id": "crabominable",
+      "sourceFormKey": "crabrawler",
+      "targetFormKey": "crabominable"
+    },
+    "cradily": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "cradily",
+      "sourceFormKey": "lileep",
+      "targetFormKey": "cradily"
+    },
+    "crawdaunt": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "crawdaunt",
+      "sourceFormKey": "corphish",
+      "targetFormKey": "crawdaunt"
+    },
+    "crobat": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "crobat",
+      "sourceFormKey": "golbat",
+      "targetFormKey": "crobat"
+    },
+    "crocalor": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "crocalor",
+      "sourceFormKey": "fuecoco",
+      "targetFormKey": "crocalor"
+    },
+    "croconaw": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "croconaw",
+      "sourceFormKey": "totodile",
+      "targetFormKey": "croconaw"
+    },
+    "crustle": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "crustle",
+      "sourceFormKey": "dwebble",
+      "targetFormKey": "crustle"
+    },
+    "cursola": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "cursola",
+      "sourceFormKey": "corsola-galar",
+      "targetFormKey": "cursola"
+    },
+    "dachsbun": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "dachsbun",
+      "sourceFormKey": "fidough",
+      "targetFormKey": "dachsbun"
+    },
+    "darmanitan": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "darmanitan",
+      "sourceFormKey": "darumaka",
+      "targetFormKey": "darmanitan"
+    },
+    "darmanitan-galar": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "darmanitan-galar",
+      "sourceFormKey": "darumaka-galar",
+      "targetFormKey": "darmanitan-galar"
+    },
+    "dartrix": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "dartrix",
+      "sourceFormKey": "rowlet",
+      "targetFormKey": "dartrix"
+    },
+    "decidueye": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "decidueye",
+      "sourceFormKey": "dartrix",
+      "targetFormKey": "decidueye"
+    },
+    "decidueye-hisui": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "decidueye-hisui",
+      "sourceFormKey": "dartrix",
+      "targetFormKey": "decidueye-hisui"
+    },
+    "delcatty": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "delcatty",
+      "sourceFormKey": "skitty",
+      "targetFormKey": "delcatty"
+    },
+    "delphox": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "delphox",
+      "sourceFormKey": "braixen",
+      "targetFormKey": "delphox"
+    },
+    "dewgong": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "dewgong",
+      "sourceFormKey": "seel",
+      "targetFormKey": "dewgong"
+    },
+    "dewott": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "dewott",
+      "sourceFormKey": "oshawott",
+      "targetFormKey": "dewott"
+    },
+    "diggersby": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "diggersby",
+      "sourceFormKey": "bunnelby",
+      "targetFormKey": "diggersby"
+    },
+    "dipplin": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "dipplin",
+      "sourceFormKey": "applin",
+      "targetFormKey": "dipplin"
+    },
+    "dodrio": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "dodrio",
+      "sourceFormKey": "doduo",
+      "targetFormKey": "dodrio"
+    },
+    "dolliv": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "dolliv",
+      "sourceFormKey": "smoliv",
+      "targetFormKey": "dolliv"
+    },
+    "donphan": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "donphan",
+      "sourceFormKey": "phanpy",
+      "targetFormKey": "donphan"
+    },
+    "dottler": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "dottler",
+      "sourceFormKey": "blipbug",
+      "targetFormKey": "dottler"
+    },
+    "doublade": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "doublade",
+      "sourceFormKey": "honedge",
+      "targetFormKey": "doublade"
+    },
+    "dragalge": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "dragalge",
+      "sourceFormKey": "skrelp",
+      "targetFormKey": "dragalge"
+    },
+    "dragapult": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "dragapult",
+      "sourceFormKey": "drakloak",
+      "targetFormKey": "dragapult"
+    },
+    "dragonair": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "dragonair",
+      "sourceFormKey": "dratini",
+      "targetFormKey": "dragonair"
+    },
+    "dragonite": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "dragonite",
+      "sourceFormKey": "dragonair",
+      "targetFormKey": "dragonite"
+    },
+    "drakloak": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "drakloak",
+      "sourceFormKey": "dreepy",
+      "targetFormKey": "drakloak"
+    },
+    "drapion": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "drapion",
+      "sourceFormKey": "skorupi",
+      "targetFormKey": "drapion"
+    },
+    "drednaw": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "drednaw",
+      "sourceFormKey": "chewtle",
+      "targetFormKey": "drednaw"
+    },
+    "drifblim": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "drifblim",
+      "sourceFormKey": "drifloon",
+      "targetFormKey": "drifblim"
+    },
+    "drizzile": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "drizzile",
+      "sourceFormKey": "sobble",
+      "targetFormKey": "drizzile"
+    },
+    "dubwool": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "dubwool",
+      "sourceFormKey": "wooloo",
+      "targetFormKey": "dubwool"
+    },
+    "dudunsparce": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "dudunsparce",
+      "sourceFormKey": "dunsparce",
+      "targetFormKey": "dudunsparce"
+    },
+    "dugtrio": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "dugtrio",
+      "sourceFormKey": "diglett",
+      "targetFormKey": "dugtrio"
+    },
+    "dugtrio-alola": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "dugtrio-alola",
+      "sourceFormKey": "diglett-alola",
+      "targetFormKey": "dugtrio-alola"
+    },
+    "duosion": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "duosion",
+      "sourceFormKey": "solosis",
+      "targetFormKey": "duosion"
+    },
+    "dusclops": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "dusclops",
+      "sourceFormKey": "duskull",
+      "targetFormKey": "dusclops"
+    },
+    "dusknoir": {
+      "canonicalTriggers": [
+        "trade",
+        "use-item"
+      ],
+      "id": "dusknoir",
+      "sourceFormKey": "dusclops",
+      "targetFormKey": "dusknoir"
+    },
+    "dustox": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "dustox",
+      "sourceFormKey": "cascoon",
+      "targetFormKey": "dustox"
+    },
+    "eelektrik": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "eelektrik",
+      "sourceFormKey": "tynamo",
+      "targetFormKey": "eelektrik"
+    },
+    "eelektross": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "eelektross",
+      "sourceFormKey": "eelektrik",
+      "targetFormKey": "eelektross"
+    },
+    "eldegoss": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "eldegoss",
+      "sourceFormKey": "gossifleur",
+      "targetFormKey": "eldegoss"
+    },
+    "electabuzz": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "electabuzz",
+      "sourceFormKey": "elekid",
+      "targetFormKey": "electabuzz"
+    },
+    "electivire": {
+      "canonicalTriggers": [
+        "trade",
+        "use-item"
+      ],
+      "id": "electivire",
+      "sourceFormKey": "electabuzz",
+      "targetFormKey": "electivire"
+    },
+    "electrode": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "electrode",
+      "sourceFormKey": "voltorb",
+      "targetFormKey": "electrode"
+    },
+    "electrode-hisui": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "electrode-hisui",
+      "sourceFormKey": "voltorb-hisui",
+      "targetFormKey": "electrode-hisui"
+    },
+    "emboar": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "emboar",
+      "sourceFormKey": "pignite",
+      "targetFormKey": "emboar"
+    },
+    "empoleon": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "empoleon",
+      "sourceFormKey": "prinplup",
+      "targetFormKey": "empoleon"
+    },
+    "escavalier": {
+      "canonicalTriggers": [
+        "trade"
+      ],
+      "id": "escavalier",
+      "sourceFormKey": "karrablast",
+      "targetFormKey": "escavalier"
+    },
+    "espathra": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "espathra",
+      "sourceFormKey": "flittle",
+      "targetFormKey": "espathra"
+    },
+    "espeon": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "espeon",
+      "sourceFormKey": "eevee",
+      "targetFormKey": "espeon"
+    },
+    "excadrill": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "excadrill",
+      "sourceFormKey": "drilbur",
+      "targetFormKey": "excadrill"
+    },
+    "exeggutor": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "exeggutor",
+      "sourceFormKey": "exeggcute",
+      "targetFormKey": "exeggutor"
+    },
+    "exeggutor-alola": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "exeggutor-alola",
+      "sourceFormKey": "exeggcute",
+      "targetFormKey": "exeggutor-alola"
+    },
+    "exploud": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "exploud",
+      "sourceFormKey": "loudred",
+      "targetFormKey": "exploud"
+    },
+    "farigiraf": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "farigiraf",
+      "sourceFormKey": "girafarig",
+      "targetFormKey": "farigiraf"
+    },
+    "fearow": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "fearow",
+      "sourceFormKey": "spearow",
+      "targetFormKey": "fearow"
+    },
+    "feraligatr": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "feraligatr",
+      "sourceFormKey": "croconaw",
+      "targetFormKey": "feraligatr"
+    },
+    "ferrothorn": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "ferrothorn",
+      "sourceFormKey": "ferroseed",
+      "targetFormKey": "ferrothorn"
+    },
+    "flaaffy": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "flaaffy",
+      "sourceFormKey": "mareep",
+      "targetFormKey": "flaaffy"
+    },
+    "flapple": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "flapple",
+      "sourceFormKey": "applin",
+      "targetFormKey": "flapple"
+    },
+    "flareon": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "flareon",
+      "sourceFormKey": "eevee",
+      "targetFormKey": "flareon"
+    },
+    "fletchinder": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "fletchinder",
+      "sourceFormKey": "fletchling",
+      "targetFormKey": "fletchinder"
+    },
+    "floatzel": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "floatzel",
+      "sourceFormKey": "buizel",
+      "targetFormKey": "floatzel"
+    },
+    "floette": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "floette",
+      "sourceFormKey": "flabebe",
+      "targetFormKey": "floette"
+    },
+    "floragato": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "floragato",
+      "sourceFormKey": "sprigatito",
+      "targetFormKey": "floragato"
+    },
+    "florges": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "florges",
+      "sourceFormKey": "floette",
+      "targetFormKey": "florges"
+    },
+    "flygon": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "flygon",
+      "sourceFormKey": "vibrava",
+      "targetFormKey": "flygon"
+    },
+    "forretress": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "forretress",
+      "sourceFormKey": "pineco",
+      "targetFormKey": "forretress"
+    },
+    "fraxure": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "fraxure",
+      "sourceFormKey": "axew",
+      "targetFormKey": "fraxure"
+    },
+    "frogadier": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "frogadier",
+      "sourceFormKey": "froakie",
+      "targetFormKey": "frogadier"
+    },
+    "froslass": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "froslass",
+      "sourceFormKey": "snorunt",
+      "targetFormKey": "froslass"
+    },
+    "frosmoth": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "frosmoth",
+      "sourceFormKey": "snom",
+      "targetFormKey": "frosmoth"
+    },
+    "furret": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "furret",
+      "sourceFormKey": "sentret",
+      "targetFormKey": "furret"
+    },
+    "gabite": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "gabite",
+      "sourceFormKey": "gible",
+      "targetFormKey": "gabite"
+    },
+    "gallade": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "gallade",
+      "sourceFormKey": "kirlia",
+      "targetFormKey": "gallade"
+    },
+    "galvantula": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "galvantula",
+      "sourceFormKey": "joltik",
+      "targetFormKey": "galvantula"
+    },
+    "garbodor": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "garbodor",
+      "sourceFormKey": "trubbish",
+      "targetFormKey": "garbodor"
+    },
+    "garchomp": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "garchomp",
+      "sourceFormKey": "gabite",
+      "targetFormKey": "garchomp"
+    },
+    "gardevoir": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "gardevoir",
+      "sourceFormKey": "kirlia",
+      "targetFormKey": "gardevoir"
+    },
+    "garganacl": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "garganacl",
+      "sourceFormKey": "naclstack",
+      "targetFormKey": "garganacl"
+    },
+    "gastrodon": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "gastrodon",
+      "sourceFormKey": "shellos",
+      "targetFormKey": "gastrodon"
+    },
+    "gengar": {
+      "canonicalTriggers": [
+        "trade",
+        "use-item"
+      ],
+      "id": "gengar",
+      "sourceFormKey": "haunter",
+      "targetFormKey": "gengar"
+    },
+    "gholdengo": {
+      "canonicalTriggers": [
+        "gimmighoul-coins"
+      ],
+      "id": "gholdengo",
+      "sourceFormKey": "gimmighoul",
+      "targetFormKey": "gholdengo"
+    },
+    "gigalith": {
+      "canonicalTriggers": [
+        "trade"
+      ],
+      "id": "gigalith",
+      "sourceFormKey": "boldore",
+      "targetFormKey": "gigalith"
+    },
+    "glaceon": {
+      "canonicalTriggers": [
+        "level-up",
+        "use-item"
+      ],
+      "id": "glaceon",
+      "sourceFormKey": "eevee",
+      "targetFormKey": "glaceon"
+    },
+    "glalie": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "glalie",
+      "sourceFormKey": "snorunt",
+      "targetFormKey": "glalie"
+    },
+    "glimmora": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "glimmora",
+      "sourceFormKey": "glimmet",
+      "targetFormKey": "glimmora"
+    },
+    "gliscor": {
+      "canonicalTriggers": [
+        "level-up",
+        "use-item"
+      ],
+      "id": "gliscor",
+      "sourceFormKey": "gligar",
+      "targetFormKey": "gliscor"
+    },
+    "gloom": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "gloom",
+      "sourceFormKey": "oddish",
+      "targetFormKey": "gloom"
+    },
+    "gogoat": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "gogoat",
+      "sourceFormKey": "skiddo",
+      "targetFormKey": "gogoat"
+    },
+    "golbat": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "golbat",
+      "sourceFormKey": "zubat",
+      "targetFormKey": "golbat"
+    },
+    "golduck": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "golduck",
+      "sourceFormKey": "psyduck",
+      "targetFormKey": "golduck"
+    },
+    "golem": {
+      "canonicalTriggers": [
+        "trade",
+        "use-item"
+      ],
+      "id": "golem",
+      "sourceFormKey": "graveler",
+      "targetFormKey": "golem"
+    },
+    "golem-alola": {
+      "canonicalTriggers": [
+        "trade"
+      ],
+      "id": "golem-alola",
+      "sourceFormKey": "graveler-alola",
+      "targetFormKey": "golem-alola"
+    },
+    "golisopod": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "golisopod",
+      "sourceFormKey": "wimpod",
+      "targetFormKey": "golisopod"
+    },
+    "golurk": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "golurk",
+      "sourceFormKey": "golett",
+      "targetFormKey": "golurk"
+    },
+    "goodra": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "goodra",
+      "sourceFormKey": "sliggoo",
+      "targetFormKey": "goodra"
+    },
+    "goodra-hisui": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "goodra-hisui",
+      "sourceFormKey": "sliggoo-hisui",
+      "targetFormKey": "goodra-hisui"
+    },
+    "gorebyss": {
+      "canonicalTriggers": [
+        "trade"
+      ],
+      "id": "gorebyss",
+      "sourceFormKey": "clamperl",
+      "targetFormKey": "gorebyss"
+    },
+    "gothitelle": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "gothitelle",
+      "sourceFormKey": "gothorita",
+      "targetFormKey": "gothitelle"
+    },
+    "gothorita": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "gothorita",
+      "sourceFormKey": "gothita",
+      "targetFormKey": "gothorita"
+    },
+    "gourgeist": {
+      "canonicalTriggers": [
+        "trade"
+      ],
+      "id": "gourgeist",
+      "sourceFormKey": "pumpkaboo",
+      "targetFormKey": "gourgeist"
+    },
+    "gourgeist-large": {
+      "canonicalTriggers": [
+        "trade"
+      ],
+      "id": "gourgeist-large",
+      "sourceFormKey": "pumpkaboo-large",
+      "targetFormKey": "gourgeist-large"
+    },
+    "gourgeist-small": {
+      "canonicalTriggers": [
+        "trade"
+      ],
+      "id": "gourgeist-small",
+      "sourceFormKey": "pumpkaboo-small",
+      "targetFormKey": "gourgeist-small"
+    },
+    "gourgeist-super": {
+      "canonicalTriggers": [
+        "trade"
+      ],
+      "id": "gourgeist-super",
+      "sourceFormKey": "pumpkaboo-super",
+      "targetFormKey": "gourgeist-super"
+    },
+    "grafaiai": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "grafaiai",
+      "sourceFormKey": "shroodle",
+      "targetFormKey": "grafaiai"
+    },
+    "granbull": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "granbull",
+      "sourceFormKey": "snubbull",
+      "targetFormKey": "granbull"
+    },
+    "grapploct": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "grapploct",
+      "sourceFormKey": "clobbopus",
+      "targetFormKey": "grapploct"
+    },
+    "graveler": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "graveler",
+      "sourceFormKey": "geodude",
+      "targetFormKey": "graveler"
+    },
+    "graveler-alola": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "graveler-alola",
+      "sourceFormKey": "geodude-alola",
+      "targetFormKey": "graveler-alola"
+    },
+    "greedent": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "greedent",
+      "sourceFormKey": "skwovet",
+      "targetFormKey": "greedent"
+    },
+    "greninja": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "greninja",
+      "sourceFormKey": "frogadier",
+      "targetFormKey": "greninja"
+    },
+    "grimmsnarl": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "grimmsnarl",
+      "sourceFormKey": "morgrem",
+      "targetFormKey": "grimmsnarl"
+    },
+    "grotle": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "grotle",
+      "sourceFormKey": "turtwig",
+      "targetFormKey": "grotle"
+    },
+    "grovyle": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "grovyle",
+      "sourceFormKey": "treecko",
+      "targetFormKey": "grovyle"
+    },
+    "grumpig": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "grumpig",
+      "sourceFormKey": "spoink",
+      "targetFormKey": "grumpig"
+    },
+    "gumshoos": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "gumshoos",
+      "sourceFormKey": "yungoos",
+      "targetFormKey": "gumshoos"
+    },
+    "gurdurr": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "gurdurr",
+      "sourceFormKey": "timburr",
+      "targetFormKey": "gurdurr"
+    },
+    "gyarados": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "gyarados",
+      "sourceFormKey": "magikarp",
+      "targetFormKey": "gyarados"
+    },
+    "hakamo-o": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "hakamo-o",
+      "sourceFormKey": "jangmo-o",
+      "targetFormKey": "hakamo-o"
+    },
+    "hariyama": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "hariyama",
+      "sourceFormKey": "makuhita",
+      "targetFormKey": "hariyama"
+    },
+    "hatterene": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "hatterene",
+      "sourceFormKey": "hattrem",
+      "targetFormKey": "hatterene"
+    },
+    "hattrem": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "hattrem",
+      "sourceFormKey": "hatenna",
+      "targetFormKey": "hattrem"
+    },
+    "haunter": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "haunter",
+      "sourceFormKey": "gastly",
+      "targetFormKey": "haunter"
+    },
+    "haxorus": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "haxorus",
+      "sourceFormKey": "fraxure",
+      "targetFormKey": "haxorus"
+    },
+    "heliolisk": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "heliolisk",
+      "sourceFormKey": "helioptile",
+      "targetFormKey": "heliolisk"
+    },
+    "herdier": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "herdier",
+      "sourceFormKey": "lillipup",
+      "targetFormKey": "herdier"
+    },
+    "hippowdon": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "hippowdon",
+      "sourceFormKey": "hippopotas",
+      "targetFormKey": "hippowdon"
+    },
+    "hitmonchan": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "hitmonchan",
+      "sourceFormKey": "tyrogue",
+      "targetFormKey": "hitmonchan"
+    },
+    "hitmonlee": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "hitmonlee",
+      "sourceFormKey": "tyrogue",
+      "targetFormKey": "hitmonlee"
+    },
+    "hitmontop": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "hitmontop",
+      "sourceFormKey": "tyrogue",
+      "targetFormKey": "hitmontop"
+    },
+    "honchkrow": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "honchkrow",
+      "sourceFormKey": "murkrow",
+      "targetFormKey": "honchkrow"
+    },
+    "houndoom": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "houndoom",
+      "sourceFormKey": "houndour",
+      "targetFormKey": "houndoom"
+    },
+    "houndstone": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "houndstone",
+      "sourceFormKey": "greavard",
+      "targetFormKey": "houndstone"
+    },
+    "huntail": {
+      "canonicalTriggers": [
+        "trade"
+      ],
+      "id": "huntail",
+      "sourceFormKey": "clamperl",
+      "targetFormKey": "huntail"
+    },
+    "hydrapple": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "hydrapple",
+      "sourceFormKey": "dipplin",
+      "targetFormKey": "hydrapple"
+    },
+    "hydreigon": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "hydreigon",
+      "sourceFormKey": "zweilous",
+      "targetFormKey": "hydreigon"
+    },
+    "hypno": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "hypno",
+      "sourceFormKey": "drowzee",
+      "targetFormKey": "hypno"
+    },
+    "incineroar": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "incineroar",
+      "sourceFormKey": "torracat",
+      "targetFormKey": "incineroar"
+    },
+    "infernape": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "infernape",
+      "sourceFormKey": "monferno",
+      "targetFormKey": "infernape"
+    },
+    "inteleon": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "inteleon",
+      "sourceFormKey": "drizzile",
+      "targetFormKey": "inteleon"
+    },
+    "ivysaur": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "ivysaur",
+      "sourceFormKey": "bulbasaur",
+      "targetFormKey": "ivysaur"
+    },
+    "jellicent": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "jellicent",
+      "sourceFormKey": "frillish",
+      "targetFormKey": "jellicent"
+    },
+    "jigglypuff": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "jigglypuff",
+      "sourceFormKey": "igglybuff",
+      "targetFormKey": "jigglypuff"
+    },
+    "jolteon": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "jolteon",
+      "sourceFormKey": "eevee",
+      "targetFormKey": "jolteon"
+    },
+    "jumpluff": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "jumpluff",
+      "sourceFormKey": "skiploom",
+      "targetFormKey": "jumpluff"
+    },
+    "jynx": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "jynx",
+      "sourceFormKey": "smoochum",
+      "targetFormKey": "jynx"
+    },
+    "kabutops": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "kabutops",
+      "sourceFormKey": "kabuto",
+      "targetFormKey": "kabutops"
+    },
+    "kadabra": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "kadabra",
+      "sourceFormKey": "abra",
+      "targetFormKey": "kadabra"
+    },
+    "kakuna": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "kakuna",
+      "sourceFormKey": "weedle",
+      "targetFormKey": "kakuna"
+    },
+    "kilowattrel": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "kilowattrel",
+      "sourceFormKey": "wattrel",
+      "targetFormKey": "kilowattrel"
+    },
+    "kingambit": {
+      "canonicalTriggers": [
+        "three-defeated-bisharp"
+      ],
+      "id": "kingambit",
+      "sourceFormKey": "bisharp",
+      "targetFormKey": "kingambit"
+    },
+    "kingdra": {
+      "canonicalTriggers": [
+        "trade"
+      ],
+      "id": "kingdra",
+      "sourceFormKey": "seadra",
+      "targetFormKey": "kingdra"
+    },
+    "kingler": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "kingler",
+      "sourceFormKey": "krabby",
+      "targetFormKey": "kingler"
+    },
+    "kirlia": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "kirlia",
+      "sourceFormKey": "ralts",
+      "targetFormKey": "kirlia"
+    },
+    "klang": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "klang",
+      "sourceFormKey": "klink",
+      "targetFormKey": "klang"
+    },
+    "kleavor": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "kleavor",
+      "sourceFormKey": "scyther",
+      "targetFormKey": "kleavor"
+    },
+    "klinklang": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "klinklang",
+      "sourceFormKey": "klang",
+      "targetFormKey": "klinklang"
+    },
+    "kommo-o": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "kommo-o",
+      "sourceFormKey": "hakamo-o",
+      "targetFormKey": "kommo-o"
+    },
+    "kricketune": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "kricketune",
+      "sourceFormKey": "kricketot",
+      "targetFormKey": "kricketune"
+    },
+    "krokorok": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "krokorok",
+      "sourceFormKey": "sandile",
+      "targetFormKey": "krokorok"
+    },
+    "krookodile": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "krookodile",
+      "sourceFormKey": "krokorok",
+      "targetFormKey": "krookodile"
+    },
+    "lairon": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "lairon",
+      "sourceFormKey": "aron",
+      "targetFormKey": "lairon"
+    },
+    "lampent": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "lampent",
+      "sourceFormKey": "litwick",
+      "targetFormKey": "lampent"
+    },
+    "lanturn": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "lanturn",
+      "sourceFormKey": "chinchou",
+      "targetFormKey": "lanturn"
+    },
+    "leafeon": {
+      "canonicalTriggers": [
+        "level-up",
+        "use-item"
+      ],
+      "id": "leafeon",
+      "sourceFormKey": "eevee",
+      "targetFormKey": "leafeon"
+    },
+    "leavanny": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "leavanny",
+      "sourceFormKey": "swadloon",
+      "targetFormKey": "leavanny"
+    },
+    "ledian": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "ledian",
+      "sourceFormKey": "ledyba",
+      "targetFormKey": "ledian"
+    },
+    "lickilicky": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "lickilicky",
+      "sourceFormKey": "lickitung",
+      "targetFormKey": "lickilicky"
+    },
+    "liepard": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "liepard",
+      "sourceFormKey": "purrloin",
+      "targetFormKey": "liepard"
+    },
+    "lilligant": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "lilligant",
+      "sourceFormKey": "petilil",
+      "targetFormKey": "lilligant"
+    },
+    "lilligant-hisui": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "lilligant-hisui",
+      "sourceFormKey": "petilil",
+      "targetFormKey": "lilligant-hisui"
+    },
+    "linoone": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "linoone",
+      "sourceFormKey": "zigzagoon",
+      "targetFormKey": "linoone"
+    },
+    "linoone-galar": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "linoone-galar",
+      "sourceFormKey": "zigzagoon-galar",
+      "targetFormKey": "linoone-galar"
+    },
+    "lokix": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "lokix",
+      "sourceFormKey": "nymble",
+      "targetFormKey": "lokix"
+    },
+    "lombre": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "lombre",
+      "sourceFormKey": "lotad",
+      "targetFormKey": "lombre"
+    },
+    "lopunny": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "lopunny",
+      "sourceFormKey": "buneary",
+      "targetFormKey": "lopunny"
+    },
+    "loudred": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "loudred",
+      "sourceFormKey": "whismur",
+      "targetFormKey": "loudred"
+    },
+    "lucario": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "lucario",
+      "sourceFormKey": "riolu",
+      "targetFormKey": "lucario"
+    },
+    "ludicolo": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "ludicolo",
+      "sourceFormKey": "lombre",
+      "targetFormKey": "ludicolo"
+    },
+    "lumineon": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "lumineon",
+      "sourceFormKey": "finneon",
+      "targetFormKey": "lumineon"
+    },
+    "lunala": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "lunala",
+      "sourceFormKey": "cosmoem",
+      "targetFormKey": "lunala"
+    },
+    "lurantis": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "lurantis",
+      "sourceFormKey": "fomantis",
+      "targetFormKey": "lurantis"
+    },
+    "luxio": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "luxio",
+      "sourceFormKey": "shinx",
+      "targetFormKey": "luxio"
+    },
+    "luxray": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "luxray",
+      "sourceFormKey": "luxio",
+      "targetFormKey": "luxray"
+    },
+    "lycanroc": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "lycanroc",
+      "sourceFormKey": "rockruff",
+      "targetFormKey": "lycanroc"
+    },
+    "lycanroc-dusk": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "lycanroc-dusk",
+      "sourceFormKey": "rockruff",
+      "targetFormKey": "lycanroc-dusk"
+    },
+    "lycanroc-midnight": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "lycanroc-midnight",
+      "sourceFormKey": "rockruff",
+      "targetFormKey": "lycanroc-midnight"
+    },
+    "mabosstiff": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "mabosstiff",
+      "sourceFormKey": "maschiff",
+      "targetFormKey": "mabosstiff"
+    },
+    "machamp": {
+      "canonicalTriggers": [
+        "trade",
+        "use-item"
+      ],
+      "id": "machamp",
+      "sourceFormKey": "machoke",
+      "targetFormKey": "machamp"
+    },
+    "machoke": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "machoke",
+      "sourceFormKey": "machop",
+      "targetFormKey": "machoke"
+    },
+    "magcargo": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "magcargo",
+      "sourceFormKey": "slugma",
+      "targetFormKey": "magcargo"
+    },
+    "magmar": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "magmar",
+      "sourceFormKey": "magby",
+      "targetFormKey": "magmar"
+    },
+    "magmortar": {
+      "canonicalTriggers": [
+        "trade",
+        "use-item"
+      ],
+      "id": "magmortar",
+      "sourceFormKey": "magmar",
+      "targetFormKey": "magmortar"
+    },
+    "magneton": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "magneton",
+      "sourceFormKey": "magnemite",
+      "targetFormKey": "magneton"
+    },
+    "magnezone": {
+      "canonicalTriggers": [
+        "level-up",
+        "use-item"
+      ],
+      "id": "magnezone",
+      "sourceFormKey": "magneton",
+      "targetFormKey": "magnezone"
+    },
+    "malamar": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "malamar",
+      "sourceFormKey": "inkay",
+      "targetFormKey": "malamar"
+    },
+    "mamoswine": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "mamoswine",
+      "sourceFormKey": "piloswine",
+      "targetFormKey": "mamoswine"
+    },
+    "mandibuzz": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "mandibuzz",
+      "sourceFormKey": "vullaby",
+      "targetFormKey": "mandibuzz"
+    },
+    "manectric": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "manectric",
+      "sourceFormKey": "electrike",
+      "targetFormKey": "manectric"
+    },
+    "mantine": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "mantine",
+      "sourceFormKey": "mantyke",
+      "targetFormKey": "mantine"
+    },
+    "marill": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "marill",
+      "sourceFormKey": "azurill",
+      "targetFormKey": "marill"
+    },
+    "marowak": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "marowak",
+      "sourceFormKey": "cubone",
+      "targetFormKey": "marowak"
+    },
+    "marowak-alola": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "marowak-alola",
+      "sourceFormKey": "cubone",
+      "targetFormKey": "marowak-alola"
+    },
+    "marshtomp": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "marshtomp",
+      "sourceFormKey": "mudkip",
+      "targetFormKey": "marshtomp"
+    },
+    "masquerain": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "masquerain",
+      "sourceFormKey": "surskit",
+      "targetFormKey": "masquerain"
+    },
+    "maushold": {
+      "canonicalTriggers": [
+        "in-battle-level-up"
+      ],
+      "id": "maushold",
+      "sourceFormKey": "tandemaus",
+      "targetFormKey": "maushold"
+    },
+    "medicham": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "medicham",
+      "sourceFormKey": "meditite",
+      "targetFormKey": "medicham"
+    },
+    "meganium": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "meganium",
+      "sourceFormKey": "bayleef",
+      "targetFormKey": "meganium"
+    },
+    "melmetal": {
+      "canonicalTriggers": [
+        "meltan-candies"
+      ],
+      "id": "melmetal",
+      "sourceFormKey": "meltan",
+      "targetFormKey": "melmetal"
+    },
+    "meowscarada": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "meowscarada",
+      "sourceFormKey": "floragato",
+      "targetFormKey": "meowscarada"
+    },
+    "meowstic": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "meowstic",
+      "sourceFormKey": "espurr",
+      "targetFormKey": "meowstic"
+    },
+    "metagross": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "metagross",
+      "sourceFormKey": "metang",
+      "targetFormKey": "metagross"
+    },
+    "metang": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "metang",
+      "sourceFormKey": "beldum",
+      "targetFormKey": "metang"
+    },
+    "metapod": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "metapod",
+      "sourceFormKey": "caterpie",
+      "targetFormKey": "metapod"
+    },
+    "mienshao": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "mienshao",
+      "sourceFormKey": "mienfoo",
+      "targetFormKey": "mienshao"
+    },
+    "mightyena": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "mightyena",
+      "sourceFormKey": "poochyena",
+      "targetFormKey": "mightyena"
+    },
+    "milotic": {
+      "canonicalTriggers": [
+        "level-up",
+        "trade"
+      ],
+      "id": "milotic",
+      "sourceFormKey": "feebas",
+      "targetFormKey": "milotic"
+    },
+    "mismagius": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "mismagius",
+      "sourceFormKey": "misdreavus",
+      "targetFormKey": "mismagius"
+    },
+    "monferno": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "monferno",
+      "sourceFormKey": "chimchar",
+      "targetFormKey": "monferno"
+    },
+    "morgrem": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "morgrem",
+      "sourceFormKey": "impidimp",
+      "targetFormKey": "morgrem"
+    },
+    "mothim": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "mothim",
+      "sourceFormKey": "burmy",
+      "targetFormKey": "mothim"
+    },
+    "mr-mime": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "mr-mime",
+      "sourceFormKey": "mime-jr",
+      "targetFormKey": "mr-mime"
+    },
+    "mr-mime-galar": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "mr-mime-galar",
+      "sourceFormKey": "mime-jr",
+      "targetFormKey": "mr-mime-galar"
+    },
+    "mr-rime": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "mr-rime",
+      "sourceFormKey": "mr-mime-galar",
+      "targetFormKey": "mr-rime"
+    },
+    "mudsdale": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "mudsdale",
+      "sourceFormKey": "mudbray",
+      "targetFormKey": "mudsdale"
+    },
+    "muk": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "muk",
+      "sourceFormKey": "grimer",
+      "targetFormKey": "muk"
+    },
+    "muk-alola": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "muk-alola",
+      "sourceFormKey": "grimer-alola",
+      "targetFormKey": "muk-alola"
+    },
+    "musharna": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "musharna",
+      "sourceFormKey": "munna",
+      "targetFormKey": "musharna"
+    },
+    "naclstack": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "naclstack",
+      "sourceFormKey": "nacli",
+      "targetFormKey": "naclstack"
+    },
+    "naganadel": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "naganadel",
+      "sourceFormKey": "poipole",
+      "targetFormKey": "naganadel"
+    },
+    "nidoking": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "nidoking",
+      "sourceFormKey": "nidorino",
+      "targetFormKey": "nidoking"
+    },
+    "nidoqueen": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "nidoqueen",
+      "sourceFormKey": "nidorina",
+      "targetFormKey": "nidoqueen"
+    },
+    "nidorina": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "nidorina",
+      "sourceFormKey": "nidoran-f",
+      "targetFormKey": "nidorina"
+    },
+    "nidorino": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "nidorino",
+      "sourceFormKey": "nidoran-m",
+      "targetFormKey": "nidorino"
+    },
+    "ninetales": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "ninetales",
+      "sourceFormKey": "vulpix",
+      "targetFormKey": "ninetales"
+    },
+    "ninetales-alola": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "ninetales-alola",
+      "sourceFormKey": "vulpix-alola",
+      "targetFormKey": "ninetales-alola"
+    },
+    "ninjask": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "ninjask",
+      "sourceFormKey": "nincada",
+      "targetFormKey": "ninjask"
+    },
+    "noctowl": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "noctowl",
+      "sourceFormKey": "hoothoot",
+      "targetFormKey": "noctowl"
+    },
+    "noivern": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "noivern",
+      "sourceFormKey": "noibat",
+      "targetFormKey": "noivern"
+    },
+    "nuzleaf": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "nuzleaf",
+      "sourceFormKey": "seedot",
+      "targetFormKey": "nuzleaf"
+    },
+    "obstagoon": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "obstagoon",
+      "sourceFormKey": "linoone-galar",
+      "targetFormKey": "obstagoon"
+    },
+    "octillery": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "octillery",
+      "sourceFormKey": "remoraid",
+      "targetFormKey": "octillery"
+    },
+    "oinkologne": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "oinkologne",
+      "sourceFormKey": "lechonk",
+      "targetFormKey": "oinkologne"
+    },
+    "omastar": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "omastar",
+      "sourceFormKey": "omanyte",
+      "targetFormKey": "omastar"
+    },
+    "orbeetle": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "orbeetle",
+      "sourceFormKey": "dottler",
+      "targetFormKey": "orbeetle"
+    },
+    "overqwil": {
+      "canonicalTriggers": [
+        "level-up",
+        "strong-style-move",
+        "use-move"
+      ],
+      "id": "overqwil",
+      "sourceFormKey": "qwilfish-hisui",
+      "targetFormKey": "overqwil"
+    },
+    "palafin": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "palafin",
+      "sourceFormKey": "finizen",
+      "targetFormKey": "palafin"
+    },
+    "palossand": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "palossand",
+      "sourceFormKey": "sandygast",
+      "targetFormKey": "palossand"
+    },
+    "palpitoad": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "palpitoad",
+      "sourceFormKey": "tympole",
+      "targetFormKey": "palpitoad"
+    },
+    "pangoro": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "pangoro",
+      "sourceFormKey": "pancham",
+      "targetFormKey": "pangoro"
+    },
+    "parasect": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "parasect",
+      "sourceFormKey": "paras",
+      "targetFormKey": "parasect"
+    },
+    "pawmo": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "pawmo",
+      "sourceFormKey": "pawmi",
+      "targetFormKey": "pawmo"
+    },
+    "pawmot": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "pawmot",
+      "sourceFormKey": "pawmo",
+      "targetFormKey": "pawmot"
+    },
+    "pelipper": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "pelipper",
+      "sourceFormKey": "wingull",
+      "targetFormKey": "pelipper"
+    },
+    "perrserker": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "perrserker",
+      "sourceFormKey": "meowth-galar",
+      "targetFormKey": "perrserker"
+    },
+    "persian": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "persian",
+      "sourceFormKey": "meowth",
+      "targetFormKey": "persian"
+    },
+    "persian-alola": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "persian-alola",
+      "sourceFormKey": "meowth-alola",
+      "targetFormKey": "persian-alola"
+    },
+    "pidgeot": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "pidgeot",
+      "sourceFormKey": "pidgeotto",
+      "targetFormKey": "pidgeot"
+    },
+    "pidgeotto": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "pidgeotto",
+      "sourceFormKey": "pidgey",
+      "targetFormKey": "pidgeotto"
+    },
+    "pignite": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "pignite",
+      "sourceFormKey": "tepig",
+      "targetFormKey": "pignite"
+    },
+    "pikachu": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "pikachu",
+      "sourceFormKey": "pichu",
+      "targetFormKey": "pikachu"
+    },
+    "piloswine": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "piloswine",
+      "sourceFormKey": "swinub",
+      "targetFormKey": "piloswine"
+    },
+    "politoed": {
+      "canonicalTriggers": [
+        "trade"
+      ],
+      "id": "politoed",
+      "sourceFormKey": "poliwhirl",
+      "targetFormKey": "politoed"
+    },
+    "poliwhirl": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "poliwhirl",
+      "sourceFormKey": "poliwag",
+      "targetFormKey": "poliwhirl"
+    },
+    "poliwrath": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "poliwrath",
+      "sourceFormKey": "poliwhirl",
+      "targetFormKey": "poliwrath"
+    },
+    "polteageist": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "polteageist",
+      "sourceFormKey": "sinistea",
+      "targetFormKey": "polteageist"
+    },
+    "porygon-z": {
+      "canonicalTriggers": [
+        "trade",
+        "use-item"
+      ],
+      "id": "porygon-z",
+      "sourceFormKey": "porygon2",
+      "targetFormKey": "porygon-z"
+    },
+    "porygon2": {
+      "canonicalTriggers": [
+        "trade",
+        "use-item"
+      ],
+      "id": "porygon2",
+      "sourceFormKey": "porygon",
+      "targetFormKey": "porygon2"
+    },
+    "primarina": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "primarina",
+      "sourceFormKey": "brionne",
+      "targetFormKey": "primarina"
+    },
+    "primeape": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "primeape",
+      "sourceFormKey": "mankey",
+      "targetFormKey": "primeape"
+    },
+    "prinplup": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "prinplup",
+      "sourceFormKey": "piplup",
+      "targetFormKey": "prinplup"
+    },
+    "probopass": {
+      "canonicalTriggers": [
+        "level-up",
+        "use-item"
+      ],
+      "id": "probopass",
+      "sourceFormKey": "nosepass",
+      "targetFormKey": "probopass"
+    },
+    "pupitar": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "pupitar",
+      "sourceFormKey": "larvitar",
+      "targetFormKey": "pupitar"
+    },
+    "purugly": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "purugly",
+      "sourceFormKey": "glameow",
+      "targetFormKey": "purugly"
+    },
+    "pyroar": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "pyroar",
+      "sourceFormKey": "litleo",
+      "targetFormKey": "pyroar"
+    },
+    "quagsire": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "quagsire",
+      "sourceFormKey": "wooper",
+      "targetFormKey": "quagsire"
+    },
+    "quaquaval": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "quaquaval",
+      "sourceFormKey": "quaxwell",
+      "targetFormKey": "quaquaval"
+    },
+    "quaxwell": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "quaxwell",
+      "sourceFormKey": "quaxly",
+      "targetFormKey": "quaxwell"
+    },
+    "quilava": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "quilava",
+      "sourceFormKey": "cyndaquil",
+      "targetFormKey": "quilava"
+    },
+    "quilladin": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "quilladin",
+      "sourceFormKey": "chespin",
+      "targetFormKey": "quilladin"
+    },
+    "raboot": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "raboot",
+      "sourceFormKey": "scorbunny",
+      "targetFormKey": "raboot"
+    },
+    "rabsca": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "rabsca",
+      "sourceFormKey": "rellor",
+      "targetFormKey": "rabsca"
+    },
+    "raichu": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "raichu",
+      "sourceFormKey": "pikachu",
+      "targetFormKey": "raichu"
+    },
+    "raichu-alola": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "raichu-alola",
+      "sourceFormKey": "pikachu",
+      "targetFormKey": "raichu-alola"
+    },
+    "rampardos": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "rampardos",
+      "sourceFormKey": "cranidos",
+      "targetFormKey": "rampardos"
+    },
+    "rapidash": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "rapidash",
+      "sourceFormKey": "ponyta",
+      "targetFormKey": "rapidash"
+    },
+    "rapidash-galar": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "rapidash-galar",
+      "sourceFormKey": "ponyta-galar",
+      "targetFormKey": "rapidash-galar"
+    },
+    "raticate": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "raticate",
+      "sourceFormKey": "rattata",
+      "targetFormKey": "raticate"
+    },
+    "raticate-alola": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "raticate-alola",
+      "sourceFormKey": "rattata-alola",
+      "targetFormKey": "raticate-alola"
+    },
+    "reuniclus": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "reuniclus",
+      "sourceFormKey": "duosion",
+      "targetFormKey": "reuniclus"
+    },
+    "revavroom": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "revavroom",
+      "sourceFormKey": "varoom",
+      "targetFormKey": "revavroom"
+    },
+    "rhydon": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "rhydon",
+      "sourceFormKey": "rhyhorn",
+      "targetFormKey": "rhydon"
+    },
+    "rhyperior": {
+      "canonicalTriggers": [
+        "trade",
+        "use-item"
+      ],
+      "id": "rhyperior",
+      "sourceFormKey": "rhydon",
+      "targetFormKey": "rhyperior"
+    },
+    "ribombee": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "ribombee",
+      "sourceFormKey": "cutiefly",
+      "targetFormKey": "ribombee"
+    },
+    "rillaboom": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "rillaboom",
+      "sourceFormKey": "thwackey",
+      "targetFormKey": "rillaboom"
+    },
+    "roselia": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "roselia",
+      "sourceFormKey": "budew",
+      "targetFormKey": "roselia"
+    },
+    "roserade": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "roserade",
+      "sourceFormKey": "roselia",
+      "targetFormKey": "roserade"
+    },
+    "runerigus": {
+      "canonicalTriggers": [
+        "take-damage"
+      ],
+      "id": "runerigus",
+      "sourceFormKey": "yamask-galar",
+      "targetFormKey": "runerigus"
+    },
+    "salamence": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "salamence",
+      "sourceFormKey": "shelgon",
+      "targetFormKey": "salamence"
+    },
+    "salazzle": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "salazzle",
+      "sourceFormKey": "salandit",
+      "targetFormKey": "salazzle"
+    },
+    "samurott": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "samurott",
+      "sourceFormKey": "dewott",
+      "targetFormKey": "samurott"
+    },
+    "samurott-hisui": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "samurott-hisui",
+      "sourceFormKey": "dewott",
+      "targetFormKey": "samurott-hisui"
+    },
+    "sandaconda": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "sandaconda",
+      "sourceFormKey": "silicobra",
+      "targetFormKey": "sandaconda"
+    },
+    "sandslash": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "sandslash",
+      "sourceFormKey": "sandshrew",
+      "targetFormKey": "sandslash"
+    },
+    "sandslash-alola": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "sandslash-alola",
+      "sourceFormKey": "sandshrew-alola",
+      "targetFormKey": "sandslash-alola"
+    },
+    "sawsbuck": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "sawsbuck",
+      "sourceFormKey": "deerling",
+      "targetFormKey": "sawsbuck"
+    },
+    "sceptile": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "sceptile",
+      "sourceFormKey": "grovyle",
+      "targetFormKey": "sceptile"
+    },
+    "scizor": {
+      "canonicalTriggers": [
+        "trade",
+        "use-item"
+      ],
+      "id": "scizor",
+      "sourceFormKey": "scyther",
+      "targetFormKey": "scizor"
+    },
+    "scolipede": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "scolipede",
+      "sourceFormKey": "whirlipede",
+      "targetFormKey": "scolipede"
+    },
+    "scovillain": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "scovillain",
+      "sourceFormKey": "capsakid",
+      "targetFormKey": "scovillain"
+    },
+    "scrafty": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "scrafty",
+      "sourceFormKey": "scraggy",
+      "targetFormKey": "scrafty"
+    },
+    "seadra": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "seadra",
+      "sourceFormKey": "horsea",
+      "targetFormKey": "seadra"
+    },
+    "seaking": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "seaking",
+      "sourceFormKey": "goldeen",
+      "targetFormKey": "seaking"
+    },
+    "sealeo": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "sealeo",
+      "sourceFormKey": "spheal",
+      "targetFormKey": "sealeo"
+    },
+    "seismitoad": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "seismitoad",
+      "sourceFormKey": "palpitoad",
+      "targetFormKey": "seismitoad"
+    },
+    "serperior": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "serperior",
+      "sourceFormKey": "servine",
+      "targetFormKey": "serperior"
+    },
+    "servine": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "servine",
+      "sourceFormKey": "snivy",
+      "targetFormKey": "servine"
+    },
+    "sharpedo": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "sharpedo",
+      "sourceFormKey": "carvanha",
+      "targetFormKey": "sharpedo"
+    },
+    "shedinja": {
+      "canonicalTriggers": [
+        "shed"
+      ],
+      "id": "shedinja",
+      "sourceFormKey": "nincada",
+      "targetFormKey": "shedinja"
+    },
+    "shelgon": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "shelgon",
+      "sourceFormKey": "bagon",
+      "targetFormKey": "shelgon"
+    },
+    "shiftry": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "shiftry",
+      "sourceFormKey": "nuzleaf",
+      "targetFormKey": "shiftry"
+    },
+    "shiinotic": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "shiinotic",
+      "sourceFormKey": "morelull",
+      "targetFormKey": "shiinotic"
+    },
+    "silcoon": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "silcoon",
+      "sourceFormKey": "wurmple",
+      "targetFormKey": "silcoon"
+    },
+    "silvally": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "silvally",
+      "sourceFormKey": "type-null",
+      "targetFormKey": "silvally"
+    },
+    "simipour": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "simipour",
+      "sourceFormKey": "panpour",
+      "targetFormKey": "simipour"
+    },
+    "simisage": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "simisage",
+      "sourceFormKey": "pansage",
+      "targetFormKey": "simisage"
+    },
+    "simisear": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "simisear",
+      "sourceFormKey": "pansear",
+      "targetFormKey": "simisear"
+    },
+    "sinistcha": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "sinistcha",
+      "sourceFormKey": "poltchageist",
+      "targetFormKey": "sinistcha"
+    },
+    "sirfetchd": {
+      "canonicalTriggers": [
+        "three-critical-hits"
+      ],
+      "id": "sirfetchd",
+      "sourceFormKey": "farfetchd-galar",
+      "targetFormKey": "sirfetchd"
+    },
+    "skeledirge": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "skeledirge",
+      "sourceFormKey": "crocalor",
+      "targetFormKey": "skeledirge"
+    },
+    "skiploom": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "skiploom",
+      "sourceFormKey": "hoppip",
+      "targetFormKey": "skiploom"
+    },
+    "skuntank": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "skuntank",
+      "sourceFormKey": "stunky",
+      "targetFormKey": "skuntank"
+    },
+    "slaking": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "slaking",
+      "sourceFormKey": "vigoroth",
+      "targetFormKey": "slaking"
+    },
+    "sliggoo": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "sliggoo",
+      "sourceFormKey": "goomy",
+      "targetFormKey": "sliggoo"
+    },
+    "sliggoo-hisui": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "sliggoo-hisui",
+      "sourceFormKey": "goomy",
+      "targetFormKey": "sliggoo-hisui"
+    },
+    "slowbro": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "slowbro",
+      "sourceFormKey": "slowpoke",
+      "targetFormKey": "slowbro"
+    },
+    "slowbro-galar": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "slowbro-galar",
+      "sourceFormKey": "slowpoke-galar",
+      "targetFormKey": "slowbro-galar"
+    },
+    "slowking": {
+      "canonicalTriggers": [
+        "trade"
+      ],
+      "id": "slowking",
+      "sourceFormKey": "slowpoke",
+      "targetFormKey": "slowking"
+    },
+    "slowking-galar": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "slowking-galar",
+      "sourceFormKey": "slowpoke-galar",
+      "targetFormKey": "slowking-galar"
+    },
+    "slurpuff": {
+      "canonicalTriggers": [
+        "trade"
+      ],
+      "id": "slurpuff",
+      "sourceFormKey": "swirlix",
+      "targetFormKey": "slurpuff"
+    },
+    "sneasler": {
+      "canonicalTriggers": [
+        "level-up",
+        "use-item"
+      ],
+      "id": "sneasler",
+      "sourceFormKey": "sneasel-hisui",
+      "targetFormKey": "sneasler"
+    },
+    "snorlax": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "snorlax",
+      "sourceFormKey": "munchlax",
+      "targetFormKey": "snorlax"
+    },
+    "solgaleo": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "solgaleo",
+      "sourceFormKey": "cosmoem",
+      "targetFormKey": "solgaleo"
+    },
+    "spewpa": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "spewpa",
+      "sourceFormKey": "scatterbug",
+      "targetFormKey": "spewpa"
+    },
+    "spidops": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "spidops",
+      "sourceFormKey": "tarountula",
+      "targetFormKey": "spidops"
+    },
+    "staraptor": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "staraptor",
+      "sourceFormKey": "staravia",
+      "targetFormKey": "staraptor"
+    },
+    "staravia": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "staravia",
+      "sourceFormKey": "starly",
+      "targetFormKey": "staravia"
+    },
+    "starmie": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "starmie",
+      "sourceFormKey": "staryu",
+      "targetFormKey": "starmie"
+    },
+    "steelix": {
+      "canonicalTriggers": [
+        "trade",
+        "use-item"
+      ],
+      "id": "steelix",
+      "sourceFormKey": "onix",
+      "targetFormKey": "steelix"
+    },
+    "steenee": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "steenee",
+      "sourceFormKey": "bounsweet",
+      "targetFormKey": "steenee"
+    },
+    "stoutland": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "stoutland",
+      "sourceFormKey": "herdier",
+      "targetFormKey": "stoutland"
+    },
+    "sudowoodo": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "sudowoodo",
+      "sourceFormKey": "bonsly",
+      "targetFormKey": "sudowoodo"
+    },
+    "sunflora": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "sunflora",
+      "sourceFormKey": "sunkern",
+      "targetFormKey": "sunflora"
+    },
+    "swadloon": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "swadloon",
+      "sourceFormKey": "sewaddle",
+      "targetFormKey": "swadloon"
+    },
+    "swalot": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "swalot",
+      "sourceFormKey": "gulpin",
+      "targetFormKey": "swalot"
+    },
+    "swampert": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "swampert",
+      "sourceFormKey": "marshtomp",
+      "targetFormKey": "swampert"
+    },
+    "swanna": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "swanna",
+      "sourceFormKey": "ducklett",
+      "targetFormKey": "swanna"
+    },
+    "swellow": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "swellow",
+      "sourceFormKey": "taillow",
+      "targetFormKey": "swellow"
+    },
+    "swoobat": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "swoobat",
+      "sourceFormKey": "woobat",
+      "targetFormKey": "swoobat"
+    },
+    "sylveon": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "sylveon",
+      "sourceFormKey": "eevee",
+      "targetFormKey": "sylveon"
+    },
+    "talonflame": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "talonflame",
+      "sourceFormKey": "fletchinder",
+      "targetFormKey": "talonflame"
+    },
+    "tangrowth": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "tangrowth",
+      "sourceFormKey": "tangela",
+      "targetFormKey": "tangrowth"
+    },
+    "tentacruel": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "tentacruel",
+      "sourceFormKey": "tentacool",
+      "targetFormKey": "tentacruel"
+    },
+    "thievul": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "thievul",
+      "sourceFormKey": "nickit",
+      "targetFormKey": "thievul"
+    },
+    "thwackey": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "thwackey",
+      "sourceFormKey": "grookey",
+      "targetFormKey": "thwackey"
+    },
+    "tinkaton": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "tinkaton",
+      "sourceFormKey": "tinkatuff",
+      "targetFormKey": "tinkaton"
+    },
+    "tinkatuff": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "tinkatuff",
+      "sourceFormKey": "tinkatink",
+      "targetFormKey": "tinkatuff"
+    },
+    "toedscruel": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "toedscruel",
+      "sourceFormKey": "toedscool",
+      "targetFormKey": "toedscruel"
+    },
+    "togekiss": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "togekiss",
+      "sourceFormKey": "togetic",
+      "targetFormKey": "togekiss"
+    },
+    "togetic": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "togetic",
+      "sourceFormKey": "togepi",
+      "targetFormKey": "togetic"
+    },
+    "torracat": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "torracat",
+      "sourceFormKey": "litten",
+      "targetFormKey": "torracat"
+    },
+    "torterra": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "torterra",
+      "sourceFormKey": "grotle",
+      "targetFormKey": "torterra"
+    },
+    "toucannon": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "toucannon",
+      "sourceFormKey": "trumbeak",
+      "targetFormKey": "toucannon"
+    },
+    "toxapex": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "toxapex",
+      "sourceFormKey": "mareanie",
+      "targetFormKey": "toxapex"
+    },
+    "toxicroak": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "toxicroak",
+      "sourceFormKey": "croagunk",
+      "targetFormKey": "toxicroak"
+    },
+    "toxtricity": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "toxtricity",
+      "sourceFormKey": "toxel",
+      "targetFormKey": "toxtricity"
+    },
+    "toxtricity-low-key": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "toxtricity-low-key",
+      "sourceFormKey": "toxel",
+      "targetFormKey": "toxtricity-low-key"
+    },
+    "tranquill": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "tranquill",
+      "sourceFormKey": "pidove",
+      "targetFormKey": "tranquill"
+    },
+    "trevenant": {
+      "canonicalTriggers": [
+        "trade"
+      ],
+      "id": "trevenant",
+      "sourceFormKey": "phantump",
+      "targetFormKey": "trevenant"
+    },
+    "trumbeak": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "trumbeak",
+      "sourceFormKey": "pikipek",
+      "targetFormKey": "trumbeak"
+    },
+    "tsareena": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "tsareena",
+      "sourceFormKey": "steenee",
+      "targetFormKey": "tsareena"
+    },
+    "typhlosion": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "typhlosion",
+      "sourceFormKey": "quilava",
+      "targetFormKey": "typhlosion"
+    },
+    "typhlosion-hisui": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "typhlosion-hisui",
+      "sourceFormKey": "quilava",
+      "targetFormKey": "typhlosion-hisui"
+    },
+    "tyranitar": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "tyranitar",
+      "sourceFormKey": "pupitar",
+      "targetFormKey": "tyranitar"
+    },
+    "tyrantrum": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "tyrantrum",
+      "sourceFormKey": "tyrunt",
+      "targetFormKey": "tyrantrum"
+    },
+    "umbreon": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "umbreon",
+      "sourceFormKey": "eevee",
+      "targetFormKey": "umbreon"
+    },
+    "unfezant": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "unfezant",
+      "sourceFormKey": "tranquill",
+      "targetFormKey": "unfezant"
+    },
+    "ursaluna": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "ursaluna",
+      "sourceFormKey": "ursaring",
+      "targetFormKey": "ursaluna"
+    },
+    "ursaring": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "ursaring",
+      "sourceFormKey": "teddiursa",
+      "targetFormKey": "ursaring"
+    },
+    "urshifu": {
+      "canonicalTriggers": [
+        "tower-of-darkness",
+        "use-item"
+      ],
+      "id": "urshifu",
+      "sourceFormKey": "kubfu",
+      "targetFormKey": "urshifu"
+    },
+    "urshifu-rapid-strike": {
+      "canonicalTriggers": [
+        "tower-of-waters",
+        "use-item"
+      ],
+      "id": "urshifu-rapid-strike",
+      "sourceFormKey": "kubfu",
+      "targetFormKey": "urshifu-rapid-strike"
+    },
+    "vanillish": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "vanillish",
+      "sourceFormKey": "vanillite",
+      "targetFormKey": "vanillish"
+    },
+    "vanilluxe": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "vanilluxe",
+      "sourceFormKey": "vanillish",
+      "targetFormKey": "vanilluxe"
+    },
+    "vaporeon": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "vaporeon",
+      "sourceFormKey": "eevee",
+      "targetFormKey": "vaporeon"
+    },
+    "venomoth": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "venomoth",
+      "sourceFormKey": "venonat",
+      "targetFormKey": "venomoth"
+    },
+    "venusaur": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "venusaur",
+      "sourceFormKey": "ivysaur",
+      "targetFormKey": "venusaur"
+    },
+    "vespiquen": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "vespiquen",
+      "sourceFormKey": "combee",
+      "targetFormKey": "vespiquen"
+    },
+    "vibrava": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "vibrava",
+      "sourceFormKey": "trapinch",
+      "targetFormKey": "vibrava"
+    },
+    "victreebel": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "victreebel",
+      "sourceFormKey": "weepinbell",
+      "targetFormKey": "victreebel"
+    },
+    "vigoroth": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "vigoroth",
+      "sourceFormKey": "slakoth",
+      "targetFormKey": "vigoroth"
+    },
+    "vikavolt": {
+      "canonicalTriggers": [
+        "level-up",
+        "use-item"
+      ],
+      "id": "vikavolt",
+      "sourceFormKey": "charjabug",
+      "targetFormKey": "vikavolt"
+    },
+    "vileplume": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "vileplume",
+      "sourceFormKey": "gloom",
+      "targetFormKey": "vileplume"
+    },
+    "vivillon": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "vivillon",
+      "sourceFormKey": "spewpa",
+      "targetFormKey": "vivillon"
+    },
+    "volcarona": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "volcarona",
+      "sourceFormKey": "larvesta",
+      "targetFormKey": "volcarona"
+    },
+    "wailord": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "wailord",
+      "sourceFormKey": "wailmer",
+      "targetFormKey": "wailord"
+    },
+    "walrein": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "walrein",
+      "sourceFormKey": "sealeo",
+      "targetFormKey": "walrein"
+    },
+    "wartortle": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "wartortle",
+      "sourceFormKey": "squirtle",
+      "targetFormKey": "wartortle"
+    },
+    "watchog": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "watchog",
+      "sourceFormKey": "patrat",
+      "targetFormKey": "watchog"
+    },
+    "weavile": {
+      "canonicalTriggers": [
+        "level-up",
+        "use-item"
+      ],
+      "id": "weavile",
+      "sourceFormKey": "sneasel",
+      "targetFormKey": "weavile"
+    },
+    "weepinbell": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "weepinbell",
+      "sourceFormKey": "bellsprout",
+      "targetFormKey": "weepinbell"
+    },
+    "weezing": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "weezing",
+      "sourceFormKey": "koffing",
+      "targetFormKey": "weezing"
+    },
+    "weezing-galar": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "weezing-galar",
+      "sourceFormKey": "koffing",
+      "targetFormKey": "weezing-galar"
+    },
+    "whimsicott": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "whimsicott",
+      "sourceFormKey": "cottonee",
+      "targetFormKey": "whimsicott"
+    },
+    "whirlipede": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "whirlipede",
+      "sourceFormKey": "venipede",
+      "targetFormKey": "whirlipede"
+    },
+    "whiscash": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "whiscash",
+      "sourceFormKey": "barboach",
+      "targetFormKey": "whiscash"
+    },
+    "wigglytuff": {
+      "canonicalTriggers": [
+        "use-item"
+      ],
+      "id": "wigglytuff",
+      "sourceFormKey": "jigglypuff",
+      "targetFormKey": "wigglytuff"
+    },
+    "wobbuffet": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "wobbuffet",
+      "sourceFormKey": "wynaut",
+      "targetFormKey": "wobbuffet"
+    },
+    "wormadam": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "wormadam",
+      "sourceFormKey": "burmy",
+      "targetFormKey": "wormadam"
+    },
+    "wormadam-sandy": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "wormadam-sandy",
+      "sourceFormKey": "burmy",
+      "targetFormKey": "wormadam-sandy"
+    },
+    "wormadam-trash": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "wormadam-trash",
+      "sourceFormKey": "burmy",
+      "targetFormKey": "wormadam-trash"
+    },
+    "wugtrio": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "wugtrio",
+      "sourceFormKey": "wiglett",
+      "targetFormKey": "wugtrio"
+    },
+    "wyrdeer": {
+      "canonicalTriggers": [
+        "agile-style-move"
+      ],
+      "id": "wyrdeer",
+      "sourceFormKey": "stantler",
+      "targetFormKey": "wyrdeer"
+    },
+    "xatu": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "xatu",
+      "sourceFormKey": "natu",
+      "targetFormKey": "xatu"
+    },
+    "yanmega": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "yanmega",
+      "sourceFormKey": "yanma",
+      "targetFormKey": "yanmega"
+    },
+    "zebstrika": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "zebstrika",
+      "sourceFormKey": "blitzle",
+      "targetFormKey": "zebstrika"
+    },
+    "zoroark": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "zoroark",
+      "sourceFormKey": "zorua",
+      "targetFormKey": "zoroark"
+    },
+    "zoroark-hisui": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "zoroark-hisui",
+      "sourceFormKey": "zorua-hisui",
+      "targetFormKey": "zoroark-hisui"
+    },
+    "zweilous": {
+      "canonicalTriggers": [
+        "level-up"
+      ],
+      "id": "zweilous",
+      "sourceFormKey": "deino",
+      "targetFormKey": "zweilous"
+    }
+  },
+  "schemaVersion": 1
+}

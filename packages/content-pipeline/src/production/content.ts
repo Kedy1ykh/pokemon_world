@@ -7,6 +7,8 @@ import {
   BASE_TABLE_FAMILY_IDS,
   BATTLE_RULES_ID,
   CONTENT_FORMAT_VERSION,
+  EVOLUTION_FAMILY_ID,
+  EVOLUTION_GRAPH_FAMILY_ID,
   FORM_FAMILY_ID,
   GLASSHOUSE_EXHIBIT_FAMILY_ID,
   HABITAT_FAMILY_ID,
@@ -25,6 +27,7 @@ import {
   ZONE_FAMILY_ID,
   abilityRecordSchema,
   battleRulesSchema,
+  canonicalEvolutionGraphRecordSchema,
   canonicalJson,
   computeContentVersion,
   contentHashDigest,
@@ -66,11 +69,14 @@ import {
   loadEncounterDesign,
   validateEncounterFacts,
 } from './encounters';
+import { validateEvolutionFacts } from './evolutions';
 import { productionReport, type ProductionCounts, type ProductionReport } from './report';
 import {
   abilitiesDesignFileSchema,
   battleRulesDesignFileSchema,
   canonicalAbilitiesFileSchema,
+  canonicalEvolutionFactsFileSchema,
+  canonicalEvolutionGraphFileSchema,
   canonicalFormsFileSchema,
   canonicalItemsFileSchema,
   canonicalLearnsetsFileSchema,
@@ -87,6 +93,7 @@ import {
   crosswalkNaturesFileSchema,
   crosswalkSpeciesFileSchema,
   crosswalkTypesFileSchema,
+  evolutionsDesignFileSchema,
   formsDesignFileSchema,
   itemEconomyDesignFileSchema,
   itemsDesignFileSchema,
@@ -96,6 +103,8 @@ import {
   rosterDesignFileSchema,
   typesDesignFileSchema,
   type AbilitiesDesignFile,
+  type CanonicalEvolutionFactsFile,
+  type EvolutionsDesignFile,
   type FormsDesignFile,
   type ItemEconomyDesignFile,
   type ItemsDesignFile,
@@ -290,6 +299,12 @@ const CANONICAL_FAMILIES: readonly CanonicalFamilyDefinition[] = [
     },
   },
   {
+    family: EVOLUTION_GRAPH_FAMILY_ID,
+    files: ['canonical/evolution-graph.json'],
+    envelopeSchema: canonicalEvolutionGraphFileSchema,
+    recordSchema: canonicalEvolutionGraphRecordSchema,
+  },
+  {
     family: LEARNSET_FAMILY_ID,
     files: canonicalGenerationFiles('learnsets'),
     envelopeSchema: canonicalLearnsetsFileSchema,
@@ -324,6 +339,7 @@ interface LoadedProductionContent {
   designForms: FormsDesignFile | null;
   designItems: ItemsDesignFile | null;
   designItemEconomy: ItemEconomyDesignFile | null;
+  designEvolutions: EvolutionsDesignFile | null;
 }
 
 interface BundlePlan {
@@ -711,6 +727,30 @@ function loadCanonicalFamilies(
   return { families: canonical, recordSources, recordGenerations };
 }
 
+function loadCanonicalEvolutionFacts(
+  contentDir: string,
+  issues: ValidationIssue[],
+): CanonicalEvolutionFactsFile | null {
+  const filePath = path.join(contentDir, 'canonical/evolutions.json');
+  if (!existsSync(filePath)) {
+    issues.push(
+      validationIssue(
+        'EVOLUTION-CANONICAL-MISSING',
+        'canonical/evolutions.json',
+        'The retained canonical evolution facts are required for provenance and cross-checking.',
+      ),
+    );
+    return null;
+  }
+  return loadJsonFile({
+    filePath,
+    location: 'canonical/evolutions.json',
+    schema: canonicalEvolutionFactsFileSchema,
+    schemaCode: 'CONTENT-SCHEMA',
+    issues,
+  });
+}
+
 function loadDesign(
   contentDir: string,
   issues: ValidationIssue[],
@@ -722,6 +762,7 @@ function loadDesign(
   designForms: FormsDesignFile | null;
   designItems: ItemsDesignFile | null;
   designItemEconomy: ItemEconomyDesignFile | null;
+  designEvolutions: EvolutionsDesignFile | null;
   battleRulesFamily: FamilyRecords | null;
   itemEconomyFamily: FamilyRecords | null;
 } {
@@ -786,6 +827,25 @@ function loadDesign(
     schemaCode: 'CONTENT-SCHEMA',
     issues,
   });
+  let designEvolutions: EvolutionsDesignFile | null = null;
+  const designEvolutionsPath = path.join(contentDir, 'design/evolutions.json');
+  if (existsSync(designEvolutionsPath)) {
+    designEvolutions = loadJsonFile({
+      filePath: designEvolutionsPath,
+      location: 'design/evolutions.json',
+      schema: evolutionsDesignFileSchema,
+      schemaCode: 'CONTENT-SCHEMA',
+      issues,
+    });
+  } else {
+    issues.push(
+      validationIssue(
+        'EVOLUTION-DESIGN-MISSING',
+        'design/evolutions.json',
+        'The design evolution outcomes file is required; it carries the offline evolution table.',
+      ),
+    );
+  }
   const battleRulesFile = loadJsonFile({
     filePath: path.join(contentDir, 'design/battle-rules.json'),
     location: 'design/battle-rules.json',
@@ -847,6 +907,7 @@ function loadDesign(
     designForms,
     designItems,
     designItemEconomy,
+    designEvolutions,
     battleRulesFamily,
     itemEconomyFamily,
   };
@@ -3670,9 +3731,11 @@ function loadProductionContent(
     designForms,
     designItems,
     designItemEconomy,
+    designEvolutions,
     battleRulesFamily,
     itemEconomyFamily,
   } = loadDesign(contentDir, issues);
+  const canonicalEvolutionFacts = loadCanonicalEvolutionFacts(contentDir, issues);
   const encounterDesign = loadEncounterDesign(contentDir, issues);
 
   const merged = new Map(canonical);
@@ -3681,6 +3744,28 @@ function loadProductionContent(
   }
   if (itemEconomyFamily) {
     merged.set(ITEM_ECONOMY_FAMILY_ID, itemEconomyFamily);
+  }
+  if (designEvolutions) {
+    const evolutionRecords: Record<string, Record<string, unknown>> = {};
+    designEvolutions.records.forEach((record, index) => {
+      if (evolutionRecords[record.id] !== undefined) {
+        issues.push(
+          validationIssue(
+            'EVOLUTION-DUPLICATE-ID',
+            `design/evolutions.json.records[${index}].id`,
+            `Duplicate evolution outcome id "${record.id}".`,
+            'unique outcome id',
+            record.id,
+          ),
+        );
+        return;
+      }
+      evolutionRecords[record.id] = record as unknown as Record<string, unknown>;
+    });
+    merged.set(EVOLUTION_FAMILY_ID, {
+      schemaVersion: designEvolutions.schemaVersion,
+      records: evolutionRecords,
+    });
   }
   for (const [familyId, family] of encounterDesign.families) {
     merged.set(familyId, family);
@@ -3733,6 +3818,14 @@ function loadProductionContent(
   );
   validateItemFacts(families, designItems, designItemEconomy, itemCrosswalk, issues);
   validateEncounterFacts(families, encounterDesign, designForms, issues);
+  validateEvolutionFacts(
+    families,
+    designEvolutions,
+    canonicalEvolutionFacts,
+    designForms,
+    designItems,
+    issues,
+  );
 
   counts.types = Object.keys(merged.get(BASE_TABLE_FAMILY_IDS.types)?.records ?? {}).length;
   counts.typeChartRows = Object.keys(
@@ -3749,6 +3842,10 @@ function loadProductionContent(
   counts.forms = Object.keys(merged.get(FORM_FAMILY_ID)?.records ?? {}).length;
   counts.learnsets = Object.keys(
     merged.get(LEARNSET_FAMILY_ID)?.records ?? {},
+  ).length;
+  counts.evolutionOutcomes = designEvolutions?.records.length ?? 0;
+  counts.evolutionGraphEdges = Object.keys(
+    merged.get(EVOLUTION_GRAPH_FAMILY_ID)?.records ?? {},
   ).length;
   const itemRecords = merged.get(ITEM_FAMILY_ID)?.records ?? {};
   const economyRecords = merged.get(ITEM_ECONOMY_FAMILY_ID)?.records ?? {};
@@ -3826,6 +3923,7 @@ function loadProductionContent(
     designForms,
     designItems,
     designItemEconomy,
+    designEvolutions,
   };
 }
 
