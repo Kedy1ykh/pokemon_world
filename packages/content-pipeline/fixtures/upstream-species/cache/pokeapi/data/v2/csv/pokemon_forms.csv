@@ -1,0 +1,6 @@
+id,identifier,form_identifier,pokemon_id,introduced_in_version_group_id,is_default,is_battle_only,is_mega,form_order,order
+678,meowstic-male,male,678,15,1,0,0,1,981
+10067,darmanitan-zen,zen,10017,11,1,1,0,2,747
+10124,meowstic-female,female,10025,15,1,0,0,2,982
+10336,darmanitan-galar-standard,galar-standard,10177,20,1,0,0,3,748
+10337,darmanitan-galar-zen,galar-zen,10178,20,1,1,0,4,749

@@ -445,6 +445,40 @@
       ],
       "weightKg": 5
     },
+    "corsola-galar": {
+      "abilitySlots": [
+        {
+          "abilityId": "weak-armor",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "cursed-body",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:corsola-galar",
+        "dex": "dex:corsola-galar",
+        "overworld": "overworld:corsola-galar"
+      },
+      "baseStats": {
+        "atk": 55,
+        "def": 100,
+        "hp": 60,
+        "spa": 65,
+        "spd": 100,
+        "spe": 30
+      },
+      "key": "corsola-galar",
+      "label": "Galarian Form",
+      "speciesId": "corsola",
+      "types": [
+        "ghost"
+      ],
+      "weightKg": 0.5
+    },
     "crobat": {
       "abilitySlots": [
         {
@@ -2421,6 +2455,46 @@
       ],
       "weightKg": 3.9
     },
+    "qwilfish-hisui": {
+      "abilitySlots": [
+        {
+          "abilityId": "poison-point",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "swift-swim",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "intimidate",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:qwilfish-hisui",
+        "dex": "dex:qwilfish-hisui",
+        "overworld": "overworld:qwilfish-hisui"
+      },
+      "baseStats": {
+        "atk": 95,
+        "def": 85,
+        "hp": 65,
+        "spa": 55,
+        "spd": 55,
+        "spe": 85
+      },
+      "key": "qwilfish-hisui",
+      "label": "Hisuian Form",
+      "speciesId": "qwilfish",
+      "types": [
+        "dark",
+        "poison"
+      ],
+      "weightKg": 3.9
+    },
     "raikou": {
       "abilitySlots": [
         {
@@ -2733,6 +2807,46 @@
       ],
       "weightKg": 79.5
     },
+    "slowking-galar": {
+      "abilitySlots": [
+        {
+          "abilityId": "curious-medicine",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "own-tempo",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "regenerator",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:slowking-galar",
+        "dex": "dex:slowking-galar",
+        "overworld": "overworld:slowking-galar"
+      },
+      "baseStats": {
+        "atk": 65,
+        "def": 80,
+        "hp": 95,
+        "spa": 110,
+        "spd": 110,
+        "spe": 30
+      },
+      "key": "slowking-galar",
+      "label": "Galarian Form",
+      "speciesId": "slowking",
+      "types": [
+        "poison",
+        "psychic"
+      ],
+      "weightKg": 79.5
+    },
     "slugma": {
       "abilitySlots": [
         {
@@ -2890,6 +3004,46 @@
         "ice"
       ],
       "weightKg": 28
+    },
+    "sneasel-hisui": {
+      "abilitySlots": [
+        {
+          "abilityId": "inner-focus",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "keen-eye",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "pickpocket",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:sneasel-hisui",
+        "dex": "dex:sneasel-hisui",
+        "overworld": "overworld:sneasel-hisui"
+      },
+      "baseStats": {
+        "atk": 95,
+        "def": 55,
+        "hp": 55,
+        "spa": 35,
+        "spd": 75,
+        "spe": 115
+      },
+      "key": "sneasel-hisui",
+      "label": "Hisuian Form",
+      "speciesId": "sneasel",
+      "types": [
+        "fighting",
+        "poison"
+      ],
+      "weightKg": 27
     },
     "snubbull": {
       "abilitySlots": [
@@ -3426,6 +3580,41 @@
       ],
       "weightKg": 79.5
     },
+    "typhlosion-hisui": {
+      "abilitySlots": [
+        {
+          "abilityId": "blaze",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "frisk",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:typhlosion-hisui",
+        "dex": "dex:typhlosion-hisui",
+        "overworld": "overworld:typhlosion-hisui"
+      },
+      "baseStats": {
+        "atk": 84,
+        "def": 78,
+        "hp": 73,
+        "spa": 119,
+        "spd": 85,
+        "spe": 95
+      },
+      "key": "typhlosion-hisui",
+      "label": "Hisuian Form",
+      "speciesId": "typhlosion",
+      "types": [
+        "fire",
+        "ghost"
+      ],
+      "weightKg": 69.8
+    },
     "tyranitar": {
       "abilitySlots": [
         {
@@ -3675,6 +3864,46 @@
         "ground"
       ],
       "weightKg": 8.5
+    },
+    "wooper-paldea": {
+      "abilitySlots": [
+        {
+          "abilityId": "poison-point",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "water-absorb",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "unaware",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:wooper-paldea",
+        "dex": "dex:wooper-paldea",
+        "overworld": "overworld:wooper-paldea"
+      },
+      "baseStats": {
+        "atk": 45,
+        "def": 45,
+        "hp": 55,
+        "spa": 25,
+        "spd": 25,
+        "spe": 15
+      },
+      "key": "wooper-paldea",
+      "label": "Paldean Form",
+      "speciesId": "wooper",
+      "types": [
+        "poison",
+        "ground"
+      ],
+      "weightKg": 11
     },
     "xatu": {
       "abilitySlots": [

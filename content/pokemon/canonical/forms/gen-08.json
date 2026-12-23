@@ -295,6 +295,18 @@
         "spd": 75,
         "spe": 78
       },
+      "genderOverrides": {
+        "female": {
+          "baseStats": {
+            "atk": 92,
+            "def": 65,
+            "hp": 120,
+            "spa": 100,
+            "spd": 75,
+            "spe": 78
+          }
+        }
+      },
       "key": "basculegion",
       "label": "Basculegion",
       "speciesId": "basculegion",
@@ -770,6 +782,66 @@
       },
       "key": "cramorant",
       "label": "Cramorant",
+      "speciesId": "cramorant",
+      "types": [
+        "flying",
+        "water"
+      ],
+      "weightKg": 18
+    },
+    "cramorant-gorging": {
+      "abilitySlots": [
+        {
+          "abilityId": "gulp-missile",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:cramorant-gorging",
+        "dex": "dex:cramorant-gorging",
+        "overworld": "overworld:cramorant-gorging"
+      },
+      "baseStats": {
+        "atk": 85,
+        "def": 55,
+        "hp": 70,
+        "spa": 85,
+        "spd": 95,
+        "spe": 85
+      },
+      "key": "cramorant-gorging",
+      "label": "Gorging Form",
+      "speciesId": "cramorant",
+      "types": [
+        "flying",
+        "water"
+      ],
+      "weightKg": 18
+    },
+    "cramorant-gulping": {
+      "abilitySlots": [
+        {
+          "abilityId": "gulp-missile",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:cramorant-gulping",
+        "dex": "dex:cramorant-gulping",
+        "overworld": "overworld:cramorant-gulping"
+      },
+      "baseStats": {
+        "atk": 85,
+        "def": 55,
+        "hp": 70,
+        "spa": 85,
+        "spd": 95,
+        "spe": 85
+      },
+      "key": "cramorant-gulping",
+      "label": "Gulping Form",
       "speciesId": "cramorant",
       "types": [
         "flying",
@@ -1267,6 +1339,35 @@
       ],
       "weightKg": 89
     },
+    "eiscue-noice": {
+      "abilitySlots": [
+        {
+          "abilityId": "ice-face",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:eiscue-noice",
+        "dex": "dex:eiscue-noice",
+        "overworld": "overworld:eiscue-noice"
+      },
+      "baseStats": {
+        "atk": 80,
+        "def": 70,
+        "hp": 75,
+        "spa": 65,
+        "spd": 50,
+        "spe": 130
+      },
+      "key": "eiscue-noice",
+      "label": "Noice Face",
+      "speciesId": "eiscue",
+      "types": [
+        "ice"
+      ],
+      "weightKg": 89
+    },
     "eldegoss": {
       "abilitySlots": [
         {
@@ -1334,6 +1435,36 @@
       },
       "key": "enamorus",
       "label": "Enamorus",
+      "speciesId": "enamorus",
+      "types": [
+        "fairy",
+        "flying"
+      ],
+      "weightKg": 48
+    },
+    "enamorus-therian": {
+      "abilitySlots": [
+        {
+          "abilityId": "overcoat",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:enamorus-therian",
+        "dex": "dex:enamorus-therian",
+        "overworld": "overworld:enamorus-therian"
+      },
+      "baseStats": {
+        "atk": 115,
+        "def": 110,
+        "hp": 74,
+        "spa": 135,
+        "spd": 100,
+        "spe": 46
+      },
+      "key": "enamorus-therian",
+      "label": "Therian Forme",
       "speciesId": "enamorus",
       "types": [
         "fairy",
@@ -1879,6 +2010,35 @@
         "spd": 95,
         "spe": 95
       },
+      "genderOverrides": {
+        "female": {
+          "abilitySlots": [
+            {
+              "abilityId": "own-tempo",
+              "hidden": false,
+              "slot": 1
+            },
+            {
+              "abilityId": "synchronize",
+              "hidden": false,
+              "slot": 2
+            },
+            {
+              "abilityId": "psychic-surge",
+              "hidden": true,
+              "slot": 3
+            }
+          ],
+          "baseStats": {
+            "atk": 55,
+            "def": 65,
+            "hp": 70,
+            "spa": 95,
+            "spd": 105,
+            "spe": 85
+          }
+        }
+      },
       "key": "indeedee",
       "label": "Indeedee",
       "speciesId": "indeedee",
@@ -2088,6 +2248,36 @@
       },
       "key": "morpeko",
       "label": "Morpeko",
+      "speciesId": "morpeko",
+      "types": [
+        "electric",
+        "dark"
+      ],
+      "weightKg": 3
+    },
+    "morpeko-hangry": {
+      "abilitySlots": [
+        {
+          "abilityId": "hunger-switch",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:morpeko-hangry",
+        "dex": "dex:morpeko-hangry",
+        "overworld": "overworld:morpeko-hangry"
+      },
+      "baseStats": {
+        "atk": 95,
+        "def": 58,
+        "hp": 58,
+        "spa": 70,
+        "spd": 58,
+        "spe": 97
+      },
+      "key": "morpeko-hangry",
+      "label": "Hangry Mode",
       "speciesId": "morpeko",
       "types": [
         "electric",
@@ -3209,6 +3399,46 @@
       ],
       "weightKg": 40
     },
+    "toxtricity-low-key": {
+      "abilitySlots": [
+        {
+          "abilityId": "punk-rock",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "minus",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "technician",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:toxtricity-low-key",
+        "dex": "dex:toxtricity-low-key",
+        "overworld": "overworld:toxtricity-low-key"
+      },
+      "baseStats": {
+        "atk": 98,
+        "def": 70,
+        "hp": 75,
+        "spa": 114,
+        "spd": 70,
+        "spe": 75
+      },
+      "key": "toxtricity-low-key",
+      "label": "Low Key Form",
+      "speciesId": "toxtricity",
+      "types": [
+        "electric",
+        "poison"
+      ],
+      "weightKg": 40
+    },
     "ursaluna": {
       "abilitySlots": [
         {
@@ -3249,6 +3479,36 @@
       ],
       "weightKg": 290
     },
+    "ursaluna-bloodmoon": {
+      "abilitySlots": [
+        {
+          "abilityId": "minds-eye",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:ursaluna-bloodmoon",
+        "dex": "dex:ursaluna-bloodmoon",
+        "overworld": "overworld:ursaluna-bloodmoon"
+      },
+      "baseStats": {
+        "atk": 70,
+        "def": 120,
+        "hp": 113,
+        "spa": 135,
+        "spd": 65,
+        "spe": 52
+      },
+      "key": "ursaluna-bloodmoon",
+      "label": "Bloodmoon",
+      "speciesId": "ursaluna",
+      "types": [
+        "ground",
+        "normal"
+      ],
+      "weightKg": 290
+    },
     "urshifu": {
       "abilitySlots": [
         {
@@ -3276,6 +3536,36 @@
       "types": [
         "fighting",
         "dark"
+      ],
+      "weightKg": 105
+    },
+    "urshifu-rapid-strike": {
+      "abilitySlots": [
+        {
+          "abilityId": "unseen-fist",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:urshifu-rapid-strike",
+        "dex": "dex:urshifu-rapid-strike",
+        "overworld": "overworld:urshifu-rapid-strike"
+      },
+      "baseStats": {
+        "atk": 130,
+        "def": 100,
+        "hp": 100,
+        "spa": 63,
+        "spd": 60,
+        "spe": 97
+      },
+      "key": "urshifu-rapid-strike",
+      "label": "Rapid Strike Style",
+      "speciesId": "urshifu",
+      "types": [
+        "fighting",
+        "water"
       ],
       "weightKg": 105
     },
@@ -3421,6 +3711,36 @@
       ],
       "weightKg": 110
     },
+    "zacian-crowned": {
+      "abilitySlots": [
+        {
+          "abilityId": "intrepid-sword",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:zacian-crowned",
+        "dex": "dex:zacian-crowned",
+        "overworld": "overworld:zacian-crowned"
+      },
+      "baseStats": {
+        "atk": 150,
+        "def": 115,
+        "hp": 92,
+        "spa": 80,
+        "spd": 115,
+        "spe": 148
+      },
+      "key": "zacian-crowned",
+      "label": "Crowned Sword",
+      "speciesId": "zacian",
+      "types": [
+        "fairy",
+        "steel"
+      ],
+      "weightKg": 355
+    },
     "zamazenta": {
       "abilitySlots": [
         {
@@ -3449,6 +3769,36 @@
         "fighting"
       ],
       "weightKg": 210
+    },
+    "zamazenta-crowned": {
+      "abilitySlots": [
+        {
+          "abilityId": "dauntless-shield",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:zamazenta-crowned",
+        "dex": "dex:zamazenta-crowned",
+        "overworld": "overworld:zamazenta-crowned"
+      },
+      "baseStats": {
+        "atk": 120,
+        "def": 140,
+        "hp": 92,
+        "spa": 80,
+        "spd": 140,
+        "spe": 128
+      },
+      "key": "zamazenta-crowned",
+      "label": "Crowned Shield",
+      "speciesId": "zamazenta",
+      "types": [
+        "fighting",
+        "steel"
+      ],
+      "weightKg": 785
     },
     "zarude": {
       "abilitySlots": [

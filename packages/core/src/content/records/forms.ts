@@ -35,6 +35,47 @@ const abilitySlotsSchema = z
     { message: 'Form ability slots must have unique slot numbers.' },
   );
 
+/**
+ * Gender-keyed attribute differences are overrides on one form record, never
+ * extra form records. Only changed facts need to be present; `learnsetId` is
+ * the slot later tickets use when the opposite-gender form has its own
+ * resolved learnset.
+ */
+export const formGenderOverrideSchema = z
+  .strictObject({
+    types: z
+      .array(typeIdSchema)
+      .min(1)
+      .max(2)
+      .refine((types) => new Set(types).size === types.length, {
+        message: 'Gender override types must be unique.',
+      })
+      .optional(),
+    baseStats: formBaseStatsSchema.optional(),
+    abilitySlots: abilitySlotsSchema.optional(),
+    learnsetId: abilityIdSchema.optional(),
+  })
+  .refine(
+    (override) =>
+      override.types !== undefined ||
+      override.baseStats !== undefined ||
+      override.abilitySlots !== undefined ||
+      override.learnsetId !== undefined,
+    { message: 'A gender override must change at least one attribute.' },
+  );
+export type FormGenderOverride = z.infer<typeof formGenderOverrideSchema>;
+
+export const formGenderOverridesSchema = z
+  .strictObject({
+    male: formGenderOverrideSchema.optional(),
+    female: formGenderOverrideSchema.optional(),
+  })
+  .refine(
+    (overrides) => overrides.male !== undefined || overrides.female !== undefined,
+    { message: 'Gender overrides must name at least one gender.' },
+  );
+export type FormGenderOverrides = z.infer<typeof formGenderOverridesSchema>;
+
 const formAssetKeySchema = z.string().regex(/^(battle|dex|overworld):[a-z][a-z0-9-]*$/);
 
 export const formAssetKeysSchema = z
@@ -75,6 +116,74 @@ export const formRecordSchema = z.strictObject({
   baseStats: formBaseStatsSchema,
   abilitySlots: abilitySlotsSchema,
   weightKg: z.number().positive(),
+  genderOverrides: formGenderOverridesSchema.optional(),
   assetKeys: formAssetKeysSchema,
 });
 export type FormRecord = z.infer<typeof formRecordSchema>;
+
+export const FORM_KINDS = ['default', 'regional', 'persistent', 'battle'] as const;
+export type FormKind = (typeof FORM_KINDS)[number];
+export const formKindSchema = z.enum(FORM_KINDS);
+
+const uniqueIdListSchema = z
+  .array(speciesIdSchema)
+  .min(1)
+  .refine((ids) => new Set(ids).size === ids.length, {
+    message: 'Form ids must be unique.',
+  });
+
+export const formAcquisitionSchema = z.discriminatedUnion('kind', [
+  z.strictObject({ kind: z.literal('wild') }),
+  z.strictObject({ kind: z.literal('evolution') }),
+  z.strictObject({ kind: z.literal('quest') }),
+  z.strictObject({ kind: z.literal('form-change'), itemIds: uniqueIdListSchema }),
+  z.strictObject({ kind: z.literal('derived') }),
+]);
+export type FormAcquisition = z.infer<typeof formAcquisitionSchema>;
+
+export const formSwitchRuleSchema = z.discriminatedUnion('kind', [
+  z.strictObject({ kind: z.literal('fixed') }),
+  z.strictObject({ kind: z.literal('none') }),
+  z.strictObject({ kind: z.literal('item'), itemIds: uniqueIdListSchema }),
+]);
+export type FormSwitchRule = z.infer<typeof formSwitchRuleSchema>;
+
+export const formBattleTriggerSchema = z.discriminatedUnion('kind', [
+  z.strictObject({ kind: z.literal('ability'), id: speciesIdSchema }),
+  z.strictObject({ kind: z.literal('move'), id: speciesIdSchema }),
+  z.strictObject({ kind: z.literal('item'), id: speciesIdSchema }),
+]);
+export type FormBattleTrigger = z.infer<typeof formBattleTriggerSchema>;
+
+export const formBattleFormSchema = z.strictObject({
+  baseFormKey: speciesIdSchema,
+  trigger: formBattleTriggerSchema,
+});
+export type FormBattleForm = z.infer<typeof formBattleFormSchema>;
+
+export const formPerSaveAlternativeSchema = z.strictObject({
+  alternativeTo: speciesIdSchema,
+});
+export type FormPerSaveAlternative = z.infer<typeof formPerSaveAlternativeSchema>;
+
+/**
+ * The design-layer rule for one admitted form. One rule exists for every
+ * form, including defaults. The rule is joined onto the runtime form view
+ * as `design`; it is never stored in the canonical forms family.
+ */
+export const formDesignRuleSchema = z.strictObject({
+  id: speciesIdSchema,
+  speciesId: speciesIdSchema,
+  kind: formKindSchema,
+  variantFlag: z.boolean(),
+  acquisition: formAcquisitionSchema,
+  switchRule: formSwitchRuleSchema,
+  battleForm: formBattleFormSchema.optional(),
+  perSaveAlternative: formPerSaveAlternativeSchema.optional(),
+});
+export type FormDesignRule = z.infer<typeof formDesignRuleSchema>;
+
+export const formRuntimeRecordSchema = formRecordSchema.extend({
+  design: formDesignRuleSchema,
+});
+export type FormRuntimeRecord = z.infer<typeof formRuntimeRecordSchema>;

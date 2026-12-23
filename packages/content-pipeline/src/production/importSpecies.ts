@@ -2,9 +2,12 @@ import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import {
+  FORM_STAT_IDS,
   formRecordSchema,
   speciesRecordSchema,
   validationIssue,
+  type FormDesignRule,
+  type FormGenderOverrides,
   type FormRecord,
   type SpeciesRecord,
   type ValidationIssue,
@@ -13,8 +16,10 @@ import { appendPath, compareRecordIds, contentJson, loadJsonFile } from './json'
 import { parseCsv, parseShowdownTable, type CsvRow } from './parsers';
 import {
   abilitiesDesignFileSchema,
+  formsDesignFileSchema,
   rosterDesignFileSchema,
   typesDesignFileSchema,
+  type FormsDesignFile,
   type RejectionRecord,
 } from './schemas';
 import type { UpstreamLock } from './upstream';
@@ -24,6 +29,8 @@ export const SPECIES_REQUIRED_FILES: Readonly<Record<string, readonly string[]>>
     'data/v2/csv/pokemon_species.csv',
     'data/v2/csv/pokemon_species_names.csv',
     'data/v2/csv/pokemon.csv',
+    'data/v2/csv/pokemon_forms.csv',
+    'data/v2/csv/pokemon_form_names.csv',
     'data/v2/csv/pokemon_stats.csv',
     'data/v2/csv/pokemon_types.csv',
     'data/v2/csv/pokemon_abilities.csv',
@@ -92,8 +99,37 @@ const STAT_ID_BY_SOURCE_ID: Readonly<Record<string, keyof FormRecord['baseStats'
   '6': 'spe',
 };
 
+/**
+ * The admitted form keys are game-owned slugs. A few do not equal the PokeAPI
+ * pokemon identifier or the Showdown pokedex key; those mappings are fixed
+ * key aliases, not scope counts, and all other forms derive their keys by
+ * stripping hyphens. The design form allowlist decides which forms exist.
+ */
+const POKEAPI_FORM_IDENTIFIER_BY_GAME_KEY: Readonly<Record<string, string>> = {
+  'darmanitan-galar': 'darmanitan-galar-standard',
+  'minior-core': 'minior-red',
+};
+
+const SHOWDOWN_FORM_KEY_BY_GAME_KEY: Readonly<Record<string, string>> = {
+  'minior-core': 'minior',
+  'ogerpon-wellspring-mask': 'ogerponwellspring',
+  'ogerpon-hearthflame-mask': 'ogerponhearthflame',
+  'ogerpon-cornerstone-mask': 'ogerponcornerstone',
+  'tauros-paldea-aqua-breed': 'taurospaldeaaqua',
+  'tauros-paldea-blaze-breed': 'taurospaldeablaze',
+  'tauros-paldea-combat-breed': 'taurospaldeacombat',
+};
+
+function showdownFormKey(formKey: string): string {
+  return SHOWDOWN_FORM_KEY_BY_GAME_KEY[formKey] ?? formKey.replaceAll('-', '');
+}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function normalizeShowdownAbilityName(value: string): string {
+  return value.toLowerCase().replace(/[^a-z0-9]/g, '');
 }
 
 function generationFile(family: string, generation: number): string {
@@ -198,6 +234,85 @@ export async function importSpecies(
     if (!abilitiesDesign) return empty();
     abilityAllowlist = new Set(abilitiesDesign.records.map((entry) => entry.id));
   }
+
+  let formsDesign: FormsDesignFile | null = null;
+  if (existsSync(path.join(contentDir, 'design/forms.json'))) {
+    formsDesign = loadJsonFile({
+      filePath: path.join(contentDir, 'design/forms.json'),
+      location: 'design/forms.json',
+      schema: formsDesignFileSchema,
+      schemaCode: 'CONTENT-SCHEMA',
+      issues,
+    });
+    if (!formsDesign) return empty();
+  }
+  const alternateRulesBySpecies = new Map<string, FormDesignRule[]>();
+  const defaultRuleIds = new Set<string>();
+  if (formsDesign) {
+    const seenRules = new Set<string>();
+    formsDesign.records.forEach((rule, index) => {
+      if (seenRules.has(rule.id)) {
+        issues.push(
+          validationIssue(
+            'SCOPE-ALLOWLIST-DUPLICATE',
+            `design/forms.json.records[${index}].id`,
+            `Duplicate form "${rule.id}" in the design form allowlist.`,
+            'unique form id',
+            rule.id,
+          ),
+        );
+        return;
+      }
+      seenRules.add(rule.id);
+      if (rule.kind === 'default') {
+        defaultRuleIds.add(rule.id);
+        return;
+      }
+      const bucket = alternateRulesBySpecies.get(rule.speciesId) ?? [];
+      bucket.push(rule);
+      alternateRulesBySpecies.set(rule.speciesId, bucket);
+    });
+    for (const rule of formsDesign.records) {
+      if (rule.kind === 'default') {
+        if (!rosterIndexById.has(rule.id) || rule.id !== rule.speciesId) {
+          issues.push(
+            validationIssue(
+              'SCOPE-ALLOWLIST-MISSING-UPSTREAM',
+              'design/forms.json.records',
+              `Default form rule "${rule.id}" must match a rostered species.`,
+              'a rostered species id',
+              rule.id,
+            ),
+          );
+        }
+        continue;
+      }
+      if (!rosterIndexById.has(rule.speciesId)) {
+        issues.push(
+          validationIssue(
+            'FORM-SPECIES-UNKNOWN',
+            'design/forms.json.records',
+            `Form rule "${rule.id}" names species "${rule.speciesId}" outside the design roster.`,
+            'a rostered species id',
+            rule.speciesId,
+          ),
+        );
+      }
+    }
+    for (const rosterId of rosterIds) {
+      if (!defaultRuleIds.has(rosterId)) {
+        issues.push(
+          validationIssue(
+            'FORM-DESIGN-MISSING',
+            'design/forms.json.records',
+            `Form design rules have no default rule for species "${rosterId}".`,
+            'one default form rule',
+            rosterId,
+          ),
+        );
+      }
+    }
+  }
   if (issues.length > 0) return empty();
 
   const speciesText = await readPinnedFile(
@@ -216,6 +331,18 @@ export async function importSpecies(
     cacheDir,
     'pokeapi',
     'data/v2/csv/pokemon.csv',
+    issues,
+  );
+  const pokemonFormsText = await readPinnedFile(
+    cacheDir,
+    'pokeapi',
+    'data/v2/csv/pokemon_forms.csv',
+    issues,
+  );
+  const pokemonFormNamesText = await readPinnedFile(
+    cacheDir,
+    'pokeapi',
+    'data/v2/csv/pokemon_form_names.csv',
     issues,
   );
   const statsText = await readPinnedFile(
@@ -258,6 +385,8 @@ export async function importSpecies(
     speciesText === null ||
     namesText === null ||
     pokemonText === null ||
+    pokemonFormsText === null ||
+    pokemonFormNamesText === null ||
     statsText === null ||
     pokemonTypesText === null ||
     pokemonAbilitiesText === null ||
@@ -336,20 +465,33 @@ export async function importSpecies(
   });
 
   const defaultPokemonBySpeciesId = new Map<string, CsvRow>();
+  const pokemonByIdentifier = new Map<string, CsvRow>();
   parseCsv(pokemonText).forEach((row, index) => {
-    if (row.is_default !== '1') return;
     const speciesId = row.species_id;
     const numericId = row.id;
-    if (!speciesId || !numericId || !/^\d+$/.test(numericId)) {
+    const identifier = row.identifier;
+    if (!speciesId || !numericId || !/^\d+$/.test(numericId) || !identifier) {
       issues.push(
         validationIssue(
           'UPSTREAM-SCHEMA',
           `cache.pokeapi.data/v2/csv/pokemon.csv[${index}]`,
-          'PokeAPI default pokemon row needs a numeric id and a species id.',
+          'PokeAPI pokemon row needs a numeric id, a species id, and an identifier.',
         ),
       );
       return;
     }
+    if (pokemonByIdentifier.has(identifier)) {
+      issues.push(
+        validationIssue(
+          'UPSTREAM-SCHEMA',
+          `cache.pokeapi.data/v2/csv/pokemon.csv[${index}]`,
+          `Duplicate PokeAPI pokemon "${identifier}".`,
+        ),
+      );
+      return;
+    }
+    pokemonByIdentifier.set(identifier, row);
+    if (row.is_default !== '1') return;
     if (defaultPokemonBySpeciesId.has(speciesId)) {
       issues.push(
         validationIssue(
@@ -423,6 +565,386 @@ export async function importSpecies(
     return empty();
   }
 
+  const formNameByPokemonFormId = new Map<string, string>();
+  parseCsv(pokemonFormNamesText).forEach((row, index) => {
+    if (row.local_language_id !== '9') return;
+    const formId = row.pokemon_form_id;
+    const formName = row.form_name;
+    if (!formId) {
+      issues.push(
+        validationIssue(
+          'UPSTREAM-SCHEMA',
+          `cache.pokeapi.data/v2/csv/pokemon_form_names.csv[${index}]`,
+          'PokeAPI form name row needs a form id.',
+        ),
+      );
+      return;
+    }
+    if (!formName) return;
+    if (formNameByPokemonFormId.has(formId)) {
+      issues.push(
+        validationIssue(
+          'UPSTREAM-SCHEMA',
+          `cache.pokeapi.data/v2/csv/pokemon_form_names.csv[${index}]`,
+          `Duplicate English name for PokeAPI form id ${formId}.`,
+        ),
+      );
+      return;
+    }
+    formNameByPokemonFormId.set(formId, formName);
+  });
+
+  const formNameByPokemonId = new Map<string, string>();
+  parseCsv(pokemonFormsText).forEach((row, index) => {
+    const formId = row.id;
+    const pokemonId = row.pokemon_id;
+    if (!formId || !pokemonId) {
+      issues.push(
+        validationIssue(
+          'UPSTREAM-SCHEMA',
+          `cache.pokeapi.data/v2/csv/pokemon_forms.csv[${index}]`,
+          'PokeAPI form row needs a form id and a pokemon id.',
+        ),
+      );
+      return;
+    }
+    const formName = formNameByPokemonFormId.get(formId);
+    if (formName !== undefined && !formNameByPokemonId.has(pokemonId)) {
+      formNameByPokemonId.set(pokemonId, formName);
+    }
+  });
+
+  const abilityIdByNormalizedName = new Map<string, string>();
+  for (const id of abilityAllowlist ?? []) {
+    abilityIdByNormalizedName.set(normalizeShowdownAbilityName(id), id);
+  }
+
+  const formLocation = (formKey: string, generation: number): string =>
+    `canonical/forms/gen-${String(generation).padStart(2, '0')}.json.records.${formKey}`;
+
+  const statsForPokemon = (pokemonId: string): Record<string, number> | null => {
+    const statRows = statsByPokemonId.get(pokemonId);
+    if (!statRows) return null;
+    const baseStats: Record<string, number> = {};
+    for (const [statId, statKey] of Object.entries(STAT_ID_BY_SOURCE_ID)) {
+      const value = statRows.get(statId);
+      if (value === undefined) return null;
+      baseStats[statKey] = value;
+    }
+    return baseStats;
+  };
+
+  const typesForPokemon = (
+    pokemonId: string,
+    locationPrefix: string,
+    subject: string,
+  ): string[] | null => {
+    const rawTypes = [...(typesByPokemonId.get(pokemonId) ?? [])].sort(
+      (left, right) => Number(left.slot) - Number(right.slot),
+    );
+    const types: string[] = [];
+    let valid = true;
+    for (const typeRow of rawTypes) {
+      const typeIdentifier = typeIdentifierById.get(typeRow.type_id ?? '');
+      if (typeIdentifier === undefined) {
+        issues.push(
+          validationIssue(
+            'UPSTREAM-SCHEMA',
+            `cache.pokeapi.data/v2/csv/pokemon_types.csv.${subject}`,
+            `PokeAPI pokemon "${subject}" references unknown type id "${typeRow.type_id}".`,
+          ),
+        );
+        valid = false;
+        continue;
+      }
+      if (!typeAllowlist.has(typeIdentifier)) {
+        issues.push(
+          validationIssue(
+            'FORM-TYPE-UNKNOWN',
+            `${locationPrefix}.types`,
+            `Form "${subject}" uses type "${typeIdentifier}" which is not in the design type allowlist.`,
+            'an allowed type id',
+            typeIdentifier,
+          ),
+        );
+        valid = false;
+        continue;
+      }
+      types.push(typeIdentifier);
+    }
+    if (types.length === 0) {
+      issues.push(
+        validationIssue(
+          'UPSTREAM-SCHEMA',
+          `cache.pokeapi.data/v2/csv/pokemon_types.csv.${subject}`,
+          `PokeAPI pokemon "${subject}" has no types.`,
+        ),
+      );
+      return null;
+    }
+    return valid ? types : null;
+  };
+
+  const abilitySlotsForPokemon = (
+    pokemonId: string,
+    locationPrefix: string,
+    subject: string,
+  ): FormRecord['abilitySlots'] | null => {
+    const rawAbilities = [...(abilitiesByPokemonId.get(pokemonId) ?? [])].sort(
+      (left, right) => Number(left.slot) - Number(right.slot),
+    );
+    const abilitySlots: FormRecord['abilitySlots'] = [];
+    let valid = true;
+    for (const abilityRow of rawAbilities) {
+      const abilityIdentifier = abilityIdentifierById.get(abilityRow.ability_id ?? '');
+      if (abilityIdentifier === undefined) {
+        issues.push(
+          validationIssue(
+            'UPSTREAM-SCHEMA',
+            `cache.pokeapi.data/v2/csv/pokemon_abilities.csv.${subject}`,
+            `PokeAPI pokemon "${subject}" references unknown ability id "${abilityRow.ability_id}".`,
+          ),
+        );
+        valid = false;
+        continue;
+      }
+      if (abilityAllowlist && !abilityAllowlist.has(abilityIdentifier)) {
+        issues.push(
+          validationIssue(
+            'FORM-ABILITY-UNKNOWN',
+            `${locationPrefix}.abilitySlots`,
+            `Form "${subject}" uses ability "${abilityIdentifier}" which is not in the design ability allowlist.`,
+            'an allowed ability id',
+            abilityIdentifier,
+          ),
+        );
+        valid = false;
+        continue;
+      }
+      abilitySlots.push({
+        slot: Number(abilityRow.slot),
+        abilityId: abilityIdentifier,
+        hidden: abilityRow.is_hidden === '1',
+      });
+    }
+    if (abilitySlots.length === 0) {
+      issues.push(
+        validationIssue(
+          'UPSTREAM-SCHEMA',
+          `cache.pokeapi.data/v2/csv/pokemon_abilities.csv.${subject}`,
+          `PokeAPI pokemon "${subject}" has no abilities.`,
+        ),
+      );
+      return null;
+    }
+    return valid ? abilitySlots : null;
+  };
+
+  const showdownFormFacts = (
+    entry: Record<string, unknown>,
+    locationPrefix: string,
+    formKey: string,
+  ):
+    | {
+        types: string[];
+        baseStats: Record<string, number>;
+        abilitySlots: FormRecord['abilitySlots'];
+        weightKg: number;
+      }
+    | null => {
+    if (
+      !Array.isArray(entry.types) ||
+      entry.types.some((type) => typeof type !== 'string') ||
+      entry.types.length === 0
+    ) {
+      issues.push(
+        validationIssue(
+          'UPSTREAM-SCHEMA',
+          `cache.showdown.data/pokedex.ts[${showdownFormKey(formKey)}].types`,
+          `Showdown form "${formKey}" needs a non-empty list of type names.`,
+        ),
+      );
+      return null;
+    }
+    const types: string[] = [];
+    for (const rawType of entry.types as string[]) {
+      const typeIdentifier = rawType.toLowerCase();
+      if (!typeAllowlist.has(typeIdentifier)) {
+        issues.push(
+          validationIssue(
+            'FORM-TYPE-UNKNOWN',
+            `${locationPrefix}.types`,
+            `Form "${formKey}" uses Showdown type "${rawType}" which is not in the design type allowlist.`,
+            'an allowed type id',
+            rawType,
+          ),
+        );
+        return null;
+      }
+      types.push(typeIdentifier);
+    }
+
+    if (!isRecord(entry.baseStats)) {
+      issues.push(
+        validationIssue(
+          'UPSTREAM-SCHEMA',
+          `cache.showdown.data/pokedex.ts[${showdownFormKey(formKey)}].baseStats`,
+          `Showdown form "${formKey}" needs a baseStats object.`,
+        ),
+      );
+      return null;
+    }
+    const baseStats: Record<string, number> = {};
+    for (const statId of FORM_STAT_IDS) {
+      const value = entry.baseStats[statId];
+      if (typeof value !== 'number' || !Number.isInteger(value) || value <= 0) {
+        issues.push(
+          validationIssue(
+            'UPSTREAM-SCHEMA',
+            `cache.showdown.data/pokedex.ts[${showdownFormKey(formKey)}].baseStats.${statId}`,
+            `Showdown form "${formKey}" needs a positive integer ${statId} base stat.`,
+          ),
+        );
+        return null;
+      }
+      baseStats[statId] = value;
+    }
+
+    if (!isRecord(entry.abilities)) {
+      issues.push(
+        validationIssue(
+          'UPSTREAM-SCHEMA',
+          `cache.showdown.data/pokedex.ts[${showdownFormKey(formKey)}].abilities`,
+          `Showdown form "${formKey}" needs an abilities object.`,
+        ),
+      );
+      return null;
+    }
+    const rawAbilities = entry.abilities;
+    const abilityEntries = Object.keys(rawAbilities)
+      .sort(compareRecordIds)
+      .map((key) => {
+        const name = rawAbilities[key];
+        if (typeof name !== 'string') return null;
+        const abilityId = abilityIdByNormalizedName.get(
+          normalizeShowdownAbilityName(name),
+        );
+        if (abilityId === undefined) {
+          issues.push(
+            validationIssue(
+              'FORM-ABILITY-UNKNOWN',
+              `${locationPrefix}.abilitySlots`,
+              `Showdown form "${formKey}" uses ability "${name}" which is not in the design ability allowlist.`,
+              'an allowed ability id',
+              name,
+            ),
+          );
+        }
+        return { key, abilityId };
+      });
+    if (abilityEntries.some((entry) => entry === null || entry.abilityId === undefined)) {
+      return null;
+    }
+    const resolved = abilityEntries.filter(
+      (entry): entry is { key: string; abilityId: string } => entry !== null,
+    );
+    const normal = resolved.filter((entry) => entry.key !== 'H');
+    const hidden = resolved.filter((entry) => entry.key === 'H');
+    if (normal.length === 0 || hidden.length > 1) {
+      issues.push(
+        validationIssue(
+          'UPSTREAM-SCHEMA',
+          `cache.showdown.data/pokedex.ts[${showdownFormKey(formKey)}].abilities`,
+          `Showdown form "${formKey}" needs at least one normal ability and at most one hidden ability.`,
+        ),
+      );
+      return null;
+    }
+    const abilitySlots: FormRecord['abilitySlots'] = [
+      ...normal.map((entry, index) => ({
+        slot: index + 1,
+        abilityId: entry.abilityId,
+        hidden: false,
+      })),
+      ...hidden.map((entry) => ({
+        slot: normal.length + 1,
+        abilityId: entry.abilityId,
+        hidden: true,
+      })),
+    ];
+
+    const weightKg = entry.weightkg;
+    if (typeof weightKg !== 'number' || !Number.isFinite(weightKg) || weightKg <= 0) {
+      issues.push(
+        validationIssue(
+          'UPSTREAM-SCHEMA',
+          `cache.showdown.data/pokedex.ts[${showdownFormKey(formKey)}].weightkg`,
+          `Showdown form "${formKey}" needs a positive numeric weight.`,
+          'a positive number',
+          weightKg,
+        ),
+      );
+      return null;
+    }
+    return { types, baseStats, abilitySlots, weightKg };
+  };
+
+  const genderOverridesFor = (
+    defaultPokemon: CsvRow,
+    defaultFacts: {
+      types: readonly string[];
+      baseStats: Record<string, number>;
+      abilitySlots: FormRecord['abilitySlots'];
+    },
+    generation: number,
+    speciesId: string,
+  ): FormGenderOverrides | undefined => {
+    const identifier = defaultPokemon.identifier ?? '';
+    if (!identifier.endsWith('-male')) return undefined;
+    const femaleIdentifier = `${identifier.slice(0, -'-male'.length)}-female`;
+    const femalePokemon = pokemonByIdentifier.get(femaleIdentifier);
+    if (!femalePokemon || femalePokemon.species_id !== defaultPokemon.species_id) {
+      return undefined;
+    }
+    const locationPrefix = `${formLocation(speciesId, generation)}.genderOverrides.female`;
+    const femaleStats = statsForPokemon(femalePokemon.id!);
+    const femaleTypes = typesForPokemon(
+      femalePokemon.id!,
+      locationPrefix,
+      femaleIdentifier,
+    );
+    const femaleAbilities = abilitySlotsForPokemon(
+      femalePokemon.id!,
+      locationPrefix,
+      femaleIdentifier,
+    );
+    if (femaleStats === null || femaleTypes === null || femaleAbilities === null) {
+      return undefined;
+    }
+    const override: {
+      types?: FormRecord['types'];
+      baseStats?: FormRecord['baseStats'];
+      abilitySlots?: FormRecord['abilitySlots'];
+    } = {};
+    let changed = false;
+    if (JSON.stringify(femaleTypes) !== JSON.stringify(defaultFacts.types)) {
+      override.types = femaleTypes as FormRecord['types'];
+      changed = true;
+    }
+    if (JSON.stringify(femaleStats) !== JSON.stringify(defaultFacts.baseStats)) {
+      override.baseStats = femaleStats as FormRecord['baseStats'];
+      changed = true;
+    }
+    if (
+      JSON.stringify(femaleAbilities) !== JSON.stringify(defaultFacts.abilitySlots)
+    ) {
+      override.abilitySlots = femaleAbilities;
+      changed = true;
+    }
+    if (!changed) return undefined;
+    return { female: override };
+  };
+
   const speciesByGeneration = new Map<number, Record<string, SpeciesRecord>>();
   const formsByGeneration = new Map<number, Record<string, FormRecord>>();
   const speciesCrosswalk: Record<string, unknown> = {};
@@ -431,6 +953,7 @@ export async function importSpecies(
   for (const id of rosterIds) {
     const rosterIndex = rosterIndexById.get(id)!;
     const rosterLocation = `design/roster.json.records[${rosterIndex}].id`;
+    const alternateRules = alternateRulesBySpecies.get(id) ?? [];
     const row = speciesByIdentifier.get(id);
     if (!row) {
       issues.push(
@@ -690,7 +1213,7 @@ export async function importSpecies(
       baseFriendship,
       genderRatio,
       defaultFormKey: id,
-      formKeys: [id],
+      formKeys: [id, ...alternateRules.map((rule) => rule.id)],
     };
     const parsedSpecies = speciesRecordSchema.safeParse(speciesRecord);
     if (!parsedSpecies.success) {
@@ -707,6 +1230,12 @@ export async function importSpecies(
     }
 
     const formsLocation = generationFile('forms', generation);
+    const genderOverrides = genderOverridesFor(
+      defaultPokemon,
+      { types, baseStats, abilitySlots },
+      generation,
+      id,
+    );
     const formRecord = {
       key: id,
       speciesId: id,
@@ -715,6 +1244,7 @@ export async function importSpecies(
       baseStats,
       abilitySlots,
       weightKg: weight / 10,
+      ...(genderOverrides === undefined ? {} : { genderOverrides }),
       assetKeys: {
         battle: `battle:${id}`,
         dex: `dex:${id}`,
@@ -753,6 +1283,152 @@ export async function importSpecies(
       },
       showdown: { key: showdownKey, name: showdownEntry.name },
     };
+
+    for (const rule of alternateRules) {
+      const key = rule.id;
+      const altShowdownKey = showdownFormKey(key);
+      const altShowdownEntry = pokedexTable[altShowdownKey];
+      if (
+        !isRecord(altShowdownEntry) ||
+        typeof altShowdownEntry.name !== 'string'
+      ) {
+        issues.push(
+          validationIssue(
+            'UPSTREAM-SCHEMA',
+            `cache.showdown.data/pokedex.ts[${altShowdownKey}]`,
+            `Pinned Showdown pokedex has no named entry for admitted form "${key}".`,
+            'a named pokedex entry',
+            altShowdownKey,
+          ),
+        );
+        continue;
+      }
+      const pokeapiIdentifier =
+        POKEAPI_FORM_IDENTIFIER_BY_GAME_KEY[key] ?? key;
+      const altPokeapiRow = pokemonByIdentifier.get(pokeapiIdentifier);
+      if (altPokeapiRow && Number(altPokeapiRow.species_id) !== dexNumber) {
+        issues.push(
+          validationIssue(
+            'UPSTREAM-SCHEMA',
+            `cache.pokeapi.data/v2/csv/pokemon.csv.${key}`,
+            `PokeAPI row "${pokeapiIdentifier}" for form "${key}" belongs to another species.`,
+            dexNumber,
+            Number(altPokeapiRow.species_id),
+          ),
+        );
+        continue;
+      }
+      const location = formLocation(key, generation);
+      let altFacts:
+        | {
+            label: string;
+            types: string[];
+            baseStats: Record<string, number>;
+            abilitySlots: FormRecord['abilitySlots'];
+            weightKg: number;
+          }
+        | null = null;
+      if (altPokeapiRow) {
+        const altStats = statsForPokemon(altPokeapiRow.id!);
+        const altTypes = typesForPokemon(altPokeapiRow.id!, location, key);
+        const altAbilities = abilitySlotsForPokemon(
+          altPokeapiRow.id!,
+          location,
+          key,
+        );
+        const altWeight = Number(altPokeapiRow.weight);
+        if (altStats === null) {
+          issues.push(
+            validationIssue(
+              'UPSTREAM-SCHEMA',
+              `cache.pokeapi.data/v2/csv/pokemon_stats.csv.${key}`,
+              `PokeAPI form "${key}" is missing one of the six base stats.`,
+            ),
+          );
+        }
+        if (
+          altStats !== null &&
+          altTypes !== null &&
+          altAbilities !== null &&
+          Number.isFinite(altWeight)
+        ) {
+          altFacts = {
+            label: formNameByPokemonId.get(altPokeapiRow.id!) ?? altShowdownEntry.name,
+            types: altTypes,
+            baseStats: altStats,
+            abilitySlots: altAbilities,
+            weightKg: altWeight / 10,
+          };
+        } else if (!Number.isFinite(altWeight)) {
+          issues.push(
+            validationIssue(
+              'UPSTREAM-SCHEMA',
+              `cache.pokeapi.data/v2/csv/pokemon.csv.${key}.weight`,
+              `PokeAPI form "${key}" has a non-numeric weight.`,
+              'a number',
+              altPokeapiRow.weight,
+            ),
+          );
+        }
+      } else {
+        const showdownFacts = showdownFormFacts(
+          altShowdownEntry,
+          location,
+          key,
+        );
+        if (showdownFacts !== null) {
+          altFacts = { ...showdownFacts, label: altShowdownEntry.name };
+        }
+      }
+      if (altFacts === null) continue;
+      const altRecord = {
+        key,
+        speciesId: id,
+        label: altFacts.label,
+        types: altFacts.types,
+        baseStats: altFacts.baseStats,
+        abilitySlots: altFacts.abilitySlots,
+        weightKg: altFacts.weightKg,
+        assetKeys: {
+          battle: `battle:${key}`,
+          dex: `dex:${key}`,
+          overworld: `overworld:${key}`,
+        },
+      };
+      const parsedAlt = formRecordSchema.safeParse(altRecord);
+      if (!parsedAlt.success) {
+        for (const issue of parsedAlt.error.issues) {
+          issues.push(
+            validationIssue(
+              'CONTENT-SCHEMA',
+              appendPath(`${location}`, issue.path),
+              issue.message,
+            ),
+          );
+        }
+        continue;
+      }
+      const altBucket = formsByGeneration.get(generation) ?? {};
+      altBucket[key] = parsedAlt.data;
+      formsByGeneration.set(generation, altBucket);
+      formsCrosswalk[key] = altPokeapiRow
+        ? {
+            pokeapi: {
+              id: Number(altPokeapiRow.id),
+              identifier: altPokeapiRow.identifier,
+            },
+            showdown: {
+              key: altShowdownKey,
+              name: altShowdownEntry.name,
+            },
+          }
+        : {
+            showdown: {
+              key: altShowdownKey,
+              name: altShowdownEntry.name,
+            },
+          };
+    }
   }
 
   if (issues.length > 0) return empty();

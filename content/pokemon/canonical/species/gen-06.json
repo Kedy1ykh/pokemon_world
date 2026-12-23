@@ -9,7 +9,8 @@
       "defaultFormKey": "aegislash",
       "dexNumber": 681,
       "formKeys": [
-        "aegislash"
+        "aegislash",
+        "aegislash-blade"
       ],
       "genderRatio": {
         "female": 0.5,
@@ -101,7 +102,8 @@
       "defaultFormKey": "avalugg",
       "dexNumber": 713,
       "formKeys": [
-        "avalugg"
+        "avalugg",
+        "avalugg-hisui"
       ],
       "genderRatio": {
         "female": 0.5,
@@ -739,7 +741,8 @@
       "defaultFormKey": "goodra",
       "dexNumber": 706,
       "formKeys": [
-        "goodra"
+        "goodra",
+        "goodra-hisui"
       ],
       "genderRatio": {
         "female": 0.5,
@@ -785,7 +788,10 @@
       "defaultFormKey": "gourgeist",
       "dexNumber": 711,
       "formKeys": [
-        "gourgeist"
+        "gourgeist",
+        "gourgeist-small",
+        "gourgeist-large",
+        "gourgeist-super"
       ],
       "genderRatio": {
         "female": 0.5,
@@ -923,7 +929,8 @@
       "defaultFormKey": "hoopa",
       "dexNumber": 720,
       "formKeys": [
-        "hoopa"
+        "hoopa",
+        "hoopa-unbound"
       ],
       "genderRatio": null,
       "generation": 6,
@@ -1173,7 +1180,10 @@
       "defaultFormKey": "pumpkaboo",
       "dexNumber": 710,
       "formKeys": [
-        "pumpkaboo"
+        "pumpkaboo",
+        "pumpkaboo-small",
+        "pumpkaboo-large",
+        "pumpkaboo-super"
       ],
       "genderRatio": {
         "female": 0.5,
@@ -1311,7 +1321,8 @@
       "defaultFormKey": "sliggoo",
       "dexNumber": 705,
       "formKeys": [
-        "sliggoo"
+        "sliggoo",
+        "sliggoo-hisui"
       ],
       "genderRatio": {
         "female": 0.5,
@@ -1624,7 +1635,9 @@
       "defaultFormKey": "zygarde",
       "dexNumber": 718,
       "formKeys": [
-        "zygarde"
+        "zygarde",
+        "zygarde-10",
+        "zygarde-complete"
       ],
       "genderRatio": null,
       "generation": 6,

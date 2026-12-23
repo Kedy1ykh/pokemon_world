@@ -612,6 +612,35 @@
       ],
       "weightKg": 9.3
     },
+    "cherrim-sunshine": {
+      "abilitySlots": [
+        {
+          "abilityId": "flower-gift",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:cherrim-sunshine",
+        "dex": "dex:cherrim-sunshine",
+        "overworld": "overworld:cherrim-sunshine"
+      },
+      "baseStats": {
+        "atk": 60,
+        "def": 70,
+        "hp": 70,
+        "spa": 87,
+        "spd": 78,
+        "spe": 85
+      },
+      "key": "cherrim-sunshine",
+      "label": "Cherrim-Sunshine",
+      "speciesId": "cherrim",
+      "types": [
+        "grass"
+      ],
+      "weightKg": 9.3
+    },
     "cherubi": {
       "abilitySlots": [
         {
@@ -905,6 +934,41 @@
         "dragon"
       ],
       "weightKg": 683
+    },
+    "dialga-origin": {
+      "abilitySlots": [
+        {
+          "abilityId": "pressure",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "telepathy",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:dialga-origin",
+        "dex": "dex:dialga-origin",
+        "overworld": "overworld:dialga-origin"
+      },
+      "baseStats": {
+        "atk": 100,
+        "def": 120,
+        "hp": 100,
+        "spa": 150,
+        "spd": 120,
+        "spe": 90
+      },
+      "key": "dialga-origin",
+      "label": "Origin Forme",
+      "speciesId": "dialga",
+      "types": [
+        "steel",
+        "dragon"
+      ],
+      "weightKg": 848.7
     },
     "drapion": {
       "abilitySlots": [
@@ -1456,6 +1520,36 @@
         "dragon"
       ],
       "weightKg": 750
+    },
+    "giratina-origin": {
+      "abilitySlots": [
+        {
+          "abilityId": "levitate",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:giratina-origin",
+        "dex": "dex:giratina-origin",
+        "overworld": "overworld:giratina-origin"
+      },
+      "baseStats": {
+        "atk": 120,
+        "def": 100,
+        "hp": 150,
+        "spa": 120,
+        "spd": 100,
+        "spe": 90
+      },
+      "key": "giratina-origin",
+      "label": "Origin Forme",
+      "speciesId": "giratina",
+      "types": [
+        "ghost",
+        "dragon"
+      ],
+      "weightKg": 650
     },
     "glaceon": {
       "abilitySlots": [
@@ -2622,6 +2716,41 @@
       ],
       "weightKg": 336
     },
+    "palkia-origin": {
+      "abilitySlots": [
+        {
+          "abilityId": "pressure",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "telepathy",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:palkia-origin",
+        "dex": "dex:palkia-origin",
+        "overworld": "overworld:palkia-origin"
+      },
+      "baseStats": {
+        "atk": 100,
+        "def": 100,
+        "hp": 90,
+        "spa": 150,
+        "spd": 120,
+        "spe": 120
+      },
+      "key": "palkia-origin",
+      "label": "Origin Forme",
+      "speciesId": "palkia",
+      "types": [
+        "water",
+        "dragon"
+      ],
+      "weightKg": 659
+    },
     "phione": {
       "abilitySlots": [
         {
@@ -3049,6 +3178,156 @@
       ],
       "weightKg": 0.3
     },
+    "rotom-fan": {
+      "abilitySlots": [
+        {
+          "abilityId": "levitate",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:rotom-fan",
+        "dex": "dex:rotom-fan",
+        "overworld": "overworld:rotom-fan"
+      },
+      "baseStats": {
+        "atk": 65,
+        "def": 107,
+        "hp": 50,
+        "spa": 105,
+        "spd": 107,
+        "spe": 86
+      },
+      "key": "rotom-fan",
+      "label": "Fan Rotom",
+      "speciesId": "rotom",
+      "types": [
+        "electric",
+        "flying"
+      ],
+      "weightKg": 0.3
+    },
+    "rotom-frost": {
+      "abilitySlots": [
+        {
+          "abilityId": "levitate",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:rotom-frost",
+        "dex": "dex:rotom-frost",
+        "overworld": "overworld:rotom-frost"
+      },
+      "baseStats": {
+        "atk": 65,
+        "def": 107,
+        "hp": 50,
+        "spa": 105,
+        "spd": 107,
+        "spe": 86
+      },
+      "key": "rotom-frost",
+      "label": "Frost Rotom",
+      "speciesId": "rotom",
+      "types": [
+        "electric",
+        "ice"
+      ],
+      "weightKg": 0.3
+    },
+    "rotom-heat": {
+      "abilitySlots": [
+        {
+          "abilityId": "levitate",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:rotom-heat",
+        "dex": "dex:rotom-heat",
+        "overworld": "overworld:rotom-heat"
+      },
+      "baseStats": {
+        "atk": 65,
+        "def": 107,
+        "hp": 50,
+        "spa": 105,
+        "spd": 107,
+        "spe": 86
+      },
+      "key": "rotom-heat",
+      "label": "Heat Rotom",
+      "speciesId": "rotom",
+      "types": [
+        "electric",
+        "fire"
+      ],
+      "weightKg": 0.3
+    },
+    "rotom-mow": {
+      "abilitySlots": [
+        {
+          "abilityId": "levitate",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:rotom-mow",
+        "dex": "dex:rotom-mow",
+        "overworld": "overworld:rotom-mow"
+      },
+      "baseStats": {
+        "atk": 65,
+        "def": 107,
+        "hp": 50,
+        "spa": 105,
+        "spd": 107,
+        "spe": 86
+      },
+      "key": "rotom-mow",
+      "label": "Mow Rotom",
+      "speciesId": "rotom",
+      "types": [
+        "electric",
+        "grass"
+      ],
+      "weightKg": 0.3
+    },
+    "rotom-wash": {
+      "abilitySlots": [
+        {
+          "abilityId": "levitate",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:rotom-wash",
+        "dex": "dex:rotom-wash",
+        "overworld": "overworld:rotom-wash"
+      },
+      "baseStats": {
+        "atk": 65,
+        "def": 107,
+        "hp": 50,
+        "spa": 105,
+        "spd": 107,
+        "spe": 86
+      },
+      "key": "rotom-wash",
+      "label": "Wash Rotom",
+      "speciesId": "rotom",
+      "types": [
+        "electric",
+        "water"
+      ],
+      "weightKg": 0.3
+    },
     "shaymin": {
       "abilitySlots": [
         {
@@ -3077,6 +3356,36 @@
         "grass"
       ],
       "weightKg": 2.1
+    },
+    "shaymin-sky": {
+      "abilitySlots": [
+        {
+          "abilityId": "serene-grace",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:shaymin-sky",
+        "dex": "dex:shaymin-sky",
+        "overworld": "overworld:shaymin-sky"
+      },
+      "baseStats": {
+        "atk": 103,
+        "def": 75,
+        "hp": 100,
+        "spa": 120,
+        "spd": 75,
+        "spe": 127
+      },
+      "key": "shaymin-sky",
+      "label": "Sky Forme",
+      "speciesId": "shaymin",
+      "types": [
+        "grass",
+        "flying"
+      ],
+      "weightKg": 5.2
     },
     "shellos": {
       "abilitySlots": [
@@ -3805,6 +4114,76 @@
       "types": [
         "bug",
         "grass"
+      ],
+      "weightKg": 6.5
+    },
+    "wormadam-sandy": {
+      "abilitySlots": [
+        {
+          "abilityId": "anticipation",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "overcoat",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:wormadam-sandy",
+        "dex": "dex:wormadam-sandy",
+        "overworld": "overworld:wormadam-sandy"
+      },
+      "baseStats": {
+        "atk": 79,
+        "def": 105,
+        "hp": 60,
+        "spa": 59,
+        "spd": 85,
+        "spe": 36
+      },
+      "key": "wormadam-sandy",
+      "label": "Sandy Cloak",
+      "speciesId": "wormadam",
+      "types": [
+        "bug",
+        "ground"
+      ],
+      "weightKg": 6.5
+    },
+    "wormadam-trash": {
+      "abilitySlots": [
+        {
+          "abilityId": "anticipation",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "overcoat",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:wormadam-trash",
+        "dex": "dex:wormadam-trash",
+        "overworld": "overworld:wormadam-trash"
+      },
+      "baseStats": {
+        "atk": 69,
+        "def": 95,
+        "hp": 60,
+        "spa": 69,
+        "spd": 95,
+        "spe": 36
+      },
+      "key": "wormadam-trash",
+      "label": "Trash Cloak",
+      "speciesId": "wormadam",
+      "types": [
+        "bug",
+        "steel"
       ],
       "weightKg": 6.5
     },

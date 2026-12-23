@@ -259,7 +259,8 @@
       "defaultFormKey": "corsola",
       "dexNumber": 222,
       "formKeys": [
-        "corsola"
+        "corsola",
+        "corsola-galar"
       ],
       "genderRatio": {
         "female": 0.75,
@@ -1466,7 +1467,8 @@
       "defaultFormKey": "qwilfish",
       "dexNumber": 211,
       "formKeys": [
-        "qwilfish"
+        "qwilfish",
+        "qwilfish-hisui"
       ],
       "genderRatio": {
         "female": 0.5,
@@ -1647,7 +1649,8 @@
       "defaultFormKey": "slowking",
       "dexNumber": 199,
       "formKeys": [
-        "slowking"
+        "slowking",
+        "slowking-galar"
       ],
       "genderRatio": {
         "female": 0.5,
@@ -1739,7 +1742,8 @@
       "defaultFormKey": "sneasel",
       "dexNumber": 215,
       "formKeys": [
-        "sneasel"
+        "sneasel",
+        "sneasel-hisui"
       ],
       "genderRatio": {
         "female": 0.5,
@@ -2058,7 +2062,8 @@
       "defaultFormKey": "typhlosion",
       "dexNumber": 157,
       "formKeys": [
-        "typhlosion"
+        "typhlosion",
+        "typhlosion-hisui"
       ],
       "genderRatio": {
         "female": 0.125,
@@ -2216,7 +2221,8 @@
       "defaultFormKey": "wooper",
       "dexNumber": 194,
       "formKeys": [
-        "wooper"
+        "wooper",
+        "wooper-paldea"
       ],
       "genderRatio": {
         "female": 0.5,

@@ -198,6 +198,46 @@
       ],
       "weightKg": 155
     },
+    "arcanine-hisui": {
+      "abilitySlots": [
+        {
+          "abilityId": "intimidate",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "flash-fire",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "rock-head",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:arcanine-hisui",
+        "dex": "dex:arcanine-hisui",
+        "overworld": "overworld:arcanine-hisui"
+      },
+      "baseStats": {
+        "atk": 115,
+        "def": 80,
+        "hp": 95,
+        "spa": 95,
+        "spd": 80,
+        "spe": 90
+      },
+      "key": "arcanine-hisui",
+      "label": "Hisuian Form",
+      "speciesId": "arcanine",
+      "types": [
+        "fire",
+        "rock"
+      ],
+      "weightKg": 168
+    },
     "articuno": {
       "abilitySlots": [
         {
@@ -232,6 +272,36 @@
         "flying"
       ],
       "weightKg": 55.4
+    },
+    "articuno-galar": {
+      "abilitySlots": [
+        {
+          "abilityId": "competitive",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:articuno-galar",
+        "dex": "dex:articuno-galar",
+        "overworld": "overworld:articuno-galar"
+      },
+      "baseStats": {
+        "atk": 85,
+        "def": 85,
+        "hp": 90,
+        "spa": 125,
+        "spd": 100,
+        "spe": 95
+      },
+      "key": "articuno-galar",
+      "label": "Galarian Form",
+      "speciesId": "articuno",
+      "types": [
+        "psychic",
+        "flying"
+      ],
+      "weightKg": 50.9
     },
     "beedrill": {
       "abilitySlots": [
@@ -819,6 +889,46 @@
       ],
       "weightKg": 0.8
     },
+    "diglett-alola": {
+      "abilitySlots": [
+        {
+          "abilityId": "sand-veil",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "tangling-hair",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "sand-force",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:diglett-alola",
+        "dex": "dex:diglett-alola",
+        "overworld": "overworld:diglett-alola"
+      },
+      "baseStats": {
+        "atk": 55,
+        "def": 30,
+        "hp": 10,
+        "spa": 35,
+        "spd": 45,
+        "spe": 90
+      },
+      "key": "diglett-alola",
+      "label": "Alolan Form",
+      "speciesId": "diglett",
+      "types": [
+        "ground",
+        "steel"
+      ],
+      "weightKg": 1
+    },
     "ditto": {
       "abilitySlots": [
         {
@@ -1114,6 +1224,46 @@
       ],
       "weightKg": 33.3
     },
+    "dugtrio-alola": {
+      "abilitySlots": [
+        {
+          "abilityId": "sand-veil",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "tangling-hair",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "sand-force",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:dugtrio-alola",
+        "dex": "dex:dugtrio-alola",
+        "overworld": "overworld:dugtrio-alola"
+      },
+      "baseStats": {
+        "atk": 100,
+        "def": 60,
+        "hp": 35,
+        "spa": 50,
+        "spd": 70,
+        "spe": 110
+      },
+      "key": "dugtrio-alola",
+      "label": "Alolan Form",
+      "speciesId": "dugtrio",
+      "types": [
+        "ground",
+        "steel"
+      ],
+      "weightKg": 66.6
+    },
     "eevee": {
       "abilitySlots": [
         {
@@ -1265,6 +1415,46 @@
       ],
       "weightKg": 66.6
     },
+    "electrode-hisui": {
+      "abilitySlots": [
+        {
+          "abilityId": "soundproof",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "static",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "aftermath",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:electrode-hisui",
+        "dex": "dex:electrode-hisui",
+        "overworld": "overworld:electrode-hisui"
+      },
+      "baseStats": {
+        "atk": 50,
+        "def": 70,
+        "hp": 60,
+        "spa": 80,
+        "spd": 80,
+        "spe": 150
+      },
+      "key": "electrode-hisui",
+      "label": "Hisuian Form",
+      "speciesId": "electrode",
+      "types": [
+        "electric",
+        "grass"
+      ],
+      "weightKg": 71
+    },
     "exeggcute": {
       "abilitySlots": [
         {
@@ -1335,6 +1525,41 @@
       ],
       "weightKg": 120
     },
+    "exeggutor-alola": {
+      "abilitySlots": [
+        {
+          "abilityId": "frisk",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "harvest",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:exeggutor-alola",
+        "dex": "dex:exeggutor-alola",
+        "overworld": "overworld:exeggutor-alola"
+      },
+      "baseStats": {
+        "atk": 105,
+        "def": 85,
+        "hp": 95,
+        "spa": 125,
+        "spd": 75,
+        "spe": 45
+      },
+      "key": "exeggutor-alola",
+      "label": "Alolan Form",
+      "speciesId": "exeggutor",
+      "types": [
+        "grass",
+        "dragon"
+      ],
+      "weightKg": 415.6
+    },
     "farfetchd": {
       "abilitySlots": [
         {
@@ -1374,6 +1599,40 @@
         "flying"
       ],
       "weightKg": 15
+    },
+    "farfetchd-galar": {
+      "abilitySlots": [
+        {
+          "abilityId": "steadfast",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "scrappy",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:farfetchd-galar",
+        "dex": "dex:farfetchd-galar",
+        "overworld": "overworld:farfetchd-galar"
+      },
+      "baseStats": {
+        "atk": 95,
+        "def": 55,
+        "hp": 52,
+        "spa": 58,
+        "spd": 62,
+        "spe": 55
+      },
+      "key": "farfetchd-galar",
+      "label": "Galarian Form",
+      "speciesId": "farfetchd",
+      "types": [
+        "fighting"
+      ],
+      "weightKg": 42
     },
     "fearow": {
       "abilitySlots": [
@@ -1543,6 +1802,46 @@
         "ground"
       ],
       "weightKg": 20
+    },
+    "geodude-alola": {
+      "abilitySlots": [
+        {
+          "abilityId": "magnet-pull",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "sturdy",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "galvanize",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:geodude-alola",
+        "dex": "dex:geodude-alola",
+        "overworld": "overworld:geodude-alola"
+      },
+      "baseStats": {
+        "atk": 80,
+        "def": 100,
+        "hp": 40,
+        "spa": 30,
+        "spd": 30,
+        "spe": 20
+      },
+      "key": "geodude-alola",
+      "label": "Alolan Form",
+      "speciesId": "geodude",
+      "types": [
+        "rock",
+        "electric"
+      ],
+      "weightKg": 20.3
     },
     "gloom": {
       "abilitySlots": [
@@ -1732,6 +2031,46 @@
       ],
       "weightKg": 300
     },
+    "golem-alola": {
+      "abilitySlots": [
+        {
+          "abilityId": "magnet-pull",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "sturdy",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "galvanize",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:golem-alola",
+        "dex": "dex:golem-alola",
+        "overworld": "overworld:golem-alola"
+      },
+      "baseStats": {
+        "atk": 120,
+        "def": 130,
+        "hp": 80,
+        "spa": 55,
+        "spd": 65,
+        "spe": 45
+      },
+      "key": "golem-alola",
+      "label": "Alolan Form",
+      "speciesId": "golem",
+      "types": [
+        "rock",
+        "electric"
+      ],
+      "weightKg": 316
+    },
     "graveler": {
       "abilitySlots": [
         {
@@ -1772,6 +2111,46 @@
       ],
       "weightKg": 105
     },
+    "graveler-alola": {
+      "abilitySlots": [
+        {
+          "abilityId": "magnet-pull",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "sturdy",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "galvanize",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:graveler-alola",
+        "dex": "dex:graveler-alola",
+        "overworld": "overworld:graveler-alola"
+      },
+      "baseStats": {
+        "atk": 95,
+        "def": 115,
+        "hp": 55,
+        "spa": 45,
+        "spd": 45,
+        "spe": 35
+      },
+      "key": "graveler-alola",
+      "label": "Alolan Form",
+      "speciesId": "graveler",
+      "types": [
+        "rock",
+        "electric"
+      ],
+      "weightKg": 110
+    },
     "grimer": {
       "abilitySlots": [
         {
@@ -1811,6 +2190,46 @@
       ],
       "weightKg": 30
     },
+    "grimer-alola": {
+      "abilitySlots": [
+        {
+          "abilityId": "poison-touch",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "gluttony",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "power-of-alchemy",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:grimer-alola",
+        "dex": "dex:grimer-alola",
+        "overworld": "overworld:grimer-alola"
+      },
+      "baseStats": {
+        "atk": 80,
+        "def": 50,
+        "hp": 80,
+        "spa": 40,
+        "spd": 50,
+        "spe": 25
+      },
+      "key": "grimer-alola",
+      "label": "Alolan Form",
+      "speciesId": "grimer",
+      "types": [
+        "poison",
+        "dark"
+      ],
+      "weightKg": 42
+    },
     "growlithe": {
       "abilitySlots": [
         {
@@ -1849,6 +2268,46 @@
         "fire"
       ],
       "weightKg": 19
+    },
+    "growlithe-hisui": {
+      "abilitySlots": [
+        {
+          "abilityId": "intimidate",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "flash-fire",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "rock-head",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:growlithe-hisui",
+        "dex": "dex:growlithe-hisui",
+        "overworld": "overworld:growlithe-hisui"
+      },
+      "baseStats": {
+        "atk": 75,
+        "def": 45,
+        "hp": 60,
+        "spa": 65,
+        "spd": 50,
+        "spe": 55
+      },
+      "key": "growlithe-hisui",
+      "label": "Hisuian Form",
+      "speciesId": "growlithe",
+      "types": [
+        "fire",
+        "rock"
+      ],
+      "weightKg": 22.7
     },
     "gyarados": {
       "abilitySlots": [
@@ -2947,6 +3406,46 @@
       ],
       "weightKg": 45
     },
+    "marowak-alola": {
+      "abilitySlots": [
+        {
+          "abilityId": "cursed-body",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "lightning-rod",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "rock-head",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:marowak-alola",
+        "dex": "dex:marowak-alola",
+        "overworld": "overworld:marowak-alola"
+      },
+      "baseStats": {
+        "atk": 80,
+        "def": 110,
+        "hp": 60,
+        "spa": 50,
+        "spd": 80,
+        "spe": 45
+      },
+      "key": "marowak-alola",
+      "label": "Alolan Form",
+      "speciesId": "marowak",
+      "types": [
+        "fire",
+        "ghost"
+      ],
+      "weightKg": 34
+    },
     "meowth": {
       "abilitySlots": [
         {
@@ -2985,6 +3484,84 @@
         "normal"
       ],
       "weightKg": 4.2
+    },
+    "meowth-alola": {
+      "abilitySlots": [
+        {
+          "abilityId": "pickup",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "technician",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "rattled",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:meowth-alola",
+        "dex": "dex:meowth-alola",
+        "overworld": "overworld:meowth-alola"
+      },
+      "baseStats": {
+        "atk": 35,
+        "def": 35,
+        "hp": 40,
+        "spa": 50,
+        "spd": 40,
+        "spe": 90
+      },
+      "key": "meowth-alola",
+      "label": "Alolan Form",
+      "speciesId": "meowth",
+      "types": [
+        "dark"
+      ],
+      "weightKg": 4.2
+    },
+    "meowth-galar": {
+      "abilitySlots": [
+        {
+          "abilityId": "pickup",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "tough-claws",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "unnerve",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:meowth-galar",
+        "dex": "dex:meowth-galar",
+        "overworld": "overworld:meowth-galar"
+      },
+      "baseStats": {
+        "atk": 65,
+        "def": 55,
+        "hp": 50,
+        "spa": 40,
+        "spd": 40,
+        "spe": 40
+      },
+      "key": "meowth-galar",
+      "label": "Galarian Form",
+      "speciesId": "meowth",
+      "types": [
+        "steel"
+      ],
+      "weightKg": 7.5
     },
     "metapod": {
       "abilitySlots": [
@@ -3113,6 +3690,36 @@
       ],
       "weightKg": 60
     },
+    "moltres-galar": {
+      "abilitySlots": [
+        {
+          "abilityId": "berserk",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:moltres-galar",
+        "dex": "dex:moltres-galar",
+        "overworld": "overworld:moltres-galar"
+      },
+      "baseStats": {
+        "atk": 85,
+        "def": 90,
+        "hp": 90,
+        "spa": 100,
+        "spd": 125,
+        "spe": 90
+      },
+      "key": "moltres-galar",
+      "label": "Galarian Form",
+      "speciesId": "moltres",
+      "types": [
+        "dark",
+        "flying"
+      ],
+      "weightKg": 66
+    },
     "mr-mime": {
       "abilitySlots": [
         {
@@ -3153,6 +3760,46 @@
       ],
       "weightKg": 54.5
     },
+    "mr-mime-galar": {
+      "abilitySlots": [
+        {
+          "abilityId": "vital-spirit",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "screen-cleaner",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "ice-body",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:mr-mime-galar",
+        "dex": "dex:mr-mime-galar",
+        "overworld": "overworld:mr-mime-galar"
+      },
+      "baseStats": {
+        "atk": 65,
+        "def": 65,
+        "hp": 50,
+        "spa": 90,
+        "spd": 90,
+        "spe": 100
+      },
+      "key": "mr-mime-galar",
+      "label": "Galarian Form",
+      "speciesId": "mr-mime",
+      "types": [
+        "ice",
+        "psychic"
+      ],
+      "weightKg": 56.8
+    },
     "muk": {
       "abilitySlots": [
         {
@@ -3191,6 +3838,46 @@
         "poison"
       ],
       "weightKg": 30
+    },
+    "muk-alola": {
+      "abilitySlots": [
+        {
+          "abilityId": "poison-touch",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "gluttony",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "power-of-alchemy",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:muk-alola",
+        "dex": "dex:muk-alola",
+        "overworld": "overworld:muk-alola"
+      },
+      "baseStats": {
+        "atk": 105,
+        "def": 75,
+        "hp": 105,
+        "spa": 65,
+        "spd": 100,
+        "spe": 50
+      },
+      "key": "muk-alola",
+      "label": "Alolan Form",
+      "speciesId": "muk",
+      "types": [
+        "poison",
+        "dark"
+      ],
+      "weightKg": 52
     },
     "nidoking": {
       "abilitySlots": [
@@ -3459,6 +4146,41 @@
       "speciesId": "ninetales",
       "types": [
         "fire"
+      ],
+      "weightKg": 19.9
+    },
+    "ninetales-alola": {
+      "abilitySlots": [
+        {
+          "abilityId": "snow-cloak",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "snow-warning",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:ninetales-alola",
+        "dex": "dex:ninetales-alola",
+        "overworld": "overworld:ninetales-alola"
+      },
+      "baseStats": {
+        "atk": 67,
+        "def": 75,
+        "hp": 73,
+        "spa": 81,
+        "spd": 100,
+        "spe": 109
+      },
+      "key": "ninetales-alola",
+      "label": "Alolan Form",
+      "speciesId": "ninetales",
+      "types": [
+        "ice",
+        "fairy"
       ],
       "weightKg": 19.9
     },
@@ -3735,6 +4457,45 @@
         "normal"
       ],
       "weightKg": 32
+    },
+    "persian-alola": {
+      "abilitySlots": [
+        {
+          "abilityId": "fur-coat",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "technician",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "rattled",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:persian-alola",
+        "dex": "dex:persian-alola",
+        "overworld": "overworld:persian-alola"
+      },
+      "baseStats": {
+        "atk": 60,
+        "def": 60,
+        "hp": 65,
+        "spa": 75,
+        "spd": 65,
+        "spe": 115
+      },
+      "key": "persian-alola",
+      "label": "Alolan Form",
+      "speciesId": "persian",
+      "types": [
+        "dark"
+      ],
+      "weightKg": 33
     },
     "pidgeot": {
       "abilitySlots": [
@@ -4086,6 +4847,45 @@
       ],
       "weightKg": 30
     },
+    "ponyta-galar": {
+      "abilitySlots": [
+        {
+          "abilityId": "run-away",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "pastel-veil",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "anticipation",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:ponyta-galar",
+        "dex": "dex:ponyta-galar",
+        "overworld": "overworld:ponyta-galar"
+      },
+      "baseStats": {
+        "atk": 85,
+        "def": 55,
+        "hp": 50,
+        "spa": 65,
+        "spd": 65,
+        "spe": 90
+      },
+      "key": "ponyta-galar",
+      "label": "Galarian Form",
+      "speciesId": "ponyta",
+      "types": [
+        "psychic"
+      ],
+      "weightKg": 24
+    },
     "porygon": {
       "abilitySlots": [
         {
@@ -4237,6 +5037,36 @@
       ],
       "weightKg": 30
     },
+    "raichu-alola": {
+      "abilitySlots": [
+        {
+          "abilityId": "surge-surfer",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:raichu-alola",
+        "dex": "dex:raichu-alola",
+        "overworld": "overworld:raichu-alola"
+      },
+      "baseStats": {
+        "atk": 85,
+        "def": 50,
+        "hp": 60,
+        "spa": 95,
+        "spd": 85,
+        "spe": 110
+      },
+      "key": "raichu-alola",
+      "label": "Alolan Form",
+      "speciesId": "raichu",
+      "types": [
+        "electric",
+        "psychic"
+      ],
+      "weightKg": 21
+    },
     "rapidash": {
       "abilitySlots": [
         {
@@ -4275,6 +5105,46 @@
         "fire"
       ],
       "weightKg": 95
+    },
+    "rapidash-galar": {
+      "abilitySlots": [
+        {
+          "abilityId": "run-away",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "pastel-veil",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "anticipation",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:rapidash-galar",
+        "dex": "dex:rapidash-galar",
+        "overworld": "overworld:rapidash-galar"
+      },
+      "baseStats": {
+        "atk": 100,
+        "def": 70,
+        "hp": 65,
+        "spa": 80,
+        "spd": 80,
+        "spe": 105
+      },
+      "key": "rapidash-galar",
+      "label": "Galarian Form",
+      "speciesId": "rapidash",
+      "types": [
+        "psychic",
+        "fairy"
+      ],
+      "weightKg": 80
     },
     "raticate": {
       "abilitySlots": [
@@ -4315,6 +5185,46 @@
       ],
       "weightKg": 18.5
     },
+    "raticate-alola": {
+      "abilitySlots": [
+        {
+          "abilityId": "gluttony",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "hustle",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "thick-fat",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:raticate-alola",
+        "dex": "dex:raticate-alola",
+        "overworld": "overworld:raticate-alola"
+      },
+      "baseStats": {
+        "atk": 71,
+        "def": 70,
+        "hp": 75,
+        "spa": 40,
+        "spd": 80,
+        "spe": 77
+      },
+      "key": "raticate-alola",
+      "label": "Alolan Form",
+      "speciesId": "raticate",
+      "types": [
+        "dark",
+        "normal"
+      ],
+      "weightKg": 25.5
+    },
     "rattata": {
       "abilitySlots": [
         {
@@ -4353,6 +5263,46 @@
         "normal"
       ],
       "weightKg": 3.5
+    },
+    "rattata-alola": {
+      "abilitySlots": [
+        {
+          "abilityId": "gluttony",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "hustle",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "thick-fat",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:rattata-alola",
+        "dex": "dex:rattata-alola",
+        "overworld": "overworld:rattata-alola"
+      },
+      "baseStats": {
+        "atk": 56,
+        "def": 35,
+        "hp": 30,
+        "spa": 25,
+        "spd": 35,
+        "spe": 72
+      },
+      "key": "rattata-alola",
+      "label": "Alolan Form",
+      "speciesId": "rattata",
+      "types": [
+        "dark",
+        "normal"
+      ],
+      "weightKg": 3.8
     },
     "rhydon": {
       "abilitySlots": [
@@ -4468,6 +5418,41 @@
       ],
       "weightKg": 12
     },
+    "sandshrew-alola": {
+      "abilitySlots": [
+        {
+          "abilityId": "snow-cloak",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "slush-rush",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:sandshrew-alola",
+        "dex": "dex:sandshrew-alola",
+        "overworld": "overworld:sandshrew-alola"
+      },
+      "baseStats": {
+        "atk": 75,
+        "def": 90,
+        "hp": 50,
+        "spa": 10,
+        "spd": 35,
+        "spe": 40
+      },
+      "key": "sandshrew-alola",
+      "label": "Alolan Form",
+      "speciesId": "sandshrew",
+      "types": [
+        "ice",
+        "steel"
+      ],
+      "weightKg": 40
+    },
     "sandslash": {
       "abilitySlots": [
         {
@@ -4501,6 +5486,41 @@
         "ground"
       ],
       "weightKg": 29.5
+    },
+    "sandslash-alola": {
+      "abilitySlots": [
+        {
+          "abilityId": "snow-cloak",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "slush-rush",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:sandslash-alola",
+        "dex": "dex:sandslash-alola",
+        "overworld": "overworld:sandslash-alola"
+      },
+      "baseStats": {
+        "atk": 100,
+        "def": 120,
+        "hp": 75,
+        "spa": 25,
+        "spd": 65,
+        "spe": 65
+      },
+      "key": "sandslash-alola",
+      "label": "Alolan Form",
+      "speciesId": "sandslash",
+      "types": [
+        "ice",
+        "steel"
+      ],
+      "weightKg": 55
     },
     "scyther": {
       "abilitySlots": [
@@ -4738,6 +5758,46 @@
       ],
       "weightKg": 78.5
     },
+    "slowbro-galar": {
+      "abilitySlots": [
+        {
+          "abilityId": "quick-draw",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "own-tempo",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "regenerator",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:slowbro-galar",
+        "dex": "dex:slowbro-galar",
+        "overworld": "overworld:slowbro-galar"
+      },
+      "baseStats": {
+        "atk": 100,
+        "def": 95,
+        "hp": 95,
+        "spa": 100,
+        "spd": 70,
+        "spe": 30
+      },
+      "key": "slowbro-galar",
+      "label": "Galarian Form",
+      "speciesId": "slowbro",
+      "types": [
+        "poison",
+        "psychic"
+      ],
+      "weightKg": 70.5
+    },
     "slowpoke": {
       "abilitySlots": [
         {
@@ -4774,6 +5834,45 @@
       "speciesId": "slowpoke",
       "types": [
         "water",
+        "psychic"
+      ],
+      "weightKg": 36
+    },
+    "slowpoke-galar": {
+      "abilitySlots": [
+        {
+          "abilityId": "gluttony",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "own-tempo",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "regenerator",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:slowpoke-galar",
+        "dex": "dex:slowpoke-galar",
+        "overworld": "overworld:slowpoke-galar"
+      },
+      "baseStats": {
+        "atk": 65,
+        "def": 65,
+        "hp": 90,
+        "spa": 40,
+        "spd": 40,
+        "spe": 15
+      },
+      "key": "slowpoke-galar",
+      "label": "Galarian Form",
+      "speciesId": "slowpoke",
+      "types": [
         "psychic"
       ],
       "weightKg": 36
@@ -5042,6 +6141,125 @@
         "normal"
       ],
       "weightKg": 88.4
+    },
+    "tauros-paldea-aqua-breed": {
+      "abilitySlots": [
+        {
+          "abilityId": "intimidate",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "anger-point",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "cud-chew",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:tauros-paldea-aqua-breed",
+        "dex": "dex:tauros-paldea-aqua-breed",
+        "overworld": "overworld:tauros-paldea-aqua-breed"
+      },
+      "baseStats": {
+        "atk": 110,
+        "def": 105,
+        "hp": 75,
+        "spa": 30,
+        "spd": 70,
+        "spe": 100
+      },
+      "key": "tauros-paldea-aqua-breed",
+      "label": "Paldean Form (Aqua Breed)",
+      "speciesId": "tauros",
+      "types": [
+        "fighting",
+        "water"
+      ],
+      "weightKg": 110
+    },
+    "tauros-paldea-blaze-breed": {
+      "abilitySlots": [
+        {
+          "abilityId": "intimidate",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "anger-point",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "cud-chew",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:tauros-paldea-blaze-breed",
+        "dex": "dex:tauros-paldea-blaze-breed",
+        "overworld": "overworld:tauros-paldea-blaze-breed"
+      },
+      "baseStats": {
+        "atk": 110,
+        "def": 105,
+        "hp": 75,
+        "spa": 30,
+        "spd": 70,
+        "spe": 100
+      },
+      "key": "tauros-paldea-blaze-breed",
+      "label": "Paldean Form (Blaze Breed)",
+      "speciesId": "tauros",
+      "types": [
+        "fighting",
+        "fire"
+      ],
+      "weightKg": 85
+    },
+    "tauros-paldea-combat-breed": {
+      "abilitySlots": [
+        {
+          "abilityId": "intimidate",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "anger-point",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "cud-chew",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:tauros-paldea-combat-breed",
+        "dex": "dex:tauros-paldea-combat-breed",
+        "overworld": "overworld:tauros-paldea-combat-breed"
+      },
+      "baseStats": {
+        "atk": 110,
+        "def": 105,
+        "hp": 75,
+        "spa": 30,
+        "spd": 70,
+        "spe": 100
+      },
+      "key": "tauros-paldea-combat-breed",
+      "label": "Paldean Form (Combat Breed)",
+      "speciesId": "tauros",
+      "types": [
+        "fighting"
+      ],
+      "weightKg": 115
     },
     "tentacool": {
       "abilitySlots": [
@@ -5381,6 +6599,46 @@
       ],
       "weightKg": 10.4
     },
+    "voltorb-hisui": {
+      "abilitySlots": [
+        {
+          "abilityId": "soundproof",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "static",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "aftermath",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:voltorb-hisui",
+        "dex": "dex:voltorb-hisui",
+        "overworld": "overworld:voltorb-hisui"
+      },
+      "baseStats": {
+        "atk": 30,
+        "def": 50,
+        "hp": 40,
+        "spa": 55,
+        "spd": 55,
+        "spe": 100
+      },
+      "key": "voltorb-hisui",
+      "label": "Hisuian Form",
+      "speciesId": "voltorb",
+      "types": [
+        "electric",
+        "grass"
+      ],
+      "weightKg": 13
+    },
     "vulpix": {
       "abilitySlots": [
         {
@@ -5412,6 +6670,40 @@
       "speciesId": "vulpix",
       "types": [
         "fire"
+      ],
+      "weightKg": 9.9
+    },
+    "vulpix-alola": {
+      "abilitySlots": [
+        {
+          "abilityId": "snow-cloak",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "snow-warning",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:vulpix-alola",
+        "dex": "dex:vulpix-alola",
+        "overworld": "overworld:vulpix-alola"
+      },
+      "baseStats": {
+        "atk": 41,
+        "def": 40,
+        "hp": 38,
+        "spa": 50,
+        "spd": 65,
+        "spe": 65
+      },
+      "key": "vulpix-alola",
+      "label": "Alolan Form",
+      "speciesId": "vulpix",
+      "types": [
+        "ice"
       ],
       "weightKg": 9.9
     },
@@ -5558,6 +6850,46 @@
       ],
       "weightKg": 9.5
     },
+    "weezing-galar": {
+      "abilitySlots": [
+        {
+          "abilityId": "levitate",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "neutralizing-gas",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "misty-surge",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:weezing-galar",
+        "dex": "dex:weezing-galar",
+        "overworld": "overworld:weezing-galar"
+      },
+      "baseStats": {
+        "atk": 90,
+        "def": 120,
+        "hp": 65,
+        "spa": 85,
+        "spd": 70,
+        "spe": 60
+      },
+      "key": "weezing-galar",
+      "label": "Galarian Form",
+      "speciesId": "weezing",
+      "types": [
+        "poison",
+        "fairy"
+      ],
+      "weightKg": 16
+    },
     "wigglytuff": {
       "abilitySlots": [
         {
@@ -5632,6 +6964,36 @@
         "flying"
       ],
       "weightKg": 52.6
+    },
+    "zapdos-galar": {
+      "abilitySlots": [
+        {
+          "abilityId": "defiant",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:zapdos-galar",
+        "dex": "dex:zapdos-galar",
+        "overworld": "overworld:zapdos-galar"
+      },
+      "baseStats": {
+        "atk": 125,
+        "def": 90,
+        "hp": 90,
+        "spa": 85,
+        "spd": 90,
+        "spe": 100
+      },
+      "key": "zapdos-galar",
+      "label": "Galarian Form",
+      "speciesId": "zapdos",
+      "types": [
+        "fighting",
+        "flying"
+      ],
+      "weightKg": 58.2
     },
     "zubat": {
       "abilitySlots": [

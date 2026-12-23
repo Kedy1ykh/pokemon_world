@@ -22,6 +22,7 @@ import {
   computeContentVersion,
   contentHashDigest,
   formRecordSchema,
+  formRuntimeRecordSchema,
   itemRecordSchema,
   moveRecordSchema,
   natureSchema,
@@ -36,6 +37,7 @@ import {
   type ContentFamily,
   type ContentManifest,
   type ContentManifestBody,
+  type FormDesignRule,
   type FormRecord,
   type ItemEconomyRecord,
   type ItemRecord,
@@ -69,6 +71,7 @@ import {
   crosswalkNaturesFileSchema,
   crosswalkSpeciesFileSchema,
   crosswalkTypesFileSchema,
+  formsDesignFileSchema,
   itemEconomyDesignFileSchema,
   itemsDesignFileSchema,
   movesDesignFileSchema,
@@ -77,6 +80,7 @@ import {
   rosterDesignFileSchema,
   typesDesignFileSchema,
   type AbilitiesDesignFile,
+  type FormsDesignFile,
   type ItemEconomyDesignFile,
   type ItemsDesignFile,
   type MovesDesignFile,
@@ -126,7 +130,15 @@ const EXPECTED_NATURE_IDS = [
 const EXPECTED_MOVE_COUNT = 778;
 const EXPECTED_ABILITY_COUNT = 295;
 const EXPECTED_SPECIES_COUNT = 1025;
-const EXPECTED_FORM_COUNT = 1025;
+const EXPECTED_FORM_COUNT = 1143;
+const EXPECTED_FORM_KIND_COUNTS = {
+  default: 1025,
+  regional: 58,
+  persistent: 41,
+  battle: 19,
+} as const;
+const EXPECTED_VARIANT_FLAG_COUNT = 99;
+const EXPECTED_PER_SAVE_ALTERNATIVE_COUNT = 4;
 const EXPECTED_CLASSIFICATION_COUNTS = {
   legendary: 71,
   mythical: 23,
@@ -249,7 +261,7 @@ const CANONICAL_FAMILIES: readonly CanonicalFamilyDefinition[] = [
     crosswalk: {
       file: 'crosswalk/forms.json',
       schema: crosswalkFormsFileSchema,
-      requiredSources: ['pokeapi', 'showdown'],
+      requiredSources: ['showdown'],
     },
   },
   {
@@ -273,6 +285,7 @@ interface LoadedProductionContent {
   designMoves: MovesDesignFile | null;
   designAbilities: AbilitiesDesignFile | null;
   designRoster: RosterDesignFile | null;
+  designForms: FormsDesignFile | null;
   designItems: ItemsDesignFile | null;
   designItemEconomy: ItemEconomyDesignFile | null;
 }
@@ -659,6 +672,7 @@ function loadDesign(
   designMoves: MovesDesignFile | null;
   designAbilities: AbilitiesDesignFile | null;
   designRoster: RosterDesignFile | null;
+  designForms: FormsDesignFile | null;
   designItems: ItemsDesignFile | null;
   designItemEconomy: ItemEconomyDesignFile | null;
   battleRulesFamily: FamilyRecords | null;
@@ -692,6 +706,25 @@ function loadDesign(
     schemaCode: 'CONTENT-SCHEMA',
     issues,
   });
+  let designForms: FormsDesignFile | null = null;
+  const designFormsPath = path.join(contentDir, 'design/forms.json');
+  if (existsSync(designFormsPath)) {
+    designForms = loadJsonFile({
+      filePath: designFormsPath,
+      location: 'design/forms.json',
+      schema: formsDesignFileSchema,
+      schemaCode: 'CONTENT-SCHEMA',
+      issues,
+    });
+  } else {
+    issues.push(
+      validationIssue(
+        'FORM-DESIGN-MISSING',
+        'design/forms.json',
+        'The design form rules file is required; it carries one rule for every admitted form.',
+      ),
+    );
+  }
   const designItems = loadJsonFile({
     filePath: path.join(contentDir, 'design/items.json'),
     location: 'design/items.json',
@@ -764,6 +797,7 @@ function loadDesign(
     designMoves,
     designAbilities,
     designRoster,
+    designForms,
     designItems,
     designItemEconomy,
     battleRulesFamily,
@@ -1312,6 +1346,569 @@ function validateAbilityFacts(
   }
 }
 
+function validateFormDesignFacts(
+  families: ReadonlyMap<string, FamilyRecords>,
+  designForms: FormsDesignFile | null,
+  designItems: ItemsDesignFile | null,
+  issues: ValidationIssue[],
+): void {
+  if (!designForms) return;
+  const formRecords = families.get(FORM_FAMILY_ID)?.records ?? {};
+  const speciesRecords = families.get(SPECIES_FAMILY_ID)?.records ?? {};
+  const abilityRecords = families.get(ABILITY_FAMILY_ID)?.records ?? {};
+  const moveRecords = families.get(MOVE_FAMILY_ID)?.records ?? {};
+  const itemRecords = families.get(ITEM_FAMILY_ID)?.records ?? {};
+  const formChangeItems = new Set(
+    (designItems?.records ?? [])
+      .filter((entry) => entry.roles.includes('form_change'))
+      .map((entry) => entry.id),
+  );
+
+  const rulesByKey = new Map<string, FormDesignRule>();
+  designForms.records.forEach((rule, index) => {
+    if (rulesByKey.has(rule.id)) {
+      issues.push(
+        validationIssue(
+          'FORM-DESIGN-DUPLICATE',
+          `design/forms.json.records[${index}].id`,
+          `Duplicate design rule for form "${rule.id}".`,
+          'one rule per form',
+          rule.id,
+        ),
+      );
+      return;
+    }
+    rulesByKey.set(rule.id, rule);
+  });
+
+  for (const id of Object.keys(formRecords).sort(compareRecordIds)) {
+    if (!rulesByKey.has(id)) {
+      issues.push(
+        validationIssue(
+          'FORM-DESIGN-MISSING',
+          'design/forms.json.records',
+          `Admitted form "${id}" has no design rule.`,
+          'one rule per form',
+          id,
+        ),
+      );
+    }
+  }
+  for (const id of [...rulesByKey.keys()].sort(compareRecordIds)) {
+    if (formRecords[id] === undefined) {
+      issues.push(
+        validationIssue(
+          'FORM-DESIGN-EXTRA',
+          `design/forms.json.records.${id}`,
+          `Design rule "${id}" does not map an admitted form.`,
+          'an admitted form key',
+          id,
+        ),
+      );
+    }
+  }
+
+  const kindCounts: Record<keyof typeof EXPECTED_FORM_KIND_COUNTS, number> = {
+    default: 0,
+    regional: 0,
+    persistent: 0,
+    battle: 0,
+  };
+  let variantCount = 0;
+  let alternativeCount = 0;
+  const alternatives: FormDesignRule[] = [];
+  const alternativeTargets = new Map<string, string[]>();
+
+  const validateItemIds = (
+    itemIds: readonly string[],
+    location: string,
+    subject: string,
+  ): void => {
+    for (const itemId of itemIds) {
+      if (itemRecords[itemId] === undefined) {
+        issues.push(
+          validationIssue(
+            'FORM-CHANGE-ITEM-UNKNOWN',
+            location,
+            `Form "${subject}" references form-change item "${itemId}" which is absent from the canonical item table.`,
+            'an existing item id',
+            itemId,
+          ),
+        );
+        continue;
+      }
+      if (designItems && !formChangeItems.has(itemId)) {
+        issues.push(
+          validationIssue(
+            'FORM-CHANGE-ITEM-ROLE',
+            location,
+            `Form "${subject}" uses item "${itemId}" as a form-change item, but its design role is not form_change.`,
+            'an item with the form_change role',
+            itemId,
+          ),
+        );
+      }
+    }
+  };
+
+  for (const rule of rulesByKey.values()) {
+    const ruleLocation = `design/forms.json.records.${rule.id}`;
+    kindCounts[rule.kind] += 1;
+    if (rule.variantFlag) variantCount += 1;
+    const expectedVariant =
+      rule.kind === 'regional' || rule.kind === 'persistent';
+    if (rule.variantFlag !== expectedVariant) {
+      issues.push(
+        validationIssue(
+          'FORM-VARIANT-FLAG',
+          `${ruleLocation}.variantFlag`,
+          `Form "${rule.id}" has variantFlag ${String(rule.variantFlag)} but kind "${rule.kind}" requires ${String(expectedVariant)}.`,
+          expectedVariant,
+          rule.variantFlag,
+        ),
+      );
+    }
+
+    const form = formRecords[rule.id] as Partial<FormRecord> | undefined;
+    if (form !== undefined) {
+      if (form.speciesId !== rule.speciesId) {
+        issues.push(
+          validationIssue(
+            'FORM-DESIGN-SPECIES',
+            `${ruleLocation}.speciesId`,
+            `Form rule "${rule.id}" names species "${rule.speciesId}" but the canonical form belongs to "${String(form.speciesId)}".`,
+            form.speciesId,
+            rule.speciesId,
+          ),
+        );
+      }
+      const species = speciesRecords[String(form.speciesId)] as
+        | Partial<SpeciesRecord>
+        | undefined;
+      const isDefaultForm = species?.defaultFormKey === rule.id;
+      if (rule.kind === 'default' && !isDefaultForm) {
+        issues.push(
+          validationIssue(
+            'FORM-DESIGN-KIND',
+            `${ruleLocation}.kind`,
+            `Form "${rule.id}" is not a species default form, so its rule cannot have kind "default".`,
+            'regional, persistent, or battle',
+            rule.kind,
+          ),
+        );
+      }
+      if (rule.kind !== 'default' && isDefaultForm) {
+        issues.push(
+          validationIssue(
+            'FORM-DESIGN-KIND',
+            `${ruleLocation}.kind`,
+            `Default form "${rule.id}" must have kind "default".`,
+            'default',
+            rule.kind,
+          ),
+        );
+      }
+    }
+
+    if (rule.kind === 'default') {
+      if (
+        rule.acquisition.kind === 'form-change' ||
+        rule.acquisition.kind === 'derived'
+      ) {
+        issues.push(
+          validationIssue(
+            'FORM-ACQUISITION-RULE',
+            `${ruleLocation}.acquisition`,
+            `Default form "${rule.id}" must be acquired through its species route, not "${rule.acquisition.kind}".`,
+            ['wild', 'evolution', 'quest'],
+            rule.acquisition.kind,
+          ),
+        );
+      }
+      if (rule.switchRule.kind === 'none') {
+        issues.push(
+          validationIssue(
+            'FORM-SWITCH-RULE',
+            `${ruleLocation}.switchRule`,
+            `Default form "${rule.id}" cannot have switch rule "none"; only derived battle forms do.`,
+            ['fixed', 'item'],
+            rule.switchRule.kind,
+          ),
+        );
+      }
+      if (rule.perSaveAlternative) {
+        issues.push(
+          validationIssue(
+            'FORM-ALTERNATIVE-BOTH-BRANCHES',
+            `${ruleLocation}.perSaveAlternative`,
+            `Default form "${rule.id}" is a per-save alternative base and cannot also be an alternative branch.`,
+          ),
+        );
+      }
+    } else if (rule.kind === 'regional') {
+      if (
+        rule.acquisition.kind === 'form-change' ||
+        rule.acquisition.kind === 'derived'
+      ) {
+        issues.push(
+          validationIssue(
+            'FORM-ACQUISITION-RULE',
+            `${ruleLocation}.acquisition`,
+            `Regional form "${rule.id}" is fixed on its instance and cannot use acquisition "${rule.acquisition.kind}".`,
+            ['wild', 'evolution', 'quest'],
+            rule.acquisition.kind,
+          ),
+        );
+      }
+      if (rule.switchRule.kind !== 'fixed') {
+        issues.push(
+          validationIssue(
+            'FORM-SWITCH-RULE',
+            `${ruleLocation}.switchRule`,
+            `Regional form "${rule.id}" is never switchable and must have switch rule "fixed".`,
+            'fixed',
+            rule.switchRule.kind,
+          ),
+        );
+      }
+    } else if (rule.kind === 'persistent') {
+      if (rule.acquisition.kind === 'derived') {
+        issues.push(
+          validationIssue(
+            'FORM-ACQUISITION-RULE',
+            `${ruleLocation}.acquisition`,
+            `Persistent form "${rule.id}" cannot be a derived battle state.`,
+            ['wild', 'evolution', 'quest', 'form-change'],
+            rule.acquisition.kind,
+          ),
+        );
+      }
+      if (
+        rule.acquisition.kind === 'form-change' &&
+        rule.switchRule.kind !== 'item'
+      ) {
+        issues.push(
+          validationIssue(
+            'FORM-SWITCH-RULE',
+            `${ruleLocation}.switchRule`,
+            `Persistent form "${rule.id}" is acquired by form change and must name its switch item.`,
+            'item',
+            rule.switchRule.kind,
+          ),
+        );
+      }
+      if (
+        rule.switchRule.kind === 'item' &&
+        rule.acquisition.kind !== 'form-change'
+      ) {
+        issues.push(
+          validationIssue(
+            'FORM-SWITCH-RULE',
+            `${ruleLocation}.switchRule`,
+            `Persistent form "${rule.id}" is switchable and must use acquisition "form-change".`,
+            'form-change',
+            rule.acquisition.kind,
+          ),
+        );
+      }
+    } else {
+      if (rule.acquisition.kind !== 'derived') {
+        issues.push(
+          validationIssue(
+            'FORM-ACQUISITION-RULE',
+            `${ruleLocation}.acquisition`,
+            `Battle form "${rule.id}" is a derived state and must use acquisition "derived".`,
+            'derived',
+            rule.acquisition.kind,
+          ),
+        );
+      }
+      if (rule.switchRule.kind !== 'none') {
+        issues.push(
+          validationIssue(
+            'FORM-SWITCH-RULE',
+            `${ruleLocation}.switchRule`,
+            `Battle form "${rule.id}" is never switched through and must use switch rule "none".`,
+            'none',
+            rule.switchRule.kind,
+          ),
+        );
+      }
+      if (!rule.battleForm) {
+        issues.push(
+          validationIssue(
+            'FORM-BATTLE-FORM-MISSING',
+            `${ruleLocation}.battleForm`,
+            `Battle form "${rule.id}" needs its base form and trigger.`,
+            'a battleForm rule',
+            undefined,
+          ),
+        );
+      }
+      if (rule.perSaveAlternative) {
+        issues.push(
+          validationIssue(
+            'FORM-ALTERNATIVE-BOTH-BRANCHES',
+            `${ruleLocation}.perSaveAlternative`,
+            `Battle form "${rule.id}" is a derived state and cannot be a per-save alternative branch.`,
+          ),
+        );
+      }
+    }
+
+    if (rule.battleForm && rule.kind !== 'battle') {
+      issues.push(
+        validationIssue(
+          'FORM-BATTLE-FORM-UNEXPECTED',
+          `${ruleLocation}.battleForm`,
+          `Non-battle form "${rule.id}" cannot carry a battleForm rule.`,
+          undefined,
+          rule.battleForm.baseFormKey,
+        ),
+      );
+    }
+    if (rule.battleForm && rule.kind === 'battle') {
+      const baseForm = formRecords[rule.battleForm.baseFormKey] as
+        | Partial<FormRecord>
+        | undefined;
+      if (baseForm === undefined) {
+        issues.push(
+          validationIssue(
+            'FORM-BATTLE-BASE-UNKNOWN',
+            `${ruleLocation}.battleForm.baseFormKey`,
+            `Battle form "${rule.id}" names unknown base form "${rule.battleForm.baseFormKey}".`,
+            'an admitted form key',
+            rule.battleForm.baseFormKey,
+          ),
+        );
+      } else if (form && baseForm.speciesId !== form.speciesId) {
+        issues.push(
+          validationIssue(
+            'FORM-BATTLE-BASE-SPECIES',
+            `${ruleLocation}.battleForm.baseFormKey`,
+            `Battle form "${rule.id}" must share its base form's species.`,
+            form.speciesId,
+            baseForm.speciesId,
+          ),
+        );
+      }
+      if (rulesByKey.get(rule.battleForm.baseFormKey)?.kind === 'battle') {
+        issues.push(
+          validationIssue(
+            'FORM-BATTLE-BASE-BATTLE',
+            `${ruleLocation}.battleForm.baseFormKey`,
+            `Battle form "${rule.id}" cannot use another battle form as its base.`,
+            'a persistent or default form',
+            rule.battleForm.baseFormKey,
+          ),
+        );
+      }
+      const trigger = rule.battleForm.trigger;
+      const triggerExists =
+        trigger.kind === 'ability'
+          ? abilityRecords[trigger.id] !== undefined
+          : trigger.kind === 'move'
+            ? moveRecords[trigger.id] !== undefined
+            : itemRecords[trigger.id] !== undefined;
+      if (!triggerExists) {
+        issues.push(
+          validationIssue(
+            'FORM-BATTLE-TRIGGER-UNKNOWN',
+            `${ruleLocation}.battleForm.trigger`,
+            `Battle form "${rule.id}" trigger ${trigger.kind} "${trigger.id}" is not admitted.`,
+            `an existing ${trigger.kind} id`,
+            trigger.id,
+          ),
+        );
+      }
+    }
+
+    if (rule.switchRule.kind === 'item') {
+      validateItemIds(
+        rule.switchRule.itemIds,
+        `${ruleLocation}.switchRule.itemIds`,
+        rule.id,
+      );
+    }
+    if (rule.acquisition.kind === 'form-change') {
+      validateItemIds(
+        rule.acquisition.itemIds,
+        `${ruleLocation}.acquisition.itemIds`,
+        rule.id,
+      );
+    }
+
+    if (rule.perSaveAlternative) {
+      alternativeCount += 1;
+      alternatives.push(rule);
+      if (rule.kind !== 'default' && rule.kind !== 'battle') {
+        const bucket =
+          alternativeTargets.get(rule.perSaveAlternative.alternativeTo) ?? [];
+        bucket.push(rule.id);
+        alternativeTargets.set(rule.perSaveAlternative.alternativeTo, bucket);
+      }
+    }
+  }
+
+  for (const kind of Object.keys(EXPECTED_FORM_KIND_COUNTS) as (
+    | 'default'
+    | 'regional'
+    | 'persistent'
+    | 'battle'
+  )[]) {
+    const expected = EXPECTED_FORM_KIND_COUNTS[kind];
+    if (kindCounts[kind] !== expected) {
+      issues.push(
+        validationIssue(
+          `FORM-COUNT-${kind.toUpperCase()}`,
+          'design/forms.json.records',
+          `Expected ${expected} ${kind} form rules, found ${kindCounts[kind]}.`,
+          expected,
+          kindCounts[kind],
+        ),
+      );
+    }
+  }
+  if (variantCount !== EXPECTED_VARIANT_FLAG_COUNT) {
+    issues.push(
+      validationIssue(
+        'FORM-COUNT-VARIANT-FLAG',
+        'design/forms.json.records',
+        `Expected ${EXPECTED_VARIANT_FLAG_COUNT} variant-flag forms, found ${variantCount}.`,
+        EXPECTED_VARIANT_FLAG_COUNT,
+        variantCount,
+      ),
+    );
+  }
+  if (alternativeCount !== EXPECTED_PER_SAVE_ALTERNATIVE_COUNT) {
+    issues.push(
+      validationIssue(
+        'FORM-COUNT-PER-SAVE-ALTERNATIVE',
+        'design/forms.json.records',
+        `Expected ${EXPECTED_PER_SAVE_ALTERNATIVE_COUNT} per-save form alternatives, found ${alternativeCount}.`,
+        EXPECTED_PER_SAVE_ALTERNATIVE_COUNT,
+        alternativeCount,
+      ),
+    );
+  }
+
+  for (const [target, branches] of alternativeTargets) {
+    if (branches.length > 1) {
+      issues.push(
+        validationIssue(
+          'FORM-ALTERNATIVE-BOTH-BRANCHES',
+          `design/forms.json.records.${target}`,
+          `Per-save alternative base "${target}" has more than one alternative branch.`,
+          'one alternative branch',
+          branches.sort(compareRecordIds),
+        ),
+      );
+    }
+  }
+  for (const rule of alternatives) {
+    const ruleLocation = `design/forms.json.records.${rule.id}`;
+    const alternativeTo = rule.perSaveAlternative!.alternativeTo;
+    const baseRule = rulesByKey.get(alternativeTo);
+    const baseForm = formRecords[alternativeTo] as
+      | Partial<FormRecord>
+      | undefined;
+    const form = formRecords[rule.id] as Partial<FormRecord> | undefined;
+    if (baseRule === undefined || baseForm === undefined) {
+      issues.push(
+        validationIssue(
+          'FORM-ALTERNATIVE-BASE',
+          `${ruleLocation}.perSaveAlternative.alternativeTo`,
+          `Per-save alternative "${rule.id}" names unknown or non-default base form "${alternativeTo}".`,
+          'a species default form key',
+          alternativeTo,
+        ),
+      );
+      continue;
+    }
+    if (baseRule.kind !== 'default') {
+      issues.push(
+        validationIssue(
+          'FORM-ALTERNATIVE-BASE',
+          `${ruleLocation}.perSaveAlternative.alternativeTo`,
+          `Per-save alternative "${rule.id}" must be a choice against its species default form.`,
+          'a species default form key',
+          alternativeTo,
+        ),
+      );
+    }
+    if (baseRule.perSaveAlternative !== undefined) {
+      issues.push(
+        validationIssue(
+          'FORM-ALTERNATIVE-BOTH-BRANCHES',
+          `${ruleLocation}.perSaveAlternative`,
+          `Form "${rule.id}" is an alternative branch whose base form is itself an alternative branch.`,
+        ),
+      );
+    }
+    if (
+      form !== undefined &&
+      baseForm !== undefined &&
+      form.speciesId !== baseForm.speciesId
+    ) {
+      issues.push(
+        validationIssue(
+          'FORM-ALTERNATIVE-SPECIES',
+          `${ruleLocation}.perSaveAlternative.alternativeTo`,
+          `Per-save alternative "${rule.id}" must share its base form's species.`,
+          baseForm.speciesId,
+          form.speciesId,
+        ),
+      );
+    }
+    if (alternativeTo === rule.id) {
+      issues.push(
+        validationIssue(
+          'FORM-ALTERNATIVE-BOTH-BRANCHES',
+          `${ruleLocation}.perSaveAlternative.alternativeTo`,
+          `Form "${rule.id}" cannot be both branches of its own per-save alternative.`,
+        ),
+      );
+    }
+    if ((alternativeTargets.get(rule.id) ?? []).length > 0) {
+      issues.push(
+        validationIssue(
+          'FORM-ALTERNATIVE-BOTH-BRANCHES',
+          `${ruleLocation}.perSaveAlternative`,
+          `Form "${rule.id}" is both a per-save alternative branch and another alternative's base.`,
+        ),
+      );
+    }
+  }
+
+  for (const speciesId of Object.keys(speciesRecords).sort(compareRecordIds)) {
+    const species = speciesRecords[speciesId] as Partial<SpeciesRecord>;
+    if (!Array.isArray(species.formKeys)) continue;
+    const defaultFormKey = species.defaultFormKey ?? speciesId;
+    const expectedFormKeys = [
+      defaultFormKey,
+      ...designForms.records
+        .filter(
+          (rule) => rule.speciesId === speciesId && rule.kind !== 'default',
+        )
+        .map((rule) => rule.id),
+    ];
+    if (
+      species.formKeys.length !== expectedFormKeys.length ||
+      species.formKeys.some((key, index) => key !== expectedFormKeys[index])
+    ) {
+      issues.push(
+        validationIssue(
+          'SPECIES-FORM-ORDER',
+          `canonical/species.records.${speciesId}.formKeys`,
+          `Species "${speciesId}" must list its default form first, then admitted alternates in design-form order.`,
+          expectedFormKeys,
+          species.formKeys,
+        ),
+      );
+    }
+  }
+}
+
 function validateSpeciesFacts(
   families: ReadonlyMap<string, FamilyRecords>,
   designRoster: RosterDesignFile | null,
@@ -1468,6 +2065,7 @@ function validateSpeciesFacts(
   const chartRecords = families.get(BASE_TABLE_FAMILY_IDS.typeChart)?.records ?? {};
   const abilityRecords = families.get(ABILITY_FAMILY_ID)?.records ?? {};
   const assetKeys = new Set<string>();
+  const formIdSet = new Set(formIds);
 
   for (const id of formIds) {
     const form = formRecords[id] as Partial<FormRecord>;
@@ -1556,7 +2154,83 @@ function validateSpeciesFacts(
             ),
           );
         }
+        const suffix = key.includes(':') ? key.slice(key.indexOf(':') + 1) : '';
+        if (!formIdSet.has(suffix)) {
+          issues.push(
+            validationIssue(
+              'FORM-ASSET-KEY-DANGLING',
+              `${location}.assetKeys.${kind}`,
+              `Asset key "${key}" does not reference an admitted form.`,
+              'an admitted form key',
+              suffix,
+            ),
+          );
+        } else if (suffix !== id) {
+          issues.push(
+            validationIssue(
+              'FORM-ASSET-KEY-PARTITION',
+              `${location}.assetKeys.${kind}`,
+              `Asset key "${key}" belongs to form "${suffix}", not to form "${id}".`,
+              id,
+              suffix,
+            ),
+          );
+        }
         assetKeys.add(key);
+      }
+    }
+    if (form.genderOverrides) {
+      if (id !== form.speciesId) {
+        issues.push(
+          validationIssue(
+            'FORM-GENDER-NON-DEFAULT',
+            `${location}.genderOverrides`,
+            `Form "${id}" carries gender overrides; only the species default form does.`,
+            'no gender overrides on an alternate form',
+            id,
+          ),
+        );
+      }
+      for (const gender of ['male', 'female'] as const) {
+        const override = form.genderOverrides[gender];
+        if (override === undefined) continue;
+        override.types?.forEach((type, index) => {
+          if (typeRecords[type] === undefined) {
+            issues.push(
+              validationIssue(
+                'FORM-TYPE-UNKNOWN',
+                `${location}.genderOverrides.${gender}.types[${index}]`,
+                `Form "${id}" gender override references type "${type}" which is absent from the canonical type table.`,
+                'an existing type id',
+                type,
+              ),
+            );
+          }
+          if (chartRecords[type] === undefined) {
+            issues.push(
+              validationIssue(
+                'FORM-TYPE-CHART-MISSING',
+                `${location}.genderOverrides.${gender}.types[${index}]`,
+                `Form "${id}" gender override references type "${type}" which has no canonical type-chart row.`,
+                'an existing type-chart row',
+                type,
+              ),
+            );
+          }
+        });
+        override.abilitySlots?.forEach((slot, index) => {
+          if (abilityRecords[slot.abilityId] === undefined) {
+            issues.push(
+              validationIssue(
+                'FORM-ABILITY-UNKNOWN',
+                `${location}.genderOverrides.${gender}.abilitySlots[${index}].abilityId`,
+                `Form "${id}" gender override references ability "${slot.abilityId}" which is absent from the canonical ability table.`,
+                'an existing ability id',
+                slot.abilityId,
+              ),
+            );
+          }
+        });
       }
     }
   }
@@ -2596,6 +3270,7 @@ function loadProductionContent(
     designMoves,
     designAbilities,
     designRoster,
+    designForms,
     designItems,
     designItemEconomy,
     battleRulesFamily,
@@ -2642,6 +3317,12 @@ function loadProductionContent(
   validateMoveFacts(families, designMoves, issues);
   validateAbilityFacts(families, designAbilities, issues);
   validateSpeciesFacts(families, designRoster, canonicalLoad.recordSources, issues);
+  validateFormDesignFacts(
+    families,
+    designForms,
+    designItems,
+    issues,
+  );
   validateItemFacts(families, designItems, designItemEconomy, itemCrosswalk, issues);
 
   counts.types = Object.keys(merged.get(BASE_TABLE_FAMILY_IDS.types)?.records ?? {}).length;
@@ -2717,6 +3398,7 @@ function loadProductionContent(
     designMoves,
     designAbilities,
     designRoster,
+    designForms,
     designItems,
     designItemEconomy,
   };
@@ -2724,18 +3406,61 @@ function loadProductionContent(
 
 function planContentBundle(
   families: ReadonlyMap<string, FamilyRecords>,
+  designForms: FormsDesignFile | null,
 ): { plan?: BundlePlan; issues: ValidationIssue[] } {
   const issues: ValidationIssue[] = [];
   const chunkFiles = new Map<string, string>();
   const manifestChunks: ContentChunk[] = [];
   const manifestFamilies: ContentFamily[] = [];
-  const familyIds = [...families.keys()].sort(compareRecordIds);
+
+  let runtimeFamilies: Map<string, FamilyRecords> = new Map(families);
+  if (designForms) {
+    const formsFamily = families.get(FORM_FAMILY_ID);
+    if (formsFamily) {
+      const rulesByKey = new Map(
+        designForms.records.map((rule) => [rule.id, rule] as const),
+      );
+      const joinedRecords: Record<string, Record<string, unknown>> = {};
+      for (const [key, record] of Object.entries(formsFamily.records)) {
+        const rule = rulesByKey.get(key);
+        if (rule === undefined) {
+          joinedRecords[key] = record;
+          continue;
+        }
+        const parsed = formRuntimeRecordSchema.safeParse({
+          ...record,
+          design: rule,
+        });
+        if (!parsed.success) {
+          for (const issue of parsed.error.issues) {
+            issues.push(
+              validationIssue(
+                'CONTENT-SCHEMA',
+                appendPath(`forms.${key}`, issue.path),
+                issue.message,
+              ),
+            );
+          }
+          continue;
+        }
+        joinedRecords[key] = parsed.data as unknown as Record<string, unknown>;
+      }
+      runtimeFamilies = new Map(families);
+      runtimeFamilies.set(FORM_FAMILY_ID, {
+        schemaVersion: formsFamily.schemaVersion,
+        records: joinedRecords,
+      });
+    }
+  }
+  if (issues.length > 0) return { issues };
+
+  const familyIds = [...runtimeFamilies.keys()].sort(compareRecordIds);
 
   const lazyFamilies = new Set<string>(Object.values(QUEST_FAMILY_IDS));
   const questFamilyIds = lazyFamilies;
   const bootChunkIds: string[] = [];
   for (const familyId of familyIds) {
-    const family = families.get(familyId)!;
+    const family = runtimeFamilies.get(familyId)!;
     const lazy = lazyFamilies.has(familyId);
     const chunkId = `${familyId}-${lazy ? 'lazy' : 'boot'}`;
     const recordIds = Object.keys(family.records).sort(compareRecordIds);
@@ -2799,7 +3524,7 @@ export async function runProductionValidation(
   if (loaded.issues.length > 0) {
     return productionReport(loaded.issues, loaded.counts);
   }
-  const planned = planContentBundle(loaded.families);
+  const planned = planContentBundle(loaded.families, loaded.designForms);
   return productionReport(
     planned.issues,
     loaded.counts,
@@ -2816,7 +3541,7 @@ export async function runProductionContentBuild(
   if (loaded.issues.length > 0) {
     return productionReport(loaded.issues, loaded.counts);
   }
-  const planned = planContentBundle(loaded.families);
+  const planned = planContentBundle(loaded.families, loaded.designForms);
   if (planned.issues.length > 0 || !planned.plan) {
     return productionReport(planned.issues, loaded.counts);
   }

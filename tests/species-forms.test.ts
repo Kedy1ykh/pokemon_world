@@ -134,7 +134,7 @@ function expectIssue(report: any, code: string, location?: string): void {
 }
 
 describe('species and default forms content', () => {
-  it('validates 1,025 species and 1,025 default forms with the accepted classification counts', () => {
+  it('validates 1,025 species and 1,143 forms with the accepted classification counts', () => {
     const result = runCli('validate', ['--content-dir', productionContent]);
     expect(result.status).toBe(0);
     const report = JSON.parse(result.stdout);
@@ -144,7 +144,7 @@ describe('species and default forms content', () => {
       issues: [],
       counts: {
         species: 1025,
-        forms: 1025,
+        forms: 1143,
         abilities: 295,
       },
     });
@@ -192,7 +192,12 @@ describe('species and default form loader lookups', () => {
       name: 'Darmanitan',
       generation: 5,
       defaultFormKey: 'darmanitan',
-      formKeys: ['darmanitan'],
+      formKeys: [
+        'darmanitan',
+        'darmanitan-galar',
+        'darmanitan-zen',
+        'darmanitan-galar-zen',
+      ],
     });
     await expect(session.getSpeciesByDexNumber(151)).resolves.toMatchObject({
       id: 'mew',
@@ -220,8 +225,8 @@ describe('species and default form loader lookups', () => {
     });
 
     const forms = await session.listForms();
-    expect(forms).toHaveLength(1025);
-    await expect(session.getForm('darmanitan')).resolves.toEqual({
+    expect(forms).toHaveLength(1143);
+    await expect(session.getForm('darmanitan')).resolves.toMatchObject({
       key: 'darmanitan',
       speciesId: 'darmanitan',
       label: 'Darmanitan',
@@ -236,6 +241,11 @@ describe('species and default form loader lookups', () => {
         battle: 'battle:darmanitan',
         dex: 'dex:darmanitan',
         overworld: 'overworld:darmanitan',
+      },
+      design: {
+        id: 'darmanitan',
+        kind: 'default',
+        variantFlag: false,
       },
     });
     await expect(session.getForm('bulbasaur')).resolves.toMatchObject({
@@ -326,13 +336,19 @@ describe('species and default form crosswalk', () => {
     }
     for (const form of forms) {
       const entry = formsCrosswalk.records[form.key];
-      expect(Number.isInteger(entry.pokeapi.id)).toBe(true);
-      expect(typeof entry.pokeapi.identifier).toBe('string');
+      if (entry.pokeapi !== undefined) {
+        expect(Number.isInteger(entry.pokeapi.id)).toBe(true);
+        expect(typeof entry.pokeapi.identifier).toBe('string');
+      } else {
+        expect(form.key).toBe('cherrim-sunshine');
+      }
       expect(typeof entry.showdown.key).toBe('string');
       expect(typeof entry.showdown.name).toBe('string');
-      expect(entry.showdown).toEqual(
-        speciesCrosswalk.records[form.speciesId].showdown,
-      );
+      if (form.key === form.speciesId) {
+        expect(entry.showdown).toEqual(
+          speciesCrosswalk.records[form.speciesId].showdown,
+        );
+      }
     }
 
     expect(speciesCrosswalk.records['bulbasaur']).toEqual({
@@ -363,7 +379,7 @@ describe('species and default form crosswalk', () => {
 });
 
 describe('species and default form isolation', () => {
-  it('keeps learnsets, alternate forms, and upstream ids out of the runtime records', async () => {
+  it('keeps learnsets and upstream ids out of the runtime records', async () => {
     const { outDir, manifest } = buildContent();
     const session = await openContent(
       manifest,
@@ -376,25 +392,24 @@ describe('species and default form isolation', () => {
 
     const species = await session.listSpecies();
     for (const entry of species) {
-      expect(entry.formKeys).toEqual([entry.id]);
+      expect(entry.formKeys[0]).toBe(entry.id);
       expect(entry).not.toHaveProperty('types');
       expect(entry).not.toHaveProperty('baseStats');
       expect(entry).not.toHaveProperty('learnsetId');
     }
 
     const forms = await session.listForms();
-    expect(forms).toHaveLength(1025);
+    expect(forms).toHaveLength(1143);
     for (const form of forms) {
-      expect(form.key).toBe(form.speciesId);
       expect(form).not.toHaveProperty('learnsetId');
       expect(form).not.toHaveProperty('learnset');
       expect(form).not.toHaveProperty('alternateForms');
-      expect(form).not.toHaveProperty('genderOverrides');
+      expect(form.design.id).toBe(form.key);
     }
+    expect(forms.filter((form) => 'genderOverrides' in form)).toHaveLength(4);
 
     const bundleText = Object.values(snapshotTree(outDir)).join('\n');
     expect(bundleText).not.toContain('learnsetId');
-    expect(bundleText).not.toContain('genderOverrides');
     expect(bundleText).not.toContain('alternateForms');
     expect(bundleText).not.toContain('"pokeapi"');
     expect(bundleText).not.toContain('"showdown"');
@@ -438,8 +453,8 @@ describe('species and default form negatives', () => {
     expect(status).toBe(1);
     expectIssue(report, 'CONTENT-COUNT-FORMS', 'canonical/forms.records');
     expect(report.issues.find((issue: any) => issue.code === 'CONTENT-COUNT-FORMS')).toMatchObject({
-      expected: 1025,
-      actual: 1024,
+      expected: 1143,
+      actual: 1142,
     });
   });
 
@@ -581,7 +596,7 @@ describe('species and default form import', () => {
         natures: 25,
         species: 3,
         forms: 3,
-        rejections: 5,
+        rejections: 6,
       },
     });
 

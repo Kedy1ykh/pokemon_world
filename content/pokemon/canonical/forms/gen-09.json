@@ -1430,6 +1430,35 @@
       ],
       "weightKg": 5
     },
+    "gimmighoul-roaming": {
+      "abilitySlots": [
+        {
+          "abilityId": "run-away",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:gimmighoul-roaming",
+        "dex": "dex:gimmighoul-roaming",
+        "overworld": "overworld:gimmighoul-roaming"
+      },
+      "baseStats": {
+        "atk": 30,
+        "def": 25,
+        "hp": 45,
+        "spa": 75,
+        "spd": 45,
+        "spe": 80
+      },
+      "key": "gimmighoul-roaming",
+      "label": "Roaming Form",
+      "speciesId": "gimmighoul",
+      "types": [
+        "ghost"
+      ],
+      "weightKg": 1
+    },
     "glimmet": {
       "abilitySlots": [
         {
@@ -2589,6 +2618,96 @@
       ],
       "weightKg": 39.8
     },
+    "ogerpon-cornerstone-mask": {
+      "abilitySlots": [
+        {
+          "abilityId": "sturdy",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:ogerpon-cornerstone-mask",
+        "dex": "dex:ogerpon-cornerstone-mask",
+        "overworld": "overworld:ogerpon-cornerstone-mask"
+      },
+      "baseStats": {
+        "atk": 120,
+        "def": 84,
+        "hp": 80,
+        "spa": 60,
+        "spd": 96,
+        "spe": 110
+      },
+      "key": "ogerpon-cornerstone-mask",
+      "label": "Cornerstone Mask",
+      "speciesId": "ogerpon",
+      "types": [
+        "grass",
+        "rock"
+      ],
+      "weightKg": 39.8
+    },
+    "ogerpon-hearthflame-mask": {
+      "abilitySlots": [
+        {
+          "abilityId": "mold-breaker",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:ogerpon-hearthflame-mask",
+        "dex": "dex:ogerpon-hearthflame-mask",
+        "overworld": "overworld:ogerpon-hearthflame-mask"
+      },
+      "baseStats": {
+        "atk": 120,
+        "def": 84,
+        "hp": 80,
+        "spa": 60,
+        "spd": 96,
+        "spe": 110
+      },
+      "key": "ogerpon-hearthflame-mask",
+      "label": "Hearthflame Mask",
+      "speciesId": "ogerpon",
+      "types": [
+        "grass",
+        "fire"
+      ],
+      "weightKg": 39.8
+    },
+    "ogerpon-wellspring-mask": {
+      "abilitySlots": [
+        {
+          "abilityId": "water-absorb",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:ogerpon-wellspring-mask",
+        "dex": "dex:ogerpon-wellspring-mask",
+        "overworld": "overworld:ogerpon-wellspring-mask"
+      },
+      "baseStats": {
+        "atk": 120,
+        "def": 84,
+        "hp": 80,
+        "spa": 60,
+        "spd": 96,
+        "spe": 110
+      },
+      "key": "ogerpon-wellspring-mask",
+      "label": "Wellspring Mask",
+      "speciesId": "ogerpon",
+      "types": [
+        "grass",
+        "water"
+      ],
+      "weightKg": 39.8
+    },
     "oinkologne": {
       "abilitySlots": [
         {
@@ -2619,6 +2738,35 @@
         "spa": 59,
         "spd": 80,
         "spe": 65
+      },
+      "genderOverrides": {
+        "female": {
+          "abilitySlots": [
+            {
+              "abilityId": "aroma-veil",
+              "hidden": false,
+              "slot": 1
+            },
+            {
+              "abilityId": "gluttony",
+              "hidden": false,
+              "slot": 2
+            },
+            {
+              "abilityId": "thick-fat",
+              "hidden": true,
+              "slot": 3
+            }
+          ],
+          "baseStats": {
+            "atk": 90,
+            "def": 70,
+            "hp": 115,
+            "spa": 59,
+            "spd": 90,
+            "spe": 65
+          }
+        }
       },
       "key": "oinkologne",
       "label": "Oinkologne",
@@ -2725,6 +2873,35 @@
         "water"
       ],
       "weightKg": 60.2
+    },
+    "palafin-hero": {
+      "abilitySlots": [
+        {
+          "abilityId": "zero-to-hero",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:palafin-hero",
+        "dex": "dex:palafin-hero",
+        "overworld": "overworld:palafin-hero"
+      },
+      "baseStats": {
+        "atk": 160,
+        "def": 97,
+        "hp": 100,
+        "spa": 106,
+        "spd": 87,
+        "spe": 100
+      },
+      "key": "palafin-hero",
+      "label": "Hero Form",
+      "speciesId": "palafin",
+      "types": [
+        "water"
+      ],
+      "weightKg": 97.4
     },
     "pawmi": {
       "abilitySlots": [
@@ -3700,6 +3877,76 @@
       },
       "key": "tatsugiri",
       "label": "Tatsugiri",
+      "speciesId": "tatsugiri",
+      "types": [
+        "dragon",
+        "water"
+      ],
+      "weightKg": 8
+    },
+    "tatsugiri-droopy": {
+      "abilitySlots": [
+        {
+          "abilityId": "commander",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "storm-drain",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:tatsugiri-droopy",
+        "dex": "dex:tatsugiri-droopy",
+        "overworld": "overworld:tatsugiri-droopy"
+      },
+      "baseStats": {
+        "atk": 50,
+        "def": 60,
+        "hp": 68,
+        "spa": 120,
+        "spd": 95,
+        "spe": 82
+      },
+      "key": "tatsugiri-droopy",
+      "label": "Droopy Form",
+      "speciesId": "tatsugiri",
+      "types": [
+        "dragon",
+        "water"
+      ],
+      "weightKg": 8
+    },
+    "tatsugiri-stretchy": {
+      "abilitySlots": [
+        {
+          "abilityId": "commander",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "storm-drain",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:tatsugiri-stretchy",
+        "dex": "dex:tatsugiri-stretchy",
+        "overworld": "overworld:tatsugiri-stretchy"
+      },
+      "baseStats": {
+        "atk": 50,
+        "def": 60,
+        "hp": 68,
+        "spa": 120,
+        "spd": 95,
+        "spe": 82
+      },
+      "key": "tatsugiri-stretchy",
+      "label": "Stretchy Form",
       "speciesId": "tatsugiri",
       "types": [
         "dragon",

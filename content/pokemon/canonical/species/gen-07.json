@@ -362,7 +362,8 @@
       "defaultFormKey": "decidueye",
       "dexNumber": 724,
       "formKeys": [
-        "decidueye"
+        "decidueye",
+        "decidueye-hisui"
       ],
       "genderRatio": {
         "female": 0.125,
@@ -764,7 +765,9 @@
       "defaultFormKey": "lycanroc",
       "dexNumber": 745,
       "formKeys": [
-        "lycanroc"
+        "lycanroc",
+        "lycanroc-midnight",
+        "lycanroc-dusk"
       ],
       "genderRatio": {
         "female": 0.5,
@@ -890,7 +893,8 @@
       "defaultFormKey": "mimikyu",
       "dexNumber": 778,
       "formKeys": [
-        "mimikyu"
+        "mimikyu",
+        "mimikyu-busted"
       ],
       "genderRatio": {
         "female": 0.5,
@@ -913,7 +917,8 @@
       "defaultFormKey": "minior",
       "dexNumber": 774,
       "formKeys": [
-        "minior"
+        "minior",
+        "minior-core"
       ],
       "genderRatio": null,
       "generation": 7,
@@ -1085,7 +1090,10 @@
       "defaultFormKey": "oricorio",
       "dexNumber": 741,
       "formKeys": [
-        "oricorio"
+        "oricorio",
+        "oricorio-pom-pom",
+        "oricorio-pau",
+        "oricorio-sensu"
       ],
       "genderRatio": {
         "female": 0.75,
@@ -1860,7 +1868,8 @@
       "defaultFormKey": "wishiwashi",
       "dexNumber": 746,
       "formKeys": [
-        "wishiwashi"
+        "wishiwashi",
+        "wishiwashi-school"
       ],
       "genderRatio": {
         "female": 0.5,

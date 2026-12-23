@@ -170,7 +170,9 @@
       "defaultFormKey": "basculin",
       "dexNumber": 550,
       "formKeys": [
-        "basculin"
+        "basculin",
+        "basculin-white-striped",
+        "basculin-blue-striped"
       ],
       "genderRatio": {
         "female": 0.5,
@@ -331,7 +333,8 @@
       "defaultFormKey": "braviary",
       "dexNumber": 628,
       "formKeys": [
-        "braviary"
+        "braviary",
+        "braviary-hisui"
       ],
       "genderRatio": {
         "female": 0,
@@ -578,7 +581,10 @@
       "defaultFormKey": "darmanitan",
       "dexNumber": 555,
       "formKeys": [
-        "darmanitan"
+        "darmanitan",
+        "darmanitan-galar",
+        "darmanitan-zen",
+        "darmanitan-galar-zen"
       ],
       "genderRatio": {
         "female": 0.5,
@@ -601,7 +607,8 @@
       "defaultFormKey": "darumaka",
       "dexNumber": 554,
       "formKeys": [
-        "darumaka"
+        "darumaka",
+        "darumaka-galar"
       ],
       "genderRatio": {
         "female": 0.5,
@@ -1658,7 +1665,8 @@
       "defaultFormKey": "landorus",
       "dexNumber": 645,
       "formKeys": [
-        "landorus"
+        "landorus",
+        "landorus-therian"
       ],
       "genderRatio": {
         "female": 0,
@@ -1750,7 +1758,8 @@
       "defaultFormKey": "lilligant",
       "dexNumber": 549,
       "formKeys": [
-        "lilligant"
+        "lilligant",
+        "lilligant-hisui"
       ],
       "genderRatio": {
         "female": 1,
@@ -1865,7 +1874,8 @@
       "defaultFormKey": "meloetta",
       "dexNumber": 648,
       "formKeys": [
-        "meloetta"
+        "meloetta",
+        "meloetta-pirouette"
       ],
       "genderRatio": null,
       "generation": 5,
@@ -2342,7 +2352,8 @@
       "defaultFormKey": "samurott",
       "dexNumber": 503,
       "formKeys": [
-        "samurott"
+        "samurott",
+        "samurott-hisui"
       ],
       "genderRatio": {
         "female": 0.125,
@@ -2779,7 +2790,8 @@
       "defaultFormKey": "stunfisk",
       "dexNumber": 618,
       "formKeys": [
-        "stunfisk"
+        "stunfisk",
+        "stunfisk-galar"
       ],
       "genderRatio": {
         "female": 0.5,
@@ -2937,7 +2949,8 @@
       "defaultFormKey": "thundurus",
       "dexNumber": 642,
       "formKeys": [
-        "thundurus"
+        "thundurus",
+        "thundurus-therian"
       ],
       "genderRatio": {
         "female": 0,
@@ -3006,7 +3019,8 @@
       "defaultFormKey": "tornadus",
       "dexNumber": 641,
       "formKeys": [
-        "tornadus"
+        "tornadus",
+        "tornadus-therian"
       ],
       "genderRatio": {
         "female": 0,
@@ -3414,7 +3428,8 @@
       "defaultFormKey": "yamask",
       "dexNumber": 562,
       "formKeys": [
-        "yamask"
+        "yamask",
+        "yamask-galar"
       ],
       "genderRatio": {
         "female": 0.5,
@@ -3480,7 +3495,8 @@
       "defaultFormKey": "zoroark",
       "dexNumber": 571,
       "formKeys": [
-        "zoroark"
+        "zoroark",
+        "zoroark-hisui"
       ],
       "genderRatio": {
         "female": 0.125,
@@ -3503,7 +3519,8 @@
       "defaultFormKey": "zorua",
       "dexNumber": 570,
       "formKeys": [
-        "zorua"
+        "zorua",
+        "zorua-hisui"
       ],
       "genderRatio": {
         "female": 0.125,

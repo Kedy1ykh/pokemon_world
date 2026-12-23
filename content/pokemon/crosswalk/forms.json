@@ -51,6 +51,16 @@
         "name": "Aegislash"
       }
     },
+    "aegislash-blade": {
+      "pokeapi": {
+        "id": 10026,
+        "identifier": "aegislash-blade"
+      },
+      "showdown": {
+        "key": "aegislashblade",
+        "name": "Aegislash-Blade"
+      }
+    },
     "aerodactyl": {
       "pokeapi": {
         "id": 142,
@@ -241,6 +251,16 @@
         "name": "Arcanine"
       }
     },
+    "arcanine-hisui": {
+      "pokeapi": {
+        "id": 10230,
+        "identifier": "arcanine-hisui"
+      },
+      "showdown": {
+        "key": "arcaninehisui",
+        "name": "Arcanine-Hisui"
+      }
+    },
     "arceus": {
       "pokeapi": {
         "id": 493,
@@ -381,6 +401,16 @@
         "name": "Articuno"
       }
     },
+    "articuno-galar": {
+      "pokeapi": {
+        "id": 10169,
+        "identifier": "articuno-galar"
+      },
+      "showdown": {
+        "key": "articunogalar",
+        "name": "Articuno-Galar"
+      }
+    },
     "audino": {
       "pokeapi": {
         "id": 531,
@@ -409,6 +439,16 @@
       "showdown": {
         "key": "avalugg",
         "name": "Avalugg"
+      }
+    },
+    "avalugg-hisui": {
+      "pokeapi": {
+        "id": 10243,
+        "identifier": "avalugg-hisui"
+      },
+      "showdown": {
+        "key": "avalugghisui",
+        "name": "Avalugg-Hisui"
       }
     },
     "axew": {
@@ -529,6 +569,26 @@
       "showdown": {
         "key": "basculin",
         "name": "Basculin"
+      }
+    },
+    "basculin-blue-striped": {
+      "pokeapi": {
+        "id": 10016,
+        "identifier": "basculin-blue-striped"
+      },
+      "showdown": {
+        "key": "basculinbluestriped",
+        "name": "Basculin-Blue-Striped"
+      }
+    },
+    "basculin-white-striped": {
+      "pokeapi": {
+        "id": 10247,
+        "identifier": "basculin-white-striped"
+      },
+      "showdown": {
+        "key": "basculinwhitestriped",
+        "name": "Basculin-White-Striped"
       }
     },
     "bastiodon": {
@@ -861,6 +921,16 @@
         "name": "Braviary"
       }
     },
+    "braviary-hisui": {
+      "pokeapi": {
+        "id": 10240,
+        "identifier": "braviary-hisui"
+      },
+      "showdown": {
+        "key": "braviaryhisui",
+        "name": "Braviary-Hisui"
+      }
+    },
     "breloom": {
       "pokeapi": {
         "id": 286,
@@ -1121,6 +1191,36 @@
         "name": "Castform"
       }
     },
+    "castform-rainy": {
+      "pokeapi": {
+        "id": 10014,
+        "identifier": "castform-rainy"
+      },
+      "showdown": {
+        "key": "castformrainy",
+        "name": "Castform-Rainy"
+      }
+    },
+    "castform-snowy": {
+      "pokeapi": {
+        "id": 10015,
+        "identifier": "castform-snowy"
+      },
+      "showdown": {
+        "key": "castformsnowy",
+        "name": "Castform-Snowy"
+      }
+    },
+    "castform-sunny": {
+      "pokeapi": {
+        "id": 10013,
+        "identifier": "castform-sunny"
+      },
+      "showdown": {
+        "key": "castformsunny",
+        "name": "Castform-Sunny"
+      }
+    },
     "caterpie": {
       "pokeapi": {
         "id": 10,
@@ -1279,6 +1379,12 @@
       "showdown": {
         "key": "cherrim",
         "name": "Cherrim"
+      }
+    },
+    "cherrim-sunshine": {
+      "showdown": {
+        "key": "cherrimsunshine",
+        "name": "Cherrim-Sunshine"
       }
     },
     "cherubi": {
@@ -1611,6 +1717,16 @@
         "name": "Corsola"
       }
     },
+    "corsola-galar": {
+      "pokeapi": {
+        "id": 10173,
+        "identifier": "corsola-galar"
+      },
+      "showdown": {
+        "key": "corsolagalar",
+        "name": "Corsola-Galar"
+      }
+    },
     "corviknight": {
       "pokeapi": {
         "id": 823,
@@ -1699,6 +1815,26 @@
       "showdown": {
         "key": "cramorant",
         "name": "Cramorant"
+      }
+    },
+    "cramorant-gorging": {
+      "pokeapi": {
+        "id": 10183,
+        "identifier": "cramorant-gorging"
+      },
+      "showdown": {
+        "key": "cramorantgorging",
+        "name": "Cramorant-Gorging"
+      }
+    },
+    "cramorant-gulping": {
+      "pokeapi": {
+        "id": 10182,
+        "identifier": "cramorant-gulping"
+      },
+      "showdown": {
+        "key": "cramorantgulping",
+        "name": "Cramorant-Gulping"
       }
     },
     "cranidos": {
@@ -1891,6 +2027,36 @@
         "name": "Darmanitan"
       }
     },
+    "darmanitan-galar": {
+      "pokeapi": {
+        "id": 10177,
+        "identifier": "darmanitan-galar-standard"
+      },
+      "showdown": {
+        "key": "darmanitangalar",
+        "name": "Darmanitan-Galar"
+      }
+    },
+    "darmanitan-galar-zen": {
+      "pokeapi": {
+        "id": 10178,
+        "identifier": "darmanitan-galar-zen"
+      },
+      "showdown": {
+        "key": "darmanitangalarzen",
+        "name": "Darmanitan-Galar-Zen"
+      }
+    },
+    "darmanitan-zen": {
+      "pokeapi": {
+        "id": 10017,
+        "identifier": "darmanitan-zen"
+      },
+      "showdown": {
+        "key": "darmanitanzen",
+        "name": "Darmanitan-Zen"
+      }
+    },
     "dartrix": {
       "pokeapi": {
         "id": 723,
@@ -1911,6 +2077,16 @@
         "name": "Darumaka"
       }
     },
+    "darumaka-galar": {
+      "pokeapi": {
+        "id": 10176,
+        "identifier": "darumaka-galar"
+      },
+      "showdown": {
+        "key": "darumakagalar",
+        "name": "Darumaka-Galar"
+      }
+    },
     "decidueye": {
       "pokeapi": {
         "id": 724,
@@ -1919,6 +2095,16 @@
       "showdown": {
         "key": "decidueye",
         "name": "Decidueye"
+      }
+    },
+    "decidueye-hisui": {
+      "pokeapi": {
+        "id": 10244,
+        "identifier": "decidueye-hisui"
+      },
+      "showdown": {
+        "key": "decidueyehisui",
+        "name": "Decidueye-Hisui"
       }
     },
     "dedenne": {
@@ -1991,6 +2177,36 @@
         "name": "Deoxys"
       }
     },
+    "deoxys-attack": {
+      "pokeapi": {
+        "id": 10001,
+        "identifier": "deoxys-attack"
+      },
+      "showdown": {
+        "key": "deoxysattack",
+        "name": "Deoxys-Attack"
+      }
+    },
+    "deoxys-defense": {
+      "pokeapi": {
+        "id": 10002,
+        "identifier": "deoxys-defense"
+      },
+      "showdown": {
+        "key": "deoxysdefense",
+        "name": "Deoxys-Defense"
+      }
+    },
+    "deoxys-speed": {
+      "pokeapi": {
+        "id": 10003,
+        "identifier": "deoxys-speed"
+      },
+      "showdown": {
+        "key": "deoxysspeed",
+        "name": "Deoxys-Speed"
+      }
+    },
     "dewgong": {
       "pokeapi": {
         "id": 87,
@@ -2041,6 +2257,16 @@
         "name": "Dialga"
       }
     },
+    "dialga-origin": {
+      "pokeapi": {
+        "id": 10245,
+        "identifier": "dialga-origin"
+      },
+      "showdown": {
+        "key": "dialgaorigin",
+        "name": "Dialga-Origin"
+      }
+    },
     "diancie": {
       "pokeapi": {
         "id": 719,
@@ -2069,6 +2295,16 @@
       "showdown": {
         "key": "diglett",
         "name": "Diglett"
+      }
+    },
+    "diglett-alola": {
+      "pokeapi": {
+        "id": 10105,
+        "identifier": "diglett-alola"
+      },
+      "showdown": {
+        "key": "diglettalola",
+        "name": "Diglett-Alola"
       }
     },
     "dipplin": {
@@ -2381,6 +2617,16 @@
         "name": "Dugtrio"
       }
     },
+    "dugtrio-alola": {
+      "pokeapi": {
+        "id": 10106,
+        "identifier": "dugtrio-alola"
+      },
+      "showdown": {
+        "key": "dugtrioalola",
+        "name": "Dugtrio-Alola"
+      }
+    },
     "dunsparce": {
       "pokeapi": {
         "id": 206,
@@ -2511,6 +2757,16 @@
         "name": "Eiscue"
       }
     },
+    "eiscue-noice": {
+      "pokeapi": {
+        "id": 10185,
+        "identifier": "eiscue-noice"
+      },
+      "showdown": {
+        "key": "eiscuenoice",
+        "name": "Eiscue-Noice"
+      }
+    },
     "ekans": {
       "pokeapi": {
         "id": 23,
@@ -2571,6 +2827,16 @@
         "name": "Electrode"
       }
     },
+    "electrode-hisui": {
+      "pokeapi": {
+        "id": 10232,
+        "identifier": "electrode-hisui"
+      },
+      "showdown": {
+        "key": "electrodehisui",
+        "name": "Electrode-Hisui"
+      }
+    },
     "elekid": {
       "pokeapi": {
         "id": 239,
@@ -2629,6 +2895,16 @@
       "showdown": {
         "key": "enamorus",
         "name": "Enamorus"
+      }
+    },
+    "enamorus-therian": {
+      "pokeapi": {
+        "id": 10249,
+        "identifier": "enamorus-therian"
+      },
+      "showdown": {
+        "key": "enamorustherian",
+        "name": "Enamorus-Therian"
       }
     },
     "entei": {
@@ -2721,6 +2997,16 @@
         "name": "Exeggutor"
       }
     },
+    "exeggutor-alola": {
+      "pokeapi": {
+        "id": 10114,
+        "identifier": "exeggutor-alola"
+      },
+      "showdown": {
+        "key": "exeggutoralola",
+        "name": "Exeggutor-Alola"
+      }
+    },
     "exploud": {
       "pokeapi": {
         "id": 295,
@@ -2749,6 +3035,16 @@
       "showdown": {
         "key": "farfetchd",
         "name": "Farfetch’d"
+      }
+    },
+    "farfetchd-galar": {
+      "pokeapi": {
+        "id": 10166,
+        "identifier": "farfetchd-galar"
+      },
+      "showdown": {
+        "key": "farfetchdgalar",
+        "name": "Farfetch’d-Galar"
       }
     },
     "farigiraf": {
@@ -3251,6 +3547,16 @@
         "name": "Geodude"
       }
     },
+    "geodude-alola": {
+      "pokeapi": {
+        "id": 10109,
+        "identifier": "geodude-alola"
+      },
+      "showdown": {
+        "key": "geodudealola",
+        "name": "Geodude-Alola"
+      }
+    },
     "gholdengo": {
       "pokeapi": {
         "id": 1000,
@@ -3291,6 +3597,16 @@
         "name": "Gimmighoul"
       }
     },
+    "gimmighoul-roaming": {
+      "pokeapi": {
+        "id": 10263,
+        "identifier": "gimmighoul-roaming"
+      },
+      "showdown": {
+        "key": "gimmighoulroaming",
+        "name": "Gimmighoul-Roaming"
+      }
+    },
     "girafarig": {
       "pokeapi": {
         "id": 203,
@@ -3309,6 +3625,16 @@
       "showdown": {
         "key": "giratina",
         "name": "Giratina"
+      }
+    },
+    "giratina-origin": {
+      "pokeapi": {
+        "id": 10007,
+        "identifier": "giratina-origin"
+      },
+      "showdown": {
+        "key": "giratinaorigin",
+        "name": "Giratina-Origin"
       }
     },
     "glaceon": {
@@ -3451,6 +3777,16 @@
         "name": "Golem"
       }
     },
+    "golem-alola": {
+      "pokeapi": {
+        "id": 10111,
+        "identifier": "golem-alola"
+      },
+      "showdown": {
+        "key": "golemalola",
+        "name": "Golem-Alola"
+      }
+    },
     "golett": {
       "pokeapi": {
         "id": 622,
@@ -3489,6 +3825,16 @@
       "showdown": {
         "key": "goodra",
         "name": "Goodra"
+      }
+    },
+    "goodra-hisui": {
+      "pokeapi": {
+        "id": 10242,
+        "identifier": "goodra-hisui"
+      },
+      "showdown": {
+        "key": "goodrahisui",
+        "name": "Goodra-Hisui"
       }
     },
     "goomy": {
@@ -3571,6 +3917,36 @@
         "name": "Gourgeist"
       }
     },
+    "gourgeist-large": {
+      "pokeapi": {
+        "id": 10031,
+        "identifier": "gourgeist-large"
+      },
+      "showdown": {
+        "key": "gourgeistlarge",
+        "name": "Gourgeist-Large"
+      }
+    },
+    "gourgeist-small": {
+      "pokeapi": {
+        "id": 10030,
+        "identifier": "gourgeist-small"
+      },
+      "showdown": {
+        "key": "gourgeistsmall",
+        "name": "Gourgeist-Small"
+      }
+    },
+    "gourgeist-super": {
+      "pokeapi": {
+        "id": 10032,
+        "identifier": "gourgeist-super"
+      },
+      "showdown": {
+        "key": "gourgeistsuper",
+        "name": "Gourgeist-Super"
+      }
+    },
     "grafaiai": {
       "pokeapi": {
         "id": 945,
@@ -3609,6 +3985,16 @@
       "showdown": {
         "key": "graveler",
         "name": "Graveler"
+      }
+    },
+    "graveler-alola": {
+      "pokeapi": {
+        "id": 10110,
+        "identifier": "graveler-alola"
+      },
+      "showdown": {
+        "key": "graveleralola",
+        "name": "Graveler-Alola"
       }
     },
     "great-tusk": {
@@ -3659,6 +4045,16 @@
       "showdown": {
         "key": "grimer",
         "name": "Grimer"
+      }
+    },
+    "grimer-alola": {
+      "pokeapi": {
+        "id": 10112,
+        "identifier": "grimer-alola"
+      },
+      "showdown": {
+        "key": "grimeralola",
+        "name": "Grimer-Alola"
       }
     },
     "grimmsnarl": {
@@ -3719,6 +4115,16 @@
       "showdown": {
         "key": "growlithe",
         "name": "Growlithe"
+      }
+    },
+    "growlithe-hisui": {
+      "pokeapi": {
+        "id": 10229,
+        "identifier": "growlithe-hisui"
+      },
+      "showdown": {
+        "key": "growlithehisui",
+        "name": "Growlithe-Hisui"
       }
     },
     "grubbin": {
@@ -4029,6 +4435,16 @@
       "showdown": {
         "key": "hoopa",
         "name": "Hoopa"
+      }
+    },
+    "hoopa-unbound": {
+      "pokeapi": {
+        "id": 10086,
+        "identifier": "hoopa-unbound"
+      },
+      "showdown": {
+        "key": "hoopaunbound",
+        "name": "Hoopa-Unbound"
       }
     },
     "hoothoot": {
@@ -4751,6 +5167,16 @@
         "name": "Landorus"
       }
     },
+    "landorus-therian": {
+      "pokeapi": {
+        "id": 10021,
+        "identifier": "landorus-therian"
+      },
+      "showdown": {
+        "key": "landorustherian",
+        "name": "Landorus-Therian"
+      }
+    },
     "lanturn": {
       "pokeapi": {
         "id": 171,
@@ -4911,6 +5337,16 @@
         "name": "Lilligant"
       }
     },
+    "lilligant-hisui": {
+      "pokeapi": {
+        "id": 10237,
+        "identifier": "lilligant-hisui"
+      },
+      "showdown": {
+        "key": "lilliganthisui",
+        "name": "Lilligant-Hisui"
+      }
+    },
     "lillipup": {
       "pokeapi": {
         "id": 506,
@@ -4929,6 +5365,16 @@
       "showdown": {
         "key": "linoone",
         "name": "Linoone"
+      }
+    },
+    "linoone-galar": {
+      "pokeapi": {
+        "id": 10175,
+        "identifier": "linoone-galar"
+      },
+      "showdown": {
+        "key": "linoonegalar",
+        "name": "Linoone-Galar"
       }
     },
     "litleo": {
@@ -5119,6 +5565,26 @@
       "showdown": {
         "key": "lycanroc",
         "name": "Lycanroc"
+      }
+    },
+    "lycanroc-dusk": {
+      "pokeapi": {
+        "id": 10152,
+        "identifier": "lycanroc-dusk"
+      },
+      "showdown": {
+        "key": "lycanrocdusk",
+        "name": "Lycanroc-Dusk"
+      }
+    },
+    "lycanroc-midnight": {
+      "pokeapi": {
+        "id": 10126,
+        "identifier": "lycanroc-midnight"
+      },
+      "showdown": {
+        "key": "lycanrocmidnight",
+        "name": "Lycanroc-Midnight"
       }
     },
     "mabosstiff": {
@@ -5391,6 +5857,16 @@
         "name": "Marowak"
       }
     },
+    "marowak-alola": {
+      "pokeapi": {
+        "id": 10115,
+        "identifier": "marowak-alola"
+      },
+      "showdown": {
+        "key": "marowakalola",
+        "name": "Marowak-Alola"
+      }
+    },
     "marshadow": {
       "pokeapi": {
         "id": 802,
@@ -5501,6 +5977,16 @@
         "name": "Meloetta"
       }
     },
+    "meloetta-pirouette": {
+      "pokeapi": {
+        "id": 10018,
+        "identifier": "meloetta-pirouette"
+      },
+      "showdown": {
+        "key": "meloettapirouette",
+        "name": "Meloetta-Pirouette"
+      }
+    },
     "meltan": {
       "pokeapi": {
         "id": 808,
@@ -5539,6 +6025,26 @@
       "showdown": {
         "key": "meowth",
         "name": "Meowth"
+      }
+    },
+    "meowth-alola": {
+      "pokeapi": {
+        "id": 10107,
+        "identifier": "meowth-alola"
+      },
+      "showdown": {
+        "key": "meowthalola",
+        "name": "Meowth-Alola"
+      }
+    },
+    "meowth-galar": {
+      "pokeapi": {
+        "id": 10161,
+        "identifier": "meowth-galar"
+      },
+      "showdown": {
+        "key": "meowthgalar",
+        "name": "Meowth-Galar"
       }
     },
     "mesprit": {
@@ -5681,6 +6187,16 @@
         "name": "Mimikyu"
       }
     },
+    "mimikyu-busted": {
+      "pokeapi": {
+        "id": 10143,
+        "identifier": "mimikyu-busted"
+      },
+      "showdown": {
+        "key": "mimikyubusted",
+        "name": "Mimikyu-Busted"
+      }
+    },
     "minccino": {
       "pokeapi": {
         "id": 572,
@@ -5695,6 +6211,16 @@
       "pokeapi": {
         "id": 774,
         "identifier": "minior-red-meteor"
+      },
+      "showdown": {
+        "key": "minior",
+        "name": "Minior"
+      }
+    },
+    "minior-core": {
+      "pokeapi": {
+        "id": 10136,
+        "identifier": "minior-red"
       },
       "showdown": {
         "key": "minior",
@@ -5751,6 +6277,16 @@
         "name": "Moltres"
       }
     },
+    "moltres-galar": {
+      "pokeapi": {
+        "id": 10171,
+        "identifier": "moltres-galar"
+      },
+      "showdown": {
+        "key": "moltresgalar",
+        "name": "Moltres-Galar"
+      }
+    },
     "monferno": {
       "pokeapi": {
         "id": 391,
@@ -5791,6 +6327,16 @@
         "name": "Morpeko"
       }
     },
+    "morpeko-hangry": {
+      "pokeapi": {
+        "id": 10187,
+        "identifier": "morpeko-hangry"
+      },
+      "showdown": {
+        "key": "morpekohangry",
+        "name": "Morpeko-Hangry"
+      }
+    },
     "mothim": {
       "pokeapi": {
         "id": 414,
@@ -5809,6 +6355,16 @@
       "showdown": {
         "key": "mrmime",
         "name": "Mr. Mime"
+      }
+    },
+    "mr-mime-galar": {
+      "pokeapi": {
+        "id": 10168,
+        "identifier": "mr-mime-galar"
+      },
+      "showdown": {
+        "key": "mrmimegalar",
+        "name": "Mr. Mime-Galar"
       }
     },
     "mr-rime": {
@@ -5859,6 +6415,16 @@
       "showdown": {
         "key": "muk",
         "name": "Muk"
+      }
+    },
+    "muk-alola": {
+      "pokeapi": {
+        "id": 10113,
+        "identifier": "muk-alola"
+      },
+      "showdown": {
+        "key": "mukalola",
+        "name": "Muk-Alola"
       }
     },
     "munchlax": {
@@ -6061,6 +6627,16 @@
         "name": "Ninetales"
       }
     },
+    "ninetales-alola": {
+      "pokeapi": {
+        "id": 10104,
+        "identifier": "ninetales-alola"
+      },
+      "showdown": {
+        "key": "ninetalesalola",
+        "name": "Ninetales-Alola"
+      }
+    },
     "ninjask": {
       "pokeapi": {
         "id": 291,
@@ -6181,6 +6757,36 @@
         "name": "Ogerpon"
       }
     },
+    "ogerpon-cornerstone-mask": {
+      "pokeapi": {
+        "id": 10275,
+        "identifier": "ogerpon-cornerstone-mask"
+      },
+      "showdown": {
+        "key": "ogerponcornerstone",
+        "name": "Ogerpon-Cornerstone"
+      }
+    },
+    "ogerpon-hearthflame-mask": {
+      "pokeapi": {
+        "id": 10274,
+        "identifier": "ogerpon-hearthflame-mask"
+      },
+      "showdown": {
+        "key": "ogerponhearthflame",
+        "name": "Ogerpon-Hearthflame"
+      }
+    },
+    "ogerpon-wellspring-mask": {
+      "pokeapi": {
+        "id": 10273,
+        "identifier": "ogerpon-wellspring-mask"
+      },
+      "showdown": {
+        "key": "ogerponwellspring",
+        "name": "Ogerpon-Wellspring"
+      }
+    },
     "oinkologne": {
       "pokeapi": {
         "id": 916,
@@ -6261,6 +6867,36 @@
         "name": "Oricorio"
       }
     },
+    "oricorio-pau": {
+      "pokeapi": {
+        "id": 10124,
+        "identifier": "oricorio-pau"
+      },
+      "showdown": {
+        "key": "oricoriopau",
+        "name": "Oricorio-Pa'u"
+      }
+    },
+    "oricorio-pom-pom": {
+      "pokeapi": {
+        "id": 10123,
+        "identifier": "oricorio-pom-pom"
+      },
+      "showdown": {
+        "key": "oricoriopompom",
+        "name": "Oricorio-Pom-Pom"
+      }
+    },
+    "oricorio-sensu": {
+      "pokeapi": {
+        "id": 10125,
+        "identifier": "oricorio-sensu"
+      },
+      "showdown": {
+        "key": "oricoriosensu",
+        "name": "Oricorio-Sensu"
+      }
+    },
     "orthworm": {
       "pokeapi": {
         "id": 968,
@@ -6311,6 +6947,16 @@
         "name": "Palafin"
       }
     },
+    "palafin-hero": {
+      "pokeapi": {
+        "id": 10256,
+        "identifier": "palafin-hero"
+      },
+      "showdown": {
+        "key": "palafinhero",
+        "name": "Palafin-Hero"
+      }
+    },
     "palkia": {
       "pokeapi": {
         "id": 484,
@@ -6319,6 +6965,16 @@
       "showdown": {
         "key": "palkia",
         "name": "Palkia"
+      }
+    },
+    "palkia-origin": {
+      "pokeapi": {
+        "id": 10246,
+        "identifier": "palkia-origin"
+      },
+      "showdown": {
+        "key": "palkiaorigin",
+        "name": "Palkia-Origin"
       }
     },
     "palossand": {
@@ -6509,6 +7165,16 @@
       "showdown": {
         "key": "persian",
         "name": "Persian"
+      }
+    },
+    "persian-alola": {
+      "pokeapi": {
+        "id": 10108,
+        "identifier": "persian-alola"
+      },
+      "showdown": {
+        "key": "persianalola",
+        "name": "Persian-Alola"
       }
     },
     "petilil": {
@@ -6781,6 +7447,16 @@
         "name": "Ponyta"
       }
     },
+    "ponyta-galar": {
+      "pokeapi": {
+        "id": 10162,
+        "identifier": "ponyta-galar"
+      },
+      "showdown": {
+        "key": "ponytagalar",
+        "name": "Ponyta-Galar"
+      }
+    },
     "poochyena": {
       "pokeapi": {
         "id": 261,
@@ -6889,6 +7565,36 @@
       "showdown": {
         "key": "pumpkaboo",
         "name": "Pumpkaboo"
+      }
+    },
+    "pumpkaboo-large": {
+      "pokeapi": {
+        "id": 10028,
+        "identifier": "pumpkaboo-large"
+      },
+      "showdown": {
+        "key": "pumpkaboolarge",
+        "name": "Pumpkaboo-Large"
+      }
+    },
+    "pumpkaboo-small": {
+      "pokeapi": {
+        "id": 10027,
+        "identifier": "pumpkaboo-small"
+      },
+      "showdown": {
+        "key": "pumpkaboosmall",
+        "name": "Pumpkaboo-Small"
+      }
+    },
+    "pumpkaboo-super": {
+      "pokeapi": {
+        "id": 10029,
+        "identifier": "pumpkaboo-super"
+      },
+      "showdown": {
+        "key": "pumpkaboosuper",
+        "name": "Pumpkaboo-Super"
       }
     },
     "pupitar": {
@@ -7011,6 +7717,16 @@
         "name": "Qwilfish"
       }
     },
+    "qwilfish-hisui": {
+      "pokeapi": {
+        "id": 10234,
+        "identifier": "qwilfish-hisui"
+      },
+      "showdown": {
+        "key": "qwilfishhisui",
+        "name": "Qwilfish-Hisui"
+      }
+    },
     "raboot": {
       "pokeapi": {
         "id": 814,
@@ -7049,6 +7765,16 @@
       "showdown": {
         "key": "raichu",
         "name": "Raichu"
+      }
+    },
+    "raichu-alola": {
+      "pokeapi": {
+        "id": 10100,
+        "identifier": "raichu-alola"
+      },
+      "showdown": {
+        "key": "raichualola",
+        "name": "Raichu-Alola"
       }
     },
     "raikou": {
@@ -7091,6 +7817,16 @@
         "name": "Rapidash"
       }
     },
+    "rapidash-galar": {
+      "pokeapi": {
+        "id": 10163,
+        "identifier": "rapidash-galar"
+      },
+      "showdown": {
+        "key": "rapidashgalar",
+        "name": "Rapidash-Galar"
+      }
+    },
     "raticate": {
       "pokeapi": {
         "id": 20,
@@ -7101,6 +7837,16 @@
         "name": "Raticate"
       }
     },
+    "raticate-alola": {
+      "pokeapi": {
+        "id": 10092,
+        "identifier": "raticate-alola"
+      },
+      "showdown": {
+        "key": "raticatealola",
+        "name": "Raticate-Alola"
+      }
+    },
     "rattata": {
       "pokeapi": {
         "id": 19,
@@ -7109,6 +7855,16 @@
       "showdown": {
         "key": "rattata",
         "name": "Rattata"
+      }
+    },
+    "rattata-alola": {
+      "pokeapi": {
+        "id": 10091,
+        "identifier": "rattata-alola"
+      },
+      "showdown": {
+        "key": "rattataalola",
+        "name": "Rattata-Alola"
       }
     },
     "rayquaza": {
@@ -7381,6 +8137,56 @@
         "name": "Rotom"
       }
     },
+    "rotom-fan": {
+      "pokeapi": {
+        "id": 10011,
+        "identifier": "rotom-fan"
+      },
+      "showdown": {
+        "key": "rotomfan",
+        "name": "Rotom-Fan"
+      }
+    },
+    "rotom-frost": {
+      "pokeapi": {
+        "id": 10010,
+        "identifier": "rotom-frost"
+      },
+      "showdown": {
+        "key": "rotomfrost",
+        "name": "Rotom-Frost"
+      }
+    },
+    "rotom-heat": {
+      "pokeapi": {
+        "id": 10008,
+        "identifier": "rotom-heat"
+      },
+      "showdown": {
+        "key": "rotomheat",
+        "name": "Rotom-Heat"
+      }
+    },
+    "rotom-mow": {
+      "pokeapi": {
+        "id": 10012,
+        "identifier": "rotom-mow"
+      },
+      "showdown": {
+        "key": "rotommow",
+        "name": "Rotom-Mow"
+      }
+    },
+    "rotom-wash": {
+      "pokeapi": {
+        "id": 10009,
+        "identifier": "rotom-wash"
+      },
+      "showdown": {
+        "key": "rotomwash",
+        "name": "Rotom-Wash"
+      }
+    },
     "rowlet": {
       "pokeapi": {
         "id": 722,
@@ -7461,6 +8267,16 @@
         "name": "Samurott"
       }
     },
+    "samurott-hisui": {
+      "pokeapi": {
+        "id": 10236,
+        "identifier": "samurott-hisui"
+      },
+      "showdown": {
+        "key": "samurotthisui",
+        "name": "Samurott-Hisui"
+      }
+    },
     "sandaconda": {
       "pokeapi": {
         "id": 844,
@@ -7491,6 +8307,16 @@
         "name": "Sandshrew"
       }
     },
+    "sandshrew-alola": {
+      "pokeapi": {
+        "id": 10101,
+        "identifier": "sandshrew-alola"
+      },
+      "showdown": {
+        "key": "sandshrewalola",
+        "name": "Sandshrew-Alola"
+      }
+    },
     "sandslash": {
       "pokeapi": {
         "id": 28,
@@ -7499,6 +8325,16 @@
       "showdown": {
         "key": "sandslash",
         "name": "Sandslash"
+      }
+    },
+    "sandslash-alola": {
+      "pokeapi": {
+        "id": 10102,
+        "identifier": "sandslash-alola"
+      },
+      "showdown": {
+        "key": "sandslashalola",
+        "name": "Sandslash-Alola"
       }
     },
     "sandy-shocks": {
@@ -7769,6 +8605,16 @@
       "showdown": {
         "key": "shaymin",
         "name": "Shaymin"
+      }
+    },
+    "shaymin-sky": {
+      "pokeapi": {
+        "id": 10006,
+        "identifier": "shaymin-sky"
+      },
+      "showdown": {
+        "key": "shayminsky",
+        "name": "Shaymin-Sky"
       }
     },
     "shedinja": {
@@ -8131,6 +8977,16 @@
         "name": "Sliggoo"
       }
     },
+    "sliggoo-hisui": {
+      "pokeapi": {
+        "id": 10241,
+        "identifier": "sliggoo-hisui"
+      },
+      "showdown": {
+        "key": "sliggoohisui",
+        "name": "Sliggoo-Hisui"
+      }
+    },
     "slither-wing": {
       "pokeapi": {
         "id": 988,
@@ -8151,6 +9007,16 @@
         "name": "Slowbro"
       }
     },
+    "slowbro-galar": {
+      "pokeapi": {
+        "id": 10165,
+        "identifier": "slowbro-galar"
+      },
+      "showdown": {
+        "key": "slowbrogalar",
+        "name": "Slowbro-Galar"
+      }
+    },
     "slowking": {
       "pokeapi": {
         "id": 199,
@@ -8161,6 +9027,16 @@
         "name": "Slowking"
       }
     },
+    "slowking-galar": {
+      "pokeapi": {
+        "id": 10172,
+        "identifier": "slowking-galar"
+      },
+      "showdown": {
+        "key": "slowkinggalar",
+        "name": "Slowking-Galar"
+      }
+    },
     "slowpoke": {
       "pokeapi": {
         "id": 79,
@@ -8169,6 +9045,16 @@
       "showdown": {
         "key": "slowpoke",
         "name": "Slowpoke"
+      }
+    },
+    "slowpoke-galar": {
+      "pokeapi": {
+        "id": 10164,
+        "identifier": "slowpoke-galar"
+      },
+      "showdown": {
+        "key": "slowpokegalar",
+        "name": "Slowpoke-Galar"
       }
     },
     "slugma": {
@@ -8229,6 +9115,16 @@
       "showdown": {
         "key": "sneasel",
         "name": "Sneasel"
+      }
+    },
+    "sneasel-hisui": {
+      "pokeapi": {
+        "id": 10235,
+        "identifier": "sneasel-hisui"
+      },
+      "showdown": {
+        "key": "sneaselhisui",
+        "name": "Sneasel-Hisui"
       }
     },
     "sneasler": {
@@ -8601,6 +9497,16 @@
         "name": "Stunfisk"
       }
     },
+    "stunfisk-galar": {
+      "pokeapi": {
+        "id": 10180,
+        "identifier": "stunfisk-galar"
+      },
+      "showdown": {
+        "key": "stunfiskgalar",
+        "name": "Stunfisk-Galar"
+      }
+    },
     "stunky": {
       "pokeapi": {
         "id": 434,
@@ -8881,6 +9787,26 @@
         "name": "Tatsugiri"
       }
     },
+    "tatsugiri-droopy": {
+      "pokeapi": {
+        "id": 10258,
+        "identifier": "tatsugiri-droopy"
+      },
+      "showdown": {
+        "key": "tatsugiridroopy",
+        "name": "Tatsugiri-Droopy"
+      }
+    },
+    "tatsugiri-stretchy": {
+      "pokeapi": {
+        "id": 10259,
+        "identifier": "tatsugiri-stretchy"
+      },
+      "showdown": {
+        "key": "tatsugiristretchy",
+        "name": "Tatsugiri-Stretchy"
+      }
+    },
     "tauros": {
       "pokeapi": {
         "id": 128,
@@ -8889,6 +9815,36 @@
       "showdown": {
         "key": "tauros",
         "name": "Tauros"
+      }
+    },
+    "tauros-paldea-aqua-breed": {
+      "pokeapi": {
+        "id": 10252,
+        "identifier": "tauros-paldea-aqua-breed"
+      },
+      "showdown": {
+        "key": "taurospaldeaaqua",
+        "name": "Tauros-Paldea-Aqua"
+      }
+    },
+    "tauros-paldea-blaze-breed": {
+      "pokeapi": {
+        "id": 10251,
+        "identifier": "tauros-paldea-blaze-breed"
+      },
+      "showdown": {
+        "key": "taurospaldeablaze",
+        "name": "Tauros-Paldea-Blaze"
+      }
+    },
+    "tauros-paldea-combat-breed": {
+      "pokeapi": {
+        "id": 10250,
+        "identifier": "tauros-paldea-combat-breed"
+      },
+      "showdown": {
+        "key": "taurospaldeacombat",
+        "name": "Tauros-Paldea-Combat"
       }
     },
     "teddiursa": {
@@ -8979,6 +9935,16 @@
       "showdown": {
         "key": "thundurus",
         "name": "Thundurus"
+      }
+    },
+    "thundurus-therian": {
+      "pokeapi": {
+        "id": 10020,
+        "identifier": "thundurus-therian"
+      },
+      "showdown": {
+        "key": "thundurustherian",
+        "name": "Thundurus-Therian"
       }
     },
     "thwackey": {
@@ -9141,6 +10107,16 @@
         "name": "Tornadus"
       }
     },
+    "tornadus-therian": {
+      "pokeapi": {
+        "id": 10019,
+        "identifier": "tornadus-therian"
+      },
+      "showdown": {
+        "key": "tornadustherian",
+        "name": "Tornadus-Therian"
+      }
+    },
     "torracat": {
       "pokeapi": {
         "id": 726,
@@ -9219,6 +10195,16 @@
       "showdown": {
         "key": "toxtricity",
         "name": "Toxtricity"
+      }
+    },
+    "toxtricity-low-key": {
+      "pokeapi": {
+        "id": 10184,
+        "identifier": "toxtricity-low-key"
+      },
+      "showdown": {
+        "key": "toxtricitylowkey",
+        "name": "Toxtricity-Low-Key"
       }
     },
     "tranquill": {
@@ -9361,6 +10347,16 @@
         "name": "Typhlosion"
       }
     },
+    "typhlosion-hisui": {
+      "pokeapi": {
+        "id": 10233,
+        "identifier": "typhlosion-hisui"
+      },
+      "showdown": {
+        "key": "typhlosionhisui",
+        "name": "Typhlosion-Hisui"
+      }
+    },
     "tyranitar": {
       "pokeapi": {
         "id": 248,
@@ -9441,6 +10437,16 @@
         "name": "Ursaluna"
       }
     },
+    "ursaluna-bloodmoon": {
+      "pokeapi": {
+        "id": 10272,
+        "identifier": "ursaluna-bloodmoon"
+      },
+      "showdown": {
+        "key": "ursalunabloodmoon",
+        "name": "Ursaluna-Bloodmoon"
+      }
+    },
     "ursaring": {
       "pokeapi": {
         "id": 217,
@@ -9459,6 +10465,16 @@
       "showdown": {
         "key": "urshifu",
         "name": "Urshifu"
+      }
+    },
+    "urshifu-rapid-strike": {
+      "pokeapi": {
+        "id": 10191,
+        "identifier": "urshifu-rapid-strike"
+      },
+      "showdown": {
+        "key": "urshifurapidstrike",
+        "name": "Urshifu-Rapid-Strike"
       }
     },
     "uxie": {
@@ -9701,6 +10717,16 @@
         "name": "Voltorb"
       }
     },
+    "voltorb-hisui": {
+      "pokeapi": {
+        "id": 10231,
+        "identifier": "voltorb-hisui"
+      },
+      "showdown": {
+        "key": "voltorbhisui",
+        "name": "Voltorb-Hisui"
+      }
+    },
     "vullaby": {
       "pokeapi": {
         "id": 629,
@@ -9719,6 +10745,16 @@
       "showdown": {
         "key": "vulpix",
         "name": "Vulpix"
+      }
+    },
+    "vulpix-alola": {
+      "pokeapi": {
+        "id": 10103,
+        "identifier": "vulpix-alola"
+      },
+      "showdown": {
+        "key": "vulpixalola",
+        "name": "Vulpix-Alola"
       }
     },
     "wailmer": {
@@ -9831,6 +10867,16 @@
         "name": "Weezing"
       }
     },
+    "weezing-galar": {
+      "pokeapi": {
+        "id": 10167,
+        "identifier": "weezing-galar"
+      },
+      "showdown": {
+        "key": "weezinggalar",
+        "name": "Weezing-Galar"
+      }
+    },
     "whimsicott": {
       "pokeapi": {
         "id": 547,
@@ -9921,6 +10967,16 @@
         "name": "Wishiwashi"
       }
     },
+    "wishiwashi-school": {
+      "pokeapi": {
+        "id": 10127,
+        "identifier": "wishiwashi-school"
+      },
+      "showdown": {
+        "key": "wishiwashischool",
+        "name": "Wishiwashi-School"
+      }
+    },
     "wo-chien": {
       "pokeapi": {
         "id": 1001,
@@ -9971,6 +11027,16 @@
         "name": "Wooper"
       }
     },
+    "wooper-paldea": {
+      "pokeapi": {
+        "id": 10253,
+        "identifier": "wooper-paldea"
+      },
+      "showdown": {
+        "key": "wooperpaldea",
+        "name": "Wooper-Paldea"
+      }
+    },
     "wormadam": {
       "pokeapi": {
         "id": 413,
@@ -9979,6 +11045,26 @@
       "showdown": {
         "key": "wormadam",
         "name": "Wormadam"
+      }
+    },
+    "wormadam-sandy": {
+      "pokeapi": {
+        "id": 10004,
+        "identifier": "wormadam-sandy"
+      },
+      "showdown": {
+        "key": "wormadamsandy",
+        "name": "Wormadam-Sandy"
+      }
+    },
+    "wormadam-trash": {
+      "pokeapi": {
+        "id": 10005,
+        "identifier": "wormadam-trash"
+      },
+      "showdown": {
+        "key": "wormadamtrash",
+        "name": "Wormadam-Trash"
       }
     },
     "wugtrio": {
@@ -10061,6 +11147,16 @@
         "name": "Yamask"
       }
     },
+    "yamask-galar": {
+      "pokeapi": {
+        "id": 10179,
+        "identifier": "yamask-galar"
+      },
+      "showdown": {
+        "key": "yamaskgalar",
+        "name": "Yamask-Galar"
+      }
+    },
     "yamper": {
       "pokeapi": {
         "id": 835,
@@ -10121,6 +11217,16 @@
         "name": "Zacian"
       }
     },
+    "zacian-crowned": {
+      "pokeapi": {
+        "id": 10188,
+        "identifier": "zacian-crowned"
+      },
+      "showdown": {
+        "key": "zaciancrowned",
+        "name": "Zacian-Crowned"
+      }
+    },
     "zamazenta": {
       "pokeapi": {
         "id": 889,
@@ -10129,6 +11235,16 @@
       "showdown": {
         "key": "zamazenta",
         "name": "Zamazenta"
+      }
+    },
+    "zamazenta-crowned": {
+      "pokeapi": {
+        "id": 10189,
+        "identifier": "zamazenta-crowned"
+      },
+      "showdown": {
+        "key": "zamazentacrowned",
+        "name": "Zamazenta-Crowned"
       }
     },
     "zangoose": {
@@ -10149,6 +11265,16 @@
       "showdown": {
         "key": "zapdos",
         "name": "Zapdos"
+      }
+    },
+    "zapdos-galar": {
+      "pokeapi": {
+        "id": 10170,
+        "identifier": "zapdos-galar"
+      },
+      "showdown": {
+        "key": "zapdosgalar",
+        "name": "Zapdos-Galar"
       }
     },
     "zarude": {
@@ -10201,6 +11327,16 @@
         "name": "Zigzagoon"
       }
     },
+    "zigzagoon-galar": {
+      "pokeapi": {
+        "id": 10174,
+        "identifier": "zigzagoon-galar"
+      },
+      "showdown": {
+        "key": "zigzagoongalar",
+        "name": "Zigzagoon-Galar"
+      }
+    },
     "zoroark": {
       "pokeapi": {
         "id": 571,
@@ -10211,6 +11347,16 @@
         "name": "Zoroark"
       }
     },
+    "zoroark-hisui": {
+      "pokeapi": {
+        "id": 10239,
+        "identifier": "zoroark-hisui"
+      },
+      "showdown": {
+        "key": "zoroarkhisui",
+        "name": "Zoroark-Hisui"
+      }
+    },
     "zorua": {
       "pokeapi": {
         "id": 570,
@@ -10219,6 +11365,16 @@
       "showdown": {
         "key": "zorua",
         "name": "Zorua"
+      }
+    },
+    "zorua-hisui": {
+      "pokeapi": {
+        "id": 10238,
+        "identifier": "zorua-hisui"
+      },
+      "showdown": {
+        "key": "zoruahisui",
+        "name": "Zorua-Hisui"
       }
     },
     "zubat": {
@@ -10249,6 +11405,26 @@
       "showdown": {
         "key": "zygarde",
         "name": "Zygarde"
+      }
+    },
+    "zygarde-10": {
+      "pokeapi": {
+        "id": 10181,
+        "identifier": "zygarde-10"
+      },
+      "showdown": {
+        "key": "zygarde10",
+        "name": "Zygarde-10%"
+      }
+    },
+    "zygarde-complete": {
+      "pokeapi": {
+        "id": 10120,
+        "identifier": "zygarde-complete"
+      },
+      "showdown": {
+        "key": "zygardecomplete",
+        "name": "Zygarde-Complete"
       }
     }
   },

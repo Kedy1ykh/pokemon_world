@@ -463,7 +463,10 @@
       "defaultFormKey": "castform",
       "dexNumber": 351,
       "formKeys": [
-        "castform"
+        "castform",
+        "castform-sunny",
+        "castform-rainy",
+        "castform-snowy"
       ],
       "genderRatio": {
         "female": 0.5,
@@ -667,7 +670,10 @@
       "defaultFormKey": "deoxys",
       "dexNumber": 386,
       "formKeys": [
-        "deoxys"
+        "deoxys",
+        "deoxys-attack",
+        "deoxys-defense",
+        "deoxys-speed"
       ],
       "genderRatio": null,
       "generation": 3,
@@ -1253,7 +1259,8 @@
       "defaultFormKey": "linoone",
       "dexNumber": 264,
       "formKeys": [
-        "linoone"
+        "linoone",
+        "linoone-galar"
       ],
       "genderRatio": {
         "female": 0.5,
@@ -3043,7 +3050,8 @@
       "defaultFormKey": "zigzagoon",
       "dexNumber": 263,
       "formKeys": [
-        "zigzagoon"
+        "zigzagoon",
+        "zigzagoon-galar"
       ],
       "genderRatio": {
         "female": 0.5,
