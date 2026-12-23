@@ -1,0 +1,2995 @@
+{
+  "family": "items",
+  "records": {
+    "ability-capsule": {
+      "pokeapi": {
+        "id": 685,
+        "identifier": "ability-capsule"
+      }
+    },
+    "ability-patch": {
+      "pokeapi": {
+        "id": 1657,
+        "identifier": "ability-patch"
+      }
+    },
+    "ability-shield": {
+      "pokeapi": {
+        "id": 1697,
+        "identifier": "ability-shield"
+      },
+      "showdown": {
+        "key": "abilityshield"
+      }
+    },
+    "absorb-bulb": {
+      "pokeapi": {
+        "id": 588,
+        "identifier": "absorb-bulb"
+      },
+      "showdown": {
+        "key": "absorbbulb"
+      }
+    },
+    "adamant-crystal": {
+      "pokeapi": {
+        "id": 1659,
+        "identifier": "adamant-crystal"
+      },
+      "showdown": {
+        "key": "adamantcrystal"
+      }
+    },
+    "adamant-mint": {
+      "pokeapi": {
+        "id": 1290,
+        "identifier": "adamant-mint"
+      }
+    },
+    "adamant-orb": {
+      "pokeapi": {
+        "id": 112,
+        "identifier": "adamant-orb"
+      },
+      "showdown": {
+        "key": "adamantorb"
+      }
+    },
+    "adrenaline-orb": {
+      "pokeapi": {
+        "id": 883,
+        "identifier": "adrenaline-orb"
+      },
+      "showdown": {
+        "key": "adrenalineorb"
+      }
+    },
+    "aguav-berry": {
+      "pokeapi": {
+        "id": 139,
+        "identifier": "aguav-berry"
+      },
+      "showdown": {
+        "key": "aguavberry"
+      }
+    },
+    "air-balloon": {
+      "pokeapi": {
+        "id": 584,
+        "identifier": "air-balloon"
+      },
+      "showdown": {
+        "key": "airballoon"
+      }
+    },
+    "antidote": {
+      "pokeapi": {
+        "id": 18,
+        "identifier": "antidote"
+      }
+    },
+    "apicot-berry": {
+      "pokeapi": {
+        "id": 182,
+        "identifier": "apicot-berry"
+      },
+      "showdown": {
+        "key": "apicotberry"
+      }
+    },
+    "aspear-berry": {
+      "pokeapi": {
+        "id": 130,
+        "identifier": "aspear-berry"
+      },
+      "showdown": {
+        "key": "aspearberry"
+      }
+    },
+    "assault-vest": {
+      "pokeapi": {
+        "id": 683,
+        "identifier": "assault-vest"
+      },
+      "showdown": {
+        "key": "assaultvest"
+      }
+    },
+    "auspicious-armor": {
+      "pokeapi": {
+        "id": 2045,
+        "identifier": "auspicious-armor"
+      },
+      "showdown": {
+        "key": "auspiciousarmor"
+      }
+    },
+    "awakening": {
+      "pokeapi": {
+        "id": 21,
+        "identifier": "awakening"
+      }
+    },
+    "babiri-berry": {
+      "pokeapi": {
+        "id": 176,
+        "identifier": "babiri-berry"
+      },
+      "showdown": {
+        "key": "babiriberry"
+      }
+    },
+    "beast-ball": {
+      "pokeapi": {
+        "id": 887,
+        "identifier": "beast-ball"
+      },
+      "showdown": {
+        "key": "beastball"
+      }
+    },
+    "big-root": {
+      "pokeapi": {
+        "id": 273,
+        "identifier": "big-root"
+      },
+      "showdown": {
+        "key": "bigroot"
+      }
+    },
+    "binding-band": {
+      "pokeapi": {
+        "id": 587,
+        "identifier": "binding-band"
+      },
+      "showdown": {
+        "key": "bindingband"
+      }
+    },
+    "black-augurite": {
+      "pokeapi": {
+        "id": 2230,
+        "identifier": "black-augurite"
+      },
+      "showdown": {
+        "key": "blackaugurite"
+      }
+    },
+    "black-belt": {
+      "pokeapi": {
+        "id": 218,
+        "identifier": "black-belt"
+      },
+      "showdown": {
+        "key": "blackbelt"
+      }
+    },
+    "black-glasses": {
+      "pokeapi": {
+        "id": 217,
+        "identifier": "black-glasses"
+      },
+      "showdown": {
+        "key": "blackglasses"
+      }
+    },
+    "black-sludge": {
+      "pokeapi": {
+        "id": 258,
+        "identifier": "black-sludge"
+      },
+      "showdown": {
+        "key": "blacksludge"
+      }
+    },
+    "blunder-policy": {
+      "pokeapi": {
+        "id": 1179,
+        "identifier": "blunder-policy"
+      },
+      "showdown": {
+        "key": "blunderpolicy"
+      }
+    },
+    "bold-mint": {
+      "pokeapi": {
+        "id": 1293,
+        "identifier": "bold-mint"
+      }
+    },
+    "booster-energy": {
+      "pokeapi": {
+        "id": 1696,
+        "identifier": "booster-energy"
+      },
+      "showdown": {
+        "key": "boosterenergy"
+      }
+    },
+    "brave-mint": {
+      "pokeapi": {
+        "id": 1292,
+        "identifier": "brave-mint"
+      }
+    },
+    "bright-powder": {
+      "pokeapi": {
+        "id": 190,
+        "identifier": "bright-powder"
+      },
+      "showdown": {
+        "key": "brightpowder"
+      }
+    },
+    "bug-memory": {
+      "pokeapi": {
+        "id": 907,
+        "identifier": "bug-memory"
+      },
+      "showdown": {
+        "key": "bugmemory"
+      }
+    },
+    "burn-drive": {
+      "pokeapi": {
+        "id": 565,
+        "identifier": "burn-drive"
+      },
+      "showdown": {
+        "key": "burndrive"
+      }
+    },
+    "burn-heal": {
+      "pokeapi": {
+        "id": 19,
+        "identifier": "burn-heal"
+      }
+    },
+    "calm-mint": {
+      "pokeapi": {
+        "id": 1301,
+        "identifier": "calm-mint"
+      }
+    },
+    "careful-mint": {
+      "pokeapi": {
+        "id": 1303,
+        "identifier": "careful-mint"
+      }
+    },
+    "cell-battery": {
+      "pokeapi": {
+        "id": 589,
+        "identifier": "cell-battery"
+      },
+      "showdown": {
+        "key": "cellbattery"
+      }
+    },
+    "charcoal": {
+      "pokeapi": {
+        "id": 226,
+        "identifier": "charcoal"
+      },
+      "showdown": {
+        "key": "charcoal"
+      }
+    },
+    "charti-berry": {
+      "pokeapi": {
+        "id": 172,
+        "identifier": "charti-berry"
+      },
+      "showdown": {
+        "key": "chartiberry"
+      }
+    },
+    "cheri-berry": {
+      "pokeapi": {
+        "id": 126,
+        "identifier": "cheri-berry"
+      },
+      "showdown": {
+        "key": "cheriberry"
+      }
+    },
+    "chesto-berry": {
+      "pokeapi": {
+        "id": 127,
+        "identifier": "chesto-berry"
+      },
+      "showdown": {
+        "key": "chestoberry"
+      }
+    },
+    "chilan-berry": {
+      "pokeapi": {
+        "id": 177,
+        "identifier": "chilan-berry"
+      },
+      "showdown": {
+        "key": "chilanberry"
+      }
+    },
+    "chill-drive": {
+      "pokeapi": {
+        "id": 566,
+        "identifier": "chill-drive"
+      },
+      "showdown": {
+        "key": "chilldrive"
+      }
+    },
+    "choice-band": {
+      "pokeapi": {
+        "id": 197,
+        "identifier": "choice-band"
+      },
+      "showdown": {
+        "key": "choiceband"
+      }
+    },
+    "choice-scarf": {
+      "pokeapi": {
+        "id": 264,
+        "identifier": "choice-scarf"
+      },
+      "showdown": {
+        "key": "choicescarf"
+      }
+    },
+    "choice-specs": {
+      "pokeapi": {
+        "id": 274,
+        "identifier": "choice-specs"
+      },
+      "showdown": {
+        "key": "choicespecs"
+      }
+    },
+    "chople-berry": {
+      "pokeapi": {
+        "id": 166,
+        "identifier": "chople-berry"
+      },
+      "showdown": {
+        "key": "chopleberry"
+      }
+    },
+    "clear-amulet": {
+      "pokeapi": {
+        "id": 1698,
+        "identifier": "clear-amulet"
+      },
+      "showdown": {
+        "key": "clearamulet"
+      }
+    },
+    "coba-berry": {
+      "pokeapi": {
+        "id": 169,
+        "identifier": "coba-berry"
+      },
+      "showdown": {
+        "key": "cobaberry"
+      }
+    },
+    "colbur-berry": {
+      "pokeapi": {
+        "id": 175,
+        "identifier": "colbur-berry"
+      },
+      "showdown": {
+        "key": "colburberry"
+      }
+    },
+    "cornerstone-mask": {
+      "pokeapi": {
+        "id": 2108,
+        "identifier": "cornerstone-mask"
+      },
+      "showdown": {
+        "key": "cornerstonemask"
+      }
+    },
+    "covert-cloak": {
+      "pokeapi": {
+        "id": 1701,
+        "identifier": "covert-cloak"
+      },
+      "showdown": {
+        "key": "covertcloak"
+      }
+    },
+    "cracked-pot": {
+      "pokeapi": {
+        "id": 1311,
+        "identifier": "cracked-pot"
+      },
+      "showdown": {
+        "key": "crackedpot"
+      }
+    },
+    "custap-berry": {
+      "pokeapi": {
+        "id": 187,
+        "identifier": "custap-berry"
+      },
+      "showdown": {
+        "key": "custapberry"
+      }
+    },
+    "damp-rock": {
+      "pokeapi": {
+        "id": 262,
+        "identifier": "damp-rock"
+      },
+      "showdown": {
+        "key": "damprock"
+      }
+    },
+    "dark-memory": {
+      "pokeapi": {
+        "id": 917,
+        "identifier": "dark-memory"
+      },
+      "showdown": {
+        "key": "darkmemory"
+      }
+    },
+    "dawn-stone": {
+      "pokeapi": {
+        "id": 109,
+        "identifier": "dawn-stone"
+      },
+      "showdown": {
+        "key": "dawnstone"
+      }
+    },
+    "deep-sea-scale": {
+      "pokeapi": {
+        "id": 204,
+        "identifier": "deep-sea-scale"
+      },
+      "showdown": {
+        "key": "deepseascale"
+      }
+    },
+    "deep-sea-tooth": {
+      "pokeapi": {
+        "id": 203,
+        "identifier": "deep-sea-tooth"
+      },
+      "showdown": {
+        "key": "deepseatooth"
+      }
+    },
+    "destiny-knot": {
+      "pokeapi": {
+        "id": 257,
+        "identifier": "destiny-knot"
+      },
+      "showdown": {
+        "key": "destinyknot"
+      }
+    },
+    "dire-hit": {
+      "pokeapi": {
+        "id": 56,
+        "identifier": "dire-hit"
+      }
+    },
+    "dive-ball": {
+      "pokeapi": {
+        "id": 7,
+        "identifier": "dive-ball"
+      },
+      "showdown": {
+        "key": "diveball"
+      }
+    },
+    "douse-drive": {
+      "pokeapi": {
+        "id": 563,
+        "identifier": "douse-drive"
+      },
+      "showdown": {
+        "key": "dousedrive"
+      }
+    },
+    "draco-plate": {
+      "pokeapi": {
+        "id": 288,
+        "identifier": "draco-plate"
+      },
+      "showdown": {
+        "key": "dracoplate"
+      }
+    },
+    "dragon-fang": {
+      "pokeapi": {
+        "id": 227,
+        "identifier": "dragon-fang"
+      },
+      "showdown": {
+        "key": "dragonfang"
+      }
+    },
+    "dragon-memory": {
+      "pokeapi": {
+        "id": 916,
+        "identifier": "dragon-memory"
+      },
+      "showdown": {
+        "key": "dragonmemory"
+      }
+    },
+    "dragon-scale": {
+      "pokeapi": {
+        "id": 212,
+        "identifier": "dragon-scale"
+      },
+      "showdown": {
+        "key": "dragonscale"
+      }
+    },
+    "dread-plate": {
+      "pokeapi": {
+        "id": 289,
+        "identifier": "dread-plate"
+      },
+      "showdown": {
+        "key": "dreadplate"
+      }
+    },
+    "dream-ball": {
+      "pokeapi": {
+        "id": 617,
+        "identifier": "dream-ball"
+      },
+      "showdown": {
+        "key": "dreamball"
+      }
+    },
+    "dubious-disc": {
+      "pokeapi": {
+        "id": 301,
+        "identifier": "dubious-disc"
+      },
+      "showdown": {
+        "key": "dubiousdisc"
+      }
+    },
+    "dusk-ball": {
+      "pokeapi": {
+        "id": 13,
+        "identifier": "dusk-ball"
+      },
+      "showdown": {
+        "key": "duskball"
+      }
+    },
+    "dusk-stone": {
+      "pokeapi": {
+        "id": 108,
+        "identifier": "dusk-stone"
+      },
+      "showdown": {
+        "key": "duskstone"
+      }
+    },
+    "earth-plate": {
+      "pokeapi": {
+        "id": 282,
+        "identifier": "earth-plate"
+      },
+      "showdown": {
+        "key": "earthplate"
+      }
+    },
+    "eject-button": {
+      "pokeapi": {
+        "id": 590,
+        "identifier": "eject-button"
+      },
+      "showdown": {
+        "key": "ejectbutton"
+      }
+    },
+    "eject-pack": {
+      "pokeapi": {
+        "id": 1177,
+        "identifier": "eject-pack"
+      },
+      "showdown": {
+        "key": "ejectpack"
+      }
+    },
+    "electirizer": {
+      "pokeapi": {
+        "id": 299,
+        "identifier": "electirizer"
+      },
+      "showdown": {
+        "key": "electirizer"
+      }
+    },
+    "electric-memory": {
+      "pokeapi": {
+        "id": 913,
+        "identifier": "electric-memory"
+      },
+      "showdown": {
+        "key": "electricmemory"
+      }
+    },
+    "electric-seed": {
+      "pokeapi": {
+        "id": 898,
+        "identifier": "electric-seed"
+      },
+      "showdown": {
+        "key": "electricseed"
+      }
+    },
+    "elixir": {
+      "pokeapi": {
+        "id": 40,
+        "identifier": "elixir"
+      }
+    },
+    "enigma-berry": {
+      "pokeapi": {
+        "id": 185,
+        "identifier": "enigma-berry"
+      },
+      "showdown": {
+        "key": "enigmaberry"
+      }
+    },
+    "ether": {
+      "pokeapi": {
+        "id": 38,
+        "identifier": "ether"
+      }
+    },
+    "everstone": {
+      "pokeapi": {
+        "id": 206,
+        "identifier": "everstone"
+      }
+    },
+    "eviolite": {
+      "pokeapi": {
+        "id": 581,
+        "identifier": "eviolite"
+      },
+      "showdown": {
+        "key": "eviolite"
+      }
+    },
+    "expert-belt": {
+      "pokeapi": {
+        "id": 245,
+        "identifier": "expert-belt"
+      },
+      "showdown": {
+        "key": "expertbelt"
+      }
+    },
+    "fairy-feather": {
+      "pokeapi": {
+        "id": 2105,
+        "identifier": "fairy-feather"
+      },
+      "showdown": {
+        "key": "fairyfeather"
+      }
+    },
+    "fairy-memory": {
+      "pokeapi": {
+        "id": 918,
+        "identifier": "fairy-memory"
+      },
+      "showdown": {
+        "key": "fairymemory"
+      }
+    },
+    "fast-ball": {
+      "pokeapi": {
+        "id": 453,
+        "identifier": "fast-ball"
+      },
+      "showdown": {
+        "key": "fastball"
+      }
+    },
+    "fighting-memory": {
+      "pokeapi": {
+        "id": 902,
+        "identifier": "fighting-memory"
+      },
+      "showdown": {
+        "key": "fightingmemory"
+      }
+    },
+    "figy-berry": {
+      "pokeapi": {
+        "id": 136,
+        "identifier": "figy-berry"
+      },
+      "showdown": {
+        "key": "figyberry"
+      }
+    },
+    "fire-memory": {
+      "pokeapi": {
+        "id": 910,
+        "identifier": "fire-memory"
+      },
+      "showdown": {
+        "key": "firememory"
+      }
+    },
+    "fire-stone": {
+      "pokeapi": {
+        "id": 82,
+        "identifier": "fire-stone"
+      },
+      "showdown": {
+        "key": "firestone"
+      }
+    },
+    "fist-plate": {
+      "pokeapi": {
+        "id": 280,
+        "identifier": "fist-plate"
+      },
+      "showdown": {
+        "key": "fistplate"
+      }
+    },
+    "flame-orb": {
+      "pokeapi": {
+        "id": 250,
+        "identifier": "flame-orb"
+      },
+      "showdown": {
+        "key": "flameorb"
+      }
+    },
+    "flame-plate": {
+      "pokeapi": {
+        "id": 275,
+        "identifier": "flame-plate"
+      },
+      "showdown": {
+        "key": "flameplate"
+      }
+    },
+    "float-stone": {
+      "pokeapi": {
+        "id": 582,
+        "identifier": "float-stone"
+      },
+      "showdown": {
+        "key": "floatstone"
+      }
+    },
+    "flying-memory": {
+      "pokeapi": {
+        "id": 903,
+        "identifier": "flying-memory"
+      },
+      "showdown": {
+        "key": "flyingmemory"
+      }
+    },
+    "focus-band": {
+      "pokeapi": {
+        "id": 207,
+        "identifier": "focus-band"
+      },
+      "showdown": {
+        "key": "focusband"
+      }
+    },
+    "focus-sash": {
+      "pokeapi": {
+        "id": 252,
+        "identifier": "focus-sash"
+      },
+      "showdown": {
+        "key": "focussash"
+      }
+    },
+    "friend-ball": {
+      "pokeapi": {
+        "id": 454,
+        "identifier": "friend-ball"
+      },
+      "showdown": {
+        "key": "friendball"
+      }
+    },
+    "full-heal": {
+      "pokeapi": {
+        "id": 27,
+        "identifier": "full-heal"
+      }
+    },
+    "full-restore": {
+      "pokeapi": {
+        "id": 23,
+        "identifier": "full-restore"
+      }
+    },
+    "galarica-cuff": {
+      "pokeapi": {
+        "id": 1633,
+        "identifier": "galarica-cuff"
+      },
+      "showdown": {
+        "key": "galaricacuff"
+      }
+    },
+    "galarica-wreath": {
+      "pokeapi": {
+        "id": 1643,
+        "identifier": "galarica-wreath"
+      },
+      "showdown": {
+        "key": "galaricawreath"
+      }
+    },
+    "ganlon-berry": {
+      "pokeapi": {
+        "id": 179,
+        "identifier": "ganlon-berry"
+      },
+      "showdown": {
+        "key": "ganlonberry"
+      }
+    },
+    "gentle-mint": {
+      "pokeapi": {
+        "id": 1302,
+        "identifier": "gentle-mint"
+      }
+    },
+    "ghost-memory": {
+      "pokeapi": {
+        "id": 908,
+        "identifier": "ghost-memory"
+      },
+      "showdown": {
+        "key": "ghostmemory"
+      }
+    },
+    "gimmighoul-coin": {
+      "pokeapi": {
+        "id": 1938,
+        "identifier": "gimmighoul-coin"
+      }
+    },
+    "gracidea": {
+      "pokeapi": {
+        "id": 444,
+        "identifier": "gracidea"
+      }
+    },
+    "grass-memory": {
+      "pokeapi": {
+        "id": 912,
+        "identifier": "grass-memory"
+      },
+      "showdown": {
+        "key": "grassmemory"
+      }
+    },
+    "grassy-seed": {
+      "pokeapi": {
+        "id": 901,
+        "identifier": "grassy-seed"
+      },
+      "showdown": {
+        "key": "grassyseed"
+      }
+    },
+    "great-ball": {
+      "pokeapi": {
+        "id": 3,
+        "identifier": "great-ball"
+      },
+      "showdown": {
+        "key": "greatball"
+      }
+    },
+    "grip-claw": {
+      "pokeapi": {
+        "id": 263,
+        "identifier": "grip-claw"
+      },
+      "showdown": {
+        "key": "gripclaw"
+      }
+    },
+    "griseous-core": {
+      "pokeapi": {
+        "id": 1661,
+        "identifier": "griseous-core"
+      },
+      "showdown": {
+        "key": "griseouscore"
+      }
+    },
+    "griseous-orb": {
+      "pokeapi": {
+        "id": 442,
+        "identifier": "griseous-orb"
+      },
+      "showdown": {
+        "key": "griseousorb"
+      }
+    },
+    "ground-memory": {
+      "pokeapi": {
+        "id": 905,
+        "identifier": "ground-memory"
+      },
+      "showdown": {
+        "key": "groundmemory"
+      }
+    },
+    "guard-spec": {
+      "pokeapi": {
+        "id": 55,
+        "identifier": "guard-spec"
+      }
+    },
+    "haban-berry": {
+      "pokeapi": {
+        "id": 174,
+        "identifier": "haban-berry"
+      },
+      "showdown": {
+        "key": "habanberry"
+      }
+    },
+    "hard-stone": {
+      "pokeapi": {
+        "id": 215,
+        "identifier": "hard-stone"
+      },
+      "showdown": {
+        "key": "hardstone"
+      }
+    },
+    "hasty-mint": {
+      "pokeapi": {
+        "id": 1306,
+        "identifier": "hasty-mint"
+      }
+    },
+    "heal-ball": {
+      "pokeapi": {
+        "id": 14,
+        "identifier": "heal-ball"
+      },
+      "showdown": {
+        "key": "healball"
+      }
+    },
+    "hearthflame-mask": {
+      "pokeapi": {
+        "id": 2107,
+        "identifier": "hearthflame-mask"
+      },
+      "showdown": {
+        "key": "hearthflamemask"
+      }
+    },
+    "heat-rock": {
+      "pokeapi": {
+        "id": 261,
+        "identifier": "heat-rock"
+      },
+      "showdown": {
+        "key": "heatrock"
+      }
+    },
+    "heavy-ball": {
+      "pokeapi": {
+        "id": 452,
+        "identifier": "heavy-ball"
+      },
+      "showdown": {
+        "key": "heavyball"
+      }
+    },
+    "heavy-duty-boots": {
+      "pokeapi": {
+        "id": 1178,
+        "identifier": "heavy-duty-boots"
+      },
+      "showdown": {
+        "key": "heavydutyboots"
+      }
+    },
+    "hyper-potion": {
+      "pokeapi": {
+        "id": 25,
+        "identifier": "hyper-potion"
+      }
+    },
+    "iapapa-berry": {
+      "pokeapi": {
+        "id": 140,
+        "identifier": "iapapa-berry"
+      },
+      "showdown": {
+        "key": "iapapaberry"
+      }
+    },
+    "ice-heal": {
+      "pokeapi": {
+        "id": 20,
+        "identifier": "ice-heal"
+      }
+    },
+    "ice-memory": {
+      "pokeapi": {
+        "id": 915,
+        "identifier": "ice-memory"
+      },
+      "showdown": {
+        "key": "icememory"
+      }
+    },
+    "ice-stone": {
+      "pokeapi": {
+        "id": 885,
+        "identifier": "ice-stone"
+      },
+      "showdown": {
+        "key": "icestone"
+      }
+    },
+    "icicle-plate": {
+      "pokeapi": {
+        "id": 279,
+        "identifier": "icicle-plate"
+      },
+      "showdown": {
+        "key": "icicleplate"
+      }
+    },
+    "icy-rock": {
+      "pokeapi": {
+        "id": 259,
+        "identifier": "icy-rock"
+      },
+      "showdown": {
+        "key": "icyrock"
+      }
+    },
+    "impish-mint": {
+      "pokeapi": {
+        "id": 1294,
+        "identifier": "impish-mint"
+      }
+    },
+    "insect-plate": {
+      "pokeapi": {
+        "id": 285,
+        "identifier": "insect-plate"
+      },
+      "showdown": {
+        "key": "insectplate"
+      }
+    },
+    "iron-ball": {
+      "pokeapi": {
+        "id": 255,
+        "identifier": "iron-ball"
+      },
+      "showdown": {
+        "key": "ironball"
+      }
+    },
+    "iron-plate": {
+      "pokeapi": {
+        "id": 290,
+        "identifier": "iron-plate"
+      },
+      "showdown": {
+        "key": "ironplate"
+      }
+    },
+    "jaboca-berry": {
+      "pokeapi": {
+        "id": 188,
+        "identifier": "jaboca-berry"
+      },
+      "showdown": {
+        "key": "jabocaberry"
+      }
+    },
+    "jolly-mint": {
+      "pokeapi": {
+        "id": 1307,
+        "identifier": "jolly-mint"
+      }
+    },
+    "kasib-berry": {
+      "pokeapi": {
+        "id": 173,
+        "identifier": "kasib-berry"
+      },
+      "showdown": {
+        "key": "kasibberry"
+      }
+    },
+    "kebia-berry": {
+      "pokeapi": {
+        "id": 167,
+        "identifier": "kebia-berry"
+      },
+      "showdown": {
+        "key": "kebiaberry"
+      }
+    },
+    "kee-berry": {
+      "pokeapi": {
+        "id": 724,
+        "identifier": "kee-berry"
+      },
+      "showdown": {
+        "key": "keeberry"
+      }
+    },
+    "kings-rock": {
+      "pokeapi": {
+        "id": 198,
+        "identifier": "kings-rock"
+      },
+      "showdown": {
+        "key": "kingsrock"
+      }
+    },
+    "lagging-tail": {
+      "pokeapi": {
+        "id": 256,
+        "identifier": "lagging-tail"
+      },
+      "showdown": {
+        "key": "laggingtail"
+      }
+    },
+    "lansat-berry": {
+      "pokeapi": {
+        "id": 183,
+        "identifier": "lansat-berry"
+      },
+      "showdown": {
+        "key": "lansatberry"
+      }
+    },
+    "lax-mint": {
+      "pokeapi": {
+        "id": 1295,
+        "identifier": "lax-mint"
+      }
+    },
+    "leaf-stone": {
+      "pokeapi": {
+        "id": 85,
+        "identifier": "leaf-stone"
+      },
+      "showdown": {
+        "key": "leafstone"
+      }
+    },
+    "leftovers": {
+      "pokeapi": {
+        "id": 211,
+        "identifier": "leftovers"
+      },
+      "showdown": {
+        "key": "leftovers"
+      }
+    },
+    "leppa-berry": {
+      "pokeapi": {
+        "id": 131,
+        "identifier": "leppa-berry"
+      },
+      "showdown": {
+        "key": "leppaberry"
+      }
+    },
+    "level-ball": {
+      "pokeapi": {
+        "id": 450,
+        "identifier": "level-ball"
+      },
+      "showdown": {
+        "key": "levelball"
+      }
+    },
+    "liechi-berry": {
+      "pokeapi": {
+        "id": 178,
+        "identifier": "liechi-berry"
+      },
+      "showdown": {
+        "key": "liechiberry"
+      }
+    },
+    "life-orb": {
+      "pokeapi": {
+        "id": 247,
+        "identifier": "life-orb"
+      },
+      "showdown": {
+        "key": "lifeorb"
+      }
+    },
+    "light-ball": {
+      "pokeapi": {
+        "id": 213,
+        "identifier": "light-ball"
+      },
+      "showdown": {
+        "key": "lightball"
+      }
+    },
+    "light-clay": {
+      "pokeapi": {
+        "id": 246,
+        "identifier": "light-clay"
+      },
+      "showdown": {
+        "key": "lightclay"
+      }
+    },
+    "linking-cord": {
+      "pokeapi": {
+        "id": 2160,
+        "identifier": "linking-cord"
+      }
+    },
+    "loaded-dice": {
+      "pokeapi": {
+        "id": 1702,
+        "identifier": "loaded-dice"
+      },
+      "showdown": {
+        "key": "loadeddice"
+      }
+    },
+    "lonely-mint": {
+      "pokeapi": {
+        "id": 1289,
+        "identifier": "lonely-mint"
+      }
+    },
+    "love-ball": {
+      "pokeapi": {
+        "id": 455,
+        "identifier": "love-ball"
+      },
+      "showdown": {
+        "key": "loveball"
+      }
+    },
+    "lucky-punch": {
+      "pokeapi": {
+        "id": 233,
+        "identifier": "lucky-punch"
+      },
+      "showdown": {
+        "key": "luckypunch"
+      }
+    },
+    "lum-berry": {
+      "pokeapi": {
+        "id": 134,
+        "identifier": "lum-berry"
+      },
+      "showdown": {
+        "key": "lumberry"
+      }
+    },
+    "luminous-moss": {
+      "pokeapi": {
+        "id": 688,
+        "identifier": "luminous-moss"
+      },
+      "showdown": {
+        "key": "luminousmoss"
+      }
+    },
+    "lure-ball": {
+      "pokeapi": {
+        "id": 449,
+        "identifier": "lure-ball"
+      },
+      "showdown": {
+        "key": "lureball"
+      }
+    },
+    "lustrous-globe": {
+      "pokeapi": {
+        "id": 1660,
+        "identifier": "lustrous-globe"
+      },
+      "showdown": {
+        "key": "lustrousglobe"
+      }
+    },
+    "lustrous-orb": {
+      "pokeapi": {
+        "id": 113,
+        "identifier": "lustrous-orb"
+      },
+      "showdown": {
+        "key": "lustrousorb"
+      }
+    },
+    "luxury-ball": {
+      "pokeapi": {
+        "id": 11,
+        "identifier": "luxury-ball"
+      },
+      "showdown": {
+        "key": "luxuryball"
+      }
+    },
+    "magmarizer": {
+      "pokeapi": {
+        "id": 300,
+        "identifier": "magmarizer"
+      },
+      "showdown": {
+        "key": "magmarizer"
+      }
+    },
+    "magnet": {
+      "pokeapi": {
+        "id": 219,
+        "identifier": "magnet"
+      },
+      "showdown": {
+        "key": "magnet"
+      }
+    },
+    "mago-berry": {
+      "pokeapi": {
+        "id": 138,
+        "identifier": "mago-berry"
+      },
+      "showdown": {
+        "key": "magoberry"
+      }
+    },
+    "malicious-armor": {
+      "pokeapi": {
+        "id": 1677,
+        "identifier": "malicious-armor"
+      },
+      "showdown": {
+        "key": "maliciousarmor"
+      }
+    },
+    "maranga-berry": {
+      "pokeapi": {
+        "id": 725,
+        "identifier": "maranga-berry"
+      },
+      "showdown": {
+        "key": "marangaberry"
+      }
+    },
+    "master-ball": {
+      "pokeapi": {
+        "id": 1,
+        "identifier": "master-ball"
+      },
+      "showdown": {
+        "key": "masterball"
+      }
+    },
+    "max-elixir": {
+      "pokeapi": {
+        "id": 41,
+        "identifier": "max-elixir"
+      }
+    },
+    "max-ether": {
+      "pokeapi": {
+        "id": 39,
+        "identifier": "max-ether"
+      }
+    },
+    "max-potion": {
+      "pokeapi": {
+        "id": 24,
+        "identifier": "max-potion"
+      }
+    },
+    "max-revive": {
+      "pokeapi": {
+        "id": 29,
+        "identifier": "max-revive"
+      }
+    },
+    "meadow-plate": {
+      "pokeapi": {
+        "id": 278,
+        "identifier": "meadow-plate"
+      },
+      "showdown": {
+        "key": "meadowplate"
+      }
+    },
+    "meltan-candy": {
+      "pokeapi": {
+        "id": 1136,
+        "identifier": "meltan-candy"
+      }
+    },
+    "mental-herb": {
+      "pokeapi": {
+        "id": 196,
+        "identifier": "mental-herb"
+      },
+      "showdown": {
+        "key": "mentalherb"
+      }
+    },
+    "metal-alloy": {
+      "pokeapi": {
+        "id": 2232,
+        "identifier": "metal-alloy"
+      },
+      "showdown": {
+        "key": "metalalloy"
+      }
+    },
+    "metal-coat": {
+      "pokeapi": {
+        "id": 210,
+        "identifier": "metal-coat"
+      },
+      "showdown": {
+        "key": "metalcoat"
+      }
+    },
+    "metal-powder": {
+      "pokeapi": {
+        "id": 234,
+        "identifier": "metal-powder"
+      },
+      "showdown": {
+        "key": "metalpowder"
+      }
+    },
+    "meteorite": {
+      "pokeapi": {
+        "id": 537,
+        "identifier": "meteorite"
+      }
+    },
+    "metronome": {
+      "pokeapi": {
+        "id": 254,
+        "identifier": "metronome"
+      },
+      "showdown": {
+        "key": "metronome"
+      }
+    },
+    "micle-berry": {
+      "pokeapi": {
+        "id": 186,
+        "identifier": "micle-berry"
+      },
+      "showdown": {
+        "key": "micleberry"
+      }
+    },
+    "mild-mint": {
+      "pokeapi": {
+        "id": 1298,
+        "identifier": "mild-mint"
+      }
+    },
+    "mind-plate": {
+      "pokeapi": {
+        "id": 284,
+        "identifier": "mind-plate"
+      },
+      "showdown": {
+        "key": "mindplate"
+      }
+    },
+    "miracle-seed": {
+      "pokeapi": {
+        "id": 216,
+        "identifier": "miracle-seed"
+      },
+      "showdown": {
+        "key": "miracleseed"
+      }
+    },
+    "mirror-herb": {
+      "pokeapi": {
+        "id": 1699,
+        "identifier": "mirror-herb"
+      },
+      "showdown": {
+        "key": "mirrorherb"
+      }
+    },
+    "misty-seed": {
+      "pokeapi": {
+        "id": 900,
+        "identifier": "misty-seed"
+      },
+      "showdown": {
+        "key": "mistyseed"
+      }
+    },
+    "modest-mint": {
+      "pokeapi": {
+        "id": 1297,
+        "identifier": "modest-mint"
+      }
+    },
+    "moon-ball": {
+      "pokeapi": {
+        "id": 451,
+        "identifier": "moon-ball"
+      },
+      "showdown": {
+        "key": "moonball"
+      }
+    },
+    "moon-stone": {
+      "pokeapi": {
+        "id": 81,
+        "identifier": "moon-stone"
+      },
+      "showdown": {
+        "key": "moonstone"
+      }
+    },
+    "muscle-band": {
+      "pokeapi": {
+        "id": 243,
+        "identifier": "muscle-band"
+      },
+      "showdown": {
+        "key": "muscleband"
+      }
+    },
+    "mystic-water": {
+      "pokeapi": {
+        "id": 220,
+        "identifier": "mystic-water"
+      },
+      "showdown": {
+        "key": "mysticwater"
+      }
+    },
+    "naive-mint": {
+      "pokeapi": {
+        "id": 1308,
+        "identifier": "naive-mint"
+      }
+    },
+    "naughty-mint": {
+      "pokeapi": {
+        "id": 1291,
+        "identifier": "naughty-mint"
+      }
+    },
+    "nest-ball": {
+      "pokeapi": {
+        "id": 8,
+        "identifier": "nest-ball"
+      },
+      "showdown": {
+        "key": "nestball"
+      }
+    },
+    "net-ball": {
+      "pokeapi": {
+        "id": 6,
+        "identifier": "net-ball"
+      },
+      "showdown": {
+        "key": "netball"
+      }
+    },
+    "never-melt-ice": {
+      "pokeapi": {
+        "id": 223,
+        "identifier": "never-melt-ice"
+      },
+      "showdown": {
+        "key": "nevermeltice"
+      }
+    },
+    "normal-gem": {
+      "pokeapi": {
+        "id": 669,
+        "identifier": "normal-gem"
+      },
+      "showdown": {
+        "key": "normalgem"
+      }
+    },
+    "occa-berry": {
+      "pokeapi": {
+        "id": 161,
+        "identifier": "occa-berry"
+      },
+      "showdown": {
+        "key": "occaberry"
+      }
+    },
+    "old-stick": {
+      "showdown": {
+        "key": "stick"
+      }
+    },
+    "oran-berry": {
+      "pokeapi": {
+        "id": 132,
+        "identifier": "oran-berry"
+      },
+      "showdown": {
+        "key": "oranberry"
+      }
+    },
+    "oricorio-nectar": {},
+    "oval-stone": {
+      "pokeapi": {
+        "id": 110,
+        "identifier": "oval-stone"
+      },
+      "showdown": {
+        "key": "ovalstone"
+      }
+    },
+    "paralyze-heal": {
+      "pokeapi": {
+        "id": 22,
+        "identifier": "paralyze-heal"
+      }
+    },
+    "passho-berry": {
+      "pokeapi": {
+        "id": 162,
+        "identifier": "passho-berry"
+      },
+      "showdown": {
+        "key": "passhoberry"
+      }
+    },
+    "payapa-berry": {
+      "pokeapi": {
+        "id": 170,
+        "identifier": "payapa-berry"
+      },
+      "showdown": {
+        "key": "payapaberry"
+      }
+    },
+    "peat-block": {
+      "pokeapi": {
+        "id": 2231,
+        "identifier": "peat-block"
+      },
+      "showdown": {
+        "key": "peatblock"
+      }
+    },
+    "pecha-berry": {
+      "pokeapi": {
+        "id": 128,
+        "identifier": "pecha-berry"
+      },
+      "showdown": {
+        "key": "pechaberry"
+      }
+    },
+    "persim-berry": {
+      "pokeapi": {
+        "id": 133,
+        "identifier": "persim-berry"
+      },
+      "showdown": {
+        "key": "persimberry"
+      }
+    },
+    "petaya-berry": {
+      "pokeapi": {
+        "id": 181,
+        "identifier": "petaya-berry"
+      },
+      "showdown": {
+        "key": "petayaberry"
+      }
+    },
+    "pixie-plate": {
+      "pokeapi": {
+        "id": 684,
+        "identifier": "pixie-plate"
+      },
+      "showdown": {
+        "key": "pixieplate"
+      }
+    },
+    "poison-barb": {
+      "pokeapi": {
+        "id": 222,
+        "identifier": "poison-barb"
+      },
+      "showdown": {
+        "key": "poisonbarb"
+      }
+    },
+    "poison-memory": {
+      "pokeapi": {
+        "id": 904,
+        "identifier": "poison-memory"
+      },
+      "showdown": {
+        "key": "poisonmemory"
+      }
+    },
+    "poke-ball": {
+      "pokeapi": {
+        "id": 4,
+        "identifier": "poke-ball"
+      },
+      "showdown": {
+        "key": "pokeball"
+      }
+    },
+    "potion": {
+      "pokeapi": {
+        "id": 17,
+        "identifier": "potion"
+      }
+    },
+    "power-anklet": {
+      "pokeapi": {
+        "id": 270,
+        "identifier": "power-anklet"
+      },
+      "showdown": {
+        "key": "poweranklet"
+      }
+    },
+    "power-band": {
+      "pokeapi": {
+        "id": 269,
+        "identifier": "power-band"
+      },
+      "showdown": {
+        "key": "powerband"
+      }
+    },
+    "power-belt": {
+      "pokeapi": {
+        "id": 267,
+        "identifier": "power-belt"
+      },
+      "showdown": {
+        "key": "powerbelt"
+      }
+    },
+    "power-bracer": {
+      "pokeapi": {
+        "id": 266,
+        "identifier": "power-bracer"
+      },
+      "showdown": {
+        "key": "powerbracer"
+      }
+    },
+    "power-herb": {
+      "pokeapi": {
+        "id": 248,
+        "identifier": "power-herb"
+      },
+      "showdown": {
+        "key": "powerherb"
+      }
+    },
+    "power-lens": {
+      "pokeapi": {
+        "id": 268,
+        "identifier": "power-lens"
+      },
+      "showdown": {
+        "key": "powerlens"
+      }
+    },
+    "power-weight": {
+      "pokeapi": {
+        "id": 271,
+        "identifier": "power-weight"
+      },
+      "showdown": {
+        "key": "powerweight"
+      }
+    },
+    "premier-ball": {
+      "pokeapi": {
+        "id": 12,
+        "identifier": "premier-ball"
+      },
+      "showdown": {
+        "key": "premierball"
+      }
+    },
+    "prism-scale": {
+      "pokeapi": {
+        "id": 580,
+        "identifier": "prism-scale"
+      },
+      "showdown": {
+        "key": "prismscale"
+      }
+    },
+    "prison-bottle": {
+      "pokeapi": {
+        "id": 806,
+        "identifier": "prison-bottle"
+      }
+    },
+    "protective-pads": {
+      "pokeapi": {
+        "id": 897,
+        "identifier": "protective-pads"
+      },
+      "showdown": {
+        "key": "protectivepads"
+      }
+    },
+    "protector": {
+      "pokeapi": {
+        "id": 298,
+        "identifier": "protector"
+      },
+      "showdown": {
+        "key": "protector"
+      }
+    },
+    "psychic-memory": {
+      "pokeapi": {
+        "id": 914,
+        "identifier": "psychic-memory"
+      },
+      "showdown": {
+        "key": "psychicmemory"
+      }
+    },
+    "psychic-seed": {
+      "pokeapi": {
+        "id": 899,
+        "identifier": "psychic-seed"
+      },
+      "showdown": {
+        "key": "psychicseed"
+      }
+    },
+    "punching-glove": {
+      "pokeapi": {
+        "id": 1700,
+        "identifier": "punching-glove"
+      },
+      "showdown": {
+        "key": "punchingglove"
+      }
+    },
+    "quick-ball": {
+      "pokeapi": {
+        "id": 15,
+        "identifier": "quick-ball"
+      },
+      "showdown": {
+        "key": "quickball"
+      }
+    },
+    "quick-claw": {
+      "pokeapi": {
+        "id": 194,
+        "identifier": "quick-claw"
+      },
+      "showdown": {
+        "key": "quickclaw"
+      }
+    },
+    "quick-powder": {
+      "pokeapi": {
+        "id": 251,
+        "identifier": "quick-powder"
+      },
+      "showdown": {
+        "key": "quickpowder"
+      }
+    },
+    "quiet-mint": {
+      "pokeapi": {
+        "id": 1300,
+        "identifier": "quiet-mint"
+      }
+    },
+    "rare-candy": {
+      "pokeapi": {
+        "id": 50,
+        "identifier": "rare-candy"
+      }
+    },
+    "rash-mint": {
+      "pokeapi": {
+        "id": 1299,
+        "identifier": "rash-mint"
+      }
+    },
+    "rawst-berry": {
+      "pokeapi": {
+        "id": 129,
+        "identifier": "rawst-berry"
+      },
+      "showdown": {
+        "key": "rawstberry"
+      }
+    },
+    "razor-claw": {
+      "pokeapi": {
+        "id": 303,
+        "identifier": "razor-claw"
+      },
+      "showdown": {
+        "key": "razorclaw"
+      }
+    },
+    "razor-fang": {
+      "pokeapi": {
+        "id": 304,
+        "identifier": "razor-fang"
+      },
+      "showdown": {
+        "key": "razorfang"
+      }
+    },
+    "reaper-cloth": {
+      "pokeapi": {
+        "id": 302,
+        "identifier": "reaper-cloth"
+      },
+      "showdown": {
+        "key": "reapercloth"
+      }
+    },
+    "red-card": {
+      "pokeapi": {
+        "id": 585,
+        "identifier": "red-card"
+      },
+      "showdown": {
+        "key": "redcard"
+      }
+    },
+    "relaxed-mint": {
+      "pokeapi": {
+        "id": 1296,
+        "identifier": "relaxed-mint"
+      }
+    },
+    "repeat-ball": {
+      "pokeapi": {
+        "id": 9,
+        "identifier": "repeat-ball"
+      },
+      "showdown": {
+        "key": "repeatball"
+      }
+    },
+    "reveal-glass": {
+      "pokeapi": {
+        "id": 681,
+        "identifier": "reveal-glass"
+      }
+    },
+    "revive": {
+      "pokeapi": {
+        "id": 28,
+        "identifier": "revive"
+      }
+    },
+    "rindo-berry": {
+      "pokeapi": {
+        "id": 164,
+        "identifier": "rindo-berry"
+      },
+      "showdown": {
+        "key": "rindoberry"
+      }
+    },
+    "ring-target": {
+      "pokeapi": {
+        "id": 586,
+        "identifier": "ring-target"
+      },
+      "showdown": {
+        "key": "ringtarget"
+      }
+    },
+    "rock-memory": {
+      "pokeapi": {
+        "id": 906,
+        "identifier": "rock-memory"
+      },
+      "showdown": {
+        "key": "rockmemory"
+      }
+    },
+    "rocky-helmet": {
+      "pokeapi": {
+        "id": 583,
+        "identifier": "rocky-helmet"
+      },
+      "showdown": {
+        "key": "rockyhelmet"
+      }
+    },
+    "room-service": {
+      "pokeapi": {
+        "id": 1180,
+        "identifier": "room-service"
+      },
+      "showdown": {
+        "key": "roomservice"
+      }
+    },
+    "roseli-berry": {
+      "pokeapi": {
+        "id": 2279,
+        "identifier": "roseli-berry"
+      },
+      "showdown": {
+        "key": "roseliberry"
+      }
+    },
+    "rotom-catalog": {
+      "pokeapi": {
+        "id": 1329,
+        "identifier": "rotom-catalog"
+      }
+    },
+    "rowap-berry": {
+      "pokeapi": {
+        "id": 189,
+        "identifier": "rowap-berry"
+      },
+      "showdown": {
+        "key": "rowapberry"
+      }
+    },
+    "rusted-shield": {
+      "pokeapi": {
+        "id": 1162,
+        "identifier": "rusted-shield"
+      },
+      "showdown": {
+        "key": "rustedshield"
+      }
+    },
+    "rusted-sword": {
+      "pokeapi": {
+        "id": 1161,
+        "identifier": "rusted-sword"
+      },
+      "showdown": {
+        "key": "rustedsword"
+      }
+    },
+    "sachet": {
+      "pokeapi": {
+        "id": 687,
+        "identifier": "sachet"
+      },
+      "showdown": {
+        "key": "sachet"
+      }
+    },
+    "safety-goggles": {
+      "pokeapi": {
+        "id": 690,
+        "identifier": "safety-goggles"
+      },
+      "showdown": {
+        "key": "safetygoggles"
+      }
+    },
+    "salac-berry": {
+      "pokeapi": {
+        "id": 180,
+        "identifier": "salac-berry"
+      },
+      "showdown": {
+        "key": "salacberry"
+      }
+    },
+    "sassy-mint": {
+      "pokeapi": {
+        "id": 1304,
+        "identifier": "sassy-mint"
+      }
+    },
+    "scope-lens": {
+      "pokeapi": {
+        "id": 209,
+        "identifier": "scope-lens"
+      },
+      "showdown": {
+        "key": "scopelens"
+      }
+    },
+    "scroll-of-darkness": {
+      "pokeapi": {
+        "id": 1675,
+        "identifier": "scroll-of-darkness"
+      }
+    },
+    "scroll-of-waters": {
+      "pokeapi": {
+        "id": 1676,
+        "identifier": "scroll-of-waters"
+      }
+    },
+    "serious-mint": {
+      "pokeapi": {
+        "id": 1309,
+        "identifier": "serious-mint"
+      }
+    },
+    "sharp-beak": {
+      "pokeapi": {
+        "id": 221,
+        "identifier": "sharp-beak"
+      },
+      "showdown": {
+        "key": "sharpbeak"
+      }
+    },
+    "shed-shell": {
+      "pokeapi": {
+        "id": 272,
+        "identifier": "shed-shell"
+      },
+      "showdown": {
+        "key": "shedshell"
+      }
+    },
+    "shell-bell": {
+      "pokeapi": {
+        "id": 230,
+        "identifier": "shell-bell"
+      },
+      "showdown": {
+        "key": "shellbell"
+      }
+    },
+    "shiny-stone": {
+      "pokeapi": {
+        "id": 107,
+        "identifier": "shiny-stone"
+      },
+      "showdown": {
+        "key": "shinystone"
+      }
+    },
+    "shock-drive": {
+      "pokeapi": {
+        "id": 564,
+        "identifier": "shock-drive"
+      },
+      "showdown": {
+        "key": "shockdrive"
+      }
+    },
+    "shuca-berry": {
+      "pokeapi": {
+        "id": 168,
+        "identifier": "shuca-berry"
+      },
+      "showdown": {
+        "key": "shucaberry"
+      }
+    },
+    "silk-scarf": {
+      "pokeapi": {
+        "id": 228,
+        "identifier": "silk-scarf"
+      },
+      "showdown": {
+        "key": "silkscarf"
+      }
+    },
+    "silver-powder": {
+      "pokeapi": {
+        "id": 199,
+        "identifier": "silver-powder"
+      },
+      "showdown": {
+        "key": "silverpowder"
+      }
+    },
+    "sitrus-berry": {
+      "pokeapi": {
+        "id": 135,
+        "identifier": "sitrus-berry"
+      },
+      "showdown": {
+        "key": "sitrusberry"
+      }
+    },
+    "sky-plate": {
+      "pokeapi": {
+        "id": 283,
+        "identifier": "sky-plate"
+      },
+      "showdown": {
+        "key": "skyplate"
+      }
+    },
+    "smooth-rock": {
+      "pokeapi": {
+        "id": 260,
+        "identifier": "smooth-rock"
+      },
+      "showdown": {
+        "key": "smoothrock"
+      }
+    },
+    "snowball": {
+      "pokeapi": {
+        "id": 689,
+        "identifier": "snowball"
+      },
+      "showdown": {
+        "key": "snowball"
+      }
+    },
+    "soft-sand": {
+      "pokeapi": {
+        "id": 214,
+        "identifier": "soft-sand"
+      },
+      "showdown": {
+        "key": "softsand"
+      }
+    },
+    "soul-dew": {
+      "pokeapi": {
+        "id": 202,
+        "identifier": "soul-dew"
+      },
+      "showdown": {
+        "key": "souldew"
+      }
+    },
+    "spell-tag": {
+      "pokeapi": {
+        "id": 224,
+        "identifier": "spell-tag"
+      },
+      "showdown": {
+        "key": "spelltag"
+      }
+    },
+    "splash-plate": {
+      "pokeapi": {
+        "id": 276,
+        "identifier": "splash-plate"
+      },
+      "showdown": {
+        "key": "splashplate"
+      }
+    },
+    "spooky-plate": {
+      "pokeapi": {
+        "id": 287,
+        "identifier": "spooky-plate"
+      },
+      "showdown": {
+        "key": "spookyplate"
+      }
+    },
+    "starf-berry": {
+      "pokeapi": {
+        "id": 184,
+        "identifier": "starf-berry"
+      },
+      "showdown": {
+        "key": "starfberry"
+      }
+    },
+    "steel-memory": {
+      "pokeapi": {
+        "id": 909,
+        "identifier": "steel-memory"
+      },
+      "showdown": {
+        "key": "steelmemory"
+      }
+    },
+    "stick": {
+      "pokeapi": {
+        "id": 236,
+        "identifier": "stick"
+      },
+      "showdown": {
+        "key": "leek"
+      }
+    },
+    "sticky-barb": {
+      "pokeapi": {
+        "id": 265,
+        "identifier": "sticky-barb"
+      },
+      "showdown": {
+        "key": "stickybarb"
+      }
+    },
+    "stone-plate": {
+      "pokeapi": {
+        "id": 286,
+        "identifier": "stone-plate"
+      },
+      "showdown": {
+        "key": "stoneplate"
+      }
+    },
+    "strawberry-sweet": {
+      "pokeapi": {
+        "id": 1167,
+        "identifier": "strawberry-sweet"
+      },
+      "showdown": {
+        "key": "strawberrysweet"
+      }
+    },
+    "sun-stone": {
+      "pokeapi": {
+        "id": 80,
+        "identifier": "sun-stone"
+      },
+      "showdown": {
+        "key": "sunstone"
+      }
+    },
+    "super-potion": {
+      "pokeapi": {
+        "id": 26,
+        "identifier": "super-potion"
+      }
+    },
+    "sweet-apple": {
+      "pokeapi": {
+        "id": 1174,
+        "identifier": "sweet-apple"
+      },
+      "showdown": {
+        "key": "sweetapple"
+      }
+    },
+    "syrupy-apple": {
+      "pokeapi": {
+        "id": 2109,
+        "identifier": "syrupy-apple"
+      },
+      "showdown": {
+        "key": "syrupyapple"
+      }
+    },
+    "tanga-berry": {
+      "pokeapi": {
+        "id": 171,
+        "identifier": "tanga-berry"
+      },
+      "showdown": {
+        "key": "tangaberry"
+      }
+    },
+    "tart-apple": {
+      "pokeapi": {
+        "id": 1175,
+        "identifier": "tart-apple"
+      },
+      "showdown": {
+        "key": "tartapple"
+      }
+    },
+    "terrain-extender": {
+      "pokeapi": {
+        "id": 896,
+        "identifier": "terrain-extender"
+      },
+      "showdown": {
+        "key": "terrainextender"
+      }
+    },
+    "thick-club": {
+      "pokeapi": {
+        "id": 235,
+        "identifier": "thick-club"
+      },
+      "showdown": {
+        "key": "thickclub"
+      }
+    },
+    "throat-spray": {
+      "pokeapi": {
+        "id": 1176,
+        "identifier": "throat-spray"
+      },
+      "showdown": {
+        "key": "throatspray"
+      }
+    },
+    "thunder-stone": {
+      "pokeapi": {
+        "id": 83,
+        "identifier": "thunder-stone"
+      },
+      "showdown": {
+        "key": "thunderstone"
+      }
+    },
+    "timer-ball": {
+      "pokeapi": {
+        "id": 10,
+        "identifier": "timer-ball"
+      },
+      "showdown": {
+        "key": "timerball"
+      }
+    },
+    "timid-mint": {
+      "pokeapi": {
+        "id": 1305,
+        "identifier": "timid-mint"
+      }
+    },
+    "tm-acid-spray": {},
+    "tm-acrobatics": {},
+    "tm-aerial-ace": {},
+    "tm-agility": {},
+    "tm-air-cutter": {},
+    "tm-air-slash": {},
+    "tm-alluring-voice": {},
+    "tm-ally-switch": {},
+    "tm-amnesia": {},
+    "tm-assurance": {},
+    "tm-attract": {},
+    "tm-aura-sphere": {},
+    "tm-avalanche": {},
+    "tm-baton-pass": {},
+    "tm-beat-up": {},
+    "tm-blast-burn": {},
+    "tm-blaze-kick": {},
+    "tm-blizzard": {},
+    "tm-body-press": {},
+    "tm-body-slam": {},
+    "tm-bounce": {},
+    "tm-brave-bird": {},
+    "tm-breaking-swipe": {},
+    "tm-brick-break": {},
+    "tm-brine": {},
+    "tm-brutal-swing": {},
+    "tm-bug-bite": {},
+    "tm-bug-buzz": {},
+    "tm-bulk-up": {},
+    "tm-bulldoze": {},
+    "tm-bullet-seed": {},
+    "tm-burning-jealousy": {},
+    "tm-calm-mind": {},
+    "tm-charge": {},
+    "tm-charge-beam": {},
+    "tm-charm": {},
+    "tm-chilling-water": {},
+    "tm-close-combat": {},
+    "tm-confide": {},
+    "tm-confuse-ray": {},
+    "tm-cosmic-power": {},
+    "tm-cross-poison": {},
+    "tm-crunch": {},
+    "tm-curse": {},
+    "tm-dark-pulse": {},
+    "tm-darkest-lariat": {},
+    "tm-dazzling-gleam": {},
+    "tm-dig": {},
+    "tm-disarming-voice": {},
+    "tm-dive": {},
+    "tm-double-edge": {},
+    "tm-double-team": {},
+    "tm-draco-meteor": {},
+    "tm-dragon-claw": {},
+    "tm-dragon-dance": {},
+    "tm-dragon-pulse": {},
+    "tm-dragon-tail": {},
+    "tm-drain-punch": {},
+    "tm-draining-kiss": {},
+    "tm-dream-eater": {},
+    "tm-drill-run": {},
+    "tm-dual-wingbeat": {},
+    "tm-earth-power": {},
+    "tm-earthquake": {},
+    "tm-echoed-voice": {},
+    "tm-eerie-impulse": {},
+    "tm-electric-terrain": {},
+    "tm-electro-ball": {},
+    "tm-electroweb": {},
+    "tm-encore": {},
+    "tm-endeavor": {},
+    "tm-endure": {},
+    "tm-energy-ball": {},
+    "tm-expanding-force": {},
+    "tm-facade": {},
+    "tm-fake-tears": {},
+    "tm-false-swipe": {},
+    "tm-feather-dance": {},
+    "tm-fire-blast": {},
+    "tm-fire-fang": {},
+    "tm-fire-pledge": {},
+    "tm-fire-punch": {},
+    "tm-fire-spin": {},
+    "tm-flame-charge": {},
+    "tm-flamethrower": {},
+    "tm-flare-blitz": {},
+    "tm-flash-cannon": {},
+    "tm-fling": {},
+    "tm-flip-turn": {},
+    "tm-fly": {},
+    "tm-focus-blast": {},
+    "tm-focus-energy": {},
+    "tm-focus-punch": {},
+    "tm-foul-play": {},
+    "tm-frenzy-plant": {},
+    "tm-future-sight": {},
+    "tm-giga-drain": {},
+    "tm-giga-impact": {},
+    "tm-grass-knot": {},
+    "tm-grass-pledge": {},
+    "tm-grassy-glide": {},
+    "tm-grassy-terrain": {},
+    "tm-gravity": {},
+    "tm-guard-swap": {},
+    "tm-gunk-shot": {},
+    "tm-gyro-ball": {},
+    "tm-hard-press": {},
+    "tm-haze": {},
+    "tm-heat-crash": {},
+    "tm-heat-wave": {},
+    "tm-heavy-slam": {},
+    "tm-hex": {},
+    "tm-high-horsepower": {},
+    "tm-hurricane": {},
+    "tm-hydro-cannon": {},
+    "tm-hydro-pump": {},
+    "tm-hyper-beam": {},
+    "tm-hyper-voice": {},
+    "tm-ice-beam": {},
+    "tm-ice-fang": {},
+    "tm-ice-punch": {},
+    "tm-ice-spinner": {},
+    "tm-icicle-spear": {},
+    "tm-icy-wind": {},
+    "tm-imprison": {},
+    "tm-infestation": {},
+    "tm-iron-defense": {},
+    "tm-iron-head": {},
+    "tm-iron-tail": {},
+    "tm-knock-off": {},
+    "tm-lash-out": {},
+    "tm-leaf-blade": {},
+    "tm-leaf-storm": {},
+    "tm-leech-life": {},
+    "tm-light-screen": {},
+    "tm-liquidation": {},
+    "tm-low-kick": {},
+    "tm-low-sweep": {},
+    "tm-lunge": {},
+    "tm-magic-room": {},
+    "tm-magical-leaf": {},
+    "tm-mega-kick": {},
+    "tm-mega-punch": {},
+    "tm-megahorn": {},
+    "tm-metal-claw": {},
+    "tm-metal-sound": {},
+    "tm-meteor-beam": {},
+    "tm-metronome": {},
+    "tm-misty-explosion": {},
+    "tm-misty-terrain": {},
+    "tm-mud-shot": {},
+    "tm-mud-slap": {},
+    "tm-muddy-water": {},
+    "tm-mystical-fire": {},
+    "tm-nasty-plot": {},
+    "tm-nature-power": {},
+    "tm-night-shade": {},
+    "tm-outrage": {},
+    "tm-overheat": {},
+    "tm-pain-split": {},
+    "tm-pay-day": {},
+    "tm-payback": {},
+    "tm-petal-blizzard": {},
+    "tm-phantom-force": {},
+    "tm-pin-missile": {},
+    "tm-play-rough": {},
+    "tm-poison-jab": {},
+    "tm-poison-tail": {},
+    "tm-pollen-puff": {},
+    "tm-poltergeist": {},
+    "tm-pounce": {},
+    "tm-power-gem": {},
+    "tm-power-swap": {},
+    "tm-power-whip": {},
+    "tm-protect": {},
+    "tm-psybeam": {},
+    "tm-psych-up": {},
+    "tm-psychic": {},
+    "tm-psychic-fangs": {},
+    "tm-psychic-noise": {},
+    "tm-psychic-terrain": {},
+    "tm-psycho-cut": {},
+    "tm-psyshock": {},
+    "tm-rain-dance": {},
+    "tm-razor-shell": {},
+    "tm-reflect": {},
+    "tm-rest": {},
+    "tm-retaliate": {},
+    "tm-revenge": {},
+    "tm-reversal": {},
+    "tm-roar": {},
+    "tm-rock-blast": {},
+    "tm-rock-slide": {},
+    "tm-rock-tomb": {},
+    "tm-roost": {},
+    "tm-round": {},
+    "tm-safeguard": {},
+    "tm-sand-tomb": {},
+    "tm-sandstorm": {},
+    "tm-scald": {},
+    "tm-scale-shot": {},
+    "tm-scary-face": {},
+    "tm-scorching-sands": {},
+    "tm-screech": {},
+    "tm-seed-bomb": {},
+    "tm-self-destruct": {},
+    "tm-shadow-ball": {},
+    "tm-shadow-claw": {},
+    "tm-skill-swap": {},
+    "tm-skitter-smack": {},
+    "tm-sleep-talk": {},
+    "tm-sludge-bomb": {},
+    "tm-sludge-wave": {},
+    "tm-smack-down": {},
+    "tm-smart-strike": {},
+    "tm-snarl": {},
+    "tm-snore": {},
+    "tm-snowscape": {},
+    "tm-solar-beam": {},
+    "tm-solar-blade": {},
+    "tm-speed-swap": {},
+    "tm-spikes": {},
+    "tm-spite": {},
+    "tm-stealth-rock": {},
+    "tm-steel-beam": {},
+    "tm-steel-wing": {},
+    "tm-stomping-tantrum": {},
+    "tm-stone-edge": {},
+    "tm-stored-power": {},
+    "tm-struggle-bug": {},
+    "tm-substitute": {},
+    "tm-sunny-day": {},
+    "tm-super-fang": {},
+    "tm-supercell-slam": {},
+    "tm-superpower": {},
+    "tm-surf": {},
+    "tm-swagger": {},
+    "tm-swift": {},
+    "tm-swords-dance": {},
+    "tm-tail-slap": {},
+    "tm-tailwind": {},
+    "tm-take-down": {},
+    "tm-taunt": {},
+    "tm-temper-flare": {},
+    "tm-thief": {},
+    "tm-throat-chop": {},
+    "tm-thunder": {},
+    "tm-thunder-fang": {},
+    "tm-thunder-punch": {},
+    "tm-thunder-wave": {},
+    "tm-thunderbolt": {},
+    "tm-torment": {},
+    "tm-toxic": {},
+    "tm-toxic-spikes": {},
+    "tm-trailblaze": {},
+    "tm-tri-attack": {},
+    "tm-trick": {},
+    "tm-trick-room": {},
+    "tm-triple-axel": {},
+    "tm-u-turn": {},
+    "tm-upper-hand": {},
+    "tm-uproar": {},
+    "tm-vacuum-wave": {},
+    "tm-venom-drench": {},
+    "tm-venoshock": {},
+    "tm-volt-switch": {},
+    "tm-water-pledge": {},
+    "tm-water-pulse": {},
+    "tm-waterfall": {},
+    "tm-weather-ball": {},
+    "tm-whirlpool": {},
+    "tm-wild-charge": {},
+    "tm-will-o-wisp": {},
+    "tm-wonder-room": {},
+    "tm-work-up": {},
+    "tm-x-scissor": {},
+    "tm-zen-headbutt": {},
+    "toxic-orb": {
+      "pokeapi": {
+        "id": 249,
+        "identifier": "toxic-orb"
+      },
+      "showdown": {
+        "key": "toxicorb"
+      }
+    },
+    "toxic-plate": {
+      "pokeapi": {
+        "id": 281,
+        "identifier": "toxic-plate"
+      },
+      "showdown": {
+        "key": "toxicplate"
+      }
+    },
+    "twisted-spoon": {
+      "pokeapi": {
+        "id": 225,
+        "identifier": "twisted-spoon"
+      },
+      "showdown": {
+        "key": "twistedspoon"
+      }
+    },
+    "ultra-ball": {
+      "pokeapi": {
+        "id": 2,
+        "identifier": "ultra-ball"
+      },
+      "showdown": {
+        "key": "ultraball"
+      }
+    },
+    "unremarkable-teacup": {
+      "pokeapi": {
+        "id": 2110,
+        "identifier": "unremarkable-teacup"
+      },
+      "showdown": {
+        "key": "unremarkableteacup"
+      }
+    },
+    "up-grade": {
+      "pokeapi": {
+        "id": 229,
+        "identifier": "up-grade"
+      },
+      "showdown": {
+        "key": "upgrade"
+      }
+    },
+    "utility-umbrella": {
+      "pokeapi": {
+        "id": 1181,
+        "identifier": "utility-umbrella"
+      },
+      "showdown": {
+        "key": "utilityumbrella"
+      }
+    },
+    "wacan-berry": {
+      "pokeapi": {
+        "id": 163,
+        "identifier": "wacan-berry"
+      },
+      "showdown": {
+        "key": "wacanberry"
+      }
+    },
+    "water-memory": {
+      "pokeapi": {
+        "id": 911,
+        "identifier": "water-memory"
+      },
+      "showdown": {
+        "key": "watermemory"
+      }
+    },
+    "water-stone": {
+      "pokeapi": {
+        "id": 84,
+        "identifier": "water-stone"
+      },
+      "showdown": {
+        "key": "waterstone"
+      }
+    },
+    "weakness-policy": {
+      "pokeapi": {
+        "id": 682,
+        "identifier": "weakness-policy"
+      },
+      "showdown": {
+        "key": "weaknesspolicy"
+      }
+    },
+    "wellspring-mask": {
+      "pokeapi": {
+        "id": 2106,
+        "identifier": "wellspring-mask"
+      },
+      "showdown": {
+        "key": "wellspringmask"
+      }
+    },
+    "whipped-dream": {
+      "pokeapi": {
+        "id": 686,
+        "identifier": "whipped-dream"
+      },
+      "showdown": {
+        "key": "whippeddream"
+      }
+    },
+    "white-herb": {
+      "pokeapi": {
+        "id": 191,
+        "identifier": "white-herb"
+      },
+      "showdown": {
+        "key": "whiteherb"
+      }
+    },
+    "wide-lens": {
+      "pokeapi": {
+        "id": 242,
+        "identifier": "wide-lens"
+      },
+      "showdown": {
+        "key": "widelens"
+      }
+    },
+    "wiki-berry": {
+      "pokeapi": {
+        "id": 137,
+        "identifier": "wiki-berry"
+      },
+      "showdown": {
+        "key": "wikiberry"
+      }
+    },
+    "wise-glasses": {
+      "pokeapi": {
+        "id": 244,
+        "identifier": "wise-glasses"
+      },
+      "showdown": {
+        "key": "wiseglasses"
+      }
+    },
+    "x-accuracy": {
+      "pokeapi": {
+        "id": 60,
+        "identifier": "x-accuracy"
+      }
+    },
+    "x-attack": {
+      "pokeapi": {
+        "id": 57,
+        "identifier": "x-attack"
+      }
+    },
+    "x-defense": {
+      "pokeapi": {
+        "id": 58,
+        "identifier": "x-defense"
+      }
+    },
+    "x-sp-atk": {
+      "pokeapi": {
+        "id": 61,
+        "identifier": "x-sp-atk"
+      }
+    },
+    "x-sp-def": {
+      "pokeapi": {
+        "id": 62,
+        "identifier": "x-sp-def"
+      }
+    },
+    "x-speed": {
+      "pokeapi": {
+        "id": 59,
+        "identifier": "x-speed"
+      }
+    },
+    "yache-berry": {
+      "pokeapi": {
+        "id": 165,
+        "identifier": "yache-berry"
+      },
+      "showdown": {
+        "key": "yacheberry"
+      }
+    },
+    "zap-plate": {
+      "pokeapi": {
+        "id": 277,
+        "identifier": "zap-plate"
+      },
+      "showdown": {
+        "key": "zapplate"
+      }
+    },
+    "zoom-lens": {
+      "pokeapi": {
+        "id": 253,
+        "identifier": "zoom-lens"
+      },
+      "showdown": {
+        "key": "zoomlens"
+      }
+    },
+    "zygarde-cube": {
+      "pokeapi": {
+        "id": 884,
+        "identifier": "zygarde-cube"
+      }
+    }
+  },
+  "schemaVersion": 1
+}

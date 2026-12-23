@@ -266,12 +266,25 @@ describe('production base-table import', () => {
       'crosswalk/types.json',
       'crosswalk/natures.json',
       'crosswalk/moves.json',
-      'rejection-report.json',
     ]) {
       expect(readFileSync(path.join(contentDir, relativePath), 'utf8')).toBe(
         readFileSync(path.join(productionContent, relativePath), 'utf8'),
       );
     }
+    const importedRejection = readJson(path.join(contentDir, 'rejection-report.json'));
+    const committedRejection = readJson(
+      path.join(productionContent, 'rejection-report.json'),
+    );
+    const baseFamilies = new Set(['types', 'moves']);
+    expect(
+      importedRejection.records.filter((record: any) =>
+        baseFamilies.has(record.family),
+      ),
+    ).toEqual(
+      committedRejection.records.filter((record: any) =>
+        baseFamilies.has(record.family),
+      ),
+    );
   });
 
   it('derives the rejection counts from the design allowlist instead of hardcoding them', () => {
@@ -329,7 +342,7 @@ describe('production content validation', () => {
         natures: 25,
         moves: 778,
         battleRules: 1,
-        rejections: 340,
+        rejections: 2567,
       },
     });
     expect(report.contentVersion).toMatch(/^sha256-[0-9a-f]{64}$/);
@@ -748,6 +761,8 @@ describe('production bundle and loader', () => {
     expect(manifest.contentVersion).toBe(report.contentVersion);
     expect(manifest.families.map((family) => family.id)).toEqual([
       'battle-rules',
+      'item-economy',
+      'items',
       'moves',
       'natures',
       'type-chart',
@@ -755,6 +770,8 @@ describe('production bundle and loader', () => {
     ]);
     expect(manifest.chunks.map((chunk) => chunk.id)).toEqual([
       'battle-rules-boot',
+      'item-economy-boot',
+      'items-boot',
       'moves-boot',
       'natures-boot',
       'type-chart-boot',

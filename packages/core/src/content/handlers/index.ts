@@ -1,3 +1,4 @@
+import { ITEM_HANDLER_DECLARATIONS } from './items';
 import { MOVE_HANDLER_DECLARATIONS } from './moves';
 import { createHandlerRegistry } from './registry';
 
@@ -11,7 +12,11 @@ export {
   type HandlerMilestone,
   type HandlerRegistry,
 } from './registry';
+export { ITEM_HANDLER_DECLARATIONS } from './items';
 export { MOVE_HANDLER_DECLARATIONS } from './moves';
 
 /** The code-owned registry every content family resolves handler ids against. */
-export const HANDLER_REGISTRY = createHandlerRegistry([...MOVE_HANDLER_DECLARATIONS]);
+export const HANDLER_REGISTRY = createHandlerRegistry([
+  ...MOVE_HANDLER_DECLARATIONS,
+  ...ITEM_HANDLER_DECLARATIONS,
+]);

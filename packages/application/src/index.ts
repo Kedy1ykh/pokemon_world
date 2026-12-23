@@ -2,8 +2,12 @@ import {
   BASE_TABLE_FAMILY_IDS,
   BATTLE_RULES_ID,
   ContentLoader,
+  ITEM_ECONOMY_FAMILY_ID,
+  ITEM_FAMILY_ID,
   MOVE_FAMILY_ID,
   battleRulesSchema,
+  itemEconomyRecordSchema,
+  itemRecordSchema,
   moveRecordSchema,
   natureSchema,
   typeChartRowSchema,
@@ -11,6 +15,8 @@ import {
   type BattleRules,
   type ChunkSource,
   type ContentRecordCodec,
+  type ItemEconomyRecord,
+  type ItemRecord,
   type MoveRecord,
   type Nature,
   type TypeChart,
@@ -30,6 +36,10 @@ export interface ContentSession {
   listNatures(): Promise<readonly Nature[]>;
   getMove(id: string): Promise<MoveRecord>;
   listMoves(): Promise<readonly MoveRecord[]>;
+  getItem(id: string): Promise<ItemRecord>;
+  listItems(): Promise<readonly ItemRecord[]>;
+  getItemEconomyRow(itemId: string): Promise<ItemEconomyRecord>;
+  listItemEconomy(): Promise<readonly ItemEconomyRecord[]>;
   getBattleRules(): Promise<BattleRules>;
 }
 
@@ -66,6 +76,11 @@ export async function openContent(
     listNatures: () => listFamily(BASE_TABLE_FAMILY_IDS.natures, natureSchema),
     getMove: (id) => loader.getRecord(MOVE_FAMILY_ID, id, moveRecordSchema),
     listMoves: () => listFamily(MOVE_FAMILY_ID, moveRecordSchema),
+    getItem: (id) => loader.getRecord(ITEM_FAMILY_ID, id, itemRecordSchema),
+    listItems: () => listFamily(ITEM_FAMILY_ID, itemRecordSchema),
+    getItemEconomyRow: (itemId) =>
+      loader.getRecord(ITEM_ECONOMY_FAMILY_ID, itemId, itemEconomyRecordSchema),
+    listItemEconomy: () => listFamily(ITEM_ECONOMY_FAMILY_ID, itemEconomyRecordSchema),
     getBattleRules: () =>
       loader.getRecord(BASE_TABLE_FAMILY_IDS.battleRules, BATTLE_RULES_ID, battleRulesSchema),
   };

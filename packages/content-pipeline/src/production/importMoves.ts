@@ -65,6 +65,7 @@ export interface MovesImportResult {
   files: Map<string, string>;
   rejections: RejectionRecord[];
   moveCount: number;
+  records: Record<string, MoveRecord>;
 }
 
 interface ShowdownMoveEntry {
@@ -460,6 +461,7 @@ export async function importMoves(
     files: new Map(),
     rejections: [],
     moveCount: 0,
+    records: {},
   });
 
   const design = loadJsonFile({
@@ -726,5 +728,6 @@ export async function importMoves(
     files,
     rejections,
     moveCount: Object.keys(canonicalMoves).length,
+    records: canonicalMoves,
   };
 }

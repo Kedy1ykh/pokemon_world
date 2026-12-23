@@ -9,6 +9,15 @@ export interface ProductionCounts {
   typeChartRows?: number;
   natures?: number;
   moves?: number;
+  items?: number;
+  itemEconomyRows?: number;
+  heldItems?: number;
+  obtainableHeldItems?: number;
+  balls?: number;
+  tms?: number;
+  evolutionItems?: number;
+  formChangeItems?: number;
+  mints?: number;
   battleRules?: number;
   rejections?: number;
 }

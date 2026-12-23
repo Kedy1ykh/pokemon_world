@@ -1,0 +1,8237 @@
+{
+  "family": "items",
+  "outOfScope": [
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "abomasite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "absolite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "absolite-z",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "aerodactylite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "aggronite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "alakazite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Z-Move gimmick item; Z-Moves are excluded by #15.",
+      "id": "aloraichium-z--held",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "altarianite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "ampharosite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Out-of-battle, curative, or field-utility item excluded by #20.",
+      "id": "amulet-coin",
+      "reason": "ITEM-OUT-OF-BATTLE"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "audinite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Event-only item outside the admitted scope.",
+      "id": "auroraticket",
+      "reason": "ITEM-NONSTANDARD"
+    },
+    {
+      "detail": "Event-only item outside the admitted scope.",
+      "id": "azure-flute",
+      "reason": "ITEM-NONSTANDARD"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "banettite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "barbaracite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "baxcalibrite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "beedrillite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Excluded form-change sweet/pot; only the admitted evolution item is in scope.",
+      "id": "berry-sweet",
+      "reason": "ITEM-FORM-EXCLUDED"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "blastoisinite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "blazikenite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Out-of-battle, curative, or field-utility item excluded by #20.",
+      "id": "bottle-cap",
+      "reason": "ITEM-OUT-OF-BATTLE"
+    },
+    {
+      "detail": "Terastallization gimmick item; Terastallization is excluded by #15.",
+      "id": "bug-tera-shard",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Z-Move gimmick item; Z-Moves are excluded by #15.",
+      "id": "buginium-z--held",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "cameruptite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Out-of-battle, curative, or field-utility item excluded by #20.",
+      "id": "casteliacone",
+      "reason": "ITEM-OUT-OF-BATTLE"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "chandelurite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "charizardite-x",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "charizardite-y",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Ball family excluded from the 23-ball modern roster by #20.",
+      "id": "cherish-ball",
+      "reason": "ITEM-EXCLUDED-BALL"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "chesnaughtite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "chimechite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Excluded form-change sweet/pot; only the admitted evolution item is in scope.",
+      "id": "chipped-pot",
+      "reason": "ITEM-FORM-EXCLUDED"
+    },
+    {
+      "detail": "Out-of-battle, curative, or field-utility item excluded by #20.",
+      "id": "cleanse-tag",
+      "reason": "ITEM-OUT-OF-BATTLE"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "clefablite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Excluded form-change sweet/pot; only the admitted evolution item is in scope.",
+      "id": "clover-sweet",
+      "reason": "ITEM-FORM-EXCLUDED"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "crabominite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Event-only item outside the admitted scope.",
+      "id": "crystal-cluster",
+      "reason": "ITEM-NONSTANDARD"
+    },
+    {
+      "detail": "Terastallization gimmick item; Terastallization is excluded by #15.",
+      "id": "dark-tera-shard",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Z-Move gimmick item; Z-Moves are excluded by #15.",
+      "id": "darkinium-z--held",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "darkranite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Z-Move gimmick item; Z-Moves are excluded by #15.",
+      "id": "decidium-z--held",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "delphoxite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "diancite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "dragalgite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Terastallization gimmick item; Terastallization is excluded by #15.",
+      "id": "dragon-tera-shard",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "dragoninite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Z-Move gimmick item; Z-Moves are excluded by #15.",
+      "id": "dragonium-z--held",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "drampanite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-and15",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-and337",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-and390",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-and458",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-and603",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-aql7235",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-aql7525",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-aql7557",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-aql7595",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-aql7602",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-aqr7950",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-aqr8232",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-aqr8264",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-aqr8414",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-aqr8499",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-aqr8518",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-aqr8610",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-aqr8709",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-ara6585",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-ari546",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-ari553",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-ari617",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-ari951",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-aur1577",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-aur1605",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-aur1612",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-aur1641",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-aur1708",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-aur2088",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-aur2095",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-boo5235",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-boo5340",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-boo5351",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-boo5435",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-boo5506",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-boo5602",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-boo5733",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cap7754",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cap7773",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cap7776",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cap8278",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cap8322",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-car2326",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-car3307",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-car3685",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-car3699",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cas153",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cas168",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cas21",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cas219",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cas265",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cas403",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cas542",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cen5267",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cen5288",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cen5459",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cen5460",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cen551",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cep8162",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cep8238",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cep8417",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cep8974",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cet188",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cet539",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cet681",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cet804",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cet911",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cma2282",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cma2294",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cma2491",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cma2618",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cma2646",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cma2657",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cma2693",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cma2827",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cmi2845",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cmi2943",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cnc3208",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cnc3249",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cnc3268",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cnc3429",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cnc3449",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cnc3461",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cnc3572",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cnc3627",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-col1956",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-col2040",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-col2177",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-com4968",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-crt4287",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cru4656",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cru4700",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cru4730",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cru4763",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cru4853",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-crv4623",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-crv4662",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-crv4757",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-crv4786",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cvn4785",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cvn4846",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cvn4915",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cyg7417",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cyg7528",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cyg7796",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cyg7924",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cyg7949",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-cyg8301",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-del7852",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-del7882",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-del7906",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-dra4434",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-dra5291",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-dra5744",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-dra6132",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-dra6370",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-dra6396",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-dra6536",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-dra6636",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-dra6688",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-dra6705",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-dra7310",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-dra7462",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-equ8131",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-eri1084",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-eri1231",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-eri1298",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-eri1325",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-eri1393",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-eri1464",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-eri1666",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-eri472",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-eri850",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-eri874",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-eri897",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-eri984",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-gem2216",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-gem2286",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-gem2421",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-gem2473",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-gem2484",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-gem2650",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-gem2777",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-gem2891",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-gem2930",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-gem2990",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-gru8353",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-gru8425",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-gru8636",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-her6008",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-her6117",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-her6148",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-her6406",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-her6410",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-her6526",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-hya3418",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-hya3482",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-hya3748",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-hya3845",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-hya3903",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-leo3773",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-leo3852",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-leo3905",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-leo3982",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-leo4031",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-leo4057",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-leo4357",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-leo4359",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-leo4534",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-lep1829",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-lep1865",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-lib5531",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-lib5603",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-lib5685",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-lib5787",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-lyr7001",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-lyr7106",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-lyr7178",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-lyr7298",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-oct7228",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-oph6056",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-oph6075",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-oph6149",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-oph6378",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-oph6556",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-oph6603",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-ori1543",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-ori1713",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-ori1790",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-ori1852",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-ori1879",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-ori1899",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-ori1903",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-ori1948",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-ori2004",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-ori2061",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-pav7790",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-peg39",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-peg8308",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-peg8450",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-peg8634",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-peg8650",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-peg8684",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-peg8775",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-peg8781",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-peg8880",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-peg8905",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-per1017",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-per1131",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-per1228",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-per834",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-per936",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-per941",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-phe338",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-phe99",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-psa8728",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-psc361",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-psc437",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-psc510",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-psc596",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-psc8773",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-pup3045",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-pup3165",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-pup3185",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-sco5928",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-sco5944",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-sco5953",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-sco5984",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-sco6027",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-sco6084",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-sco6134",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-sco6165",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-sco6241",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-sco6247",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-sco6252",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-sco6508",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-sco6527",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-sco6553",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-sco6630",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-ser5854",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-ser5879",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-ser7141",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-sge7479",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-sgr6746",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-sgr6812",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-sgr6859",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-sgr6879",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-sgr6913",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-sgr7116",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-sgr7121",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-sgr7194",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-sgr7264",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-sgr7337",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-sgr7343",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-sgr7348",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-sgr7597",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-tau1165",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-tau1346",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-tau1373",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-tau1409",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-tau1412",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-tau1457",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-tau1791",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-tau1910",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-tra6217",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-tri544",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-uma3323",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-uma3569",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-uma3594",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-uma4033",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-uma4069",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-uma4295",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-uma4301",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-uma4375",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-uma4377",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-uma4518",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-uma4554",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-uma4660",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-uma4905",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-uma5054",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-uma5191",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-umi424",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-umi5563",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-umi5735",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-umi6789",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-vel3485",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-vel3634",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-vel3734",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-vir4540",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-vir4689",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-vir4825",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-vir4910",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-vir4932",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-vir5056",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-vir5107",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-vir5315",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-vir5338",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-vir5359",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-vir5409",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Dynamax gimmick item; Dynamax is excluded by #15.",
+      "id": "dynamax-crystal-vul7405",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "eelektrossite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Z-Move gimmick item; Z-Moves are excluded by #15.",
+      "id": "eevium-z--held",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Terastallization gimmick item; Terastallization is excluded by #15.",
+      "id": "electric-tera-shard",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Z-Move gimmick item; Z-Moves are excluded by #15.",
+      "id": "electrium-z--held",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "emboarite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Event-only item outside the admitted scope.",
+      "id": "enigma-stone",
+      "reason": "ITEM-NONSTANDARD"
+    },
+    {
+      "detail": "Event-only item outside the admitted scope.",
+      "id": "eon-ticket",
+      "reason": "ITEM-NONSTANDARD"
+    },
+    {
+      "detail": "Out-of-battle, curative, or field-utility item excluded by #20.",
+      "id": "escape-rope",
+      "reason": "ITEM-OUT-OF-BATTLE"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "excadrite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Out-of-battle, curative, or field-utility item excluded by #20.",
+      "id": "exp-candy-l",
+      "reason": "ITEM-OUT-OF-BATTLE"
+    },
+    {
+      "detail": "Out-of-battle, curative, or field-utility item excluded by #20.",
+      "id": "exp-candy-m",
+      "reason": "ITEM-OUT-OF-BATTLE"
+    },
+    {
+      "detail": "Out-of-battle, curative, or field-utility item excluded by #20.",
+      "id": "exp-candy-s",
+      "reason": "ITEM-OUT-OF-BATTLE"
+    },
+    {
+      "detail": "Out-of-battle, curative, or field-utility item excluded by #20.",
+      "id": "exp-candy-xl",
+      "reason": "ITEM-OUT-OF-BATTLE"
+    },
+    {
+      "detail": "Out-of-battle, curative, or field-utility item excluded by #20.",
+      "id": "exp-share",
+      "reason": "ITEM-OUT-OF-BATTLE"
+    },
+    {
+      "detail": "Z-Move gimmick item; Z-Moves are excluded by #15.",
+      "id": "fairium-z--held",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Terastallization gimmick item; Terastallization is excluded by #15.",
+      "id": "fairy-tera-shard",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "falinksite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "feraligite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Terastallization gimmick item; Terastallization is excluded by #15.",
+      "id": "fighting-tera-shard",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Z-Move gimmick item; Z-Moves are excluded by #15.",
+      "id": "fightinium-z--held",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Terastallization gimmick item; Terastallization is excluded by #15.",
+      "id": "fire-tera-shard",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Z-Move gimmick item; Z-Moves are excluded by #15.",
+      "id": "firium-z--held",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "floettite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Excluded form-change sweet/pot; only the admitted evolution item is in scope.",
+      "id": "flower-sweet",
+      "reason": "ITEM-FORM-EXCLUDED"
+    },
+    {
+      "detail": "Terastallization gimmick item; Terastallization is excluded by #15.",
+      "id": "flying-tera-shard",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Z-Move gimmick item; Z-Moves are excluded by #15.",
+      "id": "flyinium-z--held",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "froslassite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "galladite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "garchompite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "garchompite-z",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "gardevoirite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "gengarite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Terastallization gimmick item; Terastallization is excluded by #15.",
+      "id": "ghost-tera-shard",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Z-Move gimmick item; Z-Moves are excluded by #15.",
+      "id": "ghostium-z--held",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "glalitite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "glimmoranite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Out-of-battle, curative, or field-utility item excluded by #20.",
+      "id": "gold-bottle-cap",
+      "reason": "ITEM-OUT-OF-BATTLE"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "golisopite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "golurkite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Terastallization gimmick item; Terastallization is excluded by #15.",
+      "id": "grass-tera-shard",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Z-Move gimmick item; Z-Moves are excluded by #15.",
+      "id": "grassium-z--held",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "greninjite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "EV-reduction berry; EV training and EV items are excluded by #20.",
+      "id": "grepa-berry",
+      "reason": "ITEM-EV-ONLY"
+    },
+    {
+      "detail": "Terastallization gimmick item; Terastallization is excluded by #15.",
+      "id": "ground-tera-shard",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Z-Move gimmick item; Z-Moves are excluded by #15.",
+      "id": "groundium-z--held",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "gyaradosite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "hawluchanite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "heatranite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "heracronite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "EV-reduction berry; EV training and EV items are excluded by #20.",
+      "id": "hondew-berry",
+      "reason": "ITEM-EV-ONLY"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "houndoominite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Terastallization gimmick item; Terastallization is excluded by #15.",
+      "id": "ice-tera-shard",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Z-Move gimmick item; Z-Moves are excluded by #15.",
+      "id": "icium-z--held",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Z-Move gimmick item; Z-Moves are excluded by #15.",
+      "id": "incinium-z--held",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "kangaskhanite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "EV-reduction berry; EV training and EV items are excluded by #20.",
+      "id": "kelpsy-berry",
+      "reason": "ITEM-EV-ONLY"
+    },
+    {
+      "detail": "Event-only item outside the admitted scope.",
+      "id": "koraidons-poke-ball",
+      "reason": "ITEM-NONSTANDARD"
+    },
+    {
+      "detail": "Ball family excluded from the 23-ball modern roster by #20.",
+      "id": "lafeather-ball",
+      "reason": "ITEM-EXCLUDED-BALL"
+    },
+    {
+      "detail": "Ball family excluded from the 23-ball modern roster by #20.",
+      "id": "lagigaton-ball",
+      "reason": "ITEM-EXCLUDED-BALL"
+    },
+    {
+      "detail": "Ball family excluded from the 23-ball modern roster by #20.",
+      "id": "lagreat-ball",
+      "reason": "ITEM-EXCLUDED-BALL"
+    },
+    {
+      "detail": "Ball family excluded from the 23-ball modern roster by #20.",
+      "id": "laheavy-ball",
+      "reason": "ITEM-EXCLUDED-BALL"
+    },
+    {
+      "detail": "Ball family excluded from the 23-ball modern roster by #20.",
+      "id": "lajet-ball",
+      "reason": "ITEM-EXCLUDED-BALL"
+    },
+    {
+      "detail": "Ball family excluded from the 23-ball modern roster by #20.",
+      "id": "laleaden-ball",
+      "reason": "ITEM-EXCLUDED-BALL"
+    },
+    {
+      "detail": "Ball family excluded from the 23-ball modern roster by #20.",
+      "id": "laorigin-ball",
+      "reason": "ITEM-EXCLUDED-BALL"
+    },
+    {
+      "detail": "Ball family excluded from the 23-ball modern roster by #20.",
+      "id": "lapoke-ball",
+      "reason": "ITEM-EXCLUDED-BALL"
+    },
+    {
+      "detail": "Ball family excluded from the 23-ball modern roster by #20.",
+      "id": "lastrange-ball",
+      "reason": "ITEM-EXCLUDED-BALL"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "latiasite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "latiosite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Ball family excluded from the 23-ball modern roster by #20.",
+      "id": "laultra-ball",
+      "reason": "ITEM-EXCLUDED-BALL"
+    },
+    {
+      "detail": "Out-of-battle, curative, or field-utility item excluded by #20.",
+      "id": "lava-cookie",
+      "reason": "ITEM-OUT-OF-BATTLE"
+    },
+    {
+      "detail": "Ball family excluded from the 23-ball modern roster by #20.",
+      "id": "lawing-ball",
+      "reason": "ITEM-EXCLUDED-BALL"
+    },
+    {
+      "detail": "Event-only item outside the admitted scope.",
+      "id": "liberty-pass",
+      "reason": "ITEM-NONSTANDARD"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "lopunnite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Excluded form-change sweet/pot; only the admitted evolution item is in scope.",
+      "id": "love-sweet",
+      "reason": "ITEM-FORM-EXCLUDED"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "lucarionite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "lucarionite-z",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Out-of-battle, curative, or field-utility item excluded by #20.",
+      "id": "lucky-egg",
+      "reason": "ITEM-OUT-OF-BATTLE"
+    },
+    {
+      "detail": "Event-only item outside the admitted scope.",
+      "id": "lunar-wing",
+      "reason": "ITEM-NONSTANDARD"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "magearnite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "malamarite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "manectite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Z-Move gimmick item; Z-Moves are excluded by #15.",
+      "id": "marshadium-z--held",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Excluded form-change sweet/pot; only the admitted evolution item is in scope.",
+      "id": "masterpiece-teacup",
+      "reason": "ITEM-FORM-EXCLUDED"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "mawilite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Out-of-battle, curative, or field-utility item excluded by #20.",
+      "id": "max-repel",
+      "reason": "ITEM-OUT-OF-BATTLE"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "medichamite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "meganiumite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Event-only item outside the admitted scope.",
+      "id": "member-card",
+      "reason": "ITEM-NONSTANDARD"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "meowsticite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "metagrossite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Z-Move gimmick item; Z-Moves are excluded by #15.",
+      "id": "mewnium-z--held",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "mewtwonite-x",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "mewtwonite-y",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Event-only item outside the admitted scope.",
+      "id": "miraidons-poke-ball",
+      "reason": "ITEM-NONSTANDARD"
+    },
+    {
+      "detail": "Out-of-battle, curative, or field-utility item excluded by #20.",
+      "id": "moomoo-milk",
+      "reason": "ITEM-OUT-OF-BATTLE"
+    },
+    {
+      "detail": "Event-only item outside the admitted scope.",
+      "id": "mysticticket",
+      "reason": "ITEM-NONSTANDARD"
+    },
+    {
+      "detail": "Terastallization gimmick item; Terastallization is excluded by #15.",
+      "id": "normal-tera-shard",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Z-Move gimmick item; Z-Moves are excluded by #15.",
+      "id": "normalium-z--held",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Event-only item outside the admitted scope.",
+      "id": "oaks-letter",
+      "reason": "ITEM-NONSTANDARD"
+    },
+    {
+      "detail": "Out-of-battle, curative, or field-utility item excluded by #20.",
+      "id": "old-gateau",
+      "reason": "ITEM-OUT-OF-BATTLE"
+    },
+    {
+      "detail": "Event-only item outside the admitted scope.",
+      "id": "old-sea-map",
+      "reason": "ITEM-NONSTANDARD"
+    },
+    {
+      "detail": "Ball family excluded from the 23-ball modern roster by #20.",
+      "id": "park-ball",
+      "reason": "ITEM-EXCLUDED-BALL"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "pidgeotite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Z-Move gimmick item; Z-Moves are excluded by #15.",
+      "id": "pikanium-z--held",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Z-Move gimmick item; Z-Moves are excluded by #15.",
+      "id": "pikashunium-z--held",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "pinsirite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Terastallization gimmick item; Terastallization is excluded by #15.",
+      "id": "poison-tera-shard",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Z-Move gimmick item; Z-Moves are excluded by #15.",
+      "id": "poisonium-z--held",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "EV-reduction berry; EV training and EV items are excluded by #20.",
+      "id": "pomeg-berry",
+      "reason": "ITEM-EV-ONLY"
+    },
+    {
+      "detail": "Out-of-battle, curative, or field-utility item excluded by #20.",
+      "id": "pp-max",
+      "reason": "ITEM-OUT-OF-BATTLE"
+    },
+    {
+      "detail": "Out-of-battle, curative, or field-utility item excluded by #20.",
+      "id": "pp-up",
+      "reason": "ITEM-OUT-OF-BATTLE"
+    },
+    {
+      "detail": "Z-Move gimmick item; Z-Moves are excluded by #15.",
+      "id": "primarium-z--held",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Terastallization gimmick item; Terastallization is excluded by #15.",
+      "id": "psychic-tera-shard",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Z-Move gimmick item; Z-Moves are excluded by #15.",
+      "id": "psychium-z--held",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "pyroarite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "EV-reduction berry; EV training and EV items are excluded by #20.",
+      "id": "qualot-berry",
+      "reason": "ITEM-EV-ONLY"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "raichunite-x",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "raichunite-y",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Out-of-battle, curative, or field-utility item excluded by #20.",
+      "id": "repel",
+      "reason": "ITEM-OUT-OF-BATTLE"
+    },
+    {
+      "detail": "Excluded form-change sweet/pot; only the admitted evolution item is in scope.",
+      "id": "ribbon-sweet",
+      "reason": "ITEM-FORM-EXCLUDED"
+    },
+    {
+      "detail": "Terastallization gimmick item; Terastallization is excluded by #15.",
+      "id": "rock-tera-shard",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Z-Move gimmick item; Z-Moves are excluded by #15.",
+      "id": "rockium-z--held",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Event-only item outside the admitted scope.",
+      "id": "rotom-phone",
+      "reason": "ITEM-NONSTANDARD"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "sablenite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Out-of-battle, curative, or field-utility item excluded by #20.",
+      "id": "sacred-ash",
+      "reason": "ITEM-OUT-OF-BATTLE"
+    },
+    {
+      "detail": "Ball family excluded from the 23-ball modern roster by #20.",
+      "id": "safari-ball",
+      "reason": "ITEM-EXCLUDED-BALL"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "salamencite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Event-only item outside the admitted scope.",
+      "id": "sandwich",
+      "reason": "ITEM-NONSTANDARD"
+    },
+    {
+      "detail": "Event-only item outside the admitted scope.",
+      "id": "scarlet-book",
+      "reason": "ITEM-NONSTANDARD"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "sceptilite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "scizorite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "scolipite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "scovillainite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "scraftinite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Event-only item outside the admitted scope.",
+      "id": "secret-key",
+      "reason": "ITEM-NONSTANDARD"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "sharpedonite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "skarmorite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "slowbronite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Z-Move gimmick item; Z-Moves are excluded by #15.",
+      "id": "snorlium-z--held",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Out-of-battle, curative, or field-utility item excluded by #20.",
+      "id": "soothe-bell",
+      "reason": "ITEM-OUT-OF-BATTLE"
+    },
+    {
+      "detail": "Ball family excluded from the 23-ball modern roster by #20.",
+      "id": "sport-ball",
+      "reason": "ITEM-EXCLUDED-BALL"
+    },
+    {
+      "detail": "Excluded form-change sweet/pot; only the admitted evolution item is in scope.",
+      "id": "star-sweet",
+      "reason": "ITEM-FORM-EXCLUDED"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "staraptite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "starminite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Terastallization gimmick item; Terastallization is excluded by #15.",
+      "id": "steel-tera-shard",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Z-Move gimmick item; Z-Moves are excluded by #15.",
+      "id": "steelium-z--held",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "steelixite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Event-only item outside the admitted scope.",
+      "id": "strange-ball",
+      "reason": "ITEM-NONSTANDARD"
+    },
+    {
+      "detail": "Event-only item outside the admitted scope.",
+      "id": "suite-key",
+      "reason": "ITEM-NONSTANDARD"
+    },
+    {
+      "detail": "Out-of-battle, curative, or field-utility item excluded by #20.",
+      "id": "super-repel",
+      "reason": "ITEM-OUT-OF-BATTLE"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "swampertite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Out-of-battle, curative, or field-utility item excluded by #20.",
+      "id": "sweet-heart",
+      "reason": "ITEM-OUT-OF-BATTLE"
+    },
+    {
+      "detail": "EV-reduction berry; EV training and EV items are excluded by #20.",
+      "id": "tamato-berry",
+      "reason": "ITEM-EV-ONLY"
+    },
+    {
+      "detail": "Z-Move gimmick item; Z-Moves are excluded by #15.",
+      "id": "tapunium-z--held",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "tatsugirinite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Event-only item outside the admitted scope.",
+      "id": "teal-mask",
+      "reason": "ITEM-NONSTANDARD"
+    },
+    {
+      "detail": "Event-only item outside the admitted scope.",
+      "id": "tera-orb",
+      "reason": "ITEM-NONSTANDARD"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "tyranitarite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "venusaurite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "victreebelite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Event-only item outside the admitted scope.",
+      "id": "violet-book",
+      "reason": "ITEM-NONSTANDARD"
+    },
+    {
+      "detail": "Terastallization gimmick item; Terastallization is excluded by #15.",
+      "id": "water-tera-shard",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Z-Move gimmick item; Z-Moves are excluded by #15.",
+      "id": "waterium-z--held",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "zeraorite",
+      "reason": "ITEM-GIMMICK"
+    },
+    {
+      "detail": "Mega Evolution gimmick item; Mega Evolution is excluded by #15.",
+      "id": "zygardite",
+      "reason": "ITEM-GIMMICK"
+    }
+  ],
+  "records": [
+    {
+      "consumable": true,
+      "group": "ability",
+      "holdable": false,
+      "id": "ability-capsule",
+      "roles": [
+        "ability"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "ability",
+      "holdable": false,
+      "id": "ability-patch",
+      "roles": [
+        "ability"
+      ]
+    },
+    {
+      "ball": {
+        "baseMultiplier": {
+          "kind": "fixed",
+          "value": 5.0
+        },
+        "condition": "target is an Ultra Beast; 0.1× otherwise",
+        "ultraBeastModifier": {
+          "kind": "none"
+        }
+      },
+      "consumable": true,
+      "group": "ball",
+      "holdable": false,
+      "id": "beast-ball",
+      "roles": [
+        "ball"
+      ]
+    },
+    {
+      "ball": {
+        "baseMultiplier": {
+          "kind": "fixed",
+          "value": 3.5
+        },
+        "condition": "water encounter (swim/surf/dive/underwater); 1× otherwise",
+        "ultraBeastModifier": {
+          "kind": "fixed",
+          "value": 0.1
+        }
+      },
+      "consumable": true,
+      "group": "ball",
+      "holdable": false,
+      "id": "dive-ball",
+      "roles": [
+        "ball"
+      ]
+    },
+    {
+      "ball": {
+        "baseMultiplier": {
+          "kind": "fixed",
+          "value": 4.0
+        },
+        "condition": "target is asleep or drowsy; 1× otherwise",
+        "ultraBeastModifier": {
+          "kind": "fixed",
+          "value": 0.1
+        }
+      },
+      "consumable": true,
+      "group": "ball",
+      "holdable": false,
+      "id": "dream-ball",
+      "roles": [
+        "ball"
+      ]
+    },
+    {
+      "ball": {
+        "baseMultiplier": {
+          "kind": "fixed",
+          "value": 3.0
+        },
+        "condition": "in a cave/underground habitat or at night (dusk or night); 1× otherwise",
+        "ultraBeastModifier": {
+          "kind": "fixed",
+          "value": 0.1
+        }
+      },
+      "consumable": true,
+      "group": "ball",
+      "holdable": false,
+      "id": "dusk-ball",
+      "roles": [
+        "ball"
+      ]
+    },
+    {
+      "ball": {
+        "baseMultiplier": {
+          "kind": "fixed",
+          "value": 4.0
+        },
+        "condition": "target base Speed ≥ 100; 1× otherwise",
+        "ultraBeastModifier": {
+          "kind": "fixed",
+          "value": 0.1
+        }
+      },
+      "consumable": true,
+      "group": "ball",
+      "holdable": false,
+      "id": "fast-ball",
+      "roles": [
+        "ball"
+      ]
+    },
+    {
+      "ball": {
+        "baseMultiplier": {
+          "kind": "fixed",
+          "value": 1.0
+        },
+        "condition": null,
+        "ultraBeastModifier": {
+          "kind": "fixed",
+          "value": 0.1
+        }
+      },
+      "consumable": true,
+      "group": "ball",
+      "holdable": false,
+      "id": "friend-ball",
+      "roles": [
+        "ball"
+      ]
+    },
+    {
+      "ball": {
+        "baseMultiplier": {
+          "kind": "fixed",
+          "value": 1.5
+        },
+        "condition": null,
+        "ultraBeastModifier": {
+          "kind": "fixed",
+          "value": 0.1
+        }
+      },
+      "consumable": true,
+      "group": "ball",
+      "holdable": false,
+      "id": "great-ball",
+      "roles": [
+        "ball"
+      ]
+    },
+    {
+      "ball": {
+        "baseMultiplier": {
+          "kind": "fixed",
+          "value": 1.0
+        },
+        "condition": null,
+        "ultraBeastModifier": {
+          "kind": "fixed",
+          "value": 0.1
+        }
+      },
+      "consumable": true,
+      "group": "ball",
+      "holdable": false,
+      "id": "heal-ball",
+      "roles": [
+        "ball"
+      ]
+    },
+    {
+      "ball": {
+        "baseMultiplier": {
+          "kind": "formula",
+          "rule": "additive to catch rate: −20 / 0 / +20 / +30"
+        },
+        "condition": "−20 if target ≤99.9 kg; 0 if 100.0–199.9 kg; +20 if 200.0–299.9 kg; +30 if ≥300.0 kg",
+        "ultraBeastModifier": {
+          "kind": "fixed",
+          "value": 0.1
+        }
+      },
+      "consumable": true,
+      "group": "ball",
+      "holdable": false,
+      "id": "heavy-ball",
+      "roles": [
+        "ball"
+      ]
+    },
+    {
+      "ball": {
+        "baseMultiplier": {
+          "kind": "formula",
+          "rule": "1× / 2× / 4× / 8×"
+        },
+        "condition": "1× if player level ≤ wild; 2× if player > wild but < 2× wild; 4× if ≥2× but <4× wild; 8× if ≥4× wild",
+        "ultraBeastModifier": {
+          "kind": "fixed",
+          "value": 0.1
+        }
+      },
+      "consumable": true,
+      "group": "ball",
+      "holdable": false,
+      "id": "level-ball",
+      "roles": [
+        "ball"
+      ]
+    },
+    {
+      "ball": {
+        "baseMultiplier": {
+          "kind": "fixed",
+          "value": 8.0
+        },
+        "condition": "same species and opposite gender of the player’s active Pokémon; 1× otherwise",
+        "ultraBeastModifier": {
+          "kind": "fixed",
+          "value": 0.1
+        }
+      },
+      "consumable": true,
+      "group": "ball",
+      "holdable": false,
+      "id": "love-ball",
+      "roles": [
+        "ball"
+      ]
+    },
+    {
+      "ball": {
+        "baseMultiplier": {
+          "kind": "fixed",
+          "value": 4.0
+        },
+        "condition": "target is on or in water (Gen IX); 1× otherwise",
+        "ultraBeastModifier": {
+          "kind": "fixed",
+          "value": 0.1
+        }
+      },
+      "consumable": true,
+      "group": "ball",
+      "holdable": false,
+      "id": "lure-ball",
+      "roles": [
+        "ball"
+      ]
+    },
+    {
+      "ball": {
+        "baseMultiplier": {
+          "kind": "fixed",
+          "value": 1.0
+        },
+        "condition": null,
+        "ultraBeastModifier": {
+          "kind": "fixed",
+          "value": 0.1
+        }
+      },
+      "consumable": true,
+      "group": "ball",
+      "holdable": false,
+      "id": "luxury-ball",
+      "roles": [
+        "ball"
+      ]
+    },
+    {
+      "ball": {
+        "baseMultiplier": {
+          "kind": "guaranteed"
+        },
+        "condition": null,
+        "ultraBeastModifier": {
+          "kind": "guaranteed"
+        }
+      },
+      "consumable": true,
+      "group": "ball",
+      "holdable": false,
+      "id": "master-ball",
+      "roles": [
+        "ball"
+      ]
+    },
+    {
+      "ball": {
+        "baseMultiplier": {
+          "kind": "fixed",
+          "value": 4.0
+        },
+        "condition": "target evolves using a Moon Stone; 1× otherwise",
+        "ultraBeastModifier": {
+          "kind": "fixed",
+          "value": 0.1
+        }
+      },
+      "consumable": true,
+      "group": "ball",
+      "holdable": false,
+      "id": "moon-ball",
+      "roles": [
+        "ball"
+      ]
+    },
+    {
+      "ball": {
+        "baseMultiplier": {
+          "kind": "formula",
+          "rule": "((41 − target level) ÷ 10)×"
+        },
+        "condition": "target level 1–29; 1× otherwise",
+        "ultraBeastModifier": {
+          "kind": "fixed",
+          "value": 0.1
+        }
+      },
+      "consumable": true,
+      "group": "ball",
+      "holdable": false,
+      "id": "nest-ball",
+      "roles": [
+        "ball"
+      ]
+    },
+    {
+      "ball": {
+        "baseMultiplier": {
+          "kind": "fixed",
+          "value": 3.5
+        },
+        "condition": "target is Water- or Bug-type; 1× otherwise",
+        "ultraBeastModifier": {
+          "kind": "fixed",
+          "value": 0.1
+        }
+      },
+      "consumable": true,
+      "group": "ball",
+      "holdable": false,
+      "id": "net-ball",
+      "roles": [
+        "ball"
+      ]
+    },
+    {
+      "ball": {
+        "baseMultiplier": {
+          "kind": "fixed",
+          "value": 1.0
+        },
+        "condition": null,
+        "ultraBeastModifier": {
+          "kind": "fixed",
+          "value": 0.1
+        }
+      },
+      "consumable": true,
+      "group": "ball",
+      "holdable": false,
+      "id": "poke-ball",
+      "roles": [
+        "ball"
+      ]
+    },
+    {
+      "ball": {
+        "baseMultiplier": {
+          "kind": "fixed",
+          "value": 1.0
+        },
+        "condition": null,
+        "ultraBeastModifier": {
+          "kind": "fixed",
+          "value": 0.1
+        }
+      },
+      "consumable": true,
+      "group": "ball",
+      "holdable": false,
+      "id": "premier-ball",
+      "roles": [
+        "ball"
+      ]
+    },
+    {
+      "ball": {
+        "baseMultiplier": {
+          "kind": "fixed",
+          "value": 5.0
+        },
+        "condition": "first turn of the battle; 1× otherwise",
+        "ultraBeastModifier": {
+          "kind": "fixed",
+          "value": 0.1
+        }
+      },
+      "consumable": true,
+      "group": "ball",
+      "holdable": false,
+      "id": "quick-ball",
+      "roles": [
+        "ball"
+      ]
+    },
+    {
+      "ball": {
+        "baseMultiplier": {
+          "kind": "fixed",
+          "value": 3.5
+        },
+        "condition": "species already registered as caught; 1× otherwise",
+        "ultraBeastModifier": {
+          "kind": "fixed",
+          "value": 0.1
+        }
+      },
+      "consumable": true,
+      "group": "ball",
+      "holdable": false,
+      "id": "repeat-ball",
+      "roles": [
+        "ball"
+      ]
+    },
+    {
+      "ball": {
+        "baseMultiplier": {
+          "kind": "formula",
+          "rule": "(1 + turns × 1229/4096)×"
+        },
+        "condition": "maximum 4× at 10 turns",
+        "ultraBeastModifier": {
+          "kind": "fixed",
+          "value": 0.1
+        }
+      },
+      "consumable": true,
+      "group": "ball",
+      "holdable": false,
+      "id": "timer-ball",
+      "roles": [
+        "ball"
+      ]
+    },
+    {
+      "ball": {
+        "baseMultiplier": {
+          "kind": "fixed",
+          "value": 2.0
+        },
+        "condition": null,
+        "ultraBeastModifier": {
+          "kind": "fixed",
+          "value": 0.1
+        }
+      },
+      "consumable": true,
+      "group": "ball",
+      "holdable": false,
+      "id": "ultra-ball",
+      "roles": [
+        "ball"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "battle_use",
+      "holdable": false,
+      "id": "dire-hit",
+      "roles": [
+        "battle_use"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "battle_use",
+      "holdable": false,
+      "id": "guard-spec",
+      "roles": [
+        "battle_use"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "battle_use",
+      "holdable": false,
+      "id": "x-accuracy",
+      "roles": [
+        "battle_use"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "battle_use",
+      "holdable": false,
+      "id": "x-attack",
+      "roles": [
+        "battle_use"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "battle_use",
+      "holdable": false,
+      "id": "x-defense",
+      "roles": [
+        "battle_use"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "battle_use",
+      "holdable": false,
+      "id": "x-sp-atk",
+      "roles": [
+        "battle_use"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "battle_use",
+      "holdable": false,
+      "id": "x-sp-def",
+      "roles": [
+        "battle_use"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "battle_use",
+      "holdable": false,
+      "id": "x-speed",
+      "roles": [
+        "battle_use"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "evolution",
+      "holdable": false,
+      "id": "auspicious-armor",
+      "roles": [
+        "evolution"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "evolution",
+      "holdable": false,
+      "id": "black-augurite",
+      "roles": [
+        "evolution"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "evolution",
+      "holdable": false,
+      "id": "cracked-pot",
+      "roles": [
+        "evolution"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "evolution",
+      "holdable": false,
+      "id": "dawn-stone",
+      "roles": [
+        "evolution"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "evolution",
+      "holdable": false,
+      "id": "dragon-scale",
+      "roles": [
+        "evolution"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "evolution",
+      "holdable": false,
+      "id": "dubious-disc",
+      "roles": [
+        "evolution"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "evolution",
+      "holdable": false,
+      "id": "dusk-stone",
+      "roles": [
+        "evolution"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "evolution",
+      "holdable": false,
+      "id": "electirizer",
+      "roles": [
+        "evolution"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "evolution",
+      "holdable": false,
+      "id": "everstone",
+      "roles": [
+        "evolution"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "evolution",
+      "holdable": false,
+      "id": "fire-stone",
+      "roles": [
+        "evolution"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "evolution",
+      "holdable": false,
+      "id": "galarica-cuff",
+      "roles": [
+        "evolution"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "evolution",
+      "holdable": false,
+      "id": "galarica-wreath",
+      "roles": [
+        "evolution"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "evolution",
+      "holdable": false,
+      "id": "gimmighoul-coin",
+      "roles": [
+        "evolution"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "evolution",
+      "holdable": false,
+      "id": "ice-stone",
+      "roles": [
+        "evolution"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "evolution",
+      "holdable": false,
+      "id": "leaf-stone",
+      "roles": [
+        "evolution"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "evolution",
+      "holdable": false,
+      "id": "linking-cord",
+      "roles": [
+        "evolution"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "evolution",
+      "holdable": false,
+      "id": "magmarizer",
+      "roles": [
+        "evolution"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "evolution",
+      "holdable": false,
+      "id": "malicious-armor",
+      "roles": [
+        "evolution"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "evolution",
+      "holdable": false,
+      "id": "meltan-candy",
+      "roles": [
+        "evolution"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "evolution",
+      "holdable": false,
+      "id": "metal-alloy",
+      "roles": [
+        "evolution"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "evolution",
+      "holdable": false,
+      "id": "moon-stone",
+      "roles": [
+        "evolution"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "evolution",
+      "holdable": false,
+      "id": "oval-stone",
+      "roles": [
+        "evolution"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "evolution",
+      "holdable": false,
+      "id": "peat-block",
+      "roles": [
+        "evolution"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "evolution",
+      "holdable": false,
+      "id": "prism-scale",
+      "roles": [
+        "evolution"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "evolution",
+      "holdable": false,
+      "id": "protector",
+      "roles": [
+        "evolution"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "evolution",
+      "holdable": false,
+      "id": "reaper-cloth",
+      "roles": [
+        "evolution"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "evolution",
+      "holdable": false,
+      "id": "sachet",
+      "roles": [
+        "evolution"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "evolution",
+      "holdable": false,
+      "id": "scroll-of-darkness",
+      "roles": [
+        "evolution"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "evolution",
+      "holdable": false,
+      "id": "scroll-of-waters",
+      "roles": [
+        "evolution"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "evolution",
+      "holdable": false,
+      "id": "shiny-stone",
+      "roles": [
+        "evolution"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "evolution",
+      "holdable": false,
+      "id": "strawberry-sweet",
+      "roles": [
+        "evolution"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "evolution",
+      "holdable": false,
+      "id": "sun-stone",
+      "roles": [
+        "evolution"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "evolution",
+      "holdable": false,
+      "id": "sweet-apple",
+      "roles": [
+        "evolution"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "evolution",
+      "holdable": false,
+      "id": "syrupy-apple",
+      "roles": [
+        "evolution"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "evolution",
+      "holdable": false,
+      "id": "tart-apple",
+      "roles": [
+        "evolution"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "evolution",
+      "holdable": false,
+      "id": "thunder-stone",
+      "roles": [
+        "evolution"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "evolution",
+      "holdable": false,
+      "id": "unremarkable-teacup",
+      "roles": [
+        "evolution"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "evolution",
+      "holdable": false,
+      "id": "up-grade",
+      "roles": [
+        "evolution"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "evolution",
+      "holdable": false,
+      "id": "water-stone",
+      "roles": [
+        "evolution"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "evolution",
+      "holdable": false,
+      "id": "whipped-dream",
+      "roles": [
+        "evolution"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "form_change",
+      "holdable": false,
+      "id": "gracidea",
+      "roles": [
+        "form_change"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "form_change",
+      "holdable": false,
+      "id": "meteorite",
+      "roles": [
+        "form_change"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "form_change",
+      "holdable": false,
+      "id": "oricorio-nectar",
+      "name": "Oricorio Nectar",
+      "roles": [
+        "form_change"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "form_change",
+      "holdable": false,
+      "id": "prison-bottle",
+      "roles": [
+        "form_change"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "form_change",
+      "holdable": false,
+      "id": "reveal-glass",
+      "roles": [
+        "form_change"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "form_change",
+      "holdable": false,
+      "id": "rotom-catalog",
+      "roles": [
+        "form_change"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "form_change",
+      "holdable": false,
+      "id": "zygarde-cube",
+      "roles": [
+        "form_change"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "ability-shield",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "absorb-bulb",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "adamant-crystal",
+      "roles": [
+        "form_change",
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "adamant-orb",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "adrenaline-orb",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "aguav-berry",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "air-balloon",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "apicot-berry",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "aspear-berry",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "assault-vest",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "babiri-berry",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "big-root",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "binding-band",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "black-belt",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "black-glasses",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "black-sludge",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "blunder-policy",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "booster-energy",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "bright-powder",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "bug-memory",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "burn-drive",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "cell-battery",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "charcoal",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "charti-berry",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "cheri-berry",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "chesto-berry",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "chilan-berry",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "chill-drive",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "choice-band",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "choice-scarf",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "choice-specs",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "chople-berry",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "clear-amulet",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "coba-berry",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "colbur-berry",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "cornerstone-mask",
+      "roles": [
+        "form_change",
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "covert-cloak",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "custap-berry",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "damp-rock",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "dark-memory",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "deep-sea-scale",
+      "roles": [
+        "evolution",
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "deep-sea-tooth",
+      "roles": [
+        "evolution",
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "destiny-knot",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "douse-drive",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "draco-plate",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "dragon-fang",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "dragon-memory",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "dread-plate",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "earth-plate",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "eject-button",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "eject-pack",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "electric-memory",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "electric-seed",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "enigma-berry",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "eviolite",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "expert-belt",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "fairy-feather",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "fairy-memory",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "fighting-memory",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "figy-berry",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "fire-memory",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "fist-plate",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "flame-orb",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "flame-plate",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "float-stone",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "flying-memory",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "focus-band",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "focus-sash",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "ganlon-berry",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "ghost-memory",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "grass-memory",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "grassy-seed",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "grip-claw",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "griseous-core",
+      "roles": [
+        "form_change",
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "griseous-orb",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "ground-memory",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "haban-berry",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "hard-stone",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "hearthflame-mask",
+      "roles": [
+        "form_change",
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "heat-rock",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "heavy-duty-boots",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "iapapa-berry",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "ice-memory",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "icicle-plate",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "icy-rock",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "insect-plate",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "iron-ball",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "iron-plate",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "jaboca-berry",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "kasib-berry",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "kebia-berry",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "kee-berry",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "kings-rock",
+      "roles": [
+        "evolution",
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "lagging-tail",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "lansat-berry",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "stick",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "leftovers",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "leppa-berry",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "liechi-berry",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "life-orb",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "light-ball",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "light-clay",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "loaded-dice",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "lucky-punch",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "lum-berry",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "luminous-moss",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "lustrous-globe",
+      "roles": [
+        "form_change",
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "lustrous-orb",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "magnet",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "mago-berry",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "maranga-berry",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "meadow-plate",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "mental-herb",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "metal-coat",
+      "roles": [
+        "evolution",
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "metal-powder",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "metronome",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "micle-berry",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "mind-plate",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "miracle-seed",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "mirror-herb",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "misty-seed",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "muscle-band",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "mystic-water",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "never-melt-ice",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "normal-gem",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "occa-berry",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "oran-berry",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "passho-berry",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "payapa-berry",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "pecha-berry",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "persim-berry",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "petaya-berry",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "pixie-plate",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "poison-barb",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "poison-memory",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "power-anklet",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "power-band",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "power-belt",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "power-bracer",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "power-herb",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "power-lens",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "power-weight",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "protective-pads",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "psychic-memory",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "psychic-seed",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "punching-glove",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "quick-claw",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "quick-powder",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "rawst-berry",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "razor-claw",
+      "roles": [
+        "evolution",
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "razor-fang",
+      "roles": [
+        "evolution",
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "red-card",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "rindo-berry",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "ring-target",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "rock-memory",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "rocky-helmet",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "room-service",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "roseli-berry",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "rowap-berry",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "rusted-shield",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "rusted-sword",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "safety-goggles",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "salac-berry",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "scope-lens",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "sharp-beak",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "shed-shell",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "shell-bell",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "shock-drive",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "shuca-berry",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "silk-scarf",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "silver-powder",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "sitrus-berry",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "sky-plate",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "smooth-rock",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "snowball",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "soft-sand",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "soul-dew",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "spell-tag",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "splash-plate",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "spooky-plate",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "starf-berry",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "steel-memory",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "old-stick",
+      "name": "Stick",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "sticky-barb",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "stone-plate",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "tanga-berry",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "terrain-extender",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "thick-club",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "throat-spray",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "toxic-orb",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "toxic-plate",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "twisted-spoon",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "utility-umbrella",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "wacan-berry",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "water-memory",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "weakness-policy",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "wellspring-mask",
+      "roles": [
+        "form_change",
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "white-herb",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "wide-lens",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "wiki-berry",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "wise-glasses",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "held",
+      "holdable": true,
+      "id": "yache-berry",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "zap-plate",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "held",
+      "holdable": true,
+      "id": "zoom-lens",
+      "roles": [
+        "held"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "medicine",
+      "holdable": false,
+      "id": "antidote",
+      "roles": [
+        "medicine"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "medicine",
+      "holdable": false,
+      "id": "awakening",
+      "roles": [
+        "medicine"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "medicine",
+      "holdable": false,
+      "id": "burn-heal",
+      "roles": [
+        "medicine"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "medicine",
+      "holdable": false,
+      "id": "elixir",
+      "roles": [
+        "medicine"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "medicine",
+      "holdable": false,
+      "id": "ether",
+      "roles": [
+        "medicine"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "medicine",
+      "holdable": false,
+      "id": "full-heal",
+      "roles": [
+        "medicine"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "medicine",
+      "holdable": false,
+      "id": "full-restore",
+      "roles": [
+        "medicine"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "medicine",
+      "holdable": false,
+      "id": "hyper-potion",
+      "roles": [
+        "medicine"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "medicine",
+      "holdable": false,
+      "id": "ice-heal",
+      "roles": [
+        "medicine"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "medicine",
+      "holdable": false,
+      "id": "max-elixir",
+      "roles": [
+        "medicine"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "medicine",
+      "holdable": false,
+      "id": "max-ether",
+      "roles": [
+        "medicine"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "medicine",
+      "holdable": false,
+      "id": "max-potion",
+      "roles": [
+        "medicine"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "medicine",
+      "holdable": false,
+      "id": "max-revive",
+      "roles": [
+        "medicine"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "medicine",
+      "holdable": false,
+      "id": "paralyze-heal",
+      "roles": [
+        "medicine"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "medicine",
+      "holdable": false,
+      "id": "potion",
+      "roles": [
+        "medicine"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "medicine",
+      "holdable": false,
+      "id": "rare-candy",
+      "roles": [
+        "medicine"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "medicine",
+      "holdable": false,
+      "id": "revive",
+      "roles": [
+        "medicine"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "medicine",
+      "holdable": false,
+      "id": "super-potion",
+      "roles": [
+        "medicine"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "nature",
+      "holdable": false,
+      "id": "adamant-mint",
+      "roles": [
+        "nature"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "nature",
+      "holdable": false,
+      "id": "bold-mint",
+      "roles": [
+        "nature"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "nature",
+      "holdable": false,
+      "id": "brave-mint",
+      "roles": [
+        "nature"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "nature",
+      "holdable": false,
+      "id": "calm-mint",
+      "roles": [
+        "nature"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "nature",
+      "holdable": false,
+      "id": "careful-mint",
+      "roles": [
+        "nature"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "nature",
+      "holdable": false,
+      "id": "gentle-mint",
+      "roles": [
+        "nature"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "nature",
+      "holdable": false,
+      "id": "hasty-mint",
+      "roles": [
+        "nature"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "nature",
+      "holdable": false,
+      "id": "impish-mint",
+      "roles": [
+        "nature"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "nature",
+      "holdable": false,
+      "id": "jolly-mint",
+      "roles": [
+        "nature"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "nature",
+      "holdable": false,
+      "id": "lax-mint",
+      "roles": [
+        "nature"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "nature",
+      "holdable": false,
+      "id": "lonely-mint",
+      "roles": [
+        "nature"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "nature",
+      "holdable": false,
+      "id": "mild-mint",
+      "roles": [
+        "nature"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "nature",
+      "holdable": false,
+      "id": "modest-mint",
+      "roles": [
+        "nature"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "nature",
+      "holdable": false,
+      "id": "naive-mint",
+      "roles": [
+        "nature"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "nature",
+      "holdable": false,
+      "id": "naughty-mint",
+      "roles": [
+        "nature"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "nature",
+      "holdable": false,
+      "id": "quiet-mint",
+      "roles": [
+        "nature"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "nature",
+      "holdable": false,
+      "id": "rash-mint",
+      "roles": [
+        "nature"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "nature",
+      "holdable": false,
+      "id": "relaxed-mint",
+      "roles": [
+        "nature"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "nature",
+      "holdable": false,
+      "id": "sassy-mint",
+      "roles": [
+        "nature"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "nature",
+      "holdable": false,
+      "id": "serious-mint",
+      "roles": [
+        "nature"
+      ]
+    },
+    {
+      "consumable": true,
+      "group": "nature",
+      "holdable": false,
+      "id": "timid-mint",
+      "roles": [
+        "nature"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-acid-spray",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-acrobatics",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-aerial-ace",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-agility",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-air-cutter",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-air-slash",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-alluring-voice",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-ally-switch",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-amnesia",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-assurance",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-attract",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-aura-sphere",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-avalanche",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-baton-pass",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-beat-up",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-blast-burn",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-blaze-kick",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-blizzard",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-body-press",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-body-slam",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-bounce",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-brave-bird",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-breaking-swipe",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-brick-break",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-brine",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-brutal-swing",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-bug-bite",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-bug-buzz",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-bulk-up",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-bulldoze",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-bullet-seed",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-burning-jealousy",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-calm-mind",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-charge",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-charge-beam",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-charm",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-chilling-water",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-close-combat",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-confide",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-confuse-ray",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-cosmic-power",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-cross-poison",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-crunch",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-curse",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-dark-pulse",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-darkest-lariat",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-dazzling-gleam",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-dig",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-disarming-voice",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-dive",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-double-team",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-double-edge",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-draco-meteor",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-dragon-claw",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-dragon-dance",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-dragon-pulse",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-dragon-tail",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-drain-punch",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-draining-kiss",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-dream-eater",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-drill-run",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-dual-wingbeat",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-earth-power",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-earthquake",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-echoed-voice",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-eerie-impulse",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-electric-terrain",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-electro-ball",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-electroweb",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-encore",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-endeavor",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-endure",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-energy-ball",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-expanding-force",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-facade",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-fake-tears",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-false-swipe",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-feather-dance",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-fire-blast",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-fire-fang",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-fire-pledge",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-fire-punch",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-fire-spin",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-flame-charge",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-flamethrower",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-flare-blitz",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-flash-cannon",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-fling",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-flip-turn",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-fly",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-focus-blast",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-focus-energy",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-focus-punch",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-foul-play",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-frenzy-plant",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-future-sight",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-giga-drain",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-giga-impact",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-grass-knot",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-grass-pledge",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-grassy-glide",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-grassy-terrain",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-gravity",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-guard-swap",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-gunk-shot",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-gyro-ball",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-hard-press",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-haze",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-heat-crash",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-heat-wave",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-heavy-slam",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-hex",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-high-horsepower",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-hurricane",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-hydro-cannon",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-hydro-pump",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-hyper-beam",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-hyper-voice",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-ice-beam",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-ice-fang",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-ice-punch",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-ice-spinner",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-icicle-spear",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-icy-wind",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-imprison",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-infestation",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-iron-defense",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-iron-head",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-iron-tail",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-knock-off",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-lash-out",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-leaf-blade",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-leaf-storm",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-leech-life",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-light-screen",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-liquidation",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-low-kick",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-low-sweep",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-lunge",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-magic-room",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-magical-leaf",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-mega-kick",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-mega-punch",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-megahorn",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-metal-claw",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-metal-sound",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-meteor-beam",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-metronome",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-misty-explosion",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-misty-terrain",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-mud-shot",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-mud-slap",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-muddy-water",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-mystical-fire",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-nasty-plot",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-nature-power",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-night-shade",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-outrage",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-overheat",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-pain-split",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-pay-day",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-payback",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-petal-blizzard",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-phantom-force",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-pin-missile",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-play-rough",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-poison-jab",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-poison-tail",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-pollen-puff",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-poltergeist",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-pounce",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-power-gem",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-power-swap",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-power-whip",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-protect",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-psybeam",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-psych-up",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-psychic",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-psychic-fangs",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-psychic-noise",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-psychic-terrain",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-psycho-cut",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-psyshock",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-rain-dance",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-razor-shell",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-reflect",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-rest",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-retaliate",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-revenge",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-reversal",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-roar",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-rock-blast",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-rock-slide",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-rock-tomb",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-roost",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-round",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-safeguard",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-sand-tomb",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-sandstorm",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-scald",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-scale-shot",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-scary-face",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-scorching-sands",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-screech",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-seed-bomb",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-self-destruct",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-shadow-ball",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-shadow-claw",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-skill-swap",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-skitter-smack",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-sleep-talk",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-sludge-bomb",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-sludge-wave",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-smack-down",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-smart-strike",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-snarl",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-snore",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-snowscape",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-solar-beam",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-solar-blade",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-speed-swap",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-spikes",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-spite",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-stealth-rock",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-steel-beam",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-steel-wing",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-stomping-tantrum",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-stone-edge",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-stored-power",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-struggle-bug",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-substitute",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-sunny-day",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-super-fang",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-supercell-slam",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-superpower",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-surf",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-swagger",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-swift",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-swords-dance",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-tail-slap",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-tailwind",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-take-down",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-taunt",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-temper-flare",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-thief",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-throat-chop",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-thunder",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-thunder-fang",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-thunder-punch",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-thunder-wave",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-thunderbolt",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-torment",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-toxic",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-toxic-spikes",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-trailblaze",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-tri-attack",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-trick",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-trick-room",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-triple-axel",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-u-turn",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-upper-hand",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-uproar",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-vacuum-wave",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-venom-drench",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-venoshock",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-volt-switch",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-water-pledge",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-water-pulse",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-waterfall",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-weather-ball",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-whirlpool",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-wild-charge",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-will-o-wisp",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-wonder-room",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-work-up",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-x-scissor",
+      "roles": [
+        "tm"
+      ]
+    },
+    {
+      "consumable": false,
+      "group": "tm",
+      "holdable": false,
+      "id": "tm-zen-headbutt",
+      "roles": [
+        "tm"
+      ]
+    }
+  ],
+  "schemaVersion": 1
+}

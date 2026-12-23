@@ -10,10 +10,12 @@ import {
   typeIdSchema,
   typeRecordSchema,
   validationIssue,
+  type MoveRecord,
   type ValidationIssue,
 } from '@pokeworld/core';
 import { validateUpstreamLock } from './baseSources';
 import { contentJson, loadJsonFile } from './json';
+import { importItems, validateItemsRequiredFiles } from './importItems';
 import { importMoves, validateMovesRequiredFiles } from './importMoves';
 import { parseCsv, parseShowdownTable, type CsvRow } from './parsers';
 import {
@@ -564,6 +566,7 @@ export async function runProductionImport(
 
   let moveFiles: Map<string, string> | undefined;
   let moveCount: number | undefined;
+  let moveRecords: Record<string, MoveRecord> = {};
   if (existsSync(path.join(contentDir, 'design/moves.json'))) {
     issues.push(...validateMovesRequiredFiles(lock));
     if (issues.length > 0) return release();
@@ -574,6 +577,21 @@ export async function runProductionImport(
     rejections.sort(compareRejections);
     moveFiles = moves.files;
     moveCount = moves.moveCount;
+    moveRecords = moves.records;
+  }
+
+  let itemFiles: Map<string, string> | undefined;
+  let itemCount: number | undefined;
+  if (existsSync(path.join(contentDir, 'design/items.json'))) {
+    issues.push(...validateItemsRequiredFiles(lock));
+    if (issues.length > 0) return release();
+    const items = await importItems(contentDir, cacheDir, moveRecords);
+    issues.push(...items.issues);
+    if (issues.length > 0) return release();
+    rejections.push(...items.rejections);
+    rejections.sort(compareRejections);
+    itemFiles = items.files;
+    itemCount = items.itemCount;
   }
 
   const rejectionReport = {
@@ -613,12 +631,18 @@ export async function runProductionImport(
       files.set(relativePath, content);
     }
   }
+  if (itemFiles) {
+    for (const [relativePath, content] of itemFiles) {
+      files.set(relativePath, content);
+    }
+  }
   files.set('rejection-report.json', contentJson(rejectionReport));
 
   counts.types = Object.keys(canonicalTypes).length;
   counts.typeChartRows = Object.keys(canonicalTypeChart).length;
   counts.natures = Object.keys(canonicalNatures).length;
   if (moveCount !== undefined) counts.moves = moveCount;
+  if (itemCount !== undefined) counts.items = itemCount;
   counts.rejections = rejections.length;
 
   return { report: productionReport(issues, counts), files };
