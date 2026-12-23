@@ -9,6 +9,8 @@ import {
   CONTENT_FORMAT_VERSION,
   HANDLER_REGISTRY,
   MOVE_FAMILY_ID,
+  PRODUCTION_QUEST_HANDLER_REGISTRY,
+  QUEST_FAMILY_IDS,
   TYPE_IDS,
   abilityRecordSchema,
   battleRulesSchema,
@@ -28,6 +30,7 @@ import {
   type ContentManifest,
   type ContentManifestBody,
   type MoveRecord,
+  type QuestHandlerDeclaration,
   type ValidationIssue,
 } from '@pokeworld/core';
 import { validateUpstreamLock } from './baseSources';
@@ -58,6 +61,14 @@ import {
   type TypesDesignFile,
 } from './schemas';
 import { UPSTREAM_LOCK_FILE, upstreamLockSchema } from './upstream';
+import type { FamilyRecords } from './familyRecords';
+import {
+  loadQuestContent,
+  referenceCatalogFromFamilies,
+  validateQuestManifestPlacement,
+  type QuestCorpusExpectations,
+  type QuestReferenceCatalog,
+} from './quests';
 
 const EXPECTED_TYPE_IDS = [...TYPE_IDS].sort(compareRecordIds);
 const EXPECTED_NATURE_IDS = [
@@ -167,11 +178,6 @@ const CANONICAL_FAMILIES: readonly CanonicalFamilyDefinition[] = [
     },
   },
 ];
-
-interface FamilyRecords {
-  schemaVersion: number;
-  records: Record<string, Record<string, unknown>>;
-}
 
 interface LoadedProductionContent {
   issues: ValidationIssue[];
@@ -1399,7 +1405,17 @@ function validateMergedRecordShapes(
   }
 }
 
-function loadProductionContent(contentDirInput: string): LoadedProductionContent {
+export interface ProductionContentOptions {
+  questsDir?: string;
+  handlerRegistry?: readonly QuestHandlerDeclaration[];
+  references?: QuestReferenceCatalog;
+  expectations?: QuestCorpusExpectations;
+}
+
+function loadProductionContent(
+  contentDirInput: string,
+  options: ProductionContentOptions = {},
+): LoadedProductionContent {
   const contentDir = path.resolve(contentDirInput);
   const issues: ValidationIssue[] = [];
   const counts: ProductionCounts = {};
@@ -1465,10 +1481,30 @@ function loadProductionContent(contentDirInput: string): LoadedProductionContent
   ).length;
   counts.rejections = rejectionReport?.records.length ?? 0;
 
+  const questsDir =
+    options.questsDir ?? path.join(path.dirname(contentDir), 'quests');
+  const quests = loadQuestContent(questsDir, {
+    handlerRegistry:
+      options.handlerRegistry ?? PRODUCTION_QUEST_HANDLER_REGISTRY,
+    references:
+      options.references ?? referenceCatalogFromFamilies(families),
+    expectations: options.expectations,
+  });
+  issues.push(...quests.issues);
+  counts.quests = quests.counts.quests;
+  counts.cast = quests.counts.cast;
+  counts.flags = quests.counts.flags;
+  counts.dialogue = quests.counts.dialogue;
+  counts.discoveries = quests.counts.discoveries;
+  counts.interactions = quests.counts.interactions;
+  for (const [familyId, family] of quests.families) {
+    families.set(familyId, family);
+  }
+
   return {
     issues,
     counts,
-    families: merged,
+    families,
     designTypes,
     designMoves,
     designAbilities,
@@ -1484,9 +1520,13 @@ function planContentBundle(
   const manifestFamilies: ContentFamily[] = [];
   const familyIds = [...families.keys()].sort(compareRecordIds);
 
+  const lazyFamilies = new Set<string>(Object.values(QUEST_FAMILY_IDS));
+  const questFamilyIds = lazyFamilies;
+  const bootChunkIds: string[] = [];
   for (const familyId of familyIds) {
     const family = families.get(familyId)!;
-    const chunkId = `${familyId}-boot`;
+    const lazy = lazyFamilies.has(familyId);
+    const chunkId = `${familyId}-${lazy ? 'lazy' : 'boot'}`;
     const recordIds = Object.keys(family.records).sort(compareRecordIds);
     const chunkRecords: Record<string, unknown> = {};
     const recordIndex: Record<string, string> = {};
@@ -1509,6 +1549,7 @@ function planContentBundle(
       byteSize: utf8ByteLength(text),
       dependencies: [],
     });
+    if (!lazy) bootChunkIds.push(chunkId);
     manifestFamilies.push({
       id: familyId,
       schemaVersion: family.schemaVersion,
@@ -1518,7 +1559,7 @@ function planContentBundle(
 
   const body: ContentManifestBody = {
     formatVersion: CONTENT_FORMAT_VERSION,
-    bootChunks: manifestChunks.map((chunk) => chunk.id).sort(compareRecordIds),
+    bootChunks: bootChunkIds.sort(compareRecordIds),
     chunks: manifestChunks,
     families: manifestFamilies,
   };
@@ -1529,6 +1570,10 @@ function planContentBundle(
     issues.push(...manifestValidation.issues);
     return { issues };
   }
+  if (manifest.families.some((family) => questFamilyIds.has(family.id))) {
+    validateQuestManifestPlacement(manifest, issues);
+    if (issues.length > 0) return { issues };
+  }
   const files = new Map<string, string>();
   files.set('manifest.json', canonicalJson(manifest));
   for (const [name, content] of chunkFiles) files.set(name, content);
@@ -1537,8 +1582,9 @@ function planContentBundle(
 
 export async function runProductionValidation(
   contentDirInput: string,
+  options: ProductionContentOptions = {},
 ): Promise<ProductionReport> {
-  const loaded = loadProductionContent(contentDirInput);
+  const loaded = loadProductionContent(contentDirInput, options);
   if (loaded.issues.length > 0) {
     return productionReport(loaded.issues, loaded.counts);
   }
@@ -1553,8 +1599,9 @@ export async function runProductionValidation(
 export async function runProductionContentBuild(
   contentDirInput: string,
   outDirInput: string,
+  options: ProductionContentOptions = {},
 ): Promise<ProductionReport> {
-  const loaded = loadProductionContent(contentDirInput);
+  const loaded = loadProductionContent(contentDirInput, options);
   if (loaded.issues.length > 0) {
     return productionReport(loaded.issues, loaded.counts);
   }

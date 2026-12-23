@@ -1,0 +1,7 @@
+{
+  "id": "fixture-giver-lead",
+  "target": { "kind": "npc", "castId": "fixture-giver" },
+  "event": "interact",
+  "scriptId": "fixture-giver-script",
+  "effects": [{ "discoverQuest": "side.fixture-lost-lamp" }]
+}

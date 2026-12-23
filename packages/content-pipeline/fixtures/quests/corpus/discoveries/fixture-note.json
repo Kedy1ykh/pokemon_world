@@ -1,0 +1,6 @@
+{
+  "id": "fixture-note",
+  "title": "Fixture Note",
+  "prose": "Fixture note prose for schema tests only.",
+  "site": { "zoneId": "hearthplain", "subAreaId": "millrace-run" }
+}

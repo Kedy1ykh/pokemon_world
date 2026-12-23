@@ -38,6 +38,7 @@ export {
   type TypeId,
   type TypeRecord,
 } from './content';
+export * from './content/records/quests';
 export {
   MOVE_CATEGORIES,
   MOVE_FAMILY_ID,

@@ -1,0 +1,119 @@
+{
+  "id": "main.fixture-bargain",
+  "kind": "main",
+  "title": "Fixture Bargain",
+  "journal": {
+    "lead": "Fixture journal lead for the main bargain."
+  },
+  "leads": [
+    {
+      "id": "fixture-main-opening",
+      "kind": "environmental",
+      "source": { "interactionId": "fixture-main-lead" }
+    }
+  ],
+  "beats": [
+    {
+      "id": "chapter-1",
+      "role": "chapter",
+      "title": "Fixture Chapter 1",
+      "goal": "Open the fixture path.",
+      "journalLead": "Fixture chapter 1 lead.",
+      "objectives": [
+        {
+          "id": "open-1",
+          "text": "Open the fixture path.",
+          "doneWhen": { "flag": "world.fixture.main-start" }
+        }
+      ],
+      "effects": [
+        { "setFlag": "main.fixture-bargain.chapter-1-open" }
+      ]
+    },
+    {
+      "id": "chapter-2",
+      "role": "chapter",
+      "title": "Fixture Chapter 2",
+      "goal": "Continue the fixture path.",
+      "journalLead": "Fixture chapter 2 lead.",
+      "objectives": [
+        {
+          "id": "open-2",
+          "text": "Continue the fixture path.",
+          "doneWhen": { "flag": "main.fixture-bargain.chapter-1-open" }
+        }
+      ],
+      "effects": [
+        { "setFlag": "main.fixture-bargain.chapter-2-open" }
+      ]
+    },
+    {
+      "id": "chapter-3",
+      "role": "chapter",
+      "title": "Fixture Chapter 3",
+      "goal": "Continue the fixture path.",
+      "journalLead": "Fixture chapter 3 lead.",
+      "objectives": [
+        {
+          "id": "open-3",
+          "text": "Continue the fixture path.",
+          "doneWhen": { "flag": "main.fixture-bargain.chapter-2-open" }
+        }
+      ],
+      "effects": [
+        { "setFlag": "main.fixture-bargain.chapter-3-open" }
+      ]
+    },
+    {
+      "id": "chapter-4",
+      "role": "chapter",
+      "title": "Fixture Chapter 4",
+      "goal": "Continue the fixture path.",
+      "journalLead": "Fixture chapter 4 lead.",
+      "objectives": [
+        {
+          "id": "open-4",
+          "text": "Continue the fixture path.",
+          "doneWhen": { "flag": "main.fixture-bargain.chapter-3-open" }
+        }
+      ],
+      "effects": [
+        { "setFlag": "main.fixture-bargain.chapter-4-open" }
+      ]
+    },
+    {
+      "id": "chapter-5",
+      "role": "chapter",
+      "title": "Fixture Chapter 5",
+      "goal": "Complete the fixture path.",
+      "journalLead": "Fixture chapter 5 lead.",
+      "objectives": [
+        {
+          "id": "open-5",
+          "text": "Complete the fixture path.",
+          "doneWhen": { "flag": "main.fixture-bargain.chapter-4-open" }
+        }
+      ],
+      "effects": [
+        { "setFlag": "main.fixture-bargain.chapter-5-open" }
+      ]
+    },
+    {
+      "id": "epilogue",
+      "role": "epilogue",
+      "title": "Fixture Epilogue",
+      "goal": "Close the fixture bargain.",
+      "objectives": [
+        {
+          "id": "close-bargain",
+          "text": "Close the fixture bargain.",
+          "doneWhen": { "flag": "main.fixture-bargain.chapter-5-open" }
+        }
+      ],
+      "effects": [
+        { "setCompletionMark": "renewed-bargain" }
+      ]
+    }
+  ],
+  "rewards": []
+}

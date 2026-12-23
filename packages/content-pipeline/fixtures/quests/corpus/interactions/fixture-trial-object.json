@@ -1,0 +1,15 @@
+{
+  "id": "fixture-trial-object",
+  "target": {
+    "kind": "object",
+    "objectId": "fixture-trial-object",
+    "site": { "zoneId": "hearthplain", "subAreaId": "millrace-run" }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "side.fixture-site-trial",
+    "status": "active",
+    "beatId": "trial"
+  },
+  "effects": [{ "setFlag": "world.fixture.site-cleared" }]
+}

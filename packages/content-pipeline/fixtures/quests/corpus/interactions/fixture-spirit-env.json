@@ -1,0 +1,13 @@
+{
+  "id": "fixture-spirit-env",
+  "target": {
+    "kind": "object",
+    "objectId": "fixture-spirit-object",
+    "site": { "zoneId": "frostveil", "subAreaId": "aurora-spire" }
+  },
+  "event": "interact",
+  "effects": [
+    { "discoverQuest": "legendary.fixture-spirit" },
+    { "setFlag": "world.fixture.echo-heard" }
+  ]
+}

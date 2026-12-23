@@ -1,0 +1,42 @@
+{
+  "id": "side.fixture-site-trial",
+  "kind": "side",
+  "shape": "site-trial",
+  "zoneId": "hearthplain",
+  "title": "Fixture Site Trial",
+  "journal": {
+    "lead": "Fixture journal lead for the site trial."
+  },
+  "leads": [
+    {
+      "id": "fixture-trial-lead",
+      "kind": "social",
+      "source": { "interactionId": "fixture-trial-lead" }
+    }
+  ],
+  "miniBoss": {
+    "castId": "fixture-warden",
+    "trainerClassId": "tinker",
+    "roster": { "tier": "T1", "variant": "rematch" },
+    "level": 10,
+    "aiTier": "boss"
+  },
+  "beats": [
+    {
+      "id": "trial",
+      "title": "Fixture Trial",
+      "goal": "Clear the fixture trial.",
+      "objectives": [
+        {
+          "id": "clear-trial",
+          "text": "Clear the fixture trial site.",
+          "doneWhen": { "flag": "world.fixture.site-cleared" }
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.fixture-site-trial.trial-done" }
+      ]
+    }
+  ],
+  "rewards": []
+}
