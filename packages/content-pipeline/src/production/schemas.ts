@@ -1,0 +1,126 @@
+import { z } from 'zod';
+import {
+  battleRulesSchema,
+  natureSchema,
+  typeChartRowSchema,
+  typeRecordSchema,
+} from '@pokeworld/core';
+import { upstreamDateSchema } from './upstream';
+
+export const CANONICAL_SCHEMA_VERSION = 1;
+export const DESIGN_SCHEMA_VERSION = 1;
+export const CROSSWALK_SCHEMA_VERSION = 1;
+export const REJECTION_REPORT_SCHEMA_VERSION = 1;
+
+export const canonicalTypesFileSchema = z.object({
+  schemaVersion: z.literal(CANONICAL_SCHEMA_VERSION),
+  family: z.literal('types'),
+  records: z.record(z.string().min(1), typeRecordSchema),
+});
+
+export const canonicalTypeChartFileSchema = z.object({
+  schemaVersion: z.literal(CANONICAL_SCHEMA_VERSION),
+  family: z.literal('type-chart'),
+  records: z.record(z.string().min(1), typeChartRowSchema),
+});
+
+export const canonicalNaturesFileSchema = z.object({
+  schemaVersion: z.literal(CANONICAL_SCHEMA_VERSION),
+  family: z.literal('natures'),
+  records: z.record(z.string().min(1), natureSchema),
+});
+
+export const crosswalkEntrySchema = z
+  .object({
+    pokeapi: z.union([z.string().min(1), z.number().int()]).optional(),
+    showdown: z.string().min(1).optional(),
+  })
+  .refine((entry) => entry.pokeapi !== undefined || entry.showdown !== undefined, {
+    message: 'A crosswalk entry needs at least one upstream source id.',
+  });
+
+export const crosswalkTypesFileSchema = z.object({
+  schemaVersion: z.literal(CROSSWALK_SCHEMA_VERSION),
+  family: z.literal('types'),
+  records: z.record(z.string().min(1), crosswalkEntrySchema),
+});
+
+export const crosswalkNaturesFileSchema = z.object({
+  schemaVersion: z.literal(CROSSWALK_SCHEMA_VERSION),
+  family: z.literal('natures'),
+  records: z.record(z.string().min(1), crosswalkEntrySchema),
+});
+
+export const typeAllowlistEntrySchema = z.object({
+  id: z.string().regex(/^[a-z][a-z0-9-]*$/),
+});
+
+export const typeOutOfScopeEntrySchema = z.object({
+  id: z.string().regex(/^[a-z][a-z0-9-]*$/),
+  reason: z.string().regex(/^[A-Z][A-Z0-9-]*$/),
+  detail: z.string().min(1).optional(),
+});
+
+export const typesDesignFileSchema = z.object({
+  schemaVersion: z.literal(DESIGN_SCHEMA_VERSION),
+  family: z.literal('types'),
+  records: z.array(typeAllowlistEntrySchema).min(1),
+  outOfScope: z.array(typeOutOfScopeEntrySchema).optional(),
+});
+
+export const battleRulesDesignFileSchema = z.object({
+  schemaVersion: z.literal(DESIGN_SCHEMA_VERSION),
+  family: z.literal('battle-rules'),
+  records: z.array(battleRulesSchema).min(1),
+});
+
+export const rejectionRecordSchema = z.object({
+  family: z.string().regex(/^[a-z][a-z0-9-]*$/),
+  source: z.string().regex(/^[a-z][a-z0-9-]*$/),
+  id: z.string().min(1),
+  reason: z.string().regex(/^[A-Z][A-Z0-9-]*$/),
+  detail: z.string().min(1),
+});
+
+export const rejectionReportSchema = z.object({
+  schemaVersion: z.literal(REJECTION_REPORT_SCHEMA_VERSION),
+  family: z.literal('rejection-report'),
+  counts: z.object({
+    total: z.number().int().nonnegative(),
+    byFamily: z.record(z.string().min(1), z.number().int().nonnegative()),
+    bySource: z.record(z.string().min(1), z.number().int().nonnegative()),
+    byReason: z.record(z.string().min(1), z.number().int().nonnegative()),
+  }),
+  records: z.array(rejectionRecordSchema),
+});
+
+export const overrideSourceSchema = z.object({
+  name: z.string().min(1),
+  url: z.string().min(1).optional(),
+  retrievedAt: upstreamDateSchema,
+});
+
+const overrideBase = {
+  entity: z.string().min(1),
+  path: z.string(),
+  source: overrideSourceSchema,
+  reason: z.string().min(1),
+};
+
+export const overrideSchema = z.discriminatedUnion('operation', [
+  z.object({ ...overrideBase, operation: z.literal('set'), value: z.unknown() }),
+  z.object({ ...overrideBase, operation: z.literal('remove') }),
+]);
+
+export const overridesFileSchema = z.object({
+  schemaVersion: z.literal(CANONICAL_SCHEMA_VERSION),
+  family: z.string().min(1),
+  overrides: z.array(overrideSchema),
+});
+
+export type RejectionRecord = z.infer<typeof rejectionRecordSchema>;
+export type RejectionReport = z.infer<typeof rejectionReportSchema>;
+export type TypesDesignFile = z.infer<typeof typesDesignFileSchema>;
+export type BattleRulesDesignFile = z.infer<typeof battleRulesDesignFileSchema>;
+export type Override = z.infer<typeof overrideSchema>;
+export type OverridesFile = z.infer<typeof overridesFileSchema>;

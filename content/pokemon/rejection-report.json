@@ -1,0 +1,47 @@
+{
+  "counts": {
+    "byFamily": {
+      "types": 4
+    },
+    "byReason": {
+      "TYPE-OUT-OF-SCOPE": 4
+    },
+    "bySource": {
+      "pokeapi": 3,
+      "showdown": 1
+    },
+    "total": 4
+  },
+  "family": "rejection-report",
+  "records": [
+    {
+      "detail": "Shadow types come from the non-mainline GameCube games and are outside the Generation IX scope.",
+      "family": "types",
+      "id": "shadow",
+      "reason": "TYPE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Stellar is a Terastallization-only type; Terastallization is excluded from the Generation IX ruleset.",
+      "family": "types",
+      "id": "stellar",
+      "reason": "TYPE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Stellar is a Terastallization-only type; Terastallization is excluded from the Generation IX ruleset.",
+      "family": "types",
+      "id": "stellar",
+      "reason": "TYPE-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "unknown is a PokeAPI placeholder with no in-scope move or species usage.",
+      "family": "types",
+      "id": "unknown",
+      "reason": "TYPE-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    }
+  ],
+  "schemaVersion": 1
+}

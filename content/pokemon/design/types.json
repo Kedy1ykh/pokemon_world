@@ -1,0 +1,77 @@
+{
+  "family": "types",
+  "outOfScope": [
+    {
+      "detail": "Stellar is a Terastallization-only type; Terastallization is excluded from the Generation IX ruleset.",
+      "id": "stellar",
+      "reason": "TYPE-OUT-OF-SCOPE"
+    },
+    {
+      "detail": "unknown is a PokeAPI placeholder with no in-scope move or species usage.",
+      "id": "unknown",
+      "reason": "TYPE-OUT-OF-SCOPE"
+    },
+    {
+      "detail": "Shadow types come from the non-mainline GameCube games and are outside the Generation IX scope.",
+      "id": "shadow",
+      "reason": "TYPE-OUT-OF-SCOPE"
+    }
+  ],
+  "records": [
+    {
+      "id": "normal"
+    },
+    {
+      "id": "fighting"
+    },
+    {
+      "id": "flying"
+    },
+    {
+      "id": "poison"
+    },
+    {
+      "id": "ground"
+    },
+    {
+      "id": "rock"
+    },
+    {
+      "id": "bug"
+    },
+    {
+      "id": "ghost"
+    },
+    {
+      "id": "steel"
+    },
+    {
+      "id": "fire"
+    },
+    {
+      "id": "water"
+    },
+    {
+      "id": "grass"
+    },
+    {
+      "id": "electric"
+    },
+    {
+      "id": "psychic"
+    },
+    {
+      "id": "ice"
+    },
+    {
+      "id": "dragon"
+    },
+    {
+      "id": "dark"
+    },
+    {
+      "id": "fairy"
+    }
+  ],
+  "schemaVersion": 1
+}

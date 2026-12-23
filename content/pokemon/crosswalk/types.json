@@ -1,0 +1,78 @@
+{
+  "family": "types",
+  "records": {
+    "bug": {
+      "pokeapi": 7,
+      "showdown": "bug"
+    },
+    "dark": {
+      "pokeapi": 17,
+      "showdown": "dark"
+    },
+    "dragon": {
+      "pokeapi": 16,
+      "showdown": "dragon"
+    },
+    "electric": {
+      "pokeapi": 13,
+      "showdown": "electric"
+    },
+    "fairy": {
+      "pokeapi": 18,
+      "showdown": "fairy"
+    },
+    "fighting": {
+      "pokeapi": 2,
+      "showdown": "fighting"
+    },
+    "fire": {
+      "pokeapi": 10,
+      "showdown": "fire"
+    },
+    "flying": {
+      "pokeapi": 3,
+      "showdown": "flying"
+    },
+    "ghost": {
+      "pokeapi": 8,
+      "showdown": "ghost"
+    },
+    "grass": {
+      "pokeapi": 12,
+      "showdown": "grass"
+    },
+    "ground": {
+      "pokeapi": 5,
+      "showdown": "ground"
+    },
+    "ice": {
+      "pokeapi": 15,
+      "showdown": "ice"
+    },
+    "normal": {
+      "pokeapi": 1,
+      "showdown": "normal"
+    },
+    "poison": {
+      "pokeapi": 4,
+      "showdown": "poison"
+    },
+    "psychic": {
+      "pokeapi": 14,
+      "showdown": "psychic"
+    },
+    "rock": {
+      "pokeapi": 6,
+      "showdown": "rock"
+    },
+    "steel": {
+      "pokeapi": 9,
+      "showdown": "steel"
+    },
+    "water": {
+      "pokeapi": 11,
+      "showdown": "water"
+    }
+  },
+  "schemaVersion": 1
+}

@@ -1,8 +1,8 @@
 # PokéWorld
 
-PokéWorld is a fan-made, offline-capable Pokémon game project. The repository currently contains the blueprint/research notes and the **M0-01 walking skeleton**: the pinned toolchain, package boundaries, an architecture check, the test-only content-pipeline seam, deterministic content addressing, a minimal production shell, and the offline PR gate.
+PokéWorld is a fan-made, offline-capable Pokémon game project. The repository currently contains the blueprint/research notes and **M0 Foundation** work in progress: the pinned toolchain, package boundaries, an architecture check, the content pipeline with pinned PokeAPI/Showdown snapshots, the production base tables (types, 18×18 type chart, natures, battle rules), the headless content loader, deterministic content addressing, a minimal production shell, and the offline PR gate.
 
-M0-01 adds no player-facing content, game rules, maps, quests, saves, art, or audio.
+M0 adds no player-facing content, game rules, maps, quests, saves, art, or audio. M0-02 admits only the base tables; species, forms, moves, abilities, items, learnsets, evolutions, and encounters arrive in later M0 tickets.
 
 ## Toolchain
 
@@ -18,9 +18,9 @@ Pin the accepted stack from issue #23:
 | Zod | 4.6.7 |
 | Phaser | 4.3.0 |
 | React / ReactDOM | 19.3.1 |
-| Tiled | 1.12.2 (external editor; no maps in M0-01) |
+| Tiled | 1.12.2 (external editor; no maps in M0) |
 
-Phaser, React, Tiled, and the rest of the accepted stack are pinned as the baseline. No Phaser scene, screen, or game rule is built in M0-01.
+Phaser, React, Tiled, and the rest of the accepted stack are pinned as the baseline. No Phaser scene, screen, or game rule is built in M0.
 
 ```bash
 corepack enable
@@ -36,14 +36,17 @@ Without corepack, run the same pinned pnpm through `npx pnpm@12.30.1 ...`. `.npm
 |---|---|
 | `pnpm typecheck` | Strict TypeScript project-reference build across all layers. |
 | `pnpm arch:check` | Automated inward-dependency and headless-environment check. |
-| `pnpm validate` | Validates the test-only fixture family through the content pipeline. |
+| `pnpm validate` | Offline validation of the committed production content (canonical → overrides → design, then revalidation). |
 | `pnpm test` | Vitest suite at the pipeline and loader seams. |
-| `pnpm build` | Builds the minimal production shell, builds the fixture bundle, and checks size budgets. |
+| `pnpm build` | Builds the minimal production shell, builds the production content bundle, and checks size budgets. |
 | `pnpm size:check` | Deterministic gzip size checks for the app shell (≤ 600 KB) and boot content (≤ 1 MB). |
+| `pnpm data:fetch` | The **only** network command: downloads the locked PokeAPI/Showdown files into `.cache/upstream/` and verifies every SHA-256. |
+| `pnpm data:import` | Offline: verifies the snapshot cache against the lock and writes canonical base tables, crosswalks, and the rejection report. |
+| `pnpm content:build` | Offline: validates and writes `.generated/content/` (manifest plus content-addressed chunks). |
 | `pnpm content:fixture:build` | Writes `.generated/fixture-content/` with `manifest.json` and content-addressed chunks. |
-| `pnpm content:fixture:validate` | Same validation as `pnpm validate`, without writing output. |
+| `pnpm content:fixture:validate` | Validates the test-only fixture family without writing output. |
 
-All commands after install are offline. No content-pipeline command performs network access in M0-01. M0-02 will add the single upstream fetch command, `pnpm data:fetch`.
+All commands after install are offline except `pnpm data:fetch`. Validation, tests, the production build, and size checks do not need the snapshot cache.
 
 ## Package boundaries
 
@@ -59,17 +62,19 @@ Dependencies point inward:
   -> @pokeworld/core
 ```
 
-- `@pokeworld/core` — headless domain: content records, manifest schema, content loader, validation report types, content-addressing primitives. It may import only `zod`; it has no Phaser, DOM, IndexedDB, Node, or network access.
-- `@pokeworld/application` — headless orchestration: opens content by loading boot chunks and exposing typed lookups. Also environment-free.
+- `@pokeworld/core` — headless domain: base-table content records, manifest schema, content loader, validation report types, content-addressing primitives. It may import only `zod`; it has no Phaser, DOM, IndexedDB, Node, or network access.
+- `@pokeworld/application` — headless orchestration: opens content by loading boot chunks and exposing typed base-table lookups (types, type chart, natures, battle rules). Also environment-free.
 - `@pokeworld/adapters` — environment-facing adapters such as chunk sources (in-memory and directory-backed).
-- `@pokeworld/content-pipeline` — the authoring/build side: snapshot lock verification, canonical import, overrides, design merge, validation, and bundle emission.
+- `@pokeworld/content-pipeline` — the authoring/build side: snapshot fetch and lock verification, canonical import, rejection reporting, overrides, design merge, validation, and bundle emission.
 - `apps/web` — the minimal production shell. It builds through Vite but renders no game screen.
 
 `pnpm arch:check` enforces the package dependency direction, forbids cross-package relative imports, and rejects external imports/globals in the headless layers.
 
 ## Content pipeline seam
 
-See [docs/content-pipeline.md](docs/content-pipeline.md) for the canonical → override → design layering, the generated-output boundary, and the test-only fixture contract. The fixture under `packages/content-pipeline/fixtures/fixture-family/` is **not admitted game content**; M0-02 replaces it with the real pinned upstream import.
+See [docs/content-pipeline.md](docs/content-pipeline.md) for the upstream lock and cache, the base-table record shapes, scope filtering and the rejection report, the canonical → override → design layering, the generated-output boundary, the typed loader lookups, and the test-only fixture contract.
+
+Production content lives under `content/pokemon/`: `upstream.lock.json`, generated `canonical/` and `crosswalk/` files, generated `rejection-report.json`, hand-authored `overrides/`, and hand-authored `design/`. Canonical data is generated and never hand-edited. The fixture under `packages/content-pipeline/fixtures/fixture-family/` is **not admitted game content** and is not read by production commands.
 
 ## CI
 

@@ -1,4 +1,25 @@
 export { canonicalJson } from './canonical-json';
+export {
+  BASE_TABLE_FAMILY_IDS,
+  BATTLE_RULES_ID,
+  STAT_IDS,
+  TYPE_IDS,
+  battleRulesSchema,
+  natureSchema,
+  statIdSchema,
+  typeChartRowSchema,
+  typeEffectivenessSchema,
+  typeIdSchema,
+  typeRecordSchema,
+  type BattleRules,
+  type Nature,
+  type StatId,
+  type TypeChart,
+  type TypeChartRow,
+  type TypeEffectiveness,
+  type TypeId,
+  type TypeRecord,
+} from './content';
 export { sha256Hex, utf8ByteLength } from './hash';
 export {
   CONTENT_FORMAT_VERSION,

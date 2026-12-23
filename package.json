@@ -11,13 +11,16 @@
   "scripts": {
     "typecheck": "tsc -b --pretty false",
     "arch:check": "tsx tools/arch-check.ts",
-    "validate": "pnpm run content:fixture:validate",
+    "validate": "tsx packages/content-pipeline/src/cli.ts validate",
     "test": "vitest run",
+    "data:fetch": "tsx packages/content-pipeline/src/cli.ts fetch",
+    "data:import": "tsx packages/content-pipeline/src/cli.ts import",
+    "content:build": "tsx packages/content-pipeline/src/cli.ts build-content",
     "content:fixture:build": "tsx packages/content-pipeline/src/cli.ts build-fixture",
     "content:fixture:validate": "tsx packages/content-pipeline/src/cli.ts validate-fixture",
     "build:web": "pnpm --filter @pokeworld/web build",
-    "build": "pnpm run build:web && pnpm run content:fixture:build && pnpm run size:check",
-    "size:check": "tsx tools/size-check.ts --dist apps/web/dist --content .generated/fixture-content"
+    "build": "pnpm run build:web && pnpm run content:build && pnpm run size:check",
+    "size:check": "tsx tools/size-check.ts --dist apps/web/dist --content .generated/content"
   },
   "devDependencies": {
     "@pokeworld/adapters": "workspace:*",

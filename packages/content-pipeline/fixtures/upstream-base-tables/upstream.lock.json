@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "snapshotDate": "2026-12-18",
+  "sources": [
+    {
+      "commit": "b5b860c21d16c158c53cf5a26bc576fac17ea1e9",
+      "files": {
+        "data/v2/csv/type_efficacy.csv": "sha256-cdd7de4066680414d0a2433af805f139f425d6350cbf998ecab559a0fe8ff587",
+        "data/v2/csv/types.csv": "sha256-37f039c8d722f47d51ba1c5c5ecf9b7007235b1a9a1af2827645c777b70307c8"
+      },
+      "id": "pokeapi",
+      "repository": "PokeAPI/pokeapi"
+    },
+    {
+      "commit": "71f3f3178ae50583272f9686a29c6c3a877f3e6f",
+      "files": {
+        "data/natures.ts": "sha256-5cfefee4c23dd19f629deb9a67f75361226bd24fe34cefe9a13d30d985428416",
+        "data/typechart.ts": "sha256-9b4cd632118111e4f3154e2ad50e752e07463fbae655e85f44304101bd90b1ad"
+      },
+      "id": "showdown",
+      "repository": "smogon/pokemon-showdown"
+    }
+  ]
+}

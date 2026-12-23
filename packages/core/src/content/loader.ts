@@ -88,6 +88,17 @@ export class ContentLoader {
     }
   }
 
+  listRecordIds(familyId: string): readonly string[] {
+    const family = this.manifest.families.find((candidate) => candidate.id === familyId);
+    if (!family) {
+      throw new ContentLoaderError(
+        'CONTENT-UNKNOWN-FAMILY',
+        `Unknown content family "${familyId}".`,
+      );
+    }
+    return Object.keys(family.records);
+  }
+
   async getRecord<T>(
     familyId: string,
     recordId: string,
