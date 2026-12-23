@@ -110,6 +110,20 @@ export {
   type ItemTmOverlay,
 } from './records/items';
 export {
+  LEARNSET_FAMILY_ID,
+  LEARNSET_METHOD_IDS,
+  learnsetEntrySchema,
+  learnsetIdSchema,
+  learnsetMethodIdSchema,
+  learnsetMethodsSchema,
+  learnsetRecordSchema,
+  type LearnsetEntry,
+  type LearnsetId,
+  type LearnsetMethodId,
+  type LearnsetMethods,
+  type LearnsetRecord,
+} from './records/learnsets';
+export {
   MOVE_CATEGORIES,
   MOVE_FAMILY_ID,
   MOVE_FLAG_IDS,

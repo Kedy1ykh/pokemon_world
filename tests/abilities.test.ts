@@ -492,6 +492,7 @@ describe('production abilities bundle and loader', () => {
       'forms',
       'item-economy',
       'items',
+      'learnsets',
       'moves',
       'natures',
       'species',
@@ -504,6 +505,7 @@ describe('production abilities bundle and loader', () => {
       'forms-boot',
       'item-economy-boot',
       'items-boot',
+      'learnsets-boot',
       'moves-boot',
       'natures-boot',
       'species-boot',
@@ -537,11 +539,7 @@ describe('production abilities bundle and loader', () => {
     await expect(session.getAbility('missing')).rejects.toMatchObject({
       code: 'CONTENT-UNKNOWN-RECORD',
     });
-    for (const familyId of ['learnsets']) {
-      expect(() => session.listRecordIds(familyId)).toThrowError(
-        expect.objectContaining({ code: 'CONTENT-UNKNOWN-FAMILY' }),
-      );
-    }
+    expect(session.listRecordIds('learnsets')).toContain('bulbasaur');
   });
 
   it('builds byte-identical ability bundles with the same content version on repeat', () => {

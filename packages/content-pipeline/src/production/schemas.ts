@@ -8,6 +8,7 @@ import {
   itemEconomyRecordSchema,
   itemIdSchema,
   itemRecordSchema,
+  learnsetRecordSchema,
   moveRecordSchema,
   natureSchema,
   speciesRecordSchema,
@@ -63,6 +64,13 @@ export const canonicalFormsFileSchema = z.object({
   family: z.literal('forms'),
   generation: z.number().int().min(1).max(9),
   records: z.record(z.string().min(1), formRecordSchema),
+});
+
+export const canonicalLearnsetsFileSchema = z.object({
+  schemaVersion: z.literal(CANONICAL_SCHEMA_VERSION),
+  family: z.literal('learnsets'),
+  generation: z.number().int().min(1).max(9),
+  records: z.record(z.string().min(1), learnsetRecordSchema),
 });
 
 export const crosswalkEntrySchema = z
@@ -151,6 +159,16 @@ export const crosswalkFormsFileSchema = z.object({
       showdown: crosswalkShowdownRecordSchema,
     }),
   ),
+});
+
+export const crosswalkLearnsetEntrySchema = z.strictObject({
+  showdown: z.string().min(1),
+});
+
+export const crosswalkLearnsetsFileSchema = z.object({
+  schemaVersion: z.literal(CROSSWALK_SCHEMA_VERSION),
+  family: z.literal('learnsets'),
+  records: z.record(z.string().min(1), crosswalkLearnsetEntrySchema),
 });
 
 export const typeAllowlistEntrySchema = z.object({

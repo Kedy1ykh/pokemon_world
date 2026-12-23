@@ -12,6 +12,7 @@ export interface ProductionCounts {
   abilities?: number;
   species?: number;
   forms?: number;
+  learnsets?: number;
   items?: number;
   itemEconomyRows?: number;
   heldItems?: number;

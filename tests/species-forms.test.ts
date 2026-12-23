@@ -379,14 +379,14 @@ describe('species and default form crosswalk', () => {
 });
 
 describe('species and default form isolation', () => {
-  it('keeps learnsets and upstream ids out of the runtime records', async () => {
+  it('links forms to learnsets without leaking upstream ids into runtime records', async () => {
     const { outDir, manifest } = buildContent();
     const session = await openContent(
       manifest,
       new DirectoryChunkSource(path.join(outDir, 'chunks')),
     );
 
-    expect(manifest.families.map((family) => family.id)).not.toContain('learnsets');
+    expect(manifest.families.map((family) => family.id)).toContain('learnsets');
     expect(manifest.families.map((family) => family.id)).toContain(SPECIES_FAMILY_ID);
     expect(manifest.families.map((family) => family.id)).toContain(FORM_FAMILY_ID);
 
@@ -401,7 +401,7 @@ describe('species and default form isolation', () => {
     const forms = await session.listForms();
     expect(forms).toHaveLength(1143);
     for (const form of forms) {
-      expect(form).not.toHaveProperty('learnsetId');
+      expect(form.learnsetId).toMatch(/^[a-z][a-z0-9-]*$/);
       expect(form).not.toHaveProperty('learnset');
       expect(form).not.toHaveProperty('alternateForms');
       expect(form.design.id).toBe(form.key);
@@ -409,7 +409,7 @@ describe('species and default form isolation', () => {
     expect(forms.filter((form) => 'genderOverrides' in form)).toHaveLength(4);
 
     const bundleText = Object.values(snapshotTree(outDir)).join('\n');
-    expect(bundleText).not.toContain('learnsetId');
+    expect(bundleText).toContain('learnsetId');
     expect(bundleText).not.toContain('alternateForms');
     expect(bundleText).not.toContain('"pokeapi"');
     expect(bundleText).not.toContain('"showdown"');

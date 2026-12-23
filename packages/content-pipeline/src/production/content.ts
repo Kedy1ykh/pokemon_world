@@ -11,6 +11,8 @@ import {
   HANDLER_REGISTRY,
   ITEM_ECONOMY_FAMILY_ID,
   ITEM_FAMILY_ID,
+  LEARNSET_FAMILY_ID,
+  LEARNSET_METHOD_IDS,
   MOVE_FAMILY_ID,
   PRODUCTION_QUEST_HANDLER_REGISTRY,
   QUEST_FAMILY_IDS,
@@ -24,6 +26,7 @@ import {
   formRecordSchema,
   formRuntimeRecordSchema,
   itemRecordSchema,
+  learnsetRecordSchema,
   moveRecordSchema,
   natureSchema,
   sha256Hex,
@@ -41,6 +44,7 @@ import {
   type FormRecord,
   type ItemEconomyRecord,
   type ItemRecord,
+  type LearnsetRecord,
   type MoveRecord,
   type QuestHandlerDeclaration,
   type SpeciesRecord,
@@ -49,6 +53,7 @@ import {
 import { validateUpstreamLock } from './baseSources';
 import { validateAbilitiesRequiredFiles } from './importAbilities';
 import { validateItemsRequiredFiles } from './importItems';
+import { validateLearnsetRequiredFiles } from './importLearnsets';
 import { validateMovesRequiredFiles } from './importMoves';
 import { validateSpeciesRequiredFiles } from './importSpecies';
 import { appendPath, compareRecordIds, deepEqual, loadJsonFile } from './json';
@@ -59,12 +64,14 @@ import {
   canonicalAbilitiesFileSchema,
   canonicalFormsFileSchema,
   canonicalItemsFileSchema,
+  canonicalLearnsetsFileSchema,
   canonicalMovesFileSchema,
   canonicalNaturesFileSchema,
   canonicalSpeciesFileSchema,
   canonicalTypeChartFileSchema,
   canonicalTypesFileSchema,
   crosswalkItemsFileSchema,
+  crosswalkLearnsetsFileSchema,
   crosswalkMovesFileSchema,
   crosswalkAbilitiesFileSchema,
   crosswalkFormsFileSchema,
@@ -128,6 +135,15 @@ const EXPECTED_NATURE_IDS = [
   'timid',
 ];
 const EXPECTED_MOVE_COUNT = 778;
+const EXPECTED_LEARNSET_MOVE_COUNT = 778;
+const EXPECTED_LEARNSET_TM_COUNT = 277;
+const EXPECTED_LEARNSET_REMINDER_COUNT = 766;
+const EXPECTED_LEARNSET_MACHINE_ONLY_COUNT = 12;
+const EXPECTED_LEARNSET_FORM_GENERATION_COUNTS: Readonly<Record<number, number>> = {
+  7: 41,
+  8: 282,
+  9: 820,
+};
 const EXPECTED_ABILITY_COUNT = 295;
 const EXPECTED_SPECIES_COUNT = 1025;
 const EXPECTED_FORM_COUNT = 1143;
@@ -261,6 +277,17 @@ const CANONICAL_FAMILIES: readonly CanonicalFamilyDefinition[] = [
     crosswalk: {
       file: 'crosswalk/forms.json',
       schema: crosswalkFormsFileSchema,
+      requiredSources: ['showdown'],
+    },
+  },
+  {
+    family: LEARNSET_FAMILY_ID,
+    files: canonicalGenerationFiles('learnsets'),
+    envelopeSchema: canonicalLearnsetsFileSchema,
+    recordSchema: learnsetRecordSchema,
+    crosswalk: {
+      file: 'crosswalk/learnsets.json',
+      schema: crosswalkLearnsetsFileSchema,
       requiredSources: ['showdown'],
     },
   },
@@ -609,6 +636,17 @@ function loadCanonicalFamilies(
               id,
             ),
           );
+          if (definition.family === FORM_FAMILY_ID) {
+            issues.push(
+              validationIssue(
+                'LEARNSET-FORM-DUPLICATE',
+                `${relativeFile}.records.${id}`,
+                `Form "${id}" appears more than once across canonical form files.`,
+                'one form record per key',
+                id,
+              ),
+            );
+          }
           continue;
         }
         familyRecords[id] = record;
@@ -3179,6 +3217,350 @@ function validateItemFacts(
   }
 }
 
+const LEARNSET_METHOD_BY_DESIGN_CODE: Readonly<Record<string, string>> = {
+  E: 'egg',
+  L: 'level-up',
+  M: 'machine',
+  R: 'reminder',
+  T: 'tutor',
+  V: 'virtual-console',
+};
+
+function validateLearnsetFacts(
+  families: ReadonlyMap<string, FamilyRecords>,
+  designMoves: MovesDesignFile | null,
+  recordSources: ReadonlyMap<string, string>,
+  recordGenerations: ReadonlyMap<string, number>,
+  issues: ValidationIssue[],
+): void {
+  const formRecords = families.get(FORM_FAMILY_ID)?.records ?? {};
+  const learnsetRecords = families.get(LEARNSET_FAMILY_ID)?.records ?? {};
+  const moveRecords = families.get(MOVE_FAMILY_ID)?.records ?? {};
+  const allowedMoveIds = new Set(
+    designMoves
+      ? designMoves.records.map((entry) => entry.id)
+      : Object.keys(moveRecords),
+  );
+  const excludedMoveIds = new Set<string>([
+    ...EXCLUDED_MOVE_IDS,
+    ...(designMoves?.outOfScope ?? []).map((entry) => entry.id),
+  ]);
+  const acceptedMethods = new Set<string>(LEARNSET_METHOD_IDS);
+  const coverage = new Map<string, Set<string>>();
+  const learnsetIds = Object.keys(learnsetRecords).sort(compareRecordIds);
+
+  const sourceOf = (family: string, id: string, fallback: string): string =>
+    recordSources.get(`${family}\u0000${id}`) ?? fallback;
+
+  for (const id of learnsetIds) {
+    const record = learnsetRecords[id]! as unknown as LearnsetRecord;
+    const sourceFile = sourceOf(LEARNSET_FAMILY_ID, id, 'canonical/learnsets');
+    const seenMoves = new Set<string>();
+    record.entries.forEach((entry, entryIndex) => {
+      const entryLocation = `${sourceFile}.records.${id}.entries[${entryIndex}]`;
+      if (seenMoves.has(entry.moveId)) {
+        issues.push(
+          validationIssue(
+            'LEARNSET-DUPLICATE-MOVE',
+            `${entryLocation}.moveId`,
+            `Learnset "${id}" lists move "${entry.moveId}" more than once.`,
+            'one entry per move',
+            entry.moveId,
+          ),
+        );
+      }
+      seenMoves.add(entry.moveId);
+      const allowed = allowedMoveIds.has(entry.moveId);
+      if (!allowed) {
+        const excluded = excludedMoveIds.has(entry.moveId);
+        issues.push(
+          validationIssue(
+            excluded ? 'LEARNSET-EXCLUDED-MOVE' : 'LEARNSET-MOVE-UNKNOWN',
+            `${entryLocation}.moveId`,
+            excluded
+              ? `Learnset "${id}" references excluded move "${entry.moveId}".`
+              : `Learnset "${id}" references move "${entry.moveId}" outside the in-scope allowlist.`,
+            'an in-scope move id',
+            entry.moveId,
+          ),
+        );
+      }
+      const validMethods = new Set<string>();
+      for (const [method, rawValue] of Object.entries(entry.methods)) {
+        const methodLocation = `${entryLocation}.methods.${method}`;
+        if (method === 'S' || method === 'event') {
+          issues.push(
+            validationIssue(
+              'LEARNSET-EVENT-ROW',
+              methodLocation,
+              `Learnset "${id}" for move "${entry.moveId}" carries an event row.`,
+              'event rows stripped',
+              method,
+            ),
+          );
+          continue;
+        }
+        if (!acceptedMethods.has(method)) {
+          issues.push(
+            validationIssue(
+              'LEARNSET-METHOD-UNKNOWN',
+              methodLocation,
+              `Learnset "${id}" for move "${entry.moveId}" uses unknown method "${method}".`,
+              [...LEARNSET_METHOD_IDS],
+              method,
+            ),
+          );
+          continue;
+        }
+        if (method === 'level-up') {
+          if (
+            typeof rawValue !== 'number' ||
+            !Number.isInteger(rawValue) ||
+            rawValue < 1 ||
+            rawValue > 100
+          ) {
+            issues.push(
+              validationIssue(
+                'LEARNSET-LEVEL-RANGE',
+                methodLocation,
+                `Learnset "${id}" for move "${entry.moveId}" has an illegal level-up level.`,
+                '1..100',
+                rawValue,
+              ),
+            );
+            continue;
+          }
+        } else if (rawValue !== true) {
+          issues.push(
+            validationIssue(
+              'LEARNSET-METHOD-VALUE',
+              methodLocation,
+              `Learnset "${id}" for move "${entry.moveId}" must mark method "${method}" as true.`,
+              true,
+              rawValue,
+            ),
+          );
+          continue;
+        }
+        validMethods.add(method);
+      }
+      if (allowed && validMethods.size > 0) {
+        const bucket = coverage.get(entry.moveId) ?? new Set<string>();
+        for (const method of validMethods) bucket.add(method);
+        coverage.set(entry.moveId, bucket);
+      }
+    });
+  }
+
+  const reminderMethods = new Set([
+    'level-up',
+    'egg',
+    'tutor',
+    'reminder',
+    'virtual-console',
+  ]);
+  const unionMoveIds = [...coverage.keys()];
+  const tmCount = unionMoveIds.filter((id) => coverage.get(id)!.has('machine')).length;
+  const reminderCount = unionMoveIds.filter((id) =>
+    [...coverage.get(id)!].some((method) => reminderMethods.has(method)),
+  ).length;
+  const machineOnlyCount = unionMoveIds.filter((id) => {
+    const methods = coverage.get(id)!;
+    return methods.size === 1 && methods.has('machine');
+  }).length;
+  const coverageChecks: readonly [string, number, number][] = [
+    ['LEARNSET-COVERAGE-MOVES', EXPECTED_LEARNSET_MOVE_COUNT, unionMoveIds.length],
+    ['LEARNSET-COVERAGE-TMS', EXPECTED_LEARNSET_TM_COUNT, tmCount],
+    [
+      'LEARNSET-COVERAGE-REMINDER',
+      EXPECTED_LEARNSET_REMINDER_COUNT,
+      reminderCount,
+    ],
+    [
+      'LEARNSET-COVERAGE-MACHINE-ONLY',
+      EXPECTED_LEARNSET_MACHINE_ONLY_COUNT,
+      machineOnlyCount,
+    ],
+  ];
+  for (const [code, expected, actual] of coverageChecks) {
+    if (expected !== actual) {
+      issues.push(
+        validationIssue(
+          code,
+          'canonical/learnsets.records',
+          `Learnset coverage check ${code} expects ${expected} and found ${actual}.`,
+          expected,
+          actual,
+        ),
+      );
+    }
+  }
+
+  if (designMoves) {
+    for (const entry of designMoves.records) {
+      const expectedMethods = new Set<string>();
+      for (const methodCode of entry.methods) {
+        if (methodCode === 'S') continue;
+        const method = LEARNSET_METHOD_BY_DESIGN_CODE[methodCode];
+        if (method !== undefined) expectedMethods.add(method);
+      }
+      const derived = coverage.get(entry.id);
+      if (derived === undefined) {
+        issues.push(
+          validationIssue(
+            'LEARNSET-MOVE-UNCOVERED',
+            `canonical/learnsets.records.${entry.id}`,
+            `Allowed move "${entry.id}" is not covered by any learnset.`,
+            [...expectedMethods].sort(compareRecordIds),
+            [],
+          ),
+        );
+        continue;
+      }
+      const expectedSorted = [...expectedMethods].sort(compareRecordIds);
+      const derivedSorted = [...derived].sort(compareRecordIds);
+      if (
+        expectedSorted.length !== derivedSorted.length ||
+        expectedSorted.some((method, index) => method !== derivedSorted[index])
+      ) {
+        issues.push(
+          validationIssue(
+            'LEARNSET-MOVE-METHODS',
+            `canonical/learnsets.records.${entry.id}`,
+            `Move "${entry.id}" learnset methods do not match the design move table.`,
+            expectedSorted,
+            derivedSorted,
+          ),
+        );
+      }
+    }
+  }
+
+  const referencedLearnsetIds = new Set<string>();
+  const formGenerationCounts = new Map<number, number>();
+  const checkedPlacement = new Set<string>();
+  const checkPlacement = (
+    learnsetId: string,
+    formKey: string,
+  ): void => {
+    const formGeneration = recordGenerations.get(`${FORM_FAMILY_ID}\u0000${formKey}`);
+    const learnsetGeneration = recordGenerations.get(
+      `${LEARNSET_FAMILY_ID}\u0000${learnsetId}`,
+    );
+    if (
+      formGeneration === undefined ||
+      learnsetGeneration === undefined ||
+      formGeneration === learnsetGeneration ||
+      checkedPlacement.has(learnsetId)
+    ) {
+      return;
+    }
+    checkedPlacement.add(learnsetId);
+    const learnsetSource = sourceOf(
+      LEARNSET_FAMILY_ID,
+      learnsetId,
+      'canonical/learnsets',
+    );
+    issues.push(
+      validationIssue(
+        'LEARNSET-GENERATION-MISMATCH',
+        `${learnsetSource}.records.${learnsetId}`,
+        `Learnset "${learnsetId}" is stored under generation ${learnsetGeneration} but form "${formKey}" is stored under generation ${formGeneration}.`,
+        formGeneration,
+        learnsetGeneration,
+      ),
+    );
+  };
+
+  for (const key of Object.keys(formRecords).sort(compareRecordIds)) {
+    const form = formRecords[key]! as unknown as FormRecord;
+    const formSource = sourceOf(FORM_FAMILY_ID, key, 'canonical/forms');
+    const learnsetId = form.learnsetId;
+    if (learnsetId === undefined) {
+      issues.push(
+        validationIssue(
+          'LEARNSET-FORM-MISSING',
+          `${formSource}.records.${key}.learnsetId`,
+          `Form "${key}" has no resolved learnset reference.`,
+          'one learnset id',
+          undefined,
+        ),
+      );
+    } else {
+      referencedLearnsetIds.add(learnsetId);
+      const learnset = learnsetRecords[learnsetId];
+      if (learnset === undefined) {
+        issues.push(
+          validationIssue(
+            'LEARNSET-REFERENCE-UNKNOWN',
+            `${formSource}.records.${key}.learnsetId`,
+            `Form "${key}" references unknown learnset "${learnsetId}".`,
+            'an existing learnset id',
+            learnsetId,
+          ),
+        );
+      } else {
+        const record = learnset as unknown as LearnsetRecord;
+        formGenerationCounts.set(
+          record.generation,
+          (formGenerationCounts.get(record.generation) ?? 0) + 1,
+        );
+        checkPlacement(learnsetId, key);
+      }
+    }
+    for (const gender of ['male', 'female'] as const) {
+      const overrideLearnsetId = form.genderOverrides?.[gender]?.learnsetId;
+      if (overrideLearnsetId === undefined) continue;
+      referencedLearnsetIds.add(overrideLearnsetId);
+      if (learnsetRecords[overrideLearnsetId] === undefined) {
+        issues.push(
+          validationIssue(
+            'LEARNSET-REFERENCE-UNKNOWN',
+            `${formSource}.records.${key}.genderOverrides.${gender}.learnsetId`,
+            `Form "${key}" gender override references unknown learnset "${overrideLearnsetId}".`,
+            'an existing learnset id',
+            overrideLearnsetId,
+          ),
+        );
+      } else {
+        checkPlacement(overrideLearnsetId, key);
+      }
+    }
+  }
+
+  for (const [generationKey, expected] of Object.entries(
+    EXPECTED_LEARNSET_FORM_GENERATION_COUNTS,
+  )) {
+    const generation = Number(generationKey);
+    const actual = formGenerationCounts.get(generation) ?? 0;
+    if (actual !== expected) {
+      issues.push(
+        validationIssue(
+          'LEARNSET-GENERATION-COUNTS',
+          'canonical/learnsets.records',
+          `Expected ${expected} forms resolved to a Generation ${generation} learnset, found ${actual}.`,
+          expected,
+          actual,
+        ),
+      );
+    }
+  }
+
+  for (const id of learnsetIds) {
+    if (referencedLearnsetIds.has(id)) continue;
+    const sourceFile = sourceOf(LEARNSET_FAMILY_ID, id, 'canonical/learnsets');
+    issues.push(
+      validationIssue(
+        'LEARNSET-UNREFERENCED',
+        `${sourceFile}.records.${id}`,
+        `Learnset "${id}" is not referenced by any form.`,
+        'a form or gender-override reference',
+        undefined,
+      ),
+    );
+  }
+}
+
 function validateMergedRecordShapes(
   families: ReadonlyMap<string, FamilyRecords>,
   recordSources: ReadonlyMap<string, string>,
@@ -3259,6 +3641,12 @@ function loadProductionContent(
     if (existsSync(path.join(contentDir, 'design/roster.json'))) {
       issues.push(...validateSpeciesRequiredFiles(lock));
     }
+    if (
+      existsSync(path.join(contentDir, 'design/roster.json')) &&
+      existsSync(path.join(contentDir, 'design/moves.json'))
+    ) {
+      issues.push(...validateLearnsetRequiredFiles(lock));
+    }
     issues.push(...validateItemsRequiredFiles(lock));
   }
 
@@ -3323,6 +3711,13 @@ function loadProductionContent(
     designItems,
     issues,
   );
+  validateLearnsetFacts(
+    families,
+    designMoves,
+    canonicalLoad.recordSources,
+    canonicalLoad.recordGenerations,
+    issues,
+  );
   validateItemFacts(families, designItems, designItemEconomy, itemCrosswalk, issues);
 
   counts.types = Object.keys(merged.get(BASE_TABLE_FAMILY_IDS.types)?.records ?? {}).length;
@@ -3338,6 +3733,9 @@ function loadProductionContent(
     merged.get(SPECIES_FAMILY_ID)?.records ?? {},
   ).length;
   counts.forms = Object.keys(merged.get(FORM_FAMILY_ID)?.records ?? {}).length;
+  counts.learnsets = Object.keys(
+    merged.get(LEARNSET_FAMILY_ID)?.records ?? {},
+  ).length;
   const itemRecords = merged.get(ITEM_FAMILY_ID)?.records ?? {};
   const economyRecords = merged.get(ITEM_ECONOMY_FAMILY_ID)?.records ?? {};
   const itemIds = Object.keys(itemRecords);

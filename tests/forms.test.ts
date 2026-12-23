@@ -407,6 +407,7 @@ describe('admitted alternate form loader lookups', () => {
           { slot: 2, abilityId: 'infiltrator', hidden: false },
           { slot: 3, abilityId: 'competitive', hidden: true },
         ],
+        learnsetId: 'meowstic-female',
       },
     });
     expect(formByKey(forms, 'indeedee').genderOverrides).toEqual({
@@ -417,6 +418,7 @@ describe('admitted alternate form loader lookups', () => {
           { slot: 3, abilityId: 'psychic-surge', hidden: true },
         ],
         baseStats: { hp: 70, atk: 55, def: 65, spa: 95, spd: 105, spe: 85 },
+        learnsetId: 'indeedee-female',
       },
     });
     expect(formByKey(forms, 'oinkologne').genderOverrides?.female?.baseStats).toEqual({
@@ -432,6 +434,9 @@ describe('admitted alternate form loader lookups', () => {
       abilityId: 'aroma-veil',
       hidden: false,
     });
+    expect(formByKey(forms, 'oinkologne').genderOverrides?.female?.learnsetId).toBe(
+      'oinkologne-female',
+    );
     expect(formByKey(forms, 'basculegion').genderOverrides).toEqual({
       female: {
         baseStats: { hp: 120, atk: 92, def: 65, spa: 100, spd: 75, spe: 78 },

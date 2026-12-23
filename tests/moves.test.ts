@@ -441,6 +441,7 @@ describe('production moves bundle and loader', () => {
       'forms',
       'item-economy',
       'items',
+      'learnsets',
       'moves',
       'natures',
       'species',
@@ -453,6 +454,7 @@ describe('production moves bundle and loader', () => {
       'forms-boot',
       'item-economy-boot',
       'items-boot',
+      'learnsets-boot',
       'moves-boot',
       'natures-boot',
       'species-boot',
@@ -486,11 +488,7 @@ describe('production moves bundle and loader', () => {
     await expect(session.getMove('missing')).rejects.toMatchObject({
       code: 'CONTENT-UNKNOWN-RECORD',
     });
-    for (const familyId of ['learnsets']) {
-      expect(() => session.listRecordIds(familyId)).toThrowError(
-        expect.objectContaining({ code: 'CONTENT-UNKNOWN-FAMILY' }),
-      );
-    }
+    expect(session.listRecordIds('learnsets')).toContain('bulbasaur');
   });
 
   it('builds byte-identical move bundles with the same content version on repeat', () => {
