@@ -8,6 +8,8 @@ import {
   BATTLE_RULES_ID,
   CONTENT_FORMAT_VERSION,
   HANDLER_REGISTRY,
+  ITEM_ECONOMY_FAMILY_ID,
+  ITEM_FAMILY_ID,
   MOVE_FAMILY_ID,
   PRODUCTION_QUEST_HANDLER_REGISTRY,
   QUEST_FAMILY_IDS,
@@ -17,6 +19,7 @@ import {
   canonicalJson,
   computeContentVersion,
   contentHashDigest,
+  itemRecordSchema,
   moveRecordSchema,
   natureSchema,
   sha256Hex,
@@ -29,12 +32,15 @@ import {
   type ContentFamily,
   type ContentManifest,
   type ContentManifestBody,
+  type ItemEconomyRecord,
+  type ItemRecord,
   type MoveRecord,
   type QuestHandlerDeclaration,
   type ValidationIssue,
 } from '@pokeworld/core';
 import { validateUpstreamLock } from './baseSources';
 import { validateAbilitiesRequiredFiles } from './importAbilities';
+import { validateItemsRequiredFiles } from './importItems';
 import { validateMovesRequiredFiles } from './importMoves';
 import { appendPath, compareRecordIds, deepEqual, loadJsonFile } from './json';
 import { productionReport, type ProductionCounts, type ProductionReport } from './report';
@@ -42,19 +48,25 @@ import {
   abilitiesDesignFileSchema,
   battleRulesDesignFileSchema,
   canonicalAbilitiesFileSchema,
+  canonicalItemsFileSchema,
   canonicalMovesFileSchema,
   canonicalNaturesFileSchema,
   canonicalTypeChartFileSchema,
   canonicalTypesFileSchema,
+  crosswalkItemsFileSchema,
   crosswalkMovesFileSchema,
   crosswalkAbilitiesFileSchema,
   crosswalkNaturesFileSchema,
   crosswalkTypesFileSchema,
+  itemEconomyDesignFileSchema,
+  itemsDesignFileSchema,
   movesDesignFileSchema,
   overridesFileSchema,
   rejectionReportSchema,
   typesDesignFileSchema,
   type AbilitiesDesignFile,
+  type ItemEconomyDesignFile,
+  type ItemsDesignFile,
   type MovesDesignFile,
   type Override,
   type RejectionReport,
@@ -100,6 +112,16 @@ const EXPECTED_NATURE_IDS = [
 ];
 const EXPECTED_MOVE_COUNT = 778;
 const EXPECTED_ABILITY_COUNT = 295;
+const EXPECTED_ITEM_COUNT = 600;
+const EXPECTED_ITEM_COUNT_CONTRACT = {
+  held: 204,
+  obtainableHeld: 198,
+  balls: 23,
+  tms: 277,
+  evolution: 46,
+  formChange: 13,
+  mints: 21,
+} as const;
 const EXCLUDED_MOVE_IDS = [
   'aromatic-mist',
   'celebrate',
@@ -177,6 +199,17 @@ const CANONICAL_FAMILIES: readonly CanonicalFamilyDefinition[] = [
       requiredSources: ['pokeapi', 'showdown'],
     },
   },
+  {
+    family: ITEM_FAMILY_ID,
+    file: 'canonical/items.json',
+    envelopeSchema: canonicalItemsFileSchema,
+    recordSchema: itemRecordSchema,
+    crosswalk: {
+      file: 'crosswalk/items.json',
+      schema: crosswalkItemsFileSchema,
+      requiredSources: [],
+    },
+  },
 ];
 
 interface LoadedProductionContent {
@@ -186,6 +219,8 @@ interface LoadedProductionContent {
   designTypes: TypesDesignFile | null;
   designMoves: MovesDesignFile | null;
   designAbilities: AbilitiesDesignFile | null;
+  designItems: ItemsDesignFile | null;
+  designItemEconomy: ItemEconomyDesignFile | null;
 }
 
 interface BundlePlan {
@@ -487,7 +522,10 @@ function loadDesign(
   designTypes: TypesDesignFile | null;
   designMoves: MovesDesignFile | null;
   designAbilities: AbilitiesDesignFile | null;
+  designItems: ItemsDesignFile | null;
+  designItemEconomy: ItemEconomyDesignFile | null;
   battleRulesFamily: FamilyRecords | null;
+  itemEconomyFamily: FamilyRecords | null;
 } {
   const designTypes = loadJsonFile({
     filePath: path.join(contentDir, 'design/types.json'),
@@ -507,6 +545,20 @@ function loadDesign(
     filePath: path.join(contentDir, 'design/abilities.json'),
     location: 'design/abilities.json',
     schema: abilitiesDesignFileSchema,
+    schemaCode: 'CONTENT-SCHEMA',
+    issues,
+  });
+  const designItems = loadJsonFile({
+    filePath: path.join(contentDir, 'design/items.json'),
+    location: 'design/items.json',
+    schema: itemsDesignFileSchema,
+    schemaCode: 'CONTENT-SCHEMA',
+    issues,
+  });
+  const designItemEconomy = loadJsonFile({
+    filePath: path.join(contentDir, 'design/item-economy.json'),
+    location: 'design/item-economy.json',
+    schema: itemEconomyDesignFileSchema,
     schemaCode: 'CONTENT-SCHEMA',
     issues,
   });
@@ -540,7 +592,38 @@ function loadDesign(
       records,
     };
   }
-  return { designTypes, designMoves, designAbilities, battleRulesFamily };
+  let itemEconomyFamily: FamilyRecords | null = null;
+  if (designItemEconomy) {
+    const records: Record<string, Record<string, unknown>> = {};
+    designItemEconomy.records.forEach((record, index) => {
+      if (records[record.itemId] !== undefined) {
+        issues.push(
+          validationIssue(
+            'CONTENT-DUPLICATE-RECORD',
+            `design/item-economy.json.records[${index}].itemId`,
+            `Duplicate item-economy record "${record.itemId}".`,
+            'unique item id',
+            record.itemId,
+          ),
+        );
+        return;
+      }
+      records[record.itemId] = record as unknown as Record<string, unknown>;
+    });
+    itemEconomyFamily = {
+      schemaVersion: designItemEconomy.schemaVersion,
+      records,
+    };
+  }
+  return {
+    designTypes,
+    designMoves,
+    designAbilities,
+    designItems,
+    designItemEconomy,
+    battleRulesFamily,
+    itemEconomyFamily,
+  };
 }
 
 function validateCanonicalCrosswalk(
@@ -548,9 +631,9 @@ function validateCanonicalCrosswalk(
   canonicalRecords: Record<string, Record<string, unknown>>,
   contentDir: string,
   issues: ValidationIssue[],
-): void {
+): Record<string, Record<string, unknown>> | null {
   const crosswalk = definition.crosswalk;
-  if (!crosswalk) return;
+  if (!crosswalk) return null;
   const parsed = loadJsonFile({
     filePath: path.join(contentDir, crosswalk.file),
     location: crosswalk.file,
@@ -558,7 +641,7 @@ function validateCanonicalCrosswalk(
     schemaCode: 'CROSSWALK-SCHEMA',
     issues,
   });
-  if (!parsed) return;
+  if (!parsed) return null;
   const records = (parsed as { records: Record<string, Record<string, unknown>> }).records;
   for (const id of Object.keys(canonicalRecords).sort(compareRecordIds)) {
     const entry = records[id];
@@ -601,6 +684,7 @@ function validateCanonicalCrosswalk(
       );
     }
   }
+  return records as Record<string, Record<string, unknown>>;
 }
 
 function validateRejectionReport(
@@ -611,6 +695,8 @@ function validateRejectionReport(
   designMoves: MovesDesignFile | null,
   canonicalAbilities: Record<string, Record<string, unknown>>,
   designAbilities: AbilitiesDesignFile | null,
+  canonicalItems: Record<string, Record<string, unknown>>,
+  designItems: ItemsDesignFile | null,
   issues: ValidationIssue[],
 ): RejectionReport | null {
   const report = loadJsonFile({
@@ -747,6 +833,16 @@ function validateRejectionReport(
     'design/abilities.json',
     'canonical/abilities.json',
     'SCOPE-REJECTED-ABILITY-ADMITTED',
+  );
+  validateFamily(
+    'items',
+    'item',
+    canonicalItems,
+    new Set(designItems?.records.map((entry) => entry.id) ?? []),
+    designItems?.outOfScope,
+    'design/items.json',
+    'canonical/items.json',
+    'ITEM-EXCLUDED-PRESENT',
   );
   return report;
 }
@@ -1360,6 +1456,594 @@ function validateBaseTableFacts(
   }
 }
 
+
+function validateItemFacts(
+  families: ReadonlyMap<string, FamilyRecords>,
+  designItems: ItemsDesignFile | null,
+  designItemEconomy: ItemEconomyDesignFile | null,
+  itemCrosswalk: Record<string, Record<string, unknown>> | null,
+  issues: ValidationIssue[],
+): void {
+  const itemRecords = families.get(ITEM_FAMILY_ID)?.records ?? {};
+  const itemIds = Object.keys(itemRecords).sort(compareRecordIds);
+  const economyRecords = families.get(ITEM_ECONOMY_FAMILY_ID)?.records ?? {};
+  const economy = economyRecords as Record<string, ItemEconomyRecord>;
+  const moveRecords = families.get(MOVE_FAMILY_ID)?.records ?? {};
+  const designById = new Map(
+    (designItems?.records ?? []).map((entry) => [entry.id, entry] as const),
+  );
+
+  if (itemIds.length !== EXPECTED_ITEM_COUNT) {
+    issues.push(
+      validationIssue(
+        'CONTENT-COUNT-ITEMS',
+        'canonical/items.json.records',
+        `Expected ${EXPECTED_ITEM_COUNT} in-scope items, found ${itemIds.length}.`,
+        EXPECTED_ITEM_COUNT,
+        itemIds.length,
+      ),
+    );
+  }
+  if (designItems) {
+    if (designItems.records.length !== EXPECTED_ITEM_COUNT) {
+      issues.push(
+        validationIssue(
+          'CONTENT-COUNT-ITEM-ALLOWLIST',
+          'design/items.json.records',
+          `Expected ${EXPECTED_ITEM_COUNT} in-scope items in the design allowlist, found ${designItems.records.length}.`,
+          EXPECTED_ITEM_COUNT,
+          designItems.records.length,
+        ),
+      );
+    }
+    const allowlist = new Set<string>();
+    designItems.records.forEach((entry, index) => {
+      if (allowlist.has(entry.id)) {
+        issues.push(
+          validationIssue(
+            'SCOPE-ALLOWLIST-DUPLICATE',
+            `design/items.json.records[${index}].id`,
+            `Duplicate item "${entry.id}" in the design allowlist.`,
+            'unique item id',
+            entry.id,
+          ),
+        );
+      }
+      allowlist.add(entry.id);
+      if (itemRecords[entry.id] === undefined) {
+        issues.push(
+          validationIssue(
+            'SCOPE-CANONICAL-MISSING',
+            `canonical/items.json.records.${entry.id}`,
+            `Allowed item "${entry.id}" is missing from canonical data.`,
+            'a canonical item record',
+            undefined,
+          ),
+        );
+      }
+    });
+    for (const id of itemIds) {
+      if (!allowlist.has(id)) {
+        issues.push(
+          validationIssue(
+            'SCOPE-CANONICAL-OUTSIDE-ALLOWLIST',
+            `canonical/items.json.records.${id}`,
+            `Canonical item "${id}" is outside the design allowlist.`,
+            'an allowed item id',
+            id,
+          ),
+        );
+      }
+    }
+    const roleCount = (role: string): number =>
+      designItems.records.filter((entry) => entry.roles.includes(role as never)).length;
+    const contractChecks: readonly [string, string, number, string][] = [
+      ['held', 'ITEM-COUNT-HELD', EXPECTED_ITEM_COUNT_CONTRACT.held, 'held role'],
+      ['ball', 'ITEM-COUNT-BALLS', EXPECTED_ITEM_COUNT_CONTRACT.balls, 'ball role'],
+      ['tm', 'ITEM-COUNT-TMS', EXPECTED_ITEM_COUNT_CONTRACT.tms, 'TM role'],
+      [
+        'evolution',
+        'ITEM-COUNT-EVOLUTION',
+        EXPECTED_ITEM_COUNT_CONTRACT.evolution,
+        'evolution role',
+      ],
+      [
+        'form_change',
+        'ITEM-COUNT-FORM-CHANGE',
+        EXPECTED_ITEM_COUNT_CONTRACT.formChange,
+        'form-change role',
+      ],
+      ['nature', 'ITEM-COUNT-MINTS', EXPECTED_ITEM_COUNT_CONTRACT.mints, 'mint role'],
+    ];
+    for (const [role, code, expected, label] of contractChecks) {
+      const actual = roleCount(role);
+      if (actual !== expected) {
+        issues.push(
+          validationIssue(
+            code,
+            `design/items.json.records`,
+            `Expected ${expected} in-scope items with the ${label}, found ${actual}.`,
+            expected,
+            actual,
+          ),
+        );
+      }
+    }
+  }
+
+  if (Object.keys(economyRecords).length !== EXPECTED_ITEM_COUNT) {
+    issues.push(
+      validationIssue(
+        'CONTENT-COUNT-ITEM-ECONOMY',
+        'design/item-economy.json.records',
+        `Expected ${EXPECTED_ITEM_COUNT} item-economy rows, found ${Object.keys(economyRecords).length}.`,
+        EXPECTED_ITEM_COUNT,
+        Object.keys(economyRecords).length,
+      ),
+    );
+  }
+  if (designItemEconomy && designItemEconomy.records.length !== EXPECTED_ITEM_COUNT) {
+    issues.push(
+      validationIssue(
+        'CONTENT-COUNT-ITEM-ECONOMY-ALLOWLIST',
+        'design/item-economy.json.records',
+        `Expected ${EXPECTED_ITEM_COUNT} item-economy design rows, found ${designItemEconomy.records.length}.`,
+        EXPECTED_ITEM_COUNT,
+        designItemEconomy.records.length,
+      ),
+    );
+  }
+
+  const heldItems = itemIds.filter(
+    (id) => (itemRecords[id] as unknown as ItemRecord).holdable,
+  ).length;
+  if (heldItems !== EXPECTED_ITEM_COUNT_CONTRACT.held) {
+    issues.push(
+      validationIssue(
+        'ITEM-COUNT-HELD',
+        'canonical/items.json.records',
+        `Expected ${EXPECTED_ITEM_COUNT_CONTRACT.held} held items, found ${heldItems}.`,
+        EXPECTED_ITEM_COUNT_CONTRACT.held,
+        heldItems,
+      ),
+    );
+  }
+  const ballItems = itemIds.filter(
+    (id) => (itemRecords[id] as unknown as ItemRecord).ball !== undefined,
+  );
+  if (ballItems.length !== EXPECTED_ITEM_COUNT_CONTRACT.balls) {
+    issues.push(
+      validationIssue(
+        'ITEM-COUNT-BALLS',
+        'canonical/items.json.records',
+        `Expected ${EXPECTED_ITEM_COUNT_CONTRACT.balls} balls, found ${ballItems.length}.`,
+        EXPECTED_ITEM_COUNT_CONTRACT.balls,
+        ballItems.length,
+      ),
+    );
+  }
+  const tmItems = itemIds.filter(
+    (id) => (itemRecords[id] as unknown as ItemRecord).tm !== undefined,
+  );
+  if (tmItems.length !== EXPECTED_ITEM_COUNT_CONTRACT.tms) {
+    issues.push(
+      validationIssue(
+        'ITEM-COUNT-TMS',
+        'canonical/items.json.records',
+        `Expected ${EXPECTED_ITEM_COUNT_CONTRACT.tms} TMs, found ${tmItems.length}.`,
+        EXPECTED_ITEM_COUNT_CONTRACT.tms,
+        tmItems.length,
+      ),
+    );
+  }
+
+  for (const [id, raw] of Object.entries(economyRecords)) {
+    const row = raw as unknown as ItemEconomyRecord;
+    if (itemRecords[id] === undefined) {
+      issues.push(
+        validationIssue(
+          'ITEM-ECONOMY-UNKNOWN-ITEM',
+          `design/item-economy.json.records.${id}.itemId`,
+          `Item-economy row "${id}" references an item absent from canonical data.`,
+          'a canonical item id',
+          row.itemId,
+        ),
+      );
+      continue;
+    }
+    if (row.sold) {
+      if (row.buyPrice === null || row.sellPrice === null) {
+        issues.push(
+          validationIssue(
+            'ITEM-ECONOMY-PRICE',
+            `design/item-economy.json.records.${id}`,
+            `Sold item "${id}" needs positive buy and sell prices.`,
+            'positive buy and sell prices',
+            [row.buyPrice, row.sellPrice],
+          ),
+        );
+      } else if (row.sellPrice !== Math.floor(row.buyPrice / 2)) {
+        issues.push(
+          validationIssue(
+            'ITEM-ECONOMY-SELL-PRICE',
+            `design/item-economy.json.records.${id}.sellPrice`,
+            `Sold item "${id}" must sell for half its buy price.`,
+            Math.floor(row.buyPrice / 2),
+            row.sellPrice,
+          ),
+        );
+      }
+      if (row.shopTier === null) {
+        issues.push(
+          validationIssue(
+            'ITEM-ECONOMY-SHOP-TIER',
+            `design/item-economy.json.records.${id}.shopTier`,
+            `Sold item "${id}" needs a shop tier.`,
+            'a shop tier',
+            null,
+          ),
+        );
+      }
+      if (row.vendor === null) {
+        issues.push(
+          validationIssue(
+            'ITEM-ECONOMY-VENDOR',
+            `design/item-economy.json.records.${id}.vendor`,
+            `Sold item "${id}" needs a vendor.`,
+            'a vendor',
+            null,
+          ),
+        );
+      }
+    } else {
+      if (row.buyPrice !== null || row.sellPrice !== null) {
+        issues.push(
+          validationIssue(
+            'ITEM-ECONOMY-PRICE',
+            `design/item-economy.json.records.${id}`,
+            `Item "${id}" is not sold and must not carry prices.`,
+            [null, null],
+            [row.buyPrice, row.sellPrice],
+          ),
+        );
+      }
+      if (row.shopTier !== null) {
+        issues.push(
+          validationIssue(
+            'ITEM-ECONOMY-SHOP-TIER',
+            `design/item-economy.json.records.${id}.shopTier`,
+            `Item "${id}" is not sold and must not carry a shop tier.`,
+            null,
+            row.shopTier,
+          ),
+        );
+      }
+      if (row.vendor !== null) {
+        issues.push(
+          validationIssue(
+            'ITEM-ECONOMY-VENDOR',
+            `design/item-economy.json.records.${id}.vendor`,
+            `Item "${id}" is not sold and must not carry a vendor.`,
+            null,
+            row.vendor,
+          ),
+        );
+      }
+    }
+  }
+  for (const id of itemIds) {
+    if (economyRecords[id] === undefined) {
+      issues.push(
+        validationIssue(
+          'ITEM-ECONOMY-MISSING',
+          `design/item-economy.json.records.${id}`,
+          `Canonical item "${id}" has no item-economy row.`,
+          'one item-economy row per item',
+          undefined,
+        ),
+      );
+    }
+  }
+  const obtainableHeld = itemIds.filter(
+    (id) =>
+      (itemRecords[id] as unknown as ItemRecord).holdable &&
+      economy[id]?.obtainable === true,
+  ).length;
+  if (obtainableHeld !== EXPECTED_ITEM_COUNT_CONTRACT.obtainableHeld) {
+    issues.push(
+      validationIssue(
+        'ITEM-COUNT-HELD-OBTAINABLE',
+        'design/item-economy.json.records',
+        `Expected ${EXPECTED_ITEM_COUNT_CONTRACT.obtainableHeld} obtainable held items, found ${obtainableHeld}.`,
+        EXPECTED_ITEM_COUNT_CONTRACT.obtainableHeld,
+        obtainableHeld,
+      ),
+    );
+  }
+
+  if (itemCrosswalk) {
+    const pokeapiCount = Object.values(itemCrosswalk).filter(
+      (entry) => entry.pokeapi !== undefined,
+    ).length;
+    if (pokeapiCount !== 321) {
+      issues.push(
+        validationIssue(
+          'ITEM-CROSSWALK-POKEAPI-COUNT',
+          'crosswalk/items.json.records',
+          `Expected 321 items with a PokeAPI source row, found ${pokeapiCount}.`,
+          321,
+          pokeapiCount,
+        ),
+      );
+    }
+    const showdownCount = Object.values(itemCrosswalk).filter(
+      (entry) => entry.showdown !== undefined,
+    ).length;
+    if (showdownCount !== 261) {
+      issues.push(
+        validationIssue(
+          'ITEM-CROSSWALK-SHOWDOWN-COUNT',
+          'crosswalk/items.json.records',
+          `Expected 261 items with a Showdown source row, found ${showdownCount}.`,
+          261,
+          showdownCount,
+        ),
+      );
+    }
+  }
+
+  for (const id of itemIds) {
+    const item = itemRecords[id] as unknown as ItemRecord;
+    const design = designById.get(id);
+    const crosswalkEntry = itemCrosswalk?.[id];
+    const isHeldRole = design?.roles.includes('held') ?? item.holdable;
+    if (isHeldRole) {
+      if (item.behavior.kind !== 'handler') {
+        issues.push(
+          validationIssue(
+            'ITEM-HANDLER-MISSING',
+            `canonical/items.json.records.${id}.behavior`,
+            `Held item "${id}" needs a handler id.`,
+            'a registered item handler',
+            item.behavior.kind,
+          ),
+        );
+      } else if (!HANDLER_REGISTRY.has('item', item.behavior.handlerId)) {
+        issues.push(
+          validationIssue(
+            'ITEM-HANDLER-UNREGISTERED',
+            `canonical/items.json.records.${id}.behavior.handlerId`,
+            `Held item "${id}" handler "${item.behavior.handlerId}" is not declared in the code-owned handler registry.`,
+            'a registered item handler',
+            item.behavior.handlerId,
+          ),
+        );
+      }
+      if (crosswalkEntry?.showdown === undefined) {
+        issues.push(
+          validationIssue(
+            'ITEM-CROSSWALK-SHOWDOWN-MISSING',
+            `crosswalk/items.json.records.${id}.showdown`,
+            `Held item "${id}" needs a Showdown crosswalk key.`,
+            'a Showdown item key',
+            undefined,
+          ),
+        );
+      }
+    } else if (
+      item.behavior.kind === 'handler' &&
+      !HANDLER_REGISTRY.has('item', item.behavior.handlerId)
+    ) {
+      issues.push(
+        validationIssue(
+          'ITEM-HANDLER-UNREGISTERED',
+          `canonical/items.json.records.${id}.behavior.handlerId`,
+          `Item "${id}" handler "${item.behavior.handlerId}" is not declared in the code-owned handler registry.`,
+          'a registered item handler',
+          item.behavior.handlerId,
+        ),
+      );
+    }
+
+    if (design !== undefined) {
+      if (design.roles.includes('ball') && item.ball === undefined) {
+        issues.push(
+          validationIssue(
+            'ITEM-BALL-OVERLAY-MISSING',
+            `canonical/items.json.records.${id}.ball`,
+            `Ball item "${id}" is missing its catch modifiers.`,
+            'a ball overlay',
+            undefined,
+          ),
+        );
+      }
+      if (!design.roles.includes('ball') && item.ball !== undefined) {
+        issues.push(
+          validationIssue(
+            'ITEM-BALL-OVERLAY-UNEXPECTED',
+            `canonical/items.json.records.${id}.ball`,
+            `Item "${id}" carries ball modifiers without the ball role.`,
+            'no ball overlay',
+            id,
+          ),
+        );
+      }
+      if (design.roles.includes('tm') && item.tm === undefined) {
+        issues.push(
+          validationIssue(
+            'ITEM-TM-OVERLAY-MISSING',
+            `canonical/items.json.records.${id}.tm`,
+            `TM item "${id}" is missing its one-move overlay.`,
+            'a move overlay',
+            undefined,
+          ),
+        );
+      }
+      if (!design.roles.includes('tm') && item.tm !== undefined) {
+        issues.push(
+          validationIssue(
+            'ITEM-TM-OVERLAY-UNEXPECTED',
+            `canonical/items.json.records.${id}.tm`,
+            `Item "${id}" carries a TM overlay without the tm role.`,
+            'no TM overlay',
+            id,
+          ),
+        );
+      }
+    }
+
+    if (item.tm) {
+      const move = moveRecords[item.tm.moveId];
+      if (move === undefined) {
+        issues.push(
+          validationIssue(
+            'ITEM-TM-MOVE-UNKNOWN',
+            `canonical/items.json.records.${id}.tm.moveId`,
+            `TM "${id}" overlays move "${item.tm.moveId}" which is absent from the canonical move table.`,
+            'an in-scope move id',
+            item.tm.moveId,
+          ),
+        );
+      } else if (item.name !== `TM: ${String(move.name)}`) {
+        issues.push(
+          validationIssue(
+            'ITEM-TM-NAME',
+            `canonical/items.json.records.${id}.name`,
+            `TM "${id}" name must match its overlaid move name.`,
+            `TM: ${String(move.name)}`,
+            item.name,
+          ),
+        );
+      }
+    }
+
+    if (item.ball) {
+      if (!HANDLER_REGISTRY.has('item', item.ball.handlerId)) {
+        issues.push(
+          validationIssue(
+            'ITEM-HANDLER-UNREGISTERED',
+            `canonical/items.json.records.${id}.ball.handlerId`,
+            `Ball "${id}" handler "${item.ball.handlerId}" is not declared in the code-owned handler registry.`,
+            'a registered item handler',
+            item.ball.handlerId,
+          ),
+        );
+      }
+      if (crosswalkEntry?.showdown === undefined) {
+        issues.push(
+          validationIssue(
+            'ITEM-CROSSWALK-SHOWDOWN-MISSING',
+            `crosswalk/items.json.records.${id}.showdown`,
+            `Ball "${id}" needs a Showdown crosswalk key.`,
+            'a Showdown item key',
+            undefined,
+          ),
+        );
+      }
+    }
+  }
+
+  const beast = itemRecords['beast-ball'] as unknown as ItemRecord | undefined;
+  if (
+    !beast?.ball ||
+    beast.ball.baseMultiplier.kind !== 'fixed' ||
+    beast.ball.baseMultiplier.value !== 5
+  ) {
+    issues.push(
+      validationIssue(
+        'ITEM-BALL-BEAST-MODIFIER',
+        'canonical/items.json.records.beast-ball.ball.baseMultiplier',
+        'Beast Ball must carry its 5× Ultra Beast base multiplier.',
+        5,
+        beast?.ball?.baseMultiplier,
+      ),
+    );
+  }
+  if (!beast?.ball || beast.ball.ultraBeastModifier.kind !== 'none') {
+    issues.push(
+      validationIssue(
+        'ITEM-BALL-BEAST-MODIFIER',
+        'canonical/items.json.records.beast-ball.ball.ultraBeastModifier',
+        'Beast Ball has no Ultra Beast 0.1× penalty.',
+        'none',
+        beast?.ball?.ultraBeastModifier,
+      ),
+    );
+  }
+  const master = itemRecords['master-ball'] as unknown as ItemRecord | undefined;
+  if (
+    !master?.ball ||
+    master.ball.baseMultiplier.kind !== 'guaranteed' ||
+    master.ball.ultraBeastModifier.kind !== 'guaranteed'
+  ) {
+    issues.push(
+      validationIssue(
+        'ITEM-BALL-MASTER-MODIFIER',
+        'canonical/items.json.records.master-ball.ball',
+        'Master Ball must carry a guaranteed catch modifier.',
+        'guaranteed',
+        master?.ball,
+      ),
+    );
+  }
+  for (const id of ballItems) {
+    if (id === 'master-ball' || id === 'beast-ball') continue;
+    const ball = (itemRecords[id] as unknown as ItemRecord).ball!;
+    if (
+      ball.ultraBeastModifier.kind !== 'fixed' ||
+      ball.ultraBeastModifier.value !== 0.1
+    ) {
+      issues.push(
+        validationIssue(
+          'ITEM-BALL-ULTRA-BEAST-MODIFIER',
+          `canonical/items.json.records.${id}.ball.ultraBeastModifier`,
+          `Ball "${id}" must apply the 0.1× Ultra Beast penalty.`,
+          0.1,
+          ball.ultraBeastModifier,
+        ),
+      );
+    }
+  }
+
+  const masterEconomy = economy['master-ball'];
+  if (!masterEconomy || masterEconomy.sold) {
+    issues.push(
+      validationIssue(
+        'ITEM-BALL-MASTER-NOT-SOLD',
+        'design/item-economy.json.records.master-ball.sold',
+        'The Master Ball is never sold.',
+        false,
+        masterEconomy?.sold,
+      ),
+    );
+  }
+  const ballPrices: Readonly<Record<string, number>> = {
+    'fast-ball': 1000,
+    'friend-ball': 1000,
+    'heavy-ball': 1000,
+    'level-ball': 1000,
+    'love-ball': 1000,
+    'lure-ball': 1000,
+    'moon-ball': 1000,
+    'dream-ball': 3000,
+    'beast-ball': 5000,
+  };
+  for (const [id, expected] of Object.entries(ballPrices)) {
+    const row = economy[id];
+    if (!row || row.buyPrice !== expected) {
+      issues.push(
+        validationIssue(
+          'ITEM-BALL-PRICE',
+          `design/item-economy.json.records.${id}.buyPrice`,
+          `Ball "${id}" must have its accepted Poké Dollar price.`,
+          expected,
+          row?.buyPrice,
+        ),
+      );
+    }
+  }
+}
+
 function validateMergedRecordShapes(
   families: ReadonlyMap<string, FamilyRecords>,
   issues: ValidationIssue[],
@@ -1432,26 +2116,42 @@ function loadProductionContent(
     issues.push(...validateUpstreamLock(lock));
     issues.push(...validateMovesRequiredFiles(lock));
     issues.push(...validateAbilitiesRequiredFiles(lock));
+    issues.push(...validateItemsRequiredFiles(lock));
   }
 
   const canonical = loadCanonicalFamilies(contentDir, issues);
   applyOverrides(contentDir, canonical, issues);
-  const { designTypes, designMoves, designAbilities, battleRulesFamily } = loadDesign(
-    contentDir,
-    issues,
-  );
+  const {
+    designTypes,
+    designMoves,
+    designAbilities,
+    designItems,
+    designItemEconomy,
+    battleRulesFamily,
+    itemEconomyFamily,
+  } = loadDesign(contentDir, issues);
 
   const merged = new Map(canonical);
   if (battleRulesFamily) {
     merged.set(BASE_TABLE_FAMILY_IDS.battleRules, battleRulesFamily);
   }
+  if (itemEconomyFamily) {
+    merged.set(ITEM_ECONOMY_FAMILY_ID, itemEconomyFamily);
+  }
   for (const [familyId, family] of merged) families.set(familyId, family);
 
   validateMergedRecordShapes(families, issues);
 
+  let itemCrosswalk: Record<string, Record<string, unknown>> | null = null;
   for (const definition of CANONICAL_FAMILIES) {
     const records = merged.get(definition.family)?.records ?? {};
-    validateCanonicalCrosswalk(definition, records, contentDir, issues);
+    const crosswalk = validateCanonicalCrosswalk(
+      definition,
+      records,
+      contentDir,
+      issues,
+    );
+    if (definition.family === ITEM_FAMILY_ID) itemCrosswalk = crosswalk;
   }
   const rejectionReport = validateRejectionReport(
     contentDir,
@@ -1461,11 +2161,14 @@ function loadProductionContent(
     designMoves,
     merged.get(ABILITY_FAMILY_ID)?.records ?? {},
     designAbilities,
+    merged.get(ITEM_FAMILY_ID)?.records ?? {},
+    designItems,
     issues,
   );
   validateBaseTableFacts(families, designTypes, issues);
   validateMoveFacts(families, designMoves, issues);
   validateAbilityFacts(families, designAbilities, issues);
+  validateItemFacts(families, designItems, designItemEconomy, itemCrosswalk, issues);
 
   counts.types = Object.keys(merged.get(BASE_TABLE_FAMILY_IDS.types)?.records ?? {}).length;
   counts.typeChartRows = Object.keys(
@@ -1476,6 +2179,33 @@ function loadProductionContent(
   counts.abilities = Object.keys(
     merged.get(ABILITY_FAMILY_ID)?.records ?? {},
   ).length;
+  const itemRecords = merged.get(ITEM_FAMILY_ID)?.records ?? {};
+  const economyRecords = merged.get(ITEM_ECONOMY_FAMILY_ID)?.records ?? {};
+  const itemIds = Object.keys(itemRecords);
+  counts.items = itemIds.length;
+  counts.itemEconomyRows = Object.keys(economyRecords).length;
+  counts.heldItems = itemIds.filter(
+    (id) => (itemRecords[id] as unknown as ItemRecord).holdable,
+  ).length;
+  counts.obtainableHeldItems = itemIds.filter(
+    (id) =>
+      (itemRecords[id] as unknown as ItemRecord).holdable &&
+      (economyRecords[id] as unknown as ItemEconomyRecord | undefined)?.obtainable === true,
+  ).length;
+  counts.balls = itemIds.filter(
+    (id) => (itemRecords[id] as unknown as ItemRecord).ball !== undefined,
+  ).length;
+  counts.tms = itemIds.filter(
+    (id) => (itemRecords[id] as unknown as ItemRecord).tm !== undefined,
+  ).length;
+  const designItemRecords = designItems?.records ?? [];
+  counts.evolutionItems = designItemRecords.filter((entry) =>
+    entry.roles.includes('evolution'),
+  ).length;
+  counts.formChangeItems = designItemRecords.filter((entry) =>
+    entry.roles.includes('form_change'),
+  ).length;
+  counts.mints = designItemRecords.filter((entry) => entry.roles.includes('nature')).length;
   counts.battleRules = Object.keys(
     merged.get(BASE_TABLE_FAMILY_IDS.battleRules)?.records ?? {},
   ).length;
@@ -1508,6 +2238,8 @@ function loadProductionContent(
     designTypes,
     designMoves,
     designAbilities,
+    designItems,
+    designItemEconomy,
   };
 }
 

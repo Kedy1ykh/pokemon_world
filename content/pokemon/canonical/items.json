@@ -1,0 +1,6714 @@
+{
+  "family": "items",
+  "records": {
+    "ability-capsule": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "ability-capsule",
+      "name": "Ability Capsule"
+    },
+    "ability-patch": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "ability-patch",
+      "name": "Ability Patch"
+    },
+    "ability-shield": {
+      "behavior": {
+        "handlerId": "ability-shield",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "ability-shield",
+      "name": "Ability Shield"
+    },
+    "absorb-bulb": {
+      "behavior": {
+        "handlerId": "absorb-bulb",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "absorb-bulb",
+      "name": "Absorb Bulb"
+    },
+    "adamant-crystal": {
+      "behavior": {
+        "handlerId": "adamant-crystal",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "adamant-crystal",
+      "name": "Adamant Crystal"
+    },
+    "adamant-mint": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "adamant-mint",
+      "name": "Adamant Mint"
+    },
+    "adamant-orb": {
+      "behavior": {
+        "handlerId": "adamant-orb",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "adamant-orb",
+      "name": "Adamant Orb"
+    },
+    "adrenaline-orb": {
+      "behavior": {
+        "handlerId": "adrenaline-orb",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "adrenaline-orb",
+      "name": "Adrenaline Orb"
+    },
+    "aguav-berry": {
+      "behavior": {
+        "handlerId": "aguav-berry",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "aguav-berry",
+      "name": "Aguav Berry"
+    },
+    "air-balloon": {
+      "behavior": {
+        "handlerId": "air-balloon",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "air-balloon",
+      "name": "Air Balloon"
+    },
+    "antidote": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "antidote",
+      "name": "Antidote"
+    },
+    "apicot-berry": {
+      "behavior": {
+        "handlerId": "apicot-berry",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "apicot-berry",
+      "name": "Apicot Berry"
+    },
+    "aspear-berry": {
+      "behavior": {
+        "handlerId": "aspear-berry",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "aspear-berry",
+      "name": "Aspear Berry"
+    },
+    "assault-vest": {
+      "behavior": {
+        "handlerId": "assault-vest",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "assault-vest",
+      "name": "Assault Vest"
+    },
+    "auspicious-armor": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "auspicious-armor",
+      "name": "Auspicious Armor"
+    },
+    "awakening": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "awakening",
+      "name": "Awakening"
+    },
+    "babiri-berry": {
+      "behavior": {
+        "handlerId": "babiri-berry",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "babiri-berry",
+      "name": "Babiri Berry"
+    },
+    "beast-ball": {
+      "ball": {
+        "baseMultiplier": {
+          "kind": "fixed",
+          "value": 5
+        },
+        "condition": "target is an Ultra Beast; 0.1× otherwise",
+        "handlerId": "beast-ball",
+        "ultraBeastModifier": {
+          "kind": "none"
+        }
+      },
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "beast-ball",
+      "name": "Beast Ball"
+    },
+    "big-root": {
+      "behavior": {
+        "handlerId": "big-root",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "big-root",
+      "name": "Big Root"
+    },
+    "binding-band": {
+      "behavior": {
+        "handlerId": "binding-band",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "binding-band",
+      "name": "Binding Band"
+    },
+    "black-augurite": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "black-augurite",
+      "name": "Black Augurite"
+    },
+    "black-belt": {
+      "behavior": {
+        "handlerId": "black-belt",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "black-belt",
+      "name": "Black Belt"
+    },
+    "black-glasses": {
+      "behavior": {
+        "handlerId": "black-glasses",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "black-glasses",
+      "name": "Black Glasses"
+    },
+    "black-sludge": {
+      "behavior": {
+        "handlerId": "black-sludge",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "black-sludge",
+      "name": "Black Sludge"
+    },
+    "blunder-policy": {
+      "behavior": {
+        "handlerId": "blunder-policy",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "blunder-policy",
+      "name": "Blunder Policy"
+    },
+    "bold-mint": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "bold-mint",
+      "name": "Bold Mint"
+    },
+    "booster-energy": {
+      "behavior": {
+        "handlerId": "booster-energy",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "booster-energy",
+      "name": "Booster Energy"
+    },
+    "brave-mint": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "brave-mint",
+      "name": "Brave Mint"
+    },
+    "bright-powder": {
+      "behavior": {
+        "handlerId": "bright-powder",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "bright-powder",
+      "name": "Bright Powder"
+    },
+    "bug-memory": {
+      "behavior": {
+        "handlerId": "bug-memory",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "bug-memory",
+      "name": "Bug Memory"
+    },
+    "burn-drive": {
+      "behavior": {
+        "handlerId": "burn-drive",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "burn-drive",
+      "name": "Burn Drive"
+    },
+    "burn-heal": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "burn-heal",
+      "name": "Burn Heal"
+    },
+    "calm-mint": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "calm-mint",
+      "name": "Calm Mint"
+    },
+    "careful-mint": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "careful-mint",
+      "name": "Careful Mint"
+    },
+    "cell-battery": {
+      "behavior": {
+        "handlerId": "cell-battery",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "cell-battery",
+      "name": "Cell Battery"
+    },
+    "charcoal": {
+      "behavior": {
+        "handlerId": "charcoal",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "charcoal",
+      "name": "Charcoal"
+    },
+    "charti-berry": {
+      "behavior": {
+        "handlerId": "charti-berry",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "charti-berry",
+      "name": "Charti Berry"
+    },
+    "cheri-berry": {
+      "behavior": {
+        "handlerId": "cheri-berry",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "cheri-berry",
+      "name": "Cheri Berry"
+    },
+    "chesto-berry": {
+      "behavior": {
+        "handlerId": "chesto-berry",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "chesto-berry",
+      "name": "Chesto Berry"
+    },
+    "chilan-berry": {
+      "behavior": {
+        "handlerId": "chilan-berry",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "chilan-berry",
+      "name": "Chilan Berry"
+    },
+    "chill-drive": {
+      "behavior": {
+        "handlerId": "chill-drive",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "chill-drive",
+      "name": "Chill Drive"
+    },
+    "choice-band": {
+      "behavior": {
+        "handlerId": "choice-band",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "choice-band",
+      "name": "Choice Band"
+    },
+    "choice-scarf": {
+      "behavior": {
+        "handlerId": "choice-scarf",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "choice-scarf",
+      "name": "Choice Scarf"
+    },
+    "choice-specs": {
+      "behavior": {
+        "handlerId": "choice-specs",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "choice-specs",
+      "name": "Choice Specs"
+    },
+    "chople-berry": {
+      "behavior": {
+        "handlerId": "chople-berry",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "chople-berry",
+      "name": "Chople Berry"
+    },
+    "clear-amulet": {
+      "behavior": {
+        "handlerId": "clear-amulet",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "clear-amulet",
+      "name": "Clear Amulet"
+    },
+    "coba-berry": {
+      "behavior": {
+        "handlerId": "coba-berry",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "coba-berry",
+      "name": "Coba Berry"
+    },
+    "colbur-berry": {
+      "behavior": {
+        "handlerId": "colbur-berry",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "colbur-berry",
+      "name": "Colbur Berry"
+    },
+    "cornerstone-mask": {
+      "behavior": {
+        "handlerId": "cornerstone-mask",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "cornerstone-mask",
+      "name": "Cornerstone Mask"
+    },
+    "covert-cloak": {
+      "behavior": {
+        "handlerId": "covert-cloak",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "covert-cloak",
+      "name": "Covert Cloak"
+    },
+    "cracked-pot": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "cracked-pot",
+      "name": "Cracked Pot"
+    },
+    "custap-berry": {
+      "behavior": {
+        "handlerId": "custap-berry",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "custap-berry",
+      "name": "Custap Berry"
+    },
+    "damp-rock": {
+      "behavior": {
+        "handlerId": "damp-rock",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "damp-rock",
+      "name": "Damp Rock"
+    },
+    "dark-memory": {
+      "behavior": {
+        "handlerId": "dark-memory",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "dark-memory",
+      "name": "Dark Memory"
+    },
+    "dawn-stone": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "dawn-stone",
+      "name": "Dawn Stone"
+    },
+    "deep-sea-scale": {
+      "behavior": {
+        "handlerId": "deep-sea-scale",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "deep-sea-scale",
+      "name": "Deep Sea Scale"
+    },
+    "deep-sea-tooth": {
+      "behavior": {
+        "handlerId": "deep-sea-tooth",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "deep-sea-tooth",
+      "name": "Deep Sea Tooth"
+    },
+    "destiny-knot": {
+      "behavior": {
+        "handlerId": "destiny-knot",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "destiny-knot",
+      "name": "Destiny Knot"
+    },
+    "dire-hit": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "dire-hit",
+      "name": "Dire Hit"
+    },
+    "dive-ball": {
+      "ball": {
+        "baseMultiplier": {
+          "kind": "fixed",
+          "value": 3.5
+        },
+        "condition": "water encounter (swim/surf/dive/underwater); 1× otherwise",
+        "handlerId": "dive-ball",
+        "ultraBeastModifier": {
+          "kind": "fixed",
+          "value": 0.1
+        }
+      },
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "dive-ball",
+      "name": "Dive Ball"
+    },
+    "douse-drive": {
+      "behavior": {
+        "handlerId": "douse-drive",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "douse-drive",
+      "name": "Douse Drive"
+    },
+    "draco-plate": {
+      "behavior": {
+        "handlerId": "draco-plate",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "draco-plate",
+      "name": "Draco Plate"
+    },
+    "dragon-fang": {
+      "behavior": {
+        "handlerId": "dragon-fang",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "dragon-fang",
+      "name": "Dragon Fang"
+    },
+    "dragon-memory": {
+      "behavior": {
+        "handlerId": "dragon-memory",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "dragon-memory",
+      "name": "Dragon Memory"
+    },
+    "dragon-scale": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "dragon-scale",
+      "name": "Dragon Scale"
+    },
+    "dread-plate": {
+      "behavior": {
+        "handlerId": "dread-plate",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "dread-plate",
+      "name": "Dread Plate"
+    },
+    "dream-ball": {
+      "ball": {
+        "baseMultiplier": {
+          "kind": "fixed",
+          "value": 4
+        },
+        "condition": "target is asleep or drowsy; 1× otherwise",
+        "handlerId": "dream-ball",
+        "ultraBeastModifier": {
+          "kind": "fixed",
+          "value": 0.1
+        }
+      },
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "dream-ball",
+      "name": "Dream Ball"
+    },
+    "dubious-disc": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "dubious-disc",
+      "name": "Dubious Disc"
+    },
+    "dusk-ball": {
+      "ball": {
+        "baseMultiplier": {
+          "kind": "fixed",
+          "value": 3
+        },
+        "condition": "in a cave/underground habitat or at night (dusk or night); 1× otherwise",
+        "handlerId": "dusk-ball",
+        "ultraBeastModifier": {
+          "kind": "fixed",
+          "value": 0.1
+        }
+      },
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "dusk-ball",
+      "name": "Dusk Ball"
+    },
+    "dusk-stone": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "dusk-stone",
+      "name": "Dusk Stone"
+    },
+    "earth-plate": {
+      "behavior": {
+        "handlerId": "earth-plate",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "earth-plate",
+      "name": "Earth Plate"
+    },
+    "eject-button": {
+      "behavior": {
+        "handlerId": "eject-button",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "eject-button",
+      "name": "Eject Button"
+    },
+    "eject-pack": {
+      "behavior": {
+        "handlerId": "eject-pack",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "eject-pack",
+      "name": "Eject Pack"
+    },
+    "electirizer": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "electirizer",
+      "name": "Electirizer"
+    },
+    "electric-memory": {
+      "behavior": {
+        "handlerId": "electric-memory",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "electric-memory",
+      "name": "Electric Memory"
+    },
+    "electric-seed": {
+      "behavior": {
+        "handlerId": "electric-seed",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "electric-seed",
+      "name": "Electric Seed"
+    },
+    "elixir": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "elixir",
+      "name": "Elixir"
+    },
+    "enigma-berry": {
+      "behavior": {
+        "handlerId": "enigma-berry",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "enigma-berry",
+      "name": "Enigma Berry"
+    },
+    "ether": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "ether",
+      "name": "Ether"
+    },
+    "everstone": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "everstone",
+      "name": "Everstone"
+    },
+    "eviolite": {
+      "behavior": {
+        "handlerId": "eviolite",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "eviolite",
+      "name": "Eviolite"
+    },
+    "expert-belt": {
+      "behavior": {
+        "handlerId": "expert-belt",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "expert-belt",
+      "name": "Expert Belt"
+    },
+    "fairy-feather": {
+      "behavior": {
+        "handlerId": "fairy-feather",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "fairy-feather",
+      "name": "Fairy Feather"
+    },
+    "fairy-memory": {
+      "behavior": {
+        "handlerId": "fairy-memory",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "fairy-memory",
+      "name": "Fairy Memory"
+    },
+    "fast-ball": {
+      "ball": {
+        "baseMultiplier": {
+          "kind": "fixed",
+          "value": 4
+        },
+        "condition": "target base Speed ≥ 100; 1× otherwise",
+        "handlerId": "fast-ball",
+        "ultraBeastModifier": {
+          "kind": "fixed",
+          "value": 0.1
+        }
+      },
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "fast-ball",
+      "name": "Fast Ball"
+    },
+    "fighting-memory": {
+      "behavior": {
+        "handlerId": "fighting-memory",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "fighting-memory",
+      "name": "Fighting Memory"
+    },
+    "figy-berry": {
+      "behavior": {
+        "handlerId": "figy-berry",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "figy-berry",
+      "name": "Figy Berry"
+    },
+    "fire-memory": {
+      "behavior": {
+        "handlerId": "fire-memory",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "fire-memory",
+      "name": "Fire Memory"
+    },
+    "fire-stone": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "fire-stone",
+      "name": "Fire Stone"
+    },
+    "fist-plate": {
+      "behavior": {
+        "handlerId": "fist-plate",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "fist-plate",
+      "name": "Fist Plate"
+    },
+    "flame-orb": {
+      "behavior": {
+        "handlerId": "flame-orb",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "flame-orb",
+      "name": "Flame Orb"
+    },
+    "flame-plate": {
+      "behavior": {
+        "handlerId": "flame-plate",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "flame-plate",
+      "name": "Flame Plate"
+    },
+    "float-stone": {
+      "behavior": {
+        "handlerId": "float-stone",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "float-stone",
+      "name": "Float Stone"
+    },
+    "flying-memory": {
+      "behavior": {
+        "handlerId": "flying-memory",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "flying-memory",
+      "name": "Flying Memory"
+    },
+    "focus-band": {
+      "behavior": {
+        "handlerId": "focus-band",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "focus-band",
+      "name": "Focus Band"
+    },
+    "focus-sash": {
+      "behavior": {
+        "handlerId": "focus-sash",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "focus-sash",
+      "name": "Focus Sash"
+    },
+    "friend-ball": {
+      "ball": {
+        "baseMultiplier": {
+          "kind": "fixed",
+          "value": 1
+        },
+        "condition": null,
+        "handlerId": "friend-ball",
+        "ultraBeastModifier": {
+          "kind": "fixed",
+          "value": 0.1
+        }
+      },
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "friend-ball",
+      "name": "Friend Ball"
+    },
+    "full-heal": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "full-heal",
+      "name": "Full Heal"
+    },
+    "full-restore": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "full-restore",
+      "name": "Full Restore"
+    },
+    "galarica-cuff": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "galarica-cuff",
+      "name": "Galarica Cuff"
+    },
+    "galarica-wreath": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "galarica-wreath",
+      "name": "Galarica Wreath"
+    },
+    "ganlon-berry": {
+      "behavior": {
+        "handlerId": "ganlon-berry",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "ganlon-berry",
+      "name": "Ganlon Berry"
+    },
+    "gentle-mint": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "gentle-mint",
+      "name": "Gentle Mint"
+    },
+    "ghost-memory": {
+      "behavior": {
+        "handlerId": "ghost-memory",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "ghost-memory",
+      "name": "Ghost Memory"
+    },
+    "gimmighoul-coin": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "gimmighoul-coin",
+      "name": "Gimmighoul Coin"
+    },
+    "gracidea": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "gracidea",
+      "name": "Gracidea"
+    },
+    "grass-memory": {
+      "behavior": {
+        "handlerId": "grass-memory",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "grass-memory",
+      "name": "Grass Memory"
+    },
+    "grassy-seed": {
+      "behavior": {
+        "handlerId": "grassy-seed",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "grassy-seed",
+      "name": "Grassy Seed"
+    },
+    "great-ball": {
+      "ball": {
+        "baseMultiplier": {
+          "kind": "fixed",
+          "value": 1.5
+        },
+        "condition": null,
+        "handlerId": "great-ball",
+        "ultraBeastModifier": {
+          "kind": "fixed",
+          "value": 0.1
+        }
+      },
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "great-ball",
+      "name": "Great Ball"
+    },
+    "grip-claw": {
+      "behavior": {
+        "handlerId": "grip-claw",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "grip-claw",
+      "name": "Grip Claw"
+    },
+    "griseous-core": {
+      "behavior": {
+        "handlerId": "griseous-core",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "griseous-core",
+      "name": "Griseous Core"
+    },
+    "griseous-orb": {
+      "behavior": {
+        "handlerId": "griseous-orb",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "griseous-orb",
+      "name": "Griseous Orb"
+    },
+    "ground-memory": {
+      "behavior": {
+        "handlerId": "ground-memory",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "ground-memory",
+      "name": "Ground Memory"
+    },
+    "guard-spec": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "guard-spec",
+      "name": "Guard Spec."
+    },
+    "haban-berry": {
+      "behavior": {
+        "handlerId": "haban-berry",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "haban-berry",
+      "name": "Haban Berry"
+    },
+    "hard-stone": {
+      "behavior": {
+        "handlerId": "hard-stone",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "hard-stone",
+      "name": "Hard Stone"
+    },
+    "hasty-mint": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "hasty-mint",
+      "name": "Hasty Mint"
+    },
+    "heal-ball": {
+      "ball": {
+        "baseMultiplier": {
+          "kind": "fixed",
+          "value": 1
+        },
+        "condition": null,
+        "handlerId": "heal-ball",
+        "ultraBeastModifier": {
+          "kind": "fixed",
+          "value": 0.1
+        }
+      },
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "heal-ball",
+      "name": "Heal Ball"
+    },
+    "hearthflame-mask": {
+      "behavior": {
+        "handlerId": "hearthflame-mask",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "hearthflame-mask",
+      "name": "Hearthflame Mask"
+    },
+    "heat-rock": {
+      "behavior": {
+        "handlerId": "heat-rock",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "heat-rock",
+      "name": "Heat Rock"
+    },
+    "heavy-ball": {
+      "ball": {
+        "baseMultiplier": {
+          "kind": "formula",
+          "rule": "additive to catch rate: −20 / 0 / +20 / +30"
+        },
+        "condition": "−20 if target ≤99.9 kg; 0 if 100.0–199.9 kg; +20 if 200.0–299.9 kg; +30 if ≥300.0 kg",
+        "handlerId": "heavy-ball",
+        "ultraBeastModifier": {
+          "kind": "fixed",
+          "value": 0.1
+        }
+      },
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "heavy-ball",
+      "name": "Heavy Ball"
+    },
+    "heavy-duty-boots": {
+      "behavior": {
+        "handlerId": "heavy-duty-boots",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "heavy-duty-boots",
+      "name": "Heavy-Duty Boots"
+    },
+    "hyper-potion": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "hyper-potion",
+      "name": "Hyper Potion"
+    },
+    "iapapa-berry": {
+      "behavior": {
+        "handlerId": "iapapa-berry",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "iapapa-berry",
+      "name": "Iapapa Berry"
+    },
+    "ice-heal": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "ice-heal",
+      "name": "Ice Heal"
+    },
+    "ice-memory": {
+      "behavior": {
+        "handlerId": "ice-memory",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "ice-memory",
+      "name": "Ice Memory"
+    },
+    "ice-stone": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "ice-stone",
+      "name": "Ice Stone"
+    },
+    "icicle-plate": {
+      "behavior": {
+        "handlerId": "icicle-plate",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "icicle-plate",
+      "name": "Icicle Plate"
+    },
+    "icy-rock": {
+      "behavior": {
+        "handlerId": "icy-rock",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "icy-rock",
+      "name": "Icy Rock"
+    },
+    "impish-mint": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "impish-mint",
+      "name": "Impish Mint"
+    },
+    "insect-plate": {
+      "behavior": {
+        "handlerId": "insect-plate",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "insect-plate",
+      "name": "Insect Plate"
+    },
+    "iron-ball": {
+      "behavior": {
+        "handlerId": "iron-ball",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "iron-ball",
+      "name": "Iron Ball"
+    },
+    "iron-plate": {
+      "behavior": {
+        "handlerId": "iron-plate",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "iron-plate",
+      "name": "Iron Plate"
+    },
+    "jaboca-berry": {
+      "behavior": {
+        "handlerId": "jaboca-berry",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "jaboca-berry",
+      "name": "Jaboca Berry"
+    },
+    "jolly-mint": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "jolly-mint",
+      "name": "Jolly Mint"
+    },
+    "kasib-berry": {
+      "behavior": {
+        "handlerId": "kasib-berry",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "kasib-berry",
+      "name": "Kasib Berry"
+    },
+    "kebia-berry": {
+      "behavior": {
+        "handlerId": "kebia-berry",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "kebia-berry",
+      "name": "Kebia Berry"
+    },
+    "kee-berry": {
+      "behavior": {
+        "handlerId": "kee-berry",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "kee-berry",
+      "name": "Kee Berry"
+    },
+    "kings-rock": {
+      "behavior": {
+        "handlerId": "kings-rock",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "kings-rock",
+      "name": "King’s Rock"
+    },
+    "lagging-tail": {
+      "behavior": {
+        "handlerId": "lagging-tail",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "lagging-tail",
+      "name": "Lagging Tail"
+    },
+    "lansat-berry": {
+      "behavior": {
+        "handlerId": "lansat-berry",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "lansat-berry",
+      "name": "Lansat Berry"
+    },
+    "lax-mint": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "lax-mint",
+      "name": "Lax Mint"
+    },
+    "leaf-stone": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "leaf-stone",
+      "name": "Leaf Stone"
+    },
+    "leftovers": {
+      "behavior": {
+        "handlerId": "leftovers",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "leftovers",
+      "name": "Leftovers"
+    },
+    "leppa-berry": {
+      "behavior": {
+        "handlerId": "leppa-berry",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "leppa-berry",
+      "name": "Leppa Berry"
+    },
+    "level-ball": {
+      "ball": {
+        "baseMultiplier": {
+          "kind": "formula",
+          "rule": "1× / 2× / 4× / 8×"
+        },
+        "condition": "1× if player level ≤ wild; 2× if player > wild but < 2× wild; 4× if ≥2× but <4× wild; 8× if ≥4× wild",
+        "handlerId": "level-ball",
+        "ultraBeastModifier": {
+          "kind": "fixed",
+          "value": 0.1
+        }
+      },
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "level-ball",
+      "name": "Level Ball"
+    },
+    "liechi-berry": {
+      "behavior": {
+        "handlerId": "liechi-berry",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "liechi-berry",
+      "name": "Liechi Berry"
+    },
+    "life-orb": {
+      "behavior": {
+        "handlerId": "life-orb",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "life-orb",
+      "name": "Life Orb"
+    },
+    "light-ball": {
+      "behavior": {
+        "handlerId": "light-ball",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "light-ball",
+      "name": "Light Ball"
+    },
+    "light-clay": {
+      "behavior": {
+        "handlerId": "light-clay",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "light-clay",
+      "name": "Light Clay"
+    },
+    "linking-cord": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "linking-cord",
+      "name": "Linking Cord"
+    },
+    "loaded-dice": {
+      "behavior": {
+        "handlerId": "loaded-dice",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "loaded-dice",
+      "name": "Loaded Dice"
+    },
+    "lonely-mint": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "lonely-mint",
+      "name": "Lonely Mint"
+    },
+    "love-ball": {
+      "ball": {
+        "baseMultiplier": {
+          "kind": "fixed",
+          "value": 8
+        },
+        "condition": "same species and opposite gender of the player’s active Pokémon; 1× otherwise",
+        "handlerId": "love-ball",
+        "ultraBeastModifier": {
+          "kind": "fixed",
+          "value": 0.1
+        }
+      },
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "love-ball",
+      "name": "Love Ball"
+    },
+    "lucky-punch": {
+      "behavior": {
+        "handlerId": "lucky-punch",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "lucky-punch",
+      "name": "Lucky Punch"
+    },
+    "lum-berry": {
+      "behavior": {
+        "handlerId": "lum-berry",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "lum-berry",
+      "name": "Lum Berry"
+    },
+    "luminous-moss": {
+      "behavior": {
+        "handlerId": "luminous-moss",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "luminous-moss",
+      "name": "Luminous Moss"
+    },
+    "lure-ball": {
+      "ball": {
+        "baseMultiplier": {
+          "kind": "fixed",
+          "value": 4
+        },
+        "condition": "target is on or in water (Gen IX); 1× otherwise",
+        "handlerId": "lure-ball",
+        "ultraBeastModifier": {
+          "kind": "fixed",
+          "value": 0.1
+        }
+      },
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "lure-ball",
+      "name": "Lure Ball"
+    },
+    "lustrous-globe": {
+      "behavior": {
+        "handlerId": "lustrous-globe",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "lustrous-globe",
+      "name": "Lustrous Globe"
+    },
+    "lustrous-orb": {
+      "behavior": {
+        "handlerId": "lustrous-orb",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "lustrous-orb",
+      "name": "Lustrous Orb"
+    },
+    "luxury-ball": {
+      "ball": {
+        "baseMultiplier": {
+          "kind": "fixed",
+          "value": 1
+        },
+        "condition": null,
+        "handlerId": "luxury-ball",
+        "ultraBeastModifier": {
+          "kind": "fixed",
+          "value": 0.1
+        }
+      },
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "luxury-ball",
+      "name": "Luxury Ball"
+    },
+    "magmarizer": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "magmarizer",
+      "name": "Magmarizer"
+    },
+    "magnet": {
+      "behavior": {
+        "handlerId": "magnet",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "magnet",
+      "name": "Magnet"
+    },
+    "mago-berry": {
+      "behavior": {
+        "handlerId": "mago-berry",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "mago-berry",
+      "name": "Mago Berry"
+    },
+    "malicious-armor": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "malicious-armor",
+      "name": "Malicious Armor"
+    },
+    "maranga-berry": {
+      "behavior": {
+        "handlerId": "maranga-berry",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "maranga-berry",
+      "name": "Maranga Berry"
+    },
+    "master-ball": {
+      "ball": {
+        "baseMultiplier": {
+          "kind": "guaranteed"
+        },
+        "condition": null,
+        "handlerId": "master-ball",
+        "ultraBeastModifier": {
+          "kind": "guaranteed"
+        }
+      },
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "master-ball",
+      "name": "Master Ball"
+    },
+    "max-elixir": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "max-elixir",
+      "name": "Max Elixir"
+    },
+    "max-ether": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "max-ether",
+      "name": "Max Ether"
+    },
+    "max-potion": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "max-potion",
+      "name": "Max Potion"
+    },
+    "max-revive": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "max-revive",
+      "name": "Max Revive"
+    },
+    "meadow-plate": {
+      "behavior": {
+        "handlerId": "meadow-plate",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "meadow-plate",
+      "name": "Meadow Plate"
+    },
+    "meltan-candy": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "meltan-candy",
+      "name": "Meltan Candy"
+    },
+    "mental-herb": {
+      "behavior": {
+        "handlerId": "mental-herb",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "mental-herb",
+      "name": "Mental Herb"
+    },
+    "metal-alloy": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "metal-alloy",
+      "name": "Metal Alloy"
+    },
+    "metal-coat": {
+      "behavior": {
+        "handlerId": "metal-coat",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "metal-coat",
+      "name": "Metal Coat"
+    },
+    "metal-powder": {
+      "behavior": {
+        "handlerId": "metal-powder",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "metal-powder",
+      "name": "Metal Powder"
+    },
+    "meteorite": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "meteorite",
+      "name": "Meteorite"
+    },
+    "metronome": {
+      "behavior": {
+        "handlerId": "metronome",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "metronome",
+      "name": "Metronome"
+    },
+    "micle-berry": {
+      "behavior": {
+        "handlerId": "micle-berry",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "micle-berry",
+      "name": "Micle Berry"
+    },
+    "mild-mint": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "mild-mint",
+      "name": "Mild Mint"
+    },
+    "mind-plate": {
+      "behavior": {
+        "handlerId": "mind-plate",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "mind-plate",
+      "name": "Mind Plate"
+    },
+    "miracle-seed": {
+      "behavior": {
+        "handlerId": "miracle-seed",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "miracle-seed",
+      "name": "Miracle Seed"
+    },
+    "mirror-herb": {
+      "behavior": {
+        "handlerId": "mirror-herb",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "mirror-herb",
+      "name": "Mirror Herb"
+    },
+    "misty-seed": {
+      "behavior": {
+        "handlerId": "misty-seed",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "misty-seed",
+      "name": "Misty Seed"
+    },
+    "modest-mint": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "modest-mint",
+      "name": "Modest Mint"
+    },
+    "moon-ball": {
+      "ball": {
+        "baseMultiplier": {
+          "kind": "fixed",
+          "value": 4
+        },
+        "condition": "target evolves using a Moon Stone; 1× otherwise",
+        "handlerId": "moon-ball",
+        "ultraBeastModifier": {
+          "kind": "fixed",
+          "value": 0.1
+        }
+      },
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "moon-ball",
+      "name": "Moon Ball"
+    },
+    "moon-stone": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "moon-stone",
+      "name": "Moon Stone"
+    },
+    "muscle-band": {
+      "behavior": {
+        "handlerId": "muscle-band",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "muscle-band",
+      "name": "Muscle Band"
+    },
+    "mystic-water": {
+      "behavior": {
+        "handlerId": "mystic-water",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "mystic-water",
+      "name": "Mystic Water"
+    },
+    "naive-mint": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "naive-mint",
+      "name": "Naive Mint"
+    },
+    "naughty-mint": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "naughty-mint",
+      "name": "Naughty Mint"
+    },
+    "nest-ball": {
+      "ball": {
+        "baseMultiplier": {
+          "kind": "formula",
+          "rule": "((41 − target level) ÷ 10)×"
+        },
+        "condition": "target level 1–29; 1× otherwise",
+        "handlerId": "nest-ball",
+        "ultraBeastModifier": {
+          "kind": "fixed",
+          "value": 0.1
+        }
+      },
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "nest-ball",
+      "name": "Nest Ball"
+    },
+    "net-ball": {
+      "ball": {
+        "baseMultiplier": {
+          "kind": "fixed",
+          "value": 3.5
+        },
+        "condition": "target is Water- or Bug-type; 1× otherwise",
+        "handlerId": "net-ball",
+        "ultraBeastModifier": {
+          "kind": "fixed",
+          "value": 0.1
+        }
+      },
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "net-ball",
+      "name": "Net Ball"
+    },
+    "never-melt-ice": {
+      "behavior": {
+        "handlerId": "never-melt-ice",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "never-melt-ice",
+      "name": "Never-Melt Ice"
+    },
+    "normal-gem": {
+      "behavior": {
+        "handlerId": "normal-gem",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "normal-gem",
+      "name": "Normal Gem"
+    },
+    "occa-berry": {
+      "behavior": {
+        "handlerId": "occa-berry",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "occa-berry",
+      "name": "Occa Berry"
+    },
+    "old-stick": {
+      "behavior": {
+        "handlerId": "old-stick",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "old-stick",
+      "name": "Stick"
+    },
+    "oran-berry": {
+      "behavior": {
+        "handlerId": "oran-berry",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "oran-berry",
+      "name": "Oran Berry"
+    },
+    "oricorio-nectar": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "oricorio-nectar",
+      "name": "Oricorio Nectar"
+    },
+    "oval-stone": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "oval-stone",
+      "name": "Oval Stone"
+    },
+    "paralyze-heal": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "paralyze-heal",
+      "name": "Paralyze Heal"
+    },
+    "passho-berry": {
+      "behavior": {
+        "handlerId": "passho-berry",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "passho-berry",
+      "name": "Passho Berry"
+    },
+    "payapa-berry": {
+      "behavior": {
+        "handlerId": "payapa-berry",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "payapa-berry",
+      "name": "Payapa Berry"
+    },
+    "peat-block": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "peat-block",
+      "name": "Peat Block"
+    },
+    "pecha-berry": {
+      "behavior": {
+        "handlerId": "pecha-berry",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "pecha-berry",
+      "name": "Pecha Berry"
+    },
+    "persim-berry": {
+      "behavior": {
+        "handlerId": "persim-berry",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "persim-berry",
+      "name": "Persim Berry"
+    },
+    "petaya-berry": {
+      "behavior": {
+        "handlerId": "petaya-berry",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "petaya-berry",
+      "name": "Petaya Berry"
+    },
+    "pixie-plate": {
+      "behavior": {
+        "handlerId": "pixie-plate",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "pixie-plate",
+      "name": "Pixie Plate"
+    },
+    "poison-barb": {
+      "behavior": {
+        "handlerId": "poison-barb",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "poison-barb",
+      "name": "Poison Barb"
+    },
+    "poison-memory": {
+      "behavior": {
+        "handlerId": "poison-memory",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "poison-memory",
+      "name": "Poison Memory"
+    },
+    "poke-ball": {
+      "ball": {
+        "baseMultiplier": {
+          "kind": "fixed",
+          "value": 1
+        },
+        "condition": null,
+        "handlerId": "poke-ball",
+        "ultraBeastModifier": {
+          "kind": "fixed",
+          "value": 0.1
+        }
+      },
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "poke-ball",
+      "name": "Poké Ball"
+    },
+    "potion": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "potion",
+      "name": "Potion"
+    },
+    "power-anklet": {
+      "behavior": {
+        "handlerId": "power-anklet",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "power-anklet",
+      "name": "Power Anklet"
+    },
+    "power-band": {
+      "behavior": {
+        "handlerId": "power-band",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "power-band",
+      "name": "Power Band"
+    },
+    "power-belt": {
+      "behavior": {
+        "handlerId": "power-belt",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "power-belt",
+      "name": "Power Belt"
+    },
+    "power-bracer": {
+      "behavior": {
+        "handlerId": "power-bracer",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "power-bracer",
+      "name": "Power Bracer"
+    },
+    "power-herb": {
+      "behavior": {
+        "handlerId": "power-herb",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "power-herb",
+      "name": "Power Herb"
+    },
+    "power-lens": {
+      "behavior": {
+        "handlerId": "power-lens",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "power-lens",
+      "name": "Power Lens"
+    },
+    "power-weight": {
+      "behavior": {
+        "handlerId": "power-weight",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "power-weight",
+      "name": "Power Weight"
+    },
+    "premier-ball": {
+      "ball": {
+        "baseMultiplier": {
+          "kind": "fixed",
+          "value": 1
+        },
+        "condition": null,
+        "handlerId": "premier-ball",
+        "ultraBeastModifier": {
+          "kind": "fixed",
+          "value": 0.1
+        }
+      },
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "premier-ball",
+      "name": "Premier Ball"
+    },
+    "prism-scale": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "prism-scale",
+      "name": "Prism Scale"
+    },
+    "prison-bottle": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "prison-bottle",
+      "name": "Prison Bottle"
+    },
+    "protective-pads": {
+      "behavior": {
+        "handlerId": "protective-pads",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "protective-pads",
+      "name": "Protective Pads"
+    },
+    "protector": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "protector",
+      "name": "Protector"
+    },
+    "psychic-memory": {
+      "behavior": {
+        "handlerId": "psychic-memory",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "psychic-memory",
+      "name": "Psychic Memory"
+    },
+    "psychic-seed": {
+      "behavior": {
+        "handlerId": "psychic-seed",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "psychic-seed",
+      "name": "Psychic Seed"
+    },
+    "punching-glove": {
+      "behavior": {
+        "handlerId": "punching-glove",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "punching-glove",
+      "name": "Punching Glove"
+    },
+    "quick-ball": {
+      "ball": {
+        "baseMultiplier": {
+          "kind": "fixed",
+          "value": 5
+        },
+        "condition": "first turn of the battle; 1× otherwise",
+        "handlerId": "quick-ball",
+        "ultraBeastModifier": {
+          "kind": "fixed",
+          "value": 0.1
+        }
+      },
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "quick-ball",
+      "name": "Quick Ball"
+    },
+    "quick-claw": {
+      "behavior": {
+        "handlerId": "quick-claw",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "quick-claw",
+      "name": "Quick Claw"
+    },
+    "quick-powder": {
+      "behavior": {
+        "handlerId": "quick-powder",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "quick-powder",
+      "name": "Quick Powder"
+    },
+    "quiet-mint": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "quiet-mint",
+      "name": "Quiet Mint"
+    },
+    "rare-candy": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "rare-candy",
+      "name": "Rare Candy"
+    },
+    "rash-mint": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "rash-mint",
+      "name": "Rash Mint"
+    },
+    "rawst-berry": {
+      "behavior": {
+        "handlerId": "rawst-berry",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "rawst-berry",
+      "name": "Rawst Berry"
+    },
+    "razor-claw": {
+      "behavior": {
+        "handlerId": "razor-claw",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "razor-claw",
+      "name": "Razor Claw"
+    },
+    "razor-fang": {
+      "behavior": {
+        "handlerId": "razor-fang",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "razor-fang",
+      "name": "Razor Fang"
+    },
+    "reaper-cloth": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "reaper-cloth",
+      "name": "Reaper Cloth"
+    },
+    "red-card": {
+      "behavior": {
+        "handlerId": "red-card",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "red-card",
+      "name": "Red Card"
+    },
+    "relaxed-mint": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "relaxed-mint",
+      "name": "Relaxed Mint"
+    },
+    "repeat-ball": {
+      "ball": {
+        "baseMultiplier": {
+          "kind": "fixed",
+          "value": 3.5
+        },
+        "condition": "species already registered as caught; 1× otherwise",
+        "handlerId": "repeat-ball",
+        "ultraBeastModifier": {
+          "kind": "fixed",
+          "value": 0.1
+        }
+      },
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "repeat-ball",
+      "name": "Repeat Ball"
+    },
+    "reveal-glass": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "reveal-glass",
+      "name": "Reveal Glass"
+    },
+    "revive": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "revive",
+      "name": "Revive"
+    },
+    "rindo-berry": {
+      "behavior": {
+        "handlerId": "rindo-berry",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "rindo-berry",
+      "name": "Rindo Berry"
+    },
+    "ring-target": {
+      "behavior": {
+        "handlerId": "ring-target",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "ring-target",
+      "name": "Ring Target"
+    },
+    "rock-memory": {
+      "behavior": {
+        "handlerId": "rock-memory",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "rock-memory",
+      "name": "Rock Memory"
+    },
+    "rocky-helmet": {
+      "behavior": {
+        "handlerId": "rocky-helmet",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "rocky-helmet",
+      "name": "Rocky Helmet"
+    },
+    "room-service": {
+      "behavior": {
+        "handlerId": "room-service",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "room-service",
+      "name": "Room Service"
+    },
+    "roseli-berry": {
+      "behavior": {
+        "handlerId": "roseli-berry",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "roseli-berry",
+      "name": "Roseli Berry"
+    },
+    "rotom-catalog": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "rotom-catalog",
+      "name": "Rotom Catalog"
+    },
+    "rowap-berry": {
+      "behavior": {
+        "handlerId": "rowap-berry",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "rowap-berry",
+      "name": "Rowap Berry"
+    },
+    "rusted-shield": {
+      "behavior": {
+        "handlerId": "rusted-shield",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "rusted-shield",
+      "name": "Rusted Shield"
+    },
+    "rusted-sword": {
+      "behavior": {
+        "handlerId": "rusted-sword",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "rusted-sword",
+      "name": "Rusted Sword"
+    },
+    "sachet": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "sachet",
+      "name": "Sachet"
+    },
+    "safety-goggles": {
+      "behavior": {
+        "handlerId": "safety-goggles",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "safety-goggles",
+      "name": "Safety Goggles"
+    },
+    "salac-berry": {
+      "behavior": {
+        "handlerId": "salac-berry",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "salac-berry",
+      "name": "Salac Berry"
+    },
+    "sassy-mint": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "sassy-mint",
+      "name": "Sassy Mint"
+    },
+    "scope-lens": {
+      "behavior": {
+        "handlerId": "scope-lens",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "scope-lens",
+      "name": "Scope Lens"
+    },
+    "scroll-of-darkness": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "scroll-of-darkness",
+      "name": "Scroll of Darkness"
+    },
+    "scroll-of-waters": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "scroll-of-waters",
+      "name": "Scroll of Waters"
+    },
+    "serious-mint": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "serious-mint",
+      "name": "Serious Mint"
+    },
+    "sharp-beak": {
+      "behavior": {
+        "handlerId": "sharp-beak",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "sharp-beak",
+      "name": "Sharp Beak"
+    },
+    "shed-shell": {
+      "behavior": {
+        "handlerId": "shed-shell",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "shed-shell",
+      "name": "Shed Shell"
+    },
+    "shell-bell": {
+      "behavior": {
+        "handlerId": "shell-bell",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "shell-bell",
+      "name": "Shell Bell"
+    },
+    "shiny-stone": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "shiny-stone",
+      "name": "Shiny Stone"
+    },
+    "shock-drive": {
+      "behavior": {
+        "handlerId": "shock-drive",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "shock-drive",
+      "name": "Shock Drive"
+    },
+    "shuca-berry": {
+      "behavior": {
+        "handlerId": "shuca-berry",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "shuca-berry",
+      "name": "Shuca Berry"
+    },
+    "silk-scarf": {
+      "behavior": {
+        "handlerId": "silk-scarf",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "silk-scarf",
+      "name": "Silk Scarf"
+    },
+    "silver-powder": {
+      "behavior": {
+        "handlerId": "silver-powder",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "silver-powder",
+      "name": "Silver Powder"
+    },
+    "sitrus-berry": {
+      "behavior": {
+        "handlerId": "sitrus-berry",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "sitrus-berry",
+      "name": "Sitrus Berry"
+    },
+    "sky-plate": {
+      "behavior": {
+        "handlerId": "sky-plate",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "sky-plate",
+      "name": "Sky Plate"
+    },
+    "smooth-rock": {
+      "behavior": {
+        "handlerId": "smooth-rock",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "smooth-rock",
+      "name": "Smooth Rock"
+    },
+    "snowball": {
+      "behavior": {
+        "handlerId": "snowball",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "snowball",
+      "name": "Snowball"
+    },
+    "soft-sand": {
+      "behavior": {
+        "handlerId": "soft-sand",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "soft-sand",
+      "name": "Soft Sand"
+    },
+    "soul-dew": {
+      "behavior": {
+        "handlerId": "soul-dew",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "soul-dew",
+      "name": "Soul Dew"
+    },
+    "spell-tag": {
+      "behavior": {
+        "handlerId": "spell-tag",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "spell-tag",
+      "name": "Spell Tag"
+    },
+    "splash-plate": {
+      "behavior": {
+        "handlerId": "splash-plate",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "splash-plate",
+      "name": "Splash Plate"
+    },
+    "spooky-plate": {
+      "behavior": {
+        "handlerId": "spooky-plate",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "spooky-plate",
+      "name": "Spooky Plate"
+    },
+    "starf-berry": {
+      "behavior": {
+        "handlerId": "starf-berry",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "starf-berry",
+      "name": "Starf Berry"
+    },
+    "steel-memory": {
+      "behavior": {
+        "handlerId": "steel-memory",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "steel-memory",
+      "name": "Steel Memory"
+    },
+    "stick": {
+      "behavior": {
+        "handlerId": "stick",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "stick",
+      "name": "Leek"
+    },
+    "sticky-barb": {
+      "behavior": {
+        "handlerId": "sticky-barb",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "sticky-barb",
+      "name": "Sticky Barb"
+    },
+    "stone-plate": {
+      "behavior": {
+        "handlerId": "stone-plate",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "stone-plate",
+      "name": "Stone Plate"
+    },
+    "strawberry-sweet": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "strawberry-sweet",
+      "name": "Strawberry Sweet"
+    },
+    "sun-stone": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "sun-stone",
+      "name": "Sun Stone"
+    },
+    "super-potion": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "super-potion",
+      "name": "Super Potion"
+    },
+    "sweet-apple": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "sweet-apple",
+      "name": "Sweet Apple"
+    },
+    "syrupy-apple": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "syrupy-apple",
+      "name": "Syrupy Apple"
+    },
+    "tanga-berry": {
+      "behavior": {
+        "handlerId": "tanga-berry",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "tanga-berry",
+      "name": "Tanga Berry"
+    },
+    "tart-apple": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "tart-apple",
+      "name": "Tart Apple"
+    },
+    "terrain-extender": {
+      "behavior": {
+        "handlerId": "terrain-extender",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "terrain-extender",
+      "name": "Terrain Extender"
+    },
+    "thick-club": {
+      "behavior": {
+        "handlerId": "thick-club",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "thick-club",
+      "name": "Thick Club"
+    },
+    "throat-spray": {
+      "behavior": {
+        "handlerId": "throat-spray",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "throat-spray",
+      "name": "Throat Spray"
+    },
+    "thunder-stone": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "thunder-stone",
+      "name": "Thunder Stone"
+    },
+    "timer-ball": {
+      "ball": {
+        "baseMultiplier": {
+          "kind": "formula",
+          "rule": "(1 + turns × 1229/4096)×"
+        },
+        "condition": "maximum 4× at 10 turns",
+        "handlerId": "timer-ball",
+        "ultraBeastModifier": {
+          "kind": "fixed",
+          "value": 0.1
+        }
+      },
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "timer-ball",
+      "name": "Timer Ball"
+    },
+    "timid-mint": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "timid-mint",
+      "name": "Timid Mint"
+    },
+    "tm-acid-spray": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-acid-spray",
+      "name": "TM: Acid Spray",
+      "tm": {
+        "moveId": "acid-spray"
+      }
+    },
+    "tm-acrobatics": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-acrobatics",
+      "name": "TM: Acrobatics",
+      "tm": {
+        "moveId": "acrobatics"
+      }
+    },
+    "tm-aerial-ace": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-aerial-ace",
+      "name": "TM: Aerial Ace",
+      "tm": {
+        "moveId": "aerial-ace"
+      }
+    },
+    "tm-agility": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-agility",
+      "name": "TM: Agility",
+      "tm": {
+        "moveId": "agility"
+      }
+    },
+    "tm-air-cutter": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-air-cutter",
+      "name": "TM: Air Cutter",
+      "tm": {
+        "moveId": "air-cutter"
+      }
+    },
+    "tm-air-slash": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-air-slash",
+      "name": "TM: Air Slash",
+      "tm": {
+        "moveId": "air-slash"
+      }
+    },
+    "tm-alluring-voice": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-alluring-voice",
+      "name": "TM: Alluring Voice",
+      "tm": {
+        "moveId": "alluring-voice"
+      }
+    },
+    "tm-ally-switch": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-ally-switch",
+      "name": "TM: Ally Switch",
+      "tm": {
+        "moveId": "ally-switch"
+      }
+    },
+    "tm-amnesia": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-amnesia",
+      "name": "TM: Amnesia",
+      "tm": {
+        "moveId": "amnesia"
+      }
+    },
+    "tm-assurance": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-assurance",
+      "name": "TM: Assurance",
+      "tm": {
+        "moveId": "assurance"
+      }
+    },
+    "tm-attract": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-attract",
+      "name": "TM: Attract",
+      "tm": {
+        "moveId": "attract"
+      }
+    },
+    "tm-aura-sphere": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-aura-sphere",
+      "name": "TM: Aura Sphere",
+      "tm": {
+        "moveId": "aura-sphere"
+      }
+    },
+    "tm-avalanche": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-avalanche",
+      "name": "TM: Avalanche",
+      "tm": {
+        "moveId": "avalanche"
+      }
+    },
+    "tm-baton-pass": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-baton-pass",
+      "name": "TM: Baton Pass",
+      "tm": {
+        "moveId": "baton-pass"
+      }
+    },
+    "tm-beat-up": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-beat-up",
+      "name": "TM: Beat Up",
+      "tm": {
+        "moveId": "beat-up"
+      }
+    },
+    "tm-blast-burn": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-blast-burn",
+      "name": "TM: Blast Burn",
+      "tm": {
+        "moveId": "blast-burn"
+      }
+    },
+    "tm-blaze-kick": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-blaze-kick",
+      "name": "TM: Blaze Kick",
+      "tm": {
+        "moveId": "blaze-kick"
+      }
+    },
+    "tm-blizzard": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-blizzard",
+      "name": "TM: Blizzard",
+      "tm": {
+        "moveId": "blizzard"
+      }
+    },
+    "tm-body-press": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-body-press",
+      "name": "TM: Body Press",
+      "tm": {
+        "moveId": "body-press"
+      }
+    },
+    "tm-body-slam": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-body-slam",
+      "name": "TM: Body Slam",
+      "tm": {
+        "moveId": "body-slam"
+      }
+    },
+    "tm-bounce": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-bounce",
+      "name": "TM: Bounce",
+      "tm": {
+        "moveId": "bounce"
+      }
+    },
+    "tm-brave-bird": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-brave-bird",
+      "name": "TM: Brave Bird",
+      "tm": {
+        "moveId": "brave-bird"
+      }
+    },
+    "tm-breaking-swipe": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-breaking-swipe",
+      "name": "TM: Breaking Swipe",
+      "tm": {
+        "moveId": "breaking-swipe"
+      }
+    },
+    "tm-brick-break": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-brick-break",
+      "name": "TM: Brick Break",
+      "tm": {
+        "moveId": "brick-break"
+      }
+    },
+    "tm-brine": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-brine",
+      "name": "TM: Brine",
+      "tm": {
+        "moveId": "brine"
+      }
+    },
+    "tm-brutal-swing": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-brutal-swing",
+      "name": "TM: Brutal Swing",
+      "tm": {
+        "moveId": "brutal-swing"
+      }
+    },
+    "tm-bug-bite": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-bug-bite",
+      "name": "TM: Bug Bite",
+      "tm": {
+        "moveId": "bug-bite"
+      }
+    },
+    "tm-bug-buzz": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-bug-buzz",
+      "name": "TM: Bug Buzz",
+      "tm": {
+        "moveId": "bug-buzz"
+      }
+    },
+    "tm-bulk-up": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-bulk-up",
+      "name": "TM: Bulk Up",
+      "tm": {
+        "moveId": "bulk-up"
+      }
+    },
+    "tm-bulldoze": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-bulldoze",
+      "name": "TM: Bulldoze",
+      "tm": {
+        "moveId": "bulldoze"
+      }
+    },
+    "tm-bullet-seed": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-bullet-seed",
+      "name": "TM: Bullet Seed",
+      "tm": {
+        "moveId": "bullet-seed"
+      }
+    },
+    "tm-burning-jealousy": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-burning-jealousy",
+      "name": "TM: Burning Jealousy",
+      "tm": {
+        "moveId": "burning-jealousy"
+      }
+    },
+    "tm-calm-mind": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-calm-mind",
+      "name": "TM: Calm Mind",
+      "tm": {
+        "moveId": "calm-mind"
+      }
+    },
+    "tm-charge": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-charge",
+      "name": "TM: Charge",
+      "tm": {
+        "moveId": "charge"
+      }
+    },
+    "tm-charge-beam": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-charge-beam",
+      "name": "TM: Charge Beam",
+      "tm": {
+        "moveId": "charge-beam"
+      }
+    },
+    "tm-charm": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-charm",
+      "name": "TM: Charm",
+      "tm": {
+        "moveId": "charm"
+      }
+    },
+    "tm-chilling-water": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-chilling-water",
+      "name": "TM: Chilling Water",
+      "tm": {
+        "moveId": "chilling-water"
+      }
+    },
+    "tm-close-combat": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-close-combat",
+      "name": "TM: Close Combat",
+      "tm": {
+        "moveId": "close-combat"
+      }
+    },
+    "tm-confide": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-confide",
+      "name": "TM: Confide",
+      "tm": {
+        "moveId": "confide"
+      }
+    },
+    "tm-confuse-ray": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-confuse-ray",
+      "name": "TM: Confuse Ray",
+      "tm": {
+        "moveId": "confuse-ray"
+      }
+    },
+    "tm-cosmic-power": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-cosmic-power",
+      "name": "TM: Cosmic Power",
+      "tm": {
+        "moveId": "cosmic-power"
+      }
+    },
+    "tm-cross-poison": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-cross-poison",
+      "name": "TM: Cross Poison",
+      "tm": {
+        "moveId": "cross-poison"
+      }
+    },
+    "tm-crunch": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-crunch",
+      "name": "TM: Crunch",
+      "tm": {
+        "moveId": "crunch"
+      }
+    },
+    "tm-curse": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-curse",
+      "name": "TM: Curse",
+      "tm": {
+        "moveId": "curse"
+      }
+    },
+    "tm-dark-pulse": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-dark-pulse",
+      "name": "TM: Dark Pulse",
+      "tm": {
+        "moveId": "dark-pulse"
+      }
+    },
+    "tm-darkest-lariat": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-darkest-lariat",
+      "name": "TM: Darkest Lariat",
+      "tm": {
+        "moveId": "darkest-lariat"
+      }
+    },
+    "tm-dazzling-gleam": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-dazzling-gleam",
+      "name": "TM: Dazzling Gleam",
+      "tm": {
+        "moveId": "dazzling-gleam"
+      }
+    },
+    "tm-dig": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-dig",
+      "name": "TM: Dig",
+      "tm": {
+        "moveId": "dig"
+      }
+    },
+    "tm-disarming-voice": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-disarming-voice",
+      "name": "TM: Disarming Voice",
+      "tm": {
+        "moveId": "disarming-voice"
+      }
+    },
+    "tm-dive": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-dive",
+      "name": "TM: Dive",
+      "tm": {
+        "moveId": "dive"
+      }
+    },
+    "tm-double-edge": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-double-edge",
+      "name": "TM: Double-Edge",
+      "tm": {
+        "moveId": "double-edge"
+      }
+    },
+    "tm-double-team": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-double-team",
+      "name": "TM: Double Team",
+      "tm": {
+        "moveId": "double-team"
+      }
+    },
+    "tm-draco-meteor": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-draco-meteor",
+      "name": "TM: Draco Meteor",
+      "tm": {
+        "moveId": "draco-meteor"
+      }
+    },
+    "tm-dragon-claw": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-dragon-claw",
+      "name": "TM: Dragon Claw",
+      "tm": {
+        "moveId": "dragon-claw"
+      }
+    },
+    "tm-dragon-dance": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-dragon-dance",
+      "name": "TM: Dragon Dance",
+      "tm": {
+        "moveId": "dragon-dance"
+      }
+    },
+    "tm-dragon-pulse": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-dragon-pulse",
+      "name": "TM: Dragon Pulse",
+      "tm": {
+        "moveId": "dragon-pulse"
+      }
+    },
+    "tm-dragon-tail": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-dragon-tail",
+      "name": "TM: Dragon Tail",
+      "tm": {
+        "moveId": "dragon-tail"
+      }
+    },
+    "tm-drain-punch": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-drain-punch",
+      "name": "TM: Drain Punch",
+      "tm": {
+        "moveId": "drain-punch"
+      }
+    },
+    "tm-draining-kiss": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-draining-kiss",
+      "name": "TM: Draining Kiss",
+      "tm": {
+        "moveId": "draining-kiss"
+      }
+    },
+    "tm-dream-eater": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-dream-eater",
+      "name": "TM: Dream Eater",
+      "tm": {
+        "moveId": "dream-eater"
+      }
+    },
+    "tm-drill-run": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-drill-run",
+      "name": "TM: Drill Run",
+      "tm": {
+        "moveId": "drill-run"
+      }
+    },
+    "tm-dual-wingbeat": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-dual-wingbeat",
+      "name": "TM: Dual Wingbeat",
+      "tm": {
+        "moveId": "dual-wingbeat"
+      }
+    },
+    "tm-earth-power": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-earth-power",
+      "name": "TM: Earth Power",
+      "tm": {
+        "moveId": "earth-power"
+      }
+    },
+    "tm-earthquake": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-earthquake",
+      "name": "TM: Earthquake",
+      "tm": {
+        "moveId": "earthquake"
+      }
+    },
+    "tm-echoed-voice": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-echoed-voice",
+      "name": "TM: Echoed Voice",
+      "tm": {
+        "moveId": "echoed-voice"
+      }
+    },
+    "tm-eerie-impulse": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-eerie-impulse",
+      "name": "TM: Eerie Impulse",
+      "tm": {
+        "moveId": "eerie-impulse"
+      }
+    },
+    "tm-electric-terrain": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-electric-terrain",
+      "name": "TM: Electric Terrain",
+      "tm": {
+        "moveId": "electric-terrain"
+      }
+    },
+    "tm-electro-ball": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-electro-ball",
+      "name": "TM: Electro Ball",
+      "tm": {
+        "moveId": "electro-ball"
+      }
+    },
+    "tm-electroweb": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-electroweb",
+      "name": "TM: Electroweb",
+      "tm": {
+        "moveId": "electroweb"
+      }
+    },
+    "tm-encore": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-encore",
+      "name": "TM: Encore",
+      "tm": {
+        "moveId": "encore"
+      }
+    },
+    "tm-endeavor": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-endeavor",
+      "name": "TM: Endeavor",
+      "tm": {
+        "moveId": "endeavor"
+      }
+    },
+    "tm-endure": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-endure",
+      "name": "TM: Endure",
+      "tm": {
+        "moveId": "endure"
+      }
+    },
+    "tm-energy-ball": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-energy-ball",
+      "name": "TM: Energy Ball",
+      "tm": {
+        "moveId": "energy-ball"
+      }
+    },
+    "tm-expanding-force": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-expanding-force",
+      "name": "TM: Expanding Force",
+      "tm": {
+        "moveId": "expanding-force"
+      }
+    },
+    "tm-facade": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-facade",
+      "name": "TM: Facade",
+      "tm": {
+        "moveId": "facade"
+      }
+    },
+    "tm-fake-tears": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-fake-tears",
+      "name": "TM: Fake Tears",
+      "tm": {
+        "moveId": "fake-tears"
+      }
+    },
+    "tm-false-swipe": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-false-swipe",
+      "name": "TM: False Swipe",
+      "tm": {
+        "moveId": "false-swipe"
+      }
+    },
+    "tm-feather-dance": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-feather-dance",
+      "name": "TM: Feather Dance",
+      "tm": {
+        "moveId": "feather-dance"
+      }
+    },
+    "tm-fire-blast": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-fire-blast",
+      "name": "TM: Fire Blast",
+      "tm": {
+        "moveId": "fire-blast"
+      }
+    },
+    "tm-fire-fang": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-fire-fang",
+      "name": "TM: Fire Fang",
+      "tm": {
+        "moveId": "fire-fang"
+      }
+    },
+    "tm-fire-pledge": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-fire-pledge",
+      "name": "TM: Fire Pledge",
+      "tm": {
+        "moveId": "fire-pledge"
+      }
+    },
+    "tm-fire-punch": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-fire-punch",
+      "name": "TM: Fire Punch",
+      "tm": {
+        "moveId": "fire-punch"
+      }
+    },
+    "tm-fire-spin": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-fire-spin",
+      "name": "TM: Fire Spin",
+      "tm": {
+        "moveId": "fire-spin"
+      }
+    },
+    "tm-flame-charge": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-flame-charge",
+      "name": "TM: Flame Charge",
+      "tm": {
+        "moveId": "flame-charge"
+      }
+    },
+    "tm-flamethrower": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-flamethrower",
+      "name": "TM: Flamethrower",
+      "tm": {
+        "moveId": "flamethrower"
+      }
+    },
+    "tm-flare-blitz": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-flare-blitz",
+      "name": "TM: Flare Blitz",
+      "tm": {
+        "moveId": "flare-blitz"
+      }
+    },
+    "tm-flash-cannon": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-flash-cannon",
+      "name": "TM: Flash Cannon",
+      "tm": {
+        "moveId": "flash-cannon"
+      }
+    },
+    "tm-fling": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-fling",
+      "name": "TM: Fling",
+      "tm": {
+        "moveId": "fling"
+      }
+    },
+    "tm-flip-turn": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-flip-turn",
+      "name": "TM: Flip Turn",
+      "tm": {
+        "moveId": "flip-turn"
+      }
+    },
+    "tm-fly": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-fly",
+      "name": "TM: Fly",
+      "tm": {
+        "moveId": "fly"
+      }
+    },
+    "tm-focus-blast": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-focus-blast",
+      "name": "TM: Focus Blast",
+      "tm": {
+        "moveId": "focus-blast"
+      }
+    },
+    "tm-focus-energy": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-focus-energy",
+      "name": "TM: Focus Energy",
+      "tm": {
+        "moveId": "focus-energy"
+      }
+    },
+    "tm-focus-punch": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-focus-punch",
+      "name": "TM: Focus Punch",
+      "tm": {
+        "moveId": "focus-punch"
+      }
+    },
+    "tm-foul-play": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-foul-play",
+      "name": "TM: Foul Play",
+      "tm": {
+        "moveId": "foul-play"
+      }
+    },
+    "tm-frenzy-plant": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-frenzy-plant",
+      "name": "TM: Frenzy Plant",
+      "tm": {
+        "moveId": "frenzy-plant"
+      }
+    },
+    "tm-future-sight": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-future-sight",
+      "name": "TM: Future Sight",
+      "tm": {
+        "moveId": "future-sight"
+      }
+    },
+    "tm-giga-drain": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-giga-drain",
+      "name": "TM: Giga Drain",
+      "tm": {
+        "moveId": "giga-drain"
+      }
+    },
+    "tm-giga-impact": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-giga-impact",
+      "name": "TM: Giga Impact",
+      "tm": {
+        "moveId": "giga-impact"
+      }
+    },
+    "tm-grass-knot": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-grass-knot",
+      "name": "TM: Grass Knot",
+      "tm": {
+        "moveId": "grass-knot"
+      }
+    },
+    "tm-grass-pledge": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-grass-pledge",
+      "name": "TM: Grass Pledge",
+      "tm": {
+        "moveId": "grass-pledge"
+      }
+    },
+    "tm-grassy-glide": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-grassy-glide",
+      "name": "TM: Grassy Glide",
+      "tm": {
+        "moveId": "grassy-glide"
+      }
+    },
+    "tm-grassy-terrain": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-grassy-terrain",
+      "name": "TM: Grassy Terrain",
+      "tm": {
+        "moveId": "grassy-terrain"
+      }
+    },
+    "tm-gravity": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-gravity",
+      "name": "TM: Gravity",
+      "tm": {
+        "moveId": "gravity"
+      }
+    },
+    "tm-guard-swap": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-guard-swap",
+      "name": "TM: Guard Swap",
+      "tm": {
+        "moveId": "guard-swap"
+      }
+    },
+    "tm-gunk-shot": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-gunk-shot",
+      "name": "TM: Gunk Shot",
+      "tm": {
+        "moveId": "gunk-shot"
+      }
+    },
+    "tm-gyro-ball": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-gyro-ball",
+      "name": "TM: Gyro Ball",
+      "tm": {
+        "moveId": "gyro-ball"
+      }
+    },
+    "tm-hard-press": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-hard-press",
+      "name": "TM: Hard Press",
+      "tm": {
+        "moveId": "hard-press"
+      }
+    },
+    "tm-haze": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-haze",
+      "name": "TM: Haze",
+      "tm": {
+        "moveId": "haze"
+      }
+    },
+    "tm-heat-crash": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-heat-crash",
+      "name": "TM: Heat Crash",
+      "tm": {
+        "moveId": "heat-crash"
+      }
+    },
+    "tm-heat-wave": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-heat-wave",
+      "name": "TM: Heat Wave",
+      "tm": {
+        "moveId": "heat-wave"
+      }
+    },
+    "tm-heavy-slam": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-heavy-slam",
+      "name": "TM: Heavy Slam",
+      "tm": {
+        "moveId": "heavy-slam"
+      }
+    },
+    "tm-hex": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-hex",
+      "name": "TM: Hex",
+      "tm": {
+        "moveId": "hex"
+      }
+    },
+    "tm-high-horsepower": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-high-horsepower",
+      "name": "TM: High Horsepower",
+      "tm": {
+        "moveId": "high-horsepower"
+      }
+    },
+    "tm-hurricane": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-hurricane",
+      "name": "TM: Hurricane",
+      "tm": {
+        "moveId": "hurricane"
+      }
+    },
+    "tm-hydro-cannon": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-hydro-cannon",
+      "name": "TM: Hydro Cannon",
+      "tm": {
+        "moveId": "hydro-cannon"
+      }
+    },
+    "tm-hydro-pump": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-hydro-pump",
+      "name": "TM: Hydro Pump",
+      "tm": {
+        "moveId": "hydro-pump"
+      }
+    },
+    "tm-hyper-beam": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-hyper-beam",
+      "name": "TM: Hyper Beam",
+      "tm": {
+        "moveId": "hyper-beam"
+      }
+    },
+    "tm-hyper-voice": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-hyper-voice",
+      "name": "TM: Hyper Voice",
+      "tm": {
+        "moveId": "hyper-voice"
+      }
+    },
+    "tm-ice-beam": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-ice-beam",
+      "name": "TM: Ice Beam",
+      "tm": {
+        "moveId": "ice-beam"
+      }
+    },
+    "tm-ice-fang": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-ice-fang",
+      "name": "TM: Ice Fang",
+      "tm": {
+        "moveId": "ice-fang"
+      }
+    },
+    "tm-ice-punch": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-ice-punch",
+      "name": "TM: Ice Punch",
+      "tm": {
+        "moveId": "ice-punch"
+      }
+    },
+    "tm-ice-spinner": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-ice-spinner",
+      "name": "TM: Ice Spinner",
+      "tm": {
+        "moveId": "ice-spinner"
+      }
+    },
+    "tm-icicle-spear": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-icicle-spear",
+      "name": "TM: Icicle Spear",
+      "tm": {
+        "moveId": "icicle-spear"
+      }
+    },
+    "tm-icy-wind": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-icy-wind",
+      "name": "TM: Icy Wind",
+      "tm": {
+        "moveId": "icy-wind"
+      }
+    },
+    "tm-imprison": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-imprison",
+      "name": "TM: Imprison",
+      "tm": {
+        "moveId": "imprison"
+      }
+    },
+    "tm-infestation": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-infestation",
+      "name": "TM: Infestation",
+      "tm": {
+        "moveId": "infestation"
+      }
+    },
+    "tm-iron-defense": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-iron-defense",
+      "name": "TM: Iron Defense",
+      "tm": {
+        "moveId": "iron-defense"
+      }
+    },
+    "tm-iron-head": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-iron-head",
+      "name": "TM: Iron Head",
+      "tm": {
+        "moveId": "iron-head"
+      }
+    },
+    "tm-iron-tail": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-iron-tail",
+      "name": "TM: Iron Tail",
+      "tm": {
+        "moveId": "iron-tail"
+      }
+    },
+    "tm-knock-off": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-knock-off",
+      "name": "TM: Knock Off",
+      "tm": {
+        "moveId": "knock-off"
+      }
+    },
+    "tm-lash-out": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-lash-out",
+      "name": "TM: Lash Out",
+      "tm": {
+        "moveId": "lash-out"
+      }
+    },
+    "tm-leaf-blade": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-leaf-blade",
+      "name": "TM: Leaf Blade",
+      "tm": {
+        "moveId": "leaf-blade"
+      }
+    },
+    "tm-leaf-storm": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-leaf-storm",
+      "name": "TM: Leaf Storm",
+      "tm": {
+        "moveId": "leaf-storm"
+      }
+    },
+    "tm-leech-life": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-leech-life",
+      "name": "TM: Leech Life",
+      "tm": {
+        "moveId": "leech-life"
+      }
+    },
+    "tm-light-screen": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-light-screen",
+      "name": "TM: Light Screen",
+      "tm": {
+        "moveId": "light-screen"
+      }
+    },
+    "tm-liquidation": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-liquidation",
+      "name": "TM: Liquidation",
+      "tm": {
+        "moveId": "liquidation"
+      }
+    },
+    "tm-low-kick": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-low-kick",
+      "name": "TM: Low Kick",
+      "tm": {
+        "moveId": "low-kick"
+      }
+    },
+    "tm-low-sweep": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-low-sweep",
+      "name": "TM: Low Sweep",
+      "tm": {
+        "moveId": "low-sweep"
+      }
+    },
+    "tm-lunge": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-lunge",
+      "name": "TM: Lunge",
+      "tm": {
+        "moveId": "lunge"
+      }
+    },
+    "tm-magic-room": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-magic-room",
+      "name": "TM: Magic Room",
+      "tm": {
+        "moveId": "magic-room"
+      }
+    },
+    "tm-magical-leaf": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-magical-leaf",
+      "name": "TM: Magical Leaf",
+      "tm": {
+        "moveId": "magical-leaf"
+      }
+    },
+    "tm-mega-kick": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-mega-kick",
+      "name": "TM: Mega Kick",
+      "tm": {
+        "moveId": "mega-kick"
+      }
+    },
+    "tm-mega-punch": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-mega-punch",
+      "name": "TM: Mega Punch",
+      "tm": {
+        "moveId": "mega-punch"
+      }
+    },
+    "tm-megahorn": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-megahorn",
+      "name": "TM: Megahorn",
+      "tm": {
+        "moveId": "megahorn"
+      }
+    },
+    "tm-metal-claw": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-metal-claw",
+      "name": "TM: Metal Claw",
+      "tm": {
+        "moveId": "metal-claw"
+      }
+    },
+    "tm-metal-sound": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-metal-sound",
+      "name": "TM: Metal Sound",
+      "tm": {
+        "moveId": "metal-sound"
+      }
+    },
+    "tm-meteor-beam": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-meteor-beam",
+      "name": "TM: Meteor Beam",
+      "tm": {
+        "moveId": "meteor-beam"
+      }
+    },
+    "tm-metronome": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-metronome",
+      "name": "TM: Metronome",
+      "tm": {
+        "moveId": "metronome"
+      }
+    },
+    "tm-misty-explosion": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-misty-explosion",
+      "name": "TM: Misty Explosion",
+      "tm": {
+        "moveId": "misty-explosion"
+      }
+    },
+    "tm-misty-terrain": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-misty-terrain",
+      "name": "TM: Misty Terrain",
+      "tm": {
+        "moveId": "misty-terrain"
+      }
+    },
+    "tm-mud-shot": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-mud-shot",
+      "name": "TM: Mud Shot",
+      "tm": {
+        "moveId": "mud-shot"
+      }
+    },
+    "tm-mud-slap": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-mud-slap",
+      "name": "TM: Mud-Slap",
+      "tm": {
+        "moveId": "mud-slap"
+      }
+    },
+    "tm-muddy-water": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-muddy-water",
+      "name": "TM: Muddy Water",
+      "tm": {
+        "moveId": "muddy-water"
+      }
+    },
+    "tm-mystical-fire": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-mystical-fire",
+      "name": "TM: Mystical Fire",
+      "tm": {
+        "moveId": "mystical-fire"
+      }
+    },
+    "tm-nasty-plot": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-nasty-plot",
+      "name": "TM: Nasty Plot",
+      "tm": {
+        "moveId": "nasty-plot"
+      }
+    },
+    "tm-nature-power": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-nature-power",
+      "name": "TM: Nature Power",
+      "tm": {
+        "moveId": "nature-power"
+      }
+    },
+    "tm-night-shade": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-night-shade",
+      "name": "TM: Night Shade",
+      "tm": {
+        "moveId": "night-shade"
+      }
+    },
+    "tm-outrage": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-outrage",
+      "name": "TM: Outrage",
+      "tm": {
+        "moveId": "outrage"
+      }
+    },
+    "tm-overheat": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-overheat",
+      "name": "TM: Overheat",
+      "tm": {
+        "moveId": "overheat"
+      }
+    },
+    "tm-pain-split": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-pain-split",
+      "name": "TM: Pain Split",
+      "tm": {
+        "moveId": "pain-split"
+      }
+    },
+    "tm-pay-day": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-pay-day",
+      "name": "TM: Pay Day",
+      "tm": {
+        "moveId": "pay-day"
+      }
+    },
+    "tm-payback": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-payback",
+      "name": "TM: Payback",
+      "tm": {
+        "moveId": "payback"
+      }
+    },
+    "tm-petal-blizzard": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-petal-blizzard",
+      "name": "TM: Petal Blizzard",
+      "tm": {
+        "moveId": "petal-blizzard"
+      }
+    },
+    "tm-phantom-force": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-phantom-force",
+      "name": "TM: Phantom Force",
+      "tm": {
+        "moveId": "phantom-force"
+      }
+    },
+    "tm-pin-missile": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-pin-missile",
+      "name": "TM: Pin Missile",
+      "tm": {
+        "moveId": "pin-missile"
+      }
+    },
+    "tm-play-rough": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-play-rough",
+      "name": "TM: Play Rough",
+      "tm": {
+        "moveId": "play-rough"
+      }
+    },
+    "tm-poison-jab": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-poison-jab",
+      "name": "TM: Poison Jab",
+      "tm": {
+        "moveId": "poison-jab"
+      }
+    },
+    "tm-poison-tail": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-poison-tail",
+      "name": "TM: Poison Tail",
+      "tm": {
+        "moveId": "poison-tail"
+      }
+    },
+    "tm-pollen-puff": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-pollen-puff",
+      "name": "TM: Pollen Puff",
+      "tm": {
+        "moveId": "pollen-puff"
+      }
+    },
+    "tm-poltergeist": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-poltergeist",
+      "name": "TM: Poltergeist",
+      "tm": {
+        "moveId": "poltergeist"
+      }
+    },
+    "tm-pounce": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-pounce",
+      "name": "TM: Pounce",
+      "tm": {
+        "moveId": "pounce"
+      }
+    },
+    "tm-power-gem": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-power-gem",
+      "name": "TM: Power Gem",
+      "tm": {
+        "moveId": "power-gem"
+      }
+    },
+    "tm-power-swap": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-power-swap",
+      "name": "TM: Power Swap",
+      "tm": {
+        "moveId": "power-swap"
+      }
+    },
+    "tm-power-whip": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-power-whip",
+      "name": "TM: Power Whip",
+      "tm": {
+        "moveId": "power-whip"
+      }
+    },
+    "tm-protect": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-protect",
+      "name": "TM: Protect",
+      "tm": {
+        "moveId": "protect"
+      }
+    },
+    "tm-psybeam": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-psybeam",
+      "name": "TM: Psybeam",
+      "tm": {
+        "moveId": "psybeam"
+      }
+    },
+    "tm-psych-up": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-psych-up",
+      "name": "TM: Psych Up",
+      "tm": {
+        "moveId": "psych-up"
+      }
+    },
+    "tm-psychic": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-psychic",
+      "name": "TM: Psychic",
+      "tm": {
+        "moveId": "psychic"
+      }
+    },
+    "tm-psychic-fangs": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-psychic-fangs",
+      "name": "TM: Psychic Fangs",
+      "tm": {
+        "moveId": "psychic-fangs"
+      }
+    },
+    "tm-psychic-noise": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-psychic-noise",
+      "name": "TM: Psychic Noise",
+      "tm": {
+        "moveId": "psychic-noise"
+      }
+    },
+    "tm-psychic-terrain": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-psychic-terrain",
+      "name": "TM: Psychic Terrain",
+      "tm": {
+        "moveId": "psychic-terrain"
+      }
+    },
+    "tm-psycho-cut": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-psycho-cut",
+      "name": "TM: Psycho Cut",
+      "tm": {
+        "moveId": "psycho-cut"
+      }
+    },
+    "tm-psyshock": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-psyshock",
+      "name": "TM: Psyshock",
+      "tm": {
+        "moveId": "psyshock"
+      }
+    },
+    "tm-rain-dance": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-rain-dance",
+      "name": "TM: Rain Dance",
+      "tm": {
+        "moveId": "rain-dance"
+      }
+    },
+    "tm-razor-shell": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-razor-shell",
+      "name": "TM: Razor Shell",
+      "tm": {
+        "moveId": "razor-shell"
+      }
+    },
+    "tm-reflect": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-reflect",
+      "name": "TM: Reflect",
+      "tm": {
+        "moveId": "reflect"
+      }
+    },
+    "tm-rest": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-rest",
+      "name": "TM: Rest",
+      "tm": {
+        "moveId": "rest"
+      }
+    },
+    "tm-retaliate": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-retaliate",
+      "name": "TM: Retaliate",
+      "tm": {
+        "moveId": "retaliate"
+      }
+    },
+    "tm-revenge": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-revenge",
+      "name": "TM: Revenge",
+      "tm": {
+        "moveId": "revenge"
+      }
+    },
+    "tm-reversal": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-reversal",
+      "name": "TM: Reversal",
+      "tm": {
+        "moveId": "reversal"
+      }
+    },
+    "tm-roar": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-roar",
+      "name": "TM: Roar",
+      "tm": {
+        "moveId": "roar"
+      }
+    },
+    "tm-rock-blast": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-rock-blast",
+      "name": "TM: Rock Blast",
+      "tm": {
+        "moveId": "rock-blast"
+      }
+    },
+    "tm-rock-slide": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-rock-slide",
+      "name": "TM: Rock Slide",
+      "tm": {
+        "moveId": "rock-slide"
+      }
+    },
+    "tm-rock-tomb": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-rock-tomb",
+      "name": "TM: Rock Tomb",
+      "tm": {
+        "moveId": "rock-tomb"
+      }
+    },
+    "tm-roost": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-roost",
+      "name": "TM: Roost",
+      "tm": {
+        "moveId": "roost"
+      }
+    },
+    "tm-round": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-round",
+      "name": "TM: Round",
+      "tm": {
+        "moveId": "round"
+      }
+    },
+    "tm-safeguard": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-safeguard",
+      "name": "TM: Safeguard",
+      "tm": {
+        "moveId": "safeguard"
+      }
+    },
+    "tm-sand-tomb": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-sand-tomb",
+      "name": "TM: Sand Tomb",
+      "tm": {
+        "moveId": "sand-tomb"
+      }
+    },
+    "tm-sandstorm": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-sandstorm",
+      "name": "TM: Sandstorm",
+      "tm": {
+        "moveId": "sandstorm"
+      }
+    },
+    "tm-scald": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-scald",
+      "name": "TM: Scald",
+      "tm": {
+        "moveId": "scald"
+      }
+    },
+    "tm-scale-shot": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-scale-shot",
+      "name": "TM: Scale Shot",
+      "tm": {
+        "moveId": "scale-shot"
+      }
+    },
+    "tm-scary-face": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-scary-face",
+      "name": "TM: Scary Face",
+      "tm": {
+        "moveId": "scary-face"
+      }
+    },
+    "tm-scorching-sands": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-scorching-sands",
+      "name": "TM: Scorching Sands",
+      "tm": {
+        "moveId": "scorching-sands"
+      }
+    },
+    "tm-screech": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-screech",
+      "name": "TM: Screech",
+      "tm": {
+        "moveId": "screech"
+      }
+    },
+    "tm-seed-bomb": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-seed-bomb",
+      "name": "TM: Seed Bomb",
+      "tm": {
+        "moveId": "seed-bomb"
+      }
+    },
+    "tm-self-destruct": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-self-destruct",
+      "name": "TM: Self-Destruct",
+      "tm": {
+        "moveId": "self-destruct"
+      }
+    },
+    "tm-shadow-ball": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-shadow-ball",
+      "name": "TM: Shadow Ball",
+      "tm": {
+        "moveId": "shadow-ball"
+      }
+    },
+    "tm-shadow-claw": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-shadow-claw",
+      "name": "TM: Shadow Claw",
+      "tm": {
+        "moveId": "shadow-claw"
+      }
+    },
+    "tm-skill-swap": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-skill-swap",
+      "name": "TM: Skill Swap",
+      "tm": {
+        "moveId": "skill-swap"
+      }
+    },
+    "tm-skitter-smack": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-skitter-smack",
+      "name": "TM: Skitter Smack",
+      "tm": {
+        "moveId": "skitter-smack"
+      }
+    },
+    "tm-sleep-talk": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-sleep-talk",
+      "name": "TM: Sleep Talk",
+      "tm": {
+        "moveId": "sleep-talk"
+      }
+    },
+    "tm-sludge-bomb": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-sludge-bomb",
+      "name": "TM: Sludge Bomb",
+      "tm": {
+        "moveId": "sludge-bomb"
+      }
+    },
+    "tm-sludge-wave": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-sludge-wave",
+      "name": "TM: Sludge Wave",
+      "tm": {
+        "moveId": "sludge-wave"
+      }
+    },
+    "tm-smack-down": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-smack-down",
+      "name": "TM: Smack Down",
+      "tm": {
+        "moveId": "smack-down"
+      }
+    },
+    "tm-smart-strike": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-smart-strike",
+      "name": "TM: Smart Strike",
+      "tm": {
+        "moveId": "smart-strike"
+      }
+    },
+    "tm-snarl": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-snarl",
+      "name": "TM: Snarl",
+      "tm": {
+        "moveId": "snarl"
+      }
+    },
+    "tm-snore": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-snore",
+      "name": "TM: Snore",
+      "tm": {
+        "moveId": "snore"
+      }
+    },
+    "tm-snowscape": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-snowscape",
+      "name": "TM: Snowscape",
+      "tm": {
+        "moveId": "snowscape"
+      }
+    },
+    "tm-solar-beam": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-solar-beam",
+      "name": "TM: Solar Beam",
+      "tm": {
+        "moveId": "solar-beam"
+      }
+    },
+    "tm-solar-blade": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-solar-blade",
+      "name": "TM: Solar Blade",
+      "tm": {
+        "moveId": "solar-blade"
+      }
+    },
+    "tm-speed-swap": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-speed-swap",
+      "name": "TM: Speed Swap",
+      "tm": {
+        "moveId": "speed-swap"
+      }
+    },
+    "tm-spikes": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-spikes",
+      "name": "TM: Spikes",
+      "tm": {
+        "moveId": "spikes"
+      }
+    },
+    "tm-spite": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-spite",
+      "name": "TM: Spite",
+      "tm": {
+        "moveId": "spite"
+      }
+    },
+    "tm-stealth-rock": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-stealth-rock",
+      "name": "TM: Stealth Rock",
+      "tm": {
+        "moveId": "stealth-rock"
+      }
+    },
+    "tm-steel-beam": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-steel-beam",
+      "name": "TM: Steel Beam",
+      "tm": {
+        "moveId": "steel-beam"
+      }
+    },
+    "tm-steel-wing": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-steel-wing",
+      "name": "TM: Steel Wing",
+      "tm": {
+        "moveId": "steel-wing"
+      }
+    },
+    "tm-stomping-tantrum": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-stomping-tantrum",
+      "name": "TM: Stomping Tantrum",
+      "tm": {
+        "moveId": "stomping-tantrum"
+      }
+    },
+    "tm-stone-edge": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-stone-edge",
+      "name": "TM: Stone Edge",
+      "tm": {
+        "moveId": "stone-edge"
+      }
+    },
+    "tm-stored-power": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-stored-power",
+      "name": "TM: Stored Power",
+      "tm": {
+        "moveId": "stored-power"
+      }
+    },
+    "tm-struggle-bug": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-struggle-bug",
+      "name": "TM: Struggle Bug",
+      "tm": {
+        "moveId": "struggle-bug"
+      }
+    },
+    "tm-substitute": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-substitute",
+      "name": "TM: Substitute",
+      "tm": {
+        "moveId": "substitute"
+      }
+    },
+    "tm-sunny-day": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-sunny-day",
+      "name": "TM: Sunny Day",
+      "tm": {
+        "moveId": "sunny-day"
+      }
+    },
+    "tm-super-fang": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-super-fang",
+      "name": "TM: Super Fang",
+      "tm": {
+        "moveId": "super-fang"
+      }
+    },
+    "tm-supercell-slam": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-supercell-slam",
+      "name": "TM: Supercell Slam",
+      "tm": {
+        "moveId": "supercell-slam"
+      }
+    },
+    "tm-superpower": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-superpower",
+      "name": "TM: Superpower",
+      "tm": {
+        "moveId": "superpower"
+      }
+    },
+    "tm-surf": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-surf",
+      "name": "TM: Surf",
+      "tm": {
+        "moveId": "surf"
+      }
+    },
+    "tm-swagger": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-swagger",
+      "name": "TM: Swagger",
+      "tm": {
+        "moveId": "swagger"
+      }
+    },
+    "tm-swift": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-swift",
+      "name": "TM: Swift",
+      "tm": {
+        "moveId": "swift"
+      }
+    },
+    "tm-swords-dance": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-swords-dance",
+      "name": "TM: Swords Dance",
+      "tm": {
+        "moveId": "swords-dance"
+      }
+    },
+    "tm-tail-slap": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-tail-slap",
+      "name": "TM: Tail Slap",
+      "tm": {
+        "moveId": "tail-slap"
+      }
+    },
+    "tm-tailwind": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-tailwind",
+      "name": "TM: Tailwind",
+      "tm": {
+        "moveId": "tailwind"
+      }
+    },
+    "tm-take-down": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-take-down",
+      "name": "TM: Take Down",
+      "tm": {
+        "moveId": "take-down"
+      }
+    },
+    "tm-taunt": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-taunt",
+      "name": "TM: Taunt",
+      "tm": {
+        "moveId": "taunt"
+      }
+    },
+    "tm-temper-flare": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-temper-flare",
+      "name": "TM: Temper Flare",
+      "tm": {
+        "moveId": "temper-flare"
+      }
+    },
+    "tm-thief": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-thief",
+      "name": "TM: Thief",
+      "tm": {
+        "moveId": "thief"
+      }
+    },
+    "tm-throat-chop": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-throat-chop",
+      "name": "TM: Throat Chop",
+      "tm": {
+        "moveId": "throat-chop"
+      }
+    },
+    "tm-thunder": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-thunder",
+      "name": "TM: Thunder",
+      "tm": {
+        "moveId": "thunder"
+      }
+    },
+    "tm-thunder-fang": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-thunder-fang",
+      "name": "TM: Thunder Fang",
+      "tm": {
+        "moveId": "thunder-fang"
+      }
+    },
+    "tm-thunder-punch": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-thunder-punch",
+      "name": "TM: Thunder Punch",
+      "tm": {
+        "moveId": "thunder-punch"
+      }
+    },
+    "tm-thunder-wave": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-thunder-wave",
+      "name": "TM: Thunder Wave",
+      "tm": {
+        "moveId": "thunder-wave"
+      }
+    },
+    "tm-thunderbolt": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-thunderbolt",
+      "name": "TM: Thunderbolt",
+      "tm": {
+        "moveId": "thunderbolt"
+      }
+    },
+    "tm-torment": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-torment",
+      "name": "TM: Torment",
+      "tm": {
+        "moveId": "torment"
+      }
+    },
+    "tm-toxic": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-toxic",
+      "name": "TM: Toxic",
+      "tm": {
+        "moveId": "toxic"
+      }
+    },
+    "tm-toxic-spikes": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-toxic-spikes",
+      "name": "TM: Toxic Spikes",
+      "tm": {
+        "moveId": "toxic-spikes"
+      }
+    },
+    "tm-trailblaze": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-trailblaze",
+      "name": "TM: Trailblaze",
+      "tm": {
+        "moveId": "trailblaze"
+      }
+    },
+    "tm-tri-attack": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-tri-attack",
+      "name": "TM: Tri Attack",
+      "tm": {
+        "moveId": "tri-attack"
+      }
+    },
+    "tm-trick": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-trick",
+      "name": "TM: Trick",
+      "tm": {
+        "moveId": "trick"
+      }
+    },
+    "tm-trick-room": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-trick-room",
+      "name": "TM: Trick Room",
+      "tm": {
+        "moveId": "trick-room"
+      }
+    },
+    "tm-triple-axel": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-triple-axel",
+      "name": "TM: Triple Axel",
+      "tm": {
+        "moveId": "triple-axel"
+      }
+    },
+    "tm-u-turn": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-u-turn",
+      "name": "TM: U-turn",
+      "tm": {
+        "moveId": "u-turn"
+      }
+    },
+    "tm-upper-hand": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-upper-hand",
+      "name": "TM: Upper Hand",
+      "tm": {
+        "moveId": "upper-hand"
+      }
+    },
+    "tm-uproar": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-uproar",
+      "name": "TM: Uproar",
+      "tm": {
+        "moveId": "uproar"
+      }
+    },
+    "tm-vacuum-wave": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-vacuum-wave",
+      "name": "TM: Vacuum Wave",
+      "tm": {
+        "moveId": "vacuum-wave"
+      }
+    },
+    "tm-venom-drench": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-venom-drench",
+      "name": "TM: Venom Drench",
+      "tm": {
+        "moveId": "venom-drench"
+      }
+    },
+    "tm-venoshock": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-venoshock",
+      "name": "TM: Venoshock",
+      "tm": {
+        "moveId": "venoshock"
+      }
+    },
+    "tm-volt-switch": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-volt-switch",
+      "name": "TM: Volt Switch",
+      "tm": {
+        "moveId": "volt-switch"
+      }
+    },
+    "tm-water-pledge": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-water-pledge",
+      "name": "TM: Water Pledge",
+      "tm": {
+        "moveId": "water-pledge"
+      }
+    },
+    "tm-water-pulse": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-water-pulse",
+      "name": "TM: Water Pulse",
+      "tm": {
+        "moveId": "water-pulse"
+      }
+    },
+    "tm-waterfall": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-waterfall",
+      "name": "TM: Waterfall",
+      "tm": {
+        "moveId": "waterfall"
+      }
+    },
+    "tm-weather-ball": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-weather-ball",
+      "name": "TM: Weather Ball",
+      "tm": {
+        "moveId": "weather-ball"
+      }
+    },
+    "tm-whirlpool": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-whirlpool",
+      "name": "TM: Whirlpool",
+      "tm": {
+        "moveId": "whirlpool"
+      }
+    },
+    "tm-wild-charge": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-wild-charge",
+      "name": "TM: Wild Charge",
+      "tm": {
+        "moveId": "wild-charge"
+      }
+    },
+    "tm-will-o-wisp": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-will-o-wisp",
+      "name": "TM: Will-O-Wisp",
+      "tm": {
+        "moveId": "will-o-wisp"
+      }
+    },
+    "tm-wonder-room": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-wonder-room",
+      "name": "TM: Wonder Room",
+      "tm": {
+        "moveId": "wonder-room"
+      }
+    },
+    "tm-work-up": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-work-up",
+      "name": "TM: Work Up",
+      "tm": {
+        "moveId": "work-up"
+      }
+    },
+    "tm-x-scissor": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-x-scissor",
+      "name": "TM: X-Scissor",
+      "tm": {
+        "moveId": "x-scissor"
+      }
+    },
+    "tm-zen-headbutt": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "tm-zen-headbutt",
+      "name": "TM: Zen Headbutt",
+      "tm": {
+        "moveId": "zen-headbutt"
+      }
+    },
+    "toxic-orb": {
+      "behavior": {
+        "handlerId": "toxic-orb",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "toxic-orb",
+      "name": "Toxic Orb"
+    },
+    "toxic-plate": {
+      "behavior": {
+        "handlerId": "toxic-plate",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "toxic-plate",
+      "name": "Toxic Plate"
+    },
+    "twisted-spoon": {
+      "behavior": {
+        "handlerId": "twisted-spoon",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "twisted-spoon",
+      "name": "Twisted Spoon"
+    },
+    "ultra-ball": {
+      "ball": {
+        "baseMultiplier": {
+          "kind": "fixed",
+          "value": 2
+        },
+        "condition": null,
+        "handlerId": "ultra-ball",
+        "ultraBeastModifier": {
+          "kind": "fixed",
+          "value": 0.1
+        }
+      },
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "ultra-ball",
+      "name": "Ultra Ball"
+    },
+    "unremarkable-teacup": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "unremarkable-teacup",
+      "name": "Unremarkable Teacup"
+    },
+    "up-grade": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "up-grade",
+      "name": "Upgrade"
+    },
+    "utility-umbrella": {
+      "behavior": {
+        "handlerId": "utility-umbrella",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "utility-umbrella",
+      "name": "Utility Umbrella"
+    },
+    "wacan-berry": {
+      "behavior": {
+        "handlerId": "wacan-berry",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "wacan-berry",
+      "name": "Wacan Berry"
+    },
+    "water-memory": {
+      "behavior": {
+        "handlerId": "water-memory",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "water-memory",
+      "name": "Water Memory"
+    },
+    "water-stone": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "water-stone",
+      "name": "Water Stone"
+    },
+    "weakness-policy": {
+      "behavior": {
+        "handlerId": "weakness-policy",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "weakness-policy",
+      "name": "Weakness Policy"
+    },
+    "wellspring-mask": {
+      "behavior": {
+        "handlerId": "wellspring-mask",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "wellspring-mask",
+      "name": "Wellspring Mask"
+    },
+    "whipped-dream": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "whipped-dream",
+      "name": "Whipped Dream"
+    },
+    "white-herb": {
+      "behavior": {
+        "handlerId": "white-herb",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "white-herb",
+      "name": "White Herb"
+    },
+    "wide-lens": {
+      "behavior": {
+        "handlerId": "wide-lens",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "wide-lens",
+      "name": "Wide Lens"
+    },
+    "wiki-berry": {
+      "behavior": {
+        "handlerId": "wiki-berry",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "wiki-berry",
+      "name": "Wiki Berry"
+    },
+    "wise-glasses": {
+      "behavior": {
+        "handlerId": "wise-glasses",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "wise-glasses",
+      "name": "Wise Glasses"
+    },
+    "x-accuracy": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "x-accuracy",
+      "name": "X Accuracy"
+    },
+    "x-attack": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "x-attack",
+      "name": "X Attack"
+    },
+    "x-defense": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "x-defense",
+      "name": "X Defense"
+    },
+    "x-sp-atk": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "x-sp-atk",
+      "name": "X Sp. Atk"
+    },
+    "x-sp-def": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "x-sp-def",
+      "name": "X Sp. Def"
+    },
+    "x-speed": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": true,
+      "holdable": false,
+      "id": "x-speed",
+      "name": "X Speed"
+    },
+    "yache-berry": {
+      "behavior": {
+        "handlerId": "yache-berry",
+        "kind": "handler"
+      },
+      "consumable": true,
+      "holdable": true,
+      "id": "yache-berry",
+      "name": "Yache Berry"
+    },
+    "zap-plate": {
+      "behavior": {
+        "handlerId": "zap-plate",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "zap-plate",
+      "name": "Zap Plate"
+    },
+    "zoom-lens": {
+      "behavior": {
+        "handlerId": "zoom-lens",
+        "kind": "handler"
+      },
+      "consumable": false,
+      "holdable": true,
+      "id": "zoom-lens",
+      "name": "Zoom Lens"
+    },
+    "zygarde-cube": {
+      "behavior": {
+        "kind": "inert"
+      },
+      "consumable": false,
+      "holdable": false,
+      "id": "zygarde-cube",
+      "name": "Zygarde Cube"
+    }
+  },
+  "schemaVersion": 1
+}

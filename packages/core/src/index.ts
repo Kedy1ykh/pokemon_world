@@ -4,6 +4,7 @@ export {
   HANDLER_MILESTONES,
   HANDLER_REGISTRY,
   ABILITY_HANDLER_DECLARATIONS,
+  ITEM_HANDLER_DECLARATIONS,
   MOVE_HANDLER_DECLARATIONS,
   createHandlerRegistry,
   defineHandlers,
@@ -39,6 +40,30 @@ export {
   type TypeRecord,
 } from './content';
 export * from './content/records/quests';
+export {
+  ITEM_ECONOMY_FAMILY_ID,
+  ITEM_ECONOMY_SHOP_TIERS,
+  ITEM_FAMILY_ID,
+  itemBallBaseMultiplierSchema,
+  itemBallModifiersSchema,
+  itemBallSchema,
+  itemBallUltraBeastModifierSchema,
+  itemBehaviorSchema,
+  itemEconomyRecordSchema,
+  itemEconomyShopTierSchema,
+  itemIdSchema,
+  itemRecordSchema,
+  itemTmOverlaySchema,
+  type ItemBall,
+  type ItemBallBaseMultiplier,
+  type ItemBallModifiers,
+  type ItemBallUltraBeastModifier,
+  type ItemBehavior,
+  type ItemEconomyRecord,
+  type ItemEconomyShopTier,
+  type ItemRecord,
+  type ItemTmOverlay,
+} from './content';
 export {
   MOVE_CATEGORIES,
   MOVE_FAMILY_ID,

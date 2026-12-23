@@ -10,6 +10,15 @@ export interface ProductionCounts {
   natures?: number;
   moves?: number;
   abilities?: number;
+  items?: number;
+  itemEconomyRows?: number;
+  heldItems?: number;
+  obtainableHeldItems?: number;
+  balls?: number;
+  tms?: number;
+  evolutionItems?: number;
+  formChangeItems?: number;
+  mints?: number;
   battleRules?: number;
   rejections?: number;
   quests?: number;

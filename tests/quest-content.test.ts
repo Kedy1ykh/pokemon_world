@@ -124,6 +124,8 @@ describe('quest content family registration', () => {
     expect(manifest.families.map((family) => family.id)).toEqual([
       'abilities',
       'battle-rules',
+      'item-economy',
+      'items',
       'moves',
       'natures',
       'type-chart',
@@ -132,6 +134,8 @@ describe('quest content family registration', () => {
     expect(manifest.chunks.map((chunk) => chunk.id)).toEqual([
       'abilities-boot',
       'battle-rules-boot',
+      'item-economy-boot',
+      'items-boot',
       'moves-boot',
       'natures-boot',
       'type-chart-boot',
@@ -187,6 +191,8 @@ describe('quest content family registration', () => {
       'discoveries',
       'flags',
       'interactions',
+      'item-economy',
+      'items',
       'moves',
       'natures',
       'quests',
@@ -214,6 +220,8 @@ describe('quest content family registration', () => {
     expect(manifest.bootChunks).toEqual([
       'abilities-boot',
       'battle-rules-boot',
+      'item-economy-boot',
+      'items-boot',
       'moves-boot',
       'natures-boot',
       'type-chart-boot',

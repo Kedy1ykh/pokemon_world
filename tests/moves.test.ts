@@ -285,15 +285,25 @@ describe('production moves import', () => {
     expect(second.status).toBe(0);
     expect(snapshotTree(secondContent)).toEqual(snapshotTree(firstContent));
 
-    for (const relativePath of [
-      'canonical/moves.json',
-      'crosswalk/moves.json',
-      'rejection-report.json',
-    ]) {
+    for (const relativePath of ['canonical/moves.json', 'crosswalk/moves.json']) {
       expect(readFileSync(path.join(firstContent, relativePath), 'utf8')).toBe(
         readFileSync(path.join(productionContent, relativePath), 'utf8'),
       );
     }
+    const importedRejection = readJson(path.join(firstContent, 'rejection-report.json'));
+    const committedRejection = readJson(
+      path.join(productionContent, 'rejection-report.json'),
+    );
+    const movesFamilies = new Set(['types', 'moves']);
+    expect(
+      importedRejection.records.filter((record: any) =>
+        movesFamilies.has(record.family),
+      ),
+    ).toEqual(
+      committedRejection.records.filter((record: any) =>
+        movesFamilies.has(record.family),
+      ),
+    );
   });
 });
 
@@ -428,6 +438,8 @@ describe('production moves bundle and loader', () => {
     expect(manifest.families.map((family) => family.id)).toEqual([
       'abilities',
       'battle-rules',
+      'item-economy',
+      'items',
       'moves',
       'natures',
       'type-chart',
@@ -436,6 +448,8 @@ describe('production moves bundle and loader', () => {
     expect(manifest.chunks.map((chunk) => chunk.id)).toEqual([
       'abilities-boot',
       'battle-rules-boot',
+      'item-economy-boot',
+      'items-boot',
       'moves-boot',
       'natures-boot',
       'type-chart-boot',
@@ -468,7 +482,7 @@ describe('production moves bundle and loader', () => {
     await expect(session.getMove('missing')).rejects.toMatchObject({
       code: 'CONTENT-UNKNOWN-RECORD',
     });
-    for (const familyId of ['forms', 'items', 'learnsets']) {
+    for (const familyId of ['forms', 'learnsets', 'species']) {
       expect(() => session.listRecordIds(familyId)).toThrowError(
         expect.objectContaining({ code: 'CONTENT-UNKNOWN-FAMILY' }),
       );
