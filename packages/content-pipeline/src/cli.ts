@@ -14,8 +14,8 @@ import type { ProductionReport } from './production/report';
 const USAGE = `Usage:
   tsx packages/content-pipeline/src/cli.ts fetch [--content-dir <dir>] [--cache-dir <dir>]
   tsx packages/content-pipeline/src/cli.ts import [--content-dir <dir>] [--cache-dir <dir>]
-  tsx packages/content-pipeline/src/cli.ts validate [--content-dir <dir>]
-  tsx packages/content-pipeline/src/cli.ts build-content [--content-dir <dir>] [--out <dir>]
+  tsx packages/content-pipeline/src/cli.ts validate [--content-dir <dir>] [--quests-dir <dir>]
+  tsx packages/content-pipeline/src/cli.ts build-content [--content-dir <dir>] [--quests-dir <dir>] [--out <dir>]
   tsx packages/content-pipeline/src/cli.ts build-fixture [--fixture-dir <dir>] [--out <dir>]
   tsx packages/content-pipeline/src/cli.ts validate-fixture [--fixture-dir <dir>]
 
@@ -31,6 +31,7 @@ Commands:
 
 Defaults:
   --content-dir  content/pokemon
+  --quests-dir   content/quests (sibling of --content-dir by default)
   --cache-dir    .cache/upstream
   --fixture-dir  packages/content-pipeline/fixtures/fixture-family
   --out          .generated/content (build-content) or .generated/fixture-content (build-fixture)
@@ -68,6 +69,7 @@ async function main(): Promise<number> {
     options: {
       'fixture-dir': { type: 'string' },
       'content-dir': { type: 'string' },
+      'quests-dir': { type: 'string' },
       'cache-dir': { type: 'string' },
       out: { type: 'string' },
       help: { type: 'boolean', short: 'h' },
@@ -100,6 +102,10 @@ async function main(): Promise<number> {
     parsed.values['content-dir'] ?? 'content/pokemon',
   );
   const cacheDir = path.resolve(process.cwd(), parsed.values['cache-dir'] ?? '.cache/upstream');
+  const questsDir = path.resolve(
+    process.cwd(),
+    parsed.values['quests-dir'] ?? path.join(path.dirname(contentDir), 'quests'),
+  );
 
   if (command === 'fetch') {
     const report = await runProductionFetch(contentDir, cacheDir);
@@ -119,7 +125,7 @@ async function main(): Promise<number> {
     return result.report.ok ? 0 : 1;
   }
   if (command === 'validate') {
-    const report = await runProductionValidation(contentDir);
+    const report = await runProductionValidation(contentDir, { questsDir });
     process.stdout.write(`${canonicalJson(report)}\n`);
     return report.ok ? 0 : 1;
   }
@@ -137,7 +143,7 @@ async function main(): Promise<number> {
       return 1;
     }
     await clearGeneratedOutput(outDir);
-    const report = await runProductionContentBuild(contentDir, outDir);
+    const report = await runProductionContentBuild(contentDir, outDir, { questsDir });
     process.stdout.write(`${canonicalJson(report)}\n`);
     return report.ok ? 0 : 1;
   }

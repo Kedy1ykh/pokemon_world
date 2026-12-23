@@ -1,0 +1,40 @@
+{
+  "flags": [
+    { "id": "side.orchard-second-harvest.crates-recovered", "owner": "side.orchard-second-harvest", "initial": false },
+    { "id": "side.orchard-second-harvest.orchard-replanted", "owner": "side.orchard-second-harvest", "initial": false },
+    { "id": "world.orchard.crate.1", "owner": "world", "initial": false },
+    { "id": "world.orchard.crate.2", "owner": "world", "initial": false },
+    { "id": "world.orchard.crate.3", "owner": "world", "initial": false },
+    { "id": "world.orchard.crates-returned", "owner": "world", "initial": false },
+
+    { "id": "side.lantern-in-the-flower-glade.lantern-found", "owner": "side.lantern-in-the-flower-glade", "initial": false },
+    { "id": "side.lantern-in-the-flower-glade.lantern-lit", "owner": "side.lantern-in-the-flower-glade", "initial": false },
+    { "id": "side.lantern-in-the-flower-glade.encounter-assist", "owner": "side.lantern-in-the-flower-glade", "initial": false },
+    { "id": "world.lantern.note-read", "owner": "world", "initial": false },
+    { "id": "world.lantern.lantern-examined", "owner": "world", "initial": false },
+    { "id": "world.lantern.wind-chime-recovered", "owner": "world", "initial": false },
+    { "id": "world.lantern.wind-chime-refitted", "owner": "world", "initial": false },
+
+    { "id": "side.siding-signal.signal-box-freed", "owner": "side.siding-signal", "initial": false },
+    { "id": "side.siding-signal.miniboss-beaten", "owner": "side.siding-signal", "initial": false },
+    { "id": "side.siding-signal.signal-lamp-lit", "owner": "side.siding-signal", "initial": false },
+    { "id": "side.siding-signal.lineside-walk-open", "owner": "side.siding-signal", "initial": false },
+    { "id": "world.siding.lever-reset", "owner": "world", "initial": false },
+    { "id": "world.siding.crank-freed", "owner": "world", "initial": false },
+    { "id": "world.siding.miniboss-defeated", "owner": "world", "initial": false },
+
+    { "id": "legendary.articuno.lead-complete", "owner": "legendary.articuno", "initial": false },
+    { "id": "legendary.articuno.keystone.1", "owner": "legendary.articuno", "initial": false },
+    { "id": "legendary.articuno.keystone.2", "owner": "legendary.articuno", "initial": false },
+    { "id": "legendary.articuno.keystone.3", "owner": "legendary.articuno", "initial": false },
+    { "id": "legendary.articuno.pass-cleared", "owner": "legendary.articuno", "initial": false },
+    { "id": "legendary.articuno.form.base", "owner": "legendary.articuno", "initial": false, "group": "articuno-form" },
+    { "id": "legendary.articuno.form.galarian", "owner": "legendary.articuno", "initial": false, "group": "articuno-form" },
+    { "id": "legendary.articuno.roost-opened", "owner": "legendary.articuno", "initial": false },
+    { "id": "world.articuno.winter-guide-heard", "owner": "world", "initial": false },
+    { "id": "world.articuno.keystone-ring-examined", "owner": "world", "initial": false },
+
+    { "id": "main.unfinished-bargain.cracked-road-opened", "owner": "main.unfinished-bargain", "initial": false },
+    { "id": "world.main.hearthmark-inspected", "owner": "world", "initial": false }
+  ]
+}

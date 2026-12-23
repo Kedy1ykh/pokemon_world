@@ -164,6 +164,49 @@ The fixture is **not admitted game content**. Production commands (`fetch`, `imp
 
 A small pinned base-table cache lives at `packages/content-pipeline/fixtures/upstream-base-tables/` for offline base-table importer tests, and a pinned moves source fixture lives at `packages/content-pipeline/fixtures/upstream-moves/` for the combined base-table/moves importer tests. Both are test-only and are not the production snapshot. The production cache is `.cache/upstream/`.
 
+## Quest and dialogue schema scaffold (M0-12)
+
+The versioned quest and dialogue family is a separate authored design-content
+family under `content/quests/`, beside `content/pokemon/`. M0 has **no quest
+corpus**: `content/quests/version.json` declares `schemaVersion: 1` and no
+other family files are committed.
+
+Zod schemas in `@pokeworld/core` (`packages/core/src/content/records/quests.ts`)
+are the single source of truth for the unified quest model and its closed
+condition, effect, reward, flag, beat, objective, cast, dialogue, discovery,
+and interaction vocabularies. The content pipeline adds the 16 blocking `QST-*`
+codes from #42 with a stable code and content location:
+
+`QST-SCHEMA`, `QST-ID`, `QST-BEAT`, `QST-SIGNATURE`, `QST-LEAD`, `QST-UNIQUE`,
+`QST-SIDE`, `QST-MAIN`, `QST-DIALOGUE`, `QST-JOURNAL`, `QST-FLAG`,
+`QST-EFFECT`, `QST-HANDLER`, `QST-GATE`, `QST-REACH`, and `QST-MANIFEST`.
+
+`pnpm validate` and `pnpm content:build` accept `--quests-dir <dir>`; it
+defaults to the `quests/` sibling of `--content-dir` (`content/quests` for
+production). A missing directory or an empty family is valid. When the family
+has records it is registered as the manifest families `quests`, `cast`,
+`flags`, `dialogue`, `discoveries`, and `interactions`. All of those families
+are emitted into lazy chunks named `<family>-lazy` and never enter
+`bootChunks`; with an empty family no extra chunk is emitted. The manifest
+still carries the record-ID → chunk index. Loader lookups use the generic
+`getRecord(familyId, recordId, codec)` seam and fail unknown IDs with
+`CONTENT-UNKNOWN-RECORD`.
+
+Handler IDs resolve only against the code-owned registry. The production
+registry is intentionally empty in M0, so placeholder handler IDs in test
+fixtures cannot pass production validation; tests inject a test-only
+declaration. Corpus-scale rules (the 94 Legendary/Mythical coverage and side
+density) are parameterized by `QuestCorpusExpectations` and exercised locally
+by test fixtures. Production M0 passes no expectations because it has no
+corpus; M1 wires the real contract when the corpus arrives.
+
+The #42 worked fixtures are carried verbatim under
+`packages/content-pipeline/fixtures/quests/worked/` for schema tests. A small
+synthetic production-layout corpus under
+`packages/content-pipeline/fixtures/quests/corpus/` drives the validation,
+lazy-manifest, loader, and negative tests. Both are test-only and are not read
+by production commands.
+
 ## Boundaries and offline contract
 
 - `@pokeworld/core` may import only `zod`; `@pokeworld/application` may import only the core. Neither may use DOM, IndexedDB, Node built-ins, or network globals. `pnpm arch:check` enforces this, together with the inward package dependency matrix.

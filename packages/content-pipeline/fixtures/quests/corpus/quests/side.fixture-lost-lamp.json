@@ -1,0 +1,58 @@
+{
+  "id": "side.fixture-lost-lamp",
+  "kind": "side",
+  "shape": "request",
+  "zoneId": "hearthplain",
+  "title": "Fixture Lost Lamp",
+  "journal": {
+    "lead": "Fixture journal lead for the lost lamp."
+  },
+  "leads": [
+    {
+      "id": "fixture-giver-request",
+      "kind": "social",
+      "source": { "interactionId": "fixture-giver-lead" }
+    }
+  ],
+  "beats": [
+    {
+      "id": "ask",
+      "title": "Fixture Ask",
+      "goal": "Ask about the fixture lamp.",
+      "objectives": [
+        {
+          "id": "find-note",
+          "text": "Read the fixture note.",
+          "doneWhen": { "flag": "world.fixture.note-read" }
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.fixture-lost-lamp.lamp-found" }
+      ]
+    },
+    {
+      "id": "return",
+      "title": "Fixture Return",
+      "goal": "Return the fixture lamp.",
+      "objectives": [
+        {
+          "id": "return-lamp",
+          "text": "Return the fixture lamp.",
+          "doneWhen": {
+            "all": [
+              { "flag": "side.fixture-lost-lamp.lamp-found" },
+              { "flag": "world.fixture.lamp-recovered" }
+            ]
+          }
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.fixture-lost-lamp.lamp-returned" }
+      ]
+    }
+  ],
+  "rewards": [
+    { "grantMoney": 100 },
+    { "recordDiscovery": "fixture-note" }
+  ]
+}

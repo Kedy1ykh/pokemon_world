@@ -1,4 +1,5 @@
 export { contentChunkPayloadSchema, type ContentChunkPayload } from './chunk-payload';
+export * from './records/quests';
 export {
   HANDLER_KINDS,
   HANDLER_MILESTONES,
