@@ -86,7 +86,9 @@ import {
   validateEncounterFacts,
 } from './encounters';
 import { validateEvolutionFacts } from './evolutions';
+import { compareRejections, rejectionCounts } from './rejections';
 import { productionReport, type ProductionCounts, type ProductionReport } from './report';
+import { validateScopeAllowlist } from './scope';
 import {
   abilitiesDesignFileSchema,
   battleRulesDesignFileSchema,
@@ -397,45 +399,6 @@ function overridePathSegments(fieldPath: string): string[] | null {
     }
   }
   return segments;
-}
-
-function rejectionCounts(records: readonly RejectionRecordShape[]) {
-  const count = (key: string, target: Record<string, number>): void => {
-    target[key] = (target[key] ?? 0) + 1;
-  };
-  const byFamily: Record<string, number> = {};
-  const bySource: Record<string, number> = {};
-  const byReason: Record<string, number> = {};
-  for (const record of records) {
-    count(record.family, byFamily);
-    count(record.source, bySource);
-    count(record.reason, byReason);
-  }
-  return { total: records.length, byFamily, bySource, byReason };
-}
-
-interface RejectionRecordShape {
-  family: string;
-  source: string;
-  id: string;
-  reason: string;
-  detail: string;
-}
-
-function compareRejectionRecords(
-  left: RejectionRecordShape,
-  right: RejectionRecordShape,
-): number {
-  for (const [leftValue, rightValue] of [
-    [left.family, right.family],
-    [left.id, right.id],
-    [left.source, right.source],
-    [left.reason, right.reason],
-  ] as const) {
-    if (leftValue < rightValue) return -1;
-    if (leftValue > rightValue) return 1;
-  }
-  return 0;
 }
 
 function applyOverrides(
@@ -1141,6 +1104,8 @@ function validateRejectionReport(
   designRoster: RosterDesignFile | null,
   canonicalItems: Record<string, Record<string, unknown>>,
   designItems: ItemsDesignFile | null,
+  canonicalForms: Record<string, Record<string, unknown>>,
+  designForms: FormsDesignFile | null,
   issues: ValidationIssue[],
 ): RejectionReport | null {
   const report = loadJsonFile({
@@ -1163,7 +1128,7 @@ function validateRejectionReport(
       ),
     );
   }
-  const sorted = [...report.records].sort(compareRejectionRecords);
+  const sorted = [...report.records].sort(compareRejections);
   if (
     sorted.some((record, index) => !deepEqual(record, report.records[index])) ||
     report.records.length !== sorted.length
@@ -1298,6 +1263,16 @@ function validateRejectionReport(
     'canonical/items.json',
     'ITEM-EXCLUDED-PRESENT',
   );
+  validateFamily(
+    'forms',
+    'form',
+    canonicalForms,
+    new Set(designForms?.records.map((entry) => entry.id) ?? []),
+    designForms?.outOfScope,
+    'design/forms.json',
+    'canonical/forms',
+    'SCOPE-REJECTED-FORM-ADMITTED',
+  );
   return report;
 }
 
@@ -1332,47 +1307,18 @@ function validateMoveFacts(
         ),
       );
     }
-    const allowlist = new Set<string>();
-    designMoves.records.forEach((entry, index) => {
-      if (allowlist.has(entry.id)) {
-        issues.push(
-          validationIssue(
-            'SCOPE-ALLOWLIST-DUPLICATE',
-            `design/moves.json.records[${index}].id`,
-            `Duplicate move "${entry.id}" in the design allowlist.`,
-            'unique move id',
-            entry.id,
-          ),
-        );
-      }
-      allowlist.add(entry.id);
-    });
-    for (const entry of designMoves.records) {
-      if (moveRecords[entry.id] === undefined) {
-        issues.push(
-          validationIssue(
-            'SCOPE-CANONICAL-MISSING',
-            `canonical/moves.json.records.${entry.id}`,
-            `Allowed move "${entry.id}" is missing from canonical data.`,
-            'a canonical move record',
-            undefined,
-          ),
-        );
-      }
-    }
-    for (const id of moveIds) {
-      if (!allowlist.has(id)) {
-        issues.push(
-          validationIssue(
-            'SCOPE-CANONICAL-OUTSIDE-ALLOWLIST',
-            `canonical/moves.json.records.${id}`,
-            `Canonical move "${id}" is outside the design allowlist.`,
-            'an allowed move id',
-            id,
-          ),
-        );
-      }
-    }
+    validateScopeAllowlist(
+      {
+        label: 'move',
+        designFile: 'design/moves.json',
+        designDescription: 'design allowlist',
+        canonicalFile: 'canonical/moves.json',
+        canonicalRecords: moveRecords,
+        canonicalIds: moveIds,
+        allowedIds: designMoves.records.map((entry) => entry.id),
+      },
+      issues,
+    );
   }
 
   for (const id of EXCLUDED_MOVE_IDS) {
@@ -1461,47 +1407,18 @@ function validateAbilityFacts(
         ),
       );
     }
-    const allowlist = new Map<string, boolean>();
-    designAbilities.records.forEach((entry, index) => {
-      if (allowlist.has(entry.id)) {
-        issues.push(
-          validationIssue(
-            'SCOPE-ALLOWLIST-DUPLICATE',
-            `design/abilities.json.records[${index}].id`,
-            `Duplicate ability "${entry.id}" in the design allowlist.`,
-            'unique ability id',
-            entry.id,
-          ),
-        );
-      }
-      allowlist.set(entry.id, entry.inertInSingles === true);
-    });
-    for (const entry of designAbilities.records) {
-      if (abilityRecords[entry.id] === undefined) {
-        issues.push(
-          validationIssue(
-            'SCOPE-CANONICAL-MISSING',
-            `canonical/abilities.json.records.${entry.id}`,
-            `Allowed ability "${entry.id}" is missing from canonical data.`,
-            'a canonical ability record',
-            undefined,
-          ),
-        );
-      }
-    }
-    for (const id of abilityIds) {
-      if (!allowlist.has(id)) {
-        issues.push(
-          validationIssue(
-            'SCOPE-CANONICAL-OUTSIDE-ALLOWLIST',
-            `canonical/abilities.json.records.${id}`,
-            `Canonical ability "${id}" is outside the design allowlist.`,
-            'an allowed ability id',
-            id,
-          ),
-        );
-      }
-    }
+    validateScopeAllowlist(
+      {
+        label: 'ability',
+        designFile: 'design/abilities.json',
+        designDescription: 'design allowlist',
+        canonicalFile: 'canonical/abilities.json',
+        canonicalRecords: abilityRecords,
+        canonicalIds: abilityIds,
+        allowedIds: designAbilities.records.map((entry) => entry.id),
+      },
+      issues,
+    );
     for (const entry of designAbilities.records) {
       const record = abilityRecords[entry.id];
       if (record === undefined) continue;
@@ -2200,47 +2117,23 @@ function validateSpeciesFacts(
         ),
       );
     }
-    const allowlist = new Set<string>();
-    designRoster.records.forEach((entry, index) => {
-      if (allowlist.has(entry.id)) {
-        issues.push(
-          validationIssue(
-            'SCOPE-ALLOWLIST-DUPLICATE',
-            `design/roster.json.records[${index}].id`,
-            `Duplicate species "${entry.id}" in the design roster.`,
-            'unique species id',
-            entry.id,
-          ),
-        );
-      }
-      allowlist.add(entry.id);
-    });
-    for (const entry of designRoster.records) {
-      if (speciesRecords[entry.id] === undefined) {
-        issues.push(
-          validationIssue(
-            'SCOPE-CANONICAL-MISSING',
-            'canonical/species.records',
-            `Rostered species "${entry.id}" is missing from canonical data.`,
-            'a canonical species record',
-            entry.id,
-          ),
-        );
-      }
-    }
-    for (const id of speciesIds) {
-      if (!allowlist.has(id)) {
-        issues.push(
-          validationIssue(
-            'SCOPE-CANONICAL-OUTSIDE-ALLOWLIST',
-            `${speciesSource(id)}.records.${id}`,
-            `Canonical species "${id}" is outside the design roster.`,
-            'a rostered species id',
-            id,
-          ),
-        );
-      }
-    }
+    validateScopeAllowlist(
+      {
+        label: 'species',
+        designFile: 'design/roster.json',
+        designDescription: 'design roster',
+        canonicalFile: 'canonical/species',
+        canonicalRecords: speciesRecords,
+        canonicalIds: speciesIds,
+        allowedIds: designRoster.records.map((entry) => entry.id),
+        canonicalLocation: (id) => `${speciesSource(id)}.records.${id}`,
+        missingLocation: () => 'canonical/species.records',
+        allowlistVerb: 'Rostered',
+        missingActual: (id) => id,
+        outsideExpected: 'a rostered species id',
+      },
+      issues,
+    );
   }
 
   const classification = {
@@ -2666,28 +2559,25 @@ function validateBaseTableFacts(
         ),
       );
     }
-    const expectedExpShare = {
-      alwaysOn: true,
-      shares: { participant: 1, other: 0.5, fainted: 0 },
-    };
+    const expectedExpShare = { alwaysOn: true };
     if (!deepEqual(rules.expShare, expectedExpShare)) {
       issues.push(
         validationIssue(
           'RULES-EXP-SHARE',
           `${location}.expShare`,
-          'Exp. Share is always on with participant/other/fainted shares 1/0.5/0.',
+          'Exp. Share is always on.',
           expectedExpShare,
           rules.expShare,
         ),
       );
     }
-    const expectedFriendship = { starting: 70, perLevel: 10, perBattle: 5 };
+    const expectedFriendship = { starting: 70 };
     if (!deepEqual(rules.friendship, expectedFriendship)) {
       issues.push(
         validationIssue(
           'RULES-FRIENDSHIP',
           `${location}.friendship`,
-          'Friendship starts at 70 and gains +10 per level and +5 per battle.',
+          'Friendship starts at 70.',
           expectedFriendship,
           rules.friendship,
         ),
@@ -2704,80 +2594,11 @@ function validateBaseTableFacts(
         ),
       );
     }
-    if (rules.catch.formula !== 'gen-ix') {
-      issues.push(
-        validationIssue(
-          'RULES-CATCH-FORMULA',
-          `${location}.catch.formula`,
-          'Catching uses the Gen IX formula.',
-          'gen-ix',
-          rules.catch.formula,
-        ),
-      );
-    }
-    const expectedCatchInputs = ['catchRate', 'hpFactor', 'ballModifier', 'statusModifier'];
-    if (!deepEqual(rules.catch.inputs, expectedCatchInputs)) {
-      issues.push(
-        validationIssue(
-          'RULES-CATCH-INPUTS',
-          `${location}.catch.inputs`,
-          'Catch formula inputs must be the accepted Gen IX inputs.',
-          expectedCatchInputs,
-          rules.catch.inputs,
-        ),
-      );
-    }
-    if (rules.catch.shakeChecks !== 3) {
-      issues.push(
-        validationIssue(
-          'RULES-CATCH-SHAKE-CHECKS',
-          `${location}.catch.shakeChecks`,
-          'The Gen IX catch formula performs three shake checks.',
-          3,
-          rules.catch.shakeChecks,
-        ),
-      );
-    }
-    if (rules.catch.criticalCapture !== true) {
-      issues.push(
-        validationIssue(
-          'RULES-CATCH-CRITICAL',
-          `${location}.catch.criticalCapture`,
-          'Critical capture is enabled.',
-          true,
-          rules.catch.criticalCapture,
-        ),
-      );
-    }
-    if (rules.catch.pity !== false) {
-      issues.push(
-        validationIssue(
-          'RULES-CATCH-PITY',
-          `${location}.catch.pity`,
-          'There is no capture pity.',
-          false,
-          rules.catch.pity,
-        ),
-      );
-    }
   }
 
   if (designTypes) {
-    const allowlist = designTypes.records.map((entry) => entry.id);
-    const allowlistSet = new Set<string>();
+    const allowlistSet = new Set(designTypes.records.map((entry) => entry.id));
     designTypes.records.forEach((entry, index) => {
-      if (allowlistSet.has(entry.id)) {
-        issues.push(
-          validationIssue(
-            'SCOPE-ALLOWLIST-DUPLICATE',
-            `design/types.json.records[${index}].id`,
-            `Duplicate type "${entry.id}" in the design allowlist.`,
-            'unique type id',
-            entry.id,
-          ),
-        );
-      }
-      allowlistSet.add(entry.id);
       if (!(TYPE_IDS as readonly string[]).includes(entry.id)) {
         issues.push(
           validationIssue(
@@ -2803,32 +2624,18 @@ function validateBaseTableFacts(
         );
       }
     }
-    for (const id of allowlist) {
-      if (typeRecords[id] === undefined) {
-        issues.push(
-          validationIssue(
-            'SCOPE-CANONICAL-MISSING',
-            `canonical/types.json.records.${id}`,
-            `Allowed type "${id}" is missing from canonical data.`,
-            'a canonical type record',
-            undefined,
-          ),
-        );
-      }
-    }
-    for (const id of typeIds) {
-      if (!allowlistSet.has(id)) {
-        issues.push(
-          validationIssue(
-            'SCOPE-CANONICAL-OUTSIDE-ALLOWLIST',
-            `canonical/types.json.records.${id}`,
-            `Canonical type "${id}" is outside the design allowlist.`,
-            'an allowed type id',
-            id,
-          ),
-        );
-      }
-    }
+    validateScopeAllowlist(
+      {
+        label: 'type',
+        designFile: 'design/types.json',
+        designDescription: 'design allowlist',
+        canonicalFile: 'canonical/types.json',
+        canonicalRecords: typeRecords,
+        canonicalIds: typeIds,
+        allowedIds: designTypes.records.map((entry) => entry.id),
+      },
+      issues,
+    );
   }
 }
 
@@ -2872,45 +2679,18 @@ function validateItemFacts(
         ),
       );
     }
-    const allowlist = new Set<string>();
-    designItems.records.forEach((entry, index) => {
-      if (allowlist.has(entry.id)) {
-        issues.push(
-          validationIssue(
-            'SCOPE-ALLOWLIST-DUPLICATE',
-            `design/items.json.records[${index}].id`,
-            `Duplicate item "${entry.id}" in the design allowlist.`,
-            'unique item id',
-            entry.id,
-          ),
-        );
-      }
-      allowlist.add(entry.id);
-      if (itemRecords[entry.id] === undefined) {
-        issues.push(
-          validationIssue(
-            'SCOPE-CANONICAL-MISSING',
-            `canonical/items.json.records.${entry.id}`,
-            `Allowed item "${entry.id}" is missing from canonical data.`,
-            'a canonical item record',
-            undefined,
-          ),
-        );
-      }
-    });
-    for (const id of itemIds) {
-      if (!allowlist.has(id)) {
-        issues.push(
-          validationIssue(
-            'SCOPE-CANONICAL-OUTSIDE-ALLOWLIST',
-            `canonical/items.json.records.${id}`,
-            `Canonical item "${id}" is outside the design allowlist.`,
-            'an allowed item id',
-            id,
-          ),
-        );
-      }
-    }
+    validateScopeAllowlist(
+      {
+        label: 'item',
+        designFile: 'design/items.json',
+        designDescription: 'design allowlist',
+        canonicalFile: 'canonical/items.json',
+        canonicalRecords: itemRecords,
+        canonicalIds: itemIds,
+        allowedIds: designItems.records.map((entry) => entry.id),
+      },
+      issues,
+    );
     const roleCount = (role: string): number =>
       designItems.records.filter((entry) => entry.roles.includes(role as never)).length;
     const contractChecks: readonly [string, string, number, string][] = [
@@ -3990,6 +3770,8 @@ function loadProductionContent(
     designRoster,
     merged.get(ITEM_FAMILY_ID)?.records ?? {},
     designItems,
+    merged.get(FORM_FAMILY_ID)?.records ?? {},
+    designForms,
     issues,
   );
   validateBaseTableFacts(families, designTypes, issues);
@@ -4287,6 +4069,8 @@ function addGeneratedIndexFamilies(
 
 interface BeltSelection {
   zoneIds: Set<string>;
+  wildEntryIds: Set<string>;
+  habitatIds: Set<string>;
   speciesIds: Set<string>;
   formKeys: Set<string>;
   learnsetIds: Set<string>;
@@ -4300,14 +4084,27 @@ function resolveBeltSelection(families: ReadonlyMap<string, FamilyRecords>): Bel
   const forms = families.get(FORM_FAMILY_ID)?.records ?? {};
 
   const zoneIds = new Set<string>();
+  const wildEntryIds = new Set<string>();
+  const habitatIds = new Set<string>();
   for (const zone of Object.values(zones)) {
-    if (zone.firstHourBelt === true) zoneIds.add(String(zone.id));
+    if (zone.firstHourBelt !== true) continue;
+    zoneIds.add(String(zone.id));
+    for (const habitatId of [
+      ...((zone.habitats as readonly unknown[] | undefined) ?? []),
+      ...((zone.signatureHabitats as readonly unknown[] | undefined) ?? []),
+    ]) {
+      if (typeof habitatId === 'string') habitatIds.add(habitatId);
+    }
   }
 
   const formKeys = new Set<string>();
   const speciesIds = new Set<string>();
   for (const appearance of Object.values(appearances)) {
     if (!zoneIds.has(String(appearance.zoneId))) continue;
+    wildEntryIds.add(String(appearance.entryId));
+    if (typeof appearance.habitatId === 'string') {
+      habitatIds.add(appearance.habitatId);
+    }
     const entry = wildEntries[String(appearance.entryId)];
     if (entry === undefined) continue;
     formKeys.add(String(entry.formKey));
@@ -4336,7 +4133,7 @@ function resolveBeltSelection(families: ReadonlyMap<string, FamilyRecords>): Bel
     }
   }
 
-  return { zoneIds, speciesIds, formKeys, learnsetIds };
+  return { zoneIds, wildEntryIds, habitatIds, speciesIds, formKeys, learnsetIds };
 }
 
 function planContentBundle(
@@ -4633,7 +4430,52 @@ function planContentBundle(
       }
       continue;
     }
+    if (
+      familyId === ZONE_FAMILY_ID ||
+      familyId === HABITAT_FAMILY_ID ||
+      familyId === WILD_ENTRY_FAMILY_ID
+    ) {
+      const selected =
+        familyId === ZONE_FAMILY_ID
+          ? belt.zoneIds
+          : familyId === HABITAT_FAMILY_ID
+            ? belt.habitatIds
+            : belt.wildEntryIds;
+      const bootRecords: Record<string, Record<string, unknown>> = {};
+      const lazyRecords: Record<string, Record<string, unknown>> = {};
+      for (const id of Object.keys(family.records).sort(compareRecordIds)) {
+        const record = family.records[id]!;
+        if (selected.has(id)) bootRecords[id] = record;
+        else lazyRecords[id] = record;
+      }
+      if (Object.keys(bootRecords).length > 0) {
+        addChunk(
+          familyId,
+          family.schemaVersion,
+          `${familyId}-boot`,
+          bootRecords,
+          true,
+        );
+      }
+      if (Object.keys(lazyRecords).length > 0) {
+        addChunk(
+          familyId,
+          family.schemaVersion,
+          `${familyId}-lazy`,
+          lazyRecords,
+          false,
+        );
+      }
+      continue;
+    }
     const lazy = questFamilyIds.has(familyId);
+    if (lazy && Object.keys(family.records).length === 0) {
+      // An empty quest family is manifest-registered without a chunk, so no
+      // quest-family chunk ever enters boot or the lazy chunk list.
+      familyIndexes.set(familyId, {});
+      familySchemaVersions.set(familyId, family.schemaVersion);
+      continue;
+    }
     addChunk(
       familyId,
       family.schemaVersion,

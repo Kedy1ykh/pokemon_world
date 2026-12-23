@@ -2,6 +2,7 @@
   "counts": {
     "byFamily": {
       "abilities": 107,
+      "forms": 489,
       "items": 2227,
       "moves": 336,
       "types": 4
@@ -13,6 +14,12 @@
       "ABILITY-MEGA-PRIMAL-ONLY": 10,
       "ABILITY-NO-ABILITY": 1,
       "ABILITY-NON-MAINLINE": 59,
+      "FORM-EVENT": 24,
+      "FORM-GENDER-KEYED": 4,
+      "FORM-GMAX": 66,
+      "FORM-MEGA-PRIMAL": 196,
+      "FORM-OUT-OF-SCOPE": 179,
+      "FORM-TOTEM": 20,
       "ITEM-EV-ONLY": 12,
       "ITEM-EXCLUDED-BALL": 19,
       "ITEM-FORM-EXCLUDED": 16,
@@ -28,10 +35,10 @@
       "TYPE-OUT-OF-SCOPE": 4
     },
     "bySource": {
-      "pokeapi": 2144,
-      "showdown": 530
+      "pokeapi": 2353,
+      "showdown": 810
     },
-    "total": 2674
+    "total": 3163
   },
   "family": "rejection-report",
   "records": [
@@ -783,6 +790,3429 @@
       "id": "wave-rider",
       "reason": "ABILITY-NON-MAINLINE",
       "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "abomasnow-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "abomasnowmega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "absol-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "absol-mega-z",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "absolmega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "absolmegaz",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "aerodactyl-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "aerodactylmega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "aggron-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "aggronmega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "alakazam-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "alakazammega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "alcremie-gmax",
+      "reason": "FORM-GMAX",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "alcremiecaramelswirl",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "alcremiegmax",
+      "reason": "FORM-GMAX",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "alcremielemoncream",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "alcremiematchacream",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "alcremiemintcream",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "alcremierainbowswirl",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "alcremierubycream",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "alcremierubyswirl",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "altaria-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "altariamega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "ampharos-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "ampharosmega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "appletun-gmax",
+      "reason": "FORM-GMAX",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "appletungmax",
+      "reason": "FORM-GMAX",
+      "source": "showdown"
+    },
+    {
+      "detail": "Totem forms are event/battle variants and are not admitted.",
+      "family": "forms",
+      "id": "araquanid-totem",
+      "reason": "FORM-TOTEM",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Totem forms are event/battle variants and are not admitted.",
+      "family": "forms",
+      "id": "araquanidtotem",
+      "reason": "FORM-TOTEM",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "arceusbug",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "arceusdark",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "arceusdragon",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "arceuselectric",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "arceusfairy",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "arceusfighting",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "arceusfire",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "arceusflying",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "arceusghost",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "arceusgrass",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "arceusground",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "arceusice",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "arceuspoison",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "arceuspsychic",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "arceusrock",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "arceussteel",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "arceuswater",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "audino-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "audinomega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "banette-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "banettemega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "barbaracle-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "barbaraclemega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Gender-keyed attributes are carried as genderOverrides on the default form.",
+      "family": "forms",
+      "id": "basculegion-female",
+      "reason": "FORM-GENDER-KEYED",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "basculegionf",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "baxcalibur-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "baxcaliburmega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "beedrill-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "beedrillmega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "blastoise-gmax",
+      "reason": "FORM-GMAX",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "blastoise-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "blastoisegmax",
+      "reason": "FORM-GMAX",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "blastoisemega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "blaziken-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "blazikenmega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "burmysandy",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "burmytrash",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "butterfree-gmax",
+      "reason": "FORM-GMAX",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "butterfreegmax",
+      "reason": "FORM-GMAX",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "calyrex-ice",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "calyrex-shadow",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "calyrexice",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "calyrexshadow",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "camerupt-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "cameruptmega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "centiskorch-gmax",
+      "reason": "FORM-GMAX",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "centiskorchgmax",
+      "reason": "FORM-GMAX",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "chandelure-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "chandeluremega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "charizard-gmax",
+      "reason": "FORM-GMAX",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "charizard-mega-x",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "charizard-mega-y",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "charizardgmax",
+      "reason": "FORM-GMAX",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "charizardmegax",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "charizardmegay",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "chesnaught-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "chesnaughtmega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "chimecho-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "chimechomega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "cinderace-gmax",
+      "reason": "FORM-GMAX",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "cinderacegmax",
+      "reason": "FORM-GMAX",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "clefable-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "clefablemega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "coalossal-gmax",
+      "reason": "FORM-GMAX",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "coalossalgmax",
+      "reason": "FORM-GMAX",
+      "source": "showdown"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "copperajah-gmax",
+      "reason": "FORM-GMAX",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "copperajahgmax",
+      "reason": "FORM-GMAX",
+      "source": "showdown"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "corviknight-gmax",
+      "reason": "FORM-GMAX",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "corviknightgmax",
+      "reason": "FORM-GMAX",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "crabominable-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "crabominablemega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "crucibellemega",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "darkrai-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "darkraimega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "deerlingautumn",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "deerlingsummer",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "deerlingwinter",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "delphox-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "delphoxmega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "diancie-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "dianciemega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "dragalge-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "dragalgemega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "dragonite-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "dragonitemega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "drampa-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "drampamega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "drednaw-gmax",
+      "reason": "FORM-GMAX",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "drednawgmax",
+      "reason": "FORM-GMAX",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "dudunsparce-three-segment",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "dudunsparcethreesegment",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "duraludon-gmax",
+      "reason": "FORM-GMAX",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "duraludongmax",
+      "reason": "FORM-GMAX",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "eelektross-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "eelektrossmega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "eevee-gmax",
+      "reason": "FORM-GMAX",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Event and promotional forms are not admitted.",
+      "family": "forms",
+      "id": "eevee-starter",
+      "reason": "FORM-EVENT",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "eeveegmax",
+      "reason": "FORM-GMAX",
+      "source": "showdown"
+    },
+    {
+      "detail": "Event and promotional forms are not admitted.",
+      "family": "forms",
+      "id": "eeveestarter",
+      "reason": "FORM-EVENT",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "emboar-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "emboarmega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "eternatus-eternamax",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "eternatuseternamax",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "excadrill-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "excadrillmega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "falinks-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "falinksmega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "feraligatr-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "feraligatrmega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "flapple-gmax",
+      "reason": "FORM-GMAX",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "flapplegmax",
+      "reason": "FORM-GMAX",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "floette-eternal",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "floette-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "floetteeternal",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "floettemega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "froslass-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "froslassmega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "gallade-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "gallademega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "garbodor-gmax",
+      "reason": "FORM-GMAX",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "garbodorgmax",
+      "reason": "FORM-GMAX",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "garchomp-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "garchomp-mega-z",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "garchompmega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "garchompmegaz",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "gardevoir-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "gardevoirmega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "gastrodoneast",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "genesectburn",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "genesectchill",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "genesectdouse",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "genesectshock",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "gengar-gmax",
+      "reason": "FORM-GMAX",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "gengar-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "gengargmax",
+      "reason": "FORM-GMAX",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "gengarmega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "glalie-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "glaliemega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "glimmora-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "glimmoramega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "golisopod-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "golisopodmega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "golurk-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "golurkmega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "greninja-ash",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "greninja-battle-bond",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "greninja-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "greninjaash",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "greninjabond",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "greninjamega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "grimmsnarl-gmax",
+      "reason": "FORM-GMAX",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "grimmsnarlgmax",
+      "reason": "FORM-GMAX",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "groudon-primal",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "groudonprimal",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Totem forms are event/battle variants and are not admitted.",
+      "family": "forms",
+      "id": "gumshoos-totem",
+      "reason": "FORM-TOTEM",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Totem forms are event/battle variants and are not admitted.",
+      "family": "forms",
+      "id": "gumshoostotem",
+      "reason": "FORM-TOTEM",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "gyarados-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "gyaradosmega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "hatterene-gmax",
+      "reason": "FORM-GMAX",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "hatterenegmax",
+      "reason": "FORM-GMAX",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "hawlucha-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "hawluchamega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "heatran-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "heatranmega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "heracross-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "heracrossmega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "houndoom-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "houndoommega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Gender-keyed attributes are carried as genderOverrides on the default form.",
+      "family": "forms",
+      "id": "indeedee-female",
+      "reason": "FORM-GENDER-KEYED",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "indeedeef",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "inteleon-gmax",
+      "reason": "FORM-GMAX",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "inteleongmax",
+      "reason": "FORM-GMAX",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "kangaskhan-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "kangaskhanmega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "keldeo-resolute",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "keldeoresolute",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "kingler-gmax",
+      "reason": "FORM-GMAX",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "kinglergmax",
+      "reason": "FORM-GMAX",
+      "source": "showdown"
+    },
+    {
+      "detail": "Totem forms are event/battle variants and are not admitted.",
+      "family": "forms",
+      "id": "kommo-o-totem",
+      "reason": "FORM-TOTEM",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Totem forms are event/battle variants and are not admitted.",
+      "family": "forms",
+      "id": "kommoototem",
+      "reason": "FORM-TOTEM",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "koraidon-gliding-build",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "koraidon-limited-build",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "koraidon-sprinting-build",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "koraidon-swimming-build",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "kyogre-primal",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "kyogreprimal",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "kyurem-black",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "kyurem-white",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "kyuremblack",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "kyuremwhite",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "lapras-gmax",
+      "reason": "FORM-GMAX",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "laprasgmax",
+      "reason": "FORM-GMAX",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "latias-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "latiasmega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "latios-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "latiosmega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "lopunny-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "lopunnymega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "lucario-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "lucario-mega-z",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "lucariomega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "lucariomegaz",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Totem forms are event/battle variants and are not admitted.",
+      "family": "forms",
+      "id": "lurantis-totem",
+      "reason": "FORM-TOTEM",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Totem forms are event/battle variants and are not admitted.",
+      "family": "forms",
+      "id": "lurantistotem",
+      "reason": "FORM-TOTEM",
+      "source": "showdown"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "machamp-gmax",
+      "reason": "FORM-GMAX",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "machampgmax",
+      "reason": "FORM-GMAX",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "magearna-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "magearna-original",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "magearna-original-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "magearnamega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "magearnaoriginal",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "magearnaoriginalmega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "malamar-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "malamarmega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "manectric-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "manectricmega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Totem forms are event/battle variants and are not admitted.",
+      "family": "forms",
+      "id": "marowak-totem",
+      "reason": "FORM-TOTEM",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "marowakalolatotem",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "maushold-family-of-three",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "mausholdfour",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "mawile-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "mawilemega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "medicham-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "medichammega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "meganium-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "meganiummega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "melmetal-gmax",
+      "reason": "FORM-GMAX",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "melmetalgmax",
+      "reason": "FORM-GMAX",
+      "source": "showdown"
+    },
+    {
+      "detail": "Gender-keyed attributes are carried as genderOverrides on the default form.",
+      "family": "forms",
+      "id": "meowstic-female",
+      "reason": "FORM-GENDER-KEYED",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "meowstic-female-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "meowstic-male-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "meowsticf",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "meowsticfmega",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "meowsticmmega",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "meowth-gmax",
+      "reason": "FORM-GMAX",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "meowthgmax",
+      "reason": "FORM-GMAX",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "metagross-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "metagrossmega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "mewtwo-mega-x",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "mewtwo-mega-y",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "mewtwomegax",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "mewtwomegay",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Totem forms are event/battle variants and are not admitted.",
+      "family": "forms",
+      "id": "mimikyu-totem-busted",
+      "reason": "FORM-TOTEM",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Totem forms are event/battle variants and are not admitted.",
+      "family": "forms",
+      "id": "mimikyu-totem-disguised",
+      "reason": "FORM-TOTEM",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "mimikyubustedtotem",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "mimikyutotem",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "minior-blue",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "minior-blue-meteor",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "minior-green",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "minior-green-meteor",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "minior-indigo",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "minior-indigo-meteor",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "minior-orange",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "minior-orange-meteor",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "minior-violet",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "minior-violet-meteor",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "minior-yellow",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "minior-yellow-meteor",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "miniorblue",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "miniorgreen",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "miniorindigo",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "miniormeteor",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "miniororange",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "miniorviolet",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "minioryellow",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "miraidon-aquatic-mode",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "miraidon-drive-mode",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "miraidon-glide-mode",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "miraidon-low-power-mode",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "necrozma-dawn",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "necrozma-dusk",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "necrozma-ultra",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "necrozmadawnwings",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "necrozmaduskmane",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "necrozmaultra",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "ogerponcornerstonetera",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "ogerponhearthflametera",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "ogerpontealtera",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "ogerponwellspringtera",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Gender-keyed attributes are carried as genderOverrides on the default form.",
+      "family": "forms",
+      "id": "oinkologne-female",
+      "reason": "FORM-GENDER-KEYED",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "oinkolognef",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "orbeetle-gmax",
+      "reason": "FORM-GMAX",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "orbeetlegmax",
+      "reason": "FORM-GMAX",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "pichuspikyeared",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "pidgeot-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "pidgeotmega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Event and promotional forms are not admitted.",
+      "family": "forms",
+      "id": "pikachu-alola-cap",
+      "reason": "FORM-EVENT",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Event and promotional forms are not admitted.",
+      "family": "forms",
+      "id": "pikachu-belle",
+      "reason": "FORM-EVENT",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Event and promotional forms are not admitted.",
+      "family": "forms",
+      "id": "pikachu-cosplay",
+      "reason": "FORM-EVENT",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "pikachu-gmax",
+      "reason": "FORM-GMAX",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Event and promotional forms are not admitted.",
+      "family": "forms",
+      "id": "pikachu-hoenn-cap",
+      "reason": "FORM-EVENT",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Event and promotional forms are not admitted.",
+      "family": "forms",
+      "id": "pikachu-kalos-cap",
+      "reason": "FORM-EVENT",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Event and promotional forms are not admitted.",
+      "family": "forms",
+      "id": "pikachu-libre",
+      "reason": "FORM-EVENT",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Event and promotional forms are not admitted.",
+      "family": "forms",
+      "id": "pikachu-original-cap",
+      "reason": "FORM-EVENT",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Event and promotional forms are not admitted.",
+      "family": "forms",
+      "id": "pikachu-partner-cap",
+      "reason": "FORM-EVENT",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Event and promotional forms are not admitted.",
+      "family": "forms",
+      "id": "pikachu-phd",
+      "reason": "FORM-EVENT",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Event and promotional forms are not admitted.",
+      "family": "forms",
+      "id": "pikachu-pop-star",
+      "reason": "FORM-EVENT",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Event and promotional forms are not admitted.",
+      "family": "forms",
+      "id": "pikachu-rock-star",
+      "reason": "FORM-EVENT",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Event and promotional forms are not admitted.",
+      "family": "forms",
+      "id": "pikachu-sinnoh-cap",
+      "reason": "FORM-EVENT",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Event and promotional forms are not admitted.",
+      "family": "forms",
+      "id": "pikachu-starter",
+      "reason": "FORM-EVENT",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Event and promotional forms are not admitted.",
+      "family": "forms",
+      "id": "pikachu-unova-cap",
+      "reason": "FORM-EVENT",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Event and promotional forms are not admitted.",
+      "family": "forms",
+      "id": "pikachu-world-cap",
+      "reason": "FORM-EVENT",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "pikachualola",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Event and promotional forms are not admitted.",
+      "family": "forms",
+      "id": "pikachubelle",
+      "reason": "FORM-EVENT",
+      "source": "showdown"
+    },
+    {
+      "detail": "Event and promotional forms are not admitted.",
+      "family": "forms",
+      "id": "pikachucosplay",
+      "reason": "FORM-EVENT",
+      "source": "showdown"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "pikachugmax",
+      "reason": "FORM-GMAX",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "pikachuhoenn",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "pikachukalos",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Event and promotional forms are not admitted.",
+      "family": "forms",
+      "id": "pikachulibre",
+      "reason": "FORM-EVENT",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "pikachuoriginal",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "pikachupartner",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Event and promotional forms are not admitted.",
+      "family": "forms",
+      "id": "pikachuphd",
+      "reason": "FORM-EVENT",
+      "source": "showdown"
+    },
+    {
+      "detail": "Event and promotional forms are not admitted.",
+      "family": "forms",
+      "id": "pikachupopstar",
+      "reason": "FORM-EVENT",
+      "source": "showdown"
+    },
+    {
+      "detail": "Event and promotional forms are not admitted.",
+      "family": "forms",
+      "id": "pikachurockstar",
+      "reason": "FORM-EVENT",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "pikachusinnoh",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Event and promotional forms are not admitted.",
+      "family": "forms",
+      "id": "pikachustarter",
+      "reason": "FORM-EVENT",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "pikachuunova",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "pikachuworld",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "pinsir-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "pinsirmega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "pokestarufo2",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "pokestarufopropu2",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "poltchageistartisan",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "polteageistantique",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "pyroar-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "pyroarmega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "raichu-mega-x",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "raichu-mega-y",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "raichumegax",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "raichumegay",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "ramnarokradiant",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Totem forms are event/battle variants and are not admitted.",
+      "family": "forms",
+      "id": "raticate-totem-alola",
+      "reason": "FORM-TOTEM",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "raticatealolatotem",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "rayquaza-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "rayquazamega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Totem forms are event/battle variants and are not admitted.",
+      "family": "forms",
+      "id": "ribombee-totem",
+      "reason": "FORM-TOTEM",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Totem forms are event/battle variants and are not admitted.",
+      "family": "forms",
+      "id": "ribombeetotem",
+      "reason": "FORM-TOTEM",
+      "source": "showdown"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "rillaboom-gmax",
+      "reason": "FORM-GMAX",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "rillaboomgmax",
+      "reason": "FORM-GMAX",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "rockruff-own-tempo",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "rockruffdusk",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "sableye-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "sableyemega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "salamence-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "salamencemega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Totem forms are event/battle variants and are not admitted.",
+      "family": "forms",
+      "id": "salazzle-totem",
+      "reason": "FORM-TOTEM",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Totem forms are event/battle variants and are not admitted.",
+      "family": "forms",
+      "id": "salazzletotem",
+      "reason": "FORM-TOTEM",
+      "source": "showdown"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "sandaconda-gmax",
+      "reason": "FORM-GMAX",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "sandacondagmax",
+      "reason": "FORM-GMAX",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "sceptile-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "sceptilemega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "scizor-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "scizormega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "scolipede-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "scolipedemega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "scovillain-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "scovillainmega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "scrafty-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "scraftymega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "sharpedo-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "sharpedomega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "shelloseast",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "silvallybug",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "silvallydark",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "silvallydragon",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "silvallyelectric",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "silvallyfairy",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "silvallyfighting",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "silvallyfire",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "silvallyflying",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "silvallyghost",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "silvallygrass",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "silvallyground",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "silvallyice",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "silvallypoison",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "silvallypsychic",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "silvallyrock",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "silvallysteel",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "silvallywater",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "sinistchamasterpiece",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "sinisteaantique",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "skarmory-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "skarmorymega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "slowbro-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "slowbromega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "snorlax-gmax",
+      "reason": "FORM-GMAX",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "snorlaxgmax",
+      "reason": "FORM-GMAX",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "squawkabilly-blue-plumage",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "squawkabilly-white-plumage",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "squawkabilly-yellow-plumage",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "squawkabillyblue",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "squawkabillywhite",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "squawkabillyyellow",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "staraptor-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "staraptormega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "starmie-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "starmiemega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "steelix-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "steelixmega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "swampert-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "swampertmega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "tatsugiri-curly-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "tatsugiri-droopy-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "tatsugiri-stretchy-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "tatsugiricurlymega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "tatsugiridroopymega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "tatsugiristretchymega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "terapagos-stellar",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "terapagos-terastal",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "terapagosstellar",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "terapagosterastal",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Totem forms are event/battle variants and are not admitted.",
+      "family": "forms",
+      "id": "togedemaru-totem",
+      "reason": "FORM-TOTEM",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Totem forms are event/battle variants and are not admitted.",
+      "family": "forms",
+      "id": "togedemarutotem",
+      "reason": "FORM-TOTEM",
+      "source": "showdown"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "toxtricity-amped-gmax",
+      "reason": "FORM-GMAX",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "toxtricity-low-key-gmax",
+      "reason": "FORM-GMAX",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "toxtricitygmax",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "toxtricitylowkeygmax",
+      "reason": "FORM-GMAX",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "tyranitar-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "tyranitarmega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "urshifu-rapid-strike-gmax",
+      "reason": "FORM-GMAX",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "urshifu-single-strike-gmax",
+      "reason": "FORM-GMAX",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "urshifugmax",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "urshifurapidstrikegmax",
+      "reason": "FORM-GMAX",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "venomiconepilogue",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "venusaur-gmax",
+      "reason": "FORM-GMAX",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "venusaur-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "family": "forms",
+      "id": "venusaurgmax",
+      "reason": "FORM-GMAX",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "venusaurmega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "victreebel-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "victreebelmega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Totem forms are event/battle variants and are not admitted.",
+      "family": "forms",
+      "id": "vikavolt-totem",
+      "reason": "FORM-TOTEM",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Totem forms are event/battle variants and are not admitted.",
+      "family": "forms",
+      "id": "vikavolttotem",
+      "reason": "FORM-TOTEM",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "vivillonarchipelago",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "vivilloncontinental",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "vivillonelegant",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "vivillonfancy",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "vivillongarden",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "vivillonhighplains",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "vivillonicysnow",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "vivillonjungle",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "vivillonmarine",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "vivillonmodern",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "vivillonmonsoon",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "vivillonocean",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "vivillonpokeball",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "vivillonpolar",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "vivillonriver",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "vivillonsandstorm",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "vivillonsavanna",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "vivillonsun",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "vivillontundra",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "xerneasneutral",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "zarude-dada",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "zarudedada",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "showdown"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "zeraora-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "zeraoramega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "zygarde-10-power-construct",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "family": "forms",
+      "id": "zygarde-50-power-construct",
+      "reason": "FORM-OUT-OF-SCOPE",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "zygarde-mega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "pokeapi"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "family": "forms",
+      "id": "zygardemega",
+      "reason": "FORM-MEGA-PRIMAL",
+      "source": "showdown"
     },
     {
       "detail": "Not in the in-scope item allowlist in design/items.json.",

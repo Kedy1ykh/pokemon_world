@@ -1,13 +1,5 @@
-import { spawnSync } from 'node:child_process';
-import {
-  mkdirSync,
-  mkdtempSync,
-  readFileSync,
-  rmSync,
-  writeFileSync,
-} from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { DirectoryChunkSource } from '@pokeworld/adapters';
 import { openContent } from '@pokeworld/application';
@@ -18,45 +10,22 @@ import {
   type ContentManifest,
 } from '@pokeworld/core';
 import { BOOT_BUDGET_GZIP_BYTES, runSizeCheck } from '../tools/size-check';
+import {
+  chunkFile,
+  cleanupTempDirs,
+  makeTempDir,
+  productionContentPath as productionContent,
+  readJson,
+  repoRoot,
+  runCli,
+} from './support/content-fixtures';
 
-const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const cliPath = path.join(repoRoot, 'packages/content-pipeline/src/cli.ts');
-const productionContent = path.join(repoRoot, 'content/pokemon');
 const questCorpus = path.join(
   repoRoot,
   'packages/content-pipeline/fixtures/quests/corpus',
 );
 const beltZones = ['hearthplain', 'glimmerwood', 'mirewood'];
-const tempDirs: string[] = [];
-
-afterAll(() => {
-  for (const dir of tempDirs.splice(0)) {
-    rmSync(dir, { recursive: true, force: true });
-  }
-});
-
-function makeTempDir(): string {
-  const parent = path.join(repoRoot, '.generated', 'tests');
-  mkdirSync(parent, { recursive: true });
-  const dir = mkdtempSync(path.join(parent, 'partition-'));
-  tempDirs.push(dir);
-  return dir;
-}
-
-function runCli(command: string, extra: string[] = []) {
-  return spawnSync(process.execPath, ['--import', 'tsx', cliPath, command, ...extra], {
-    cwd: repoRoot,
-    encoding: 'utf8',
-  });
-}
-
-function readJson<T = any>(filePath: string): T {
-  return JSON.parse(readFileSync(filePath, 'utf8')) as T;
-}
-
-function chunkFile(outDir: string, contentHash: string): string {
-  return path.join(outDir, 'chunks', `${contentHash.slice('sha256-'.length)}.json`);
-}
+afterAll(cleanupTempDirs);
 
 class RecordingSource implements ChunkSource {
   readonly loaded: ContentChunkDescriptor[] = [];
@@ -77,13 +46,19 @@ class RecordingSource implements ChunkSource {
   }
 }
 
-function generationId(prefix: string, generation: number): string {
-  return `${prefix}-gen-${String(generation).padStart(2, '0')}`;
-}
-
 let outDir = '';
 let manifest: ContentManifest;
 let report: { contentVersion: string };
+
+function recordChunk(familyId: string, recordId: string): string {
+  const family = manifest.families.find((candidate) => candidate.id === familyId);
+  if (family === undefined) throw new Error(`Missing family ${familyId}`);
+  const chunkId = family.records[recordId];
+  if (chunkId === undefined) {
+    throw new Error(`Missing record ${familyId}.${recordId}`);
+  }
+  return chunkId;
+}
 
 beforeAll(() => {
   outDir = makeTempDir();
@@ -111,91 +86,148 @@ describe('accepted boot and lazy partition', () => {
     expect(source.loadedIds().sort()).toEqual([...manifest.bootChunks].sort());
 
     const boot = new Set(manifest.bootChunks);
-    for (const chunkId of [
-      'abilities-boot',
-      'battle-rules-boot',
-      'encounters-glimmerwood',
-      'encounters-hearthplain',
-      'encounters-mirewood',
-      'evolutions-boot',
-      'form-index-boot',
-      'forms-belt',
-      'habitats-boot',
-      'item-economy-boot',
-      'items-boot',
-      'learnsets-belt',
-      'limits-boot',
-      'moves-boot',
-      'natures-boot',
-      'species-belt',
-      'species-index-boot',
-      'starter-selection-boot',
-      'starters-boot',
-      'type-chart-boot',
-      'unique-species-boot',
-      'variant-forms-boot',
-      'wild-entries-boot',
-      'zones-boot',
-    ]) {
-      expect(boot.has(chunkId), chunkId).toBe(true);
+    const chunkIds = new Set(manifest.chunks.map((chunk) => chunk.id));
+    for (const chunkId of manifest.bootChunks) {
+      expect(chunkIds.has(chunkId), chunkId).toBe(true);
     }
-    for (const chunkId of [
-      'encounters-glasshouse',
-      'encounters-seam',
-      'species-index-boot-lazy',
-      'quests-lazy',
+    const familyRecords = (familyId: string): Record<string, string> => {
+      const family = manifest.families.find(
+        (candidate) => candidate.id === familyId,
+      );
+      expect(family, familyId).toBeDefined();
+      return family!.records;
+    };
+    const recordChunk = (familyId: string, recordId: string): string => {
+      const chunkId = familyRecords(familyId)[recordId];
+      expect(chunkId, `${familyId}.${recordId}`).toBeDefined();
+      return chunkId!;
+    };
+    const expectBoot = (
+      familyId: string,
+      recordId: string,
+      expected: boolean,
+    ): void => {
+      expect(
+        boot.has(recordChunk(familyId, recordId)),
+        `${familyId}.${recordId}`,
+      ).toBe(expected);
+    };
+    const expectFamilyBooted = (familyId: string): void => {
+      const records = familyRecords(familyId);
+      expect(Object.keys(records).length, familyId).toBeGreaterThan(0);
+      for (const [recordId, chunkId] of Object.entries(records)) {
+        expect(boot.has(chunkId), `${familyId}.${recordId}`).toBe(true);
+      }
+    };
+
+    for (const familyId of [
+      'types',
+      'type-chart',
+      'natures',
+      'battle-rules',
+      'moves',
+      'abilities',
+      'items',
+      'item-economy',
+      'evolutions',
+      'evolution-graph',
+      'starters',
+      'starter-selection',
+      'limits',
+      'unique-species',
+      'variant-forms',
+      'species-index',
+      'form-index',
     ]) {
-      expect(boot.has(chunkId), chunkId).toBe(false);
+      expectFamilyBooted(familyId);
     }
-    for (let generation = 1; generation <= 9; generation += 1) {
-      expect(boot.has(generationId('species', generation))).toBe(false);
-      expect(boot.has(generationId('forms', generation))).toBe(false);
-      expect(boot.has(generationId('learnsets', generation))).toBe(false);
+    for (const familyId of [
+      'quests',
+      'cast',
+      'flags',
+      'dialogue',
+      'discoveries',
+      'interactions',
+    ]) {
+      expect(familyRecords(familyId), familyId).toEqual({});
     }
 
-    const zoneIds = [...session.listRecordIds('zones')].sort();
-    expect(zoneIds).toHaveLength(15);
-    const beltZoneIds = new Set(beltZones);
-    const chunkIds = manifest.chunks.map((chunk) => chunk.id);
-    for (const zoneId of zoneIds) {
-      const chunkId = `encounters-${zoneId}`;
-      expect(chunkIds, chunkId).toContain(chunkId);
-      expect(boot.has(chunkId), chunkId).toBe(beltZoneIds.has(zoneId));
-    }
-    expect(chunkIds).toContain('encounters-glasshouse');
-    expect(chunkIds.filter((chunkId) => chunkId.startsWith('encounters-')).sort()).toEqual(
-      [...zoneIds.map((zoneId) => `encounters-${zoneId}`), 'encounters-glasshouse'].sort(),
-    );
-
-    const families = new Map(
-      manifest.families.map((family) => [family.id, family] as const),
-    );
-    expect([...families.keys()].sort()).toEqual(
-      expect.arrayContaining(['form-index', 'species-index']),
-    );
-    const speciesFamily = families.get('species')!;
-    const formsFamily = families.get('forms')!;
-    const learnsetsFamily = families.get('learnsets')!;
-    expect(Object.keys(speciesFamily.records)).toHaveLength(1025);
-    expect(Object.keys(formsFamily.records)).toHaveLength(1143);
-    expect(Object.keys(learnsetsFamily.records)).toHaveLength(1105);
-    expect(speciesFamily.records.caterpie).toBe('species-belt');
-    expect(speciesFamily.records.mew).toBe(generationId('species', 1));
-    expect(formsFamily.records['ponyta-galar']).toBe('forms-belt');
-    expect(formsFamily.records['rotom-heat']).toBe(generationId('forms', 4));
-    expect(learnsetsFamily.records['ponyta-galar']).toBe('learnsets-belt');
-    expect(learnsetsFamily.records['rotom-heat']).toBe(generationId('learnsets', 4));
+    const speciesFamily = familyRecords('species');
+    const formsFamily = familyRecords('forms');
+    const learnsetsFamily = familyRecords('learnsets');
+    expect(Object.keys(speciesFamily)).toHaveLength(1025);
+    expect(Object.keys(formsFamily)).toHaveLength(1143);
+    expect(Object.keys(learnsetsFamily)).toHaveLength(1105);
+    expectBoot('species', 'caterpie', true);
+    expectBoot('species', 'mew', false);
+    expectBoot('forms', 'ponyta-galar', true);
+    expectBoot('forms', 'rotom-heat', false);
+    expectBoot('learnsets', 'ponyta-galar', true);
+    expectBoot('learnsets', 'rotom-heat', false);
     expect(
-      Object.values(speciesFamily.records).filter((chunkId) => chunkId === 'species-belt'),
+      Object.values(speciesFamily).filter((chunkId) => boot.has(chunkId)),
     ).toHaveLength(101);
     expect(
-      Object.values(formsFamily.records).filter((chunkId) => chunkId === 'forms-belt'),
+      Object.values(formsFamily).filter((chunkId) => boot.has(chunkId)),
     ).toHaveLength(109);
     expect(
-      Object.values(learnsetsFamily.records).filter(
-        (chunkId) => chunkId === 'learnsets-belt',
-      ),
+      Object.values(learnsetsFamily).filter((chunkId) => boot.has(chunkId)),
     ).toHaveLength(108);
+
+    const zones = await session.listZones();
+    expect(zones).toHaveLength(15);
+    for (const zone of zones) {
+      expect(boot.has(recordChunk('zones', zone.id)), zone.id).toBe(
+        zone.firstHourBelt,
+      );
+    }
+    const appearances = await session.listZoneAppearances();
+    const beltZoneIds = new Set(beltZones);
+    const beltAppearances = appearances.filter((appearance) =>
+      beltZoneIds.has(appearance.zoneId),
+    );
+    for (const appearance of appearances) {
+      expect(
+        boot.has(recordChunk('zone-appearances', appearance.id)),
+        appearance.id,
+      ).toBe(beltZoneIds.has(appearance.zoneId));
+    }
+    const beltEntryIds = new Set(
+      beltAppearances.map((appearance) => appearance.entryId),
+    );
+    for (const entry of await session.listWildEntries()) {
+      expect(
+        boot.has(recordChunk('wild-entries', entry.id)),
+        entry.id,
+      ).toBe(beltEntryIds.has(entry.id));
+    }
+    const beltHabitatIds = new Set<string>();
+    for (const zone of zones) {
+      if (!zone.firstHourBelt) continue;
+      for (const habitatId of [...zone.habitats, ...zone.signatureHabitats]) {
+        beltHabitatIds.add(habitatId);
+      }
+    }
+    for (const appearance of beltAppearances) {
+      beltHabitatIds.add(appearance.habitatId);
+    }
+    for (const habitat of await session.listHabitats()) {
+      expect(
+        boot.has(recordChunk('habitats', habitat.id)),
+        habitat.id,
+      ).toBe(beltHabitatIds.has(habitat.id));
+    }
+    expectBoot('glasshouse-exhibits', 'rhyhorn', false);
+
+    const referenced = new Set(manifest.bootChunks);
+    for (const family of manifest.families) {
+      for (const chunkId of Object.values(family.records)) {
+        referenced.add(chunkId);
+      }
+    }
+    for (const chunk of manifest.chunks) {
+      expect(referenced.has(chunk.id), chunk.id).toBe(true);
+    }
   });
 
   it('keeps the generated indexes lightweight and loads detail and learnsets lazily by chunk', async () => {
@@ -245,29 +277,29 @@ describe('accepted boot and lazy partition', () => {
     expect(source.loadedIds()).toEqual([]);
 
     await expect(session.getSpecies('mew')).resolves.toMatchObject({ id: 'mew' });
-    expect(source.loadedIds()).toEqual([generationId('species', 1)]);
+    expect(source.loadedIds()).toEqual([recordChunk('species', 'mew')]);
     source.reset();
 
     await expect(session.getLearnset('mew')).resolves.toMatchObject({ id: 'mew' });
-    expect(source.loadedIds()).toEqual([generationId('learnsets', 1)]);
+    expect(source.loadedIds()).toEqual([recordChunk('learnsets', 'mew')]);
     source.reset();
 
     await expect(session.getFormLearnset('rotom-heat')).resolves.toMatchObject({
       id: 'rotom-heat',
     });
-    expect(source.loadedIds()).toEqual([generationId('learnsets', 4)]);
+    expect(source.loadedIds()).toEqual([recordChunk('learnsets', 'rotom-heat')]);
     source.reset();
 
     await expect(session.getFormLearnset('meowstic', 'female')).resolves.toMatchObject({
       id: 'meowstic-female',
     });
-    expect(source.loadedIds()).toEqual([generationId('learnsets', 6)]);
+    expect(source.loadedIds()).toEqual([recordChunk('learnsets', 'meowstic-female')]);
     source.reset();
 
     await expect(session.getForm('rotom-heat')).resolves.toMatchObject({
       key: 'rotom-heat',
     });
-    expect(source.loadedIds()).toEqual([generationId('forms', 4)]);
+    expect(source.loadedIds()).toEqual([recordChunk('forms', 'rotom-heat')]);
   });
 
   it('fails unknown index, detail, form, learnset, and appearance ids without scanning', async () => {
@@ -324,7 +356,7 @@ describe('accepted boot and lazy partition', () => {
     await expect(
       session.getZoneAppearance('rf-0100-hisuian-canopy-reach-primary'),
     ).resolves.toMatchObject({ zoneId: 'canopy' });
-    expect(source.loadedIds()).toEqual(['encounters-canopy']);
+    expect(source.loadedIds()).toEqual([recordChunk('zone-appearances', 'rf-0100-hisuian-canopy-reach-primary')]);
     source.reset();
 
     await expect(
@@ -336,7 +368,44 @@ describe('accepted boot and lazy partition', () => {
     await expect(session.getGlasshouseExhibit('aerodactyl')).resolves.toMatchObject({
       id: 'aerodactyl',
     });
-    expect(source.loadedIds()).toEqual(['encounters-glasshouse']);
+    expect(source.loadedIds()).toEqual([recordChunk('glasshouse-exhibits', 'aerodactyl')]);
+  });
+
+  it('loads non-belt zones, habitats, and wild entries lazily while belt records stay in boot', async () => {
+    const source = new RecordingSource(
+      new DirectoryChunkSource(path.join(outDir, 'chunks')),
+    );
+    const session = await openContent(manifest, source);
+    source.reset();
+
+    await expect(session.getZone('canopy')).resolves.toMatchObject({ id: 'canopy' });
+    expect(source.loadedIds()).toEqual([recordChunk('zones', 'canopy')]);
+    source.reset();
+
+    await expect(session.getWildEntry('sp-0001')).resolves.toMatchObject({
+      id: 'sp-0001',
+    });
+    expect(source.loadedIds()).toEqual([recordChunk('wild-entries', 'sp-0001')]);
+    source.reset();
+
+    await expect(
+      session.getHabitat('ultra_space_wormhole_alien_world'),
+    ).resolves.toMatchObject({ id: 'ultra_space_wormhole_alien_world' });
+    expect(source.loadedIds()).toEqual([
+      recordChunk('habitats', 'ultra_space_wormhole_alien_world'),
+    ]);
+    source.reset();
+
+    await expect(session.getZone('hearthplain')).resolves.toMatchObject({
+      id: 'hearthplain',
+    });
+    await expect(session.getWildEntry('sp-0016')).resolves.toMatchObject({
+      id: 'sp-0016',
+    });
+    await expect(session.getHabitat('forest')).resolves.toMatchObject({
+      id: 'forest',
+    });
+    expect(source.loadedIds()).toEqual([]);
   });
 
   it('declares valid minimal chunk dependencies that never pull lazy chunks into boot', () => {
@@ -395,11 +464,10 @@ describe('accepted boot and lazy partition', () => {
     const questFamilies = ['cast', 'dialogue', 'discoveries', 'flags', 'interactions', 'quests'];
     for (const familyId of questFamilies) {
       const family = questManifest.families.find((candidate) => candidate.id === familyId)!;
-      const chunkId = `${familyId}-lazy`;
-      expect(chunkIds.has(chunkId)).toBe(true);
-      expect(boot.has(chunkId)).toBe(false);
+      expect(Object.keys(family.records).length, familyId).toBeGreaterThan(0);
       for (const [recordId, recordChunkId] of Object.entries(family.records)) {
-        expect(recordChunkId, recordId).toBe(chunkId);
+        expect(chunkIds.has(recordChunkId), recordId).toBe(true);
+        expect(boot.has(recordChunkId), recordId).toBe(false);
       }
     }
 

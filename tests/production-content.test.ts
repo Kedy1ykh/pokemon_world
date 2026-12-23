@@ -1,26 +1,28 @@
-import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import {
   cpSync,
   existsSync,
-  mkdirSync,
-  mkdtempSync,
   readFileSync,
-  readdirSync,
   rmSync,
-  statSync,
   writeFileSync,
 } from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it } from 'vitest';
 import { DirectoryChunkSource } from '@pokeworld/adapters';
 import { openContent } from '@pokeworld/application';
 import type { ContentManifest } from '@pokeworld/core';
+import {
+  cleanupTempDirs,
+  copyProductionContent,
+  editJson,
+  makeTempDir,
+  productionContentPath as productionContent,
+  readJson,
+  repoRoot,
+  runCli,
+  snapshotTree,
+} from './support/content-fixtures';
 
-const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const cliPath = path.join(repoRoot, 'packages/content-pipeline/src/cli.ts');
-const productionContent = path.join(repoRoot, 'content/pokemon');
 const baseFixture = path.join(
   repoRoot,
   'packages/content-pipeline/fixtures/upstream-base-tables',
@@ -29,58 +31,7 @@ const abilitiesFixture = path.join(
   repoRoot,
   'packages/content-pipeline/fixtures/upstream-abilities',
 );
-const tempDirs: string[] = [];
-
-afterEach(() => {
-  for (const dir of tempDirs.splice(0)) {
-    rmSync(dir, { recursive: true, force: true });
-  }
-});
-
-function makeTempDir(): string {
-  const parent = path.join(repoRoot, '.generated', 'tests');
-  mkdirSync(parent, { recursive: true });
-  const dir = mkdtempSync(path.join(parent, 'production-'));
-  tempDirs.push(dir);
-  return dir;
-}
-
-function runCli(command: string, extra: string[] = []) {
-  return spawnSync(process.execPath, ['--import', 'tsx', cliPath, command, ...extra], {
-    cwd: repoRoot,
-    encoding: 'utf8',
-  });
-}
-
-function readJson<T = any>(filePath: string): T {
-  return JSON.parse(readFileSync(filePath, 'utf8')) as T;
-}
-
-function writeJson(filePath: string, value: unknown): void {
-  mkdirSync(path.dirname(filePath), { recursive: true });
-  writeFileSync(filePath, `${JSON.stringify(value, null, 2)}\n`, 'utf8');
-}
-
-function editJson(filePath: string, edit: (value: any) => void): void {
-  const value = readJson(filePath);
-  edit(value);
-  writeJson(filePath, value);
-}
-
-function snapshotTree(root: string, relative = ''): Record<string, string> {
-  const files: Record<string, string> = {};
-  for (const name of readdirSync(path.join(root, relative)).sort()) {
-    const childRelative = relative ? path.join(relative, name) : name;
-    const absolute = path.join(root, childRelative);
-    if (statSync(absolute).isDirectory()) {
-      Object.assign(files, snapshotTree(root, childRelative));
-    } else {
-      files[childRelative] = readFileSync(absolute, 'utf8');
-    }
-  }
-  return files;
-}
-
+afterEach(cleanupTempDirs);
 
 /** Content dir for import tests: only the design allowlist and the fixture lock. */
 function importContentDir(): string {
@@ -93,12 +44,6 @@ function importContentDir(): string {
     path.join(baseFixture, 'upstream.lock.json'),
     path.join(dir, 'upstream.lock.json'),
   );
-  return dir;
-}
-
-function copyProductionContent(): string {
-  const dir = makeTempDir();
-  cpSync(productionContent, dir, { recursive: true });
   return dir;
 }
 
@@ -348,7 +293,7 @@ describe('production content validation', () => {
         natures: 25,
         moves: 778,
         battleRules: 1,
-        rejections: 2674,
+        rejections: 3163,
       },
     });
     expect(report.contentVersion).toMatch(/^sha256-[0-9a-f]{64}$/);
@@ -715,9 +660,9 @@ describe('production base-table negatives', () => {
     const contentDir = copyProductionContent();
     editJson(path.join(contentDir, 'design/battle-rules.json'), (value) => {
       value.records[0].levelCap = 99;
-      value.records[0].expShare.shares.other = 0.75;
+      value.records[0].expShare.alwaysOn = false;
       value.records[0].obedienceCap = 50;
-      value.records[0].catch.pity = true;
+      value.records[0].friendship.starting = 1;
     });
     const result = runCli('validate', ['--content-dir', contentDir]);
     expect(result.status).toBe(1);
@@ -726,7 +671,7 @@ describe('production base-table negatives', () => {
       'RULES-LEVEL-CAP',
       'RULES-EXP-SHARE',
       'RULES-OBEDIENCE-CAP',
-      'RULES-CATCH-PITY',
+      'RULES-FRIENDSHIP',
     ]) {
       expect(report.issues).toContainEqual(expect.objectContaining({ code }));
     }
@@ -736,6 +681,24 @@ describe('production base-table negatives', () => {
         location: 'design/battle-rules.json.records.gen-ix.levelCap',
         expected: 100,
         actual: 99,
+      }),
+    );
+  });
+
+  it('rejects battle-rules fields beyond the agreed input facts', () => {
+    const contentDir = copyProductionContent();
+    editJson(path.join(contentDir, 'design/battle-rules.json'), (value) => {
+      value.records[0].catch = { formula: 'gen-ix' };
+      value.records[0].expShare.shares = { participant: 1 };
+      value.records[0].friendship.perLevel = 10;
+    });
+    const result = runCli('validate', ['--content-dir', contentDir]);
+    expect(result.status).toBe(1);
+    const report = JSON.parse(result.stdout);
+    expect(report.issues).toContainEqual(
+      expect.objectContaining({
+        code: 'CONTENT-SCHEMA',
+        location: expect.stringContaining('design/battle-rules.json'),
       }),
     );
   });
@@ -768,18 +731,24 @@ describe('production bundle and loader', () => {
     expect(manifest.families.map((family) => family.id)).toEqual([
       'abilities',
       'battle-rules',
+      'cast',
+      'dialogue',
+      'discoveries',
       'evolution-graph',
       'evolutions',
+      'flags',
       'form-index',
       'forms',
       'glasshouse-exhibits',
       'habitats',
+      'interactions',
       'item-economy',
       'items',
       'learnsets',
       'limits',
       'moves',
       'natures',
+      'quests',
       'species',
       'species-index',
       'starter-selection',
@@ -792,102 +761,92 @@ describe('production bundle and loader', () => {
       'zone-appearances',
       'zones',
     ]);
-    expect(manifest.chunks.map((chunk) => chunk.id)).toEqual([
-      'abilities-boot',
-      'battle-rules-boot',
-      'encounters-canopy',
-      'encounters-cinder-caldera',
-      'encounters-cinderworks',
-      'encounters-deepreach',
-      'encounters-frostveil',
-      'encounters-glasshouse',
-      'encounters-glimmerwood',
-      'encounters-harborline',
-      'encounters-hearthplain',
-      'encounters-mirewood',
-      'encounters-seam',
-      'encounters-skyreach',
-      'encounters-spireward',
-      'encounters-sunscar',
-      'encounters-tideglass',
-      'encounters-wayfarer',
-      'evolution-graph-boot',
-      'evolutions-boot',
-      'form-index-boot',
-      'forms-belt',
-      'forms-gen-01',
-      'forms-gen-02',
-      'forms-gen-03',
-      'forms-gen-04',
-      'forms-gen-05',
-      'forms-gen-06',
-      'forms-gen-07',
-      'forms-gen-08',
-      'forms-gen-09',
-      'habitats-boot',
-      'item-economy-boot',
-      'items-boot',
-      'learnsets-belt',
-      'learnsets-gen-01',
-      'learnsets-gen-02',
-      'learnsets-gen-03',
-      'learnsets-gen-04',
-      'learnsets-gen-05',
-      'learnsets-gen-06',
-      'learnsets-gen-07',
-      'learnsets-gen-08',
-      'learnsets-gen-09',
-      'limits-boot',
-      'moves-boot',
-      'natures-boot',
-      'species-belt',
-      'species-gen-01',
-      'species-gen-02',
-      'species-gen-03',
-      'species-gen-04',
-      'species-gen-05',
-      'species-gen-06',
-      'species-gen-07',
-      'species-gen-08',
-      'species-gen-09',
-      'species-index-boot',
-      'starter-selection-boot',
-      'starters-boot',
-      'type-chart-boot',
-      'types-boot',
-      'unique-species-boot',
-      'variant-forms-boot',
-      'wild-entries-boot',
-      'zones-boot',
-    ]);
-    expect(manifest.bootChunks).toEqual([
-      'abilities-boot',
-      'battle-rules-boot',
-      'encounters-glimmerwood',
-      'encounters-hearthplain',
-      'encounters-mirewood',
-      'evolution-graph-boot',
-      'evolutions-boot',
-      'form-index-boot',
-      'forms-belt',
-      'habitats-boot',
-      'item-economy-boot',
-      'items-boot',
-      'learnsets-belt',
-      'limits-boot',
-      'moves-boot',
-      'natures-boot',
-      'species-belt',
-      'species-index-boot',
-      'starter-selection-boot',
-      'starters-boot',
-      'type-chart-boot',
-      'types-boot',
-      'unique-species-boot',
-      'variant-forms-boot',
-      'wild-entries-boot',
-      'zones-boot',
-    ]);
+    const familyRecords = (familyId: string): Record<string, string> => {
+      const family = manifest.families.find(
+        (candidate) => candidate.id === familyId,
+      );
+      expect(family, familyId).toBeDefined();
+      return family!.records;
+    };
+    const bootChunks = new Set(manifest.bootChunks);
+    const expectBoot = (
+      familyId: string,
+      recordId: string,
+      expected: boolean,
+    ): void => {
+      const chunkId = familyRecords(familyId)[recordId];
+      expect(chunkId, `${familyId}.${recordId}`).toBeDefined();
+      expect(
+        bootChunks.has(chunkId!),
+        `${familyId}.${recordId} -> ${chunkId}`,
+      ).toBe(expected);
+    };
+
+    for (const familyId of [
+      'types',
+      'type-chart',
+      'natures',
+      'battle-rules',
+      'moves',
+      'abilities',
+      'items',
+      'item-economy',
+      'evolutions',
+      'evolution-graph',
+      'starters',
+      'starter-selection',
+      'limits',
+      'unique-species',
+      'variant-forms',
+      'species-index',
+      'form-index',
+    ]) {
+      const records = familyRecords(familyId);
+      expect(Object.keys(records).length, familyId).toBeGreaterThan(0);
+      for (const [recordId, chunkId] of Object.entries(records)) {
+        expect(bootChunks.has(chunkId), `${familyId}.${recordId}`).toBe(true);
+      }
+    }
+
+    expectBoot('species', 'caterpie', true);
+    expectBoot('species', 'mew', false);
+    expectBoot('forms', 'ponyta-galar', true);
+    expectBoot('forms', 'rotom-heat', false);
+    expectBoot('learnsets', 'ponyta-galar', true);
+    expectBoot('learnsets', 'rotom-heat', false);
+    expectBoot('zones', 'hearthplain', true);
+    expectBoot('zones', 'canopy', false);
+    expectBoot('wild-entries', 'sp-0016', true);
+    expectBoot('wild-entries', 'sp-0001', false);
+    expectBoot('habitats', 'forest', true);
+    expectBoot('habitats', 'ultra_space_wormhole_alien_world', false);
+    expectBoot('zone-appearances', 'sp-0016-hearthplain-primary', true);
+    expectBoot(
+      'zone-appearances',
+      'rf-0100-hisuian-canopy-reach-primary',
+      false,
+    );
+    expectBoot('glasshouse-exhibits', 'rhyhorn', false);
+
+    for (const familyId of [
+      'quests',
+      'cast',
+      'flags',
+      'dialogue',
+      'discoveries',
+      'interactions',
+    ]) {
+      expect(familyRecords(familyId), familyId).toEqual({});
+    }
+    const referencedChunks = new Set(manifest.bootChunks);
+    for (const family of manifest.families) {
+      for (const chunkId of Object.values(family.records)) {
+        referencedChunks.add(chunkId);
+      }
+    }
+    for (const chunk of manifest.chunks) {
+      expect(referencedChunks.has(chunk.id), chunk.id).toBe(true);
+    }
     for (const chunk of manifest.chunks) {
       const bytes = readFileSync(
         path.join(
@@ -953,19 +912,9 @@ describe('production bundle and loader', () => {
       format: 'singles',
       levelCap: 100,
       stats: { ivs: 31, evs: 0 },
-      expShare: {
-        alwaysOn: true,
-        shares: { participant: 1, other: 0.5, fainted: 0 },
-      },
-      friendship: { starting: 70, perLevel: 10, perBattle: 5 },
+      expShare: { alwaysOn: true },
+      friendship: { starting: 70 },
       obedienceCap: null,
-      catch: {
-        formula: 'gen-ix',
-        inputs: ['catchRate', 'hpFactor', 'ballModifier', 'statusModifier'],
-        shakeChecks: 3,
-        criticalCapture: true,
-        pity: false,
-      },
     });
 
     await expect(session.getNature('missing')).rejects.toMatchObject({

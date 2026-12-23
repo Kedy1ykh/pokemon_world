@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { speciesIdSchema as canonicalSpeciesIdSchema } from './species';
 
 /**
  * Quest and dialogue content family.
@@ -44,7 +45,7 @@ export const zoneIdSchema = z.string().regex(kebabPattern, 'expected a kebab-cas
 export const subAreaIdSchema = z.string().regex(kebabPattern, 'expected a kebab-case sub-area id');
 export const lairIdSchema = z.string().regex(kebabPattern, 'expected a kebab-case lair id');
 export const waypointIdSchema = z.string().regex(kebabPattern, 'expected a kebab-case waypoint id');
-export const speciesIdSchema = z.string().regex(kebabPattern, 'expected a kebab-case species id');
+export const speciesIdSchema = canonicalSpeciesIdSchema;
 export const formKeySchema = z.string().regex(kebabPattern, 'expected a kebab-case form key');
 export const itemIdSchema = z.string().regex(kebabPattern, 'expected a kebab-case item id');
 export const moveIdSchema = z.string().regex(kebabPattern, 'expected a kebab-case move id');

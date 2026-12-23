@@ -18,10 +18,6 @@ export function deepEqual(left: unknown, right: unknown): boolean {
   return canonicalJson(left) === canonicalJson(right);
 }
 
-export function compactContentJson(value: unknown): string {
-  return canonicalJson(value);
-}
-
 /** Sorted-key, pretty-printed content for committed, reviewable files. */
 export function contentJson(value: unknown): string {
   return `${JSON.stringify(JSON.parse(canonicalJson(value)), null, 2)}\n`;

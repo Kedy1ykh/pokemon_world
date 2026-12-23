@@ -53,16 +53,6 @@ function schemaIssues(
   );
 }
 
-function issue(
-  code: string,
-  location: string,
-  message: string,
-  expected?: unknown,
-  actual?: unknown,
-): ValidationIssue {
-  return shapeIssue(code, location, message, expected, actual);
-}
-
 function parsePokemonInstance(
   input: unknown,
   index: ContentIndex,
@@ -78,7 +68,7 @@ function parsePokemonInstance(
   const species = index.speciesById.get(instance.speciesId);
   if (species === undefined) {
     issues.push(
-      issue(
+      shapeIssue(
         'SAVE-INSTANCE-SPECIES-UNKNOWN',
         `${location}.speciesId`,
         `Instance species "${instance.speciesId}" is not admitted content.`,
@@ -90,7 +80,7 @@ function parsePokemonInstance(
   const form = index.formsByKey.get(instance.formKey);
   if (form === undefined) {
     issues.push(
-      issue(
+      shapeIssue(
         'SAVE-INSTANCE-FORM-UNKNOWN',
         `${location}.formKey`,
         `Instance form "${instance.formKey}" is not an admitted form.`,
@@ -101,7 +91,7 @@ function parsePokemonInstance(
   } else {
     if (form.kind === 'battle') {
       issues.push(
-        issue(
+        shapeIssue(
           'SAVE-INSTANCE-BATTLE-FORM',
           `${location}.formKey`,
           `Battle form "${instance.formKey}" is a derived state and is never persisted.`,
@@ -115,7 +105,7 @@ function parsePokemonInstance(
       (species === undefined || species.formKeys.includes(instance.formKey));
     if (!belongsToSpecies) {
       issues.push(
-        issue(
+        shapeIssue(
           'SAVE-INSTANCE-FORM-SPECIES',
           `${location}.formKey`,
           `Form "${instance.formKey}" does not belong to species "${instance.speciesId}".`,
@@ -127,7 +117,7 @@ function parsePokemonInstance(
   }
   if (!index.abilityIds.has(instance.abilityId)) {
     issues.push(
-      issue(
+      shapeIssue(
         'SAVE-INSTANCE-ABILITY-UNKNOWN',
         `${location}.abilityId`,
         `Instance ability "${instance.abilityId}" is not admitted content.`,
@@ -138,7 +128,7 @@ function parsePokemonInstance(
   }
   if (!index.natureIds.has(instance.nature)) {
     issues.push(
-      issue(
+      shapeIssue(
         'SAVE-INSTANCE-NATURE-UNKNOWN',
         `${location}.nature`,
         `Instance nature "${instance.nature}" is not admitted content.`,
@@ -150,7 +140,7 @@ function parsePokemonInstance(
   instance.moves.forEach((slot, moveIndex) => {
     if (!index.moveIds.has(slot.moveId)) {
       issues.push(
-        issue(
+        shapeIssue(
           'SAVE-INSTANCE-MOVE-UNKNOWN',
           `${location}.moves[${moveIndex}].moveId`,
           `Instance move "${slot.moveId}" is not admitted content.`,
@@ -162,7 +152,7 @@ function parsePokemonInstance(
   });
   if (instance.heldItemId !== null && !index.itemIds.has(instance.heldItemId)) {
     issues.push(
-      issue(
+      shapeIssue(
         'SAVE-INSTANCE-ITEM-UNKNOWN',
         `${location}.heldItemId`,
         `Instance held item "${instance.heldItemId}" is not admitted content.`,
@@ -189,7 +179,7 @@ function parseDexRecord(
   const species = index.speciesById.get(record.speciesId);
   if (species === undefined) {
     issues.push(
-      issue(
+      shapeIssue(
         'SAVE-DEX-SPECIES-UNKNOWN',
         `${location}.speciesId`,
         `Dex record species "${record.speciesId}" is not admitted content.`,
@@ -200,7 +190,7 @@ function parseDexRecord(
   }
   if (record.caught && !record.seen) {
     issues.push(
-      issue(
+      shapeIssue(
         'SAVE-DEX-CAUGHT-NOT-SEEN',
         location,
         `Dex record "${record.speciesId}" is caught without being seen.`,
@@ -217,7 +207,7 @@ function parseDexRecord(
       (form.kind === 'regional' || form.kind === 'persistent');
     if (!admittedPersistent) {
       issues.push(
-        issue(
+        shapeIssue(
           'SAVE-DEX-VARIANT-NOT-ADMITTED',
           `${location}.obtainedVariantFlags[${flagIndex}]`,
           `Variant flag "${flag}" is not one of the admitted persistent forms.`,
@@ -232,7 +222,7 @@ function parseDexRecord(
       (species === undefined || species.formKeys.includes(flag));
     if (!belongsToSpecies) {
       issues.push(
-        issue(
+        shapeIssue(
           'SAVE-DEX-VARIANT-SPECIES',
           `${location}.obtainedVariantFlags[${flagIndex}]`,
           `Variant flag "${flag}" belongs to species "${form.speciesId}", not "${record.speciesId}".`,
@@ -259,7 +249,7 @@ function parseUniqueSlot(
   const slot = parsed.data;
   if (!index.uniqueSpeciesIds.has(slot.speciesId)) {
     issues.push(
-      issue(
+      shapeIssue(
         'SAVE-UNIQUE-SLOT-SPECIES-NOT-UNIQUE',
         `${location}.speciesId`,
         `Unique slot species "${slot.speciesId}" is not a Legendary or Mythical species.`,
@@ -359,7 +349,7 @@ export function validateSaveState(
   for (const instance of instances) {
     if (instancesById.has(instance.id)) {
       issues.push(
-        issue(
+        shapeIssue(
           'SAVE-INSTANCE-ID-DUPLICATE',
           'instances',
           `Instance id "${instance.id}" is used more than once.`,
@@ -376,7 +366,7 @@ export function validateSaveState(
   for (const record of dexRecords) {
     if (dexBySpecies.has(record.speciesId)) {
       issues.push(
-        issue(
+        shapeIssue(
           'SAVE-DEX-DUPLICATE',
           'dexRecords',
           `Dex record "${record.speciesId}" appears more than once.`,
@@ -407,7 +397,7 @@ export function validateSaveState(
     const slots = slotsBySpecies.get(speciesId) ?? [];
     if (slots.length === 0) {
       issues.push(
-        issue(
+        shapeIssue(
           'SAVE-UNIQUE-SLOT-MISSING',
           'uniqueSlots',
           `Unique species "${speciesId}" has no unique slot.`,
@@ -419,7 +409,7 @@ export function validateSaveState(
     }
     if (slots.length > 1) {
       issues.push(
-        issue(
+        shapeIssue(
           'SAVE-UNIQUE-SLOT-DUPLICATE',
           'uniqueSlots',
           `Unique species "${speciesId}" has ${slots.length} unique slots.`,
@@ -433,7 +423,7 @@ export function validateSaveState(
       if (slot.state === 'unacquired') {
         if (owned.length > 0) {
           issues.push(
-            issue(
+            shapeIssue(
               'SAVE-UNIQUE-SLOT-UNACQUIRED-OWNED',
               'uniqueSlots',
               `Unique species "${speciesId}" still has an owned instance while its slot is unacquired.`,
@@ -447,7 +437,7 @@ export function validateSaveState(
       const owner = instancesById.get(slot.ownerInstanceId);
       if (owner === undefined) {
         issues.push(
-          issue(
+          shapeIssue(
             'SAVE-UNIQUE-SLOT-OWNER-MISSING',
             'uniqueSlots',
             `Unique slot "${speciesId}" names owner instance "${slot.ownerInstanceId}" which does not exist.`,
@@ -459,7 +449,7 @@ export function validateSaveState(
       }
       if (owner.speciesId !== speciesId) {
         issues.push(
-          issue(
+          shapeIssue(
             'SAVE-UNIQUE-SLOT-OWNER-SPECIES',
             'uniqueSlots',
             `Unique slot "${speciesId}" is owned by instance "${owner.id}" of species "${owner.speciesId}".`,
@@ -470,7 +460,7 @@ export function validateSaveState(
       }
       if (owned.length > 1) {
         issues.push(
-          issue(
+          shapeIssue(
             'SAVE-UNIQUE-SLOT-EXTRA-INSTANCE',
             'uniqueSlots',
             `Unique species "${speciesId}" has ${owned.length} owned instances; exactly one may be held.`,
@@ -497,7 +487,7 @@ export function validateSaveState(
       ownedForms.has(alternative.alternativeFormKey)
     ) {
       issues.push(
-        issue(
+        shapeIssue(
           'SAVE-ALTERNATIVE-BOTH-BRANCHES',
           'instances',
           `Save owns both branches of the "${alternative.baseFormKey}" per-save form alternative.`,

@@ -2,30 +2,11 @@
   "family": "battle-rules",
   "records": [
     {
-      "catch": {
-        "criticalCapture": true,
-        "formula": "gen-ix",
-        "inputs": [
-          "catchRate",
-          "hpFactor",
-          "ballModifier",
-          "statusModifier"
-        ],
-        "pity": false,
-        "shakeChecks": 3
-      },
       "expShare": {
-        "alwaysOn": true,
-        "shares": {
-          "fainted": 0,
-          "other": 0.5,
-          "participant": 1
-        }
+        "alwaysOn": true
       },
       "format": "singles",
       "friendship": {
-        "perBattle": 5,
-        "perLevel": 10,
         "starting": 70
       },
       "generation": 9,

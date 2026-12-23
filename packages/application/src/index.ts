@@ -132,7 +132,6 @@ export interface ContentSession {
   listEvolutionGraphRecords(): Promise<readonly CanonicalEvolutionGraphRecord[]>;
   getStarter(id: string): Promise<StarterPoolEntry>;
   listStarters(): Promise<readonly StarterPoolEntry[]>;
-  getStarterPool(): Promise<readonly StarterPoolEntry[]>;
   getStarterSelection(): Promise<StarterSelectionConfig>;
   selectStarters(
     config?: StarterSelectionConfig,
@@ -140,7 +139,6 @@ export interface ContentSession {
   getLimit(id: string): Promise<SaveLimitRecord>;
   listLimits(): Promise<readonly SaveLimitRecord[]>;
   getUniqueSpecies(id: string): Promise<UniqueSpeciesFact>;
-  getUniqueSpeciesFact(id: string): Promise<UniqueSpeciesFact>;
   listUniqueSpecies(): Promise<readonly UniqueSpeciesFact[]>;
   getVariantForm(id: string): Promise<VariantFormFact>;
   listVariantForms(): Promise<readonly VariantFormFact[]>;
@@ -306,7 +304,6 @@ export async function openContent(
       loader.getRecord(STARTERS_FAMILY_ID, id, starterPoolEntrySchema),
     listStarters: () =>
       listFamily(STARTERS_FAMILY_ID, starterPoolEntrySchema),
-    getStarterPool: () => listFamily(STARTERS_FAMILY_ID, starterPoolEntrySchema),
     getStarterSelection: async () => {
       const record = await loader.getRecord(
         STARTER_SELECTION_FAMILY_ID,
@@ -332,8 +329,6 @@ export async function openContent(
       loader.getRecord(LIMITS_FAMILY_ID, id, saveLimitRecordSchema),
     listLimits: () => listFamily(LIMITS_FAMILY_ID, saveLimitRecordSchema),
     getUniqueSpecies: (id) =>
-      loader.getRecord(UNIQUE_SPECIES_FAMILY_ID, id, uniqueSpeciesFactSchema),
-    getUniqueSpeciesFact: (id) =>
       loader.getRecord(UNIQUE_SPECIES_FAMILY_ID, id, uniqueSpeciesFactSchema),
     listUniqueSpecies: () =>
       listFamily(UNIQUE_SPECIES_FAMILY_ID, uniqueSpeciesFactSchema),

@@ -25,6 +25,7 @@ import { validateLearnsetRequiredFiles } from './importLearnsets';
 import { importMoves, validateMovesRequiredFiles } from './importMoves';
 import { importSpecies, validateSpeciesRequiredFiles } from './importSpecies';
 import { parseCsv, parseShowdownTable, type CsvRow } from './parsers';
+import { compareRejections, rejectionCounts } from './rejections';
 import {
   productionReport,
   type ProductionCounts,
@@ -35,6 +36,7 @@ import {
   type RejectionRecord,
   typesDesignFileSchema,
 } from './schemas';
+import { collectAllowlistIds } from './scope';
 import {
   UPSTREAM_LOCK_FILE,
   upstreamLockSchema,
@@ -67,35 +69,6 @@ function titleCase(identifier: string): string {
     .split('-')
     .map((part) => (part.length === 0 ? part : `${part[0]!.toUpperCase()}${part.slice(1)}`))
     .join(' ');
-}
-
-function advance(counts: Record<string, number>, key: string): void {
-  counts[key] = (counts[key] ?? 0) + 1;
-}
-
-function rejectionCounts(records: readonly RejectionRecord[]) {
-  const byFamily: Record<string, number> = {};
-  const bySource: Record<string, number> = {};
-  const byReason: Record<string, number> = {};
-  for (const record of records) {
-    advance(byFamily, record.family);
-    advance(bySource, record.source);
-    advance(byReason, record.reason);
-  }
-  return { total: records.length, byFamily, bySource, byReason };
-}
-
-function compareRejections(left: RejectionRecord, right: RejectionRecord): number {
-  for (const [leftValue, rightValue] of [
-    [left.family, right.family],
-    [left.id, right.id],
-    [left.source, right.source],
-    [left.reason, right.reason],
-  ] as const) {
-    if (leftValue < rightValue) return -1;
-    if (leftValue > rightValue) return 1;
-  }
-  return 0;
 }
 
 function rejectionReason(
@@ -178,49 +151,27 @@ export async function runProductionImport(
   });
   if (!design) return release();
 
-  const allowlist: string[] = [];
-  const seenAllowlist = new Set<string>();
-  design.records.forEach((entry, index) => {
-    if (seenAllowlist.has(entry.id)) {
-      issues.push(
-        validationIssue(
-          'SCOPE-ALLOWLIST-DUPLICATE',
-          `design/types.json.records[${index}].id`,
-          `Duplicate type "${entry.id}" in the design allowlist.`,
-          'unique type id',
-          entry.id,
-        ),
-      );
-      return;
-    }
-    seenAllowlist.add(entry.id);
-    const domain = typeIdSchema.safeParse(entry.id);
-    if (!domain.success) {
-      issues.push(
-        validationIssue(
-          'SCOPE-ALLOWLIST-INVALID',
-          `design/types.json.records[${index}].id`,
-          `Type "${entry.id}" is not one of the accepted in-scope types.`,
-          [...TYPE_IDS],
-          entry.id,
-        ),
-      );
-      return;
-    }
-    allowlist.push(entry.id);
-  });
-  design.outOfScope?.forEach((entry, index) => {
-    if (seenAllowlist.has(entry.id)) {
-      issues.push(
-        validationIssue(
-          'SCOPE-ALLOWLIST-OVERLAP',
-          `design/types.json.outOfScope[${index}].id`,
-          `Type "${entry.id}" is both in scope and out of scope.`,
-          'out-of-scope type',
-          entry.id,
-        ),
-      );
-    }
+  const allowlist = collectAllowlistIds({
+    label: 'type',
+    designFile: 'design/types.json',
+    entries: design.records,
+    outOfScope: design.outOfScope,
+    issues,
+    onEntry: (entry, index) => {
+      const domain = typeIdSchema.safeParse(entry.id);
+      if (!domain.success) {
+        issues.push(
+          validationIssue(
+            'SCOPE-ALLOWLIST-INVALID',
+            `design/types.json.records[${index}].id`,
+            `Type "${entry.id}" is not one of the accepted in-scope types.`,
+            [...TYPE_IDS],
+            entry.id,
+          ),
+        );
+        return false;
+      }
+    },
   });
   if (issues.length > 0) return release();
   allowlist.sort();

@@ -1,14 +1,4 @@
-import { spawnSync } from 'node:child_process';
-import {
-  cpSync,
-  mkdirSync,
-  mkdtempSync,
-  readFileSync,
-  rmSync,
-  writeFileSync,
-} from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it } from 'vitest';
 import { DirectoryChunkSource } from '@pokeworld/adapters';
 import { openContent } from '@pokeworld/application';
@@ -18,70 +8,22 @@ import {
   type ContentManifest,
   type SaveLimitRecord,
 } from '@pokeworld/core';
+import {
+  cleanupTempDirs,
+  copyProductionContent,
+  editJson,
+  expectIssue,
+  makeTempDir,
+  productionContentPath as productionContent,
+  readJson,
+  runCli,
+} from './support/content-fixtures';
 
-const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const cliPath = path.join(repoRoot, 'packages/content-pipeline/src/cli.ts');
-const productionContent = path.join(repoRoot, 'content/pokemon');
-const tempDirs: string[] = [];
-
-afterEach(() => {
-  for (const dir of tempDirs.splice(0)) {
-    rmSync(dir, { recursive: true, force: true });
-  }
-});
-
-function makeTempDir(): string {
-  const parent = path.join(repoRoot, '.generated', 'tests');
-  mkdirSync(parent, { recursive: true });
-  const dir = mkdtempSync(path.join(parent, 'starters-'));
-  tempDirs.push(dir);
-  return dir;
-}
-
-function runCli(command: string, extra: string[] = []) {
-  return spawnSync(process.execPath, ['--import', 'tsx', cliPath, command, ...extra], {
-    cwd: repoRoot,
-    encoding: 'utf8',
-  });
-}
-
-function readJson<T = any>(filePath: string): T {
-  return JSON.parse(readFileSync(filePath, 'utf8')) as T;
-}
-
-function writeJson(filePath: string, value: unknown): void {
-  mkdirSync(path.dirname(filePath), { recursive: true });
-  writeFileSync(filePath, `${JSON.stringify(value, null, 2)}\n`, 'utf8');
-}
-
-function editJson(filePath: string, edit: (value: any) => void): void {
-  const value = readJson(filePath);
-  edit(value);
-  writeJson(filePath, value);
-}
-
-function copyProductionContent(): string {
-  const dir = makeTempDir();
-  cpSync(productionContent, dir, { recursive: true });
-  return dir;
-}
+afterEach(cleanupTempDirs);
 
 function validatedReport(contentDir: string): any {
   const result = runCli('validate', ['--content-dir', contentDir]);
   return JSON.parse(result.stdout);
-}
-
-function expectIssue(
-  report: any,
-  code: string,
-  location?: string | ReturnType<typeof expect.stringContaining>,
-): void {
-  expect(report.issues).toContainEqual(
-    expect.objectContaining({
-      code,
-      ...(location === undefined ? {} : { location }),
-    }),
-  );
 }
 
 describe('starter pool and per-save limits validation', () => {

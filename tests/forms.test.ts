@@ -1,16 +1,5 @@
-import { spawnSync } from 'node:child_process';
-import {
-  cpSync,
-  mkdirSync,
-  mkdtempSync,
-  readFileSync,
-  readdirSync,
-  rmSync,
-  statSync,
-  writeFileSync,
-} from 'node:fs';
+import { cpSync } from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it } from 'vitest';
 import { DirectoryChunkSource } from '@pokeworld/adapters';
 import { openContent } from '@pokeworld/application';
@@ -18,16 +7,24 @@ import {
   type ContentManifest,
   type FormRuntimeRecord,
 } from '@pokeworld/core';
+import {
+  cleanupTempDirs,
+  copyProductionContent,
+  editJson,
+  expectIssue,
+  makeTempDir,
+  productionContentPath as productionContent,
+  readJson,
+  repoRoot,
+  runCli,
+  snapshotTree,
+  writeJson,
+} from './support/content-fixtures';
 
-const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const cliPath = path.join(repoRoot, 'packages/content-pipeline/src/cli.ts');
-const productionContent = path.join(repoRoot, 'content/pokemon');
 const speciesFixture = path.join(
   repoRoot,
   'packages/content-pipeline/fixtures/upstream-species',
 );
-const tempDirs: string[] = [];
-
 const EXPECTED_FORM_KIND_COUNTS = {
   default: 1025,
   regional: 58,
@@ -59,71 +56,11 @@ const EXPECTED_BATTLE_TRIGGERS: Readonly<
   'zygarde-complete': { baseFormKey: 'zygarde', kind: 'ability', id: 'power-construct' },
 };
 
-afterEach(() => {
-  for (const dir of tempDirs.splice(0)) {
-    rmSync(dir, { recursive: true, force: true });
-  }
-});
-
-function makeTempDir(): string {
-  const parent = path.join(repoRoot, '.generated', 'tests');
-  mkdirSync(parent, { recursive: true });
-  const dir = mkdtempSync(path.join(parent, 'forms-'));
-  tempDirs.push(dir);
-  return dir;
-}
-
-function runCli(command: string, extra: string[] = []) {
-  return spawnSync(process.execPath, ['--import', 'tsx', cliPath, command, ...extra], {
-    cwd: repoRoot,
-    encoding: 'utf8',
-  });
-}
-
-function readJson<T = any>(filePath: string): T {
-  return JSON.parse(readFileSync(filePath, 'utf8')) as T;
-}
-
-function writeJson(filePath: string, value: unknown): void {
-  mkdirSync(path.dirname(filePath), { recursive: true });
-  writeFileSync(filePath, `${JSON.stringify(value, null, 2)}\n`, 'utf8');
-}
-
-function editJson(filePath: string, edit: (value: any) => void): void {
-  const value = readJson(filePath);
-  edit(value);
-  writeJson(filePath, value);
-}
-
-function snapshotTree(root: string, relative = ''): Record<string, string> {
-  const files: Record<string, string> = {};
-  for (const name of readdirSync(path.join(root, relative)).sort()) {
-    const childRelative = relative ? path.join(relative, name) : name;
-    const absolute = path.join(root, childRelative);
-    if (statSync(absolute).isDirectory()) {
-      Object.assign(files, snapshotTree(root, childRelative));
-    } else {
-      files[childRelative] = readFileSync(absolute, 'utf8');
-    }
-  }
-  return files;
-}
-
-function copyProductionContent(): string {
-  const dir = makeTempDir();
-  cpSync(productionContent, dir, { recursive: true });
-  return dir;
-}
+afterEach(cleanupTempDirs);
 
 function validateContent(contentDir: string) {
   const result = runCli('validate', ['--content-dir', contentDir]);
   return { status: result.status, report: JSON.parse(result.stdout) };
-}
-
-function expectIssue(report: any, code: string, location?: string): void {
-  expect(report.issues).toContainEqual(
-    expect.objectContaining({ code, severity: 'error', ...(location ? { location } : {}) }),
-  );
 }
 
 function buildContent(): { outDir: string; manifest: ContentManifest } {
@@ -259,6 +196,72 @@ describe('admitted alternate forms content', () => {
       'urshifu-rapid-strike',
       'zapdos-galar',
     ]);
+  });
+
+  it('records out-of-scope PokeAPI and Showdown forms in the rejection report and never admits them', async () => {
+    const report = readJson(
+      path.join(productionContent, 'rejection-report.json'),
+    );
+    const formRejections = report.records.filter(
+      (record: any) => record.family === 'forms',
+    );
+    expect(formRejections).toContainEqual(
+      expect.objectContaining({
+        family: 'forms',
+        source: 'pokeapi',
+        id: 'butterfree-gmax',
+        reason: 'FORM-GMAX',
+      }),
+    );
+    expect(formRejections).toContainEqual(
+      expect.objectContaining({
+        family: 'forms',
+        source: 'pokeapi',
+        id: 'glimmora-mega',
+        reason: 'FORM-MEGA-PRIMAL',
+      }),
+    );
+    expect(formRejections).toContainEqual(
+      expect.objectContaining({
+        family: 'forms',
+        source: 'showdown',
+        id: 'butterfreegmax',
+      }),
+    );
+    const design = readJson(path.join(productionContent, 'design/forms.json'));
+    expect(design.outOfScope).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ id: 'butterfree-gmax', reason: 'FORM-GMAX' }),
+        expect.objectContaining({
+          id: 'glimmora-mega',
+          reason: 'FORM-MEGA-PRIMAL',
+        }),
+      ]),
+    );
+    for (const entry of design.outOfScope) {
+      expect(
+        formRejections.some(
+          (record: any) =>
+            record.id === entry.id && record.source === 'pokeapi',
+        ),
+        entry.id,
+      ).toBe(true);
+    }
+
+    const { outDir, manifest } = buildContent();
+    const session = await openContent(
+      manifest,
+      new DirectoryChunkSource(path.join(outDir, 'chunks')),
+    );
+    await expect(session.getForm('butterfree-gmax')).rejects.toMatchObject({
+      code: 'CONTENT-UNKNOWN-RECORD',
+    });
+    await expect(session.getForm('glimmora-mega')).rejects.toMatchObject({
+      code: 'CONTENT-UNKNOWN-RECORD',
+    });
+    await expect(session.getForm('butterfree')).resolves.toMatchObject({
+      key: 'butterfree',
+    });
   });
 });
 
@@ -528,7 +531,7 @@ describe('admitted alternate form import', () => {
       ok: true,
       scope: 'production',
       issues: [],
-      counts: { species: 4, forms: 6, rejections: 5 },
+      counts: { species: 4, forms: 6, rejections: 8 },
     });
 
     const formsGen05 = readJson(
@@ -739,5 +742,64 @@ describe('admitted alternate form negatives', () => {
     const { status, report } = validateContent(contentDir);
     expect(status).toBe(1);
     expectIssue(report, 'FORM-DESIGN-MISSING');
+  });
+
+  it('fails when a design out-of-scope form has no rejection record', () => {
+    const contentDir = copyProductionContent();
+    editJson(path.join(contentDir, 'design/forms.json'), (value) => {
+      value.outOfScope.push({
+        id: 'missingno-mega',
+        reason: 'FORM-MEGA-PRIMAL',
+        detail: 'Test-only out-of-scope ruling.',
+      });
+    });
+    const { status, report } = validateContent(contentDir);
+    expect(status).toBe(1);
+    expectIssue(report, 'REJECTION-MISSING', 'rejection-report.json.records');
+  });
+
+  it('fails when a rejected form is admitted to canonical data', () => {
+    const contentDir = copyProductionContent();
+    editJson(path.join(contentDir, 'rejection-report.json'), (value) => {
+      value.records.push({
+        family: 'forms',
+        source: 'pokeapi',
+        id: 'bulbasaur',
+        reason: 'FORM-OUT-OF-SCOPE',
+        detail: 'Test-only rejected form record for an admitted form.',
+      });
+      value.records.sort((left: any, right: any) => {
+        for (const key of ['family', 'id', 'source', 'reason'] as const) {
+          if (left[key] < right[key]) return -1;
+          if (left[key] > right[key]) return 1;
+        }
+        return 0;
+      });
+      const byFamily: Record<string, number> = {};
+      const bySource: Record<string, number> = {};
+      const byReason: Record<string, number> = {};
+      const count = (key: string, target: Record<string, number>) => {
+        target[key] = (target[key] ?? 0) + 1;
+      };
+      for (const record of value.records) {
+        count(record.family, byFamily);
+        count(record.source, bySource);
+        count(record.reason, byReason);
+      }
+      value.counts = {
+        total: value.records.length,
+        byFamily,
+        bySource,
+        byReason,
+      };
+    });
+    const { status, report } = validateContent(contentDir);
+    expect(status).toBe(1);
+    expectIssue(
+      report,
+      'SCOPE-REJECTED-FORM-ADMITTED',
+      'canonical/forms.records.bulbasaur',
+    );
+    expectIssue(report, 'REJECTION-CONFLICT', 'rejection-report.json.records');
   });
 });

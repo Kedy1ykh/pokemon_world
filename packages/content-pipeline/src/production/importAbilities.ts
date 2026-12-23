@@ -8,11 +8,13 @@ import {
 } from '@pokeworld/core';
 import { appendPath, compareRecordIds, contentJson, loadJsonFile } from './json';
 import { parseCsv, parseShowdownTable, type CsvRow } from './parsers';
+import { compareRejections } from './rejections';
 import {
   abilitiesDesignFileSchema,
   type AbilitiesDesignFile,
   type RejectionRecord,
 } from './schemas';
+import { collectAllowlistIds } from './scope';
 import type { UpstreamLock } from './upstream';
 
 export const ABILITY_REQUIRED_FILES: Readonly<Record<string, readonly string[]>> = {
@@ -103,19 +105,6 @@ async function readPinnedFile(
   }
 }
 
-function compareRejections(left: RejectionRecord, right: RejectionRecord): number {
-  for (const [leftValue, rightValue] of [
-    [left.family, right.family],
-    [left.id, right.id],
-    [left.source, right.source],
-    [left.reason, right.reason],
-  ] as const) {
-    if (leftValue < rightValue) return -1;
-    if (leftValue > rightValue) return 1;
-  }
-  return 0;
-}
-
 function rejectionFor(
   design: AbilitiesDesignFile,
   lookupId: string,
@@ -158,36 +147,12 @@ export async function importAbilities(
   });
   if (!design) return empty();
 
-  const allowlist: string[] = [];
-  const seenAllowlist = new Set<string>();
-  design.records.forEach((entry, index) => {
-    if (seenAllowlist.has(entry.id)) {
-      issues.push(
-        validationIssue(
-          'SCOPE-ALLOWLIST-DUPLICATE',
-          `design/abilities.json.records[${index}].id`,
-          `Duplicate ability "${entry.id}" in the design allowlist.`,
-          'unique ability id',
-          entry.id,
-        ),
-      );
-      return;
-    }
-    seenAllowlist.add(entry.id);
-    allowlist.push(entry.id);
-  });
-  design.outOfScope?.forEach((entry, index) => {
-    if (seenAllowlist.has(entry.id)) {
-      issues.push(
-        validationIssue(
-          'SCOPE-ALLOWLIST-OVERLAP',
-          `design/abilities.json.outOfScope[${index}].id`,
-          `Ability "${entry.id}" is both in scope and out of scope.`,
-          'out-of-scope ability',
-          entry.id,
-        ),
-      );
-    }
+  const allowlist = collectAllowlistIds({
+    label: 'ability',
+    designFile: 'design/abilities.json',
+    entries: design.records,
+    outOfScope: design.outOfScope,
+    issues,
   });
   if (issues.length > 0) return empty();
   allowlist.sort(compareRecordIds);

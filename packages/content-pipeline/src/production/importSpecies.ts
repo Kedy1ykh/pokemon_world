@@ -26,6 +26,7 @@ import {
   type ResolvedLearnset,
 } from './importLearnsets';
 import { parseCsv, parseShowdownTable, type CsvRow } from './parsers';
+import { compareRejections } from './rejections';
 import {
   abilitiesDesignFileSchema,
   formsDesignFileSchema,
@@ -34,6 +35,7 @@ import {
   type FormsDesignFile,
   type RejectionRecord,
 } from './schemas';
+import { collectAllowlistIds } from './scope';
 import type { UpstreamLock } from './upstream';
 
 export const SPECIES_REQUIRED_FILES: Readonly<Record<string, readonly string[]>> = {
@@ -149,19 +151,6 @@ function generationFile(family: string, generation: number): string {
   return `canonical/${family}/gen-${String(generation).padStart(2, '0')}.json`;
 }
 
-function compareRejections(left: RejectionRecord, right: RejectionRecord): number {
-  for (const [leftValue, rightValue] of [
-    [left.family, right.family],
-    [left.id, right.id],
-    [left.source, right.source],
-    [left.reason, right.reason],
-  ] as const) {
-    if (leftValue < rightValue) return -1;
-    if (leftValue > rightValue) return 1;
-  }
-  return 0;
-}
-
 async function readPinnedFile(
   cacheDir: string,
   sourceId: string,
@@ -208,23 +197,18 @@ export async function importSpecies(
   if (!roster) return empty();
 
   const rosterIndexById = new Map<string, number>();
-  roster.records.forEach((entry, index) => {
-    if (rosterIndexById.has(entry.id)) {
-      issues.push(
-        validationIssue(
-          'SCOPE-ALLOWLIST-DUPLICATE',
-          `design/roster.json.records[${index}].id`,
-          `Duplicate species "${entry.id}" in the design roster.`,
-          'unique species id',
-          entry.id,
-        ),
-      );
-      return;
-    }
-    rosterIndexById.set(entry.id, index);
+  const rosterIds = collectAllowlistIds({
+    label: 'species',
+    designFile: 'design/roster.json',
+    designDescription: 'design roster',
+    entries: roster.records,
+    issues,
+    onEntry: (entry, index) => {
+      rosterIndexById.set(entry.id, index);
+    },
   });
   if (issues.length > 0) return empty();
-  const rosterIds = [...rosterIndexById.keys()].sort(compareRecordIds);
+  rosterIds.sort(compareRecordIds);
 
   const typesDesign = loadJsonFile({
     filePath: path.join(contentDir, 'design/types.json'),
@@ -263,28 +247,21 @@ export async function importSpecies(
   const alternateRulesBySpecies = new Map<string, FormDesignRule[]>();
   const defaultRuleIds = new Set<string>();
   if (formsDesign) {
-    const seenRules = new Set<string>();
-    formsDesign.records.forEach((rule, index) => {
-      if (seenRules.has(rule.id)) {
-        issues.push(
-          validationIssue(
-            'SCOPE-ALLOWLIST-DUPLICATE',
-            `design/forms.json.records[${index}].id`,
-            `Duplicate form "${rule.id}" in the design form allowlist.`,
-            'unique form id',
-            rule.id,
-          ),
-        );
-        return;
-      }
-      seenRules.add(rule.id);
-      if (rule.kind === 'default') {
-        defaultRuleIds.add(rule.id);
-        return;
-      }
-      const bucket = alternateRulesBySpecies.get(rule.speciesId) ?? [];
-      bucket.push(rule);
-      alternateRulesBySpecies.set(rule.speciesId, bucket);
+    collectAllowlistIds({
+      label: 'form',
+      designFile: 'design/forms.json',
+      designDescription: 'design form allowlist',
+      entries: formsDesign.records,
+      issues,
+      onEntry: (rule) => {
+        if (rule.kind === 'default') {
+          defaultRuleIds.add(rule.id);
+          return false;
+        }
+        const bucket = alternateRulesBySpecies.get(rule.speciesId) ?? [];
+        bucket.push(rule);
+        alternateRulesBySpecies.set(rule.speciesId, bucket);
+      },
     });
     for (const rule of formsDesign.records) {
       if (rule.kind === 'default') {
@@ -1537,6 +1514,90 @@ export async function importSpecies(
       id: identifier,
       reason: 'ROSTER-OUT-OF-SCOPE',
       detail: 'Not in the in-scope species roster in design/roster.json.',
+    });
+  }
+
+  const formOutOfScopeById = new Map(
+    (formsDesign?.outOfScope ?? []).map((entry) => [entry.id, entry] as const),
+  );
+  const formRejection = (
+    lookupId: string | undefined,
+  ): { reason: string; detail: string } => {
+    const configured =
+      lookupId === undefined ? undefined : formOutOfScopeById.get(lookupId);
+    if (configured !== undefined) {
+      return {
+        reason: configured.reason,
+        detail:
+          configured.detail ??
+          'Excluded by the form allowlist in design/forms.json.',
+      };
+    }
+    return {
+      reason: 'FORM-OUT-OF-SCOPE',
+      detail: 'Not one of the admitted form records in design/forms.json.',
+    };
+  };
+
+  const admittedPokeapiFormIdentifiers = new Set<string>();
+  const admittedShowdownFormKeys = new Set<string>();
+  for (const value of Object.values(formsCrosswalk)) {
+    const crosswalk = value as {
+      pokeapi?: { identifier?: unknown };
+      showdown?: { key?: unknown };
+    };
+    if (typeof crosswalk.pokeapi?.identifier === 'string') {
+      admittedPokeapiFormIdentifiers.add(crosswalk.pokeapi.identifier);
+    }
+    if (typeof crosswalk.showdown?.key === 'string') {
+      admittedShowdownFormKeys.add(crosswalk.showdown.key);
+    }
+  }
+  const showdownKeyByPokeapiFormIdentifier = new Map<string, string>();
+  const gameKeyByPokeapiFormIdentifier = new Map(
+    Object.entries(POKEAPI_FORM_IDENTIFIER_BY_GAME_KEY).map(
+      ([gameKey, pokeapiIdentifier]) => [pokeapiIdentifier, gameKey] as const,
+    ),
+  );
+  for (const [identifier, row] of pokemonByIdentifier) {
+    if (row.is_default === '1') continue;
+    const gameKey = gameKeyByPokeapiFormIdentifier.get(identifier);
+    const key =
+      gameKey === undefined
+        ? identifier.replaceAll('-', '')
+        : showdownFormKey(gameKey).replaceAll('-', '');
+    if (!showdownKeyByPokeapiFormIdentifier.has(key)) {
+      showdownKeyByPokeapiFormIdentifier.set(key, identifier);
+    }
+  }
+
+  for (const [identifier, row] of [...pokemonByIdentifier.entries()].sort(
+    ([left], [right]) => compareRecordIds(left, right),
+  )) {
+    if (row.is_default === '1') continue;
+    if (admittedPokeapiFormIdentifiers.has(identifier)) continue;
+    rejections.push({
+      family: 'forms',
+      source: 'pokeapi',
+      id: identifier,
+      ...formRejection(identifier),
+    });
+  }
+  for (const key of Object.keys(pokedexTable).sort(compareRecordIds)) {
+    if (admittedShowdownFormKeys.has(key)) continue;
+    const entry = pokedexTable[key];
+    const mappedIdentifier = showdownKeyByPokeapiFormIdentifier.get(key);
+    const isFormEntry =
+      isRecord(entry) &&
+      (typeof entry.baseSpecies === 'string' ||
+        typeof entry.forme === 'string' ||
+        typeof entry.changesFrom === 'string');
+    if (!isFormEntry && mappedIdentifier === undefined) continue;
+    rejections.push({
+      family: 'forms',
+      source: 'showdown',
+      id: key,
+      ...formRejection(mappedIdentifier),
     });
   }
   rejections.sort(compareRejections);
