@@ -21,10 +21,16 @@ export function validationIssue(
   expected?: unknown,
   actual?: unknown,
 ): ValidationIssue {
-  const issue: ValidationIssue = { code, severity: 'error', location, message };
-  if (expected !== undefined) issue.expected = expected;
-  if (actual !== undefined) issue.actual = actual;
-  return issue;
+  // Every failure is actionable on its own: keep both value slots present even
+  // when a rule has no meaningful value for one side (encoded as null).
+  return {
+    code,
+    severity: 'error',
+    location,
+    message,
+    expected: expected ?? null,
+    actual: actual ?? null,
+  };
 }
 
 export function compareStrings(left: string, right: string): number {
