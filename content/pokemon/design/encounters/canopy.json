@@ -1,0 +1,1647 @@
+{
+  "appearances": [
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "rf-0100-hisuian",
+      "habitatId": "jungle_rainforest_bamboo",
+      "id": "rf-0100-hisuian-canopy-reach-primary",
+      "level": 26,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1538,
+      "tierWeight": 30,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0001",
+      "habitatId": "jungle_rainforest_bamboo",
+      "id": "sp-0001-canopy-reach-primary",
+      "level": 26,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1538,
+      "tierWeight": 30,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0010",
+      "habitatId": "forest",
+      "id": "sp-0010-canopy-reach-secondary",
+      "level": 24,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0013",
+      "habitatId": "forest",
+      "id": "sp-0013-canopy-reach-secondary",
+      "level": 24,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0016",
+      "habitatId": "forest",
+      "id": "sp-0016-canopy-reach-secondary",
+      "level": 24,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0043",
+      "habitatId": "jungle_rainforest_bamboo",
+      "id": "sp-0043-canopy-reach-primary",
+      "level": 24,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0046",
+      "habitatId": "forest",
+      "id": "sp-0046-canopy-reach-secondary",
+      "level": 24,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0048",
+      "habitatId": "forest",
+      "id": "sp-0048-canopy-reach-secondary",
+      "level": 24,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0052",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0052-canopy-reach-secondary",
+      "level": 24,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0054",
+      "habitatId": "river_waterfall",
+      "id": "sp-0054-canopy-reach-secondary",
+      "level": 26,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1538,
+      "tierWeight": 30,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0060",
+      "habitatId": "river_waterfall",
+      "id": "sp-0060-canopy-reach-secondary",
+      "level": 24,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "weatherGate": "rain",
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0069",
+      "habitatId": "jungle_rainforest_bamboo",
+      "id": "sp-0069-canopy-reach-secondary",
+      "level": 24,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0098",
+      "habitatId": "river_waterfall",
+      "id": "sp-0098-canopy-reach-secondary",
+      "level": 24,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0102",
+      "habitatId": "forest",
+      "id": "sp-0102-canopy-reach-secondary",
+      "level": 26,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1538,
+      "tierWeight": 30,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0114",
+      "habitatId": "jungle_rainforest_bamboo",
+      "id": "sp-0114-canopy-reach-primary",
+      "level": 26,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1538,
+      "tierWeight": 30,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0118",
+      "habitatId": "river_waterfall",
+      "id": "sp-0118-canopy-reach-secondary",
+      "level": 24,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0123",
+      "habitatId": "jungle_rainforest_bamboo",
+      "id": "sp-0123-canopy-reach-primary",
+      "level": 26,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1538,
+      "tierWeight": 30,
+      "timeGate": "day",
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0127",
+      "habitatId": "forest",
+      "id": "sp-0127-canopy-reach-secondary",
+      "level": 31,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.0,
+      "tierWeight": 15,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0129",
+      "habitatId": "river_waterfall",
+      "id": "sp-0129-canopy-reach-secondary",
+      "level": 24,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0132",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0132-canopy-reach-secondary",
+      "level": 31,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.0,
+      "tierWeight": 15,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0133",
+      "habitatId": "forest",
+      "id": "sp-0133-canopy-reach-secondary",
+      "level": 31,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.0,
+      "tierWeight": 15,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0137",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0137-canopy-reach-secondary",
+      "level": 26,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1538,
+      "tierWeight": 30,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0152",
+      "habitatId": "jungle_rainforest_bamboo",
+      "id": "sp-0152-canopy-reach-primary",
+      "level": 26,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1538,
+      "tierWeight": 30,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0158",
+      "habitatId": "river_waterfall",
+      "id": "sp-0158-canopy-reach-secondary",
+      "level": 31,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.0,
+      "tierWeight": 15,
+      "weatherGate": "rain",
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0165",
+      "habitatId": "forest",
+      "id": "sp-0165-canopy-reach-secondary",
+      "level": 24,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0167",
+      "habitatId": "forest",
+      "id": "sp-0167-canopy-reach-secondary",
+      "level": 24,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0187",
+      "habitatId": "flower_meadow_orchard_farmland",
+      "id": "sp-0187-canopy-reach-primary",
+      "level": 24,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "weatherGate": "rain",
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0190",
+      "habitatId": "forest",
+      "id": "sp-0190-canopy-reach-secondary",
+      "level": 31,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.0,
+      "tierWeight": 15,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0191",
+      "habitatId": "flower_meadow_orchard_farmland",
+      "id": "sp-0191-canopy-reach-primary",
+      "level": 24,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "timeGate": "day",
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0193",
+      "habitatId": "forest",
+      "id": "sp-0193-canopy-reach-secondary",
+      "level": 31,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.0,
+      "tierWeight": 15,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0194",
+      "habitatId": "river_waterfall",
+      "id": "sp-0194-canopy-reach-secondary",
+      "level": 24,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "weatherGate": "rain",
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0204",
+      "habitatId": "forest",
+      "id": "sp-0204-canopy-reach-secondary",
+      "level": 26,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1538,
+      "tierWeight": 30,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0214",
+      "habitatId": "jungle_rainforest_bamboo",
+      "id": "sp-0214-canopy-reach-primary",
+      "level": 26,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1538,
+      "tierWeight": 30,
+      "timeGate": "day",
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0235",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0235-canopy-reach-secondary",
+      "level": 26,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1538,
+      "tierWeight": 30,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0252",
+      "habitatId": "jungle_rainforest_bamboo",
+      "id": "sp-0252-canopy-reach-secondary",
+      "level": 31,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.0,
+      "tierWeight": 15,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0261",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0261-canopy-reach-secondary",
+      "level": 24,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "timeGate": "night",
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0265",
+      "habitatId": "forest",
+      "id": "sp-0265-canopy-reach-secondary",
+      "level": 24,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0270",
+      "habitatId": "river_waterfall",
+      "id": "sp-0270-canopy-reach-secondary",
+      "level": 24,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "weatherGate": "rain",
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0273",
+      "habitatId": "jungle_rainforest_bamboo",
+      "id": "sp-0273-canopy-reach-secondary",
+      "level": 24,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0283",
+      "habitatId": "forest",
+      "id": "sp-0283-canopy-reach-secondary",
+      "level": 26,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1538,
+      "tierWeight": 30,
+      "weatherGate": "rain",
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0285",
+      "habitatId": "forest",
+      "id": "sp-0285-canopy-reach-secondary",
+      "level": 24,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0287",
+      "habitatId": "jungle_rainforest_bamboo",
+      "id": "sp-0287-canopy-reach-primary",
+      "level": 24,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0290",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0290-canopy-reach-secondary",
+      "level": 24,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0298",
+      "habitatId": "river_waterfall",
+      "id": "sp-0298-canopy-reach-secondary",
+      "level": 26,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1538,
+      "tierWeight": 30,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0300",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0300-canopy-reach-secondary",
+      "level": 24,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0313",
+      "habitatId": "flower_meadow_orchard_farmland",
+      "id": "sp-0313-canopy-reach-secondary",
+      "level": 26,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1538,
+      "tierWeight": 30,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0314",
+      "habitatId": "flower_meadow_orchard_farmland",
+      "id": "sp-0314-canopy-reach-secondary",
+      "level": 26,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1538,
+      "tierWeight": 30,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0341",
+      "habitatId": "river_waterfall",
+      "id": "sp-0341-canopy-reach-secondary",
+      "level": 24,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 1,
+        "min": 1
+      },
+      "entryId": "sp-0347",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0347-canopy-reach-secondary",
+      "level": 32,
+      "placement": "secondary",
+      "rarity": "very_rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 5,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0352",
+      "habitatId": "jungle_rainforest_bamboo",
+      "id": "sp-0352-canopy-reach-primary",
+      "level": 24,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "timeGate": "day",
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0357",
+      "habitatId": "jungle_rainforest_bamboo",
+      "id": "sp-0357-canopy-reach-primary",
+      "level": 24,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0387",
+      "habitatId": "jungle_rainforest_bamboo",
+      "id": "sp-0387-canopy-reach-primary",
+      "level": 31,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.0,
+      "tierWeight": 15,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0396",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0396-canopy-reach-secondary",
+      "level": 24,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0399",
+      "habitatId": "river_waterfall",
+      "id": "sp-0399-canopy-reach-secondary",
+      "level": 24,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0401",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0401-canopy-reach-primary",
+      "level": 24,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0412",
+      "habitatId": "forest",
+      "id": "sp-0412-canopy-reach-primary",
+      "level": 26,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1538,
+      "tierWeight": 30,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0415",
+      "habitatId": "forest",
+      "id": "sp-0415-canopy-reach-primary",
+      "level": 26,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1538,
+      "tierWeight": 30,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0420",
+      "habitatId": "flower_meadow_orchard_farmland",
+      "id": "sp-0420-canopy-reach-primary",
+      "level": 24,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "timeGate": "day",
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 1,
+        "min": 1
+      },
+      "entryId": "sp-0441",
+      "habitatId": "forest",
+      "id": "sp-0441-canopy-reach-secondary",
+      "level": 32,
+      "placement": "secondary",
+      "rarity": "very_rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 5,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0455",
+      "habitatId": "jungle_rainforest_bamboo",
+      "id": "sp-0455-canopy-reach-primary",
+      "level": 24,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0495",
+      "habitatId": "jungle_rainforest_bamboo",
+      "id": "sp-0495-canopy-reach-primary",
+      "level": 31,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.0,
+      "tierWeight": 15,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0511",
+      "habitatId": "flower_meadow_orchard_farmland",
+      "id": "sp-0511-canopy-reach-primary",
+      "level": 24,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0519",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0519-canopy-reach-secondary",
+      "level": 24,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0531",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0531-canopy-reach-secondary",
+      "level": 24,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0540",
+      "habitatId": "forest",
+      "id": "sp-0540-canopy-reach-secondary",
+      "level": 24,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0546",
+      "habitatId": "flower_meadow_orchard_farmland",
+      "id": "sp-0546-canopy-reach-secondary",
+      "level": 26,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1538,
+      "tierWeight": 30,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0548",
+      "habitatId": "flower_meadow_orchard_farmland",
+      "id": "sp-0548-canopy-reach-primary",
+      "level": 26,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1538,
+      "tierWeight": 30,
+      "timeGate": "dawn",
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0556",
+      "habitatId": "jungle_rainforest_bamboo",
+      "id": "sp-0556-canopy-reach-primary",
+      "level": 24,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0557",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "sp-0557-canopy-reach-secondary",
+      "level": 24,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0559",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "sp-0559-canopy-reach-secondary",
+      "level": 26,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1538,
+      "tierWeight": 30,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0588",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0588-canopy-reach-primary",
+      "level": 24,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0616",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0616-canopy-reach-primary",
+      "level": 24,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0650",
+      "habitatId": "jungle_rainforest_bamboo",
+      "id": "sp-0650-canopy-reach-secondary",
+      "level": 31,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.0,
+      "tierWeight": 15,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0659",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0659-canopy-reach-secondary",
+      "level": 24,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0661",
+      "habitatId": "forest",
+      "id": "sp-0661-canopy-reach-secondary",
+      "level": 24,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "timeGate": "day",
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0664",
+      "habitatId": "forest",
+      "id": "sp-0664-canopy-reach-primary",
+      "level": 24,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0672",
+      "habitatId": "flower_meadow_orchard_farmland",
+      "id": "sp-0672-canopy-reach-primary",
+      "level": 24,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0676",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0676-canopy-reach-secondary",
+      "level": 26,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1538,
+      "tierWeight": 30,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0722",
+      "habitatId": "jungle_rainforest_bamboo",
+      "id": "sp-0722-canopy-reach-primary",
+      "level": 31,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.0,
+      "tierWeight": 15,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0731",
+      "habitatId": "forest",
+      "id": "sp-0731-canopy-reach-secondary",
+      "level": 24,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "timeGate": "day",
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0736",
+      "habitatId": "forest",
+      "id": "sp-0736-canopy-reach-primary",
+      "level": 24,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0741",
+      "habitatId": "flower_meadow_orchard_farmland",
+      "id": "sp-0741-canopy-reach-secondary",
+      "level": 31,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.0,
+      "tierWeight": 15,
+      "timeGate": "day",
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0742",
+      "habitatId": "flower_meadow_orchard_farmland",
+      "id": "sp-0742-canopy-reach-secondary",
+      "level": 26,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1538,
+      "tierWeight": 30,
+      "timeGate": "day",
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0751",
+      "habitatId": "forest",
+      "id": "sp-0751-canopy-reach-secondary",
+      "level": 26,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1538,
+      "tierWeight": 30,
+      "weatherGate": "rain",
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0753",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0753-canopy-reach-primary",
+      "level": 26,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1538,
+      "tierWeight": 30,
+      "timeGate": "day",
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0761",
+      "habitatId": "flower_meadow_orchard_farmland",
+      "id": "sp-0761-canopy-reach-secondary",
+      "level": 24,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "timeGate": "day",
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0765",
+      "habitatId": "jungle_rainforest_bamboo",
+      "id": "sp-0765-canopy-reach-primary",
+      "level": 31,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.0,
+      "tierWeight": 15,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0766",
+      "habitatId": "jungle_rainforest_bamboo",
+      "id": "sp-0766-canopy-reach-primary",
+      "level": 31,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.0,
+      "tierWeight": 15,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0767",
+      "habitatId": "forest",
+      "id": "sp-0767-canopy-reach-secondary",
+      "level": 31,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.0,
+      "tierWeight": 15,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 1,
+        "min": 1
+      },
+      "entryId": "sp-0775",
+      "habitatId": "jungle_rainforest_bamboo",
+      "id": "sp-0775-canopy-reach-primary",
+      "level": 32,
+      "placement": "primary",
+      "rarity": "very_rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 5,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 1,
+        "min": 1
+      },
+      "entryId": "sp-0810",
+      "habitatId": "jungle_rainforest_bamboo",
+      "id": "sp-0810-canopy-reach-primary",
+      "level": 32,
+      "placement": "primary",
+      "rarity": "very_rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 5,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0821",
+      "habitatId": "forest",
+      "id": "sp-0821-canopy-reach-secondary",
+      "level": 24,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0824",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0824-canopy-reach-secondary",
+      "level": 24,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0829",
+      "habitatId": "flower_meadow_orchard_farmland",
+      "id": "sp-0829-canopy-reach-secondary",
+      "level": 26,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1538,
+      "tierWeight": 30,
+      "timeGate": "day",
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0840",
+      "habitatId": "jungle_rainforest_bamboo",
+      "id": "sp-0840-canopy-reach-secondary",
+      "level": 24,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0928",
+      "habitatId": "flower_meadow_orchard_farmland",
+      "id": "sp-0928-canopy-reach-secondary",
+      "level": 24,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "timeGate": "day",
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0931",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0931-canopy-reach-secondary",
+      "level": 24,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0944",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0944-canopy-reach-secondary",
+      "level": 24,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.9259,
+      "tierWeight": 50,
+      "zoneId": "canopy"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-1012",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-1012-canopy-reach-secondary",
+      "level": 26,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1538,
+      "tierWeight": 30,
+      "timeGate": "night",
+      "zoneId": "canopy"
+    }
+  ],
+  "family": "zones",
+  "records": [
+    {
+      "firstHourBelt": false,
+      "habitats": [
+        "cave_cavern_crystal_magnetic",
+        "flower_meadow_orchard_farmland",
+        "forest",
+        "jungle_rainforest_bamboo",
+        "mountain_highlands_canyon_badlands",
+        "river_waterfall",
+        "ruins_ancient_sites",
+        "town_city_port_market"
+      ],
+      "id": "canopy",
+      "levelBand": {
+        "max": 32,
+        "min": 24
+      },
+      "name": "Canopy Reach",
+      "signatureHabitats": [
+        "cave_cavern_crystal_magnetic",
+        "flower_meadow_orchard_farmland",
+        "forest",
+        "jungle_rainforest_bamboo",
+        "ruins_ancient_sites"
+      ],
+      "weatherCycle": {
+        "dawn": "mist",
+        "day": "rain",
+        "dusk": "rain",
+        "night": "monsoon"
+      }
+    }
+  ],
+  "schemaVersion": 1
+}

@@ -1,0 +1,114 @@
+{
+  "family": "habitats",
+  "records": [
+    {
+      "id": "cave_cavern_crystal_magnetic",
+      "natural": true
+    },
+    {
+      "id": "cave_water_underground_lake",
+      "natural": true
+    },
+    {
+      "id": "cemetery_haunted_site",
+      "natural": true
+    },
+    {
+      "id": "coast_beach",
+      "natural": true
+    },
+    {
+      "id": "coral_reef_seafloor",
+      "natural": true
+    },
+    {
+      "id": "desert_dunes_oasis",
+      "natural": true
+    },
+    {
+      "id": "dream_psychic_otherworld",
+      "natural": true
+    },
+    {
+      "id": "flower_meadow_orchard_farmland",
+      "natural": true
+    },
+    {
+      "id": "forest",
+      "natural": true
+    },
+    {
+      "id": "grassland_prairie_savanna",
+      "natural": true
+    },
+    {
+      "id": "industrial_power_factory_sewer_rail",
+      "natural": true
+    },
+    {
+      "id": "jungle_rainforest_bamboo",
+      "natural": true
+    },
+    {
+      "id": "lake_pond",
+      "natural": true
+    },
+    {
+      "id": "marsh_swamp",
+      "natural": true
+    },
+    {
+      "id": "mountain_highlands_canyon_badlands",
+      "natural": true
+    },
+    {
+      "id": "ocean_open_sea",
+      "natural": true
+    },
+    {
+      "id": "river_waterfall",
+      "natural": true
+    },
+    {
+      "id": "ruins_ancient_sites",
+      "natural": true
+    },
+    {
+      "id": "sacred_grove_ancient_tree",
+      "natural": true
+    },
+    {
+      "id": "sky_peak_cloud_space",
+      "natural": true
+    },
+    {
+      "id": "snowfield_glacier_frozen_lake",
+      "natural": true
+    },
+    {
+      "id": "time_space_anomalies",
+      "natural": false
+    },
+    {
+      "id": "town_city_port_market",
+      "natural": true
+    },
+    {
+      "id": "ultra_space_wormhole_alien_world",
+      "natural": false
+    },
+    {
+      "id": "underground_deep",
+      "natural": true
+    },
+    {
+      "id": "volcano_ash_hot_springs",
+      "natural": true
+    },
+    {
+      "id": "wasteland_mine_quarry",
+      "natural": true
+    }
+  ],
+  "schemaVersion": 1
+}

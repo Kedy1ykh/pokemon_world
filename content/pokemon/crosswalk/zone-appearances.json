@@ -1,0 +1,3338 @@
+{
+  "family": "zone-appearance-crosswalk",
+  "records": [
+    {
+      "appearanceId": "pf-0550-blue-striped-mirewood-basin-primary",
+      "researchAppearanceId": "pf-0550-blue-striped@Mirewood Basin:primary"
+    },
+    {
+      "appearanceId": "pf-0710-large-wayfarer-ruins-primary",
+      "researchAppearanceId": "pf-0710-large@Wayfarer Ruins:primary"
+    },
+    {
+      "appearanceId": "pf-0710-small-wayfarer-ruins-primary",
+      "researchAppearanceId": "pf-0710-small@Wayfarer Ruins:primary"
+    },
+    {
+      "appearanceId": "pf-0710-super-wayfarer-ruins-primary",
+      "researchAppearanceId": "pf-0710-super@Wayfarer Ruins:primary"
+    },
+    {
+      "appearanceId": "pf-0901-bloodmoon-mirewood-basin-primary",
+      "researchAppearanceId": "pf-0901-bloodmoon@Mirewood Basin:primary"
+    },
+    {
+      "appearanceId": "pf-0978-droopy-tideglass-archipelago-primary",
+      "researchAppearanceId": "pf-0978-droopy@Tideglass Archipelago:primary"
+    },
+    {
+      "appearanceId": "pf-0978-stretchy-tideglass-archipelago-primary",
+      "researchAppearanceId": "pf-0978-stretchy@Tideglass Archipelago:primary"
+    },
+    {
+      "appearanceId": "pf-0999-roaming-wayfarer-ruins-primary",
+      "researchAppearanceId": "pf-0999-roaming@Wayfarer Ruins:primary"
+    },
+    {
+      "appearanceId": "rf-0019-alolan-harborline-primary",
+      "researchAppearanceId": "rf-0019-alolan@Harborline:primary"
+    },
+    {
+      "appearanceId": "rf-0027-alolan-frostveil-highlands-primary",
+      "researchAppearanceId": "rf-0027-alolan@Frostveil Highlands:primary"
+    },
+    {
+      "appearanceId": "rf-0037-alolan-frostveil-highlands-primary",
+      "researchAppearanceId": "rf-0037-alolan@Frostveil Highlands:primary"
+    },
+    {
+      "appearanceId": "rf-0050-alolan-sunscar-badlands-primary",
+      "researchAppearanceId": "rf-0050-alolan@Sunscar Badlands:primary"
+    },
+    {
+      "appearanceId": "rf-0052-alolan-harborline-primary",
+      "researchAppearanceId": "rf-0052-alolan@Harborline:primary"
+    },
+    {
+      "appearanceId": "rf-0052-galarian-cinderworks-primary",
+      "researchAppearanceId": "rf-0052-galarian@Cinderworks:primary"
+    },
+    {
+      "appearanceId": "rf-0058-hisuian-cinder-caldera-primary",
+      "researchAppearanceId": "rf-0058-hisuian@Cinder Caldera:primary"
+    },
+    {
+      "appearanceId": "rf-0074-alolan-cinderworks-primary",
+      "researchAppearanceId": "rf-0074-alolan@Cinderworks:primary"
+    },
+    {
+      "appearanceId": "rf-0077-galarian-glimmerwood-primary",
+      "researchAppearanceId": "rf-0077-galarian@Glimmerwood:primary"
+    },
+    {
+      "appearanceId": "rf-0079-galarian-harborline-primary",
+      "researchAppearanceId": "rf-0079-galarian@Harborline:primary"
+    },
+    {
+      "appearanceId": "rf-0083-galarian-spireward-range-primary",
+      "researchAppearanceId": "rf-0083-galarian@Spireward Range:primary"
+    },
+    {
+      "appearanceId": "rf-0088-alolan-harborline-primary",
+      "researchAppearanceId": "rf-0088-alolan@Harborline:primary"
+    },
+    {
+      "appearanceId": "rf-0100-hisuian-canopy-reach-primary",
+      "researchAppearanceId": "rf-0100-hisuian@Canopy Reach:primary"
+    },
+    {
+      "appearanceId": "rf-0128-paldean-aqua-breed-tideglass-archipelago-primary",
+      "researchAppearanceId": "rf-0128-paldean-aqua-breed@Tideglass Archipelago:primary"
+    },
+    {
+      "appearanceId": "rf-0128-paldean-blaze-breed-cinder-caldera-primary",
+      "researchAppearanceId": "rf-0128-paldean-blaze-breed@Cinder Caldera:primary"
+    },
+    {
+      "appearanceId": "rf-0128-paldean-combat-breed-spireward-range-primary",
+      "researchAppearanceId": "rf-0128-paldean-combat-breed@Spireward Range:primary"
+    },
+    {
+      "appearanceId": "rf-0194-paldean-mirewood-basin-primary",
+      "researchAppearanceId": "rf-0194-paldean@Mirewood Basin:primary"
+    },
+    {
+      "appearanceId": "rf-0211-hisuian-mirewood-basin-primary",
+      "researchAppearanceId": "rf-0211-hisuian@Mirewood Basin:primary"
+    },
+    {
+      "appearanceId": "rf-0215-hisuian-spireward-range-primary",
+      "researchAppearanceId": "rf-0215-hisuian@Spireward Range:primary"
+    },
+    {
+      "appearanceId": "rf-0222-galarian-tideglass-archipelago-primary",
+      "researchAppearanceId": "rf-0222-galarian@Tideglass Archipelago:primary"
+    },
+    {
+      "appearanceId": "rf-0263-galarian-glimmerwood-primary",
+      "researchAppearanceId": "rf-0263-galarian@Glimmerwood:primary"
+    },
+    {
+      "appearanceId": "rf-0550-white-striped-frostveil-highlands-primary",
+      "researchAppearanceId": "rf-0550-white-striped@Frostveil Highlands:primary"
+    },
+    {
+      "appearanceId": "rf-0554-galarian-frostveil-highlands-primary",
+      "researchAppearanceId": "rf-0554-galarian@Frostveil Highlands:primary"
+    },
+    {
+      "appearanceId": "rf-0562-galarian-wayfarer-ruins-primary",
+      "researchAppearanceId": "rf-0562-galarian@Wayfarer Ruins:primary"
+    },
+    {
+      "appearanceId": "rf-0570-hisuian-glimmerwood-primary",
+      "researchAppearanceId": "rf-0570-hisuian@Glimmerwood:primary"
+    },
+    {
+      "appearanceId": "rf-0618-galarian-mirewood-basin-primary",
+      "researchAppearanceId": "rf-0618-galarian@Mirewood Basin:primary"
+    },
+    {
+      "appearanceId": "sp-0001-canopy-reach-primary",
+      "researchAppearanceId": "sp-0001@Canopy Reach:primary"
+    },
+    {
+      "appearanceId": "sp-0004-cinder-caldera-primary",
+      "researchAppearanceId": "sp-0004@Cinder Caldera:primary"
+    },
+    {
+      "appearanceId": "sp-0007-frostveil-highlands-secondary",
+      "researchAppearanceId": "sp-0007@Frostveil Highlands:secondary"
+    },
+    {
+      "appearanceId": "sp-0007-harborline-primary",
+      "researchAppearanceId": "sp-0007@Harborline:primary"
+    },
+    {
+      "appearanceId": "sp-0007-tideglass-archipelago-secondary",
+      "researchAppearanceId": "sp-0007@Tideglass Archipelago:secondary"
+    },
+    {
+      "appearanceId": "sp-0010-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0010@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0010-glimmerwood-primary",
+      "researchAppearanceId": "sp-0010@Glimmerwood:primary"
+    },
+    {
+      "appearanceId": "sp-0010-mirewood-basin-secondary",
+      "researchAppearanceId": "sp-0010@Mirewood Basin:secondary"
+    },
+    {
+      "appearanceId": "sp-0013-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0013@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0013-glimmerwood-primary",
+      "researchAppearanceId": "sp-0013@Glimmerwood:primary"
+    },
+    {
+      "appearanceId": "sp-0013-mirewood-basin-secondary",
+      "researchAppearanceId": "sp-0013@Mirewood Basin:secondary"
+    },
+    {
+      "appearanceId": "sp-0016-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0016@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0016-glimmerwood-secondary",
+      "researchAppearanceId": "sp-0016@Glimmerwood:secondary"
+    },
+    {
+      "appearanceId": "sp-0016-hearthplain-primary",
+      "researchAppearanceId": "sp-0016@Hearthplain:primary"
+    },
+    {
+      "appearanceId": "sp-0019-hearthplain-primary",
+      "researchAppearanceId": "sp-0019@Hearthplain:primary"
+    },
+    {
+      "appearanceId": "sp-0019-spireward-range-secondary",
+      "researchAppearanceId": "sp-0019@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0019-sunscar-badlands-secondary",
+      "researchAppearanceId": "sp-0019@Sunscar Badlands:secondary"
+    },
+    {
+      "appearanceId": "sp-0021-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0021@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0021-spireward-range-secondary",
+      "researchAppearanceId": "sp-0021@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0021-sunscar-badlands-primary",
+      "researchAppearanceId": "sp-0021@Sunscar Badlands:primary"
+    },
+    {
+      "appearanceId": "sp-0023-mirewood-basin-primary",
+      "researchAppearanceId": "sp-0023@Mirewood Basin:primary"
+    },
+    {
+      "appearanceId": "sp-0027-sunscar-badlands-primary",
+      "researchAppearanceId": "sp-0027@Sunscar Badlands:primary"
+    },
+    {
+      "appearanceId": "sp-0029-mirewood-basin-primary",
+      "researchAppearanceId": "sp-0029@Mirewood Basin:primary"
+    },
+    {
+      "appearanceId": "sp-0032-mirewood-basin-primary",
+      "researchAppearanceId": "sp-0032@Mirewood Basin:primary"
+    },
+    {
+      "appearanceId": "sp-0037-cinder-caldera-primary",
+      "researchAppearanceId": "sp-0037@Cinder Caldera:primary"
+    },
+    {
+      "appearanceId": "sp-0041-deepreach-primary",
+      "researchAppearanceId": "sp-0041@Deepreach:primary"
+    },
+    {
+      "appearanceId": "sp-0043-canopy-reach-primary",
+      "researchAppearanceId": "sp-0043@Canopy Reach:primary"
+    },
+    {
+      "appearanceId": "sp-0046-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0046@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0046-glimmerwood-primary",
+      "researchAppearanceId": "sp-0046@Glimmerwood:primary"
+    },
+    {
+      "appearanceId": "sp-0046-mirewood-basin-secondary",
+      "researchAppearanceId": "sp-0046@Mirewood Basin:secondary"
+    },
+    {
+      "appearanceId": "sp-0048-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0048@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0048-glimmerwood-primary",
+      "researchAppearanceId": "sp-0048@Glimmerwood:primary"
+    },
+    {
+      "appearanceId": "sp-0048-mirewood-basin-secondary",
+      "researchAppearanceId": "sp-0048@Mirewood Basin:secondary"
+    },
+    {
+      "appearanceId": "sp-0050-deepreach-primary",
+      "researchAppearanceId": "sp-0050@Deepreach:primary"
+    },
+    {
+      "appearanceId": "sp-0052-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0052@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0052-cinderworks-primary",
+      "researchAppearanceId": "sp-0052@Cinderworks:primary"
+    },
+    {
+      "appearanceId": "sp-0052-sunscar-badlands-secondary",
+      "researchAppearanceId": "sp-0052@Sunscar Badlands:secondary"
+    },
+    {
+      "appearanceId": "sp-0054-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0054@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0054-mirewood-basin-primary",
+      "researchAppearanceId": "sp-0054@Mirewood Basin:primary"
+    },
+    {
+      "appearanceId": "sp-0056-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0056@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0056-spireward-range-primary",
+      "researchAppearanceId": "sp-0056@Spireward Range:primary"
+    },
+    {
+      "appearanceId": "sp-0058-cinder-caldera-primary",
+      "researchAppearanceId": "sp-0058@Cinder Caldera:primary"
+    },
+    {
+      "appearanceId": "sp-0060-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0060@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0060-mirewood-basin-primary",
+      "researchAppearanceId": "sp-0060@Mirewood Basin:primary"
+    },
+    {
+      "appearanceId": "sp-0063-deepreach-secondary",
+      "researchAppearanceId": "sp-0063@Deepreach:secondary"
+    },
+    {
+      "appearanceId": "sp-0063-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0063@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0063-wayfarer-ruins-primary",
+      "researchAppearanceId": "sp-0063@Wayfarer Ruins:primary"
+    },
+    {
+      "appearanceId": "sp-0066-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0066@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0066-spireward-range-primary",
+      "researchAppearanceId": "sp-0066@Spireward Range:primary"
+    },
+    {
+      "appearanceId": "sp-0069-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0069@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0069-glimmerwood-primary",
+      "researchAppearanceId": "sp-0069@Glimmerwood:primary"
+    },
+    {
+      "appearanceId": "sp-0072-harborline-primary",
+      "researchAppearanceId": "sp-0072@Harborline:primary"
+    },
+    {
+      "appearanceId": "sp-0072-tideglass-archipelago-secondary",
+      "researchAppearanceId": "sp-0072@Tideglass Archipelago:secondary"
+    },
+    {
+      "appearanceId": "sp-0074-deepreach-primary",
+      "researchAppearanceId": "sp-0074@Deepreach:primary"
+    },
+    {
+      "appearanceId": "sp-0077-cinder-caldera-primary",
+      "researchAppearanceId": "sp-0077@Cinder Caldera:primary"
+    },
+    {
+      "appearanceId": "sp-0079-frostveil-highlands-secondary",
+      "researchAppearanceId": "sp-0079@Frostveil Highlands:secondary"
+    },
+    {
+      "appearanceId": "sp-0079-mirewood-basin-primary",
+      "researchAppearanceId": "sp-0079@Mirewood Basin:primary"
+    },
+    {
+      "appearanceId": "sp-0079-tideglass-archipelago-secondary",
+      "researchAppearanceId": "sp-0079@Tideglass Archipelago:secondary"
+    },
+    {
+      "appearanceId": "sp-0081-cinder-caldera-secondary",
+      "researchAppearanceId": "sp-0081@Cinder Caldera:secondary"
+    },
+    {
+      "appearanceId": "sp-0081-cinderworks-primary",
+      "researchAppearanceId": "sp-0081@Cinderworks:primary"
+    },
+    {
+      "appearanceId": "sp-0083-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0083@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0083-spireward-range-primary",
+      "researchAppearanceId": "sp-0083@Spireward Range:primary"
+    },
+    {
+      "appearanceId": "sp-0084-hearthplain-primary",
+      "researchAppearanceId": "sp-0084@Hearthplain:primary"
+    },
+    {
+      "appearanceId": "sp-0084-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0084@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0084-spireward-range-secondary",
+      "researchAppearanceId": "sp-0084@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0086-frostveil-highlands-primary",
+      "researchAppearanceId": "sp-0086@Frostveil Highlands:primary"
+    },
+    {
+      "appearanceId": "sp-0086-tideglass-archipelago-secondary",
+      "researchAppearanceId": "sp-0086@Tideglass Archipelago:secondary"
+    },
+    {
+      "appearanceId": "sp-0088-harborline-primary",
+      "researchAppearanceId": "sp-0088@Harborline:primary"
+    },
+    {
+      "appearanceId": "sp-0090-tideglass-archipelago-primary",
+      "researchAppearanceId": "sp-0090@Tideglass Archipelago:primary"
+    },
+    {
+      "appearanceId": "sp-0092-deepreach-primary",
+      "researchAppearanceId": "sp-0092@Deepreach:primary"
+    },
+    {
+      "appearanceId": "sp-0095-deepreach-primary",
+      "researchAppearanceId": "sp-0095@Deepreach:primary"
+    },
+    {
+      "appearanceId": "sp-0096-glimmerwood-secondary",
+      "researchAppearanceId": "sp-0096@Glimmerwood:secondary"
+    },
+    {
+      "appearanceId": "sp-0096-hearthplain-primary",
+      "researchAppearanceId": "sp-0096@Hearthplain:primary"
+    },
+    {
+      "appearanceId": "sp-0096-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0096@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0098-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0098@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0098-mirewood-basin-primary",
+      "researchAppearanceId": "sp-0098@Mirewood Basin:primary"
+    },
+    {
+      "appearanceId": "sp-0100-cinderworks-primary",
+      "researchAppearanceId": "sp-0100@Cinderworks:primary"
+    },
+    {
+      "appearanceId": "sp-0102-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0102@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0102-glimmerwood-primary",
+      "researchAppearanceId": "sp-0102@Glimmerwood:primary"
+    },
+    {
+      "appearanceId": "sp-0102-mirewood-basin-secondary",
+      "researchAppearanceId": "sp-0102@Mirewood Basin:secondary"
+    },
+    {
+      "appearanceId": "sp-0104-deepreach-primary",
+      "researchAppearanceId": "sp-0104@Deepreach:primary"
+    },
+    {
+      "appearanceId": "sp-0108-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0108@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0108-spireward-range-secondary",
+      "researchAppearanceId": "sp-0108@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0108-sunscar-badlands-primary",
+      "researchAppearanceId": "sp-0108@Sunscar Badlands:primary"
+    },
+    {
+      "appearanceId": "sp-0109-cinderworks-secondary",
+      "researchAppearanceId": "sp-0109@Cinderworks:secondary"
+    },
+    {
+      "appearanceId": "sp-0109-harborline-primary",
+      "researchAppearanceId": "sp-0109@Harborline:primary"
+    },
+    {
+      "appearanceId": "sp-0111-cinder-caldera-secondary",
+      "researchAppearanceId": "sp-0111@Cinder Caldera:secondary"
+    },
+    {
+      "appearanceId": "sp-0111-spireward-range-secondary",
+      "researchAppearanceId": "sp-0111@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0111-sunscar-badlands-primary",
+      "researchAppearanceId": "sp-0111@Sunscar Badlands:primary"
+    },
+    {
+      "appearanceId": "sp-0114-canopy-reach-primary",
+      "researchAppearanceId": "sp-0114@Canopy Reach:primary"
+    },
+    {
+      "appearanceId": "sp-0115-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0115@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0115-spireward-range-secondary",
+      "researchAppearanceId": "sp-0115@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0115-sunscar-badlands-primary",
+      "researchAppearanceId": "sp-0115@Sunscar Badlands:primary"
+    },
+    {
+      "appearanceId": "sp-0116-tideglass-archipelago-primary",
+      "researchAppearanceId": "sp-0116@Tideglass Archipelago:primary"
+    },
+    {
+      "appearanceId": "sp-0118-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0118@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0118-mirewood-basin-primary",
+      "researchAppearanceId": "sp-0118@Mirewood Basin:primary"
+    },
+    {
+      "appearanceId": "sp-0120-tideglass-archipelago-primary",
+      "researchAppearanceId": "sp-0120@Tideglass Archipelago:primary"
+    },
+    {
+      "appearanceId": "sp-0123-canopy-reach-primary",
+      "researchAppearanceId": "sp-0123@Canopy Reach:primary"
+    },
+    {
+      "appearanceId": "sp-0127-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0127@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0127-glimmerwood-primary",
+      "researchAppearanceId": "sp-0127@Glimmerwood:primary"
+    },
+    {
+      "appearanceId": "sp-0127-mirewood-basin-secondary",
+      "researchAppearanceId": "sp-0127@Mirewood Basin:secondary"
+    },
+    {
+      "appearanceId": "sp-0128-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0128@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0128-spireward-range-secondary",
+      "researchAppearanceId": "sp-0128@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0128-sunscar-badlands-primary",
+      "researchAppearanceId": "sp-0128@Sunscar Badlands:primary"
+    },
+    {
+      "appearanceId": "sp-0129-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0129@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0129-mirewood-basin-primary",
+      "researchAppearanceId": "sp-0129@Mirewood Basin:primary"
+    },
+    {
+      "appearanceId": "sp-0131-frostveil-highlands-primary",
+      "researchAppearanceId": "sp-0131@Frostveil Highlands:primary"
+    },
+    {
+      "appearanceId": "sp-0131-tideglass-archipelago-secondary",
+      "researchAppearanceId": "sp-0131@Tideglass Archipelago:secondary"
+    },
+    {
+      "appearanceId": "sp-0132-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0132@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0132-cinderworks-secondary",
+      "researchAppearanceId": "sp-0132@Cinderworks:secondary"
+    },
+    {
+      "appearanceId": "sp-0132-harborline-primary",
+      "researchAppearanceId": "sp-0132@Harborline:primary"
+    },
+    {
+      "appearanceId": "sp-0133-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0133@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0133-frostveil-highlands-secondary",
+      "researchAppearanceId": "sp-0133@Frostveil Highlands:secondary"
+    },
+    {
+      "appearanceId": "sp-0133-hearthplain-primary",
+      "researchAppearanceId": "sp-0133@Hearthplain:primary"
+    },
+    {
+      "appearanceId": "sp-0137-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0137@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0137-cinderworks-secondary",
+      "researchAppearanceId": "sp-0137@Cinderworks:secondary"
+    },
+    {
+      "appearanceId": "sp-0137-harborline-primary",
+      "researchAppearanceId": "sp-0137@Harborline:primary"
+    },
+    {
+      "appearanceId": "sp-0138-deepreach-secondary",
+      "researchAppearanceId": "sp-0138@Deepreach:secondary"
+    },
+    {
+      "appearanceId": "sp-0138-tideglass-archipelago-primary",
+      "researchAppearanceId": "sp-0138@Tideglass Archipelago:primary"
+    },
+    {
+      "appearanceId": "sp-0140-deepreach-secondary",
+      "researchAppearanceId": "sp-0140@Deepreach:secondary"
+    },
+    {
+      "appearanceId": "sp-0140-tideglass-archipelago-primary",
+      "researchAppearanceId": "sp-0140@Tideglass Archipelago:primary"
+    },
+    {
+      "appearanceId": "sp-0142-skyreach-spires-primary",
+      "researchAppearanceId": "sp-0142@Skyreach Spires:primary"
+    },
+    {
+      "appearanceId": "sp-0147-deepreach-secondary",
+      "researchAppearanceId": "sp-0147@Deepreach:secondary"
+    },
+    {
+      "appearanceId": "sp-0147-tideglass-archipelago-primary",
+      "researchAppearanceId": "sp-0147@Tideglass Archipelago:primary"
+    },
+    {
+      "appearanceId": "sp-0152-canopy-reach-primary",
+      "researchAppearanceId": "sp-0152@Canopy Reach:primary"
+    },
+    {
+      "appearanceId": "sp-0155-cinder-caldera-primary",
+      "researchAppearanceId": "sp-0155@Cinder Caldera:primary"
+    },
+    {
+      "appearanceId": "sp-0158-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0158@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0158-mirewood-basin-primary",
+      "researchAppearanceId": "sp-0158@Mirewood Basin:primary"
+    },
+    {
+      "appearanceId": "sp-0161-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0161@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0161-spireward-range-secondary",
+      "researchAppearanceId": "sp-0161@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0161-sunscar-badlands-primary",
+      "researchAppearanceId": "sp-0161@Sunscar Badlands:primary"
+    },
+    {
+      "appearanceId": "sp-0163-frostveil-highlands-primary",
+      "researchAppearanceId": "sp-0163@Frostveil Highlands:primary"
+    },
+    {
+      "appearanceId": "sp-0163-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0163@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0163-spireward-range-secondary",
+      "researchAppearanceId": "sp-0163@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0165-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0165@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0165-glimmerwood-primary",
+      "researchAppearanceId": "sp-0165@Glimmerwood:primary"
+    },
+    {
+      "appearanceId": "sp-0165-mirewood-basin-secondary",
+      "researchAppearanceId": "sp-0165@Mirewood Basin:secondary"
+    },
+    {
+      "appearanceId": "sp-0167-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0167@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0167-glimmerwood-primary",
+      "researchAppearanceId": "sp-0167@Glimmerwood:primary"
+    },
+    {
+      "appearanceId": "sp-0167-mirewood-basin-secondary",
+      "researchAppearanceId": "sp-0167@Mirewood Basin:secondary"
+    },
+    {
+      "appearanceId": "sp-0170-tideglass-archipelago-primary",
+      "researchAppearanceId": "sp-0170@Tideglass Archipelago:primary"
+    },
+    {
+      "appearanceId": "sp-0172-cinderworks-primary",
+      "researchAppearanceId": "sp-0172@Cinderworks:primary"
+    },
+    {
+      "appearanceId": "sp-0173-skyreach-spires-primary",
+      "researchAppearanceId": "sp-0173@Skyreach Spires:primary"
+    },
+    {
+      "appearanceId": "sp-0174-hearthplain-primary",
+      "researchAppearanceId": "sp-0174@Hearthplain:primary"
+    },
+    {
+      "appearanceId": "sp-0174-spireward-range-secondary",
+      "researchAppearanceId": "sp-0174@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0174-sunscar-badlands-secondary",
+      "researchAppearanceId": "sp-0174@Sunscar Badlands:secondary"
+    },
+    {
+      "appearanceId": "sp-0175-glimmerwood-primary",
+      "researchAppearanceId": "sp-0175@Glimmerwood:primary"
+    },
+    {
+      "appearanceId": "sp-0175-wayfarer-ruins-secondary",
+      "researchAppearanceId": "sp-0175@Wayfarer Ruins:secondary"
+    },
+    {
+      "appearanceId": "sp-0177-skyreach-spires-primary",
+      "researchAppearanceId": "sp-0177@Skyreach Spires:primary"
+    },
+    {
+      "appearanceId": "sp-0179-hearthplain-primary",
+      "researchAppearanceId": "sp-0179@Hearthplain:primary"
+    },
+    {
+      "appearanceId": "sp-0179-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0179@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0179-spireward-range-secondary",
+      "researchAppearanceId": "sp-0179@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0187-canopy-reach-primary",
+      "researchAppearanceId": "sp-0187@Canopy Reach:primary"
+    },
+    {
+      "appearanceId": "sp-0190-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0190@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0190-frostveil-highlands-secondary",
+      "researchAppearanceId": "sp-0190@Frostveil Highlands:secondary"
+    },
+    {
+      "appearanceId": "sp-0190-glimmerwood-primary",
+      "researchAppearanceId": "sp-0190@Glimmerwood:primary"
+    },
+    {
+      "appearanceId": "sp-0191-canopy-reach-primary",
+      "researchAppearanceId": "sp-0191@Canopy Reach:primary"
+    },
+    {
+      "appearanceId": "sp-0193-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0193@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0193-glimmerwood-primary",
+      "researchAppearanceId": "sp-0193@Glimmerwood:primary"
+    },
+    {
+      "appearanceId": "sp-0193-mirewood-basin-secondary",
+      "researchAppearanceId": "sp-0193@Mirewood Basin:secondary"
+    },
+    {
+      "appearanceId": "sp-0194-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0194@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0194-mirewood-basin-primary",
+      "researchAppearanceId": "sp-0194@Mirewood Basin:primary"
+    },
+    {
+      "appearanceId": "sp-0198-glimmerwood-primary",
+      "researchAppearanceId": "sp-0198@Glimmerwood:primary"
+    },
+    {
+      "appearanceId": "sp-0198-harborline-secondary",
+      "researchAppearanceId": "sp-0198@Harborline:secondary"
+    },
+    {
+      "appearanceId": "sp-0198-wayfarer-ruins-secondary",
+      "researchAppearanceId": "sp-0198@Wayfarer Ruins:secondary"
+    },
+    {
+      "appearanceId": "sp-0200-deepreach-primary",
+      "researchAppearanceId": "sp-0200@Deepreach:primary"
+    },
+    {
+      "appearanceId": "sp-0201-deepreach-secondary",
+      "researchAppearanceId": "sp-0201@Deepreach:secondary"
+    },
+    {
+      "appearanceId": "sp-0201-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0201@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0201-wayfarer-ruins-primary",
+      "researchAppearanceId": "sp-0201@Wayfarer Ruins:primary"
+    },
+    {
+      "appearanceId": "sp-0203-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0203@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0203-spireward-range-secondary",
+      "researchAppearanceId": "sp-0203@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0203-wayfarer-ruins-primary",
+      "researchAppearanceId": "sp-0203@Wayfarer Ruins:primary"
+    },
+    {
+      "appearanceId": "sp-0204-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0204@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0204-glimmerwood-primary",
+      "researchAppearanceId": "sp-0204@Glimmerwood:primary"
+    },
+    {
+      "appearanceId": "sp-0204-mirewood-basin-secondary",
+      "researchAppearanceId": "sp-0204@Mirewood Basin:secondary"
+    },
+    {
+      "appearanceId": "sp-0206-deepreach-primary",
+      "researchAppearanceId": "sp-0206@Deepreach:primary"
+    },
+    {
+      "appearanceId": "sp-0207-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0207@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0207-spireward-range-primary",
+      "researchAppearanceId": "sp-0207@Spireward Range:primary"
+    },
+    {
+      "appearanceId": "sp-0209-harborline-primary",
+      "researchAppearanceId": "sp-0209@Harborline:primary"
+    },
+    {
+      "appearanceId": "sp-0209-tideglass-archipelago-secondary",
+      "researchAppearanceId": "sp-0209@Tideglass Archipelago:secondary"
+    },
+    {
+      "appearanceId": "sp-0209-wayfarer-ruins-secondary",
+      "researchAppearanceId": "sp-0209@Wayfarer Ruins:secondary"
+    },
+    {
+      "appearanceId": "sp-0211-frostveil-highlands-secondary",
+      "researchAppearanceId": "sp-0211@Frostveil Highlands:secondary"
+    },
+    {
+      "appearanceId": "sp-0211-harborline-primary",
+      "researchAppearanceId": "sp-0211@Harborline:primary"
+    },
+    {
+      "appearanceId": "sp-0211-tideglass-archipelago-secondary",
+      "researchAppearanceId": "sp-0211@Tideglass Archipelago:secondary"
+    },
+    {
+      "appearanceId": "sp-0213-deepreach-secondary",
+      "researchAppearanceId": "sp-0213@Deepreach:secondary"
+    },
+    {
+      "appearanceId": "sp-0213-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0213@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0213-spireward-range-primary",
+      "researchAppearanceId": "sp-0213@Spireward Range:primary"
+    },
+    {
+      "appearanceId": "sp-0214-canopy-reach-primary",
+      "researchAppearanceId": "sp-0214@Canopy Reach:primary"
+    },
+    {
+      "appearanceId": "sp-0215-frostveil-highlands-primary",
+      "researchAppearanceId": "sp-0215@Frostveil Highlands:primary"
+    },
+    {
+      "appearanceId": "sp-0215-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0215@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0215-spireward-range-secondary",
+      "researchAppearanceId": "sp-0215@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0216-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0216@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0216-spireward-range-primary",
+      "researchAppearanceId": "sp-0216@Spireward Range:primary"
+    },
+    {
+      "appearanceId": "sp-0218-cinder-caldera-primary",
+      "researchAppearanceId": "sp-0218@Cinder Caldera:primary"
+    },
+    {
+      "appearanceId": "sp-0220-frostveil-highlands-primary",
+      "researchAppearanceId": "sp-0220@Frostveil Highlands:primary"
+    },
+    {
+      "appearanceId": "sp-0220-spireward-range-secondary",
+      "researchAppearanceId": "sp-0220@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0222-tideglass-archipelago-primary",
+      "researchAppearanceId": "sp-0222@Tideglass Archipelago:primary"
+    },
+    {
+      "appearanceId": "sp-0223-tideglass-archipelago-primary",
+      "researchAppearanceId": "sp-0223@Tideglass Archipelago:primary"
+    },
+    {
+      "appearanceId": "sp-0225-frostveil-highlands-primary",
+      "researchAppearanceId": "sp-0225@Frostveil Highlands:primary"
+    },
+    {
+      "appearanceId": "sp-0225-spireward-range-secondary",
+      "researchAppearanceId": "sp-0225@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0227-skyreach-spires-primary",
+      "researchAppearanceId": "sp-0227@Skyreach Spires:primary"
+    },
+    {
+      "appearanceId": "sp-0228-sunscar-badlands-primary",
+      "researchAppearanceId": "sp-0228@Sunscar Badlands:primary"
+    },
+    {
+      "appearanceId": "sp-0231-sunscar-badlands-primary",
+      "researchAppearanceId": "sp-0231@Sunscar Badlands:primary"
+    },
+    {
+      "appearanceId": "sp-0234-frostveil-highlands-primary",
+      "researchAppearanceId": "sp-0234@Frostveil Highlands:primary"
+    },
+    {
+      "appearanceId": "sp-0234-spireward-range-secondary",
+      "researchAppearanceId": "sp-0234@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0235-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0235@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0235-cinderworks-secondary",
+      "researchAppearanceId": "sp-0235@Cinderworks:secondary"
+    },
+    {
+      "appearanceId": "sp-0235-harborline-primary",
+      "researchAppearanceId": "sp-0235@Harborline:primary"
+    },
+    {
+      "appearanceId": "sp-0236-spireward-range-primary",
+      "researchAppearanceId": "sp-0236@Spireward Range:primary"
+    },
+    {
+      "appearanceId": "sp-0238-frostveil-highlands-primary",
+      "researchAppearanceId": "sp-0238@Frostveil Highlands:primary"
+    },
+    {
+      "appearanceId": "sp-0238-spireward-range-secondary",
+      "researchAppearanceId": "sp-0238@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0239-cinderworks-primary",
+      "researchAppearanceId": "sp-0239@Cinderworks:primary"
+    },
+    {
+      "appearanceId": "sp-0240-cinder-caldera-primary",
+      "researchAppearanceId": "sp-0240@Cinder Caldera:primary"
+    },
+    {
+      "appearanceId": "sp-0240-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0240@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0240-spireward-range-secondary",
+      "researchAppearanceId": "sp-0240@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0241-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0241@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0241-spireward-range-secondary",
+      "researchAppearanceId": "sp-0241@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0241-sunscar-badlands-primary",
+      "researchAppearanceId": "sp-0241@Sunscar Badlands:primary"
+    },
+    {
+      "appearanceId": "sp-0246-spireward-range-primary",
+      "researchAppearanceId": "sp-0246@Spireward Range:primary"
+    },
+    {
+      "appearanceId": "sp-0252-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0252@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0252-glimmerwood-primary",
+      "researchAppearanceId": "sp-0252@Glimmerwood:primary"
+    },
+    {
+      "appearanceId": "sp-0255-cinder-caldera-primary",
+      "researchAppearanceId": "sp-0255@Cinder Caldera:primary"
+    },
+    {
+      "appearanceId": "sp-0258-frostveil-highlands-secondary",
+      "researchAppearanceId": "sp-0258@Frostveil Highlands:secondary"
+    },
+    {
+      "appearanceId": "sp-0258-mirewood-basin-primary",
+      "researchAppearanceId": "sp-0258@Mirewood Basin:primary"
+    },
+    {
+      "appearanceId": "sp-0258-tideglass-archipelago-secondary",
+      "researchAppearanceId": "sp-0258@Tideglass Archipelago:secondary"
+    },
+    {
+      "appearanceId": "sp-0261-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0261@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0261-sunscar-badlands-primary",
+      "researchAppearanceId": "sp-0261@Sunscar Badlands:primary"
+    },
+    {
+      "appearanceId": "sp-0261-wayfarer-ruins-secondary",
+      "researchAppearanceId": "sp-0261@Wayfarer Ruins:secondary"
+    },
+    {
+      "appearanceId": "sp-0263-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0263@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0263-spireward-range-secondary",
+      "researchAppearanceId": "sp-0263@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0263-sunscar-badlands-primary",
+      "researchAppearanceId": "sp-0263@Sunscar Badlands:primary"
+    },
+    {
+      "appearanceId": "sp-0265-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0265@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0265-glimmerwood-primary",
+      "researchAppearanceId": "sp-0265@Glimmerwood:primary"
+    },
+    {
+      "appearanceId": "sp-0265-mirewood-basin-secondary",
+      "researchAppearanceId": "sp-0265@Mirewood Basin:secondary"
+    },
+    {
+      "appearanceId": "sp-0270-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0270@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0270-glimmerwood-secondary",
+      "researchAppearanceId": "sp-0270@Glimmerwood:secondary"
+    },
+    {
+      "appearanceId": "sp-0270-mirewood-basin-primary",
+      "researchAppearanceId": "sp-0270@Mirewood Basin:primary"
+    },
+    {
+      "appearanceId": "sp-0273-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0273@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0273-glimmerwood-primary",
+      "researchAppearanceId": "sp-0273@Glimmerwood:primary"
+    },
+    {
+      "appearanceId": "sp-0276-skyreach-spires-primary",
+      "researchAppearanceId": "sp-0276@Skyreach Spires:primary"
+    },
+    {
+      "appearanceId": "sp-0278-skyreach-spires-primary",
+      "researchAppearanceId": "sp-0278@Skyreach Spires:primary"
+    },
+    {
+      "appearanceId": "sp-0280-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0280@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0280-tideglass-archipelago-secondary",
+      "researchAppearanceId": "sp-0280@Tideglass Archipelago:secondary"
+    },
+    {
+      "appearanceId": "sp-0280-wayfarer-ruins-primary",
+      "researchAppearanceId": "sp-0280@Wayfarer Ruins:primary"
+    },
+    {
+      "appearanceId": "sp-0283-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0283@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0283-glimmerwood-secondary",
+      "researchAppearanceId": "sp-0283@Glimmerwood:secondary"
+    },
+    {
+      "appearanceId": "sp-0283-mirewood-basin-primary",
+      "researchAppearanceId": "sp-0283@Mirewood Basin:primary"
+    },
+    {
+      "appearanceId": "sp-0285-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0285@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0285-glimmerwood-primary",
+      "researchAppearanceId": "sp-0285@Glimmerwood:primary"
+    },
+    {
+      "appearanceId": "sp-0285-mirewood-basin-secondary",
+      "researchAppearanceId": "sp-0285@Mirewood Basin:secondary"
+    },
+    {
+      "appearanceId": "sp-0287-canopy-reach-primary",
+      "researchAppearanceId": "sp-0287@Canopy Reach:primary"
+    },
+    {
+      "appearanceId": "sp-0290-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0290@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0290-glimmerwood-primary",
+      "researchAppearanceId": "sp-0290@Glimmerwood:primary"
+    },
+    {
+      "appearanceId": "sp-0290-mirewood-basin-secondary",
+      "researchAppearanceId": "sp-0290@Mirewood Basin:secondary"
+    },
+    {
+      "appearanceId": "sp-0293-deepreach-primary",
+      "researchAppearanceId": "sp-0293@Deepreach:primary"
+    },
+    {
+      "appearanceId": "sp-0296-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0296@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0296-spireward-range-primary",
+      "researchAppearanceId": "sp-0296@Spireward Range:primary"
+    },
+    {
+      "appearanceId": "sp-0298-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0298@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0298-glimmerwood-secondary",
+      "researchAppearanceId": "sp-0298@Glimmerwood:secondary"
+    },
+    {
+      "appearanceId": "sp-0298-hearthplain-primary",
+      "researchAppearanceId": "sp-0298@Hearthplain:primary"
+    },
+    {
+      "appearanceId": "sp-0299-deepreach-secondary",
+      "researchAppearanceId": "sp-0299@Deepreach:secondary"
+    },
+    {
+      "appearanceId": "sp-0299-frostveil-highlands-primary",
+      "researchAppearanceId": "sp-0299@Frostveil Highlands:primary"
+    },
+    {
+      "appearanceId": "sp-0299-spireward-range-secondary",
+      "researchAppearanceId": "sp-0299@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0300-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0300@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0300-glimmerwood-secondary",
+      "researchAppearanceId": "sp-0300@Glimmerwood:secondary"
+    },
+    {
+      "appearanceId": "sp-0300-hearthplain-primary",
+      "researchAppearanceId": "sp-0300@Hearthplain:primary"
+    },
+    {
+      "appearanceId": "sp-0302-deepreach-primary",
+      "researchAppearanceId": "sp-0302@Deepreach:primary"
+    },
+    {
+      "appearanceId": "sp-0303-deepreach-primary",
+      "researchAppearanceId": "sp-0303@Deepreach:primary"
+    },
+    {
+      "appearanceId": "sp-0304-deepreach-secondary",
+      "researchAppearanceId": "sp-0304@Deepreach:secondary"
+    },
+    {
+      "appearanceId": "sp-0304-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0304@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0304-spireward-range-primary",
+      "researchAppearanceId": "sp-0304@Spireward Range:primary"
+    },
+    {
+      "appearanceId": "sp-0307-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0307@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0307-spireward-range-primary",
+      "researchAppearanceId": "sp-0307@Spireward Range:primary"
+    },
+    {
+      "appearanceId": "sp-0309-hearthplain-primary",
+      "researchAppearanceId": "sp-0309@Hearthplain:primary"
+    },
+    {
+      "appearanceId": "sp-0309-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0309@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0309-spireward-range-secondary",
+      "researchAppearanceId": "sp-0309@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0311-cinderworks-primary",
+      "researchAppearanceId": "sp-0311@Cinderworks:primary"
+    },
+    {
+      "appearanceId": "sp-0312-cinderworks-primary",
+      "researchAppearanceId": "sp-0312@Cinderworks:primary"
+    },
+    {
+      "appearanceId": "sp-0313-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0313@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0313-glimmerwood-primary",
+      "researchAppearanceId": "sp-0313@Glimmerwood:primary"
+    },
+    {
+      "appearanceId": "sp-0314-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0314@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0314-glimmerwood-primary",
+      "researchAppearanceId": "sp-0314@Glimmerwood:primary"
+    },
+    {
+      "appearanceId": "sp-0316-mirewood-basin-primary",
+      "researchAppearanceId": "sp-0316@Mirewood Basin:primary"
+    },
+    {
+      "appearanceId": "sp-0318-tideglass-archipelago-primary",
+      "researchAppearanceId": "sp-0318@Tideglass Archipelago:primary"
+    },
+    {
+      "appearanceId": "sp-0320-frostveil-highlands-primary",
+      "researchAppearanceId": "sp-0320@Frostveil Highlands:primary"
+    },
+    {
+      "appearanceId": "sp-0322-cinder-caldera-primary",
+      "researchAppearanceId": "sp-0322@Cinder Caldera:primary"
+    },
+    {
+      "appearanceId": "sp-0324-cinder-caldera-primary",
+      "researchAppearanceId": "sp-0324@Cinder Caldera:primary"
+    },
+    {
+      "appearanceId": "sp-0325-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0325@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0325-sunscar-badlands-primary",
+      "researchAppearanceId": "sp-0325@Sunscar Badlands:primary"
+    },
+    {
+      "appearanceId": "sp-0325-wayfarer-ruins-secondary",
+      "researchAppearanceId": "sp-0325@Wayfarer Ruins:secondary"
+    },
+    {
+      "appearanceId": "sp-0327-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0327@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0327-spireward-range-primary",
+      "researchAppearanceId": "sp-0327@Spireward Range:primary"
+    },
+    {
+      "appearanceId": "sp-0328-sunscar-badlands-primary",
+      "researchAppearanceId": "sp-0328@Sunscar Badlands:primary"
+    },
+    {
+      "appearanceId": "sp-0331-sunscar-badlands-primary",
+      "researchAppearanceId": "sp-0331@Sunscar Badlands:primary"
+    },
+    {
+      "appearanceId": "sp-0333-skyreach-spires-primary",
+      "researchAppearanceId": "sp-0333@Skyreach Spires:primary"
+    },
+    {
+      "appearanceId": "sp-0335-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0335@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0335-spireward-range-secondary",
+      "researchAppearanceId": "sp-0335@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0335-sunscar-badlands-primary",
+      "researchAppearanceId": "sp-0335@Sunscar Badlands:primary"
+    },
+    {
+      "appearanceId": "sp-0336-cinder-caldera-primary",
+      "researchAppearanceId": "sp-0336@Cinder Caldera:primary"
+    },
+    {
+      "appearanceId": "sp-0337-skyreach-spires-primary",
+      "researchAppearanceId": "sp-0337@Skyreach Spires:primary"
+    },
+    {
+      "appearanceId": "sp-0338-skyreach-spires-primary",
+      "researchAppearanceId": "sp-0338@Skyreach Spires:primary"
+    },
+    {
+      "appearanceId": "sp-0339-mirewood-basin-primary",
+      "researchAppearanceId": "sp-0339@Mirewood Basin:primary"
+    },
+    {
+      "appearanceId": "sp-0341-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0341@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0341-mirewood-basin-primary",
+      "researchAppearanceId": "sp-0341@Mirewood Basin:primary"
+    },
+    {
+      "appearanceId": "sp-0343-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0343@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0343-spireward-range-secondary",
+      "researchAppearanceId": "sp-0343@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0343-wayfarer-ruins-primary",
+      "researchAppearanceId": "sp-0343@Wayfarer Ruins:primary"
+    },
+    {
+      "appearanceId": "sp-0345-deepreach-secondary",
+      "researchAppearanceId": "sp-0345@Deepreach:secondary"
+    },
+    {
+      "appearanceId": "sp-0345-tideglass-archipelago-primary",
+      "researchAppearanceId": "sp-0345@Tideglass Archipelago:primary"
+    },
+    {
+      "appearanceId": "sp-0347-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0347@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0347-mirewood-basin-primary",
+      "researchAppearanceId": "sp-0347@Mirewood Basin:primary"
+    },
+    {
+      "appearanceId": "sp-0347-sunscar-badlands-secondary",
+      "researchAppearanceId": "sp-0347@Sunscar Badlands:secondary"
+    },
+    {
+      "appearanceId": "sp-0349-mirewood-basin-primary",
+      "researchAppearanceId": "sp-0349@Mirewood Basin:primary"
+    },
+    {
+      "appearanceId": "sp-0351-skyreach-spires-primary",
+      "researchAppearanceId": "sp-0351@Skyreach Spires:primary"
+    },
+    {
+      "appearanceId": "sp-0352-canopy-reach-primary",
+      "researchAppearanceId": "sp-0352@Canopy Reach:primary"
+    },
+    {
+      "appearanceId": "sp-0353-wayfarer-ruins-primary",
+      "researchAppearanceId": "sp-0353@Wayfarer Ruins:primary"
+    },
+    {
+      "appearanceId": "sp-0355-frostveil-highlands-primary",
+      "researchAppearanceId": "sp-0355@Frostveil Highlands:primary"
+    },
+    {
+      "appearanceId": "sp-0355-wayfarer-ruins-secondary",
+      "researchAppearanceId": "sp-0355@Wayfarer Ruins:secondary"
+    },
+    {
+      "appearanceId": "sp-0357-canopy-reach-primary",
+      "researchAppearanceId": "sp-0357@Canopy Reach:primary"
+    },
+    {
+      "appearanceId": "sp-0359-cinder-caldera-secondary",
+      "researchAppearanceId": "sp-0359@Cinder Caldera:secondary"
+    },
+    {
+      "appearanceId": "sp-0359-spireward-range-secondary",
+      "researchAppearanceId": "sp-0359@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0359-sunscar-badlands-primary",
+      "researchAppearanceId": "sp-0359@Sunscar Badlands:primary"
+    },
+    {
+      "appearanceId": "sp-0360-deepreach-secondary",
+      "researchAppearanceId": "sp-0360@Deepreach:secondary"
+    },
+    {
+      "appearanceId": "sp-0360-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0360@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0360-wayfarer-ruins-primary",
+      "researchAppearanceId": "sp-0360@Wayfarer Ruins:primary"
+    },
+    {
+      "appearanceId": "sp-0361-frostveil-highlands-primary",
+      "researchAppearanceId": "sp-0361@Frostveil Highlands:primary"
+    },
+    {
+      "appearanceId": "sp-0361-spireward-range-secondary",
+      "researchAppearanceId": "sp-0361@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0363-frostveil-highlands-primary",
+      "researchAppearanceId": "sp-0363@Frostveil Highlands:primary"
+    },
+    {
+      "appearanceId": "sp-0363-spireward-range-secondary",
+      "researchAppearanceId": "sp-0363@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0366-tideglass-archipelago-primary",
+      "researchAppearanceId": "sp-0366@Tideglass Archipelago:primary"
+    },
+    {
+      "appearanceId": "sp-0369-tideglass-archipelago-primary",
+      "researchAppearanceId": "sp-0369@Tideglass Archipelago:primary"
+    },
+    {
+      "appearanceId": "sp-0370-tideglass-archipelago-primary",
+      "researchAppearanceId": "sp-0370@Tideglass Archipelago:primary"
+    },
+    {
+      "appearanceId": "sp-0371-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0371@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0371-spireward-range-primary",
+      "researchAppearanceId": "sp-0371@Spireward Range:primary"
+    },
+    {
+      "appearanceId": "sp-0374-deepreach-primary",
+      "researchAppearanceId": "sp-0374@Deepreach:primary"
+    },
+    {
+      "appearanceId": "sp-0387-canopy-reach-primary",
+      "researchAppearanceId": "sp-0387@Canopy Reach:primary"
+    },
+    {
+      "appearanceId": "sp-0390-cinder-caldera-primary",
+      "researchAppearanceId": "sp-0390@Cinder Caldera:primary"
+    },
+    {
+      "appearanceId": "sp-0393-tideglass-archipelago-primary",
+      "researchAppearanceId": "sp-0393@Tideglass Archipelago:primary"
+    },
+    {
+      "appearanceId": "sp-0396-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0396@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0396-frostveil-highlands-secondary",
+      "researchAppearanceId": "sp-0396@Frostveil Highlands:secondary"
+    },
+    {
+      "appearanceId": "sp-0396-harborline-primary",
+      "researchAppearanceId": "sp-0396@Harborline:primary"
+    },
+    {
+      "appearanceId": "sp-0399-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0399@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0399-glimmerwood-secondary",
+      "researchAppearanceId": "sp-0399@Glimmerwood:secondary"
+    },
+    {
+      "appearanceId": "sp-0399-hearthplain-primary",
+      "researchAppearanceId": "sp-0399@Hearthplain:primary"
+    },
+    {
+      "appearanceId": "sp-0401-canopy-reach-primary",
+      "researchAppearanceId": "sp-0401@Canopy Reach:primary"
+    },
+    {
+      "appearanceId": "sp-0403-cinderworks-primary",
+      "researchAppearanceId": "sp-0403@Cinderworks:primary"
+    },
+    {
+      "appearanceId": "sp-0406-mirewood-basin-primary",
+      "researchAppearanceId": "sp-0406@Mirewood Basin:primary"
+    },
+    {
+      "appearanceId": "sp-0408-deepreach-secondary",
+      "researchAppearanceId": "sp-0408@Deepreach:secondary"
+    },
+    {
+      "appearanceId": "sp-0408-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0408@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0408-spireward-range-primary",
+      "researchAppearanceId": "sp-0408@Spireward Range:primary"
+    },
+    {
+      "appearanceId": "sp-0410-deepreach-secondary",
+      "researchAppearanceId": "sp-0410@Deepreach:secondary"
+    },
+    {
+      "appearanceId": "sp-0410-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0410@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0410-spireward-range-primary",
+      "researchAppearanceId": "sp-0410@Spireward Range:primary"
+    },
+    {
+      "appearanceId": "sp-0412-canopy-reach-primary",
+      "researchAppearanceId": "sp-0412@Canopy Reach:primary"
+    },
+    {
+      "appearanceId": "sp-0415-canopy-reach-primary",
+      "researchAppearanceId": "sp-0415@Canopy Reach:primary"
+    },
+    {
+      "appearanceId": "sp-0415-frostveil-highlands-secondary",
+      "researchAppearanceId": "sp-0415@Frostveil Highlands:secondary"
+    },
+    {
+      "appearanceId": "sp-0415-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0415@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0417-cinderworks-primary",
+      "researchAppearanceId": "sp-0417@Cinderworks:primary"
+    },
+    {
+      "appearanceId": "sp-0418-tideglass-archipelago-primary",
+      "researchAppearanceId": "sp-0418@Tideglass Archipelago:primary"
+    },
+    {
+      "appearanceId": "sp-0420-canopy-reach-primary",
+      "researchAppearanceId": "sp-0420@Canopy Reach:primary"
+    },
+    {
+      "appearanceId": "sp-0422-tideglass-archipelago-primary",
+      "researchAppearanceId": "sp-0422@Tideglass Archipelago:primary"
+    },
+    {
+      "appearanceId": "sp-0425-skyreach-spires-primary",
+      "researchAppearanceId": "sp-0425@Skyreach Spires:primary"
+    },
+    {
+      "appearanceId": "sp-0427-frostveil-highlands-primary",
+      "researchAppearanceId": "sp-0427@Frostveil Highlands:primary"
+    },
+    {
+      "appearanceId": "sp-0427-spireward-range-secondary",
+      "researchAppearanceId": "sp-0427@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0431-harborline-primary",
+      "researchAppearanceId": "sp-0431@Harborline:primary"
+    },
+    {
+      "appearanceId": "sp-0433-deepreach-secondary",
+      "researchAppearanceId": "sp-0433@Deepreach:secondary"
+    },
+    {
+      "appearanceId": "sp-0433-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0433@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0433-wayfarer-ruins-primary",
+      "researchAppearanceId": "sp-0433@Wayfarer Ruins:primary"
+    },
+    {
+      "appearanceId": "sp-0434-cinderworks-primary",
+      "researchAppearanceId": "sp-0434@Cinderworks:primary"
+    },
+    {
+      "appearanceId": "sp-0436-deepreach-secondary",
+      "researchAppearanceId": "sp-0436@Deepreach:secondary"
+    },
+    {
+      "appearanceId": "sp-0436-skyreach-spires-primary",
+      "researchAppearanceId": "sp-0436@Skyreach Spires:primary"
+    },
+    {
+      "appearanceId": "sp-0438-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0438@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0438-spireward-range-primary",
+      "researchAppearanceId": "sp-0438@Spireward Range:primary"
+    },
+    {
+      "appearanceId": "sp-0439-deepreach-secondary",
+      "researchAppearanceId": "sp-0439@Deepreach:secondary"
+    },
+    {
+      "appearanceId": "sp-0439-tideglass-archipelago-secondary",
+      "researchAppearanceId": "sp-0439@Tideglass Archipelago:secondary"
+    },
+    {
+      "appearanceId": "sp-0439-wayfarer-ruins-primary",
+      "researchAppearanceId": "sp-0439@Wayfarer Ruins:primary"
+    },
+    {
+      "appearanceId": "sp-0440-hearthplain-primary",
+      "researchAppearanceId": "sp-0440@Hearthplain:primary"
+    },
+    {
+      "appearanceId": "sp-0440-spireward-range-secondary",
+      "researchAppearanceId": "sp-0440@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0440-sunscar-badlands-secondary",
+      "researchAppearanceId": "sp-0440@Sunscar Badlands:secondary"
+    },
+    {
+      "appearanceId": "sp-0441-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0441@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0441-frostveil-highlands-secondary",
+      "researchAppearanceId": "sp-0441@Frostveil Highlands:secondary"
+    },
+    {
+      "appearanceId": "sp-0441-hearthplain-primary",
+      "researchAppearanceId": "sp-0441@Hearthplain:primary"
+    },
+    {
+      "appearanceId": "sp-0442-tideglass-archipelago-secondary",
+      "researchAppearanceId": "sp-0442@Tideglass Archipelago:secondary"
+    },
+    {
+      "appearanceId": "sp-0442-wayfarer-ruins-primary",
+      "researchAppearanceId": "sp-0442@Wayfarer Ruins:primary"
+    },
+    {
+      "appearanceId": "sp-0443-deepreach-primary",
+      "researchAppearanceId": "sp-0443@Deepreach:primary"
+    },
+    {
+      "appearanceId": "sp-0446-frostveil-highlands-primary",
+      "researchAppearanceId": "sp-0446@Frostveil Highlands:primary"
+    },
+    {
+      "appearanceId": "sp-0446-spireward-range-secondary",
+      "researchAppearanceId": "sp-0446@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0447-spireward-range-primary",
+      "researchAppearanceId": "sp-0447@Spireward Range:primary"
+    },
+    {
+      "appearanceId": "sp-0449-sunscar-badlands-primary",
+      "researchAppearanceId": "sp-0449@Sunscar Badlands:primary"
+    },
+    {
+      "appearanceId": "sp-0451-mirewood-basin-primary",
+      "researchAppearanceId": "sp-0451@Mirewood Basin:primary"
+    },
+    {
+      "appearanceId": "sp-0453-mirewood-basin-primary",
+      "researchAppearanceId": "sp-0453@Mirewood Basin:primary"
+    },
+    {
+      "appearanceId": "sp-0455-canopy-reach-primary",
+      "researchAppearanceId": "sp-0455@Canopy Reach:primary"
+    },
+    {
+      "appearanceId": "sp-0456-tideglass-archipelago-primary",
+      "researchAppearanceId": "sp-0456@Tideglass Archipelago:primary"
+    },
+    {
+      "appearanceId": "sp-0458-tideglass-archipelago-primary",
+      "researchAppearanceId": "sp-0458@Tideglass Archipelago:primary"
+    },
+    {
+      "appearanceId": "sp-0459-frostveil-highlands-primary",
+      "researchAppearanceId": "sp-0459@Frostveil Highlands:primary"
+    },
+    {
+      "appearanceId": "sp-0459-spireward-range-secondary",
+      "researchAppearanceId": "sp-0459@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0479-deepreach-primary",
+      "researchAppearanceId": "sp-0479@Deepreach:primary"
+    },
+    {
+      "appearanceId": "sp-0495-canopy-reach-primary",
+      "researchAppearanceId": "sp-0495@Canopy Reach:primary"
+    },
+    {
+      "appearanceId": "sp-0498-cinder-caldera-primary",
+      "researchAppearanceId": "sp-0498@Cinder Caldera:primary"
+    },
+    {
+      "appearanceId": "sp-0501-tideglass-archipelago-primary",
+      "researchAppearanceId": "sp-0501@Tideglass Archipelago:primary"
+    },
+    {
+      "appearanceId": "sp-0504-hearthplain-primary",
+      "researchAppearanceId": "sp-0504@Hearthplain:primary"
+    },
+    {
+      "appearanceId": "sp-0504-spireward-range-secondary",
+      "researchAppearanceId": "sp-0504@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0504-sunscar-badlands-secondary",
+      "researchAppearanceId": "sp-0504@Sunscar Badlands:secondary"
+    },
+    {
+      "appearanceId": "sp-0506-hearthplain-primary",
+      "researchAppearanceId": "sp-0506@Hearthplain:primary"
+    },
+    {
+      "appearanceId": "sp-0506-spireward-range-secondary",
+      "researchAppearanceId": "sp-0506@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0506-sunscar-badlands-secondary",
+      "researchAppearanceId": "sp-0506@Sunscar Badlands:secondary"
+    },
+    {
+      "appearanceId": "sp-0509-tideglass-archipelago-secondary",
+      "researchAppearanceId": "sp-0509@Tideglass Archipelago:secondary"
+    },
+    {
+      "appearanceId": "sp-0509-wayfarer-ruins-primary",
+      "researchAppearanceId": "sp-0509@Wayfarer Ruins:primary"
+    },
+    {
+      "appearanceId": "sp-0511-canopy-reach-primary",
+      "researchAppearanceId": "sp-0511@Canopy Reach:primary"
+    },
+    {
+      "appearanceId": "sp-0513-cinder-caldera-primary",
+      "researchAppearanceId": "sp-0513@Cinder Caldera:primary"
+    },
+    {
+      "appearanceId": "sp-0515-harborline-primary",
+      "researchAppearanceId": "sp-0515@Harborline:primary"
+    },
+    {
+      "appearanceId": "sp-0515-tideglass-archipelago-secondary",
+      "researchAppearanceId": "sp-0515@Tideglass Archipelago:secondary"
+    },
+    {
+      "appearanceId": "sp-0517-wayfarer-ruins-primary",
+      "researchAppearanceId": "sp-0517@Wayfarer Ruins:primary"
+    },
+    {
+      "appearanceId": "sp-0519-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0519@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0519-frostveil-highlands-secondary",
+      "researchAppearanceId": "sp-0519@Frostveil Highlands:secondary"
+    },
+    {
+      "appearanceId": "sp-0519-harborline-primary",
+      "researchAppearanceId": "sp-0519@Harborline:primary"
+    },
+    {
+      "appearanceId": "sp-0522-cinderworks-primary",
+      "researchAppearanceId": "sp-0522@Cinderworks:primary"
+    },
+    {
+      "appearanceId": "sp-0524-deepreach-primary",
+      "researchAppearanceId": "sp-0524@Deepreach:primary"
+    },
+    {
+      "appearanceId": "sp-0527-skyreach-spires-primary",
+      "researchAppearanceId": "sp-0527@Skyreach Spires:primary"
+    },
+    {
+      "appearanceId": "sp-0529-sunscar-badlands-primary",
+      "researchAppearanceId": "sp-0529@Sunscar Badlands:primary"
+    },
+    {
+      "appearanceId": "sp-0531-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0531@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0531-cinderworks-secondary",
+      "researchAppearanceId": "sp-0531@Cinderworks:secondary"
+    },
+    {
+      "appearanceId": "sp-0531-hearthplain-primary",
+      "researchAppearanceId": "sp-0531@Hearthplain:primary"
+    },
+    {
+      "appearanceId": "sp-0532-spireward-range-primary",
+      "researchAppearanceId": "sp-0532@Spireward Range:primary"
+    },
+    {
+      "appearanceId": "sp-0535-harborline-primary",
+      "researchAppearanceId": "sp-0535@Harborline:primary"
+    },
+    {
+      "appearanceId": "sp-0535-tideglass-archipelago-secondary",
+      "researchAppearanceId": "sp-0535@Tideglass Archipelago:secondary"
+    },
+    {
+      "appearanceId": "sp-0538-spireward-range-primary",
+      "researchAppearanceId": "sp-0538@Spireward Range:primary"
+    },
+    {
+      "appearanceId": "sp-0539-spireward-range-primary",
+      "researchAppearanceId": "sp-0539@Spireward Range:primary"
+    },
+    {
+      "appearanceId": "sp-0540-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0540@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0540-glimmerwood-primary",
+      "researchAppearanceId": "sp-0540@Glimmerwood:primary"
+    },
+    {
+      "appearanceId": "sp-0540-mirewood-basin-secondary",
+      "researchAppearanceId": "sp-0540@Mirewood Basin:secondary"
+    },
+    {
+      "appearanceId": "sp-0543-mirewood-basin-primary",
+      "researchAppearanceId": "sp-0543@Mirewood Basin:primary"
+    },
+    {
+      "appearanceId": "sp-0546-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0546@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0546-glimmerwood-primary",
+      "researchAppearanceId": "sp-0546@Glimmerwood:primary"
+    },
+    {
+      "appearanceId": "sp-0548-canopy-reach-primary",
+      "researchAppearanceId": "sp-0548@Canopy Reach:primary"
+    },
+    {
+      "appearanceId": "sp-0550-harborline-primary",
+      "researchAppearanceId": "sp-0550@Harborline:primary"
+    },
+    {
+      "appearanceId": "sp-0550-tideglass-archipelago-secondary",
+      "researchAppearanceId": "sp-0550@Tideglass Archipelago:secondary"
+    },
+    {
+      "appearanceId": "sp-0551-sunscar-badlands-primary",
+      "researchAppearanceId": "sp-0551@Sunscar Badlands:primary"
+    },
+    {
+      "appearanceId": "sp-0554-cinder-caldera-primary",
+      "researchAppearanceId": "sp-0554@Cinder Caldera:primary"
+    },
+    {
+      "appearanceId": "sp-0556-canopy-reach-primary",
+      "researchAppearanceId": "sp-0556@Canopy Reach:primary"
+    },
+    {
+      "appearanceId": "sp-0557-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0557@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0557-spireward-range-secondary",
+      "researchAppearanceId": "sp-0557@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0557-sunscar-badlands-primary",
+      "researchAppearanceId": "sp-0557@Sunscar Badlands:primary"
+    },
+    {
+      "appearanceId": "sp-0559-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0559@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0559-spireward-range-secondary",
+      "researchAppearanceId": "sp-0559@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0559-sunscar-badlands-primary",
+      "researchAppearanceId": "sp-0559@Sunscar Badlands:primary"
+    },
+    {
+      "appearanceId": "sp-0561-skyreach-spires-primary",
+      "researchAppearanceId": "sp-0561@Skyreach Spires:primary"
+    },
+    {
+      "appearanceId": "sp-0562-wayfarer-ruins-primary",
+      "researchAppearanceId": "sp-0562@Wayfarer Ruins:primary"
+    },
+    {
+      "appearanceId": "sp-0564-deepreach-secondary",
+      "researchAppearanceId": "sp-0564@Deepreach:secondary"
+    },
+    {
+      "appearanceId": "sp-0564-tideglass-archipelago-primary",
+      "researchAppearanceId": "sp-0564@Tideglass Archipelago:primary"
+    },
+    {
+      "appearanceId": "sp-0566-skyreach-spires-primary",
+      "researchAppearanceId": "sp-0566@Skyreach Spires:primary"
+    },
+    {
+      "appearanceId": "sp-0568-cinderworks-primary",
+      "researchAppearanceId": "sp-0568@Cinderworks:primary"
+    },
+    {
+      "appearanceId": "sp-0570-tideglass-archipelago-secondary",
+      "researchAppearanceId": "sp-0570@Tideglass Archipelago:secondary"
+    },
+    {
+      "appearanceId": "sp-0570-wayfarer-ruins-primary",
+      "researchAppearanceId": "sp-0570@Wayfarer Ruins:primary"
+    },
+    {
+      "appearanceId": "sp-0572-hearthplain-primary",
+      "researchAppearanceId": "sp-0572@Hearthplain:primary"
+    },
+    {
+      "appearanceId": "sp-0572-spireward-range-secondary",
+      "researchAppearanceId": "sp-0572@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0572-sunscar-badlands-secondary",
+      "researchAppearanceId": "sp-0572@Sunscar Badlands:secondary"
+    },
+    {
+      "appearanceId": "sp-0574-deepreach-secondary",
+      "researchAppearanceId": "sp-0574@Deepreach:secondary"
+    },
+    {
+      "appearanceId": "sp-0574-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0574@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0574-wayfarer-ruins-primary",
+      "researchAppearanceId": "sp-0574@Wayfarer Ruins:primary"
+    },
+    {
+      "appearanceId": "sp-0577-deepreach-secondary",
+      "researchAppearanceId": "sp-0577@Deepreach:secondary"
+    },
+    {
+      "appearanceId": "sp-0577-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0577@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0577-wayfarer-ruins-primary",
+      "researchAppearanceId": "sp-0577@Wayfarer Ruins:primary"
+    },
+    {
+      "appearanceId": "sp-0580-tideglass-archipelago-primary",
+      "researchAppearanceId": "sp-0580@Tideglass Archipelago:primary"
+    },
+    {
+      "appearanceId": "sp-0582-frostveil-highlands-primary",
+      "researchAppearanceId": "sp-0582@Frostveil Highlands:primary"
+    },
+    {
+      "appearanceId": "sp-0582-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0582@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0582-spireward-range-secondary",
+      "researchAppearanceId": "sp-0582@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0585-hearthplain-primary",
+      "researchAppearanceId": "sp-0585@Hearthplain:primary"
+    },
+    {
+      "appearanceId": "sp-0585-spireward-range-secondary",
+      "researchAppearanceId": "sp-0585@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0585-sunscar-badlands-secondary",
+      "researchAppearanceId": "sp-0585@Sunscar Badlands:secondary"
+    },
+    {
+      "appearanceId": "sp-0587-skyreach-spires-primary",
+      "researchAppearanceId": "sp-0587@Skyreach Spires:primary"
+    },
+    {
+      "appearanceId": "sp-0588-canopy-reach-primary",
+      "researchAppearanceId": "sp-0588@Canopy Reach:primary"
+    },
+    {
+      "appearanceId": "sp-0590-mirewood-basin-primary",
+      "researchAppearanceId": "sp-0590@Mirewood Basin:primary"
+    },
+    {
+      "appearanceId": "sp-0592-cinder-caldera-secondary",
+      "researchAppearanceId": "sp-0592@Cinder Caldera:secondary"
+    },
+    {
+      "appearanceId": "sp-0592-frostveil-highlands-secondary",
+      "researchAppearanceId": "sp-0592@Frostveil Highlands:secondary"
+    },
+    {
+      "appearanceId": "sp-0592-mirewood-basin-primary",
+      "researchAppearanceId": "sp-0592@Mirewood Basin:primary"
+    },
+    {
+      "appearanceId": "sp-0594-frostveil-highlands-secondary",
+      "researchAppearanceId": "sp-0594@Frostveil Highlands:secondary"
+    },
+    {
+      "appearanceId": "sp-0594-harborline-primary",
+      "researchAppearanceId": "sp-0594@Harborline:primary"
+    },
+    {
+      "appearanceId": "sp-0594-tideglass-archipelago-secondary",
+      "researchAppearanceId": "sp-0594@Tideglass Archipelago:secondary"
+    },
+    {
+      "appearanceId": "sp-0595-cinderworks-primary",
+      "researchAppearanceId": "sp-0595@Cinderworks:primary"
+    },
+    {
+      "appearanceId": "sp-0597-cinder-caldera-secondary",
+      "researchAppearanceId": "sp-0597@Cinder Caldera:secondary"
+    },
+    {
+      "appearanceId": "sp-0597-cinderworks-primary",
+      "researchAppearanceId": "sp-0597@Cinderworks:primary"
+    },
+    {
+      "appearanceId": "sp-0597-sunscar-badlands-secondary",
+      "researchAppearanceId": "sp-0597@Sunscar Badlands:secondary"
+    },
+    {
+      "appearanceId": "sp-0599-cinder-caldera-primary",
+      "researchAppearanceId": "sp-0599@Cinder Caldera:primary"
+    },
+    {
+      "appearanceId": "sp-0602-cinderworks-primary",
+      "researchAppearanceId": "sp-0602@Cinderworks:primary"
+    },
+    {
+      "appearanceId": "sp-0602-deepreach-secondary",
+      "researchAppearanceId": "sp-0602@Deepreach:secondary"
+    },
+    {
+      "appearanceId": "sp-0602-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0602@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0605-deepreach-secondary",
+      "researchAppearanceId": "sp-0605@Deepreach:secondary"
+    },
+    {
+      "appearanceId": "sp-0605-skyreach-spires-primary",
+      "researchAppearanceId": "sp-0605@Skyreach Spires:primary"
+    },
+    {
+      "appearanceId": "sp-0607-cinder-caldera-primary",
+      "researchAppearanceId": "sp-0607@Cinder Caldera:primary"
+    },
+    {
+      "appearanceId": "sp-0607-frostveil-highlands-secondary",
+      "researchAppearanceId": "sp-0607@Frostveil Highlands:secondary"
+    },
+    {
+      "appearanceId": "sp-0607-wayfarer-ruins-secondary",
+      "researchAppearanceId": "sp-0607@Wayfarer Ruins:secondary"
+    },
+    {
+      "appearanceId": "sp-0610-deepreach-primary",
+      "researchAppearanceId": "sp-0610@Deepreach:primary"
+    },
+    {
+      "appearanceId": "sp-0613-frostveil-highlands-primary",
+      "researchAppearanceId": "sp-0613@Frostveil Highlands:primary"
+    },
+    {
+      "appearanceId": "sp-0613-spireward-range-secondary",
+      "researchAppearanceId": "sp-0613@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0615-frostveil-highlands-primary",
+      "researchAppearanceId": "sp-0615@Frostveil Highlands:primary"
+    },
+    {
+      "appearanceId": "sp-0616-canopy-reach-primary",
+      "researchAppearanceId": "sp-0616@Canopy Reach:primary"
+    },
+    {
+      "appearanceId": "sp-0618-cinderworks-primary",
+      "researchAppearanceId": "sp-0618@Cinderworks:primary"
+    },
+    {
+      "appearanceId": "sp-0619-spireward-range-primary",
+      "researchAppearanceId": "sp-0619@Spireward Range:primary"
+    },
+    {
+      "appearanceId": "sp-0621-deepreach-primary",
+      "researchAppearanceId": "sp-0621@Deepreach:primary"
+    },
+    {
+      "appearanceId": "sp-0622-wayfarer-ruins-primary",
+      "researchAppearanceId": "sp-0622@Wayfarer Ruins:primary"
+    },
+    {
+      "appearanceId": "sp-0624-cinder-caldera-secondary",
+      "researchAppearanceId": "sp-0624@Cinder Caldera:secondary"
+    },
+    {
+      "appearanceId": "sp-0624-cinderworks-primary",
+      "researchAppearanceId": "sp-0624@Cinderworks:primary"
+    },
+    {
+      "appearanceId": "sp-0624-sunscar-badlands-secondary",
+      "researchAppearanceId": "sp-0624@Sunscar Badlands:secondary"
+    },
+    {
+      "appearanceId": "sp-0626-spireward-range-secondary",
+      "researchAppearanceId": "sp-0626@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0626-sunscar-badlands-primary",
+      "researchAppearanceId": "sp-0626@Sunscar Badlands:primary"
+    },
+    {
+      "appearanceId": "sp-0627-skyreach-spires-primary",
+      "researchAppearanceId": "sp-0627@Skyreach Spires:primary"
+    },
+    {
+      "appearanceId": "sp-0629-skyreach-spires-primary",
+      "researchAppearanceId": "sp-0629@Skyreach Spires:primary"
+    },
+    {
+      "appearanceId": "sp-0631-cinder-caldera-primary",
+      "researchAppearanceId": "sp-0631@Cinder Caldera:primary"
+    },
+    {
+      "appearanceId": "sp-0631-deepreach-secondary",
+      "researchAppearanceId": "sp-0631@Deepreach:secondary"
+    },
+    {
+      "appearanceId": "sp-0631-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0631@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0632-cinder-caldera-primary",
+      "researchAppearanceId": "sp-0632@Cinder Caldera:primary"
+    },
+    {
+      "appearanceId": "sp-0633-deepreach-primary",
+      "researchAppearanceId": "sp-0633@Deepreach:primary"
+    },
+    {
+      "appearanceId": "sp-0636-cinder-caldera-primary",
+      "researchAppearanceId": "sp-0636@Cinder Caldera:primary"
+    },
+    {
+      "appearanceId": "sp-0650-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0650@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0650-glimmerwood-primary",
+      "researchAppearanceId": "sp-0650@Glimmerwood:primary"
+    },
+    {
+      "appearanceId": "sp-0653-cinder-caldera-primary",
+      "researchAppearanceId": "sp-0653@Cinder Caldera:primary"
+    },
+    {
+      "appearanceId": "sp-0656-harborline-primary",
+      "researchAppearanceId": "sp-0656@Harborline:primary"
+    },
+    {
+      "appearanceId": "sp-0656-tideglass-archipelago-secondary",
+      "researchAppearanceId": "sp-0656@Tideglass Archipelago:secondary"
+    },
+    {
+      "appearanceId": "sp-0659-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0659@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0659-cinderworks-secondary",
+      "researchAppearanceId": "sp-0659@Cinderworks:secondary"
+    },
+    {
+      "appearanceId": "sp-0659-hearthplain-primary",
+      "researchAppearanceId": "sp-0659@Hearthplain:primary"
+    },
+    {
+      "appearanceId": "sp-0661-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0661@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0661-frostveil-highlands-secondary",
+      "researchAppearanceId": "sp-0661@Frostveil Highlands:secondary"
+    },
+    {
+      "appearanceId": "sp-0661-hearthplain-primary",
+      "researchAppearanceId": "sp-0661@Hearthplain:primary"
+    },
+    {
+      "appearanceId": "sp-0664-canopy-reach-primary",
+      "researchAppearanceId": "sp-0664@Canopy Reach:primary"
+    },
+    {
+      "appearanceId": "sp-0667-sunscar-badlands-primary",
+      "researchAppearanceId": "sp-0667@Sunscar Badlands:primary"
+    },
+    {
+      "appearanceId": "sp-0669-glimmerwood-secondary",
+      "researchAppearanceId": "sp-0669@Glimmerwood:secondary"
+    },
+    {
+      "appearanceId": "sp-0669-hearthplain-primary",
+      "researchAppearanceId": "sp-0669@Hearthplain:primary"
+    },
+    {
+      "appearanceId": "sp-0672-canopy-reach-primary",
+      "researchAppearanceId": "sp-0672@Canopy Reach:primary"
+    },
+    {
+      "appearanceId": "sp-0674-spireward-range-primary",
+      "researchAppearanceId": "sp-0674@Spireward Range:primary"
+    },
+    {
+      "appearanceId": "sp-0676-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0676@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0676-cinderworks-secondary",
+      "researchAppearanceId": "sp-0676@Cinderworks:secondary"
+    },
+    {
+      "appearanceId": "sp-0676-harborline-primary",
+      "researchAppearanceId": "sp-0676@Harborline:primary"
+    },
+    {
+      "appearanceId": "sp-0677-deepreach-secondary",
+      "researchAppearanceId": "sp-0677@Deepreach:secondary"
+    },
+    {
+      "appearanceId": "sp-0677-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0677@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0677-wayfarer-ruins-primary",
+      "researchAppearanceId": "sp-0677@Wayfarer Ruins:primary"
+    },
+    {
+      "appearanceId": "sp-0679-deepreach-primary",
+      "researchAppearanceId": "sp-0679@Deepreach:primary"
+    },
+    {
+      "appearanceId": "sp-0682-glimmerwood-secondary",
+      "researchAppearanceId": "sp-0682@Glimmerwood:secondary"
+    },
+    {
+      "appearanceId": "sp-0682-hearthplain-primary",
+      "researchAppearanceId": "sp-0682@Hearthplain:primary"
+    },
+    {
+      "appearanceId": "sp-0684-glimmerwood-secondary",
+      "researchAppearanceId": "sp-0684@Glimmerwood:secondary"
+    },
+    {
+      "appearanceId": "sp-0684-hearthplain-primary",
+      "researchAppearanceId": "sp-0684@Hearthplain:primary"
+    },
+    {
+      "appearanceId": "sp-0686-deepreach-secondary",
+      "researchAppearanceId": "sp-0686@Deepreach:secondary"
+    },
+    {
+      "appearanceId": "sp-0686-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0686@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0686-tideglass-archipelago-primary",
+      "researchAppearanceId": "sp-0686@Tideglass Archipelago:primary"
+    },
+    {
+      "appearanceId": "sp-0688-tideglass-archipelago-primary",
+      "researchAppearanceId": "sp-0688@Tideglass Archipelago:primary"
+    },
+    {
+      "appearanceId": "sp-0690-mirewood-basin-primary",
+      "researchAppearanceId": "sp-0690@Mirewood Basin:primary"
+    },
+    {
+      "appearanceId": "sp-0692-frostveil-highlands-secondary",
+      "researchAppearanceId": "sp-0692@Frostveil Highlands:secondary"
+    },
+    {
+      "appearanceId": "sp-0692-harborline-primary",
+      "researchAppearanceId": "sp-0692@Harborline:primary"
+    },
+    {
+      "appearanceId": "sp-0692-tideglass-archipelago-secondary",
+      "researchAppearanceId": "sp-0692@Tideglass Archipelago:secondary"
+    },
+    {
+      "appearanceId": "sp-0694-cinderworks-primary",
+      "researchAppearanceId": "sp-0694@Cinderworks:primary"
+    },
+    {
+      "appearanceId": "sp-0696-deepreach-primary",
+      "researchAppearanceId": "sp-0696@Deepreach:primary"
+    },
+    {
+      "appearanceId": "sp-0698-frostveil-highlands-primary",
+      "researchAppearanceId": "sp-0698@Frostveil Highlands:primary"
+    },
+    {
+      "appearanceId": "sp-0698-spireward-range-secondary",
+      "researchAppearanceId": "sp-0698@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0701-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0701@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0701-spireward-range-primary",
+      "researchAppearanceId": "sp-0701@Spireward Range:primary"
+    },
+    {
+      "appearanceId": "sp-0702-cinderworks-primary",
+      "researchAppearanceId": "sp-0702@Cinderworks:primary"
+    },
+    {
+      "appearanceId": "sp-0703-deepreach-primary",
+      "researchAppearanceId": "sp-0703@Deepreach:primary"
+    },
+    {
+      "appearanceId": "sp-0704-deepreach-primary",
+      "researchAppearanceId": "sp-0704@Deepreach:primary"
+    },
+    {
+      "appearanceId": "sp-0707-cinderworks-secondary",
+      "researchAppearanceId": "sp-0707@Cinderworks:secondary"
+    },
+    {
+      "appearanceId": "sp-0707-harborline-primary",
+      "researchAppearanceId": "sp-0707@Harborline:primary"
+    },
+    {
+      "appearanceId": "sp-0707-wayfarer-ruins-secondary",
+      "researchAppearanceId": "sp-0707@Wayfarer Ruins:secondary"
+    },
+    {
+      "appearanceId": "sp-0708-wayfarer-ruins-primary",
+      "researchAppearanceId": "sp-0708@Wayfarer Ruins:primary"
+    },
+    {
+      "appearanceId": "sp-0710-wayfarer-ruins-primary",
+      "researchAppearanceId": "sp-0710@Wayfarer Ruins:primary"
+    },
+    {
+      "appearanceId": "sp-0712-frostveil-highlands-primary",
+      "researchAppearanceId": "sp-0712@Frostveil Highlands:primary"
+    },
+    {
+      "appearanceId": "sp-0712-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0712@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0712-spireward-range-secondary",
+      "researchAppearanceId": "sp-0712@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0714-skyreach-spires-primary",
+      "researchAppearanceId": "sp-0714@Skyreach Spires:primary"
+    },
+    {
+      "appearanceId": "sp-0722-canopy-reach-primary",
+      "researchAppearanceId": "sp-0722@Canopy Reach:primary"
+    },
+    {
+      "appearanceId": "sp-0725-cinder-caldera-primary",
+      "researchAppearanceId": "sp-0725@Cinder Caldera:primary"
+    },
+    {
+      "appearanceId": "sp-0728-harborline-primary",
+      "researchAppearanceId": "sp-0728@Harborline:primary"
+    },
+    {
+      "appearanceId": "sp-0728-tideglass-archipelago-secondary",
+      "researchAppearanceId": "sp-0728@Tideglass Archipelago:secondary"
+    },
+    {
+      "appearanceId": "sp-0731-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0731@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0731-frostveil-highlands-secondary",
+      "researchAppearanceId": "sp-0731@Frostveil Highlands:secondary"
+    },
+    {
+      "appearanceId": "sp-0731-hearthplain-primary",
+      "researchAppearanceId": "sp-0731@Hearthplain:primary"
+    },
+    {
+      "appearanceId": "sp-0734-spireward-range-secondary",
+      "researchAppearanceId": "sp-0734@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0734-sunscar-badlands-primary",
+      "researchAppearanceId": "sp-0734@Sunscar Badlands:primary"
+    },
+    {
+      "appearanceId": "sp-0736-canopy-reach-primary",
+      "researchAppearanceId": "sp-0736@Canopy Reach:primary"
+    },
+    {
+      "appearanceId": "sp-0739-spireward-range-primary",
+      "researchAppearanceId": "sp-0739@Spireward Range:primary"
+    },
+    {
+      "appearanceId": "sp-0741-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0741@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0741-glimmerwood-secondary",
+      "researchAppearanceId": "sp-0741@Glimmerwood:secondary"
+    },
+    {
+      "appearanceId": "sp-0741-hearthplain-primary",
+      "researchAppearanceId": "sp-0741@Hearthplain:primary"
+    },
+    {
+      "appearanceId": "sp-0742-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0742@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0742-glimmerwood-primary",
+      "researchAppearanceId": "sp-0742@Glimmerwood:primary"
+    },
+    {
+      "appearanceId": "sp-0744-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0744@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0744-spireward-range-primary",
+      "researchAppearanceId": "sp-0744@Spireward Range:primary"
+    },
+    {
+      "appearanceId": "sp-0746-harborline-primary",
+      "researchAppearanceId": "sp-0746@Harborline:primary"
+    },
+    {
+      "appearanceId": "sp-0746-tideglass-archipelago-secondary",
+      "researchAppearanceId": "sp-0746@Tideglass Archipelago:secondary"
+    },
+    {
+      "appearanceId": "sp-0747-mirewood-basin-primary",
+      "researchAppearanceId": "sp-0747@Mirewood Basin:primary"
+    },
+    {
+      "appearanceId": "sp-0749-sunscar-badlands-primary",
+      "researchAppearanceId": "sp-0749@Sunscar Badlands:primary"
+    },
+    {
+      "appearanceId": "sp-0751-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0751@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0751-glimmerwood-secondary",
+      "researchAppearanceId": "sp-0751@Glimmerwood:secondary"
+    },
+    {
+      "appearanceId": "sp-0751-mirewood-basin-primary",
+      "researchAppearanceId": "sp-0751@Mirewood Basin:primary"
+    },
+    {
+      "appearanceId": "sp-0753-canopy-reach-primary",
+      "researchAppearanceId": "sp-0753@Canopy Reach:primary"
+    },
+    {
+      "appearanceId": "sp-0755-glimmerwood-primary",
+      "researchAppearanceId": "sp-0755@Glimmerwood:primary"
+    },
+    {
+      "appearanceId": "sp-0757-cinder-caldera-primary",
+      "researchAppearanceId": "sp-0757@Cinder Caldera:primary"
+    },
+    {
+      "appearanceId": "sp-0759-spireward-range-primary",
+      "researchAppearanceId": "sp-0759@Spireward Range:primary"
+    },
+    {
+      "appearanceId": "sp-0761-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0761@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0761-glimmerwood-primary",
+      "researchAppearanceId": "sp-0761@Glimmerwood:primary"
+    },
+    {
+      "appearanceId": "sp-0764-glimmerwood-secondary",
+      "researchAppearanceId": "sp-0764@Glimmerwood:secondary"
+    },
+    {
+      "appearanceId": "sp-0764-hearthplain-primary",
+      "researchAppearanceId": "sp-0764@Hearthplain:primary"
+    },
+    {
+      "appearanceId": "sp-0764-wayfarer-ruins-secondary",
+      "researchAppearanceId": "sp-0764@Wayfarer Ruins:secondary"
+    },
+    {
+      "appearanceId": "sp-0765-canopy-reach-primary",
+      "researchAppearanceId": "sp-0765@Canopy Reach:primary"
+    },
+    {
+      "appearanceId": "sp-0766-canopy-reach-primary",
+      "researchAppearanceId": "sp-0766@Canopy Reach:primary"
+    },
+    {
+      "appearanceId": "sp-0767-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0767@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0767-glimmerwood-secondary",
+      "researchAppearanceId": "sp-0767@Glimmerwood:secondary"
+    },
+    {
+      "appearanceId": "sp-0767-mirewood-basin-primary",
+      "researchAppearanceId": "sp-0767@Mirewood Basin:primary"
+    },
+    {
+      "appearanceId": "sp-0769-tideglass-archipelago-primary",
+      "researchAppearanceId": "sp-0769@Tideglass Archipelago:primary"
+    },
+    {
+      "appearanceId": "sp-0771-frostveil-highlands-secondary",
+      "researchAppearanceId": "sp-0771@Frostveil Highlands:secondary"
+    },
+    {
+      "appearanceId": "sp-0771-harborline-primary",
+      "researchAppearanceId": "sp-0771@Harborline:primary"
+    },
+    {
+      "appearanceId": "sp-0771-tideglass-archipelago-secondary",
+      "researchAppearanceId": "sp-0771@Tideglass Archipelago:secondary"
+    },
+    {
+      "appearanceId": "sp-0774-skyreach-spires-primary",
+      "researchAppearanceId": "sp-0774@Skyreach Spires:primary"
+    },
+    {
+      "appearanceId": "sp-0775-canopy-reach-primary",
+      "researchAppearanceId": "sp-0775@Canopy Reach:primary"
+    },
+    {
+      "appearanceId": "sp-0776-cinder-caldera-primary",
+      "researchAppearanceId": "sp-0776@Cinder Caldera:primary"
+    },
+    {
+      "appearanceId": "sp-0777-cinderworks-primary",
+      "researchAppearanceId": "sp-0777@Cinderworks:primary"
+    },
+    {
+      "appearanceId": "sp-0778-tideglass-archipelago-secondary",
+      "researchAppearanceId": "sp-0778@Tideglass Archipelago:secondary"
+    },
+    {
+      "appearanceId": "sp-0778-wayfarer-ruins-primary",
+      "researchAppearanceId": "sp-0778@Wayfarer Ruins:primary"
+    },
+    {
+      "appearanceId": "sp-0779-tideglass-archipelago-primary",
+      "researchAppearanceId": "sp-0779@Tideglass Archipelago:primary"
+    },
+    {
+      "appearanceId": "sp-0780-skyreach-spires-primary",
+      "researchAppearanceId": "sp-0780@Skyreach Spires:primary"
+    },
+    {
+      "appearanceId": "sp-0781-tideglass-archipelago-primary",
+      "researchAppearanceId": "sp-0781@Tideglass Archipelago:primary"
+    },
+    {
+      "appearanceId": "sp-0782-skyreach-spires-primary",
+      "researchAppearanceId": "sp-0782@Skyreach Spires:primary"
+    },
+    {
+      "appearanceId": "sp-0793-the-seam-primary",
+      "researchAppearanceId": "sp-0793@The Seam:primary"
+    },
+    {
+      "appearanceId": "sp-0794-the-seam-primary",
+      "researchAppearanceId": "sp-0794@The Seam:primary"
+    },
+    {
+      "appearanceId": "sp-0795-the-seam-primary",
+      "researchAppearanceId": "sp-0795@The Seam:primary"
+    },
+    {
+      "appearanceId": "sp-0796-the-seam-primary",
+      "researchAppearanceId": "sp-0796@The Seam:primary"
+    },
+    {
+      "appearanceId": "sp-0797-the-seam-primary",
+      "researchAppearanceId": "sp-0797@The Seam:primary"
+    },
+    {
+      "appearanceId": "sp-0798-the-seam-primary",
+      "researchAppearanceId": "sp-0798@The Seam:primary"
+    },
+    {
+      "appearanceId": "sp-0799-the-seam-primary",
+      "researchAppearanceId": "sp-0799@The Seam:primary"
+    },
+    {
+      "appearanceId": "sp-0803-the-seam-primary",
+      "researchAppearanceId": "sp-0803@The Seam:primary"
+    },
+    {
+      "appearanceId": "sp-0805-the-seam-primary",
+      "researchAppearanceId": "sp-0805@The Seam:primary"
+    },
+    {
+      "appearanceId": "sp-0806-the-seam-primary",
+      "researchAppearanceId": "sp-0806@The Seam:primary"
+    },
+    {
+      "appearanceId": "sp-0810-canopy-reach-primary",
+      "researchAppearanceId": "sp-0810@Canopy Reach:primary"
+    },
+    {
+      "appearanceId": "sp-0813-cinder-caldera-primary",
+      "researchAppearanceId": "sp-0813@Cinder Caldera:primary"
+    },
+    {
+      "appearanceId": "sp-0816-harborline-primary",
+      "researchAppearanceId": "sp-0816@Harborline:primary"
+    },
+    {
+      "appearanceId": "sp-0816-tideglass-archipelago-secondary",
+      "researchAppearanceId": "sp-0816@Tideglass Archipelago:secondary"
+    },
+    {
+      "appearanceId": "sp-0819-hearthplain-primary",
+      "researchAppearanceId": "sp-0819@Hearthplain:primary"
+    },
+    {
+      "appearanceId": "sp-0819-spireward-range-secondary",
+      "researchAppearanceId": "sp-0819@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0819-sunscar-badlands-secondary",
+      "researchAppearanceId": "sp-0819@Sunscar Badlands:secondary"
+    },
+    {
+      "appearanceId": "sp-0821-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0821@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0821-hearthplain-primary",
+      "researchAppearanceId": "sp-0821@Hearthplain:primary"
+    },
+    {
+      "appearanceId": "sp-0821-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0821@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0824-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0824@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0824-glimmerwood-primary",
+      "researchAppearanceId": "sp-0824@Glimmerwood:primary"
+    },
+    {
+      "appearanceId": "sp-0824-mirewood-basin-secondary",
+      "researchAppearanceId": "sp-0824@Mirewood Basin:secondary"
+    },
+    {
+      "appearanceId": "sp-0827-tideglass-archipelago-secondary",
+      "researchAppearanceId": "sp-0827@Tideglass Archipelago:secondary"
+    },
+    {
+      "appearanceId": "sp-0827-wayfarer-ruins-primary",
+      "researchAppearanceId": "sp-0827@Wayfarer Ruins:primary"
+    },
+    {
+      "appearanceId": "sp-0829-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0829@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0829-glimmerwood-secondary",
+      "researchAppearanceId": "sp-0829@Glimmerwood:secondary"
+    },
+    {
+      "appearanceId": "sp-0829-hearthplain-primary",
+      "researchAppearanceId": "sp-0829@Hearthplain:primary"
+    },
+    {
+      "appearanceId": "sp-0831-hearthplain-primary",
+      "researchAppearanceId": "sp-0831@Hearthplain:primary"
+    },
+    {
+      "appearanceId": "sp-0831-spireward-range-secondary",
+      "researchAppearanceId": "sp-0831@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0831-sunscar-badlands-secondary",
+      "researchAppearanceId": "sp-0831@Sunscar Badlands:secondary"
+    },
+    {
+      "appearanceId": "sp-0833-frostveil-highlands-secondary",
+      "researchAppearanceId": "sp-0833@Frostveil Highlands:secondary"
+    },
+    {
+      "appearanceId": "sp-0833-harborline-primary",
+      "researchAppearanceId": "sp-0833@Harborline:primary"
+    },
+    {
+      "appearanceId": "sp-0833-tideglass-archipelago-secondary",
+      "researchAppearanceId": "sp-0833@Tideglass Archipelago:secondary"
+    },
+    {
+      "appearanceId": "sp-0835-cinderworks-primary",
+      "researchAppearanceId": "sp-0835@Cinderworks:primary"
+    },
+    {
+      "appearanceId": "sp-0835-deepreach-secondary",
+      "researchAppearanceId": "sp-0835@Deepreach:secondary"
+    },
+    {
+      "appearanceId": "sp-0835-tideglass-archipelago-secondary",
+      "researchAppearanceId": "sp-0835@Tideglass Archipelago:secondary"
+    },
+    {
+      "appearanceId": "sp-0837-deepreach-primary",
+      "researchAppearanceId": "sp-0837@Deepreach:primary"
+    },
+    {
+      "appearanceId": "sp-0840-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0840@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0840-glimmerwood-primary",
+      "researchAppearanceId": "sp-0840@Glimmerwood:primary"
+    },
+    {
+      "appearanceId": "sp-0843-sunscar-badlands-primary",
+      "researchAppearanceId": "sp-0843@Sunscar Badlands:primary"
+    },
+    {
+      "appearanceId": "sp-0845-tideglass-archipelago-primary",
+      "researchAppearanceId": "sp-0845@Tideglass Archipelago:primary"
+    },
+    {
+      "appearanceId": "sp-0846-harborline-primary",
+      "researchAppearanceId": "sp-0846@Harborline:primary"
+    },
+    {
+      "appearanceId": "sp-0846-tideglass-archipelago-secondary",
+      "researchAppearanceId": "sp-0846@Tideglass Archipelago:secondary"
+    },
+    {
+      "appearanceId": "sp-0848-cinderworks-primary",
+      "researchAppearanceId": "sp-0848@Cinderworks:primary"
+    },
+    {
+      "appearanceId": "sp-0850-cinder-caldera-primary",
+      "researchAppearanceId": "sp-0850@Cinder Caldera:primary"
+    },
+    {
+      "appearanceId": "sp-0852-tideglass-archipelago-primary",
+      "researchAppearanceId": "sp-0852@Tideglass Archipelago:primary"
+    },
+    {
+      "appearanceId": "sp-0854-wayfarer-ruins-primary",
+      "researchAppearanceId": "sp-0854@Wayfarer Ruins:primary"
+    },
+    {
+      "appearanceId": "sp-0856-wayfarer-ruins-primary",
+      "researchAppearanceId": "sp-0856@Wayfarer Ruins:primary"
+    },
+    {
+      "appearanceId": "sp-0859-deepreach-secondary",
+      "researchAppearanceId": "sp-0859@Deepreach:secondary"
+    },
+    {
+      "appearanceId": "sp-0859-tideglass-archipelago-secondary",
+      "researchAppearanceId": "sp-0859@Tideglass Archipelago:secondary"
+    },
+    {
+      "appearanceId": "sp-0859-wayfarer-ruins-primary",
+      "researchAppearanceId": "sp-0859@Wayfarer Ruins:primary"
+    },
+    {
+      "appearanceId": "sp-0868-glimmerwood-secondary",
+      "researchAppearanceId": "sp-0868@Glimmerwood:secondary"
+    },
+    {
+      "appearanceId": "sp-0868-hearthplain-primary",
+      "researchAppearanceId": "sp-0868@Hearthplain:primary"
+    },
+    {
+      "appearanceId": "sp-0870-spireward-range-primary",
+      "researchAppearanceId": "sp-0870@Spireward Range:primary"
+    },
+    {
+      "appearanceId": "sp-0871-cinderworks-primary",
+      "researchAppearanceId": "sp-0871@Cinderworks:primary"
+    },
+    {
+      "appearanceId": "sp-0872-frostveil-highlands-primary",
+      "researchAppearanceId": "sp-0872@Frostveil Highlands:primary"
+    },
+    {
+      "appearanceId": "sp-0872-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0872@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0872-spireward-range-secondary",
+      "researchAppearanceId": "sp-0872@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0874-deepreach-secondary",
+      "researchAppearanceId": "sp-0874@Deepreach:secondary"
+    },
+    {
+      "appearanceId": "sp-0874-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0874@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0874-spireward-range-primary",
+      "researchAppearanceId": "sp-0874@Spireward Range:primary"
+    },
+    {
+      "appearanceId": "sp-0875-frostveil-highlands-primary",
+      "researchAppearanceId": "sp-0875@Frostveil Highlands:primary"
+    },
+    {
+      "appearanceId": "sp-0875-spireward-range-secondary",
+      "researchAppearanceId": "sp-0875@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0876-deepreach-secondary",
+      "researchAppearanceId": "sp-0876@Deepreach:secondary"
+    },
+    {
+      "appearanceId": "sp-0876-wayfarer-ruins-primary",
+      "researchAppearanceId": "sp-0876@Wayfarer Ruins:primary"
+    },
+    {
+      "appearanceId": "sp-0877-cinderworks-primary",
+      "researchAppearanceId": "sp-0877@Cinderworks:primary"
+    },
+    {
+      "appearanceId": "sp-0877-deepreach-secondary",
+      "researchAppearanceId": "sp-0877@Deepreach:secondary"
+    },
+    {
+      "appearanceId": "sp-0877-tideglass-archipelago-secondary",
+      "researchAppearanceId": "sp-0877@Tideglass Archipelago:secondary"
+    },
+    {
+      "appearanceId": "sp-0878-cinder-caldera-secondary",
+      "researchAppearanceId": "sp-0878@Cinder Caldera:secondary"
+    },
+    {
+      "appearanceId": "sp-0878-cinderworks-primary",
+      "researchAppearanceId": "sp-0878@Cinderworks:primary"
+    },
+    {
+      "appearanceId": "sp-0878-sunscar-badlands-secondary",
+      "researchAppearanceId": "sp-0878@Sunscar Badlands:secondary"
+    },
+    {
+      "appearanceId": "sp-0880-deepreach-primary",
+      "researchAppearanceId": "sp-0880@Deepreach:primary"
+    },
+    {
+      "appearanceId": "sp-0881-frostveil-highlands-primary",
+      "researchAppearanceId": "sp-0881@Frostveil Highlands:primary"
+    },
+    {
+      "appearanceId": "sp-0881-spireward-range-secondary",
+      "researchAppearanceId": "sp-0881@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0882-deepreach-secondary",
+      "researchAppearanceId": "sp-0882@Deepreach:secondary"
+    },
+    {
+      "appearanceId": "sp-0882-tideglass-archipelago-primary",
+      "researchAppearanceId": "sp-0882@Tideglass Archipelago:primary"
+    },
+    {
+      "appearanceId": "sp-0883-frostveil-highlands-primary",
+      "researchAppearanceId": "sp-0883@Frostveil Highlands:primary"
+    },
+    {
+      "appearanceId": "sp-0883-spireward-range-secondary",
+      "researchAppearanceId": "sp-0883@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0884-cinderworks-primary",
+      "researchAppearanceId": "sp-0884@Cinderworks:primary"
+    },
+    {
+      "appearanceId": "sp-0884-deepreach-secondary",
+      "researchAppearanceId": "sp-0884@Deepreach:secondary"
+    },
+    {
+      "appearanceId": "sp-0884-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0884@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0885-deepreach-primary",
+      "researchAppearanceId": "sp-0885@Deepreach:primary"
+    },
+    {
+      "appearanceId": "sp-0906-hearthplain-primary",
+      "researchAppearanceId": "sp-0906@Hearthplain:primary"
+    },
+    {
+      "appearanceId": "sp-0906-sunscar-badlands-secondary",
+      "researchAppearanceId": "sp-0906@Sunscar Badlands:secondary"
+    },
+    {
+      "appearanceId": "sp-0909-cinder-caldera-primary",
+      "researchAppearanceId": "sp-0909@Cinder Caldera:primary"
+    },
+    {
+      "appearanceId": "sp-0912-harborline-primary",
+      "researchAppearanceId": "sp-0912@Harborline:primary"
+    },
+    {
+      "appearanceId": "sp-0912-tideglass-archipelago-secondary",
+      "researchAppearanceId": "sp-0912@Tideglass Archipelago:secondary"
+    },
+    {
+      "appearanceId": "sp-0915-spireward-range-secondary",
+      "researchAppearanceId": "sp-0915@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0915-sunscar-badlands-primary",
+      "researchAppearanceId": "sp-0915@Sunscar Badlands:primary"
+    },
+    {
+      "appearanceId": "sp-0917-cinder-caldera-primary",
+      "researchAppearanceId": "sp-0917@Cinder Caldera:primary"
+    },
+    {
+      "appearanceId": "sp-0919-sunscar-badlands-primary",
+      "researchAppearanceId": "sp-0919@Sunscar Badlands:primary"
+    },
+    {
+      "appearanceId": "sp-0921-cinderworks-primary",
+      "researchAppearanceId": "sp-0921@Cinderworks:primary"
+    },
+    {
+      "appearanceId": "sp-0924-spireward-range-secondary",
+      "researchAppearanceId": "sp-0924@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0924-sunscar-badlands-primary",
+      "researchAppearanceId": "sp-0924@Sunscar Badlands:primary"
+    },
+    {
+      "appearanceId": "sp-0926-glimmerwood-secondary",
+      "researchAppearanceId": "sp-0926@Glimmerwood:secondary"
+    },
+    {
+      "appearanceId": "sp-0926-hearthplain-primary",
+      "researchAppearanceId": "sp-0926@Hearthplain:primary"
+    },
+    {
+      "appearanceId": "sp-0926-tideglass-archipelago-secondary",
+      "researchAppearanceId": "sp-0926@Tideglass Archipelago:secondary"
+    },
+    {
+      "appearanceId": "sp-0928-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0928@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0928-glimmerwood-secondary",
+      "researchAppearanceId": "sp-0928@Glimmerwood:secondary"
+    },
+    {
+      "appearanceId": "sp-0928-hearthplain-primary",
+      "researchAppearanceId": "sp-0928@Hearthplain:primary"
+    },
+    {
+      "appearanceId": "sp-0931-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0931@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0931-frostveil-highlands-secondary",
+      "researchAppearanceId": "sp-0931@Frostveil Highlands:secondary"
+    },
+    {
+      "appearanceId": "sp-0931-harborline-primary",
+      "researchAppearanceId": "sp-0931@Harborline:primary"
+    },
+    {
+      "appearanceId": "sp-0932-deepreach-primary",
+      "researchAppearanceId": "sp-0932@Deepreach:primary"
+    },
+    {
+      "appearanceId": "sp-0935-cinder-caldera-primary",
+      "researchAppearanceId": "sp-0935@Cinder Caldera:primary"
+    },
+    {
+      "appearanceId": "sp-0935-deepreach-secondary",
+      "researchAppearanceId": "sp-0935@Deepreach:secondary"
+    },
+    {
+      "appearanceId": "sp-0935-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0935@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0938-cinderworks-primary",
+      "researchAppearanceId": "sp-0938@Cinderworks:primary"
+    },
+    {
+      "appearanceId": "sp-0940-skyreach-spires-primary",
+      "researchAppearanceId": "sp-0940@Skyreach Spires:primary"
+    },
+    {
+      "appearanceId": "sp-0942-deepreach-secondary",
+      "researchAppearanceId": "sp-0942@Deepreach:secondary"
+    },
+    {
+      "appearanceId": "sp-0942-sunscar-badlands-primary",
+      "researchAppearanceId": "sp-0942@Sunscar Badlands:primary"
+    },
+    {
+      "appearanceId": "sp-0942-wayfarer-ruins-secondary",
+      "researchAppearanceId": "sp-0942@Wayfarer Ruins:secondary"
+    },
+    {
+      "appearanceId": "sp-0944-canopy-reach-secondary",
+      "researchAppearanceId": "sp-0944@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-0944-cinderworks-secondary",
+      "researchAppearanceId": "sp-0944@Cinderworks:secondary"
+    },
+    {
+      "appearanceId": "sp-0944-harborline-primary",
+      "researchAppearanceId": "sp-0944@Harborline:primary"
+    },
+    {
+      "appearanceId": "sp-0946-wayfarer-ruins-primary",
+      "researchAppearanceId": "sp-0946@Wayfarer Ruins:primary"
+    },
+    {
+      "appearanceId": "sp-0948-spireward-range-secondary",
+      "researchAppearanceId": "sp-0948@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0948-sunscar-badlands-primary",
+      "researchAppearanceId": "sp-0948@Sunscar Badlands:primary"
+    },
+    {
+      "appearanceId": "sp-0948-wayfarer-ruins-secondary",
+      "researchAppearanceId": "sp-0948@Wayfarer Ruins:secondary"
+    },
+    {
+      "appearanceId": "sp-0950-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0950@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0950-spireward-range-primary",
+      "researchAppearanceId": "sp-0950@Spireward Range:primary"
+    },
+    {
+      "appearanceId": "sp-0951-sunscar-badlands-primary",
+      "researchAppearanceId": "sp-0951@Sunscar Badlands:primary"
+    },
+    {
+      "appearanceId": "sp-0953-sunscar-badlands-primary",
+      "researchAppearanceId": "sp-0953@Sunscar Badlands:primary"
+    },
+    {
+      "appearanceId": "sp-0955-deepreach-secondary",
+      "researchAppearanceId": "sp-0955@Deepreach:secondary"
+    },
+    {
+      "appearanceId": "sp-0955-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0955@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0955-wayfarer-ruins-primary",
+      "researchAppearanceId": "sp-0955@Wayfarer Ruins:primary"
+    },
+    {
+      "appearanceId": "sp-0957-cinder-caldera-secondary",
+      "researchAppearanceId": "sp-0957@Cinder Caldera:secondary"
+    },
+    {
+      "appearanceId": "sp-0957-cinderworks-primary",
+      "researchAppearanceId": "sp-0957@Cinderworks:primary"
+    },
+    {
+      "appearanceId": "sp-0957-sunscar-badlands-secondary",
+      "researchAppearanceId": "sp-0957@Sunscar Badlands:secondary"
+    },
+    {
+      "appearanceId": "sp-0960-frostveil-highlands-secondary",
+      "researchAppearanceId": "sp-0960@Frostveil Highlands:secondary"
+    },
+    {
+      "appearanceId": "sp-0960-harborline-primary",
+      "researchAppearanceId": "sp-0960@Harborline:primary"
+    },
+    {
+      "appearanceId": "sp-0960-tideglass-archipelago-secondary",
+      "researchAppearanceId": "sp-0960@Tideglass Archipelago:secondary"
+    },
+    {
+      "appearanceId": "sp-0962-skyreach-spires-primary",
+      "researchAppearanceId": "sp-0962@Skyreach Spires:primary"
+    },
+    {
+      "appearanceId": "sp-0963-harborline-primary",
+      "researchAppearanceId": "sp-0963@Harborline:primary"
+    },
+    {
+      "appearanceId": "sp-0963-tideglass-archipelago-secondary",
+      "researchAppearanceId": "sp-0963@Tideglass Archipelago:secondary"
+    },
+    {
+      "appearanceId": "sp-0965-cinder-caldera-secondary",
+      "researchAppearanceId": "sp-0965@Cinder Caldera:secondary"
+    },
+    {
+      "appearanceId": "sp-0965-cinderworks-primary",
+      "researchAppearanceId": "sp-0965@Cinderworks:primary"
+    },
+    {
+      "appearanceId": "sp-0965-sunscar-badlands-secondary",
+      "researchAppearanceId": "sp-0965@Sunscar Badlands:secondary"
+    },
+    {
+      "appearanceId": "sp-0967-cinderworks-secondary",
+      "researchAppearanceId": "sp-0967@Cinderworks:secondary"
+    },
+    {
+      "appearanceId": "sp-0967-harborline-secondary",
+      "researchAppearanceId": "sp-0967@Harborline:secondary"
+    },
+    {
+      "appearanceId": "sp-0967-hearthplain-primary",
+      "researchAppearanceId": "sp-0967@Hearthplain:primary"
+    },
+    {
+      "appearanceId": "sp-0968-cinder-caldera-primary",
+      "researchAppearanceId": "sp-0968@Cinder Caldera:primary"
+    },
+    {
+      "appearanceId": "sp-0969-deepreach-primary",
+      "researchAppearanceId": "sp-0969@Deepreach:primary"
+    },
+    {
+      "appearanceId": "sp-0971-wayfarer-ruins-primary",
+      "researchAppearanceId": "sp-0971@Wayfarer Ruins:primary"
+    },
+    {
+      "appearanceId": "sp-0973-tideglass-archipelago-primary",
+      "researchAppearanceId": "sp-0973@Tideglass Archipelago:primary"
+    },
+    {
+      "appearanceId": "sp-0974-frostveil-highlands-primary",
+      "researchAppearanceId": "sp-0974@Frostveil Highlands:primary"
+    },
+    {
+      "appearanceId": "sp-0974-skyreach-spires-secondary",
+      "researchAppearanceId": "sp-0974@Skyreach Spires:secondary"
+    },
+    {
+      "appearanceId": "sp-0974-spireward-range-secondary",
+      "researchAppearanceId": "sp-0974@Spireward Range:secondary"
+    },
+    {
+      "appearanceId": "sp-0976-tideglass-archipelago-primary",
+      "researchAppearanceId": "sp-0976@Tideglass Archipelago:primary"
+    },
+    {
+      "appearanceId": "sp-0977-harborline-primary",
+      "researchAppearanceId": "sp-0977@Harborline:primary"
+    },
+    {
+      "appearanceId": "sp-0977-tideglass-archipelago-secondary",
+      "researchAppearanceId": "sp-0977@Tideglass Archipelago:secondary"
+    },
+    {
+      "appearanceId": "sp-0978-tideglass-archipelago-primary",
+      "researchAppearanceId": "sp-0978@Tideglass Archipelago:primary"
+    },
+    {
+      "appearanceId": "sp-0984-the-seam-primary",
+      "researchAppearanceId": "sp-0984@The Seam:primary"
+    },
+    {
+      "appearanceId": "sp-0985-the-seam-primary",
+      "researchAppearanceId": "sp-0985@The Seam:primary"
+    },
+    {
+      "appearanceId": "sp-0986-the-seam-primary",
+      "researchAppearanceId": "sp-0986@The Seam:primary"
+    },
+    {
+      "appearanceId": "sp-0987-the-seam-primary",
+      "researchAppearanceId": "sp-0987@The Seam:primary"
+    },
+    {
+      "appearanceId": "sp-0988-the-seam-primary",
+      "researchAppearanceId": "sp-0988@The Seam:primary"
+    },
+    {
+      "appearanceId": "sp-0989-the-seam-primary",
+      "researchAppearanceId": "sp-0989@The Seam:primary"
+    },
+    {
+      "appearanceId": "sp-0990-the-seam-primary",
+      "researchAppearanceId": "sp-0990@The Seam:primary"
+    },
+    {
+      "appearanceId": "sp-0991-the-seam-primary",
+      "researchAppearanceId": "sp-0991@The Seam:primary"
+    },
+    {
+      "appearanceId": "sp-0992-the-seam-primary",
+      "researchAppearanceId": "sp-0992@The Seam:primary"
+    },
+    {
+      "appearanceId": "sp-0993-the-seam-primary",
+      "researchAppearanceId": "sp-0993@The Seam:primary"
+    },
+    {
+      "appearanceId": "sp-0994-the-seam-primary",
+      "researchAppearanceId": "sp-0994@The Seam:primary"
+    },
+    {
+      "appearanceId": "sp-0995-the-seam-primary",
+      "researchAppearanceId": "sp-0995@The Seam:primary"
+    },
+    {
+      "appearanceId": "sp-0996-skyreach-spires-primary",
+      "researchAppearanceId": "sp-0996@Skyreach Spires:primary"
+    },
+    {
+      "appearanceId": "sp-0999-wayfarer-ruins-primary",
+      "researchAppearanceId": "sp-0999@Wayfarer Ruins:primary"
+    },
+    {
+      "appearanceId": "sp-1005-the-seam-primary",
+      "researchAppearanceId": "sp-1005@The Seam:primary"
+    },
+    {
+      "appearanceId": "sp-1006-the-seam-primary",
+      "researchAppearanceId": "sp-1006@The Seam:primary"
+    },
+    {
+      "appearanceId": "sp-1009-the-seam-primary",
+      "researchAppearanceId": "sp-1009@The Seam:primary"
+    },
+    {
+      "appearanceId": "sp-1010-the-seam-primary",
+      "researchAppearanceId": "sp-1010@The Seam:primary"
+    },
+    {
+      "appearanceId": "sp-1012-canopy-reach-secondary",
+      "researchAppearanceId": "sp-1012@Canopy Reach:secondary"
+    },
+    {
+      "appearanceId": "sp-1012-glimmerwood-primary",
+      "researchAppearanceId": "sp-1012@Glimmerwood:primary"
+    },
+    {
+      "appearanceId": "sp-1012-mirewood-basin-secondary",
+      "researchAppearanceId": "sp-1012@Mirewood Basin:secondary"
+    },
+    {
+      "appearanceId": "sp-1020-the-seam-primary",
+      "researchAppearanceId": "sp-1020@The Seam:primary"
+    },
+    {
+      "appearanceId": "sp-1021-the-seam-primary",
+      "researchAppearanceId": "sp-1021@The Seam:primary"
+    },
+    {
+      "appearanceId": "sp-1022-the-seam-primary",
+      "researchAppearanceId": "sp-1022@The Seam:primary"
+    },
+    {
+      "appearanceId": "sp-1023-the-seam-primary",
+      "researchAppearanceId": "sp-1023@The Seam:primary"
+    }
+  ],
+  "schemaVersion": 1
+}

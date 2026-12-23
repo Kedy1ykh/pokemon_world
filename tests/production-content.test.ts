@@ -769,6 +769,8 @@ describe('production bundle and loader', () => {
       'abilities',
       'battle-rules',
       'forms',
+      'glasshouse-exhibits',
+      'habitats',
       'item-economy',
       'items',
       'learnsets',
@@ -777,11 +779,16 @@ describe('production bundle and loader', () => {
       'species',
       'type-chart',
       'types',
+      'wild-entries',
+      'zone-appearances',
+      'zones',
     ]);
     expect(manifest.chunks.map((chunk) => chunk.id)).toEqual([
       'abilities-boot',
       'battle-rules-boot',
       'forms-boot',
+      'glasshouse-exhibits-boot',
+      'habitats-boot',
       'item-economy-boot',
       'items-boot',
       'learnsets-boot',
@@ -790,6 +797,9 @@ describe('production bundle and loader', () => {
       'species-boot',
       'type-chart-boot',
       'types-boot',
+      'wild-entries-boot',
+      'zone-appearances-boot',
+      'zones-boot',
     ]);
     expect(manifest.bootChunks).toEqual(manifest.chunks.map((chunk) => chunk.id));
     for (const chunk of manifest.chunks) {

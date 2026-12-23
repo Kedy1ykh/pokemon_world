@@ -8,6 +8,8 @@ import {
   BATTLE_RULES_ID,
   CONTENT_FORMAT_VERSION,
   FORM_FAMILY_ID,
+  GLASSHOUSE_EXHIBIT_FAMILY_ID,
+  HABITAT_FAMILY_ID,
   HANDLER_REGISTRY,
   ITEM_ECONOMY_FAMILY_ID,
   ITEM_FAMILY_ID,
@@ -18,6 +20,9 @@ import {
   QUEST_FAMILY_IDS,
   SPECIES_FAMILY_ID,
   TYPE_IDS,
+  WILD_ENTRY_FAMILY_ID,
+  ZONE_APPEARANCE_FAMILY_ID,
+  ZONE_FAMILY_ID,
   abilityRecordSchema,
   battleRulesSchema,
   canonicalJson,
@@ -57,6 +62,10 @@ import { validateLearnsetRequiredFiles } from './importLearnsets';
 import { validateMovesRequiredFiles } from './importMoves';
 import { validateSpeciesRequiredFiles } from './importSpecies';
 import { appendPath, compareRecordIds, deepEqual, loadJsonFile } from './json';
+import {
+  loadEncounterDesign,
+  validateEncounterFacts,
+} from './encounters';
 import { productionReport, type ProductionCounts, type ProductionReport } from './report';
 import {
   abilitiesDesignFileSchema,
@@ -3664,6 +3673,7 @@ function loadProductionContent(
     battleRulesFamily,
     itemEconomyFamily,
   } = loadDesign(contentDir, issues);
+  const encounterDesign = loadEncounterDesign(contentDir, issues);
 
   const merged = new Map(canonical);
   if (battleRulesFamily) {
@@ -3671,6 +3681,9 @@ function loadProductionContent(
   }
   if (itemEconomyFamily) {
     merged.set(ITEM_ECONOMY_FAMILY_ID, itemEconomyFamily);
+  }
+  for (const [familyId, family] of encounterDesign.families) {
+    merged.set(familyId, family);
   }
   for (const [familyId, family] of merged) families.set(familyId, family);
 
@@ -3719,6 +3732,7 @@ function loadProductionContent(
     issues,
   );
   validateItemFacts(families, designItems, designItemEconomy, itemCrosswalk, issues);
+  validateEncounterFacts(families, encounterDesign, designForms, issues);
 
   counts.types = Object.keys(merged.get(BASE_TABLE_FAMILY_IDS.types)?.records ?? {}).length;
   counts.typeChartRows = Object.keys(
@@ -3767,6 +3781,19 @@ function loadProductionContent(
     merged.get(BASE_TABLE_FAMILY_IDS.battleRules)?.records ?? {},
   ).length;
   counts.rejections = rejectionReport?.records.length ?? 0;
+  counts.habitats = Object.keys(
+    merged.get(HABITAT_FAMILY_ID)?.records ?? {},
+  ).length;
+  counts.zones = Object.keys(merged.get(ZONE_FAMILY_ID)?.records ?? {}).length;
+  counts.wildEntries = Object.keys(
+    merged.get(WILD_ENTRY_FAMILY_ID)?.records ?? {},
+  ).length;
+  counts.zoneAppearances = Object.keys(
+    merged.get(ZONE_APPEARANCE_FAMILY_ID)?.records ?? {},
+  ).length;
+  counts.glasshouseExhibits = Object.keys(
+    merged.get(GLASSHOUSE_EXHIBIT_FAMILY_ID)?.records ?? {},
+  ).length;
 
   const questsDir =
     options.questsDir ?? path.join(path.dirname(contentDir), 'quests');

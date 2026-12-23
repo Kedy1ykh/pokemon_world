@@ -1,0 +1,657 @@
+{
+  "appearances": [
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "rf-0019-alolan",
+      "habitatId": "town_city_port_market",
+      "id": "rf-0019-alolan-harborline-primary",
+      "level": 12,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.6316,
+      "tierWeight": 50,
+      "timeGate": "night",
+      "zoneId": "harborline"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "rf-0052-alolan",
+      "habitatId": "town_city_port_market",
+      "id": "rf-0052-alolan-harborline-primary",
+      "level": 12,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.6316,
+      "tierWeight": 50,
+      "timeGate": "night",
+      "zoneId": "harborline"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "rf-0079-galarian",
+      "habitatId": "coast_beach",
+      "id": "rf-0079-galarian-harborline-primary",
+      "level": 14,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.7273,
+      "tierWeight": 30,
+      "zoneId": "harborline"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "rf-0088-alolan",
+      "habitatId": "industrial_power_factory_sewer_rail",
+      "id": "rf-0088-alolan-harborline-primary",
+      "level": 12,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.6316,
+      "tierWeight": 50,
+      "zoneId": "harborline"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0007",
+      "habitatId": "coast_beach",
+      "id": "sp-0007-harborline-primary",
+      "level": 14,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.7273,
+      "tierWeight": 30,
+      "zoneId": "harborline"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0072",
+      "habitatId": "coast_beach",
+      "id": "sp-0072-harborline-primary",
+      "level": 12,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.6316,
+      "tierWeight": 50,
+      "weatherGate": "storm",
+      "zoneId": "harborline"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0088",
+      "habitatId": "cave_water_underground_lake",
+      "id": "sp-0088-harborline-primary",
+      "level": 12,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.6316,
+      "tierWeight": 50,
+      "zoneId": "harborline"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0109",
+      "habitatId": "industrial_power_factory_sewer_rail",
+      "id": "sp-0109-harborline-primary",
+      "level": 12,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.6316,
+      "tierWeight": 50,
+      "zoneId": "harborline"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0132",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0132-harborline-primary",
+      "level": 17,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 3.0,
+      "tierWeight": 15,
+      "zoneId": "harborline"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0137",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0137-harborline-primary",
+      "level": 14,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.7273,
+      "tierWeight": 30,
+      "zoneId": "harborline"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 1,
+        "min": 1
+      },
+      "entryId": "sp-0198",
+      "habitatId": "cemetery_haunted_site",
+      "id": "sp-0198-harborline-secondary",
+      "level": 18,
+      "placement": "secondary",
+      "rarity": "very_rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6667,
+      "tierWeight": 5,
+      "timeGate": "night",
+      "zoneId": "harborline"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0209",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0209-harborline-primary",
+      "level": 12,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.6316,
+      "tierWeight": 50,
+      "zoneId": "harborline"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0211",
+      "habitatId": "coast_beach",
+      "id": "sp-0211-harborline-primary",
+      "level": 14,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.7273,
+      "tierWeight": 30,
+      "zoneId": "harborline"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0235",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0235-harborline-primary",
+      "level": 14,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.7273,
+      "tierWeight": 30,
+      "zoneId": "harborline"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0396",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0396-harborline-primary",
+      "level": 12,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.6316,
+      "tierWeight": 50,
+      "zoneId": "harborline"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0431",
+      "habitatId": "cemetery_haunted_site",
+      "id": "sp-0431-harborline-primary",
+      "level": 12,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.6316,
+      "tierWeight": 50,
+      "timeGate": "night",
+      "zoneId": "harborline"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0515",
+      "habitatId": "ocean_open_sea",
+      "id": "sp-0515-harborline-primary",
+      "level": 12,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.6316,
+      "tierWeight": 50,
+      "zoneId": "harborline"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0519",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0519-harborline-primary",
+      "level": 12,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.6316,
+      "tierWeight": 50,
+      "zoneId": "harborline"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0535",
+      "habitatId": "ocean_open_sea",
+      "id": "sp-0535-harborline-primary",
+      "level": 12,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.6316,
+      "tierWeight": 50,
+      "zoneId": "harborline"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 1,
+        "min": 1
+      },
+      "entryId": "sp-0550",
+      "habitatId": "ocean_open_sea",
+      "id": "sp-0550-harborline-primary",
+      "level": 18,
+      "placement": "primary",
+      "rarity": "very_rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6667,
+      "tierWeight": 5,
+      "zoneId": "harborline"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0594",
+      "habitatId": "coast_beach",
+      "id": "sp-0594-harborline-primary",
+      "level": 14,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.7273,
+      "tierWeight": 30,
+      "zoneId": "harborline"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0656",
+      "habitatId": "ocean_open_sea",
+      "id": "sp-0656-harborline-primary",
+      "level": 17,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 3.0,
+      "tierWeight": 15,
+      "zoneId": "harborline"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0676",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0676-harborline-primary",
+      "level": 14,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.7273,
+      "tierWeight": 30,
+      "zoneId": "harborline"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0692",
+      "habitatId": "coast_beach",
+      "id": "sp-0692-harborline-primary",
+      "level": 12,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.6316,
+      "tierWeight": 50,
+      "zoneId": "harborline"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0707",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0707-harborline-primary",
+      "level": 14,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.7273,
+      "tierWeight": 30,
+      "zoneId": "harborline"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0728",
+      "habitatId": "ocean_open_sea",
+      "id": "sp-0728-harborline-primary",
+      "level": 17,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 3.0,
+      "tierWeight": 15,
+      "zoneId": "harborline"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0746",
+      "habitatId": "ocean_open_sea",
+      "id": "sp-0746-harborline-primary",
+      "level": 14,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.7273,
+      "tierWeight": 30,
+      "weatherGate": "storm",
+      "zoneId": "harborline"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0771",
+      "habitatId": "coast_beach",
+      "id": "sp-0771-harborline-primary",
+      "level": 14,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.7273,
+      "tierWeight": 30,
+      "zoneId": "harborline"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0816",
+      "habitatId": "ocean_open_sea",
+      "id": "sp-0816-harborline-primary",
+      "level": 17,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 3.0,
+      "tierWeight": 15,
+      "zoneId": "harborline"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0833",
+      "habitatId": "coast_beach",
+      "id": "sp-0833-harborline-primary",
+      "level": 12,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.6316,
+      "tierWeight": 50,
+      "zoneId": "harborline"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0846",
+      "habitatId": "ocean_open_sea",
+      "id": "sp-0846-harborline-primary",
+      "level": 12,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.6316,
+      "tierWeight": 50,
+      "zoneId": "harborline"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0912",
+      "habitatId": "ocean_open_sea",
+      "id": "sp-0912-harborline-primary",
+      "level": 17,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 3.0,
+      "tierWeight": 15,
+      "zoneId": "harborline"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0931",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0931-harborline-primary",
+      "level": 12,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.6316,
+      "tierWeight": 50,
+      "zoneId": "harborline"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0944",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0944-harborline-primary",
+      "level": 12,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.6316,
+      "tierWeight": 50,
+      "zoneId": "harborline"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0960",
+      "habitatId": "coast_beach",
+      "id": "sp-0960-harborline-primary",
+      "level": 12,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.6316,
+      "tierWeight": 50,
+      "zoneId": "harborline"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0963",
+      "habitatId": "ocean_open_sea",
+      "id": "sp-0963-harborline-primary",
+      "level": 12,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.6316,
+      "tierWeight": 50,
+      "weatherGate": "storm",
+      "zoneId": "harborline"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0967",
+      "habitatId": "industrial_power_factory_sewer_rail",
+      "id": "sp-0967-harborline-secondary",
+      "level": 14,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.7273,
+      "tierWeight": 30,
+      "zoneId": "harborline"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 1,
+        "min": 1
+      },
+      "entryId": "sp-0977",
+      "habitatId": "ocean_open_sea",
+      "id": "sp-0977-harborline-primary",
+      "level": 18,
+      "placement": "primary",
+      "rarity": "very_rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6667,
+      "tierWeight": 5,
+      "weatherGate": "storm",
+      "zoneId": "harborline"
+    }
+  ],
+  "family": "zones",
+  "records": [
+    {
+      "firstHourBelt": false,
+      "habitats": [
+        "cave_cavern_crystal_magnetic",
+        "cave_water_underground_lake",
+        "cemetery_haunted_site",
+        "coast_beach",
+        "industrial_power_factory_sewer_rail",
+        "ocean_open_sea",
+        "ruins_ancient_sites",
+        "town_city_port_market"
+      ],
+      "id": "harborline",
+      "levelBand": {
+        "max": 18,
+        "min": 12
+      },
+      "name": "Harborline",
+      "signatureHabitats": [
+        "cave_water_underground_lake",
+        "cemetery_haunted_site",
+        "coast_beach",
+        "industrial_power_factory_sewer_rail",
+        "ocean_open_sea",
+        "town_city_port_market"
+      ],
+      "weatherCycle": {
+        "dawn": "clear",
+        "day": "clear",
+        "dusk": "salt_fog",
+        "night": "storm"
+      }
+    }
+  ],
+  "schemaVersion": 1
+}

@@ -4,6 +4,8 @@ import {
   battleRulesSchema,
   formDesignRuleSchema,
   formRecordSchema,
+  glasshouseExhibitRecordSchema,
+  habitatRecordSchema,
   itemBallModifiersSchema,
   itemEconomyRecordSchema,
   itemIdSchema,
@@ -14,6 +16,9 @@ import {
   speciesRecordSchema,
   typeChartRowSchema,
   typeRecordSchema,
+  wildEntryRecordSchema,
+  zoneAppearanceRecordSchema,
+  zoneRecordSchema,
 } from '@pokeworld/core';
 import { upstreamDateSchema } from './upstream';
 
@@ -325,6 +330,42 @@ export const itemEconomyDesignFileSchema = z.object({
   records: z.array(itemEconomyRecordSchema).min(1),
 });
 
+export const habitatsDesignFileSchema = z.object({
+  schemaVersion: z.literal(DESIGN_SCHEMA_VERSION),
+  family: z.literal('habitats'),
+  records: z.array(habitatRecordSchema).min(1),
+});
+
+export const wildEntriesDesignFileSchema = z.object({
+  schemaVersion: z.literal(DESIGN_SCHEMA_VERSION),
+  family: z.literal('wild-entries'),
+  records: z.array(wildEntryRecordSchema).min(1),
+});
+
+export const zoneDesignFileSchema = z.object({
+  schemaVersion: z.literal(DESIGN_SCHEMA_VERSION),
+  family: z.literal('zones'),
+  records: z.array(zoneRecordSchema).length(1),
+  appearances: z.array(zoneAppearanceRecordSchema),
+});
+
+export const glasshouseDesignFileSchema = z.object({
+  schemaVersion: z.literal(DESIGN_SCHEMA_VERSION),
+  family: z.literal('glasshouse-exhibits'),
+  records: z.array(glasshouseExhibitRecordSchema),
+});
+
+export const zoneAppearanceCrosswalkRecordSchema = z.strictObject({
+  appearanceId: z.string().regex(/^[a-z][a-z0-9-]*$/),
+  researchAppearanceId: z.string().min(1),
+});
+
+export const zoneAppearanceCrosswalkFileSchema = z.object({
+  schemaVersion: z.literal(DESIGN_SCHEMA_VERSION),
+  family: z.literal('zone-appearance-crosswalk'),
+  records: z.array(zoneAppearanceCrosswalkRecordSchema),
+});
+
 export const rejectionRecordSchema = z.object({
   family: z.string().regex(/^[a-z][a-z0-9-]*$/),
   source: z.string().regex(/^[a-z][a-z0-9-]*$/),
@@ -375,6 +416,13 @@ export type TypesDesignFile = z.infer<typeof typesDesignFileSchema>;
 export type ItemDesignEntry = z.infer<typeof itemDesignEntrySchema>;
 export type ItemsDesignFile = z.infer<typeof itemsDesignFileSchema>;
 export type ItemEconomyDesignFile = z.infer<typeof itemEconomyDesignFileSchema>;
+export type HabitatsDesignFile = z.infer<typeof habitatsDesignFileSchema>;
+export type WildEntriesDesignFile = z.infer<typeof wildEntriesDesignFileSchema>;
+export type ZoneDesignFile = z.infer<typeof zoneDesignFileSchema>;
+export type GlasshouseDesignFile = z.infer<typeof glasshouseDesignFileSchema>;
+export type ZoneAppearanceCrosswalkFile = z.infer<
+  typeof zoneAppearanceCrosswalkFileSchema
+>;
 export type MovesDesignFile = z.infer<typeof movesDesignFileSchema>;
 export type AbilitiesDesignFile = z.infer<typeof abilitiesDesignFileSchema>;
 export type RosterDesignFile = z.infer<typeof rosterDesignFileSchema>;

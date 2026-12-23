@@ -125,6 +125,8 @@ describe('quest content family registration', () => {
       'abilities',
       'battle-rules',
       'forms',
+      'glasshouse-exhibits',
+      'habitats',
       'item-economy',
       'items',
       'learnsets',
@@ -133,11 +135,16 @@ describe('quest content family registration', () => {
       'species',
       'type-chart',
       'types',
+      'wild-entries',
+      'zone-appearances',
+      'zones',
     ]);
     expect(manifest.chunks.map((chunk) => chunk.id)).toEqual([
       'abilities-boot',
       'battle-rules-boot',
       'forms-boot',
+      'glasshouse-exhibits-boot',
+      'habitats-boot',
       'item-economy-boot',
       'items-boot',
       'learnsets-boot',
@@ -146,6 +153,9 @@ describe('quest content family registration', () => {
       'species-boot',
       'type-chart-boot',
       'types-boot',
+      'wild-entries-boot',
+      'zone-appearances-boot',
+      'zones-boot',
     ]);
   });
 
@@ -197,6 +207,8 @@ describe('quest content family registration', () => {
       'discoveries',
       'flags',
       'forms',
+      'glasshouse-exhibits',
+      'habitats',
       'interactions',
       'item-economy',
       'items',
@@ -207,6 +219,9 @@ describe('quest content family registration', () => {
       'species',
       'type-chart',
       'types',
+      'wild-entries',
+      'zone-appearances',
+      'zones',
     ]);
     const questFamilies = ['cast', 'dialogue', 'discoveries', 'flags', 'interactions', 'quests'];
     for (const familyId of questFamilies) {
@@ -230,6 +245,8 @@ describe('quest content family registration', () => {
       'abilities-boot',
       'battle-rules-boot',
       'forms-boot',
+      'glasshouse-exhibits-boot',
+      'habitats-boot',
       'item-economy-boot',
       'items-boot',
       'learnsets-boot',
@@ -238,6 +255,9 @@ describe('quest content family registration', () => {
       'species-boot',
       'type-chart-boot',
       'types-boot',
+      'wild-entries-boot',
+      'zone-appearances-boot',
+      'zones-boot',
     ]);
 
     const source = new DirectoryChunkSource(path.join(outDir, 'chunks'));

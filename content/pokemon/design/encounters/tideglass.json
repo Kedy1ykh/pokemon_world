@@ -1,0 +1,1202 @@
+{
+  "appearances": [
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "pf-0978-droopy",
+      "habitatId": "coast_beach",
+      "id": "pf-0978-droopy-tideglass-archipelago-primary",
+      "level": 38,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.3636,
+      "tierWeight": 30,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "pf-0978-stretchy",
+      "habitatId": "coast_beach",
+      "id": "pf-0978-stretchy-tideglass-archipelago-primary",
+      "level": 38,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.3636,
+      "tierWeight": 30,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "rf-0128-paldean-aqua-breed",
+      "habitatId": "coast_beach",
+      "id": "rf-0128-paldean-aqua-breed-tideglass-archipelago-primary",
+      "level": 45,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.0,
+      "tierWeight": 15,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "rf-0222-galarian",
+      "habitatId": "coral_reef_seafloor",
+      "id": "rf-0222-galarian-tideglass-archipelago-primary",
+      "level": 45,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.0,
+      "tierWeight": 15,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0007",
+      "habitatId": "coast_beach",
+      "id": "sp-0007-tideglass-archipelago-secondary",
+      "level": 38,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.3636,
+      "tierWeight": 30,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0072",
+      "habitatId": "coast_beach",
+      "id": "sp-0072-tideglass-archipelago-secondary",
+      "level": 36,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6129,
+      "tierWeight": 50,
+      "weatherGate": "storm",
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0079",
+      "habitatId": "cave_water_underground_lake",
+      "id": "sp-0079-tideglass-archipelago-secondary",
+      "level": 38,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.3636,
+      "tierWeight": 30,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0086",
+      "habitatId": "coast_beach",
+      "id": "sp-0086-tideglass-archipelago-secondary",
+      "level": 36,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6129,
+      "tierWeight": 50,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0090",
+      "habitatId": "coral_reef_seafloor",
+      "id": "sp-0090-tideglass-archipelago-primary",
+      "level": 36,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6129,
+      "tierWeight": 50,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0116",
+      "habitatId": "ocean_open_sea",
+      "id": "sp-0116-tideglass-archipelago-primary",
+      "level": 36,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6129,
+      "tierWeight": 50,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0120",
+      "habitatId": "coral_reef_seafloor",
+      "id": "sp-0120-tideglass-archipelago-primary",
+      "level": 36,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6129,
+      "tierWeight": 50,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0131",
+      "habitatId": "coast_beach",
+      "id": "sp-0131-tideglass-archipelago-secondary",
+      "level": 38,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.3636,
+      "tierWeight": 30,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0138",
+      "habitatId": "cave_water_underground_lake",
+      "id": "sp-0138-tideglass-archipelago-primary",
+      "level": 38,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.3636,
+      "tierWeight": 30,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0140",
+      "habitatId": "cave_water_underground_lake",
+      "id": "sp-0140-tideglass-archipelago-primary",
+      "level": 38,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.3636,
+      "tierWeight": 30,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 1,
+        "min": 1
+      },
+      "entryId": "sp-0147",
+      "habitatId": "cave_water_underground_lake",
+      "id": "sp-0147-tideglass-archipelago-primary",
+      "level": 46,
+      "placement": "primary",
+      "rarity": "very_rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 5,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0170",
+      "habitatId": "ocean_open_sea",
+      "id": "sp-0170-tideglass-archipelago-primary",
+      "level": 36,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6129,
+      "tierWeight": 50,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0209",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0209-tideglass-archipelago-secondary",
+      "level": 36,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6129,
+      "tierWeight": 50,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0211",
+      "habitatId": "coast_beach",
+      "id": "sp-0211-tideglass-archipelago-secondary",
+      "level": 38,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.3636,
+      "tierWeight": 30,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0222",
+      "habitatId": "coral_reef_seafloor",
+      "id": "sp-0222-tideglass-archipelago-primary",
+      "level": 38,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.3636,
+      "tierWeight": 30,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0223",
+      "habitatId": "ocean_open_sea",
+      "id": "sp-0223-tideglass-archipelago-primary",
+      "level": 36,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6129,
+      "tierWeight": 50,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0258",
+      "habitatId": "cave_water_underground_lake",
+      "id": "sp-0258-tideglass-archipelago-secondary",
+      "level": 45,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.0,
+      "tierWeight": 15,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0280",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0280-tideglass-archipelago-secondary",
+      "level": 36,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6129,
+      "tierWeight": 50,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0318",
+      "habitatId": "ocean_open_sea",
+      "id": "sp-0318-tideglass-archipelago-primary",
+      "level": 36,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6129,
+      "tierWeight": 50,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0345",
+      "habitatId": "cave_water_underground_lake",
+      "id": "sp-0345-tideglass-archipelago-primary",
+      "level": 38,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.3636,
+      "tierWeight": 30,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0366",
+      "habitatId": "coral_reef_seafloor",
+      "id": "sp-0366-tideglass-archipelago-primary",
+      "level": 36,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6129,
+      "tierWeight": 50,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0369",
+      "habitatId": "coral_reef_seafloor",
+      "id": "sp-0369-tideglass-archipelago-primary",
+      "level": 45,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.0,
+      "tierWeight": 15,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0370",
+      "habitatId": "coral_reef_seafloor",
+      "id": "sp-0370-tideglass-archipelago-primary",
+      "level": 36,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6129,
+      "tierWeight": 50,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0393",
+      "habitatId": "ocean_open_sea",
+      "id": "sp-0393-tideglass-archipelago-primary",
+      "level": 38,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.3636,
+      "tierWeight": 30,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0418",
+      "habitatId": "ocean_open_sea",
+      "id": "sp-0418-tideglass-archipelago-primary",
+      "level": 36,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6129,
+      "tierWeight": 50,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0422",
+      "habitatId": "ocean_open_sea",
+      "id": "sp-0422-tideglass-archipelago-primary",
+      "level": 36,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6129,
+      "tierWeight": 50,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0439",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0439-tideglass-archipelago-secondary",
+      "level": 38,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.3636,
+      "tierWeight": 30,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0442",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0442-tideglass-archipelago-secondary",
+      "level": 45,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.0,
+      "tierWeight": 15,
+      "timeGate": "night",
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0456",
+      "habitatId": "ocean_open_sea",
+      "id": "sp-0456-tideglass-archipelago-primary",
+      "level": 36,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6129,
+      "tierWeight": 50,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0458",
+      "habitatId": "ocean_open_sea",
+      "id": "sp-0458-tideglass-archipelago-primary",
+      "level": 45,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.0,
+      "tierWeight": 15,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0501",
+      "habitatId": "ocean_open_sea",
+      "id": "sp-0501-tideglass-archipelago-primary",
+      "level": 38,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.3636,
+      "tierWeight": 30,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0509",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0509-tideglass-archipelago-secondary",
+      "level": 36,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6129,
+      "tierWeight": 50,
+      "timeGate": "night",
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0515",
+      "habitatId": "ocean_open_sea",
+      "id": "sp-0515-tideglass-archipelago-secondary",
+      "level": 36,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6129,
+      "tierWeight": 50,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0535",
+      "habitatId": "ocean_open_sea",
+      "id": "sp-0535-tideglass-archipelago-secondary",
+      "level": 36,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6129,
+      "tierWeight": 50,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 1,
+        "min": 1
+      },
+      "entryId": "sp-0550",
+      "habitatId": "ocean_open_sea",
+      "id": "sp-0550-tideglass-archipelago-secondary",
+      "level": 46,
+      "placement": "secondary",
+      "rarity": "very_rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 5,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0564",
+      "habitatId": "cave_water_underground_lake",
+      "id": "sp-0564-tideglass-archipelago-primary",
+      "level": 45,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.0,
+      "tierWeight": 15,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0570",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0570-tideglass-archipelago-secondary",
+      "level": 45,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.0,
+      "tierWeight": 15,
+      "timeGate": "night",
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0580",
+      "habitatId": "coast_beach",
+      "id": "sp-0580-tideglass-archipelago-primary",
+      "level": 36,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6129,
+      "tierWeight": 50,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0594",
+      "habitatId": "coast_beach",
+      "id": "sp-0594-tideglass-archipelago-secondary",
+      "level": 38,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.3636,
+      "tierWeight": 30,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0656",
+      "habitatId": "ocean_open_sea",
+      "id": "sp-0656-tideglass-archipelago-secondary",
+      "level": 45,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.0,
+      "tierWeight": 15,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0686",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0686-tideglass-archipelago-primary",
+      "level": 36,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6129,
+      "tierWeight": 50,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0688",
+      "habitatId": "coral_reef_seafloor",
+      "id": "sp-0688-tideglass-archipelago-primary",
+      "level": 36,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6129,
+      "tierWeight": 50,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0692",
+      "habitatId": "coast_beach",
+      "id": "sp-0692-tideglass-archipelago-secondary",
+      "level": 36,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6129,
+      "tierWeight": 50,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0728",
+      "habitatId": "ocean_open_sea",
+      "id": "sp-0728-tideglass-archipelago-secondary",
+      "level": 45,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.0,
+      "tierWeight": 15,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0746",
+      "habitatId": "ocean_open_sea",
+      "id": "sp-0746-tideglass-archipelago-secondary",
+      "level": 38,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.3636,
+      "tierWeight": 30,
+      "weatherGate": "storm",
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0769",
+      "habitatId": "coast_beach",
+      "id": "sp-0769-tideglass-archipelago-primary",
+      "level": 36,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6129,
+      "tierWeight": 50,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0771",
+      "habitatId": "coast_beach",
+      "id": "sp-0771-tideglass-archipelago-secondary",
+      "level": 38,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.3636,
+      "tierWeight": 30,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0778",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0778-tideglass-archipelago-secondary",
+      "level": 45,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.0,
+      "tierWeight": 15,
+      "timeGate": "night",
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0779",
+      "habitatId": "coral_reef_seafloor",
+      "id": "sp-0779-tideglass-archipelago-primary",
+      "level": 38,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.3636,
+      "tierWeight": 30,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 1,
+        "min": 1
+      },
+      "entryId": "sp-0781",
+      "habitatId": "coral_reef_seafloor",
+      "id": "sp-0781-tideglass-archipelago-primary",
+      "level": 46,
+      "placement": "primary",
+      "rarity": "very_rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 5,
+      "weatherGate": "storm",
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0816",
+      "habitatId": "ocean_open_sea",
+      "id": "sp-0816-tideglass-archipelago-secondary",
+      "level": 45,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.0,
+      "tierWeight": 15,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0827",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0827-tideglass-archipelago-secondary",
+      "level": 36,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6129,
+      "tierWeight": 50,
+      "timeGate": "night",
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0833",
+      "habitatId": "coast_beach",
+      "id": "sp-0833-tideglass-archipelago-secondary",
+      "level": 36,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6129,
+      "tierWeight": 50,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0835",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0835-tideglass-archipelago-secondary",
+      "level": 36,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6129,
+      "tierWeight": 50,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0845",
+      "habitatId": "coast_beach",
+      "id": "sp-0845-tideglass-archipelago-primary",
+      "level": 45,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.0,
+      "tierWeight": 15,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0846",
+      "habitatId": "ocean_open_sea",
+      "id": "sp-0846-tideglass-archipelago-secondary",
+      "level": 36,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6129,
+      "tierWeight": 50,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0852",
+      "habitatId": "coast_beach",
+      "id": "sp-0852-tideglass-archipelago-primary",
+      "level": 36,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6129,
+      "tierWeight": 50,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0859",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0859-tideglass-archipelago-secondary",
+      "level": 36,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6129,
+      "tierWeight": 50,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0877",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0877-tideglass-archipelago-secondary",
+      "level": 38,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.3636,
+      "tierWeight": 30,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0882",
+      "habitatId": "cave_water_underground_lake",
+      "id": "sp-0882-tideglass-archipelago-primary",
+      "level": 45,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.0,
+      "tierWeight": 15,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0912",
+      "habitatId": "ocean_open_sea",
+      "id": "sp-0912-tideglass-archipelago-secondary",
+      "level": 45,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.0,
+      "tierWeight": 15,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0926",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0926-tideglass-archipelago-secondary",
+      "level": 38,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.3636,
+      "tierWeight": 30,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0960",
+      "habitatId": "coast_beach",
+      "id": "sp-0960-tideglass-archipelago-secondary",
+      "level": 36,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6129,
+      "tierWeight": 50,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0963",
+      "habitatId": "ocean_open_sea",
+      "id": "sp-0963-tideglass-archipelago-secondary",
+      "level": 36,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6129,
+      "tierWeight": 50,
+      "weatherGate": "storm",
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0973",
+      "habitatId": "coast_beach",
+      "id": "sp-0973-tideglass-archipelago-primary",
+      "level": 38,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.3636,
+      "tierWeight": 30,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0976",
+      "habitatId": "ocean_open_sea",
+      "id": "sp-0976-tideglass-archipelago-primary",
+      "level": 38,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.3636,
+      "tierWeight": 30,
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 1,
+        "min": 1
+      },
+      "entryId": "sp-0977",
+      "habitatId": "ocean_open_sea",
+      "id": "sp-0977-tideglass-archipelago-secondary",
+      "level": 46,
+      "placement": "secondary",
+      "rarity": "very_rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 5,
+      "weatherGate": "storm",
+      "zoneId": "tideglass"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0978",
+      "habitatId": "coast_beach",
+      "id": "sp-0978-tideglass-archipelago-primary",
+      "level": 38,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.3636,
+      "tierWeight": 30,
+      "zoneId": "tideglass"
+    }
+  ],
+  "family": "zones",
+  "records": [
+    {
+      "firstHourBelt": false,
+      "habitats": [
+        "cave_cavern_crystal_magnetic",
+        "cave_water_underground_lake",
+        "coast_beach",
+        "coral_reef_seafloor",
+        "ocean_open_sea",
+        "ruins_ancient_sites",
+        "sky_peak_cloud_space",
+        "town_city_port_market"
+      ],
+      "id": "tideglass",
+      "levelBand": {
+        "max": 46,
+        "min": 36
+      },
+      "name": "Tideglass Archipelago",
+      "signatureHabitats": [
+        "cave_water_underground_lake",
+        "coast_beach",
+        "coral_reef_seafloor",
+        "ocean_open_sea",
+        "ruins_ancient_sites"
+      ],
+      "weatherCycle": {
+        "dawn": "clear",
+        "day": "rain",
+        "dusk": "storm",
+        "night": "storm"
+      }
+    }
+  ],
+  "schemaVersion": 1
+}

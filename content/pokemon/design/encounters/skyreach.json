@@ -1,0 +1,1366 @@
+{
+  "appearances": [
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0021",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0021-skyreach-spires-secondary",
+      "level": 48,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1364,
+      "tierWeight": 50,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0056",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "sp-0056-skyreach-spires-secondary",
+      "level": 48,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1364,
+      "tierWeight": 50,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0063",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0063-skyreach-spires-secondary",
+      "level": 48,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1364,
+      "tierWeight": 50,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0066",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "sp-0066-skyreach-spires-secondary",
+      "level": 48,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1364,
+      "tierWeight": 50,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0083",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0083-skyreach-spires-secondary",
+      "level": 50,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 30,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0084",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0084-skyreach-spires-secondary",
+      "level": 50,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 30,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0096",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0096-skyreach-spires-secondary",
+      "level": 50,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 30,
+      "timeGate": "night",
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0108",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0108-skyreach-spires-secondary",
+      "level": 57,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.3636,
+      "tierWeight": 15,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0115",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0115-skyreach-spires-secondary",
+      "level": 57,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.3636,
+      "tierWeight": 15,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0128",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0128-skyreach-spires-secondary",
+      "level": 57,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.3636,
+      "tierWeight": 15,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0142",
+      "habitatId": "sky_peak_cloud_space",
+      "id": "sp-0142-skyreach-spires-primary",
+      "level": 50,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 30,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0161",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0161-skyreach-spires-secondary",
+      "level": 48,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1364,
+      "tierWeight": 50,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0163",
+      "habitatId": "forest",
+      "id": "sp-0163-skyreach-spires-secondary",
+      "level": 48,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1364,
+      "tierWeight": 50,
+      "timeGate": "night",
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0173",
+      "habitatId": "sky_peak_cloud_space",
+      "id": "sp-0173-skyreach-spires-primary",
+      "level": 48,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1364,
+      "tierWeight": 50,
+      "timeGate": "night",
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0177",
+      "habitatId": "sky_peak_cloud_space",
+      "id": "sp-0177-skyreach-spires-primary",
+      "level": 48,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1364,
+      "tierWeight": 50,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0179",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0179-skyreach-spires-secondary",
+      "level": 48,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1364,
+      "tierWeight": 50,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0201",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0201-skyreach-spires-secondary",
+      "level": 48,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1364,
+      "tierWeight": 50,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0203",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0203-skyreach-spires-secondary",
+      "level": 57,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.3636,
+      "tierWeight": 15,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0207",
+      "habitatId": "sky_peak_cloud_space",
+      "id": "sp-0207-skyreach-spires-secondary",
+      "level": 50,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 30,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0213",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0213-skyreach-spires-secondary",
+      "level": 48,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1364,
+      "tierWeight": 50,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0215",
+      "habitatId": "forest",
+      "id": "sp-0215-skyreach-spires-secondary",
+      "level": 50,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 30,
+      "timeGate": "night",
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0216",
+      "habitatId": "forest",
+      "id": "sp-0216-skyreach-spires-secondary",
+      "level": 48,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1364,
+      "tierWeight": 50,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0227",
+      "habitatId": "sky_peak_cloud_space",
+      "id": "sp-0227-skyreach-spires-primary",
+      "level": 57,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.3636,
+      "tierWeight": 15,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0240",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0240-skyreach-spires-secondary",
+      "level": 50,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 30,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0241",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0241-skyreach-spires-secondary",
+      "level": 57,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.3636,
+      "tierWeight": 15,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0263",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0263-skyreach-spires-secondary",
+      "level": 48,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1364,
+      "tierWeight": 50,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0276",
+      "habitatId": "sky_peak_cloud_space",
+      "id": "sp-0276-skyreach-spires-primary",
+      "level": 48,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1364,
+      "tierWeight": 50,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0278",
+      "habitatId": "sky_peak_cloud_space",
+      "id": "sp-0278-skyreach-spires-primary",
+      "level": 48,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1364,
+      "tierWeight": 50,
+      "weatherGate": "wind",
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0280",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0280-skyreach-spires-secondary",
+      "level": 48,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1364,
+      "tierWeight": 50,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0296",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "sp-0296-skyreach-spires-secondary",
+      "level": 48,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1364,
+      "tierWeight": 50,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0304",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0304-skyreach-spires-secondary",
+      "level": 48,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1364,
+      "tierWeight": 50,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0307",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "sp-0307-skyreach-spires-secondary",
+      "level": 48,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1364,
+      "tierWeight": 50,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0309",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0309-skyreach-spires-secondary",
+      "level": 57,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.3636,
+      "tierWeight": 15,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0325",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0325-skyreach-spires-secondary",
+      "level": 48,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1364,
+      "tierWeight": 50,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0327",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0327-skyreach-spires-secondary",
+      "level": 48,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1364,
+      "tierWeight": 50,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0333",
+      "habitatId": "sky_peak_cloud_space",
+      "id": "sp-0333-skyreach-spires-primary",
+      "level": 48,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1364,
+      "tierWeight": 50,
+      "weatherGate": "cloud_sea",
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0335",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0335-skyreach-spires-secondary",
+      "level": 57,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.3636,
+      "tierWeight": 15,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0337",
+      "habitatId": "sky_peak_cloud_space",
+      "id": "sp-0337-skyreach-spires-primary",
+      "level": 50,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 30,
+      "timeGate": "night",
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0338",
+      "habitatId": "sky_peak_cloud_space",
+      "id": "sp-0338-skyreach-spires-primary",
+      "level": 50,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 30,
+      "timeGate": "day",
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0343",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "sp-0343-skyreach-spires-secondary",
+      "level": 48,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1364,
+      "tierWeight": 50,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0351",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0351-skyreach-spires-primary",
+      "level": 50,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 30,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0360",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0360-skyreach-spires-secondary",
+      "level": 50,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 30,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 1,
+        "min": 1
+      },
+      "entryId": "sp-0371",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "sp-0371-skyreach-spires-secondary",
+      "level": 58,
+      "placement": "secondary",
+      "rarity": "very_rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6667,
+      "tierWeight": 5,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0408",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0408-skyreach-spires-secondary",
+      "level": 50,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 30,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0410",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0410-skyreach-spires-secondary",
+      "level": 50,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 30,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0415",
+      "habitatId": "forest",
+      "id": "sp-0415-skyreach-spires-secondary",
+      "level": 50,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 30,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0425",
+      "habitatId": "sky_peak_cloud_space",
+      "id": "sp-0425-skyreach-spires-primary",
+      "level": 50,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 30,
+      "timeGate": "night",
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0433",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0433-skyreach-spires-secondary",
+      "level": 50,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 30,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0436",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0436-skyreach-spires-primary",
+      "level": 48,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1364,
+      "tierWeight": 50,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0438",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "sp-0438-skyreach-spires-secondary",
+      "level": 48,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1364,
+      "tierWeight": 50,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0527",
+      "habitatId": "sky_peak_cloud_space",
+      "id": "sp-0527-skyreach-spires-primary",
+      "level": 48,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1364,
+      "tierWeight": 50,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0561",
+      "habitatId": "sky_peak_cloud_space",
+      "id": "sp-0561-skyreach-spires-primary",
+      "level": 50,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 30,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0566",
+      "habitatId": "sky_peak_cloud_space",
+      "id": "sp-0566-skyreach-spires-primary",
+      "level": 50,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 30,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0574",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0574-skyreach-spires-secondary",
+      "level": 48,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1364,
+      "tierWeight": 50,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0577",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0577-skyreach-spires-secondary",
+      "level": 48,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1364,
+      "tierWeight": 50,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0582",
+      "habitatId": "snowfield_glacier_frozen_lake",
+      "id": "sp-0582-skyreach-spires-secondary",
+      "level": 48,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1364,
+      "tierWeight": 50,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0587",
+      "habitatId": "sky_peak_cloud_space",
+      "id": "sp-0587-skyreach-spires-primary",
+      "level": 48,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1364,
+      "tierWeight": 50,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0602",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0602-skyreach-spires-secondary",
+      "level": 48,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1364,
+      "tierWeight": 50,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0605",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0605-skyreach-spires-primary",
+      "level": 48,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1364,
+      "tierWeight": 50,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0627",
+      "habitatId": "sky_peak_cloud_space",
+      "id": "sp-0627-skyreach-spires-primary",
+      "level": 48,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1364,
+      "tierWeight": 50,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0629",
+      "habitatId": "sky_peak_cloud_space",
+      "id": "sp-0629-skyreach-spires-primary",
+      "level": 48,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1364,
+      "tierWeight": 50,
+      "weatherGate": "wind",
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0631",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0631-skyreach-spires-secondary",
+      "level": 48,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1364,
+      "tierWeight": 50,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0677",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0677-skyreach-spires-secondary",
+      "level": 48,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1364,
+      "tierWeight": 50,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0686",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0686-skyreach-spires-secondary",
+      "level": 48,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1364,
+      "tierWeight": 50,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0701",
+      "habitatId": "sky_peak_cloud_space",
+      "id": "sp-0701-skyreach-spires-secondary",
+      "level": 50,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 30,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0712",
+      "habitatId": "snowfield_glacier_frozen_lake",
+      "id": "sp-0712-skyreach-spires-secondary",
+      "level": 48,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1364,
+      "tierWeight": 50,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0714",
+      "habitatId": "sky_peak_cloud_space",
+      "id": "sp-0714-skyreach-spires-primary",
+      "level": 48,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1364,
+      "tierWeight": 50,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0744",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "sp-0744-skyreach-spires-secondary",
+      "level": 48,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1364,
+      "tierWeight": 50,
+      "timeGate": "dusk",
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0774",
+      "habitatId": "sky_peak_cloud_space",
+      "id": "sp-0774-skyreach-spires-primary",
+      "level": 57,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.3636,
+      "tierWeight": 15,
+      "weatherGate": "clear",
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0780",
+      "habitatId": "forest",
+      "id": "sp-0780-skyreach-spires-primary",
+      "level": 50,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 30,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0782",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "sp-0782-skyreach-spires-primary",
+      "level": 57,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.3636,
+      "tierWeight": 15,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0821",
+      "habitatId": "forest",
+      "id": "sp-0821-skyreach-spires-secondary",
+      "level": 48,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1364,
+      "tierWeight": 50,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0872",
+      "habitatId": "forest",
+      "id": "sp-0872-skyreach-spires-secondary",
+      "level": 48,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1364,
+      "tierWeight": 50,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0874",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0874-skyreach-spires-secondary",
+      "level": 50,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 30,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 1,
+        "min": 1
+      },
+      "entryId": "sp-0884",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0884-skyreach-spires-secondary",
+      "level": 58,
+      "placement": "secondary",
+      "rarity": "very_rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6667,
+      "tierWeight": 5,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0935",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0935-skyreach-spires-secondary",
+      "level": 50,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 30,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0940",
+      "habitatId": "sky_peak_cloud_space",
+      "id": "sp-0940-skyreach-spires-primary",
+      "level": 48,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1364,
+      "tierWeight": 50,
+      "weatherGate": "wind",
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0950",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "sp-0950-skyreach-spires-secondary",
+      "level": 50,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 30,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0955",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0955-skyreach-spires-secondary",
+      "level": 50,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 30,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0962",
+      "habitatId": "sky_peak_cloud_space",
+      "id": "sp-0962-skyreach-spires-primary",
+      "level": 57,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.3636,
+      "tierWeight": 15,
+      "weatherGate": "wind",
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0974",
+      "habitatId": "snowfield_glacier_frozen_lake",
+      "id": "sp-0974-skyreach-spires-secondary",
+      "level": 48,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.1364,
+      "tierWeight": 50,
+      "zoneId": "skyreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 1,
+        "min": 1
+      },
+      "entryId": "sp-0996",
+      "habitatId": "snowfield_glacier_frozen_lake",
+      "id": "sp-0996-skyreach-spires-primary",
+      "level": 58,
+      "placement": "primary",
+      "rarity": "very_rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6667,
+      "tierWeight": 5,
+      "zoneId": "skyreach"
+    }
+  ],
+  "family": "zones",
+  "records": [
+    {
+      "firstHourBelt": false,
+      "habitats": [
+        "cave_cavern_crystal_magnetic",
+        "forest",
+        "grassland_prairie_savanna",
+        "lake_pond",
+        "mountain_highlands_canyon_badlands",
+        "ruins_ancient_sites",
+        "sky_peak_cloud_space",
+        "snowfield_glacier_frozen_lake"
+      ],
+      "id": "skyreach",
+      "levelBand": {
+        "max": 58,
+        "min": 48
+      },
+      "name": "Skyreach Spires",
+      "signatureHabitats": [
+        "forest",
+        "mountain_highlands_canyon_badlands",
+        "ruins_ancient_sites",
+        "sky_peak_cloud_space",
+        "snowfield_glacier_frozen_lake"
+      ],
+      "weatherCycle": {
+        "dawn": "cloud_sea",
+        "day": "wind",
+        "dusk": "cloud_sea",
+        "night": "clear"
+      }
+    }
+  ],
+  "schemaVersion": 1
+}

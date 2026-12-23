@@ -1,0 +1,876 @@
+{
+  "appearances": [
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "rf-0077-galarian",
+      "habitatId": "forest",
+      "id": "rf-0077-galarian-glimmerwood-primary",
+      "level": 13,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.5,
+      "tierWeight": 15,
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "rf-0263-galarian",
+      "habitatId": "forest",
+      "id": "rf-0263-galarian-glimmerwood-primary",
+      "level": 8,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1739,
+      "tierWeight": 50,
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "rf-0570-hisuian",
+      "habitatId": "forest",
+      "id": "rf-0570-hisuian-glimmerwood-primary",
+      "level": 13,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.5,
+      "tierWeight": 15,
+      "timeGate": "night",
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0010",
+      "habitatId": "forest",
+      "id": "sp-0010-glimmerwood-primary",
+      "level": 8,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1739,
+      "tierWeight": 50,
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0013",
+      "habitatId": "forest",
+      "id": "sp-0013-glimmerwood-primary",
+      "level": 8,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1739,
+      "tierWeight": 50,
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0016",
+      "habitatId": "forest",
+      "id": "sp-0016-glimmerwood-secondary",
+      "level": 8,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1739,
+      "tierWeight": 50,
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0046",
+      "habitatId": "forest",
+      "id": "sp-0046-glimmerwood-primary",
+      "level": 8,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1739,
+      "tierWeight": 50,
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0048",
+      "habitatId": "forest",
+      "id": "sp-0048-glimmerwood-primary",
+      "level": 8,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1739,
+      "tierWeight": 50,
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0069",
+      "habitatId": "jungle_rainforest_bamboo",
+      "id": "sp-0069-glimmerwood-primary",
+      "level": 8,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1739,
+      "tierWeight": 50,
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0096",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0096-glimmerwood-secondary",
+      "level": 10,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.7647,
+      "tierWeight": 30,
+      "timeGate": "night",
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0102",
+      "habitatId": "forest",
+      "id": "sp-0102-glimmerwood-primary",
+      "level": 10,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.7647,
+      "tierWeight": 30,
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0127",
+      "habitatId": "forest",
+      "id": "sp-0127-glimmerwood-primary",
+      "level": 13,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.5,
+      "tierWeight": 15,
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0165",
+      "habitatId": "forest",
+      "id": "sp-0165-glimmerwood-primary",
+      "level": 8,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1739,
+      "tierWeight": 50,
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0167",
+      "habitatId": "forest",
+      "id": "sp-0167-glimmerwood-primary",
+      "level": 8,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1739,
+      "tierWeight": 50,
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0175",
+      "habitatId": "sacred_grove_ancient_tree",
+      "id": "sp-0175-glimmerwood-primary",
+      "level": 10,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.7647,
+      "tierWeight": 30,
+      "timeGate": "dawn",
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0190",
+      "habitatId": "forest",
+      "id": "sp-0190-glimmerwood-primary",
+      "level": 13,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.5,
+      "tierWeight": 15,
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0193",
+      "habitatId": "forest",
+      "id": "sp-0193-glimmerwood-primary",
+      "level": 13,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.5,
+      "tierWeight": 15,
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 1,
+        "min": 1
+      },
+      "entryId": "sp-0198",
+      "habitatId": "cemetery_haunted_site",
+      "id": "sp-0198-glimmerwood-primary",
+      "level": 14,
+      "placement": "primary",
+      "rarity": "very_rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 5.0,
+      "tierWeight": 5,
+      "timeGate": "night",
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0204",
+      "habitatId": "forest",
+      "id": "sp-0204-glimmerwood-primary",
+      "level": 10,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.7647,
+      "tierWeight": 30,
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0252",
+      "habitatId": "jungle_rainforest_bamboo",
+      "id": "sp-0252-glimmerwood-primary",
+      "level": 13,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.5,
+      "tierWeight": 15,
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0265",
+      "habitatId": "forest",
+      "id": "sp-0265-glimmerwood-primary",
+      "level": 8,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1739,
+      "tierWeight": 50,
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0270",
+      "habitatId": "river_waterfall",
+      "id": "sp-0270-glimmerwood-secondary",
+      "level": 8,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1739,
+      "tierWeight": 50,
+      "weatherGate": "rain",
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0273",
+      "habitatId": "jungle_rainforest_bamboo",
+      "id": "sp-0273-glimmerwood-primary",
+      "level": 8,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1739,
+      "tierWeight": 50,
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0283",
+      "habitatId": "forest",
+      "id": "sp-0283-glimmerwood-secondary",
+      "level": 10,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.7647,
+      "tierWeight": 30,
+      "weatherGate": "rain",
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0285",
+      "habitatId": "forest",
+      "id": "sp-0285-glimmerwood-primary",
+      "level": 8,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1739,
+      "tierWeight": 50,
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0290",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0290-glimmerwood-primary",
+      "level": 8,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1739,
+      "tierWeight": 50,
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0298",
+      "habitatId": "river_waterfall",
+      "id": "sp-0298-glimmerwood-secondary",
+      "level": 10,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.7647,
+      "tierWeight": 30,
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0300",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0300-glimmerwood-secondary",
+      "level": 8,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1739,
+      "tierWeight": 50,
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0313",
+      "habitatId": "flower_meadow_orchard_farmland",
+      "id": "sp-0313-glimmerwood-primary",
+      "level": 10,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.7647,
+      "tierWeight": 30,
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0314",
+      "habitatId": "flower_meadow_orchard_farmland",
+      "id": "sp-0314-glimmerwood-primary",
+      "level": 10,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.7647,
+      "tierWeight": 30,
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0399",
+      "habitatId": "river_waterfall",
+      "id": "sp-0399-glimmerwood-secondary",
+      "level": 8,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1739,
+      "tierWeight": 50,
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0540",
+      "habitatId": "forest",
+      "id": "sp-0540-glimmerwood-primary",
+      "level": 8,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1739,
+      "tierWeight": 50,
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0546",
+      "habitatId": "flower_meadow_orchard_farmland",
+      "id": "sp-0546-glimmerwood-primary",
+      "level": 10,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.7647,
+      "tierWeight": 30,
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0650",
+      "habitatId": "jungle_rainforest_bamboo",
+      "id": "sp-0650-glimmerwood-primary",
+      "level": 13,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.5,
+      "tierWeight": 15,
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0669",
+      "habitatId": "flower_meadow_orchard_farmland",
+      "id": "sp-0669-glimmerwood-secondary",
+      "level": 8,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1739,
+      "tierWeight": 50,
+      "timeGate": "dawn",
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0682",
+      "habitatId": "flower_meadow_orchard_farmland",
+      "id": "sp-0682-glimmerwood-secondary",
+      "level": 8,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1739,
+      "tierWeight": 50,
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0684",
+      "habitatId": "flower_meadow_orchard_farmland",
+      "id": "sp-0684-glimmerwood-secondary",
+      "level": 10,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.7647,
+      "tierWeight": 30,
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0741",
+      "habitatId": "flower_meadow_orchard_farmland",
+      "id": "sp-0741-glimmerwood-secondary",
+      "level": 13,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.5,
+      "tierWeight": 15,
+      "timeGate": "day",
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0742",
+      "habitatId": "flower_meadow_orchard_farmland",
+      "id": "sp-0742-glimmerwood-primary",
+      "level": 10,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.7647,
+      "tierWeight": 30,
+      "timeGate": "day",
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0751",
+      "habitatId": "forest",
+      "id": "sp-0751-glimmerwood-secondary",
+      "level": 10,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.7647,
+      "tierWeight": 30,
+      "weatherGate": "rain",
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0755",
+      "habitatId": "sacred_grove_ancient_tree",
+      "id": "sp-0755-glimmerwood-primary",
+      "level": 10,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.7647,
+      "tierWeight": 30,
+      "weatherGate": "fog",
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0761",
+      "habitatId": "flower_meadow_orchard_farmland",
+      "id": "sp-0761-glimmerwood-primary",
+      "level": 8,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1739,
+      "tierWeight": 50,
+      "timeGate": "day",
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0764",
+      "habitatId": "sacred_grove_ancient_tree",
+      "id": "sp-0764-glimmerwood-secondary",
+      "level": 13,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.5,
+      "tierWeight": 15,
+      "timeGate": "day",
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0767",
+      "habitatId": "forest",
+      "id": "sp-0767-glimmerwood-secondary",
+      "level": 13,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.5,
+      "tierWeight": 15,
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0824",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0824-glimmerwood-primary",
+      "level": 8,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1739,
+      "tierWeight": 50,
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0829",
+      "habitatId": "flower_meadow_orchard_farmland",
+      "id": "sp-0829-glimmerwood-secondary",
+      "level": 10,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.7647,
+      "tierWeight": 30,
+      "timeGate": "day",
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0840",
+      "habitatId": "jungle_rainforest_bamboo",
+      "id": "sp-0840-glimmerwood-primary",
+      "level": 8,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1739,
+      "tierWeight": 50,
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0868",
+      "habitatId": "flower_meadow_orchard_farmland",
+      "id": "sp-0868-glimmerwood-secondary",
+      "level": 10,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.7647,
+      "tierWeight": 30,
+      "timeGate": "dawn",
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0926",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0926-glimmerwood-secondary",
+      "level": 10,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.7647,
+      "tierWeight": 30,
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0928",
+      "habitatId": "flower_meadow_orchard_farmland",
+      "id": "sp-0928-glimmerwood-secondary",
+      "level": 8,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1739,
+      "tierWeight": 50,
+      "timeGate": "day",
+      "zoneId": "glimmerwood"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-1012",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-1012-glimmerwood-primary",
+      "level": 10,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.7647,
+      "tierWeight": 30,
+      "timeGate": "night",
+      "zoneId": "glimmerwood"
+    }
+  ],
+  "family": "zones",
+  "records": [
+    {
+      "firstHourBelt": true,
+      "habitats": [
+        "cave_cavern_crystal_magnetic",
+        "cemetery_haunted_site",
+        "flower_meadow_orchard_farmland",
+        "forest",
+        "jungle_rainforest_bamboo",
+        "river_waterfall",
+        "ruins_ancient_sites",
+        "sacred_grove_ancient_tree",
+        "town_city_port_market"
+      ],
+      "id": "glimmerwood",
+      "levelBand": {
+        "max": 14,
+        "min": 8
+      },
+      "name": "Glimmerwood",
+      "signatureHabitats": [
+        "cave_cavern_crystal_magnetic",
+        "cemetery_haunted_site",
+        "flower_meadow_orchard_farmland",
+        "forest",
+        "jungle_rainforest_bamboo",
+        "ruins_ancient_sites",
+        "sacred_grove_ancient_tree"
+      ],
+      "weatherCycle": {
+        "dawn": "fog",
+        "day": "mist",
+        "dusk": "fog",
+        "night": "rain"
+      }
+    }
+  ],
+  "schemaVersion": 1
+}
