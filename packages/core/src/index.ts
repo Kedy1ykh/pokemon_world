@@ -33,6 +33,7 @@ export {
   type TypeId,
   type TypeRecord,
 } from './content';
+export * from './content/records/quests';
 export {
   ITEM_ECONOMY_FAMILY_ID,
   ITEM_ECONOMY_SHOP_TIERS,

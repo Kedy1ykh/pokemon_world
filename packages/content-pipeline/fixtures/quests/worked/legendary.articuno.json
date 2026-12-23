@@ -1,0 +1,137 @@
+{
+  "id": "legendary.articuno",
+  "kind": "legendary-mythical",
+  "title": "Articuno",
+  "speciesId": "articuno",
+  "journal": {
+    "lead": "The winter guide says the blue wing leads the faithful home through the whiteout, but no one has seen it since the pass began to drip. Three keystones are missing from the ring at the Aurora Spire's foot; the old mark says the far cold carries those who keep faith, not those who demand passage."
+  },
+  "uniqueEncounter": {
+    "speciesId": "articuno",
+    "site": { "lairId": "aurora-spire" },
+    "level": 36,
+    "formChoice": {
+      "groupId": "articuno-form",
+      "options": [
+        { "formKey": "articuno", "flagId": "legendary.articuno.form.base" },
+        { "formKey": "articuno-galarian", "flagId": "legendary.articuno.form.galarian" }
+      ]
+    },
+    "acquisition": "capture"
+  },
+  "leads": [
+    {
+      "id": "winter-guide",
+      "kind": "social",
+      "source": { "interactionId": "frostveil-winter-guide-articuno" }
+    },
+    {
+      "id": "keystone-ring",
+      "kind": "environmental",
+      "source": { "interactionId": "aurora-keystone-ring-articuno" }
+    }
+  ],
+  "beats": [
+    {
+      "id": "whiteout-lead",
+      "role": "lead",
+      "title": "A Wing in the Whiteout",
+      "goal": "Find out why the whiteout has begun to thaw.",
+      "objectives": [
+        {
+          "id": "find-the-guide",
+          "text": "Learn why the whiteout has begun to thaw",
+          "doneWhen": {
+            "any": [
+              { "flag": "world.articuno.winter-guide-heard" },
+              { "flag": "world.articuno.keystone-ring-examined" }
+            ]
+          },
+          "assistHint": "Hear the winter folk's account or examine the keystone ring at the Aurora Spire's foot."
+        }
+      ],
+      "effects": [
+        { "setFlag": "legendary.articuno.lead-complete" }
+      ]
+    },
+    {
+      "id": "whiteout-passage",
+      "role": "trial",
+      "signatureId": "articuno-whiteout-passage",
+      "title": "The Whiteout Passage",
+      "goal": "Recover the three frost-keystones and return them to the ring.",
+      "objectives": [
+        {
+          "id": "recover-keystones",
+          "text": "Recover the frost-keystones",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.articuno.keystone.1",
+                "legendary.articuno.keystone.2",
+                "legendary.articuno.keystone.3"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.articuno.keystone.1",
+              "legendary.articuno.keystone.2",
+              "legendary.articuno.keystone.3"
+            ],
+            "target": 3
+          },
+          "assistHint": "Follow the frost-feathers and the blue light on the wind to each keystone."
+        }
+      ],
+      "effects": [
+        { "setFlag": "legendary.articuno.pass-cleared" }
+      ],
+      "handlerId": "articuno.whiteout-passage"
+    },
+    {
+      "id": "two-roosts",
+      "role": "trial",
+      "title": "The Two Roosts",
+      "goal": "Choose which roost-song reopens the Spire.",
+      "objectives": [
+        {
+          "id": "choose-roost",
+          "text": "Choose the Old Frost or the Far Flight roost",
+          "doneWhen": {
+            "any": [
+              { "flag": "legendary.articuno.form.base" },
+              { "flag": "legendary.articuno.form.galarian" }
+            ]
+          },
+          "assistHint": "At the Spire's threshold, choose the Old Frost or the Far Flight roost."
+        }
+      ],
+      "effects": [
+        { "setFlag": "legendary.articuno.roost-opened" }
+      ],
+      "handlerId": "articuno.two-roosts"
+    },
+    {
+      "id": "long-winter-nave",
+      "role": "confrontation",
+      "title": "The Long-Winter Nave",
+      "goal": "Meet and capture the guide.",
+      "objectives": [
+        {
+          "id": "catch-articuno",
+          "text": "Catch Articuno in the Long-Winter Nave",
+          "doneWhen": {
+            "uniqueSlot": { "speciesId": "articuno", "state": "acquired" }
+          }
+        }
+      ],
+      "effects": [
+        { "acquireUnique": { "speciesId": "articuno" } }
+      ],
+      "handlerId": "articuno.long-winter-nave"
+    }
+  ],
+  "rewards": []
+}
