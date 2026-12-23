@@ -596,6 +596,41 @@
       ],
       "weightKg": 36.6
     },
+    "decidueye-hisui": {
+      "abilitySlots": [
+        {
+          "abilityId": "overgrow",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "scrappy",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:decidueye-hisui",
+        "dex": "dex:decidueye-hisui",
+        "overworld": "overworld:decidueye-hisui"
+      },
+      "baseStats": {
+        "atk": 112,
+        "def": 80,
+        "hp": 88,
+        "spa": 95,
+        "spd": 95,
+        "spe": 60
+      },
+      "key": "decidueye-hisui",
+      "label": "Hisuian Form",
+      "speciesId": "decidueye",
+      "types": [
+        "grass",
+        "fighting"
+      ],
+      "weightKg": 37
+    },
     "dewpider": {
       "abilitySlots": [
         {
@@ -1213,6 +1248,74 @@
       ],
       "weightKg": 25
     },
+    "lycanroc-dusk": {
+      "abilitySlots": [
+        {
+          "abilityId": "tough-claws",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:lycanroc-dusk",
+        "dex": "dex:lycanroc-dusk",
+        "overworld": "overworld:lycanroc-dusk"
+      },
+      "baseStats": {
+        "atk": 117,
+        "def": 65,
+        "hp": 75,
+        "spa": 55,
+        "spd": 65,
+        "spe": 110
+      },
+      "key": "lycanroc-dusk",
+      "label": "Dusk Form",
+      "speciesId": "lycanroc",
+      "types": [
+        "rock"
+      ],
+      "weightKg": 25
+    },
+    "lycanroc-midnight": {
+      "abilitySlots": [
+        {
+          "abilityId": "keen-eye",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "vital-spirit",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "no-guard",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:lycanroc-midnight",
+        "dex": "dex:lycanroc-midnight",
+        "overworld": "overworld:lycanroc-midnight"
+      },
+      "baseStats": {
+        "atk": 115,
+        "def": 75,
+        "hp": 85,
+        "spa": 55,
+        "spd": 75,
+        "spe": 82
+      },
+      "key": "lycanroc-midnight",
+      "label": "Midnight Form",
+      "speciesId": "lycanroc",
+      "types": [
+        "rock"
+      ],
+      "weightKg": 25
+    },
     "magearna": {
       "abilitySlots": [
         {
@@ -1401,6 +1504,36 @@
       ],
       "weightKg": 0.7
     },
+    "mimikyu-busted": {
+      "abilitySlots": [
+        {
+          "abilityId": "disguise",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:mimikyu-busted",
+        "dex": "dex:mimikyu-busted",
+        "overworld": "overworld:mimikyu-busted"
+      },
+      "baseStats": {
+        "atk": 90,
+        "def": 80,
+        "hp": 55,
+        "spa": 50,
+        "spd": 105,
+        "spe": 96
+      },
+      "key": "mimikyu-busted",
+      "label": "Busted Form",
+      "speciesId": "mimikyu",
+      "types": [
+        "ghost",
+        "fairy"
+      ],
+      "weightKg": 0.7
+    },
     "minior": {
       "abilitySlots": [
         {
@@ -1430,6 +1563,36 @@
         "flying"
       ],
       "weightKg": 40
+    },
+    "minior-core": {
+      "abilitySlots": [
+        {
+          "abilityId": "shields-down",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:minior-core",
+        "dex": "dex:minior-core",
+        "overworld": "overworld:minior-core"
+      },
+      "baseStats": {
+        "atk": 100,
+        "def": 60,
+        "hp": 60,
+        "spa": 100,
+        "spd": 60,
+        "spe": 120
+      },
+      "key": "minior-core",
+      "label": "Red Core",
+      "speciesId": "minior",
+      "types": [
+        "rock",
+        "flying"
+      ],
+      "weightKg": 0.3
     },
     "morelull": {
       "abilitySlots": [
@@ -1704,6 +1867,96 @@
       "speciesId": "oricorio",
       "types": [
         "fire",
+        "flying"
+      ],
+      "weightKg": 3.4
+    },
+    "oricorio-pau": {
+      "abilitySlots": [
+        {
+          "abilityId": "dancer",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:oricorio-pau",
+        "dex": "dex:oricorio-pau",
+        "overworld": "overworld:oricorio-pau"
+      },
+      "baseStats": {
+        "atk": 70,
+        "def": 70,
+        "hp": 75,
+        "spa": 98,
+        "spd": 70,
+        "spe": 93
+      },
+      "key": "oricorio-pau",
+      "label": "Pa’u Style",
+      "speciesId": "oricorio",
+      "types": [
+        "psychic",
+        "flying"
+      ],
+      "weightKg": 3.4
+    },
+    "oricorio-pom-pom": {
+      "abilitySlots": [
+        {
+          "abilityId": "dancer",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:oricorio-pom-pom",
+        "dex": "dex:oricorio-pom-pom",
+        "overworld": "overworld:oricorio-pom-pom"
+      },
+      "baseStats": {
+        "atk": 70,
+        "def": 70,
+        "hp": 75,
+        "spa": 98,
+        "spd": 70,
+        "spe": 93
+      },
+      "key": "oricorio-pom-pom",
+      "label": "Pom-Pom Style",
+      "speciesId": "oricorio",
+      "types": [
+        "electric",
+        "flying"
+      ],
+      "weightKg": 3.4
+    },
+    "oricorio-sensu": {
+      "abilitySlots": [
+        {
+          "abilityId": "dancer",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:oricorio-sensu",
+        "dex": "dex:oricorio-sensu",
+        "overworld": "overworld:oricorio-sensu"
+      },
+      "baseStats": {
+        "atk": 70,
+        "def": 70,
+        "hp": 75,
+        "spa": 98,
+        "spd": 70,
+        "spe": 93
+      },
+      "key": "oricorio-sensu",
+      "label": "Sensu Style",
+      "speciesId": "oricorio",
+      "types": [
+        "ghost",
         "flying"
       ],
       "weightKg": 3.4
@@ -2926,6 +3179,35 @@
         "water"
       ],
       "weightKg": 0.3
+    },
+    "wishiwashi-school": {
+      "abilitySlots": [
+        {
+          "abilityId": "schooling",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:wishiwashi-school",
+        "dex": "dex:wishiwashi-school",
+        "overworld": "overworld:wishiwashi-school"
+      },
+      "baseStats": {
+        "atk": 140,
+        "def": 130,
+        "hp": 45,
+        "spa": 140,
+        "spd": 135,
+        "spe": 30
+      },
+      "key": "wishiwashi-school",
+      "label": "School Form",
+      "speciesId": "wishiwashi",
+      "types": [
+        "water"
+      ],
+      "weightKg": 78.6
     },
     "xurkitree": {
       "abilitySlots": [

@@ -101,7 +101,8 @@
       "defaultFormKey": "arcanine",
       "dexNumber": 59,
       "formKeys": [
-        "arcanine"
+        "arcanine",
+        "arcanine-hisui"
       ],
       "genderRatio": {
         "female": 0.25,
@@ -124,7 +125,8 @@
       "defaultFormKey": "articuno",
       "dexNumber": 144,
       "formKeys": [
-        "articuno"
+        "articuno",
+        "articuno-galar"
       ],
       "genderRatio": null,
       "generation": 1,
@@ -489,7 +491,8 @@
       "defaultFormKey": "diglett",
       "dexNumber": 50,
       "formKeys": [
-        "diglett"
+        "diglett",
+        "diglett-alola"
       ],
       "genderRatio": {
         "female": 0.5,
@@ -670,7 +673,8 @@
       "defaultFormKey": "dugtrio",
       "dexNumber": 51,
       "formKeys": [
-        "dugtrio"
+        "dugtrio",
+        "dugtrio-alola"
       ],
       "genderRatio": {
         "female": 0.5,
@@ -762,7 +766,8 @@
       "defaultFormKey": "electrode",
       "dexNumber": 101,
       "formKeys": [
-        "electrode"
+        "electrode",
+        "electrode-hisui"
       ],
       "genderRatio": null,
       "generation": 1,
@@ -805,7 +810,8 @@
       "defaultFormKey": "exeggutor",
       "dexNumber": 103,
       "formKeys": [
-        "exeggutor"
+        "exeggutor",
+        "exeggutor-alola"
       ],
       "genderRatio": {
         "female": 0.5,
@@ -828,7 +834,8 @@
       "defaultFormKey": "farfetchd",
       "dexNumber": 83,
       "formKeys": [
-        "farfetchd"
+        "farfetchd",
+        "farfetchd-galar"
       ],
       "genderRatio": {
         "female": 0.5,
@@ -943,7 +950,8 @@
       "defaultFormKey": "geodude",
       "dexNumber": 74,
       "formKeys": [
-        "geodude"
+        "geodude",
+        "geodude-alola"
       ],
       "genderRatio": {
         "female": 0.5,
@@ -1058,7 +1066,8 @@
       "defaultFormKey": "golem",
       "dexNumber": 76,
       "formKeys": [
-        "golem"
+        "golem",
+        "golem-alola"
       ],
       "genderRatio": {
         "female": 0.5,
@@ -1081,7 +1090,8 @@
       "defaultFormKey": "graveler",
       "dexNumber": 75,
       "formKeys": [
-        "graveler"
+        "graveler",
+        "graveler-alola"
       ],
       "genderRatio": {
         "female": 0.5,
@@ -1104,7 +1114,8 @@
       "defaultFormKey": "grimer",
       "dexNumber": 88,
       "formKeys": [
-        "grimer"
+        "grimer",
+        "grimer-alola"
       ],
       "genderRatio": {
         "female": 0.5,
@@ -1127,7 +1138,8 @@
       "defaultFormKey": "growlithe",
       "dexNumber": 58,
       "formKeys": [
-        "growlithe"
+        "growlithe",
+        "growlithe-hisui"
       ],
       "genderRatio": {
         "female": 0.25,
@@ -1788,7 +1800,8 @@
       "defaultFormKey": "marowak",
       "dexNumber": 105,
       "formKeys": [
-        "marowak"
+        "marowak",
+        "marowak-alola"
       ],
       "genderRatio": {
         "female": 0.5,
@@ -1811,7 +1824,9 @@
       "defaultFormKey": "meowth",
       "dexNumber": 52,
       "formKeys": [
-        "meowth"
+        "meowth",
+        "meowth-alola",
+        "meowth-galar"
       ],
       "genderRatio": {
         "female": 0.5,
@@ -1897,7 +1912,8 @@
       "defaultFormKey": "moltres",
       "dexNumber": 146,
       "formKeys": [
-        "moltres"
+        "moltres",
+        "moltres-galar"
       ],
       "genderRatio": null,
       "generation": 1,
@@ -1917,7 +1933,8 @@
       "defaultFormKey": "mr-mime",
       "dexNumber": 122,
       "formKeys": [
-        "mr-mime"
+        "mr-mime",
+        "mr-mime-galar"
       ],
       "genderRatio": {
         "female": 0.5,
@@ -1940,7 +1957,8 @@
       "defaultFormKey": "muk",
       "dexNumber": 89,
       "formKeys": [
-        "muk"
+        "muk",
+        "muk-alola"
       ],
       "genderRatio": {
         "female": 0.5,
@@ -2101,7 +2119,8 @@
       "defaultFormKey": "ninetales",
       "dexNumber": 38,
       "formKeys": [
-        "ninetales"
+        "ninetales",
+        "ninetales-alola"
       ],
       "genderRatio": {
         "female": 0.75,
@@ -2262,7 +2281,8 @@
       "defaultFormKey": "persian",
       "dexNumber": 53,
       "formKeys": [
-        "persian"
+        "persian",
+        "persian-alola"
       ],
       "genderRatio": {
         "female": 0.5,
@@ -2469,7 +2489,8 @@
       "defaultFormKey": "ponyta",
       "dexNumber": 77,
       "formKeys": [
-        "ponyta"
+        "ponyta",
+        "ponyta-galar"
       ],
       "genderRatio": {
         "female": 0.5,
@@ -2558,7 +2579,8 @@
       "defaultFormKey": "raichu",
       "dexNumber": 26,
       "formKeys": [
-        "raichu"
+        "raichu",
+        "raichu-alola"
       ],
       "genderRatio": {
         "female": 0.5,
@@ -2581,7 +2603,8 @@
       "defaultFormKey": "rapidash",
       "dexNumber": 78,
       "formKeys": [
-        "rapidash"
+        "rapidash",
+        "rapidash-galar"
       ],
       "genderRatio": {
         "female": 0.5,
@@ -2604,7 +2627,8 @@
       "defaultFormKey": "raticate",
       "dexNumber": 20,
       "formKeys": [
-        "raticate"
+        "raticate",
+        "raticate-alola"
       ],
       "genderRatio": {
         "female": 0.5,
@@ -2627,7 +2651,8 @@
       "defaultFormKey": "rattata",
       "dexNumber": 19,
       "formKeys": [
-        "rattata"
+        "rattata",
+        "rattata-alola"
       ],
       "genderRatio": {
         "female": 0.5,
@@ -2696,7 +2721,8 @@
       "defaultFormKey": "sandshrew",
       "dexNumber": 27,
       "formKeys": [
-        "sandshrew"
+        "sandshrew",
+        "sandshrew-alola"
       ],
       "genderRatio": {
         "female": 0.5,
@@ -2719,7 +2745,8 @@
       "defaultFormKey": "sandslash",
       "dexNumber": 28,
       "formKeys": [
-        "sandslash"
+        "sandslash",
+        "sandslash-alola"
       ],
       "genderRatio": {
         "female": 0.5,
@@ -2857,7 +2884,8 @@
       "defaultFormKey": "slowbro",
       "dexNumber": 80,
       "formKeys": [
-        "slowbro"
+        "slowbro",
+        "slowbro-galar"
       ],
       "genderRatio": {
         "female": 0.5,
@@ -2880,7 +2908,8 @@
       "defaultFormKey": "slowpoke",
       "dexNumber": 79,
       "formKeys": [
-        "slowpoke"
+        "slowpoke",
+        "slowpoke-galar"
       ],
       "genderRatio": {
         "female": 0.5,
@@ -3035,7 +3064,10 @@
       "defaultFormKey": "tauros",
       "dexNumber": 128,
       "formKeys": [
-        "tauros"
+        "tauros",
+        "tauros-paldea-aqua-breed",
+        "tauros-paldea-blaze-breed",
+        "tauros-paldea-combat-breed"
       ],
       "genderRatio": {
         "female": 0,
@@ -3242,7 +3274,8 @@
       "defaultFormKey": "voltorb",
       "dexNumber": 100,
       "formKeys": [
-        "voltorb"
+        "voltorb",
+        "voltorb-hisui"
       ],
       "genderRatio": null,
       "generation": 1,
@@ -3262,7 +3295,8 @@
       "defaultFormKey": "vulpix",
       "dexNumber": 37,
       "formKeys": [
-        "vulpix"
+        "vulpix",
+        "vulpix-alola"
       ],
       "genderRatio": {
         "female": 0.75,
@@ -3354,7 +3388,8 @@
       "defaultFormKey": "weezing",
       "dexNumber": 110,
       "formKeys": [
-        "weezing"
+        "weezing",
+        "weezing-galar"
       ],
       "genderRatio": {
         "female": 0.5,
@@ -3400,7 +3435,8 @@
       "defaultFormKey": "zapdos",
       "dexNumber": 145,
       "formKeys": [
-        "zapdos"
+        "zapdos",
+        "zapdos-galar"
       ],
       "genderRatio": null,
       "generation": 1,

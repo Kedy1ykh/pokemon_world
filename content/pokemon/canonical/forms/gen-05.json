@@ -292,6 +292,84 @@
       ],
       "weightKg": 18
     },
+    "basculin-blue-striped": {
+      "abilitySlots": [
+        {
+          "abilityId": "rock-head",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "adaptability",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "mold-breaker",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:basculin-blue-striped",
+        "dex": "dex:basculin-blue-striped",
+        "overworld": "overworld:basculin-blue-striped"
+      },
+      "baseStats": {
+        "atk": 92,
+        "def": 65,
+        "hp": 70,
+        "spa": 80,
+        "spd": 55,
+        "spe": 98
+      },
+      "key": "basculin-blue-striped",
+      "label": "Blue-Striped Form",
+      "speciesId": "basculin",
+      "types": [
+        "water"
+      ],
+      "weightKg": 18
+    },
+    "basculin-white-striped": {
+      "abilitySlots": [
+        {
+          "abilityId": "rattled",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "adaptability",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "mold-breaker",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:basculin-white-striped",
+        "dex": "dex:basculin-white-striped",
+        "overworld": "overworld:basculin-white-striped"
+      },
+      "baseStats": {
+        "atk": 92,
+        "def": 65,
+        "hp": 70,
+        "spa": 80,
+        "spd": 55,
+        "spe": 98
+      },
+      "key": "basculin-white-striped",
+      "label": "White-Striped Form",
+      "speciesId": "basculin",
+      "types": [
+        "water"
+      ],
+      "weightKg": 18
+    },
     "beartic": {
       "abilitySlots": [
         {
@@ -566,6 +644,46 @@
         "flying"
       ],
       "weightKg": 41
+    },
+    "braviary-hisui": {
+      "abilitySlots": [
+        {
+          "abilityId": "keen-eye",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "sheer-force",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "tinted-lens",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:braviary-hisui",
+        "dex": "dex:braviary-hisui",
+        "overworld": "overworld:braviary-hisui"
+      },
+      "baseStats": {
+        "atk": 83,
+        "def": 70,
+        "hp": 110,
+        "spa": 112,
+        "spd": 70,
+        "spe": 65
+      },
+      "key": "braviary-hisui",
+      "label": "Hisuian Form",
+      "speciesId": "braviary",
+      "types": [
+        "psychic",
+        "flying"
+      ],
+      "weightKg": 43.4
     },
     "carracosta": {
       "abilitySlots": [
@@ -966,6 +1084,110 @@
       ],
       "weightKg": 92.9
     },
+    "darmanitan-galar": {
+      "abilitySlots": [
+        {
+          "abilityId": "gorilla-tactics",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "zen-mode",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:darmanitan-galar",
+        "dex": "dex:darmanitan-galar",
+        "overworld": "overworld:darmanitan-galar"
+      },
+      "baseStats": {
+        "atk": 140,
+        "def": 55,
+        "hp": 105,
+        "spa": 30,
+        "spd": 55,
+        "spe": 95
+      },
+      "key": "darmanitan-galar",
+      "label": "Galarian Form",
+      "speciesId": "darmanitan",
+      "types": [
+        "ice"
+      ],
+      "weightKg": 120
+    },
+    "darmanitan-galar-zen": {
+      "abilitySlots": [
+        {
+          "abilityId": "gorilla-tactics",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "zen-mode",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:darmanitan-galar-zen",
+        "dex": "dex:darmanitan-galar-zen",
+        "overworld": "overworld:darmanitan-galar-zen"
+      },
+      "baseStats": {
+        "atk": 160,
+        "def": 55,
+        "hp": 105,
+        "spa": 30,
+        "spd": 55,
+        "spe": 135
+      },
+      "key": "darmanitan-galar-zen",
+      "label": "Zen Mode",
+      "speciesId": "darmanitan",
+      "types": [
+        "ice",
+        "fire"
+      ],
+      "weightKg": 120
+    },
+    "darmanitan-zen": {
+      "abilitySlots": [
+        {
+          "abilityId": "sheer-force",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "zen-mode",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:darmanitan-zen",
+        "dex": "dex:darmanitan-zen",
+        "overworld": "overworld:darmanitan-zen"
+      },
+      "baseStats": {
+        "atk": 30,
+        "def": 105,
+        "hp": 105,
+        "spa": 140,
+        "spd": 105,
+        "spe": 55
+      },
+      "key": "darmanitan-zen",
+      "label": "Zen Mode",
+      "speciesId": "darmanitan",
+      "types": [
+        "fire",
+        "psychic"
+      ],
+      "weightKg": 92.9
+    },
     "darumaka": {
       "abilitySlots": [
         {
@@ -999,6 +1221,40 @@
         "fire"
       ],
       "weightKg": 37.5
+    },
+    "darumaka-galar": {
+      "abilitySlots": [
+        {
+          "abilityId": "hustle",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "inner-focus",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:darumaka-galar",
+        "dex": "dex:darumaka-galar",
+        "overworld": "overworld:darumaka-galar"
+      },
+      "baseStats": {
+        "atk": 90,
+        "def": 45,
+        "hp": 70,
+        "spa": 15,
+        "spd": 45,
+        "spe": 50
+      },
+      "key": "darumaka-galar",
+      "label": "Galarian Form",
+      "speciesId": "darumaka",
+      "types": [
+        "ice"
+      ],
+      "weightKg": 40
     },
     "deerling": {
       "abilitySlots": [
@@ -2749,6 +3005,36 @@
       ],
       "weightKg": 68
     },
+    "landorus-therian": {
+      "abilitySlots": [
+        {
+          "abilityId": "intimidate",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:landorus-therian",
+        "dex": "dex:landorus-therian",
+        "overworld": "overworld:landorus-therian"
+      },
+      "baseStats": {
+        "atk": 145,
+        "def": 90,
+        "hp": 89,
+        "spa": 105,
+        "spd": 80,
+        "spe": 91
+      },
+      "key": "landorus-therian",
+      "label": "Therian Forme",
+      "speciesId": "landorus",
+      "types": [
+        "ground",
+        "flying"
+      ],
+      "weightKg": 68
+    },
     "larvesta": {
       "abilitySlots": [
         {
@@ -2901,6 +3187,46 @@
         "grass"
       ],
       "weightKg": 16.3
+    },
+    "lilligant-hisui": {
+      "abilitySlots": [
+        {
+          "abilityId": "chlorophyll",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "hustle",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "leaf-guard",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:lilligant-hisui",
+        "dex": "dex:lilligant-hisui",
+        "overworld": "overworld:lilligant-hisui"
+      },
+      "baseStats": {
+        "atk": 105,
+        "def": 75,
+        "hp": 70,
+        "spa": 50,
+        "spd": 75,
+        "spe": 105
+      },
+      "key": "lilligant-hisui",
+      "label": "Hisuian Form",
+      "speciesId": "lilligant",
+      "types": [
+        "grass",
+        "fighting"
+      ],
+      "weightKg": 19.2
     },
     "lillipup": {
       "abilitySlots": [
@@ -3087,6 +3413,36 @@
       "types": [
         "normal",
         "psychic"
+      ],
+      "weightKg": 6.5
+    },
+    "meloetta-pirouette": {
+      "abilitySlots": [
+        {
+          "abilityId": "serene-grace",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:meloetta-pirouette",
+        "dex": "dex:meloetta-pirouette",
+        "overworld": "overworld:meloetta-pirouette"
+      },
+      "baseStats": {
+        "atk": 128,
+        "def": 90,
+        "hp": 100,
+        "spa": 77,
+        "spd": 77,
+        "spe": 128
+      },
+      "key": "meloetta-pirouette",
+      "label": "Pirouette Forme",
+      "speciesId": "meloetta",
+      "types": [
+        "normal",
+        "fighting"
       ],
       "weightKg": 6.5
     },
@@ -3875,6 +4231,41 @@
       ],
       "weightKg": 94.6
     },
+    "samurott-hisui": {
+      "abilitySlots": [
+        {
+          "abilityId": "torrent",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "sharpness",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:samurott-hisui",
+        "dex": "dex:samurott-hisui",
+        "overworld": "overworld:samurott-hisui"
+      },
+      "baseStats": {
+        "atk": 108,
+        "def": 80,
+        "hp": 90,
+        "spa": 100,
+        "spd": 65,
+        "spe": 85
+      },
+      "key": "samurott-hisui",
+      "label": "Hisuian Form",
+      "speciesId": "samurott",
+      "types": [
+        "water",
+        "dark"
+      ],
+      "weightKg": 58.2
+    },
     "sandile": {
       "abilitySlots": [
         {
@@ -4595,6 +4986,36 @@
       ],
       "weightKg": 11
     },
+    "stunfisk-galar": {
+      "abilitySlots": [
+        {
+          "abilityId": "mimicry",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:stunfisk-galar",
+        "dex": "dex:stunfisk-galar",
+        "overworld": "overworld:stunfisk-galar"
+      },
+      "baseStats": {
+        "atk": 81,
+        "def": 99,
+        "hp": 109,
+        "spa": 66,
+        "spd": 84,
+        "spe": 32
+      },
+      "key": "stunfisk-galar",
+      "label": "Galarian Form",
+      "speciesId": "stunfisk",
+      "types": [
+        "ground",
+        "steel"
+      ],
+      "weightKg": 20.5
+    },
     "swadloon": {
       "abilitySlots": [
         {
@@ -4853,6 +5274,36 @@
       ],
       "weightKg": 61
     },
+    "thundurus-therian": {
+      "abilitySlots": [
+        {
+          "abilityId": "volt-absorb",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:thundurus-therian",
+        "dex": "dex:thundurus-therian",
+        "overworld": "overworld:thundurus-therian"
+      },
+      "baseStats": {
+        "atk": 105,
+        "def": 70,
+        "hp": 79,
+        "spa": 145,
+        "spd": 80,
+        "spe": 101
+      },
+      "key": "thundurus-therian",
+      "label": "Therian Forme",
+      "speciesId": "thundurus",
+      "types": [
+        "electric",
+        "flying"
+      ],
+      "weightKg": 61
+    },
     "timburr": {
       "abilitySlots": [
         {
@@ -4960,6 +5411,35 @@
       },
       "key": "tornadus",
       "label": "Tornadus",
+      "speciesId": "tornadus",
+      "types": [
+        "flying"
+      ],
+      "weightKg": 63
+    },
+    "tornadus-therian": {
+      "abilitySlots": [
+        {
+          "abilityId": "regenerator",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:tornadus-therian",
+        "dex": "dex:tornadus-therian",
+        "overworld": "overworld:tornadus-therian"
+      },
+      "baseStats": {
+        "atk": 100,
+        "def": 80,
+        "hp": 79,
+        "spa": 110,
+        "spd": 90,
+        "spe": 121
+      },
+      "key": "tornadus-therian",
+      "label": "Therian Forme",
       "speciesId": "tornadus",
       "types": [
         "flying"
@@ -5633,6 +6113,36 @@
       ],
       "weightKg": 1.5
     },
+    "yamask-galar": {
+      "abilitySlots": [
+        {
+          "abilityId": "wandering-spirit",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:yamask-galar",
+        "dex": "dex:yamask-galar",
+        "overworld": "overworld:yamask-galar"
+      },
+      "baseStats": {
+        "atk": 55,
+        "def": 85,
+        "hp": 38,
+        "spa": 30,
+        "spd": 65,
+        "spe": 30
+      },
+      "key": "yamask-galar",
+      "label": "Galarian Form",
+      "speciesId": "yamask",
+      "types": [
+        "ground",
+        "ghost"
+      ],
+      "weightKg": 1.5
+    },
     "zebstrika": {
       "abilitySlots": [
         {
@@ -5731,6 +6241,36 @@
       ],
       "weightKg": 81.1
     },
+    "zoroark-hisui": {
+      "abilitySlots": [
+        {
+          "abilityId": "illusion",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:zoroark-hisui",
+        "dex": "dex:zoroark-hisui",
+        "overworld": "overworld:zoroark-hisui"
+      },
+      "baseStats": {
+        "atk": 100,
+        "def": 60,
+        "hp": 55,
+        "spa": 125,
+        "spd": 60,
+        "spe": 110
+      },
+      "key": "zoroark-hisui",
+      "label": "Hisuian Form",
+      "speciesId": "zoroark",
+      "types": [
+        "normal",
+        "ghost"
+      ],
+      "weightKg": 73
+    },
     "zorua": {
       "abilitySlots": [
         {
@@ -5757,6 +6297,36 @@
       "speciesId": "zorua",
       "types": [
         "dark"
+      ],
+      "weightKg": 12.5
+    },
+    "zorua-hisui": {
+      "abilitySlots": [
+        {
+          "abilityId": "illusion",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:zorua-hisui",
+        "dex": "dex:zorua-hisui",
+        "overworld": "overworld:zorua-hisui"
+      },
+      "baseStats": {
+        "atk": 60,
+        "def": 40,
+        "hp": 35,
+        "spa": 85,
+        "spd": 40,
+        "spe": 70
+      },
+      "key": "zorua-hisui",
+      "label": "Hisuian Form",
+      "speciesId": "zorua",
+      "types": [
+        "normal",
+        "ghost"
       ],
       "weightKg": 12.5
     },

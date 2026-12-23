@@ -460,7 +460,9 @@
       "defaultFormKey": "cramorant",
       "dexNumber": 845,
       "formKeys": [
-        "cramorant"
+        "cramorant",
+        "cramorant-gulping",
+        "cramorant-gorging"
       ],
       "genderRatio": {
         "female": 0.5,
@@ -753,7 +755,8 @@
       "defaultFormKey": "eiscue",
       "dexNumber": 875,
       "formKeys": [
-        "eiscue"
+        "eiscue",
+        "eiscue-noice"
       ],
       "genderRatio": {
         "female": 0.5,
@@ -799,7 +802,8 @@
       "defaultFormKey": "enamorus",
       "dexNumber": 905,
       "formKeys": [
-        "enamorus"
+        "enamorus",
+        "enamorus-therian"
       ],
       "genderRatio": {
         "female": 1,
@@ -1273,7 +1277,8 @@
       "defaultFormKey": "morpeko",
       "dexNumber": 877,
       "formKeys": [
-        "morpeko"
+        "morpeko",
+        "morpeko-hangry"
       ],
       "genderRatio": {
         "female": 0.5,
@@ -1971,7 +1976,8 @@
       "defaultFormKey": "toxtricity",
       "dexNumber": 849,
       "formKeys": [
-        "toxtricity"
+        "toxtricity",
+        "toxtricity-low-key"
       ],
       "genderRatio": {
         "female": 0.5,
@@ -1994,7 +2000,8 @@
       "defaultFormKey": "ursaluna",
       "dexNumber": 901,
       "formKeys": [
-        "ursaluna"
+        "ursaluna",
+        "ursaluna-bloodmoon"
       ],
       "genderRatio": {
         "female": 0.5,
@@ -2017,7 +2024,8 @@
       "defaultFormKey": "urshifu",
       "dexNumber": 892,
       "formKeys": [
-        "urshifu"
+        "urshifu",
+        "urshifu-rapid-strike"
       ],
       "genderRatio": {
         "female": 0.125,
@@ -2109,7 +2117,8 @@
       "defaultFormKey": "zacian",
       "dexNumber": 888,
       "formKeys": [
-        "zacian"
+        "zacian",
+        "zacian-crowned"
       ],
       "genderRatio": null,
       "generation": 8,
@@ -2129,7 +2138,8 @@
       "defaultFormKey": "zamazenta",
       "dexNumber": 889,
       "formKeys": [
-        "zamazenta"
+        "zamazenta",
+        "zamazenta-crowned"
       ],
       "genderRatio": null,
       "generation": 8,

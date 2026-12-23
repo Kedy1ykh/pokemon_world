@@ -2,6 +2,7 @@ import { z } from 'zod';
 import {
   abilityRecordSchema,
   battleRulesSchema,
+  formDesignRuleSchema,
   formRecordSchema,
   itemBallModifiersSchema,
   itemEconomyRecordSchema,
@@ -143,7 +144,13 @@ export const crosswalkSpeciesFileSchema = z.object({
 export const crosswalkFormsFileSchema = z.object({
   schemaVersion: z.literal(CROSSWALK_SCHEMA_VERSION),
   family: z.literal('forms'),
-  records: z.record(z.string().min(1), crosswalkSpeciesEntrySchema),
+  records: z.record(
+    z.string().min(1),
+    z.object({
+      pokeapi: crosswalkPokeapiRecordSchema.optional(),
+      showdown: crosswalkShowdownRecordSchema,
+    }),
+  ),
 });
 
 export const typeAllowlistEntrySchema = z.object({
@@ -212,6 +219,12 @@ export const rosterDesignFileSchema = z.object({
   schemaVersion: z.literal(DESIGN_SCHEMA_VERSION),
   family: z.literal('roster'),
   records: z.array(rosterEntrySchema).min(1),
+});
+
+export const formsDesignFileSchema = z.object({
+  schemaVersion: z.literal(DESIGN_SCHEMA_VERSION),
+  family: z.literal('forms'),
+  records: z.array(formDesignRuleSchema).min(1),
 });
 
 export const battleRulesDesignFileSchema = z.object({
@@ -347,6 +360,7 @@ export type ItemEconomyDesignFile = z.infer<typeof itemEconomyDesignFileSchema>;
 export type MovesDesignFile = z.infer<typeof movesDesignFileSchema>;
 export type AbilitiesDesignFile = z.infer<typeof abilitiesDesignFileSchema>;
 export type RosterDesignFile = z.infer<typeof rosterDesignFileSchema>;
+export type FormsDesignFile = z.infer<typeof formsDesignFileSchema>;
 export type BattleRulesDesignFile = z.infer<typeof battleRulesDesignFileSchema>;
 export type Override = z.infer<typeof overrideSchema>;
 export type OverridesFile = z.infer<typeof overridesFileSchema>;

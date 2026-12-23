@@ -32,6 +32,36 @@
       ],
       "weightKg": 53
     },
+    "aegislash-blade": {
+      "abilitySlots": [
+        {
+          "abilityId": "stance-change",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:aegislash-blade",
+        "dex": "dex:aegislash-blade",
+        "overworld": "overworld:aegislash-blade"
+      },
+      "baseStats": {
+        "atk": 140,
+        "def": 50,
+        "hp": 60,
+        "spa": 140,
+        "spd": 50,
+        "spe": 60
+      },
+      "key": "aegislash-blade",
+      "label": "Blade Forme",
+      "speciesId": "aegislash",
+      "types": [
+        "steel",
+        "ghost"
+      ],
+      "weightKg": 53
+    },
     "amaura": {
       "abilitySlots": [
         {
@@ -174,6 +204,46 @@
         "ice"
       ],
       "weightKg": 505
+    },
+    "avalugg-hisui": {
+      "abilitySlots": [
+        {
+          "abilityId": "strong-jaw",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "ice-body",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "sturdy",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:avalugg-hisui",
+        "dex": "dex:avalugg-hisui",
+        "overworld": "overworld:avalugg-hisui"
+      },
+      "baseStats": {
+        "atk": 127,
+        "def": 184,
+        "hp": 95,
+        "spa": 34,
+        "spd": 36,
+        "spe": 38
+      },
+      "key": "avalugg-hisui",
+      "label": "Hisuian Form",
+      "speciesId": "avalugg",
+      "types": [
+        "ice",
+        "rock"
+      ],
+      "weightKg": 262.4
     },
     "barbaracle": {
       "abilitySlots": [
@@ -1159,6 +1229,46 @@
       ],
       "weightKg": 150.5
     },
+    "goodra-hisui": {
+      "abilitySlots": [
+        {
+          "abilityId": "sap-sipper",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "shell-armor",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "gooey",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:goodra-hisui",
+        "dex": "dex:goodra-hisui",
+        "overworld": "overworld:goodra-hisui"
+      },
+      "baseStats": {
+        "atk": 100,
+        "def": 100,
+        "hp": 80,
+        "spa": 110,
+        "spd": 150,
+        "spe": 60
+      },
+      "key": "goodra-hisui",
+      "label": "Hisuian Form",
+      "speciesId": "goodra",
+      "types": [
+        "steel",
+        "dragon"
+      ],
+      "weightKg": 334.1
+    },
     "goomy": {
       "abilitySlots": [
         {
@@ -1237,6 +1347,126 @@
         "grass"
       ],
       "weightKg": 12.5
+    },
+    "gourgeist-large": {
+      "abilitySlots": [
+        {
+          "abilityId": "pickup",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "frisk",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "insomnia",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:gourgeist-large",
+        "dex": "dex:gourgeist-large",
+        "overworld": "overworld:gourgeist-large"
+      },
+      "baseStats": {
+        "atk": 95,
+        "def": 122,
+        "hp": 75,
+        "spa": 58,
+        "spd": 75,
+        "spe": 69
+      },
+      "key": "gourgeist-large",
+      "label": "Large Size",
+      "speciesId": "gourgeist",
+      "types": [
+        "ghost",
+        "grass"
+      ],
+      "weightKg": 14
+    },
+    "gourgeist-small": {
+      "abilitySlots": [
+        {
+          "abilityId": "pickup",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "frisk",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "insomnia",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:gourgeist-small",
+        "dex": "dex:gourgeist-small",
+        "overworld": "overworld:gourgeist-small"
+      },
+      "baseStats": {
+        "atk": 85,
+        "def": 122,
+        "hp": 55,
+        "spa": 58,
+        "spd": 75,
+        "spe": 99
+      },
+      "key": "gourgeist-small",
+      "label": "Small Size",
+      "speciesId": "gourgeist",
+      "types": [
+        "ghost",
+        "grass"
+      ],
+      "weightKg": 9.5
+    },
+    "gourgeist-super": {
+      "abilitySlots": [
+        {
+          "abilityId": "pickup",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "frisk",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "insomnia",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:gourgeist-super",
+        "dex": "dex:gourgeist-super",
+        "overworld": "overworld:gourgeist-super"
+      },
+      "baseStats": {
+        "atk": 100,
+        "def": 122,
+        "hp": 85,
+        "spa": 58,
+        "spd": 75,
+        "spe": 54
+      },
+      "key": "gourgeist-super",
+      "label": "Super Size",
+      "speciesId": "gourgeist",
+      "types": [
+        "ghost",
+        "grass"
+      ],
+      "weightKg": 39
     },
     "greninja": {
       "abilitySlots": [
@@ -1453,6 +1683,36 @@
       ],
       "weightKg": 9
     },
+    "hoopa-unbound": {
+      "abilitySlots": [
+        {
+          "abilityId": "magician",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:hoopa-unbound",
+        "dex": "dex:hoopa-unbound",
+        "overworld": "overworld:hoopa-unbound"
+      },
+      "baseStats": {
+        "atk": 160,
+        "def": 60,
+        "hp": 80,
+        "spa": 170,
+        "spd": 130,
+        "spe": 80
+      },
+      "key": "hoopa-unbound",
+      "label": "Hoopa Unbound",
+      "speciesId": "hoopa",
+      "types": [
+        "psychic",
+        "dark"
+      ],
+      "weightKg": 490
+    },
     "inkay": {
       "abilitySlots": [
         {
@@ -1638,6 +1898,27 @@
         "spa": 83,
         "spd": 81,
         "spe": 104
+      },
+      "genderOverrides": {
+        "female": {
+          "abilitySlots": [
+            {
+              "abilityId": "keen-eye",
+              "hidden": false,
+              "slot": 1
+            },
+            {
+              "abilityId": "infiltrator",
+              "hidden": false,
+              "slot": 2
+            },
+            {
+              "abilityId": "competitive",
+              "hidden": true,
+              "slot": 3
+            }
+          ]
+        }
       },
       "key": "meowstic",
       "label": "Meowstic",
@@ -1886,6 +2167,126 @@
       ],
       "weightKg": 5
     },
+    "pumpkaboo-large": {
+      "abilitySlots": [
+        {
+          "abilityId": "pickup",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "frisk",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "insomnia",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:pumpkaboo-large",
+        "dex": "dex:pumpkaboo-large",
+        "overworld": "overworld:pumpkaboo-large"
+      },
+      "baseStats": {
+        "atk": 66,
+        "def": 70,
+        "hp": 54,
+        "spa": 44,
+        "spd": 55,
+        "spe": 46
+      },
+      "key": "pumpkaboo-large",
+      "label": "Large Size",
+      "speciesId": "pumpkaboo",
+      "types": [
+        "ghost",
+        "grass"
+      ],
+      "weightKg": 7.5
+    },
+    "pumpkaboo-small": {
+      "abilitySlots": [
+        {
+          "abilityId": "pickup",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "frisk",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "insomnia",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:pumpkaboo-small",
+        "dex": "dex:pumpkaboo-small",
+        "overworld": "overworld:pumpkaboo-small"
+      },
+      "baseStats": {
+        "atk": 66,
+        "def": 70,
+        "hp": 44,
+        "spa": 44,
+        "spd": 55,
+        "spe": 56
+      },
+      "key": "pumpkaboo-small",
+      "label": "Small Size",
+      "speciesId": "pumpkaboo",
+      "types": [
+        "ghost",
+        "grass"
+      ],
+      "weightKg": 3.5
+    },
+    "pumpkaboo-super": {
+      "abilitySlots": [
+        {
+          "abilityId": "pickup",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "frisk",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "insomnia",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:pumpkaboo-super",
+        "dex": "dex:pumpkaboo-super",
+        "overworld": "overworld:pumpkaboo-super"
+      },
+      "baseStats": {
+        "atk": 66,
+        "def": 70,
+        "hp": 59,
+        "spa": 44,
+        "spd": 55,
+        "spe": 41
+      },
+      "key": "pumpkaboo-super",
+      "label": "Super Size",
+      "speciesId": "pumpkaboo",
+      "types": [
+        "ghost",
+        "grass"
+      ],
+      "weightKg": 15
+    },
     "pyroar": {
       "abilitySlots": [
         {
@@ -2111,6 +2512,46 @@
         "dragon"
       ],
       "weightKg": 17.5
+    },
+    "sliggoo-hisui": {
+      "abilitySlots": [
+        {
+          "abilityId": "sap-sipper",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "shell-armor",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "gooey",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:sliggoo-hisui",
+        "dex": "dex:sliggoo-hisui",
+        "overworld": "overworld:sliggoo-hisui"
+      },
+      "baseStats": {
+        "atk": 75,
+        "def": 83,
+        "hp": 58,
+        "spa": 83,
+        "spd": 113,
+        "spe": 40
+      },
+      "key": "sliggoo-hisui",
+      "label": "Hisuian Form",
+      "speciesId": "sliggoo",
+      "types": [
+        "steel",
+        "dragon"
+      ],
+      "weightKg": 68.5
     },
     "slurpuff": {
       "abilitySlots": [
@@ -2585,6 +3026,66 @@
         "ground"
       ],
       "weightKg": 305
+    },
+    "zygarde-10": {
+      "abilitySlots": [
+        {
+          "abilityId": "aura-break",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:zygarde-10",
+        "dex": "dex:zygarde-10",
+        "overworld": "overworld:zygarde-10"
+      },
+      "baseStats": {
+        "atk": 100,
+        "def": 71,
+        "hp": 54,
+        "spa": 61,
+        "spd": 85,
+        "spe": 115
+      },
+      "key": "zygarde-10",
+      "label": "10% Forme",
+      "speciesId": "zygarde",
+      "types": [
+        "dragon",
+        "ground"
+      ],
+      "weightKg": 33.5
+    },
+    "zygarde-complete": {
+      "abilitySlots": [
+        {
+          "abilityId": "power-construct",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:zygarde-complete",
+        "dex": "dex:zygarde-complete",
+        "overworld": "overworld:zygarde-complete"
+      },
+      "baseStats": {
+        "atk": 100,
+        "def": 121,
+        "hp": 216,
+        "spa": 91,
+        "spd": 95,
+        "spe": 85
+      },
+      "key": "zygarde-complete",
+      "label": "Complete Forme",
+      "speciesId": "zygarde",
+      "types": [
+        "dragon",
+        "ground"
+      ],
+      "weightKg": 610
     }
   },
   "schemaVersion": 1

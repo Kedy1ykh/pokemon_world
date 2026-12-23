@@ -891,7 +891,8 @@
       "defaultFormKey": "gimmighoul",
       "dexNumber": 999,
       "formKeys": [
-        "gimmighoul"
+        "gimmighoul",
+        "gimmighoul-roaming"
       ],
       "genderRatio": null,
       "generation": 9,
@@ -1625,7 +1626,10 @@
       "defaultFormKey": "ogerpon",
       "dexNumber": 1017,
       "formKeys": [
-        "ogerpon"
+        "ogerpon",
+        "ogerpon-wellspring-mask",
+        "ogerpon-hearthflame-mask",
+        "ogerpon-cornerstone-mask"
       ],
       "genderRatio": {
         "female": 1,
@@ -1717,7 +1721,8 @@
       "defaultFormKey": "palafin",
       "dexNumber": 964,
       "formKeys": [
-        "palafin"
+        "palafin",
+        "palafin-hero"
       ],
       "genderRatio": {
         "female": 0.5,
@@ -2334,7 +2339,9 @@
       "defaultFormKey": "tatsugiri",
       "dexNumber": 978,
       "formKeys": [
-        "tatsugiri"
+        "tatsugiri",
+        "tatsugiri-droopy",
+        "tatsugiri-stretchy"
       ],
       "genderRatio": {
         "female": 0.5,

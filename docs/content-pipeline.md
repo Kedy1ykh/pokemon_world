@@ -2,7 +2,7 @@
 
 This note records the M0 production pipeline: pinned PokeAPI and Pokémon Showdown snapshots become the generated content that later families build on. It is an implementation note for the M1 implementer, not a new design decision.
 
-M0-02 admitted the base tables: the 18 types, the 18×18 type chart, the 25 natures, and the battle-rules input facts. M0-03 adds the 778 in-scope moves and the shared handler contract. M0-04 adds the 295 in-scope abilities with a handler id or an explicit inert-in-singles marker. M0-05 adds the 1,025 species and their 1,025 default forms. M0-08 adds the 600 items and their item economy. Alternate forms, learnsets, evolutions, and encounters are still out of scope.
+M0-02 admitted the base tables: the 18 types, the 18×18 type chart, the 25 natures, and the battle-rules input facts. M0-03 adds the 778 in-scope moves and the shared handler contract. M0-04 adds the 295 in-scope abilities with a handler id or an explicit inert-in-singles marker. M0-05 adds the 1,025 species and their default forms. M0-06 admits the 118 alternate forms and their design rules, bringing forms to 1,143. M0-08 adds the 600 items and their item economy. Learnsets, evolutions, and encounters are still out of scope.
 
 ## Layers and merge order
 
@@ -15,7 +15,7 @@ One merge order, applied in this sequence:
   - `canonical/moves.json` (778 in-scope moves)
   - `canonical/abilities.json` (295 in-scope abilities)
   - `canonical/species/gen-01.json` … `canonical/species/gen-09.json` (1,025 species, one file per generation)
-  - `canonical/forms/gen-01.json` … `canonical/forms/gen-09.json` (1,025 default forms, one file per generation)
+  - `canonical/forms/gen-01.json` … `canonical/forms/gen-09.json` (1,143 forms: 1,025 default + 58 regional + 41 persistent non-regional + 19 battle, one file per species generation)
   - `canonical/items.json` (600 in-scope items)
   - `crosswalk/types.json`, `crosswalk/natures.json`, `crosswalk/moves.json`, `crosswalk/abilities.json`, `crosswalk/species.json`, `crosswalk/forms.json`, and `crosswalk/items.json` (upstream source ids; never runtime)
    - `rejection-report.json` (out-of-scope upstream content with counts and reasons)
@@ -25,6 +25,7 @@ One merge order, applied in this sequence:
   - `design/moves.json` — the 778-move allowlist with per-move method/coverage flags and the out-of-scope reason catalogue.
   - `design/abilities.json` — the 295-ability allowlist, the ally-only inert-in-singles rulings, and the out-of-scope reason catalogue.
   - `design/roster.json` — the 1,025-species allowlist used as the admission filter at import.
+  - `design/forms.json` — one design rule for every admitted form, including defaults: kind, variant flag, acquisition and switch rules, battle-form base and trigger, and per-save alternative status.
   - `design/items.json` and `design/item-economy.json` — the 600-item allowlist/role table and the 600-row item economy.
    - `design/battle-rules.json` — the accepted battle-rules input facts. Design-only families are merged after overrides and revalidated.
 
@@ -42,7 +43,7 @@ content/pokemon/
   canonical/moves.json                       # generated
   canonical/abilities.json                   # generated
   canonical/species/gen-01.json … gen-09.json # generated
-  canonical/forms/gen-01.json … gen-09.json   # generated
+  canonical/forms/gen-01.json … gen-09.json   # generated, 1,143 forms
   canonical/items.json                       # generated
   crosswalk/types.json                       # generated, never runtime
   crosswalk/natures.json                     # generated, never runtime
@@ -59,6 +60,7 @@ content/pokemon/
   design/moves.json                          # 778-move allowlist + coverage flags + out-of-scope reasons
   design/abilities.json                      # 295-ability allowlist + inert rulings + out-of-scope reasons
   design/roster.json                         # 1,025-species admission allowlist
+  design/forms.json                          # one rule per admitted form
   design/items.json                          # 600-item allowlist + roles + out-of-scope reasons
   design/item-economy.json                   # 600-row item economy
   design/battle-rules.json
@@ -107,12 +109,15 @@ Raw snapshots live at `.cache/upstream/<sourceId>/<repo-relative-path>` and are 
 - **Handler registry.** `ABILITY_HANDLER_DECLARATIONS` in `packages/core/src/content/handlers/abilities.ts` records the implementation milestone (`M2`) for all 281 handler-bearing abilities. Validation fails with `ABILITY-HANDLER-UNREGISTERED` when a canonical ability names an undeclared handler.
 - **Crosswalk.** `crosswalk/abilities.json` maps each game id to `{ pokeapi: { id, identifier }, showdown: { key, num } }`. Upstream identifiers, keys, and numbers never appear in canonical/runtime records.
 
-### Species and default forms
+### Species and forms
 
-- **Admission.** `design/roster.json` lists the 1,025 in-scope species ids. The importer reads the PokeAPI rows `pokemon_species.csv`, `pokemon_species_names.csv`, `pokemon.csv` default rows, `pokemon_stats.csv`, `pokemon_types.csv`, and `pokemon_abilities.csv`, and the Showdown `pokedex.ts`; a species outside the roster is recorded in the rejection report with `ROSTER-OUT-OF-SCOPE`. The importer derives its counts from the roster and pinned sources; validation fixes the 1,025-species and 1,025-default-form contract.
-- **Species record.** `id` is the kebab-case PokeAPI species identifier, with `dexNumber`, English `name`, `generation`, independent `isLegendary` / `isMythical` / `isUltraBeast` / `isParadox` / `isBaby` booleans, `growthRate`, `baseExperience`, `catchRate`, `baseFriendship`, `genderRatio` (a male/female split that sums to one, or `null` when genderless), `defaultFormKey`, and the ordered `formKeys`. The default form key is always the species slug. PokeAPI supplies Legendary, Mythical, and Baby; the 11 Ultra Beasts, 20 non-Legendary Paradox species, and Koraidon/Miraidon are field-level `set` overrides of `isUltraBeast` or `isParadox` in `overrides/species.json`, sourced to Bulbapedia with a retrieval date. Validation fixes the counts at 71 Legendary, 23 Mythical, 11 Ultra Beast, 20 non-Legendary Paradox, 2 Legendary and Paradox, 900 ordinary, and 19 Baby.
-- **Default form record.** `canonical/forms/gen-01.json` … `gen-09.json` carry one record per species, keyed by the game-owned form key (the species slug, even when the PokeAPI default row is named differently such as `darmanitan-standard`). A record carries `key`, `speciesId`, `label`, `types`, `baseStats` (`hp`/`atk`/`def`/`spa`/`spd`/`spe`), `abilitySlots` (`slot`, `abilityId`, `hidden`), `weightKg` (PokeAPI weight / 10), and logical `assetKeys` of the form `battle:<formKey>`, `dex:<formKey>`, and `overworld:<formKey>`. The strict form schema rejects learnset links, gender overrides, alternate-form links, and upstream ids; those arrive in later tickets.
-- **References and crosswalk.** Form types must resolve against the canonical type table and type chart; ability slots must resolve against the 295 canonical abilities. `crosswalk/species.json` maps each species to `{ pokeapi: { id, identifier }, showdown: { key, name } }`, and `crosswalk/forms.json` maps each default form to the PokeAPI default `pokemon.csv` row and the Showdown pokedex key/name. Crosswalk rows resolve exactly one canonical record, and the species crosswalk must agree with the species dex number and slug. Upstream ids never appear in canonical/runtime records.
+- **Admission.** `design/roster.json` lists the 1,025 in-scope species ids and `design/forms.json` lists one rule for every admitted form, including defaults. The importer reads the PokeAPI rows `pokemon_species.csv`, `pokemon_species_names.csv`, `pokemon.csv`, `pokemon_forms.csv`, `pokemon_form_names.csv`, `pokemon_stats.csv`, `pokemon_types.csv`, and `pokemon_abilities.csv`, and the Showdown `pokedex.ts`; a species outside the roster is recorded in the rejection report with `ROSTER-OUT-OF-SCOPE`. Defaults are admitted by the roster; alternates are admitted only when a non-default form rule names them, so the design table, not a hardcoded count, drives the 118 alternates (58 regional, 41 persistent non-regional, 19 battle). Validation fixes 1,025 species and the 1,143-form partition.
+- **Species record.** `id` is the kebab-case PokeAPI species identifier, with `dexNumber`, English `name`, `generation`, independent `isLegendary` / `isMythical` / `isUltraBeast` / `isParadox` / `isBaby` booleans, `growthRate`, `baseExperience`, `catchRate`, `baseFriendship`, `genderRatio` (a male/female split that sums to one, or `null` when genderless), `defaultFormKey`, and the ordered `formKeys`. The default form key is always the species slug. `formKeys` is ordered default first, then admitted alternates in the order they appear in `design/forms.json` (the research matrix order: regional, persistent, battle). PokeAPI supplies Legendary, Mythical, and Baby; the 11 Ultra Beasts, 20 non-Legendary Paradox species, and Koraidon/Miraidon are field-level `set` overrides of `isUltraBeast` or `isParadox` in `overrides/species.json`, sourced to Bulbapedia with a retrieval date. Validation fixes the counts at 71 Legendary, 23 Mythical, 11 Ultra Beast, 20 non-Legendary Paradox, 2 Legendary and Paradox, 900 ordinary, and 19 Baby.
+- **Form record.** `canonical/forms/gen-01.json` … `gen-09.json` carry one record per admitted form, keyed by the game-owned form key (the species slug for defaults, `<speciesSlug>-<formSlug>` for alternates). A record carries `key`, `speciesId`, `label`, `types`, `baseStats` (`hp`/`atk`/`def`/`spa`/`spd`/`spe`), `abilitySlots` (`slot`, `abilityId`, `hidden`), `weightKg` (PokeAPI weight / 10), and logical `assetKeys` of the form `battle:<formKey>`, `dex:<formKey>`, and `overworld:<formKey>`. The strict form schema rejects learnset links, alternate-form links, and upstream ids; `genderOverrides` is the only gender representation (Meowstic, Indeedee, Oinkologne, Basculegion female stats/abilities/types, with a reserved `learnsetId` slot for M0-07). Female forms are not admitted records, and Own Tempo Rockruff is not a form.
+- **Canonical facts and special keys.** PokeAPI provides the facts for 117 of the 118 alternates, including the special key alignments `darmanitan-galar` ↔ PokeAPI `darmanitan-galar-standard`, `minior-core` ↔ PokeAPI `minior-red`, Tauros Paldean breed ids, and `basculin-white-striped`. Cherrim Sunshine has no PokeAPI row and uses the Showdown `Cherrim-Sunshine` entry. Form labels come from the PokeAPI English form name (Showdown name for the Cherrim fallback). The Showdown key is the form key without hyphens except the documented Tauros, Ogerpon mask, and Minior aliases.
+- **Design rules.** `design/forms.json` has one rule per form. `kind` is `default`, `regional`, `persistent`, or `battle`; `variantFlag` is true for the 99 admitted persistent forms (58 regional + 41 persistent non-regional) and false for defaults and battle forms. `acquisition` is `wild`, `evolution`, `quest`, `form-change` (with item ids), or `derived`; `switchRule` is `fixed`, `item` (with item ids), or `none`. Regional forms are fixed. Persistent forms are fixed for wild/evolution outcomes, switchable by the canonical form-change item for form-change forms, and battle forms are derived (`none`, `derived`) with `battleForm: { baseFormKey, trigger: { kind, id } }` and no variant flag. The four per-save alternatives (Galarian Articuno, Zapdos, Moltres and Urshifu Rapid Strike) carry `perSaveAlternative: { alternativeTo }`; base forms carry no variant flag and no form is both branches. Battle triggers resolve to admitted abilities, moves, or items; switch and acquisition items must be admitted form-change items.
+- **Runtime view.** The canonical form files stay rule-free. `content:build` joins each form with its design rule under `design` in the runtime `forms` family, and the loader's `getForm` / `listForms` return that joined record. The design rule is validated before bundling: one rule per form, correct kind partition and variant flags, battle-form base/trigger resolution, per-save alternative consistency, and item references. Form asset keys are shape-checked, unique, owned by their form, and never file URLs; duplicate, dangling, and wrong-partition keys fail. M0 produces no asset files, manifest, or fallback resolution.
+- **References and crosswalk.** Form types must resolve against the canonical type table and type chart; ability slots (including gender overrides) must resolve against the 295 canonical abilities. `crosswalk/species.json` maps each species to `{ pokeapi: { id, identifier }, showdown: { key, name } }`, and `crosswalk/forms.json` maps every form to its PokeAPI row (absent for Cherrim Sunshine) and Showdown key/name. Crosswalk rows resolve exactly one canonical record, and the species crosswalk must agree with the species dex number and slug. Upstream ids never appear in canonical/runtime records.
 
 ### Scope filtering and rejection report
 
@@ -177,6 +182,7 @@ session.listRecordIds('natures');
 
 - `getRecord` remains the generic lookup; the typed base-table lookups wrap the core record schemas.
 - `listRecordIds(familyId)` reads the manifest's family index and is what `listNatures` / `listMoves` / `listAbilities` / `listSpecies` / `listForms` / `getTypeChart` use.
+- `getForm` and `listForms` parse the runtime form view, which is the canonical form record joined with its `design` rule; the canonical files on disk remain rule-free.
 - The loader validates the manifest, verifies each chunk's hash and byte size, resolves dependencies, and fails unknown families/records with `CONTENT-UNKNOWN-FAMILY` / `CONTENT-UNKNOWN-RECORD`. It never scans a directory.
 
 `DirectoryChunkSource` and `MemoryChunkSource` are adapters. The headless core only knows the `ChunkSource` port.
@@ -198,7 +204,7 @@ Stable code families:
 - `SCOPE-REJECTED-MOVE-ADMITTED` — a rejected move appearing in canonical data.
 - `CONTENT-COUNT-ABILITIES`, `ABILITY-*` — the 295-ability count, excluded-ability absence, exactly-one handler/inert declaration, inert/design agreement, and ability handler resolution.
 - `SCOPE-REJECTED-ABILITY-ADMITTED` — a rejected ability appearing in canonical data.
-- `CONTENT-COUNT-SPECIES`, `CONTENT-COUNT-FORMS`, `SPECIES-*`, `FORM-*`, `CANONICAL-GENERATION-MISMATCH` — the 1,025-species and 1,025-default-form counts, classification counts, default-form linkage, form reference resolution, asset-key uniqueness, and generation-file placement.
+- `CONTENT-COUNT-SPECIES`, `CONTENT-COUNT-FORMS`, `SPECIES-*`, `FORM-*`, `CANONICAL-GENERATION-MISMATCH` — the 1,025-species and 1,143-form counts, classification counts, default-form linkage, form reference resolution, asset-key uniqueness and ownership, generation-file placement, form design rules (`FORM-DESIGN-*`, `FORM-COUNT-*`, `FORM-VARIANT-FLAG`, `FORM-ACQUISITION-RULE`, `FORM-SWITCH-RULE`, `FORM-ALTERNATIVE-*`, `FORM-BATTLE-*`, `FORM-CHANGE-ITEM-*`), and the ordered species `formKeys`.
 - `CROSSWALK-SPECIES-MISMATCH` — a species crosswalk row that disagrees with its canonical dex number or slug.
 - `SCOPE-REJECTED-SPECIES-ADMITTED` — a roster-rejected species appearing in canonical data.
 
@@ -213,7 +219,7 @@ The M0-01 walking-skeleton fixture remains at `packages/content-pipeline/fixture
 
 The fixture is **not admitted game content**. Production commands (`fetch`, `import`, `validate`, `content:build`, `build`, `size:check`) never read it. The fixture pipeline still proves generic canonical → override → design layering and the boot/lazy chunk edge for the M0-01 seam tests.
 
-A small pinned base-table cache lives at `packages/content-pipeline/fixtures/upstream-base-tables/` for offline base-table importer tests, a pinned moves source fixture lives at `packages/content-pipeline/fixtures/upstream-moves/` for the moves importer tests, a pinned abilities source fixture lives at `packages/content-pipeline/fixtures/upstream-abilities/` for the combined base-table/moves/abilities importer tests, a pinned species source fixture lives at `packages/content-pipeline/fixtures/upstream-species/` for the species/default-form importer tests, and a pinned items source fixture lives at `packages/content-pipeline/fixtures/upstream-items/` for the items importer tests. All are test-only and are not the production snapshot. The production cache is `.cache/upstream/`.
+A small pinned base-table cache lives at `packages/content-pipeline/fixtures/upstream-base-tables/` for offline base-table importer tests, a pinned moves source fixture lives at `packages/content-pipeline/fixtures/upstream-moves/` for the moves importer tests, a pinned abilities source fixture lives at `packages/content-pipeline/fixtures/upstream-abilities/` for the combined base-table/moves/abilities importer tests, a pinned species source fixture lives at `packages/content-pipeline/fixtures/upstream-species/` for the species, default-form, alternate-form, and gender-override importer tests, and a pinned items source fixture lives at `packages/content-pipeline/fixtures/upstream-items/` for the items importer tests. All are test-only and are not the production snapshot. The production cache is `.cache/upstream/`.
 
 ## Quest and dialogue schema scaffold (M0-12)
 

@@ -11,7 +11,7 @@ import {
   SPECIES_FAMILY_ID,
   abilityRecordSchema,
   battleRulesSchema,
-  formRecordSchema,
+  formRuntimeRecordSchema,
   itemEconomyRecordSchema,
   itemRecordSchema,
   moveRecordSchema,
@@ -23,7 +23,7 @@ import {
   type ChunkSource,
   type ContentRecordCodec,
   type AbilityRecord,
-  type FormRecord,
+  type FormRuntimeRecord,
   type ItemEconomyRecord,
   type ItemRecord,
   type MoveRecord,
@@ -51,8 +51,8 @@ export interface ContentSession {
   getSpecies(id: string): Promise<SpeciesRecord>;
   getSpeciesByDexNumber(dexNumber: number): Promise<SpeciesRecord>;
   listSpecies(): Promise<readonly SpeciesRecord[]>;
-  getForm(key: string): Promise<FormRecord>;
-  listForms(): Promise<readonly FormRecord[]>;
+  getForm(key: string): Promise<FormRuntimeRecord>;
+  listForms(): Promise<readonly FormRuntimeRecord[]>;
   getItem(id: string): Promise<ItemRecord>;
   listItems(): Promise<readonly ItemRecord[]>;
   getItemEconomyRow(itemId: string): Promise<ItemEconomyRecord>;
@@ -130,8 +130,8 @@ export async function openContent(
       return species;
     },
     listSpecies: async () => (await loadSpeciesIndex()).sorted,
-    getForm: (key) => loader.getRecord(FORM_FAMILY_ID, key, formRecordSchema),
-    listForms: () => listFamily(FORM_FAMILY_ID, formRecordSchema),
+    getForm: (key) => loader.getRecord(FORM_FAMILY_ID, key, formRuntimeRecordSchema),
+    listForms: () => listFamily(FORM_FAMILY_ID, formRuntimeRecordSchema),
     getItem: (id) => loader.getRecord(ITEM_FAMILY_ID, id, itemRecordSchema),
     listItems: () => listFamily(ITEM_FAMILY_ID, itemRecordSchema),
     getItemEconomyRow: (itemId) =>

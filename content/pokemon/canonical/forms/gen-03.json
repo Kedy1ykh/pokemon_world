@@ -756,6 +756,93 @@
       ],
       "weightKg": 0.8
     },
+    "castform-rainy": {
+      "abilitySlots": [
+        {
+          "abilityId": "forecast",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:castform-rainy",
+        "dex": "dex:castform-rainy",
+        "overworld": "overworld:castform-rainy"
+      },
+      "baseStats": {
+        "atk": 70,
+        "def": 70,
+        "hp": 70,
+        "spa": 70,
+        "spd": 70,
+        "spe": 70
+      },
+      "key": "castform-rainy",
+      "label": "Rainy Form",
+      "speciesId": "castform",
+      "types": [
+        "water"
+      ],
+      "weightKg": 0.8
+    },
+    "castform-snowy": {
+      "abilitySlots": [
+        {
+          "abilityId": "forecast",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:castform-snowy",
+        "dex": "dex:castform-snowy",
+        "overworld": "overworld:castform-snowy"
+      },
+      "baseStats": {
+        "atk": 70,
+        "def": 70,
+        "hp": 70,
+        "spa": 70,
+        "spd": 70,
+        "spe": 70
+      },
+      "key": "castform-snowy",
+      "label": "Snowy Form",
+      "speciesId": "castform",
+      "types": [
+        "ice"
+      ],
+      "weightKg": 0.8
+    },
+    "castform-sunny": {
+      "abilitySlots": [
+        {
+          "abilityId": "forecast",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:castform-sunny",
+        "dex": "dex:castform-sunny",
+        "overworld": "overworld:castform-sunny"
+      },
+      "baseStats": {
+        "atk": 70,
+        "def": 70,
+        "hp": 70,
+        "spa": 70,
+        "spd": 70,
+        "spe": 70
+      },
+      "key": "castform-sunny",
+      "label": "Sunny Form",
+      "speciesId": "castform",
+      "types": [
+        "fire"
+      ],
+      "weightKg": 0.8
+    },
     "chimecho": {
       "abilitySlots": [
         {
@@ -1060,6 +1147,93 @@
       },
       "key": "deoxys",
       "label": "Deoxys",
+      "speciesId": "deoxys",
+      "types": [
+        "psychic"
+      ],
+      "weightKg": 60.8
+    },
+    "deoxys-attack": {
+      "abilitySlots": [
+        {
+          "abilityId": "pressure",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:deoxys-attack",
+        "dex": "dex:deoxys-attack",
+        "overworld": "overworld:deoxys-attack"
+      },
+      "baseStats": {
+        "atk": 180,
+        "def": 20,
+        "hp": 50,
+        "spa": 180,
+        "spd": 20,
+        "spe": 150
+      },
+      "key": "deoxys-attack",
+      "label": "Attack Forme",
+      "speciesId": "deoxys",
+      "types": [
+        "psychic"
+      ],
+      "weightKg": 60.8
+    },
+    "deoxys-defense": {
+      "abilitySlots": [
+        {
+          "abilityId": "pressure",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:deoxys-defense",
+        "dex": "dex:deoxys-defense",
+        "overworld": "overworld:deoxys-defense"
+      },
+      "baseStats": {
+        "atk": 70,
+        "def": 160,
+        "hp": 50,
+        "spa": 70,
+        "spd": 160,
+        "spe": 90
+      },
+      "key": "deoxys-defense",
+      "label": "Defense Forme",
+      "speciesId": "deoxys",
+      "types": [
+        "psychic"
+      ],
+      "weightKg": 60.8
+    },
+    "deoxys-speed": {
+      "abilitySlots": [
+        {
+          "abilityId": "pressure",
+          "hidden": false,
+          "slot": 1
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:deoxys-speed",
+        "dex": "dex:deoxys-speed",
+        "overworld": "overworld:deoxys-speed"
+      },
+      "baseStats": {
+        "atk": 95,
+        "def": 90,
+        "hp": 50,
+        "spa": 95,
+        "spd": 90,
+        "spe": 180
+      },
+      "key": "deoxys-speed",
+      "label": "Speed Forme",
       "speciesId": "deoxys",
       "types": [
         "psychic"
@@ -1980,6 +2154,46 @@
       "label": "Linoone",
       "speciesId": "linoone",
       "types": [
+        "normal"
+      ],
+      "weightKg": 32.5
+    },
+    "linoone-galar": {
+      "abilitySlots": [
+        {
+          "abilityId": "pickup",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "gluttony",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "quick-feet",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:linoone-galar",
+        "dex": "dex:linoone-galar",
+        "overworld": "overworld:linoone-galar"
+      },
+      "baseStats": {
+        "atk": 70,
+        "def": 61,
+        "hp": 78,
+        "spa": 50,
+        "spd": 61,
+        "spe": 100
+      },
+      "key": "linoone-galar",
+      "label": "Galarian Form",
+      "speciesId": "linoone",
+      "types": [
+        "dark",
         "normal"
       ],
       "weightKg": 32.5
@@ -4849,6 +5063,46 @@
       "label": "Zigzagoon",
       "speciesId": "zigzagoon",
       "types": [
+        "normal"
+      ],
+      "weightKg": 17.5
+    },
+    "zigzagoon-galar": {
+      "abilitySlots": [
+        {
+          "abilityId": "pickup",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "gluttony",
+          "hidden": false,
+          "slot": 2
+        },
+        {
+          "abilityId": "quick-feet",
+          "hidden": true,
+          "slot": 3
+        }
+      ],
+      "assetKeys": {
+        "battle": "battle:zigzagoon-galar",
+        "dex": "dex:zigzagoon-galar",
+        "overworld": "overworld:zigzagoon-galar"
+      },
+      "baseStats": {
+        "atk": 30,
+        "def": 41,
+        "hp": 38,
+        "spa": 30,
+        "spd": 41,
+        "spe": 60
+      },
+      "key": "zigzagoon-galar",
+      "label": "Galarian Form",
+      "speciesId": "zigzagoon",
+      "types": [
+        "dark",
         "normal"
       ],
       "weightKg": 17.5
