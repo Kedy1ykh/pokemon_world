@@ -489,6 +489,8 @@ describe('production abilities bundle and loader', () => {
     expect(manifest.families.map((family) => family.id)).toEqual([
       'abilities',
       'battle-rules',
+      'evolution-graph',
+      'evolutions',
       'forms',
       'glasshouse-exhibits',
       'habitats',
@@ -507,6 +509,8 @@ describe('production abilities bundle and loader', () => {
     expect(manifest.chunks.map((chunk) => chunk.id)).toEqual([
       'abilities-boot',
       'battle-rules-boot',
+      'evolution-graph-boot',
+      'evolutions-boot',
       'forms-boot',
       'glasshouse-exhibits-boot',
       'habitats-boot',

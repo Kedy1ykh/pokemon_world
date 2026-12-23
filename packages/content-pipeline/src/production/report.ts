@@ -13,6 +13,8 @@ export interface ProductionCounts {
   species?: number;
   forms?: number;
   learnsets?: number;
+  evolutionOutcomes?: number;
+  evolutionGraphEdges?: number;
   items?: number;
   itemEconomyRows?: number;
   heldItems?: number;

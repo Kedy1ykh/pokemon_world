@@ -19,6 +19,7 @@ import {
   validateAbilitiesRequiredFiles,
 } from './importAbilities';
 import { contentJson, loadJsonFile } from './json';
+import { importEvolutions, validateEvolutionRequiredFiles } from './importEvolutions';
 import { importItems, validateItemsRequiredFiles } from './importItems';
 import { validateLearnsetRequiredFiles } from './importLearnsets';
 import { importMoves, validateMovesRequiredFiles } from './importMoves';
@@ -638,6 +639,21 @@ export async function runProductionImport(
     learnsetCount = species.learnsetCount;
   }
 
+  let evolutionFiles: Map<string, string> | undefined;
+  let evolutionGraphEdgeCount: number | undefined;
+  if (
+    speciesFiles !== undefined &&
+    existsSync(path.join(contentDir, 'design/evolutions.json'))
+  ) {
+    issues.push(...validateEvolutionRequiredFiles(lock));
+    if (issues.length > 0) return release();
+    const evolutions = await importEvolutions(cacheDir, speciesFiles);
+    issues.push(...evolutions.issues);
+    if (issues.length > 0) return release();
+    evolutionFiles = evolutions.files;
+    evolutionGraphEdgeCount = evolutions.evolutionGraphEdgeCount;
+  }
+
   const rejectionReport = {
     schemaVersion: REJECTION_REPORT_SCHEMA_VERSION,
     family: 'rejection-report',
@@ -690,6 +706,11 @@ export async function runProductionImport(
       files.set(relativePath, content);
     }
   }
+  if (evolutionFiles) {
+    for (const [relativePath, content] of evolutionFiles) {
+      files.set(relativePath, content);
+    }
+  }
   files.set('rejection-report.json', contentJson(rejectionReport));
 
   counts.types = Object.keys(canonicalTypes).length;
@@ -701,6 +722,9 @@ export async function runProductionImport(
   if (formCount !== undefined) counts.forms = formCount;
   if (learnsetCount !== undefined) counts.learnsets = learnsetCount;
   if (itemCount !== undefined) counts.items = itemCount;
+  if (evolutionGraphEdgeCount !== undefined) {
+    counts.evolutionGraphEdges = evolutionGraphEdgeCount;
+  }
   counts.rejections = rejections.length;
 
   return { report: productionReport(issues, counts), files };

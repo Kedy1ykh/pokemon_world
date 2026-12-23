@@ -2,6 +2,8 @@ import {
   ABILITY_FAMILY_ID,
   BASE_TABLE_FAMILY_IDS,
   BATTLE_RULES_ID,
+  EVOLUTION_FAMILY_ID,
+  EVOLUTION_GRAPH_FAMILY_ID,
   FORM_FAMILY_ID,
   GLASSHOUSE_EXHIBIT_FAMILY_ID,
   HABITAT_FAMILY_ID,
@@ -17,6 +19,8 @@ import {
   ZONE_FAMILY_ID,
   abilityRecordSchema,
   battleRulesSchema,
+  canonicalEvolutionGraphRecordSchema,
+  evolutionOutcomeSchema,
   formRuntimeRecordSchema,
   glasshouseExhibitRecordSchema,
   habitatRecordSchema,
@@ -35,6 +39,8 @@ import {
   type ChunkSource,
   type ContentRecordCodec,
   type AbilityRecord,
+  type CanonicalEvolutionGraphRecord,
+  type EvolutionOutcome,
   type FormRuntimeRecord,
   type GlasshouseExhibitRecord,
   type HabitatRecord,
@@ -92,6 +98,10 @@ export interface ContentSession {
   listZoneAppearances(): Promise<readonly ZoneAppearanceRecord[]>;
   getGlasshouseExhibit(id: string): Promise<GlasshouseExhibitRecord>;
   listGlasshouseExhibits(): Promise<readonly GlasshouseExhibitRecord[]>;
+  getEvolutionOutcome(id: string): Promise<EvolutionOutcome>;
+  listEvolutionOutcomes(): Promise<readonly EvolutionOutcome[]>;
+  getEvolutionGraphRecord(targetFormKey: string): Promise<CanonicalEvolutionGraphRecord>;
+  listEvolutionGraphRecords(): Promise<readonly CanonicalEvolutionGraphRecord[]>;
 }
 
 function toTypeChart(rows: readonly TypeChartRow[]): TypeChart {
@@ -221,5 +231,17 @@ export async function openContent(
       ),
     listGlasshouseExhibits: () =>
       listFamily(GLASSHOUSE_EXHIBIT_FAMILY_ID, glasshouseExhibitRecordSchema),
+    getEvolutionOutcome: (id) =>
+      loader.getRecord(EVOLUTION_FAMILY_ID, id, evolutionOutcomeSchema),
+    listEvolutionOutcomes: () =>
+      listFamily(EVOLUTION_FAMILY_ID, evolutionOutcomeSchema),
+    getEvolutionGraphRecord: (targetFormKey) =>
+      loader.getRecord(
+        EVOLUTION_GRAPH_FAMILY_ID,
+        targetFormKey,
+        canonicalEvolutionGraphRecordSchema,
+      ),
+    listEvolutionGraphRecords: () =>
+      listFamily(EVOLUTION_GRAPH_FAMILY_ID, canonicalEvolutionGraphRecordSchema),
   };
 }
