@@ -1,0 +1,705 @@
+{
+  "appearances": [
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "rf-0058-hisuian",
+      "habitatId": "volcano_ash_hot_springs",
+      "id": "rf-0058-hisuian-cinder-caldera-primary",
+      "level": 22,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 30,
+      "zoneId": "cinder-caldera"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "rf-0128-paldean-blaze-breed",
+      "habitatId": "volcano_ash_hot_springs",
+      "id": "rf-0128-paldean-blaze-breed-cinder-caldera-primary",
+      "level": 27,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1429,
+      "tierWeight": 15,
+      "zoneId": "cinder-caldera"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0004",
+      "habitatId": "volcano_ash_hot_springs",
+      "id": "sp-0004-cinder-caldera-primary",
+      "level": 22,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 30,
+      "zoneId": "cinder-caldera"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0037",
+      "habitatId": "volcano_ash_hot_springs",
+      "id": "sp-0037-cinder-caldera-primary",
+      "level": 20,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.9412,
+      "tierWeight": 50,
+      "weatherGate": "ashfall",
+      "zoneId": "cinder-caldera"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0058",
+      "habitatId": "volcano_ash_hot_springs",
+      "id": "sp-0058-cinder-caldera-primary",
+      "level": 20,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.9412,
+      "tierWeight": 50,
+      "zoneId": "cinder-caldera"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0077",
+      "habitatId": "volcano_ash_hot_springs",
+      "id": "sp-0077-cinder-caldera-primary",
+      "level": 20,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.9412,
+      "tierWeight": 50,
+      "zoneId": "cinder-caldera"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0081",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0081-cinder-caldera-secondary",
+      "level": 20,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.9412,
+      "tierWeight": 50,
+      "weatherGate": "steam",
+      "zoneId": "cinder-caldera"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0111",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "sp-0111-cinder-caldera-secondary",
+      "level": 22,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 30,
+      "zoneId": "cinder-caldera"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0155",
+      "habitatId": "volcano_ash_hot_springs",
+      "id": "sp-0155-cinder-caldera-primary",
+      "level": 22,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 30,
+      "zoneId": "cinder-caldera"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0218",
+      "habitatId": "volcano_ash_hot_springs",
+      "id": "sp-0218-cinder-caldera-primary",
+      "level": 20,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.9412,
+      "tierWeight": 50,
+      "weatherGate": "ashfall",
+      "zoneId": "cinder-caldera"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0240",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0240-cinder-caldera-primary",
+      "level": 22,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 30,
+      "zoneId": "cinder-caldera"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0255",
+      "habitatId": "volcano_ash_hot_springs",
+      "id": "sp-0255-cinder-caldera-primary",
+      "level": 22,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 30,
+      "zoneId": "cinder-caldera"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0322",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "sp-0322-cinder-caldera-primary",
+      "level": 20,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.9412,
+      "tierWeight": 50,
+      "weatherGate": "ashfall",
+      "zoneId": "cinder-caldera"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0324",
+      "habitatId": "volcano_ash_hot_springs",
+      "id": "sp-0324-cinder-caldera-primary",
+      "level": 20,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.9412,
+      "tierWeight": 50,
+      "weatherGate": "ashfall",
+      "zoneId": "cinder-caldera"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0336",
+      "habitatId": "wasteland_mine_quarry",
+      "id": "sp-0336-cinder-caldera-primary",
+      "level": 20,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.9412,
+      "tierWeight": 50,
+      "zoneId": "cinder-caldera"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 1,
+        "min": 1
+      },
+      "entryId": "sp-0359",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "sp-0359-cinder-caldera-secondary",
+      "level": 28,
+      "placement": "secondary",
+      "rarity": "very_rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.5,
+      "tierWeight": 5,
+      "timeGate": "night",
+      "zoneId": "cinder-caldera"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0390",
+      "habitatId": "volcano_ash_hot_springs",
+      "id": "sp-0390-cinder-caldera-primary",
+      "level": 22,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 30,
+      "zoneId": "cinder-caldera"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0498",
+      "habitatId": "volcano_ash_hot_springs",
+      "id": "sp-0498-cinder-caldera-primary",
+      "level": 22,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 30,
+      "zoneId": "cinder-caldera"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0513",
+      "habitatId": "volcano_ash_hot_springs",
+      "id": "sp-0513-cinder-caldera-primary",
+      "level": 20,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.9412,
+      "tierWeight": 50,
+      "zoneId": "cinder-caldera"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0554",
+      "habitatId": "volcano_ash_hot_springs",
+      "id": "sp-0554-cinder-caldera-primary",
+      "level": 20,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.9412,
+      "tierWeight": 50,
+      "zoneId": "cinder-caldera"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0592",
+      "habitatId": "lake_pond",
+      "id": "sp-0592-cinder-caldera-secondary",
+      "level": 22,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 30,
+      "zoneId": "cinder-caldera"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0597",
+      "habitatId": "wasteland_mine_quarry",
+      "id": "sp-0597-cinder-caldera-secondary",
+      "level": 20,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.9412,
+      "tierWeight": 50,
+      "zoneId": "cinder-caldera"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0599",
+      "habitatId": "wasteland_mine_quarry",
+      "id": "sp-0599-cinder-caldera-primary",
+      "level": 20,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.9412,
+      "tierWeight": 50,
+      "zoneId": "cinder-caldera"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0607",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0607-cinder-caldera-primary",
+      "level": 20,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.9412,
+      "tierWeight": 50,
+      "timeGate": "night",
+      "zoneId": "cinder-caldera"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0624",
+      "habitatId": "wasteland_mine_quarry",
+      "id": "sp-0624-cinder-caldera-secondary",
+      "level": 27,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1429,
+      "tierWeight": 15,
+      "zoneId": "cinder-caldera"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0631",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0631-cinder-caldera-primary",
+      "level": 20,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.9412,
+      "tierWeight": 50,
+      "zoneId": "cinder-caldera"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0632",
+      "habitatId": "wasteland_mine_quarry",
+      "id": "sp-0632-cinder-caldera-primary",
+      "level": 22,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 30,
+      "zoneId": "cinder-caldera"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0636",
+      "habitatId": "volcano_ash_hot_springs",
+      "id": "sp-0636-cinder-caldera-primary",
+      "level": 27,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1429,
+      "tierWeight": 15,
+      "weatherGate": "ashfall",
+      "zoneId": "cinder-caldera"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0653",
+      "habitatId": "volcano_ash_hot_springs",
+      "id": "sp-0653-cinder-caldera-primary",
+      "level": 27,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1429,
+      "tierWeight": 15,
+      "zoneId": "cinder-caldera"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0725",
+      "habitatId": "volcano_ash_hot_springs",
+      "id": "sp-0725-cinder-caldera-primary",
+      "level": 27,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1429,
+      "tierWeight": 15,
+      "zoneId": "cinder-caldera"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0757",
+      "habitatId": "volcano_ash_hot_springs",
+      "id": "sp-0757-cinder-caldera-primary",
+      "level": 20,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.9412,
+      "tierWeight": 50,
+      "weatherGate": "ashfall",
+      "zoneId": "cinder-caldera"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0776",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "sp-0776-cinder-caldera-primary",
+      "level": 22,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 30,
+      "weatherGate": "ashfall",
+      "zoneId": "cinder-caldera"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0813",
+      "habitatId": "volcano_ash_hot_springs",
+      "id": "sp-0813-cinder-caldera-primary",
+      "level": 27,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1429,
+      "tierWeight": 15,
+      "zoneId": "cinder-caldera"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0850",
+      "habitatId": "volcano_ash_hot_springs",
+      "id": "sp-0850-cinder-caldera-primary",
+      "level": 20,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.9412,
+      "tierWeight": 50,
+      "zoneId": "cinder-caldera"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0878",
+      "habitatId": "wasteland_mine_quarry",
+      "id": "sp-0878-cinder-caldera-secondary",
+      "level": 22,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 30,
+      "zoneId": "cinder-caldera"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0909",
+      "habitatId": "volcano_ash_hot_springs",
+      "id": "sp-0909-cinder-caldera-primary",
+      "level": 27,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.1429,
+      "tierWeight": 15,
+      "zoneId": "cinder-caldera"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0917",
+      "habitatId": "wasteland_mine_quarry",
+      "id": "sp-0917-cinder-caldera-primary",
+      "level": 20,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.9412,
+      "tierWeight": 50,
+      "zoneId": "cinder-caldera"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0935",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0935-cinder-caldera-primary",
+      "level": 22,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 30,
+      "zoneId": "cinder-caldera"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0957",
+      "habitatId": "wasteland_mine_quarry",
+      "id": "sp-0957-cinder-caldera-secondary",
+      "level": 22,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 30,
+      "zoneId": "cinder-caldera"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0965",
+      "habitatId": "wasteland_mine_quarry",
+      "id": "sp-0965-cinder-caldera-secondary",
+      "level": 22,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.0,
+      "tierWeight": 30,
+      "zoneId": "cinder-caldera"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 1,
+        "min": 1
+      },
+      "entryId": "sp-0968",
+      "habitatId": "wasteland_mine_quarry",
+      "id": "sp-0968-cinder-caldera-primary",
+      "level": 28,
+      "placement": "primary",
+      "rarity": "very_rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.5,
+      "tierWeight": 5,
+      "zoneId": "cinder-caldera"
+    }
+  ],
+  "family": "zones",
+  "records": [
+    {
+      "firstHourBelt": false,
+      "habitats": [
+        "cave_cavern_crystal_magnetic",
+        "lake_pond",
+        "mountain_highlands_canyon_badlands",
+        "ruins_ancient_sites",
+        "town_city_port_market",
+        "volcano_ash_hot_springs",
+        "wasteland_mine_quarry"
+      ],
+      "id": "cinder-caldera",
+      "levelBand": {
+        "max": 28,
+        "min": 20
+      },
+      "name": "Cinder Caldera",
+      "signatureHabitats": [
+        "cave_cavern_crystal_magnetic",
+        "mountain_highlands_canyon_badlands",
+        "ruins_ancient_sites",
+        "volcano_ash_hot_springs",
+        "wasteland_mine_quarry"
+      ],
+      "weatherCycle": {
+        "dawn": "ashfall",
+        "day": "ashfall",
+        "dusk": "steam",
+        "night": "clear"
+      }
+    }
+  ],
+  "schemaVersion": 1
+}

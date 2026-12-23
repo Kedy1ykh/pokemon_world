@@ -2,7 +2,7 @@
 
 This note records the M0 production pipeline: pinned PokeAPI and Pokémon Showdown snapshots become the generated content that later families build on. It is an implementation note for the M1 implementer, not a new design decision.
 
-M0-02 admitted the base tables: the 18 types, the 18×18 type chart, the 25 natures, and the battle-rules input facts. M0-03 adds the 778 in-scope moves and the shared handler contract. M0-04 adds the 295 in-scope abilities with a handler id or an explicit inert-in-singles marker. M0-05 adds the 1,025 species and their default forms. M0-06 admits the 118 alternate forms and their design rules, bringing forms to 1,143. M0-08 adds the 600 items and their item economy. Learnsets, evolutions, and encounters are still out of scope.
+M0-02 admitted the base tables: the 18 types, the 18×18 type chart, the 25 natures, and the battle-rules input facts. M0-03 adds the 778 in-scope moves and the shared handler contract. M0-04 adds the 295 in-scope abilities with a handler id or an explicit inert-in-singles marker. M0-05 adds the 1,025 species and their default forms. M0-06 admits the 118 alternate forms and their design rules, bringing forms to 1,143. M0-08 adds the 600 items and their item economy. M0-09 adds the 15 encounter zones, 487 wild entries, 833 zone appearances, and 8 Glasshouse exhibits. Learnsets and evolutions are still out of scope.
 
 ## Layers and merge order
 
@@ -28,6 +28,7 @@ One merge order, applied in this sequence:
   - `design/forms.json` — one design rule for every admitted form, including defaults: kind, variant flag, acquisition and switch rules, battle-form base and trigger, and per-save alternative status.
   - `design/items.json` and `design/item-economy.json` — the 600-item allowlist/role table and the 600-row item economy.
    - `design/battle-rules.json` — the accepted battle-rules input facts. Design-only families are merged after overrides and revalidated.
+   - `design/encounters/<zone-slug>.json` — one file per encounter zone, carrying that zone's definition and appearances. `design/encounters/habitats.json`, `wild-entries.json`, and `glasshouse.json` carry the habitat table, two-level wild entries, and Glasshouse exhibits. `crosswalk/zone-appearances.json` maps game appearance ids to the exact research appearance ids.
 
 The merged result is revalidated after the layers are applied. `pnpm validate` and `pnpm content:build` emit nothing when validation has any error.
 
@@ -64,6 +65,11 @@ content/pokemon/
   design/items.json                          # 600-item allowlist + roles + out-of-scope reasons
   design/item-economy.json                   # 600-row item economy
   design/battle-rules.json
+  design/encounters/<zone-slug>.json          # 15 zone files: zone definition + its appearances
+  design/encounters/habitats.json             # 27 habitat ids: 25 natural + 2 Seam special
+  design/encounters/wild-entries.json         # 487 research sp-/rf-/pf- wild entries
+  design/encounters/glasshouse.json           # 8 Glasshouse exhibits
+  crosswalk/zone-appearances.json              # game appearance id -> research appearance id
 ```
 
 Generated files use sorted object keys, sorted record ids, no timestamps, no paths, and no build metadata, and end with a newline. Repeated imports are byte-identical.
@@ -119,6 +125,15 @@ Raw snapshots live at `.cache/upstream/<sourceId>/<repo-relative-path>` and are 
 - **Runtime view.** The canonical form files stay rule-free. `content:build` joins each form with its design rule under `design` in the runtime `forms` family, and the loader's `getForm` / `listForms` return that joined record. The design rule is validated before bundling: one rule per form, correct kind partition and variant flags, battle-form base/trigger resolution, per-save alternative consistency, and item references. Form asset keys are shape-checked, unique, owned by their form, and never file URLs; duplicate, dangling, and wrong-partition keys fail. M0 produces no asset files, manifest, or fallback resolution.
 - **References and crosswalk.** Form types must resolve against the canonical type table and type chart; ability slots (including gender overrides) must resolve against the 295 canonical abilities. `crosswalk/species.json` maps each species to `{ pokeapi: { id, identifier }, showdown: { key, name } }`, and `crosswalk/forms.json` maps every form to its PokeAPI row (absent for Cherrim Sunshine) and Showdown key/name. Crosswalk rows resolve exactly one canonical record, and the species crosswalk must agree with the species dex number and slug. Upstream ids never appear in canonical/runtime records.
 
+### Encounters and the Glasshouse
+
+- **Zones.** The 15 encounter zones are the 14 continent zones plus `seam` (The Seam). Each zone record carries the continent-layout id, display name, level band, the four-phase `dawn`/`day`/`dusk`/`night` weather cycle, its habitat set, its signature habitat set, and a `firstHourBelt` marker. `hearthplain`, `glimmerwood`, and `mirewood` are the first-hour belt; The Seam is 60–70 and not in the belt. Zone files are `design/encounters/<zone-slug>.json` with the authored envelope `{ schemaVersion, family: "zones", records: [zone], appearances: [...] }`.
+- **Habitats.** `habitats.json` has 27 habitat ids: the 25 natural habitats with `natural: true` and the two Seam encounter habitats (`ultra_space_wormhole_alien_world`, `time_space_anomalies`) with `natural: false`. `distortion_reverse_world` is reserved for quest confrontations: it remains in The Seam's allowed habitat set but has no habitat table row and no wild appearance. All 25 natural habitats must be used by at least one primary wild appearance.
+- **Two-level wild model.** `wild-entries.json` has 487 entries keeping the research `sp-`/`rf-`/`pf-` ids: 453 species roots, 26 regional forms, and 8 persistent forms. An entry carries `kind` (`species`, `regional-form`, or `persistent-form`), `speciesId`, and `formKey` (the default form for species roots, the admitted alternate form for forms). `zone-appearances` has 833 records: 487 primary and 346 secondary. Each carries zone, habitat, rarity, fixed level, tier weight (the 50/30/15/5 rarity share), per-appearance spawn weight, active spawn range, optional time or weather gate, placement, respawn rule, optional spawn anchor, and optional encounter-level ability guarantee. Appearance ids are game-owned slug ids derived from the research ids; `crosswalk/zone-appearances.json` maps each game id back to the exact research appearance id.
+- **Special routes.** Own Tempo Rockruff stays an ability guarantee on the fixed primary Spireward Range mountain appearance at dusk; no Own Tempo form exists. Ursaluna Bloodmoon is the single wild level exception: the fixed level-40 Mirewood Basin marsh night very-rare apex. The 94 Legendary/Mythical confrontations are never wild entries. Respawns refresh after leaving the sub-area or resting; no real-time timer exists.
+- **Glasshouse.** `glasshouse.json` has 8 exhibits, two in each biome: Rhyhorn 22 and Tauros 22 (savanna), Lapras 32 and Dondozo 16 (coastal), Aerodactyl 53 and Klawf 45 (canyon), Eiscue 32 and Cryogonal 32 (polar). Each references an admitted species; every exhibit species also has a standard wild route. The Glasshouse is a venue, not a zone, and its exhibits are not wild appearances.
+- **Validation.** Validation fixes 15 zones, 487 wild entries, 833 appearances, 8 exhibits, the zone level bands and weather cycles, habitat sets, signature-habitat use, the 25-natural-habitat coverage, four rarity tiers per zone, the 25–35 primary-root quota (The Seam exactly 30), the Bloodmoon/Glasshouse level exceptions, gate support against zone weather cycles, tier and spawn weight sums, primary/secondary placement rules, the Seam Ultra Beast/Paradox partition, the Rockruff guarantee, the Glasshouse roster, and the research crosswalk. Stable codes are `ENCOUNTER-*`, including `ENCOUNTER-QUOTA`, `ENCOUNTER-HABITAT`, `ENCOUNTER-RARITY`, `ENCOUNTER-LEVEL`, `ENCOUNTER-CONDITION`, `ENCOUNTER-WEIGHT`, `ENCOUNTER-PLACEMENT`, and `ENCOUNTER-EXHIBIT`.
+
 ### Scope filtering and rejection report
 
 Scope filtering happens at import against the design allowlist. Any upstream type outside the allowlist is rejected and recorded in `rejection-report.json`; the importer derives all counts from the data and does not hardcode the final counts.
@@ -153,7 +168,7 @@ Records are sorted deterministically. Validation checks that the counts match th
   chunks/<sha256-hex>.json
 ```
 
-Until M0-13 replaces the partition, the bundle is one boot chunk per family (`types-boot`, `type-chart-boot`, `natures-boot`, `battle-rules-boot`, `moves-boot`, `abilities-boot`, `species-boot`, `forms-boot`, `items-boot`, `item-economy-boot`) plus the manifest. A chunk's file name is the hex digest of its canonical JSON bytes. The manifest records each chunk's logical chunk id, `sha256-<hex>` content hash, UTF-8 byte size, and sorted dependencies, plus each family's record-id → chunk-id index, sorted boot chunks, and the deterministic `contentVersion`. `contentVersion` is `sha256-` plus the SHA-256 of the canonical JSON of the manifest body.
+Until M0-13 replaces the partition, the bundle is one boot chunk per family (`types-boot`, `type-chart-boot`, `natures-boot`, `battle-rules-boot`, `moves-boot`, `abilities-boot`, `species-boot`, `forms-boot`, `items-boot`, `item-economy-boot`, `zones-boot`, `habitats-boot`, `wild-entries-boot`, `zone-appearances-boot`, `glasshouse-exhibits-boot`) plus the manifest. A chunk's file name is the hex digest of its canonical JSON bytes. The manifest records each chunk's logical chunk id, `sha256-<hex>` content hash, UTF-8 byte size, and sorted dependencies, plus each family's record-id → chunk-id index, sorted boot chunks, and the deterministic `contentVersion`. `contentVersion` is `sha256-` plus the SHA-256 of the canonical JSON of the manifest body.
 
 The one runtime seam is the headless loader, exposed through `@pokeworld/application`:
 
@@ -177,11 +192,22 @@ await session.listItems();
 await session.getItemEconomyRow('leftovers');
 await session.listItemEconomy();
 await session.getBattleRules();
+await session.getHabitat('forest');
+await session.listHabitats();
+await session.getZone('hearthplain');
+await session.listZones();
+await session.getWildEntry('sp-0001');
+await session.listWildEntries();
+await session.getZoneAppearance('sp-0001-canopy-reach-primary');
+await session.listZoneAppearances();
+await session.getGlasshouseExhibit('rhyhorn');
+await session.listGlasshouseExhibits();
 session.listRecordIds('natures');
 ```
 
 - `getRecord` remains the generic lookup; the typed base-table lookups wrap the core record schemas.
 - `listRecordIds(familyId)` reads the manifest's family index and is what `listNatures` / `listMoves` / `listAbilities` / `listSpecies` / `listForms` / `getTypeChart` use.
+- Encounter lookups are typed by the same pattern: zones, habitats, wild entries, zone appearances, and Glasshouse exhibits resolve by their game-owned ids.
 - `getForm` and `listForms` parse the runtime form view, which is the canonical form record joined with its `design` rule; the canonical files on disk remain rule-free.
 - The loader validates the manifest, verifies each chunk's hash and byte size, resolves dependencies, and fails unknown families/records with `CONTENT-UNKNOWN-FAMILY` / `CONTENT-UNKNOWN-RECORD`. It never scans a directory.
 
@@ -205,6 +231,7 @@ Stable code families:
 - `CONTENT-COUNT-ABILITIES`, `ABILITY-*` — the 295-ability count, excluded-ability absence, exactly-one handler/inert declaration, inert/design agreement, and ability handler resolution.
 - `SCOPE-REJECTED-ABILITY-ADMITTED` — a rejected ability appearing in canonical data.
 - `CONTENT-COUNT-SPECIES`, `CONTENT-COUNT-FORMS`, `SPECIES-*`, `FORM-*`, `CANONICAL-GENERATION-MISMATCH` — the 1,025-species and 1,143-form counts, classification counts, default-form linkage, form reference resolution, asset-key uniqueness and ownership, generation-file placement, form design rules (`FORM-DESIGN-*`, `FORM-COUNT-*`, `FORM-VARIANT-FLAG`, `FORM-ACQUISITION-RULE`, `FORM-SWITCH-RULE`, `FORM-ALTERNATIVE-*`, `FORM-BATTLE-*`, `FORM-CHANGE-ITEM-*`), and the ordered species `formKeys`.
+- `ENCOUNTER-*` — the encounter-zone, habitat, wild-entry, appearance, Glasshouse, and crosswalk families: counts, zone facts and first-hour belt markers, habitat table and natural coverage, zone quotas, four rarity tiers and share bands, level bands with the Bloodmoon exception, condition gates against zone weather cycles, tier/spawn weight sums, primary/secondary placement, the Seam Ultra Beast/Paradox partition, the Rockruff ability guarantee, the Glasshouse roster and non-wild venue, and the research appearance crosswalk.
 - `CROSSWALK-SPECIES-MISMATCH` — a species crosswalk row that disagrees with its canonical dex number or slug.
 - `SCOPE-REJECTED-SPECIES-ADMITTED` — a roster-rejected species appearing in canonical data.
 

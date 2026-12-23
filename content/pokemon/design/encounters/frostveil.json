@@ -1,0 +1,863 @@
+{
+  "appearances": [
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "rf-0027-alolan",
+      "habitatId": "snowfield_glacier_frozen_lake",
+      "id": "rf-0027-alolan-frostveil-highlands-primary",
+      "level": 30,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6667,
+      "tierWeight": 30,
+      "weatherGate": "snow",
+      "zoneId": "frostveil"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "rf-0037-alolan",
+      "habitatId": "snowfield_glacier_frozen_lake",
+      "id": "rf-0037-alolan-frostveil-highlands-primary",
+      "level": 30,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6667,
+      "tierWeight": 30,
+      "weatherGate": "snow",
+      "zoneId": "frostveil"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "rf-0550-white-striped",
+      "habitatId": "lake_pond",
+      "id": "rf-0550-white-striped-frostveil-highlands-primary",
+      "level": 35,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.875,
+      "tierWeight": 15,
+      "zoneId": "frostveil"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "rf-0554-galarian",
+      "habitatId": "snowfield_glacier_frozen_lake",
+      "id": "rf-0554-galarian-frostveil-highlands-primary",
+      "level": 30,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6667,
+      "tierWeight": 30,
+      "weatherGate": "snow",
+      "zoneId": "frostveil"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0007",
+      "habitatId": "coast_beach",
+      "id": "sp-0007-frostveil-highlands-secondary",
+      "level": 30,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6667,
+      "tierWeight": 30,
+      "zoneId": "frostveil"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0079",
+      "habitatId": "cave_water_underground_lake",
+      "id": "sp-0079-frostveil-highlands-secondary",
+      "level": 30,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6667,
+      "tierWeight": 30,
+      "zoneId": "frostveil"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0086",
+      "habitatId": "coast_beach",
+      "id": "sp-0086-frostveil-highlands-primary",
+      "level": 28,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.2727,
+      "tierWeight": 50,
+      "zoneId": "frostveil"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0131",
+      "habitatId": "coast_beach",
+      "id": "sp-0131-frostveil-highlands-primary",
+      "level": 30,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6667,
+      "tierWeight": 30,
+      "zoneId": "frostveil"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0133",
+      "habitatId": "forest",
+      "id": "sp-0133-frostveil-highlands-secondary",
+      "level": 35,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.875,
+      "tierWeight": 15,
+      "zoneId": "frostveil"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0163",
+      "habitatId": "forest",
+      "id": "sp-0163-frostveil-highlands-primary",
+      "level": 28,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.2727,
+      "tierWeight": 50,
+      "timeGate": "night",
+      "zoneId": "frostveil"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0190",
+      "habitatId": "forest",
+      "id": "sp-0190-frostveil-highlands-secondary",
+      "level": 35,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.875,
+      "tierWeight": 15,
+      "zoneId": "frostveil"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0211",
+      "habitatId": "coast_beach",
+      "id": "sp-0211-frostveil-highlands-secondary",
+      "level": 30,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6667,
+      "tierWeight": 30,
+      "zoneId": "frostveil"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0215",
+      "habitatId": "forest",
+      "id": "sp-0215-frostveil-highlands-primary",
+      "level": 30,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6667,
+      "tierWeight": 30,
+      "timeGate": "night",
+      "zoneId": "frostveil"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0220",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0220-frostveil-highlands-primary",
+      "level": 28,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.2727,
+      "tierWeight": 50,
+      "weatherGate": "snow",
+      "zoneId": "frostveil"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0225",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "sp-0225-frostveil-highlands-primary",
+      "level": 30,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6667,
+      "tierWeight": 30,
+      "weatherGate": "snow",
+      "zoneId": "frostveil"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0234",
+      "habitatId": "forest",
+      "id": "sp-0234-frostveil-highlands-primary",
+      "level": 30,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6667,
+      "tierWeight": 30,
+      "zoneId": "frostveil"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0238",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0238-frostveil-highlands-primary",
+      "level": 35,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.875,
+      "tierWeight": 15,
+      "weatherGate": "snow",
+      "zoneId": "frostveil"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0258",
+      "habitatId": "cave_water_underground_lake",
+      "id": "sp-0258-frostveil-highlands-secondary",
+      "level": 35,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.875,
+      "tierWeight": 15,
+      "zoneId": "frostveil"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0299",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0299-frostveil-highlands-primary",
+      "level": 28,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.2727,
+      "tierWeight": 50,
+      "zoneId": "frostveil"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0320",
+      "habitatId": "lake_pond",
+      "id": "sp-0320-frostveil-highlands-primary",
+      "level": 28,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.2727,
+      "tierWeight": 50,
+      "zoneId": "frostveil"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0355",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0355-frostveil-highlands-primary",
+      "level": 28,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.2727,
+      "tierWeight": 50,
+      "timeGate": "night",
+      "zoneId": "frostveil"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0361",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0361-frostveil-highlands-primary",
+      "level": 28,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.2727,
+      "tierWeight": 50,
+      "weatherGate": "snow",
+      "zoneId": "frostveil"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0363",
+      "habitatId": "snowfield_glacier_frozen_lake",
+      "id": "sp-0363-frostveil-highlands-primary",
+      "level": 28,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.2727,
+      "tierWeight": 50,
+      "weatherGate": "snow",
+      "zoneId": "frostveil"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0396",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0396-frostveil-highlands-secondary",
+      "level": 28,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.2727,
+      "tierWeight": 50,
+      "zoneId": "frostveil"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0415",
+      "habitatId": "forest",
+      "id": "sp-0415-frostveil-highlands-secondary",
+      "level": 30,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6667,
+      "tierWeight": 30,
+      "zoneId": "frostveil"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0427",
+      "habitatId": "forest",
+      "id": "sp-0427-frostveil-highlands-primary",
+      "level": 28,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.2727,
+      "tierWeight": 50,
+      "zoneId": "frostveil"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 1,
+        "min": 1
+      },
+      "entryId": "sp-0441",
+      "habitatId": "forest",
+      "id": "sp-0441-frostveil-highlands-secondary",
+      "level": 36,
+      "placement": "secondary",
+      "rarity": "very_rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.5,
+      "tierWeight": 5,
+      "zoneId": "frostveil"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0446",
+      "habitatId": "forest",
+      "id": "sp-0446-frostveil-highlands-primary",
+      "level": 30,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6667,
+      "tierWeight": 30,
+      "zoneId": "frostveil"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0459",
+      "habitatId": "snowfield_glacier_frozen_lake",
+      "id": "sp-0459-frostveil-highlands-primary",
+      "level": 30,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6667,
+      "tierWeight": 30,
+      "weatherGate": "snow",
+      "zoneId": "frostveil"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0519",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0519-frostveil-highlands-secondary",
+      "level": 28,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.2727,
+      "tierWeight": 50,
+      "zoneId": "frostveil"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0582",
+      "habitatId": "snowfield_glacier_frozen_lake",
+      "id": "sp-0582-frostveil-highlands-primary",
+      "level": 28,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.2727,
+      "tierWeight": 50,
+      "zoneId": "frostveil"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0592",
+      "habitatId": "lake_pond",
+      "id": "sp-0592-frostveil-highlands-secondary",
+      "level": 30,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6667,
+      "tierWeight": 30,
+      "zoneId": "frostveil"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0594",
+      "habitatId": "coast_beach",
+      "id": "sp-0594-frostveil-highlands-secondary",
+      "level": 30,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6667,
+      "tierWeight": 30,
+      "zoneId": "frostveil"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0607",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0607-frostveil-highlands-secondary",
+      "level": 28,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.2727,
+      "tierWeight": 50,
+      "timeGate": "night",
+      "zoneId": "frostveil"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0613",
+      "habitatId": "snowfield_glacier_frozen_lake",
+      "id": "sp-0613-frostveil-highlands-primary",
+      "level": 30,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6667,
+      "tierWeight": 30,
+      "weatherGate": "snow",
+      "zoneId": "frostveil"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 1,
+        "min": 1
+      },
+      "entryId": "sp-0615",
+      "habitatId": "snowfield_glacier_frozen_lake",
+      "id": "sp-0615-frostveil-highlands-primary",
+      "level": 36,
+      "placement": "primary",
+      "rarity": "very_rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.5,
+      "tierWeight": 5,
+      "weatherGate": "blizzard",
+      "zoneId": "frostveil"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0661",
+      "habitatId": "forest",
+      "id": "sp-0661-frostveil-highlands-secondary",
+      "level": 28,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.2727,
+      "tierWeight": 50,
+      "timeGate": "day",
+      "zoneId": "frostveil"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0692",
+      "habitatId": "coast_beach",
+      "id": "sp-0692-frostveil-highlands-secondary",
+      "level": 28,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.2727,
+      "tierWeight": 50,
+      "zoneId": "frostveil"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0698",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0698-frostveil-highlands-primary",
+      "level": 35,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.875,
+      "tierWeight": 15,
+      "weatherGate": "snow",
+      "zoneId": "frostveil"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0712",
+      "habitatId": "snowfield_glacier_frozen_lake",
+      "id": "sp-0712-frostveil-highlands-primary",
+      "level": 28,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.2727,
+      "tierWeight": 50,
+      "zoneId": "frostveil"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0731",
+      "habitatId": "forest",
+      "id": "sp-0731-frostveil-highlands-secondary",
+      "level": 28,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.2727,
+      "tierWeight": 50,
+      "timeGate": "day",
+      "zoneId": "frostveil"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0771",
+      "habitatId": "coast_beach",
+      "id": "sp-0771-frostveil-highlands-secondary",
+      "level": 30,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6667,
+      "tierWeight": 30,
+      "zoneId": "frostveil"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0833",
+      "habitatId": "coast_beach",
+      "id": "sp-0833-frostveil-highlands-secondary",
+      "level": 28,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.2727,
+      "tierWeight": 50,
+      "zoneId": "frostveil"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0872",
+      "habitatId": "forest",
+      "id": "sp-0872-frostveil-highlands-primary",
+      "level": 28,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.2727,
+      "tierWeight": 50,
+      "zoneId": "frostveil"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0875",
+      "habitatId": "snowfield_glacier_frozen_lake",
+      "id": "sp-0875-frostveil-highlands-primary",
+      "level": 30,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6667,
+      "tierWeight": 30,
+      "weatherGate": "snow",
+      "zoneId": "frostveil"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0881",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0881-frostveil-highlands-primary",
+      "level": 35,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.875,
+      "tierWeight": 15,
+      "weatherGate": "snow",
+      "zoneId": "frostveil"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0883",
+      "habitatId": "snowfield_glacier_frozen_lake",
+      "id": "sp-0883-frostveil-highlands-primary",
+      "level": 35,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.875,
+      "tierWeight": 15,
+      "weatherGate": "snow",
+      "zoneId": "frostveil"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0931",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0931-frostveil-highlands-secondary",
+      "level": 28,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.2727,
+      "tierWeight": 50,
+      "zoneId": "frostveil"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0960",
+      "habitatId": "coast_beach",
+      "id": "sp-0960-frostveil-highlands-secondary",
+      "level": 28,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.2727,
+      "tierWeight": 50,
+      "zoneId": "frostveil"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0974",
+      "habitatId": "snowfield_glacier_frozen_lake",
+      "id": "sp-0974-frostveil-highlands-primary",
+      "level": 28,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.2727,
+      "tierWeight": 50,
+      "zoneId": "frostveil"
+    }
+  ],
+  "family": "zones",
+  "records": [
+    {
+      "firstHourBelt": false,
+      "habitats": [
+        "cave_cavern_crystal_magnetic",
+        "cave_water_underground_lake",
+        "coast_beach",
+        "forest",
+        "lake_pond",
+        "mountain_highlands_canyon_badlands",
+        "ruins_ancient_sites",
+        "snowfield_glacier_frozen_lake",
+        "town_city_port_market"
+      ],
+      "id": "frostveil",
+      "levelBand": {
+        "max": 36,
+        "min": 28
+      },
+      "name": "Frostveil Highlands",
+      "signatureHabitats": [
+        "cave_cavern_crystal_magnetic",
+        "coast_beach",
+        "forest",
+        "lake_pond",
+        "ruins_ancient_sites",
+        "snowfield_glacier_frozen_lake"
+      ],
+      "weatherCycle": {
+        "dawn": "snow",
+        "day": "snow",
+        "dusk": "blizzard",
+        "night": "aurora"
+      }
+    }
+  ],
+  "schemaVersion": 1
+}

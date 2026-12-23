@@ -1,0 +1,612 @@
+{
+  "appearances": [
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0016",
+      "habitatId": "forest",
+      "id": "sp-0016-hearthplain-primary",
+      "level": 5,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.7778,
+      "tierWeight": 50,
+      "zoneId": "hearthplain"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0019",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0019-hearthplain-primary",
+      "level": 5,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.7778,
+      "tierWeight": 50,
+      "zoneId": "hearthplain"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0084",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0084-hearthplain-primary",
+      "level": 7,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 3.0,
+      "tierWeight": 30,
+      "zoneId": "hearthplain"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0096",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0096-hearthplain-primary",
+      "level": 7,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 3.0,
+      "tierWeight": 30,
+      "timeGate": "night",
+      "zoneId": "hearthplain"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0133",
+      "habitatId": "forest",
+      "id": "sp-0133-hearthplain-primary",
+      "level": 9,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 3.0,
+      "tierWeight": 15,
+      "zoneId": "hearthplain"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0174",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0174-hearthplain-primary",
+      "level": 7,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 3.0,
+      "tierWeight": 30,
+      "zoneId": "hearthplain"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0179",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0179-hearthplain-primary",
+      "level": 5,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.7778,
+      "tierWeight": 50,
+      "zoneId": "hearthplain"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0298",
+      "habitatId": "river_waterfall",
+      "id": "sp-0298-hearthplain-primary",
+      "level": 7,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 3.0,
+      "tierWeight": 30,
+      "zoneId": "hearthplain"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0300",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0300-hearthplain-primary",
+      "level": 5,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.7778,
+      "tierWeight": 50,
+      "zoneId": "hearthplain"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0309",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0309-hearthplain-primary",
+      "level": 9,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 3.0,
+      "tierWeight": 15,
+      "zoneId": "hearthplain"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0399",
+      "habitatId": "river_waterfall",
+      "id": "sp-0399-hearthplain-primary",
+      "level": 5,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.7778,
+      "tierWeight": 50,
+      "zoneId": "hearthplain"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0440",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0440-hearthplain-primary",
+      "level": 9,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 3.0,
+      "tierWeight": 15,
+      "zoneId": "hearthplain"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 1,
+        "min": 1
+      },
+      "entryId": "sp-0441",
+      "habitatId": "forest",
+      "id": "sp-0441-hearthplain-primary",
+      "level": 10,
+      "placement": "primary",
+      "rarity": "very_rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.5,
+      "tierWeight": 5,
+      "zoneId": "hearthplain"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0504",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0504-hearthplain-primary",
+      "level": 5,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.7778,
+      "tierWeight": 50,
+      "zoneId": "hearthplain"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0506",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0506-hearthplain-primary",
+      "level": 5,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.7778,
+      "tierWeight": 50,
+      "zoneId": "hearthplain"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0531",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0531-hearthplain-primary",
+      "level": 5,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.7778,
+      "tierWeight": 50,
+      "zoneId": "hearthplain"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0572",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0572-hearthplain-primary",
+      "level": 5,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.7778,
+      "tierWeight": 50,
+      "zoneId": "hearthplain"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0585",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0585-hearthplain-primary",
+      "level": 7,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 3.0,
+      "tierWeight": 30,
+      "zoneId": "hearthplain"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0659",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0659-hearthplain-primary",
+      "level": 5,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.7778,
+      "tierWeight": 50,
+      "zoneId": "hearthplain"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0661",
+      "habitatId": "forest",
+      "id": "sp-0661-hearthplain-primary",
+      "level": 5,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.7778,
+      "tierWeight": 50,
+      "timeGate": "day",
+      "zoneId": "hearthplain"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0669",
+      "habitatId": "flower_meadow_orchard_farmland",
+      "id": "sp-0669-hearthplain-primary",
+      "level": 5,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.7778,
+      "tierWeight": 50,
+      "timeGate": "dawn",
+      "zoneId": "hearthplain"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0682",
+      "habitatId": "flower_meadow_orchard_farmland",
+      "id": "sp-0682-hearthplain-primary",
+      "level": 5,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.7778,
+      "tierWeight": 50,
+      "zoneId": "hearthplain"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0684",
+      "habitatId": "flower_meadow_orchard_farmland",
+      "id": "sp-0684-hearthplain-primary",
+      "level": 7,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 3.0,
+      "tierWeight": 30,
+      "zoneId": "hearthplain"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0731",
+      "habitatId": "forest",
+      "id": "sp-0731-hearthplain-primary",
+      "level": 5,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.7778,
+      "tierWeight": 50,
+      "timeGate": "day",
+      "zoneId": "hearthplain"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0741",
+      "habitatId": "flower_meadow_orchard_farmland",
+      "id": "sp-0741-hearthplain-primary",
+      "level": 9,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 3.0,
+      "tierWeight": 15,
+      "timeGate": "day",
+      "zoneId": "hearthplain"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0764",
+      "habitatId": "sacred_grove_ancient_tree",
+      "id": "sp-0764-hearthplain-primary",
+      "level": 9,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 3.0,
+      "tierWeight": 15,
+      "timeGate": "day",
+      "zoneId": "hearthplain"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0819",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0819-hearthplain-primary",
+      "level": 5,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.7778,
+      "tierWeight": 50,
+      "zoneId": "hearthplain"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0821",
+      "habitatId": "forest",
+      "id": "sp-0821-hearthplain-primary",
+      "level": 5,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.7778,
+      "tierWeight": 50,
+      "zoneId": "hearthplain"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0829",
+      "habitatId": "flower_meadow_orchard_farmland",
+      "id": "sp-0829-hearthplain-primary",
+      "level": 7,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 3.0,
+      "tierWeight": 30,
+      "timeGate": "day",
+      "zoneId": "hearthplain"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0831",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0831-hearthplain-primary",
+      "level": 5,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.7778,
+      "tierWeight": 50,
+      "zoneId": "hearthplain"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0868",
+      "habitatId": "flower_meadow_orchard_farmland",
+      "id": "sp-0868-hearthplain-primary",
+      "level": 7,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 3.0,
+      "tierWeight": 30,
+      "timeGate": "dawn",
+      "zoneId": "hearthplain"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 1,
+        "min": 1
+      },
+      "entryId": "sp-0906",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0906-hearthplain-primary",
+      "level": 10,
+      "placement": "primary",
+      "rarity": "very_rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.5,
+      "tierWeight": 5,
+      "zoneId": "hearthplain"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0926",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0926-hearthplain-primary",
+      "level": 7,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 3.0,
+      "tierWeight": 30,
+      "zoneId": "hearthplain"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0928",
+      "habitatId": "flower_meadow_orchard_farmland",
+      "id": "sp-0928-hearthplain-primary",
+      "level": 5,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.7778,
+      "tierWeight": 50,
+      "timeGate": "day",
+      "zoneId": "hearthplain"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0967",
+      "habitatId": "industrial_power_factory_sewer_rail",
+      "id": "sp-0967-hearthplain-primary",
+      "level": 7,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 3.0,
+      "tierWeight": 30,
+      "zoneId": "hearthplain"
+    }
+  ],
+  "family": "zones",
+  "records": [
+    {
+      "firstHourBelt": true,
+      "habitats": [
+        "cave_cavern_crystal_magnetic",
+        "flower_meadow_orchard_farmland",
+        "forest",
+        "grassland_prairie_savanna",
+        "industrial_power_factory_sewer_rail",
+        "lake_pond",
+        "river_waterfall",
+        "ruins_ancient_sites",
+        "sacred_grove_ancient_tree",
+        "town_city_port_market",
+        "wasteland_mine_quarry"
+      ],
+      "id": "hearthplain",
+      "levelBand": {
+        "max": 10,
+        "min": 5
+      },
+      "name": "Hearthplain",
+      "signatureHabitats": [
+        "flower_meadow_orchard_farmland",
+        "forest",
+        "grassland_prairie_savanna",
+        "river_waterfall",
+        "town_city_port_market"
+      ],
+      "weatherCycle": {
+        "dawn": "clear",
+        "day": "clear",
+        "dusk": "rain",
+        "night": "mist"
+      }
+    }
+  ],
+  "schemaVersion": 1
+}

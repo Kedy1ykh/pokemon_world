@@ -1,0 +1,54 @@
+{
+  "family": "glasshouse-exhibits",
+  "records": [
+    {
+      "biome": "canyon",
+      "id": "aerodactyl",
+      "level": 53,
+      "speciesId": "aerodactyl"
+    },
+    {
+      "biome": "polar",
+      "id": "cryogonal",
+      "level": 32,
+      "speciesId": "cryogonal"
+    },
+    {
+      "biome": "coastal",
+      "id": "dondozo",
+      "level": 16,
+      "speciesId": "dondozo"
+    },
+    {
+      "biome": "polar",
+      "id": "eiscue",
+      "level": 32,
+      "speciesId": "eiscue"
+    },
+    {
+      "biome": "canyon",
+      "id": "klawf",
+      "level": 45,
+      "speciesId": "klawf"
+    },
+    {
+      "biome": "coastal",
+      "id": "lapras",
+      "level": 32,
+      "speciesId": "lapras"
+    },
+    {
+      "biome": "savanna",
+      "id": "rhyhorn",
+      "level": 22,
+      "speciesId": "rhyhorn"
+    },
+    {
+      "biome": "savanna",
+      "id": "tauros",
+      "level": 22,
+      "speciesId": "tauros"
+    }
+  ],
+  "schemaVersion": 1
+}

@@ -1,0 +1,1417 @@
+{
+  "appearances": [
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "rf-0083-galarian",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "rf-0083-galarian-spireward-range-primary",
+      "level": 49,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.8333,
+      "tierWeight": 15,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "rf-0128-paldean-combat-breed",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "rf-0128-paldean-combat-breed-spireward-range-primary",
+      "level": 42,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 30,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "rf-0215-hisuian",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "rf-0215-hisuian-spireward-range-primary",
+      "level": 49,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.8333,
+      "tierWeight": 15,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0019",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0019-spireward-range-secondary",
+      "level": 40,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 50,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0021",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0021-spireward-range-secondary",
+      "level": 40,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 50,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0056",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "sp-0056-spireward-range-primary",
+      "level": 40,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 50,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0066",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "sp-0066-spireward-range-primary",
+      "level": 40,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 50,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0083",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0083-spireward-range-primary",
+      "level": 42,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 30,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0084",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0084-spireward-range-secondary",
+      "level": 42,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 30,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0108",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0108-spireward-range-secondary",
+      "level": 49,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.8333,
+      "tierWeight": 15,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0111",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "sp-0111-spireward-range-secondary",
+      "level": 42,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 30,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0115",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0115-spireward-range-secondary",
+      "level": 49,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.8333,
+      "tierWeight": 15,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0128",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0128-spireward-range-secondary",
+      "level": 49,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.8333,
+      "tierWeight": 15,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0161",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0161-spireward-range-secondary",
+      "level": 40,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 50,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0163",
+      "habitatId": "forest",
+      "id": "sp-0163-spireward-range-secondary",
+      "level": 40,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 50,
+      "timeGate": "night",
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0174",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0174-spireward-range-secondary",
+      "level": 42,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 30,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0179",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0179-spireward-range-secondary",
+      "level": 40,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 50,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0203",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0203-spireward-range-secondary",
+      "level": 49,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.8333,
+      "tierWeight": 15,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0207",
+      "habitatId": "sky_peak_cloud_space",
+      "id": "sp-0207-spireward-range-primary",
+      "level": 42,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 30,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0213",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0213-spireward-range-primary",
+      "level": 40,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 50,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0215",
+      "habitatId": "forest",
+      "id": "sp-0215-spireward-range-secondary",
+      "level": 42,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 30,
+      "timeGate": "night",
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0216",
+      "habitatId": "forest",
+      "id": "sp-0216-spireward-range-primary",
+      "level": 40,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 50,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0220",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0220-spireward-range-secondary",
+      "level": 40,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 50,
+      "weatherGate": "snow",
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0225",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "sp-0225-spireward-range-secondary",
+      "level": 42,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 30,
+      "weatherGate": "snow",
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0234",
+      "habitatId": "forest",
+      "id": "sp-0234-spireward-range-secondary",
+      "level": 42,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 30,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0236",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "sp-0236-spireward-range-primary",
+      "level": 42,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 30,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0238",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0238-spireward-range-secondary",
+      "level": 49,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.8333,
+      "tierWeight": 15,
+      "weatherGate": "snow",
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0240",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0240-spireward-range-secondary",
+      "level": 42,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 30,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0241",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0241-spireward-range-secondary",
+      "level": 49,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.8333,
+      "tierWeight": 15,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0246",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "sp-0246-spireward-range-primary",
+      "level": 49,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.8333,
+      "tierWeight": 15,
+      "weatherGate": "cloud",
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0263",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0263-spireward-range-secondary",
+      "level": 40,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 50,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0296",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "sp-0296-spireward-range-primary",
+      "level": 40,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 50,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0299",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0299-spireward-range-secondary",
+      "level": 40,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 50,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0304",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0304-spireward-range-primary",
+      "level": 40,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 50,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0307",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "sp-0307-spireward-range-primary",
+      "level": 40,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 50,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0309",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0309-spireward-range-secondary",
+      "level": 49,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.8333,
+      "tierWeight": 15,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0327",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0327-spireward-range-primary",
+      "level": 40,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 50,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0335",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0335-spireward-range-secondary",
+      "level": 49,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.8333,
+      "tierWeight": 15,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0343",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "sp-0343-spireward-range-secondary",
+      "level": 40,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 50,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 1,
+        "min": 1
+      },
+      "entryId": "sp-0359",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "sp-0359-spireward-range-secondary",
+      "level": 50,
+      "placement": "secondary",
+      "rarity": "very_rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6667,
+      "tierWeight": 5,
+      "timeGate": "night",
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0361",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0361-spireward-range-secondary",
+      "level": 40,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 50,
+      "weatherGate": "snow",
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0363",
+      "habitatId": "snowfield_glacier_frozen_lake",
+      "id": "sp-0363-spireward-range-secondary",
+      "level": 40,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 50,
+      "weatherGate": "snow",
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 1,
+        "min": 1
+      },
+      "entryId": "sp-0371",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "sp-0371-spireward-range-primary",
+      "level": 50,
+      "placement": "primary",
+      "rarity": "very_rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6667,
+      "tierWeight": 5,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0408",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0408-spireward-range-primary",
+      "level": 42,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 30,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0410",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0410-spireward-range-primary",
+      "level": 42,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 30,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0427",
+      "habitatId": "forest",
+      "id": "sp-0427-spireward-range-secondary",
+      "level": 40,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 50,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0438",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "sp-0438-spireward-range-primary",
+      "level": 40,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 50,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0440",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0440-spireward-range-secondary",
+      "level": 49,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.8333,
+      "tierWeight": 15,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0446",
+      "habitatId": "forest",
+      "id": "sp-0446-spireward-range-secondary",
+      "level": 42,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 30,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0447",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "sp-0447-spireward-range-primary",
+      "level": 42,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 30,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0459",
+      "habitatId": "snowfield_glacier_frozen_lake",
+      "id": "sp-0459-spireward-range-secondary",
+      "level": 42,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 30,
+      "weatherGate": "snow",
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0504",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0504-spireward-range-secondary",
+      "level": 40,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 50,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0506",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0506-spireward-range-secondary",
+      "level": 40,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 50,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0532",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "sp-0532-spireward-range-primary",
+      "level": 40,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 50,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0538",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "sp-0538-spireward-range-primary",
+      "level": 49,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.8333,
+      "tierWeight": 15,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0539",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "sp-0539-spireward-range-primary",
+      "level": 49,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.8333,
+      "tierWeight": 15,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0557",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "sp-0557-spireward-range-secondary",
+      "level": 40,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 50,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0559",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "sp-0559-spireward-range-secondary",
+      "level": 42,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 30,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0572",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0572-spireward-range-secondary",
+      "level": 40,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 50,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0582",
+      "habitatId": "snowfield_glacier_frozen_lake",
+      "id": "sp-0582-spireward-range-secondary",
+      "level": 40,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 50,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0585",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0585-spireward-range-secondary",
+      "level": 42,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 30,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0613",
+      "habitatId": "snowfield_glacier_frozen_lake",
+      "id": "sp-0613-spireward-range-secondary",
+      "level": 42,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 30,
+      "weatherGate": "snow",
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0619",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "sp-0619-spireward-range-primary",
+      "level": 40,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 50,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 1,
+        "min": 1
+      },
+      "entryId": "sp-0626",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0626-spireward-range-secondary",
+      "level": 50,
+      "placement": "secondary",
+      "rarity": "very_rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.6667,
+      "tierWeight": 5,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0674",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "sp-0674-spireward-range-primary",
+      "level": 40,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 50,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0698",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0698-spireward-range-secondary",
+      "level": 49,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.8333,
+      "tierWeight": 15,
+      "weatherGate": "snow",
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0701",
+      "habitatId": "sky_peak_cloud_space",
+      "id": "sp-0701-spireward-range-primary",
+      "level": 42,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 30,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0712",
+      "habitatId": "snowfield_glacier_frozen_lake",
+      "id": "sp-0712-spireward-range-secondary",
+      "level": 40,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 50,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0734",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0734-spireward-range-secondary",
+      "level": 40,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 50,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0739",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "sp-0739-spireward-range-primary",
+      "level": 40,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 50,
+      "zoneId": "spireward"
+    },
+    {
+      "abilityGuarantee": "own-tempo",
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0744",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "sp-0744-spireward-range-primary",
+      "level": 40,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 50,
+      "timeGate": "dusk",
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0759",
+      "habitatId": "forest",
+      "id": "sp-0759-spireward-range-primary",
+      "level": 40,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 50,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0819",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0819-spireward-range-secondary",
+      "level": 40,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 50,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0831",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0831-spireward-range-secondary",
+      "level": 40,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 50,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0870",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "sp-0870-spireward-range-primary",
+      "level": 49,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.8333,
+      "tierWeight": 15,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0872",
+      "habitatId": "forest",
+      "id": "sp-0872-spireward-range-secondary",
+      "level": 40,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 50,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0874",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0874-spireward-range-primary",
+      "level": 42,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 30,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0875",
+      "habitatId": "snowfield_glacier_frozen_lake",
+      "id": "sp-0875-spireward-range-secondary",
+      "level": 42,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 30,
+      "weatherGate": "snow",
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0881",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0881-spireward-range-secondary",
+      "level": 49,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.8333,
+      "tierWeight": 15,
+      "weatherGate": "snow",
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0883",
+      "habitatId": "snowfield_glacier_frozen_lake",
+      "id": "sp-0883-spireward-range-secondary",
+      "level": 49,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 0.8333,
+      "tierWeight": 15,
+      "weatherGate": "snow",
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0915",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0915-spireward-range-secondary",
+      "level": 40,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 50,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0924",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0924-spireward-range-secondary",
+      "level": 42,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 30,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0948",
+      "habitatId": "grassland_prairie_savanna",
+      "id": "sp-0948-spireward-range-secondary",
+      "level": 40,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 50,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0950",
+      "habitatId": "mountain_highlands_canyon_badlands",
+      "id": "sp-0950-spireward-range-primary",
+      "level": 42,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 30,
+      "zoneId": "spireward"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0974",
+      "habitatId": "snowfield_glacier_frozen_lake",
+      "id": "sp-0974-spireward-range-secondary",
+      "level": 40,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 50,
+      "zoneId": "spireward"
+    }
+  ],
+  "family": "zones",
+  "records": [
+    {
+      "firstHourBelt": false,
+      "habitats": [
+        "cave_cavern_crystal_magnetic",
+        "forest",
+        "grassland_prairie_savanna",
+        "mountain_highlands_canyon_badlands",
+        "ruins_ancient_sites",
+        "sky_peak_cloud_space",
+        "snowfield_glacier_frozen_lake"
+      ],
+      "id": "spireward",
+      "levelBand": {
+        "max": 50,
+        "min": 40
+      },
+      "name": "Spireward Range",
+      "signatureHabitats": [
+        "cave_cavern_crystal_magnetic",
+        "forest",
+        "grassland_prairie_savanna",
+        "mountain_highlands_canyon_badlands",
+        "ruins_ancient_sites",
+        "sky_peak_cloud_space"
+      ],
+      "weatherCycle": {
+        "dawn": "cloud",
+        "day": "cloud",
+        "dusk": "snow",
+        "night": "clear"
+      }
+    }
+  ],
+  "schemaVersion": 1
+}

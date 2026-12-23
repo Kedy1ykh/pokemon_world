@@ -22,6 +22,11 @@ export interface ProductionCounts {
   formChangeItems?: number;
   mints?: number;
   battleRules?: number;
+  habitats?: number;
+  zones?: number;
+  wildEntries?: number;
+  zoneAppearances?: number;
+  glasshouseExhibits?: number;
   rejections?: number;
   quests?: number;
   cast?: number;

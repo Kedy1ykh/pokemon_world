@@ -1,0 +1,2928 @@
+{
+  "family": "wild-entries",
+  "records": [
+    {
+      "formKey": "basculin-blue-striped",
+      "id": "pf-0550-blue-striped",
+      "kind": "persistent-form",
+      "speciesId": "basculin"
+    },
+    {
+      "formKey": "pumpkaboo-large",
+      "id": "pf-0710-large",
+      "kind": "persistent-form",
+      "speciesId": "pumpkaboo"
+    },
+    {
+      "formKey": "pumpkaboo-small",
+      "id": "pf-0710-small",
+      "kind": "persistent-form",
+      "speciesId": "pumpkaboo"
+    },
+    {
+      "formKey": "pumpkaboo-super",
+      "id": "pf-0710-super",
+      "kind": "persistent-form",
+      "speciesId": "pumpkaboo"
+    },
+    {
+      "formKey": "ursaluna-bloodmoon",
+      "id": "pf-0901-bloodmoon",
+      "kind": "persistent-form",
+      "speciesId": "ursaluna"
+    },
+    {
+      "formKey": "tatsugiri-droopy",
+      "id": "pf-0978-droopy",
+      "kind": "persistent-form",
+      "speciesId": "tatsugiri"
+    },
+    {
+      "formKey": "tatsugiri-stretchy",
+      "id": "pf-0978-stretchy",
+      "kind": "persistent-form",
+      "speciesId": "tatsugiri"
+    },
+    {
+      "formKey": "gimmighoul-roaming",
+      "id": "pf-0999-roaming",
+      "kind": "persistent-form",
+      "speciesId": "gimmighoul"
+    },
+    {
+      "formKey": "rattata-alola",
+      "id": "rf-0019-alolan",
+      "kind": "regional-form",
+      "speciesId": "rattata"
+    },
+    {
+      "formKey": "sandshrew-alola",
+      "id": "rf-0027-alolan",
+      "kind": "regional-form",
+      "speciesId": "sandshrew"
+    },
+    {
+      "formKey": "vulpix-alola",
+      "id": "rf-0037-alolan",
+      "kind": "regional-form",
+      "speciesId": "vulpix"
+    },
+    {
+      "formKey": "diglett-alola",
+      "id": "rf-0050-alolan",
+      "kind": "regional-form",
+      "speciesId": "diglett"
+    },
+    {
+      "formKey": "meowth-alola",
+      "id": "rf-0052-alolan",
+      "kind": "regional-form",
+      "speciesId": "meowth"
+    },
+    {
+      "formKey": "meowth-galar",
+      "id": "rf-0052-galarian",
+      "kind": "regional-form",
+      "speciesId": "meowth"
+    },
+    {
+      "formKey": "growlithe-hisui",
+      "id": "rf-0058-hisuian",
+      "kind": "regional-form",
+      "speciesId": "growlithe"
+    },
+    {
+      "formKey": "geodude-alola",
+      "id": "rf-0074-alolan",
+      "kind": "regional-form",
+      "speciesId": "geodude"
+    },
+    {
+      "formKey": "ponyta-galar",
+      "id": "rf-0077-galarian",
+      "kind": "regional-form",
+      "speciesId": "ponyta"
+    },
+    {
+      "formKey": "slowpoke-galar",
+      "id": "rf-0079-galarian",
+      "kind": "regional-form",
+      "speciesId": "slowpoke"
+    },
+    {
+      "formKey": "farfetchd-galar",
+      "id": "rf-0083-galarian",
+      "kind": "regional-form",
+      "speciesId": "farfetchd"
+    },
+    {
+      "formKey": "grimer-alola",
+      "id": "rf-0088-alolan",
+      "kind": "regional-form",
+      "speciesId": "grimer"
+    },
+    {
+      "formKey": "voltorb-hisui",
+      "id": "rf-0100-hisuian",
+      "kind": "regional-form",
+      "speciesId": "voltorb"
+    },
+    {
+      "formKey": "tauros-paldea-aqua-breed",
+      "id": "rf-0128-paldean-aqua-breed",
+      "kind": "regional-form",
+      "speciesId": "tauros"
+    },
+    {
+      "formKey": "tauros-paldea-blaze-breed",
+      "id": "rf-0128-paldean-blaze-breed",
+      "kind": "regional-form",
+      "speciesId": "tauros"
+    },
+    {
+      "formKey": "tauros-paldea-combat-breed",
+      "id": "rf-0128-paldean-combat-breed",
+      "kind": "regional-form",
+      "speciesId": "tauros"
+    },
+    {
+      "formKey": "wooper-paldea",
+      "id": "rf-0194-paldean",
+      "kind": "regional-form",
+      "speciesId": "wooper"
+    },
+    {
+      "formKey": "qwilfish-hisui",
+      "id": "rf-0211-hisuian",
+      "kind": "regional-form",
+      "speciesId": "qwilfish"
+    },
+    {
+      "formKey": "sneasel-hisui",
+      "id": "rf-0215-hisuian",
+      "kind": "regional-form",
+      "speciesId": "sneasel"
+    },
+    {
+      "formKey": "corsola-galar",
+      "id": "rf-0222-galarian",
+      "kind": "regional-form",
+      "speciesId": "corsola"
+    },
+    {
+      "formKey": "zigzagoon-galar",
+      "id": "rf-0263-galarian",
+      "kind": "regional-form",
+      "speciesId": "zigzagoon"
+    },
+    {
+      "formKey": "basculin-white-striped",
+      "id": "rf-0550-white-striped",
+      "kind": "regional-form",
+      "speciesId": "basculin"
+    },
+    {
+      "formKey": "darumaka-galar",
+      "id": "rf-0554-galarian",
+      "kind": "regional-form",
+      "speciesId": "darumaka"
+    },
+    {
+      "formKey": "yamask-galar",
+      "id": "rf-0562-galarian",
+      "kind": "regional-form",
+      "speciesId": "yamask"
+    },
+    {
+      "formKey": "zorua-hisui",
+      "id": "rf-0570-hisuian",
+      "kind": "regional-form",
+      "speciesId": "zorua"
+    },
+    {
+      "formKey": "stunfisk-galar",
+      "id": "rf-0618-galarian",
+      "kind": "regional-form",
+      "speciesId": "stunfisk"
+    },
+    {
+      "formKey": "bulbasaur",
+      "id": "sp-0001",
+      "kind": "species",
+      "speciesId": "bulbasaur"
+    },
+    {
+      "formKey": "charmander",
+      "id": "sp-0004",
+      "kind": "species",
+      "speciesId": "charmander"
+    },
+    {
+      "formKey": "squirtle",
+      "id": "sp-0007",
+      "kind": "species",
+      "speciesId": "squirtle"
+    },
+    {
+      "formKey": "caterpie",
+      "id": "sp-0010",
+      "kind": "species",
+      "speciesId": "caterpie"
+    },
+    {
+      "formKey": "weedle",
+      "id": "sp-0013",
+      "kind": "species",
+      "speciesId": "weedle"
+    },
+    {
+      "formKey": "pidgey",
+      "id": "sp-0016",
+      "kind": "species",
+      "speciesId": "pidgey"
+    },
+    {
+      "formKey": "rattata",
+      "id": "sp-0019",
+      "kind": "species",
+      "speciesId": "rattata"
+    },
+    {
+      "formKey": "spearow",
+      "id": "sp-0021",
+      "kind": "species",
+      "speciesId": "spearow"
+    },
+    {
+      "formKey": "ekans",
+      "id": "sp-0023",
+      "kind": "species",
+      "speciesId": "ekans"
+    },
+    {
+      "formKey": "sandshrew",
+      "id": "sp-0027",
+      "kind": "species",
+      "speciesId": "sandshrew"
+    },
+    {
+      "formKey": "nidoran-f",
+      "id": "sp-0029",
+      "kind": "species",
+      "speciesId": "nidoran-f"
+    },
+    {
+      "formKey": "nidoran-m",
+      "id": "sp-0032",
+      "kind": "species",
+      "speciesId": "nidoran-m"
+    },
+    {
+      "formKey": "vulpix",
+      "id": "sp-0037",
+      "kind": "species",
+      "speciesId": "vulpix"
+    },
+    {
+      "formKey": "zubat",
+      "id": "sp-0041",
+      "kind": "species",
+      "speciesId": "zubat"
+    },
+    {
+      "formKey": "oddish",
+      "id": "sp-0043",
+      "kind": "species",
+      "speciesId": "oddish"
+    },
+    {
+      "formKey": "paras",
+      "id": "sp-0046",
+      "kind": "species",
+      "speciesId": "paras"
+    },
+    {
+      "formKey": "venonat",
+      "id": "sp-0048",
+      "kind": "species",
+      "speciesId": "venonat"
+    },
+    {
+      "formKey": "diglett",
+      "id": "sp-0050",
+      "kind": "species",
+      "speciesId": "diglett"
+    },
+    {
+      "formKey": "meowth",
+      "id": "sp-0052",
+      "kind": "species",
+      "speciesId": "meowth"
+    },
+    {
+      "formKey": "psyduck",
+      "id": "sp-0054",
+      "kind": "species",
+      "speciesId": "psyduck"
+    },
+    {
+      "formKey": "mankey",
+      "id": "sp-0056",
+      "kind": "species",
+      "speciesId": "mankey"
+    },
+    {
+      "formKey": "growlithe",
+      "id": "sp-0058",
+      "kind": "species",
+      "speciesId": "growlithe"
+    },
+    {
+      "formKey": "poliwag",
+      "id": "sp-0060",
+      "kind": "species",
+      "speciesId": "poliwag"
+    },
+    {
+      "formKey": "abra",
+      "id": "sp-0063",
+      "kind": "species",
+      "speciesId": "abra"
+    },
+    {
+      "formKey": "machop",
+      "id": "sp-0066",
+      "kind": "species",
+      "speciesId": "machop"
+    },
+    {
+      "formKey": "bellsprout",
+      "id": "sp-0069",
+      "kind": "species",
+      "speciesId": "bellsprout"
+    },
+    {
+      "formKey": "tentacool",
+      "id": "sp-0072",
+      "kind": "species",
+      "speciesId": "tentacool"
+    },
+    {
+      "formKey": "geodude",
+      "id": "sp-0074",
+      "kind": "species",
+      "speciesId": "geodude"
+    },
+    {
+      "formKey": "ponyta",
+      "id": "sp-0077",
+      "kind": "species",
+      "speciesId": "ponyta"
+    },
+    {
+      "formKey": "slowpoke",
+      "id": "sp-0079",
+      "kind": "species",
+      "speciesId": "slowpoke"
+    },
+    {
+      "formKey": "magnemite",
+      "id": "sp-0081",
+      "kind": "species",
+      "speciesId": "magnemite"
+    },
+    {
+      "formKey": "farfetchd",
+      "id": "sp-0083",
+      "kind": "species",
+      "speciesId": "farfetchd"
+    },
+    {
+      "formKey": "doduo",
+      "id": "sp-0084",
+      "kind": "species",
+      "speciesId": "doduo"
+    },
+    {
+      "formKey": "seel",
+      "id": "sp-0086",
+      "kind": "species",
+      "speciesId": "seel"
+    },
+    {
+      "formKey": "grimer",
+      "id": "sp-0088",
+      "kind": "species",
+      "speciesId": "grimer"
+    },
+    {
+      "formKey": "shellder",
+      "id": "sp-0090",
+      "kind": "species",
+      "speciesId": "shellder"
+    },
+    {
+      "formKey": "gastly",
+      "id": "sp-0092",
+      "kind": "species",
+      "speciesId": "gastly"
+    },
+    {
+      "formKey": "onix",
+      "id": "sp-0095",
+      "kind": "species",
+      "speciesId": "onix"
+    },
+    {
+      "formKey": "drowzee",
+      "id": "sp-0096",
+      "kind": "species",
+      "speciesId": "drowzee"
+    },
+    {
+      "formKey": "krabby",
+      "id": "sp-0098",
+      "kind": "species",
+      "speciesId": "krabby"
+    },
+    {
+      "formKey": "voltorb",
+      "id": "sp-0100",
+      "kind": "species",
+      "speciesId": "voltorb"
+    },
+    {
+      "formKey": "exeggcute",
+      "id": "sp-0102",
+      "kind": "species",
+      "speciesId": "exeggcute"
+    },
+    {
+      "formKey": "cubone",
+      "id": "sp-0104",
+      "kind": "species",
+      "speciesId": "cubone"
+    },
+    {
+      "formKey": "lickitung",
+      "id": "sp-0108",
+      "kind": "species",
+      "speciesId": "lickitung"
+    },
+    {
+      "formKey": "koffing",
+      "id": "sp-0109",
+      "kind": "species",
+      "speciesId": "koffing"
+    },
+    {
+      "formKey": "rhyhorn",
+      "id": "sp-0111",
+      "kind": "species",
+      "speciesId": "rhyhorn"
+    },
+    {
+      "formKey": "tangela",
+      "id": "sp-0114",
+      "kind": "species",
+      "speciesId": "tangela"
+    },
+    {
+      "formKey": "kangaskhan",
+      "id": "sp-0115",
+      "kind": "species",
+      "speciesId": "kangaskhan"
+    },
+    {
+      "formKey": "horsea",
+      "id": "sp-0116",
+      "kind": "species",
+      "speciesId": "horsea"
+    },
+    {
+      "formKey": "goldeen",
+      "id": "sp-0118",
+      "kind": "species",
+      "speciesId": "goldeen"
+    },
+    {
+      "formKey": "staryu",
+      "id": "sp-0120",
+      "kind": "species",
+      "speciesId": "staryu"
+    },
+    {
+      "formKey": "scyther",
+      "id": "sp-0123",
+      "kind": "species",
+      "speciesId": "scyther"
+    },
+    {
+      "formKey": "pinsir",
+      "id": "sp-0127",
+      "kind": "species",
+      "speciesId": "pinsir"
+    },
+    {
+      "formKey": "tauros",
+      "id": "sp-0128",
+      "kind": "species",
+      "speciesId": "tauros"
+    },
+    {
+      "formKey": "magikarp",
+      "id": "sp-0129",
+      "kind": "species",
+      "speciesId": "magikarp"
+    },
+    {
+      "formKey": "lapras",
+      "id": "sp-0131",
+      "kind": "species",
+      "speciesId": "lapras"
+    },
+    {
+      "formKey": "ditto",
+      "id": "sp-0132",
+      "kind": "species",
+      "speciesId": "ditto"
+    },
+    {
+      "formKey": "eevee",
+      "id": "sp-0133",
+      "kind": "species",
+      "speciesId": "eevee"
+    },
+    {
+      "formKey": "porygon",
+      "id": "sp-0137",
+      "kind": "species",
+      "speciesId": "porygon"
+    },
+    {
+      "formKey": "omanyte",
+      "id": "sp-0138",
+      "kind": "species",
+      "speciesId": "omanyte"
+    },
+    {
+      "formKey": "kabuto",
+      "id": "sp-0140",
+      "kind": "species",
+      "speciesId": "kabuto"
+    },
+    {
+      "formKey": "aerodactyl",
+      "id": "sp-0142",
+      "kind": "species",
+      "speciesId": "aerodactyl"
+    },
+    {
+      "formKey": "dratini",
+      "id": "sp-0147",
+      "kind": "species",
+      "speciesId": "dratini"
+    },
+    {
+      "formKey": "chikorita",
+      "id": "sp-0152",
+      "kind": "species",
+      "speciesId": "chikorita"
+    },
+    {
+      "formKey": "cyndaquil",
+      "id": "sp-0155",
+      "kind": "species",
+      "speciesId": "cyndaquil"
+    },
+    {
+      "formKey": "totodile",
+      "id": "sp-0158",
+      "kind": "species",
+      "speciesId": "totodile"
+    },
+    {
+      "formKey": "sentret",
+      "id": "sp-0161",
+      "kind": "species",
+      "speciesId": "sentret"
+    },
+    {
+      "formKey": "hoothoot",
+      "id": "sp-0163",
+      "kind": "species",
+      "speciesId": "hoothoot"
+    },
+    {
+      "formKey": "ledyba",
+      "id": "sp-0165",
+      "kind": "species",
+      "speciesId": "ledyba"
+    },
+    {
+      "formKey": "spinarak",
+      "id": "sp-0167",
+      "kind": "species",
+      "speciesId": "spinarak"
+    },
+    {
+      "formKey": "chinchou",
+      "id": "sp-0170",
+      "kind": "species",
+      "speciesId": "chinchou"
+    },
+    {
+      "formKey": "pichu",
+      "id": "sp-0172",
+      "kind": "species",
+      "speciesId": "pichu"
+    },
+    {
+      "formKey": "cleffa",
+      "id": "sp-0173",
+      "kind": "species",
+      "speciesId": "cleffa"
+    },
+    {
+      "formKey": "igglybuff",
+      "id": "sp-0174",
+      "kind": "species",
+      "speciesId": "igglybuff"
+    },
+    {
+      "formKey": "togepi",
+      "id": "sp-0175",
+      "kind": "species",
+      "speciesId": "togepi"
+    },
+    {
+      "formKey": "natu",
+      "id": "sp-0177",
+      "kind": "species",
+      "speciesId": "natu"
+    },
+    {
+      "formKey": "mareep",
+      "id": "sp-0179",
+      "kind": "species",
+      "speciesId": "mareep"
+    },
+    {
+      "formKey": "hoppip",
+      "id": "sp-0187",
+      "kind": "species",
+      "speciesId": "hoppip"
+    },
+    {
+      "formKey": "aipom",
+      "id": "sp-0190",
+      "kind": "species",
+      "speciesId": "aipom"
+    },
+    {
+      "formKey": "sunkern",
+      "id": "sp-0191",
+      "kind": "species",
+      "speciesId": "sunkern"
+    },
+    {
+      "formKey": "yanma",
+      "id": "sp-0193",
+      "kind": "species",
+      "speciesId": "yanma"
+    },
+    {
+      "formKey": "wooper",
+      "id": "sp-0194",
+      "kind": "species",
+      "speciesId": "wooper"
+    },
+    {
+      "formKey": "murkrow",
+      "id": "sp-0198",
+      "kind": "species",
+      "speciesId": "murkrow"
+    },
+    {
+      "formKey": "misdreavus",
+      "id": "sp-0200",
+      "kind": "species",
+      "speciesId": "misdreavus"
+    },
+    {
+      "formKey": "unown",
+      "id": "sp-0201",
+      "kind": "species",
+      "speciesId": "unown"
+    },
+    {
+      "formKey": "girafarig",
+      "id": "sp-0203",
+      "kind": "species",
+      "speciesId": "girafarig"
+    },
+    {
+      "formKey": "pineco",
+      "id": "sp-0204",
+      "kind": "species",
+      "speciesId": "pineco"
+    },
+    {
+      "formKey": "dunsparce",
+      "id": "sp-0206",
+      "kind": "species",
+      "speciesId": "dunsparce"
+    },
+    {
+      "formKey": "gligar",
+      "id": "sp-0207",
+      "kind": "species",
+      "speciesId": "gligar"
+    },
+    {
+      "formKey": "snubbull",
+      "id": "sp-0209",
+      "kind": "species",
+      "speciesId": "snubbull"
+    },
+    {
+      "formKey": "qwilfish",
+      "id": "sp-0211",
+      "kind": "species",
+      "speciesId": "qwilfish"
+    },
+    {
+      "formKey": "shuckle",
+      "id": "sp-0213",
+      "kind": "species",
+      "speciesId": "shuckle"
+    },
+    {
+      "formKey": "heracross",
+      "id": "sp-0214",
+      "kind": "species",
+      "speciesId": "heracross"
+    },
+    {
+      "formKey": "sneasel",
+      "id": "sp-0215",
+      "kind": "species",
+      "speciesId": "sneasel"
+    },
+    {
+      "formKey": "teddiursa",
+      "id": "sp-0216",
+      "kind": "species",
+      "speciesId": "teddiursa"
+    },
+    {
+      "formKey": "slugma",
+      "id": "sp-0218",
+      "kind": "species",
+      "speciesId": "slugma"
+    },
+    {
+      "formKey": "swinub",
+      "id": "sp-0220",
+      "kind": "species",
+      "speciesId": "swinub"
+    },
+    {
+      "formKey": "corsola",
+      "id": "sp-0222",
+      "kind": "species",
+      "speciesId": "corsola"
+    },
+    {
+      "formKey": "remoraid",
+      "id": "sp-0223",
+      "kind": "species",
+      "speciesId": "remoraid"
+    },
+    {
+      "formKey": "delibird",
+      "id": "sp-0225",
+      "kind": "species",
+      "speciesId": "delibird"
+    },
+    {
+      "formKey": "skarmory",
+      "id": "sp-0227",
+      "kind": "species",
+      "speciesId": "skarmory"
+    },
+    {
+      "formKey": "houndour",
+      "id": "sp-0228",
+      "kind": "species",
+      "speciesId": "houndour"
+    },
+    {
+      "formKey": "phanpy",
+      "id": "sp-0231",
+      "kind": "species",
+      "speciesId": "phanpy"
+    },
+    {
+      "formKey": "stantler",
+      "id": "sp-0234",
+      "kind": "species",
+      "speciesId": "stantler"
+    },
+    {
+      "formKey": "smeargle",
+      "id": "sp-0235",
+      "kind": "species",
+      "speciesId": "smeargle"
+    },
+    {
+      "formKey": "tyrogue",
+      "id": "sp-0236",
+      "kind": "species",
+      "speciesId": "tyrogue"
+    },
+    {
+      "formKey": "smoochum",
+      "id": "sp-0238",
+      "kind": "species",
+      "speciesId": "smoochum"
+    },
+    {
+      "formKey": "elekid",
+      "id": "sp-0239",
+      "kind": "species",
+      "speciesId": "elekid"
+    },
+    {
+      "formKey": "magby",
+      "id": "sp-0240",
+      "kind": "species",
+      "speciesId": "magby"
+    },
+    {
+      "formKey": "miltank",
+      "id": "sp-0241",
+      "kind": "species",
+      "speciesId": "miltank"
+    },
+    {
+      "formKey": "larvitar",
+      "id": "sp-0246",
+      "kind": "species",
+      "speciesId": "larvitar"
+    },
+    {
+      "formKey": "treecko",
+      "id": "sp-0252",
+      "kind": "species",
+      "speciesId": "treecko"
+    },
+    {
+      "formKey": "torchic",
+      "id": "sp-0255",
+      "kind": "species",
+      "speciesId": "torchic"
+    },
+    {
+      "formKey": "mudkip",
+      "id": "sp-0258",
+      "kind": "species",
+      "speciesId": "mudkip"
+    },
+    {
+      "formKey": "poochyena",
+      "id": "sp-0261",
+      "kind": "species",
+      "speciesId": "poochyena"
+    },
+    {
+      "formKey": "zigzagoon",
+      "id": "sp-0263",
+      "kind": "species",
+      "speciesId": "zigzagoon"
+    },
+    {
+      "formKey": "wurmple",
+      "id": "sp-0265",
+      "kind": "species",
+      "speciesId": "wurmple"
+    },
+    {
+      "formKey": "lotad",
+      "id": "sp-0270",
+      "kind": "species",
+      "speciesId": "lotad"
+    },
+    {
+      "formKey": "seedot",
+      "id": "sp-0273",
+      "kind": "species",
+      "speciesId": "seedot"
+    },
+    {
+      "formKey": "taillow",
+      "id": "sp-0276",
+      "kind": "species",
+      "speciesId": "taillow"
+    },
+    {
+      "formKey": "wingull",
+      "id": "sp-0278",
+      "kind": "species",
+      "speciesId": "wingull"
+    },
+    {
+      "formKey": "ralts",
+      "id": "sp-0280",
+      "kind": "species",
+      "speciesId": "ralts"
+    },
+    {
+      "formKey": "surskit",
+      "id": "sp-0283",
+      "kind": "species",
+      "speciesId": "surskit"
+    },
+    {
+      "formKey": "shroomish",
+      "id": "sp-0285",
+      "kind": "species",
+      "speciesId": "shroomish"
+    },
+    {
+      "formKey": "slakoth",
+      "id": "sp-0287",
+      "kind": "species",
+      "speciesId": "slakoth"
+    },
+    {
+      "formKey": "nincada",
+      "id": "sp-0290",
+      "kind": "species",
+      "speciesId": "nincada"
+    },
+    {
+      "formKey": "whismur",
+      "id": "sp-0293",
+      "kind": "species",
+      "speciesId": "whismur"
+    },
+    {
+      "formKey": "makuhita",
+      "id": "sp-0296",
+      "kind": "species",
+      "speciesId": "makuhita"
+    },
+    {
+      "formKey": "azurill",
+      "id": "sp-0298",
+      "kind": "species",
+      "speciesId": "azurill"
+    },
+    {
+      "formKey": "nosepass",
+      "id": "sp-0299",
+      "kind": "species",
+      "speciesId": "nosepass"
+    },
+    {
+      "formKey": "skitty",
+      "id": "sp-0300",
+      "kind": "species",
+      "speciesId": "skitty"
+    },
+    {
+      "formKey": "sableye",
+      "id": "sp-0302",
+      "kind": "species",
+      "speciesId": "sableye"
+    },
+    {
+      "formKey": "mawile",
+      "id": "sp-0303",
+      "kind": "species",
+      "speciesId": "mawile"
+    },
+    {
+      "formKey": "aron",
+      "id": "sp-0304",
+      "kind": "species",
+      "speciesId": "aron"
+    },
+    {
+      "formKey": "meditite",
+      "id": "sp-0307",
+      "kind": "species",
+      "speciesId": "meditite"
+    },
+    {
+      "formKey": "electrike",
+      "id": "sp-0309",
+      "kind": "species",
+      "speciesId": "electrike"
+    },
+    {
+      "formKey": "plusle",
+      "id": "sp-0311",
+      "kind": "species",
+      "speciesId": "plusle"
+    },
+    {
+      "formKey": "minun",
+      "id": "sp-0312",
+      "kind": "species",
+      "speciesId": "minun"
+    },
+    {
+      "formKey": "volbeat",
+      "id": "sp-0313",
+      "kind": "species",
+      "speciesId": "volbeat"
+    },
+    {
+      "formKey": "illumise",
+      "id": "sp-0314",
+      "kind": "species",
+      "speciesId": "illumise"
+    },
+    {
+      "formKey": "gulpin",
+      "id": "sp-0316",
+      "kind": "species",
+      "speciesId": "gulpin"
+    },
+    {
+      "formKey": "carvanha",
+      "id": "sp-0318",
+      "kind": "species",
+      "speciesId": "carvanha"
+    },
+    {
+      "formKey": "wailmer",
+      "id": "sp-0320",
+      "kind": "species",
+      "speciesId": "wailmer"
+    },
+    {
+      "formKey": "numel",
+      "id": "sp-0322",
+      "kind": "species",
+      "speciesId": "numel"
+    },
+    {
+      "formKey": "torkoal",
+      "id": "sp-0324",
+      "kind": "species",
+      "speciesId": "torkoal"
+    },
+    {
+      "formKey": "spoink",
+      "id": "sp-0325",
+      "kind": "species",
+      "speciesId": "spoink"
+    },
+    {
+      "formKey": "spinda",
+      "id": "sp-0327",
+      "kind": "species",
+      "speciesId": "spinda"
+    },
+    {
+      "formKey": "trapinch",
+      "id": "sp-0328",
+      "kind": "species",
+      "speciesId": "trapinch"
+    },
+    {
+      "formKey": "cacnea",
+      "id": "sp-0331",
+      "kind": "species",
+      "speciesId": "cacnea"
+    },
+    {
+      "formKey": "swablu",
+      "id": "sp-0333",
+      "kind": "species",
+      "speciesId": "swablu"
+    },
+    {
+      "formKey": "zangoose",
+      "id": "sp-0335",
+      "kind": "species",
+      "speciesId": "zangoose"
+    },
+    {
+      "formKey": "seviper",
+      "id": "sp-0336",
+      "kind": "species",
+      "speciesId": "seviper"
+    },
+    {
+      "formKey": "lunatone",
+      "id": "sp-0337",
+      "kind": "species",
+      "speciesId": "lunatone"
+    },
+    {
+      "formKey": "solrock",
+      "id": "sp-0338",
+      "kind": "species",
+      "speciesId": "solrock"
+    },
+    {
+      "formKey": "barboach",
+      "id": "sp-0339",
+      "kind": "species",
+      "speciesId": "barboach"
+    },
+    {
+      "formKey": "corphish",
+      "id": "sp-0341",
+      "kind": "species",
+      "speciesId": "corphish"
+    },
+    {
+      "formKey": "baltoy",
+      "id": "sp-0343",
+      "kind": "species",
+      "speciesId": "baltoy"
+    },
+    {
+      "formKey": "lileep",
+      "id": "sp-0345",
+      "kind": "species",
+      "speciesId": "lileep"
+    },
+    {
+      "formKey": "anorith",
+      "id": "sp-0347",
+      "kind": "species",
+      "speciesId": "anorith"
+    },
+    {
+      "formKey": "feebas",
+      "id": "sp-0349",
+      "kind": "species",
+      "speciesId": "feebas"
+    },
+    {
+      "formKey": "castform",
+      "id": "sp-0351",
+      "kind": "species",
+      "speciesId": "castform"
+    },
+    {
+      "formKey": "kecleon",
+      "id": "sp-0352",
+      "kind": "species",
+      "speciesId": "kecleon"
+    },
+    {
+      "formKey": "shuppet",
+      "id": "sp-0353",
+      "kind": "species",
+      "speciesId": "shuppet"
+    },
+    {
+      "formKey": "duskull",
+      "id": "sp-0355",
+      "kind": "species",
+      "speciesId": "duskull"
+    },
+    {
+      "formKey": "tropius",
+      "id": "sp-0357",
+      "kind": "species",
+      "speciesId": "tropius"
+    },
+    {
+      "formKey": "absol",
+      "id": "sp-0359",
+      "kind": "species",
+      "speciesId": "absol"
+    },
+    {
+      "formKey": "wynaut",
+      "id": "sp-0360",
+      "kind": "species",
+      "speciesId": "wynaut"
+    },
+    {
+      "formKey": "snorunt",
+      "id": "sp-0361",
+      "kind": "species",
+      "speciesId": "snorunt"
+    },
+    {
+      "formKey": "spheal",
+      "id": "sp-0363",
+      "kind": "species",
+      "speciesId": "spheal"
+    },
+    {
+      "formKey": "clamperl",
+      "id": "sp-0366",
+      "kind": "species",
+      "speciesId": "clamperl"
+    },
+    {
+      "formKey": "relicanth",
+      "id": "sp-0369",
+      "kind": "species",
+      "speciesId": "relicanth"
+    },
+    {
+      "formKey": "luvdisc",
+      "id": "sp-0370",
+      "kind": "species",
+      "speciesId": "luvdisc"
+    },
+    {
+      "formKey": "bagon",
+      "id": "sp-0371",
+      "kind": "species",
+      "speciesId": "bagon"
+    },
+    {
+      "formKey": "beldum",
+      "id": "sp-0374",
+      "kind": "species",
+      "speciesId": "beldum"
+    },
+    {
+      "formKey": "turtwig",
+      "id": "sp-0387",
+      "kind": "species",
+      "speciesId": "turtwig"
+    },
+    {
+      "formKey": "chimchar",
+      "id": "sp-0390",
+      "kind": "species",
+      "speciesId": "chimchar"
+    },
+    {
+      "formKey": "piplup",
+      "id": "sp-0393",
+      "kind": "species",
+      "speciesId": "piplup"
+    },
+    {
+      "formKey": "starly",
+      "id": "sp-0396",
+      "kind": "species",
+      "speciesId": "starly"
+    },
+    {
+      "formKey": "bidoof",
+      "id": "sp-0399",
+      "kind": "species",
+      "speciesId": "bidoof"
+    },
+    {
+      "formKey": "kricketot",
+      "id": "sp-0401",
+      "kind": "species",
+      "speciesId": "kricketot"
+    },
+    {
+      "formKey": "shinx",
+      "id": "sp-0403",
+      "kind": "species",
+      "speciesId": "shinx"
+    },
+    {
+      "formKey": "budew",
+      "id": "sp-0406",
+      "kind": "species",
+      "speciesId": "budew"
+    },
+    {
+      "formKey": "cranidos",
+      "id": "sp-0408",
+      "kind": "species",
+      "speciesId": "cranidos"
+    },
+    {
+      "formKey": "shieldon",
+      "id": "sp-0410",
+      "kind": "species",
+      "speciesId": "shieldon"
+    },
+    {
+      "formKey": "burmy",
+      "id": "sp-0412",
+      "kind": "species",
+      "speciesId": "burmy"
+    },
+    {
+      "formKey": "combee",
+      "id": "sp-0415",
+      "kind": "species",
+      "speciesId": "combee"
+    },
+    {
+      "formKey": "pachirisu",
+      "id": "sp-0417",
+      "kind": "species",
+      "speciesId": "pachirisu"
+    },
+    {
+      "formKey": "buizel",
+      "id": "sp-0418",
+      "kind": "species",
+      "speciesId": "buizel"
+    },
+    {
+      "formKey": "cherubi",
+      "id": "sp-0420",
+      "kind": "species",
+      "speciesId": "cherubi"
+    },
+    {
+      "formKey": "shellos",
+      "id": "sp-0422",
+      "kind": "species",
+      "speciesId": "shellos"
+    },
+    {
+      "formKey": "drifloon",
+      "id": "sp-0425",
+      "kind": "species",
+      "speciesId": "drifloon"
+    },
+    {
+      "formKey": "buneary",
+      "id": "sp-0427",
+      "kind": "species",
+      "speciesId": "buneary"
+    },
+    {
+      "formKey": "glameow",
+      "id": "sp-0431",
+      "kind": "species",
+      "speciesId": "glameow"
+    },
+    {
+      "formKey": "chingling",
+      "id": "sp-0433",
+      "kind": "species",
+      "speciesId": "chingling"
+    },
+    {
+      "formKey": "stunky",
+      "id": "sp-0434",
+      "kind": "species",
+      "speciesId": "stunky"
+    },
+    {
+      "formKey": "bronzor",
+      "id": "sp-0436",
+      "kind": "species",
+      "speciesId": "bronzor"
+    },
+    {
+      "formKey": "bonsly",
+      "id": "sp-0438",
+      "kind": "species",
+      "speciesId": "bonsly"
+    },
+    {
+      "formKey": "mime-jr",
+      "id": "sp-0439",
+      "kind": "species",
+      "speciesId": "mime-jr"
+    },
+    {
+      "formKey": "happiny",
+      "id": "sp-0440",
+      "kind": "species",
+      "speciesId": "happiny"
+    },
+    {
+      "formKey": "chatot",
+      "id": "sp-0441",
+      "kind": "species",
+      "speciesId": "chatot"
+    },
+    {
+      "formKey": "spiritomb",
+      "id": "sp-0442",
+      "kind": "species",
+      "speciesId": "spiritomb"
+    },
+    {
+      "formKey": "gible",
+      "id": "sp-0443",
+      "kind": "species",
+      "speciesId": "gible"
+    },
+    {
+      "formKey": "munchlax",
+      "id": "sp-0446",
+      "kind": "species",
+      "speciesId": "munchlax"
+    },
+    {
+      "formKey": "riolu",
+      "id": "sp-0447",
+      "kind": "species",
+      "speciesId": "riolu"
+    },
+    {
+      "formKey": "hippopotas",
+      "id": "sp-0449",
+      "kind": "species",
+      "speciesId": "hippopotas"
+    },
+    {
+      "formKey": "skorupi",
+      "id": "sp-0451",
+      "kind": "species",
+      "speciesId": "skorupi"
+    },
+    {
+      "formKey": "croagunk",
+      "id": "sp-0453",
+      "kind": "species",
+      "speciesId": "croagunk"
+    },
+    {
+      "formKey": "carnivine",
+      "id": "sp-0455",
+      "kind": "species",
+      "speciesId": "carnivine"
+    },
+    {
+      "formKey": "finneon",
+      "id": "sp-0456",
+      "kind": "species",
+      "speciesId": "finneon"
+    },
+    {
+      "formKey": "mantyke",
+      "id": "sp-0458",
+      "kind": "species",
+      "speciesId": "mantyke"
+    },
+    {
+      "formKey": "snover",
+      "id": "sp-0459",
+      "kind": "species",
+      "speciesId": "snover"
+    },
+    {
+      "formKey": "rotom",
+      "id": "sp-0479",
+      "kind": "species",
+      "speciesId": "rotom"
+    },
+    {
+      "formKey": "snivy",
+      "id": "sp-0495",
+      "kind": "species",
+      "speciesId": "snivy"
+    },
+    {
+      "formKey": "tepig",
+      "id": "sp-0498",
+      "kind": "species",
+      "speciesId": "tepig"
+    },
+    {
+      "formKey": "oshawott",
+      "id": "sp-0501",
+      "kind": "species",
+      "speciesId": "oshawott"
+    },
+    {
+      "formKey": "patrat",
+      "id": "sp-0504",
+      "kind": "species",
+      "speciesId": "patrat"
+    },
+    {
+      "formKey": "lillipup",
+      "id": "sp-0506",
+      "kind": "species",
+      "speciesId": "lillipup"
+    },
+    {
+      "formKey": "purrloin",
+      "id": "sp-0509",
+      "kind": "species",
+      "speciesId": "purrloin"
+    },
+    {
+      "formKey": "pansage",
+      "id": "sp-0511",
+      "kind": "species",
+      "speciesId": "pansage"
+    },
+    {
+      "formKey": "pansear",
+      "id": "sp-0513",
+      "kind": "species",
+      "speciesId": "pansear"
+    },
+    {
+      "formKey": "panpour",
+      "id": "sp-0515",
+      "kind": "species",
+      "speciesId": "panpour"
+    },
+    {
+      "formKey": "munna",
+      "id": "sp-0517",
+      "kind": "species",
+      "speciesId": "munna"
+    },
+    {
+      "formKey": "pidove",
+      "id": "sp-0519",
+      "kind": "species",
+      "speciesId": "pidove"
+    },
+    {
+      "formKey": "blitzle",
+      "id": "sp-0522",
+      "kind": "species",
+      "speciesId": "blitzle"
+    },
+    {
+      "formKey": "roggenrola",
+      "id": "sp-0524",
+      "kind": "species",
+      "speciesId": "roggenrola"
+    },
+    {
+      "formKey": "woobat",
+      "id": "sp-0527",
+      "kind": "species",
+      "speciesId": "woobat"
+    },
+    {
+      "formKey": "drilbur",
+      "id": "sp-0529",
+      "kind": "species",
+      "speciesId": "drilbur"
+    },
+    {
+      "formKey": "audino",
+      "id": "sp-0531",
+      "kind": "species",
+      "speciesId": "audino"
+    },
+    {
+      "formKey": "timburr",
+      "id": "sp-0532",
+      "kind": "species",
+      "speciesId": "timburr"
+    },
+    {
+      "formKey": "tympole",
+      "id": "sp-0535",
+      "kind": "species",
+      "speciesId": "tympole"
+    },
+    {
+      "formKey": "throh",
+      "id": "sp-0538",
+      "kind": "species",
+      "speciesId": "throh"
+    },
+    {
+      "formKey": "sawk",
+      "id": "sp-0539",
+      "kind": "species",
+      "speciesId": "sawk"
+    },
+    {
+      "formKey": "sewaddle",
+      "id": "sp-0540",
+      "kind": "species",
+      "speciesId": "sewaddle"
+    },
+    {
+      "formKey": "venipede",
+      "id": "sp-0543",
+      "kind": "species",
+      "speciesId": "venipede"
+    },
+    {
+      "formKey": "cottonee",
+      "id": "sp-0546",
+      "kind": "species",
+      "speciesId": "cottonee"
+    },
+    {
+      "formKey": "petilil",
+      "id": "sp-0548",
+      "kind": "species",
+      "speciesId": "petilil"
+    },
+    {
+      "formKey": "basculin",
+      "id": "sp-0550",
+      "kind": "species",
+      "speciesId": "basculin"
+    },
+    {
+      "formKey": "sandile",
+      "id": "sp-0551",
+      "kind": "species",
+      "speciesId": "sandile"
+    },
+    {
+      "formKey": "darumaka",
+      "id": "sp-0554",
+      "kind": "species",
+      "speciesId": "darumaka"
+    },
+    {
+      "formKey": "maractus",
+      "id": "sp-0556",
+      "kind": "species",
+      "speciesId": "maractus"
+    },
+    {
+      "formKey": "dwebble",
+      "id": "sp-0557",
+      "kind": "species",
+      "speciesId": "dwebble"
+    },
+    {
+      "formKey": "scraggy",
+      "id": "sp-0559",
+      "kind": "species",
+      "speciesId": "scraggy"
+    },
+    {
+      "formKey": "sigilyph",
+      "id": "sp-0561",
+      "kind": "species",
+      "speciesId": "sigilyph"
+    },
+    {
+      "formKey": "yamask",
+      "id": "sp-0562",
+      "kind": "species",
+      "speciesId": "yamask"
+    },
+    {
+      "formKey": "tirtouga",
+      "id": "sp-0564",
+      "kind": "species",
+      "speciesId": "tirtouga"
+    },
+    {
+      "formKey": "archen",
+      "id": "sp-0566",
+      "kind": "species",
+      "speciesId": "archen"
+    },
+    {
+      "formKey": "trubbish",
+      "id": "sp-0568",
+      "kind": "species",
+      "speciesId": "trubbish"
+    },
+    {
+      "formKey": "zorua",
+      "id": "sp-0570",
+      "kind": "species",
+      "speciesId": "zorua"
+    },
+    {
+      "formKey": "minccino",
+      "id": "sp-0572",
+      "kind": "species",
+      "speciesId": "minccino"
+    },
+    {
+      "formKey": "gothita",
+      "id": "sp-0574",
+      "kind": "species",
+      "speciesId": "gothita"
+    },
+    {
+      "formKey": "solosis",
+      "id": "sp-0577",
+      "kind": "species",
+      "speciesId": "solosis"
+    },
+    {
+      "formKey": "ducklett",
+      "id": "sp-0580",
+      "kind": "species",
+      "speciesId": "ducklett"
+    },
+    {
+      "formKey": "vanillite",
+      "id": "sp-0582",
+      "kind": "species",
+      "speciesId": "vanillite"
+    },
+    {
+      "formKey": "deerling",
+      "id": "sp-0585",
+      "kind": "species",
+      "speciesId": "deerling"
+    },
+    {
+      "formKey": "emolga",
+      "id": "sp-0587",
+      "kind": "species",
+      "speciesId": "emolga"
+    },
+    {
+      "formKey": "karrablast",
+      "id": "sp-0588",
+      "kind": "species",
+      "speciesId": "karrablast"
+    },
+    {
+      "formKey": "foongus",
+      "id": "sp-0590",
+      "kind": "species",
+      "speciesId": "foongus"
+    },
+    {
+      "formKey": "frillish",
+      "id": "sp-0592",
+      "kind": "species",
+      "speciesId": "frillish"
+    },
+    {
+      "formKey": "alomomola",
+      "id": "sp-0594",
+      "kind": "species",
+      "speciesId": "alomomola"
+    },
+    {
+      "formKey": "joltik",
+      "id": "sp-0595",
+      "kind": "species",
+      "speciesId": "joltik"
+    },
+    {
+      "formKey": "ferroseed",
+      "id": "sp-0597",
+      "kind": "species",
+      "speciesId": "ferroseed"
+    },
+    {
+      "formKey": "klink",
+      "id": "sp-0599",
+      "kind": "species",
+      "speciesId": "klink"
+    },
+    {
+      "formKey": "tynamo",
+      "id": "sp-0602",
+      "kind": "species",
+      "speciesId": "tynamo"
+    },
+    {
+      "formKey": "elgyem",
+      "id": "sp-0605",
+      "kind": "species",
+      "speciesId": "elgyem"
+    },
+    {
+      "formKey": "litwick",
+      "id": "sp-0607",
+      "kind": "species",
+      "speciesId": "litwick"
+    },
+    {
+      "formKey": "axew",
+      "id": "sp-0610",
+      "kind": "species",
+      "speciesId": "axew"
+    },
+    {
+      "formKey": "cubchoo",
+      "id": "sp-0613",
+      "kind": "species",
+      "speciesId": "cubchoo"
+    },
+    {
+      "formKey": "cryogonal",
+      "id": "sp-0615",
+      "kind": "species",
+      "speciesId": "cryogonal"
+    },
+    {
+      "formKey": "shelmet",
+      "id": "sp-0616",
+      "kind": "species",
+      "speciesId": "shelmet"
+    },
+    {
+      "formKey": "stunfisk",
+      "id": "sp-0618",
+      "kind": "species",
+      "speciesId": "stunfisk"
+    },
+    {
+      "formKey": "mienfoo",
+      "id": "sp-0619",
+      "kind": "species",
+      "speciesId": "mienfoo"
+    },
+    {
+      "formKey": "druddigon",
+      "id": "sp-0621",
+      "kind": "species",
+      "speciesId": "druddigon"
+    },
+    {
+      "formKey": "golett",
+      "id": "sp-0622",
+      "kind": "species",
+      "speciesId": "golett"
+    },
+    {
+      "formKey": "pawniard",
+      "id": "sp-0624",
+      "kind": "species",
+      "speciesId": "pawniard"
+    },
+    {
+      "formKey": "bouffalant",
+      "id": "sp-0626",
+      "kind": "species",
+      "speciesId": "bouffalant"
+    },
+    {
+      "formKey": "rufflet",
+      "id": "sp-0627",
+      "kind": "species",
+      "speciesId": "rufflet"
+    },
+    {
+      "formKey": "vullaby",
+      "id": "sp-0629",
+      "kind": "species",
+      "speciesId": "vullaby"
+    },
+    {
+      "formKey": "heatmor",
+      "id": "sp-0631",
+      "kind": "species",
+      "speciesId": "heatmor"
+    },
+    {
+      "formKey": "durant",
+      "id": "sp-0632",
+      "kind": "species",
+      "speciesId": "durant"
+    },
+    {
+      "formKey": "deino",
+      "id": "sp-0633",
+      "kind": "species",
+      "speciesId": "deino"
+    },
+    {
+      "formKey": "larvesta",
+      "id": "sp-0636",
+      "kind": "species",
+      "speciesId": "larvesta"
+    },
+    {
+      "formKey": "chespin",
+      "id": "sp-0650",
+      "kind": "species",
+      "speciesId": "chespin"
+    },
+    {
+      "formKey": "fennekin",
+      "id": "sp-0653",
+      "kind": "species",
+      "speciesId": "fennekin"
+    },
+    {
+      "formKey": "froakie",
+      "id": "sp-0656",
+      "kind": "species",
+      "speciesId": "froakie"
+    },
+    {
+      "formKey": "bunnelby",
+      "id": "sp-0659",
+      "kind": "species",
+      "speciesId": "bunnelby"
+    },
+    {
+      "formKey": "fletchling",
+      "id": "sp-0661",
+      "kind": "species",
+      "speciesId": "fletchling"
+    },
+    {
+      "formKey": "scatterbug",
+      "id": "sp-0664",
+      "kind": "species",
+      "speciesId": "scatterbug"
+    },
+    {
+      "formKey": "litleo",
+      "id": "sp-0667",
+      "kind": "species",
+      "speciesId": "litleo"
+    },
+    {
+      "formKey": "flabebe",
+      "id": "sp-0669",
+      "kind": "species",
+      "speciesId": "flabebe"
+    },
+    {
+      "formKey": "skiddo",
+      "id": "sp-0672",
+      "kind": "species",
+      "speciesId": "skiddo"
+    },
+    {
+      "formKey": "pancham",
+      "id": "sp-0674",
+      "kind": "species",
+      "speciesId": "pancham"
+    },
+    {
+      "formKey": "furfrou",
+      "id": "sp-0676",
+      "kind": "species",
+      "speciesId": "furfrou"
+    },
+    {
+      "formKey": "espurr",
+      "id": "sp-0677",
+      "kind": "species",
+      "speciesId": "espurr"
+    },
+    {
+      "formKey": "honedge",
+      "id": "sp-0679",
+      "kind": "species",
+      "speciesId": "honedge"
+    },
+    {
+      "formKey": "spritzee",
+      "id": "sp-0682",
+      "kind": "species",
+      "speciesId": "spritzee"
+    },
+    {
+      "formKey": "swirlix",
+      "id": "sp-0684",
+      "kind": "species",
+      "speciesId": "swirlix"
+    },
+    {
+      "formKey": "inkay",
+      "id": "sp-0686",
+      "kind": "species",
+      "speciesId": "inkay"
+    },
+    {
+      "formKey": "binacle",
+      "id": "sp-0688",
+      "kind": "species",
+      "speciesId": "binacle"
+    },
+    {
+      "formKey": "skrelp",
+      "id": "sp-0690",
+      "kind": "species",
+      "speciesId": "skrelp"
+    },
+    {
+      "formKey": "clauncher",
+      "id": "sp-0692",
+      "kind": "species",
+      "speciesId": "clauncher"
+    },
+    {
+      "formKey": "helioptile",
+      "id": "sp-0694",
+      "kind": "species",
+      "speciesId": "helioptile"
+    },
+    {
+      "formKey": "tyrunt",
+      "id": "sp-0696",
+      "kind": "species",
+      "speciesId": "tyrunt"
+    },
+    {
+      "formKey": "amaura",
+      "id": "sp-0698",
+      "kind": "species",
+      "speciesId": "amaura"
+    },
+    {
+      "formKey": "hawlucha",
+      "id": "sp-0701",
+      "kind": "species",
+      "speciesId": "hawlucha"
+    },
+    {
+      "formKey": "dedenne",
+      "id": "sp-0702",
+      "kind": "species",
+      "speciesId": "dedenne"
+    },
+    {
+      "formKey": "carbink",
+      "id": "sp-0703",
+      "kind": "species",
+      "speciesId": "carbink"
+    },
+    {
+      "formKey": "goomy",
+      "id": "sp-0704",
+      "kind": "species",
+      "speciesId": "goomy"
+    },
+    {
+      "formKey": "klefki",
+      "id": "sp-0707",
+      "kind": "species",
+      "speciesId": "klefki"
+    },
+    {
+      "formKey": "phantump",
+      "id": "sp-0708",
+      "kind": "species",
+      "speciesId": "phantump"
+    },
+    {
+      "formKey": "pumpkaboo",
+      "id": "sp-0710",
+      "kind": "species",
+      "speciesId": "pumpkaboo"
+    },
+    {
+      "formKey": "bergmite",
+      "id": "sp-0712",
+      "kind": "species",
+      "speciesId": "bergmite"
+    },
+    {
+      "formKey": "noibat",
+      "id": "sp-0714",
+      "kind": "species",
+      "speciesId": "noibat"
+    },
+    {
+      "formKey": "rowlet",
+      "id": "sp-0722",
+      "kind": "species",
+      "speciesId": "rowlet"
+    },
+    {
+      "formKey": "litten",
+      "id": "sp-0725",
+      "kind": "species",
+      "speciesId": "litten"
+    },
+    {
+      "formKey": "popplio",
+      "id": "sp-0728",
+      "kind": "species",
+      "speciesId": "popplio"
+    },
+    {
+      "formKey": "pikipek",
+      "id": "sp-0731",
+      "kind": "species",
+      "speciesId": "pikipek"
+    },
+    {
+      "formKey": "yungoos",
+      "id": "sp-0734",
+      "kind": "species",
+      "speciesId": "yungoos"
+    },
+    {
+      "formKey": "grubbin",
+      "id": "sp-0736",
+      "kind": "species",
+      "speciesId": "grubbin"
+    },
+    {
+      "formKey": "crabrawler",
+      "id": "sp-0739",
+      "kind": "species",
+      "speciesId": "crabrawler"
+    },
+    {
+      "formKey": "oricorio",
+      "id": "sp-0741",
+      "kind": "species",
+      "speciesId": "oricorio"
+    },
+    {
+      "formKey": "cutiefly",
+      "id": "sp-0742",
+      "kind": "species",
+      "speciesId": "cutiefly"
+    },
+    {
+      "formKey": "rockruff",
+      "id": "sp-0744",
+      "kind": "species",
+      "speciesId": "rockruff"
+    },
+    {
+      "formKey": "wishiwashi",
+      "id": "sp-0746",
+      "kind": "species",
+      "speciesId": "wishiwashi"
+    },
+    {
+      "formKey": "mareanie",
+      "id": "sp-0747",
+      "kind": "species",
+      "speciesId": "mareanie"
+    },
+    {
+      "formKey": "mudbray",
+      "id": "sp-0749",
+      "kind": "species",
+      "speciesId": "mudbray"
+    },
+    {
+      "formKey": "dewpider",
+      "id": "sp-0751",
+      "kind": "species",
+      "speciesId": "dewpider"
+    },
+    {
+      "formKey": "fomantis",
+      "id": "sp-0753",
+      "kind": "species",
+      "speciesId": "fomantis"
+    },
+    {
+      "formKey": "morelull",
+      "id": "sp-0755",
+      "kind": "species",
+      "speciesId": "morelull"
+    },
+    {
+      "formKey": "salandit",
+      "id": "sp-0757",
+      "kind": "species",
+      "speciesId": "salandit"
+    },
+    {
+      "formKey": "stufful",
+      "id": "sp-0759",
+      "kind": "species",
+      "speciesId": "stufful"
+    },
+    {
+      "formKey": "bounsweet",
+      "id": "sp-0761",
+      "kind": "species",
+      "speciesId": "bounsweet"
+    },
+    {
+      "formKey": "comfey",
+      "id": "sp-0764",
+      "kind": "species",
+      "speciesId": "comfey"
+    },
+    {
+      "formKey": "oranguru",
+      "id": "sp-0765",
+      "kind": "species",
+      "speciesId": "oranguru"
+    },
+    {
+      "formKey": "passimian",
+      "id": "sp-0766",
+      "kind": "species",
+      "speciesId": "passimian"
+    },
+    {
+      "formKey": "wimpod",
+      "id": "sp-0767",
+      "kind": "species",
+      "speciesId": "wimpod"
+    },
+    {
+      "formKey": "sandygast",
+      "id": "sp-0769",
+      "kind": "species",
+      "speciesId": "sandygast"
+    },
+    {
+      "formKey": "pyukumuku",
+      "id": "sp-0771",
+      "kind": "species",
+      "speciesId": "pyukumuku"
+    },
+    {
+      "formKey": "minior",
+      "id": "sp-0774",
+      "kind": "species",
+      "speciesId": "minior"
+    },
+    {
+      "formKey": "komala",
+      "id": "sp-0775",
+      "kind": "species",
+      "speciesId": "komala"
+    },
+    {
+      "formKey": "turtonator",
+      "id": "sp-0776",
+      "kind": "species",
+      "speciesId": "turtonator"
+    },
+    {
+      "formKey": "togedemaru",
+      "id": "sp-0777",
+      "kind": "species",
+      "speciesId": "togedemaru"
+    },
+    {
+      "formKey": "mimikyu",
+      "id": "sp-0778",
+      "kind": "species",
+      "speciesId": "mimikyu"
+    },
+    {
+      "formKey": "bruxish",
+      "id": "sp-0779",
+      "kind": "species",
+      "speciesId": "bruxish"
+    },
+    {
+      "formKey": "drampa",
+      "id": "sp-0780",
+      "kind": "species",
+      "speciesId": "drampa"
+    },
+    {
+      "formKey": "dhelmise",
+      "id": "sp-0781",
+      "kind": "species",
+      "speciesId": "dhelmise"
+    },
+    {
+      "formKey": "jangmo-o",
+      "id": "sp-0782",
+      "kind": "species",
+      "speciesId": "jangmo-o"
+    },
+    {
+      "formKey": "nihilego",
+      "id": "sp-0793",
+      "kind": "species",
+      "speciesId": "nihilego"
+    },
+    {
+      "formKey": "buzzwole",
+      "id": "sp-0794",
+      "kind": "species",
+      "speciesId": "buzzwole"
+    },
+    {
+      "formKey": "pheromosa",
+      "id": "sp-0795",
+      "kind": "species",
+      "speciesId": "pheromosa"
+    },
+    {
+      "formKey": "xurkitree",
+      "id": "sp-0796",
+      "kind": "species",
+      "speciesId": "xurkitree"
+    },
+    {
+      "formKey": "celesteela",
+      "id": "sp-0797",
+      "kind": "species",
+      "speciesId": "celesteela"
+    },
+    {
+      "formKey": "kartana",
+      "id": "sp-0798",
+      "kind": "species",
+      "speciesId": "kartana"
+    },
+    {
+      "formKey": "guzzlord",
+      "id": "sp-0799",
+      "kind": "species",
+      "speciesId": "guzzlord"
+    },
+    {
+      "formKey": "poipole",
+      "id": "sp-0803",
+      "kind": "species",
+      "speciesId": "poipole"
+    },
+    {
+      "formKey": "stakataka",
+      "id": "sp-0805",
+      "kind": "species",
+      "speciesId": "stakataka"
+    },
+    {
+      "formKey": "blacephalon",
+      "id": "sp-0806",
+      "kind": "species",
+      "speciesId": "blacephalon"
+    },
+    {
+      "formKey": "grookey",
+      "id": "sp-0810",
+      "kind": "species",
+      "speciesId": "grookey"
+    },
+    {
+      "formKey": "scorbunny",
+      "id": "sp-0813",
+      "kind": "species",
+      "speciesId": "scorbunny"
+    },
+    {
+      "formKey": "sobble",
+      "id": "sp-0816",
+      "kind": "species",
+      "speciesId": "sobble"
+    },
+    {
+      "formKey": "skwovet",
+      "id": "sp-0819",
+      "kind": "species",
+      "speciesId": "skwovet"
+    },
+    {
+      "formKey": "rookidee",
+      "id": "sp-0821",
+      "kind": "species",
+      "speciesId": "rookidee"
+    },
+    {
+      "formKey": "blipbug",
+      "id": "sp-0824",
+      "kind": "species",
+      "speciesId": "blipbug"
+    },
+    {
+      "formKey": "nickit",
+      "id": "sp-0827",
+      "kind": "species",
+      "speciesId": "nickit"
+    },
+    {
+      "formKey": "gossifleur",
+      "id": "sp-0829",
+      "kind": "species",
+      "speciesId": "gossifleur"
+    },
+    {
+      "formKey": "wooloo",
+      "id": "sp-0831",
+      "kind": "species",
+      "speciesId": "wooloo"
+    },
+    {
+      "formKey": "chewtle",
+      "id": "sp-0833",
+      "kind": "species",
+      "speciesId": "chewtle"
+    },
+    {
+      "formKey": "yamper",
+      "id": "sp-0835",
+      "kind": "species",
+      "speciesId": "yamper"
+    },
+    {
+      "formKey": "rolycoly",
+      "id": "sp-0837",
+      "kind": "species",
+      "speciesId": "rolycoly"
+    },
+    {
+      "formKey": "applin",
+      "id": "sp-0840",
+      "kind": "species",
+      "speciesId": "applin"
+    },
+    {
+      "formKey": "silicobra",
+      "id": "sp-0843",
+      "kind": "species",
+      "speciesId": "silicobra"
+    },
+    {
+      "formKey": "cramorant",
+      "id": "sp-0845",
+      "kind": "species",
+      "speciesId": "cramorant"
+    },
+    {
+      "formKey": "arrokuda",
+      "id": "sp-0846",
+      "kind": "species",
+      "speciesId": "arrokuda"
+    },
+    {
+      "formKey": "toxel",
+      "id": "sp-0848",
+      "kind": "species",
+      "speciesId": "toxel"
+    },
+    {
+      "formKey": "sizzlipede",
+      "id": "sp-0850",
+      "kind": "species",
+      "speciesId": "sizzlipede"
+    },
+    {
+      "formKey": "clobbopus",
+      "id": "sp-0852",
+      "kind": "species",
+      "speciesId": "clobbopus"
+    },
+    {
+      "formKey": "sinistea",
+      "id": "sp-0854",
+      "kind": "species",
+      "speciesId": "sinistea"
+    },
+    {
+      "formKey": "hatenna",
+      "id": "sp-0856",
+      "kind": "species",
+      "speciesId": "hatenna"
+    },
+    {
+      "formKey": "impidimp",
+      "id": "sp-0859",
+      "kind": "species",
+      "speciesId": "impidimp"
+    },
+    {
+      "formKey": "milcery",
+      "id": "sp-0868",
+      "kind": "species",
+      "speciesId": "milcery"
+    },
+    {
+      "formKey": "falinks",
+      "id": "sp-0870",
+      "kind": "species",
+      "speciesId": "falinks"
+    },
+    {
+      "formKey": "pincurchin",
+      "id": "sp-0871",
+      "kind": "species",
+      "speciesId": "pincurchin"
+    },
+    {
+      "formKey": "snom",
+      "id": "sp-0872",
+      "kind": "species",
+      "speciesId": "snom"
+    },
+    {
+      "formKey": "stonjourner",
+      "id": "sp-0874",
+      "kind": "species",
+      "speciesId": "stonjourner"
+    },
+    {
+      "formKey": "eiscue",
+      "id": "sp-0875",
+      "kind": "species",
+      "speciesId": "eiscue"
+    },
+    {
+      "formKey": "indeedee",
+      "id": "sp-0876",
+      "kind": "species",
+      "speciesId": "indeedee"
+    },
+    {
+      "formKey": "morpeko",
+      "id": "sp-0877",
+      "kind": "species",
+      "speciesId": "morpeko"
+    },
+    {
+      "formKey": "cufant",
+      "id": "sp-0878",
+      "kind": "species",
+      "speciesId": "cufant"
+    },
+    {
+      "formKey": "dracozolt",
+      "id": "sp-0880",
+      "kind": "species",
+      "speciesId": "dracozolt"
+    },
+    {
+      "formKey": "arctozolt",
+      "id": "sp-0881",
+      "kind": "species",
+      "speciesId": "arctozolt"
+    },
+    {
+      "formKey": "dracovish",
+      "id": "sp-0882",
+      "kind": "species",
+      "speciesId": "dracovish"
+    },
+    {
+      "formKey": "arctovish",
+      "id": "sp-0883",
+      "kind": "species",
+      "speciesId": "arctovish"
+    },
+    {
+      "formKey": "duraludon",
+      "id": "sp-0884",
+      "kind": "species",
+      "speciesId": "duraludon"
+    },
+    {
+      "formKey": "dreepy",
+      "id": "sp-0885",
+      "kind": "species",
+      "speciesId": "dreepy"
+    },
+    {
+      "formKey": "sprigatito",
+      "id": "sp-0906",
+      "kind": "species",
+      "speciesId": "sprigatito"
+    },
+    {
+      "formKey": "fuecoco",
+      "id": "sp-0909",
+      "kind": "species",
+      "speciesId": "fuecoco"
+    },
+    {
+      "formKey": "quaxly",
+      "id": "sp-0912",
+      "kind": "species",
+      "speciesId": "quaxly"
+    },
+    {
+      "formKey": "lechonk",
+      "id": "sp-0915",
+      "kind": "species",
+      "speciesId": "lechonk"
+    },
+    {
+      "formKey": "tarountula",
+      "id": "sp-0917",
+      "kind": "species",
+      "speciesId": "tarountula"
+    },
+    {
+      "formKey": "nymble",
+      "id": "sp-0919",
+      "kind": "species",
+      "speciesId": "nymble"
+    },
+    {
+      "formKey": "pawmi",
+      "id": "sp-0921",
+      "kind": "species",
+      "speciesId": "pawmi"
+    },
+    {
+      "formKey": "tandemaus",
+      "id": "sp-0924",
+      "kind": "species",
+      "speciesId": "tandemaus"
+    },
+    {
+      "formKey": "fidough",
+      "id": "sp-0926",
+      "kind": "species",
+      "speciesId": "fidough"
+    },
+    {
+      "formKey": "smoliv",
+      "id": "sp-0928",
+      "kind": "species",
+      "speciesId": "smoliv"
+    },
+    {
+      "formKey": "squawkabilly",
+      "id": "sp-0931",
+      "kind": "species",
+      "speciesId": "squawkabilly"
+    },
+    {
+      "formKey": "nacli",
+      "id": "sp-0932",
+      "kind": "species",
+      "speciesId": "nacli"
+    },
+    {
+      "formKey": "charcadet",
+      "id": "sp-0935",
+      "kind": "species",
+      "speciesId": "charcadet"
+    },
+    {
+      "formKey": "tadbulb",
+      "id": "sp-0938",
+      "kind": "species",
+      "speciesId": "tadbulb"
+    },
+    {
+      "formKey": "wattrel",
+      "id": "sp-0940",
+      "kind": "species",
+      "speciesId": "wattrel"
+    },
+    {
+      "formKey": "maschiff",
+      "id": "sp-0942",
+      "kind": "species",
+      "speciesId": "maschiff"
+    },
+    {
+      "formKey": "shroodle",
+      "id": "sp-0944",
+      "kind": "species",
+      "speciesId": "shroodle"
+    },
+    {
+      "formKey": "bramblin",
+      "id": "sp-0946",
+      "kind": "species",
+      "speciesId": "bramblin"
+    },
+    {
+      "formKey": "toedscool",
+      "id": "sp-0948",
+      "kind": "species",
+      "speciesId": "toedscool"
+    },
+    {
+      "formKey": "klawf",
+      "id": "sp-0950",
+      "kind": "species",
+      "speciesId": "klawf"
+    },
+    {
+      "formKey": "capsakid",
+      "id": "sp-0951",
+      "kind": "species",
+      "speciesId": "capsakid"
+    },
+    {
+      "formKey": "rellor",
+      "id": "sp-0953",
+      "kind": "species",
+      "speciesId": "rellor"
+    },
+    {
+      "formKey": "flittle",
+      "id": "sp-0955",
+      "kind": "species",
+      "speciesId": "flittle"
+    },
+    {
+      "formKey": "tinkatink",
+      "id": "sp-0957",
+      "kind": "species",
+      "speciesId": "tinkatink"
+    },
+    {
+      "formKey": "wiglett",
+      "id": "sp-0960",
+      "kind": "species",
+      "speciesId": "wiglett"
+    },
+    {
+      "formKey": "bombirdier",
+      "id": "sp-0962",
+      "kind": "species",
+      "speciesId": "bombirdier"
+    },
+    {
+      "formKey": "finizen",
+      "id": "sp-0963",
+      "kind": "species",
+      "speciesId": "finizen"
+    },
+    {
+      "formKey": "varoom",
+      "id": "sp-0965",
+      "kind": "species",
+      "speciesId": "varoom"
+    },
+    {
+      "formKey": "cyclizar",
+      "id": "sp-0967",
+      "kind": "species",
+      "speciesId": "cyclizar"
+    },
+    {
+      "formKey": "orthworm",
+      "id": "sp-0968",
+      "kind": "species",
+      "speciesId": "orthworm"
+    },
+    {
+      "formKey": "glimmet",
+      "id": "sp-0969",
+      "kind": "species",
+      "speciesId": "glimmet"
+    },
+    {
+      "formKey": "greavard",
+      "id": "sp-0971",
+      "kind": "species",
+      "speciesId": "greavard"
+    },
+    {
+      "formKey": "flamigo",
+      "id": "sp-0973",
+      "kind": "species",
+      "speciesId": "flamigo"
+    },
+    {
+      "formKey": "cetoddle",
+      "id": "sp-0974",
+      "kind": "species",
+      "speciesId": "cetoddle"
+    },
+    {
+      "formKey": "veluza",
+      "id": "sp-0976",
+      "kind": "species",
+      "speciesId": "veluza"
+    },
+    {
+      "formKey": "dondozo",
+      "id": "sp-0977",
+      "kind": "species",
+      "speciesId": "dondozo"
+    },
+    {
+      "formKey": "tatsugiri",
+      "id": "sp-0978",
+      "kind": "species",
+      "speciesId": "tatsugiri"
+    },
+    {
+      "formKey": "great-tusk",
+      "id": "sp-0984",
+      "kind": "species",
+      "speciesId": "great-tusk"
+    },
+    {
+      "formKey": "scream-tail",
+      "id": "sp-0985",
+      "kind": "species",
+      "speciesId": "scream-tail"
+    },
+    {
+      "formKey": "brute-bonnet",
+      "id": "sp-0986",
+      "kind": "species",
+      "speciesId": "brute-bonnet"
+    },
+    {
+      "formKey": "flutter-mane",
+      "id": "sp-0987",
+      "kind": "species",
+      "speciesId": "flutter-mane"
+    },
+    {
+      "formKey": "slither-wing",
+      "id": "sp-0988",
+      "kind": "species",
+      "speciesId": "slither-wing"
+    },
+    {
+      "formKey": "sandy-shocks",
+      "id": "sp-0989",
+      "kind": "species",
+      "speciesId": "sandy-shocks"
+    },
+    {
+      "formKey": "iron-treads",
+      "id": "sp-0990",
+      "kind": "species",
+      "speciesId": "iron-treads"
+    },
+    {
+      "formKey": "iron-bundle",
+      "id": "sp-0991",
+      "kind": "species",
+      "speciesId": "iron-bundle"
+    },
+    {
+      "formKey": "iron-hands",
+      "id": "sp-0992",
+      "kind": "species",
+      "speciesId": "iron-hands"
+    },
+    {
+      "formKey": "iron-jugulis",
+      "id": "sp-0993",
+      "kind": "species",
+      "speciesId": "iron-jugulis"
+    },
+    {
+      "formKey": "iron-moth",
+      "id": "sp-0994",
+      "kind": "species",
+      "speciesId": "iron-moth"
+    },
+    {
+      "formKey": "iron-thorns",
+      "id": "sp-0995",
+      "kind": "species",
+      "speciesId": "iron-thorns"
+    },
+    {
+      "formKey": "frigibax",
+      "id": "sp-0996",
+      "kind": "species",
+      "speciesId": "frigibax"
+    },
+    {
+      "formKey": "gimmighoul",
+      "id": "sp-0999",
+      "kind": "species",
+      "speciesId": "gimmighoul"
+    },
+    {
+      "formKey": "roaring-moon",
+      "id": "sp-1005",
+      "kind": "species",
+      "speciesId": "roaring-moon"
+    },
+    {
+      "formKey": "iron-valiant",
+      "id": "sp-1006",
+      "kind": "species",
+      "speciesId": "iron-valiant"
+    },
+    {
+      "formKey": "walking-wake",
+      "id": "sp-1009",
+      "kind": "species",
+      "speciesId": "walking-wake"
+    },
+    {
+      "formKey": "iron-leaves",
+      "id": "sp-1010",
+      "kind": "species",
+      "speciesId": "iron-leaves"
+    },
+    {
+      "formKey": "poltchageist",
+      "id": "sp-1012",
+      "kind": "species",
+      "speciesId": "poltchageist"
+    },
+    {
+      "formKey": "gouging-fire",
+      "id": "sp-1020",
+      "kind": "species",
+      "speciesId": "gouging-fire"
+    },
+    {
+      "formKey": "raging-bolt",
+      "id": "sp-1021",
+      "kind": "species",
+      "speciesId": "raging-bolt"
+    },
+    {
+      "formKey": "iron-boulder",
+      "id": "sp-1022",
+      "kind": "species",
+      "speciesId": "iron-boulder"
+    },
+    {
+      "formKey": "iron-crown",
+      "id": "sp-1023",
+      "kind": "species",
+      "speciesId": "iron-crown"
+    }
+  ],
+  "schemaVersion": 1
+}

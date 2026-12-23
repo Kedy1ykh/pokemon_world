@@ -1,0 +1,996 @@
+{
+  "appearances": [
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0041",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0041-deepreach-primary",
+      "level": 52,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.7241,
+      "tierWeight": 50,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0050",
+      "habitatId": "underground_deep",
+      "id": "sp-0050-deepreach-primary",
+      "level": 52,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.7241,
+      "tierWeight": 50,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0063",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0063-deepreach-secondary",
+      "level": 52,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.7241,
+      "tierWeight": 50,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0074",
+      "habitatId": "underground_deep",
+      "id": "sp-0074-deepreach-primary",
+      "level": 52,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.7241,
+      "tierWeight": 50,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0092",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0092-deepreach-primary",
+      "level": 52,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.7241,
+      "tierWeight": 50,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0095",
+      "habitatId": "underground_deep",
+      "id": "sp-0095-deepreach-primary",
+      "level": 54,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.4286,
+      "tierWeight": 30,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0104",
+      "habitatId": "underground_deep",
+      "id": "sp-0104-deepreach-primary",
+      "level": 52,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.7241,
+      "tierWeight": 50,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0138",
+      "habitatId": "cave_water_underground_lake",
+      "id": "sp-0138-deepreach-secondary",
+      "level": 54,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.4286,
+      "tierWeight": 30,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0140",
+      "habitatId": "cave_water_underground_lake",
+      "id": "sp-0140-deepreach-secondary",
+      "level": 54,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.4286,
+      "tierWeight": 30,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 1,
+        "min": 1
+      },
+      "entryId": "sp-0147",
+      "habitatId": "cave_water_underground_lake",
+      "id": "sp-0147-deepreach-secondary",
+      "level": 64,
+      "placement": "secondary",
+      "rarity": "very_rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 5,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0200",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0200-deepreach-primary",
+      "level": 54,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.4286,
+      "tierWeight": 30,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0201",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0201-deepreach-secondary",
+      "level": 52,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.7241,
+      "tierWeight": 50,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0206",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0206-deepreach-primary",
+      "level": 52,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.7241,
+      "tierWeight": 50,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0213",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0213-deepreach-secondary",
+      "level": 52,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.7241,
+      "tierWeight": 50,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0293",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0293-deepreach-primary",
+      "level": 52,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.7241,
+      "tierWeight": 50,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0299",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0299-deepreach-secondary",
+      "level": 52,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.7241,
+      "tierWeight": 50,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0302",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0302-deepreach-primary",
+      "level": 54,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.4286,
+      "tierWeight": 30,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0303",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0303-deepreach-primary",
+      "level": 54,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.4286,
+      "tierWeight": 30,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0304",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0304-deepreach-secondary",
+      "level": 52,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.7241,
+      "tierWeight": 50,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0345",
+      "habitatId": "cave_water_underground_lake",
+      "id": "sp-0345-deepreach-secondary",
+      "level": 54,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.4286,
+      "tierWeight": 30,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0360",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0360-deepreach-secondary",
+      "level": 54,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.4286,
+      "tierWeight": 30,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 1,
+        "min": 1
+      },
+      "entryId": "sp-0374",
+      "habitatId": "underground_deep",
+      "id": "sp-0374-deepreach-primary",
+      "level": 64,
+      "placement": "primary",
+      "rarity": "very_rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 5,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0408",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0408-deepreach-secondary",
+      "level": 54,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.4286,
+      "tierWeight": 30,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0410",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0410-deepreach-secondary",
+      "level": 54,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.4286,
+      "tierWeight": 30,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0433",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0433-deepreach-secondary",
+      "level": 54,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.4286,
+      "tierWeight": 30,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0436",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0436-deepreach-secondary",
+      "level": 52,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.7241,
+      "tierWeight": 50,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0439",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0439-deepreach-secondary",
+      "level": 54,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.4286,
+      "tierWeight": 30,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0443",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0443-deepreach-primary",
+      "level": 63,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.5,
+      "tierWeight": 15,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0479",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0479-deepreach-primary",
+      "level": 54,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.4286,
+      "tierWeight": 30,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0524",
+      "habitatId": "underground_deep",
+      "id": "sp-0524-deepreach-primary",
+      "level": 52,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.7241,
+      "tierWeight": 50,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0564",
+      "habitatId": "cave_water_underground_lake",
+      "id": "sp-0564-deepreach-secondary",
+      "level": 63,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.5,
+      "tierWeight": 15,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0574",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0574-deepreach-secondary",
+      "level": 52,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.7241,
+      "tierWeight": 50,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0577",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0577-deepreach-secondary",
+      "level": 52,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.7241,
+      "tierWeight": 50,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0602",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0602-deepreach-secondary",
+      "level": 52,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.7241,
+      "tierWeight": 50,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0605",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0605-deepreach-secondary",
+      "level": 52,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.7241,
+      "tierWeight": 50,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0610",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0610-deepreach-primary",
+      "level": 52,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.7241,
+      "tierWeight": 50,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0621",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0621-deepreach-primary",
+      "level": 54,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.4286,
+      "tierWeight": 30,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0631",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0631-deepreach-secondary",
+      "level": 52,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.7241,
+      "tierWeight": 50,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0633",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0633-deepreach-primary",
+      "level": 63,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.5,
+      "tierWeight": 15,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0677",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0677-deepreach-secondary",
+      "level": 52,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.7241,
+      "tierWeight": 50,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0679",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0679-deepreach-primary",
+      "level": 52,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.7241,
+      "tierWeight": 50,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0686",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0686-deepreach-secondary",
+      "level": 52,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.7241,
+      "tierWeight": 50,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0696",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0696-deepreach-primary",
+      "level": 54,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.4286,
+      "tierWeight": 30,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0703",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0703-deepreach-primary",
+      "level": 52,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.7241,
+      "tierWeight": 50,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0704",
+      "habitatId": "cave_water_underground_lake",
+      "id": "sp-0704-deepreach-primary",
+      "level": 63,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.5,
+      "tierWeight": 15,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0835",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0835-deepreach-secondary",
+      "level": 52,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.7241,
+      "tierWeight": 50,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0837",
+      "habitatId": "underground_deep",
+      "id": "sp-0837-deepreach-primary",
+      "level": 52,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.7241,
+      "tierWeight": 50,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0859",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0859-deepreach-secondary",
+      "level": 52,
+      "placement": "secondary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.7241,
+      "tierWeight": 50,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0874",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0874-deepreach-secondary",
+      "level": 54,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.4286,
+      "tierWeight": 30,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 1,
+        "min": 1
+      },
+      "entryId": "sp-0876",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0876-deepreach-secondary",
+      "level": 64,
+      "placement": "secondary",
+      "rarity": "very_rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 5,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0877",
+      "habitatId": "town_city_port_market",
+      "id": "sp-0877-deepreach-secondary",
+      "level": 54,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.4286,
+      "tierWeight": 30,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0880",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0880-deepreach-primary",
+      "level": 54,
+      "placement": "primary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.4286,
+      "tierWeight": 30,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0882",
+      "habitatId": "cave_water_underground_lake",
+      "id": "sp-0882-deepreach-secondary",
+      "level": 63,
+      "placement": "secondary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.5,
+      "tierWeight": 15,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 1,
+        "min": 1
+      },
+      "entryId": "sp-0884",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0884-deepreach-secondary",
+      "level": 64,
+      "placement": "secondary",
+      "rarity": "very_rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.25,
+      "tierWeight": 5,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 2,
+        "min": 1
+      },
+      "entryId": "sp-0885",
+      "habitatId": "cave_water_underground_lake",
+      "id": "sp-0885-deepreach-primary",
+      "level": 63,
+      "placement": "primary",
+      "rarity": "rare",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 2.5,
+      "tierWeight": 15,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0932",
+      "habitatId": "underground_deep",
+      "id": "sp-0932-deepreach-primary",
+      "level": 52,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.7241,
+      "tierWeight": 50,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0935",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0935-deepreach-secondary",
+      "level": 54,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.4286,
+      "tierWeight": 30,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0942",
+      "habitatId": "cave_cavern_crystal_magnetic",
+      "id": "sp-0942-deepreach-secondary",
+      "level": 54,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.4286,
+      "tierWeight": 30,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 4,
+        "min": 2
+      },
+      "entryId": "sp-0955",
+      "habitatId": "ruins_ancient_sites",
+      "id": "sp-0955-deepreach-secondary",
+      "level": 54,
+      "placement": "secondary",
+      "rarity": "uncommon",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.4286,
+      "tierWeight": 30,
+      "zoneId": "deepreach"
+    },
+    {
+      "activeSpawnRange": {
+        "max": 8,
+        "min": 4
+      },
+      "entryId": "sp-0969",
+      "habitatId": "underground_deep",
+      "id": "sp-0969-deepreach-primary",
+      "level": 52,
+      "placement": "primary",
+      "rarity": "common",
+      "respawnRule": "sub-area-leave-or-rest",
+      "spawnWeight": 1.7241,
+      "tierWeight": 50,
+      "zoneId": "deepreach"
+    }
+  ],
+  "family": "zones",
+  "records": [
+    {
+      "firstHourBelt": false,
+      "habitats": [
+        "cave_cavern_crystal_magnetic",
+        "cave_water_underground_lake",
+        "ruins_ancient_sites",
+        "town_city_port_market",
+        "underground_deep"
+      ],
+      "id": "deepreach",
+      "levelBand": {
+        "max": 64,
+        "min": 52
+      },
+      "name": "Deepreach",
+      "signatureHabitats": [
+        "cave_cavern_crystal_magnetic",
+        "cave_water_underground_lake",
+        "ruins_ancient_sites",
+        "underground_deep"
+      ],
+      "weatherCycle": {
+        "dawn": "crystal",
+        "day": "crystal",
+        "dusk": "crystal",
+        "night": "crystal"
+      }
+    }
+  ],
+  "schemaVersion": 1
+}

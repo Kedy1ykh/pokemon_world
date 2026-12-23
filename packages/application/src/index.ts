@@ -3,15 +3,22 @@ import {
   BASE_TABLE_FAMILY_IDS,
   BATTLE_RULES_ID,
   FORM_FAMILY_ID,
+  GLASSHOUSE_EXHIBIT_FAMILY_ID,
+  HABITAT_FAMILY_ID,
   ContentLoader,
   ContentLoaderError,
   ITEM_ECONOMY_FAMILY_ID,
   ITEM_FAMILY_ID,
   MOVE_FAMILY_ID,
   SPECIES_FAMILY_ID,
+  WILD_ENTRY_FAMILY_ID,
+  ZONE_APPEARANCE_FAMILY_ID,
+  ZONE_FAMILY_ID,
   abilityRecordSchema,
   battleRulesSchema,
   formRuntimeRecordSchema,
+  glasshouseExhibitRecordSchema,
+  habitatRecordSchema,
   itemEconomyRecordSchema,
   itemRecordSchema,
   moveRecordSchema,
@@ -19,11 +26,16 @@ import {
   speciesRecordSchema,
   typeChartRowSchema,
   typeRecordSchema,
+  wildEntryRecordSchema,
+  zoneAppearanceRecordSchema,
+  zoneRecordSchema,
   type BattleRules,
   type ChunkSource,
   type ContentRecordCodec,
   type AbilityRecord,
   type FormRuntimeRecord,
+  type GlasshouseExhibitRecord,
+  type HabitatRecord,
   type ItemEconomyRecord,
   type ItemRecord,
   type MoveRecord,
@@ -33,6 +45,9 @@ import {
   type TypeChartRow,
   type TypeId,
   type TypeRecord,
+  type WildEntryRecord,
+  type ZoneAppearanceRecord,
+  type ZoneRecord,
 } from '@pokeworld/core';
 
 export interface ContentSession {
@@ -58,6 +73,16 @@ export interface ContentSession {
   getItemEconomyRow(itemId: string): Promise<ItemEconomyRecord>;
   listItemEconomy(): Promise<readonly ItemEconomyRecord[]>;
   getBattleRules(): Promise<BattleRules>;
+  getHabitat(id: string): Promise<HabitatRecord>;
+  listHabitats(): Promise<readonly HabitatRecord[]>;
+  getZone(id: string): Promise<ZoneRecord>;
+  listZones(): Promise<readonly ZoneRecord[]>;
+  getWildEntry(id: string): Promise<WildEntryRecord>;
+  listWildEntries(): Promise<readonly WildEntryRecord[]>;
+  getZoneAppearance(id: string): Promise<ZoneAppearanceRecord>;
+  listZoneAppearances(): Promise<readonly ZoneAppearanceRecord[]>;
+  getGlasshouseExhibit(id: string): Promise<GlasshouseExhibitRecord>;
+  listGlasshouseExhibits(): Promise<readonly GlasshouseExhibitRecord[]>;
 }
 
 function toTypeChart(rows: readonly TypeChartRow[]): TypeChart {
@@ -139,5 +164,29 @@ export async function openContent(
     listItemEconomy: () => listFamily(ITEM_ECONOMY_FAMILY_ID, itemEconomyRecordSchema),
     getBattleRules: () =>
       loader.getRecord(BASE_TABLE_FAMILY_IDS.battleRules, BATTLE_RULES_ID, battleRulesSchema),
+    getHabitat: (id) =>
+      loader.getRecord(HABITAT_FAMILY_ID, id, habitatRecordSchema),
+    listHabitats: () => listFamily(HABITAT_FAMILY_ID, habitatRecordSchema),
+    getZone: (id) => loader.getRecord(ZONE_FAMILY_ID, id, zoneRecordSchema),
+    listZones: () => listFamily(ZONE_FAMILY_ID, zoneRecordSchema),
+    getWildEntry: (id) =>
+      loader.getRecord(WILD_ENTRY_FAMILY_ID, id, wildEntryRecordSchema),
+    listWildEntries: () => listFamily(WILD_ENTRY_FAMILY_ID, wildEntryRecordSchema),
+    getZoneAppearance: (id) =>
+      loader.getRecord(
+        ZONE_APPEARANCE_FAMILY_ID,
+        id,
+        zoneAppearanceRecordSchema,
+      ),
+    listZoneAppearances: () =>
+      listFamily(ZONE_APPEARANCE_FAMILY_ID, zoneAppearanceRecordSchema),
+    getGlasshouseExhibit: (id) =>
+      loader.getRecord(
+        GLASSHOUSE_EXHIBIT_FAMILY_ID,
+        id,
+        glasshouseExhibitRecordSchema,
+      ),
+    listGlasshouseExhibits: () =>
+      listFamily(GLASSHOUSE_EXHIBIT_FAMILY_ID, glasshouseExhibitRecordSchema),
   };
 }
