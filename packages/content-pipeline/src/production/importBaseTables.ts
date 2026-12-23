@@ -20,6 +20,7 @@ import {
 } from './importAbilities';
 import { contentJson, loadJsonFile } from './json';
 import { importItems, validateItemsRequiredFiles } from './importItems';
+import { validateLearnsetRequiredFiles } from './importLearnsets';
 import { importMoves, validateMovesRequiredFiles } from './importMoves';
 import { importSpecies, validateSpeciesRequiredFiles } from './importSpecies';
 import { parseCsv, parseShowdownTable, type CsvRow } from './parsers';
@@ -155,6 +156,12 @@ export async function runProductionImport(
   });
   if (!lock) return release();
   issues.push(...validateUpstreamLock(lock));
+  if (
+    existsSync(path.join(contentDir, 'design/moves.json')) &&
+    existsSync(path.join(contentDir, 'design/roster.json'))
+  ) {
+    issues.push(...validateLearnsetRequiredFiles(lock));
+  }
   if (issues.length > 0) return release();
 
   const cacheCheck = await verifyCacheAgainstLock(lock, cacheDir);
@@ -616,6 +623,7 @@ export async function runProductionImport(
   let speciesFiles: Map<string, string> | undefined;
   let speciesCount: number | undefined;
   let formCount: number | undefined;
+  let learnsetCount: number | undefined;
   if (existsSync(path.join(contentDir, 'design/roster.json'))) {
     issues.push(...validateSpeciesRequiredFiles(lock));
     if (issues.length > 0) return release();
@@ -627,6 +635,7 @@ export async function runProductionImport(
     speciesFiles = species.files;
     speciesCount = species.speciesCount;
     formCount = species.formCount;
+    learnsetCount = species.learnsetCount;
   }
 
   const rejectionReport = {
@@ -690,6 +699,7 @@ export async function runProductionImport(
   if (abilityCount !== undefined) counts.abilities = abilityCount;
   if (speciesCount !== undefined) counts.species = speciesCount;
   if (formCount !== undefined) counts.forms = formCount;
+  if (learnsetCount !== undefined) counts.learnsets = learnsetCount;
   if (itemCount !== undefined) counts.items = itemCount;
   counts.rejections = rejections.length;
 

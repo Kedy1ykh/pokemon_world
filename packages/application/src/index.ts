@@ -7,6 +7,7 @@ import {
   ContentLoaderError,
   ITEM_ECONOMY_FAMILY_ID,
   ITEM_FAMILY_ID,
+  LEARNSET_FAMILY_ID,
   MOVE_FAMILY_ID,
   SPECIES_FAMILY_ID,
   abilityRecordSchema,
@@ -14,6 +15,7 @@ import {
   formRuntimeRecordSchema,
   itemEconomyRecordSchema,
   itemRecordSchema,
+  learnsetRecordSchema,
   moveRecordSchema,
   natureSchema,
   speciesRecordSchema,
@@ -26,6 +28,7 @@ import {
   type FormRuntimeRecord,
   type ItemEconomyRecord,
   type ItemRecord,
+  type LearnsetRecord,
   type MoveRecord,
   type Nature,
   type SpeciesRecord,
@@ -57,6 +60,12 @@ export interface ContentSession {
   listItems(): Promise<readonly ItemRecord[]>;
   getItemEconomyRow(itemId: string): Promise<ItemEconomyRecord>;
   listItemEconomy(): Promise<readonly ItemEconomyRecord[]>;
+  getLearnset(id: string): Promise<LearnsetRecord>;
+  listLearnsets(): Promise<readonly LearnsetRecord[]>;
+  getFormLearnset(
+    formKey: string,
+    gender?: 'male' | 'female',
+  ): Promise<LearnsetRecord>;
   getBattleRules(): Promise<BattleRules>;
 }
 
@@ -137,6 +146,30 @@ export async function openContent(
     getItemEconomyRow: (itemId) =>
       loader.getRecord(ITEM_ECONOMY_FAMILY_ID, itemId, itemEconomyRecordSchema),
     listItemEconomy: () => listFamily(ITEM_ECONOMY_FAMILY_ID, itemEconomyRecordSchema),
+    getLearnset: (id) =>
+      loader.getRecord(LEARNSET_FAMILY_ID, id, learnsetRecordSchema),
+    listLearnsets: () => listFamily(LEARNSET_FAMILY_ID, learnsetRecordSchema),
+    getFormLearnset: async (formKey, gender) => {
+      const form = await loader.getRecord(
+        FORM_FAMILY_ID,
+        formKey,
+        formRuntimeRecordSchema,
+      );
+      const genderLearnset =
+        gender === undefined ? undefined : form.genderOverrides?.[gender]?.learnsetId;
+      const learnsetId = genderLearnset ?? form.learnsetId;
+      if (learnsetId === undefined) {
+        throw new ContentLoaderError(
+          'CONTENT-LEARNSET-MISSING',
+          `Form "${formKey}" has no resolved learnset.`,
+        );
+      }
+      return loader.getRecord(
+        LEARNSET_FAMILY_ID,
+        learnsetId,
+        learnsetRecordSchema,
+      );
+    },
     getBattleRules: () =>
       loader.getRecord(BASE_TABLE_FAMILY_IDS.battleRules, BATTLE_RULES_ID, battleRulesSchema),
   };

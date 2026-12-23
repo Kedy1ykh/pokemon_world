@@ -9,10 +9,22 @@ import {
   type FormDesignRule,
   type FormGenderOverrides,
   type FormRecord,
+  type LearnsetRecord,
   type SpeciesRecord,
   type ValidationIssue,
 } from '@pokeworld/core';
-import { appendPath, compareRecordIds, contentJson, loadJsonFile } from './json';
+import {
+  appendPath,
+  compareRecordIds,
+  contentJson,
+  deepEqual,
+  loadJsonFile,
+} from './json';
+import {
+  createLearnsetResolver,
+  type LearnsetResolver,
+  type ResolvedLearnset,
+} from './importLearnsets';
 import { parseCsv, parseShowdownTable, type CsvRow } from './parsers';
 import {
   abilitiesDesignFileSchema,
@@ -79,6 +91,7 @@ export interface SpeciesImportResult {
   rejections: RejectionRecord[];
   speciesCount: number;
   formCount: number;
+  learnsetCount: number;
 }
 
 const GROWTH_RATE_BY_SOURCE_ID: Readonly<Record<string, string>> = {
@@ -182,6 +195,7 @@ export async function importSpecies(
     rejections: [],
     speciesCount: 0,
     formCount: 0,
+    learnsetCount: 0,
   });
 
   const roster = loadJsonFile({
@@ -314,6 +328,12 @@ export async function importSpecies(
     }
   }
   if (issues.length > 0) return empty();
+
+  let learnsetResolver: LearnsetResolver | null = null;
+  if (existsSync(path.join(contentDir, 'design/moves.json'))) {
+    learnsetResolver = await createLearnsetResolver(contentDir, cacheDir, issues);
+    if (learnsetResolver === null || issues.length > 0) return empty();
+  }
 
   const speciesText = await readPinnedFile(
     cacheDir,
@@ -621,6 +641,34 @@ export async function importSpecies(
 
   const formLocation = (formKey: string, generation: number): string =>
     `canonical/forms/gen-${String(generation).padStart(2, '0')}.json.records.${formKey}`;
+
+  const learnsetsByGeneration = new Map<number, Record<string, LearnsetRecord>>();
+  const learnsetCrosswalk: Record<string, unknown> = {};
+  const registerLearnset = (
+    formGeneration: number,
+    resolved: ResolvedLearnset,
+  ): void => {
+    const record = resolved.record;
+    const bucket = learnsetsByGeneration.get(formGeneration) ?? {};
+    const existing = bucket[record.id];
+    if (existing !== undefined) {
+      if (!deepEqual(existing, record)) {
+        issues.push(
+          validationIssue(
+            'LEARNSET-ID-COLLISION',
+            `canonical/learnsets/gen-${String(formGeneration).padStart(2, '0')}.json.records.${record.id}`,
+            `Learnset id "${record.id}" resolves to conflicting content.`,
+            'one resolved learnset per id',
+            record.id,
+          ),
+        );
+      }
+      return;
+    }
+    bucket[record.id] = record;
+    learnsetsByGeneration.set(formGeneration, bucket);
+    learnsetCrosswalk[record.id] = { showdown: resolved.sourceKey };
+  };
 
   const statsForPokemon = (pokemonId: string): Record<string, number> | null => {
     const statRows = statsByPokemonId.get(pokemonId);
@@ -1236,6 +1284,26 @@ export async function importSpecies(
       generation,
       id,
     );
+    const resolvedFormLearnset =
+      learnsetResolver === null
+        ? null
+        : learnsetResolver.resolveForm({
+            formKey: id,
+            speciesId: id,
+            showdownKey,
+            defaultShowdownKey: showdownKey,
+          });
+    if (learnsetResolver !== null && resolvedFormLearnset === null) continue;
+    let mergedGenderOverrides: FormGenderOverrides | undefined = genderOverrides;
+    if (resolvedFormLearnset?.female !== undefined) {
+      mergedGenderOverrides = {
+        ...(mergedGenderOverrides ?? {}),
+        female: {
+          ...(mergedGenderOverrides?.female ?? {}),
+          learnsetId: resolvedFormLearnset.female.record.id,
+        },
+      };
+    }
     const formRecord = {
       key: id,
       speciesId: id,
@@ -1244,7 +1312,12 @@ export async function importSpecies(
       baseStats,
       abilitySlots,
       weightKg: weight / 10,
-      ...(genderOverrides === undefined ? {} : { genderOverrides }),
+      ...(mergedGenderOverrides === undefined
+        ? {}
+        : { genderOverrides: mergedGenderOverrides }),
+      ...(resolvedFormLearnset === null
+        ? {}
+        : { learnsetId: resolvedFormLearnset.learnset.record.id }),
       assetKeys: {
         battle: `battle:${id}`,
         dex: `dex:${id}`,
@@ -1263,6 +1336,12 @@ export async function importSpecies(
         );
       }
       continue;
+    }
+    if (resolvedFormLearnset !== null) {
+      registerLearnset(generation, resolvedFormLearnset.learnset);
+      if (resolvedFormLearnset.female !== undefined) {
+        registerLearnset(generation, resolvedFormLearnset.female);
+      }
     }
 
     const speciesBucket = speciesByGeneration.get(generation) ?? {};
@@ -1381,6 +1460,16 @@ export async function importSpecies(
         }
       }
       if (altFacts === null) continue;
+      const resolvedAltLearnset =
+        learnsetResolver === null
+          ? null
+          : learnsetResolver.resolveForm({
+              formKey: key,
+              speciesId: id,
+              showdownKey: altShowdownKey,
+              defaultShowdownKey: showdownKey,
+            });
+      if (learnsetResolver !== null && resolvedAltLearnset === null) continue;
       const altRecord = {
         key,
         speciesId: id,
@@ -1389,6 +1478,9 @@ export async function importSpecies(
         baseStats: altFacts.baseStats,
         abilitySlots: altFacts.abilitySlots,
         weightKg: altFacts.weightKg,
+        ...(resolvedAltLearnset === null
+          ? {}
+          : { learnsetId: resolvedAltLearnset.learnset.record.id }),
         assetKeys: {
           battle: `battle:${key}`,
           dex: `dex:${key}`,
@@ -1407,6 +1499,9 @@ export async function importSpecies(
           );
         }
         continue;
+      }
+      if (resolvedAltLearnset !== null) {
+        registerLearnset(generation, resolvedAltLearnset.learnset);
       }
       const altBucket = formsByGeneration.get(generation) ?? {};
       altBucket[key] = parsedAlt.data;
@@ -1476,6 +1571,23 @@ export async function importSpecies(
     'crosswalk/forms.json',
     contentJson({ schemaVersion: 1, family: 'forms', records: formsCrosswalk }),
   );
+  if (learnsetResolver !== null) {
+    for (const generation of generations) {
+      files.set(
+        generationFile('learnsets', generation),
+        contentJson({
+          schemaVersion: 1,
+          family: 'learnsets',
+          generation,
+          records: learnsetsByGeneration.get(generation) ?? {},
+        }),
+      );
+    }
+    files.set(
+      'crosswalk/learnsets.json',
+      contentJson({ schemaVersion: 1, family: 'learnsets', records: learnsetCrosswalk }),
+    );
+  }
 
   return {
     issues,
@@ -1483,5 +1595,6 @@ export async function importSpecies(
     rejections,
     speciesCount: Object.keys(speciesCrosswalk).length,
     formCount: Object.keys(formsCrosswalk).length,
+    learnsetCount: Object.keys(learnsetCrosswalk).length,
   };
 }

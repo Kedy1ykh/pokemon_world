@@ -146,6 +146,20 @@ export {
   type MoveTerrain,
   type MoveWeather,
 } from './content';
+export {
+  LEARNSET_FAMILY_ID,
+  LEARNSET_METHOD_IDS,
+  learnsetEntrySchema,
+  learnsetIdSchema,
+  learnsetMethodIdSchema,
+  learnsetMethodsSchema,
+  learnsetRecordSchema,
+  type LearnsetEntry,
+  type LearnsetId,
+  type LearnsetMethodId,
+  type LearnsetMethods,
+  type LearnsetRecord,
+} from './content';
 export { sha256Hex, utf8ByteLength } from './hash';
 export {
   CONTENT_FORMAT_VERSION,

@@ -35,6 +35,7 @@
       },
       "key": "abra",
       "label": "Abra",
+      "learnsetId": "abra",
       "speciesId": "abra",
       "types": [
         "psychic"
@@ -74,6 +75,7 @@
       },
       "key": "aerodactyl",
       "label": "Aerodactyl",
+      "learnsetId": "aerodactyl",
       "speciesId": "aerodactyl",
       "types": [
         "rock",
@@ -114,6 +116,7 @@
       },
       "key": "alakazam",
       "label": "Alakazam",
+      "learnsetId": "alakazam",
       "speciesId": "alakazam",
       "types": [
         "psychic"
@@ -153,6 +156,7 @@
       },
       "key": "arbok",
       "label": "Arbok",
+      "learnsetId": "arbok",
       "speciesId": "arbok",
       "types": [
         "poison"
@@ -192,6 +196,7 @@
       },
       "key": "arcanine",
       "label": "Arcanine",
+      "learnsetId": "arcanine",
       "speciesId": "arcanine",
       "types": [
         "fire"
@@ -231,6 +236,7 @@
       },
       "key": "arcanine-hisui",
       "label": "Hisuian Form",
+      "learnsetId": "arcanine-hisui",
       "speciesId": "arcanine",
       "types": [
         "fire",
@@ -266,6 +272,7 @@
       },
       "key": "articuno",
       "label": "Articuno",
+      "learnsetId": "articuno",
       "speciesId": "articuno",
       "types": [
         "ice",
@@ -296,6 +303,7 @@
       },
       "key": "articuno-galar",
       "label": "Galarian Form",
+      "learnsetId": "articuno-galar",
       "speciesId": "articuno",
       "types": [
         "psychic",
@@ -331,6 +339,7 @@
       },
       "key": "beedrill",
       "label": "Beedrill",
+      "learnsetId": "beedrill",
       "speciesId": "beedrill",
       "types": [
         "bug",
@@ -366,6 +375,7 @@
       },
       "key": "bellsprout",
       "label": "Bellsprout",
+      "learnsetId": "bellsprout",
       "speciesId": "bellsprout",
       "types": [
         "grass",
@@ -401,6 +411,7 @@
       },
       "key": "blastoise",
       "label": "Blastoise",
+      "learnsetId": "blastoise",
       "speciesId": "blastoise",
       "types": [
         "water"
@@ -435,6 +446,7 @@
       },
       "key": "bulbasaur",
       "label": "Bulbasaur",
+      "learnsetId": "bulbasaur",
       "speciesId": "bulbasaur",
       "types": [
         "grass",
@@ -470,6 +482,7 @@
       },
       "key": "butterfree",
       "label": "Butterfree",
+      "learnsetId": "butterfree",
       "speciesId": "butterfree",
       "types": [
         "bug",
@@ -505,6 +518,7 @@
       },
       "key": "caterpie",
       "label": "Caterpie",
+      "learnsetId": "caterpie",
       "speciesId": "caterpie",
       "types": [
         "bug"
@@ -544,6 +558,7 @@
       },
       "key": "chansey",
       "label": "Chansey",
+      "learnsetId": "chansey",
       "speciesId": "chansey",
       "types": [
         "normal"
@@ -578,6 +593,7 @@
       },
       "key": "charizard",
       "label": "Charizard",
+      "learnsetId": "charizard",
       "speciesId": "charizard",
       "types": [
         "fire",
@@ -613,6 +629,7 @@
       },
       "key": "charmander",
       "label": "Charmander",
+      "learnsetId": "charmander",
       "speciesId": "charmander",
       "types": [
         "fire"
@@ -647,6 +664,7 @@
       },
       "key": "charmeleon",
       "label": "Charmeleon",
+      "learnsetId": "charmeleon",
       "speciesId": "charmeleon",
       "types": [
         "fire"
@@ -686,6 +704,7 @@
       },
       "key": "clefable",
       "label": "Clefable",
+      "learnsetId": "clefable",
       "speciesId": "clefable",
       "types": [
         "fairy"
@@ -725,6 +744,7 @@
       },
       "key": "clefairy",
       "label": "Clefairy",
+      "learnsetId": "clefairy",
       "speciesId": "clefairy",
       "types": [
         "fairy"
@@ -764,6 +784,7 @@
       },
       "key": "cloyster",
       "label": "Cloyster",
+      "learnsetId": "cloyster",
       "speciesId": "cloyster",
       "types": [
         "water",
@@ -804,6 +825,7 @@
       },
       "key": "cubone",
       "label": "Cubone",
+      "learnsetId": "cubone",
       "speciesId": "cubone",
       "types": [
         "ground"
@@ -843,6 +865,7 @@
       },
       "key": "dewgong",
       "label": "Dewgong",
+      "learnsetId": "dewgong",
       "speciesId": "dewgong",
       "types": [
         "water",
@@ -883,6 +906,7 @@
       },
       "key": "diglett",
       "label": "Diglett",
+      "learnsetId": "diglett",
       "speciesId": "diglett",
       "types": [
         "ground"
@@ -922,6 +946,7 @@
       },
       "key": "diglett-alola",
       "label": "Alolan Form",
+      "learnsetId": "diglett-alola",
       "speciesId": "diglett",
       "types": [
         "ground",
@@ -957,6 +982,7 @@
       },
       "key": "ditto",
       "label": "Ditto",
+      "learnsetId": "ditto",
       "speciesId": "ditto",
       "types": [
         "normal"
@@ -996,6 +1022,7 @@
       },
       "key": "dodrio",
       "label": "Dodrio",
+      "learnsetId": "dodrio",
       "speciesId": "dodrio",
       "types": [
         "normal",
@@ -1036,6 +1063,7 @@
       },
       "key": "doduo",
       "label": "Doduo",
+      "learnsetId": "doduo",
       "speciesId": "doduo",
       "types": [
         "normal",
@@ -1071,6 +1099,7 @@
       },
       "key": "dragonair",
       "label": "Dragonair",
+      "learnsetId": "dragonair",
       "speciesId": "dragonair",
       "types": [
         "dragon"
@@ -1105,6 +1134,7 @@
       },
       "key": "dragonite",
       "label": "Dragonite",
+      "learnsetId": "dragonite",
       "speciesId": "dragonite",
       "types": [
         "dragon",
@@ -1140,6 +1170,7 @@
       },
       "key": "dratini",
       "label": "Dratini",
+      "learnsetId": "dratini",
       "speciesId": "dratini",
       "types": [
         "dragon"
@@ -1179,6 +1210,7 @@
       },
       "key": "drowzee",
       "label": "Drowzee",
+      "learnsetId": "drowzee",
       "speciesId": "drowzee",
       "types": [
         "psychic"
@@ -1218,6 +1250,7 @@
       },
       "key": "dugtrio",
       "label": "Dugtrio",
+      "learnsetId": "dugtrio",
       "speciesId": "dugtrio",
       "types": [
         "ground"
@@ -1257,6 +1290,7 @@
       },
       "key": "dugtrio-alola",
       "label": "Alolan Form",
+      "learnsetId": "dugtrio-alola",
       "speciesId": "dugtrio",
       "types": [
         "ground",
@@ -1297,6 +1331,7 @@
       },
       "key": "eevee",
       "label": "Eevee",
+      "learnsetId": "eevee",
       "speciesId": "eevee",
       "types": [
         "normal"
@@ -1336,6 +1371,7 @@
       },
       "key": "ekans",
       "label": "Ekans",
+      "learnsetId": "ekans",
       "speciesId": "ekans",
       "types": [
         "poison"
@@ -1370,6 +1406,7 @@
       },
       "key": "electabuzz",
       "label": "Electabuzz",
+      "learnsetId": "electabuzz",
       "speciesId": "electabuzz",
       "types": [
         "electric"
@@ -1409,6 +1446,7 @@
       },
       "key": "electrode",
       "label": "Electrode",
+      "learnsetId": "electrode",
       "speciesId": "electrode",
       "types": [
         "electric"
@@ -1448,6 +1486,7 @@
       },
       "key": "electrode-hisui",
       "label": "Hisuian Form",
+      "learnsetId": "electrode-hisui",
       "speciesId": "electrode",
       "types": [
         "electric",
@@ -1483,6 +1522,7 @@
       },
       "key": "exeggcute",
       "label": "Exeggcute",
+      "learnsetId": "exeggcute",
       "speciesId": "exeggcute",
       "types": [
         "grass",
@@ -1518,6 +1558,7 @@
       },
       "key": "exeggutor",
       "label": "Exeggutor",
+      "learnsetId": "exeggutor",
       "speciesId": "exeggutor",
       "types": [
         "grass",
@@ -1553,6 +1594,7 @@
       },
       "key": "exeggutor-alola",
       "label": "Alolan Form",
+      "learnsetId": "exeggutor-alola",
       "speciesId": "exeggutor",
       "types": [
         "grass",
@@ -1593,6 +1635,7 @@
       },
       "key": "farfetchd",
       "label": "Farfetch’d",
+      "learnsetId": "farfetchd",
       "speciesId": "farfetchd",
       "types": [
         "normal",
@@ -1628,6 +1671,7 @@
       },
       "key": "farfetchd-galar",
       "label": "Galarian Form",
+      "learnsetId": "farfetchd-galar",
       "speciesId": "farfetchd",
       "types": [
         "fighting"
@@ -1662,6 +1706,7 @@
       },
       "key": "fearow",
       "label": "Fearow",
+      "learnsetId": "fearow",
       "speciesId": "fearow",
       "types": [
         "normal",
@@ -1697,6 +1742,7 @@
       },
       "key": "flareon",
       "label": "Flareon",
+      "learnsetId": "flareon",
       "speciesId": "flareon",
       "types": [
         "fire"
@@ -1726,6 +1772,7 @@
       },
       "key": "gastly",
       "label": "Gastly",
+      "learnsetId": "gastly",
       "speciesId": "gastly",
       "types": [
         "ghost",
@@ -1756,6 +1803,7 @@
       },
       "key": "gengar",
       "label": "Gengar",
+      "learnsetId": "gengar",
       "speciesId": "gengar",
       "types": [
         "ghost",
@@ -1796,6 +1844,7 @@
       },
       "key": "geodude",
       "label": "Geodude",
+      "learnsetId": "geodude",
       "speciesId": "geodude",
       "types": [
         "rock",
@@ -1836,6 +1885,7 @@
       },
       "key": "geodude-alola",
       "label": "Alolan Form",
+      "learnsetId": "geodude-alola",
       "speciesId": "geodude",
       "types": [
         "rock",
@@ -1871,6 +1921,7 @@
       },
       "key": "gloom",
       "label": "Gloom",
+      "learnsetId": "gloom",
       "speciesId": "gloom",
       "types": [
         "grass",
@@ -1906,6 +1957,7 @@
       },
       "key": "golbat",
       "label": "Golbat",
+      "learnsetId": "golbat",
       "speciesId": "golbat",
       "types": [
         "poison",
@@ -1946,6 +1998,7 @@
       },
       "key": "goldeen",
       "label": "Goldeen",
+      "learnsetId": "goldeen",
       "speciesId": "goldeen",
       "types": [
         "water"
@@ -1985,6 +2038,7 @@
       },
       "key": "golduck",
       "label": "Golduck",
+      "learnsetId": "golduck",
       "speciesId": "golduck",
       "types": [
         "water"
@@ -2024,6 +2078,7 @@
       },
       "key": "golem",
       "label": "Golem",
+      "learnsetId": "golem",
       "speciesId": "golem",
       "types": [
         "rock",
@@ -2064,6 +2119,7 @@
       },
       "key": "golem-alola",
       "label": "Alolan Form",
+      "learnsetId": "golem-alola",
       "speciesId": "golem",
       "types": [
         "rock",
@@ -2104,6 +2160,7 @@
       },
       "key": "graveler",
       "label": "Graveler",
+      "learnsetId": "graveler",
       "speciesId": "graveler",
       "types": [
         "rock",
@@ -2144,6 +2201,7 @@
       },
       "key": "graveler-alola",
       "label": "Alolan Form",
+      "learnsetId": "graveler-alola",
       "speciesId": "graveler",
       "types": [
         "rock",
@@ -2184,6 +2242,7 @@
       },
       "key": "grimer",
       "label": "Grimer",
+      "learnsetId": "grimer",
       "speciesId": "grimer",
       "types": [
         "poison"
@@ -2223,6 +2282,7 @@
       },
       "key": "grimer-alola",
       "label": "Alolan Form",
+      "learnsetId": "grimer-alola",
       "speciesId": "grimer",
       "types": [
         "poison",
@@ -2263,6 +2323,7 @@
       },
       "key": "growlithe",
       "label": "Growlithe",
+      "learnsetId": "growlithe",
       "speciesId": "growlithe",
       "types": [
         "fire"
@@ -2302,6 +2363,7 @@
       },
       "key": "growlithe-hisui",
       "label": "Hisuian Form",
+      "learnsetId": "growlithe-hisui",
       "speciesId": "growlithe",
       "types": [
         "fire",
@@ -2337,6 +2399,7 @@
       },
       "key": "gyarados",
       "label": "Gyarados",
+      "learnsetId": "gyarados",
       "speciesId": "gyarados",
       "types": [
         "water",
@@ -2367,6 +2430,7 @@
       },
       "key": "haunter",
       "label": "Haunter",
+      "learnsetId": "haunter",
       "speciesId": "haunter",
       "types": [
         "ghost",
@@ -2407,6 +2471,7 @@
       },
       "key": "hitmonchan",
       "label": "Hitmonchan",
+      "learnsetId": "hitmonchan",
       "speciesId": "hitmonchan",
       "types": [
         "fighting"
@@ -2446,6 +2511,7 @@
       },
       "key": "hitmonlee",
       "label": "Hitmonlee",
+      "learnsetId": "hitmonlee",
       "speciesId": "hitmonlee",
       "types": [
         "fighting"
@@ -2485,6 +2551,7 @@
       },
       "key": "horsea",
       "label": "Horsea",
+      "learnsetId": "horsea",
       "speciesId": "horsea",
       "types": [
         "water"
@@ -2524,6 +2591,7 @@
       },
       "key": "hypno",
       "label": "Hypno",
+      "learnsetId": "hypno",
       "speciesId": "hypno",
       "types": [
         "psychic"
@@ -2558,6 +2626,7 @@
       },
       "key": "ivysaur",
       "label": "Ivysaur",
+      "learnsetId": "ivysaur",
       "speciesId": "ivysaur",
       "types": [
         "grass",
@@ -2598,6 +2667,7 @@
       },
       "key": "jigglypuff",
       "label": "Jigglypuff",
+      "learnsetId": "jigglypuff",
       "speciesId": "jigglypuff",
       "types": [
         "normal",
@@ -2633,6 +2703,7 @@
       },
       "key": "jolteon",
       "label": "Jolteon",
+      "learnsetId": "jolteon",
       "speciesId": "jolteon",
       "types": [
         "electric"
@@ -2672,6 +2743,7 @@
       },
       "key": "jynx",
       "label": "Jynx",
+      "learnsetId": "jynx",
       "speciesId": "jynx",
       "types": [
         "ice",
@@ -2712,6 +2784,7 @@
       },
       "key": "kabuto",
       "label": "Kabuto",
+      "learnsetId": "kabuto",
       "speciesId": "kabuto",
       "types": [
         "rock",
@@ -2752,6 +2825,7 @@
       },
       "key": "kabutops",
       "label": "Kabutops",
+      "learnsetId": "kabutops",
       "speciesId": "kabutops",
       "types": [
         "rock",
@@ -2792,6 +2866,7 @@
       },
       "key": "kadabra",
       "label": "Kadabra",
+      "learnsetId": "kadabra",
       "speciesId": "kadabra",
       "types": [
         "psychic"
@@ -2821,6 +2896,7 @@
       },
       "key": "kakuna",
       "label": "Kakuna",
+      "learnsetId": "kakuna",
       "speciesId": "kakuna",
       "types": [
         "bug",
@@ -2861,6 +2937,7 @@
       },
       "key": "kangaskhan",
       "label": "Kangaskhan",
+      "learnsetId": "kangaskhan",
       "speciesId": "kangaskhan",
       "types": [
         "normal"
@@ -2900,6 +2977,7 @@
       },
       "key": "kingler",
       "label": "Kingler",
+      "learnsetId": "kingler",
       "speciesId": "kingler",
       "types": [
         "water"
@@ -2939,6 +3017,7 @@
       },
       "key": "koffing",
       "label": "Koffing",
+      "learnsetId": "koffing",
       "speciesId": "koffing",
       "types": [
         "poison"
@@ -2978,6 +3057,7 @@
       },
       "key": "krabby",
       "label": "Krabby",
+      "learnsetId": "krabby",
       "speciesId": "krabby",
       "types": [
         "water"
@@ -3017,6 +3097,7 @@
       },
       "key": "lapras",
       "label": "Lapras",
+      "learnsetId": "lapras",
       "speciesId": "lapras",
       "types": [
         "water",
@@ -3057,6 +3138,7 @@
       },
       "key": "lickitung",
       "label": "Lickitung",
+      "learnsetId": "lickitung",
       "speciesId": "lickitung",
       "types": [
         "normal"
@@ -3096,6 +3178,7 @@
       },
       "key": "machamp",
       "label": "Machamp",
+      "learnsetId": "machamp",
       "speciesId": "machamp",
       "types": [
         "fighting"
@@ -3135,6 +3218,7 @@
       },
       "key": "machoke",
       "label": "Machoke",
+      "learnsetId": "machoke",
       "speciesId": "machoke",
       "types": [
         "fighting"
@@ -3174,6 +3258,7 @@
       },
       "key": "machop",
       "label": "Machop",
+      "learnsetId": "machop",
       "speciesId": "machop",
       "types": [
         "fighting"
@@ -3208,6 +3293,7 @@
       },
       "key": "magikarp",
       "label": "Magikarp",
+      "learnsetId": "magikarp",
       "speciesId": "magikarp",
       "types": [
         "water"
@@ -3242,6 +3328,7 @@
       },
       "key": "magmar",
       "label": "Magmar",
+      "learnsetId": "magmar",
       "speciesId": "magmar",
       "types": [
         "fire"
@@ -3281,6 +3368,7 @@
       },
       "key": "magnemite",
       "label": "Magnemite",
+      "learnsetId": "magnemite",
       "speciesId": "magnemite",
       "types": [
         "electric",
@@ -3321,6 +3409,7 @@
       },
       "key": "magneton",
       "label": "Magneton",
+      "learnsetId": "magneton",
       "speciesId": "magneton",
       "types": [
         "electric",
@@ -3361,6 +3450,7 @@
       },
       "key": "mankey",
       "label": "Mankey",
+      "learnsetId": "mankey",
       "speciesId": "mankey",
       "types": [
         "fighting"
@@ -3400,6 +3490,7 @@
       },
       "key": "marowak",
       "label": "Marowak",
+      "learnsetId": "marowak",
       "speciesId": "marowak",
       "types": [
         "ground"
@@ -3439,6 +3530,7 @@
       },
       "key": "marowak-alola",
       "label": "Alolan Form",
+      "learnsetId": "marowak-alola",
       "speciesId": "marowak",
       "types": [
         "fire",
@@ -3479,6 +3571,7 @@
       },
       "key": "meowth",
       "label": "Meowth",
+      "learnsetId": "meowth",
       "speciesId": "meowth",
       "types": [
         "normal"
@@ -3518,6 +3611,7 @@
       },
       "key": "meowth-alola",
       "label": "Alolan Form",
+      "learnsetId": "meowth-alola",
       "speciesId": "meowth",
       "types": [
         "dark"
@@ -3557,6 +3651,7 @@
       },
       "key": "meowth-galar",
       "label": "Galarian Form",
+      "learnsetId": "meowth-galar",
       "speciesId": "meowth",
       "types": [
         "steel"
@@ -3586,6 +3681,7 @@
       },
       "key": "metapod",
       "label": "Metapod",
+      "learnsetId": "metapod",
       "speciesId": "metapod",
       "types": [
         "bug"
@@ -3615,6 +3711,7 @@
       },
       "key": "mew",
       "label": "Mew",
+      "learnsetId": "mew",
       "speciesId": "mew",
       "types": [
         "psychic"
@@ -3649,6 +3746,7 @@
       },
       "key": "mewtwo",
       "label": "Mewtwo",
+      "learnsetId": "mewtwo",
       "speciesId": "mewtwo",
       "types": [
         "psychic"
@@ -3683,6 +3781,7 @@
       },
       "key": "moltres",
       "label": "Moltres",
+      "learnsetId": "moltres",
       "speciesId": "moltres",
       "types": [
         "fire",
@@ -3713,6 +3812,7 @@
       },
       "key": "moltres-galar",
       "label": "Galarian Form",
+      "learnsetId": "moltres-galar",
       "speciesId": "moltres",
       "types": [
         "dark",
@@ -3753,6 +3853,7 @@
       },
       "key": "mr-mime",
       "label": "Mr. Mime",
+      "learnsetId": "mr-mime",
       "speciesId": "mr-mime",
       "types": [
         "psychic",
@@ -3793,6 +3894,7 @@
       },
       "key": "mr-mime-galar",
       "label": "Galarian Form",
+      "learnsetId": "mr-mime-galar",
       "speciesId": "mr-mime",
       "types": [
         "ice",
@@ -3833,6 +3935,7 @@
       },
       "key": "muk",
       "label": "Muk",
+      "learnsetId": "muk",
       "speciesId": "muk",
       "types": [
         "poison"
@@ -3872,6 +3975,7 @@
       },
       "key": "muk-alola",
       "label": "Alolan Form",
+      "learnsetId": "muk-alola",
       "speciesId": "muk",
       "types": [
         "poison",
@@ -3912,6 +4016,7 @@
       },
       "key": "nidoking",
       "label": "Nidoking",
+      "learnsetId": "nidoking",
       "speciesId": "nidoking",
       "types": [
         "poison",
@@ -3952,6 +4057,7 @@
       },
       "key": "nidoqueen",
       "label": "Nidoqueen",
+      "learnsetId": "nidoqueen",
       "speciesId": "nidoqueen",
       "types": [
         "poison",
@@ -3992,6 +4098,7 @@
       },
       "key": "nidoran-f",
       "label": "Nidoran♀",
+      "learnsetId": "nidoran-f",
       "speciesId": "nidoran-f",
       "types": [
         "poison"
@@ -4031,6 +4138,7 @@
       },
       "key": "nidoran-m",
       "label": "Nidoran♂",
+      "learnsetId": "nidoran-m",
       "speciesId": "nidoran-m",
       "types": [
         "poison"
@@ -4070,6 +4178,7 @@
       },
       "key": "nidorina",
       "label": "Nidorina",
+      "learnsetId": "nidorina",
       "speciesId": "nidorina",
       "types": [
         "poison"
@@ -4109,6 +4218,7 @@
       },
       "key": "nidorino",
       "label": "Nidorino",
+      "learnsetId": "nidorino",
       "speciesId": "nidorino",
       "types": [
         "poison"
@@ -4143,6 +4253,7 @@
       },
       "key": "ninetales",
       "label": "Ninetales",
+      "learnsetId": "ninetales",
       "speciesId": "ninetales",
       "types": [
         "fire"
@@ -4177,6 +4288,7 @@
       },
       "key": "ninetales-alola",
       "label": "Alolan Form",
+      "learnsetId": "ninetales-alola",
       "speciesId": "ninetales",
       "types": [
         "ice",
@@ -4212,6 +4324,7 @@
       },
       "key": "oddish",
       "label": "Oddish",
+      "learnsetId": "oddish",
       "speciesId": "oddish",
       "types": [
         "grass",
@@ -4252,6 +4365,7 @@
       },
       "key": "omanyte",
       "label": "Omanyte",
+      "learnsetId": "omanyte",
       "speciesId": "omanyte",
       "types": [
         "rock",
@@ -4292,6 +4406,7 @@
       },
       "key": "omastar",
       "label": "Omastar",
+      "learnsetId": "omastar",
       "speciesId": "omastar",
       "types": [
         "rock",
@@ -4332,6 +4447,7 @@
       },
       "key": "onix",
       "label": "Onix",
+      "learnsetId": "onix",
       "speciesId": "onix",
       "types": [
         "rock",
@@ -4372,6 +4488,7 @@
       },
       "key": "paras",
       "label": "Paras",
+      "learnsetId": "paras",
       "speciesId": "paras",
       "types": [
         "bug",
@@ -4412,6 +4529,7 @@
       },
       "key": "parasect",
       "label": "Parasect",
+      "learnsetId": "parasect",
       "speciesId": "parasect",
       "types": [
         "bug",
@@ -4452,6 +4570,7 @@
       },
       "key": "persian",
       "label": "Persian",
+      "learnsetId": "persian",
       "speciesId": "persian",
       "types": [
         "normal"
@@ -4491,6 +4610,7 @@
       },
       "key": "persian-alola",
       "label": "Alolan Form",
+      "learnsetId": "persian-alola",
       "speciesId": "persian",
       "types": [
         "dark"
@@ -4530,6 +4650,7 @@
       },
       "key": "pidgeot",
       "label": "Pidgeot",
+      "learnsetId": "pidgeot",
       "speciesId": "pidgeot",
       "types": [
         "normal",
@@ -4570,6 +4691,7 @@
       },
       "key": "pidgeotto",
       "label": "Pidgeotto",
+      "learnsetId": "pidgeotto",
       "speciesId": "pidgeotto",
       "types": [
         "normal",
@@ -4610,6 +4732,7 @@
       },
       "key": "pidgey",
       "label": "Pidgey",
+      "learnsetId": "pidgey",
       "speciesId": "pidgey",
       "types": [
         "normal",
@@ -4645,6 +4768,7 @@
       },
       "key": "pikachu",
       "label": "Pikachu",
+      "learnsetId": "pikachu",
       "speciesId": "pikachu",
       "types": [
         "electric"
@@ -4684,6 +4808,7 @@
       },
       "key": "pinsir",
       "label": "Pinsir",
+      "learnsetId": "pinsir",
       "speciesId": "pinsir",
       "types": [
         "bug"
@@ -4723,6 +4848,7 @@
       },
       "key": "poliwag",
       "label": "Poliwag",
+      "learnsetId": "poliwag",
       "speciesId": "poliwag",
       "types": [
         "water"
@@ -4762,6 +4888,7 @@
       },
       "key": "poliwhirl",
       "label": "Poliwhirl",
+      "learnsetId": "poliwhirl",
       "speciesId": "poliwhirl",
       "types": [
         "water"
@@ -4801,6 +4928,7 @@
       },
       "key": "poliwrath",
       "label": "Poliwrath",
+      "learnsetId": "poliwrath",
       "speciesId": "poliwrath",
       "types": [
         "water",
@@ -4841,6 +4969,7 @@
       },
       "key": "ponyta",
       "label": "Ponyta",
+      "learnsetId": "ponyta",
       "speciesId": "ponyta",
       "types": [
         "fire"
@@ -4880,6 +5009,7 @@
       },
       "key": "ponyta-galar",
       "label": "Galarian Form",
+      "learnsetId": "ponyta-galar",
       "speciesId": "ponyta",
       "types": [
         "psychic"
@@ -4919,6 +5049,7 @@
       },
       "key": "porygon",
       "label": "Porygon",
+      "learnsetId": "porygon",
       "speciesId": "porygon",
       "types": [
         "normal"
@@ -4958,6 +5089,7 @@
       },
       "key": "primeape",
       "label": "Primeape",
+      "learnsetId": "primeape",
       "speciesId": "primeape",
       "types": [
         "fighting"
@@ -4997,6 +5129,7 @@
       },
       "key": "psyduck",
       "label": "Psyduck",
+      "learnsetId": "psyduck",
       "speciesId": "psyduck",
       "types": [
         "water"
@@ -5031,6 +5164,7 @@
       },
       "key": "raichu",
       "label": "Raichu",
+      "learnsetId": "raichu",
       "speciesId": "raichu",
       "types": [
         "electric"
@@ -5060,6 +5194,7 @@
       },
       "key": "raichu-alola",
       "label": "Alolan Form",
+      "learnsetId": "raichu-alola",
       "speciesId": "raichu",
       "types": [
         "electric",
@@ -5100,6 +5235,7 @@
       },
       "key": "rapidash",
       "label": "Rapidash",
+      "learnsetId": "rapidash",
       "speciesId": "rapidash",
       "types": [
         "fire"
@@ -5139,6 +5275,7 @@
       },
       "key": "rapidash-galar",
       "label": "Galarian Form",
+      "learnsetId": "rapidash-galar",
       "speciesId": "rapidash",
       "types": [
         "psychic",
@@ -5179,6 +5316,7 @@
       },
       "key": "raticate",
       "label": "Raticate",
+      "learnsetId": "raticate",
       "speciesId": "raticate",
       "types": [
         "normal"
@@ -5218,6 +5356,7 @@
       },
       "key": "raticate-alola",
       "label": "Alolan Form",
+      "learnsetId": "raticate-alola",
       "speciesId": "raticate",
       "types": [
         "dark",
@@ -5258,6 +5397,7 @@
       },
       "key": "rattata",
       "label": "Rattata",
+      "learnsetId": "rattata",
       "speciesId": "rattata",
       "types": [
         "normal"
@@ -5297,6 +5437,7 @@
       },
       "key": "rattata-alola",
       "label": "Alolan Form",
+      "learnsetId": "rattata-alola",
       "speciesId": "rattata",
       "types": [
         "dark",
@@ -5337,6 +5478,7 @@
       },
       "key": "rhydon",
       "label": "Rhydon",
+      "learnsetId": "rhydon",
       "speciesId": "rhydon",
       "types": [
         "ground",
@@ -5377,6 +5519,7 @@
       },
       "key": "rhyhorn",
       "label": "Rhyhorn",
+      "learnsetId": "rhyhorn",
       "speciesId": "rhyhorn",
       "types": [
         "ground",
@@ -5412,6 +5555,7 @@
       },
       "key": "sandshrew",
       "label": "Sandshrew",
+      "learnsetId": "sandshrew",
       "speciesId": "sandshrew",
       "types": [
         "ground"
@@ -5446,6 +5590,7 @@
       },
       "key": "sandshrew-alola",
       "label": "Alolan Form",
+      "learnsetId": "sandshrew-alola",
       "speciesId": "sandshrew",
       "types": [
         "ice",
@@ -5481,6 +5626,7 @@
       },
       "key": "sandslash",
       "label": "Sandslash",
+      "learnsetId": "sandslash",
       "speciesId": "sandslash",
       "types": [
         "ground"
@@ -5515,6 +5661,7 @@
       },
       "key": "sandslash-alola",
       "label": "Alolan Form",
+      "learnsetId": "sandslash-alola",
       "speciesId": "sandslash",
       "types": [
         "ice",
@@ -5555,6 +5702,7 @@
       },
       "key": "scyther",
       "label": "Scyther",
+      "learnsetId": "scyther",
       "speciesId": "scyther",
       "types": [
         "bug",
@@ -5595,6 +5743,7 @@
       },
       "key": "seadra",
       "label": "Seadra",
+      "learnsetId": "seadra",
       "speciesId": "seadra",
       "types": [
         "water"
@@ -5634,6 +5783,7 @@
       },
       "key": "seaking",
       "label": "Seaking",
+      "learnsetId": "seaking",
       "speciesId": "seaking",
       "types": [
         "water"
@@ -5673,6 +5823,7 @@
       },
       "key": "seel",
       "label": "Seel",
+      "learnsetId": "seel",
       "speciesId": "seel",
       "types": [
         "water"
@@ -5712,6 +5863,7 @@
       },
       "key": "shellder",
       "label": "Shellder",
+      "learnsetId": "shellder",
       "speciesId": "shellder",
       "types": [
         "water"
@@ -5751,6 +5903,7 @@
       },
       "key": "slowbro",
       "label": "Slowbro",
+      "learnsetId": "slowbro",
       "speciesId": "slowbro",
       "types": [
         "water",
@@ -5791,6 +5944,7 @@
       },
       "key": "slowbro-galar",
       "label": "Galarian Form",
+      "learnsetId": "slowbro-galar",
       "speciesId": "slowbro",
       "types": [
         "poison",
@@ -5831,6 +5985,7 @@
       },
       "key": "slowpoke",
       "label": "Slowpoke",
+      "learnsetId": "slowpoke",
       "speciesId": "slowpoke",
       "types": [
         "water",
@@ -5871,6 +6026,7 @@
       },
       "key": "slowpoke-galar",
       "label": "Galarian Form",
+      "learnsetId": "slowpoke-galar",
       "speciesId": "slowpoke",
       "types": [
         "psychic"
@@ -5910,6 +6066,7 @@
       },
       "key": "snorlax",
       "label": "Snorlax",
+      "learnsetId": "snorlax",
       "speciesId": "snorlax",
       "types": [
         "normal"
@@ -5944,6 +6101,7 @@
       },
       "key": "spearow",
       "label": "Spearow",
+      "learnsetId": "spearow",
       "speciesId": "spearow",
       "types": [
         "normal",
@@ -5979,6 +6137,7 @@
       },
       "key": "squirtle",
       "label": "Squirtle",
+      "learnsetId": "squirtle",
       "speciesId": "squirtle",
       "types": [
         "water"
@@ -6018,6 +6177,7 @@
       },
       "key": "starmie",
       "label": "Starmie",
+      "learnsetId": "starmie",
       "speciesId": "starmie",
       "types": [
         "water",
@@ -6058,6 +6218,7 @@
       },
       "key": "staryu",
       "label": "Staryu",
+      "learnsetId": "staryu",
       "speciesId": "staryu",
       "types": [
         "water"
@@ -6097,6 +6258,7 @@
       },
       "key": "tangela",
       "label": "Tangela",
+      "learnsetId": "tangela",
       "speciesId": "tangela",
       "types": [
         "grass"
@@ -6136,6 +6298,7 @@
       },
       "key": "tauros",
       "label": "Tauros",
+      "learnsetId": "tauros",
       "speciesId": "tauros",
       "types": [
         "normal"
@@ -6175,6 +6338,7 @@
       },
       "key": "tauros-paldea-aqua-breed",
       "label": "Paldean Form (Aqua Breed)",
+      "learnsetId": "tauros-paldea-aqua-breed",
       "speciesId": "tauros",
       "types": [
         "fighting",
@@ -6215,6 +6379,7 @@
       },
       "key": "tauros-paldea-blaze-breed",
       "label": "Paldean Form (Blaze Breed)",
+      "learnsetId": "tauros-paldea-blaze-breed",
       "speciesId": "tauros",
       "types": [
         "fighting",
@@ -6255,6 +6420,7 @@
       },
       "key": "tauros-paldea-combat-breed",
       "label": "Paldean Form (Combat Breed)",
+      "learnsetId": "tauros-paldea-combat-breed",
       "speciesId": "tauros",
       "types": [
         "fighting"
@@ -6294,6 +6460,7 @@
       },
       "key": "tentacool",
       "label": "Tentacool",
+      "learnsetId": "tentacool",
       "speciesId": "tentacool",
       "types": [
         "water",
@@ -6334,6 +6501,7 @@
       },
       "key": "tentacruel",
       "label": "Tentacruel",
+      "learnsetId": "tentacruel",
       "speciesId": "tentacruel",
       "types": [
         "water",
@@ -6369,6 +6537,7 @@
       },
       "key": "vaporeon",
       "label": "Vaporeon",
+      "learnsetId": "vaporeon",
       "speciesId": "vaporeon",
       "types": [
         "water"
@@ -6408,6 +6577,7 @@
       },
       "key": "venomoth",
       "label": "Venomoth",
+      "learnsetId": "venomoth",
       "speciesId": "venomoth",
       "types": [
         "bug",
@@ -6448,6 +6618,7 @@
       },
       "key": "venonat",
       "label": "Venonat",
+      "learnsetId": "venonat",
       "speciesId": "venonat",
       "types": [
         "bug",
@@ -6483,6 +6654,7 @@
       },
       "key": "venusaur",
       "label": "Venusaur",
+      "learnsetId": "venusaur",
       "speciesId": "venusaur",
       "types": [
         "grass",
@@ -6518,6 +6690,7 @@
       },
       "key": "victreebel",
       "label": "Victreebel",
+      "learnsetId": "victreebel",
       "speciesId": "victreebel",
       "types": [
         "grass",
@@ -6553,6 +6726,7 @@
       },
       "key": "vileplume",
       "label": "Vileplume",
+      "learnsetId": "vileplume",
       "speciesId": "vileplume",
       "types": [
         "grass",
@@ -6593,6 +6767,7 @@
       },
       "key": "voltorb",
       "label": "Voltorb",
+      "learnsetId": "voltorb",
       "speciesId": "voltorb",
       "types": [
         "electric"
@@ -6632,6 +6807,7 @@
       },
       "key": "voltorb-hisui",
       "label": "Hisuian Form",
+      "learnsetId": "voltorb-hisui",
       "speciesId": "voltorb",
       "types": [
         "electric",
@@ -6667,6 +6843,7 @@
       },
       "key": "vulpix",
       "label": "Vulpix",
+      "learnsetId": "vulpix",
       "speciesId": "vulpix",
       "types": [
         "fire"
@@ -6701,6 +6878,7 @@
       },
       "key": "vulpix-alola",
       "label": "Alolan Form",
+      "learnsetId": "vulpix-alola",
       "speciesId": "vulpix",
       "types": [
         "ice"
@@ -6735,6 +6913,7 @@
       },
       "key": "wartortle",
       "label": "Wartortle",
+      "learnsetId": "wartortle",
       "speciesId": "wartortle",
       "types": [
         "water"
@@ -6769,6 +6948,7 @@
       },
       "key": "weedle",
       "label": "Weedle",
+      "learnsetId": "weedle",
       "speciesId": "weedle",
       "types": [
         "bug",
@@ -6804,6 +6984,7 @@
       },
       "key": "weepinbell",
       "label": "Weepinbell",
+      "learnsetId": "weepinbell",
       "speciesId": "weepinbell",
       "types": [
         "grass",
@@ -6844,6 +7025,7 @@
       },
       "key": "weezing",
       "label": "Weezing",
+      "learnsetId": "weezing",
       "speciesId": "weezing",
       "types": [
         "poison"
@@ -6883,6 +7065,7 @@
       },
       "key": "weezing-galar",
       "label": "Galarian Form",
+      "learnsetId": "weezing-galar",
       "speciesId": "weezing",
       "types": [
         "poison",
@@ -6923,6 +7106,7 @@
       },
       "key": "wigglytuff",
       "label": "Wigglytuff",
+      "learnsetId": "wigglytuff",
       "speciesId": "wigglytuff",
       "types": [
         "normal",
@@ -6958,6 +7142,7 @@
       },
       "key": "zapdos",
       "label": "Zapdos",
+      "learnsetId": "zapdos",
       "speciesId": "zapdos",
       "types": [
         "electric",
@@ -6988,6 +7173,7 @@
       },
       "key": "zapdos-galar",
       "label": "Galarian Form",
+      "learnsetId": "zapdos-galar",
       "speciesId": "zapdos",
       "types": [
         "fighting",
@@ -7023,6 +7209,7 @@
       },
       "key": "zubat",
       "label": "Zubat",
+      "learnsetId": "zubat",
       "speciesId": "zubat",
       "types": [
         "poison",

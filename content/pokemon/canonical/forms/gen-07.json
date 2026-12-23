@@ -30,6 +30,7 @@
       },
       "key": "araquanid",
       "label": "Araquanid",
+      "learnsetId": "araquanid",
       "speciesId": "araquanid",
       "types": [
         "water",
@@ -70,6 +71,7 @@
       },
       "key": "bewear",
       "label": "Bewear",
+      "learnsetId": "bewear",
       "speciesId": "bewear",
       "types": [
         "normal",
@@ -100,6 +102,7 @@
       },
       "key": "blacephalon",
       "label": "Blacephalon",
+      "learnsetId": "blacephalon",
       "speciesId": "blacephalon",
       "types": [
         "fire",
@@ -140,6 +143,7 @@
       },
       "key": "bounsweet",
       "label": "Bounsweet",
+      "learnsetId": "bounsweet",
       "speciesId": "bounsweet",
       "types": [
         "grass"
@@ -174,6 +178,7 @@
       },
       "key": "brionne",
       "label": "Brionne",
+      "learnsetId": "brionne",
       "speciesId": "brionne",
       "types": [
         "water"
@@ -213,6 +218,7 @@
       },
       "key": "bruxish",
       "label": "Bruxish",
+      "learnsetId": "bruxish",
       "speciesId": "bruxish",
       "types": [
         "water",
@@ -243,6 +249,7 @@
       },
       "key": "buzzwole",
       "label": "Buzzwole",
+      "learnsetId": "buzzwole",
       "speciesId": "buzzwole",
       "types": [
         "bug",
@@ -273,6 +280,7 @@
       },
       "key": "celesteela",
       "label": "Celesteela",
+      "learnsetId": "celesteela",
       "speciesId": "celesteela",
       "types": [
         "steel",
@@ -303,6 +311,7 @@
       },
       "key": "charjabug",
       "label": "Charjabug",
+      "learnsetId": "charjabug",
       "speciesId": "charjabug",
       "types": [
         "bug",
@@ -343,6 +352,7 @@
       },
       "key": "comfey",
       "label": "Comfey",
+      "learnsetId": "comfey",
       "speciesId": "comfey",
       "types": [
         "fairy"
@@ -372,6 +382,7 @@
       },
       "key": "cosmoem",
       "label": "Cosmoem",
+      "learnsetId": "cosmoem",
       "speciesId": "cosmoem",
       "types": [
         "psychic"
@@ -401,6 +412,7 @@
       },
       "key": "cosmog",
       "label": "Cosmog",
+      "learnsetId": "cosmog",
       "speciesId": "cosmog",
       "types": [
         "psychic"
@@ -440,6 +452,7 @@
       },
       "key": "crabominable",
       "label": "Crabominable",
+      "learnsetId": "crabominable",
       "speciesId": "crabominable",
       "types": [
         "fighting",
@@ -480,6 +493,7 @@
       },
       "key": "crabrawler",
       "label": "Crabrawler",
+      "learnsetId": "crabrawler",
       "speciesId": "crabrawler",
       "types": [
         "fighting"
@@ -519,6 +533,7 @@
       },
       "key": "cutiefly",
       "label": "Cutiefly",
+      "learnsetId": "cutiefly",
       "speciesId": "cutiefly",
       "types": [
         "bug",
@@ -554,6 +569,7 @@
       },
       "key": "dartrix",
       "label": "Dartrix",
+      "learnsetId": "dartrix",
       "speciesId": "dartrix",
       "types": [
         "grass",
@@ -589,6 +605,7 @@
       },
       "key": "decidueye",
       "label": "Decidueye",
+      "learnsetId": "decidueye",
       "speciesId": "decidueye",
       "types": [
         "grass",
@@ -624,6 +641,7 @@
       },
       "key": "decidueye-hisui",
       "label": "Hisuian Form",
+      "learnsetId": "decidueye-hisui",
       "speciesId": "decidueye",
       "types": [
         "grass",
@@ -659,6 +677,7 @@
       },
       "key": "dewpider",
       "label": "Dewpider",
+      "learnsetId": "dewpider",
       "speciesId": "dewpider",
       "types": [
         "water",
@@ -689,6 +708,7 @@
       },
       "key": "dhelmise",
       "label": "Dhelmise",
+      "learnsetId": "dhelmise",
       "speciesId": "dhelmise",
       "types": [
         "ghost",
@@ -729,6 +749,7 @@
       },
       "key": "drampa",
       "label": "Drampa",
+      "learnsetId": "drampa",
       "speciesId": "drampa",
       "types": [
         "normal",
@@ -764,6 +785,7 @@
       },
       "key": "fomantis",
       "label": "Fomantis",
+      "learnsetId": "fomantis",
       "speciesId": "fomantis",
       "types": [
         "grass"
@@ -793,6 +815,7 @@
       },
       "key": "golisopod",
       "label": "Golisopod",
+      "learnsetId": "golisopod",
       "speciesId": "golisopod",
       "types": [
         "bug",
@@ -823,6 +846,7 @@
       },
       "key": "grubbin",
       "label": "Grubbin",
+      "learnsetId": "grubbin",
       "speciesId": "grubbin",
       "types": [
         "bug"
@@ -862,6 +886,7 @@
       },
       "key": "gumshoos",
       "label": "Gumshoos",
+      "learnsetId": "gumshoos",
       "speciesId": "gumshoos",
       "types": [
         "normal"
@@ -891,6 +916,7 @@
       },
       "key": "guzzlord",
       "label": "Guzzlord",
+      "learnsetId": "guzzlord",
       "speciesId": "guzzlord",
       "types": [
         "dark",
@@ -931,6 +957,7 @@
       },
       "key": "hakamo-o",
       "label": "Hakamo-o",
+      "learnsetId": "hakamo-o",
       "speciesId": "hakamo-o",
       "types": [
         "dragon",
@@ -966,6 +993,7 @@
       },
       "key": "incineroar",
       "label": "Incineroar",
+      "learnsetId": "incineroar",
       "speciesId": "incineroar",
       "types": [
         "fire",
@@ -1006,6 +1034,7 @@
       },
       "key": "jangmo-o",
       "label": "Jangmo-o",
+      "learnsetId": "jangmo-o",
       "speciesId": "jangmo-o",
       "types": [
         "dragon"
@@ -1035,6 +1064,7 @@
       },
       "key": "kartana",
       "label": "Kartana",
+      "learnsetId": "kartana",
       "speciesId": "kartana",
       "types": [
         "grass",
@@ -1065,6 +1095,7 @@
       },
       "key": "komala",
       "label": "Komala",
+      "learnsetId": "komala",
       "speciesId": "komala",
       "types": [
         "normal"
@@ -1104,6 +1135,7 @@
       },
       "key": "kommo-o",
       "label": "Kommo-o",
+      "learnsetId": "kommo-o",
       "speciesId": "kommo-o",
       "types": [
         "dragon",
@@ -1139,6 +1171,7 @@
       },
       "key": "litten",
       "label": "Litten",
+      "learnsetId": "litten",
       "speciesId": "litten",
       "types": [
         "fire"
@@ -1168,6 +1201,7 @@
       },
       "key": "lunala",
       "label": "Lunala",
+      "learnsetId": "lunala",
       "speciesId": "lunala",
       "types": [
         "psychic",
@@ -1203,6 +1237,7 @@
       },
       "key": "lurantis",
       "label": "Lurantis",
+      "learnsetId": "lurantis",
       "speciesId": "lurantis",
       "types": [
         "grass"
@@ -1242,6 +1277,7 @@
       },
       "key": "lycanroc",
       "label": "Lycanroc",
+      "learnsetId": "lycanroc",
       "speciesId": "lycanroc",
       "types": [
         "rock"
@@ -1271,6 +1307,7 @@
       },
       "key": "lycanroc-dusk",
       "label": "Dusk Form",
+      "learnsetId": "lycanroc-dusk",
       "speciesId": "lycanroc",
       "types": [
         "rock"
@@ -1310,6 +1347,7 @@
       },
       "key": "lycanroc-midnight",
       "label": "Midnight Form",
+      "learnsetId": "lycanroc-midnight",
       "speciesId": "lycanroc",
       "types": [
         "rock"
@@ -1339,6 +1377,7 @@
       },
       "key": "magearna",
       "label": "Magearna",
+      "learnsetId": "magearna",
       "speciesId": "magearna",
       "types": [
         "steel",
@@ -1379,6 +1418,7 @@
       },
       "key": "mareanie",
       "label": "Mareanie",
+      "learnsetId": "mareanie",
       "speciesId": "mareanie",
       "types": [
         "poison",
@@ -1409,6 +1449,7 @@
       },
       "key": "marshadow",
       "label": "Marshadow",
+      "learnsetId": "marshadow",
       "speciesId": "marshadow",
       "types": [
         "fighting",
@@ -1439,6 +1480,7 @@
       },
       "key": "melmetal",
       "label": "Melmetal",
+      "learnsetId": "melmetal",
       "speciesId": "melmetal",
       "types": [
         "steel"
@@ -1468,6 +1510,7 @@
       },
       "key": "meltan",
       "label": "Meltan",
+      "learnsetId": "meltan",
       "speciesId": "meltan",
       "types": [
         "steel"
@@ -1497,6 +1540,7 @@
       },
       "key": "mimikyu",
       "label": "Mimikyu",
+      "learnsetId": "mimikyu",
       "speciesId": "mimikyu",
       "types": [
         "ghost",
@@ -1527,6 +1571,7 @@
       },
       "key": "mimikyu-busted",
       "label": "Busted Form",
+      "learnsetId": "mimikyu",
       "speciesId": "mimikyu",
       "types": [
         "ghost",
@@ -1557,6 +1602,7 @@
       },
       "key": "minior",
       "label": "Minior",
+      "learnsetId": "minior",
       "speciesId": "minior",
       "types": [
         "rock",
@@ -1587,6 +1633,7 @@
       },
       "key": "minior-core",
       "label": "Red Core",
+      "learnsetId": "minior-core",
       "speciesId": "minior",
       "types": [
         "rock",
@@ -1627,6 +1674,7 @@
       },
       "key": "morelull",
       "label": "Morelull",
+      "learnsetId": "morelull",
       "speciesId": "morelull",
       "types": [
         "grass",
@@ -1667,6 +1715,7 @@
       },
       "key": "mudbray",
       "label": "Mudbray",
+      "learnsetId": "mudbray",
       "speciesId": "mudbray",
       "types": [
         "ground"
@@ -1706,6 +1755,7 @@
       },
       "key": "mudsdale",
       "label": "Mudsdale",
+      "learnsetId": "mudsdale",
       "speciesId": "mudsdale",
       "types": [
         "ground"
@@ -1735,6 +1785,7 @@
       },
       "key": "naganadel",
       "label": "Naganadel",
+      "learnsetId": "naganadel",
       "speciesId": "naganadel",
       "types": [
         "poison",
@@ -1765,6 +1816,7 @@
       },
       "key": "necrozma",
       "label": "Necrozma",
+      "learnsetId": "necrozma",
       "speciesId": "necrozma",
       "types": [
         "psychic"
@@ -1794,6 +1846,7 @@
       },
       "key": "nihilego",
       "label": "Nihilego",
+      "learnsetId": "nihilego",
       "speciesId": "nihilego",
       "types": [
         "rock",
@@ -1834,6 +1887,7 @@
       },
       "key": "oranguru",
       "label": "Oranguru",
+      "learnsetId": "oranguru",
       "speciesId": "oranguru",
       "types": [
         "normal",
@@ -1864,6 +1918,7 @@
       },
       "key": "oricorio",
       "label": "Oricorio",
+      "learnsetId": "oricorio",
       "speciesId": "oricorio",
       "types": [
         "fire",
@@ -1894,6 +1949,7 @@
       },
       "key": "oricorio-pau",
       "label": "Pa’u Style",
+      "learnsetId": "oricorio",
       "speciesId": "oricorio",
       "types": [
         "psychic",
@@ -1924,6 +1980,7 @@
       },
       "key": "oricorio-pom-pom",
       "label": "Pom-Pom Style",
+      "learnsetId": "oricorio",
       "speciesId": "oricorio",
       "types": [
         "electric",
@@ -1954,6 +2011,7 @@
       },
       "key": "oricorio-sensu",
       "label": "Sensu Style",
+      "learnsetId": "oricorio",
       "speciesId": "oricorio",
       "types": [
         "ghost",
@@ -1989,6 +2047,7 @@
       },
       "key": "palossand",
       "label": "Palossand",
+      "learnsetId": "palossand",
       "speciesId": "palossand",
       "types": [
         "ghost",
@@ -2024,6 +2083,7 @@
       },
       "key": "passimian",
       "label": "Passimian",
+      "learnsetId": "passimian",
       "speciesId": "passimian",
       "types": [
         "fighting"
@@ -2053,6 +2113,7 @@
       },
       "key": "pheromosa",
       "label": "Pheromosa",
+      "learnsetId": "pheromosa",
       "speciesId": "pheromosa",
       "types": [
         "bug",
@@ -2093,6 +2154,7 @@
       },
       "key": "pikipek",
       "label": "Pikipek",
+      "learnsetId": "pikipek",
       "speciesId": "pikipek",
       "types": [
         "normal",
@@ -2123,6 +2185,7 @@
       },
       "key": "poipole",
       "label": "Poipole",
+      "learnsetId": "poipole",
       "speciesId": "poipole",
       "types": [
         "poison"
@@ -2157,6 +2220,7 @@
       },
       "key": "popplio",
       "label": "Popplio",
+      "learnsetId": "popplio",
       "speciesId": "popplio",
       "types": [
         "water"
@@ -2191,6 +2255,7 @@
       },
       "key": "primarina",
       "label": "Primarina",
+      "learnsetId": "primarina",
       "speciesId": "primarina",
       "types": [
         "water",
@@ -2226,6 +2291,7 @@
       },
       "key": "pyukumuku",
       "label": "Pyukumuku",
+      "learnsetId": "pyukumuku",
       "speciesId": "pyukumuku",
       "types": [
         "water"
@@ -2265,6 +2331,7 @@
       },
       "key": "ribombee",
       "label": "Ribombee",
+      "learnsetId": "ribombee",
       "speciesId": "ribombee",
       "types": [
         "bug",
@@ -2305,6 +2372,7 @@
       },
       "key": "rockruff",
       "label": "Rockruff",
+      "learnsetId": "rockruff",
       "speciesId": "rockruff",
       "types": [
         "rock"
@@ -2339,6 +2407,7 @@
       },
       "key": "rowlet",
       "label": "Rowlet",
+      "learnsetId": "rowlet",
       "speciesId": "rowlet",
       "types": [
         "grass",
@@ -2374,6 +2443,7 @@
       },
       "key": "salandit",
       "label": "Salandit",
+      "learnsetId": "salandit",
       "speciesId": "salandit",
       "types": [
         "poison",
@@ -2409,6 +2479,7 @@
       },
       "key": "salazzle",
       "label": "Salazzle",
+      "learnsetId": "salazzle",
       "speciesId": "salazzle",
       "types": [
         "poison",
@@ -2444,6 +2515,7 @@
       },
       "key": "sandygast",
       "label": "Sandygast",
+      "learnsetId": "sandygast",
       "speciesId": "sandygast",
       "types": [
         "ghost",
@@ -2484,6 +2556,7 @@
       },
       "key": "shiinotic",
       "label": "Shiinotic",
+      "learnsetId": "shiinotic",
       "speciesId": "shiinotic",
       "types": [
         "grass",
@@ -2514,6 +2587,7 @@
       },
       "key": "silvally",
       "label": "Silvally",
+      "learnsetId": "silvally",
       "speciesId": "silvally",
       "types": [
         "normal"
@@ -2543,6 +2617,7 @@
       },
       "key": "solgaleo",
       "label": "Solgaleo",
+      "learnsetId": "solgaleo",
       "speciesId": "solgaleo",
       "types": [
         "psychic",
@@ -2573,6 +2648,7 @@
       },
       "key": "stakataka",
       "label": "Stakataka",
+      "learnsetId": "stakataka",
       "speciesId": "stakataka",
       "types": [
         "rock",
@@ -2613,6 +2689,7 @@
       },
       "key": "steenee",
       "label": "Steenee",
+      "learnsetId": "steenee",
       "speciesId": "steenee",
       "types": [
         "grass"
@@ -2652,6 +2729,7 @@
       },
       "key": "stufful",
       "label": "Stufful",
+      "learnsetId": "stufful",
       "speciesId": "stufful",
       "types": [
         "normal",
@@ -2687,6 +2765,7 @@
       },
       "key": "tapu-bulu",
       "label": "Tapu Bulu",
+      "learnsetId": "tapu-bulu",
       "speciesId": "tapu-bulu",
       "types": [
         "grass",
@@ -2722,6 +2801,7 @@
       },
       "key": "tapu-fini",
       "label": "Tapu Fini",
+      "learnsetId": "tapu-fini",
       "speciesId": "tapu-fini",
       "types": [
         "water",
@@ -2757,6 +2837,7 @@
       },
       "key": "tapu-koko",
       "label": "Tapu Koko",
+      "learnsetId": "tapu-koko",
       "speciesId": "tapu-koko",
       "types": [
         "electric",
@@ -2792,6 +2873,7 @@
       },
       "key": "tapu-lele",
       "label": "Tapu Lele",
+      "learnsetId": "tapu-lele",
       "speciesId": "tapu-lele",
       "types": [
         "psychic",
@@ -2832,6 +2914,7 @@
       },
       "key": "togedemaru",
       "label": "Togedemaru",
+      "learnsetId": "togedemaru",
       "speciesId": "togedemaru",
       "types": [
         "electric",
@@ -2867,6 +2950,7 @@
       },
       "key": "torracat",
       "label": "Torracat",
+      "learnsetId": "torracat",
       "speciesId": "torracat",
       "types": [
         "fire"
@@ -2906,6 +2990,7 @@
       },
       "key": "toucannon",
       "label": "Toucannon",
+      "learnsetId": "toucannon",
       "speciesId": "toucannon",
       "types": [
         "normal",
@@ -2946,6 +3031,7 @@
       },
       "key": "toxapex",
       "label": "Toxapex",
+      "learnsetId": "toxapex",
       "speciesId": "toxapex",
       "types": [
         "poison",
@@ -2986,6 +3072,7 @@
       },
       "key": "trumbeak",
       "label": "Trumbeak",
+      "learnsetId": "trumbeak",
       "speciesId": "trumbeak",
       "types": [
         "normal",
@@ -3026,6 +3113,7 @@
       },
       "key": "tsareena",
       "label": "Tsareena",
+      "learnsetId": "tsareena",
       "speciesId": "tsareena",
       "types": [
         "grass"
@@ -3055,6 +3143,7 @@
       },
       "key": "turtonator",
       "label": "Turtonator",
+      "learnsetId": "turtonator",
       "speciesId": "turtonator",
       "types": [
         "fire",
@@ -3085,6 +3174,7 @@
       },
       "key": "type-null",
       "label": "Type: Null",
+      "learnsetId": "type-null",
       "speciesId": "type-null",
       "types": [
         "normal"
@@ -3114,6 +3204,7 @@
       },
       "key": "vikavolt",
       "label": "Vikavolt",
+      "learnsetId": "vikavolt",
       "speciesId": "vikavolt",
       "types": [
         "bug",
@@ -3144,6 +3235,7 @@
       },
       "key": "wimpod",
       "label": "Wimpod",
+      "learnsetId": "wimpod",
       "speciesId": "wimpod",
       "types": [
         "bug",
@@ -3174,6 +3266,7 @@
       },
       "key": "wishiwashi",
       "label": "Wishiwashi",
+      "learnsetId": "wishiwashi",
       "speciesId": "wishiwashi",
       "types": [
         "water"
@@ -3203,6 +3296,7 @@
       },
       "key": "wishiwashi-school",
       "label": "School Form",
+      "learnsetId": "wishiwashi",
       "speciesId": "wishiwashi",
       "types": [
         "water"
@@ -3232,6 +3326,7 @@
       },
       "key": "xurkitree",
       "label": "Xurkitree",
+      "learnsetId": "xurkitree",
       "speciesId": "xurkitree",
       "types": [
         "electric"
@@ -3271,6 +3366,7 @@
       },
       "key": "yungoos",
       "label": "Yungoos",
+      "learnsetId": "yungoos",
       "speciesId": "yungoos",
       "types": [
         "normal"
@@ -3300,6 +3396,7 @@
       },
       "key": "zeraora",
       "label": "Zeraora",
+      "learnsetId": "zeraora",
       "speciesId": "zeraora",
       "types": [
         "electric"

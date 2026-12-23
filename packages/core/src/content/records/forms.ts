@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { typeIdSchema } from './base-tables';
+import { learnsetIdSchema } from './learnsets';
 import { speciesIdSchema } from './species';
 
 export const FORM_FAMILY_ID = 'forms' as const;
@@ -53,7 +54,7 @@ export const formGenderOverrideSchema = z
       .optional(),
     baseStats: formBaseStatsSchema.optional(),
     abilitySlots: abilitySlotsSchema.optional(),
-    learnsetId: abilityIdSchema.optional(),
+    learnsetId: learnsetIdSchema.optional(),
   })
   .refine(
     (override) =>
@@ -117,6 +118,7 @@ export const formRecordSchema = z.strictObject({
   abilitySlots: abilitySlotsSchema,
   weightKg: z.number().positive(),
   genderOverrides: formGenderOverridesSchema.optional(),
+  learnsetId: learnsetIdSchema.optional(),
   assetKeys: formAssetKeysSchema,
 });
 export type FormRecord = z.infer<typeof formRecordSchema>;
