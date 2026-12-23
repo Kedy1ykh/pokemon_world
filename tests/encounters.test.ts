@@ -1,97 +1,27 @@
-import { spawnSync } from 'node:child_process';
-import {
-  cpSync,
-  mkdirSync,
-  mkdtempSync,
-  readFileSync,
-  readdirSync,
-  rmSync,
-  statSync,
-  writeFileSync,
-} from 'node:fs';
+import { readdirSync } from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it } from 'vitest';
 import { DirectoryChunkSource } from '@pokeworld/adapters';
 import { openContent } from '@pokeworld/application';
 import type { ContentManifest } from '@pokeworld/core';
+import {
+  cleanupTempDirs,
+  copyProductionContent,
+  editJson,
+  expectIssuePrefix,
+  makeTempDir,
+  productionContentPath as productionContent,
+  readJson,
+  runCli,
+  snapshotTree,
+  writeJson,
+} from './support/content-fixtures';
 
-const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const cliPath = path.join(repoRoot, 'packages/content-pipeline/src/cli.ts');
-const productionContent = path.join(repoRoot, 'content/pokemon');
-const tempDirs: string[] = [];
-
-afterEach(() => {
-  for (const dir of tempDirs.splice(0)) {
-    rmSync(dir, { recursive: true, force: true });
-  }
-});
-
-function makeTempDir(): string {
-  const parent = path.join(repoRoot, '.generated', 'tests');
-  mkdirSync(parent, { recursive: true });
-  const dir = mkdtempSync(path.join(parent, 'encounters-'));
-  tempDirs.push(dir);
-  return dir;
-}
-
-function runCli(command: string, extra: string[] = []) {
-  return spawnSync(process.execPath, ['--import', 'tsx', cliPath, command, ...extra], {
-    cwd: repoRoot,
-    encoding: 'utf8',
-  });
-}
-
-function readJson<T = any>(filePath: string): T {
-  return JSON.parse(readFileSync(filePath, 'utf8')) as T;
-}
-
-function writeJson(filePath: string, value: unknown): void {
-  mkdirSync(path.dirname(filePath), { recursive: true });
-  writeFileSync(filePath, `${JSON.stringify(value, null, 2)}\n`, 'utf8');
-}
-
-function editJson(filePath: string, edit: (value: any) => void): void {
-  const value = readJson(filePath);
-  edit(value);
-  writeJson(filePath, value);
-}
-
-function snapshotTree(root: string, relative = ''): Record<string, string> {
-  const files: Record<string, string> = {};
-  for (const name of readdirSync(path.join(root, relative)).sort()) {
-    const childRelative = relative ? path.join(relative, name) : name;
-    const absolute = path.join(root, childRelative);
-    if (statSync(absolute).isDirectory()) {
-      Object.assign(files, snapshotTree(root, childRelative));
-    } else {
-      files[childRelative] = readFileSync(absolute, 'utf8');
-    }
-  }
-  return files;
-}
-
-function copyProductionContent(): string {
-  const dir = makeTempDir();
-  cpSync(productionContent, dir, { recursive: true });
-  return dir;
-}
+afterEach(cleanupTempDirs);
 
 function validateContent(contentDir: string) {
   const result = runCli('validate', ['--content-dir', contentDir]);
   return { status: result.status, report: JSON.parse(result.stdout) };
-}
-
-function expectIssue(report: any, code: string, locationPrefix?: string): void {
-  const match = report.issues.find(
-    (issue: any) =>
-      issue.code === code &&
-      (locationPrefix === undefined || issue.location.startsWith(locationPrefix)),
-  );
-  expect(
-    match,
-    `expected issue ${code}${locationPrefix ? ` at ${locationPrefix}` : ''}; got ${JSON.stringify(report.issues)}`,
-  ).toBeDefined();
 }
 
 function zoneFile(contentDir: string, zoneId: string): string {
@@ -325,7 +255,7 @@ describe('encounter validation negatives', () => {
     });
     const { status, report } = validateContent(contentDir);
     expect(status).toBe(1);
-    expectIssue(report, 'ENCOUNTER-QUOTA', 'design/encounters/seam.json.records[0]');
+    expectIssuePrefix(report, 'ENCOUNTER-QUOTA', 'design/encounters/seam.json.records[0]');
   });
 
   it('rejects a habitat that its zone does not use', () => {
@@ -340,7 +270,7 @@ describe('encounter validation negatives', () => {
     );
     const { status, report } = validateContent(contentDir);
     expect(status).toBe(1);
-    expectIssue(report, 'ENCOUNTER-HABITAT', `${base}.habitatId`);
+    expectIssuePrefix(report, 'ENCOUNTER-HABITAT', `${base}.habitatId`);
   });
 
   it('rejects a natural habitat that no primary wild appearance uses', () => {
@@ -375,7 +305,7 @@ describe('encounter validation negatives', () => {
     expect(speciesIds.size).toBe(453);
     const { status, report } = validateContent(contentDir);
     expect(status).toBe(1);
-    expectIssue(report, 'ENCOUNTER-HABITAT-UNUSED', 'design/encounters/habitats.json.records');
+    expectIssuePrefix(report, 'ENCOUNTER-HABITAT-UNUSED', 'design/encounters/habitats.json.records');
   });
 
   it('rejects a habitat table with the wrong natural flag', () => {
@@ -387,7 +317,7 @@ describe('encounter validation negatives', () => {
     });
     const { status, report } = validateContent(contentDir);
     expect(status).toBe(1);
-    expectIssue(report, 'ENCOUNTER-HABITAT-KIND', 'design/encounters/habitats.json.records');
+    expectIssuePrefix(report, 'ENCOUNTER-HABITAT-KIND', 'design/encounters/habitats.json.records');
   });
 
   it('rejects a zone that loses a rarity tier', () => {
@@ -406,7 +336,7 @@ describe('encounter validation negatives', () => {
     });
     const { status, report } = validateContent(contentDir);
     expect(status).toBe(1);
-    expectIssue(report, 'ENCOUNTER-RARITY', 'design/encounters/frostveil.json.records[0]');
+    expectIssuePrefix(report, 'ENCOUNTER-RARITY', 'design/encounters/frostveil.json.records[0]');
   });
 
   it('rejects a level outside the zone band', () => {
@@ -421,7 +351,7 @@ describe('encounter validation negatives', () => {
     );
     const { status, report } = validateContent(contentDir);
     expect(status).toBe(1);
-    expectIssue(report, 'ENCOUNTER-LEVEL', `${base}.level`);
+    expectIssuePrefix(report, 'ENCOUNTER-LEVEL', `${base}.level`);
   });
 
   it('rejects a time gate in a fixed-condition zone', () => {
@@ -437,7 +367,7 @@ describe('encounter validation negatives', () => {
     });
     const { status, report } = validateContent(contentDir);
     expect(status).toBe(1);
-    expectIssue(
+    expectIssuePrefix(
       report,
       'ENCOUNTER-CONDITION',
       `design/encounters/deepreach.json.appearances[${index}].timeGate`,
@@ -456,7 +386,7 @@ describe('encounter validation negatives', () => {
     );
     const { status, report } = validateContent(contentDir);
     expect(status).toBe(1);
-    expectIssue(report, 'ENCOUNTER-WEIGHT', `${base}.spawnWeight`);
+    expectIssuePrefix(report, 'ENCOUNTER-WEIGHT', `${base}.spawnWeight`);
   });
 
   it('rejects a secondary appearance that changes its primary habitat', () => {
@@ -471,7 +401,7 @@ describe('encounter validation negatives', () => {
     );
     const { status, report } = validateContent(contentDir);
     expect(status).toBe(1);
-    expectIssue(report, 'ENCOUNTER-PLACEMENT', `${base}.habitatId`);
+    expectIssuePrefix(report, 'ENCOUNTER-PLACEMENT', `${base}.habitatId`);
   });
 
   it('rejects a secondary appearance in a lower level band', () => {
@@ -486,7 +416,7 @@ describe('encounter validation negatives', () => {
     );
     const { status, report } = validateContent(contentDir);
     expect(status).toBe(1);
-    expectIssue(report, 'ENCOUNTER-PLACEMENT', `${base}.zoneId`);
+    expectIssuePrefix(report, 'ENCOUNTER-PLACEMENT', `${base}.zoneId`);
   });
 
   it('rejects a Glasshouse exhibit with the wrong fixed level', () => {
@@ -501,7 +431,7 @@ describe('encounter validation negatives', () => {
     });
     const { status, report } = validateContent(contentDir);
     expect(status).toBe(1);
-    expectIssue(
+    expectIssuePrefix(
       report,
       'ENCOUNTER-EXHIBIT',
       `design/encounters/glasshouse.json.records[${index}].level`,
@@ -527,7 +457,7 @@ describe('encounter validation negatives', () => {
     });
     const { status, report } = validateContent(contentDir);
     expect(status).toBe(1);
-    expectIssue(report, 'ENCOUNTER-EXHIBIT', 'design/encounters');
+    expectIssuePrefix(report, 'ENCOUNTER-EXHIBIT', 'design/encounters');
   });
 
   it('rejects a unique Legendary as a wild entry', () => {
@@ -543,7 +473,7 @@ describe('encounter validation negatives', () => {
     );
     const { status, report } = validateContent(contentDir);
     expect(status).toBe(1);
-    expectIssue(report, 'ENCOUNTER-WILD-ENTRY-UNIQUE', 'design/encounters/wild-entries.json');
+    expectIssuePrefix(report, 'ENCOUNTER-WILD-ENTRY-UNIQUE', 'design/encounters/wild-entries.json');
   });
 
   it('rejects a missing research appearance crosswalk row', () => {
@@ -560,12 +490,12 @@ describe('encounter validation negatives', () => {
     );
     const { status, report } = validateContent(contentDir);
     expect(status).toBe(1);
-    expectIssue(
+    expectIssuePrefix(
       report,
       'ENCOUNTER-COUNT-APPEARANCE-CROSSWALK',
       'crosswalk/zone-appearances.json.records',
     );
-    expectIssue(
+    expectIssuePrefix(
       report,
       'ENCOUNTER-APPEARANCE-CROSSWALK',
       'crosswalk/zone-appearances.json.records',
@@ -579,7 +509,7 @@ describe('encounter validation negatives', () => {
     });
     const { status, report } = validateContent(contentDir);
     expect(status).toBe(1);
-    expectIssue(
+    expectIssuePrefix(
       report,
       'ENCOUNTER-ZONE-FIRST-HOUR-BELT',
       'design/encounters/hearthplain.json.records[0].firstHourBelt',
@@ -598,7 +528,7 @@ describe('encounter validation negatives', () => {
     );
     const { status, report } = validateContent(contentDir);
     expect(status).toBe(1);
-    expectIssue(report, 'ENCOUNTER-LEVEL', `${base}.level`);
+    expectIssuePrefix(report, 'ENCOUNTER-LEVEL', `${base}.level`);
   });
 
   it('rejects a Rockruff appearance without the Own Tempo ability guarantee', () => {
@@ -613,7 +543,7 @@ describe('encounter validation negatives', () => {
     );
     const { status, report } = validateContent(contentDir);
     expect(status).toBe(1);
-    expectIssue(report, 'ENCOUNTER-ABILITY-GUARANTEE', `${base}.abilityGuarantee`);
+    expectIssuePrefix(report, 'ENCOUNTER-ABILITY-GUARANTEE', `${base}.abilityGuarantee`);
   });
 
   it('rejects a missing Glasshouse exhibit', () => {
@@ -628,12 +558,12 @@ describe('encounter validation negatives', () => {
     );
     const { status, report } = validateContent(contentDir);
     expect(status).toBe(1);
-    expectIssue(
+    expectIssuePrefix(
       report,
       'ENCOUNTER-COUNT-GLASSHOUSE',
       'design/encounters/glasshouse.json.records',
     );
-    expectIssue(report, 'ENCOUNTER-EXHIBIT', 'design/encounters/glasshouse.json.records');
+    expectIssuePrefix(report, 'ENCOUNTER-EXHIBIT', 'design/encounters/glasshouse.json.records');
   });
 
   it('rejects a missing wild entry record', () => {
@@ -648,7 +578,7 @@ describe('encounter validation negatives', () => {
     );
     const { status, report } = validateContent(contentDir);
     expect(status).toBe(1);
-    expectIssue(
+    expectIssuePrefix(
       report,
       'ENCOUNTER-COUNT-WILD-ENTRIES',
       'design/encounters/wild-entries.json.records',

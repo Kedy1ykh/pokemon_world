@@ -9,7 +9,9 @@ import {
 } from '@pokeworld/core';
 import { compareRecordIds, contentJson, loadJsonFile } from './json';
 import { parseCsv, parseShowdownTable, type CsvRow } from './parsers';
+import { compareRejections } from './rejections';
 import { itemsDesignFileSchema, type RejectionRecord } from './schemas';
+import { collectAllowlistIds } from './scope';
 import type { UpstreamLock } from './upstream';
 
 export const ITEM_REQUIRED_FILES: Readonly<Record<string, readonly string[]>> = {
@@ -95,19 +97,6 @@ async function readPinnedFile(
   }
 }
 
-function compareRejections(left: RejectionRecord, right: RejectionRecord): number {
-  for (const [leftValue, rightValue] of [
-    [left.family, right.family],
-    [left.id, right.id],
-    [left.source, right.source],
-    [left.reason, right.reason],
-  ] as const) {
-    if (leftValue < rightValue) return -1;
-    if (leftValue > rightValue) return 1;
-  }
-  return 0;
-}
-
 export async function importItems(
   contentDirInput: string,
   cacheDirInput: string,
@@ -132,58 +121,36 @@ export async function importItems(
   });
   if (!design) return empty();
 
-  const allowlist: string[] = [];
-  const seenAllowlist = new Set<string>();
-  design.records.forEach((entry, index) => {
-    if (seenAllowlist.has(entry.id)) {
-      issues.push(
-        validationIssue(
-          'SCOPE-ALLOWLIST-DUPLICATE',
-          `design/items.json.records[${index}].id`,
-          `Duplicate item "${entry.id}" in the design allowlist.`,
-          'unique item id',
-          entry.id,
-        ),
-      );
-      return;
-    }
-    seenAllowlist.add(entry.id);
-    allowlist.push(entry.id);
-    if (entry.holdable !== entry.roles.includes('held')) {
-      issues.push(
-        validationIssue(
-          'ITEM-DESIGN-HOLDABLE',
-          `design/items.json.records[${index}].holdable`,
-          `Item "${entry.id}" holdable flag must agree with its held role.`,
-          entry.roles.includes('held'),
-          entry.holdable,
-        ),
-      );
-    }
-    if (entry.roles.includes('ball') !== (entry.ball !== undefined)) {
-      issues.push(
-        validationIssue(
-          'ITEM-DESIGN-BALL-OVERLAY',
-          `design/items.json.records[${index}].ball`,
-          `Item "${entry.id}" must carry ball modifiers exactly when it has the ball role.`,
-          entry.roles.includes('ball'),
-          entry.ball !== undefined,
-        ),
-      );
-    }
-  });
-  design.outOfScope?.forEach((entry, index) => {
-    if (seenAllowlist.has(entry.id)) {
-      issues.push(
-        validationIssue(
-          'SCOPE-ALLOWLIST-OVERLAP',
-          `design/items.json.outOfScope[${index}].id`,
-          `Item "${entry.id}" is both in scope and out of scope.`,
-          'out-of-scope item',
-          entry.id,
-        ),
-      );
-    }
+  const allowlist = collectAllowlistIds({
+    label: 'item',
+    designFile: 'design/items.json',
+    entries: design.records,
+    outOfScope: design.outOfScope,
+    issues,
+    onEntry: (entry, index) => {
+      if (entry.holdable !== entry.roles.includes('held')) {
+        issues.push(
+          validationIssue(
+            'ITEM-DESIGN-HOLDABLE',
+            `design/items.json.records[${index}].holdable`,
+            `Item "${entry.id}" holdable flag must agree with its held role.`,
+            entry.roles.includes('held'),
+            entry.holdable,
+          ),
+        );
+      }
+      if (entry.roles.includes('ball') !== (entry.ball !== undefined)) {
+        issues.push(
+          validationIssue(
+            'ITEM-DESIGN-BALL-OVERLAY',
+            `design/items.json.records[${index}].ball`,
+            `Item "${entry.id}" must carry ball modifiers exactly when it has the ball role.`,
+            entry.roles.includes('ball'),
+            entry.ball !== undefined,
+          ),
+        );
+      }
+    },
   });
   if (issues.length > 0) return empty();
   allowlist.sort(compareRecordIds);

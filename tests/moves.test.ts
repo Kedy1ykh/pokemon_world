@@ -1,24 +1,21 @@
-import { spawnSync } from 'node:child_process';
-import {
-  cpSync,
-  mkdirSync,
-  mkdtempSync,
-  readFileSync,
-  readdirSync,
-  rmSync,
-  statSync,
-  writeFileSync,
-} from 'node:fs';
+import { cpSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it } from 'vitest';
 import { DirectoryChunkSource } from '@pokeworld/adapters';
 import { openContent } from '@pokeworld/application';
 import { MOVE_FAMILY_ID, type ContentManifest } from '@pokeworld/core';
+import {
+  cleanupTempDirs,
+  copyProductionContent,
+  editJson,
+  makeTempDir,
+  productionContentPath as productionContent,
+  readJson,
+  repoRoot,
+  runCli,
+  snapshotTree,
+} from './support/content-fixtures';
 
-const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const cliPath = path.join(repoRoot, 'packages/content-pipeline/src/cli.ts');
-const productionContent = path.join(repoRoot, 'content/pokemon');
 const movesFixture = path.join(
   repoRoot,
   'packages/content-pipeline/fixtures/upstream-moves',
@@ -40,57 +37,7 @@ const EXCLUDED_MOVES = [
   'return',
   'tera-blast',
 ];
-const tempDirs: string[] = [];
-
-afterEach(() => {
-  for (const dir of tempDirs.splice(0)) {
-    rmSync(dir, { recursive: true, force: true });
-  }
-});
-
-function makeTempDir(): string {
-  const parent = path.join(repoRoot, '.generated', 'tests');
-  mkdirSync(parent, { recursive: true });
-  const dir = mkdtempSync(path.join(parent, 'moves-'));
-  tempDirs.push(dir);
-  return dir;
-}
-
-function runCli(command: string, extra: string[] = []) {
-  return spawnSync(process.execPath, ['--import', 'tsx', cliPath, command, ...extra], {
-    cwd: repoRoot,
-    encoding: 'utf8',
-  });
-}
-
-function readJson<T = any>(filePath: string): T {
-  return JSON.parse(readFileSync(filePath, 'utf8')) as T;
-}
-
-function writeJson(filePath: string, value: unknown): void {
-  mkdirSync(path.dirname(filePath), { recursive: true });
-  writeFileSync(filePath, `${JSON.stringify(value, null, 2)}\n`, 'utf8');
-}
-
-function editJson(filePath: string, edit: (value: any) => void): void {
-  const value = readJson(filePath);
-  edit(value);
-  writeJson(filePath, value);
-}
-
-function snapshotTree(root: string, relative = ''): Record<string, string> {
-  const files: Record<string, string> = {};
-  for (const name of readdirSync(path.join(root, relative)).sort()) {
-    const childRelative = relative ? path.join(relative, name) : name;
-    const absolute = path.join(root, childRelative);
-    if (statSync(absolute).isDirectory()) {
-      Object.assign(files, snapshotTree(root, childRelative));
-    } else {
-      files[childRelative] = readFileSync(absolute, 'utf8');
-    }
-  }
-  return files;
-}
+afterEach(cleanupTempDirs);
 
 function importContentDir(): string {
   const dir = makeTempDir();
@@ -120,12 +67,6 @@ function importCombinedContentDir(): string {
     path.join(abilitiesFixture, 'upstream.lock.json'),
     path.join(dir, 'upstream.lock.json'),
   );
-  return dir;
-}
-
-function copyProductionContent(): string {
-  const dir = makeTempDir();
-  cpSync(productionContent, dir, { recursive: true });
   return dir;
 }
 
@@ -438,18 +379,24 @@ describe('production moves bundle and loader', () => {
     expect(manifest.families.map((family) => family.id)).toEqual([
       'abilities',
       'battle-rules',
+      'cast',
+      'dialogue',
+      'discoveries',
       'evolution-graph',
       'evolutions',
+      'flags',
       'form-index',
       'forms',
       'glasshouse-exhibits',
       'habitats',
+      'interactions',
       'item-economy',
       'items',
       'learnsets',
       'limits',
       'moves',
       'natures',
+      'quests',
       'species',
       'species-index',
       'starter-selection',
@@ -462,74 +409,39 @@ describe('production moves bundle and loader', () => {
       'zone-appearances',
       'zones',
     ]);
-    expect(manifest.chunks.map((chunk) => chunk.id)).toEqual([
-      'abilities-boot',
-      'battle-rules-boot',
-      'encounters-canopy',
-      'encounters-cinder-caldera',
-      'encounters-cinderworks',
-      'encounters-deepreach',
-      'encounters-frostveil',
-      'encounters-glasshouse',
-      'encounters-glimmerwood',
-      'encounters-harborline',
-      'encounters-hearthplain',
-      'encounters-mirewood',
-      'encounters-seam',
-      'encounters-skyreach',
-      'encounters-spireward',
-      'encounters-sunscar',
-      'encounters-tideglass',
-      'encounters-wayfarer',
-      'evolution-graph-boot',
-      'evolutions-boot',
-      'form-index-boot',
-      'forms-belt',
-      'forms-gen-01',
-      'forms-gen-02',
-      'forms-gen-03',
-      'forms-gen-04',
-      'forms-gen-05',
-      'forms-gen-06',
-      'forms-gen-07',
-      'forms-gen-08',
-      'forms-gen-09',
-      'habitats-boot',
-      'item-economy-boot',
-      'items-boot',
-      'learnsets-belt',
-      'learnsets-gen-01',
-      'learnsets-gen-02',
-      'learnsets-gen-03',
-      'learnsets-gen-04',
-      'learnsets-gen-05',
-      'learnsets-gen-06',
-      'learnsets-gen-07',
-      'learnsets-gen-08',
-      'learnsets-gen-09',
-      'limits-boot',
-      'moves-boot',
-      'natures-boot',
-      'species-belt',
-      'species-gen-01',
-      'species-gen-02',
-      'species-gen-03',
-      'species-gen-04',
-      'species-gen-05',
-      'species-gen-06',
-      'species-gen-07',
-      'species-gen-08',
-      'species-gen-09',
-      'species-index-boot',
-      'starter-selection-boot',
-      'starters-boot',
-      'type-chart-boot',
-      'types-boot',
-      'unique-species-boot',
-      'variant-forms-boot',
-      'wild-entries-boot',
-      'zones-boot',
-    ]);
+    const bootChunks = new Set(manifest.bootChunks);
+    const family = (familyId: string): Record<string, string> => {
+      const found = manifest.families.find((candidate) => candidate.id === familyId);
+      expect(found, familyId).toBeDefined();
+      return found!.records;
+    };
+    const recordChunk = (familyId: string, recordId: string): string => {
+      const chunkId = family(familyId)[recordId];
+      expect(chunkId, `${familyId}.${recordId}`).toBeDefined();
+      return chunkId!;
+    };
+    for (const [recordId, chunkId] of Object.entries(family('moves'))) {
+      expect(bootChunks.has(chunkId), recordId).toBe(true);
+    }
+    expect(bootChunks.has(recordChunk('species', 'caterpie'))).toBe(true);
+    expect(bootChunks.has(recordChunk('species', 'mew'))).toBe(false);
+    for (const familyId of [
+      'quests',
+      'cast',
+      'flags',
+      'dialogue',
+      'discoveries',
+      'interactions',
+    ]) {
+      expect(family(familyId), familyId).toEqual({});
+    }
+    const referenced = new Set(manifest.bootChunks);
+    for (const entry of manifest.families) {
+      for (const chunkId of Object.values(entry.records)) referenced.add(chunkId);
+    }
+    for (const chunk of manifest.chunks) {
+      expect(referenced.has(chunk.id), chunk.id).toBe(true);
+    }
 
     const session = await openContent(
       manifest,

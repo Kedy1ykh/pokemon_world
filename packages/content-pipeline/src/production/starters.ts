@@ -13,20 +13,13 @@ import type {
   StartersDesignFile,
 } from './schemas';
 
-const EXCLUDED_STARTER_IDS = new Set([
-  'basculin',
-  'corsola',
-  'farfetchd',
-  'poipole',
-  'qwilfish',
-]);
-
 /**
  * Derives the species-level starter eligibility rules from the merged roster,
  * design evolution outcomes, and design form rules: a Basic (no pre-evolution)
  * species that is not Legendary, Mythical, Baby, or an Ultra Beast, whose
  * default form has an evolution outcome, and whose evolution is not a
- * regional-form-only route (Basculin is the explicit extra exclusion).
+ * regional-form-only route. Eligibility is entirely derived from design facts;
+ * no species id is special-cased in code.
  */
 function deriveEligibleStarterIds(
   families: ReadonlyMap<string, FamilyRecords>,
@@ -50,7 +43,6 @@ function deriveEligibleStarterIds(
     if (species === undefined) continue;
     if (species.isLegendary === true || species.isMythical === true) continue;
     if (species.isBaby === true || species.isUltraBeast === true) continue;
-    if (EXCLUDED_STARTER_IDS.has(speciesId)) continue;
     if (species.defaultFormKey === undefined) continue;
     if (!evolvingSources.has(species.defaultFormKey)) continue;
     if (targetSpecies.has(speciesId)) continue;

@@ -250,10 +250,17 @@ export const rosterDesignFileSchema = z.object({
   records: z.array(rosterEntrySchema).min(1),
 });
 
+export const formOutOfScopeEntrySchema = z.object({
+  id: z.string().regex(/^[a-z][a-z0-9-]*$/),
+  reason: z.string().regex(/^[A-Z][A-Z0-9-]*$/),
+  detail: z.string().min(1).optional(),
+});
+
 export const formsDesignFileSchema = z.object({
   schemaVersion: z.literal(DESIGN_SCHEMA_VERSION),
   family: z.literal('forms'),
   records: z.array(formDesignRuleSchema).min(1),
+  outOfScope: z.array(formOutOfScopeEntrySchema).optional(),
 });
 
 export const battleRulesDesignFileSchema = z.object({

@@ -153,8 +153,7 @@ function parseQuestJsonFile<T>(
 
 function collectionFamily(
   records: ReadonlyMap<string, unknown>,
-): FamilyRecords | null {
-  if (records.size === 0) return null;
+): FamilyRecords {
   const sorted: Record<string, Record<string, unknown>> = {};
   for (const id of [...records.keys()].sort(compareRecordIds)) {
     sorted[id] = records.get(id) as Record<string, unknown>;
@@ -165,8 +164,7 @@ function collectionFamily(
 function buildFamiliesFromCorpus(corpus: QuestCorpus): Map<string, FamilyRecords> {
   const families = new Map<string, FamilyRecords>();
   const add = (familyId: string, records: ReadonlyMap<string, unknown>): void => {
-    const family = collectionFamily(records);
-    if (family) families.set(familyId, family);
+    families.set(familyId, collectionFamily(records));
   };
   add(QUEST_FAMILY_IDS.quests, corpus.quests);
   add(QUEST_FAMILY_IDS.cast, corpus.cast);
@@ -174,6 +172,18 @@ function buildFamiliesFromCorpus(corpus: QuestCorpus): Map<string, FamilyRecords
   add(QUEST_FAMILY_IDS.dialogue, corpus.dialogue);
   add(QUEST_FAMILY_IDS.discoveries, corpus.discoveries);
   add(QUEST_FAMILY_IDS.interactions, corpus.interactions);
+  return families;
+}
+
+/** Every quest family is always registered, even when the corpus is empty. */
+function emptyQuestFamilies(): Map<string, FamilyRecords> {
+  const families = new Map<string, FamilyRecords>();
+  for (const familyId of Object.values(QUEST_FAMILY_IDS)) {
+    families.set(familyId, {
+      schemaVersion: QUEST_SCHEMA_VERSION,
+      records: {},
+    });
+  }
   return families;
 }
 
@@ -204,7 +214,7 @@ export function loadQuestContent(
   const corpus = emptyCorpus();
 
   if (!existsSync(questsDir)) {
-    return { issues, counts: { ...EMPTY_COUNTS }, families: new Map() };
+    return { issues, counts: { ...EMPTY_COUNTS }, families: emptyQuestFamilies() };
   }
 
   const versionPath = path.join(questsDir, 'version.json');
@@ -216,7 +226,7 @@ export function loadQuestContent(
         'The quest content family must declare version.json with schemaVersion.',
       ),
     );
-    return { issues, counts: { ...EMPTY_COUNTS }, families: new Map() };
+    return { issues, counts: { ...EMPTY_COUNTS }, families: emptyQuestFamilies() };
   }
   const version = parseQuestJsonFile(
     versionPath,
@@ -225,7 +235,7 @@ export function loadQuestContent(
     issues,
   );
   if (!version) {
-    return { issues, counts: { ...EMPTY_COUNTS }, families: new Map() };
+    return { issues, counts: { ...EMPTY_COUNTS }, families: emptyQuestFamilies() };
   }
 
   const castPath = path.join(questsDir, 'cast.json');
@@ -337,12 +347,12 @@ export function loadQuestContent(
   };
 
   if (issues.length > 0) {
-    return { issues, counts, families: new Map() };
+    return { issues, counts, families: emptyQuestFamilies() };
   }
 
   validateQuestCorpusSemantics(corpus, options, issues);
   if (issues.length > 0) {
-    return { issues, counts, families: new Map() };
+    return { issues, counts, families: emptyQuestFamilies() };
   }
 
   return { issues, counts, families: buildFamiliesFromCorpus(corpus) };

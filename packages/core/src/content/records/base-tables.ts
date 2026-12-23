@@ -66,35 +66,21 @@ export type Nature = z.infer<typeof natureSchema>;
 
 export const BATTLE_RULES_ID = 'gen-ix' as const;
 
-export const battleRulesSchema = z.object({
+export const battleRulesSchema = z.strictObject({
   id: z.literal(BATTLE_RULES_ID),
   generation: z.literal(9),
   format: z.literal('singles'),
   levelCap: z.number().int().positive(),
-  stats: z.object({
+  stats: z.strictObject({
     ivs: z.number().int().nonnegative(),
     evs: z.number().int().nonnegative(),
   }),
-  expShare: z.object({
+  expShare: z.strictObject({
     alwaysOn: z.boolean(),
-    shares: z.object({
-      participant: z.number().nonnegative(),
-      other: z.number().nonnegative(),
-      fainted: z.number().nonnegative(),
-    }),
   }),
-  friendship: z.object({
+  friendship: z.strictObject({
     starting: z.number().int().nonnegative(),
-    perLevel: z.number().int().nonnegative(),
-    perBattle: z.number().int().nonnegative(),
   }),
   obedienceCap: z.number().int().positive().nullable(),
-  catch: z.object({
-    formula: z.string().min(1),
-    inputs: z.array(z.string().min(1)).min(1),
-    shakeChecks: z.number().int().positive(),
-    criticalCapture: z.boolean(),
-    pity: z.boolean(),
-  }),
 });
 export type BattleRules = z.infer<typeof battleRulesSchema>;

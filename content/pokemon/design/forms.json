@@ -1,5 +1,1052 @@
 {
   "family": "forms",
+  "outOfScope": [
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "abomasnow-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "absol-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "absol-mega-z",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "aerodactyl-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "aggron-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "alakazam-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "id": "alcremie-gmax",
+      "reason": "FORM-GMAX"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "altaria-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "ampharos-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "id": "appletun-gmax",
+      "reason": "FORM-GMAX"
+    },
+    {
+      "detail": "Totem forms are event/battle variants and are not admitted.",
+      "id": "araquanid-totem",
+      "reason": "FORM-TOTEM"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "audino-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "banette-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "barbaracle-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Gender-keyed attributes are carried as genderOverrides on the default form.",
+      "id": "basculegion-female",
+      "reason": "FORM-GENDER-KEYED"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "baxcalibur-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "beedrill-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "id": "blastoise-gmax",
+      "reason": "FORM-GMAX"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "blastoise-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "blaziken-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "id": "butterfree-gmax",
+      "reason": "FORM-GMAX"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "id": "calyrex-ice",
+      "reason": "FORM-OUT-OF-SCOPE"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "id": "calyrex-shadow",
+      "reason": "FORM-OUT-OF-SCOPE"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "camerupt-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "id": "centiskorch-gmax",
+      "reason": "FORM-GMAX"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "chandelure-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "id": "charizard-gmax",
+      "reason": "FORM-GMAX"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "charizard-mega-x",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "charizard-mega-y",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "chesnaught-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "chimecho-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "id": "cinderace-gmax",
+      "reason": "FORM-GMAX"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "clefable-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "id": "coalossal-gmax",
+      "reason": "FORM-GMAX"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "id": "copperajah-gmax",
+      "reason": "FORM-GMAX"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "id": "corviknight-gmax",
+      "reason": "FORM-GMAX"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "crabominable-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "darkrai-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "delphox-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "diancie-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "dragalge-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "dragonite-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "drampa-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "id": "drednaw-gmax",
+      "reason": "FORM-GMAX"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "id": "dudunsparce-three-segment",
+      "reason": "FORM-OUT-OF-SCOPE"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "id": "duraludon-gmax",
+      "reason": "FORM-GMAX"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "eelektross-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "id": "eevee-gmax",
+      "reason": "FORM-GMAX"
+    },
+    {
+      "detail": "Event and promotional forms are not admitted.",
+      "id": "eevee-starter",
+      "reason": "FORM-EVENT"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "emboar-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "id": "eternatus-eternamax",
+      "reason": "FORM-OUT-OF-SCOPE"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "excadrill-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "falinks-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "feraligatr-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "id": "flapple-gmax",
+      "reason": "FORM-GMAX"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "id": "floette-eternal",
+      "reason": "FORM-OUT-OF-SCOPE"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "floette-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "froslass-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "gallade-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "id": "garbodor-gmax",
+      "reason": "FORM-GMAX"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "garchomp-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "garchomp-mega-z",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "gardevoir-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "id": "gengar-gmax",
+      "reason": "FORM-GMAX"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "gengar-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "glalie-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "glimmora-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "golisopod-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "golurk-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "id": "greninja-ash",
+      "reason": "FORM-OUT-OF-SCOPE"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "id": "greninja-battle-bond",
+      "reason": "FORM-OUT-OF-SCOPE"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "greninja-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "id": "grimmsnarl-gmax",
+      "reason": "FORM-GMAX"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "groudon-primal",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Totem forms are event/battle variants and are not admitted.",
+      "id": "gumshoos-totem",
+      "reason": "FORM-TOTEM"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "gyarados-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "id": "hatterene-gmax",
+      "reason": "FORM-GMAX"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "hawlucha-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "heatran-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "heracross-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "houndoom-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Gender-keyed attributes are carried as genderOverrides on the default form.",
+      "id": "indeedee-female",
+      "reason": "FORM-GENDER-KEYED"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "id": "inteleon-gmax",
+      "reason": "FORM-GMAX"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "kangaskhan-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "id": "keldeo-resolute",
+      "reason": "FORM-OUT-OF-SCOPE"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "id": "kingler-gmax",
+      "reason": "FORM-GMAX"
+    },
+    {
+      "detail": "Totem forms are event/battle variants and are not admitted.",
+      "id": "kommo-o-totem",
+      "reason": "FORM-TOTEM"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "id": "koraidon-gliding-build",
+      "reason": "FORM-OUT-OF-SCOPE"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "id": "koraidon-limited-build",
+      "reason": "FORM-OUT-OF-SCOPE"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "id": "koraidon-sprinting-build",
+      "reason": "FORM-OUT-OF-SCOPE"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "id": "koraidon-swimming-build",
+      "reason": "FORM-OUT-OF-SCOPE"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "kyogre-primal",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "id": "kyurem-black",
+      "reason": "FORM-OUT-OF-SCOPE"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "id": "kyurem-white",
+      "reason": "FORM-OUT-OF-SCOPE"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "id": "lapras-gmax",
+      "reason": "FORM-GMAX"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "latias-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "latios-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "lopunny-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "lucario-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "lucario-mega-z",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Totem forms are event/battle variants and are not admitted.",
+      "id": "lurantis-totem",
+      "reason": "FORM-TOTEM"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "id": "machamp-gmax",
+      "reason": "FORM-GMAX"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "magearna-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "id": "magearna-original",
+      "reason": "FORM-OUT-OF-SCOPE"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "magearna-original-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "malamar-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "manectric-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Totem forms are event/battle variants and are not admitted.",
+      "id": "marowak-totem",
+      "reason": "FORM-TOTEM"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "id": "maushold-family-of-three",
+      "reason": "FORM-OUT-OF-SCOPE"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "mawile-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "medicham-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "meganium-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "id": "melmetal-gmax",
+      "reason": "FORM-GMAX"
+    },
+    {
+      "detail": "Gender-keyed attributes are carried as genderOverrides on the default form.",
+      "id": "meowstic-female",
+      "reason": "FORM-GENDER-KEYED"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "meowstic-female-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "meowstic-male-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "id": "meowth-gmax",
+      "reason": "FORM-GMAX"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "metagross-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "mewtwo-mega-x",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "mewtwo-mega-y",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Totem forms are event/battle variants and are not admitted.",
+      "id": "mimikyu-totem-busted",
+      "reason": "FORM-TOTEM"
+    },
+    {
+      "detail": "Totem forms are event/battle variants and are not admitted.",
+      "id": "mimikyu-totem-disguised",
+      "reason": "FORM-TOTEM"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "id": "minior-blue",
+      "reason": "FORM-OUT-OF-SCOPE"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "id": "minior-blue-meteor",
+      "reason": "FORM-OUT-OF-SCOPE"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "id": "minior-green",
+      "reason": "FORM-OUT-OF-SCOPE"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "id": "minior-green-meteor",
+      "reason": "FORM-OUT-OF-SCOPE"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "id": "minior-indigo",
+      "reason": "FORM-OUT-OF-SCOPE"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "id": "minior-indigo-meteor",
+      "reason": "FORM-OUT-OF-SCOPE"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "id": "minior-orange",
+      "reason": "FORM-OUT-OF-SCOPE"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "id": "minior-orange-meteor",
+      "reason": "FORM-OUT-OF-SCOPE"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "id": "minior-violet",
+      "reason": "FORM-OUT-OF-SCOPE"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "id": "minior-violet-meteor",
+      "reason": "FORM-OUT-OF-SCOPE"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "id": "minior-yellow",
+      "reason": "FORM-OUT-OF-SCOPE"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "id": "minior-yellow-meteor",
+      "reason": "FORM-OUT-OF-SCOPE"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "id": "miraidon-aquatic-mode",
+      "reason": "FORM-OUT-OF-SCOPE"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "id": "miraidon-drive-mode",
+      "reason": "FORM-OUT-OF-SCOPE"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "id": "miraidon-glide-mode",
+      "reason": "FORM-OUT-OF-SCOPE"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "id": "miraidon-low-power-mode",
+      "reason": "FORM-OUT-OF-SCOPE"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "id": "necrozma-dawn",
+      "reason": "FORM-OUT-OF-SCOPE"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "id": "necrozma-dusk",
+      "reason": "FORM-OUT-OF-SCOPE"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "id": "necrozma-ultra",
+      "reason": "FORM-OUT-OF-SCOPE"
+    },
+    {
+      "detail": "Gender-keyed attributes are carried as genderOverrides on the default form.",
+      "id": "oinkologne-female",
+      "reason": "FORM-GENDER-KEYED"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "id": "orbeetle-gmax",
+      "reason": "FORM-GMAX"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "pidgeot-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Event and promotional forms are not admitted.",
+      "id": "pikachu-alola-cap",
+      "reason": "FORM-EVENT"
+    },
+    {
+      "detail": "Event and promotional forms are not admitted.",
+      "id": "pikachu-belle",
+      "reason": "FORM-EVENT"
+    },
+    {
+      "detail": "Event and promotional forms are not admitted.",
+      "id": "pikachu-cosplay",
+      "reason": "FORM-EVENT"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "id": "pikachu-gmax",
+      "reason": "FORM-GMAX"
+    },
+    {
+      "detail": "Event and promotional forms are not admitted.",
+      "id": "pikachu-hoenn-cap",
+      "reason": "FORM-EVENT"
+    },
+    {
+      "detail": "Event and promotional forms are not admitted.",
+      "id": "pikachu-kalos-cap",
+      "reason": "FORM-EVENT"
+    },
+    {
+      "detail": "Event and promotional forms are not admitted.",
+      "id": "pikachu-libre",
+      "reason": "FORM-EVENT"
+    },
+    {
+      "detail": "Event and promotional forms are not admitted.",
+      "id": "pikachu-original-cap",
+      "reason": "FORM-EVENT"
+    },
+    {
+      "detail": "Event and promotional forms are not admitted.",
+      "id": "pikachu-partner-cap",
+      "reason": "FORM-EVENT"
+    },
+    {
+      "detail": "Event and promotional forms are not admitted.",
+      "id": "pikachu-phd",
+      "reason": "FORM-EVENT"
+    },
+    {
+      "detail": "Event and promotional forms are not admitted.",
+      "id": "pikachu-pop-star",
+      "reason": "FORM-EVENT"
+    },
+    {
+      "detail": "Event and promotional forms are not admitted.",
+      "id": "pikachu-rock-star",
+      "reason": "FORM-EVENT"
+    },
+    {
+      "detail": "Event and promotional forms are not admitted.",
+      "id": "pikachu-sinnoh-cap",
+      "reason": "FORM-EVENT"
+    },
+    {
+      "detail": "Event and promotional forms are not admitted.",
+      "id": "pikachu-starter",
+      "reason": "FORM-EVENT"
+    },
+    {
+      "detail": "Event and promotional forms are not admitted.",
+      "id": "pikachu-unova-cap",
+      "reason": "FORM-EVENT"
+    },
+    {
+      "detail": "Event and promotional forms are not admitted.",
+      "id": "pikachu-world-cap",
+      "reason": "FORM-EVENT"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "pinsir-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "pyroar-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "raichu-mega-x",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "raichu-mega-y",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Totem forms are event/battle variants and are not admitted.",
+      "id": "raticate-totem-alola",
+      "reason": "FORM-TOTEM"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "rayquaza-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Totem forms are event/battle variants and are not admitted.",
+      "id": "ribombee-totem",
+      "reason": "FORM-TOTEM"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "id": "rillaboom-gmax",
+      "reason": "FORM-GMAX"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "id": "rockruff-own-tempo",
+      "reason": "FORM-OUT-OF-SCOPE"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "sableye-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "salamence-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Totem forms are event/battle variants and are not admitted.",
+      "id": "salazzle-totem",
+      "reason": "FORM-TOTEM"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "id": "sandaconda-gmax",
+      "reason": "FORM-GMAX"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "sceptile-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "scizor-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "scolipede-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "scovillain-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "scrafty-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "sharpedo-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "skarmory-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "slowbro-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "id": "snorlax-gmax",
+      "reason": "FORM-GMAX"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "id": "squawkabilly-blue-plumage",
+      "reason": "FORM-OUT-OF-SCOPE"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "id": "squawkabilly-white-plumage",
+      "reason": "FORM-OUT-OF-SCOPE"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "id": "squawkabilly-yellow-plumage",
+      "reason": "FORM-OUT-OF-SCOPE"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "staraptor-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "starmie-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "steelix-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "swampert-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "tatsugiri-curly-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "tatsugiri-droopy-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "tatsugiri-stretchy-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "id": "terapagos-stellar",
+      "reason": "FORM-OUT-OF-SCOPE"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "id": "terapagos-terastal",
+      "reason": "FORM-OUT-OF-SCOPE"
+    },
+    {
+      "detail": "Totem forms are event/battle variants and are not admitted.",
+      "id": "togedemaru-totem",
+      "reason": "FORM-TOTEM"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "id": "toxtricity-amped-gmax",
+      "reason": "FORM-GMAX"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "id": "toxtricity-low-key-gmax",
+      "reason": "FORM-GMAX"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "tyranitar-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "id": "urshifu-rapid-strike-gmax",
+      "reason": "FORM-GMAX"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "id": "urshifu-single-strike-gmax",
+      "reason": "FORM-GMAX"
+    },
+    {
+      "detail": "Gigantamax forms are a gimmick and are not admitted.",
+      "id": "venusaur-gmax",
+      "reason": "FORM-GMAX"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "venusaur-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "victreebel-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Totem forms are event/battle variants and are not admitted.",
+      "id": "vikavolt-totem",
+      "reason": "FORM-TOTEM"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "id": "zarude-dada",
+      "reason": "FORM-OUT-OF-SCOPE"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "zeraora-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "id": "zygarde-10-power-construct",
+      "reason": "FORM-OUT-OF-SCOPE"
+    },
+    {
+      "detail": "Not one of the admitted form records in design/forms.json.",
+      "id": "zygarde-50-power-construct",
+      "reason": "FORM-OUT-OF-SCOPE"
+    },
+    {
+      "detail": "Mega Evolution and Primal Reversion are gimmicks and are not admitted.",
+      "id": "zygarde-mega",
+      "reason": "FORM-MEGA-PRIMAL"
+    }
+  ],
   "records": [
     {
       "acquisition": {

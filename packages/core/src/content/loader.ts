@@ -182,10 +182,6 @@ export class ContentLoader {
     return this.listFamilyRecords(STARTERS_FAMILY_ID, starterPoolEntrySchema);
   }
 
-  async getStarterPool(): Promise<readonly StarterPoolEntry[]> {
-    return this.listStarters();
-  }
-
   async getStarterSelection(): Promise<StarterSelectionConfig> {
     const record = await this.getRecord(
       STARTER_SELECTION_FAMILY_ID,

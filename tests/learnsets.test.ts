@@ -1,16 +1,12 @@
-import { spawnSync } from 'node:child_process';
 import {
   cpSync,
   mkdirSync,
-  mkdtempSync,
   readFileSync,
   readdirSync,
   rmSync,
-  statSync,
   writeFileSync,
 } from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it } from 'vitest';
 import { DirectoryChunkSource } from '@pokeworld/adapters';
 import { openContent } from '@pokeworld/application';
@@ -20,10 +16,20 @@ import {
   sha256Hex,
   type ContentManifest,
 } from '@pokeworld/core';
+import {
+  cleanupTempDirs,
+  copyProductionContent,
+  editJson,
+  expectIssue,
+  makeTempDir,
+  productionContentPath as productionContent,
+  readJson,
+  repoRoot,
+  runCli,
+  snapshotTree,
+  writeJson,
+} from './support/content-fixtures';
 
-const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const cliPath = path.join(repoRoot, 'packages/content-pipeline/src/cli.ts');
-const productionContent = path.join(repoRoot, 'content/pokemon');
 const speciesFixture = path.join(
   repoRoot,
   'packages/content-pipeline/fixtures/upstream-species',
@@ -32,8 +38,6 @@ const movesFixture = path.join(
   repoRoot,
   'packages/content-pipeline/fixtures/upstream-moves',
 );
-const tempDirs: string[] = [];
-
 const EXCLUDED_MOVES = [
   'aromatic-mist',
   'celebrate',
@@ -48,71 +52,11 @@ const EXCLUDED_MOVES = [
   'tera-blast',
 ];
 
-afterEach(() => {
-  for (const dir of tempDirs.splice(0)) {
-    rmSync(dir, { recursive: true, force: true });
-  }
-});
-
-function makeTempDir(): string {
-  const parent = path.join(repoRoot, '.generated', 'tests');
-  mkdirSync(parent, { recursive: true });
-  const dir = mkdtempSync(path.join(parent, 'learnsets-'));
-  tempDirs.push(dir);
-  return dir;
-}
-
-function runCli(command: string, extra: string[] = []) {
-  return spawnSync(process.execPath, ['--import', 'tsx', cliPath, command, ...extra], {
-    cwd: repoRoot,
-    encoding: 'utf8',
-  });
-}
-
-function readJson<T = any>(filePath: string): T {
-  return JSON.parse(readFileSync(filePath, 'utf8')) as T;
-}
-
-function writeJson(filePath: string, value: unknown): void {
-  mkdirSync(path.dirname(filePath), { recursive: true });
-  writeFileSync(filePath, `${JSON.stringify(value, null, 2)}\n`, 'utf8');
-}
-
-function editJson(filePath: string, edit: (value: any) => void): void {
-  const value = readJson(filePath);
-  edit(value);
-  writeJson(filePath, value);
-}
-
-function snapshotTree(root: string, relative = ''): Record<string, string> {
-  const files: Record<string, string> = {};
-  for (const name of readdirSync(path.join(root, relative)).sort()) {
-    const childRelative = relative ? path.join(relative, name) : name;
-    const absolute = path.join(root, childRelative);
-    if (statSync(absolute).isDirectory()) {
-      Object.assign(files, snapshotTree(root, childRelative));
-    } else {
-      files[childRelative] = readFileSync(absolute, 'utf8');
-    }
-  }
-  return files;
-}
-
-function copyProductionContent(): string {
-  const dir = makeTempDir();
-  cpSync(productionContent, dir, { recursive: true });
-  return dir;
-}
+afterEach(cleanupTempDirs);
 
 function validateContent(contentDir: string) {
   const result = runCli('validate', ['--content-dir', contentDir]);
   return { status: result.status, report: JSON.parse(result.stdout) };
-}
-
-function expectIssue(report: any, code: string, location?: string): void {
-  expect(report.issues).toContainEqual(
-    expect.objectContaining({ code, severity: 'error', ...(location ? { location } : {}) }),
-  );
 }
 
 function buildContent(): { outDir: string; manifest: ContentManifest } {

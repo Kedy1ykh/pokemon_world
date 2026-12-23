@@ -4,7 +4,9 @@ import {
   mkdirSync,
   mkdtempSync,
   readFileSync,
+  readdirSync,
   rmSync,
+  statSync,
   writeFileSync,
 } from 'node:fs';
 import path from 'node:path';
@@ -25,7 +27,7 @@ export const productionContentPath = path.join(repoRoot, 'content/pokemon');
 
 const tempDirs: string[] = [];
 
-export function makeTempDir(prefix: string): string {
+export function makeTempDir(prefix = 'test'): string {
   const parent = path.join(repoRoot, '.generated', 'tests');
   mkdirSync(parent, { recursive: true });
   const dir = mkdtempSync(path.join(parent, `${prefix}-`));
@@ -61,6 +63,31 @@ export function editJson(filePath: string, edit: (value: any) => void): void {
   writeJson(filePath, value);
 }
 
+export function snapshotTree(
+  root: string,
+  relative = '',
+): Record<string, string> {
+  const files: Record<string, string> = {};
+  for (const name of readdirSync(path.join(root, relative)).sort()) {
+    const childRelative = relative ? path.join(relative, name) : name;
+    const absolute = path.join(root, childRelative);
+    if (statSync(absolute).isDirectory()) {
+      Object.assign(files, snapshotTree(root, childRelative));
+    } else {
+      files[childRelative] = readFileSync(absolute, 'utf8');
+    }
+  }
+  return files;
+}
+
+export function chunkFile(outDir: string, contentHash: string): string {
+  return path.join(
+    outDir,
+    'chunks',
+    `${contentHash.slice('sha256-'.length)}.json`,
+  );
+}
+
 export function copyProductionContent(): string {
   const dir = makeTempDir('gate-content');
   cpSync(productionContentPath, dir, { recursive: true });
@@ -81,6 +108,23 @@ export function expectIssue(
       ...(location === undefined ? {} : { location }),
     }),
   );
+}
+
+/** Asserts a structured failure whose content location starts with a prefix. */
+export function expectIssuePrefix(
+  report: any,
+  code: string,
+  locationPrefix: string,
+): void {
+  expect(report.ok).toBe(false);
+  const match = report.issues.find(
+    (issue: any) =>
+      issue.code === code && issue.location.startsWith(locationPrefix),
+  );
+  expect(
+    match,
+    `expected issue ${code} at ${locationPrefix}; got ${JSON.stringify(report.issues)}`,
+  ).toBeDefined();
 }
 
 /**

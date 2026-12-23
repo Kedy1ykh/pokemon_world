@@ -19,7 +19,9 @@ import {
 } from '@pokeworld/core';
 import { compareRecordIds, contentJson, loadJsonFile } from './json';
 import { parseCsv, parseShowdownTable, type CsvRow } from './parsers';
+import { compareRejections } from './rejections';
 import { movesDesignFileSchema, type RejectionRecord } from './schemas';
+import { collectAllowlistIds } from './scope';
 import type { UpstreamLock } from './upstream';
 
 export const MOVE_REQUIRED_FILES: Readonly<Record<string, readonly string[]>> = {
@@ -436,19 +438,6 @@ async function readPinnedFile(
   }
 }
 
-function compareRejections(left: RejectionRecord, right: RejectionRecord): number {
-  for (const [leftValue, rightValue] of [
-    [left.family, right.family],
-    [left.id, right.id],
-    [left.source, right.source],
-    [left.reason, right.reason],
-  ] as const) {
-    if (leftValue < rightValue) return -1;
-    if (leftValue > rightValue) return 1;
-  }
-  return 0;
-}
-
 export async function importMoves(
   contentDirInput: string,
   cacheDirInput: string,
@@ -473,36 +462,12 @@ export async function importMoves(
   });
   if (!design) return empty();
 
-  const allowlist: string[] = [];
-  const seenAllowlist = new Set<string>();
-  design.records.forEach((entry, index) => {
-    if (seenAllowlist.has(entry.id)) {
-      issues.push(
-        validationIssue(
-          'SCOPE-ALLOWLIST-DUPLICATE',
-          `design/moves.json.records[${index}].id`,
-          `Duplicate move "${entry.id}" in the design allowlist.`,
-          'unique move id',
-          entry.id,
-        ),
-      );
-      return;
-    }
-    seenAllowlist.add(entry.id);
-    allowlist.push(entry.id);
-  });
-  design.outOfScope?.forEach((entry, index) => {
-    if (seenAllowlist.has(entry.id)) {
-      issues.push(
-        validationIssue(
-          'SCOPE-ALLOWLIST-OVERLAP',
-          `design/moves.json.outOfScope[${index}].id`,
-          `Move "${entry.id}" is both in scope and out of scope.`,
-          'out-of-scope move',
-          entry.id,
-        ),
-      );
-    }
+  const allowlist = collectAllowlistIds({
+    label: 'move',
+    designFile: 'design/moves.json',
+    entries: design.records,
+    outOfScope: design.outOfScope,
+    issues,
   });
   if (issues.length > 0) return empty();
   allowlist.sort(compareRecordIds);

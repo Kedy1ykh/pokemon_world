@@ -1,8 +1,6 @@
-import { spawnSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it } from 'vitest';
 import {
   canonicalJson,
@@ -15,24 +13,13 @@ import {
   BOOT_BUDGET_GZIP_BYTES,
   runSizeCheck,
 } from '../tools/size-check';
+import {
+  cleanupTempDirs,
+  makeTempDir,
+  runCli,
+} from './support/content-fixtures';
 
-const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const cliPath = path.join(repoRoot, 'packages/content-pipeline/src/cli.ts');
-const tempDirs: string[] = [];
-
-afterEach(() => {
-  for (const dir of tempDirs.splice(0)) {
-    rmSync(dir, { recursive: true, force: true });
-  }
-});
-
-function makeTempDir(): string {
-  const parent = path.join(repoRoot, '.generated', 'tests');
-  mkdirSync(parent, { recursive: true });
-  const dir = mkdtempSync(path.join(parent, 'size-'));
-  tempDirs.push(dir);
-  return dir;
-}
+afterEach(cleanupTempDirs);
 
 function writeContentBundle(
   contentDir: string,
@@ -85,11 +72,7 @@ function writeContentBundle(
 describe('deterministic size checks', () => {
   it('reports the shell and boot-content budgets deterministically', () => {
     const contentDir = makeTempDir();
-    const built = spawnSync(
-      process.execPath,
-      ['--import', 'tsx', cliPath, 'build-fixture', '--out', contentDir],
-      { cwd: repoRoot, encoding: 'utf8' },
-    );
+    const built = runCli('build-fixture', ['--out', contentDir]);
     expect(built.status).toBe(0);
 
     const distDir = makeTempDir();

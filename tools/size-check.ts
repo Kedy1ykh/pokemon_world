@@ -208,7 +208,7 @@ if (invokedPath && path.resolve(invokedPath) === fileURLToPath(import.meta.url))
     args: process.argv.slice(2),
     options: {
       dist: { type: 'string', default: 'apps/web/dist' },
-      content: { type: 'string', default: '.generated/fixture-content' },
+      content: { type: 'string', default: '.generated/content' },
       help: { type: 'boolean', short: 'h' },
     },
   });

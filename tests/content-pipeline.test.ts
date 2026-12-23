@@ -1,18 +1,6 @@
-import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import {
-  cpSync,
-  existsSync,
-  mkdirSync,
-  mkdtempSync,
-  readFileSync,
-  readdirSync,
-  rmSync,
-  statSync,
-  writeFileSync,
-} from 'node:fs';
+import { cpSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it } from 'vitest';
 import { DirectoryChunkSource } from '@pokeworld/adapters';
 import { openContent } from '@pokeworld/application';
@@ -27,32 +15,18 @@ import {
   type ContentChunkDescriptor,
   type ContentManifest,
 } from '@pokeworld/core';
+import {
+  chunkFile,
+  cleanupTempDirs,
+  editJson,
+  makeTempDir,
+  repoRoot,
+  runCli,
+  snapshotTree,
+} from './support/content-fixtures';
 
-const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const cliPath = path.join(repoRoot, 'packages/content-pipeline/src/cli.ts');
 const fixtureRoot = path.join(repoRoot, 'packages/content-pipeline/fixtures/fixture-family');
-const tempDirs: string[] = [];
-
-afterEach(() => {
-  for (const dir of tempDirs.splice(0)) {
-    rmSync(dir, { recursive: true, force: true });
-  }
-});
-
-function makeTempDir(): string {
-  const parent = path.join(repoRoot, '.generated', 'tests');
-  mkdirSync(parent, { recursive: true });
-  const dir = mkdtempSync(path.join(parent, 'case-'));
-  tempDirs.push(dir);
-  return dir;
-}
-
-function runCli(command: 'build-fixture' | 'validate-fixture', extra: string[] = []) {
-  return spawnSync(process.execPath, ['--import', 'tsx', cliPath, command, ...extra], {
-    cwd: repoRoot,
-    encoding: 'utf8',
-  });
-}
+afterEach(cleanupTempDirs);
 
 function parseReport(stdout: string): FixtureReport {
   return JSON.parse(stdout) as FixtureReport;
@@ -64,26 +38,6 @@ function copyFixture(): string {
   return dir;
 }
 
-function editJson(file: string, edit: (value: any) => void): void {
-  const value = JSON.parse(readFileSync(file, 'utf8'));
-  edit(value);
-  writeFileSync(file, `${JSON.stringify(value, null, 2)}\n`, 'utf8');
-}
-
-function snapshotTree(root: string, relative = ''): Record<string, string> {
-  const files: Record<string, string> = {};
-  for (const name of readdirSync(path.join(root, relative)).sort()) {
-    const childRelative = relative ? path.join(relative, name) : name;
-    const absolute = path.join(root, childRelative);
-    if (statSync(absolute).isDirectory()) {
-      Object.assign(files, snapshotTree(root, childRelative));
-    } else {
-      files[childRelative] = readFileSync(absolute, 'utf8');
-    }
-  }
-  return files;
-}
-
 class RecordingSource implements ChunkSource {
   readonly loaded: ContentChunkDescriptor[] = [];
 
@@ -93,10 +47,6 @@ class RecordingSource implements ChunkSource {
     this.loaded.push(chunk);
     return this.inner.loadChunk(chunk);
   }
-}
-
-function chunkFile(outDir: string, contentHash: string): string {
-  return path.join(outDir, 'chunks', `${contentHash.slice('sha256-'.length)}.json`);
 }
 
 describe('content pipeline seam', () => {
@@ -118,11 +68,22 @@ describe('content pipeline seam', () => {
       readFileSync(path.join(outDir, 'manifest.json'), 'utf8'),
     ) as ContentManifest;
     expect(manifest.contentVersion).toBe(report.contentVersion);
-    expect(manifest.bootChunks).toEqual(['fixture-records-boot']);
-    expect(manifest.chunks.map((chunk) => chunk.id)).toEqual([
-      'fixture-records-boot',
-      'fixture-records-extra',
-    ]);
+    const fixtureFamily = manifest.families.find(
+      (family) => family.id === FIXTURE_FAMILY_ID,
+    )!;
+    const bootChunks = new Set(manifest.bootChunks);
+    const chunkIds = new Set(manifest.chunks.map((chunk) => chunk.id));
+    for (const recordId of ['alpha', 'beta']) {
+      const chunkId = fixtureFamily.records[recordId];
+      expect(chunkId, recordId).toBeDefined();
+      expect(bootChunks.has(chunkId!), recordId).toBe(true);
+    }
+    const lazyChunkId = fixtureFamily.records.gamma;
+    expect(lazyChunkId).toBeDefined();
+    expect(bootChunks.has(lazyChunkId!)).toBe(false);
+    for (const chunkId of Object.values(fixtureFamily.records)) {
+      expect(chunkIds.has(chunkId), chunkId).toBe(true);
+    }
 
     for (const chunk of manifest.chunks) {
       const bytes = readFileSync(chunkFile(outDir, chunk.contentHash), 'utf8');
@@ -130,14 +91,19 @@ describe('content pipeline seam', () => {
       expect(hash).toBe(chunk.contentHash);
       expect(Buffer.byteLength(bytes, 'utf8')).toBe(chunk.byteSize);
     }
-    expect(manifest.chunks.find((chunk) => chunk.id === 'fixture-records-extra')?.dependencies).toEqual(
-      ['fixture-records-boot'],
-    );
+    for (const chunk of manifest.chunks) {
+      expect([...chunk.dependencies].sort()).toEqual(chunk.dependencies);
+      for (const dependency of chunk.dependencies) {
+        expect(chunkIds.has(dependency), dependency).toBe(true);
+      }
+    }
 
     const source = new RecordingSource(new DirectoryChunkSource(path.join(outDir, 'chunks')));
     const session = await openContent(manifest, source);
     expect(session.contentVersion).toBe(report.contentVersion);
-    expect(source.loaded.map((chunk) => chunk.id)).toEqual(['fixture-records-boot']);
+    expect(source.loaded.map((chunk) => chunk.id).sort()).toEqual(
+      [...manifest.bootChunks].sort(),
+    );
 
     await expect(session.getRecord(FIXTURE_FAMILY_ID, 'alpha', fixtureRecordSchema)).resolves.toEqual({
       id: 'alpha',
@@ -163,10 +129,9 @@ describe('content pipeline seam', () => {
       tags: ['thunder'],
       design: { role: 'wild' },
     });
-    expect(source.loaded.map((chunk) => chunk.id)).toEqual([
-      'fixture-records-boot',
-      'fixture-records-extra',
-    ]);
+    expect(new Set(source.loaded.map((chunk) => chunk.id))).toEqual(
+      new Set([...manifest.bootChunks, lazyChunkId!]),
+    );
 
     await expect(
       session.getRecord(FIXTURE_FAMILY_ID, 'missing', fixtureRecordSchema),
@@ -321,7 +286,10 @@ describe('content pipeline seam', () => {
     const manifest = JSON.parse(
       readFileSync(path.join(outDir, 'manifest.json'), 'utf8'),
     ) as ContentManifest;
-    const boot = manifest.chunks.find((chunk) => chunk.id === 'fixture-records-boot');
+    const bootRecordChunk = manifest.families.find(
+      (family) => family.id === FIXTURE_FAMILY_ID,
+    )!.records.alpha;
+    const boot = manifest.chunks.find((chunk) => chunk.id === bootRecordChunk);
     if (!boot) throw new Error('missing boot chunk');
     writeFileSync(chunkFile(outDir, boot.contentHash), '{"tampered":true}', 'utf8');
 
