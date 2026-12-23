@@ -1,0 +1,59 @@
+{
+  "family": "limits",
+  "records": [
+    {
+      "alternativeFormKey": "articuno-galar",
+      "baseFormKey": "articuno",
+      "id": "articuno-galar",
+      "kind": "form-alternative",
+      "limit": 1
+    },
+    {
+      "id": "gimmighoul-coin",
+      "itemIds": [
+        "gimmighoul-coin"
+      ],
+      "kind": "item",
+      "limit": 999
+    },
+    {
+      "id": "kubfu-scroll",
+      "itemIds": [
+        "scroll-of-darkness",
+        "scroll-of-waters"
+      ],
+      "kind": "item",
+      "limit": 1
+    },
+    {
+      "id": "master-ball",
+      "itemIds": [
+        "master-ball"
+      ],
+      "kind": "item",
+      "limit": 1
+    },
+    {
+      "alternativeFormKey": "moltres-galar",
+      "baseFormKey": "moltres",
+      "id": "moltres-galar",
+      "kind": "form-alternative",
+      "limit": 1
+    },
+    {
+      "alternativeFormKey": "urshifu-rapid-strike",
+      "baseFormKey": "urshifu",
+      "id": "urshifu-rapid-strike",
+      "kind": "form-alternative",
+      "limit": 1
+    },
+    {
+      "alternativeFormKey": "zapdos-galar",
+      "baseFormKey": "zapdos",
+      "id": "zapdos-galar",
+      "kind": "form-alternative",
+      "limit": 1
+    }
+  ],
+  "schemaVersion": 1
+}

@@ -2,7 +2,7 @@
 
 This note records the M0 production pipeline: pinned PokeAPI and Pokémon Showdown snapshots become the generated content that later families build on. It is an implementation note for the M1 implementer, not a new design decision.
 
-M0-02 admitted the base tables: the 18 types, the 18×18 type chart, the 25 natures, and the battle-rules input facts. M0-03 adds the 778 in-scope moves and the shared handler contract. M0-04 adds the 295 in-scope abilities with a handler id or an explicit inert-in-singles marker. M0-05 adds the 1,025 species and their default forms. M0-06 admits the 118 alternate forms and their design rules, bringing forms to 1,143. M0-07 resolves one learnset per admitted form, keyed by learnset id, with event rows stripped. M0-08 adds the 600 items and their item economy. M0-09 adds the 15 encounter zones, 487 wild entries, 833 zone appearances, and 8 Glasshouse exhibits. Evolutions are still out of scope.
+M0-02 admitted the base tables: the 18 types, the 18×18 type chart, the 25 natures, and the battle-rules input facts. M0-03 adds the 778 in-scope moves and the shared handler contract. M0-04 adds the 295 in-scope abilities with a handler id or an explicit inert-in-singles marker. M0-05 adds the 1,025 species and their default forms. M0-06 admits the 118 alternate forms and their design rules, bringing forms to 1,143. M0-07 resolves one learnset per admitted form, keyed by learnset id, with event rows stripped. M0-08 adds the 600 items and their item economy. M0-09 adds the 15 encounter zones, 487 wild entries, 833 zone appearances, and 8 Glasshouse exhibits. M0-10 adds the 522 offline evolution outcomes. M0-11 adds the 312-species starter pool, the named per-save limits, the unique/variant facts, and the save-facing record shapes.
 
 ## Layers and merge order
 
@@ -28,6 +28,8 @@ One merge order, applied in this sequence:
   - `design/roster.json` — the 1,025-species allowlist used as the admission filter at import.
   - `design/forms.json` — one design rule for every admitted form, including defaults: kind, variant flag, acquisition and switch rules, battle-form base and trigger, and per-save alternative status.
   - `design/items.json` and `design/item-economy.json` — the 600-item allowlist/role table and the 600-row item economy.
+   - `design/starters.json` — the fixed 312-species starter pool plus the selection configuration (`all` or a `subset` of pool species). The pool is never rewritten to isolate the M1 slice.
+   - `design/limits.json` — the named per-save limits: one Master Ball, one Kubfu Scroll shared by Scroll of Darkness and Scroll of Waters, 999 Gimmighoul Coins, and the four per-save form alternatives. Item limits must agree with the item economy’s `perSaveLimit`.
    - `design/battle-rules.json` — the accepted battle-rules input facts. Design-only families are merged after overrides and revalidated.
    - `design/encounters/<zone-slug>.json` — one file per encounter zone, carrying that zone's definition and appearances. `design/encounters/habitats.json`, `wild-entries.json`, and `glasshouse.json` carry the habitat table, two-level wild entries, and Glasshouse exhibits. `crosswalk/zone-appearances.json` maps game appearance ids to the exact research appearance ids.
 
@@ -67,6 +69,8 @@ content/pokemon/
   design/forms.json                          # one rule per admitted form
   design/items.json                          # 600-item allowlist + roles + out-of-scope reasons
   design/item-economy.json                   # 600-row item economy
+  design/starters.json                       # 312-species starter pool + selection configuration
+  design/limits.json                         # named per-save item limits + four form alternatives
   design/battle-rules.json
   design/encounters/<zone-slug>.json          # 15 zone files: zone definition + its appearances
   design/encounters/habitats.json             # 27 habitat ids: 25 natural + 2 Seam special
@@ -241,6 +245,7 @@ Stable code families:
 - `CONTENT-COUNT-ABILITIES`, `ABILITY-*` — the 295-ability count, excluded-ability absence, exactly-one handler/inert declaration, inert/design agreement, and ability handler resolution.
 - `SCOPE-REJECTED-ABILITY-ADMITTED` — a rejected ability appearing in canonical data.
 - `CONTENT-COUNT-SPECIES`, `CONTENT-COUNT-FORMS`, `SPECIES-*`, `FORM-*`, `CANONICAL-GENERATION-MISMATCH` — the 1,025-species and 1,143-form counts, classification counts, default-form linkage, form reference resolution, asset-key uniqueness and ownership, generation-file placement, form design rules (`FORM-DESIGN-*`, `FORM-COUNT-*`, `FORM-VARIANT-FLAG`, `FORM-ACQUISITION-RULE`, `FORM-SWITCH-RULE`, `FORM-ALTERNATIVE-*`, `FORM-BATTLE-*`, `FORM-CHANGE-ITEM-*`), and the ordered species `formKeys`.
+- `STARTER-*`, `LIMIT-*`, `UNIQUE-*` — the 312-species starter pool (count, eligibility, exclusions, selection subset), the named per-save limits (item/form references, item-economy agreement, double-spend, Kubfu Scroll grouping, both alternative branches), and the 94 unique species / 99 variant flags / four per-save alternatives / six dual-route unique species facts.
 - `ENCOUNTER-*` — the encounter-zone, habitat, wild-entry, appearance, Glasshouse, and crosswalk families: counts, zone facts and first-hour belt markers, habitat table and natural coverage, zone quotas, four rarity tiers and share bands, level bands with the Bloodmoon exception, condition gates against zone weather cycles, tier/spawn weight sums, primary/secondary placement, the Seam Ultra Beast/Paradox partition, the Rockruff ability guarantee, the Glasshouse roster and non-wild venue, and the research appearance crosswalk.
 - `CROSSWALK-SPECIES-MISMATCH` — a species crosswalk row that disagrees with its canonical dex number or slug.
 - `SCOPE-REJECTED-SPECIES-ADMITTED` — a roster-rejected species appearing in canonical data.

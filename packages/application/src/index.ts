@@ -12,8 +12,14 @@ import {
   ITEM_ECONOMY_FAMILY_ID,
   ITEM_FAMILY_ID,
   LEARNSET_FAMILY_ID,
+  LIMITS_FAMILY_ID,
   MOVE_FAMILY_ID,
   SPECIES_FAMILY_ID,
+  STARTERS_FAMILY_ID,
+  STARTER_SELECTION_FAMILY_ID,
+  STARTER_SELECTION_RECORD_ID,
+  UNIQUE_SPECIES_FAMILY_ID,
+  VARIANT_FORMS_FAMILY_ID,
   WILD_ENTRY_FAMILY_ID,
   ZONE_APPEARANCE_FAMILY_ID,
   ZONE_FAMILY_ID,
@@ -29,9 +35,15 @@ import {
   learnsetRecordSchema,
   moveRecordSchema,
   natureSchema,
+  saveLimitRecordSchema,
+  selectStarterPool,
   speciesRecordSchema,
+  starterPoolEntrySchema,
+  starterSelectionRecordSchema,
   typeChartRowSchema,
   typeRecordSchema,
+  uniqueSpeciesFactSchema,
+  variantFormFactSchema,
   wildEntryRecordSchema,
   zoneAppearanceRecordSchema,
   zoneRecordSchema,
@@ -49,11 +61,16 @@ import {
   type LearnsetRecord,
   type MoveRecord,
   type Nature,
+  type SaveLimitRecord,
   type SpeciesRecord,
+  type StarterPoolEntry,
+  type StarterSelectionConfig,
   type TypeChart,
   type TypeChartRow,
   type TypeId,
   type TypeRecord,
+  type UniqueSpeciesFact,
+  type VariantFormFact,
   type WildEntryRecord,
   type ZoneAppearanceRecord,
   type ZoneRecord,
@@ -102,6 +119,20 @@ export interface ContentSession {
   listEvolutionOutcomes(): Promise<readonly EvolutionOutcome[]>;
   getEvolutionGraphRecord(targetFormKey: string): Promise<CanonicalEvolutionGraphRecord>;
   listEvolutionGraphRecords(): Promise<readonly CanonicalEvolutionGraphRecord[]>;
+  getStarter(id: string): Promise<StarterPoolEntry>;
+  listStarters(): Promise<readonly StarterPoolEntry[]>;
+  getStarterPool(): Promise<readonly StarterPoolEntry[]>;
+  getStarterSelection(): Promise<StarterSelectionConfig>;
+  selectStarters(
+    config?: StarterSelectionConfig,
+  ): Promise<readonly StarterPoolEntry[]>;
+  getLimit(id: string): Promise<SaveLimitRecord>;
+  listLimits(): Promise<readonly SaveLimitRecord[]>;
+  getUniqueSpecies(id: string): Promise<UniqueSpeciesFact>;
+  getUniqueSpeciesFact(id: string): Promise<UniqueSpeciesFact>;
+  listUniqueSpecies(): Promise<readonly UniqueSpeciesFact[]>;
+  getVariantForm(id: string): Promise<VariantFormFact>;
+  listVariantForms(): Promise<readonly VariantFormFact[]>;
 }
 
 function toTypeChart(rows: readonly TypeChartRow[]): TypeChart {
@@ -243,5 +274,44 @@ export async function openContent(
       ),
     listEvolutionGraphRecords: () =>
       listFamily(EVOLUTION_GRAPH_FAMILY_ID, canonicalEvolutionGraphRecordSchema),
+    getStarter: (id) =>
+      loader.getRecord(STARTERS_FAMILY_ID, id, starterPoolEntrySchema),
+    listStarters: () =>
+      listFamily(STARTERS_FAMILY_ID, starterPoolEntrySchema),
+    getStarterPool: () => listFamily(STARTERS_FAMILY_ID, starterPoolEntrySchema),
+    getStarterSelection: async () => {
+      const record = await loader.getRecord(
+        STARTER_SELECTION_FAMILY_ID,
+        STARTER_SELECTION_RECORD_ID,
+        starterSelectionRecordSchema,
+      );
+      return record.selection;
+    },
+    selectStarters: async (config) => {
+      const pool = await listFamily(STARTERS_FAMILY_ID, starterPoolEntrySchema);
+      const selection =
+        config ??
+        (
+          await loader.getRecord(
+            STARTER_SELECTION_FAMILY_ID,
+            STARTER_SELECTION_RECORD_ID,
+            starterSelectionRecordSchema,
+          )
+        ).selection;
+      return selectStarterPool(pool, selection);
+    },
+    getLimit: (id) =>
+      loader.getRecord(LIMITS_FAMILY_ID, id, saveLimitRecordSchema),
+    listLimits: () => listFamily(LIMITS_FAMILY_ID, saveLimitRecordSchema),
+    getUniqueSpecies: (id) =>
+      loader.getRecord(UNIQUE_SPECIES_FAMILY_ID, id, uniqueSpeciesFactSchema),
+    getUniqueSpeciesFact: (id) =>
+      loader.getRecord(UNIQUE_SPECIES_FAMILY_ID, id, uniqueSpeciesFactSchema),
+    listUniqueSpecies: () =>
+      listFamily(UNIQUE_SPECIES_FAMILY_ID, uniqueSpeciesFactSchema),
+    getVariantForm: (id) =>
+      loader.getRecord(VARIANT_FORMS_FAMILY_ID, id, variantFormFactSchema),
+    listVariantForms: () =>
+      listFamily(VARIANT_FORMS_FAMILY_ID, variantFormFactSchema),
   };
 }
