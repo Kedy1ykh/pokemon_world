@@ -21,6 +21,7 @@ import { JournalScreen } from './journal';
 import { MapScreen } from './map';
 import { ShopScreen } from './shop';
 import { DialogueBox } from './dialogue';
+import { EvolutionView } from './evolution';
 import { MessageLogOverlay, MessageLogScreen } from './message-log';
 import { NameEntryScreen } from './name-entry';
 import {
@@ -31,6 +32,7 @@ import {
 } from './overlays';
 import { PauseScreen } from './pause';
 import { PartyScreen } from './party';
+import { ProgressBox } from './progress-box';
 import { StatusMessages } from './parts';
 import { SaveListScreen } from './save-list';
 import { ExitToTitleScreen, SaveScreen } from './save-menu';
@@ -142,6 +144,8 @@ export function App({
     modalOpen ||
     state.dialogue !== null ||
     state.battle !== null ||
+    state.evolution !== null ||
+    state.progressBox !== null ||
     state.messageLog.open;
   const menuProps = {
     state,
@@ -206,6 +210,12 @@ export function App({
           {...(audio === undefined ? {} : { audio })}
         />
       )}
+      <EvolutionView
+        state={state}
+        dispatch={dispatch}
+        {...(battle === undefined ? {} : { battleAssets: battle })}
+      />
+      <ProgressBox state={state} dispatch={dispatch} />
       {overlay === 'name-entry' && (
         <NameEntryScreen state={state} dispatch={dispatch} />
       )}

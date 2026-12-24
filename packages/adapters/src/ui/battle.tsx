@@ -394,8 +394,9 @@ function BattleSession({
   const settings = state.deviceSettings.dialogue;
   const paused = state.messageLog.open;
   const instant = settings.reducedMotion || settings.textSpeed === 'instant';
-  const resultBeats = battle.finished ? battle.reward?.resultBeats ?? [] : [];
-  const beats = battle.finished ? [...battle.beats, ...resultBeats] : battle.beats;
+  // Result lines are post-battle narration: the battle closes after its own
+  // beats, then the GBA system box shows the Progress lines (#44/#81).
+  const beats = battle.beats;
   const beat = index < beats.length ? beats[index] ?? null : null;
   const beatMessage = beat?.message ?? null;
   const beatDuration =

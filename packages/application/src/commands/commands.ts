@@ -177,6 +177,18 @@ export type AppCommand =
     }
   /** Close a settled battle after all results were presented. */
   | { readonly type: 'battle.end' }
+  /** Advance the post-battle GBA system line box. */
+  | { readonly type: 'progress.advance' }
+  /** Confirm the selected evolution target and start the evolution scene. */
+  | { readonly type: 'evolution.confirm' }
+  /** Cancel the current evolution offer; nothing changes and nothing saves. */
+  | { readonly type: 'evolution.cancel' }
+  /** Select one eligible evolution branch in the confirmation modal. */
+  | { readonly type: 'evolution.select'; readonly outcomeId: string }
+  /** Confirm/click/auto-advance the current evolution scene beat. */
+  | { readonly type: 'evolution.advance' }
+  /** Esc/Back: skip the evolution scene to the end (still reveals + commits). */
+  | { readonly type: 'evolution.skip' }
   | { readonly type: 'internal.openShop'; readonly shopId: string }
   | { readonly type: 'internal.openHealing'; readonly point: HealingPointState }
   | { readonly type: 'internal.worldSpawns'; readonly spawns: SpawnRuntimeState }
@@ -286,6 +298,20 @@ export type AppCommand =
       readonly leveledInstanceIds: readonly string[];
       readonly evolutionOffers: readonly EvolutionOffer[];
     }
+  | {
+      /** Whiteout restore finished; the queued check runs on the final state. */
+      readonly type: 'internal.evolutionChecked';
+      readonly offers: readonly EvolutionOffer[];
+    }
+  | {
+      /** The reveal commit ran through #78's shared acquisition operation. */
+      readonly type: 'internal.evolutionCommitted';
+      readonly ok: boolean;
+      readonly instanceId: string;
+      readonly outcomeId: string;
+      readonly uniqueSlotFilled: boolean;
+      readonly reason?: string;
+    }
   | { readonly type: 'internal.battleFailed' };
 
 /** Data-only side effects; the orchestration interprets them against ports. */
@@ -347,5 +373,12 @@ export type AppEffect =
       readonly type: 'battle.resolveMoveLearn';
       readonly decision: MoveLearnDecision;
     }
+  | {
+      readonly type: 'evolution.commit';
+      readonly instanceId: string;
+      readonly outcomeId: string;
+    }
   | { readonly type: 'audio.playMusic'; readonly assetId: string }
-  | { readonly type: 'audio.playStinger'; readonly assetId: string };
+  | { readonly type: 'audio.playStinger'; readonly assetId: string }
+  | { readonly type: 'audio.playSfx'; readonly assetId: string }
+  | { readonly type: 'audio.playCry'; readonly formKey: string };
