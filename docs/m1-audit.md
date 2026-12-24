@@ -1,7 +1,8 @@
 # M1 no-slice-shortcut audit
 
 - **Audit date:** 2026-12-25
-- **Base:** `m1-integration` at `48c63af`, with the #96 CI/docs/audit work applied
+- **Base:** `m1-integration` at `a8ae2fa` (Marlow's gym #83 merged), with the
+  #96 CI/docs/audit work applied
 - **Scope:** save shape, content IDs, starter configuration, handler staging and
   pipeline, and the absence of slice-only save formats, content shortcuts,
   test seams, or UI bypasses.
@@ -9,8 +10,8 @@
   validation/coverage/size/test commands, and searched the runtime sources for
   test hooks, acceptance bridges, and slice-specific IDs.
 
-The audit snapshot is before the final merges of #83 (Marlow gym), #84
-(Diancie), and #95 (production Chromium smoke). Those are content/journey
+The audit snapshot includes #83 (Marlow gym) and is before the final merges of
+#84 (Diancie) and #95 (production Chromium smoke). Those are content/journey
 deliverables, not shortcuts; their pending status is recorded in
 [m1-gate.md](m1-gate.md).
 
@@ -76,7 +77,7 @@ or migrating saves.
 The rule is enforced by derived coverage, not by hand lists: every
 slice-reachable move, ability, and item handler must be declared `M1` and have
 a registered implementation. At the audit snapshot `pnpm slice:coverage`
-reports **120 move + 67 ability + 24 item = 211** reachable handlers, all
+reports **120 move + 67 ability + 26 item = 213** reachable handlers, all
 declared `M1` and all implemented; declared `M2`, undeclared, unimplemented,
 and non-slice `M1` counts are zero.
 
@@ -108,10 +109,10 @@ writes `.generated/content` from the same validated content.
 The slice content itself is the accepted M1 content: 35 Hearthplain wild
 entries, four sub-areas plus Heart-Cut and service interiors, Orris's request,
 the starter configuration, the 23-ball family, and the derived handler/asset
-coverage. At the audit snapshot Marlow's gym (#83) and Diancie (#84) roots are
-still pending; the strict gate names them (`SLICE-ROOT-PENDING`) rather than
-silently dropping them. No hand-picked coverage list or slice-only content
-family was found.
+coverage. At the audit snapshot Marlow's gym (#83) is authored and Diancie
+(#84) is still pending; the strict gate names pending roots
+(`SLICE-ROOT-PENDING`) rather than silently dropping them. No hand-picked
+coverage list or slice-only content family was found.
 
 ## 6. Test seams — pass
 
@@ -174,6 +175,6 @@ mapping and field-ability presentation as more content lands.
 
 The save shape, canonical IDs, starter pool configuration, handler
 milestones/implementations, content pipeline, test seams, and UI path pass the
-no-slice-shortcut audit. The audit does **not** close M1: the final Marlow and
-Diancie content, the #95 production Chromium smoke, and the human artifacts
+no-slice-shortcut audit. The audit does **not** close M1: the final Diancie
+content, the #95 production Chromium smoke, and the human artifacts
 #85/#86/#87 remain outstanding as recorded in [m1-gate.md](m1-gate.md).

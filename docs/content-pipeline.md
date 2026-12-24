@@ -358,9 +358,9 @@ existence lists are what coverage reads. A declaration or test fixture alone
 never counts as an implementation. The M1 suite includes positive derivations
 and negative fixtures for each gate-mode code (`tests/slice-coverage.test.ts`).
 
-At the #96 audit snapshot the gate reported only the two still-unauthored roots
-(`gym-hearthplain` for #83 and `mythical.diancie` for #84); all reachable
-handlers were declared `M1` and implemented. See
+After #83 merged, at the #96 audit snapshot the gate reported only the one
+still-unauthored root (`mythical.diancie` for #84); all 213 reachable handlers
+were declared `M1` and implemented. See
 [m1-gate.md](m1-gate.md) for the current gate status and the human
 prerequisites.
 
@@ -507,9 +507,9 @@ Orris's Request `side.orchard-second-harvest` with its dialogue states, flags,
 and crate interactions, the slice cast/interactions/dialogue, and — with their
 owning tickets — Marlow's gym dialogue (#83) and Diancie's four-beat mythical
 quest `mythical.diancie` (#84). The slice roots are configured in
-`design/slice.json`; the strict M1 gate blocks any unauthored root. At the #96
-audit snapshot Marlow's gym and Diancie were still pending. The remaining
-side quests stay outside M1 with their owning milestones.
+`design/slice.json`; the strict M1 gate blocks any unauthored root. After #83
+Marlow's gym is authored; at the #96 audit snapshot Diancie was still pending.
+The remaining side quests stay outside M1 with their owning milestones.
 
 Zod schemas in `@pokeworld/core` (`packages/core/src/content/records/quests.ts`)
 are the single source of truth for the unified quest model and its closed

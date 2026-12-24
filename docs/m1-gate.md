@@ -1,8 +1,9 @@
 # M1 gate: commands, exit criteria, and outstanding items
 
 This note records the M1 gate wiring from #96 and the assessment of the #45 §2
-exit criteria. The audit snapshot is based on `m1-integration` at `48c63af`
-(2026-12-25), with the CI/docs/audit work of #96 applied. Re-run the commands
+exit criteria. The audit snapshot is based on `m1-integration` at `a8ae2fa`
+(Marlow's gym #83 merged; 2026-12-25), with the CI/docs/audit work of #96
+applied. Re-run the commands
 below for the current branch status; the gate is authoritative, not this note.
 
 ## Gate commands
@@ -54,7 +55,7 @@ audit snapshot:
 
 | Exit criterion | Status | Evidence / remaining item |
 |---|---|---|
-| A browser session completes every slice item on one save, with the PR smoke and slice tests green. | **Not yet verified** | The production Chromium journey is #95 (`pnpm smoke:slice`); it is referenced by CI but was not present at this audit snapshot. The slice tests and the rest of the gate are green. The full journey also needs the final Marlow/Diancie content. |
+| A browser session completes every slice item on one save, with the PR smoke and slice tests green. | **Not yet verified** | The production Chromium journey is #95 (`pnpm smoke:slice`); it is referenced by CI but was not present at this audit snapshot. The slice tests and the rest of the gate are green. Diancie (#84) is still pending; Marlow's gym is merged. |
 | The 27-species pool and the full 312-species pool are isolated by configuration. | **Pass** | `design/starters.json` holds 312 records and `selection: { kind: "subset", speciesIds: [...27] }`; `selectStarterPool` applies the selection; coverage/validation reject drift. No pool records are rewritten. |
 | The slice's measured content-authoring velocity is recorded and filed as the first calibration checkpoint; re-baseline M3 if needed. | **Outstanding — human prerequisite #87 (M1-H3)** | No authoring-velocity log is checked in; no M3 re-baseline has been made. Do not fabricate hours or claim the calibration is done. |
 | The slice content is included in the acceptance plan from the start; no slice-only save format or content shortcut survives into M2. | **Pass for save/content/pipeline; human packs open** | The no-slice-shortcut audit is in [m1-audit.md](m1-audit.md). The full save shape, canonical IDs, starter configuration, handler milestones, and pipeline are in place. The human art (#85) and audio (#86) packs are still placeholders, so the slice's human-artifact acceptance items are not closed. |
@@ -74,12 +75,13 @@ replace them. No art/audio provenance or authoring hours are asserted here.
 ## Gate status at the audit snapshot
 
 - `pnpm validate` / `pnpm validate:m1-gate` fail only with `SLICE-ROOT-PENDING`
-  for `gym-hearthplain` (#83) and `mythical.diancie` (#84). All 211
-  slice-reachable handlers are declared `M1` and implemented.
-- `pnpm slice:coverage` succeeds and reports those two pending roots.
+  for `mythical.diancie` (#84). All 213 slice-reachable handlers are declared
+  `M1` and implemented.
+- `pnpm slice:coverage` succeeds and reports that one pending root.
 - `pnpm smoke:slice` is not yet available at this snapshot (#95).
 - Human prerequisites #85/#86/#87 are open, so the M1 milestone record must not
-  be reported as complete even once the two content roots and the smoke land.
+  be reported as complete even once the remaining content root and the smoke
+  land.
 
-The lead merge after #83/#84/#95 land should re-run the full gate, update this
+The lead merge after #84/#95 land should re-run the full gate, update this
 status section, and only then assess M1 closure.
