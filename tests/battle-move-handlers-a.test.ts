@@ -1250,7 +1250,7 @@ describe('M1-08a multi-turn, delayed, and edge-case moves', () => {
     const target = activeOf(result.state, 'opponent');
     expect(
       target.volatiles.some(
-        (volatile) => volatile.id === 'partiallytrapped' && volatile.traps,
+        (volatile) => volatile.id === 'partially-trapped' && volatile.traps,
       ),
     ).toBe(true);
     expect(damageEvents(result, 'opponent', { moveId: 'bind' })).toHaveLength(

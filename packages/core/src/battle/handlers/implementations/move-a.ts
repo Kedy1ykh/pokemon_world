@@ -1138,12 +1138,12 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
         const targetSide = ctx.opponent(ctx.side);
         if (!isUsable(ctx, targetSide)) return;
         const target = ctx.active(targetSide);
-        if (target.volatiles.some((volatile) => volatile.id === 'partiallytrapped')) {
+        if (target.volatiles.some((volatile) => volatile.id === 'partially-trapped')) {
           return;
         }
         const user = ctx.active(ctx.side);
         ctx.setVolatile(targetSide, {
-          id: 'partiallytrapped',
+          id: 'partially-trapped',
           handlerId: 'bind',
           turnsRemaining: 5 + ctx.rng.nextInt(2),
           sourceSide: ctx.side,
@@ -1156,7 +1156,7 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
         );
       },
       'volatile-turn-end': (ctx, event) => {
-        if (event.volatile.id !== 'partiallytrapped') return;
+        if (event.volatile.id !== 'partially-trapped') return;
         if (event.volatile.handlerId !== 'bind') return;
         const active = ctx.active(ctx.side);
         const sourceSide = event.volatile.sourceSide;
@@ -1169,7 +1169,7 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
           source.fainted ||
           source.hp <= 0
         ) {
-          ctx.removeVolatile(ctx.side, 'partiallytrapped');
+          ctx.removeVolatile(ctx.side, 'partially-trapped');
           return;
         }
         const damaged = ctx.applyDamage(
