@@ -32,6 +32,11 @@ export interface DialogueRuntimeState {
    * has read the result, with no dialogue open.
    */
   readonly autosaveTrigger?: AutosaveTrigger;
+  /**
+   * Set for a pre-battle gym script: finishing it starts this gym's trainer
+   * battle. The controller sets it only while the badge is unearned.
+   */
+  readonly battleGymId?: string;
 }
 
 /** The last-100 log is session state; it is never part of a save snapshot. */

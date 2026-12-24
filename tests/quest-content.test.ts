@@ -660,16 +660,17 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'world.heal',
       'world.field-heal',
       'world.field-task',
+      'world.gym',
       'mythical.diancie.carbink-dance',
       'mythical.diancie.diamond-storm',
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY) {
       expect(declaration.milestone).toBe('M1');
     }
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 4)) {
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 5)) {
       expect(declaration.scope).toBe('world');
     }
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(4)) {
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(5)) {
       expect(declaration.scope).toBe('mythical.diancie');
     }
 

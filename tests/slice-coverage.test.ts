@@ -757,12 +757,10 @@ describe('production slice configuration and coverage', () => {
     expectIssue(report, 'SLICE-DESIGN-MISSING', 'design/slice.json');
   });
 
-  it('resolves both authored quest roots from real content', () => {
+  it('resolves all authored slice roots from real content', () => {
     const { result, report } = runCoverage();
     expect(result.status).toBe(0);
-    expect(report.coverage.pendingRoots).toEqual([
-      { kind: 'gym', id: 'gym-hearthplain' },
-    ]);
+    expect(report.coverage.pendingRoots).toEqual([]);
   });
 
   it('reports pending slice roots and blocks them only in gate mode', () => {

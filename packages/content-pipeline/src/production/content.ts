@@ -174,6 +174,7 @@ import {
   loadServicesContent,
   validateServiceBindings,
 } from './services';
+import { loadGymsContent, validateGymBindings } from './gyms';
 import { validateStarterFacts } from './starters';
 import { deriveSliceCoverage } from './sliceCoverage';
 import {
@@ -4051,6 +4052,14 @@ function loadProductionContent(
     families.set(familyId, family);
   }
 
+  // Gyms are ordinary content families too: the roster, Boss plan, and badge
+  // are authored records resolved through the generic slice-root lookup.
+  const gyms = loadGymsContent(contentDir, families, issues);
+  counts.gyms = gyms.counts.gyms;
+  for (const [familyId, family] of gyms.families) {
+    families.set(familyId, family);
+  }
+
   let sliceCoverage: SliceCoverage | null = null;
   if (designSlice !== null) {
     const result = deriveSliceCoverage({
@@ -4085,6 +4094,7 @@ function loadProductionContent(
   }
 
   validateServiceBindings(families, issues);
+  validateGymBindings(families, issues);
 
   return {
     issues,

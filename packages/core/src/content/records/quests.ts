@@ -527,6 +527,13 @@ export const PRODUCTION_QUEST_HANDLER_REGISTRY: readonly QuestHandlerDeclaration
     allowedEffectKinds: ['setFlag', 'grantFieldAbility'],
   },
   {
+    id: 'world.gym',
+    scope: 'world',
+    milestone: 'M1',
+    allowedFlagWrites: [],
+    allowedEffectKinds: [],
+  },
+  {
     id: 'mythical.diancie.carbink-dance',
     scope: 'mythical.diancie',
     milestone: 'M1',

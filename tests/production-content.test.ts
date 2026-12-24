@@ -742,6 +742,7 @@ describe('production bundle and loader', () => {
       'form-index',
       'forms',
       'glasshouse-exhibits',
+      'gyms',
       'habitats',
       'interactions',
       'item-economy',

@@ -53,3 +53,4 @@ export * from './encounters';
 export * from './shops';
 export * from './healing';
 export * from './exploration';
+export * from './gyms';
