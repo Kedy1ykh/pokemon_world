@@ -22,7 +22,8 @@
     "content:fixture:validate": "tsx packages/content-pipeline/src/cli.ts validate-fixture",
     "build:web": "pnpm --filter @pokeworld/web build",
     "build": "pnpm run build:web && pnpm run content:build && pnpm run size:check",
-    "size:check": "tsx tools/size-check.ts --dist apps/web/dist --content .generated/content"
+    "size:check": "tsx tools/size-check.ts --dist apps/web/dist --content .generated/content",
+    "smoke:slice": "pnpm --filter @pokeworld/web smoke:slice"
   },
   "devDependencies": {
     "@pokeworld/adapters": "workspace:*",

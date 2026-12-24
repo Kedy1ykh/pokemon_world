@@ -412,6 +412,43 @@ describe('battle HUD, message stream, and log', () => {
     expect(dispatch).toHaveBeenCalledTimes(1);
   });
 
+  it('advances a message-less readout beat after the move message', async () => {
+    const state = battleState();
+    const beats = buildBattleBeats(
+      [
+        {
+          kind: 'move-used',
+          side: 'player',
+          moveId: 'move-a',
+          moveName: 'Move A',
+          message: 'Species A used Move A!',
+        },
+        {
+          kind: 'pp-spent',
+          side: 'player',
+          moveId: 'move-a',
+          pp: 9,
+          maxPp: 10,
+        },
+      ],
+      { state, content: battleContent, reducedMotion: false },
+    );
+    renderBattle(runtimeFor(state, { beats }));
+    const message = document.querySelector('[data-battle-message="true"]');
+    if (message === null) throw new Error('No battle message box.');
+    // Complete the message, finish its animation, and advance to the PP beat.
+    fireEvent.click(message);
+    fireEvent.click(message);
+    fireEvent.click(message);
+    // The PP beat has no message or animation and must not require a second
+    // decision from the player: it vanishes and the command menu appears.
+    expect(
+      await screen.findByRole('button', {
+        name: UI_STRINGS.battle.commands.fight,
+      }),
+    ).not.toBeNull();
+  });
+
   it('plays beat SFX and cries through the audio service', () => {
     const audio = recordingAudio();
     const state = battleState();
