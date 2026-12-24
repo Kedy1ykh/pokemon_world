@@ -1,4 +1,5 @@
 import type { BattleHandlerImplementation } from '../registry';
+import { BATTLE_MOVE_HANDLERS_A } from './move-a';
 
 /**
  * Slice move handler implementations are appended here by the move-handler
@@ -11,4 +12,6 @@ import type { BattleHandlerImplementation } from '../registry';
  * the implementation. The content list is the validation existence registry;
  * this list is the runtime hook registry.
  */
-export const BATTLE_MOVE_HANDLERS: readonly BattleHandlerImplementation[] = [];
+export const BATTLE_MOVE_HANDLERS: readonly BattleHandlerImplementation[] = [
+  ...BATTLE_MOVE_HANDLERS_A,
+];
