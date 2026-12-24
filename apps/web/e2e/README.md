@@ -52,10 +52,42 @@ It uses the real title/save/new-game UI, the six-starter roll (re-rolling a
 pending save by delete + new game only when no candidate can evolve in time),
 starter selection, the Archivist handoff, real keyboard movement on the
 compiled maps, visible wild encounters, catch/level/evolution flows, save,
-page reload and Continue, export, healing, shop, the Orris quest, the bike/dash
-task, the journal and the message log. Battle messages are advanced with the
-same Confirm key the game accepts, in a tight loop inside the page, to stay in
-the ten-minute budget.
+page reload and Continue, export, healing, shop, the Orris quest, Marlow's gym,
+the bike/dash task, Diancie's lead/trials/Heart-Cut confrontation, the journal
+and the message log. Battle messages are advanced with the same Confirm key
+the game accepts, in a tight loop inside the page, to stay in the ten-minute
+budget.
+
+The journey selects Mareep specifically: it learns Thunder Wave for the Diancie
+confrontation and evolves at level 15. It fights Audino in Starter Town until
+one is captured and the starter evolves, healing at the Hearthmark field point
+before every battle. Healing is deliberately free field/service healing rather
+than battle items; battle-use Potions are covered separately by #97's tests.
+
+The later steps assert persistence as they go:
+
+- Orris: all three Millrace seed crates are recovered and returned; the saved
+  money is ₽3400, the Miracle Seed is in the Bag and the quest is complete.
+- Marlow's gym: all three trainers are beaten; the saved money is ₽4400 and the
+  Hearthplain badge is present. The gym's prize message, the Orris request line
+  and the millrace-crossing line are checked in the Message Log.
+- The second shop visit spends ₽4200 on seven Great Balls, leaving ₽200.
+- Bike/dash: crank-pin, mill delivery bike and the millrace test ride set the
+  bike-dash flags and unlock the field ability.
+- Diancie: the quarry-master lead, three crack-lines, dance-marks, the three
+  ledges in bow/brace/bloom order and the three seams in the same order open
+  the Heart-Cut. A pre-Diancie export is validated before the confrontation.
+- Heart-Cut: the first engagement is retreated from with Run and the retreat
+  line (no capture) is asserted. The next engagement uses Thunder Wave,
+  weakening and Great Balls. If the low catch rate exhausts the balls, the test
+  reloads, fills the other two save slots with pending saves, imports the
+  pre-Diancie export over slot 1, Continues and re-enters the Heart-Cut, up to
+  six attempts.
+- Final export: both quests complete, every required flag, the badge and the
+  bike-dash field ability, money ₽200, the Miracle Seed, the evolved starter,
+  Diancie in its unique slot as a level-10 instance with Dex seen+caught, and
+  Done journal entries for both quests. The final Message Log must contain
+  `Gotcha! Diancie was caught!`.
 
 The exported saves are checked with the real content pipeline: the file is
 parsed with `parseSaveExport`, the snapshot invariants are re-run with
@@ -63,8 +95,28 @@ parsed with `parseSaveExport`, the snapshot invariants are re-run with
 and the journey asserts the expected flags, quest completion, rewards, field
 ability and evolved starter.
 
-Marlow's gym and Diancie are part of the M1 journey and are asserted once
-#83/#84 content is present in the integrated tree.
+## Timing and artifacts
+
+The test takes the same legal actions a player would, so it waits for real
+state rather than sleeping past a fixed animation:
+
+- `saveNow` waits for the active IndexedDB snapshot to change before an export
+  reads the slot, so an export cannot race a slow save write.
+- Entering a new map waits for the overworld Menu button (which requires
+  `world.transitioning` to be false) and lets the Phaser scene settle before
+  walking; otherwise the first movement keys can be dropped and the first
+  interaction after a transition silently misses.
+- Battle Confirm mashing yields when a message-less/readout beat has not
+  advanced instead of treating the presentation as a decision point.
+
+Downloaded exports are named `export-after-evolution.json`,
+`export-after-orris.json`, `export-after-gym.json`,
+`export-after-dance.json`, `export-before-diancie.json` and `export-final.json`
+in `.generated/smoke-results/`; the collected Message Log lines are attached as
+`journey-messages.json`. A failed run also leaves a screenshot and Playwright
+error context in the same folder. A typical pass takes roughly two to three
+minutes in the local Chrome fallback; the Playwright test timeout is ten
+minutes.
 
 ## Reproducing locally
 
@@ -79,3 +131,24 @@ pnpm smoke:slice
 The journey itself has a ten-minute test timeout. The test cleans up its
 browser context and lets Playwright stop the preview server; no real profile or
 IndexedDB data is reused between runs.
+
+For a focused stall investigation:
+
+```bash
+PW_SMOKE_DEBUG=1 \
+PW_SMOKE_MASH_ITERS=300 \
+PW_SMOKE_STALL_LIMIT=2 \
+PW_CHANNEL=chrome pnpm smoke:slice
+```
+
+`PW_SMOKE_DEBUG=1` logs step timings, battle decisions and, when a battle
+presentation stalls, the current beat and React hook/effect dependencies
+(read-only inspection of the mounted `BattleSession`). `PW_SMOKE_MASH_ITERS`
+and `PW_SMOKE_STALL_LIMIT` shorten only the debugging loop; the default values
+are what CI runs.
+
+The smoke files are not in the application `tsconfig`; Playwright transpiles
+them. The app's own battle presentation tests cover the move-message to
+readout-only beat sequence; the production Chromium journey is the browser
+regression that reproduced the original silent-beat stall and also drives the
+Confirm fallback.
