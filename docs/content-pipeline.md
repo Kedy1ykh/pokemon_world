@@ -358,13 +358,17 @@ The handler-milestone rule is: every handler the slice can reach is declared
 and implementations live with the code-owned handler registry in
 `packages/core/src/content/handlers/`; the per-family `*-implementations.ts`
 existence lists are what coverage reads. A declaration or test fixture alone
-never counts as an implementation. The M1 suite includes positive derivations
-and negative fixtures for each gate-mode code (`tests/slice-coverage.test.ts`).
+never counts as an implementation. An authored item-design record may carry
+`battleUse: true`; those ids resolve a runtime `use-item` handler keyed by the
+item id, so they join item handler coverage even when the item's held behavior
+is inert. The marker is content data, not a code list. The M1 suite includes
+positive derivations and negative fixtures for each gate-mode code
+(`tests/slice-coverage.test.ts`).
 
 At the final M1 content snapshot the gate is fully green with `pendingRoots:
-[]`: the authored slice has 2 quests, 9 map sources, 35 wild entries, and the
-27-species starter subset. All 216 reachable handlers (122 move / 68 ability /
-26 item) are declared `M1` and implemented. See
+[]`: the authored slice has 2 quests, 9 map sources, 35 wild entries, 41 slice
+items, and the 27-species starter subset. All 231 reachable handlers (122
+move / 68 ability / 41 item) are declared `M1` and implemented. See
 [m1-gate.md](m1-gate.md) for the current gate status and the human
 prerequisites.
 
@@ -626,7 +630,7 @@ content records, budgets, references, and the derived journal, not taste.
 - `@pokeworld/core` may import only `zod`; `@pokeworld/application` may import only the core. Neither may use DOM, IndexedDB, Node built-ins, or network globals. `pnpm arch:check` enforces this, together with the inward package dependency matrix.
 - Adapters and the content pipeline are the only layers that touch environment I/O. The web shell is the only Vite entry.
 - `pnpm validate`, `pnpm slice:coverage`, `pnpm test`, `pnpm typecheck`, `pnpm build`, and `pnpm size:check` never fetch upstream content.
-- PR CI performs the frozen install and Playwright Chromium download in setup only. Gate steps run with package fetching disabled: typecheck, architecture check, the strict M1 validation, slice coverage, tests, production build, deterministic size checks, and the production Chromium slice smoke (#95) against the built app with real IndexedDB and content.
+- PR CI performs the frozen install and Playwright Chromium download in setup only. Gate steps run with package fetching disabled: typecheck, architecture check, the strict M1 validation, slice coverage, tests, production build, deterministic size checks, and the production Chromium slice smoke (#95) against the built app with real IndexedDB and content. The smoke self-serves `vite preview` on 127.0.0.1:4173, requires the prior build, and has no separate CI server step; CI uses bundled Chromium, while a local machine without it falls back to system Chrome (documented in `apps/web/e2e/README.md`).
 - Accepted deterministic budgets: production app shell ≤ 600 KB gzip (614,400 bytes), boot content ≤ 1 MB gzip, each runtime map chunk ≤ 1 MB gzip, and the first-build audio package ≤ 20 MB raw; the Phaser no-physics guard must also pass. `pnpm size:check` reports all checks against `.generated/content` in one stable JSON report.
 
 ## M1 to M2 handoff

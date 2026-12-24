@@ -16,15 +16,16 @@ a second content source or a slice-only save format. See
 
 At the final M1 content state, `pnpm slice:coverage` reports zero pending
 roots: two quests (Orris and Diancie), nine map sources, the 35 Hearthplain
-wild entries, the configured 27-species starter subset, and 216
-slice-reachable handlers (122 move / 68 ability / 26 item), all declared `M1`
-and implemented.
+wild entries, the configured 27-species starter subset, 41 slice items, and
+231 slice-reachable handlers (122 move / 68 ability / 41 item), all declared
+`M1` and implemented.
 
 The human-owned slice art pack (#85), first-build audio pack (#86), and
 authoring-velocity checkpoint (#87) are still outstanding prerequisites. The
 asset manifest currently uses clearly marked placeholders; no art or audio
-provenance is fabricated. The M1 milestone is not closed until those
-prerequisites land and the full gate is green.
+provenance is fabricated. The code/content gate and the production Chromium
+smoke are green; the M1 milestone is not closed until those human
+prerequisites land.
 
 ## The slice at a glance
 
@@ -96,7 +97,7 @@ requires the matching Playwright Chromium browser before the smoke runs.
 | `pnpm test` | Vitest suite at the pipeline, headless-rule, save-service, adapter, and UI seams. |
 | `pnpm build` | Builds the production web shell, builds the production content bundle, and runs the deterministic size checks. |
 | `pnpm size:check` | Deterministic budgets: app shell ≤ 600 KB gzip (614,400 bytes), boot content ≤ 1 MB gzip, each runtime map chunk ≤ 1 MB gzip, first-build audio ≤ 20 MB raw, and the Phaser no-physics guard (`SIZE-PHASER-PHYSICS`). |
-| `pnpm smoke:slice` | Production-build Chromium slice journey supplied by #95. It needs a prior production build and starts/cleans up its own local preview server; CI runs it after `pnpm build`. |
+| `pnpm smoke:slice` | Production-build Chromium slice journey. It needs a prior production build and starts/cleans up its own local preview server, using the real app, IndexedDB, and content. CI installs bundled Chromium in setup; on a machine without it, the journey falls back to system Chrome (`PW_CHANNEL=chrome`). See [apps/web/e2e/README.md](apps/web/e2e/README.md). |
 | `pnpm data:fetch` | The **only** network command: downloads the locked PokeAPI/Showdown files into `.cache/upstream/` and verifies every SHA-256. |
 | `pnpm data:import` | Offline: verifies the snapshot cache against the lock and writes canonical families, crosswalks, and the rejection report. |
 | `pnpm content:build` | Offline: validates and writes `.generated/content/` (manifest, content-addressed chunks, copied assets, generated credits). |
