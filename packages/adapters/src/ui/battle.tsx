@@ -528,7 +528,15 @@ function BattleSession({
       advance();
       return;
     }
-    if (!animationDone) setAnimationDone(true);
+    // A readout-only beat (PP spent, an untyped stat readout, ...) has no
+    // message to complete. Its silent auto-advance is the default path, but
+    // Confirm/Space/click must still move the presentation forward once the
+    // animation/hold is done instead of being swallowed.
+    if (!animationDone) {
+      setAnimationDone(true);
+      return;
+    }
+    advance();
   };
 
   useEffect(() => {
