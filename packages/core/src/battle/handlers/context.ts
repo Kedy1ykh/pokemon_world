@@ -32,11 +32,18 @@ export interface HandlerHealOptions {
 export interface HandlerStatusOptions {
   partyIndex?: number;
   sourceSide?: BattleSideId;
+  /** Move that caused the status, for side effects such as Safeguard. */
+  sourceMoveId?: string;
 }
 
 export interface HandlerStageOptions {
   partyIndex?: number;
   sourceSide?: BattleSideId;
+  /**
+   * Stable id of the effect that caused the stage change, e.g. `intimidate`.
+   * Abilities use it to distinguish Intimidate from other stat drops.
+   */
+  effectId?: string;
   silent?: boolean;
 }
 
@@ -144,13 +151,38 @@ export interface BattleHandlerContext {
       turnsRemaining: number;
       data?: number;
       sourceSide?: BattleSideId;
+      sourceInstanceId?: string;
     },
   ): void;
   removeSideEffect(side: BattleSideId, id: string): boolean;
 
-  requestSelfSwitch(side: BattleSideId, options?: { transfer?: boolean }): void;
+  requestSelfSwitch(
+    side: BattleSideId,
+    options?: {
+      transfer?: boolean;
+      /** Restricts a transfer to these volatile ids, without stat stages. */
+      transferVolatileIds?: readonly string[];
+    },
+  ): void;
   forceTargetSwitch(): void;
   suppressTargetAbility(): void;
+
+  /** Locks the active combatant into a multi-turn move for future turns. */
+  setMoveLock(moveId: string, turnsRemaining: number): void;
+  /** Ends a multi-turn move lock early. */
+  clearMoveLock(): void;
+  /** Runs the secondary-effect gates and rolls `chance` percent. */
+  trySecondary(chance: number): boolean;
+  /**
+   * Resolves a delayed move hit as if sourced by a specific combatant,
+   * without PP, move-use narration, accuracy, or immunity checks.
+   */
+  resolveDelayedMoveDamage(
+    sourceSide: BattleSideId,
+    sourceInstanceId: string,
+    targetSide: BattleSideId,
+    moveId: string,
+  ): MoveDamageResult | null;
 
   activateAbility(side: BattleSideId, message: string): void;
   activateItem(side: BattleSideId, message: string): void;
