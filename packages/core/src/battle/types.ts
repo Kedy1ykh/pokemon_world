@@ -88,6 +88,8 @@ export interface VolatileCondition {
 export interface SideFieldEffect {
   id: string;
   handlerId: string;
+  /** Handler family that owns the effect; move handlers when omitted. */
+  handlerKind?: HandlerKind;
   turnsRemaining: number;
   data?: number;
   sourceSide?: BattleSideId;
@@ -684,6 +686,7 @@ export interface BagItemUsedEvent {
   readonly itemId: string;
   readonly itemName: string;
   readonly targetPartyIndex?: number;
+  readonly consumed: boolean;
   readonly message: string;
 }
 

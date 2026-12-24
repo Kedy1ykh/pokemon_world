@@ -15,6 +15,11 @@ export {
   type BattleRewardSessionState,
 } from './battle-end';
 export {
+  consumeUsedBagItem,
+  type BattleItemConsumeFailure,
+  type BattleItemConsumeResult,
+} from './battle-items';
+export {
   consumeThrownBall,
   markObservedSpecies,
   type CaptureMutationFailure,

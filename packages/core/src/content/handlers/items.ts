@@ -5,10 +5,11 @@ import {
 } from './registry';
 
 /**
- * Declared item handlers: the 204 held items and the 23 ball catch handlers.
- * Slice-reachable handlers are staged M1 and the rest stay M2. Behavior lands
- * with the slice rules in M1 and the full rule set in M2; M0 only fixes the
- * contract and the declaration.
+ * Declared item handlers: the 204 held items, the 23 ball catch handlers, and
+ * the Battle Bag use-item handlers keyed by item id. Slice-reachable handlers
+ * are staged M1 and the rest stay M2. Behavior lands with the slice rules in
+ * M1 and the full rule set in M2; M0 only fixes the contract and the
+ * declaration.
  */
 const ITEM_HANDLER_MILESTONES = {
   'ability-shield': 'M2',
@@ -18,9 +19,11 @@ const ITEM_HANDLER_MILESTONES = {
   'adrenaline-orb': 'M2',
   'aguav-berry': 'M2',
   'air-balloon': 'M2',
+  'antidote': 'M1',
   'apicot-berry': 'M2',
   'aspear-berry': 'M2',
   'assault-vest': 'M2',
+  'awakening': 'M1',
   'babiri-berry': 'M2',
   'beast-ball': 'M1',
   'big-root': 'M2',
@@ -33,6 +36,7 @@ const ITEM_HANDLER_MILESTONES = {
   'bright-powder': 'M2',
   'bug-memory': 'M2',
   'burn-drive': 'M2',
+  'burn-heal': 'M1',
   'cell-battery': 'M2',
   'charcoal': 'M2',
   'charti-berry': 'M2',
@@ -55,6 +59,7 @@ const ITEM_HANDLER_MILESTONES = {
   'deep-sea-scale': 'M2',
   'deep-sea-tooth': 'M2',
   'destiny-knot': 'M2',
+  'dire-hit': 'M1',
   'dive-ball': 'M1',
   'douse-drive': 'M2',
   'draco-plate': 'M2',
@@ -94,6 +99,7 @@ const ITEM_HANDLER_MILESTONES = {
   'griseous-core': 'M2',
   'griseous-orb': 'M2',
   'ground-memory': 'M2',
+  'guard-spec': 'M1',
   'haban-berry': 'M2',
   'hard-stone': 'M2',
   'heal-ball': 'M1',
@@ -102,6 +108,7 @@ const ITEM_HANDLER_MILESTONES = {
   'heavy-ball': 'M1',
   'heavy-duty-boots': 'M2',
   'iapapa-berry': 'M2',
+  'ice-heal': 'M1',
   'ice-memory': 'M2',
   'icicle-plate': 'M2',
   'icy-rock': 'M2',
@@ -155,6 +162,7 @@ const ITEM_HANDLER_MILESTONES = {
   'occa-berry': 'M2',
   'old-stick': 'M2',
   'oran-berry': 'M1',
+  'paralyze-heal': 'M1',
   'passho-berry': 'M2',
   'payapa-berry': 'M2',
   'pecha-berry': 'M2',
@@ -164,6 +172,7 @@ const ITEM_HANDLER_MILESTONES = {
   'poison-barb': 'M2',
   'poison-memory': 'M2',
   'poke-ball': 'M1',
+  'potion': 'M1',
   'power-anklet': 'M2',
   'power-band': 'M2',
   'power-belt': 'M2',
@@ -217,6 +226,7 @@ const ITEM_HANDLER_MILESTONES = {
   'stick': 'M2',
   'sticky-barb': 'M2',
   'stone-plate': 'M2',
+  'super-potion': 'M1',
   'tanga-berry': 'M2',
   'terrain-extender': 'M2',
   'thick-club': 'M2',
@@ -235,6 +245,12 @@ const ITEM_HANDLER_MILESTONES = {
   'wide-lens': 'M2',
   'wiki-berry': 'M2',
   'wise-glasses': 'M2',
+  'x-accuracy': 'M1',
+  'x-attack': 'M1',
+  'x-defense': 'M1',
+  'x-sp-atk': 'M1',
+  'x-sp-def': 'M1',
+  'x-speed': 'M1',
   'yache-berry': 'M2',
   'zap-plate': 'M2',
   'zoom-lens': 'M2',

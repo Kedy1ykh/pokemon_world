@@ -330,6 +330,7 @@ function derive(options: {
   implementations?: readonly HandlerImplementation[];
   slice?: SliceDesign;
   selection?: StarterSelectionConfig | null;
+  battleUseItemIds?: readonly string[];
   gate?: boolean;
 } = {}) {
   return deriveSliceCoverage({
@@ -346,6 +347,9 @@ function derive(options: {
     handlerImplementationRegistry: createHandlerImplementationRegistry(
       options.implementations ?? [],
     ),
+    ...(options.battleUseItemIds === undefined
+      ? {}
+      : { battleUseItemIds: new Set(options.battleUseItemIds) }),
     gate: options.gate ?? false,
   });
 }
@@ -523,6 +527,47 @@ describe('slice coverage derivation', () => {
     );
   });
 
+  it('includes authored battle-use items in item handler coverage and the gate', () => {
+    const reported = derive({ battleUseItemIds: ['potion'] });
+    expect(reported.coverage.handlers.item.entries).toEqual([
+      { entryId: 'gym-item', handlerId: 'gym-item' },
+      { entryId: 'poke-ball', handlerId: 'poke-ball' },
+      { entryId: 'potion', handlerId: 'potion' },
+      { entryId: 'reward-seed', handlerId: 'reward-seed' },
+    ]);
+    expect(reported.coverage.handlers.item.undeclared).toEqual(['potion']);
+    expect(reported.coverage.handlers.item.unimplemented).toContain('potion');
+
+    const gate = derive({ battleUseItemIds: ['potion'], gate: true });
+    expect(gate.issues).toContainEqual(
+      expect.objectContaining({
+        code: 'SLICE-HANDLER-UNDECLARED',
+        location: 'slice.handler.item.potion',
+      }),
+    );
+    expect(gate.issues).toContainEqual(
+      expect.objectContaining({
+        code: 'SLICE-HANDLER-UNIMPLEMENTED',
+        location: 'slice.handler.item.potion',
+      }),
+    );
+
+    const staged = derive({
+      battleUseItemIds: ['potion'],
+      gate: true,
+      declarations: [
+        ...BASE_DECLARATIONS,
+        { kind: 'item', handlerId: 'potion', milestone: 'M1' },
+      ],
+      implementations: [
+        ...BASE_IMPLEMENTATIONS,
+        { kind: 'item', handlerId: 'potion' },
+      ],
+    });
+    expect(staged.issues).toEqual([]);
+    expect(staged.coverage.handlers.item.implemented).toContain('potion');
+  });
+
   it('reports a reachable handler with no declaration', () => {
     const declarations = BASE_DECLARATIONS.filter(
       (declaration) =>
@@ -673,8 +718,25 @@ describe('production slice configuration and coverage', () => {
       expect.arrayContaining([
         { entryId: 'poke-ball', handlerId: 'poke-ball' },
         { entryId: 'miracle-seed', handlerId: 'miracle-seed' },
+        { entryId: 'potion', handlerId: 'potion' },
+        { entryId: 'super-potion', handlerId: 'super-potion' },
+        { entryId: 'antidote', handlerId: 'antidote' },
+        { entryId: 'awakening', handlerId: 'awakening' },
+        { entryId: 'burn-heal', handlerId: 'burn-heal' },
+        { entryId: 'ice-heal', handlerId: 'ice-heal' },
+        { entryId: 'paralyze-heal', handlerId: 'paralyze-heal' },
+        { entryId: 'dire-hit', handlerId: 'dire-hit' },
+        { entryId: 'guard-spec', handlerId: 'guard-spec' },
+        { entryId: 'x-accuracy', handlerId: 'x-accuracy' },
+        { entryId: 'x-attack', handlerId: 'x-attack' },
+        { entryId: 'x-defense', handlerId: 'x-defense' },
+        { entryId: 'x-sp-atk', handlerId: 'x-sp-atk' },
+        { entryId: 'x-sp-def', handlerId: 'x-sp-def' },
+        { entryId: 'x-speed', handlerId: 'x-speed' },
       ]),
     );
+    expect(coverage.counts.itemHandlers).toBe(41);
+    expect(coverage.handlers.item.unimplemented).toEqual([]);
 
     const sliceConfig = readJson(
       path.join(productionContentPath, 'design/slice.json'),
@@ -824,6 +886,46 @@ describe('production slice configuration and coverage', () => {
       JSON.parse(gate.stdout),
       'SLICE-HANDLER-MILESTONE',
       'slice.handler.move.fire-spin',
+    );
+  });
+
+  it('blocks a slice-reachable battle-use item with no handler or implementation', () => {
+    const contentDir = copyProductionContent();
+    editJson(path.join(contentDir, 'design/slice.json'), (value) => {
+      value.starterKitItemIds.push('hyper-potion');
+    });
+
+    const coverageResult = runCli('coverage-slice', [
+      '--content-dir',
+      contentDir,
+    ]);
+    expect(coverageResult.status).toBe(0);
+    const coverage = JSON.parse(coverageResult.stdout);
+    expect(coverage.coverage.itemIds).toContain('hyper-potion');
+    expect(coverage.coverage.handlers.item.entries).toContainEqual({
+      entryId: 'hyper-potion',
+      handlerId: 'hyper-potion',
+    });
+    expect(coverage.coverage.handlers.item.undeclared).toContain(
+      'hyper-potion',
+    );
+    expect(coverage.coverage.handlers.item.unimplemented).toContain(
+      'hyper-potion',
+    );
+
+    const validate = runCli('validate', ['--content-dir', contentDir]);
+    expect(validate.status).toBe(0);
+
+    const gate = runCli('validate', [
+      '--content-dir',
+      contentDir,
+      '--m1-gate',
+    ]);
+    expect(gate.status).toBe(1);
+    expectIssue(
+      JSON.parse(gate.stdout),
+      'SLICE-HANDLER-UNDECLARED',
+      'slice.handler.item.hyper-potion',
     );
   });
 });

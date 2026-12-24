@@ -37,7 +37,10 @@ import type { FamilyRecords } from './familyRecords';
  * reward ids) are resolved against authored content. Reachability then follows
  * only content facts: wild appearances, starter selection, learnsets,
  * abilities, evolution outcomes gated by obtainable items and conditions,
- * form-change/battle-form rules, item roots, and the 23-ball catch family.
+ * form-change/battle-form rules, item roots, the 23-ball catch family, and
+ * items whose authored design marker declares Battle Bag use. A marked item
+ * resolves a runtime `use-item` handler keyed by its item id even when its
+ * held-item behavior is inert.
  *
  * Root records authored by later tickets are picked up automatically when a
  * family record carries one of the configured root ids. Facts are read from
@@ -57,6 +60,12 @@ export interface SliceCoverageInput {
   formDesignRules?: readonly FormDesignRule[] | null;
   handlerRegistry: HandlerRegistry;
   handlerImplementationRegistry: HandlerImplementationRegistry;
+  /**
+   * Item ids whose authored content declares Battle Bag use. These items
+   * resolve a runtime `use-item` handler keyed by the item id, so they join
+   * item handler coverage even though their held-item behavior stays inert.
+   */
+  battleUseItemIds?: ReadonlySet<string>;
   gate: boolean;
 }
 
@@ -339,6 +348,7 @@ function abilityHandlerEntries(
 function itemHandlerEntries(
   itemIds: readonly string[],
   items: Record<string, RawRecord>,
+  battleUseItemIds: ReadonlySet<string>,
 ): SliceHandlerEntry[] {
   const entries: SliceHandlerEntry[] = [];
   for (const itemId of itemIds) {
@@ -353,6 +363,9 @@ function itemHandlerEntries(
     if (isRecord(ball)) {
       const handlerId = ball['handlerId'];
       if (typeof handlerId === 'string') entries.push({ entryId: itemId, handlerId });
+    }
+    if (battleUseItemIds.has(itemId)) {
+      entries.push({ entryId: itemId, handlerId: itemId });
     }
   }
   return dedupeHandlerEntries(entries);
@@ -408,6 +421,7 @@ export function deriveSliceCoverage(input: SliceCoverageInput): SliceCoverageRes
     formDesignRules,
     handlerRegistry,
     handlerImplementationRegistry,
+    battleUseItemIds = new Set<string>(),
     gate,
   } = input;
 
@@ -665,7 +679,7 @@ export function deriveSliceCoverage(input: SliceCoverageInput): SliceCoverageRes
     ),
     item: summarizeHandlerFamily(
       'item',
-      itemHandlerEntries(itemIds, known.items),
+      itemHandlerEntries(itemIds, known.items, battleUseItemIds),
       handlerRegistry,
       handlerImplementationRegistry,
     ),

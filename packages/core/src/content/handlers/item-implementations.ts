@@ -1,18 +1,25 @@
 /**
- * Item and ball handler ids with a working implementation. Slice item and
- * ball handler tickets append every slice-reachable handler here after its
- * behavior and tests land; non-slice items stay M2.
+ * Item, ball, and Battle Bag use-item handler ids with a working
+ * implementation. Slice item and ball handler tickets append every
+ * slice-reachable handler here after its behavior and tests land; non-slice
+ * items stay M2.
  */
 export const ITEM_HANDLER_IMPLEMENTATIONS: readonly string[] = [
+  'antidote',
+  'awakening',
   'beast-ball',
+  'burn-heal',
+  'dire-hit',
   'dive-ball',
   'dream-ball',
   'dusk-ball',
   'fast-ball',
   'friend-ball',
   'great-ball',
+  'guard-spec',
   'heal-ball',
   'heavy-ball',
+  'ice-heal',
   'level-ball',
   'love-ball',
   'lure-ball',
@@ -23,11 +30,20 @@ export const ITEM_HANDLER_IMPLEMENTATIONS: readonly string[] = [
   'nest-ball',
   'net-ball',
   'oran-berry',
+  'paralyze-heal',
   'poke-ball',
+  'potion',
   'premier-ball',
   'quick-ball',
   'repeat-ball',
   'silk-scarf',
+  'super-potion',
   'timer-ball',
   'ultra-ball',
+  'x-accuracy',
+  'x-attack',
+  'x-defense',
+  'x-sp-atk',
+  'x-sp-def',
+  'x-speed',
 ];
