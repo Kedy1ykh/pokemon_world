@@ -368,6 +368,12 @@ export const flagDeclarationSchema = z.strictObject({
   owner: z.union([z.literal('world'), questIdSchema]),
   initial: z.boolean(),
   group: groupIdSchema.optional(),
+  /**
+   * True for rest-refreshed rematch facts (ordinary trainers and similar).
+   * Resting at a healing point clears these world flags; every other flag is
+   * monotonic. Trainers (#83) opt in here instead of hardcoding their ids.
+   */
+  refreshOnRest: z.boolean().optional(),
 });
 export type FlagDeclaration = z.infer<typeof flagDeclarationSchema>;
 
@@ -481,5 +487,43 @@ export type QuestHandlerDeclaration = z.infer<typeof questHandlerDeclarationSche
 export const questHandlerRegistrySchema = z.array(questHandlerDeclarationSchema);
 export type QuestHandlerRegistry = z.infer<typeof questHandlerRegistrySchema>;
 
-/** Code-owned production quest handler registry. M0 registers no handlers. */
-export const PRODUCTION_QUEST_HANDLER_REGISTRY: readonly QuestHandlerDeclaration[] = [];
+/**
+ * Code-owned production handler registry.
+ *
+ * The world-scoped handlers below are the slice's field-service seams: their
+ * ids are stable, their behaviour is generic, and content supplies every
+ * concrete binding (which shop, which heal point, which field task). A handler
+ * never writes a save section directly: it returns effects through the shared
+ * effect path or opens a service screen. Quest-scoped handlers (Orris,
+ * Diancie, Marlow) are added by their owning tickets.
+ */
+export const PRODUCTION_QUEST_HANDLER_REGISTRY: readonly QuestHandlerDeclaration[] = [
+  {
+    id: 'world.shop',
+    scope: 'world',
+    milestone: 'M1',
+    allowedFlagWrites: [],
+    allowedEffectKinds: [],
+  },
+  {
+    id: 'world.heal',
+    scope: 'world',
+    milestone: 'M1',
+    allowedFlagWrites: [],
+    allowedEffectKinds: [],
+  },
+  {
+    id: 'world.field-heal',
+    scope: 'world',
+    milestone: 'M1',
+    allowedFlagWrites: [],
+    allowedEffectKinds: [],
+  },
+  {
+    id: 'world.field-task',
+    scope: 'world',
+    milestone: 'M1',
+    allowedFlagWrites: [],
+    allowedEffectKinds: ['setFlag', 'grantFieldAbility'],
+  },
+];

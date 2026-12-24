@@ -13,6 +13,7 @@ import { BOOT_BUDGET_GZIP_BYTES, runSizeCheck } from '../tools/size-check';
 import {
   chunkFile,
   cleanupTempDirs,
+  copyProductionContentWithoutServices,
   makeTempDir,
   productionContentPath as productionContent,
   readJson,
@@ -455,7 +456,7 @@ describe('accepted boot and lazy partition', () => {
     const questOutDir = makeTempDir();
     const built = runCli('build-content', [
       '--content-dir',
-      productionContent,
+      copyProductionContentWithoutServices(),
       '--quests-dir',
       questCorpus,
       '--out',

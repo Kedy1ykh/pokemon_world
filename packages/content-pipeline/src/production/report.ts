@@ -82,6 +82,9 @@ export interface ProductionCounts {
   slicePendingRoots?: number;
   assets?: number;
   maps?: number;
+  shops?: number;
+  fieldTasks?: number;
+  worldIndexMaps?: number;
 }
 
 export interface ProductionReport extends ValidationReport {

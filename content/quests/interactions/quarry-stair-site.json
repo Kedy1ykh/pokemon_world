@@ -2,8 +2,11 @@
   "id": "quarry-stair-site",
   "target": {
     "kind": "site",
-    "site": { "zoneId": "hearthplain", "subAreaId": "quarry-stair" }
+    "site": {
+      "zoneId": "hearthplain",
+      "subAreaId": "quarry-stair"
+    }
   },
-  "event": "interact",
+  "event": "enter",
   "scriptId": "quarry-stair-site-script"
 }

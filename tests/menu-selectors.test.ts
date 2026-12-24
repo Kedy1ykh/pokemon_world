@@ -60,6 +60,14 @@ function overworldState(
       anchorId: 'town-start',
       player: TOWN_START,
       transitioning: false,
+      spawns: {
+        mapId: 'test-town',
+        timePhase: 'day',
+        weather: 'clear',
+        spawns: [],
+        defeatedSpawnIds: [],
+      },
+      fastTravelDisabledReason: null,
     },
     ...overrides,
   };
@@ -84,14 +92,17 @@ describe('pause and save availability', () => {
     }
   });
 
-  it('keeps Map and Journal disabled until their seams flip, while the Message Log is live from M1-05', () => {
+  it('enables Map and Message Log while Journal waits for its seam', () => {
     const state = overworldState();
     const entries = selectPauseEntries(state);
-    for (const id of ['map', 'journal'] as const) {
-      const entry = entries.find((candidate) => candidate.id === id)!;
-      expect(entry.available).toBe(false);
-      expect(entry.reason).toBe('feature-unavailable');
-    }
+    expect(entries.find((entry) => entry.id === 'map')).toEqual({
+      id: 'map',
+      available: true,
+      reason: null,
+    });
+    const journal = entries.find((candidate) => candidate.id === 'journal')!;
+    expect(journal.available).toBe(false);
+    expect(journal.reason).toBe('feature-unavailable');
     expect(entries.find((entry) => entry.id === 'message-log')).toEqual({
       id: 'message-log',
       available: true,

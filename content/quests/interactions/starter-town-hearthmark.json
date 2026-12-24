@@ -3,8 +3,11 @@
   "target": {
     "kind": "object",
     "objectId": "cracked-hearthmark",
-    "site": { "zoneId": "hearthplain", "subAreaId": "starter-town" }
+    "site": {
+      "zoneId": "hearthplain",
+      "subAreaId": "starter-town"
+    }
   },
-  "event": "interact",
+  "event": "enter",
   "scriptId": "hearthmark-examine-script"
 }

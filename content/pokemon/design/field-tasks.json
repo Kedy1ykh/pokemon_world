@@ -1,0 +1,46 @@
+{
+  "family": "field-tasks",
+  "schemaVersion": 1,
+  "records": [
+    {
+      "id": "bike-dash",
+      "name": "Marlow's Delivery Bike",
+      "description": "Find the crank-pin at the flower-meadow edge, refit the mill delivery bike, and test-ride the millrace crossing.",
+      "zoneId": "hearthplain",
+      "fieldAbility": "bike-dash",
+      "steps": [
+        {
+          "id": "crank-pin",
+          "title": "Find the crank-pin",
+          "zoneId": "hearthplain",
+          "subAreaId": "millrace-run",
+          "objectId": "bike-crank-pin",
+          "flag": "world.bike-dash.crank-pin",
+          "scriptId": "bike-dash-crank-pin-script",
+          "autosaveTrigger": "key-item-pickup"
+        },
+        {
+          "id": "mill-refit",
+          "title": "Refit the delivery bike",
+          "zoneId": "hearthplain",
+          "subAreaId": "millrace-run",
+          "objectId": "delivery-bike",
+          "flag": "world.bike-dash.refit",
+          "scriptId": "bike-dash-mill-refit-script",
+          "autosaveTrigger": "key-item-pickup"
+        },
+        {
+          "id": "test-ride",
+          "title": "Test-ride the millrace crossing",
+          "zoneId": "hearthplain",
+          "subAreaId": "millrace-run",
+          "objectId": "millrace-crossing",
+          "flag": "world.bike-dash.complete",
+          "grantsFieldAbility": "bike-dash",
+          "scriptId": "bike-dash-test-ride-script",
+          "autosaveTrigger": "key-item-pickup"
+        }
+      ]
+    }
+  ]
+}

@@ -14,7 +14,8 @@ import {
 } from '@pokeworld/core';
 import {
   cleanupTempDirs,
-  copyProductionContent,
+  copyProductionContentWithoutQuests,
+  copyProductionContentWithoutServices,
   editJson,
   expectIssue,
   makeTempDir,
@@ -37,7 +38,7 @@ function copyQuestCorpus(): string {
 function validateCorpus(dir: string) {
   return runCli('validate', [
     '--content-dir',
-    productionContent,
+    copyProductionContentWithoutServices(),
     '--quests-dir',
     dir,
   ]);
@@ -45,9 +46,10 @@ function validateCorpus(dir: string) {
 
 describe('quest content family registration', () => {
   it('validates an empty quest corpus and adds no quest boot chunk', () => {
-    // A production copy without its sibling content/quests directory is the
-    // valid empty-corpus shape; M0's no-corpus contract still holds.
-    const emptyCorpusContent = copyProductionContent();
+    // A production copy without its sibling content/quests directory (and
+    // without field services that bind to that corpus) is the valid
+    // empty-corpus shape; M0's no-corpus contract still holds.
+    const emptyCorpusContent = copyProductionContentWithoutQuests();
     const validated = runCli('validate', ['--content-dir', emptyCorpusContent]);
     expect(validated.status).toBe(0);
     const report = JSON.parse(validated.stdout);
@@ -103,6 +105,7 @@ describe('quest content family registration', () => {
       'unique-species',
       'variant-forms',
       'wild-entries',
+      'world-index',
       'zone-appearances',
       'zones',
     ]);
@@ -144,10 +147,10 @@ describe('quest content family registration', () => {
       counts: {
         quests: 0,
         cast: 9,
-        flags: 2,
-        dialogue: 12,
+        flags: 6,
+        dialogue: 20,
         discoveries: 0,
-        interactions: 12,
+        interactions: 21,
       },
     });
   });
@@ -238,7 +241,7 @@ describe('quest content family registration', () => {
   it('validates the small quest fixture corpus against the merged content', () => {
     const result = runCli('validate', [
       '--content-dir',
-      productionContent,
+      copyProductionContentWithoutServices(),
       '--quests-dir',
       questCorpus,
     ]);
@@ -263,7 +266,7 @@ describe('quest content family registration', () => {
     const outDir = makeTempDir();
     const built = runCli('build-content', [
       '--content-dir',
-      productionContent,
+      copyProductionContentWithoutServices(),
       '--quests-dir',
       questCorpus,
       '--out',
@@ -308,6 +311,7 @@ describe('quest content family registration', () => {
       'unique-species',
       'variant-forms',
       'wild-entries',
+      'world-index',
       'zone-appearances',
       'zones',
     ]);
@@ -357,7 +361,7 @@ describe('quest content family registration', () => {
     const secondOut = makeTempDir();
     const args = [
       '--content-dir',
-      productionContent,
+      copyProductionContentWithoutServices(),
       '--quests-dir',
       questCorpus,
     ];
@@ -625,8 +629,14 @@ describe('quest blocking codes', () => {
 });
 
 describe('quest handler registration and corpus-scale scaffolding', () => {
-  it('keeps the production handler registry empty and resolves test-only handlers', () => {
-    expect(PRODUCTION_QUEST_HANDLER_REGISTRY).toEqual([]);
+  it('registers the world field-service handlers and resolves test-only handlers', () => {
+    expect(
+      PRODUCTION_QUEST_HANDLER_REGISTRY.map((declaration) => declaration.id),
+    ).toEqual(['world.shop', 'world.heal', 'world.field-heal', 'world.field-task']);
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY) {
+      expect(declaration.scope).toBe('world');
+      expect(declaration.milestone).toBe('M1');
+    }
 
     const dir = copyQuestCorpus();
     editJson(path.join(dir, 'quests/side.fixture-lost-lamp.json'), (value) => {

@@ -1,10 +1,9 @@
 {
   "id": "starter-town-shop",
   "target": {
-    "kind": "object",
-    "objectId": "starter-town-shop",
-    "site": { "zoneId": "hearthplain", "subAreaId": "starter-town" }
+    "kind": "npc",
+    "castId": "shopkeeper"
   },
   "event": "interact",
-  "scriptId": "starter-town-shop-script"
+  "handlerId": "world.shop"
 }

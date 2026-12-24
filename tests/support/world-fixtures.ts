@@ -1,11 +1,15 @@
 import {
   mapIndexRecordSchema,
   runtimeMapSchema,
+  worldIndexRecordSchema,
   type MapIndexRecord,
   type MapPlayerPosition,
   type RuntimeMapObject,
   type RuntimeMapRecord,
   type RuntimeMapSpawn,
+  type WildEntryRecord,
+  type WorldIndexRecord,
+  type ZoneAppearanceRecord,
   type ZoneRecord,
 } from '@pokeworld/core';
 import {
@@ -256,6 +260,8 @@ export function testWorld(
   options: {
     readonly startMapId?: string;
     readonly maps?: readonly RuntimeMapRecord[];
+    readonly appearances?: readonly ZoneAppearanceRecord[];
+    readonly entries?: readonly WildEntryRecord[];
   } = {},
 ): TestWorld {
   const maps: Record<string, RuntimeMapRecord> = {};
@@ -283,6 +289,41 @@ export function testWorld(
     indexByMapId[map.id] = index;
     mapIdByLocation[locationKey(map.zoneId, map.subAreaId)] = map.id;
   }
+  const worldIndexByMapId: Record<string, WorldIndexRecord> = {};
+  for (const map of Object.values(maps)) {
+    worldIndexByMapId[map.id] = worldIndexRecordSchema.parse({
+      schemaVersion: 1,
+      id: map.id,
+      zoneId: map.zoneId,
+      subAreaId: map.subAreaId,
+      name: map.name,
+      environment: map.environment,
+      width: map.width,
+      height: map.height,
+      tileWidth: map.tileWidth,
+      tileHeight: map.tileHeight,
+      fastTravel: 'allowed',
+      sites: map.objects
+        .filter((object) => object.kind === 'site')
+        .map((object) => ({
+          id: object.id,
+          siteKind: object.siteKind,
+          category:
+            object.siteKind === 'waypoint'
+              ? 'waypoint'
+              : object.siteKind === 'lair'
+                ? 'lair'
+                : object.siteKind === 'healing-service' ||
+                    object.siteKind === 'healing-point' ||
+                    object.siteKind === 'field-healing-point'
+                  ? 'healing'
+                  : 'poi',
+          label: object.label,
+          tileX: Math.floor(object.x / map.tileWidth),
+          tileY: Math.floor(object.y / map.tileHeight),
+        })),
+    });
+  }
   const start = options.startMapId ?? 'test-town';
   const startIndex = indexByMapId[start];
   const catalog: WorldCatalog = {
@@ -292,6 +333,23 @@ export function testWorld(
     startMapId: startIndex === undefined ? null : start,
     startAnchorId: startIndex?.startAnchorId ?? null,
     zonesById: { [TEST_ZONE.id]: TEST_ZONE },
+    worldIndexByMapId,
+    loadAppearance: async (appearanceId) => {
+      const appearance = options.appearances?.find(
+        (candidate) => candidate.id === appearanceId,
+      );
+      if (appearance === undefined) {
+        throw new Error(`Unknown test appearance ${appearanceId}.`);
+      }
+      return appearance;
+    },
+    loadWildEntry: async (entryId) => {
+      const entry = options.entries?.find(
+        (candidate) => candidate.id === entryId,
+      );
+      if (entry === undefined) throw new Error(`Unknown test wild entry ${entryId}.`);
+      return entry;
+    },
     loadMap: async (mapId) => {
       const map = maps[mapId];
       if (map === undefined) throw new Error(`Unknown test map ${mapId}.`);

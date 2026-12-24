@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 // @vitest-environment-options {"pretendToBeVisual": true}
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
+import type { ActiveSpawn } from '@pokeworld/core';
 import type { OverworldSceneState } from '@pokeworld/adapters/scenes';
 import type { OverworldScene } from '@pokeworld/adapters/scenes';
 import { installCanvas2dShim } from './support/canvas-shim';
@@ -35,6 +36,23 @@ function townState(overrides: Partial<OverworldSceneState> = {}): OverworldScene
     ...overrides,
   };
 }
+
+const VISIBLE_SPAWN: ActiveSpawn = {
+  spawnId: 'sp-0016-hearthplain-primary-node-1',
+  appearanceId: 'sp-0016-hearthplain-primary',
+  entryId: 'sp-0016',
+  speciesId: 'pidgey',
+  formKey: 'pidgey',
+  level: 5,
+  rarity: 'common',
+  tierWeight: 50,
+  spawnWeight: 2.7778,
+  activeSpawnRange: { min: 4, max: 8 },
+  respawnRule: 'sub-area-leave-or-rest',
+  tileX: 3,
+  tileY: 3,
+  facing: 'down',
+};
 
 describe('Phaser HEADLESS overworld scene', () => {
   type SceneModule = typeof import('@pokeworld/adapters/scenes');
@@ -143,5 +161,41 @@ describe('Phaser HEADLESS overworld scene', () => {
       weather: 'rain',
       renderedTiles: 35,
     });
+  });
+
+  it('renders the visible wild spawns and refreshes only their markers', async () => {
+    const parent = document.createElement('div');
+    document.body.append(parent);
+    const game = scenes.createOverworldGame({
+      parent,
+      renderer: 'headless',
+      width: 320,
+      height: 180,
+    });
+    games.push({ game, parent });
+    let scene: OverworldScene | null = null;
+    await waitFor(() => {
+      try {
+        const found = game.scene.getScene(scenes.OVERWORLD_SCENE_KEY) as
+          | OverworldScene
+          | undefined;
+        if (found === undefined || found === null) return false;
+        scene = found;
+        return found.getSnapshot().booted;
+      } catch {
+        return false;
+      }
+    });
+    const activeScene = scene as unknown as OverworldScene;
+    activeScene.applyState(townState({ spawns: [VISIBLE_SPAWN] }));
+    await waitFor(() => activeScene.getSnapshot().mapId === 'test-town');
+    expect(activeScene.getSnapshot().renderedSpawns).toBe(1);
+    // Defeating the spawn updates the marker count without rebuilding the map.
+    activeScene.applyState(townState({ spawns: [] }));
+    expect(activeScene.getSnapshot().renderedSpawns).toBe(0);
+    expect(activeScene.getSnapshot().renderedTiles).toBe(35);
+    // A rest/leave refresh brings the visible spawn back.
+    activeScene.applyState(townState({ spawns: [VISIBLE_SPAWN] }));
+    expect(activeScene.getSnapshot().renderedSpawns).toBe(1);
   });
 });

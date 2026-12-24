@@ -6,6 +6,7 @@ import {
   type SaveSlotId,
   type SaveSlotStatus,
   type SaveSnapshotV1,
+  type SpawnRuntimeState,
 } from '@pokeworld/core';
 import {
   createDefaultDeviceSettings,
@@ -49,6 +50,8 @@ export const APP_SCREENS = [
   'map',
   'journal',
   'message-log',
+  'shop',
+  'healing',
 ] as const;
 export type AppScreen = (typeof APP_SCREENS)[number];
 
@@ -61,11 +64,13 @@ export const MENU_SCREENS = [
   'save-menu',
   'exit-to-title',
   'settings',
-  // Seams owned by #74/#82: the entries stay disabled until the owning
-  // ticket flips the matching MenuFeatures flag and supplies its screen.
+  // #74 supplies the Map screen; #82's Journal entry stays disabled until
+  // its owning ticket flips the matching MenuFeatures flag.
   'map',
   'journal',
   'message-log',
+  'shop',
+  'healing',
 ] as const;
 export type MenuScreen = (typeof MENU_SCREENS)[number];
 
@@ -94,7 +99,8 @@ export interface MenuFeatures {
 
 export function createDefaultMenuFeatures(): MenuFeatures {
   // #73 supplies the Message Log screen and flips its pause-footer entry on.
-  return { map: false, journal: false, messageLog: true };
+  // #74 supplies the Map screen, its discovery/fog data, and fast travel.
+  return { map: true, journal: false, messageLog: true };
 }
 
 export type SaveStatus = 'idle' | 'saving' | 'saved' | 'failed';
@@ -134,7 +140,31 @@ export interface WorldRuntimeState {
   readonly player: MapPlayerPosition;
   /** True while a map transition is loading; movement is ignored. */
   readonly transitioning: boolean;
+  /** The visible wild spawns for this visit (transient, never saved). */
+  readonly spawns: SpawnRuntimeState;
+  /** Visible reason fast travel is disabled on this map, or null. */
+  readonly fastTravelDisabledReason: string | null;
 }
+
+/** The location and flavour of one healing point the player is using. */
+export interface HealingPointState {
+  readonly zoneId: string;
+  readonly subAreaId: string;
+  readonly anchorId: string;
+  readonly label: string;
+  readonly objectId: string;
+  readonly siteKind: string;
+  /** True for a field-healing point (no keeper, no building). */
+  readonly field: boolean;
+}
+
+/**
+ * The open field service. A service screen is a focus-trapped overlay above
+ * the overworld with its own menu-stack entry, so Back returns to walking.
+ */
+export type ServiceRuntimeState =
+  | { readonly kind: 'shop'; readonly shopId: string }
+  | { readonly kind: 'healing'; readonly point: HealingPointState };
 
 /** The interactable the player currently faces, for the HUD prompt. */
 export interface WorldInteractionState {
@@ -167,6 +197,7 @@ export interface AppState {
   readonly world: WorldRuntimeState | null;
   readonly interaction: WorldInteractionState | null;
   readonly dialogue: DialogueRuntimeState | null;
+  readonly service: ServiceRuntimeState | null;
   readonly messageLog: MessageLogRuntimeState;
   readonly handoffStage: HandoffStage;
   /** Current pause-hub overlay path; the last entry is the visible screen. */
@@ -209,6 +240,7 @@ export function createInitialAppState(): AppState {
     world: null,
     interaction: null,
     dialogue: null,
+    service: null,
     messageLog: emptyMessageLogRuntime(),
     handoffStage: 'ready',
     menuStack: [],

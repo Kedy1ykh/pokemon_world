@@ -1,0 +1,31 @@
+{
+  "id": "bike-dash-mill-refit",
+  "target": {
+    "kind": "object",
+    "objectId": "delivery-bike",
+    "site": {
+      "zoneId": "hearthplain",
+      "subAreaId": "millrace-run"
+    }
+  },
+  "event": "enter",
+  "condition": {
+    "all": [
+      {
+        "flag": "world.bike-dash.crank-pin"
+      },
+      {
+        "not": {
+          "flag": "world.bike-dash.refit"
+        }
+      }
+    ]
+  },
+  "handlerId": "world.field-task",
+  "scriptId": "bike-dash-mill-refit-script",
+  "effects": [
+    {
+      "setFlag": "world.bike-dash.refit"
+    }
+  ]
+}

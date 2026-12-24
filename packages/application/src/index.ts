@@ -486,6 +486,14 @@ export {
   locationKey,
   type WorldCatalog,
 } from './world/catalog';
+export {
+  findFieldTaskStepAt,
+  findShopAt,
+  loadServiceCatalog,
+  serviceTargetFor,
+  type ServiceCatalog,
+  type ServiceTarget,
+} from './world/services';
 export { loadSaveContentFacts } from './save/content-facts';
 export {
   buildStarterCandidateViews,
@@ -507,7 +515,24 @@ export {
   type MenuAbilityInfo,
   type MenuCatalog,
   type MenuItemInfo,
+  type MenuShopStockView,
+  type MenuShopView,
 } from './menu/catalog';
+export {
+  selectHealingScreenView,
+  selectMapScreenView,
+  selectShopScreenView,
+  type FastTravelBlockCode,
+  type HealingPartyView,
+  type HealingScreenView,
+  type MapFogView,
+  type MapScreenView,
+  type MapSiteView,
+  type MapWaypointView,
+  type ShopBuyRowView,
+  type ShopScreenView,
+  type ShopSellRowView,
+} from './selectors/services';
 export {
   PAUSE_ENTRY_IDS,
   menuScreenFeature,

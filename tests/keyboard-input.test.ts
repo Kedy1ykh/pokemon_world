@@ -3,9 +3,11 @@
 import { describe, expect, it } from 'vitest';
 import type { AppCommand } from '@pokeworld/application';
 import {
+  BIKE_DASH_STEP_INTERVAL_MS,
   DEFAULT_KEY_BINDINGS,
   RUN_STEP_INTERVAL_MS,
   WALK_STEP_INTERVAL_MS,
+  stepIntervalMs,
   actionForCode,
   actionsForCode,
   bindOverworldKeyboard,
@@ -86,6 +88,46 @@ describe('overworld keyboard to semantic commands', () => {
       { type: 'world.step', direction: 'up' },
       { type: 'world.step', direction: 'up' },
     ]);
+    unbind();
+  });
+
+  it('raises the same hold-Run cadence when bike/dash is unlocked, with no new input', () => {
+    expect(stepIntervalMs(false, false)).toBe(WALK_STEP_INTERVAL_MS);
+    expect(stepIntervalMs(true, false)).toBe(RUN_STEP_INTERVAL_MS);
+    expect(stepIntervalMs(true, true)).toBe(BIKE_DASH_STEP_INTERVAL_MS);
+    expect(stepIntervalMs(false, true)).toBe(WALK_STEP_INTERVAL_MS);
+    expect(BIKE_DASH_STEP_INTERVAL_MS).toBeLessThan(RUN_STEP_INTERVAL_MS);
+
+    const commands: AppCommand[] = [];
+    let now = 0;
+    let bikeDash = true;
+    const unbind = bindOverworldKeyboard({
+      dispatch: (command) => commands.push(command),
+      target: window,
+      now: () => now,
+      hasBikeDash: () => bikeDash,
+    });
+    const press = (code: string) =>
+      window.dispatchEvent(
+        new KeyboardEvent('keydown', { code, bubbles: true, cancelable: true }),
+      );
+    press('ShiftLeft');
+    press('ArrowDown');
+    expect(commands).toHaveLength(1);
+    now = BIKE_DASH_STEP_INTERVAL_MS - 1;
+    press('ArrowDown');
+    expect(commands).toHaveLength(1);
+    now = BIKE_DASH_STEP_INTERVAL_MS;
+    press('ArrowDown');
+    expect(commands).toHaveLength(2);
+    // Without the field ability the same held Run key keeps the old cadence.
+    bikeDash = false;
+    now += BIKE_DASH_STEP_INTERVAL_MS;
+    press('ArrowDown');
+    expect(commands).toHaveLength(2);
+    now += RUN_STEP_INTERVAL_MS - BIKE_DASH_STEP_INTERVAL_MS;
+    press('ArrowDown');
+    expect(commands).toHaveLength(3);
     unbind();
   });
 

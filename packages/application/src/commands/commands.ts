@@ -10,6 +10,7 @@ import type {
   SaveSlotId,
   SaveSlotStatus,
   SaveSnapshotV1,
+  SpawnRuntimeState,
   StageAction,
   Statement,
 } from '@pokeworld/core';
@@ -22,6 +23,7 @@ import type {
   SaveWriteFailureReason,
 } from '../ports';
 import type {
+  HealingPointState,
   MenuBlocker,
   MenuFeatures,
   MenuScreen,
@@ -76,6 +78,10 @@ export type AppCommand =
   | { readonly type: 'world.step'; readonly direction: MapDirection }
   | { readonly type: 'world.interact' }
   | { readonly type: 'world.clearInteraction' }
+  /** Fast travel to a discovered waypoint (Map screen only). */
+  | { readonly type: 'world.fastTravel'; readonly waypointId: string }
+  /** Remove one visible spawn for this visit (defeated or caught). */
+  | { readonly type: 'world.spawnDefeated'; readonly spawnId: string }
   /** Open the pause hub. Refused while a battle/cutscene/script blocks it. */
   | { readonly type: 'menu.open' }
   /** Push one menu screen; `settings` is also reachable from the title. */
@@ -126,6 +132,26 @@ export type AppCommand =
   | { readonly type: 'settings.setAudio'; readonly patch: AudioMixPatch }
   /** Leave the pause hub for the title, optionally saving first. */
   | { readonly type: 'title.exit'; readonly save: boolean }
+  /** Shop Buy/Sell confirmation; the pure handler keeps money and Bag atomic. */
+  | {
+      readonly type: 'shop.buy';
+      readonly shopId: string;
+      readonly itemId: string;
+      readonly quantity: number;
+    }
+  | { readonly type: 'shop.sell'; readonly itemId: string; readonly quantity: number }
+  /** Heal Party at the open healing point: free, no time advance. */
+  | { readonly type: 'heal.healParty' }
+  /** Rest at the open healing point: heal, advance one phase, autosave. */
+  | { readonly type: 'heal.rest' }
+  /**
+   * Whiteout after a lost battle: return to the last healing point, restore
+   * the party for free, lose nothing, and do not write a save (#25).
+   */
+  | { readonly type: 'world.whiteout' }
+  | { readonly type: 'internal.openShop'; readonly shopId: string }
+  | { readonly type: 'internal.openHealing'; readonly point: HealingPointState }
+  | { readonly type: 'internal.worldSpawns'; readonly spawns: SpawnRuntimeState }
   | { readonly type: 'internal.menuFeatures'; readonly features: MenuFeatures }
   | { readonly type: 'internal.menuBlockers'; readonly blockers: readonly MenuBlocker[] }
   | { readonly type: 'internal.deviceSettingsLoaded'; readonly settings: DeviceSettings }
@@ -179,6 +205,9 @@ export type AppCommand =
       readonly map: RuntimeMapRecord;
       readonly player: MapPlayerPosition;
       readonly location: LocationState;
+      readonly spawns: SpawnRuntimeState;
+      /** Set when this map disables fast travel, with the content reason. */
+      readonly fastTravelDisabledReason: string | null;
       /** `save` commits the handoff entry write; `autosave` is a transition; `none` is a reload. */
       readonly persist: 'save' | 'autosave' | 'none';
     }
@@ -191,6 +220,8 @@ export type AppCommand =
       readonly statements: readonly Statement[];
       readonly castNames: Readonly<Record<string, string>>;
       readonly handoffLocation: LocationState | null;
+      /** Commit an accepted autosave when this script finishes (if any). */
+      readonly autosaveTrigger?: AutosaveTrigger;
     }
   | {
       readonly type: 'internal.interactionEffects';
@@ -238,6 +269,7 @@ export type AppEffect =
       readonly object: RuntimeMapObject;
       readonly zoneId: string;
       readonly subAreaId: string;
+      readonly event: 'interact' | 'enter';
     }
   | { readonly type: 'dialogue.startHandoff' }
   | {
@@ -246,5 +278,7 @@ export type AppEffect =
       readonly actions: readonly StageAction[];
     }
   | { readonly type: 'save.autosave'; readonly trigger: AutosaveTrigger }
+  | { readonly type: 'world.fastTravel'; readonly waypointId: string }
+  | { readonly type: 'world.refreshSpawns' }
   | { readonly type: 'device.writeSettings'; readonly settings: DeviceSettings }
   | { readonly type: 'audio.setMix'; readonly patch: AudioMixPatch };

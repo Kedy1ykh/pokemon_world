@@ -38,6 +38,7 @@ import {
   UNIQUE_SPECIES_FAMILY_ID,
   VARIANT_FORMS_FAMILY_ID,
   WILD_ENTRY_FAMILY_ID,
+  WORLD_INDEX_FAMILY_ID,
   ZONE_APPEARANCE_FAMILY_ID,
   ZONE_FAMILY_ID,
   abilityRecordSchema,
@@ -169,6 +170,10 @@ import {
   renderOflNotices,
 } from './assets';
 import { loadMapContent } from './maps';
+import {
+  loadServicesContent,
+  validateServiceBindings,
+} from './services';
 import { validateStarterFacts } from './starters';
 import { deriveSliceCoverage } from './sliceCoverage';
 import {
@@ -4014,6 +4019,16 @@ function loadProductionContent(
     families.set(familyId, family);
   }
 
+  // The slice's service families (shop stock and field tasks) are ordinary
+  // content: authored before slice coverage so their roots resolve, and
+  // cross-checked against the compiled maps after the maps load.
+  const services = loadServicesContent(contentDir, families, issues);
+  counts.shops = services.counts.shops;
+  counts.fieldTasks = services.counts.fieldTasks;
+  for (const [familyId, family] of services.families) {
+    families.set(familyId, family);
+  }
+
   let sliceCoverage: SliceCoverage | null = null;
   if (designSlice !== null) {
     const result = deriveSliceCoverage({
@@ -4062,6 +4077,10 @@ function loadProductionContent(
   for (const [familyId, family] of maps.families) {
     families.set(familyId, family);
   }
+  counts.worldIndexMaps = Object.keys(
+    families.get(WORLD_INDEX_FAMILY_ID)?.records ?? {},
+  ).length;
+  validateServiceBindings(families, issues);
 
   return {
     issues,

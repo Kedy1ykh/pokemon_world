@@ -76,6 +76,9 @@ export {
 } from './records/encounters';
 export * from './records/quests';
 export * from './records/maps';
+export * from './records/shops';
+export * from './records/field-tasks';
+export * from './records/world-index';
 export {
   HANDLER_KINDS,
   HANDLER_MILESTONES,
