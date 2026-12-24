@@ -1,5 +1,6 @@
 import type {
   BattleRules,
+  FormBaseStats,
   FormRuntimeRecord,
   Nature,
   StatId,
@@ -21,6 +22,14 @@ export interface StatCalculationInput {
   rules: BattleRules;
 }
 
+export interface BaseStatCalculationInput {
+  baseStats: FormBaseStats;
+  level: number;
+  natureId: string;
+  natures: Readonly<Record<string, Nature>>;
+  rules: BattleRules;
+}
+
 export interface CalculatedStats {
   stats: BattleStats;
   maxHp: number;
@@ -30,17 +39,17 @@ export interface CalculatedStats {
  * Gen IX stat formula with the accepted flat 31 IVs / 0 EVs and all 25
  * natures. The level cap is enforced by battle creation, not silently here.
  */
-export function calculateCombatantStats(
-  input: StatCalculationInput,
+export function calculateStatsFromBaseStats(
+  input: BaseStatCalculationInput,
 ): CalculatedStats {
-  const { form, level, natureId, natures, rules } = input;
+  const { baseStats, level, natureId, natures, rules } = input;
   const nature = natures[natureId];
   if (nature === undefined) {
     throw new Error(`Unknown nature "${natureId}".`);
   }
   const iv = rules.stats.ivs;
   const ev = rules.stats.evs;
-  const base = form.baseStats;
+  const base = baseStats;
 
   const maxHp =
     Math.floor(((2 * base.hp + iv + Math.floor(ev / 4)) * level) / 100) +
@@ -64,6 +73,18 @@ export function calculateCombatantStats(
       spe: compute('spe'),
     },
   };
+}
+
+export function calculateCombatantStats(
+  input: StatCalculationInput,
+): CalculatedStats {
+  return calculateStatsFromBaseStats({
+    baseStats: input.form.baseStats,
+    level: input.level,
+    natureId: input.natureId,
+    natures: input.natures,
+    rules: input.rules,
+  });
 }
 
 /** Applies a stat stage to a battle stat value. */
