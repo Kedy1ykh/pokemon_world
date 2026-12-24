@@ -520,6 +520,7 @@ describe('production items bundle and loader', () => {
     expect(bootChunks.has(recordChunk('species', 'mew'))).toBe(false);
     expect(family('discoveries')).toEqual({});
     expect(Object.keys(family('quests'))).toEqual([
+      'mythical.diancie',
       'side.orchard-second-harvest',
     ]);
     for (const chunkId of Object.values(family('quests'))) {

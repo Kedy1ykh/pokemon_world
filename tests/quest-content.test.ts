@@ -151,7 +151,7 @@ describe('quest content family registration', () => {
         flags: 33,
         dialogue: 29,
         discoveries: 0,
-        interactions: 36,
+        interactions: 35,
       },
     });
   });
