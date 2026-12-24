@@ -1,3 +1,4 @@
+import { SHOPS_FAMILY_ID, shopRecordSchema } from '@pokeworld/core';
 import type { ContentSession } from '../index';
 
 /** Display facts the non-battle menus need beyond GameContent's rules. */
@@ -15,12 +16,29 @@ export interface MenuAbilityInfo {
   readonly name: string;
 }
 
+export interface MenuShopStockView {
+  readonly itemId: string;
+  readonly buyPrice: number;
+  readonly sellPrice: number;
+}
+
+/** One authored shop for the Shop overlay, with content prices. */
+export interface MenuShopView {
+  readonly id: string;
+  readonly name: string;
+  readonly tier: string;
+  readonly stock: readonly MenuShopStockView[];
+}
+
 export interface MenuCatalog {
   readonly contentVersion: string;
   readonly items: Readonly<Record<string, MenuItemInfo>>;
   readonly abilities: Readonly<Record<string, MenuAbilityInfo>>;
   /** Resolved sprite URL per form key (dex/battle fallback chain). */
   readonly sprites: Readonly<Record<string, string>>;
+  readonly shops: Readonly<Record<string, MenuShopView>>;
+  /** The item economy's 50% sell price for every sellable item. */
+  readonly sellPrices: Readonly<Record<string, number>>;
 }
 
 export interface LoadMenuCatalogOptions {
@@ -36,11 +54,18 @@ export async function loadMenuCatalog(
   session: ContentSession,
   options: LoadMenuCatalogOptions,
 ): Promise<MenuCatalog> {
-  const [items, abilities, forms] = await Promise.all([
+  const [items, abilities, forms, economy, shopIds] = await Promise.all([
     session.listItems(),
     session.listAbilities(),
     session.listForms(),
+    session.listItemEconomy(),
+    Promise.resolve([...session.listRecordIds(SHOPS_FAMILY_ID)].sort()),
   ]);
+  const shops = await Promise.all(
+    shopIds.map((id) =>
+      session.getRecord(SHOPS_FAMILY_ID, id, shopRecordSchema),
+    ),
+  );
 
   const itemById: Record<string, MenuItemInfo> = {};
   for (const item of items) {
@@ -81,5 +106,25 @@ export async function loadMenuCatalog(
     items: itemById,
     abilities: abilityById,
     sprites,
+    shops: Object.fromEntries(
+      shops.map((shop) => [
+        shop.id,
+        {
+          id: shop.id,
+          name: shop.name,
+          tier: shop.tier,
+          stock: shop.stock.map((entry) => ({
+            itemId: entry.itemId,
+            buyPrice: entry.buyPrice,
+            sellPrice: entry.sellPrice,
+          })),
+        },
+      ]),
+    ),
+    sellPrices: Object.fromEntries(
+      economy
+        .filter((row) => row.sold && row.sellPrice !== null)
+        .map((row) => [row.itemId, row.sellPrice as number]),
+    ),
   };
 }

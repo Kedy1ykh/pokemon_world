@@ -9,6 +9,9 @@ import {
   MAP_MAX_GZIP_BYTES,
   MAP_MAX_TILES,
   MAP_SCHEMA_VERSION,
+  WILD_ENTRY_FAMILY_ID,
+  WORLD_INDEX_FAMILY_ID,
+  ZONE_APPEARANCE_FAMILY_ID,
   ZONE_FAMILY_ID,
   canonicalJson,
   lightObjectSchema,
@@ -36,9 +39,12 @@ import {
   type RuntimeMapTile,
   type RuntimeMapTileset,
   type ValidationIssue,
+  type WildEntryRecord,
+  type ZoneAppearanceRecord,
 } from '@pokeworld/core';
 import type { FamilyRecords } from './familyRecords';
 import { appendPath } from './json';
+import { buildWorldIndex } from './worldIndex';
 
 /** Authored Tiled maps live in `content/maps/*.tmj`, one map per file. */
 export const MAPS_SOURCE_DIRECTORY = 'maps';
@@ -714,6 +720,8 @@ interface CompiledMap {
     readonly startMap: boolean;
     readonly startAnchorId: string;
   };
+  readonly fastTravel: 'allowed' | 'disabled';
+  readonly fastTravelReason?: string;
 }
 
 function compileMap(
@@ -783,6 +791,38 @@ function compileMap(
   const startMap = booleanProperty(mapBag, 'startMap', location, issues, false) ?? false;
   const allowNoTransitions =
     booleanProperty(mapBag, 'allowNoTransitions', location, issues, false) ?? false;
+  const fastTravelValue = stringProperty(mapBag, 'fastTravel', location, issues, false);
+  if (
+    fastTravelValue !== undefined &&
+    fastTravelValue !== 'allowed' &&
+    fastTravelValue !== 'disabled'
+  ) {
+    issue(
+      issues,
+      'MAP-PROPERTY',
+      `${location}.properties.fastTravel`,
+      'Unknown fast-travel policy.',
+      ['allowed', 'disabled'],
+      fastTravelValue,
+    );
+  }
+  const fastTravel: 'allowed' | 'disabled' =
+    fastTravelValue === 'disabled' ? 'disabled' : 'allowed';
+  const fastTravelReason = stringProperty(
+    mapBag,
+    'fastTravelReason',
+    location,
+    issues,
+    false,
+  );
+  if (fastTravel === 'disabled' && fastTravelReason === undefined) {
+    issue(
+      issues,
+      'MAP-PROPERTY',
+      `${location}.properties.fastTravelReason`,
+      'A map that disables fast travel must state the visible reason.',
+    );
+  }
 
   const tilesets = compileTilesets(
     source.tilesets,
@@ -1101,7 +1141,12 @@ function compileMap(
     );
     return null;
   }
-  return { record, index: indexResult.data };
+  return {
+    record,
+    index: indexResult.data,
+    fastTravel,
+    ...(fastTravelReason === undefined ? {} : { fastTravelReason }),
+  };
 }
 
 /**
@@ -1219,6 +1264,96 @@ export function loadMapContent(
       }
     }
   }
+  // Wild spawn nodes: every node references a zone appearance in its own
+  // zone, and every primary appearance of a mapped zone has at least one
+  // visible node. This fixes the slice's 35/35 requirement as content, not a
+  // hand-maintained code list.
+  const appearances = (families.get(ZONE_APPEARANCE_FAMILY_ID)?.records ??
+    {}) as Record<string, ZoneAppearanceRecord>;
+  const entries = (families.get(WILD_ENTRY_FAMILY_ID)?.records ?? {}) as Record<
+    string,
+    WildEntryRecord
+  >;
+  const mappedZones = new Set(compiled.map((map) => map.index.zoneId));
+  const covered = new Map<string, Set<string>>();
+  for (const map of compiled) {
+    for (const spawn of map.record.spawns) {
+      if (spawn.role !== 'wild') continue;
+      const location = `${MAPS_SOURCE_DIRECTORY}.${map.index.id}.objects.${spawn.id}`;
+      if (spawn.referenceId === undefined) {
+        issue(
+          issues,
+          'MAP-SPAWN-REFERENCE',
+          location,
+          'A wild spawn node must name the zone appearance it realises.',
+        );
+        continue;
+      }
+      const appearance = appearances[spawn.referenceId];
+      if (appearance === undefined) {
+        issue(
+          issues,
+          'MAP-SPAWN-REFERENCE',
+          location,
+          `Wild spawn node "${spawn.id}" references unknown appearance "${spawn.referenceId}".`,
+          'an authored zone appearance id',
+          spawn.referenceId,
+        );
+        continue;
+      }
+      if (appearance.zoneId !== map.index.zoneId) {
+        issue(
+          issues,
+          'MAP-SPAWN-REFERENCE',
+          location,
+          `Wild spawn node "${spawn.id}" places appearance "${spawn.referenceId}" outside its zone.`,
+          map.index.zoneId,
+          appearance.zoneId,
+        );
+        continue;
+      }
+      if (entries[appearance.entryId] === undefined) {
+        issue(
+          issues,
+          'MAP-SPAWN-REFERENCE',
+          location,
+          `Wild spawn node "${spawn.id}" resolves appearance "${spawn.referenceId}" to unknown wild entry "${appearance.entryId}".`,
+          'an authored wild entry id',
+          appearance.entryId,
+        );
+        continue;
+      }
+      const zoneCovered = covered.get(appearance.zoneId) ?? new Set<string>();
+      zoneCovered.add(appearance.id);
+      covered.set(appearance.zoneId, zoneCovered);
+    }
+  }
+  for (const appearance of Object.values(appearances).sort((left, right) =>
+    left.id < right.id ? -1 : left.id > right.id ? 1 : 0,
+  )) {
+    if (appearance.placement !== 'primary') continue;
+    if (!mappedZones.has(appearance.zoneId)) continue;
+    if (covered.get(appearance.zoneId)?.has(appearance.id) === true) continue;
+    issue(
+      issues,
+      'MAP-SPAWN-COVERAGE',
+      `${MAPS_SOURCE_DIRECTORY}.${appearance.zoneId}`,
+      `Primary appearance "${appearance.id}" has no visible spawn node in any authored map.`,
+      'at least one visible wild spawn node',
+      appearance.id,
+    );
+  }
+
+  const worldIndex = buildWorldIndex(
+    compiled.map((map) => ({
+      record: map.record,
+      fastTravel: map.fastTravel,
+      ...(map.fastTravelReason === undefined
+        ? {}
+        : { fastTravelReason: map.fastTravelReason }),
+    })),
+    issues,
+  );
   const mapRecords: Record<string, Record<string, unknown>> = {};
   const indexRecords: Record<string, Record<string, unknown>> = {};
   for (const map of compiled) {
@@ -1234,6 +1369,7 @@ export function loadMapContent(
     schemaVersion: MAP_INDEX_SCHEMA_VERSION,
     records: indexRecords,
   });
+  familiesOut.set(WORLD_INDEX_FAMILY_ID, worldIndex.family);
   return { families: familiesOut, count: compiled.length };
 }
 

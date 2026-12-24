@@ -12,7 +12,10 @@ import {
 import type { GameContent } from '@pokeworld/core';
 import { BagScreen } from './bag';
 import { FutureMenuScreen } from './future-menu';
+import { HealingScreen } from './healing';
 import { HandoffScreen } from './handoff';
+import { MapScreen } from './map';
+import { ShopScreen } from './shop';
 import { DialogueBox } from './dialogue';
 import { MessageLogOverlay, MessageLogScreen } from './message-log';
 import { NameEntryScreen } from './name-entry';
@@ -124,7 +127,14 @@ export function App({
   const modalOpen = overlay !== null || menuScreen !== null;
   const modalSurface =
     modalOpen || state.dialogue !== null || state.messageLog.open;
-  const menuProps = { state, dispatch, catalog, ...(game === undefined ? {} : { game }), ...(menu === undefined ? {} : { menu }) };
+  const menuProps = {
+    state,
+    dispatch,
+    catalog,
+    ...(game === undefined ? {} : { game }),
+    ...(menu === undefined ? {} : { menu }),
+    ...(world === undefined ? {} : { world }),
+  };
   return (
     <main
       className={`pw-app pw-app--${base}`}
@@ -207,7 +217,10 @@ export function App({
       {menuScreen === 'message-log' && (
         <MessageLogScreen state={state} dispatch={dispatch} />
       )}
-      {(menuScreen === 'map' || menuScreen === 'journal') && (
+      {menuScreen === 'map' && <MapScreen {...menuProps} />}
+      {menuScreen === 'shop' && <ShopScreen {...menuProps} />}
+      {menuScreen === 'healing' && <HealingScreen {...menuProps} />}
+      {menuScreen === 'journal' && (
         <FutureMenuScreen {...menuProps} screen={menuScreen} />
       )}
       <MessageLogOverlay state={state} dispatch={dispatch} />

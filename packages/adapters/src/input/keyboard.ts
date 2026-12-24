@@ -39,6 +39,17 @@ export const DEFAULT_KEY_BINDINGS: readonly KeyBinding[] = [
 /** Walk/run repeat intervals while a direction key is held. */
 export const WALK_STEP_INTERVAL_MS = 180;
 export const RUN_STEP_INTERVAL_MS = 85;
+/**
+ * The bike/dash field upgrade raises the same hold-Run speed without adding
+ * an input. The upgrade is a permanent field ability in the save, never a new
+ * key binding.
+ */
+export const BIKE_DASH_STEP_INTERVAL_MS = 55;
+
+export function stepIntervalMs(running: boolean, hasBikeDash: boolean): number {
+  if (!running) return WALK_STEP_INTERVAL_MS;
+  return hasBikeDash ? BIKE_DASH_STEP_INTERVAL_MS : RUN_STEP_INTERVAL_MS;
+}
 
 const DIRECTION_BY_ACTION: Readonly<
   Partial<Record<InputAction, MapDirection>>
@@ -91,6 +102,8 @@ export interface OverworldKeyboardOptions {
   readonly isEnabled?: () => boolean;
   readonly target?: Window;
   readonly now?: () => number;
+  /** True when the save has the bike/dash field ability unlocked. */
+  readonly hasBikeDash?: () => boolean;
 }
 
 /**
@@ -124,7 +137,10 @@ export function bindOverworldKeyboard(
     if (direction !== null) {
       event.preventDefault();
       heldMovement.add(event.code);
-      const interval = running ? RUN_STEP_INTERVAL_MS : WALK_STEP_INTERVAL_MS;
+      const interval = stepIntervalMs(
+        running,
+        options.hasBikeDash?.() === true,
+      );
       const at = now();
       if (at - lastStepAt < interval) return;
       lastStepAt = at;

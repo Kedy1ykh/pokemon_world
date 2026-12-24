@@ -32,6 +32,10 @@ export const APP_MESSAGE_CODES = [
   'error.move-forget-failed',
   'error.storage-failed',
   'error.settings-save-failed',
+  'error.shop-failed',
+  'error.heal-failed',
+  'error.fast-travel-unavailable',
+  'error.no-healing-point',
   'notice.item-used',
   'notice.item-given',
   'notice.item-taken',
@@ -44,6 +48,11 @@ export const APP_MESSAGE_CODES = [
   'notice.deleted',
   'notice.saved',
   'notice.interaction-unavailable',
+  'notice.purchased',
+  'notice.sold',
+  'notice.healed',
+  'notice.rested',
+  'notice.whiteout',
 ] as const;
 
 export type AppMessageCode = (typeof APP_MESSAGE_CODES)[number];

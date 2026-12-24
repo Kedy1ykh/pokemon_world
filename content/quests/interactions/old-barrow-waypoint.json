@@ -1,0 +1,18 @@
+{
+  "id": "old-barrow-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "old-barrow-waypoint",
+    "site": {
+      "zoneId": "hearthplain",
+      "subAreaId": "old-barrow"
+    }
+  },
+  "event": "enter",
+  "scriptId": "old-barrow-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "old-barrow-waypoint"
+    }
+  ]
+}

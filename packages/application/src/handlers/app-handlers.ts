@@ -3,7 +3,12 @@ import {
   advanceDialogueCursor,
   appendMessageLog,
   applyQuestEffects,
+  buyShopItem,
+  defeatVisibleSpawn,
+  enteredInteractionObject,
+  exploreAroundTile,
   isDialogueComplete,
+  healPartyAtPoint,
   createStorageBox,
   depositInstance,
   findInstance,
@@ -16,6 +21,9 @@ import {
   moveWithinStorage,
   positionAnchorId,
   replaceInstance,
+  replaceSaveBody,
+  restAtHealingPoint,
+  sellShopItem,
   setSaveLocation,
   startDialogueCursor,
   stepPlayer,
@@ -23,6 +31,7 @@ import {
   tossBagItem,
   useItemOnParty,
   validatePlayerName,
+  whiteoutAtLastHealingPoint,
   validateStarterNickname,
   withdrawInstance,
   type AppendMessage,
@@ -51,6 +60,7 @@ import type {
   PendingWrite,
   WorldRuntimeState,
 } from '../state/app-state';
+import type { ServiceCatalog } from '../world/services';
 import {
   emptyMessageLogRuntime,
   type DialogueRuntimeState,
@@ -65,6 +75,7 @@ export interface CommandOutcome {
 /** Content the pure menu rules need; injected, never stored in AppState. */
 export interface AppCommandContext {
   readonly game?: GameContent;
+  readonly services?: ServiceCatalog;
 }
 
 /** The neutral title state used by a normal return and by Save & Exit. */
@@ -85,6 +96,7 @@ function toTitle(state: AppState): AppState {
     world: null,
     interaction: null,
     dialogue: null,
+    service: null,
     messageLog: emptyMessageLogRuntime(),
     handoffStage: 'ready',
     menuStack: [],
@@ -265,7 +277,13 @@ function finishDialogue(
       effects: [{ type: 'save.writeCurrent' }],
     };
   }
-  return { state: { ...state, dialogue: null }, effects: [] };
+  return {
+    state: { ...state, dialogue: null },
+    effects:
+      dialogue.autosaveTrigger === undefined
+        ? []
+        : [{ type: 'save.autosave', trigger: dialogue.autosaveTrigger }],
+  };
 }
 
 function withStageEffects(
@@ -840,6 +858,7 @@ export function handleAppCommand(
           notice: null,
           world: null,
           interaction: null,
+          service: null,
           menuStack: [],
           menuReturnFocus: null,
           exitAfterSave: false,
@@ -896,10 +915,24 @@ export function handleAppCommand(
       }
       const anchorId = positionAnchorId(step.player.tileX, step.player.tileY);
       const location = worldLocation(state.world, anchorId);
+      const save = replaceSaveBody(state.save, {
+        location,
+        world: exploreAroundTile(
+          state.save.world,
+          state.world.map,
+          step.player.tileX,
+          step.player.tileY,
+        ),
+      });
+      const entered = enteredInteractionObject(
+        state.world.map,
+        step.player.tileX,
+        step.player.tileY,
+      );
       return {
         state: {
           ...state,
-          save: setSaveLocation(state.save, location),
+          save,
           world: {
             ...state.world,
             player: step.player,
@@ -907,7 +940,18 @@ export function handleAppCommand(
           },
           interaction: null,
         },
-        effects: [],
+        effects:
+          entered === null
+            ? []
+            : [
+                {
+                  type: 'world.interaction',
+                  object: entered,
+                  zoneId: state.world.zoneId,
+                  subAreaId: state.world.subAreaId,
+                  event: 'enter',
+                },
+              ],
       };
     }
     case 'world.interact': {
@@ -953,6 +997,7 @@ export function handleAppCommand(
             object: target,
             zoneId: state.world.zoneId,
             subAreaId: state.world.subAreaId,
+            event: 'interact',
           },
         ],
       };
@@ -974,6 +1019,9 @@ export function handleAppCommand(
         cursor: started.cursor,
         castNames: command.castNames,
         handoffLocation: command.handoffLocation,
+        ...(command.autosaveTrigger === undefined
+          ? {}
+          : { autosaveTrigger: command.autosaveTrigger }),
       };
       if (isDialogueComplete(started.cursor)) {
         return withStageEffects(
@@ -1114,6 +1162,7 @@ export function handleAppCommand(
           ...state,
           screen,
           menuStack: stack,
+          service: null,
           menuReturnFocus: state.screen,
           exitAfterSave: false,
           error: null,
@@ -1296,6 +1345,241 @@ export function handleAppCommand(
         effects: [{ type: 'save.writeCurrent' }],
       };
     }
+    case 'internal.openShop': {
+      if (
+        state.phase !== 'overworld' ||
+        state.world === null ||
+        state.world.transitioning ||
+        state.dialogue !== null ||
+        state.messageLog.open
+      ) {
+        return IDLE(state);
+      }
+      return {
+        state: {
+          ...state,
+          screen: 'shop',
+          menuStack: ['shop'],
+          service: { kind: 'shop', shopId: command.shopId },
+          interaction: null,
+          error: null,
+          notice: null,
+        },
+        effects: [],
+      };
+    }
+    case 'internal.openHealing': {
+      if (
+        state.phase !== 'overworld' ||
+        state.world === null ||
+        state.world.transitioning ||
+        state.dialogue !== null ||
+        state.messageLog.open
+      ) {
+        return IDLE(state);
+      }
+      return {
+        state: {
+          ...state,
+          screen: 'healing',
+          menuStack: ['healing'],
+          service: { kind: 'healing', point: command.point },
+          interaction: null,
+          error: null,
+          notice: null,
+        },
+        effects: [],
+      };
+    }
+    case 'shop.buy': {
+      if (
+        !menuActionGuard(state) ||
+        state.service?.kind !== 'shop' ||
+        state.service.shopId !== command.shopId ||
+        context.services === undefined
+      ) {
+        return IDLE(state);
+      }
+      const shop = context.services.shops[command.shopId];
+      if (shop === undefined) return menuFailure(state, 'error.shop-failed');
+      const result = buyShopItem(
+        state.save!,
+        shop,
+        command.itemId,
+        command.quantity,
+      );
+      if (!result.ok) return menuFailure(state, 'error.shop-failed');
+      return {
+        state: withMenuSnapshot(state, result.snapshot, 'notice.purchased'),
+        effects: [],
+      };
+    }
+    case 'shop.sell': {
+      if (
+        !menuActionGuard(state) ||
+        state.service?.kind !== 'shop' ||
+        context.services === undefined
+      ) {
+        return IDLE(state);
+      }
+      const sellPrice = context.services.sellPrices[command.itemId];
+      if (sellPrice === undefined) return menuFailure(state, 'error.shop-failed');
+      const result = sellShopItem(
+        state.save!,
+        command.itemId,
+        command.quantity,
+        sellPrice,
+      );
+      if (!result.ok) return menuFailure(state, 'error.shop-failed');
+      return {
+        state: withMenuSnapshot(state, result.snapshot, 'notice.sold'),
+        effects: [],
+      };
+    }
+    case 'heal.healParty': {
+      if (
+        !menuActionGuard(state) ||
+        state.service?.kind !== 'healing' ||
+        context.game === undefined
+      ) {
+        return IDLE(state);
+      }
+      const point = state.service.point;
+      const snapshot = healPartyAtPoint(
+        state.save!,
+        context.game.progression,
+        { zoneId: point.zoneId, subAreaId: point.subAreaId, anchorId: point.anchorId },
+      );
+      return {
+        state: withMenuSnapshot(state, snapshot, 'notice.healed'),
+        effects: [{ type: 'save.autosave', trigger: 'healing-rest' }],
+      };
+    }
+    case 'heal.rest': {
+      if (
+        !menuActionGuard(state) ||
+        state.service?.kind !== 'healing' ||
+        context.game === undefined
+      ) {
+        return IDLE(state);
+      }
+      const point = state.service.point;
+      const rested = restAtHealingPoint(
+        state.save!,
+        context.game.progression,
+        { zoneId: point.zoneId, subAreaId: point.subAreaId, anchorId: point.anchorId },
+        {
+          refreshFlags: context.services?.restResetFlags ?? [],
+        },
+      );
+      return {
+        state: withMenuSnapshot(state, rested.snapshot, 'notice.rested'),
+        effects: [
+          { type: 'save.autosave', trigger: 'healing-rest' },
+          { type: 'world.refreshSpawns' },
+        ],
+      };
+    }
+    case 'world.whiteout': {
+      if (
+        state.save === null ||
+        state.activeSlotId === null ||
+        context.game === undefined
+      ) {
+        return IDLE(state);
+      }
+      const result = whiteoutAtLastHealingPoint(
+        state.save,
+        context.game.progression,
+      );
+      if (!result.ok || result.snapshot.location === null) {
+        return {
+          state: {
+            ...state,
+            error: appMessage('error.no-healing-point'),
+            notice: null,
+          },
+          effects: [],
+        };
+      }
+      return {
+        state: {
+          ...state,
+          save: result.snapshot,
+          screen: 'overworld',
+          menuStack: [],
+          menuReturnFocus: null,
+          service: null,
+          dialogue: null,
+          interaction: null,
+          world:
+            state.world === null
+              ? null
+              : { ...state.world, transitioning: true },
+          busy: true,
+          saveStatus: 'idle',
+          error: null,
+          notice: appMessage('notice.whiteout'),
+          exitAfterSave: false,
+        },
+        effects: [{ type: 'world.loadLocation', location: result.snapshot.location }],
+      };
+    }
+    case 'world.fastTravel': {
+      if (
+        state.busy ||
+        state.phase !== 'overworld' ||
+        state.world === null ||
+        state.save === null ||
+        state.world.transitioning ||
+        state.dialogue !== null ||
+        state.messageLog.open ||
+        state.screen !== 'map'
+      ) {
+        return IDLE(state);
+      }
+      if (
+        !state.save.world.discoveredWaypoints.includes(command.waypointId) ||
+        state.world.fastTravelDisabledReason !== null
+      ) {
+        return {
+          state: {
+            ...state,
+            error: appMessage('error.fast-travel-unavailable'),
+            notice: null,
+          },
+          effects: [],
+        };
+      }
+      return {
+        state: {
+          ...state,
+          world: { ...state.world, transitioning: true },
+          error: null,
+          notice: null,
+        },
+        effects: [{ type: 'world.fastTravel', waypointId: command.waypointId }],
+      };
+    }
+    case 'world.spawnDefeated': {
+      if (state.world === null) return IDLE(state);
+      const spawns = defeatVisibleSpawn(
+        state.world.spawns,
+        command.spawnId,
+      );
+      if (spawns === state.world.spawns) return IDLE(state);
+      return {
+        state: { ...state, world: { ...state.world, spawns } },
+        effects: [],
+      };
+    }
+    case 'internal.worldSpawns': {
+      if (state.world === null) return IDLE(state);
+      return {
+        state: { ...state, world: { ...state.world, spawns: command.spawns } },
+        effects: [],
+      };
+    }
     case 'internal.menuFeatures': {
       return {
         state: { ...state, menuFeatures: { ...command.features } },
@@ -1326,8 +1610,24 @@ export function handleAppCommand(
       if (state.save === null || state.activeSlotId === null) {
         return IDLE(state);
       }
-      const { mapId, map, player, location, persist } = command;
-      const save = setSaveLocation(state.save, location);
+      const {
+        mapId,
+        map,
+        player,
+        location,
+        persist,
+        spawns,
+        fastTravelDisabledReason,
+      } = command;
+      const save = replaceSaveBody(state.save, {
+        location,
+        world: exploreAroundTile(
+          state.save.world,
+          map,
+          player.tileX,
+          player.tileY,
+        ),
+      });
       const base: AppState = {
         ...state,
         save,
@@ -1344,8 +1644,11 @@ export function handleAppCommand(
           anchorId: location.anchorId,
           player,
           transitioning: false,
+          spawns,
+          fastTravelDisabledReason,
         },
         interaction: null,
+        service: null,
         menuStack: [],
         menuReturnFocus: null,
         exitAfterSave: false,
@@ -1476,6 +1779,7 @@ export function handleAppCommand(
             world: null,
             interaction: null,
             dialogue: null,
+            service: null,
             handoffStage: 'ready',
             menuStack: [],
             menuReturnFocus: null,

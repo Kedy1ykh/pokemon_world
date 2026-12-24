@@ -15,6 +15,7 @@ import {
   loadGameplayContent,
   loadMenuCatalog,
   loadSaveContentFacts,
+  loadServiceCatalog,
   loadStarterCatalog,
   loadWorldCatalog,
 } from '@pokeworld/application';
@@ -37,7 +38,7 @@ void (async () => {
   installShellAudio();
   const contentBase = new URL('content/', document.baseURI);
   const session = await loadShellContent();
-  const [audio, facts, catalog, world, game, menu, dialogue] =
+  const [audio, facts, catalog, world, game, menu, dialogue, services] =
     await Promise.all([
       shellAudio(),
       loadSaveContentFacts(session),
@@ -50,6 +51,7 @@ void (async () => {
         resolveAssetUrl: (file) => new URL(`assets/${file}`, contentBase).href,
       }),
       loadDialogueCatalog(session),
+      loadServiceCatalog(session),
     ]);
   // The handoff happens wherever the core cast's Archivist is placed. The
   // script id and destination come from content, not a slice-only code path.
@@ -85,6 +87,7 @@ void (async () => {
     ...(handoff === undefined ? {} : { handoff }),
     game,
     audio,
+    services,
   });
   // The accepted #25 best-effort tab-hidden write uses the shared controller
   // autosave path; it never adds a new trigger.

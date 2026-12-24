@@ -472,6 +472,7 @@ describe('production items bundle and loader', () => {
       'discoveries',
       'evolution-graph',
       'evolutions',
+      'field-tasks',
       'flags',
       'form-index',
       'forms',
@@ -487,6 +488,7 @@ describe('production items bundle and loader', () => {
       'moves',
       'natures',
       'quests',
+      'shops',
       'species',
       'species-index',
       'starter-selection',
@@ -496,6 +498,7 @@ describe('production items bundle and loader', () => {
       'unique-species',
       'variant-forms',
       'wild-entries',
+      'world-index',
       'zone-appearances',
       'zones',
     ]);

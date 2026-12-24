@@ -1,0 +1,104 @@
+{
+  "family": "shops",
+  "schemaVersion": 1,
+  "records": [
+    {
+      "id": "shop-starter-town",
+      "name": "Starter Town Supply",
+      "restock": "unlimited",
+      "tier": "T1",
+      "site": {
+        "zoneId": "hearthplain",
+        "subAreaId": "starter-town-shop",
+        "objectId": "shopkeeper"
+      },
+      "stock": [
+        {
+          "itemId": "poke-ball",
+          "buyPrice": 200,
+          "sellPrice": 100
+        },
+        {
+          "itemId": "great-ball",
+          "buyPrice": 600,
+          "sellPrice": 300
+        },
+        {
+          "itemId": "potion",
+          "buyPrice": 200,
+          "sellPrice": 100
+        },
+        {
+          "itemId": "super-potion",
+          "buyPrice": 700,
+          "sellPrice": 350
+        },
+        {
+          "itemId": "antidote",
+          "buyPrice": 200,
+          "sellPrice": 100
+        },
+        {
+          "itemId": "awakening",
+          "buyPrice": 200,
+          "sellPrice": 100
+        },
+        {
+          "itemId": "burn-heal",
+          "buyPrice": 200,
+          "sellPrice": 100
+        },
+        {
+          "itemId": "ice-heal",
+          "buyPrice": 200,
+          "sellPrice": 100
+        },
+        {
+          "itemId": "paralyze-heal",
+          "buyPrice": 200,
+          "sellPrice": 100
+        },
+        {
+          "itemId": "dire-hit",
+          "buyPrice": 1000,
+          "sellPrice": 500
+        },
+        {
+          "itemId": "guard-spec",
+          "buyPrice": 1500,
+          "sellPrice": 750
+        },
+        {
+          "itemId": "x-accuracy",
+          "buyPrice": 1000,
+          "sellPrice": 500
+        },
+        {
+          "itemId": "x-attack",
+          "buyPrice": 1000,
+          "sellPrice": 500
+        },
+        {
+          "itemId": "x-defense",
+          "buyPrice": 2000,
+          "sellPrice": 1000
+        },
+        {
+          "itemId": "x-sp-atk",
+          "buyPrice": 1000,
+          "sellPrice": 500
+        },
+        {
+          "itemId": "x-sp-def",
+          "buyPrice": 2000,
+          "sellPrice": 1000
+        },
+        {
+          "itemId": "x-speed",
+          "buyPrice": 1000,
+          "sellPrice": 500
+        }
+      ]
+    }
+  ]
+}

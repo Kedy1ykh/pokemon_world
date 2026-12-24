@@ -63,24 +63,29 @@ function object(map: any, name: string): any {
 }
 
 describe('authored Hearthplain map sources compile to runtime scene data', () => {
-  it('builds the two maps, boots only the index, and emits one lazy chunk per map', async () => {
+  it('builds all Hearthplain maps, boots only the index, and emits one lazy chunk per map', async () => {
+    const mapIds = [
+      'millrace-run',
+      'old-barrow',
+      'quarry-stair',
+      'starter-archive',
+      'starter-town',
+      'starter-town-healing',
+      'starter-town-shop',
+    ];
     const outDir = makeTempDir('map-build');
     const manifest = buildContent(outDir);
     expect(manifest.bootChunks).toContain('map-index-boot');
     expect(manifest.bootChunks).not.toContain('map-starter-town');
     expect(manifest.bootChunks).not.toContain('map-starter-archive');
     const mapsFamily = manifest.families.find((family) => family.id === MAPS_FAMILY_ID);
-    expect(mapsFamily?.records).toEqual({
-      'starter-archive': 'map-starter-archive',
-      'starter-town': 'map-starter-town',
-    });
+    expect(mapsFamily?.records).toEqual(
+      Object.fromEntries(mapIds.map((id) => [id, `map-${id}`])),
+    );
     const indexFamily = manifest.families.find(
       (family) => family.id === MAP_INDEX_FAMILY_ID,
     );
-    expect(Object.keys(indexFamily?.records ?? {}).sort()).toEqual([
-      'starter-archive',
-      'starter-town',
-    ]);
+    expect(Object.keys(indexFamily?.records ?? {}).sort()).toEqual(mapIds);
     const mapChunks = manifest.chunks.filter((chunk) => chunk.id.startsWith('map-'));
     for (const chunk of mapChunks) {
       const text = readFileSync(chunkFile(outDir, chunk.contentHash), 'utf8');
@@ -97,12 +102,10 @@ describe('authored Hearthplain map sources compile to runtime scene data', () =>
         return base.loadChunk(descriptor);
       },
     });
-    expect(loaded).not.toContain('map-starter-town');
-    expect(loaded).not.toContain('map-starter-archive');
-    expect([...session.listMapIds()].sort()).toEqual([
-      'starter-archive',
-      'starter-town',
-    ]);
+    for (const id of mapIds) {
+      expect(loaded).not.toContain(`map-${id}`);
+    }
+    expect([...session.listMapIds()].sort()).toEqual(mapIds);
     const town = await session.getRecord(
       MAPS_FAMILY_ID,
       'starter-town',
@@ -130,14 +133,21 @@ describe('authored Hearthplain map sources compile to runtime scene data', () =>
       'archive-lab',
       'waypoint',
       'poi',
+      'field-healing-point',
     ]) {
       expect(siteKinds.has(required), required).toBe(true);
     }
     expect(town.objects.filter((entry) => entry.kind === 'light').length).toBeLessThanOrEqual(10);
-    expect(town.spawns.map((spawn) => spawn.anchorId)).toEqual([
+    for (const anchor of [
       'starter-town-archive-door',
       'starter-town-start',
-    ]);
+      'starter-town-from-millrace',
+      'starter-town-healing-door',
+      'starter-town-shop-door',
+    ]) {
+      expect(town.spawns.map((spawn) => spawn.anchorId)).toContain(anchor);
+    }
+    expect(town.spawns.filter((spawn) => spawn.role === 'wild')).toHaveLength(28);
     const door = town.objects.find(
       (entry) => entry.kind === 'transition' && entry.id === 'archive-door',
     );
@@ -202,10 +212,9 @@ describe('authored Hearthplain map sources compile to runtime scene data', () =>
     expect(archiveIndex.startMap).toBe(false);
     expect((await session.getMap('starter-town')).id).toBe('starter-town');
     expect((await session.getMapIndex('starter-town')).startMap).toBe(true);
-    expect((await session.listMapIndexes()).map((entry) => entry.id).sort()).toEqual([
-      'starter-archive',
-      'starter-town',
-    ]);
+    expect((await session.listMapIndexes()).map((entry) => entry.id).sort()).toEqual(
+      mapIds,
+    );
   }, 180000);
 
   it('is byte-for-byte deterministic across repeated builds', () => {

@@ -64,6 +64,8 @@ export function testMenuCatalog(): MenuCatalog {
       'ability-b': { id: 'ability-b', name: 'Ability B' },
     },
     sprites: {},
+    shops: {},
+    sellPrices: {},
   };
 }
 

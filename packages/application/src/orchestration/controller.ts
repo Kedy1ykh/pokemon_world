@@ -1,6 +1,11 @@
 import {
+  encounterNodesFromMap,
+  interactionLabel,
   playerStartSpawn,
+  positionAnchorId,
+  resolveVisibleSpawns,
   resolveAnchor,
+  zoneWeatherForPhase,
   commitStarterChoice,
   createStarterPendingSnapshot,
   rollRivalStarter,
@@ -15,8 +20,12 @@ import {
   type GameContent,
   type LocationState,
   type MapTransitionTarget,
+  type RuntimeMapRecord,
   type RuntimeMapObject,
+  type SpawnRuntimeState,
   type StageAction,
+  type WildEntryRecord,
+  type ZoneAppearanceRecord,
 } from '@pokeworld/core';
 import {
   createAutosaveScheduler,
@@ -59,6 +68,12 @@ import {
   findStartMapIndex,
   type WorldCatalog,
 } from '../world/catalog';
+import {
+  findFieldTaskStepAt,
+  findShopAt,
+  serviceTargetFor,
+  type ServiceCatalog,
+} from '../world/services';
 
 export interface AutosaveOptions {
   readonly debounceMs?: number;
@@ -92,6 +107,8 @@ export interface CreateAppControllerOptions {
   ) => void;
   /** Content facts for pure menu rules (item use, summaries). */
   readonly game?: GameContent;
+  /** Authored field services: shops and field tasks. */
+  readonly services?: ServiceCatalog;
   /** The device audio port; settings changes are applied here. */
   readonly audio?: AudioService;
   /** Writes the exported JSON text to a user-visible download/file. */
@@ -152,10 +169,15 @@ export function createAppController(
     handoff,
     onDialogueStage,
     game,
+    services,
   } = options;
   const commandStore = createCommandStore<AppState, AppCommand, AppEffect>(
     createInitialAppState(),
-    (state, command) => handleAppCommand(state, command, { ...(game === undefined ? {} : { game }) }),
+    (state, command) =>
+      handleAppCommand(state, command, {
+        ...(game === undefined ? {} : { game }),
+        ...(services === undefined ? {} : { services }),
+      }),
   );
   const { store } = commandStore;
   let disposed = false;
@@ -447,6 +469,59 @@ export function createAppController(
   }
 
   /**
+   * Resolve the visible spawn state for a loaded map from content: the map's
+   * wild nodes, the zone appearances they reference, and the save's phase and
+   * derived zone weather. No wall clock, no RNG stream, no hidden encounter.
+   */
+  async function resolveMapSpawns(
+    map: RuntimeMapRecord,
+    snapshot: SaveSnapshotV1,
+  ): Promise<SpawnRuntimeState> {
+    const nodes = encounterNodesFromMap(map);
+    const timePhase = snapshot.time.phase;
+    const zone = worldCatalog?.zonesById[map.zoneId];
+    const weather =
+      zone === undefined ? 'clear' : zoneWeatherForPhase(zone, timePhase);
+    if (nodes.length === 0 || worldCatalog === undefined) {
+      return resolveVisibleSpawns({
+        mapId: map.id,
+        nodes: [],
+        appearances: {},
+        entries: {},
+        timePhase,
+        weather,
+      });
+    }
+    const appearanceIds = [...new Set(nodes.map((node) => node.appearanceId))].sort();
+    const appearanceList = await Promise.all(
+      appearanceIds.map((id) => worldCatalog.loadAppearance(id)),
+    );
+    const entryIds = [...new Set(appearanceList.map((entry) => entry.entryId))].sort();
+    const entryList = await Promise.all(
+      entryIds.map((id) => worldCatalog.loadWildEntry(id)),
+    );
+    const appearances: Record<string, ZoneAppearanceRecord> = {};
+    for (const appearance of appearanceList) appearances[appearance.id] = appearance;
+    const entries: Record<string, WildEntryRecord> = {};
+    for (const entry of entryList) entries[entry.id] = entry;
+    return resolveVisibleSpawns({
+      mapId: map.id,
+      nodes,
+      appearances,
+      entries,
+      timePhase,
+      weather,
+    });
+  }
+
+  /** The visible fast-travel block reason of a map, from the compiled index. */
+  function fastTravelDisabledReasonFor(mapId: string): string | null {
+    const index = worldCatalog?.worldIndexByMapId[mapId];
+    if (index === undefined || index.fastTravel !== 'disabled') return null;
+    return index.fastTravelReason ?? 'Fast travel is disabled here.';
+  }
+
+  /**
    * Run the new-game handoff script. With no dialogue content (title-only
    * harnesses) the handoff is immediately ready; production always supplies a
    * catalog and the composition root's handoff config.
@@ -524,7 +599,7 @@ export function createAppController(
         object: effect.object as RuntimeMapObject,
         zoneId: effect.zoneId,
         subAreaId: effect.subAreaId,
-        event: 'interact',
+        event: effect.event,
       });
       let snapshot = store.getState().save;
       if (snapshot === null) return;
@@ -537,12 +612,66 @@ export function createAppController(
           ),
       );
       if (matched === undefined) return;
-      // Handler-backed interactions (quests, services, gyms) arrive in later
-      // tickets. Until then the interaction fails gracefully instead of
-      // pretending the handler ran.
-      if (matched.handlerId !== undefined) {
-        dispatch({ type: 'internal.interactionUnavailable' });
+      const target = serviceTargetFor(
+        effect.object,
+        effect.zoneId,
+        effect.subAreaId,
+      );
+      // Field services open their own focus-trapped overlay. The shop is bound
+      // to the target object by content; the heal point uses the tile the
+      // player stands on, so every heal point is content, not a hardcoded id.
+      if (
+        matched.handlerId === 'world.shop' ||
+        matched.handlerId === 'world.heal' ||
+        matched.handlerId === 'world.field-heal'
+      ) {
+        if (services === undefined) {
+          dispatch({ type: 'internal.interactionUnavailable' });
+          return;
+        }
+        if (matched.handlerId === 'world.shop') {
+          const shop = findShopAt(services, target);
+          if (shop === null) {
+            dispatch({ type: 'internal.interactionUnavailable' });
+            return;
+          }
+          dispatch({ type: 'internal.openShop', shopId: shop.id });
+          return;
+        }
+        const current = store.getState();
+        if (current.world === null || current.save === null) return;
+        dispatch({
+          type: 'internal.openHealing',
+          point: {
+            zoneId: current.world.zoneId,
+            subAreaId: current.world.subAreaId,
+            anchorId: positionAnchorId(
+              current.world.player.tileX,
+              current.world.player.tileY,
+            ),
+            label: interactionLabel(effect.object),
+            objectId: effect.object.id,
+            siteKind:
+              effect.object.kind === 'site' ? effect.object.siteKind : '',
+            field: matched.handlerId === 'world.field-heal',
+          },
+        });
         return;
+      }
+      let scriptId = matched.scriptId;
+      let autosaveTrigger: AutosaveTrigger | undefined;
+      if (matched.handlerId !== undefined) {
+        if (matched.handlerId !== 'world.field-task' || services === undefined) {
+          dispatch({ type: 'internal.interactionUnavailable' });
+          return;
+        }
+        const found = findFieldTaskStepAt(services, target);
+        if (found === null) {
+          dispatch({ type: 'internal.interactionUnavailable' });
+          return;
+        }
+        scriptId = found.step.scriptId ?? matched.scriptId;
+        autosaveTrigger = found.step.autosaveTrigger;
       }
       if ((matched.effects?.length ?? 0) > 0) {
         dispatch({
@@ -553,27 +682,31 @@ export function createAppController(
         if (afterEffects.error?.code === 'error.effect-failed') return;
         snapshot = afterEffects.save;
       }
-      if (matched.scriptId === undefined || snapshot === null) return;
-      const current = store.getState();
-      if (current.phase !== 'overworld' || current.dialogue !== null) return;
-      const script = await dialogueCatalog.getScript(matched.scriptId);
-      const selected = startDialogueScript(script, (condition) =>
-        dialogueCatalog.conditionHolds(condition, snapshot as SaveSnapshotV1),
-      );
-      const castNames = await dialogueCatalog.getCastNames(
-        statementSpeakerIds(selected.statements),
-      );
-      const latest = store.getState();
-      if (latest.phase !== 'overworld' || latest.dialogue !== null) return;
-      dispatch({
-        type: 'internal.dialogueStarted',
-        scriptId: matched.scriptId,
-        variantIndex: selected.variantIndex,
-        variantId: selected.variantId,
-        statements: selected.statements,
-        castNames,
-        handoffLocation: null,
-      });
+      if (scriptId !== undefined && snapshot !== null) {
+        const current = store.getState();
+        if (current.phase !== 'overworld' || current.dialogue !== null) return;
+        const script = await dialogueCatalog.getScript(scriptId);
+        const selected = startDialogueScript(script, (condition) =>
+          dialogueCatalog.conditionHolds(condition, snapshot as SaveSnapshotV1),
+        );
+        const castNames = await dialogueCatalog.getCastNames(
+          statementSpeakerIds(selected.statements),
+        );
+        const latest = store.getState();
+        if (latest.phase !== 'overworld' || latest.dialogue !== null) return;
+        dispatch({
+          type: 'internal.dialogueStarted',
+          scriptId,
+          variantIndex: selected.variantIndex,
+          variantId: selected.variantId,
+          statements: selected.statements,
+          castNames,
+          handoffLocation: null,
+          ...(autosaveTrigger === undefined ? {} : { autosaveTrigger }),
+        });
+        return;
+      }
+      if (autosaveTrigger !== undefined) autosave.trigger(autosaveTrigger);
     } catch {
       dispatch({ type: 'internal.interactionUnavailable' });
     }
@@ -608,6 +741,8 @@ export function createAppController(
           subAreaId: start.subAreaId,
           anchorId: start.startAnchorId,
         },
+        spawns: await resolveMapSpawns(map, state.save),
+        fastTravelDisabledReason: fastTravelDisabledReasonFor(start.id),
         persist: 'save',
       });
     } catch {
@@ -656,6 +791,8 @@ export function createAppController(
               ? fallback.anchorId
               : location.anchorId,
         },
+        spawns: await resolveMapSpawns(map, state.save),
+        fastTravelDisabledReason: fastTravelDisabledReasonFor(index.id),
         persist: 'none',
       });
     } catch {
@@ -692,6 +829,73 @@ export function createAppController(
           subAreaId: target.subAreaId,
           anchorId: target.anchorId,
         },
+        spawns: await resolveMapSpawns(map, state.save),
+        fastTravelDisabledReason: fastTravelDisabledReasonFor(index.id),
+        persist: 'autosave',
+      });
+    } catch {
+      failWorld();
+    }
+  }
+
+  /**
+   * Fast travel to a discovered waypoint of the current zone. It resolves the
+   * waypoint from the compiled world index, loads only its map, and commits
+   * the same zone-transition autosave as a walked transition. It never starts
+   * an encounter, applies quest effects, or touches owned/unique instances.
+   */
+  async function fastTravelWorld(waypointId: string): Promise<void> {
+    const state = store.getState();
+    if (state.save === null || worldCatalog === undefined || state.world === null) {
+      failWorld();
+      return;
+    }
+    const records = Object.values(worldCatalog.worldIndexByMapId).sort((left, right) =>
+      left.id < right.id ? -1 : left.id > right.id ? 1 : 0,
+    );
+    let target: {
+      readonly site: { readonly tileX: number; readonly tileY: number };
+      readonly record: (typeof records)[number];
+    } | null = null;
+    for (const record of records) {
+      const site = record.sites.find(
+        (candidate) =>
+          candidate.category === 'waypoint' && candidate.id === waypointId,
+      );
+      if (site !== undefined) {
+        target = { site, record };
+        break;
+      }
+    }
+    if (
+      target === null ||
+      target.record.zoneId !== state.world.zoneId ||
+      !state.save.world.discoveredWaypoints.includes(waypointId) ||
+      fastTravelDisabledReasonFor(state.world.mapId) !== null
+    ) {
+      dispatch({ type: 'internal.worldResolveFailed' });
+      return;
+    }
+    try {
+      const map = await worldCatalog.loadMap(target.record.id);
+      const anchorId = positionAnchorId(target.site.tileX, target.site.tileY);
+      const player = resolveAnchor(map, anchorId);
+      if (player === null) {
+        failWorld();
+        return;
+      }
+      dispatch({
+        type: 'internal.worldResolved',
+        mapId: target.record.id,
+        map,
+        player,
+        location: {
+          zoneId: target.record.zoneId,
+          subAreaId: target.record.subAreaId,
+          anchorId,
+        },
+        spawns: await resolveMapSpawns(map, state.save),
+        fastTravelDisabledReason: fastTravelDisabledReasonFor(target.record.id),
         persist: 'autosave',
       });
     } catch {
@@ -769,6 +973,16 @@ export function createAppController(
         case 'save.autosave':
           autosave.trigger(effect.trigger);
           return;
+        case 'world.fastTravel':
+          await fastTravelWorld(effect.waypointId);
+          return;
+        case 'world.refreshSpawns': {
+          const state = store.getState();
+          if (state.world === null || state.save === null) return;
+          const spawns = await resolveMapSpawns(state.world.map, state.save);
+          dispatch({ type: 'internal.worldSpawns', spawns });
+          return;
+        }
         case 'device.writeSettings':
           try {
             await save.writeDeviceSettings(effect.settings);
@@ -832,6 +1046,11 @@ export function createAppController(
         case 'dialogue.stage':
           return;
         case 'save.autosave':
+          return;
+        case 'world.fastTravel':
+          failWorld();
+          return;
+        case 'world.refreshSpawns':
           return;
         case 'device.writeSettings':
           dispatch({ type: 'internal.deviceWriteFailed' });

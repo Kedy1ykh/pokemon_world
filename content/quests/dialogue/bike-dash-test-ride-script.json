@@ -1,0 +1,13 @@
+{
+  "id": "bike-dash-test-ride-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The millrace crossing holds.\nThe bike leaps forward under the same steady hand."
+        }
+      ]
+    }
+  ]
+}

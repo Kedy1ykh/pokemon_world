@@ -702,3 +702,79 @@ input[type='text'] {
 .pw-menu .pw-hint {
   flex-basis: 100%;
 }
+
+.pw-map-zone {
+  margin: 0 0 0.5rem;
+}
+
+.pw-map-list,
+.pw-shop-list,
+.pw-healing-party {
+  list-style: none;
+  margin: 0.25rem 0 0.75rem;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.pw-fog-maps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.pw-fog-figure {
+  margin: 0;
+}
+
+.pw-fog-figure figcaption {
+  font-size: 0.8rem;
+  margin-bottom: 0.25rem;
+}
+
+.pw-fog-grid {
+  display: grid;
+  gap: 1px;
+  width: max-content;
+  padding: 2px;
+  background: #060a0c;
+}
+
+.pw-fog-cell {
+  width: 6px;
+  height: 6px;
+  background: #1a252a;
+}
+
+.pw-fog-cell--seen {
+  background: #8fbfd0;
+}
+
+.pw-shop-money {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+.pw-shop-tabs {
+  display: flex;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.pw-shop-tabs button[aria-pressed='true'] {
+  background: #7dd3fc;
+  color: #061016;
+}
+
+.pw-shop-confirm {
+  border: 1px solid #7dd3fc;
+  padding: 0.6rem 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.pw-shop-quantity {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.4rem 0;
+}

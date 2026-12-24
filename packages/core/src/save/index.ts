@@ -82,6 +82,12 @@ export {
   type StarterRandomSource,
   type StarterSpeciesFacts,
 } from './starter';
+export {
+  SAVE_AUTOSAVE_TRIGGERS,
+  isSaveAutosaveTrigger,
+  type SaveAutosaveTrigger,
+} from './autosave-triggers';
+export { addUniqueValue, replaceSaveBody } from './mutate';
 export { validateSaveSnapshot } from './invariants';
 export {
   SAVE_SLOT_COUNT,

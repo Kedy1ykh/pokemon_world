@@ -28,6 +28,7 @@ export {
 export {
   MAP_DIRECTION_OFFSETS,
   POSITION_ANCHOR_PREFIX,
+  enteredInteractionObject,
   interactionLabel,
   interactionTarget,
   isTileBlocked,
@@ -46,3 +47,8 @@ export {
   type PlayerStepResult,
   type RuntimeMapLayerName,
 } from './map';
+export * from './time';
+export * from './encounters';
+export * from './shops';
+export * from './healing';
+export * from './exploration';

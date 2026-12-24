@@ -57,10 +57,13 @@ export function OverworldView({
   const sceneRef = useRef<OverworldSceneLike | null>(null);
   const sceneStateRef = useRef<OverworldSceneState | null>(null);
   const enabledRef = useRef(false);
+  const bikeDashRef = useRef(false);
   const active = state.phase === 'overworld';
   const presentation = selectWorldPresentation(state, world);
   const nextState = sceneStateFor(state, presentation);
   sceneStateRef.current = nextState;
+  bikeDashRef.current =
+    state.save?.world.fieldAbilities.includes('bike-dash') === true;
   enabledRef.current =
     active &&
     state.screen === 'overworld' &&
@@ -90,6 +93,7 @@ export function OverworldView({
       unbind = bindOverworldKeyboard({
         dispatch,
         isEnabled: () => enabledRef.current,
+        hasBikeDash: () => bikeDashRef.current,
       });
     })();
     return () => {

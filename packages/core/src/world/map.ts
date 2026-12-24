@@ -247,3 +247,30 @@ export function interactionLabel(object: RuntimeMapObject): string {
       return object.id;
   }
 }
+
+/**
+ * The object an `enter` interaction can fire for when the player steps onto a
+ * tile: the highest-priority interactable object with an explicit
+ * `interactionId` covering that tile. Enter bindings target such objects
+ * (sites, props, or NPCs); transitions keep their own trigger path.
+ */
+export function enteredInteractionObject(
+  map: RuntimeMapRecord,
+  tileX: number,
+  tileY: number,
+): RuntimeMapObject | null {
+  const candidates = map.objects.filter(
+    (object) =>
+      object.kind !== 'light' &&
+      object.kind !== 'transition' &&
+      object.interactionId !== undefined &&
+      objectCoversTile(map, object, tileX, tileY),
+  );
+  candidates.sort((left, right) => {
+    const kind =
+      INTERACTION_KIND_PRIORITY[left.kind] - INTERACTION_KIND_PRIORITY[right.kind];
+    if (kind !== 0) return kind;
+    return left.id < right.id ? -1 : left.id > right.id ? 1 : 0;
+  });
+  return candidates[0] ?? null;
+}

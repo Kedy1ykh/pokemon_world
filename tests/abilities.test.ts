@@ -436,6 +436,7 @@ describe('production abilities bundle and loader', () => {
       'discoveries',
       'evolution-graph',
       'evolutions',
+      'field-tasks',
       'flags',
       'form-index',
       'forms',
@@ -451,6 +452,7 @@ describe('production abilities bundle and loader', () => {
       'moves',
       'natures',
       'quests',
+      'shops',
       'species',
       'species-index',
       'starter-selection',
@@ -460,6 +462,7 @@ describe('production abilities bundle and loader', () => {
       'unique-species',
       'variant-forms',
       'wild-entries',
+      'world-index',
       'zone-appearances',
       'zones',
     ]);

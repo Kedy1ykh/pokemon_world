@@ -1,0 +1,13 @@
+{
+  "id": "millrace-cave-waypoint-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Millrace Cave's waypoint settles onto your map. The cave mouth stays dark."
+        }
+      ]
+    }
+  ]
+}

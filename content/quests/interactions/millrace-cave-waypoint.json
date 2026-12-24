@@ -1,0 +1,18 @@
+{
+  "id": "millrace-cave-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "millrace-cave-waypoint",
+    "site": {
+      "zoneId": "hearthplain",
+      "subAreaId": "millrace-run"
+    }
+  },
+  "event": "enter",
+  "scriptId": "millrace-cave-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "millrace-cave-waypoint"
+    }
+  ]
+}

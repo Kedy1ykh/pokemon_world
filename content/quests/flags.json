@@ -9,6 +9,26 @@
       "id": "world.handoff-complete",
       "owner": "world",
       "initial": false
+    },
+    {
+      "id": "world.bike-dash.crank-pin",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.bike-dash.refit",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.bike-dash.complete",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.old-barrow-press-examined",
+      "owner": "world",
+      "initial": false
     }
   ]
 }

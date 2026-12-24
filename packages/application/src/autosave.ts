@@ -1,18 +1,12 @@
+import {
+  SAVE_AUTOSAVE_TRIGGERS,
+  type SaveAutosaveTrigger,
+} from '@pokeworld/core';
 import type { SaveWriteResult } from './ports';
 
 /** The accepted #25 autosave triggers; M1 adds no others. */
-export const AUTOSAVE_TRIGGERS = [
-  'zone-transition',
-  'battle-end',
-  'healing-rest',
-  'unique-acquisition',
-  'evolution',
-  'key-item-pickup',
-  'quest-beat',
-  'gym-league-milestone',
-  'tab-hidden',
-] as const;
-export type AutosaveTrigger = (typeof AUTOSAVE_TRIGGERS)[number];
+export const AUTOSAVE_TRIGGERS = SAVE_AUTOSAVE_TRIGGERS;
+export type AutosaveTrigger = SaveAutosaveTrigger;
 
 export const AUTOSAVE_DEBOUNCE_MS = 400;
 

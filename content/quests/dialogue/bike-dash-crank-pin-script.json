@@ -1,0 +1,13 @@
+{
+  "id": "bike-dash-crank-pin-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A crank-pin lies in the grass at the meadow's edge, still greased from the mill."
+        }
+      ]
+    }
+  ]
+}

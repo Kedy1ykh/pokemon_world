@@ -1,0 +1,24 @@
+{
+  "id": "bike-dash-crank-pin",
+  "target": {
+    "kind": "object",
+    "objectId": "bike-crank-pin",
+    "site": {
+      "zoneId": "hearthplain",
+      "subAreaId": "millrace-run"
+    }
+  },
+  "event": "enter",
+  "condition": {
+    "not": {
+      "flag": "world.bike-dash.crank-pin"
+    }
+  },
+  "handlerId": "world.field-task",
+  "scriptId": "bike-dash-crank-pin-script",
+  "effects": [
+    {
+      "setFlag": "world.bike-dash.crank-pin"
+    }
+  ]
+}

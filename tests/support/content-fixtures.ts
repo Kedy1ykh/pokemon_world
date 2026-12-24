@@ -101,6 +101,33 @@ export function copyProductionContent(): string {
   if (existsSync(mapsSource)) {
     cpSync(mapsSource, path.join(parent, 'maps'), { recursive: true });
   }
+  const questsSource = path.join(repoRoot, 'content/quests');
+  if (existsSync(questsSource)) {
+    cpSync(questsSource, path.join(parent, 'quests'), { recursive: true });
+  }
+  return dir;
+}
+
+/**
+ * The production content without its field-service design files. Tests that
+ * swap in the small quest fixture corpus use this shape so the production
+ * services (which bind to the production flag/interaction corpus) do not
+ * shadow the corpus under test.
+ */
+export function copyProductionContentWithoutServices(): string {
+  const dir = copyProductionContent();
+  rmSync(path.join(dir, 'design/shops.json'), { force: true });
+  rmSync(path.join(dir, 'design/field-tasks.json'), { force: true });
+  return dir;
+}
+
+/**
+ * The M0 empty-quest-corpus shape: no sibling quests directory and no field
+ * services that depend on it.
+ */
+export function copyProductionContentWithoutQuests(): string {
+  const dir = copyProductionContentWithoutServices();
+  rmSync(path.join(path.dirname(dir), 'quests'), { recursive: true, force: true });
   return dir;
 }
 

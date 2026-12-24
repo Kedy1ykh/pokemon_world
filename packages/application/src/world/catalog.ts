@@ -1,10 +1,19 @@
 import {
   MAPS_FAMILY_ID,
   MAP_INDEX_FAMILY_ID,
+  WORLD_INDEX_FAMILY_ID,
+  WILD_ENTRY_FAMILY_ID,
+  ZONE_APPEARANCE_FAMILY_ID,
   mapIndexRecordSchema,
   runtimeMapSchema,
+  wildEntryRecordSchema,
+  worldIndexRecordSchema,
+  zoneAppearanceRecordSchema,
   type MapIndexRecord,
   type RuntimeMapRecord,
+  type WildEntryRecord,
+  type WorldIndexRecord,
+  type ZoneAppearanceRecord,
   type ZoneRecord,
 } from '@pokeworld/core';
 import type { ContentSession } from '../index';
@@ -22,6 +31,10 @@ export interface WorldCatalog {
   readonly startMapId: string | null;
   readonly startAnchorId: string | null;
   readonly zonesById: Readonly<Record<string, ZoneRecord>>;
+  /** The compiled Map-screen index keyed by map id (one site list per map). */
+  readonly worldIndexByMapId: Readonly<Record<string, WorldIndexRecord>>;
+  loadAppearance(appearanceId: string): Promise<ZoneAppearanceRecord>;
+  loadWildEntry(entryId: string): Promise<WildEntryRecord>;
   loadMap(mapId: string): Promise<RuntimeMapRecord>;
 }
 
@@ -80,6 +93,12 @@ export async function loadWorldCatalog(
     ),
   );
   const zones = await session.listZones();
+  const worldIndexIds = [...session.listRecordIds(WORLD_INDEX_FAMILY_ID)].sort();
+  const worldIndexRecords = await Promise.all(
+    worldIndexIds.map((id) =>
+      session.getRecord(WORLD_INDEX_FAMILY_ID, id, worldIndexRecordSchema),
+    ),
+  );
   const indexByMapId: Record<string, MapIndexRecord> = {};
   const mapIdByLocation: Record<string, string> = {};
   let startMapId: string | null = null;
@@ -94,6 +113,10 @@ export async function loadWorldCatalog(
   }
   const zonesById: Record<string, ZoneRecord> = {};
   for (const zone of zones) zonesById[zone.id] = zone;
+  const worldIndexByMapId: Record<string, WorldIndexRecord> = {};
+  for (const record of worldIndexRecords) {
+    worldIndexByMapId[record.id] = record;
+  }
   return {
     contentVersion: session.contentVersion,
     indexByMapId,
@@ -101,6 +124,15 @@ export async function loadWorldCatalog(
     startMapId,
     startAnchorId,
     zonesById,
+    worldIndexByMapId,
+    loadAppearance: (appearanceId) =>
+      session.getRecord(
+        ZONE_APPEARANCE_FAMILY_ID,
+        appearanceId,
+        zoneAppearanceRecordSchema,
+      ),
+    loadWildEntry: (entryId) =>
+      session.getRecord(WILD_ENTRY_FAMILY_ID, entryId, wildEntryRecordSchema),
     loadMap: (mapId) =>
       session.getRecord(MAPS_FAMILY_ID, mapId, runtimeMapSchema),
   };
