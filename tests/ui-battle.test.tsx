@@ -303,6 +303,23 @@ describe('battle command UI', () => {
     ).toBe(true);
     expect(screen.getByText(UI_STRINGS.battle.runUnavailable)).not.toBeNull();
   });
+
+  it('does not offer balls in a trainer battle bag, while keeping healing items', () => {
+    renderBattle(
+      runtimeFor(battleState({ trainer: true }), { kind: 'trainer' }),
+    );
+    fireEvent.click(
+      screen.getByRole('button', { name: UI_STRINGS.battle.commands.bag }),
+    );
+    expect(screen.queryByRole('button', { name: /Poké Ball|Poke Ball/ })).toBeNull();
+    expect(screen.getByRole('button', { name: /Potion/ })).not.toBeNull();
+    expect(
+      document.querySelector('[data-battle-bag-item="poke-ball"]'),
+    ).toBeNull();
+    expect(
+      document.querySelector('[data-battle-bag-item="potion"]'),
+    ).not.toBeNull();
+  });
 });
 
 describe('battle HUD, message stream, and log', () => {

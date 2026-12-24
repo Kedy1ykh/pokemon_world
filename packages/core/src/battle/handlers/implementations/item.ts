@@ -99,7 +99,55 @@ const MIRACLE_SEED: BattleHandlerImplementation = {
   },
 };
 
+/**
+ * Silk Scarf's Showdown oracle modifier is chainModify([4915, 4096]), which
+ * raises the power of Normal-type moves to ~1.2x for the holder's attacks.
+ */
+const SILK_SCARF_MULTIPLIER = 4915 / 4096;
+
+const SILK_SCARF: BattleHandlerImplementation = {
+  kind: 'item',
+  handlerId: 'silk-scarf',
+  hooks: {
+    'modify-damage': (context, event) => {
+      if (event.side !== event.current.side) return;
+      if (event.move.type !== 'normal') return;
+      event.damage.finalMultiplier *= SILK_SCARF_MULTIPLIER;
+      context.activateItem(
+        context.side,
+        'The Silk Scarf boosted the power of Normal-type moves!',
+      );
+    },
+  },
+};
+
+/**
+ * Oran Berry restores 10 HP the first time its holder falls to half HP or
+ * less, then is consumed. The Gen IX trigger is checked after damage; a
+ * fainted holder, a holder already above half HP, and a suppressed item do
+ * not activate.
+ */
+const ORAN_BERRY: BattleHandlerImplementation = {
+  kind: 'item',
+  handlerId: 'oran-berry',
+  hooks: {
+    'after-damage': (context, event) => {
+      if (event.target.heldItemId !== 'oran-berry') return;
+      if (event.target.hp <= 0) return;
+      if (event.target.hp > Math.floor(event.maxHp / 2)) return;
+      context.activateItem(
+        context.side,
+        `${context.name(event.target)}'s Oran Berry restored its health!`,
+      );
+      context.applyHeal(context.side, 10, { source: 'item' });
+      context.consumeHeldItem(context.side);
+    },
+  },
+};
+
 export const BATTLE_ITEM_HANDLERS: readonly BattleHandlerImplementation[] = [
   ...BALL_HANDLERS,
   MIRACLE_SEED,
+  ORAN_BERRY,
+  SILK_SCARF,
 ].sort(byHandlerId);

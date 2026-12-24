@@ -54,16 +54,18 @@ const EXPECTED_ITEM_HANDLER_IDS = [
   'moon-ball',
   'nest-ball',
   'net-ball',
+  'oran-berry',
   'poke-ball',
   'premier-ball',
   'quick-ball',
   'repeat-ball',
+  'silk-scarf',
   'timer-ball',
   'ultra-ball',
 ] as const;
 
 const BALL_IDS = EXPECTED_ITEM_HANDLER_IDS.filter(
-  (handlerId) => handlerId !== 'miracle-seed',
+  (handlerId) => handlerId.endsWith('-ball'),
 );
 
 interface Mon {
@@ -199,7 +201,7 @@ function eventOf<K extends BattleEvent['kind']>(
 }
 
 describe('slice item handler registration', () => {
-  it('registers exactly the 24 slice item handlers in both registries', () => {
+  it('registers exactly the 26 slice item handlers in both registries', () => {
     expect(ITEM_HANDLER_IMPLEMENTATIONS).toEqual([
       ...EXPECTED_ITEM_HANDLER_IDS,
     ]);
@@ -598,5 +600,171 @@ describe('miracle-seed held item handler', () => {
     });
     expect(eventOf(defenderSeed.events, 'damage')?.amount).toBe(37);
     expect(eventOf(defenderSeed.events, 'item-activated')).toBeUndefined();
+  });
+});
+
+describe('silk-scarf held item handler', () => {
+  const SILK_SCARF = makeItem({
+    id: 'silk-scarf',
+    name: 'Silk Scarf',
+    holdable: true,
+    consumable: false,
+    behavior: { kind: 'handler', handlerId: 'silk-scarf' },
+  });
+  const NORMAL_MOVE = makeMove({
+    id: 'test-normal-hit',
+    type: 'normal',
+    basePower: 80,
+  });
+  const WATER_MOVE = makeMove({
+    id: 'test-water-hit',
+    type: 'water',
+    basePower: 80,
+  });
+  const SILK_CONTENT = contentWith({
+    moves: [NORMAL_MOVE, WATER_MOVE],
+    items: [SILK_SCARF],
+  });
+
+  function useMove(args: {
+    moveId: string;
+    playerHeldItemId?: string;
+    opponentHeldItemId?: string;
+  }) {
+    const state = createBattle(
+      singleBattle({
+        // A non-Normal attacker keeps the baseline free of STAB.
+        playerSpecies: 'test-grass',
+        playerMoves: [args.moveId],
+        opponentSpecies: 'test-normal',
+        ...(args.playerHeldItemId === undefined
+          ? {}
+          : { playerExtra: { heldItemId: args.playerHeldItemId } }),
+        ...(args.opponentHeldItemId === undefined
+          ? {}
+          : { opponentExtra: { heldItemId: args.opponentHeldItemId } }),
+      }),
+      SILK_CONTENT,
+      constantRng(1),
+    ).state;
+    return resolveTurn(
+      state,
+      {
+        player: { type: 'move', moveId: args.moveId },
+        opponent: { type: 'none' },
+      },
+      SILK_CONTENT,
+      sequenceRng([1, 15]),
+    );
+  }
+
+  it('boosts Normal-type damage by the Showdown 4915/4096 modifier and names the item', () => {
+    const withoutScarf = useMove({ moveId: 'test-normal-hit' });
+    expect(eventOf(withoutScarf.events, 'damage')?.amount).toBe(37);
+    expect(eventOf(withoutScarf.events, 'item-activated')).toBeUndefined();
+
+    const withScarf = useMove({
+      moveId: 'test-normal-hit',
+      playerHeldItemId: 'silk-scarf',
+    });
+    expect(eventOf(withScarf.events, 'damage')?.amount).toBe(44);
+    expect(eventOf(withScarf.events, 'item-activated')).toMatchObject({
+      side: 'player',
+      itemId: 'silk-scarf',
+      message: 'The Silk Scarf boosted the power of Normal-type moves!',
+    });
+    expect(
+      withScarf.state.player.party[withScarf.state.player.activeIndex]
+        ?.heldItemId,
+    ).toBe('silk-scarf');
+    expect(eventOf(withScarf.events, 'item-consumed')).toBeUndefined();
+  });
+
+  it('leaves non-Normal moves and defender-held scarves unboosted', () => {
+    const nonNormal = useMove({
+      moveId: 'test-water-hit',
+      playerHeldItemId: 'silk-scarf',
+    });
+    expect(eventOf(nonNormal.events, 'damage')?.amount).toBe(37);
+    expect(eventOf(nonNormal.events, 'item-activated')).toBeUndefined();
+
+    const defenderScarf = useMove({
+      moveId: 'test-normal-hit',
+      opponentHeldItemId: 'silk-scarf',
+    });
+    expect(eventOf(defenderScarf.events, 'damage')?.amount).toBe(37);
+    expect(eventOf(defenderScarf.events, 'item-activated')).toBeUndefined();
+  });
+});
+
+describe('oran-berry held item handler', () => {
+  const ORAN_BERRY = makeItem({
+    id: 'oran-berry',
+    name: 'Oran Berry',
+    holdable: true,
+    consumable: true,
+    behavior: { kind: 'handler', handlerId: 'oran-berry' },
+  });
+  const BERRY_CONTENT = contentWith({ items: [ORAN_BERRY] });
+
+  function turnWithBerry(playerHp: number, heldItemId = 'oran-berry') {
+    const state = createBattle(
+      singleBattle({
+        playerSpecies: 'test-normal',
+        playerHp,
+        opponentSpecies: 'test-normal',
+        playerExtra: { heldItemId },
+      }),
+      BERRY_CONTENT,
+      constantRng(1),
+    ).state;
+    return resolveTurn(
+      state,
+      {
+        player: { type: 'move', moveId: 'test-tackle' },
+        opponent: { type: 'move', moveId: 'test-tackle' },
+      },
+      BERRY_CONTENT,
+      sequenceRng([1, 15, 1, 15, 1, 15, 1, 15]),
+    );
+  }
+
+  it('restores 10 HP once when the holder falls to half HP and consumes itself', () => {
+    const result = turnWithBerry(100);
+    expect(eventOf(result.events, 'item-activated')).toMatchObject({
+      side: 'player',
+      itemId: 'oran-berry',
+      message: "Test Normal's Oran Berry restored its health!",
+    });
+    expect(eventOf(result.events, 'item-consumed')).toMatchObject({
+      side: 'player',
+      itemId: 'oran-berry',
+    });
+    const player = result.state.player.party[result.state.player.activeIndex]!;
+    expect(player.heldItemId).toBeNull();
+    expect(player.lastConsumedItemId).toBe('oran-berry');
+    const heals = result.events.filter(
+      (event) => event.kind === 'heal' && event.side === 'player',
+    );
+    expect(heals).toHaveLength(1);
+    const playerDamage = result.events.find(
+      (event) => event.kind === 'damage' && event.side === 'player',
+    );
+    expect(playerDamage?.kind === 'damage' ? playerDamage.amount : 0).toBe(24);
+    expect(player.hp).toBe(86);
+  });
+
+  it('does not activate above half HP or when the holder faints', () => {
+    const healthy = turnWithBerry(150);
+    expect(eventOf(healthy.events, 'item-activated')).toBeUndefined();
+    expect(eventOf(healthy.events, 'item-consumed')).toBeUndefined();
+    expect(
+      healthy.state.player.party[healthy.state.player.activeIndex]?.heldItemId,
+    ).toBe('oran-berry');
+
+    const fainted = turnWithBerry(20);
+    expect(eventOf(fainted.events, 'item-activated')).toBeUndefined();
+    expect(eventOf(fainted.events, 'item-consumed')).toBeUndefined();
+    expect(eventOf(fainted.events, 'faint')).toMatchObject({ side: 'player' });
   });
 });

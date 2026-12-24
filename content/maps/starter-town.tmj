@@ -2341,39 +2341,6 @@
     },
     {
      "height": 16,
-     "id": 20,
-     "name": "marlow",
-     "properties": [
-      {
-       "name": "assetId",
-       "type": "string",
-       "value": "sprite:npc-set"
-      },
-      {
-       "name": "label",
-       "type": "string",
-       "value": "Marlow"
-      },
-      {
-       "name": "facing",
-       "type": "string",
-       "value": "up"
-      },
-      {
-       "name": "interactionId",
-       "type": "string",
-       "value": "marlow-talk"
-      }
-     ],
-     "rotation": 0,
-     "type": "npc",
-     "visible": true,
-     "width": 16,
-     "x": 384,
-     "y": 288
-    },
-    {
-     "height": 16,
      "id": 21,
      "name": "starter-town-start",
      "properties": [
@@ -3763,6 +3730,72 @@
      "width": 64,
      "x": 32,
      "y": 224
+    },
+    {
+     "height": 16,
+     "id": 64,
+     "name": "marlow-gym-door",
+     "properties": [
+      {
+       "name": "trigger",
+       "type": "string",
+       "value": "enter"
+      },
+      {
+       "name": "targetZone",
+       "type": "string",
+       "value": "hearthplain"
+      },
+      {
+       "name": "targetSubArea",
+       "type": "string",
+       "value": "marlow-gym"
+      },
+      {
+       "name": "targetAnchor",
+       "type": "string",
+       "value": "gym-entry"
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Marlow's Gym"
+      }
+     ],
+     "rotation": 0,
+     "type": "transition",
+     "visible": true,
+     "width": 16,
+     "x": 368,
+     "y": 272
+    },
+    {
+     "height": 16,
+     "id": 65,
+     "name": "starter-town-gym-door",
+     "properties": [
+      {
+       "name": "role",
+       "type": "string",
+       "value": "entry"
+      },
+      {
+       "name": "anchorId",
+       "type": "string",
+       "value": "starter-town-gym-door"
+      },
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "down"
+      }
+     ],
+     "rotation": 0,
+     "type": "spawn",
+     "visible": true,
+     "width": 16,
+     "x": 368,
+     "y": 272
     }
    ],
    "opacity": 1,
@@ -3773,7 +3806,7 @@
   }
  ],
  "nextlayerid": 5,
- "nextobjectid": 64,
+ "nextobjectid": 66,
  "orientation": "orthogonal",
  "properties": [
   {

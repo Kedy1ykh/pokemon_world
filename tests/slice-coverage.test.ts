@@ -761,7 +761,6 @@ describe('production slice configuration and coverage', () => {
     const { result, report } = runCoverage();
     expect(result.status).toBe(0);
     expect(report.coverage.pendingRoots).toEqual([
-      { kind: 'gym', id: 'gym-hearthplain' },
       { kind: 'quest', id: 'mythical.diancie' },
     ]);
   });

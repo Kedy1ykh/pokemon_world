@@ -44,6 +44,7 @@ export * from './quests';
 export * from './content/records/maps';
 export * from './content/records/shops';
 export * from './content/records/field-tasks';
+export * from './content/records/gyms';
 export * from './content/records/world-index';
 export * from './progression';
 export {
