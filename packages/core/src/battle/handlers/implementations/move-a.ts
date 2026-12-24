@@ -552,6 +552,9 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
     kind: 'move',
     handlerId: 'chatter',
     hooks: {
+      'move-start': (_ctx, event) => {
+        event.flags.hasSecondary = true;
+      },
       'move-effect': (ctx) => {
         ctx.dealMoveDamage();
         const targetSide = ctx.opponent(ctx.side);
@@ -575,6 +578,9 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
     kind: 'move',
     handlerId: 'confusion',
     hooks: {
+      'move-start': (_ctx, event) => {
+        event.flags.hasSecondary = true;
+      },
       'move-effect': (ctx) => {
         ctx.dealMoveDamage();
         const targetSide = ctx.opponent(ctx.side);
@@ -1190,6 +1196,7 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
     handlerId: 'bounce',
     hooks: {
       'move-start': (_ctx, event) => {
+        event.flags.hasSecondary = true;
         if (event.flags.continued !== true) {
           event.flags.skipImmunity = true;
         }
@@ -1406,7 +1413,8 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
     kind: 'move',
     handlerId: 'flare-blitz',
     hooks: {
-      'move-start': (ctx) => {
+      'move-start': (ctx, event) => {
+        event.flags.hasSecondary = true;
         if (ctx.active(ctx.side).status === 'frz') {
           ctx.cureStatus(ctx.side, {
             message: `${ctx.name(ctx.active(ctx.side))} thawed out!`,
@@ -1502,6 +1510,7 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
     handlerId: 'fake-out',
     hooks: {
       'move-start': (ctx, event) => {
+        event.flags.hasSecondary = true;
         if (ctx.active(ctx.side).moveActions > 1) {
           event.modifiers.fail = true;
         }
@@ -1519,6 +1528,9 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
     kind: 'move',
     handlerId: 'fire-fang',
     hooks: {
+      'move-start': (_ctx, event) => {
+        event.flags.hasSecondary = true;
+      },
       'move-effect': (ctx) => {
         ctx.dealMoveDamage();
         const targetSide = ctx.opponent(ctx.side);
@@ -1539,6 +1551,9 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
     kind: 'move',
     handlerId: 'ice-fang',
     hooks: {
+      'move-start': (_ctx, event) => {
+        event.flags.hasSecondary = true;
+      },
       'move-effect': (ctx) => {
         ctx.dealMoveDamage();
         const targetSide = ctx.opponent(ctx.side);
@@ -1560,6 +1575,7 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
     handlerId: 'hurricane',
     hooks: {
       'move-start': (ctx, event) => {
+        event.flags.hasSecondary = true;
         const weather = ctx.state.field.weather?.kind;
         if (weather === 'rain') {
           event.modifiers.ignoreAccuracy = true;

@@ -48,6 +48,8 @@ export const BATTLE_HOOK_NAMES = [
   'side-effect-end',
   'check-run',
   'after-item-consumed',
+  'check-item',
+  'flinch',
 ] as const;
 export type BattleHookName = (typeof BATTLE_HOOK_NAMES)[number];
 
@@ -63,6 +65,14 @@ export interface MoveModifiers {
   /** Status moves ignore type immunity by default; set to respect it. */
   respectTypeImmunity: boolean;
   ignoreScreens: boolean;
+  /** Ignore the attacker's stat stages (including accuracy) for this move. */
+  ignoreAttackerStages: boolean;
+  /** Ignore the defender's stat stages (including evasion) for this move. */
+  ignoreDefenderStages: boolean;
+  /** Ignore only the defender's evasion stages for this move. */
+  ignoreDefenderEvasion: boolean;
+  /** PP the move costs; Pressure raises this from 1 to 2. */
+  ppCost: number;
   fail: boolean;
   failMessage?: string;
 }
@@ -86,6 +96,10 @@ export interface MoveExecutionFlags {
   skipImmunity: boolean;
   /** The move called another move, which owns the battle's last-move fact. */
   calledOtherMove: boolean;
+  /** Suppress secondary effects (Sheer Force and similar). */
+  suppressSecondary: boolean;
+  /** True when the move has a secondary effect (set by the engine/move). */
+  hasSecondary: boolean;
 }
 
 export function createMoveExecutionFlags(): MoveExecutionFlags {
@@ -99,6 +113,8 @@ export function createMoveExecutionFlags(): MoveExecutionFlags {
     preventMove: false,
     skipImmunity: false,
     calledOtherMove: false,
+    suppressSecondary: false,
+    hasSecondary: false,
   };
 }
 
@@ -302,6 +318,8 @@ export interface StatStageHookEvent {
   readonly hook: 'stat-stage';
   readonly side: BattleSideId;
   readonly sourceSide?: BattleSideId;
+  /** Stable id of the causing effect, e.g. `intimidate`. */
+  readonly effectId?: string;
   readonly target: Combatant;
   readonly boosts: Partial<Record<BattleStatKey, number>>;
   blocked: boolean;
@@ -421,6 +439,22 @@ export interface AfterItemConsumedHookEvent {
   readonly target: Combatant;
 }
 
+export interface CheckItemHookEvent {
+  readonly hook: 'check-item';
+  /** Side whose ability is being asked (the holder or its opponent). */
+  readonly side: BattleSideId;
+  /** Side that holds the item whose effect would run. */
+  readonly holderSide: BattleSideId;
+  readonly itemId: string;
+  suppressed: boolean;
+}
+
+export interface FlinchHookEvent {
+  readonly hook: 'flinch';
+  readonly side: BattleSideId;
+  readonly combatant: Combatant;
+}
+
 export interface VolatileExpiryHookEvent {
   readonly hook: 'volatile-turn-end';
   readonly side: BattleSideId;
@@ -462,7 +496,9 @@ export type BattleHookEvent =
   | UseItemHookEvent
   | SideEffectEndHookEvent
   | CheckRunHookEvent
-  | AfterItemConsumedHookEvent;
+  | AfterItemConsumedHookEvent
+  | CheckItemHookEvent
+  | FlinchHookEvent;
 
 export type HookEventFor<K extends BattleHookName> = Extract<
   BattleHookEvent,

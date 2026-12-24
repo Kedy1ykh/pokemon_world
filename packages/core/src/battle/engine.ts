@@ -49,10 +49,12 @@ import type {
   BeforeDamageHookEvent,
   BlockSecondaryHookEvent,
   CheckGroundedHookEvent,
+  CheckItemHookEvent,
   CheckRunHookEvent,
   CheckStatusHookEvent,
   CheckVolatileHookEvent,
   FaintHookEvent,
+  FlinchHookEvent,
   ModifyFieldDurationHookEvent,
   ModifyMultiHitHookEvent,
   ModifyPriorityHookEvent,
@@ -285,6 +287,7 @@ function buildCombatant(
     moves,
     heldItemId: init.heldItemId ?? null,
     lastConsumedItemId: null,
+    lastConsumedItemTurn: null,
     critStage: init.critStage ?? 0,
     lastMoveId: null,
     hurtThisTurn: false,
@@ -557,7 +560,10 @@ class BattleEngine {
     }
     if (options.item !== false) {
       const heldItemId = combatant.heldItemId;
-      if (heldItemId !== null) {
+      if (
+        heldItemId !== null &&
+        !this.abilitySuppressesItem(side, heldItemId)
+      ) {
         const item = this.content.items[heldItemId];
         if (item?.behavior.kind === 'handler') {
           this.runHandler(side, 'item', item.behavior.handlerId, hook, event);
@@ -575,6 +581,40 @@ class BattleEngine {
         this.runHandler(side, 'move', effect.handlerId, hook, event);
       }
     }
+  }
+
+  /**
+   * Runs the generic `check-item` hook for abilities on both sides. Klutz
+   * suppresses the holder's own item; Unnerve suppresses a foe's berries.
+   * The engine knows no ability ids: every suppression is handler-driven.
+   */
+  private abilitySuppressesItem(
+    holderSide: BattleSideId,
+    itemId: string,
+  ): boolean {
+    for (const abilitySide of ['player', 'opponent'] as const) {
+      const combatant = this.active(abilitySide);
+      if (!isCombatantUsable(combatant)) continue;
+      const ability = this.content.abilities[combatant.abilityId];
+      if (ability?.handlerId === undefined) continue;
+      const implementation = this.handlers.get('ability', ability.handlerId);
+      if (implementation?.hooks['check-item'] === undefined) continue;
+      const event: CheckItemHookEvent = {
+        hook: 'check-item',
+        side: abilitySide,
+        holderSide,
+        itemId,
+        suppressed: false,
+      };
+      runHandlerHook(
+        implementation,
+        'check-item',
+        this.createContext(abilitySide),
+        event,
+      );
+      if (event.suppressed) return true;
+    }
+    return false;
   }
 
   private runCurrentMoveHandler(
@@ -1905,10 +1945,17 @@ class BattleEngine {
       ignoreTypeImmunity: false,
       respectTypeImmunity: false,
       ignoreScreens: false,
+      ignoreAttackerStages: false,
+      ignoreDefenderStages: false,
+      ignoreDefenderEvasion: false,
+      ppCost: 1,
       fail: false,
     };
     const flags = createMoveExecutionFlags();
     flags.continued = lockedContinuation;
+    if (move.effect.kind === 'secondary') {
+      flags.hasSecondary = true;
+    }
     const current: ActiveMoveContext = {
       side,
       targetSide,
@@ -1938,6 +1985,12 @@ class BattleEngine {
       flags,
     };
     this.dispatchCombatantHooks(side, 'move-start', moveStartEvent);
+    // The target's ability may prepare for the incoming move (Unaware, ...).
+    this.dispatchCombatantHooks(targetSide, 'move-start', moveStartEvent, {
+      item: false,
+      volatile: false,
+      sideEffects: false,
+    });
     this.runCurrentMoveHandler('move-start', moveStartEvent);
 
     if (flags.preventMove) {
@@ -1949,7 +2002,8 @@ class BattleEngine {
       return;
     }
     if (moveSlot !== null) {
-      moveSlot.pp -= 1;
+      const cost = Math.max(1, Math.floor(modifiers.ppCost));
+      moveSlot.pp = Math.max(0, moveSlot.pp - cost);
       if (!active.usedMoveIds.includes(move.id)) {
         active.usedMoveIds.push(move.id);
       }
@@ -2104,6 +2158,12 @@ class BattleEngine {
         moveId: move.id,
         message: `${name} flinched!`,
       });
+      const flinchEvent: FlinchHookEvent = {
+        hook: 'flinch',
+        side,
+        combatant: attacker,
+      };
+      this.dispatchCombatantHooks(side, 'flinch', flinchEvent);
       return false;
     }
     if (attacker.status === 'frz') {
@@ -2196,8 +2256,10 @@ class BattleEngine {
     if (modifiers.ignoreAccuracy || modifiers.accuracy === null) return true;
     let accuracy = moveAccuracyChance(
       modifiers.accuracy,
-      attacker.statStages.accuracy,
-      defender.statStages.evasion,
+      modifiers.ignoreAttackerStages ? 0 : attacker.statStages.accuracy,
+      modifiers.ignoreDefenderStages || modifiers.ignoreDefenderEvasion
+        ? 0
+        : defender.statStages.evasion,
     );
     const attackerEvent: ModifyAccuracyHookEvent = {
       hook: 'modify-accuracy',
@@ -2375,12 +2437,14 @@ class BattleEngine {
     const category = modifiers.category;
     const attackStat = category === 'physical' ? 'atk' : 'spa';
     const defenseStat = category === 'physical' ? 'def' : 'spd';
-    const attackStage =
-      critical && attacker.statStages[attackStat] < 0
+    const attackStage = modifiers.ignoreAttackerStages
+      ? 0
+      : critical && attacker.statStages[attackStat] < 0
         ? 0
         : attacker.statStages[attackStat];
-    const defenseStage =
-      critical && defender.statStages[defenseStat] > 0
+    const defenseStage = modifiers.ignoreDefenderStages
+      ? 0
+      : critical && defender.statStages[defenseStat] > 0
         ? 0
         : defender.statStages[defenseStat];
     const attack = Math.floor(
@@ -2408,12 +2472,15 @@ class BattleEngine {
     const stab = isStruggle
       ? 1
       : stabMultiplier(moveType, attacker.types);
-    let effectiveness = isStruggle
+    const rawEffectiveness = isStruggle
       ? 1
       : typeEffectiveness(this.content.typeChart, moveType, defender.types);
-    if (!isStruggle && modifiers.ignoreTypeImmunity && effectiveness === 0) {
-      effectiveness = 1;
-    }
+    const effectiveness =
+      !isStruggle &&
+      rawEffectiveness === 0 &&
+      modifiers.ignoreTypeImmunity
+        ? 1
+        : rawEffectiveness;
     const weatherMultiplier = isStruggle
       ? 1
       : weatherDamageMultiplier(weather, moveType);
@@ -2599,6 +2666,10 @@ class BattleEngine {
       ignoreTypeImmunity: false,
       respectTypeImmunity: false,
       ignoreScreens: false,
+      ignoreAttackerStages: false,
+      ignoreDefenderStages: false,
+      ignoreDefenderEvasion: false,
+      ppCost: 1,
       fail: false,
     };
     const current: ActiveMoveContext = {
@@ -2855,6 +2926,7 @@ class BattleEngine {
     current: ActiveMoveContext,
     secondary: MoveSecondary,
   ): void {
+    if (current.flags.suppressSecondary) return;
     const target = this.active(current.targetSide);
     if (!isCombatantUsable(target)) return;
     if (!this.trySecondaryRoll(current.side, secondary.chance)) return;
@@ -2886,6 +2958,7 @@ class BattleEngine {
   private trySecondaryRoll(side: BattleSideId, chance: number): boolean {
     const current = this.currentMove;
     if (current === null) return false;
+    if (current.flags.suppressSecondary) return false;
     const targetSide = otherSide(side);
     const chanceEvent: ModifySecondaryChanceHookEvent = {
       hook: 'modify-secondary-chance',
@@ -3275,6 +3348,9 @@ class BattleEngine {
         ...(options.sourceSide === undefined
           ? {}
           : { sourceSide: options.sourceSide }),
+        ...(options.effectId === undefined
+          ? {}
+          : { effectId: options.effectId }),
         target,
         boosts: mutableBoosts,
         blocked: false,
@@ -3376,6 +3452,7 @@ class BattleEngine {
     active.heldItemId = null;
     active.lastConsumedItemId = itemId;
     active.consumedItemIds.push(itemId);
+    active.lastConsumedItemTurn = this.state.turn;
     this.emit({ kind: 'item-consumed', side, itemId });
     const event: AfterItemConsumedHookEvent = {
       hook: 'after-item-consumed',

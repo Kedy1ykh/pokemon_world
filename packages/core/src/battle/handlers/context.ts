@@ -39,6 +39,11 @@ export interface HandlerStatusOptions {
 export interface HandlerStageOptions {
   partyIndex?: number;
   sourceSide?: BattleSideId;
+  /**
+   * Stable id of the effect that caused the stage change, e.g. `intimidate`.
+   * Abilities use it to distinguish Intimidate from other stat drops.
+   */
+  effectId?: string;
   silent?: boolean;
 }
 
