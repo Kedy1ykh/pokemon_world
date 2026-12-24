@@ -32,6 +32,7 @@ import {
   startDialogueCursor,
   stepPlayer,
   takeHeldItem,
+  touchSaveSnapshot,
   tossBagItem,
   useItemOnParty,
   validatePlayerName,
@@ -2255,11 +2256,26 @@ export function handleAppCommand(
             effects: [],
           };
         case 'save': {
+          // A write can finish after gameplay has already moved on (an
+          // autosave overlaps the next interaction). The written snapshot is
+          // then older than the live save, so re-touch the live save with the
+          // written timestamp instead of replacing newer flags/progress with
+          // the stale snapshot.
+          const save =
+            state.save === null
+              ? command.snapshot
+              : touchSaveSnapshot(
+                  state.save,
+                  Date.parse(state.save.lastSavedAt) >
+                    Date.parse(command.snapshot.lastSavedAt)
+                    ? state.save.lastSavedAt
+                    : command.snapshot.lastSavedAt,
+                );
           if (state.exitAfterSave) {
             return {
               state: toTitle({
                 ...base,
-                save: command.snapshot,
+                save,
                 activeSlotId: command.slotId,
               }),
               effects: [{ type: 'save.listSlots' }],
@@ -2268,7 +2284,7 @@ export function handleAppCommand(
           return {
             state: {
               ...base,
-              save: command.snapshot,
+              save,
               activeSlotId: command.slotId,
               notice: appMessage('notice.saved'),
             },

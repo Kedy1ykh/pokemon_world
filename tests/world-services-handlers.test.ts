@@ -9,6 +9,7 @@ import {
 } from '@pokeworld/application';
 import {
   runtimeMapSchema,
+  touchSaveSnapshot,
   type RuntimeMapObject,
   type RuntimeMapRecord,
 } from '@pokeworld/core';
@@ -226,6 +227,33 @@ describe('enter interactions, fast-travel guards and post-dialogue autosave', ()
     expect(advanced.effects).toEqual([
       { type: 'save.autosave', trigger: 'key-item-pickup' },
     ]);
+  });
+
+  it('keeps flags set while a save write was in flight', () => {
+    const state = overworldState();
+    // The snapshot the write captured before the next interaction landed.
+    const written = touchSaveSnapshot(
+      state.save!,
+      '2099-01-01T00:00:00.000Z',
+    );
+    const live = run(state, {
+      type: 'internal.interactionEffects',
+      effects: [{ setFlag: 'world.test.flag-set-during-write' }],
+    });
+    expect(live.state.save?.flags).toContain('world.test.flag-set-during-write');
+    const settled = run(live.state, {
+      type: 'internal.writeSucceeded',
+      slotId: 'slot-1',
+      snapshot: written,
+      purpose: 'save',
+      snapshotId: 'slot-1:1',
+    });
+    // Completing the older write must not roll the live save back.
+    expect(settled.state.save?.flags).toContain(
+      'world.test.flag-set-during-write',
+    );
+    expect(settled.state.save?.lastSavedAt).toBe('2099-01-01T00:00:00.000Z');
+    expect(settled.state.saveStatus).toBe('saved');
   });
 
   it('makes the Map and Journal features live in the pause hub by default', () => {
