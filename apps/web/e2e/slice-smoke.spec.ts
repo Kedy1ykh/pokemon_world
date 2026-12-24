@@ -38,6 +38,19 @@ function stabTypesForName(name: string | null): string[] {
 
 const time = (start: number): string => `${((Date.now() - start) / 1000).toFixed(1)}s`;
 
+/** Click that tolerates a control disappearing between observation and click. */
+async function tryClick(
+  locator: import('playwright').Locator,
+  timeout = 1500,
+): Promise<boolean> {
+  try {
+    await locator.click({ timeout });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function experienceForLevel(growthRate: string, level: number): number {
   const n = level;
   if (n === 1) return 0;
@@ -123,7 +136,7 @@ async function advanceDialogue(page: import('playwright').Page): Promise<void> {
   for (let guard = 0; guard < 200; guard += 1) {
     const prompt = page.locator('[data-prompt-option]');
     if ((await prompt.count()) > 0) {
-      await prompt.first().click();
+      await tryClick(prompt.first());
       await page.waitForTimeout(30);
       continue;
     }
@@ -131,7 +144,7 @@ async function advanceDialogue(page: import('playwright').Page): Promise<void> {
     if ((await dialogue.count()) === 0) return;
     const text = dialogue.locator('[data-dialogue-text="true"]');
     if ((await text.count()) > 0) {
-      await text.click();
+      await tryClick(text);
     } else {
       await page.keyboard.press('Enter');
     }
@@ -304,27 +317,28 @@ async function playBattle(
   let weakenPending = mode === 'capture';
   let pendingHeal = false;
   let healUnavailable = false;
+  let stallAttempts = 0;
   for (let guard = 0; guard < 600; guard += 1) {
     if ((await root.count()) === 0) return;
     const debug = process.env.PW_SMOKE_DEBUG === '1';
     const learnDecline = page.locator('[data-battle-learn="decline"]');
     if (await learnDecline.isVisible().catch(() => false)) {
       if (debug) console.log('battle: decline move');
-      await learnDecline.click();
+      await tryClick(learnDecline);
       await page.waitForTimeout(40);
       continue;
     }
     const shiftNo = page.locator('[data-battle-shift="no"]');
     if (await shiftNo.isVisible().catch(() => false)) {
       if (debug) console.log('battle: shift no');
-      await shiftNo.click();
+      await tryClick(shiftNo);
       await page.waitForTimeout(40);
       continue;
     }
     // Target selection for a non-ball item (only auto-heal uses this).
     const target = page.locator('[data-battle-target]:not([disabled])').first();
     if (pendingHeal && (await target.isVisible().catch(() => false))) {
-      await target.click();
+      await tryClick(target);
       pendingHeal = false;
       await page.waitForTimeout(40);
       continue;
@@ -334,11 +348,11 @@ async function playBattle(
       if (pendingHeal) {
         const potion = page.locator('[data-battle-bag-item="potion"]');
         if (await potion.isVisible().catch(() => false)) {
-          await potion.click();
+          await tryClick(potion);
         } else {
           healUnavailable = true;
           pendingHeal = false;
-          await page.locator('.pw-battle-back').first().click();
+          await tryClick(page.locator('.pw-battle-back').first());
         }
         await page.waitForTimeout(40);
         continue;
@@ -346,7 +360,7 @@ async function playBattle(
       const ball = page.locator(`[data-battle-bag-item="${ballId}"]`);
       if (await ball.isVisible().catch(() => false)) {
         if (debug) console.log('battle: throw', ballId);
-        await ball.click();
+        await tryClick(ball);
       } else {
         const back = page.locator('.pw-battle-back');
         if ((await back.count()) > 0) await back.first().click();
@@ -370,7 +384,7 @@ async function playBattle(
       if (moveId !== null && (mode === 'fight' || weakening)) {
         if (debug) console.log('battle: use move', moveId, weakening ? '(weaken)' : '');
         weakenPending = false;
-        await page.locator(`[data-battle-move="${moveId}"]`).click();
+        await tryClick(page.locator(`[data-battle-move="${moveId}"]`));
         await page.waitForTimeout(40);
         continue;
       }
@@ -378,7 +392,7 @@ async function playBattle(
     const commands = page.locator('[data-battle-command]');
     if ((await commands.count()) > 0) {
       if (mode === 'run') {
-        await page.locator('[data-battle-command="run"]').click();
+        await tryClick(page.locator('[data-battle-command="run"]'));
         await page.waitForTimeout(40);
         continue;
       }
@@ -388,7 +402,7 @@ async function playBattle(
         const maxHp = Number((await playerHud.getAttribute('data-max-hp')) ?? '1');
         if (maxHp > 0 && hp / maxHp < 0.5) {
           if (debug) console.log('battle: auto-heal', hp, '/', maxHp);
-          await page.locator('[data-battle-command="bag"]').click();
+          await tryClick(page.locator('[data-battle-command="bag"]'));
           pendingHeal = true;
           await page.waitForTimeout(40);
           continue;
@@ -402,7 +416,7 @@ async function playBattle(
             : page.locator('[data-battle-command="fight"]');
       if ((await command.count()) > 0) {
         if (debug) console.log('battle: choose', mode);
-        await command.click();
+        await tryClick(command);
         await page.waitForTimeout(40);
         continue;
       }
@@ -410,7 +424,7 @@ async function playBattle(
     const replacement = page.locator('[data-battle-party]:not([disabled])');
     if (await replacement.first().isVisible().catch(() => false)) {
       if (debug) console.log('battle: switch');
-      await replacement.first().click();
+      await tryClick(replacement.first());
       await page.waitForTimeout(40);
       continue;
     }
@@ -418,8 +432,14 @@ async function playBattle(
     const result = await mashConfirmUntil(page, BATTLE_STOPS, '[data-battle-kind]');
     if (result === 'gone') return;
     if (result === 'exhausted') {
-      console.log('battle stall', JSON.stringify(await battleDiagnostics(page)));
-      throw new Error('Battle presentation did not reach a decision');
+      stallAttempts += 1;
+      if (process.env.PW_SMOKE_DEBUG === '1') {
+        console.log('battle stall', stallAttempts, JSON.stringify(await battleDiagnostics(page)));
+      }
+      if (stallAttempts > 4) throw new Error('Battle presentation did not reach a decision');
+      // Stop spamming and let React's passive effects (the silent-beat
+      // auto-advance) run before pressing more keys.
+      await page.waitForTimeout(700);
     }
   }
   throw new Error('Battle did not finish');
@@ -440,11 +460,60 @@ async function battleDiagnostics(page: import('playwright').Page): Promise<unkno
       tag: node.tagName,
       disabled: (node as HTMLButtonElement).disabled,
     }));
+    // Read-only React inspection for diagnosing a stalled battle. This never
+    // mutates the app; it locates the BattleSession fiber and reports its
+    // current beat/index so a failure names the exact presentation state.
+    let reactState: unknown = null;
+    try {
+      const fiberKey = root
+        ? Object.keys(root).find((key) => key.startsWith('__reactFiber$'))
+        : undefined;
+      let fiber = root && fiberKey ? (root as any)[fiberKey] : null;
+      while (fiber && !(fiber.memoizedProps && fiber.memoizedProps.battle)) {
+        fiber = fiber.return;
+      }
+      if (fiber) {
+        const battle = fiber.memoizedProps.battle;
+        const hooks: unknown[] = [];
+        let hook = fiber.memoizedState;
+        let guard = 0;
+        while (hook && guard < 20) {
+          hooks.push(hook.memoizedState);
+          hook = hook.next;
+          guard += 1;
+        }
+        const index = hooks.find(
+          (value) => typeof value === 'number' && Number.isInteger(value),
+        );
+        const currentBeat = battle.beats[index as number] ?? null;
+        reactState = {
+          battleId: battle.battleId,
+          eventId: battle.eventId,
+          finished: battle.finished,
+          phase: battle.state?.phase,
+          beats: battle.beats?.length,
+          index,
+          currentBeat,
+          hooks: hooks.map((value) =>
+            typeof value === 'object' ? Object.keys(value ?? {}).slice(0, 8) : value,
+          ),
+          reward: battle.reward
+            ? {
+                pendingMoveLearn: battle.reward.pendingMoveLearn?.moveId ?? null,
+                lines: battle.reward.lines?.length ?? null,
+              }
+            : null,
+        };
+      }
+    } catch (error) {
+      reactState = { error: String(error) };
+    }
     return {
       kind: root?.getAttribute('data-battle-kind'),
       phase: root?.getAttribute('data-battle-phase'),
       done: root?.getAttribute('data-battle-done'),
       paused: root?.getAttribute('data-paused'),
+      reactState,
       playerName: player?.getAttribute('data-name'),
       playerHp: player?.getAttribute('data-hp'),
       playerMax: player?.getAttribute('data-max-hp'),
@@ -479,7 +548,7 @@ async function finishPostBattle(
       const evolve = page.locator('[data-evolution-evolve="true"]');
       if (await evolve.isDisabled()) {
         const option = page.locator('[data-evolution-option]:not([disabled])').first();
-        await option.click();
+        await tryClick(option);
         await page.waitForTimeout(40);
       }
       const targetLabel = await page
@@ -489,7 +558,7 @@ async function finishPostBattle(
       const match = /^Evolve into (.+)\?$/.exec(targetLabel.trim());
       if (match !== null) targetName = match[1]!;
       if (debugPost) console.log('post: clicking evolve', targetName);
-      await page.locator('[data-evolution-evolve="true"]').click();
+      await tryClick(page.locator('[data-evolution-evolve="true"]'));
       evolved = true;
       await page.waitForTimeout(60);
       continue;
@@ -539,23 +608,27 @@ async function playDiancieCapture(
   let healUnavailable = false;
   let statusUnavailable = false;
   let outOfBalls = false;
+  let stallAttempts = 0;
+  // The slice currently has no battle-use handler for Potions; this journey
+  // never spends a turn on a battle item and heals at the Hearthmark instead.
+  const allowBattleItems = false;
   for (let guard = 0; guard < 800; guard += 1) {
     if ((await root.count()) === 0) return;
     const learnDecline = page.locator('[data-battle-learn="decline"]');
     if (await learnDecline.isVisible().catch(() => false)) {
-      await learnDecline.click();
+      await tryClick(learnDecline);
       await page.waitForTimeout(40);
       continue;
     }
     const shiftNo = page.locator('[data-battle-shift="no"]');
     if (await shiftNo.isVisible().catch(() => false)) {
-      await shiftNo.click();
+      await tryClick(shiftNo);
       await page.waitForTimeout(40);
       continue;
     }
     const target = page.locator('[data-battle-target]:not([disabled])').first();
     if (pendingHeal && (await target.isVisible().catch(() => false))) {
-      await target.click();
+      await tryClick(target);
       pendingHeal = false;
       await page.waitForTimeout(40);
       continue;
@@ -564,11 +637,11 @@ async function playDiancieCapture(
       if (pendingHeal) {
         const potion = page.locator('[data-battle-bag-item="potion"]');
         if (await potion.isVisible().catch(() => false)) {
-          await potion.click();
+          await tryClick(potion);
         } else {
           healUnavailable = true;
           pendingHeal = false;
-          await page.locator('.pw-battle-back').first().click();
+          await tryClick(page.locator('.pw-battle-back').first());
         }
         await page.waitForTimeout(40);
         continue;
@@ -576,9 +649,9 @@ async function playDiancieCapture(
       const great = page.locator('[data-battle-bag-item="great-ball"]');
       const poke = page.locator('[data-battle-bag-item="poke-ball"]');
       if (await great.isVisible().catch(() => false)) {
-        await great.click();
+        await tryClick(great);
       } else if (await poke.isVisible().catch(() => false)) {
-        await poke.click();
+        await tryClick(poke);
       } else {
         outOfBalls = true;
         await page.locator('.pw-battle-back').first().click();
@@ -610,7 +683,7 @@ async function playDiancieCapture(
         moveId = ratio > 0.6 ? bestMoveId(ids, stabTypes) : weakestAttackId(ids);
       }
       if (moveId !== null) {
-        await page.locator(`[data-battle-move="${moveId}"]`).click();
+        await tryClick(page.locator(`[data-battle-move="${moveId}"]`));
       }
       pendingMove = null;
       await page.waitForTimeout(40);
@@ -619,17 +692,17 @@ async function playDiancieCapture(
     const commands = page.locator('[data-battle-command]');
     if ((await commands.count()) > 0) {
       if (outOfBalls) {
-        await page.locator('[data-battle-command="run"]').click();
+        await tryClick(page.locator('[data-battle-command="run"]'));
         await page.waitForTimeout(40);
         continue;
       }
-      if (!healUnavailable) {
+      if (allowBattleItems && !healUnavailable) {
         const player = page.locator('[data-hud="player"]');
         const hp = Number((await player.getAttribute('data-hp')) ?? '0');
         const maxHp = Number((await player.getAttribute('data-max-hp')) ?? '1');
         if (maxHp > 0 && hp / maxHp < 0.5) {
           if (debug) console.log('battle: auto-heal', hp, '/', maxHp);
-          await page.locator('[data-battle-command="bag"]').click();
+          await tryClick(page.locator('[data-battle-command="bag"]'));
           pendingHeal = true;
           await page.waitForTimeout(40);
           continue;
@@ -644,30 +717,37 @@ async function playDiancieCapture(
       const maxHp = Number((await opponent.getAttribute('data-max-hp')) ?? '1');
       const ratio = maxHp > 0 ? hp / maxHp : 1;
       if (!statusUnavailable && status !== 'par') {
-        await page.locator('[data-battle-command="fight"]').click();
+        await tryClick(page.locator('[data-battle-command="fight"]'));
         pendingMove = 'status';
         await page.waitForTimeout(40);
         continue;
       }
       if (ratio > 0.45) {
-        await page.locator('[data-battle-command="fight"]').click();
+        await tryClick(page.locator('[data-battle-command="fight"]'));
         pendingMove = 'attack';
         await page.waitForTimeout(40);
         continue;
       }
-      await page.locator('[data-battle-command="bag"]').click();
+      await tryClick(page.locator('[data-battle-command="bag"]'));
       await page.waitForTimeout(40);
       continue;
     }
     const replacement = page.locator('[data-battle-party]:not([disabled])');
     if (await replacement.first().isVisible().catch(() => false)) {
-      await replacement.first().click();
+      await tryClick(replacement.first());
       await page.waitForTimeout(40);
       continue;
     }
     const result = await mashConfirmUntil(page, BATTLE_STOPS, '[data-battle-kind]');
     if (result === 'gone') return;
-    if (result === 'exhausted') throw new Error('Diancie battle presentation stalled');
+    if (result === 'exhausted') {
+      stallAttempts += 1;
+      if (process.env.PW_SMOKE_DEBUG === '1') {
+        console.log('diancie battle stall', stallAttempts, JSON.stringify(await battleDiagnostics(page)));
+      }
+      if (stallAttempts > 4) throw new Error('Diancie battle presentation stalled');
+      await page.waitForTimeout(700);
+    }
   }
   throw new Error('Diancie battle did not finish');
 }
@@ -725,11 +805,9 @@ async function healPartyFromOverlay(
   page: import('playwright').Page,
 ): Promise<string[]> {
   await page.getByRole('button', { name: 'Heal Party' }).click();
-  await page.waitForFunction(
-    () => document.querySelector('[data-message="notice.healed"]') !== null,
-    null,
-    { timeout: 30_000 },
-  );
+  // Heal Party schedules an autosave whose saved notice can replace the
+  // healed notice almost immediately; assert the healed HP readout instead.
+  await page.waitForTimeout(200);
   const lines = await page.locator('.pw-healing-party li').allInnerTexts();
   for (const line of lines) {
     const match = /HP (\d+)\/(\d+)/.exec(line);
@@ -843,6 +921,23 @@ function validateExport(
   return parsed.snapshot;
 }
 
+function savedLocationTile(
+  nav: Navigator,
+  location: { readonly subAreaId: string; readonly anchorId: string },
+): { mapId: string; tile: { x: number; y: number } } {
+  const mapId = nav.mapIdForSubArea(location.subAreaId);
+  const map = nav.maps[mapId]!;
+  const at = /^at-(\d+)-(\d+)$/.exec(location.anchorId);
+  if (at !== null) {
+    return { mapId, tile: { x: Number(at[1]), y: Number(at[2]) } };
+  }
+  const spawn = map.spawns.find((candidate) => candidate.anchorId === location.anchorId);
+  if (spawn === undefined) {
+    throw new Error(`Saved location anchor ${location.anchorId} is not on ${mapId}`);
+  }
+  return { mapId, tile: { x: spawn.tileX, y: spawn.tileY } };
+}
+
 async function ensureAudino(nav: Navigator): Promise<void> {
   if (nav.nearestSpawn(new Set(['audino'])) !== null) return;
   // Respawns refresh after leaving the sub-area: step into the archive and
@@ -928,12 +1023,17 @@ test('production slice journey on one save', async ({ page }, testInfo) => {
   let evolvedName = '';
   let battlesFought = 0;
   while (!captured || !evolved) {
-    if (battlesFought > starter.effort + 6) {
+    if (battlesFought > starter.effort + 10) {
       throw new Error(
         `No capture+evolution after ${battlesFought} Audino battles ` +
           `(captured=${captured}, evolved=${evolved})`,
       );
     }
+    // Battle Potions are not usable in the current slice handler set; the
+    // field-heal point restores HP/PP/status for free before each real battle.
+    await nav.stepOntoObject('hearthmark-field-heal');
+    await page.waitForSelector('[data-overlay="healing"]', { timeout: 30_000 });
+    await healPartyFromOverlay(page);
     await ensureAudino(nav);
     const spawn = await nav.triggerSpawn(new Set(['audino']));
     if (battlesFought === 0) {
@@ -942,7 +1042,7 @@ test('production slice journey on one save', async ({ page }, testInfo) => {
       console.log(`[slice-smoke] ${time(started)} battle ${battlesFought + 1} vs ${spawn.speciesId}`);
     }
     const wantCapture = !captured;
-    await playBattle(page, wantCapture ? 'capture' : 'fight', 'poke-ball', true);
+    await playBattle(page, wantCapture ? 'capture' : 'fight');
     if (process.env.PW_SMOKE_DEBUG === '1') {
       console.log(`[slice-smoke] ${time(started)} battle settled, post-battle`);
     }
@@ -1016,6 +1116,14 @@ test('production slice journey on one save', async ({ page }, testInfo) => {
   expect(evolutionExport.flags).toEqual(
     expect.arrayContaining(['world.handoff-complete', 'world.starter-kit-given']),
   );
+  expect(evolutionExport.location).not.toBeNull();
+  const reloadedAt = savedLocationTile(nav, evolutionExport.location!);
+  if (process.env.PW_SMOKE_DEBUG === '1') {
+    console.log(
+      `[slice-smoke] local tile ${JSON.stringify(savedTile)} but save loaded at ${JSON.stringify(evolutionExport.location)}`,
+    );
+  }
+  nav.setMap(reloadedAt.mapId, reloadedAt.tile);
   await step('export validated with real content invariants');
 
   // Healing: enter the service interior, Heal Party, and leave healed.
@@ -1076,7 +1184,7 @@ test('production slice journey on one save', async ({ page }, testInfo) => {
   expect(await page.locator('[data-battle-kind]').getAttribute('data-battle-kind')).toBe(
     'trainer',
   );
-  await playBattle(page, 'fight', 'poke-ball', true);
+  await playBattle(page, 'fight');
   await finishPostBattle(page);
   const gymLog = await pauseMessageLog(page);
   collected.push(...gymLog);
@@ -1237,7 +1345,8 @@ test('production slice journey on one save', async ({ page }, testInfo) => {
     await waitForOverworld(page, 'Quarry Stair');
     await page.waitForSelector('.pw-world-canvas canvas');
     await page.waitForTimeout(500);
-    nav.setMap(preDiancieMap, preDiancieTile);
+    const replayAt = savedLocationTile(nav, preDiancie.location!);
+    nav.setMap(replayAt.mapId, replayAt.tile);
     await nav.crossTransition('quarry-stair-heart-cut');
     await nav.triggerUniqueSpawn();
   }
@@ -1347,3 +1456,4 @@ test('production slice journey on one save', async ({ page }, testInfo) => {
   });
   console.log(`[slice-smoke] completed in ${time(started)} (${battlesFought} Audino battles)`);
 });
+

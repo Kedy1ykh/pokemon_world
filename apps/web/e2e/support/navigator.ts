@@ -195,46 +195,67 @@ export class Navigator {
     await this.walkToAny(tiles, blocked);
   }
 
-  /** Face an interactable from an adjacent tile and press Interact. */
+  /** Face an interactable from an adjacent tile and press Interact (E). */
   async faceAndInteract(objectId: string): Promise<void> {
     const map = this.map();
     const object = map.objects.find((candidate: any) => candidate.id === objectId) as any;
     if (object === undefined) throw new Error(`No object ${objectId} on ${map.id}`);
-    const mapBlocked = this.blocked();
+    const blocked = this.blocked();
     const mapWidth = map.width;
-    // Candidate standing tiles around the object's footprint.
-    const goalTiles: Tile[] = [];
-    const directions: string[] = [];
-    for (const candidate of objectTiles(map, object)) {
+    interface Approach {
+      readonly path: string[];
+      readonly stand: Tile;
+      readonly face: string;
+      readonly faceAfterWalk: boolean;
+    }
+    let best: Approach | null = null;
+    for (const target of objectTiles(map, object)) {
       for (const [name, delta] of [
         ['up', { dx: 0, dy: -1 }],
         ['down', { dx: 0, dy: 1 }],
         ['left', { dx: -1, dy: 0 }],
         ['right', { dx: 1, dy: 0 }],
       ] as const) {
-        // Stand on the far side: step in the opposite direction to face in.
-        const sx = candidate.x - delta.dx;
-        const sy = candidate.y - delta.dy;
-        if (sx < 0 || sy < 0 || sx >= map.width || sy >= map.height) continue;
-        if (map.collision[sy * mapWidth + sx] === true) continue;
-        if (mapBlocked.has(sy * mapWidth + sx)) continue;
-        goalTiles.push({ x: sx, y: sy });
-        directions.push(name);
-      }
-    }
-    let best: { index: number; path: string[] } | null = null;
-    for (let index = 0; index < goalTiles.length; index += 1) {
-      const goal = goalTiles[index]!;
-      const path = findPath(map, this.tile!, goal, mapBlocked);
-      if (path === null) continue;
-      if (best === null || path.length < best.path.length) {
-        best = { index, path };
+        // Stand at S = target - delta so pressing `name` faces the target.
+        const stand = { x: target.x - delta.dx, y: target.y - delta.dy };
+        if (stand.x < 0 || stand.y < 0 || stand.x >= map.width || stand.y >= map.height) continue;
+        if (map.collision[stand.y * mapWidth + stand.x] === true) continue;
+        if (blocked.has(stand.y * mapWidth + stand.x)) continue;
+        const targetBlocks = map.collision[target.y * mapWidth + target.x] === true;
+        let path: string[] | null;
+        let faceAfterWalk = false;
+        if (targetBlocks) {
+          path = findPath(map, this.tile!, stand, blocked);
+          faceAfterWalk = true;
+        } else {
+          // A walkable target cannot be faced by stepping into it: approach S
+          // from the tile behind it so the last step faces the target.
+          const behind = { x: stand.x - delta.dx, y: stand.y - delta.dy };
+          if (
+            behind.x < 0 ||
+            behind.y < 0 ||
+            behind.x >= map.width ||
+            behind.y >= map.height
+          ) {
+            continue;
+          }
+          if (map.collision[behind.y * mapWidth + behind.x] === true) continue;
+          if (blocked.has(behind.y * mapWidth + behind.x)) continue;
+          const toBehind = findPath(map, this.tile!, behind, blocked);
+          if (toBehind === null) continue;
+          path = [...toBehind, name];
+        }
+        if (path === null) continue;
+        if (best === null || path.length < best.path.length) {
+          best = { path, stand, face: name, faceAfterWalk };
+        }
       }
     }
     if (best === null) throw new Error(`Cannot reach ${objectId} on ${map.id}`);
     await this.walk(best.path);
-    this.tile = { x: goalTiles[best.index]!.x, y: goalTiles[best.index]!.y };
-    await this.press(directions[best.index]!);
+    this.tile = { x: best.stand.x, y: best.stand.y };
+    if (best.faceAfterWalk) await this.press(best.face);
+    await this.page.keyboard.press('KeyE');
   }
 
   /** Find the nearest active spawn tile (restricted to optional species). */
