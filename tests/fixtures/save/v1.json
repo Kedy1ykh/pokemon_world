@@ -1,0 +1,6672 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "sha256-9989a7a8ac39e96f2058e02793c50def3047894e30400ca6b8c88c1fab7acedf",
+  "player": {
+    "name": "Player",
+    "money": 3000
+  },
+  "bag": {
+    "items": [],
+    "keyItems": [],
+    "tms": []
+  },
+  "party": {
+    "instances": [
+      {
+        "id": "pokemon-1",
+        "nickname": "Mochi",
+        "speciesId": "eevee",
+        "formKey": "eevee",
+        "level": 5,
+        "experience": 125,
+        "abilityId": "run-away",
+        "nature": "adamant",
+        "gender": "male",
+        "friendship": 70,
+        "currentHp": 22,
+        "status": "none",
+        "moves": [
+          {
+            "moveId": "growl",
+            "currentPp": 40
+          },
+          {
+            "moveId": "tackle",
+            "currentPp": 35
+          },
+          {
+            "moveId": "tail-whip",
+            "currentPp": 30
+          },
+          {
+            "moveId": "sand-attack",
+            "currentPp": 15
+          }
+        ],
+        "heldItemId": null,
+        "evolutionCounters": {
+          "recoilDamage": 0,
+          "partySteps": 0
+        }
+      }
+    ]
+  },
+  "boxes": {
+    "boxes": []
+  },
+  "dexRecords": [
+    {
+      "speciesId": "abomasnow",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "abra",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "absol",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "accelgor",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "aegislash",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "aerodactyl",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "aggron",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "aipom",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "alakazam",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "alcremie",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "alomomola",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "altaria",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "amaura",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "ambipom",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "amoonguss",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "ampharos",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "annihilape",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "anorith",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "appletun",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "applin",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "araquanid",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "arbok",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "arboliva",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "arcanine",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "arceus",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "archaludon",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "archen",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "archeops",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "arctibax",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "arctovish",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "arctozolt",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "ariados",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "armaldo",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "armarouge",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "aromatisse",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "aron",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "arrokuda",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "articuno",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "audino",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "aurorus",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "avalugg",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "axew",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "azelf",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "azumarill",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "azurill",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "bagon",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "baltoy",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "banette",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "barbaracle",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "barboach",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "barraskewda",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "basculegion",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "basculin",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "bastiodon",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "baxcalibur",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "bayleef",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "beartic",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "beautifly",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "beedrill",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "beheeyem",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "beldum",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "bellibolt",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "bellossom",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "bellsprout",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "bergmite",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "bewear",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "bibarel",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "bidoof",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "binacle",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "bisharp",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "blacephalon",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "blastoise",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "blaziken",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "blipbug",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "blissey",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "blitzle",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "boldore",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "boltund",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "bombirdier",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "bonsly",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "bouffalant",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "bounsweet",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "braixen",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "brambleghast",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "bramblin",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "braviary",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "breloom",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "brionne",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "bronzong",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "bronzor",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "brute-bonnet",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "bruxish",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "budew",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "buizel",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "bulbasaur",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "buneary",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "bunnelby",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "burmy",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "butterfree",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "buzzwole",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "cacnea",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "cacturne",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "calyrex",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "camerupt",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "capsakid",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "carbink",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "carkol",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "carnivine",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "carracosta",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "carvanha",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "cascoon",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "castform",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "caterpie",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "celebi",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "celesteela",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "centiskorch",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "ceruledge",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "cetitan",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "cetoddle",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "chandelure",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "chansey",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "charcadet",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "charizard",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "charjabug",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "charmander",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "charmeleon",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "chatot",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "cherrim",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "cherubi",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "chesnaught",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "chespin",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "chewtle",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "chi-yu",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "chien-pao",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "chikorita",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "chimchar",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "chimecho",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "chinchou",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "chingling",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "cinccino",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "cinderace",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "clamperl",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "clauncher",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "clawitzer",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "claydol",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "clefable",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "clefairy",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "cleffa",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "clobbopus",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "clodsire",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "cloyster",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "coalossal",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "cobalion",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "cofagrigus",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "combee",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "combusken",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "comfey",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "conkeldurr",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "copperajah",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "corphish",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "corsola",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "corviknight",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "corvisquire",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "cosmoem",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "cosmog",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "cottonee",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "crabominable",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "crabrawler",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "cradily",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "cramorant",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "cranidos",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "crawdaunt",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "cresselia",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "croagunk",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "crobat",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "crocalor",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "croconaw",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "crustle",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "cryogonal",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "cubchoo",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "cubone",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "cufant",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "cursola",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "cutiefly",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "cyclizar",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "cyndaquil",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "dachsbun",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "darkrai",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "darmanitan",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "dartrix",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "darumaka",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "decidueye",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "dedenne",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "deerling",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "deino",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "delcatty",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "delibird",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "delphox",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "deoxys",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "dewgong",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "dewott",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "dewpider",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "dhelmise",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "dialga",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "diancie",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "diggersby",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "diglett",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "dipplin",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "ditto",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "dodrio",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "doduo",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "dolliv",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "dondozo",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "donphan",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "dottler",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "doublade",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "dracovish",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "dracozolt",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "dragalge",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "dragapult",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "dragonair",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "dragonite",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "drakloak",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "drampa",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "drapion",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "dratini",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "drednaw",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "dreepy",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "drifblim",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "drifloon",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "drilbur",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "drizzile",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "drowzee",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "druddigon",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "dubwool",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "ducklett",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "dudunsparce",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "dugtrio",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "dunsparce",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "duosion",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "duraludon",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "durant",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "dusclops",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "dusknoir",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "duskull",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "dustox",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "dwebble",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "eelektrik",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "eelektross",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "eevee",
+      "seen": true,
+      "caught": true,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "eiscue",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "ekans",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "eldegoss",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "electabuzz",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "electivire",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "electrike",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "electrode",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "elekid",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "elgyem",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "emboar",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "emolga",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "empoleon",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "enamorus",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "entei",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "escavalier",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "espathra",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "espeon",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "espurr",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "eternatus",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "excadrill",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "exeggcute",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "exeggutor",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "exploud",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "falinks",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "farfetchd",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "farigiraf",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "fearow",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "feebas",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "fennekin",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "feraligatr",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "ferroseed",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "ferrothorn",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "fezandipiti",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "fidough",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "finizen",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "finneon",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "flaaffy",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "flabebe",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "flamigo",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "flapple",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "flareon",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "fletchinder",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "fletchling",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "flittle",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "floatzel",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "floette",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "floragato",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "florges",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "flutter-mane",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "flygon",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "fomantis",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "foongus",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "forretress",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "fraxure",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "frigibax",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "frillish",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "froakie",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "frogadier",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "froslass",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "frosmoth",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "fuecoco",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "furfrou",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "furret",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "gabite",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "gallade",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "galvantula",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "garbodor",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "garchomp",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "gardevoir",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "garganacl",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "gastly",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "gastrodon",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "genesect",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "gengar",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "geodude",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "gholdengo",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "gible",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "gigalith",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "gimmighoul",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "girafarig",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "giratina",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "glaceon",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "glalie",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "glameow",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "glastrier",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "gligar",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "glimmet",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "glimmora",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "gliscor",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "gloom",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "gogoat",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "golbat",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "goldeen",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "golduck",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "golem",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "golett",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "golisopod",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "golurk",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "goodra",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "goomy",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "gorebyss",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "gossifleur",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "gothita",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "gothitelle",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "gothorita",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "gouging-fire",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "gourgeist",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "grafaiai",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "granbull",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "grapploct",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "graveler",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "great-tusk",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "greavard",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "greedent",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "greninja",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "grimer",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "grimmsnarl",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "grookey",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "grotle",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "groudon",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "grovyle",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "growlithe",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "grubbin",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "grumpig",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "gulpin",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "gumshoos",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "gurdurr",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "guzzlord",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "gyarados",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "hakamo-o",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "happiny",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "hariyama",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "hatenna",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "hatterene",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "hattrem",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "haunter",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "hawlucha",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "haxorus",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "heatmor",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "heatran",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "heliolisk",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "helioptile",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "heracross",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "herdier",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "hippopotas",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "hippowdon",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "hitmonchan",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "hitmonlee",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "hitmontop",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "ho-oh",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "honchkrow",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "honedge",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "hoopa",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "hoothoot",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "hoppip",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "horsea",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "houndoom",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "houndour",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "houndstone",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "huntail",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "hydrapple",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "hydreigon",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "hypno",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "igglybuff",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "illumise",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "impidimp",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "incineroar",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "indeedee",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "infernape",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "inkay",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "inteleon",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "iron-boulder",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "iron-bundle",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "iron-crown",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "iron-hands",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "iron-jugulis",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "iron-leaves",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "iron-moth",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "iron-thorns",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "iron-treads",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "iron-valiant",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "ivysaur",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "jangmo-o",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "jellicent",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "jigglypuff",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "jirachi",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "jolteon",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "joltik",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "jumpluff",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "jynx",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "kabuto",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "kabutops",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "kadabra",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "kakuna",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "kangaskhan",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "karrablast",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "kartana",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "kecleon",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "keldeo",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "kilowattrel",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "kingambit",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "kingdra",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "kingler",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "kirlia",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "klang",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "klawf",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "kleavor",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "klefki",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "klink",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "klinklang",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "koffing",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "komala",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "kommo-o",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "koraidon",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "krabby",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "kricketot",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "kricketune",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "krokorok",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "krookodile",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "kubfu",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "kyogre",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "kyurem",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "lairon",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "lampent",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "landorus",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "lanturn",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "lapras",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "larvesta",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "larvitar",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "latias",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "latios",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "leafeon",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "leavanny",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "lechonk",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "ledian",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "ledyba",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "lickilicky",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "lickitung",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "liepard",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "lileep",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "lilligant",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "lillipup",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "linoone",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "litleo",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "litten",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "litwick",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "lokix",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "lombre",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "lopunny",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "lotad",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "loudred",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "lucario",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "ludicolo",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "lugia",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "lumineon",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "lunala",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "lunatone",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "lurantis",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "luvdisc",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "luxio",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "luxray",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "lycanroc",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "mabosstiff",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "machamp",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "machoke",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "machop",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "magby",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "magcargo",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "magearna",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "magikarp",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "magmar",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "magmortar",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "magnemite",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "magneton",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "magnezone",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "makuhita",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "malamar",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "mamoswine",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "manaphy",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "mandibuzz",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "manectric",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "mankey",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "mantine",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "mantyke",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "maractus",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "mareanie",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "mareep",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "marill",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "marowak",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "marshadow",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "marshtomp",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "maschiff",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "masquerain",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "maushold",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "mawile",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "medicham",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "meditite",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "meganium",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "melmetal",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "meloetta",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "meltan",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "meowscarada",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "meowstic",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "meowth",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "mesprit",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "metagross",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "metang",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "metapod",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "mew",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "mewtwo",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "mienfoo",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "mienshao",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "mightyena",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "milcery",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "milotic",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "miltank",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "mime-jr",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "mimikyu",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "minccino",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "minior",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "minun",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "miraidon",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "misdreavus",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "mismagius",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "moltres",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "monferno",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "morelull",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "morgrem",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "morpeko",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "mothim",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "mr-mime",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "mr-rime",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "mudbray",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "mudkip",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "mudsdale",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "muk",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "munchlax",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "munkidori",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "munna",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "murkrow",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "musharna",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "nacli",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "naclstack",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "naganadel",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "natu",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "necrozma",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "nickit",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "nidoking",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "nidoqueen",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "nidoran-f",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "nidoran-m",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "nidorina",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "nidorino",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "nihilego",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "nincada",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "ninetales",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "ninjask",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "noctowl",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "noibat",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "noivern",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "nosepass",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "numel",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "nuzleaf",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "nymble",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "obstagoon",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "octillery",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "oddish",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "ogerpon",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "oinkologne",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "okidogi",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "omanyte",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "omastar",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "onix",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "oranguru",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "orbeetle",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "oricorio",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "orthworm",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "oshawott",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "overqwil",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "pachirisu",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "palafin",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "palkia",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "palossand",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "palpitoad",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "pancham",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "pangoro",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "panpour",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "pansage",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "pansear",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "paras",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "parasect",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "passimian",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "patrat",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "pawmi",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "pawmo",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "pawmot",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "pawniard",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "pecharunt",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "pelipper",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "perrserker",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "persian",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "petilil",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "phanpy",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "phantump",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "pheromosa",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "phione",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "pichu",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "pidgeot",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "pidgeotto",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "pidgey",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "pidove",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "pignite",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "pikachu",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "pikipek",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "piloswine",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "pincurchin",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "pineco",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "pinsir",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "piplup",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "plusle",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "poipole",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "politoed",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "poliwag",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "poliwhirl",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "poliwrath",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "poltchageist",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "polteageist",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "ponyta",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "poochyena",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "popplio",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "porygon",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "porygon-z",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "porygon2",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "primarina",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "primeape",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "prinplup",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "probopass",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "psyduck",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "pumpkaboo",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "pupitar",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "purrloin",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "purugly",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "pyroar",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "pyukumuku",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "quagsire",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "quaquaval",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "quaxly",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "quaxwell",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "quilava",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "quilladin",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "qwilfish",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "raboot",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "rabsca",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "raging-bolt",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "raichu",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "raikou",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "ralts",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "rampardos",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "rapidash",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "raticate",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "rattata",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "rayquaza",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "regice",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "regidrago",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "regieleki",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "regigigas",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "regirock",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "registeel",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "relicanth",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "rellor",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "remoraid",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "reshiram",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "reuniclus",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "revavroom",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "rhydon",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "rhyhorn",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "rhyperior",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "ribombee",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "rillaboom",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "riolu",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "roaring-moon",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "rockruff",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "roggenrola",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "rolycoly",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "rookidee",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "roselia",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "roserade",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "rotom",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "rowlet",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "rufflet",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "runerigus",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "sableye",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "salamence",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "salandit",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "salazzle",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "samurott",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "sandaconda",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "sandile",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "sandshrew",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "sandslash",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "sandy-shocks",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "sandygast",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "sawk",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "sawsbuck",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "scatterbug",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "sceptile",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "scizor",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "scolipede",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "scorbunny",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "scovillain",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "scrafty",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "scraggy",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "scream-tail",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "scyther",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "seadra",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "seaking",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "sealeo",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "seedot",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "seel",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "seismitoad",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "sentret",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "serperior",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "servine",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "seviper",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "sewaddle",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "sharpedo",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "shaymin",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "shedinja",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "shelgon",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "shellder",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "shellos",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "shelmet",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "shieldon",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "shiftry",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "shiinotic",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "shinx",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "shroodle",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "shroomish",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "shuckle",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "shuppet",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "sigilyph",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "silcoon",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "silicobra",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "silvally",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "simipour",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "simisage",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "simisear",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "sinistcha",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "sinistea",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "sirfetchd",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "sizzlipede",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "skarmory",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "skeledirge",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "skiddo",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "skiploom",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "skitty",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "skorupi",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "skrelp",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "skuntank",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "skwovet",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "slaking",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "slakoth",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "sliggoo",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "slither-wing",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "slowbro",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "slowking",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "slowpoke",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "slugma",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "slurpuff",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "smeargle",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "smoliv",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "smoochum",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "sneasel",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "sneasler",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "snivy",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "snom",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "snorlax",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "snorunt",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "snover",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "snubbull",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "sobble",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "solgaleo",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "solosis",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "solrock",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "spearow",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "spectrier",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "spewpa",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "spheal",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "spidops",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "spinarak",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "spinda",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "spiritomb",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "spoink",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "sprigatito",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "spritzee",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "squawkabilly",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "squirtle",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "stakataka",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "stantler",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "staraptor",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "staravia",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "starly",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "starmie",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "staryu",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "steelix",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "steenee",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "stonjourner",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "stoutland",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "stufful",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "stunfisk",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "stunky",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "sudowoodo",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "suicune",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "sunflora",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "sunkern",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "surskit",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "swablu",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "swadloon",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "swalot",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "swampert",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "swanna",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "swellow",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "swinub",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "swirlix",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "swoobat",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "sylveon",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "tadbulb",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "taillow",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "talonflame",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "tandemaus",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "tangela",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "tangrowth",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "tapu-bulu",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "tapu-fini",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "tapu-koko",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "tapu-lele",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "tarountula",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "tatsugiri",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "tauros",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "teddiursa",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "tentacool",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "tentacruel",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "tepig",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "terapagos",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "terrakion",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "thievul",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "throh",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "thundurus",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "thwackey",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "timburr",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "ting-lu",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "tinkatink",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "tinkaton",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "tinkatuff",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "tirtouga",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "toedscool",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "toedscruel",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "togedemaru",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "togekiss",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "togepi",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "togetic",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "torchic",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "torkoal",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "tornadus",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "torracat",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "torterra",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "totodile",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "toucannon",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "toxapex",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "toxel",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "toxicroak",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "toxtricity",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "tranquill",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "trapinch",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "treecko",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "trevenant",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "tropius",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "trubbish",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "trumbeak",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "tsareena",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "turtonator",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "turtwig",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "tympole",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "tynamo",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "type-null",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "typhlosion",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "tyranitar",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "tyrantrum",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "tyrogue",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "tyrunt",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "umbreon",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "unfezant",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "unown",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "ursaluna",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "ursaring",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "urshifu",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "uxie",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "vanillish",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "vanillite",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "vanilluxe",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "vaporeon",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "varoom",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "veluza",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "venipede",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "venomoth",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "venonat",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "venusaur",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "vespiquen",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "vibrava",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "victini",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "victreebel",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "vigoroth",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "vikavolt",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "vileplume",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "virizion",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "vivillon",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "volbeat",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "volcanion",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "volcarona",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "voltorb",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "vullaby",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "vulpix",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "wailmer",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "wailord",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "walking-wake",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "walrein",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "wartortle",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "watchog",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "wattrel",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "weavile",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "weedle",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "weepinbell",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "weezing",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "whimsicott",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "whirlipede",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "whiscash",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "whismur",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "wigglytuff",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "wiglett",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "wimpod",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "wingull",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "wishiwashi",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "wo-chien",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "wobbuffet",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "woobat",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "wooloo",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "wooper",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "wormadam",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "wugtrio",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "wurmple",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "wynaut",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "wyrdeer",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "xatu",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "xerneas",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "xurkitree",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "yamask",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "yamper",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "yanma",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "yanmega",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "yungoos",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "yveltal",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "zacian",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "zamazenta",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "zangoose",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "zapdos",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "zarude",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "zebstrika",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "zekrom",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "zeraora",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "zigzagoon",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "zoroark",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "zorua",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "zubat",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "zweilous",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    },
+    {
+      "speciesId": "zygarde",
+      "seen": false,
+      "caught": false,
+      "obtainedVariantFlags": []
+    }
+  ],
+  "uniqueSlots": [
+    {
+      "speciesId": "arceus",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "articuno",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "azelf",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "calyrex",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "celebi",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "chi-yu",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "chien-pao",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "cobalion",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "cosmoem",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "cosmog",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "cresselia",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "darkrai",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "deoxys",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "dialga",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "diancie",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "enamorus",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "entei",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "eternatus",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "fezandipiti",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "genesect",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "giratina",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "glastrier",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "groudon",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "heatran",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "ho-oh",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "hoopa",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "jirachi",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "keldeo",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "koraidon",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "kubfu",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "kyogre",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "kyurem",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "landorus",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "latias",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "latios",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "lugia",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "lunala",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "magearna",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "manaphy",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "marshadow",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "melmetal",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "meloetta",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "meltan",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "mesprit",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "mew",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "mewtwo",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "miraidon",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "moltres",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "munkidori",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "necrozma",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "ogerpon",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "okidogi",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "palkia",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "pecharunt",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "phione",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "raikou",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "rayquaza",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "regice",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "regidrago",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "regieleki",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "regigigas",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "regirock",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "registeel",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "reshiram",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "shaymin",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "silvally",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "solgaleo",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "spectrier",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "suicune",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "tapu-bulu",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "tapu-fini",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "tapu-koko",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "tapu-lele",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "terapagos",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "terrakion",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "thundurus",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "ting-lu",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "tornadus",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "type-null",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "urshifu",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "uxie",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "victini",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "virizion",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "volcanion",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "wo-chien",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "xerneas",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "yveltal",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "zacian",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "zamazenta",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "zapdos",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "zarude",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "zekrom",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "zeraora",
+      "state": "unacquired"
+    },
+    {
+      "speciesId": "zygarde",
+      "state": "unacquired"
+    }
+  ],
+  "quests": {},
+  "flags": [],
+  "world": {
+    "discoveredWaypoints": [],
+    "discoveredPois": [],
+    "fieldAbilities": [],
+    "fog": {}
+  },
+  "location": null,
+  "lastHealingPoint": null,
+  "time": {
+    "phase": "day",
+    "progress": 0
+  },
+  "starterRoll": {
+    "candidates": [
+      {
+        "speciesId": "pidgey",
+        "formKey": "pidgey",
+        "abilityId": "keen-eye",
+        "nature": "adamant",
+        "gender": "male"
+      },
+      {
+        "speciesId": "rattata",
+        "formKey": "rattata",
+        "abilityId": "run-away",
+        "nature": "adamant",
+        "gender": "male"
+      },
+      {
+        "speciesId": "doduo",
+        "formKey": "doduo",
+        "abilityId": "run-away",
+        "nature": "adamant",
+        "gender": "male"
+      },
+      {
+        "speciesId": "drowzee",
+        "formKey": "drowzee",
+        "abilityId": "insomnia",
+        "nature": "adamant",
+        "gender": "male"
+      },
+      {
+        "speciesId": "eevee",
+        "formKey": "eevee",
+        "abilityId": "run-away",
+        "nature": "adamant",
+        "gender": "male"
+      },
+      {
+        "speciesId": "mareep",
+        "formKey": "mareep",
+        "abilityId": "static",
+        "nature": "adamant",
+        "gender": "male"
+      }
+    ]
+  },
+  "chosenStarter": {
+    "instanceId": "pokemon-1",
+    "speciesId": "eevee"
+  },
+  "rivalStarter": {
+    "speciesId": "pidgey",
+    "formKey": "pidgey",
+    "abilityId": "keen-eye",
+    "nature": "adamant",
+    "gender": "male",
+    "level": 5
+  },
+  "progress": {
+    "badges": [],
+    "league": {
+      "championDefeated": false
+    }
+  },
+  "completion": {
+    "marks": [],
+    "creditsSeen": false
+  },
+  "playtimeSeconds": 0,
+  "lastSavedAt": "2026-01-01T00:00:00.000Z",
+  "checksum": "sha256-dee720d9ee04bd7a9a40be00d393103575aeff043efc9aed683070009e1514b6"
+}
