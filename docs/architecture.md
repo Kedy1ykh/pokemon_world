@@ -75,9 +75,14 @@ Declarations live with the canonical handler contract
 (`packages/core/src/content/handlers/`); implementations live in the same
 registry and are listed in the per-family `*-implementations.ts` existence
 lists consumed by coverage. A handler is never considered implemented just
-because a declaration or test fixture exists. The M1 slice's reachable set is
-currently 122 move, 68 ability, and 26 item handlers (216 total) — all declared
-`M1` and implemented; counts are derived and will grow as M2/M3 content lands.
+because a declaration or test fixture exists. An authored item-design record
+may carry `battleUse: true`; those item ids join item handler coverage as
+runtime `use-item` handlers keyed by the item id even when the item's held
+behavior is inert (`content/pokemon/design/items.json`,
+`sliceCoverage.ts`). The marker is content data, not a code list. The M1
+slice's reachable set is currently 122 move, 68 ability, and 41 item handlers
+(231 total) — all declared `M1` and implemented; counts are derived and will
+grow as M2/M3 content lands.
 
 ## Save schema and recovery model
 

@@ -1,9 +1,10 @@
 # M1 gate: commands, exit criteria, and outstanding items
 
 This note records the M1 gate wiring from #96 and the assessment of the #45 §2
-exit criteria. The audit snapshot is based on `m1-integration` at `6ebbf86`
-(Marlow's gym #83 and Diancie #84 merged; 2026-12-25), with the CI/docs/audit
-work of #96 applied. Re-run the commands
+exit criteria. The audit snapshot is based on `m1-integration` at `6f8440f`
+(Marlow's gym #83, Diancie #84, the production Chromium smoke #95, the battle
+Bag-item handlers #97, and the #95 late-autosave race fix merged; 2026-12-25),
+with the CI/docs/audit work of #96 applied. Re-run the commands
 below for the current branch status; the gate is authoritative, not this note.
 
 ## Gate commands
@@ -18,7 +19,7 @@ below for the current branch status; the gate is authoritative, not this note.
 | `pnpm test` | Full Vitest suite at the content, rules, save-service, adapter, and UI seams. |
 | `pnpm build` | Production web build, content bundle build, and size checks. |
 | `pnpm size:check` | Deterministic budgets (shell, boot, maps, first-build audio) and the Phaser no-physics guard. |
-| `pnpm smoke:slice` | Production-build Chromium slice journey from #95; requires the built shell/content and starts/cleans up its own local preview server. |
+| `pnpm smoke:slice` | Production-build Chromium slice journey; requires the built shell/content and starts/cleans up its own local preview server. CI uses bundled Chromium; local machines without it use the documented system-Chrome fallback ([apps/web/e2e/README.md](../apps/web/e2e/README.md)). |
 
 ## CI gate
 
@@ -35,6 +36,13 @@ below for the current branch status; the gate is authoritative, not this note.
 3. **Gate (offline):** typecheck, architecture boundaries, full M1 validation,
    the strict gate alias, slice coverage, tests, production build,
    deterministic size checks, and the production Chromium slice smoke.
+
+The smoke script is `pnpm --filter @pokeworld/web smoke:slice` →
+`playwright test --config playwright.config.ts`. Its Playwright `webServer`
+runs `vite preview` on `127.0.0.1:4173`, maps `/content/` to
+`.generated/content`, and needs the prior build; CI has no separate server
+step. CI does not set `PW_CHANNEL`: the setup step installs bundled Chromium
+and the job shares `PLAYWRIGHT_BROWSERS_PATH` with the smoke.
 
 The job timeout is 30 minutes; the smoke budget is at most 10 minutes. Setup
 steps override offline mode only for package fetching and the browser download.
@@ -55,7 +63,7 @@ audit snapshot:
 
 | Exit criterion | Status | Evidence / remaining item |
 |---|---|---|
-| A browser session completes every slice item on one save, with the PR smoke and slice tests green. | **Not yet verified** | All accepted slice content is merged (Marlow #83, Diancie #84) and the slice tests and the rest of the gate are green. The production Chromium journey is #95 (`pnpm smoke:slice`); it is referenced by CI but was not present at this audit snapshot. |
+| A browser session completes every slice item on one save, with the PR smoke and slice tests green. | **Pass** | The #95 production Chromium journey exists and passes locally (~131 s test / ~136 s wall = 2.2 m with the system-Chrome fallback, well under the 10-minute budget); CI installs bundled Chromium in setup and runs it after the production build. The slice tests are green. |
 | The 27-species pool and the full 312-species pool are isolated by configuration. | **Pass** | `design/starters.json` holds 312 records and `selection: { kind: "subset", speciesIds: [...27] }`; `selectStarterPool` applies the selection; coverage/validation reject drift. No pool records are rewritten. |
 | The slice's measured content-authoring velocity is recorded and filed as the first calibration checkpoint; re-baseline M3 if needed. | **Outstanding — human prerequisite #87 (M1-H3)** | No authoring-velocity log is checked in; no M3 re-baseline has been made. Do not fabricate hours or claim the calibration is done. |
 | The slice content is included in the acceptance plan from the start; no slice-only save format or content shortcut survives into M2. | **Pass for save/content/pipeline; human packs open** | The no-slice-shortcut audit is in [m1-audit.md](m1-audit.md). The full save shape, canonical IDs, starter configuration, handler milestones, and pipeline are in place. The human art (#85) and audio (#86) packs are still placeholders, so the slice's human-artifact acceptance items are not closed. |
@@ -72,15 +80,15 @@ Placeholders are labelled as such in the manifest and generated credits; the
 validation and first-build audio budget remain active when the human packs
 replace them. No art/audio provenance or authoring hours are asserted here.
 
-## Gate status at the audit snapshot
+## Final gate status at the audit snapshot
 
 - `pnpm validate` / `pnpm validate:m1-gate` pass with zero issues: quests 2,
-  maps 9, pendingRoots 0. All 216 slice-reachable handlers (122 move / 68
-  ability / 26 item) are declared `M1` and implemented.
+  maps 9, 41 slice items, pendingRoots 0. All 231 slice-reachable handlers
+  (122 move / 68 ability / 41 item) are declared `M1` and implemented.
 - `pnpm slice:coverage` succeeds and reports `pendingRoots: []`.
-- `pnpm smoke:slice` is not yet available at this snapshot (#95).
-- Human prerequisites #85/#86/#87 are open, so the M1 milestone record must not
-  be reported as complete even once the smoke lands.
-
-The lead merge after #95 lands should re-run the full gate, update this
-status section, and only then assess M1 closure.
+- `pnpm smoke:slice` exists and passes locally with the system-Chrome fallback
+  (about 131 s test / 136 s wall = 2.2 m); CI runs it with bundled Chromium
+  after the production build.
+- Human prerequisites #85/#86/#87 remain open. The code/content gate and the
+  smoke are green, but the M1 milestone record must not be reported complete
+  and #88 must not be closed until those artifacts land.

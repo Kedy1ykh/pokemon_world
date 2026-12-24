@@ -1,8 +1,9 @@
 # M1 no-slice-shortcut audit
 
 - **Audit date:** 2026-12-25
-- **Base:** `m1-integration` at `6ebbf86` (Marlow's gym #83 and Diancie #84
-  merged), with the #96 CI/docs/audit work applied
+- **Base:** `m1-integration` at `6f8440f` (Marlow's gym #83, Diancie #84, the
+  production Chromium smoke #95, the battle Bag-item handlers #97, and the #95
+  late-autosave race fix merged), with the #96 CI/docs/audit work applied
 - **Scope:** save shape, content IDs, starter configuration, handler staging and
   pipeline, and the absence of slice-only save formats, content shortcuts,
   test seams, or UI bypasses.
@@ -10,10 +11,11 @@
   validation/coverage/size/test commands, and searched the runtime sources for
   test hooks, acceptance bridges, and slice-specific IDs.
 
-The audit snapshot includes #83 (Marlow gym) and #84 (Diancie) and is before
-the final merge of #95 (production Chromium smoke). That is a journey
-deliverable, not a shortcut; its pending status is recorded in
-[m1-gate.md](m1-gate.md).
+The audit snapshot includes the final slice content (#83 Marlow gym, #84
+Diancie), the #95 production Chromium smoke (including its late-autosave race
+fix), and #97's battle Bag-item handlers. No slice content or journey ticket
+is pending at this snapshot; the human artifacts remain outstanding as
+recorded in [m1-gate.md](m1-gate.md).
 
 ## 1. Full save shape — pass
 
@@ -40,6 +42,11 @@ Evidence:
   `packages/adapters/src/save/idb-save-service.ts` (`slice(0, 3)` recovery
   window) through the `SaveService` port in
   `packages/application/src/ports.ts`.
+
+The #95 late-autosave race fix keeps newer live flags and quest state when an
+older write completes late (`internal.writeSucceeded` no longer rolls the live
+snapshot back); the regression is covered in
+`tests/world-services-handlers.test.ts`.
 
 No slice-only save fields, reduced slot count, or slice-only schema were found.
 
@@ -77,7 +84,7 @@ or migrating saves.
 The rule is enforced by derived coverage, not by hand lists: every
 slice-reachable move, ability, and item handler must be declared `M1` and have
 a registered implementation. At the audit snapshot `pnpm slice:coverage`
-reports **122 move + 68 ability + 26 item = 216** reachable handlers, all
+reports **122 move + 68 ability + 41 item = 231** reachable handlers, all
 declared `M1` and all implemented; declared `M2`, undeclared, unimplemented,
 and non-slice `M1` counts are zero.
 
@@ -92,6 +99,11 @@ Evidence:
   `SLICE-HANDLER-UNIMPLEMENTED`, and `SLICE-HANDLER-NONSLICE-M1` in gate mode.
 - `tests/slice-coverage.test.ts` covers the positive derivation and each
   negative handler case; `pnpm validate` enables the gate by default.
+- Item design records may carry the authored `battleUse: true` marker for
+  Battle Bag use; those item ids resolve runtime `use-item` handlers keyed by
+  item id even when their held-item behavior is inert. The derived coverage
+  includes them without a code list (`content/pokemon/design/items.json`,
+  `sliceCoverage.ts`; #97).
 
 No stub or fake handler implementation was found. Non-slice handlers remain
 `M2` as the spec requires.
@@ -107,11 +119,12 @@ generated bundle is content-addressed and timestamp-free. `pnpm content:build`
 writes `.generated/content` from the same validated content.
 
 The slice content itself is the accepted M1 content: 35 Hearthplain wild
-entries, four sub-areas plus Heart-Cut and service interiors, Orris's request,
-the starter configuration, the 23-ball family, and the derived handler/asset
-coverage. All configured slice roots are now authored (`pendingRoots: []`):
-Marlow's gym and Diancie are merged, and the strict gate reports no pending
-roots. No hand-picked coverage list or slice-only content family was found.
+entries, 2 quests (Orris and Diancie), 9 map sources, four sub-areas plus
+Heart-Cut and service interiors, the starter configuration, 41 slice items
+including the 23-ball family, and the derived handler/asset coverage. All
+configured slice roots are now authored (`pendingRoots: []`), and the strict
+gate reports no pending roots. No hand-picked coverage list or slice-only
+content family was found.
 
 ## 6. Test seams — pass
 
@@ -122,8 +135,11 @@ hits). `apps/web/src/main.tsx` composes the real catalogs with
 `createIdbSaveService` and the real browser content session; there is no
 alternate save path or gameplay-state injection. Tests work at the documented
 seams (content pipeline, headless rules, save service, and the production
-browser). The #95 smoke is required to use the real app, IndexedDB, and
-content; it is referenced by the CI gate.
+browser). The #95 production Chromium journey exists, uses the real app,
+IndexedDB, and content with no acceptance bridge, and is wired into CI after
+the production build. It passes locally (~131 s test / ~136 s wall = 2.2 m)
+with the documented system-Chrome fallback; CI installs bundled Chromium in
+setup.
 
 ## 7. UI bypass — pass
 
@@ -174,6 +190,7 @@ mapping and field-ability presentation as more content lands.
 
 The save shape, canonical IDs, starter pool configuration, handler
 milestones/implementations, content pipeline, test seams, and UI path pass the
-no-slice-shortcut audit. The audit does **not** close M1: the #95 production
-Chromium smoke and the human artifacts #85/#86/#87 remain outstanding as
-recorded in [m1-gate.md](m1-gate.md).
+no-slice-shortcut audit. The #95 production Chromium smoke is present and
+wired into the gate. The audit does **not** close M1: the human artifacts
+#85/#86/#87 remain outstanding, and #88 must not be closed until they land
+(see [m1-gate.md](m1-gate.md)).
