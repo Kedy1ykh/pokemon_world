@@ -1,4 +1,5 @@
 import type { BattleHandlerImplementation } from '../registry';
+import { BATTLE_MOVE_HANDLERS_A } from './move-a';
 import { BATTLE_MOVE_HANDLERS_B } from './move-b';
 
 /**
@@ -15,5 +16,6 @@ import { BATTLE_MOVE_HANDLERS_B } from './move-b';
  * `move-a.ts` and part B in `move-b.ts`. Keep every segment's spread here.
  */
 export const BATTLE_MOVE_HANDLERS: readonly BattleHandlerImplementation[] = [
+  ...BATTLE_MOVE_HANDLERS_A,
   ...BATTLE_MOVE_HANDLERS_B,
 ];
