@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import {
   MAP_MAX_LIGHTS,
+  type ActiveSpawn,
   type MapPlayerPosition,
   type RuntimeMapObject,
   type RuntimeMapRecord,
@@ -20,6 +21,11 @@ export interface OverworldSceneState {
   readonly weather: string;
   readonly zoneName: string;
   readonly prompt: string | null;
+  /**
+   * Visible wild spawns for this visit (the app's transient spawn state).
+   * The scene only draws them; defeat/respawn is application state.
+   */
+  readonly spawns?: readonly ActiveSpawn[];
 }
 
 /**
@@ -36,6 +42,7 @@ export interface OverworldSceneSnapshot {
   readonly renderedTiles: number;
   readonly renderedObjects: number;
   readonly renderedLights: number;
+  readonly renderedSpawns: number;
   readonly ySorted: boolean;
 }
 
@@ -84,9 +91,21 @@ const SITE_COLORS: Readonly<Record<string, number>> = {
   poi: 0xf2f2f2,
   shop: 0x77d67a,
   'healing-service': 0x8ff0a4,
+  'field-healing-point': 0x8ff0a4,
+  'healing-point': 0x8ff0a4,
+  lair: 0xd08cff,
+  mill: 0xb08a5a,
   gym: 0xe46a6a,
   'archive-lab': 0x8fb8ff,
   'starter-lab': 0xc8a4ff,
+};
+
+/** A visible spawn's marker colour by rarity; shape and shadow carry it too. */
+const RARITY_COLORS: Readonly<Record<string, number>> = {
+  common: 0xa8e6a3,
+  uncommon: 0x7fd7ff,
+  rare: 0xffd35c,
+  very_rare: 0xff9fd4,
 };
 
 /** Taller props get a lighter top face and darker front face (3/4 oblique). */
@@ -144,9 +163,12 @@ export class OverworldScene extends Phaser.Scene {
   private playerNode: Phaser.GameObjects.Container | null = null;
   private worldDrawn: Array<{ destroy(): void }> = [];
   private atmosphereDrawn: Array<{ destroy(): void }> = [];
+  private spawnDrawn: Array<{ destroy(): void }> = [];
+  private renderedSpawnKey = '';
   private renderedTiles = 0;
   private renderedObjects = 0;
   private renderedLights = 0;
+  private renderedSpawns = 0;
   private ySorted = true;
 
   constructor() {
@@ -171,6 +193,7 @@ export class OverworldScene extends Phaser.Scene {
       this.clearWorld();
       this.buildWorld(state);
     }
+    this.applySpawns(state);
     this.positionPlayer(state.player);
     if (
       this.renderedPhase !== state.timePhase ||
@@ -194,6 +217,7 @@ export class OverworldScene extends Phaser.Scene {
       renderedTiles: this.renderedTiles,
       renderedObjects: this.renderedObjects,
       renderedLights: this.renderedLights,
+      renderedSpawns: this.renderedSpawns,
       ySorted: this.ySorted,
     };
   }
@@ -201,6 +225,7 @@ export class OverworldScene extends Phaser.Scene {
   private clearWorld(): void {
     for (const object of this.worldDrawn) object.destroy();
     this.worldDrawn = [];
+    this.clearSpawnNodes();
     this.playerNode = null;
     this.clearAtmosphere();
     this.renderedMap = null;
@@ -209,7 +234,47 @@ export class OverworldScene extends Phaser.Scene {
     this.renderedTiles = 0;
     this.renderedObjects = 0;
     this.renderedLights = 0;
+    this.renderedSpawns = 0;
     this.ySorted = true;
+  }
+
+  private clearSpawnNodes(): void {
+    for (const node of this.spawnDrawn) node.destroy();
+    this.spawnDrawn = [];
+    this.renderedSpawnKey = '';
+    this.renderedSpawns = 0;
+  }
+
+  /**
+   * Draw the visible spawn markers for the current spawn state. Walking
+   * without changing spawns does not rebuild them; a defeat or rest refreshes
+   * only the markers while the map stays mounted.
+   */
+  private applySpawns(state: OverworldSceneState): void {
+    const map = this.renderedMap;
+    if (map === null) return;
+    const spawns = state.spawns ?? [];
+    const key = `${map.id}|${spawns.map((spawn) => spawn.spawnId).join(',')}`;
+    if (key === this.renderedSpawnKey) return;
+    this.clearSpawnNodes();
+    const tile = map.tileWidth * OVERWORLD_PIXEL_SCALE;
+    for (const spawn of spawns) {
+      const x = (spawn.tileX + 0.5) * tile;
+      const footY = (spawn.tileY + 1) * tile;
+      const color = RARITY_COLORS[spawn.rarity] ?? 0xffffff;
+      const shadow = this.add
+        .ellipse(x, footY - 2, 19, 7, 0x000000, 0.26)
+        .setDepth(footY - 0.5);
+      const body = this.add
+        .ellipse(x, footY - 18, 18, 14, color, 0.95)
+        .setDepth(footY);
+      const eye = this.add
+        .circle(x + 4, footY - 20, 2.4, 0x101418, 0.85)
+        .setDepth(footY + 0.01);
+      this.spawnDrawn.push(shadow, body, eye);
+      this.renderedSpawns += 1;
+    }
+    this.renderedSpawnKey = key;
   }
 
   private clearAtmosphere(): void {

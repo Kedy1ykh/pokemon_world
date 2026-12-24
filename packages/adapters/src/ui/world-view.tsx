@@ -40,6 +40,7 @@ function sceneStateFor(
     weather: presentation.weather,
     zoneName: presentation.zoneName,
     prompt: presentation.prompt,
+    spawns: state.world.spawns.spawns,
   };
 }
 
