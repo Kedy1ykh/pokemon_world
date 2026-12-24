@@ -39,6 +39,7 @@ export {
   type SliceRootKind,
 } from './content';
 export * from './save';
+export * from './progression';
 export {
   ABILITY_FAMILY_ID,
   abilityRecordSchema,
