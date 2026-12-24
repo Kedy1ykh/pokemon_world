@@ -1,6 +1,7 @@
 export { App, type AppProps } from './App';
 export { BagScreen } from './bag';
 export { BattleView, type BattleViewProps } from './battle';
+export { onPhaserScene, type PhaserSceneHost } from './phaser-scene';
 export { DialogueBox, type DialogueBoxProps } from './dialogue';
 export { EvolutionView, type EvolutionViewProps } from './evolution';
 export { FutureMenuScreen } from './future-menu';

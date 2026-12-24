@@ -29,7 +29,12 @@ import type {
   BattleSceneCombatant,
 } from '../scenes/battle-scene';
 import { useFocusTrap } from './focus';
+import { onPhaserScene, type PhaserSceneHost } from './phaser-scene';
 import { UI_STRINGS } from './strings';
+
+type BattleGameHandle = PhaserSceneHost & {
+  destroy(removeCanvas: boolean): void;
+};
 
 export interface BattleViewProps {
   readonly state: AppState;
@@ -689,22 +694,26 @@ function BattleSession({
   useEffect(() => {
     if (!hasWebGl) return undefined;
     let cancelled = false;
-    let gameHandle: { destroy(removeCanvas: boolean): void } | null = null;
+    let gameHandle: BattleGameHandle | null = null;
+    let stopWaiting: (() => void) | null = null;
     void (async () => {
       if (stageHostRef.current === null) return;
       const module = await import('../scenes/battle-scene');
       if (cancelled || stageHostRef.current === null) return;
       const created = module.createBattleGame({ parent: stageHostRef.current });
       gameHandle = created;
-      const scene = created.scene.getScene(module.BATTLE_SCENE_KEY) as unknown as {
+      stopWaiting = onPhaserScene<{
         applyState(state: BattleSceneState): void;
-      };
-      sceneRef.current = scene;
-      const initial = sceneStateRef.current;
-      if (initial !== null) scene.applyState(initial);
+      }>(created, module.BATTLE_SCENE_KEY, (scene) => {
+        if (cancelled) return;
+        sceneRef.current = scene;
+        const initial = sceneStateRef.current;
+        if (initial !== null) scene.applyState(initial);
+      });
     })();
     return () => {
       cancelled = true;
+      stopWaiting?.();
       sceneRef.current = null;
       gameHandle?.destroy(true);
       gameHandle = null;

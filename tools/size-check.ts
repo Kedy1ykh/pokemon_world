@@ -16,6 +16,15 @@ export const APP_SHELL_BUDGET_GZIP_BYTES = 600 * 1024;
 export const BOOT_BUDGET_GZIP_BYTES = 1024 * 1024;
 export const MAP_CHUNK_BUDGET_GZIP_BYTES = 1024 * 1024;
 
+/**
+ * Phaser's default entry ships Arcade and Matter physics. The slice uses
+ * neither and resolves `phaser` to its no-physics entry (ADR-0002), so these
+ * names must not appear in the production shell. The check is a guard for the
+ * build decision, not a substitute for the gzip budget.
+ */
+const PHASER_PHYSICS_MARKERS = ['ArcadePhysics', 'MatterPhysics'] as const;
+const SCRIPT_EXTENSIONS = new Set(['.js', '.mjs', '.cjs', '.html']);
+
 export interface SizeCheck {
   id: string;
   budgetGzipBytes: number;
@@ -84,6 +93,22 @@ export function runSizeCheck(options: SizeCheckOptions): SizeCheckReport {
       actualGzipBytes: actual,
       files: files.length,
     });
+    for (const file of files) {
+      if (!SCRIPT_EXTENSIONS.has(path.extname(file).toLowerCase())) continue;
+      const contents = readFileSync(path.join(distDir, file), 'utf8');
+      const marker = PHASER_PHYSICS_MARKERS.find((candidate) =>
+        contents.includes(candidate),
+      );
+      if (marker !== undefined) {
+        issues.push(
+          validationIssue(
+            'SIZE-PHASER-PHYSICS',
+            file,
+            `Production app shell file "${file}" contains "${marker}", so it includes Phaser physics instead of the no-physics entry (#94).`,
+          ),
+        );
+      }
+    }
     if (actual > APP_SHELL_BUDGET_GZIP_BYTES) {
       issues.push(
         validationIssue(
