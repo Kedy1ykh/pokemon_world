@@ -1827,4 +1827,56 @@ describe('M1-08a multi-turn, delayed, and edge-case moves', () => {
       damageEvents(result, 'opponent', { moveId: 'flower-trick' }),
     ).toHaveLength(1);
   });
+
+  it('bespoke secondary moves honor the Sheer Force boost and suppression', () => {
+    const ability = makeAbility('test-sheer-force', 'Test Sheer Force', 'sheer-force');
+    const userMon = {
+      species: makeSpecies({ id: 'test-sheer-user' }),
+      form: makeForm({
+        key: 'test-sheer-user',
+        types: ['normal'],
+        abilityId: 'test-sheer-force',
+      }),
+    };
+    const content = buildContent({
+      abilities: [ability],
+      species: [userMon.species],
+      forms: [userMon.form],
+    });
+    const sheerState = startBattle(
+      content,
+      [
+        combatant('player-1', 'test-sheer-user', ['fire-fang'], {
+          abilityId: 'test-sheer-force',
+        }),
+      ],
+      [combatant('opponent-1', 'test-normal', ['tackle'])],
+    );
+    const suppressed = takeTurn(
+      sheerState,
+      content,
+      'fire-fang',
+      'tackle',
+      constantRng(1),
+    );
+    expect(activeOf(suppressed.state, 'opponent').status).toBeNull();
+    expect(
+      suppressed.events.some(
+        (event) => event.kind === 'move-blocked' && event.reason === 'flinch',
+      ),
+    ).toBe(false);
+
+    const sheer = takeTurn(sheerState, content, 'fire-fang', 'tackle');
+    const plainState = startBattle(
+      content,
+      [combatant('player-1', 'test-normal', ['fire-fang'])],
+      [combatant('opponent-1', 'test-normal', ['tackle'])],
+    );
+    const plain = takeTurn(plainState, content, 'fire-fang', 'tackle');
+    expect(
+      damageEvents(sheer, 'opponent', { moveId: 'fire-fang' })[0]!.amount,
+    ).toBeGreaterThan(
+      damageEvents(plain, 'opponent', { moveId: 'fire-fang' })[0]!.amount,
+    );
+  });
 });
