@@ -12,6 +12,8 @@
     "typecheck": "tsc -b --pretty false",
     "arch:check": "tsx tools/arch-check.ts",
     "validate": "tsx packages/content-pipeline/src/cli.ts validate",
+    "validate:m1-gate": "tsx packages/content-pipeline/src/cli.ts validate --m1-gate",
+    "slice:coverage": "tsx packages/content-pipeline/src/cli.ts coverage-slice",
     "test": "vitest run",
     "data:fetch": "tsx packages/content-pipeline/src/cli.ts fetch",
     "data:import": "tsx packages/content-pipeline/src/cli.ts import",

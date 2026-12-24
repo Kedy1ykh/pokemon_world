@@ -1,0 +1,27 @@
+{
+  "family": "slice",
+  "fieldTaskIds": [
+    "bike-dash"
+  ],
+  "gymIds": [
+    "gym-hearthplain"
+  ],
+  "questIds": [
+    "mythical.diancie",
+    "side.orchard-second-harvest"
+  ],
+  "rewardItemIds": [
+    "miracle-seed"
+  ],
+  "schemaVersion": 1,
+  "shopIds": [
+    "shop-starter-town"
+  ],
+  "starterKitItemIds": [
+    "poke-ball",
+    "potion"
+  ],
+  "zoneIds": [
+    "hearthplain"
+  ]
+}

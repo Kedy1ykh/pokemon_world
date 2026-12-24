@@ -16,6 +16,17 @@ export {
 export { ABILITY_HANDLER_DECLARATIONS } from './abilities';
 export { ITEM_HANDLER_DECLARATIONS } from './items';
 export { MOVE_HANDLER_DECLARATIONS } from './moves';
+export {
+  ABILITY_HANDLER_IMPLEMENTATIONS,
+  HANDLER_IMPLEMENTATIONS,
+  HANDLER_IMPLEMENTATION_REGISTRY,
+  ITEM_HANDLER_IMPLEMENTATIONS,
+  MOVE_HANDLER_IMPLEMENTATIONS,
+  createHandlerImplementationRegistry,
+  hasHandlerImplementation,
+  type HandlerImplementation,
+  type HandlerImplementationRegistry,
+} from './implementations';
 
 /** The code-owned registry every content family resolves handler ids against. */
 export const HANDLER_REGISTRY = createHandlerRegistry([
