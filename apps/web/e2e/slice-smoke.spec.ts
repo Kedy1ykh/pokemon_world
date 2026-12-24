@@ -1032,6 +1032,25 @@ async function ensureAudino(nav: Navigator): Promise<void> {
   await nav.crossTransition('starter-town');
 }
 
+async function waitForOverworldFree(
+  page: import('playwright').Page,
+): Promise<void> {
+  // The dialogue box can be gone for a frame while its close, quest-beat
+  // autosave or blocker cleanup finishes. The Menu action is available only
+  // when the dialogue is fully closed, nothing is busy and no blocker owns
+  // the world; waiting for it keeps the next target's movement from being
+  // swallowed (or its first Interact from consuming a leftover dialogue).
+  await page.waitForFunction(
+    () => {
+      const button = document.querySelector('.pw-world-actions button');
+      return button !== null && !button.disabled;
+    },
+    null,
+    { timeout: 15_000 },
+  );
+  await page.waitForTimeout(250);
+}
+
 async function interactAndAdvance(
   page: import('playwright').Page,
   nav: Navigator,
@@ -1040,6 +1059,7 @@ async function interactAndAdvance(
   await nav.faceAndInteract(objectId);
   await page.waitForSelector('.pw-dialogue', { timeout: 30_000 });
   await advanceDialogue(page);
+  await waitForOverworldFree(page);
 }
 
 async function enterObjectAndAdvance(
@@ -1050,6 +1070,7 @@ async function enterObjectAndAdvance(
   await nav.stepOntoObject(objectId);
   await page.waitForSelector('.pw-dialogue', { timeout: 30_000 });
   await advanceDialogue(page);
+  await waitForOverworldFree(page);
 }
 
 test('production slice journey on one save', async ({ page }, testInfo) => {
