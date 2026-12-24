@@ -691,19 +691,36 @@ class BattleEngine {
       applyDamage: (target, amount, options) =>
         this.damageCombatant(target, amount, options),
       applyHeal: (target, amount, options) =>
-        this.healCombatant(target, amount, options),
+        this.targetEffectsBlocked(target)
+          ? 0
+          : this.healCombatant(target, amount, options),
       applyStatus: (target, status, options) =>
-        this.applyStatusTo(target, status, options),
-      cureStatus: (target, options) => this.cureStatusFor(target, options),
+        this.targetEffectsBlocked(target)
+          ? false
+          : this.applyStatusTo(target, status, options),
+      cureStatus: (target, options) => {
+        if (this.targetEffectsBlocked(target)) return;
+        this.cureStatusFor(target, options);
+      },
       changeStages: (target, boosts, options) =>
-        this.changeStagesOn(target, boosts, options),
-      setVolatile: (target, volatile) => this.setVolatileOn(target, volatile),
-      removeVolatile: (target, id) => this.removeVolatileFrom(target, id),
+        this.targetEffectsBlocked(target)
+          ? undefined
+          : this.changeStagesOn(target, boosts, options),
+      setVolatile: (target, volatile) =>
+        this.targetEffectsBlocked(target)
+          ? false
+          : this.setVolatileOn(target, volatile),
+      removeVolatile: (target, id) =>
+        this.targetEffectsBlocked(target)
+          ? false
+          : this.removeVolatileFrom(target, id),
       getVolatile: (target, id) =>
         this.active(target).volatiles.find((volatile) => volatile.id === id),
       consumeHeldItem: (target) => this.consumeHeldItemFrom(target),
       changeForm: (target, formKey) =>
-        this.changeCombatantForm(target, formKey),
+        this.targetEffectsBlocked(target)
+          ? false
+          : this.changeCombatantForm(target, formKey),
       addHazard: (target, hazard) => this.addHazardToSide(target, hazard),
       removeHazard: (target, hazard) =>
         this.removeHazardFromSide(target, hazard),
@@ -720,7 +737,10 @@ class BattleEngine {
         this.removeSideEffectFromSide(target, id),
       requestSelfSwitch: (target, options) =>
         this.requestSelfSwitchFromHandler(target, options),
-      forceTargetSwitch: () => this.requestForcedTargetSwitchFromHandler(),
+      forceTargetSwitch: () => {
+        if (this.currentMove?.hitSubstitute === true) return;
+        this.requestForcedTargetSwitchFromHandler();
+      },
       suppressTargetAbility: () => {
         if (this.currentMove !== null) {
           this.currentMove.flags.suppressTargetAbility = true;
@@ -1260,7 +1280,12 @@ class BattleEngine {
     }
     if (action.choice.type === 'switch') {
       if (this.state.phase !== 'active') return;
-      this.performSwitchIn(side, action.choice.partyIndex);
+      this.interceptSwitchAction(side);
+      if (this.state.outcome !== null) return;
+      if (this.state.phase !== 'active') return;
+      if (isCombatantUsable(this.active(side))) {
+        this.performSwitchIn(side, action.choice.partyIndex);
+      }
       this.side(side).actedThisTurn = true;
       return;
     }
@@ -1279,6 +1304,36 @@ class BattleEngine {
       this.side(side).actedThisTurn = true;
       return;
     }
+  }
+
+  /**
+   * A volatile may declare a move that intercepts the opponent's voluntary
+   * switch. Pursuit is the canonical example. The intercepting move replaces
+   * its queued action and resolves before the switch.
+   */
+  private interceptSwitchAction(side: BattleSideId): void {
+    const pending = this.state.pendingTurn;
+    if (pending === null) return;
+    const opponentSide = otherSide(side);
+    const opponent = this.active(opponentSide);
+    const intercept = opponent.volatiles.find(
+      (volatile) => volatile.interceptSwitchMoveId !== undefined,
+    );
+    if (intercept === undefined) return;
+    const moveId = intercept.interceptSwitchMoveId;
+    if (moveId === undefined) return;
+    const actionIndex = pending.actions.findIndex(
+      (action) =>
+        action.side === opponentSide &&
+        action.choice.type === 'move' &&
+        action.choice.moveId === moveId,
+    );
+    if (actionIndex < 0) return;
+    pending.actions.splice(actionIndex, 1);
+    const volatileIndex = opponent.volatiles.indexOf(intercept);
+    if (volatileIndex >= 0) opponent.volatiles.splice(volatileIndex, 1);
+    this.executeMove(opponentSide, moveId, { interceptSwitch: true });
+    this.side(opponentSide).actedThisTurn = true;
   }
 
   private endTurn(): void {
@@ -1893,10 +1948,41 @@ class BattleEngine {
     }
   }
 
+  private substituteOn(side: BattleSideId): VolatileCondition | undefined {
+    return this.active(side).volatiles.find(
+      (volatile) => volatile.id === 'substitute',
+    );
+  }
+
+  /**
+   * A Substitute intercepts an opposing primary hit unless the move bypasses
+   * substitutes (sound moves and the like). Field, side, and self-targeting
+   * moves never pass through this gate.
+   */
+  private moveBlockedBySubstitute(
+    move: MoveRecord,
+    targetSide: BattleSideId,
+  ): boolean {
+    if (!moveTargetsOpponentActive(move)) return false;
+    if (move.flags.includes('bypasssub')) return false;
+    return this.substituteOn(targetSide) !== undefined;
+  }
+
+  /** True when a current move's target-directed effect must miss the target. */
+  private targetEffectsBlocked(side: BattleSideId): boolean {
+    const current = this.currentMove;
+    if (current === null || !current.hitSubstitute) return false;
+    return side === current.targetSide;
+  }
+
   private executeMove(
     side: BattleSideId,
     requestedMoveId: string,
-    options: { called?: boolean; locked?: boolean } = {},
+    options: {
+      called?: boolean;
+      locked?: boolean;
+      interceptSwitch?: boolean;
+    } = {},
   ): void {
     const active = this.active(side);
     if (!isCombatantUsable(active)) return;
@@ -1944,6 +2030,7 @@ class BattleEngine {
       ignoreAccuracy: false,
       ignoreTypeImmunity: false,
       respectTypeImmunity: false,
+      defensiveStat: null,
       ignoreScreens: false,
       ignoreAttackerStages: false,
       ignoreDefenderStages: false,
@@ -1965,6 +2052,8 @@ class BattleEngine {
       hitIndex: 0,
       hitsPlanned: 1,
       hit: false,
+      hitSubstitute: false,
+      interceptSwitch: options.interceptSwitch === true,
       damageDealt: 0,
     };
     this.currentMove = current;
@@ -2087,6 +2176,19 @@ class BattleEngine {
       }
     }
     current.hit = true;
+    if (this.moveBlockedBySubstitute(move, targetSide)) {
+      if (move.category === 'status') {
+        this.emit({
+          kind: 'move-failed',
+          side,
+          moveId: move.id,
+          message: FAIL_MESSAGE,
+        });
+        this.finishMove(current);
+        return;
+      }
+      current.hitSubstitute = true;
+    }
 
     if (move.effect.kind === 'bespoke') {
       const implementation = this.handlers.get('move', move.effect.handlerId);
@@ -2436,7 +2538,8 @@ class BattleEngine {
     const moveType = modifiers.type;
     const category = modifiers.category;
     const attackStat = category === 'physical' ? 'atk' : 'spa';
-    const defenseStat = category === 'physical' ? 'def' : 'spd';
+    const defenseStat =
+      modifiers.defensiveStat ?? (category === 'physical' ? 'def' : 'spd');
     const attackStage = modifiers.ignoreAttackerStages
       ? 0
       : critical && attacker.statStages[attackStat] < 0
@@ -2456,7 +2559,12 @@ class BattleEngine {
       defender.stats[defenseStat] * statStageMultiplier(defenseStage),
     );
     defense = Math.floor(
-      defense * weatherDefenseMultiplier(weather, category, defender.types),
+      defense *
+        weatherDefenseMultiplier(
+          weather,
+          defenseStat === 'def' ? 'physical' : 'special',
+          defender.types,
+        ),
     );
     let power = modifiers.power;
     if (!isStruggle) {
@@ -2665,6 +2773,7 @@ class BattleEngine {
       ignoreAccuracy: true,
       ignoreTypeImmunity: false,
       respectTypeImmunity: false,
+      defensiveStat: null,
       ignoreScreens: false,
       ignoreAttackerStages: false,
       ignoreDefenderStages: false,
@@ -2681,6 +2790,8 @@ class BattleEngine {
       hitIndex: 0,
       hitsPlanned: 1,
       hit: true,
+      hitSubstitute: false,
+      interceptSwitch: false,
       damageDealt: 0,
     };
     sourceSideState.activeIndex = sourceIndex;
@@ -2700,6 +2811,7 @@ class BattleEngine {
     const attacker = this.active(side);
     const target = this.active(targetSide);
     const effect = move.effect;
+    if (effect.kind === 'secondary') current.flags.hasSecondary = true;
     if (moveIsDamaging(move)) {
       if (effect.kind === 'multi-hit') {
         let baseHits: number;
@@ -2763,14 +2875,17 @@ class BattleEngine {
             move.id,
           );
         } else if (effect.kind === 'secondary') {
-          if (isCombatantUsable(target)) {
+          if (isCombatantUsable(target) && !current.hitSubstitute) {
             this.applySecondaryEffect(current, effect.secondary);
           }
         }
       }
       if (effect.kind === 'self-switch') {
         current.flags.selfSwitchRequested = true;
-      } else if (effect.kind === 'forced-switch') {
+      } else if (
+        effect.kind === 'forced-switch' &&
+        !current.hitSubstitute
+      ) {
         current.flags.forceTargetSwitch = true;
       }
       if (move.id === STRUGGLE_MOVE_ID && dealt.damage > 0) {
@@ -3127,6 +3242,36 @@ class BattleEngine {
           : this.content.moves[options.moveId];
     const isActive = partyIndex === sideState.activeIndex;
     const current = this.currentMove ?? undefined;
+    if (
+      isActive &&
+      current !== undefined &&
+      current.hitSubstitute &&
+      side === current.targetSide &&
+      (options.source ?? 'other') === 'move' &&
+      options.sourceSide !== undefined &&
+      options.sourceSide !== side
+    ) {
+      const substitute = target.volatiles.find(
+        (volatile) => volatile.id === 'substitute',
+      );
+      if (substitute !== undefined) {
+        const incoming = Math.max(0, Math.floor(amount));
+        const substituteHp = Math.max(0, substitute.data ?? 0);
+        const absorbed = Math.min(incoming, substituteHp);
+        substitute.data = substituteHp - absorbed;
+        if (substitute.data <= 0) {
+          this.removeVolatileFrom(side, 'substitute');
+          this.emitMessage(
+            `${this.nameOf(target)}'s substitute faded!`,
+          );
+        } else {
+          this.emitMessage(
+            `The substitute took damage for ${this.nameOf(target)}!`,
+          );
+        }
+        return absorbed;
+      }
+    }
     let damage = Math.floor(amount);
     if (isActive) {
       const before: BeforeDamageHookEvent = {
@@ -3281,7 +3426,9 @@ class BattleEngine {
     }
     target.status = status;
     target.sleepTurns =
-      status === 'slp' ? sleepTurnsFromRoll(this.rng.nextInt(3)) : 0;
+      status === 'slp'
+        ? Math.max(1, Math.floor(options.sleepTurns ?? sleepTurnsFromRoll(this.rng.nextInt(3))))
+        : 0;
     target.toxicCounter = status === 'tox' ? 1 : 0;
     this.emit({
       kind: 'status-applied',

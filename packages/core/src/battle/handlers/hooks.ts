@@ -64,6 +64,8 @@ export interface MoveModifiers {
   ignoreTypeImmunity: boolean;
   /** Status moves ignore type immunity by default; set to respect it. */
   respectTypeImmunity: boolean;
+  /** Override which defensive stat the damage formula reads. */
+  defensiveStat: 'def' | 'spd' | null;
   ignoreScreens: boolean;
   /** Ignore the attacker's stat stages (including accuracy) for this move. */
   ignoreAttackerStages: boolean;
@@ -94,12 +96,12 @@ export interface MoveExecutionFlags {
   preventMove: boolean;
   /** Skip the accuracy/immunity gate (two-turn charge setup). */
   skipImmunity: boolean;
-  /** The move called another move, which owns the battle's last-move fact. */
-  calledOtherMove: boolean;
   /** Suppress secondary effects (Sheer Force and similar). */
   suppressSecondary: boolean;
   /** True when the move has a secondary effect (set by the engine/move). */
   hasSecondary: boolean;
+  /** The move called another move, which owns the battle's last-move fact. */
+  calledOtherMove: boolean;
 }
 
 export function createMoveExecutionFlags(): MoveExecutionFlags {
@@ -112,9 +114,9 @@ export function createMoveExecutionFlags(): MoveExecutionFlags {
     continued: false,
     preventMove: false,
     skipImmunity: false,
-    calledOtherMove: false,
     suppressSecondary: false,
     hasSecondary: false,
+    calledOtherMove: false,
   };
 }
 
@@ -128,6 +130,10 @@ export interface ActiveMoveContext {
   hitsPlanned: number;
   /** True once accuracy and immunity checks pass. */
   hit: boolean;
+  /** True when the opposing active Substitute absorbed this move. */
+  hitSubstitute: boolean;
+  /** True when this execution intercepted the target's switch. */
+  interceptSwitch: boolean;
   /** Total HP actually lost to this move so far. */
   damageDealt: number;
 }
