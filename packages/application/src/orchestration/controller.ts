@@ -62,8 +62,10 @@ import { handleAppCommand } from '../handlers/app-handlers';
 import {
   startDialogueScript,
   statementSpeakerIds,
+  type DialogueFactOverrides,
   type DialogueCatalog,
 } from '../dialogue';
+import type { QuestCatalog } from '../quests/catalog';
 import type {
   Clock,
   IdGenerator,
@@ -134,6 +136,8 @@ export interface CreateAppControllerOptions {
   readonly battleContent?: () => Promise<BattleContent>;
   /** Authored field services: shops and field tasks. */
   readonly services?: ServiceCatalog;
+  /** Authored quest family: definitions, flags, and exclusive groups. */
+  readonly quests?: QuestCatalog;
   /** The device audio port; settings changes are applied here. */
   readonly audio?: AudioService;
   /** Writes the exported JSON text to a user-visible download/file. */
@@ -195,6 +199,7 @@ export function createAppController(
     onDialogueStage,
     game,
     services,
+    quests,
   } = options;
   const commandStore = createCommandStore<AppState, AppCommand, AppEffect>(
     createInitialAppState(),
@@ -202,6 +207,7 @@ export function createAppController(
       handleAppCommand(state, command, {
         ...(game === undefined ? {} : { game }),
         ...(services === undefined ? {} : { services }),
+        ...(quests === undefined ? {} : { quests }),
       }),
   );
   const { store } = commandStore;
@@ -840,11 +846,21 @@ export function createAppController(
   function conditionOverridesFor(
     snapshot: SaveSnapshotV1,
     zoneId: string | null,
-  ): { readonly weather?: string } {
-    if (zoneId === null || worldCatalog === undefined) return {};
-    const zone = worldCatalog.zonesById[zoneId];
-    if (zone === undefined) return {};
-    return { weather: zoneWeatherForPhase(zone, snapshot.time.phase) };
+  ): DialogueFactOverrides {
+    const overrides: {
+      weather?: string;
+      questDefinitions?: DialogueFactOverrides['questDefinitions'];
+    } = {};
+    if (zoneId !== null && worldCatalog !== undefined) {
+      const zone = worldCatalog.zonesById[zoneId];
+      if (zone !== undefined) {
+        overrides.weather = zoneWeatherForPhase(zone, snapshot.time.phase);
+      }
+    }
+    if (quests !== undefined) {
+      overrides.questDefinitions = quests.quests;
+    }
+    return overrides;
   }
 
   /**

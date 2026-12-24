@@ -4,6 +4,7 @@ export { BattleView, type BattleViewProps } from './battle';
 export { DialogueBox, type DialogueBoxProps } from './dialogue';
 export { FutureMenuScreen } from './future-menu';
 export { HealingScreen } from './healing';
+export { JournalScreen } from './journal';
 export { MapScreen } from './map';
 export { ShopScreen } from './shop';
 export { MenuFrame, type MenuFrameProps } from './menu-frame';

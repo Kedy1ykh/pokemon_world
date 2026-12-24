@@ -2138,7 +2138,7 @@
       {
        "name": "label",
        "type": "string",
-       "value": "Hearthplain \u2014 Starter Town"
+       "value": "Hearthplain — Starter Town"
       },
       {
        "name": "interactionId",
@@ -3664,6 +3664,105 @@
      "width": 16,
      "x": 112,
      "y": 240
+    },
+    {
+     "height": 16,
+     "id": 61,
+     "name": "orchard-row-1",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Orchard row"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "side.orchard-second-harvest.orchard-replanted"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 64,
+     "x": 32,
+     "y": 192
+    },
+    {
+     "height": 16,
+     "id": 62,
+     "name": "orchard-row-2",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Orchard row"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "side.orchard-second-harvest.orchard-replanted"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 64,
+     "x": 32,
+     "y": 208
+    },
+    {
+     "height": 16,
+     "id": 63,
+     "name": "orchard-row-3",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Orchard row"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "side.orchard-second-harvest.orchard-replanted"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 64,
+     "x": 32,
+     "y": 224
     }
    ],
    "opacity": 1,
@@ -3674,7 +3773,7 @@
   }
  ],
  "nextlayerid": 5,
- "nextobjectid": 61,
+ "nextobjectid": 64,
  "orientation": "orthogonal",
  "properties": [
   {

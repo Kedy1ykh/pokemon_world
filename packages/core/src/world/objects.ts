@@ -1,6 +1,11 @@
 import { z } from 'zod';
 import { assetIdSchema } from '../assets/manifest';
-import { interactionIdSchema, subAreaIdSchema, zoneIdSchema } from '../content/records/quests';
+import {
+  flagIdSchema,
+  interactionIdSchema,
+  subAreaIdSchema,
+  zoneIdSchema,
+} from '../content/records/quests';
 
 const kebabId = z.string().regex(/^[a-z][a-z0-9-]*$/, 'expected a kebab-case id');
 
@@ -38,6 +43,14 @@ export const propObjectSchema = z.strictObject({
   blocks: z.boolean(),
   label: z.string().min(1).optional(),
   interactionId: interactionIdSchema.optional(),
+  /**
+   * Authored world change (#82): draw this prop only while the flag is set.
+   * Hidden props stay in the map record because movement/interaction rules
+   * read the same authored map; gated props are decorative (blocks false).
+   */
+  visibleWhenFlag: flagIdSchema.optional(),
+  /** Draw this prop until the flag is set (a picked-up object). */
+  hiddenWhenFlag: flagIdSchema.optional(),
 });
 export type MapPropObject = z.infer<typeof propObjectSchema>;
 

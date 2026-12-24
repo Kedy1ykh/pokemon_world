@@ -2,6 +2,7 @@ import {
   MAP_DIRECTION_OFFSETS,
   activeDialogueStatement,
   advanceDialogueCursor,
+  advanceQuests,
   appendMessageLog,
   applyQuestEffects,
   buyShopItem,
@@ -12,6 +13,7 @@ import {
   healPartyAtPoint,
   createStorageBox,
   depositInstance,
+  discoverQuestInSnapshot,
   findInstance,
   findInstanceLocation,
   forgetMove,
@@ -43,6 +45,8 @@ import {
   type Effect,
   type GameContent,
   type LocationState,
+  type QuestAdvanceEvent,
+  type QuestEffectContext,
   type SaveSlotId,
   type SaveSlotStatus,
   type SaveSnapshotV1,
@@ -52,6 +56,8 @@ import type { AppCommand, AppEffect } from '../commands/commands';
 import { buildProgressBeats } from '../battle/presentation';
 import type { SaveWriteFailureReason } from '../ports';
 import { updateDeviceAudio } from '../device-settings';
+import { acquireUniqueInSnapshot } from '../gameplay/unique-acquire';
+import type { QuestCatalog } from '../quests/catalog';
 import {
   appMessage,
   type AppMessageCode,
@@ -80,6 +86,8 @@ export interface CommandOutcome {
 export interface AppCommandContext {
   readonly game?: GameContent;
   readonly services?: ServiceCatalog;
+  /** Authored quest family: definitions, flags, and exclusive groups. */
+  readonly quests?: QuestCatalog;
 }
 
 /** The neutral title state used by a normal return and by Save & Exit. */
@@ -252,12 +260,64 @@ function appendActiveLine(
   };
 }
 
+interface AppliedEffects {
+  readonly ok: boolean;
+  readonly state: AppState;
+  readonly questEvents: readonly QuestAdvanceEvent[];
+}
+
+function questEffectContext(
+  state: AppState,
+  context: AppCommandContext,
+): QuestEffectContext | null {
+  if (state.save === null || context.quests === undefined) return null;
+  const catalog = context.quests;
+  const game = context.game;
+  const acquireUnique =
+    game === undefined
+      ? undefined
+      : (snapshot: SaveSnapshotV1, speciesId: string): SaveSnapshotV1 =>
+          acquireUniqueInSnapshot(snapshot, speciesId, game, catalog);
+  return {
+    ...(game === undefined ? {} : { facts: game.save }),
+    flagGroups: catalog.flagGroups,
+    ...(acquireUnique === undefined ? {} : { acquireUnique }),
+    discoverQuest: (snapshot, questId) =>
+      discoverQuestInSnapshot(snapshot, questId, catalog.quests),
+  };
+}
+
 function applyEffectsToState(
   state: AppState,
   effects: readonly Effect[],
-): { readonly ok: boolean; readonly state: AppState } {
-  if (state.save === null) return { ok: true, state };
-  const result = applyQuestEffects(state.save, effects);
+  context: AppCommandContext = {},
+): AppliedEffects {
+  if (state.save === null) {
+    return { ok: true, state, questEvents: [] };
+  }
+  const effectContext = questEffectContext(state, context);
+  if (effectContext === null) {
+    // Without quest content the effect vocabulary still applies, but quest
+    // discovery/acquisition hooks are absent and two-way effects fail.
+    const result = applyQuestEffects(state.save, effects);
+    if (!result.ok) {
+      return {
+        ok: false,
+        state: {
+          ...state,
+          error: appMessage('error.effect-failed'),
+          notice: null,
+        },
+        questEvents: [],
+      };
+    }
+    return {
+      ok: true,
+      state: { ...state, save: result.snapshot, error: null, notice: null },
+      questEvents: [],
+    };
+  }
+  const result = applyQuestEffects(state.save, effects, effectContext);
   if (!result.ok) {
     return {
       ok: false,
@@ -266,11 +326,40 @@ function applyEffectsToState(
         error: appMessage('error.effect-failed'),
         notice: null,
       },
+      questEvents: [],
+    };
+  }
+  const catalog = context.quests!;
+  const advanced = advanceQuests(result.snapshot, {
+    questDefinitions: catalog.quests,
+    flagGroups: catalog.flagGroups,
+    ...(effectContext.facts === undefined
+      ? {}
+      : { facts: effectContext.facts }),
+    ...(effectContext.acquireUnique === undefined
+      ? {}
+      : { acquireUnique: effectContext.acquireUnique }),
+  });
+  if (!advanced.ok) {
+    return {
+      ok: false,
+      state: {
+        ...state,
+        error: appMessage('error.effect-failed'),
+        notice: null,
+      },
+      questEvents: [],
     };
   }
   return {
     ok: true,
-    state: { ...state, save: result.snapshot, error: null, notice: null },
+    state: {
+      ...state,
+      save: advanced.snapshot,
+      error: null,
+      notice: null,
+    },
+    questEvents: advanced.events,
   };
 }
 
@@ -637,9 +726,25 @@ export function handleAppCommand(
         return IDLE(state);
       }
       const option = statement.options[optionIndex]!;
-      const applied = applyEffectsToState(state, option.effects);
+      const applied = applyEffectsToState(state, option.effects, context);
       if (!applied.ok) return { state: applied.state, effects: [] };
-      return advanceDialogue(applied.state, state.dialogue);
+      let nextState = applied.state;
+      if (
+        applied.questEvents.some((event) => event.type === 'beat-complete') &&
+        nextState.dialogue !== null &&
+        nextState.dialogue.autosaveTrigger === undefined
+      ) {
+        // A prompt can close a quest beat. The quest-beat trigger commits
+        // after the player has read the result and the box has closed.
+        nextState = {
+          ...nextState,
+          dialogue: {
+            ...nextState.dialogue,
+            autosaveTrigger: 'quest-beat',
+          },
+        };
+      }
+      return advanceDialogue(nextState, nextState.dialogue ?? state.dialogue);
     }
     case 'messageLog.open': {
       if (
@@ -971,6 +1076,7 @@ export function handleAppCommand(
         state.world.map,
         step.player.tileX,
         step.player.tileY,
+        new Set(state.save.flags),
       );
       return {
         state: {
@@ -1009,7 +1115,11 @@ export function handleAppCommand(
       ) {
         return IDLE(state);
       }
-      const target = interactionTarget(state.world.map, state.world.player);
+      const target = interactionTarget(
+        state.world.map,
+        state.world.player,
+        new Set(state.save?.flags ?? []),
+      );
       if (target === null) {
         return {
           state: { ...state, interaction: null },
@@ -1089,7 +1199,15 @@ export function handleAppCommand(
     }
     case 'internal.interactionEffects': {
       if (state.save === null || command.effects.length === 0) return IDLE(state);
-      return { state: applyEffectsToState(state, command.effects).state, effects: [] };
+      const applied = applyEffectsToState(state, command.effects, context);
+      return {
+        state: applied.state,
+        effects: applied.questEvents.some(
+          (event) => event.type === 'beat-complete',
+        )
+          ? [{ type: 'save.autosave', trigger: 'quest-beat' }]
+          : [],
+      };
     }
     case 'internal.interactionUnavailable': {
       return {

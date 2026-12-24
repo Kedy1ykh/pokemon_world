@@ -404,6 +404,27 @@ export const UI_STRINGS = {
       rest: 'Rest',
       cancel: 'Cancel',
     },
+    journal: {
+      heading: 'Journal',
+      filtersLabel: 'Journal categories',
+      all: 'All',
+      categories: {
+        main: 'Main',
+        side: 'Side',
+        'legendary-mythical': 'Legendary / Mythical',
+        discoveries: 'Discoveries',
+      } as Readonly<Record<string, string>>,
+      empty: 'No journal entries yet.',
+      emptyCategory: 'Nothing in this category yet.',
+      status: {
+        active: 'Active',
+        complete: 'Done',
+      } as Readonly<Record<string, string>>,
+      objectives: 'Objectives',
+      open: 'Open',
+      done: 'Done',
+      progress: (current: number, target: number) => `(${current}/${target})`,
+    },
   },
   battle: {
     label: 'Battle',

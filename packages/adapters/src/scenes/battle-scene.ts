@@ -1,4 +1,5 @@
-import Phaser from 'phaser';
+import { AUTO, Game, HEADLESS, Scale, Scene } from 'phaser';
+import type Phaser from 'phaser';
 
 export const BATTLE_SCENE_KEY = 'battle';
 
@@ -49,7 +50,7 @@ function textureKey(prefix: string, id: string): string {
  * Missing or placeholder textures fall back to drawn tokens so the stage
  * always presents. Animations and beats are driven by the DOM overlay.
  */
-export class BattleScene extends Phaser.Scene {
+export class BattleScene extends Scene {
   private ready = false;
   private pending: BattleSceneState | null = null;
   private rendered: BattleSceneState | null = null;
@@ -208,8 +209,8 @@ export function createBattleGame(options: CreateBattleGameOptions): Phaser.Game 
   const headless = options.renderer === 'headless';
   const width = options.width ?? 480;
   const height = options.height ?? 270;
-  return new Phaser.Game({
-    type: headless ? Phaser.HEADLESS : Phaser.AUTO,
+  return new Game({
+    type: headless ? HEADLESS : AUTO,
     parent: options.parent,
     width,
     height,
@@ -218,10 +219,10 @@ export function createBattleGame(options: CreateBattleGameOptions): Phaser.Game 
     autoFocus: false,
     scene: [BattleScene],
     scale: headless
-      ? { mode: Phaser.Scale.NONE, width, height }
+      ? { mode: Scale.NONE, width, height }
       : {
-          mode: Phaser.Scale.RESIZE,
-          autoCenter: Phaser.Scale.CENTER_BOTH,
+          mode: Scale.RESIZE,
+          autoCenter: Scale.CENTER_BOTH,
           width: '100%',
           height: '100%',
         },

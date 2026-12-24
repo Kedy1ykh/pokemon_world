@@ -70,8 +70,7 @@ export const MENU_SCREENS = [
   'save-menu',
   'exit-to-title',
   'settings',
-  // #74 supplies the Map screen; #82's Journal entry stays disabled until
-  // its owning ticket flips the matching MenuFeatures flag.
+  // #74 supplies the Map screen and #82 the discovered-entry Journal.
   'map',
   'journal',
   'message-log',
@@ -106,7 +105,8 @@ export interface MenuFeatures {
 export function createDefaultMenuFeatures(): MenuFeatures {
   // #73 supplies the Message Log screen and flips its pause-footer entry on.
   // #74 supplies the Map screen, its discovery/fog data, and fast travel.
-  return { map: true, journal: false, messageLog: true };
+  // #82 supplies the discovered-entry Journal projection and screen.
+  return { map: true, journal: true, messageLog: true };
 }
 
 export type SaveStatus = 'idle' | 'saving' | 'saved' | 'failed';

@@ -1,0 +1,20 @@
+{
+  "id": "orchard-crate-3",
+  "target": {
+    "kind": "object",
+    "objectId": "orchard-seed-crate-3",
+    "site": { "zoneId": "hearthplain", "subAreaId": "millrace-run" }
+  },
+  "event": "interact",
+  "condition": {
+    "all": [
+      {
+        "questStatus": "side.orchard-second-harvest",
+        "status": "active",
+        "beatId": "recover-crates"
+      },
+      { "not": { "flag": "world.orchard.crate.3" } }
+    ]
+  },
+  "effects": [{ "setFlag": "world.orchard.crate.3" }]
+}

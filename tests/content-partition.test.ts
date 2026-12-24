@@ -142,8 +142,12 @@ describe('accepted boot and lazy partition', () => {
     ]) {
       expectFamilyBooted(familyId);
     }
-    for (const familyId of ['quests', 'discoveries']) {
-      expect(familyRecords(familyId), familyId).toEqual({});
+    expect(familyRecords('discoveries')).toEqual({});
+    expect(Object.keys(familyRecords('quests'))).toEqual([
+      'side.orchard-second-harvest',
+    ]);
+    for (const chunkId of Object.values(familyRecords('quests'))) {
+      expect(boot.has(chunkId), chunkId).toBe(false);
     }
     for (const familyId of ['cast', 'flags', 'dialogue', 'interactions']) {
       const records = familyRecords(familyId);

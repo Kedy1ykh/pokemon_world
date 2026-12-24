@@ -92,33 +92,29 @@ describe('pause and save availability', () => {
     }
   });
 
-  it('enables Map and Message Log while Journal waits for its seam', () => {
+  it('enables Map, Journal, and Message Log in the pause hub', () => {
     const state = overworldState();
     const entries = selectPauseEntries(state);
-    expect(entries.find((entry) => entry.id === 'map')).toEqual({
-      id: 'map',
-      available: true,
-      reason: null,
-    });
-    const journal = entries.find((candidate) => candidate.id === 'journal')!;
-    expect(journal.available).toBe(false);
-    expect(journal.reason).toBe('feature-unavailable');
-    expect(entries.find((entry) => entry.id === 'message-log')).toEqual({
-      id: 'message-log',
-      available: true,
-      reason: null,
-    });
+    for (const id of ['map', 'journal', 'message-log'] as const) {
+      expect(entries.find((entry) => entry.id === id)).toEqual({
+        id,
+        available: true,
+        reason: null,
+      });
+    }
     expect(entries.find((entry) => entry.id === 'party')?.available).toBe(true);
     expect(entries.find((entry) => entry.id === 'save')?.available).toBe(true);
 
-    const flipped = selectPauseEntries(
+    const disabled = selectPauseEntries(
       overworldState({
-        menuFeatures: { map: true, journal: true, messageLog: true },
+        menuFeatures: { map: true, journal: false, messageLog: true },
       }),
     );
-    for (const id of ['map', 'journal', 'message-log'] as const) {
-      expect(flipped.find((candidate) => candidate.id === id)?.available).toBe(true);
-    }
+    expect(disabled.find((candidate) => candidate.id === 'journal')).toEqual({
+      id: 'journal',
+      available: false,
+      reason: 'feature-unavailable',
+    });
   });
 
   it('treats an active dialogue beat as a scripted blocker for pause and save', () => {

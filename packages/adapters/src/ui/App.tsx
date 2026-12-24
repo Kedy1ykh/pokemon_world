@@ -10,13 +10,14 @@ import {
   type Store,
   type WorldCatalog,
   type MenuCatalog,
+  type QuestCatalog,
 } from '@pokeworld/application';
 import type { GameContent } from '@pokeworld/core';
 import { BagScreen } from './bag';
 import { BattleView } from './battle';
-import { FutureMenuScreen } from './future-menu';
 import { HealingScreen } from './healing';
 import { HandoffScreen } from './handoff';
+import { JournalScreen } from './journal';
 import { MapScreen } from './map';
 import { ShopScreen } from './shop';
 import { DialogueBox } from './dialogue';
@@ -53,6 +54,8 @@ export interface AppProps {
   readonly battle?: BattleCatalog;
   /** The device audio port for battle cues, cries, and SFX. */
   readonly audio?: AudioService;
+  /** Authored quest family for the Journal projection. */
+  readonly quests?: QuestCatalog;
 }
 
 type BaseScreen =
@@ -124,6 +127,7 @@ export function App({
   menu,
   battle,
   audio,
+  quests,
 }: AppProps): ReactElement {
   const state = useSyncExternalStore(
     store.subscribe,
@@ -243,7 +247,12 @@ export function App({
       {menuScreen === 'shop' && <ShopScreen {...menuProps} />}
       {menuScreen === 'healing' && <HealingScreen {...menuProps} />}
       {menuScreen === 'journal' && (
-        <FutureMenuScreen {...menuProps} screen={menuScreen} />
+        <JournalScreen
+          state={state}
+          dispatch={dispatch}
+          catalog={catalog}
+          quests={quests}
+        />
       )}
       <MessageLogOverlay state={state} dispatch={dispatch} />
       <StatusMessages state={state} />

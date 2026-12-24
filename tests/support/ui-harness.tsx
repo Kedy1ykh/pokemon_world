@@ -6,6 +6,7 @@ import {
   type AppController,
   type DialogueCatalog,
   type MenuCatalog,
+  type QuestCatalog,
   type StarterHandoffConfig,
   type StarterCatalog,
   type WorldCatalog,
@@ -55,6 +56,8 @@ export interface RenderUiOptions {
   readonly world?: WorldCatalog;
   /** Pass the world to App (boots Phaser) instead of only to the controller. */
   readonly renderWorld?: WorldCatalog;
+  /** Authored quest family for journal projection and interaction effects. */
+  readonly quests?: QuestCatalog;
 }
 
 /** Render the real application controller and DOM tree against a memory save port. */
@@ -85,6 +88,7 @@ export async function renderUiApp(
     ...(options.game === undefined ? {} : { game: options.game }),
     ...(options.audio === undefined ? {} : { audio: options.audio }),
     ...(options.world === undefined ? {} : { world: options.world }),
+    ...(options.quests === undefined ? {} : { quests: options.quests }),
   });
   await controller.ready;
   const view = render(
@@ -95,6 +99,7 @@ export async function renderUiApp(
       {...(options.game === undefined ? {} : { game: options.game })}
       {...(options.menu === undefined ? {} : { menu: options.menu })}
       {...(options.renderWorld === undefined ? {} : { world: options.renderWorld })}
+      {...(options.quests === undefined ? {} : { quests: options.quests })}
     />,
   );
   return {

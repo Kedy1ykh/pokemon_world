@@ -33,7 +33,11 @@ export function selectWorldPresentation(
   if (world === null || state.save === null) return null;
   const zone = catalog.zonesById[world.zoneId];
   const timePhase = state.save.time.phase;
-  const faced = interactionTarget(world.map, world.player);
+  const faced = interactionTarget(
+    world.map,
+    world.player,
+    new Set(state.save.flags),
+  );
   return {
     mapId: world.mapId,
     mapName: world.map.name,

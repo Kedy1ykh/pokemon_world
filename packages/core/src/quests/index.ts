@@ -25,6 +25,39 @@ export {
   type QuestEffectFailureReason,
 } from './effects';
 export {
+  conditionFactsFromSave,
+  type QuestFactOptions,
+} from './facts';
+export {
+  PRODUCTION_QUEST_HANDLER_IMPLEMENTATIONS,
+  runQuestHandler,
+  type QuestHandlerFailureReason,
+  type QuestHandlerImplementation,
+  type QuestHandlerImplementationRegistry,
+  type QuestHandlerInvocation,
+  type QuestHandlerRunResult,
+} from './handlers';
+export {
+  JOURNAL_CATEGORIES,
+  advanceQuests,
+  discoverQuestInSnapshot,
+  projectJournal,
+  questBeatIndex,
+  type JournalCategory,
+  type JournalDiscoveryEntryView,
+  type JournalEntryView,
+  type JournalObjectiveView,
+  type JournalProjectionOptions,
+  type JournalQuestEntryView,
+  type JournalView,
+  type QuestAdvanceEvent,
+  type QuestAdvanceFailureReason,
+  type QuestAdvanceResult,
+  type QuestBeatCompletedEvent,
+  type QuestCompletedEvent,
+  type QuestRuntimeOptions,
+} from './runtime';
+export {
   MESSAGE_LOG_KINDS,
   MESSAGE_LOG_LIMIT,
   appendMessageLog,

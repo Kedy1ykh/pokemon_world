@@ -16,6 +16,7 @@ import {
   loadDialogueCatalog,
   loadGameplayContent,
   loadMenuCatalog,
+  loadQuestCatalog,
   loadSaveContentFacts,
   loadServiceCatalog,
   loadStarterCatalog,
@@ -40,7 +41,18 @@ void (async () => {
   installShellAudio();
   const contentBase = new URL('content/', document.baseURI);
   const session = await loadShellContent();
-  const [audio, facts, catalog, world, game, menu, dialogue, services, battle] =
+  const [
+    audio,
+    facts,
+    catalog,
+    world,
+    game,
+    menu,
+    dialogue,
+    services,
+    quests,
+    battle,
+  ] =
     await Promise.all([
       shellAudio(),
       loadSaveContentFacts(session),
@@ -54,6 +66,7 @@ void (async () => {
       }),
       loadDialogueCatalog(session),
       loadServiceCatalog(session),
+      loadQuestCatalog(session),
       loadBattleCatalog(session, {
         resolveAssetUrl: (file) => new URL(`assets/${file}`, contentBase).href,
       }),
@@ -93,6 +106,7 @@ void (async () => {
     game,
     audio,
     services,
+    quests,
     battleContent: () => loadBattleContent(session),
   });
   // The accepted #25 best-effort tab-hidden write uses the shared controller
@@ -110,6 +124,7 @@ void (async () => {
       world={world}
       game={game}
       menu={menu}
+      quests={quests}
       battle={battle}
       audio={audio}
     />,

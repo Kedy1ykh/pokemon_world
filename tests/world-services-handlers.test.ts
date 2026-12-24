@@ -228,11 +228,11 @@ describe('enter interactions, fast-travel guards and post-dialogue autosave', ()
     ]);
   });
 
-  it('makes the Map feature live in the pause hub by default', () => {
-    const screen: MenuScreen = 'map';
-    expect(screen).toBe('map');
+  it('makes the Map and Journal features live in the pause hub by default', () => {
+    const screen: MenuScreen = 'journal';
+    expect(screen).toBe('journal');
     const state = createInitialAppState();
     expect(state.menuFeatures.map).toBe(true);
-    expect(state.menuFeatures.journal).toBe(false);
+    expect(state.menuFeatures.journal).toBe(true);
   });
 });

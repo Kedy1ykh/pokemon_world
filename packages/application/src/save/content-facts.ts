@@ -3,8 +3,13 @@ import {
   BASE_TABLE_FAMILY_IDS,
   ITEM_FAMILY_ID,
   MOVE_FAMILY_ID,
+  QUEST_FAMILY_IDS,
+  flagDeclarationSchema,
+  questSchema,
   type SaveContentFacts,
+  type SaveFlagFact,
   type SaveItemLimitFact,
+  type SaveQuestFact,
   type SaveUniqueEvolutionRouteFact,
 } from '@pokeworld/core';
 import type { ContentSession } from '../index';
@@ -24,6 +29,8 @@ export async function loadSaveContentFacts(
     variantForms,
     limits,
     starterPool,
+    questIds,
+    flagIds,
   ] = await Promise.all([
     session.listSpeciesIndex(),
     session.listForms(),
@@ -31,6 +38,24 @@ export async function loadSaveContentFacts(
     session.listVariantForms(),
     session.listLimits(),
     session.selectStarters(),
+    Promise.resolve([...session.listRecordIds(QUEST_FAMILY_IDS.quests)].sort()),
+    Promise.resolve([...session.listRecordIds(QUEST_FAMILY_IDS.flags)].sort()),
+  ]);
+  const [questRecords, flagRecords] = await Promise.all([
+    Promise.all(
+      questIds.map((id) =>
+        session.getRecord(QUEST_FAMILY_IDS.quests, id, questSchema),
+      ),
+    ),
+    Promise.all(
+      flagIds.map((id) =>
+        session.getRecord(
+          QUEST_FAMILY_IDS.flags,
+          id,
+          flagDeclarationSchema,
+        ),
+      ),
+    ),
   ]);
 
   const formsByKey = new Map(forms.map((form) => [form.key, form] as const));
@@ -69,6 +94,21 @@ export async function loadSaveContentFacts(
     .map((limit) => ({ itemIds: [...limit.itemIds], limit: limit.limit }))
     .sort((left, right) => left.itemIds.join(',').localeCompare(right.itemIds.join(',')));
 
+  const quests: SaveQuestFact[] = questRecords
+    .map((quest) => ({
+      id: quest.id,
+      beatIds: quest.beats.map((beat) => beat.id),
+    }))
+    .sort((left, right) => left.id.localeCompare(right.id));
+  const flags: SaveFlagFact[] = flagRecords
+    .map((flag) => ({
+      id: flag.id,
+      owner: flag.owner,
+      initial: flag.initial,
+      ...(flag.group === undefined ? {} : { group: flag.group }),
+    }))
+    .sort((left, right) => left.id.localeCompare(right.id));
+
   return {
     species: speciesIndex
       .map((species) => ({
@@ -100,5 +140,7 @@ export async function loadSaveContentFacts(
     uniqueEvolutionRoutes: evolutionRoutes,
     itemLimits,
     starterPoolSpeciesIds: starterPool.map((entry) => entry.id),
+    quests,
+    flags,
   };
 }
