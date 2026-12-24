@@ -78,6 +78,8 @@ export interface VolatileCondition {
   /** Instance whose effect created the condition (trapping, ...). */
   sourceInstanceId?: string;
   sourceMoveId?: string;
+  /** Move this volatile intercepts an opposing voluntary switch with. */
+  interceptSwitchMoveId?: string;
   /** Prevents the holder from switching out or fleeing while present. */
   traps?: boolean;
 }
