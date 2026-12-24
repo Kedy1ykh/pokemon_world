@@ -1,8 +1,61 @@
 # PokéWorld
 
-PokéWorld is a fan-made, offline-capable Pokémon game project. The repository currently contains the blueprint/research notes and the completed **M0 Foundation** data spine: the pinned toolchain, package boundaries, an architecture check, the content pipeline with pinned PokeAPI/Showdown snapshots, the production base tables (types, 18×18 type chart, natures, battle rules), the 778 in-scope moves and their handler contract, the 295 in-scope abilities and their handler or inert-in-singles declarations, the 1,025 species and 1,143 forms (1,025 default + 58 regional + 41 persistent non-regional + 19 battle) with form design rules and 99 variant flags, the resolved learnsets for every form, the 600 items and their item economy, the 522 offline evolution outcomes, the 15 encounter zones with 487 wild entries, 833 zone appearances, 27 active habitats, and 8 Glasshouse exhibits, the 312-species starter pool and per-save limits, the save-facing record shapes, the versioned quest/dialogue schema with fixtures only, the headless content loader, deterministic content addressing, a minimal production shell, and the offline PR gate.
+PokéWorld is a fan-made, offline-capable Pokémon game project. The repository
+contains the blueprint/research notes and the completed **M0 Foundation** data
+spine (1,025 species, 1,143 forms, 778 moves, 295 abilities, 600 items,
+522 evolution outcomes, the 15-zone encounter data, the 312-species starter
+pool, and the offline content pipeline) plus the **M1 Hearthplain vertical
+slice**: the first production-playable game on that spine.
 
-M0 adds no player-facing content, game rules, maps, quests, saves, art, or audio. M0-05 admits the base tables plus moves, abilities, species, and default forms; M0-06 adds the alternate forms; M0-07 resolves one learnset per form with event rows stripped and method flags preserved; M0-08 admits items and their item economy; M0-09 admits encounters and the Glasshouse; M0-10 adds the offline evolution outcomes; M0-11 adds the starter pool, limits, unique/variant facts, and save-facing records; M0-12 adds the quest/dialogue schema and its 16 `QST-*` codes without a corpus; M0-13 fixes the boot/lazy bundle partition; M0-14 completes the validation gate, negative suite, offline CI, and this documentation.
+The slice uses the same canonical → override → design content layers, the same
+stable IDs, the same code-owned handler contract, and the same full save schema
+as later milestones. Slice scope is configuration and authored content, never
+a second content source or a slice-only save format. See
+[docs/m1-gate.md](docs/m1-gate.md) for the current gate status and
+[docs/m1-audit.md](docs/m1-audit.md) for the no-slice-shortcut audit.
+
+At the final M1 content state, `pnpm slice:coverage` reports zero pending
+roots: two quests (Orris and Diancie), nine map sources, the 35 Hearthplain
+wild entries, the configured 27-species starter subset, and 216
+slice-reachable handlers (122 move / 68 ability / 26 item), all declared `M1`
+and implemented.
+
+The human-owned slice art pack (#85), first-build audio pack (#86), and
+authoring-velocity checkpoint (#87) are still outstanding prerequisites. The
+asset manifest currently uses clearly marked placeholders; no art or audio
+provenance is fabricated. The M1 milestone is not closed until those
+prerequisites land and the full gate is green.
+
+## The slice at a glance
+
+- **New game and saves.** Three independent save slots; a starter-pending save
+  with six distinct rolled candidates from the configured 27-species subset of
+  the fixed 312-species pool; rolled ability, nature, and gender; starter
+  selection with evolution preview; Archivist handoff; the rival's separately
+  rolled starter; the full save snapshot schema with active plus three recovery
+  snapshots, checksum, export/import, recovery, and migrations.
+- **Hearthplain.** Four sub-areas (Starter Town, Millrace Run, Quarry Stair,
+  Old Barrow), three visible lairs with only Quarry Stair's Heart-Cut entered,
+  the 35 Hearthplain primary wild entries as visible spawns, service interiors,
+  waypoints/fog/fast travel, the Hearthmark field-healing point, healing, and
+  the T1 Starter Town shop.
+- **Loop.** A visible wild encounter → complete single battle → capture →
+  level-up → at least one evolution, with the Gen IX slice-reachable battle
+  rules and handlers, seeded transcripts, AI tiers, the 23-ball catch family,
+  and the accepted battle presentation.
+- **Slice proofs.** Orris's two-beat seed-crate Request; Marlow's Normal gym;
+  Diancie's four-beat mythical quest with the unique-slot invariant and
+  retryable retreat; the Millrace Run bike/dash field task; the journal and the
+  last-100 message log.
+- **Presentation and audio.** The slice-minimum DOM screens over one Phaser
+  canvas, dialogue boxes, a derived journal, the asset manifest with fallback
+  chains and generated credits, and the first-build audio playback contract
+  (five loops, victory and acquisition stingers, 16 signature one-shots, two
+  ambience beds, and slice cries with fallback).
+- **Out of M1.** The full Gen IX ruleset and all handlers, the full 312-species
+  starter selection, the full screen/accessibility/remapping set, the other
+  zones and quests, Wren's rival battles, the main quest, PWA/offline download,
+  and the full art/audio corpora remain M2/M3/M4 scope.
 
 ## Toolchain
 
@@ -15,12 +68,11 @@ Pin the accepted stack from issue #23:
 | TypeScript | 7.1.2 (strict) |
 | Vite | 8.4.4 |
 | Vitest | 5.1.2 |
+| Playwright | 1.66.1 (production Chromium slice smoke) |
 | Zod | 4.6.7 |
-| Phaser | 4.3.0 |
+| Phaser | 4.3.0 (no-physics entry; ADR-0002) |
 | React / ReactDOM | 19.3.1 |
-| Tiled | 1.12.2 (external editor; no maps in M0) |
-
-Phaser, React, Tiled, and the rest of the accepted stack are pinned as the baseline. No Phaser scene, screen, or game rule is built in M0.
+| Tiled | 1.12.2 (authored map sources; compiled at build time) |
 
 ```bash
 corepack enable
@@ -28,7 +80,8 @@ corepack prepare pnpm@12.30.1 --activate
 pnpm install --frozen-lockfile
 ```
 
-Without corepack, run the same pinned pnpm through `npx pnpm@12.30.1 ...`. `.npmrc` sets `engine-strict`, so a different pnpm/Node version is rejected rather than silently used.
+`corepack` is the documented bootstrap path; the pinned toolchain also
+requires the matching Playwright Chromium browser before the smoke runs.
 
 ## Commands
 
@@ -36,18 +89,25 @@ Without corepack, run the same pinned pnpm through `npx pnpm@12.30.1 ...`. `.npm
 |---|---|
 | `pnpm typecheck` | Strict TypeScript project-reference build across all layers. |
 | `pnpm arch:check` | Automated inward-dependency and headless-environment check. |
-| `pnpm validate` | Offline validation of the committed production content (canonical → overrides → design, then revalidation). |
-| `pnpm validate --content-dir <dir>` | Validates a copied or mutated content tree, used by the negative fixtures. |
-| `pnpm test` | Vitest suite at the pipeline and loader seams. |
-| `pnpm build` | Builds the minimal production shell, builds the production content bundle, and checks size budgets. |
-| `pnpm size:check` | Deterministic gzip size checks for the app shell (≤ 600 KB) and boot content (≤ 1 MB). |
+| `pnpm validate` | Offline blocking gate: validates the full production content and the complete **M1 slice contract**. It enables the M1 gate mode (`--m1-gate`). |
+| `pnpm validate:m1-gate` | The explicit strict-gate alias for the same contract. |
+| `pnpm slice:coverage` | Offline deterministic report of the derived slice coverage, pending roots, and handler staging/implementation status. This is a report, not the blocking gate. |
+| `pnpm validate --content-dir <dir>` | Validates a copied or mutated content tree (with the strict gate), used by negative fixtures. |
+| `pnpm test` | Vitest suite at the pipeline, headless-rule, save-service, adapter, and UI seams. |
+| `pnpm build` | Builds the production web shell, builds the production content bundle, and runs the deterministic size checks. |
+| `pnpm size:check` | Deterministic budgets: app shell ≤ 600 KB gzip (614,400 bytes), boot content ≤ 1 MB gzip, each runtime map chunk ≤ 1 MB gzip, first-build audio ≤ 20 MB raw, and the Phaser no-physics guard (`SIZE-PHASER-PHYSICS`). |
+| `pnpm smoke:slice` | Production-build Chromium slice journey supplied by #95. It needs a prior production build and starts/cleans up its own local preview server; CI runs it after `pnpm build`. |
 | `pnpm data:fetch` | The **only** network command: downloads the locked PokeAPI/Showdown files into `.cache/upstream/` and verifies every SHA-256. |
 | `pnpm data:import` | Offline: verifies the snapshot cache against the lock and writes canonical families, crosswalks, and the rejection report. |
-| `pnpm content:build` | Offline: validates and writes `.generated/content/` (manifest plus content-addressed chunks). |
+| `pnpm content:build` | Offline: validates and writes `.generated/content/` (manifest, content-addressed chunks, copied assets, generated credits). |
 | `pnpm content:fixture:build` | Writes `.generated/fixture-content/` with `manifest.json` and content-addressed chunks. |
 | `pnpm content:fixture:validate` | Validates the test-only fixture family without writing output. |
 
-All commands after install are offline except `pnpm data:fetch`. Validation, tests, the production build, and size checks do not need the snapshot cache.
+All commands after install are offline except `pnpm data:fetch`. Validation,
+tests, the production build, and the size checks do not need the snapshot
+cache. The smoke serves the built shell and `.generated/content` locally using
+real IndexedDB and content; it does not use a test-only save or acceptance
+bridge.
 
 ## Package boundaries
 
@@ -63,26 +123,58 @@ Dependencies point inward:
   -> @pokeworld/core
 ```
 
-- `@pokeworld/core` — headless domain: content records (base tables, moves, abilities, species, and forms), the code-owned handler registry, manifest schema, content loader, validation report types, content-addressing primitives. It may import only `zod`; it has no Phaser, DOM, IndexedDB, Node, or network access.
-- `@pokeworld/application` — headless orchestration: opens content by loading boot chunks and exposing typed lookups (types, type chart, natures, battle rules, moves, abilities, species, and forms). Also environment-free.
-- `@pokeworld/adapters` — environment-facing adapters. The M0 root entry (and `@pokeworld/adapters/node`) stays Node-oriented for tooling and tests; `@pokeworld/adapters/browser` is the browser-safe entry (browser chunk source, audio service and Web Audio backend) and must be the import `apps/web` uses; `@pokeworld/adapters/audio` exposes the headless-testable audio service seam. The asset manifest, local placeholder pack and audio contract are documented in `content/assets/README.md`.
-- `@pokeworld/content-pipeline` — the authoring/build side: snapshot fetch and lock verification, canonical import, rejection reporting, overrides, design merge, validation, and bundle emission.
-- `apps/web` — the minimal production shell. It builds through Vite but renders no game screen.
+- `@pokeworld/core` — headless domain: content records and the code-owned
+  handler registry, the battle engine, capture, EXP/level-up/move learning,
+  evolution, encounters, shop/economy, quests/dialogue, the world and
+  map/save/asset schemas and pure rules, and the M1 canonical save snapshot.
+  It may import only `zod`; it has no Phaser, DOM, IndexedDB, Node, or network
+  access.
+- `@pokeworld/application` — headless orchestration: the one serializable
+  application state tree, typed commands and pure handlers/selectors, the
+  controller (battle entry/exit, map transitions, quests, autosave, new-game
+  handoff), catalogs, and save content facts. Environment-free.
+- `@pokeworld/adapters` — environment-facing adapters: Phaser overworld/battle
+  scenes, React DOM overlays, the IndexedDB save service, the audio service,
+  clock/random/id sources, and input. `@pokeworld/adapters/browser` is the
+  browser-safe entry used by `apps/web`; `@pokeworld/adapters/node` and the
+  package root stay Node-oriented for tooling and tests.
+- `@pokeworld/content-pipeline` — the authoring/build side: snapshot fetch and
+  lock verification, canonical import, overrides, design merge, maps, quests,
+  assets/audio manifests, slice-coverage derivation, validation, and bundle
+  emission.
+- `apps/web` — the playable M1 shell. It composes the real catalogs, the real
+  IndexedDB save service, and the real content bundle. There is no test-only
+  acceptance bridge or `window` debug hook.
 
-`pnpm arch:check` enforces the package dependency direction, forbids cross-package relative imports, and rejects external imports/globals in the headless layers.
+`pnpm arch:check` enforces the package dependency direction, forbids
+cross-package relative imports, and rejects external imports/globals in the
+headless layers.
 
-## Content pipeline seam
+## Save, content, and gate references
 
-See [docs/content-pipeline.md](docs/content-pipeline.md) for the upstream lock and cache, every content family and its record shape, the move/ability/item handler contract, scope filtering and the rejection report, the canonical → override → design layering, the generated-output boundary, the boot/lazy chunk map, the typed loader lookups, the stable validation codes, and the test-only fixture and quest-fixture contracts.
-
-Production content lives under `content/pokemon/`: `upstream.lock.json`, generated `canonical/` and `crosswalk/` files, generated `rejection-report.json`, hand-authored `overrides/`, and hand-authored `design/`. Canonical data is generated and never hand-edited. The fixture under `packages/content-pipeline/fixtures/fixture-family/` is **not admitted game content** and is not read by production commands.
-
-The quest/dialogue family lives separately under `content/quests/` and is **fixtures only in M0**: only the version file is committed. The #42 worked fixtures and the synthetic validation corpus under `packages/content-pipeline/fixtures/quests/` are test-only and are not read by production commands.
-
-## Validation gate
-
-`pnpm validate` prints one structured JSON report: `ok`, `scope: "production"`, `issues`, `counts`, and (when the plan is valid) `contentVersion`. Every failure carries a stable `code`, severity, content `location`, and `expected`/`actual` values; warnings are reserved for non-blocking authoring notes. The report's counts cover the full accepted contract: 1,025 species, 1,143 forms (1,025 / 58 / 41 / 19), 99 variant flags, 94 unique species, four per-save alternatives, six dual-route unique species, the classification counts (71 Legendary, 23 Mythical, 11 Ultra Beast, 20 non-Legendary Paradox, 2 Legendary-and-Paradox, 900 ordinary, 19 Baby), 778 moves, 295 abilities, 600 items (204 held / 198 obtainable / 23 balls / 277 TMs / 46 evolution / 13 form-change / 21 mints), 522 evolution outcomes, 25 natures, the 18×18 type chart, 487 wild entries, 34 wild forms (26 regional + 8 persistent), 833 zone appearances, 8 Glasshouse exhibits, 25 natural habitats, and the 312-species starter pool, plus learnset coverage (778 moves / 277 TMs / 766 reminder-covered / 12 machine-only).
+- [docs/architecture.md](docs/architecture.md) — package/state architecture, the
+  canonical save schema and recovery model, the handler-milestone rule, test
+  seams, and the M2 handoff.
+- [docs/content-pipeline.md](docs/content-pipeline.md) — layers, production
+  layout, maps, the quest corpus, asset/audio manifests, derived slice coverage,
+  and stable validation codes.
+- [docs/m1-gate.md](docs/m1-gate.md) — the M1 gate commands, CI steps, the #45
+  §2 exit-criteria assessment, and the outstanding human prerequisites.
+- [docs/m1-audit.md](docs/m1-audit.md) — the no-slice-shortcut audit.
+- [docs/adr/](docs/adr/) — accepted architecture decisions (learnset
+  resolution, the Phaser no-physics entry, and the Phaser scene-ready guard).
 
 ## CI
 
-PR CI runs from a frozen lockfile, then typechecks, runs the architecture check, validates, tests, builds the production output, and runs the deterministic size checks. Gate steps run with package fetching disabled; only the frozen install accesses the registry.
+PR CI installs the pinned toolchain from the frozen lockfile and installs the
+Playwright Chromium browser in setup only. Gate steps then run with package
+fetching disabled: typecheck, architecture boundaries, the strict M1
+validation, slice coverage, the full test suite, the production build,
+deterministic size checks, and the production Chromium slice smoke. Package
+fetching and the browser download are the only network steps. See
+[.github/workflows/ci.yml](.github/workflows/ci.yml).
+
+The accepted M1 exit criteria and their current assessment are recorded in
+[docs/m1-gate.md](docs/m1-gate.md); the human art pack (#85), audio pack (#86),
+and authoring-velocity log (#87) are still open and must not be reported as
+delivered until they land.

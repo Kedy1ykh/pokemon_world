@@ -9,7 +9,11 @@ import {
   type ContentChunkDescriptor,
   type ContentManifest,
 } from '@pokeworld/core';
-import { BOOT_BUDGET_GZIP_BYTES, runSizeCheck } from '../tools/size-check';
+import {
+  AUDIO_BUDGET_BYTES,
+  BOOT_BUDGET_GZIP_BYTES,
+  runSizeCheck,
+} from '../tools/size-check';
 import {
   chunkFile,
   cleanupTempDirs,
@@ -445,6 +449,12 @@ describe('accepted boot and lazy partition', () => {
     expect(boot!.budgetGzipBytes).toBe(BOOT_BUDGET_GZIP_BYTES);
     expect(boot!.actualGzipBytes).toBeLessThanOrEqual(BOOT_BUDGET_GZIP_BYTES);
     expect(boot!.files).toBe(manifest.bootChunks.length);
+    const audio = checked.checks.find(
+      (check) => check.id === 'first-build-audio',
+    );
+    expect(audio).toBeDefined();
+    expect(audio!.budgetBytes).toBe(AUDIO_BUDGET_BYTES);
+    expect(audio!.actualBytes).toBeLessThanOrEqual(AUDIO_BUDGET_BYTES);
     const mapsFamily = manifest.families.find((family) => family.id === 'maps');
     const mapChunkIds = [
       ...new Set(Object.values(mapsFamily?.records ?? {})),
@@ -453,6 +463,7 @@ describe('accepted boot and lazy partition', () => {
     expect(checked.checks.map((check) => check.id).sort()).toEqual([
       'app-shell',
       'boot-content',
+      'first-build-audio',
       ...mapChunkIds,
     ].sort());
   });
