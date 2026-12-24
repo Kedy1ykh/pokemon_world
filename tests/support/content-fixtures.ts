@@ -1,6 +1,7 @@
 import { spawnSync } from 'node:child_process';
 import {
   cpSync,
+  existsSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
@@ -89,9 +90,19 @@ export function chunkFile(outDir: string, contentHash: string): string {
 }
 
 export function copyProductionContent(): string {
-  const dir = makeTempDir('gate-content');
+  const parent = makeTempDir('gate-content');
+  const dir = path.join(parent, 'pokemon');
   cpSync(productionContentPath, dir, { recursive: true });
+  const assetsSource = path.join(repoRoot, 'content/assets');
+  if (existsSync(assetsSource)) {
+    cpSync(assetsSource, path.join(parent, 'assets'), { recursive: true });
+  }
   return dir;
+}
+
+/** The asset directory that sits beside a production content directory. */
+export function assetsDirForContent(contentDir: string): string {
+  return path.join(path.dirname(contentDir), 'assets');
 }
 
 /** Asserts the report is a structured, blocking failure for the intended rule. */

@@ -65,7 +65,7 @@ Dependencies point inward:
 
 - `@pokeworld/core` — headless domain: content records (base tables, moves, abilities, species, and forms), the code-owned handler registry, manifest schema, content loader, validation report types, content-addressing primitives. It may import only `zod`; it has no Phaser, DOM, IndexedDB, Node, or network access.
 - `@pokeworld/application` — headless orchestration: opens content by loading boot chunks and exposing typed lookups (types, type chart, natures, battle rules, moves, abilities, species, and forms). Also environment-free.
-- `@pokeworld/adapters` — environment-facing adapters such as chunk sources (in-memory and directory-backed).
+- `@pokeworld/adapters` — environment-facing adapters. The M0 root entry (and `@pokeworld/adapters/node`) stays Node-oriented for tooling and tests; `@pokeworld/adapters/browser` is the browser-safe entry (browser chunk source, audio service and Web Audio backend) and must be the import `apps/web` uses; `@pokeworld/adapters/audio` exposes the headless-testable audio service seam. The asset manifest, local placeholder pack and audio contract are documented in `content/assets/README.md`.
 - `@pokeworld/content-pipeline` — the authoring/build side: snapshot fetch and lock verification, canonical import, rejection reporting, overrides, design merge, validation, and bundle emission.
 - `apps/web` — the minimal production shell. It builds through Vite but renders no game screen.
 

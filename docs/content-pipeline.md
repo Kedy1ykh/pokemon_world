@@ -89,7 +89,7 @@ Generated files use sorted object keys, sorted record ids, no timestamps, no pat
 
 - `canonical/`, `crosswalk/`, and `rejection-report.json` are generated from the pinned snapshot and **committed**; they change only by running `pnpm data:import` after an explicit lock refresh. Hand-editing them is never the path for a data change.
 - `overrides/` and `design/` are the hand-authored layers. Every correction or Troth ruling belongs there.
-- `.generated/` is build output, ignored by git, and never hand-edited. `pnpm content:build` / `pnpm build` write `.generated/content/` (manifest plus content-addressed chunks); the runtime loader consumes only that manifest and those chunks.
+- `.generated/` is build output, ignored by git, and never hand-edited. `pnpm content:build` / `pnpm build` write `.generated/content/` (manifest, content-addressed chunks, copied asset files, and generated credits); the runtime loader consumes only that manifest and those chunks.
 - `packages/content-pipeline/fixtures/**` is test-only. No production command reads it.
 
 ## Upstream lock and snapshot cache
@@ -147,7 +147,7 @@ Raw snapshots live at `.cache/upstream/<sourceId>/<repo-relative-path>` and are 
 - **Validation.** Every form must carry exactly one existing `learnsetId`; the form's learnset file must share the form's generation. Entries must reference only in-scope moves with accepted methods, legal levels, and no event rows, and no learnset may repeat a move. Coverage counts and per-move method sets must match `design/moves.json`, and the loader exposes `getLearnset`, `listLearnsets`, and `getFormLearnset` (optionally for `male` or `female`). Stable codes include `LEARNSET-FORM-MISSING`, `LEARNSET-FORM-DUPLICATE`, `LEARNSET-REFERENCE-UNKNOWN`, `LEARNSET-MOVE-UNKNOWN`, `LEARNSET-EXCLUDED-MOVE`, `LEARNSET-METHOD-UNKNOWN`, `LEARNSET-LEVEL-RANGE`, `LEARNSET-EVENT-ROW`, `LEARNSET-DUPLICATE-MOVE`, and the `LEARNSET-COVERAGE-*` counts. M0 implements no learning, Move Reminder, forgetting, or form-change move retention behavior.
 - **Canonical facts and special keys.** PokeAPI provides the facts for 117 of the 118 alternates, including the special key alignments `darmanitan-galar` ↔ PokeAPI `darmanitan-galar-standard`, `minior-core` ↔ PokeAPI `minior-red`, Tauros Paldean breed ids, and `basculin-white-striped`. Cherrim Sunshine has no PokeAPI row and uses the Showdown `Cherrim-Sunshine` entry. Form labels come from the PokeAPI English form name (Showdown name for the Cherrim fallback). The Showdown key is the form key without hyphens except the documented Tauros, Ogerpon mask, and Minior aliases.
 - **Design rules.** `design/forms.json` has one rule per form. `kind` is `default`, `regional`, `persistent`, or `battle`; `variantFlag` is true for the 99 admitted persistent forms (58 regional + 41 persistent non-regional) and false for defaults and battle forms. `acquisition` is `wild`, `evolution`, `quest`, `form-change` (with item ids), or `derived`; `switchRule` is `fixed`, `item` (with item ids), or `none`. Regional forms are fixed. Persistent forms are fixed for wild/evolution outcomes, switchable by the canonical form-change item for form-change forms, and battle forms are derived (`none`, `derived`) with `battleForm: { baseFormKey, trigger: { kind, id } }` and no variant flag. The four per-save alternatives (Galarian Articuno, Zapdos, Moltres and Urshifu Rapid Strike) carry `perSaveAlternative: { alternativeTo }`; base forms carry no variant flag and no form is both branches. Battle triggers resolve to admitted abilities, moves, or items; switch and acquisition items must be admitted form-change items.
-- **Runtime view.** The canonical form files stay rule-free. `content:build` joins each form with its design rule under `design` in the runtime `forms` family, and the loader's `getForm` / `listForms` return that joined record. The design rule is validated before bundling: one rule per form, correct kind partition and variant flags, battle-form base/trigger resolution, per-save alternative consistency, and item references. Form asset keys are shape-checked, unique, owned by their form, and never file URLs; duplicate, dangling, and wrong-partition keys fail. M0 produces no asset files, manifest, or fallback resolution.
+- **Runtime view.** The canonical form files stay rule-free. `content:build` joins each form with its design rule under `design` in the runtime `forms` family, and the loader's `getForm` / `listForms` return that joined record. The design rule is validated before bundling: one rule per form, correct kind partition and variant flags, battle-form base/trigger resolution, per-save alternative consistency, and item references. Form asset keys are shape-checked, unique, owned by their form, and never file URLs; duplicate, dangling, and wrong-partition keys fail. The M1 asset manifest family resolves those keys, their fallback chains and placeholder files; see **Asset manifest pipeline** below.
 - **References and crosswalk.** Form types must resolve against the canonical type table and type chart; ability slots (including gender overrides) must resolve against the 295 canonical abilities. `crosswalk/species.json` maps each species to `{ pokeapi: { id, identifier }, showdown: { key, name } }`, and `crosswalk/forms.json` maps every form to its PokeAPI row (absent for Cherrim Sunshine) and Showdown key/name. Crosswalk rows resolve exactly one canonical record, and the species crosswalk must agree with the species dex number and slug. Upstream ids never appear in canonical/runtime records.
 
 ### Encounters and the Glasshouse
@@ -207,11 +207,14 @@ Records are sorted deterministically. Validation checks that the counts match th
 .generated/content/
   manifest.json
   chunks/<sha256-hex>.json
+  assets/<entry.file>            # vendored local asset files
+  ASSETS.md                      # generated credits
+  OFL-NOTICES.md                 # generated OFL notices
 ```
 
 The bundle uses the accepted M0-13 boot/lazy partition:
 
-- **Boot:** the base tables and shared design families (`types-boot` with `type-chart-boot`, `natures-boot`, `moves-boot`, `abilities-boot`, `items-boot`, `item-economy-boot`, `battle-rules-boot`, `evolution-graph-boot`, `evolutions-boot`, `starters-boot`, `starter-selection-boot`, `limits-boot`, `unique-species-boot`, `variant-forms-boot`), the generated `species-index-boot` and `form-index-boot`, and the first-hour belt's `species-belt`, `forms-belt`, and `learnsets-belt` records. The belt encounter chunks are `encounters-hearthplain`, `encounters-glimmerwood`, and `encounters-mirewood`. Only the belt is booted for encounter metadata too: `zones-boot` holds the three `firstHourBelt` zones, `wild-entries-boot` holds the 102 belt entries referenced by belt appearances, and `habitats-boot` holds the 15 habitats referenced by belt zones and appearances.
+- **Boot:** the base tables and shared design families (`types-boot` with `type-chart-boot`, `natures-boot`, `moves-boot`, `abilities-boot`, `items-boot`, `item-economy-boot`, `battle-rules-boot`, `evolution-graph-boot`, `evolutions-boot`, `starters-boot`, `starter-selection-boot`, `limits-boot`, `unique-species-boot`, `variant-forms-boot`, `assets-boot`), the generated `species-index-boot` and `form-index-boot`, and the first-hour belt's `species-belt`, `forms-belt`, and `learnsets-belt` records. The belt encounter chunks are `encounters-hearthplain`, `encounters-glimmerwood`, and `encounters-mirewood`. Only the belt is booted for encounter metadata too: `zones-boot` holds the three `firstHourBelt` zones, `wild-entries-boot` holds the 102 belt entries referenced by belt appearances, and `habitats-boot` holds the 15 habitats referenced by belt zones and appearances.
 - **Lazy:** the remaining species, forms, and learnsets by species generation as `species-gen-01`…`species-gen-09`, `forms-gen-01`…`forms-gen-09`, and `learnsets-gen-01`…`learnsets-gen-09`; one `encounters-<zone>` chunk per zone outside the belt (12 zones, including `encounters-seam`); `encounters-glasshouse` for the Glasshouse exhibits; the non-belt encounter metadata in `zones-lazy` (12 zones), `wild-entries-lazy` (385 entries), and `habitats-lazy` (12 habitats); and one `<family>-lazy` chunk per non-empty quest family.
 
 The species and form index families are generated from the validated detail families. A species index record carries the slug, dex number, name, generation, default form key, and ordered form keys; a form index record carries the form key, species, label, learnset id, and any gender-keyed learnset ids. Detail remains in the belt or generation chunks. The generated chunk dependencies are empty because each chunk payload is self-contained and the loader always loads the full boot set first; any future dependency must point at an existing chunk and stay minimal. A chunk's file name is the hex digest of its canonical JSON bytes. The manifest records each chunk's logical chunk id, `sha256-<hex>` content hash, UTF-8 byte size, and sorted dependencies, plus each family's record-id → chunk-id index, sorted boot chunks, and the deterministic `contentVersion`. `contentVersion` is `sha256-` plus the SHA-256 of the canonical JSON of the manifest body.
@@ -296,6 +299,42 @@ Stable code families:
 - `SCOPE-REJECTED-SPECIES-ADMITTED` — a roster-rejected species appearing in canonical data.
 
 Negative tests drive the command surface, mutate a copied content directory, and assert the stable code and location. Tests do not assert on importer internals. The shared helper lives in `tests/support/content-fixtures.ts`; `tests/validation-gate.test.ts` covers the report count contract and the missing-economy-row, missing-limit-row, and classification-drift failures, while each family's test file covers its own negative cases.
+
+## Asset manifest pipeline
+
+The slice asset manifest is authored under `content/assets/`; `content/assets/README.md`
+is the authoring contract. `pnpm validate` and `pnpm content:build` read every
+`content/assets/manifest/*.json` category source plus the coverage `scope.json`,
+then validate stable logical ids, provenance fields, local vendored files,
+non-empty fallback chains, placeholder/AI policy, audio duration and loop
+points, partition ownership, form/type/status/ball references and required-slot
+coverage. The derived slice forms come from the coverage zones' zone
+appearances, a configured starter subset, explicit scope form roots and
+reachable evolution targets; each requires its three form asset keys plus a
+`cry:<formKey>` slot. Type badges (18), status badges (6) and ball sprites (23)
+are derived from content. Each category file declares its own fixed required
+slots.
+
+The runtime `assets` family holds the validated entries and is booted as
+`assets-boot`; the loader returns entries through `ContentSession.getAsset` and
+`listAssets`. `content:build` copies each referenced local file to
+`.generated/content/assets/<entry.file>` and writes deterministic, timestamp-free
+`ASSETS.md` credits and `OFL-NOTICES.md`. No runtime network fetch occurs: the
+entry `url` is provenance metadata, while runtime playback uses the local
+`file`. T3 and AI-generated entries are rejected.
+
+Stable codes: `ASSET-SCHEMA`, `ASSET-DUPLICATE`, `ASSET-MISSING`,
+`ASSET-DANGLING`, `ASSET-PARTITION`, `ASSET-FALLBACK-MISSING`,
+`ASSET-FALLBACK-CYCLE`, `ASSET-TIER-T3`, `ASSET-AI-AUTHORSHIP`,
+`ASSET-PLACEHOLDER`, `ASSET-PROVENANCE`, `ASSET-FILE-MISSING`,
+`ASSET-AUDIO-METADATA`, `ASSET-AUDIO-LOOP`, `ASSET-FONT-LICENSE`,
+`ASSET-DIR-MISSING`, `ASSET-MANIFEST-MISSING`, `ASSET-SCOPE-MISSING`.
+
+The adapters are split by environment: `@pokeworld/adapters` (and
+`@pokeworld/adapters/node`) stay Node-oriented for M0 tooling, while
+`@pokeworld/adapters/browser` exports the browser chunk source, Web Audio
+backend and portable audio service without importing any Node built-in.
+`@pokeworld/adapters/audio` exports the headless-testable service seam.
 
 ## Test-only fixture family
 

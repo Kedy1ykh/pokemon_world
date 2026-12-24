@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "coverage": {
+    "zoneIds": [
+      "hearthplain"
+    ],
+    "formKeys": [
+      "diancie",
+      "carbink"
+    ],
+    "followEvolutions": true
+  }
+}

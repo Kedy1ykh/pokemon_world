@@ -63,6 +63,7 @@ export interface ProductionCounts {
   dialogue?: number;
   discoveries?: number;
   interactions?: number;
+  assets?: number;
 }
 
 export interface ProductionReport extends ValidationReport {

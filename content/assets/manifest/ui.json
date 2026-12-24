@@ -1,0 +1,911 @@
+{
+  "schemaVersion": 1,
+  "category": "art",
+  "requiredSlots": [
+    "ui:chrome",
+    "ui:battle-ui",
+    "ui:item-icons"
+  ],
+  "entries": [
+    {
+      "id": "ui:ball-beast-ball",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "ui:ball-dive-ball",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "ui:ball-dream-ball",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "ui:ball-dusk-ball",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "ui:ball-fast-ball",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "ui:ball-friend-ball",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "ui:ball-great-ball",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "ui:ball-heal-ball",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "ui:ball-heavy-ball",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "ui:ball-level-ball",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "ui:ball-love-ball",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "ui:ball-lure-ball",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "ui:ball-luxury-ball",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "ui:ball-master-ball",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "ui:ball-moon-ball",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "ui:ball-nest-ball",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "ui:ball-net-ball",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "ui:ball-poke-ball",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "ui:ball-premier-ball",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "ui:ball-quick-ball",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "ui:ball-repeat-ball",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "ui:ball-timer-ball",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "ui:ball-ultra-ball",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "ui:battle-ui",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "ui:chrome",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "ui:item-icons",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "ui:status-badge-brn",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "ui:status-badge-frz",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "ui:status-badge-par",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "ui:status-badge-psn",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "ui:status-badge-slp",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "ui:status-badge-tox",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "ui:type-badge-bug",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "ui:type-badge-dark",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "ui:type-badge-dragon",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "ui:type-badge-electric",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "ui:type-badge-fairy",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "ui:type-badge-fighting",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "ui:type-badge-fire",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "ui:type-badge-flying",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "ui:type-badge-ghost",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "ui:type-badge-grass",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "ui:type-badge-ground",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "ui:type-badge-ice",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "ui:type-badge-normal",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "ui:type-badge-poison",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "ui:type-badge-psychic",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "ui:type-badge-rock",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "ui:type-badge-steel",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "ui:type-badge-water",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    }
+  ]
+}
