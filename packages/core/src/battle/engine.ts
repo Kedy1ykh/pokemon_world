@@ -1240,7 +1240,12 @@ class BattleEngine {
     }
     if (action.choice.type === 'switch') {
       if (this.state.phase !== 'active') return;
-      this.performSwitchIn(side, action.choice.partyIndex);
+      this.interceptSwitchAction(side);
+      if (this.state.outcome !== null) return;
+      if (this.state.phase !== 'active') return;
+      if (isCombatantUsable(this.active(side))) {
+        this.performSwitchIn(side, action.choice.partyIndex);
+      }
       this.side(side).actedThisTurn = true;
       return;
     }
@@ -1259,6 +1264,36 @@ class BattleEngine {
       this.side(side).actedThisTurn = true;
       return;
     }
+  }
+
+  /**
+   * A volatile may declare a move that intercepts the opponent's voluntary
+   * switch. Pursuit is the canonical example. The intercepting move replaces
+   * its queued action and resolves before the switch.
+   */
+  private interceptSwitchAction(side: BattleSideId): void {
+    const pending = this.state.pendingTurn;
+    if (pending === null) return;
+    const opponentSide = otherSide(side);
+    const opponent = this.active(opponentSide);
+    const intercept = opponent.volatiles.find(
+      (volatile) => volatile.interceptSwitchMoveId !== undefined,
+    );
+    if (intercept === undefined) return;
+    const moveId = intercept.interceptSwitchMoveId;
+    if (moveId === undefined) return;
+    const actionIndex = pending.actions.findIndex(
+      (action) =>
+        action.side === opponentSide &&
+        action.choice.type === 'move' &&
+        action.choice.moveId === moveId,
+    );
+    if (actionIndex < 0) return;
+    pending.actions.splice(actionIndex, 1);
+    const volatileIndex = opponent.volatiles.indexOf(intercept);
+    if (volatileIndex >= 0) opponent.volatiles.splice(volatileIndex, 1);
+    this.executeMove(opponentSide, moveId, { interceptSwitch: true });
+    this.side(opponentSide).actedThisTurn = true;
   }
 
   private endTurn(): void {
@@ -1903,7 +1938,11 @@ class BattleEngine {
   private executeMove(
     side: BattleSideId,
     requestedMoveId: string,
-    options: { called?: boolean; locked?: boolean } = {},
+    options: {
+      called?: boolean;
+      locked?: boolean;
+      interceptSwitch?: boolean;
+    } = {},
   ): void {
     const active = this.active(side);
     if (!isCombatantUsable(active)) return;
@@ -1966,6 +2005,7 @@ class BattleEngine {
       hitsPlanned: 1,
       hit: false,
       hitSubstitute: false,
+      interceptSwitch: options.interceptSwitch === true,
       damageDealt: 0,
     };
     this.currentMove = current;
@@ -2672,6 +2712,7 @@ class BattleEngine {
       hitsPlanned: 1,
       hit: true,
       hitSubstitute: false,
+      interceptSwitch: false,
       damageDealt: 0,
     };
     sourceSideState.activeIndex = sourceIndex;

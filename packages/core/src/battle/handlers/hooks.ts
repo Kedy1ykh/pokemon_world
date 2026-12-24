@@ -120,6 +120,8 @@ export interface ActiveMoveContext {
   hit: boolean;
   /** True when the opposing active Substitute absorbed this move. */
   hitSubstitute: boolean;
+  /** True when this execution intercepted the target's switch. */
+  interceptSwitch: boolean;
   /** Total HP actually lost to this move so far. */
   damageDealt: number;
 }

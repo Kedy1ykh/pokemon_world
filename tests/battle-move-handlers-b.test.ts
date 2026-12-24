@@ -1653,3 +1653,216 @@ describe('substitute interception for Shed Tail', () => {
     expect(active(bypass.state, 'player').hp).toBeLessThan(175);
   });
 });
+
+describe('part B switch-interception moves', () => {
+  it('intercepts a voluntary switch with doubled-power Pursuit', () => {
+    const init = makeBattleInit({
+      player: makeSide([
+        makeCombatant({
+          instanceId: 'player-1',
+          speciesId: 'test-normal',
+          moves: [{ moveId: 'pursuit' }],
+        }),
+      ]),
+      opponent: makeSide([
+        makeCombatant({
+          instanceId: 'opponent-1',
+          speciesId: 'test-normal',
+          moves: [{ moveId: 'test-tackle' }],
+        }),
+        makeCombatant({
+          instanceId: 'opponent-2',
+          speciesId: 'test-water',
+          moves: [{ moveId: 'test-tackle' }],
+        }),
+      ]),
+    });
+    const result = resolveTurn(
+      createBattle(init, CONTENT, constantRng(1)).state,
+      {
+        player: move('pursuit'),
+        opponent: { type: 'switch', partyIndex: 1 },
+      },
+      CONTENT,
+      constantRng(1),
+    );
+    expect(result.state.opponent.activeIndex).toBe(1);
+    expect(result.state.opponent.party[0]!.hp).toBe(144);
+    expect(active(result.state, 'player').moves[0]!.pp).toBe(19);
+    const used = eventsOf(result.events, 'move-used');
+    expect(used[0]).toEqual(
+      expect.objectContaining({ side: 'player', moveId: 'pursuit' }),
+    );
+    const sent = eventOf(result.events, 'sent-out');
+    expect(
+      used.findIndex((event) => event.moveId === 'pursuit'),
+    ).toBeLessThan(
+      result.events.findIndex((event) => event === sent),
+    );
+  });
+
+  it('uses base-power Pursuit when the target does not switch', () => {
+    const result = resolveTurn(
+      createBattle(
+        singleBattle({
+          playerMoves: ['pursuit'],
+          opponentSpecies: 'test-water',
+        }),
+        CONTENT,
+        constantRng(1),
+      ).state,
+      { player: move('pursuit'), opponent: pass },
+      CONTENT,
+      constantRng(1),
+    );
+    const damage = damageEvents(result.events);
+    expect(damage[0]?.amount).toBe(16);
+    expect(
+      active(result.state, 'player').volatiles.some((v) => v.id === 'pursuit'),
+    ).toBe(false);
+  });
+
+  it('ignores evasion when Pursuit intercepts a switching target', () => {
+    const init = makeBattleInit({
+      player: makeSide([
+        makeCombatant({
+          instanceId: 'player-1',
+          speciesId: 'test-normal',
+          moves: [{ moveId: 'pursuit' }],
+        }),
+      ]),
+      opponent: makeSide([
+        makeCombatant({
+          instanceId: 'opponent-1',
+          speciesId: 'test-normal',
+          moves: [{ moveId: 'test-tackle' }],
+          statStages: { evasion: 6 },
+        }),
+        makeCombatant({
+          instanceId: 'opponent-2',
+          speciesId: 'test-water',
+          moves: [{ moveId: 'test-tackle' }],
+        }),
+      ]),
+    });
+    const result = resolveTurn(
+      createBattle(init, CONTENT, constantRng(1)).state,
+      {
+        player: move('pursuit'),
+        opponent: { type: 'switch', partyIndex: 1 },
+      },
+      CONTENT,
+      constantRng(99),
+    );
+    expect(eventOf(result.events, 'move-missed')).toBeUndefined();
+    expect(
+      damageEvents(result.events).some((event) => event.moveId === 'pursuit'),
+    ).toBe(true);
+  });
+
+  it('succeeds when Sucker Punch’s target selected a damaging move', () => {
+    const result = resolveTurn(
+      createBattle(
+        singleBattle({
+          playerMoves: ['sucker-punch'],
+          opponentSpecies: 'test-water',
+          opponentMoves: ['test-tackle'],
+        }),
+        CONTENT,
+        constantRng(1),
+      ).state,
+      { player: move('sucker-punch'), opponent: move('test-tackle') },
+      CONTENT,
+      constantRng(1),
+    );
+    expect(damageEvents(result.events)[0]).toEqual(
+      expect.objectContaining({ moveId: 'sucker-punch', amount: 27 }),
+    );
+    expect(eventOf(result.events, 'move-failed')).toBeUndefined();
+  });
+
+  it('fails Sucker Punch when the target selected a status move or already moved', () => {
+    const status = resolveTurn(
+      createBattle(
+        singleBattle({
+          playerMoves: ['sucker-punch'],
+          opponentSpecies: 'test-water',
+          opponentMoves: ['test-swords-dance'],
+        }),
+        CONTENT,
+        constantRng(1),
+      ).state,
+      { player: move('sucker-punch'), opponent: move('test-swords-dance') },
+      CONTENT,
+      constantRng(1),
+    );
+    expect(eventOf(status.events, 'move-failed')).toBeDefined();
+    expect(
+      damageEvents(status.events).some(
+        (event) => event.moveId === 'sucker-punch',
+      ),
+    ).toBe(false);
+    expect(active(status.state, 'opponent').statStages.atk).toBe(2);
+
+    const faster = resolveTurn(
+      createBattle(
+        singleBattle({
+          playerMoves: ['sucker-punch'],
+          opponentSpecies: 'test-fast',
+          opponentMoves: ['test-quick'],
+        }),
+        CONTENT,
+        constantRng(1),
+      ).state,
+      { player: move('sucker-punch'), opponent: move('test-quick') },
+      CONTENT,
+      constantRng(1),
+    );
+    expect(eventOf(faster.events, 'move-failed')).toBeDefined();
+    expect(
+      damageEvents(faster.events).some(
+        (event) => event.moveId === 'sucker-punch',
+      ),
+    ).toBe(false);
+  });
+
+  it('fails Sucker Punch when the target switches out', () => {
+    const init = makeBattleInit({
+      player: makeSide([
+        makeCombatant({
+          instanceId: 'player-1',
+          speciesId: 'test-normal',
+          moves: [{ moveId: 'sucker-punch' }],
+        }),
+      ]),
+      opponent: makeSide([
+        makeCombatant({
+          instanceId: 'opponent-1',
+          speciesId: 'test-normal',
+          moves: [{ moveId: 'test-tackle' }],
+        }),
+        makeCombatant({
+          instanceId: 'opponent-2',
+          speciesId: 'test-water',
+          moves: [{ moveId: 'test-tackle' }],
+        }),
+      ]),
+    });
+    const result = resolveTurn(
+      createBattle(init, CONTENT, constantRng(1)).state,
+      {
+        player: move('sucker-punch'),
+        opponent: { type: 'switch', partyIndex: 1 },
+      },
+      CONTENT,
+      constantRng(1),
+    );
+    expect(result.state.opponent.activeIndex).toBe(1);
+    expect(eventOf(result.events, 'move-failed')).toBeDefined();
+    expect(
+      damageEvents(result.events).some(
+        (event) => event.moveId === 'sucker-punch',
+      ),
+    ).toBe(false);
+  });
+});

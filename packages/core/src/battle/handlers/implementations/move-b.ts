@@ -416,6 +416,29 @@ function canSwitchOut(ctx: BattleHandlerContext, side: BattleSideId): boolean {
   );
 }
 
+function targetIsUsingDamagingMove(
+  ctx: BattleHandlerContext,
+  side: BattleSideId,
+): boolean {
+  const actions = ctx.state.pendingTurn?.actions;
+  if (actions === undefined) return false;
+  const target = ctx.active(side);
+  if (
+    target.volatiles.some(
+      (volatile) =>
+        volatile.id === 'mustrecharge' || volatile.id === 'recharge',
+    )
+  ) {
+    return false;
+  }
+  const action = actions.find((entry) => entry.side === side);
+  if (action === undefined || action.choice.type !== 'move') return false;
+  if (action.choice.moveId === 'struggle') return true;
+  const move = ctx.content.moves[action.choice.moveId];
+  if (move === undefined) return false;
+  return move.category !== 'status' || move.id === 'me-first';
+}
+
 function changeAbility(
   ctx: BattleHandlerContext,
   side: BattleSideId,
@@ -1896,6 +1919,48 @@ const MOVE_HANDLERS_B: readonly BattleHandlerImplementation[] = [
           ...(sourceSide === undefined ? {} : { sourceSide }),
           sourceMoveId: 'yawn',
         });
+      },
+    },
+  },
+  {
+    kind: 'move',
+    handlerId: 'pursuit',
+    hooks: {
+      'turn-start': (ctx) => {
+        if (hasVolatile(ctx, ctx.side, 'pursuit')) return;
+        ctx.setVolatile(ctx.side, {
+          id: 'pursuit',
+          handlerId: 'pursuit',
+          sourceSide: ctx.side,
+          sourceMoveId: 'pursuit',
+          turnsRemaining: 1,
+          interceptSwitchMoveId: 'pursuit',
+        });
+      },
+      'move-start': (ctx, event) => {
+        if (ctx.currentMove?.interceptSwitch === true) {
+          event.modifiers.ignoreAccuracy = true;
+        }
+      },
+      'move-effect': (ctx, event) => {
+        event.modifiers.power =
+          ctx.currentMove?.interceptSwitch === true ? 80 : 40;
+        ctx.dealMoveDamage();
+      },
+    },
+  },
+  {
+    kind: 'move',
+    handlerId: 'sucker-punch',
+    hooks: {
+      'move-start': (ctx, event) => {
+        if (!targetIsUsingDamagingMove(ctx, event.targetSide)) {
+          event.modifiers.fail = true;
+          event.modifiers.failMessage = FAIL_MESSAGE;
+        }
+      },
+      'move-effect': (ctx) => {
+        ctx.dealMoveDamage();
       },
     },
   },
