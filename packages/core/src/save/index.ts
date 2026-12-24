@@ -69,7 +69,6 @@ export {
   commitStarterChoice,
   createStarterInstance,
   createStarterPendingSnapshot,
-  experienceForLevel,
   maxHpAtLevel,
   randomInt,
   rollRivalStarter,
@@ -122,3 +121,21 @@ export {
   type SaveExportParseResult,
   type SaveRawExport,
 } from './export';
+export {
+  acquire,
+  markSpeciesSeen,
+  type AcquiredSummary,
+  type AcquisitionFailure,
+  type AcquisitionFailureResult,
+  type AcquisitionMetadata,
+  type AcquisitionSource,
+  type AcquisitionRequest,
+  type AcquisitionResult,
+  type AcquisitionSuccess,
+} from './acquisition';
+export {
+  consumeBagItem,
+  consumeBall,
+  type BagConsumeFailure,
+  type BagConsumeResult,
+} from './bag-ops';

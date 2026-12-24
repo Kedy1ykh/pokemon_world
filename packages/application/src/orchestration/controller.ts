@@ -74,8 +74,17 @@ export interface AppController {
   /** Resolves after the initial slot listing settles. */
   readonly ready: Promise<void>;
   dispatch(command: AppCommand): void;
+  /** The current in-memory journey snapshot, or null outside a journey. */
+  currentSnapshot(): SaveSnapshotV1 | null;
+  /** Replace the in-memory snapshot; gameplay commits it through autosave. */
+  applySnapshot(snapshot: SaveSnapshotV1): void;
   /** Gameplay code calls this after each accepted #25 trigger. */
   triggerAutosave(trigger: AutosaveTrigger): void;
+  /**
+   * Trigger an accepted autosave and resolve when it has been written.
+   * Battle-end rewards use this before queued evolutions are offered.
+   */
+  commitAutosave(trigger: AutosaveTrigger): Promise<SaveWriteResult>;
   flushAutosave(): Promise<void>;
   dispose(): void;
 }
@@ -308,6 +317,17 @@ export function createAppController(
       'save',
       false,
       false,
+    );
+  }
+
+  function canAutosave(state: AppState): boolean {
+    return (
+      state.save !== null &&
+      state.activeSlotId !== null &&
+      state.save.chosenStarter !== null &&
+      !state.busy &&
+      (state.pendingWrite === null ||
+        state.pendingWrite.purpose === 'save')
     );
   }
 
@@ -606,14 +626,7 @@ export function createAppController(
 
   async function writeForAutosave(): Promise<SaveWriteResult> {
     const state = store.getState();
-    if (
-      (state.phase !== 'handoff' && state.phase !== 'overworld') ||
-      state.busy ||
-      (state.pendingWrite !== null &&
-        state.pendingWrite.purpose !== 'save') ||
-      state.save === null ||
-      state.activeSlotId === null
-    ) {
+    if (!canAutosave(state)) {
       return failure(
         SAVE_SLOT_IDS[0],
         'unavailable',
@@ -636,18 +649,32 @@ export function createAppController(
     store,
     ready,
     dispatch,
+    currentSnapshot: () => store.getState().save,
+    applySnapshot: (snapshot) => {
+      dispatch({ type: 'internal.gameplaySnapshot', snapshot });
+    },
     triggerAutosave: (trigger) => {
       const state = store.getState();
-      if (
-        (state.phase !== 'handoff' && state.phase !== 'overworld') ||
-        state.busy ||
-        (state.pendingWrite !== null &&
-          state.pendingWrite.purpose !== 'save') ||
-        state.save === null
-      ) {
-        return;
+      if (!canAutosave(state)) return;
+      autosave.trigger(trigger);
+    },
+    commitAutosave: async (trigger) => {
+      const state = store.getState();
+      if (!canAutosave(state)) {
+        return failure(
+          state.activeSlotId ?? SAVE_SLOT_IDS[0],
+          'unavailable',
+          'There is no active journey to autosave.',
+        );
       }
       autosave.trigger(trigger);
+      const result = await autosave.flush();
+      if (result !== null) return result;
+      return failure(
+        state.activeSlotId ?? SAVE_SLOT_IDS[0],
+        'unknown',
+        'The autosave did not complete.',
+      );
     },
     flushAutosave: async () => {
       await autosave.flush();

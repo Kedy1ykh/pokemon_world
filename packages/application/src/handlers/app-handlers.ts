@@ -675,6 +675,23 @@ export function handleAppCommand(
         effects: [],
       };
     }
+    case 'internal.gameplaySnapshot': {
+      if (state.save === null || state.activeSlotId === null) {
+        return IDLE(state);
+      }
+      const pendingWrite =
+        state.pendingWrite !== null && state.pendingWrite.purpose === 'save'
+          ? { ...state.pendingWrite, snapshot: command.snapshot }
+          : state.pendingWrite;
+      return {
+        state: {
+          ...state,
+          save: command.snapshot,
+          pendingWrite,
+        },
+        effects: [],
+      };
+    }
     case 'internal.slotsLoaded': {
       return {
         state: {

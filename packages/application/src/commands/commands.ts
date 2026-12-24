@@ -53,6 +53,14 @@ export type AppCommand =
   | { readonly type: 'world.interact' }
   | { readonly type: 'world.clearInteraction' }
   | {
+      /**
+       * Gameplay orchestration replaces the in-memory journey snapshot. It is
+       * internal: no UI dispatches it and it never writes a save by itself.
+       */
+      readonly type: 'internal.gameplaySnapshot';
+      readonly snapshot: SaveSnapshotV1;
+    }
+  | {
       readonly type: 'internal.slotsLoaded';
       readonly slots: readonly SaveSlotStatus[];
     }

@@ -41,6 +41,7 @@ export {
 export * from './save';
 export * from './world';
 export * from './content/records/maps';
+export * from './progression';
 export {
   ABILITY_FAMILY_ID,
   abilityRecordSchema,

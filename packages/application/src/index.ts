@@ -365,6 +365,7 @@ export async function openContent(
 
 export * from './audio';
 export * from './autosave';
+export * from './gameplay';
 export {
   APP_MESSAGE_CODES,
   appMessage,
