@@ -1,0 +1,135 @@
+// @vitest-environment jsdom
+// @vitest-environment-options {"pretendToBeVisual": true}
+import { describe, expect, it } from 'vitest';
+import type { AppCommand } from '@pokeworld/application';
+import {
+  DEFAULT_KEY_BINDINGS,
+  RUN_STEP_INTERVAL_MS,
+  WALK_STEP_INTERVAL_MS,
+  actionForCode,
+  actionsForCode,
+  bindOverworldKeyboard,
+  directionForCode,
+  isInteractCode,
+  isRunCode,
+} from '@pokeworld/adapters/browser';
+
+describe('accepted default keyboard bindings', () => {
+  it('maps WASD and arrows to the four directions and Shift to run', () => {
+    expect(directionForCode('KeyW')).toBe('up');
+    expect(directionForCode('ArrowUp')).toBe('up');
+    expect(directionForCode('KeyS')).toBe('down');
+    expect(directionForCode('ArrowDown')).toBe('down');
+    expect(directionForCode('KeyA')).toBe('left');
+    expect(directionForCode('ArrowLeft')).toBe('left');
+    expect(directionForCode('KeyD')).toBe('right');
+    expect(directionForCode('ArrowRight')).toBe('right');
+    expect(isRunCode('ShiftLeft')).toBe(true);
+    expect(isRunCode('ShiftRight')).toBe(true);
+    expect(actionForCode('KeyW')).toBe('move-up');
+  });
+
+  it('maps E to interact and the accepted confirm/cancel/menu keys', () => {
+    expect(isInteractCode('KeyE')).toBe(true);
+    expect(actionForCode('Enter')).toBe('confirm');
+    expect(actionForCode('Space')).toBe('confirm');
+    expect(actionsForCode('Escape')).toEqual(['cancel', 'menu']);
+    expect(actionForCode('Backspace')).toBe('cancel');
+    expect(actionForCode('KeyM')).toBe('menu');
+    expect(DEFAULT_KEY_BINDINGS.find((binding) => binding.action === 'interact')?.codes).toEqual([
+      'KeyE',
+    ]);
+  });
+
+  it('reports no action for unbound keys', () => {
+    expect(actionsForCode('KeyQ')).toEqual([]);
+    expect(actionForCode('KeyQ')).toBeNull();
+    expect(directionForCode('KeyQ')).toBeNull();
+  });
+});
+
+describe('overworld keyboard to semantic commands', () => {
+  it('dispatches steps, throttles repeats, and lets Shift run tighten the cadence', () => {
+    const commands: AppCommand[] = [];
+    let now = 0;
+    const unbind = bindOverworldKeyboard({
+      dispatch: (command) => commands.push(command),
+      target: window,
+      now: () => now,
+    });
+    const press = (code: string) =>
+      window.dispatchEvent(
+        new KeyboardEvent('keydown', { code, bubbles: true, cancelable: true }),
+      );
+    const release = (code: string) =>
+      window.dispatchEvent(
+        new KeyboardEvent('keyup', { code, bubbles: true, cancelable: true }),
+      );
+
+    press('KeyD');
+    expect(commands).toEqual([{ type: 'world.step', direction: 'right' }]);
+    now = WALK_STEP_INTERVAL_MS - 1;
+    press('KeyD');
+    expect(commands).toHaveLength(1);
+    now = WALK_STEP_INTERVAL_MS;
+    press('KeyD');
+    expect(commands).toHaveLength(2);
+    release('KeyD');
+    now += 1;
+
+    press('ShiftLeft');
+    now += 1;
+    press('ArrowUp');
+    now += RUN_STEP_INTERVAL_MS;
+    press('ArrowUp');
+    expect(commands.slice(-2)).toEqual([
+      { type: 'world.step', direction: 'up' },
+      { type: 'world.step', direction: 'up' },
+    ]);
+    unbind();
+  });
+
+  it('dispatches interact on E keydown, not on auto-repeat', () => {
+    const commands: AppCommand[] = [];
+    const unbind = bindOverworldKeyboard({
+      dispatch: (command) => commands.push(command),
+      target: window,
+    });
+    window.dispatchEvent(
+      new KeyboardEvent('keydown', { code: 'KeyE', bubbles: true, cancelable: true }),
+    );
+    window.dispatchEvent(
+      new KeyboardEvent('keydown', {
+        code: 'KeyE',
+        repeat: true,
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
+    expect(commands).toEqual([{ type: 'world.interact' }]);
+    unbind();
+  });
+
+  it('ignores input while disabled', () => {
+    const commands: AppCommand[] = [];
+    let enabled = false;
+    const unbind = bindOverworldKeyboard({
+      dispatch: (command) => commands.push(command),
+      isEnabled: () => enabled,
+      target: window,
+    });
+    window.dispatchEvent(
+      new KeyboardEvent('keydown', { code: 'KeyD', bubbles: true, cancelable: true }),
+    );
+    window.dispatchEvent(
+      new KeyboardEvent('keydown', { code: 'KeyE', bubbles: true, cancelable: true }),
+    );
+    expect(commands).toEqual([]);
+    enabled = true;
+    window.dispatchEvent(
+      new KeyboardEvent('keydown', { code: 'KeyE', bubbles: true, cancelable: true }),
+    );
+    expect(commands).toEqual([{ type: 'world.interact' }]);
+    unbind();
+  });
+});

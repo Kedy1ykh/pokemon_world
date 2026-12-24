@@ -1,6 +1,7 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { copyFile, mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { gzipSync } from 'node:zlib';
 import { z } from 'zod';
 import {
   ABILITY_FAMILY_ID,
@@ -22,6 +23,9 @@ import {
   LEARNSET_FAMILY_ID,
   LEARNSET_METHOD_IDS,
   LIMITS_FAMILY_ID,
+  MAPS_FAMILY_ID,
+  MAP_INDEX_FAMILY_ID,
+  MAP_MAX_GZIP_BYTES,
   MOVE_FAMILY_ID,
   PRODUCTION_QUEST_HANDLER_REGISTRY,
   QUEST_FAMILY_IDS,
@@ -164,6 +168,7 @@ import {
   renderAssetCredits,
   renderOflNotices,
 } from './assets';
+import { loadMapContent } from './maps';
 import { validateStarterFacts } from './starters';
 import { deriveSliceCoverage } from './sliceCoverage';
 import {
@@ -3675,6 +3680,7 @@ function validateMergedRecordShapes(
 export interface ProductionContentOptions {
   questsDir?: string;
   assetsDir?: string;
+  mapsDir?: string;
   handlerRegistry?: readonly QuestHandlerDeclaration[];
   references?: QuestReferenceCatalog;
   expectations?: QuestCorpusExpectations;
@@ -4047,6 +4053,14 @@ function loadProductionContent(
   counts.assets = assets.count;
   if (assets.family !== null) {
     families.set(ASSETS_FAMILY_ID, assets.family);
+  }
+
+  const mapsDir =
+    options.mapsDir ?? path.join(path.dirname(contentDir), 'maps');
+  const maps = loadMapContent(mapsDir, families, issues);
+  counts.maps = maps.count;
+  for (const [familyId, family] of maps.families) {
+    families.set(familyId, family);
   }
 
   return {
@@ -4557,6 +4571,29 @@ function planContentBundle(
       }
       continue;
     }
+    if (familyId === MAPS_FAMILY_ID) {
+      // One lazy chunk per map so entering a map loads exactly its scene data.
+      for (const id of Object.keys(family.records).sort(compareRecordIds)) {
+        addChunk(
+          familyId,
+          family.schemaVersion,
+          `map-${id}`,
+          { [id]: family.records[id]! },
+          false,
+        );
+      }
+      continue;
+    }
+    if (familyId === MAP_INDEX_FAMILY_ID) {
+      addChunk(
+        familyId,
+        family.schemaVersion,
+        'map-index-boot',
+        family.records,
+        true,
+      );
+      continue;
+    }
     const lazy = questFamilyIds.has(familyId);
     if (lazy && Object.keys(family.records).length === 0) {
       // An empty quest family is manifest-registered without a chunk, so no
@@ -4589,6 +4626,21 @@ function planContentBundle(
     };
     const text = canonicalJson(payload);
     const contentHash = `sha256-${sha256Hex(text)}`;
+    if (planned.familyId === MAPS_FAMILY_ID) {
+      const gzipBytes = gzipSync(Buffer.from(text, 'utf8'), { level: 9 }).length;
+      if (gzipBytes > MAP_MAX_GZIP_BYTES) {
+        const firstRecordId = Object.keys(planned.records)[0] ?? chunkId;
+        issues.push(
+          validationIssue(
+            'MAP-BUDGET',
+            `maps.${firstRecordId}`,
+            `Runtime map chunk "${chunkId}" is ${gzipBytes} gzip bytes, over the ${MAP_MAX_GZIP_BYTES}-byte budget.`,
+            MAP_MAX_GZIP_BYTES,
+            gzipBytes,
+          ),
+        );
+      }
+    }
     chunkFiles.set(`chunks/${contentHashDigest(contentHash)}.json`, text);
     manifestChunks.push({
       id: chunkId,

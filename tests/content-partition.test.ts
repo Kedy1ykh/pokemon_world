@@ -439,10 +439,16 @@ describe('accepted boot and lazy partition', () => {
     expect(boot!.budgetGzipBytes).toBe(BOOT_BUDGET_GZIP_BYTES);
     expect(boot!.actualGzipBytes).toBeLessThanOrEqual(BOOT_BUDGET_GZIP_BYTES);
     expect(boot!.files).toBe(manifest.bootChunks.length);
+    const mapsFamily = manifest.families.find((family) => family.id === 'maps');
+    const mapChunkIds = [
+      ...new Set(Object.values(mapsFamily?.records ?? {})),
+    ].map((chunkId) => `runtime-map:${chunkId}`);
+    expect(mapChunkIds.length).toBeGreaterThan(0);
     expect(checked.checks.map((check) => check.id).sort()).toEqual([
       'app-shell',
       'boot-content',
-    ]);
+      ...mapChunkIds,
+    ].sort());
   });
 
   it('indexes quest content lazily with no quest text in any boot chunk', () => {

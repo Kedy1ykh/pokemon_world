@@ -109,7 +109,25 @@ export const UI_STRINGS = {
     body: 'Your journey is saved. The Archivist handoff continues from here.',
     chosenStarter: 'Your starter',
     backToTitle: 'Back to title',
+    enterWorld: 'Enter Starter Town',
     notSaved: 'Your starter is not saved yet.',
+  },
+  world: {
+    loading: 'Loading the world…',
+    save: 'Save',
+    title: 'Title',
+    mapLabel: (name: string) => name,
+    interactPrompt: (label: string) => `E  ${label}`,
+    timePhases: {
+      dawn: 'Dawn',
+      day: 'Day',
+      dusk: 'Dusk',
+      night: 'Night',
+    },
+    weatherLabel: (weather: string) =>
+      weather.length === 0
+        ? weather
+        : `${weather[0]!.toUpperCase()}${weather.slice(1).replace(/_/g, ' ')}`,
   },
   recovery: {
     heading: 'Recovery needed',
@@ -183,6 +201,8 @@ export const UI_STRINGS = {
     'error.storage-unavailable':
       'Save storage is unavailable in this browser.',
     'error.build-failed': 'The new game could not be prepared.',
+    'error.world-failed':
+      'The world could not be loaded. Try again or return to the title.',
     'notice.recovered':
       'The latest save was damaged; the newest valid recovery copy was loaded.',
     'notice.exported': 'Save exported.',

@@ -12,5 +12,6 @@ export { SaveStatusLine, SlotSummaryDetails, StatusMessages } from './parts';
 export { SaveListScreen } from './save-list';
 export { StarterSelectScreen } from './starter-select';
 export { TitleScreen } from './title';
+export { OverworldView, type OverworldViewProps } from './world-view';
 export { UI_STRINGS, messageText } from './strings';
 export type { CatalogScreenProps, ScreenProps } from './types';

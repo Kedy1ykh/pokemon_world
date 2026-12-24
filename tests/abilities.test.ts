@@ -446,6 +446,8 @@ describe('production abilities bundle and loader', () => {
       'items',
       'learnsets',
       'limits',
+      'map-index',
+      'maps',
       'moves',
       'natures',
       'quests',

@@ -57,6 +57,14 @@ export function HandoffScreen({
       <div className="pw-dialog-actions">
         <button
           type="button"
+          className="pw-primary"
+          disabled={state.busy || state.pendingWrite !== null}
+          onClick={() => dispatch({ type: 'world.enter' })}
+        >
+          {UI_STRINGS.handoff.enterWorld}
+        </button>
+        <button
+          type="button"
           disabled={state.busy}
           onClick={() => dispatch({ type: 'title.open' })}
         >

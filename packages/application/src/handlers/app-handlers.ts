@@ -1,7 +1,13 @@
 import {
+  interactionLabel,
+  interactionTarget,
+  positionAnchorId,
+  setSaveLocation,
+  stepPlayer,
   validatePlayerName,
   validateStarterNickname,
   type DisplayNameIssue,
+  type LocationState,
   type SaveSlotId,
   type SaveSlotStatus,
 } from '@pokeworld/core';
@@ -15,6 +21,7 @@ import type {
   AppScreen,
   AppState,
   PendingWrite,
+  WorldRuntimeState,
 } from '../state/app-state';
 
 export interface CommandOutcome {
@@ -70,6 +77,13 @@ function saveFailureMessage(reason: SaveWriteFailureReason): AppMessageCode {
 
 const STARTER_SCREEN: AppScreen = 'starter-select';
 
+function worldLocation(
+  world: Pick<WorldRuntimeState, 'zoneId' | 'subAreaId'>,
+  anchorId: string,
+): LocationState {
+  return { zoneId: world.zoneId, subAreaId: world.subAreaId, anchorId };
+}
+
 /**
  * Pure command handler for the title, save-list, and new-game flow. It never
  * touches storage, content, randomness, or the clock; anything with side
@@ -96,6 +110,8 @@ export function handleAppCommand(
           saveStatus: 'idle',
           error: null,
           notice: null,
+          world: null,
+          interaction: null,
         },
         effects: [{ type: 'save.listSlots' }],
       };
@@ -219,7 +235,7 @@ export function handleAppCommand(
         state.busy ||
         (state.pendingWrite !== null &&
           state.pendingWrite.purpose !== 'save') ||
-        state.phase !== 'handoff' ||
+        (state.phase !== 'handoff' && state.phase !== 'overworld') ||
         state.save === null ||
         state.activeSlotId === null
       ) {
@@ -304,6 +320,8 @@ export function handleAppCommand(
           saveStatus: 'idle',
           error: null,
           notice: null,
+          world: null,
+          interaction: null,
         },
         effects: [{ type: 'save.listSlots' }],
       };
@@ -475,6 +493,188 @@ export function handleAppCommand(
         effects: [],
       };
     }
+    case 'world.enter': {
+      if (
+        state.busy ||
+        state.phase !== 'handoff' ||
+        state.save === null ||
+        state.save.chosenStarter === null ||
+        state.activeSlotId === null
+      ) {
+        return IDLE(state);
+      }
+      const savedLocation = state.save.location;
+      return {
+        state: {
+          ...state,
+          busy: true,
+          saveStatus: 'saving',
+          error: null,
+          notice: null,
+          world: null,
+          interaction: null,
+        },
+        effects: [
+          savedLocation === null
+            ? { type: 'world.resolveStart' }
+            : { type: 'world.loadLocation', location: savedLocation },
+        ],
+      };
+    }
+    case 'world.step': {
+      if (
+        state.busy ||
+        state.phase !== 'overworld' ||
+        state.world === null ||
+        state.save === null ||
+        state.world.transitioning
+      ) {
+        return IDLE(state);
+      }
+      const step = stepPlayer(
+        state.world.map,
+        state.world.player,
+        command.direction,
+      );
+      if (!step.moved) {
+        return {
+          state: {
+            ...state,
+            world: { ...state.world, player: step.player },
+            interaction: null,
+          },
+          effects: [],
+        };
+      }
+      if (step.transition !== null) {
+        return {
+          state: {
+            ...state,
+            world: {
+              ...state.world,
+              player: step.player,
+              transitioning: true,
+            },
+            interaction: null,
+          },
+          effects: [
+            { type: 'world.transition', target: step.transition.target },
+          ],
+        };
+      }
+      const anchorId = positionAnchorId(step.player.tileX, step.player.tileY);
+      const location = worldLocation(state.world, anchorId);
+      return {
+        state: {
+          ...state,
+          save: setSaveLocation(state.save, location),
+          world: {
+            ...state.world,
+            player: step.player,
+            anchorId,
+          },
+          interaction: null,
+        },
+        effects: [],
+      };
+    }
+    case 'world.interact': {
+      if (
+        state.busy ||
+        state.phase !== 'overworld' ||
+        state.world === null ||
+        state.world.transitioning
+      ) {
+        return IDLE(state);
+      }
+      const target = interactionTarget(state.world.map, state.world.player);
+      if (target === null) {
+        return {
+          state: { ...state, interaction: null },
+          effects: [],
+        };
+      }
+      if (target.kind === 'transition') {
+        return {
+          state: {
+            ...state,
+            interaction: null,
+            world: { ...state.world, transitioning: true },
+          },
+          effects: [{ type: 'world.transition', target: target.target }],
+        };
+      }
+      return {
+        state: {
+          ...state,
+          interaction: {
+            objectId: target.id,
+            kind: target.kind,
+            label: interactionLabel(target),
+          },
+        },
+        effects: [],
+      };
+    }
+    case 'world.clearInteraction': {
+      if (state.interaction === null) return IDLE(state);
+      return { state: { ...state, interaction: null }, effects: [] };
+    }
+    case 'internal.worldResolved': {
+      if (state.save === null || state.activeSlotId === null) {
+        return IDLE(state);
+      }
+      const { mapId, map, player, location, persist } = command;
+      const save = setSaveLocation(state.save, location);
+      const base: AppState = {
+        ...state,
+        save,
+        busy: false,
+        phase: 'overworld',
+        screen: 'overworld',
+        error: null,
+        notice: null,
+        world: {
+          mapId,
+          map,
+          zoneId: location.zoneId,
+          subAreaId: location.subAreaId,
+          anchorId: location.anchorId,
+          player,
+          transitioning: false,
+        },
+        interaction: null,
+      };
+      if (persist === 'save') {
+        return {
+          state: { ...base, busy: true, saveStatus: 'saving' },
+          effects: [{ type: 'save.writeCurrent' }],
+        };
+      }
+      if (persist === 'autosave') {
+        return {
+          state: { ...base, saveStatus: 'saving' },
+          effects: [{ type: 'save.autosave', trigger: 'zone-transition' }],
+        };
+      }
+      return { state: { ...base, saveStatus: 'idle' }, effects: [] };
+    }
+    case 'internal.worldResolveFailed': {
+      return {
+        state: {
+          ...state,
+          busy: false,
+          saveStatus: 'idle',
+          error: appMessage('error.world-failed'),
+          notice: null,
+          world:
+            state.world === null
+              ? null
+              : { ...state.world, transitioning: false },
+        },
+        effects: [],
+      };
+    }
     case 'internal.slotsLoaded': {
       return {
         state: {
@@ -527,25 +727,41 @@ export function handleAppCommand(
           };
         }
         const starterPending = result.snapshot.chosenStarter === null;
+        const savedLocation = result.snapshot.location;
+        const inWorld =
+          result.snapshot.chosenStarter !== null && savedLocation !== null;
         return {
           state: {
             ...state,
-            busy: false,
+            busy: inWorld,
             save: result.snapshot,
             activeSlotId: command.slotId,
-            phase: starterPending ? 'starter-pending' : 'handoff',
-            screen: starterPending ? 'starter-select' : 'handoff',
+            phase: inWorld
+              ? 'overworld'
+              : starterPending
+                ? 'starter-pending'
+                : 'handoff',
+            screen: inWorld
+              ? 'overworld'
+              : starterPending
+                ? 'starter-select'
+                : 'handoff',
             pendingSlotId: command.slotId,
             pendingWrite: null,
             importState: null,
             saveStatus: 'idle',
             error: null,
+            world: null,
+            interaction: null,
             notice:
               result.outcome === 'recovered'
                 ? appMessage('notice.recovered')
                 : null,
           },
-          effects: [],
+          effects:
+            inWorld && savedLocation !== null
+              ? [{ type: 'world.loadLocation', location: savedLocation }]
+              : [],
         };
       }
       if (result.outcome === 'unrecoverable') {
@@ -563,6 +779,8 @@ export function handleAppCommand(
             saveStatus: 'idle',
             error: null,
             notice: null,
+            world: null,
+            interaction: null,
           },
           effects: [],
         };
@@ -578,6 +796,8 @@ export function handleAppCommand(
           pendingSlotId: null,
           error: null,
           notice: null,
+          world: null,
+          interaction: null,
         },
         effects: [{ type: 'save.listSlots' }],
       };
@@ -614,6 +834,8 @@ export function handleAppCommand(
               screen: 'starter-select',
               pendingSlotId: null,
               importState: null,
+              world: null,
+              interaction: null,
             },
             effects: [],
           };
@@ -626,6 +848,8 @@ export function handleAppCommand(
               phase: 'handoff',
               screen: 'handoff',
               pendingSlotId: null,
+              world: null,
+              interaction: null,
             },
             effects: [],
           };
@@ -639,6 +863,8 @@ export function handleAppCommand(
               screen: 'save-list',
               importState: null,
               pendingSlotId: null,
+              world: null,
+              interaction: null,
               notice: appMessage('notice.imported'),
             },
             effects: [],

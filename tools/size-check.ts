@@ -14,6 +14,7 @@ import {
 
 export const APP_SHELL_BUDGET_GZIP_BYTES = 600 * 1024;
 export const BOOT_BUDGET_GZIP_BYTES = 1024 * 1024;
+export const MAP_CHUNK_BUDGET_GZIP_BYTES = 1024 * 1024;
 
 export interface SizeCheck {
   id: string;
@@ -191,7 +192,56 @@ export function runSizeCheck(options: SizeCheckOptions): SizeCheckReport {
                 BOOT_BUDGET_GZIP_BYTES,
                 actual,
               ),
-            );
+              );
+            }
+
+          // One runtime map chunk has its own accepted budget (#48/#72).
+          const mapsFamily = manifest.families.find(
+            (family) => family.id === 'maps',
+          );
+          if (mapsFamily !== undefined) {
+            const mapChunks = [
+              ...new Set(Object.values(mapsFamily.records)),
+            ].sort(compareStrings);
+            for (const chunkId of mapChunks) {
+              const chunk = chunksById.get(chunkId);
+              const chunkPath =
+                chunk === undefined
+                  ? null
+                  : path.join(
+                      contentDir,
+                      'chunks',
+                      `${contentHashDigest(chunk.contentHash)}.json`,
+                    );
+              if (chunk === undefined || chunkPath === null || !existsSync(chunkPath)) {
+                issues.push(
+                  validationIssue(
+                    'SIZE-MAP-CHUNK-MISSING',
+                    `manifest.chunks.${chunkId}`,
+                    `Runtime map chunk "${chunkId}" is missing from generated output.`,
+                  ),
+                );
+                continue;
+              }
+              const mapGzipBytes = gzipBytes(chunkPath);
+              checks.push({
+                id: `runtime-map:${chunkId}`,
+                budgetGzipBytes: MAP_CHUNK_BUDGET_GZIP_BYTES,
+                actualGzipBytes: mapGzipBytes,
+                files: 1,
+              });
+              if (mapGzipBytes > MAP_CHUNK_BUDGET_GZIP_BYTES) {
+                issues.push(
+                  validationIssue(
+                    'SIZE-MAP-BUDGET',
+                    `manifest.chunks.${chunkId}`,
+                    `Runtime map chunk "${chunkId}" is ${mapGzipBytes} gzip bytes, over the ${MAP_CHUNK_BUDGET_GZIP_BYTES}-byte budget.`,
+                    MAP_CHUNK_BUDGET_GZIP_BYTES,
+                    mapGzipBytes,
+                  ),
+                );
+              }
+            }
           }
         }
       }

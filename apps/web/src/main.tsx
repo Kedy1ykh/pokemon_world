@@ -12,6 +12,7 @@ import {
   createAppController,
   loadSaveContentFacts,
   loadStarterCatalog,
+  loadWorldCatalog,
 } from '@pokeworld/application';
 import { validateSaveSnapshot } from '@pokeworld/core';
 import { installShellAudio, loadShellContent } from './audio-shell';
@@ -27,11 +28,12 @@ void (async () => {
   installShellAudio();
   const contentBase = new URL('content/', document.baseURI);
   const session = await loadShellContent();
-  const [facts, catalog] = await Promise.all([
+  const [facts, catalog, world] = await Promise.all([
     loadSaveContentFacts(session),
     loadStarterCatalog(session, {
       resolveAssetUrl: (file) => new URL(`assets/${file}`, contentBase).href,
     }),
+    loadWorldCatalog(session),
   ]);
   const save = createIdbSaveService({
     validate: (snapshot) => validateSaveSnapshot(snapshot, facts),
@@ -44,12 +46,14 @@ void (async () => {
     random: createBrowserRandomSource(),
     ids: createBrowserIdGenerator(),
     download: downloadTextFile,
+    world,
   });
   root.render(
     <App
       store={controller.store}
       dispatch={controller.dispatch}
       catalog={catalog}
+      world={world}
     />,
   );
 })().catch((error: unknown) => {

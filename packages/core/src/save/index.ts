@@ -56,6 +56,7 @@ export {
   isStarterPendingSave,
   saveSnapshotBodyV1Schema,
   saveSnapshotV1Schema,
+  setSaveLocation,
   touchSaveSnapshot,
   type SaveSchemaVersion,
   type SaveSnapshot,

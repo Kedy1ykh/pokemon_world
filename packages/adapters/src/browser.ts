@@ -25,4 +25,5 @@ export {
   downloadTextFile,
   type DownloadTextFile,
 } from './platform/browser';
+export * from './input/keyboard';
 export * from './ui';

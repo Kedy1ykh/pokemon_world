@@ -4,6 +4,7 @@ import type {
   AppState,
   StarterCatalog,
   Store,
+  WorldCatalog,
 } from '@pokeworld/application';
 import { HandoffScreen } from './handoff';
 import { NameEntryScreen } from './name-entry';
@@ -17,15 +18,17 @@ import { StatusMessages } from './parts';
 import { SaveListScreen } from './save-list';
 import { StarterSelectScreen } from './starter-select';
 import { TitleScreen } from './title';
+import { OverworldView } from './world-view';
 
 export interface AppProps {
   /** The application store; overlays subscribe and dispatch semantic commands. */
   readonly store: Store<AppState>;
   readonly dispatch: (command: AppCommand) => void;
   readonly catalog: StarterCatalog;
+  readonly world?: WorldCatalog;
 }
 
-type BaseScreen = 'title' | 'save-list' | 'starter-select' | 'handoff';
+type BaseScreen = 'title' | 'save-list' | 'starter-select' | 'handoff' | 'overworld';
 type OverlayScreen =
   | 'name-entry'
   | 'confirm-overwrite'
@@ -54,6 +57,8 @@ function baseFor(screen: AppState['screen']): BaseScreen {
       return 'starter-select';
     case 'handoff':
       return 'handoff';
+    case 'overworld':
+      return 'overworld';
     default:
       return 'save-list';
   }
@@ -66,7 +71,12 @@ function baseFor(screen: AppState['screen']): BaseScreen {
  * while the dialog is active. The Phaser canvas (later tickets) sits behind
  * this tree.
  */
-export function App({ store, dispatch, catalog }: AppProps): ReactElement {
+export function App({
+  store,
+  dispatch,
+  catalog,
+  world,
+}: AppProps): ReactElement {
   const state = useSyncExternalStore(
     store.subscribe,
     store.getState,
@@ -112,6 +122,9 @@ export function App({ store, dispatch, catalog }: AppProps): ReactElement {
             dispatch={dispatch}
             catalog={catalog}
           />
+        )}
+        {base === 'overworld' && world !== undefined && (
+          <OverworldView state={state} dispatch={dispatch} world={world} />
         )}
       </div>
       {overlay === 'name-entry' && (

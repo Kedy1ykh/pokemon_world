@@ -15,6 +15,8 @@ import {
   ITEM_FAMILY_ID,
   LEARNSET_FAMILY_ID,
   LIMITS_FAMILY_ID,
+  MAPS_FAMILY_ID,
+  MAP_INDEX_FAMILY_ID,
   MOVE_FAMILY_ID,
   SPECIES_INDEX_FAMILY_ID,
   SPECIES_FAMILY_ID,
@@ -39,6 +41,7 @@ import {
   itemRecordSchema,
   learnsetRecordSchema,
   moveRecordSchema,
+  mapIndexRecordSchema,
   natureSchema,
   saveLimitRecordSchema,
   selectStarterPool,
@@ -46,6 +49,7 @@ import {
   speciesRecordSchema,
   starterPoolEntrySchema,
   starterSelectionRecordSchema,
+  runtimeMapSchema,
   typeChartRowSchema,
   typeRecordSchema,
   uniqueSpeciesFactSchema,
@@ -67,10 +71,12 @@ import {
   type ItemEconomyRecord,
   type ItemRecord,
   type LearnsetRecord,
+  type MapIndexRecord,
   type MoveRecord,
   type Nature,
   type SaveLimitRecord,
   type SpeciesRecord,
+  type RuntimeMapRecord,
   type SpeciesIndexRecord,
   type StarterPoolEntry,
   type StarterSelectionConfig,
@@ -89,6 +95,11 @@ export interface ContentSession {
   readonly contentVersion: string;
   getRecord<T>(familyId: string, recordId: string, codec: ContentRecordCodec<T>): Promise<T>;
   listRecordIds(familyId: string): readonly string[];
+  /** Manifest ids of the lazy map records (loading one map loads one chunk). */
+  listMapIds(): readonly string[];
+  getMap(id: string): Promise<RuntimeMapRecord>;
+  getMapIndex(id: string): Promise<MapIndexRecord>;
+  listMapIndexes(): Promise<readonly MapIndexRecord[]>;
   getAsset(assetId: string): Promise<AssetEntryRecord>;
   listAssets(): Promise<readonly AssetEntryRecord[]>;
   getType(id: string): Promise<TypeRecord>;
@@ -210,6 +221,11 @@ export async function openContent(
     contentVersion: loader.contentVersion,
     getRecord: (familyId, recordId, codec) => loader.getRecord(familyId, recordId, codec),
     listRecordIds: (familyId) => loader.listRecordIds(familyId),
+    listMapIds: () => loader.listRecordIds(MAPS_FAMILY_ID),
+    getMap: (id) => loader.getRecord(MAPS_FAMILY_ID, id, runtimeMapSchema),
+    getMapIndex: (id) =>
+      loader.getRecord(MAP_INDEX_FAMILY_ID, id, mapIndexRecordSchema),
+    listMapIndexes: () => listFamily(MAP_INDEX_FAMILY_ID, mapIndexRecordSchema),
     getAsset: (assetId) =>
       loader.getRecord(ASSETS_FAMILY_ID, assetId, assetEntrySchema),
     listAssets: () => listFamily(ASSETS_FAMILY_ID, assetEntrySchema),
@@ -366,6 +382,8 @@ export {
   type ImportState,
   type PendingWrite,
   type SaveStatus,
+  type WorldInteractionState,
+  type WorldRuntimeState,
   type WritePurpose,
 } from './state/app-state';
 export type { AppCommand, AppEffect } from './commands/commands';
@@ -409,6 +427,18 @@ export {
   selectSlots,
   selectStarterCandidates,
 } from './selectors/title';
+export {
+  selectWorldPresentation,
+  selectZoneLabel,
+  type WorldPresentation,
+} from './selectors/world';
+export {
+  findMapIndex,
+  findStartMapIndex,
+  loadWorldCatalog,
+  locationKey,
+  type WorldCatalog,
+} from './world/catalog';
 export { loadSaveContentFacts } from './save/content-facts';
 export {
   buildStarterCandidateViews,

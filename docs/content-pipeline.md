@@ -336,6 +336,75 @@ The adapters are split by environment: `@pokeworld/adapters` (and
 backend and portable audio service without importing any Node built-in.
 `@pokeworld/adapters/audio` exports the headless-testable service seam.
 
+## Map compiler and runtime scene data (M1-04)
+
+Authored Tiled maps live one per file at `content/maps/<map-id>.tmj`; the
+source directory is read at build time only. A source is an orthogonal finite
+map with embedded tilesets, required `ground`, `detail`, `overhead` tile
+layers and one `objects` object layer. Layer data is either CSV/plain JSON
+(`data` as a number array) or uncompressed Base64 (`encoding: "base64"`);
+compressed layers and flipped/rotated gids are rejected. Each embedded
+tileset tile carries a Tiled type/class (its terrain type) and a `walkable`
+boolean, and the tileset's `assetId` custom property names its asset-manifest
+slot. The map-level custom properties are `id` (equal to the file base name),
+`name`, `zoneId`, `subAreaId`, `environment` (`town`, `field`, `interior`),
+optional `startMap`, optional comma-separated `requiredSites`, and optional
+`allowNoTransitions`.
+
+Objects are pixel-positioned Tiled rectangles named with their stable
+kebab-case id; `type`/`class` selects one of the compiler's kinds:
+
+- `prop` — `assetId`, `blocks`, optional `label`/`interactionId`.
+- `npc` — `assetId`, `label`, facing, optional `interactionId`; NPC footprints
+  block movement so the player faces them from the adjacent tile.
+- `site` — an open kebab `siteKind` plus `label` (the Hearthmark, healing
+  service, shop, gym, archive lab, waypoint, POI, lair, ...).
+- `transition` — `trigger` (`enter` or `interact`), `targetZone`,
+  `targetSubArea`, `targetAnchor`.
+- `spawn` — `role` (`player-start`, `entry`, or later `wild`), `anchorId`,
+  optional facing/`referenceId`.
+- `light` — `radius`, `#rrggbb` `color`, `intensity`; at most ten per map.
+
+The compiler validates source shape, layer kinds/sizes, gid bounds, tile
+definitions, object ids/types/coordinates, required sites, player-start
+spawns, every transition target map and anchor across the map set, the
+128×128-tile cap, the ten-light cap, and each compiled map's 1 MB gzip
+budget. Stables codes include `MAP-SOURCE-SCHEMA`, `MAP-ID`, `MAP-SIZE`,
+`MAP-PROPERTY`, `MAP-LAYER-MISSING`, `MAP-LAYER-DUPLICATE`,
+`MAP-LAYER-KIND`, `MAP-LAYER-SIZE`, `MAP-LAYER-ENCODING`, `MAP-LAYER-DATA`,
+`MAP-TILE-BOUNDS`, `MAP-TILE-FLAG`, `MAP-TILE-DEFINITION`,
+`MAP-TILESET-RANGE`, `MAP-TILESET-SIZE`, `MAP-OBJECT-ID`,
+`MAP-OBJECT-TYPE`, `MAP-OBJECT-BOUNDS`, `MAP-OBJECT-PROPERTY`,
+`MAP-SITE-REQUIRED`, `MAP-PLAYER-START`, `MAP-SPAWN-ANCHOR`,
+`MAP-SPAWN-BLOCKED`, `MAP-TRANSITION-MISSING`, `MAP-TRANSITION-BLOCKED`,
+`MAP-TRANSITION-TARGET`, `MAP-TRANSITION-ANCHOR`, `MAP-START-MAP`,
+`MAP-SUBAREA-DUPLICATE`, `MAP-ZONE-UNKNOWN`, `MAP-ASSET-UNKNOWN`, and
+`MAP-BUDGET`.
+
+Compiled output is deterministic typed scene data: `maps` holds one record per
+map id, and `map-index` is a small boot family that resolves a save
+location's zone/sub-area to a map without loading the map chunk. Every map
+record has a `layers` grid (`ground`, `detail`, `overhead`), a precomputed
+`collision` grid (non-walkable ground tiles, blocking prop footprints, and NPC
+footprints), typed `objects`, and `spawns` with tile positions. `maps` is one
+lazy chunk per map; `map-index` boots as `map-index-boot`. `ContentSession`
+exposes them through `getRecord(MAPS_FAMILY_ID, mapId, runtimeMapSchema)` and
+`getRecord(MAP_INDEX_FAMILY_ID, mapId, mapIndexRecordSchema)`; the
+application's `loadWorldCatalog` reads the index and loads one map chunk on
+demand. `tools/size-check.ts` gives each runtime map chunk its own 1 MB gzip
+budget (`SIZE-MAP-BUDGET`). The CLI accepts `--maps-dir` (default
+`content/maps`, sibling of `--content-dir`).
+
+`@pokeworld/core` owns the runtime object union (`packages/core/src/world/objects.ts`)
+and the pure movement/collision/facing/interaction/anchor rules
+(`packages/core/src/world/map.ts`). `@pokeworld/adapters/scenes` renders a map
+snapshot with Phaser 4.3 (y-sorted props/NPCs/player, tile-stepped positions,
+camera follow, drop shadows, 3/4 oblique block faces, additive lights for the
+authored limit, and day/night plus zone-weather overlays); the scene never
+dispatches commands or mutates the save. Later map tickets add object kinds by
+extending that union and the compiler branch, not by rewriting the loader,
+application, or scene.
+
 ## Test-only fixture family
 
 The M0-01 walking-skeleton fixture remains at `packages/content-pipeline/fixtures/fixture-family/` and its commands remain for test-only use:
