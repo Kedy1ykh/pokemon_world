@@ -18,6 +18,7 @@ import {
   copyProductionContentWithoutServices,
   editJson,
   expectIssue,
+  expectIssuePrefix,
   makeTempDir,
   productionContentPath as productionContent,
   readJson,
@@ -145,14 +146,36 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 0,
+        quests: 1,
         cast: 9,
-        flags: 6,
+        flags: 12,
         dialogue: 20,
         discoveries: 0,
-        interactions: 21,
+        interactions: 24,
       },
     });
+  });
+
+  it('blocks a badge gate in the real Orris quest with QST-GATE', () => {
+    const target = path.join(makeTempDir('quests-orris'), 'quests');
+    cpSync(path.join(repoRoot, 'content/quests'), target, { recursive: true });
+    editJson(
+      path.join(target, 'quests/side.orchard-second-harvest.json'),
+      (value) => {
+        value.beats[0].objectives[0].doneWhen = {
+          all: [value.beats[0].objectives[0].doneWhen, { badgeAtLeast: 1 }],
+        };
+      },
+    );
+    const result = runCli('validate', [
+      '--content-dir',
+      productionContent,
+      '--quests-dir',
+      target,
+    ]);
+    expect(result.status).toBe(1);
+    const report = JSON.parse(result.stdout);
+    expectIssuePrefix(report, 'QST-GATE', 'quests/side.orchard-second-harvest.json');
   });
 
   it('applies the real dialogue rules to the production corpus', () => {

@@ -8836,6 +8836,120 @@
      "width": 16,
      "x": 320,
      "y": 512
+    },
+    {
+     "height": 16,
+     "id": 95,
+     "name": "orchard-seed-crate-1",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Seed crate"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "orchard-crate-1"
+      },
+      {
+       "name": "hiddenWhenFlag",
+       "type": "string",
+       "value": "world.orchard.crate.1"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 368,
+     "y": 224
+    },
+    {
+     "height": 16,
+     "id": 96,
+     "name": "orchard-seed-crate-2",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Seed crate"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "orchard-crate-2"
+      },
+      {
+       "name": "hiddenWhenFlag",
+       "type": "string",
+       "value": "world.orchard.crate.2"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 416,
+     "y": 352
+    },
+    {
+     "height": 16,
+     "id": 97,
+     "name": "orchard-seed-crate-3",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Seed crate"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "orchard-crate-3"
+      },
+      {
+       "name": "hiddenWhenFlag",
+       "type": "string",
+       "value": "world.orchard.crate.3"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 368,
+     "y": 576
     }
    ],
    "opacity": 1,
@@ -8846,7 +8960,7 @@
   }
  ],
  "nextlayerid": 5,
- "nextobjectid": 95,
+ "nextobjectid": 98,
  "orientation": "orthogonal",
  "properties": [
   {

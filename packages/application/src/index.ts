@@ -409,6 +409,11 @@ export {
   type DialogueInteractionQuery,
 } from './dialogue/catalog';
 export {
+  loadQuestCatalog,
+  uniqueEncounterLevel,
+  type QuestCatalog,
+} from './quests/catalog';
+export {
   scriptSpeakerIds,
   startDialogueScript,
   statementSpeakerIds,
@@ -533,6 +538,9 @@ export {
   type ShopScreenView,
   type ShopSellRowView,
 } from './selectors/services';
+export {
+  selectJournalView,
+} from './selectors/journal';
 export {
   PAUSE_ENTRY_IDS,
   menuScreenFeature,

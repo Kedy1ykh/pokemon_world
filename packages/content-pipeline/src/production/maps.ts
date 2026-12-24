@@ -568,6 +568,20 @@ function compileObject(
       const blocks = booleanProperty(bag, 'blocks', base, issues, true);
       if (blocks === undefined) return null;
       const label = stringProperty(bag, 'label', base, issues, false);
+      const visibleWhenFlag = stringProperty(
+        bag,
+        'visibleWhenFlag',
+        base,
+        issues,
+        false,
+      );
+      const hiddenWhenFlag = stringProperty(
+        bag,
+        'hiddenWhenFlag',
+        base,
+        issues,
+        false,
+      );
       const parsed = propObjectSchema.safeParse({
         kind: 'prop',
         id: object.name,
@@ -579,6 +593,8 @@ function compileObject(
         blocks,
         ...(label === undefined ? {} : { label }),
         ...(interactionId === undefined ? {} : { interactionId }),
+        ...(visibleWhenFlag === undefined ? {} : { visibleWhenFlag }),
+        ...(hiddenWhenFlag === undefined ? {} : { hiddenWhenFlag }),
       });
       if (!parsed.success) {
         for (const entry of parsed.error.issues) {

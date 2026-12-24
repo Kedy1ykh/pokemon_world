@@ -387,5 +387,95 @@ export function validateSaveSnapshot(
     }
   }
 
+  if (facts.quests !== undefined) {
+    const questById = new Map(
+      facts.quests.map((quest) => [quest.id, quest] as const),
+    );
+    for (const questId of Object.keys(snapshot.quests).sort()) {
+      const entry = snapshot.quests[questId]!;
+      const quest = questById.get(questId);
+      if (quest === undefined) {
+        issues.push(
+          shapeIssue(
+            'SAVE-QUEST-UNKNOWN',
+            `quests.${questId}`,
+            `Quest "${questId}" is not admitted content.`,
+            'an admitted quest id',
+            questId,
+          ),
+        );
+        continue;
+      }
+      const beatIndex = quest.beatIds.indexOf(entry.beatId);
+      if (beatIndex < 0) {
+        issues.push(
+          shapeIssue(
+            'SAVE-QUEST-BEAT-UNKNOWN',
+            `quests.${questId}.beatId`,
+            `Beat "${entry.beatId}" is not a beat of quest "${questId}".`,
+            quest.beatIds,
+            entry.beatId,
+          ),
+        );
+        continue;
+      }
+      if (
+        entry.status === 'complete' &&
+        beatIndex !== quest.beatIds.length - 1
+      ) {
+        issues.push(
+          shapeIssue(
+            'SAVE-QUEST-STATE-INCONSISTENT',
+            `quests.${questId}`,
+            `A completed quest must sit on its final beat, not "${entry.beatId}".`,
+            quest.beatIds[quest.beatIds.length - 1] ?? null,
+            entry.beatId,
+          ),
+        );
+      }
+    }
+  }
+
+  if (facts.flags !== undefined) {
+    const flagById = new Map(
+      facts.flags.map((flag) => [flag.id, flag] as const),
+    );
+    const groupMembers = new Map<string, string[]>();
+    for (const flagId of snapshot.flags) {
+      const flag = flagById.get(flagId);
+      if (flag === undefined) {
+        issues.push(
+          shapeIssue(
+            'SAVE-FLAG-UNKNOWN',
+            'flags',
+            `Flag "${flagId}" is not declared content.`,
+            'a declared flag id',
+            flagId,
+          ),
+        );
+        continue;
+      }
+      if (flag.group !== undefined) {
+        const members = groupMembers.get(flag.group) ?? [];
+        members.push(flagId);
+        groupMembers.set(flag.group, members);
+      }
+    }
+    for (const groupId of [...groupMembers.keys()].sort()) {
+      const members = groupMembers.get(groupId)!;
+      if (members.length > 1) {
+        issues.push(
+          shapeIssue(
+            'SAVE-FLAG-GROUP-EXCLUSIVE',
+            'flags',
+            `Exclusive flag group "${groupId}" holds more than one member.`,
+            'at most one member',
+            [...members].sort(),
+          ),
+        );
+      }
+    }
+  }
+
   return issues;
 }
