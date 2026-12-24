@@ -335,8 +335,11 @@ family — and reports:
   declared `M2`, undeclared, implemented, unimplemented, and non-slice `M1`;
 - `pendingRoots`: configured root IDs with no authored record yet.
 
-`pnpm validate` runs in M1 gate mode by default (`--m1-gate`); the
-`validate:m1-gate` script is its explicit alias. The strict contract enforces
+The `pnpm validate` script passes `--m1-gate`, so the package command always
+runs the blocking M1 gate; `validate:m1-gate` is its explicit alias. The
+lower-level CLI `validate` command remains available as a non-blocking report
+for authoring (and for the two-mode negative tests); `pnpm slice:coverage` is
+the report-only command. The strict contract enforces
 the slice roots, the 35 Hearthplain entries, the 4 sub-areas, the configured
 27-species starter subset, the Orris/Diancie/Marlow/bike-dash content, maps,
 waypoints, healing, POIs, and all slice-reachable handlers. Gate-mode failure
