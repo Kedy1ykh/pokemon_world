@@ -522,6 +522,21 @@ export function createAppController(
   }
 
   /**
+   * Dialogue/quest conditions read the zone's deterministic weather derived
+   * from the saved time phase, exactly like spawn gates and the HUD. Weather
+   * is never stored or rolled.
+   */
+  function conditionOverridesFor(
+    snapshot: SaveSnapshotV1,
+    zoneId: string | null,
+  ): { readonly weather?: string } {
+    if (zoneId === null || worldCatalog === undefined) return {};
+    const zone = worldCatalog.zonesById[zoneId];
+    if (zone === undefined) return {};
+    return { weather: zoneWeatherForPhase(zone, snapshot.time.phase) };
+  }
+
+  /**
    * Run the new-game handoff script. With no dialogue content (title-only
    * harnesses) the handoff is immediately ready; production always supplies a
    * catalog and the composition root's handoff config.
@@ -552,8 +567,12 @@ export function createAppController(
         }
         const snapshot = current.save;
         const script = await dialogueCatalog.getScript(handoff.scriptId);
+        const overrides = conditionOverridesFor(
+          snapshot,
+          snapshot.location?.zoneId ?? null,
+        );
         const selected = startDialogueScript(script, (condition) =>
-          dialogueCatalog.conditionHolds(condition, snapshot),
+          dialogueCatalog.conditionHolds(condition, snapshot, overrides),
         );
         const castNames = await dialogueCatalog.getCastNames(
           statementSpeakerIds(selected.statements),
@@ -603,12 +622,14 @@ export function createAppController(
       });
       let snapshot = store.getState().save;
       if (snapshot === null) return;
+      const overrides = conditionOverridesFor(snapshot, effect.zoneId);
       const matched = interactions.find(
         (interaction) =>
           interaction.condition === undefined ||
           dialogueCatalog.conditionHolds(
             interaction.condition,
             snapshot as SaveSnapshotV1,
+            overrides,
           ),
       );
       if (matched === undefined) return;
@@ -687,7 +708,11 @@ export function createAppController(
         if (current.phase !== 'overworld' || current.dialogue !== null) return;
         const script = await dialogueCatalog.getScript(scriptId);
         const selected = startDialogueScript(script, (condition) =>
-          dialogueCatalog.conditionHolds(condition, snapshot as SaveSnapshotV1),
+          dialogueCatalog.conditionHolds(
+            condition,
+            snapshot as SaveSnapshotV1,
+            overrides,
+          ),
         );
         const castNames = await dialogueCatalog.getCastNames(
           statementSpeakerIds(selected.statements),
