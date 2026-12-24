@@ -3,6 +3,7 @@ import {
   useMemo,
   useRef,
   useState,
+  type CSSProperties,
   type KeyboardEvent as ReactKeyboardEvent,
   type ReactElement,
 } from 'react';
@@ -851,6 +852,11 @@ function BattleSession({
         <div
           className="pw-battle-fx"
           aria-hidden="true"
+          style={
+            {
+              '--fx-ms': `${currentAnimation?.durationMs ?? 0}ms`,
+            } as CSSProperties
+          }
           data-fx-kind={currentAnimation?.kind ?? 'idle'}
           data-fx-archetype={currentAnimation?.archetype ?? ''}
           data-fx-side={currentAnimation?.side ?? ''}
