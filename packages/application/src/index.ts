@@ -375,12 +375,19 @@ export {
 export {
   APP_PHASES,
   APP_SCREENS,
+  MENU_BLOCKERS,
+  MENU_SCREENS,
+  createDefaultMenuFeatures,
   createInitialAppState,
   emptySlotStatuses,
+  isMenuScreen,
   type AppPhase,
   type AppScreen,
   type AppState,
   type ImportState,
+  type MenuBlocker,
+  type MenuFeatures,
+  type MenuScreen,
   type PendingWrite,
   type SaveStatus,
   type WorldInteractionState,
@@ -410,6 +417,7 @@ export {
 export type { AppCommand, AppEffect } from './commands/commands';
 export {
   handleAppCommand,
+  type AppCommandContext,
   type CommandOutcome,
 } from './handlers/app-handlers';
 export {
@@ -417,6 +425,7 @@ export {
   normalizeDeviceSettings,
   DIALOGUE_AUTO_ADVANCE,
   DIALOGUE_TEXT_SPEEDS,
+  updateDeviceAudio,
   DEVICE_SETTINGS_SCHEMA_VERSION,
   type DialogueAutoAdvance,
   type DialogueSettings,
@@ -490,3 +499,38 @@ export {
   type StarterMoveView,
   type StarterSpeciesView,
 } from './starter/catalog';
+
+
+export {
+  loadMenuCatalog,
+  type LoadMenuCatalogOptions,
+  type MenuAbilityInfo,
+  type MenuCatalog,
+  type MenuItemInfo,
+} from './menu/catalog';
+export {
+  PAUSE_ENTRY_IDS,
+  menuScreenFeature,
+  selectBagView,
+  selectPauseAvailability,
+  selectPauseEntries,
+  selectPartyView,
+  selectSaveAvailability,
+  selectSaveScreen,
+  selectStorageView,
+  type BagCategoryId,
+  type BagCategoryView,
+  type BagItemDisabledReason,
+  type BagItemView,
+  type BagView,
+  type MenuAvailability,
+  type MenuBlockReason,
+  type MenuMonView,
+  type MenuMoveView,
+  type PartyView,
+  type PauseEntry,
+  type PauseEntryId,
+  type SaveScreenView,
+  type StorageBoxView,
+  type StorageView,
+} from './selectors/menus';

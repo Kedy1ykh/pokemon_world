@@ -4,25 +4,41 @@ import {
   appendMessageLog,
   applyQuestEffects,
   isDialogueComplete,
+  createStorageBox,
+  depositInstance,
+  findInstance,
+  findInstanceLocation,
+  forgetMove,
+  giveHeldItem,
   interactionLabel,
   interactionTarget,
+  moveBetweenBoxes,
+  moveWithinStorage,
   positionAnchorId,
+  replaceInstance,
   setSaveLocation,
   startDialogueCursor,
   stepPlayer,
+  takeHeldItem,
+  tossBagItem,
+  useItemOnParty,
   validatePlayerName,
   validateStarterNickname,
+  withdrawInstance,
   type AppendMessage,
   type DialogueCursor,
   type DisplayNameIssue,
   type Effect,
+  type GameContent,
   type LocationState,
   type SaveSlotId,
   type SaveSlotStatus,
+  type SaveSnapshotV1,
   type StageAction,
 } from '@pokeworld/core';
 import type { AppCommand, AppEffect } from '../commands/commands';
 import type { SaveWriteFailureReason } from '../ports';
+import { updateDeviceAudio } from '../device-settings';
 import {
   appMessage,
   type AppMessageCode,
@@ -30,6 +46,8 @@ import {
 import type {
   AppScreen,
   AppState,
+  MenuBlocker,
+  MenuScreen,
   PendingWrite,
   WorldRuntimeState,
 } from '../state/app-state';
@@ -42,6 +60,76 @@ import {
 export interface CommandOutcome {
   readonly state: AppState;
   readonly effects: readonly AppEffect[];
+}
+
+/** Content the pure menu rules need; injected, never stored in AppState. */
+export interface AppCommandContext {
+  readonly game?: GameContent;
+}
+
+/** The neutral title state used by a normal return and by Save & Exit. */
+function toTitle(state: AppState): AppState {
+  return {
+    ...state,
+    phase: 'title',
+    screen: 'title',
+    save: null,
+    activeSlotId: null,
+    pendingSlotId: null,
+    pendingWrite: null,
+    importState: null,
+    busy: false,
+    saveStatus: 'idle',
+    error: null,
+    notice: null,
+    world: null,
+    interaction: null,
+    dialogue: null,
+    messageLog: emptyMessageLogRuntime(),
+    handoffStage: 'ready',
+    menuStack: [],
+    menuReturnFocus: null,
+    blockers: [],
+    exitAfterSave: false,
+  };
+}
+
+/**
+ * Apply a menu-driven snapshot mutation. It never writes: manual save and the
+ * accepted autosave triggers remain the only reasons a snapshot reaches the
+ * save service. A failed manual-save retry candidate follows the new state.
+ */
+function withMenuSnapshot(
+  state: AppState,
+  snapshot: SaveSnapshotV1,
+  notice: AppMessageCode | null,
+): AppState {
+  const pendingWrite =
+    state.pendingWrite !== null && state.pendingWrite.purpose === 'save'
+      ? { ...state.pendingWrite, snapshot }
+      : state.pendingWrite;
+  return {
+    ...state,
+    save: snapshot,
+    pendingWrite,
+    saveStatus: 'idle',
+    error: null,
+    notice: notice === null ? null : appMessage(notice),
+  };
+}
+
+function menuFailure(state: AppState, code: AppMessageCode): CommandOutcome {
+  return { state: { ...state, error: appMessage(code), notice: null }, effects: [] };
+}
+
+function menuActionGuard(state: AppState): boolean {
+  return (
+    !state.busy &&
+    state.save !== null &&
+    state.activeSlotId !== null &&
+    state.menuStack.length > 0 &&
+    state.blockers.length === 0
+  );
 }
 
 const IDLE = (state: AppState): CommandOutcome => ({ state, effects: [] });
@@ -233,37 +321,28 @@ function advanceDialogue(
 export function handleAppCommand(
   state: AppState,
   command: AppCommand,
+  context: AppCommandContext = {},
 ): CommandOutcome {
   switch (command.type) {
     case 'title.open': {
       if (state.busy) return IDLE(state);
       return {
-        state: {
-          ...state,
-          phase: 'title',
-          screen: 'title',
-          save: null,
-          activeSlotId: null,
-          pendingSlotId: null,
-          pendingWrite: null,
-          importState: null,
-          busy: false,
-          saveStatus: 'idle',
-          error: null,
-          notice: null,
-          world: null,
-          interaction: null,
-          dialogue: null,
-          messageLog: emptyMessageLogRuntime(),
-          handoffStage: 'ready',
-        },
+        state: toTitle(state),
         effects: [{ type: 'save.listSlots' }],
       };
     }
     case 'title.openSaveList': {
       if (state.busy) return IDLE(state);
       return {
-        state: { ...state, screen: 'save-list', error: null, notice: null },
+        state: {
+          ...state,
+          screen: 'save-list',
+          menuStack: [],
+          menuReturnFocus: null,
+          exitAfterSave: false,
+          error: null,
+          notice: null,
+        },
         effects: [{ type: 'save.listSlots' }],
       };
     }
@@ -277,6 +356,9 @@ export function handleAppCommand(
           screen: needsConfirmation ? 'confirm-overwrite' : 'name-entry',
           pendingSlotId: command.slotId,
           pendingWrite: null,
+          menuStack: [],
+          menuReturnFocus: null,
+          exitAfterSave: false,
           error: null,
           notice: null,
         },
@@ -363,7 +445,13 @@ export function handleAppCommand(
       };
     }
     case 'save.retryPending': {
-      if (state.busy || state.pendingWrite === null) return IDLE(state);
+      if (
+        state.busy ||
+        state.pendingWrite === null ||
+        state.blockers.length > 0
+      ) {
+        return IDLE(state);
+      }
       return {
         state: {
           ...state,
@@ -380,6 +468,7 @@ export function handleAppCommand(
     case 'save.now': {
       if (
         state.busy ||
+        state.blockers.length > 0 ||
         (state.pendingWrite !== null &&
           state.pendingWrite.purpose !== 'save') ||
         (state.phase !== 'handoff' && state.phase !== 'overworld') ||
@@ -566,6 +655,9 @@ export function handleAppCommand(
           ...state,
           busy: true,
           pendingSlotId: command.slotId,
+          menuStack: [],
+          menuReturnFocus: null,
+          exitAfterSave: false,
           error: null,
           notice: null,
         },
@@ -748,6 +840,9 @@ export function handleAppCommand(
           notice: null,
           world: null,
           interaction: null,
+          menuStack: [],
+          menuReturnFocus: null,
+          exitAfterSave: false,
         },
         effects: [
           savedLocation === null
@@ -951,9 +1046,279 @@ export function handleAppCommand(
         effects: [],
       };
     }
+    case 'menu.open': {
+      if (state.busy) return IDLE(state);
+      if (state.phase !== 'overworld' || state.screen !== 'overworld') {
+        return IDLE(state);
+      }
+      if (
+        state.save === null ||
+        state.blockers.length > 0 ||
+        state.dialogue !== null ||
+        state.messageLog.open
+      ) {
+        return IDLE(state);
+      }
+      if (state.world?.transitioning === true) return IDLE(state);
+      return {
+        state: {
+          ...state,
+          screen: 'pause',
+          menuStack: ['pause'],
+          menuReturnFocus: null,
+          interaction: null,
+          error: null,
+          notice: null,
+        },
+        effects: [],
+      };
+    }
+    case 'menu.openScreen': {
+      if (state.busy) return IDLE(state);
+      const target = command.screen;
+      if (state.blockers.length > 0 && target !== 'settings') {
+        return menuFailure(state, 'error.menu-unavailable');
+      }
+      const fromTitle =
+        state.phase === 'title' &&
+        state.screen === 'title' &&
+        target === 'settings';
+      const pauseOpen =
+        state.menuStack.length > 0 &&
+        state.menuStack[0] === 'pause' &&
+        state.menuStack[state.menuStack.length - 1] !== target;
+      if (!fromTitle && !pauseOpen) return IDLE(state);
+      const stack: readonly MenuScreen[] = fromTitle
+        ? ['settings']
+        : [...state.menuStack, target];
+      return {
+        state: {
+          ...state,
+          screen: target,
+          menuStack: stack,
+          menuReturnFocus: target,
+          error: null,
+          notice: null,
+        },
+        effects: [],
+      };
+    }
+    case 'menu.back': {
+      if (state.busy || state.menuStack.length === 0) return IDLE(state);
+      const stack = state.menuStack.slice(0, -1);
+      const top = stack[stack.length - 1];
+      const screen: AppScreen =
+        top ?? (state.phase === 'overworld' ? 'overworld' : 'title');
+      return {
+        state: {
+          ...state,
+          screen,
+          menuStack: stack,
+          menuReturnFocus: state.screen,
+          exitAfterSave: false,
+          error: null,
+          notice: null,
+        },
+        effects: [],
+      };
+    }
+    case 'item.use': {
+      if (!menuActionGuard(state)) return IDLE(state);
+      if (context.game === undefined) {
+        return menuFailure(state, 'error.menu-unavailable');
+      }
+      const target =
+        command.moveId === undefined
+          ? { instanceId: command.instanceId }
+          : { instanceId: command.instanceId, moveId: command.moveId };
+      let result: ReturnType<typeof useItemOnParty>;
+      try {
+        result = useItemOnParty(
+          state.save!,
+          command.itemId,
+          target,
+          context.game.progression,
+        );
+      } catch {
+        return menuFailure(state, 'error.item-use-failed');
+      }
+      if (!result.ok) return menuFailure(state, 'error.item-use-failed');
+      return {
+        state: withMenuSnapshot(state, result.snapshot, 'notice.item-used'),
+        effects: [],
+      };
+    }
+    case 'item.give': {
+      if (!menuActionGuard(state)) return IDLE(state);
+      const result = giveHeldItem(state.save!, command.itemId, command.instanceId);
+      if (!result.ok) return menuFailure(state, 'error.item-give-failed');
+      return {
+        state: withMenuSnapshot(state, result.snapshot, 'notice.item-given'),
+        effects: [],
+      };
+    }
+    case 'item.take': {
+      if (!menuActionGuard(state)) return IDLE(state);
+      const result = takeHeldItem(state.save!, command.instanceId);
+      if (!result.ok) return menuFailure(state, 'error.item-take-failed');
+      return {
+        state: withMenuSnapshot(state, result.snapshot, 'notice.item-taken'),
+        effects: [],
+      };
+    }
+    case 'item.toss': {
+      if (!menuActionGuard(state)) return IDLE(state);
+      const result = tossBagItem(
+        state.save!,
+        'items',
+        command.itemId,
+        command.quantity,
+      );
+      if (!result.ok) return menuFailure(state, 'error.item-toss-failed');
+      return {
+        state: withMenuSnapshot(state, result.snapshot, 'notice.item-tossed'),
+        effects: [],
+      };
+    }
+    case 'move.forget': {
+      if (!menuActionGuard(state)) return IDLE(state);
+      const instance = findInstance(state.save!, command.instanceId);
+      if (instance === null) {
+        return menuFailure(state, 'error.move-forget-failed');
+      }
+      const updated = forgetMove(instance, command.moveId);
+      if (updated === instance) {
+        return menuFailure(state, 'error.move-forget-failed');
+      }
+      const replaced = replaceInstance(state.save!, updated);
+      if (!replaced.ok) return menuFailure(state, 'error.move-forget-failed');
+      return {
+        state: withMenuSnapshot(state, replaced.snapshot, 'notice.move-forgotten'),
+        effects: [],
+      };
+    }
+    case 'storage.deposit': {
+      if (!menuActionGuard(state)) return IDLE(state);
+      const result =
+        command.boxId === undefined
+          ? depositInstance(state.save!, command.instanceId)
+          : depositInstance(state.save!, command.instanceId, {
+              boxId: command.boxId,
+            });
+      if (!result.ok) return menuFailure(state, 'error.storage-failed');
+      return {
+        state: withMenuSnapshot(state, result.snapshot, 'notice.storage-updated'),
+        effects: [],
+      };
+    }
+    case 'storage.withdraw': {
+      if (!menuActionGuard(state)) return IDLE(state);
+      const result = withdrawInstance(state.save!, command.instanceId);
+      if (!result.ok) return menuFailure(state, 'error.storage-failed');
+      return {
+        state: withMenuSnapshot(state, result.snapshot, 'notice.storage-updated'),
+        effects: [],
+      };
+    }
+    case 'storage.move': {
+      if (!menuActionGuard(state)) return IDLE(state);
+      const location = findInstanceLocation(state.save!, command.instanceId);
+      if (location === null || location.area !== 'storage') {
+        return menuFailure(state, 'error.storage-failed');
+      }
+      const result =
+        location.boxId === command.toBoxId
+          ? moveWithinStorage(
+              state.save!,
+              command.toBoxId,
+              location.index,
+              command.toIndex ??
+                state.save!.boxes.boxes.find(
+                  (box) => box.id === command.toBoxId,
+                )!.instances.length - 1,
+            )
+          : moveBetweenBoxes(
+              state.save!,
+              location.boxId,
+              location.index,
+              command.toBoxId,
+              command.toIndex,
+            );
+      if (!result.ok) return menuFailure(state, 'error.storage-failed');
+      return {
+        state: withMenuSnapshot(state, result.snapshot, 'notice.storage-updated'),
+        effects: [],
+      };
+    }
+    case 'storage.createBox': {
+      if (!menuActionGuard(state)) return IDLE(state);
+      const result = createStorageBox(state.save!);
+      if (!result.ok) return menuFailure(state, 'error.storage-failed');
+      return {
+        state: withMenuSnapshot(state, result.snapshot, 'notice.storage-updated'),
+        effects: [],
+      };
+    }
+    case 'settings.setAudio': {
+      const next = updateDeviceAudio(state.deviceSettings, command.patch);
+      return {
+        state: { ...state, deviceSettings: next },
+        effects: [
+          { type: 'audio.setMix', patch: next.audio },
+          { type: 'device.writeSettings', settings: next },
+        ],
+      };
+    }
+    case 'title.exit': {
+      if (state.busy || state.menuStack.length === 0) return IDLE(state);
+      if (!command.save) {
+        return {
+          state: toTitle(state),
+          effects: [{ type: 'save.listSlots' }],
+        };
+      }
+      if (
+        state.save === null ||
+        state.activeSlotId === null ||
+        state.blockers.length > 0
+      ) {
+        return menuFailure(state, 'error.menu-unavailable');
+      }
+      return {
+        state: {
+          ...state,
+          busy: true,
+          saveStatus: 'saving',
+          exitAfterSave: true,
+          error: null,
+          notice: null,
+        },
+        effects: [{ type: 'save.writeCurrent' }],
+      };
+    }
+    case 'internal.menuFeatures': {
+      return {
+        state: { ...state, menuFeatures: { ...command.features } },
+        effects: [],
+      };
+    }
+    case 'internal.menuBlockers': {
+      const blockers: readonly MenuBlocker[] = [...command.blockers];
+      return { state: { ...state, blockers }, effects: [] };
+    }
     case 'internal.deviceSettingsLoaded': {
       return {
         state: { ...state, deviceSettings: command.settings },
+        effects: [],
+      };
+    }
+    case 'internal.deviceWriteFailed': {
+      return {
+        state: {
+          ...state,
+          error: appMessage('error.settings-save-failed'),
+          notice: null,
+        },
         effects: [],
       };
     }
@@ -981,6 +1346,9 @@ export function handleAppCommand(
           transitioning: false,
         },
         interaction: null,
+        menuStack: [],
+        menuReturnFocus: null,
+        exitAfterSave: false,
       };
       if (persist === 'save') {
         return {
@@ -1109,6 +1477,9 @@ export function handleAppCommand(
             interaction: null,
             dialogue: null,
             handoffStage: 'ready',
+            menuStack: [],
+            menuReturnFocus: null,
+            exitAfterSave: false,
             notice:
               result.outcome === 'recovered'
                 ? appMessage('notice.recovered')
@@ -1240,7 +1611,17 @@ export function handleAppCommand(
             },
             effects: [],
           };
-        case 'save':
+        case 'save': {
+          if (state.exitAfterSave) {
+            return {
+              state: toTitle({
+                ...base,
+                save: command.snapshot,
+                activeSlotId: command.slotId,
+              }),
+              effects: [{ type: 'save.listSlots' }],
+            };
+          }
           return {
             state: {
               ...base,
@@ -1250,6 +1631,7 @@ export function handleAppCommand(
             },
             effects: [],
           };
+        }
       }
     }
     case 'internal.writeFailed': {

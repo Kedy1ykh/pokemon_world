@@ -1,0 +1,549 @@
+// @vitest-environment jsdom
+import { afterEach, describe, expect, it } from 'vitest';
+import {
+  cleanup,
+  fireEvent,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react';
+import {
+  selectPauseAvailability,
+  selectPauseEntries,
+  selectSaveAvailability,
+  type AudioMix,
+  type AudioService,
+} from '@pokeworld/application';
+import {
+  setSaveLocation,
+  validateSaveSnapshot,
+  type GameContent,
+  type SaveContentFacts,
+  type SaveSnapshotV1,
+} from '@pokeworld/core';
+import type { MenuCatalog } from '@pokeworld/application';
+import { renderUiApp, type UiHarness } from './support/ui-harness';
+import {
+  gameInstance,
+  gameSnapshot,
+  testGameContent,
+  testGameSaveFacts,
+} from './support/game-content';
+import { testMenuCatalog, menuTestItemIds } from './support/menu-catalog';
+import { testWorld } from './support/world-fixtures';
+
+afterEach(cleanup);
+
+interface FakeAudio extends AudioService {
+  mix: AudioMix;
+}
+
+function createFakeAudio(): FakeAudio {
+  const audio: FakeAudio = {
+    mix: { music: 0.7, sfx: 0.8, cries: 0.7, muted: false },
+    unlocked: false,
+    isSuspended: () => false,
+    getMix: () => ({ ...audio.mix }),
+    setMix: (patch) => {
+      audio.mix = { ...audio.mix, ...patch };
+    },
+    unlock: async () => undefined,
+    suspend: async () => undefined,
+    resume: async () => undefined,
+    playMusic: async () => undefined,
+    stopMusic: async () => undefined,
+    currentMusicId: () => null,
+    playStinger: async () => undefined,
+    playSfx: async () => undefined,
+    playCry: async () => undefined,
+    playAmbience: async () => undefined,
+    stopAmbience: async () => undefined,
+    preloadSfx: async () => undefined,
+    dispose: () => undefined,
+  };
+  return audio;
+}
+
+interface MenuHarness extends UiHarness {
+  readonly game: GameContent;
+  readonly menu: MenuCatalog;
+  readonly facts: SaveContentFacts;
+  readonly audio: FakeAudio;
+}
+
+function menuFacts(): SaveContentFacts {
+  return testGameSaveFacts({ itemIds: menuTestItemIds() });
+}
+
+function menuGame(facts: SaveContentFacts): GameContent {
+  return testGameContent({}, { itemIds: facts.itemIds });
+}
+
+function baseSnapshot(
+  party: readonly ReturnType<typeof gameInstance>[],
+  boxed: readonly (readonly ReturnType<typeof gameInstance>[])[],
+): SaveSnapshotV1 {
+  const bag = {
+    items: [
+      { itemId: 'potion', quantity: 3 },
+      { itemId: 'poke-ball', quantity: 2 },
+      { itemId: 'x-attack', quantity: 1 },
+      { itemId: 'leftovers', quantity: 1 },
+      { itemId: 'super-potion', quantity: 1 },
+    ],
+    keyItems: [{ itemId: 'pokedex', quantity: 1 }],
+    tms: [],
+  };
+  return setSaveLocation(gameSnapshot({ party, boxes: boxed, bag }), {
+    zoneId: 'hearthplain',
+    subAreaId: 'starter-town',
+    anchorId: 'town-start',
+  });
+}
+
+async function renderMenuApp(options: {
+  readonly party?: readonly ReturnType<typeof gameInstance>[];
+  readonly boxed?: readonly (readonly ReturnType<typeof gameInstance>[])[];
+  readonly openPause?: boolean;
+  readonly seed?: boolean;
+} = {}): Promise<MenuHarness> {
+  const facts = menuFacts();
+  const game = menuGame(facts);
+  const menu = testMenuCatalog();
+  const audio = createFakeAudio();
+  const party = options.party ?? [
+    gameInstance(game, { id: 'mon-1', speciesId: 'species-a', currentHp: 5 }),
+    gameInstance(game, {
+      id: 'mon-2',
+      speciesId: 'species-b',
+      heldItemId: 'miracle-seed',
+      status: 'psn',
+    }),
+  ];
+  const boxed =
+    options.boxed ??
+    [[gameInstance(game, { id: 'boxed-1', speciesId: 'species-c' })]];
+  const snapshot = baseSnapshot(party, boxed);
+  const harness = await renderUiApp({
+    facts,
+    game,
+    menu,
+    audio,
+    world: testWorld().catalog,
+    validate: (candidate) => validateSaveSnapshot(candidate, facts),
+    beforeStart: (memory) => {
+      if (options.seed !== false) {
+        memory.stored.set('slot-1', [{ id: 'seed', snapshot }]);
+      }
+    },
+  });
+  if (options.seed !== false) {
+    harness.controller.dispatch({ type: 'slot.continue', slotId: 'slot-1' });
+    await waitFor(() =>
+      expect(harness.controller.store.getState().phase).toBe('overworld'),
+    );
+  }
+  if (options.openPause !== false && options.seed !== false) {
+    harness.controller.dispatch({ type: 'menu.open' });
+    await screen.findByRole('dialog', { name: 'Paused' });
+  }
+  return { ...harness, game, menu, facts, audio };
+}
+
+async function openScreen(
+  label: string,
+  heading: string,
+): Promise<HTMLElement> {
+  const dialog = screen.getByRole('dialog', { name: 'Paused' });
+  fireEvent.click(within(dialog).getByRole('button', { name: label }));
+  const screenDialog = await screen.findByRole('dialog', { name: heading });
+  return screenDialog;
+}
+
+describe('pause hub overlay', () => {
+  it('opens with the slice entries, disables pending tickets with reasons, and unwinds one level', async () => {
+    const harness = await renderMenuApp();
+    const dialog = screen.getByRole('dialog', { name: 'Paused' });
+    expect(document.activeElement).toBe(
+      within(dialog).getByRole('heading', { name: 'Paused' }),
+    );
+    for (const label of ['Party', 'Bag', 'Storage', 'Save', 'Settings', 'Exit to Title']) {
+      expect(within(dialog).getByRole('button', { name: label }).hasAttribute('disabled')).toBe(false);
+    }
+    for (const label of ['Map', 'Journal']) {
+      const button = within(dialog).getByRole('button', { name: label });
+      expect(button.hasAttribute('disabled')).toBe(true);
+      expect(button.getAttribute('aria-describedby')).not.toBeNull();
+    }
+    expect(within(dialog).getByRole('button', { name: 'Message Log' }).hasAttribute('disabled')).toBe(false);
+    expect(within(dialog).getAllByText('Not available in this slice yet.').length).toBeGreaterThanOrEqual(2);
+
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Party' }));
+    const party = await screen.findByRole('dialog', { name: 'Party' });
+    expect(document.activeElement).toBe(
+      within(party).getByRole('heading', { name: 'Party' }),
+    );
+    fireEvent.keyDown(document, { key: 'Escape' });
+    const paused = await screen.findByRole('dialog', { name: 'Paused' });
+    // Back restores focus to the pause entry that opened the screen.
+    expect(document.activeElement).toBe(
+      within(paused).getByRole('button', { name: 'Party' }),
+    );
+    fireEvent.keyDown(document, { key: 'Escape' });
+    await waitFor(() =>
+      expect(harness.controller.store.getState().screen).toBe('overworld'),
+    );
+    expect(screen.queryByRole('dialog', { name: 'Paused' })).toBeNull();
+  });
+
+  it('traps Tab focus inside the active menu', async () => {
+    await renderMenuApp();
+    const dialog = screen.getByRole('dialog', { name: 'Paused' });
+    const buttons = within(dialog)
+      .getAllByRole('button')
+      .filter((button) => !button.hasAttribute('disabled'));
+    const first = buttons[0]!;
+    const last = buttons[buttons.length - 1]!;
+    last.focus();
+    fireEvent.keyDown(document, { key: 'Tab' });
+    expect(document.activeElement).toBe(first);
+    first.focus();
+    fireEvent.keyDown(document, { key: 'Tab', shiftKey: true });
+    expect(document.activeElement).toBe(last);
+  });
+
+  it('refuses pause and save during a blocked beat and reports the reason', async () => {
+    const harness = await renderMenuApp({
+      openPause: false,
+      seed: false,
+    });
+    const state = harness.controller.store.getState();
+    harness.controller.dispatch({
+      type: 'internal.menuBlockers',
+      blockers: ['battle'],
+    });
+    const blocked = harness.controller.store.getState();
+    expect(selectPauseAvailability(blocked)).toEqual({
+      available: false,
+      reason: 'battle',
+    });
+    expect(selectSaveAvailability(blocked)).toEqual({
+      available: false,
+      reason: 'battle',
+    });
+    harness.controller.dispatch({ type: 'menu.open' });
+    expect(harness.controller.store.getState().screen).toBe(
+      screenName(state),
+    );
+    harness.controller.dispatch({
+      type: 'internal.menuBlockers',
+      blockers: [],
+    });
+    harness.controller.dispatch({
+      type: 'internal.menuFeatures',
+      features: { map: true, journal: true, messageLog: true },
+    });
+    const featureState = harness.controller.store.getState();
+    expect(selectPauseEntries(featureState).find((e) => e.id === 'map')?.available).toBe(false);
+    expect(selectPauseEntries(featureState).find((e) => e.id === 'journal')?.available).toBe(false);
+  });
+});
+
+function screenName(state: { screen: string }): string {
+  return state.screen;
+}
+
+describe('Party screen', () => {
+  it('shows six slots, the summary, moves with PP, and item/held-item/forget actions', async () => {
+    const harness = await renderMenuApp();
+    const dialog = await openScreen('Party', 'Party');
+    expect(dialog.querySelectorAll('.pw-mon')).toHaveLength(6);
+    expect(within(dialog).getAllByText('Empty slot')).toHaveLength(4);
+    const mon = dialog.querySelector('[data-instance-id="mon-1"]') as HTMLElement;
+    expect(within(mon).getByText('Species A')).toBeTruthy();
+    expect(within(mon).getByText('Ability A')).toBeTruthy();
+    expect(within(mon).getByText('Adamant')).toBeTruthy();
+    expect(within(mon).getAllByText(/PP$/).length).toBeGreaterThan(0);
+    expect(within(mon).queryByRole('button', { name: /Release/ })).toBeNull();
+
+    fireEvent.click(within(mon).getByRole('button', { name: 'Use item' }));
+    fireEvent.click(within(mon).getByRole('button', { name: 'Use Potion' }));
+    await waitFor(() => {
+      const state = harness.controller.store.getState();
+      expect(state.save?.party.instances[0]?.currentHp).toBe(21);
+      expect(state.save?.bag.items.find((s) => s.itemId === 'potion')?.quantity).toBe(2);
+    });
+    expect(screen.getByText('Item used.')).toBeTruthy();
+
+    fireEvent.click(within(mon).getByRole('button', { name: 'Give item' }));
+    fireEvent.click(within(mon).getByRole('button', { name: 'Give Leftovers' }));
+    await waitFor(() => {
+      const state = harness.controller.store.getState();
+      expect(state.save?.party.instances[0]?.heldItemId).toBe('leftovers');
+      expect(state.save?.bag.items.some((s) => s.itemId === 'leftovers')).toBe(false);
+    });
+
+    const second = dialog.querySelector('[data-instance-id="mon-2"]') as HTMLElement;
+    fireEvent.click(within(second).getByRole('button', { name: 'Take item' }));
+    await waitFor(() => {
+      const state = harness.controller.store.getState();
+      expect(state.save?.party.instances[1]?.heldItemId).toBeNull();
+      expect(state.save?.bag.items.find((s) => s.itemId === 'miracle-seed')?.quantity).toBe(1);
+    });
+
+    const movesBefore = harness.controller.store.getState().save!.party.instances[0]!.moves.length;
+    const forgetButtons = within(mon).getAllByRole('button', { name: /^Forget Move/ });
+    fireEvent.click(forgetButtons[0]!);
+    expect(within(mon).getByRole('alertdialog')).toBeTruthy();
+    fireEvent.click(within(mon).getByRole('button', { name: 'Forget move' }));
+    await waitFor(() =>
+      expect(
+        harness.controller.store.getState().save!.party.instances[0]!.moves.length,
+      ).toBe(movesBefore - 1),
+    );
+  });
+});
+
+describe('Bag screen', () => {
+  it('lists the slice pockets and supports use, give, and toss with disabled reasons', async () => {
+    const harness = await renderMenuApp();
+    const dialog = await openScreen('Bag', 'Bag');
+    for (const heading of ['Medicine', 'Balls', 'Items', 'Key items']) {
+      expect(within(dialog).getByRole('heading', { name: heading })).toBeTruthy();
+    }
+    const keyRow = dialog.querySelector('[data-item-id="pokedex"]') as HTMLElement;
+    const keyUse = within(keyRow).getByRole('button', { name: 'Use' });
+    expect(keyUse.hasAttribute('disabled')).toBe(true);
+    expect(within(keyRow).getByRole('button', { name: 'Give' }).hasAttribute('disabled')).toBe(true);
+    expect(within(keyRow).getByRole('button', { name: 'Toss' }).hasAttribute('disabled')).toBe(true);
+    expect(within(keyRow).getAllByText('Key items cannot be used, given, or tossed here.')).toHaveLength(3);
+
+    const attackRow = dialog.querySelector('[data-item-id="x-attack"]') as HTMLElement;
+    expect(within(attackRow).getByRole('button', { name: 'Use' }).hasAttribute('disabled')).toBe(true);
+    expect(within(attackRow).getByText('This item has no effect outside battle.')).toBeTruthy();
+    const ballRow = dialog.querySelector('[data-item-id="poke-ball"]') as HTMLElement;
+    expect(within(ballRow).getByRole('button', { name: 'Use' }).hasAttribute('disabled')).toBe(true);
+    expect(within(ballRow).getByText('Use this ball in battle.')).toBeTruthy();
+
+    const potionRow = dialog.querySelector('[data-item-id="potion"]') as HTMLElement;
+    fireEvent.click(within(potionRow).getByRole('button', { name: 'Use' }));
+    const useTray = within(potionRow).getByLabelText('Use Potion on');
+    fireEvent.click(within(useTray).getByRole('button', { name: 'Species A' }));
+    await waitFor(() =>
+      expect(
+        harness.controller.store.getState().save!.party.instances[0]!.currentHp,
+      ).toBe(21),
+    );
+
+    fireEvent.click(within(potionRow).getByRole('button', { name: 'Toss' }));
+    const tossTray = within(potionRow).getByRole('alertdialog');
+    fireEvent.change(within(tossTray).getByLabelText('Toss quantity for Potion'), {
+      target: { value: '2' },
+    });
+    fireEvent.click(within(tossTray).getByRole('button', { name: 'Confirm toss' }));
+    await waitFor(() =>
+      expect(
+        harness.controller.store
+          .getState()
+          .save!.bag.items.find((s) => s.itemId === 'potion'),
+      ).toBeUndefined(),
+    );
+
+    const leftoversRow = dialog.querySelector('[data-item-id="leftovers"]') as HTMLElement;
+    fireEvent.click(within(leftoversRow).getByRole('button', { name: 'Give' }));
+    const giveTray = within(leftoversRow).getByLabelText('Give Leftovers to');
+    fireEvent.click(within(giveTray).getByRole('button', { name: 'Species A' }));
+    await waitFor(() =>
+      expect(
+        harness.controller.store.getState().save!.party.instances[0]!.heldItemId,
+      ).toBe('leftovers'),
+    );
+  });
+});
+
+describe('Storage screen', () => {
+  it('supports deposit, withdraw, move, new box, and summaries', async () => {
+    const harness = await renderMenuApp();
+    const dialog = await openScreen('Storage', 'Storage');
+    const mon = dialog.querySelector('[data-instance-id="mon-1"]') as HTMLElement;
+    fireEvent.click(within(mon).getByRole('button', { name: 'Deposit Species A' }));
+    await waitFor(() => {
+      const save = harness.controller.store.getState().save!;
+      expect(save.party.instances).toHaveLength(1);
+      expect(save.boxes.boxes[0]!.instances).toHaveLength(2);
+    });
+
+    fireEvent.click(within(dialog).getByRole('button', { name: 'New box' }));
+    await waitFor(() =>
+      expect(harness.controller.store.getState().save!.boxes.boxes).toHaveLength(2),
+    );
+
+    const boxed = dialog.querySelector('[data-instance-id="boxed-1"]') as HTMLElement;
+    expect(within(boxed).getByText('Summary')).toBeTruthy();
+    fireEvent.click(within(boxed).getByRole('button', { name: 'Move to Box 2' }));
+    await waitFor(() => {
+      const boxes = harness.controller.store.getState().save!.boxes.boxes;
+      expect(boxes[1]!.instances.map((i) => i.id)).toEqual(['boxed-1']);
+      expect(boxes[0]!.instances.some((i) => i.id === 'boxed-1')).toBe(false);
+    });
+
+    const withdraw = screen.getByRole('button', { name: 'Withdraw Species C' });
+    fireEvent.click(withdraw);
+    await waitFor(() => {
+      const save = harness.controller.store.getState().save!;
+      expect(save.party.instances.map((i) => i.id)).toContain('boxed-1');
+    });
+  });
+
+  it('refuses withdraw with a full party and explains why', async () => {
+    const facts = menuFacts();
+    const game = menuGame(facts);
+    const party = ['mon-1', 'mon-2', 'mon-3', 'mon-4', 'mon-5', 'mon-6'].map((id) =>
+      gameInstance(game, { id, speciesId: 'species-a' }),
+    );
+    const harness = await renderMenuApp({ party, openPause: false });
+    harness.controller.dispatch({ type: 'menu.open' });
+    await screen.findByRole('dialog', { name: 'Paused' });
+    const dialog = await openScreen('Storage', 'Storage');
+    const withdraw = within(dialog).getByRole('button', { name: 'Withdraw Species C' });
+    expect(withdraw.hasAttribute('disabled')).toBe(true);
+    expect(within(dialog).getByText('The party is full. Deposit a party Pokémon first.')).toBeTruthy();
+  });
+});
+
+describe('Settings screen', () => {
+  it('shows the accepted audio defaults, consumes the audio port, and persists device settings', async () => {
+    const harness = await renderMenuApp({ seed: false });
+    const settingsButton = screen.getByRole('button', { name: 'Settings' });
+    settingsButton.focus();
+    fireEvent.click(settingsButton);
+    const dialog = await screen.findByRole('dialog', { name: 'Settings' });
+    const music = within(dialog).getByLabelText('Music') as HTMLInputElement;
+    const sfx = within(dialog).getByLabelText('SFX') as HTMLInputElement;
+    const cries = within(dialog).getByLabelText('Pokémon Cries') as HTMLInputElement;
+    expect(music.value).toBe('70');
+    expect(sfx.value).toBe('80');
+    expect(cries.value).toBe('70');
+    expect((within(dialog).getByLabelText('Mute all audio') as HTMLInputElement).checked).toBe(false);
+
+    fireEvent.change(music, { target: { value: '40' } });
+    fireEvent.click(within(dialog).getByLabelText('Mute all audio'));
+    await waitFor(() => {
+      expect(harness.controller.store.getState().deviceSettings.audio).toEqual({
+        music: 0.4,
+        sfx: 0.8,
+        cries: 0.7,
+        muted: true,
+      });
+    });
+    expect(harness.audio.mix).toEqual({
+      music: 0.4,
+      sfx: 0.8,
+      cries: 0.7,
+      muted: true,
+    });
+    await waitFor(async () => {
+      const stored = await harness.memory.service.readDeviceSettings();
+      expect(stored.audio).toEqual({
+        music: 0.4,
+        sfx: 0.8,
+        cries: 0.7,
+        muted: true,
+      });
+    });
+    expect(JSON.stringify(harness.controller.store.getState().save)).not.toContain('audio');
+
+    fireEvent.keyDown(document, { key: 'Escape' });
+    await waitFor(() =>
+      expect(screen.queryByRole('dialog', { name: 'Settings' })).toBeNull(),
+    );
+    expect(document.activeElement).toBe(
+      screen.getByRole('button', { name: 'Settings' }),
+    );
+  });
+
+  it('is reachable from the pause hub and unwinds back to the pause hub', async () => {
+    await renderMenuApp();
+    const dialog = await openScreen('Settings', 'Settings');
+    expect(within(dialog).getByRole('heading', { name: 'Settings' })).toBeTruthy();
+    fireEvent.keyDown(document, { key: 'Escape' });
+    await screen.findByRole('dialog', { name: 'Paused' });
+  });
+});
+
+describe('Save screen and exit', () => {
+  it('saves now, exports, reports status, and exits without saving', async () => {
+    const harness = await renderMenuApp();
+    const dialog = await openScreen('Save', 'Save');
+    const writesBefore = harness.memory.stored.get('slot-1')!.length;
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Save Now' }));
+    await waitFor(() => {
+      expect(harness.controller.store.getState().saveStatus).toBe('saved');
+      expect(harness.memory.stored.get('slot-1')!.length).toBe(writesBefore + 1);
+    });
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Export' }));
+    await waitFor(() => expect(harness.downloads).toHaveLength(1));
+    expect(harness.downloads[0]!.filename).toBe('pokeworld-save-slot-1.json');
+
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Exit to Title' }));
+    const exit = await screen.findByRole('dialog', { name: 'Exit to Title' });
+    fireEvent.click(within(exit).getByRole('button', { name: 'Exit without saving' }));
+    await screen.findByRole('heading', { name: 'PokéWorld' });
+    expect(harness.controller.store.getState().phase).toBe('title');
+  });
+
+  it('reports a failed save truthfully and retries the pending write', async () => {
+    const harness = await renderMenuApp();
+    const dialog = await openScreen('Save', 'Save');
+    harness.memory.faults.writeFailure = 'quota';
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Save Now' }));
+    await waitFor(() =>
+      expect(harness.controller.store.getState().saveStatus).toBe('failed'),
+    );
+    expect(
+      screen.getByText('Save failed: storage is full. Your progress was not saved.'),
+    ).toBeTruthy();
+    expect(within(dialog).getByRole('button', { name: 'Retry save' })).toBeTruthy();
+    harness.memory.faults.writeFailure = null;
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Retry save' }));
+    await waitFor(() =>
+      expect(harness.controller.store.getState().saveStatus).toBe('saved'),
+    );
+  });
+
+  it('Save & Exit writes the journey before returning to the title', async () => {
+    const harness = await renderMenuApp();
+    const dialog = await openScreen('Save', 'Save');
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Exit to Title' }));
+    const exit = await screen.findByRole('dialog', { name: 'Exit to Title' });
+    const writesBefore = harness.memory.stored.get('slot-1')!.length;
+    fireEvent.click(within(exit).getByRole('button', { name: 'Save & Exit' }));
+    await screen.findByRole('heading', { name: 'PokéWorld' });
+    expect(harness.memory.stored.get('slot-1')!.length).toBe(writesBefore + 1);
+    expect(harness.controller.store.getState().phase).toBe('title');
+  });
+
+  it('does not silently save menu changes when exiting without saving', async () => {
+    const harness = await renderMenuApp();
+    const party = await openScreen('Party', 'Party');
+    const mon = party.querySelector('[data-instance-id="mon-1"]') as HTMLElement;
+    fireEvent.click(within(mon).getByRole('button', { name: 'Use item' }));
+    fireEvent.click(within(mon).getByRole('button', { name: 'Use Potion' }));
+    await waitFor(() =>
+      expect(harness.controller.store.getState().save!.party.instances[0]!.currentHp).toBe(21),
+    );
+    fireEvent.keyDown(document, { key: 'Escape' });
+    await screen.findByRole('dialog', { name: 'Paused' });
+    fireEvent.click(screen.getByRole('button', { name: 'Exit to Title' }));
+    const exit = await screen.findByRole('dialog', { name: 'Exit to Title' });
+    fireEvent.click(within(exit).getByRole('button', { name: 'Exit without saving' }));
+    await screen.findByRole('heading', { name: 'PokéWorld' });
+    harness.controller.dispatch({ type: 'slot.continue', slotId: 'slot-1' });
+    await waitFor(() =>
+      expect(harness.controller.store.getState().phase).toBe('overworld'),
+    );
+    const save = harness.controller.store.getState().save!;
+    expect(save.party.instances[0]!.currentHp).toBe(5);
+    expect(save.bag.items.find((s) => s.itemId === 'potion')?.quantity).toBe(3);
+  });
+});

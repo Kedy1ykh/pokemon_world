@@ -1,12 +1,44 @@
 import { useEffect, useRef, type ReactElement } from 'react';
-import type { AppCommand, AppState } from '@pokeworld/application';
+import type {
+  AppCommand,
+  AppState,
+  MessageLogView,
+} from '@pokeworld/application';
 import { selectMessageLog } from '@pokeworld/application';
 import { useFocusTrap } from './focus';
+import { MenuFrame } from './menu-frame';
 import { UI_STRINGS } from './strings';
 
 export interface MessageLogOverlayProps {
   readonly state: AppState;
   readonly dispatch: (command: AppCommand) => void;
+}
+
+function MessageLogEntries({ view }: { view: MessageLogView }): ReactElement {
+  const listRef = useRef<HTMLOListElement>(null);
+  useEffect(() => {
+    const list = listRef.current;
+    if (list !== null) list.scrollTop = list.scrollHeight;
+  }, [view.entries.length]);
+  if (view.entries.length === 0) {
+    return <p className="pw-hint">{UI_STRINGS.messageLog.empty}</p>;
+  }
+  return (
+    <ol className="pw-message-log-list" ref={listRef}>
+      {view.entries.map((entry) => (
+        <li
+          key={entry.id}
+          data-message-kind={entry.kind}
+          data-message-id={entry.id}
+        >
+          <span className="pw-message-log-speaker">
+            {entry.label ?? UI_STRINGS.messageLog.narration}
+          </span>
+          <span className="pw-message-log-text">{entry.text}</span>
+        </li>
+      ))}
+    </ol>
+  );
 }
 
 /**
@@ -21,19 +53,12 @@ export function MessageLogOverlay({
   const view = selectMessageLog(state);
   const dialogRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const listRef = useRef<HTMLOListElement>(null);
 
   useFocusTrap(dialogRef, {
     active: view.open,
     onEscape: () => dispatch({ type: 'messageLog.close' }),
     initialFocus: () => headingRef.current,
   });
-
-  useEffect(() => {
-    if (!view.open) return;
-    const list = listRef.current;
-    if (list !== null) list.scrollTop = list.scrollHeight;
-  }, [view.open, view.entries.length]);
 
   if (!view.open) return null;
 
@@ -50,24 +75,7 @@ export function MessageLogOverlay({
         <h1 id="pw-message-log-heading" ref={headingRef} tabIndex={-1}>
           {UI_STRINGS.messageLog.heading}
         </h1>
-        {view.entries.length === 0 ? (
-          <p className="pw-hint">{UI_STRINGS.messageLog.empty}</p>
-        ) : (
-          <ol className="pw-message-log-list" ref={listRef}>
-            {view.entries.map((entry) => (
-              <li
-                key={entry.id}
-                data-message-kind={entry.kind}
-                data-message-id={entry.id}
-              >
-                <span className="pw-message-log-speaker">
-                  {entry.label ?? UI_STRINGS.messageLog.narration}
-                </span>
-                <span className="pw-message-log-text">{entry.text}</span>
-              </li>
-            ))}
-          </ol>
-        )}
+        <MessageLogEntries view={view} />
         <div className="pw-dialog-actions">
           <button
             type="button"
@@ -79,5 +87,25 @@ export function MessageLogOverlay({
         </div>
       </div>
     </div>
+  );
+}
+
+/**
+ * The pause hub's Message Log screen. It is pushed onto the #80 menu stack so
+ * Escape unwinds back to the pause hub and focus restoration is shared.
+ */
+export function MessageLogScreen({
+  state,
+  dispatch,
+}: MessageLogOverlayProps): ReactElement {
+  const view = selectMessageLog(state);
+  return (
+    <MenuFrame
+      screen="message-log"
+      heading={UI_STRINGS.messageLog.heading}
+      dispatch={dispatch}
+    >
+      <MessageLogEntries view={view} />
+    </MenuFrame>
   );
 }

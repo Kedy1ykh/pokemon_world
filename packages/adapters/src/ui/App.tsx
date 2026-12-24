@@ -1,14 +1,20 @@
 import { useSyncExternalStore, type ReactElement } from 'react';
-import type {
-  AppCommand,
-  AppState,
-  StarterCatalog,
-  Store,
-  WorldCatalog,
+import {
+  isMenuScreen,
+  type AppCommand,
+  type AppState,
+  type MenuScreen,
+  type StarterCatalog,
+  type Store,
+  type WorldCatalog,
+  type MenuCatalog,
 } from '@pokeworld/application';
+import type { GameContent } from '@pokeworld/core';
+import { BagScreen } from './bag';
+import { FutureMenuScreen } from './future-menu';
 import { HandoffScreen } from './handoff';
 import { DialogueBox } from './dialogue';
-import { MessageLogOverlay } from './message-log';
+import { MessageLogOverlay, MessageLogScreen } from './message-log';
 import { NameEntryScreen } from './name-entry';
 import {
   ConfirmDeleteScreen,
@@ -16,9 +22,14 @@ import {
   ImportScreen,
   RecoveryScreen,
 } from './overlays';
+import { PauseScreen } from './pause';
+import { PartyScreen } from './party';
 import { StatusMessages } from './parts';
 import { SaveListScreen } from './save-list';
+import { ExitToTitleScreen, SaveScreen } from './save-menu';
+import { SettingsScreen } from './settings';
 import { StarterSelectScreen } from './starter-select';
+import { StorageScreen } from './storage';
 import { TitleScreen } from './title';
 import { OverworldView } from './world-view';
 
@@ -28,9 +39,18 @@ export interface AppProps {
   readonly dispatch: (command: AppCommand) => void;
   readonly catalog: StarterCatalog;
   readonly world?: WorldCatalog;
+  /** Content rules for the pause menus (item use, summaries). */
+  readonly game?: GameContent;
+  /** Display facts for the pause menus (item/ability names, sprites). */
+  readonly menu?: MenuCatalog;
 }
 
-type BaseScreen = 'title' | 'save-list' | 'starter-select' | 'handoff' | 'overworld';
+type BaseScreen =
+  | 'title'
+  | 'save-list'
+  | 'starter-select'
+  | 'handoff'
+  | 'overworld';
 type OverlayScreen =
   | 'name-entry'
   | 'confirm-overwrite'
@@ -51,8 +71,8 @@ function overlayFor(screen: AppState['screen']): OverlayScreen | null {
   }
 }
 
-function baseFor(screen: AppState['screen']): BaseScreen {
-  switch (screen) {
+function baseFor(state: AppState): BaseScreen {
+  switch (state.screen) {
     case 'title':
       return 'title';
     case 'starter-select':
@@ -61,23 +81,37 @@ function baseFor(screen: AppState['screen']): BaseScreen {
       return 'handoff';
     case 'overworld':
       return 'overworld';
+    case 'save-list':
+      return 'save-list';
     default:
+      // Menu screens are overlays above whichever base opened them: the
+      // overworld for the pause hub, the title for its Settings entry.
+      if (isMenuScreen(state.screen)) {
+        return state.phase === 'overworld' ? 'overworld' : 'title';
+      }
       return 'save-list';
   }
 }
 
+function menuOverlayFor(
+  state: AppState,
+): MenuScreen | null {
+  return isMenuScreen(state.screen) ? state.screen : null;
+}
+
 /**
- * Root DOM overlay tree for the title, save list, and new-game flow. The
- * underlying save list stays mounted under a dialog so closing it can restore
- * focus to the button that opened it; the base is hidden from assistive tech
- * while the dialog is active. The Phaser canvas (later tickets) sits behind
- * this tree.
+ * Root DOM overlay tree. The world (or title/save list) stays mounted under
+ * the pause hub so Escape can unwind one level and focus returns to where it
+ * was; the underlying surface is hidden from assistive tech while a dialog
+ * owns the screen.
  */
 export function App({
   store,
   dispatch,
   catalog,
   world,
+  game,
+  menu,
 }: AppProps): ReactElement {
   const state = useSyncExternalStore(
     store.subscribe,
@@ -85,14 +119,18 @@ export function App({
     store.getState,
   );
   const overlay = overlayFor(state.screen);
-  const base = baseFor(state.screen);
+  const menuScreen = menuOverlayFor(state);
+  const base = baseFor(state);
+  const modalOpen = overlay !== null || menuScreen !== null;
   const modalSurface =
-    overlay !== null || state.dialogue !== null || state.messageLog.open;
+    modalOpen || state.dialogue !== null || state.messageLog.open;
+  const menuProps = { state, dispatch, catalog, ...(game === undefined ? {} : { game }), ...(menu === undefined ? {} : { menu }) };
   return (
     <main
       className={`pw-app pw-app--${base}`}
       data-screen={state.screen}
       data-phase={state.phase}
+      data-menu-open={menuScreen !== null ? 'true' : undefined}
     >
       <div
         className="pw-base"
@@ -102,7 +140,7 @@ export function App({
           <TitleScreen
             state={state}
             dispatch={dispatch}
-            active={overlay === null}
+            active={!modalOpen}
           />
         )}
         {base === 'save-list' && (
@@ -110,7 +148,7 @@ export function App({
             state={state}
             dispatch={dispatch}
             catalog={catalog}
-            active={overlay === null}
+            active={!modalOpen}
           />
         )}
         {base === 'starter-select' && (
@@ -158,6 +196,19 @@ export function App({
       )}
       {overlay === 'recovery' && (
         <RecoveryScreen state={state} dispatch={dispatch} />
+      )}
+      {menuScreen === 'pause' && <PauseScreen {...menuProps} />}
+      {menuScreen === 'party' && <PartyScreen {...menuProps} />}
+      {menuScreen === 'bag' && <BagScreen {...menuProps} />}
+      {menuScreen === 'storage' && <StorageScreen {...menuProps} />}
+      {menuScreen === 'save-menu' && <SaveScreen {...menuProps} />}
+      {menuScreen === 'exit-to-title' && <ExitToTitleScreen {...menuProps} />}
+      {menuScreen === 'settings' && <SettingsScreen {...menuProps} />}
+      {menuScreen === 'message-log' && (
+        <MessageLogScreen state={state} dispatch={dispatch} />
+      )}
+      {(menuScreen === 'map' || menuScreen === 'journal') && (
+        <FutureMenuScreen {...menuProps} screen={menuScreen} />
       )}
       <MessageLogOverlay state={state} dispatch={dispatch} />
       <StatusMessages state={state} />

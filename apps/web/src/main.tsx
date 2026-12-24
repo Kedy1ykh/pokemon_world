@@ -12,12 +12,18 @@ import {
   createAppController,
   findNpcMapIndex,
   loadDialogueCatalog,
+  loadGameplayContent,
+  loadMenuCatalog,
   loadSaveContentFacts,
   loadStarterCatalog,
   loadWorldCatalog,
 } from '@pokeworld/application';
 import { validateSaveSnapshot } from '@pokeworld/core';
-import { installShellAudio, loadShellContent } from './audio-shell';
+import {
+  installShellAudio,
+  loadShellContent,
+  shellAudio,
+} from './audio-shell';
 import './styles.css';
 
 const rootElement = document.getElementById('app');
@@ -26,18 +32,25 @@ const root = createRoot(rootElement);
 root.render(<p className="pw-loading">{UI_STRINGS.loading}</p>);
 
 void (async () => {
-  // The #70 audio shell unlocks on the first gesture and owns title music.
+  // The #70 audio shell unlocks on the first gesture and owns title music;
+  // the #80 menus consume the same AudioService port for the device mix.
   installShellAudio();
   const contentBase = new URL('content/', document.baseURI);
   const session = await loadShellContent();
-  const [facts, catalog, world, dialogue] = await Promise.all([
-    loadSaveContentFacts(session),
-    loadStarterCatalog(session, {
-      resolveAssetUrl: (file) => new URL(`assets/${file}`, contentBase).href,
-    }),
-    loadWorldCatalog(session),
-    loadDialogueCatalog(session),
-  ]);
+  const [audio, facts, catalog, world, game, menu, dialogue] =
+    await Promise.all([
+      shellAudio(),
+      loadSaveContentFacts(session),
+      loadStarterCatalog(session, {
+        resolveAssetUrl: (file) => new URL(`assets/${file}`, contentBase).href,
+      }),
+      loadWorldCatalog(session),
+      loadGameplayContent(session),
+      loadMenuCatalog(session, {
+        resolveAssetUrl: (file) => new URL(`assets/${file}`, contentBase).href,
+      }),
+      loadDialogueCatalog(session),
+    ]);
   // The handoff happens wherever the core cast's Archivist is placed. The
   // script id and destination come from content, not a slice-only code path.
   const archivist = await dialogue.getCastEntry('archivist');
@@ -70,6 +83,15 @@ void (async () => {
     world,
     dialogue,
     ...(handoff === undefined ? {} : { handoff }),
+    game,
+    audio,
+  });
+  // The accepted #25 best-effort tab-hidden write uses the shared controller
+  // autosave path; it never adds a new trigger.
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') {
+      controller.triggerAutosave('tab-hidden');
+    }
   });
   root.render(
     <App
@@ -77,6 +99,8 @@ void (async () => {
       dispatch={controller.dispatch}
       catalog={catalog}
       world={world}
+      game={game}
+      menu={menu}
     />,
   );
 })().catch((error: unknown) => {

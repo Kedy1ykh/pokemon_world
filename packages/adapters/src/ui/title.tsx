@@ -11,12 +11,17 @@ export function TitleScreen({
   const containerRef = useRef<HTMLElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const playRef = useRef<HTMLButtonElement>(null);
+  const settingsRef = useRef<HTMLButtonElement>(null);
   useFocusTrap(containerRef, {
     active,
-    initialFocus: () =>
-      playRef.current !== null && !playRef.current.disabled
+    initialFocus: () => {
+      if (state.menuReturnFocus === 'settings') {
+        return settingsRef.current ?? headingRef.current;
+      }
+      return playRef.current !== null && !playRef.current.disabled
         ? playRef.current
-        : headingRef.current,
+        : headingRef.current;
+    },
   });
   return (
     <section
@@ -40,16 +45,16 @@ export function TitleScreen({
           {UI_STRINGS.title.play}
         </button>
         <button
+          ref={settingsRef}
           type="button"
-          disabled
-          aria-describedby="pw-settings-pending"
+          disabled={state.busy}
+          onClick={() =>
+            dispatch({ type: 'menu.openScreen', screen: 'settings' })
+          }
         >
           {UI_STRINGS.title.settings}
         </button>
       </div>
-      <p id="pw-settings-pending" className="pw-hint">
-        {UI_STRINGS.title.settingsPending}
-      </p>
       {!state.slotsLoaded && (
         <p role="status" className="pw-hint">
           {UI_STRINGS.title.loadingSaves}

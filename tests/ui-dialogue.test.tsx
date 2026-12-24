@@ -11,7 +11,7 @@ import {
   createDefaultDeviceSettings,
   type DialogueSettings,
 } from '@pokeworld/application';
-import type { DialogueScript } from '@pokeworld/core';
+import { setSaveLocation, type DialogueScript } from '@pokeworld/core';
 import { renderUiApp, type UiHarness } from './support/ui-harness';
 import {
   TEST_HANDOFF_CONFIG,
@@ -287,5 +287,54 @@ describe('dialogue box', () => {
       '[data-dialogue-text]',
     ) as HTMLElement;
     await waitFor(() => expect(text.textContent).toBe(longLine));
+  });
+
+  it('opens the message log from the pause footer, shows system labels, and returns to the pause hub', async () => {
+    const harness = await renderUiApp({
+      world: testWorld().catalog,
+      beforeStart: (memory) => {
+        memory.stored.set('slot-1', [
+          {
+            id: 'seed',
+            snapshot: setSaveLocation(testCommittedSnapshot('Ash'), {
+              zoneId: 'hearthplain',
+              subAreaId: 'starter-town',
+              anchorId: 'town-start',
+            }),
+          },
+        ]);
+      },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+    await screen.findByRole('heading', { name: 'Saves' });
+    const card = harness.container.querySelector(
+      '[data-slot-id="slot-1"]',
+    ) as HTMLElement;
+    fireEvent.click(within(card).getByRole('button', { name: 'Continue' }));
+    await waitFor(() => {
+      const state = harness.controller.store.getState();
+      expect(state.phase).toBe('overworld');
+      expect(state.world).not.toBeNull();
+      expect(state.busy).toBe(false);
+    });
+    harness.controller.dispatch({
+      type: 'messageLog.append',
+      kind: 'system',
+      text: 'Opened from the pause footer.',
+    });
+    harness.controller.dispatch({ type: 'menu.open' });
+    const paused = await screen.findByRole('dialog', { name: 'Paused' });
+    fireEvent.click(
+      within(paused).getByRole('button', { name: 'Message Log' }),
+    );
+    const log = await screen.findByRole('dialog', { name: 'Message Log' });
+    expect(within(log).getByText('Opened from the pause footer.')).toBeTruthy();
+    expect(within(log).getByText('System')).toBeTruthy();
+    fireEvent.keyDown(document, { key: 'Escape' });
+    await screen.findByRole('dialog', { name: 'Paused' });
+    expect(
+      screen.queryByRole('dialog', { name: 'Message Log' }),
+    ).toBeNull();
+    harness.controller.dispose();
   });
 });

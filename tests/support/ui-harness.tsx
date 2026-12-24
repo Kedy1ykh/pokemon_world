@@ -2,14 +2,18 @@ import { render } from '@testing-library/react';
 import { App } from '@pokeworld/adapters/browser';
 import {
   createAppController,
+  type AudioService,
   type AppController,
   type DialogueCatalog,
+  type MenuCatalog,
   type StarterHandoffConfig,
   type StarterCatalog,
   type WorldCatalog,
 } from '@pokeworld/application';
 import {
   validateSaveSnapshot,
+  type GameContent,
+  type SaveContentFacts,
   type SaveSnapshotV1,
   type ValidationIssue,
 } from '@pokeworld/core';
@@ -39,16 +43,25 @@ export interface RenderUiOptions {
     memory: MemorySaveServiceHandle,
   ) => Promise<void> | void;
   readonly catalog?: StarterCatalog;
+  readonly facts?: SaveContentFacts;
   readonly dialogue?: DialogueCatalog;
   readonly handoff?: StarterHandoffConfig;
+  /** Menu rules for the app state; tests that open pause menus pass this. */
+  readonly game?: GameContent;
+  readonly menu?: MenuCatalog;
+  /** The device audio port injected for Settings flows. */
+  readonly audio?: AudioService;
+  /** Controller world catalog; the App itself gets none unless requested. */
   readonly world?: WorldCatalog;
+  /** Pass the world to App (boots Phaser) instead of only to the controller. */
+  readonly renderWorld?: WorldCatalog;
 }
 
 /** Render the real application controller and DOM tree against a memory save port. */
 export async function renderUiApp(
   options: RenderUiOptions = {},
 ): Promise<UiHarness> {
-  const facts = testSaveFacts();
+  const facts = options.facts ?? testSaveFacts();
   const catalog = options.catalog ?? testStarterCatalog();
   const memory = createMemorySaveService({
     validate:
@@ -67,9 +80,11 @@ export async function renderUiApp(
     random: zeroRandom(),
     ids: { next: (prefix) => `${prefix}-${++counter}` },
     download: (file) => downloads.push(file),
-    ...(options.world === undefined ? {} : { world: options.world }),
     ...(options.dialogue === undefined ? {} : { dialogue: options.dialogue }),
     ...(options.handoff === undefined ? {} : { handoff: options.handoff }),
+    ...(options.game === undefined ? {} : { game: options.game }),
+    ...(options.audio === undefined ? {} : { audio: options.audio }),
+    ...(options.world === undefined ? {} : { world: options.world }),
   });
   await controller.ready;
   const view = render(
@@ -77,7 +92,9 @@ export async function renderUiApp(
       store={controller.store}
       dispatch={controller.dispatch}
       catalog={catalog}
-      {...(options.world === undefined ? {} : { world: options.world })}
+      {...(options.game === undefined ? {} : { game: options.game })}
+      {...(options.menu === undefined ? {} : { menu: options.menu })}
+      {...(options.renderWorld === undefined ? {} : { world: options.renderWorld })}
     />,
   );
   return {
