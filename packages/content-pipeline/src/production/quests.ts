@@ -60,6 +60,8 @@ export interface QuestReferenceCatalog {
   legendaryMythicalSpecies?: ReadonlySet<string>;
   supportingCastStateKeys?: ReadonlyMap<string, readonly string[]>;
   supportingCastCount?: number;
+  /** The M1 gate requires one cast entry to own the new-game handoff. */
+  requireHandoff?: boolean;
 }
 
 export interface QuestCorpusExpectations {
@@ -736,6 +738,47 @@ function validateQuestCorpusSemantics(
         `Unknown dialogue script "${entry.scriptId}".`,
         'script id',
         entry.scriptId,
+      );
+    }
+  }
+
+  const handoffEntries = corpus.castOrder.filter((entry) => entry.handoff === true);
+  if (references.requireHandoff === true && handoffEntries.length === 0) {
+    report(
+      'QST-ID',
+      'cast.json',
+      'The slice handoff needs one cast entry marked "handoff": true.',
+      'one handoff cast entry',
+      0,
+    );
+  }
+  if (handoffEntries.length > 1) {
+    report(
+      'QST-ID',
+      'cast.json',
+      'At most one cast entry may be the handoff.',
+      'at most one handoff cast entry',
+      handoffEntries.length,
+    );
+  }
+  for (const entry of handoffEntries) {
+    const location = `cast.json.cast[${castIndexById.get(entry.id)}]`;
+    if (entry.kind !== 'core') {
+      report(
+        'QST-ID',
+        `${location}.handoff`,
+        `Handoff cast "${entry.id}" must be a core cast entry.`,
+        'core',
+        entry.kind,
+      );
+    }
+    if (entry.scriptId === undefined) {
+      report(
+        'QST-ID',
+        `${location}.scriptId`,
+        `Handoff cast "${entry.id}" must reference its handoff script.`,
+        'script id',
+        undefined,
       );
     }
   }

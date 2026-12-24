@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { assetIdSchema } from '../../assets/manifest';
 import { speciesIdSchema } from './species';
 
 export const ZONE_FAMILY_ID = 'zones' as const;
@@ -67,6 +68,11 @@ export const zoneRecordSchema = z.strictObject({
   habitats: uniqueHabitatIdListSchema.min(1),
   signatureHabitats: uniqueHabitatIdListSchema,
   firstHourBelt: z.boolean(),
+  /**
+   * The zone's field music cue. It is authored content (an audio asset id),
+   * not a slice literal in rules or scenes.
+   */
+  fieldMusicId: assetIdSchema.optional(),
 });
 export type ZoneRecord = z.infer<typeof zoneRecordSchema>;
 

@@ -7,18 +7,7 @@ import type {
 } from '../hooks';
 import type { BattleHandlerImplementation } from '../registry';
 import type { BattleSideId } from '../../types';
-
-const FAIL_MESSAGE = 'But it failed!';
-
-function fail(ctx: BattleHandlerContext, message = FAIL_MESSAGE): void {
-  const moveId = ctx.currentMove?.move.id;
-  ctx.emit({
-    kind: 'move-failed',
-    side: ctx.side,
-    ...(moveId === undefined ? {} : { moveId }),
-    message,
-  });
-}
+import { confuseTarget, failMove } from './move-helpers';
 
 function moveName(ctx: BattleHandlerContext, moveId: string): string {
   return ctx.content.moves[moveId]?.name ?? moveId;
@@ -27,26 +16,6 @@ function moveName(ctx: BattleHandlerContext, moveId: string): string {
 function isUsable(ctx: BattleHandlerContext, side: BattleSideId): boolean {
   const combatant = ctx.active(side);
   return !combatant.fainted && combatant.hp > 0;
-}
-
-/** Applies confusion unless the target is already confused or immune. */
-function confuseTarget(
-  ctx: BattleHandlerContext,
-  targetSide: BattleSideId,
-  sourceMoveId: string,
-): boolean {
-  const target = ctx.active(targetSide);
-  if (target.volatiles.some((volatile) => volatile.id === 'confusion')) {
-    return false;
-  }
-  const applied = ctx.setVolatile(targetSide, {
-    id: 'confusion',
-    turnsRemaining: 2 + ctx.rng.nextInt(4),
-    sourceSide: ctx.side,
-    sourceMoveId,
-  });
-  if (applied) ctx.message(`${ctx.name(target)} became confused!`);
-  return applied;
 }
 
 function flinchTarget(
@@ -266,7 +235,7 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
       'move-effect': (ctx) => {
         const taken = ctx.active(ctx.side).damageTakenThisTurn;
         if (taken === null || taken.category !== 'physical') {
-          fail(ctx);
+          failMove(ctx);
           return;
         }
         ctx.applyDamage(ctx.opponent(ctx.side), taken.amount * 2, {
@@ -286,7 +255,7 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
         const targetSide = ctx.opponent(ctx.side);
         const target = ctx.active(targetSide);
         if (user.hp >= target.hp) {
-          fail(ctx);
+          failMove(ctx);
           return;
         }
         ctx.applyDamage(targetSide, target.hp - user.hp, {
@@ -311,7 +280,7 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
           (stat) => target.statStages[stat] < 6,
         );
         if (candidates.length === 0) {
-          fail(ctx);
+          failMove(ctx);
           return;
         }
         const stat =
@@ -326,7 +295,7 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
     hooks: {
       'move-effect': (ctx) => {
         // Showdown: After You always fails in a singles battle.
-        fail(ctx);
+        failMove(ctx);
       },
     },
   },
@@ -336,7 +305,7 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
     hooks: {
       'move-effect': (ctx) => {
         if (ctx.getVolatile(ctx.side, 'aqua-ring') !== undefined) {
-          fail(ctx);
+          failMove(ctx);
           return;
         }
         ctx.setVolatile(ctx.side, {
@@ -378,7 +347,7 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
             cured = true;
           }
         }
-        if (!cured) fail(ctx);
+        if (!cured) failMove(ctx);
       },
     },
   },
@@ -394,7 +363,7 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
           (user.gender === 'male' && target.gender === 'female') ||
           (user.gender === 'female' && target.gender === 'male');
         if (!compatible || ctx.getVolatile(targetSide, 'attract') !== undefined) {
-          fail(ctx);
+          failMove(ctx);
           return;
         }
         ctx.setVolatile(targetSide, {
@@ -466,7 +435,7 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
             combatant.hp > 0,
         );
         if (!hasBench) {
-          fail(ctx);
+          failMove(ctx);
           return;
         }
         // Baton Pass does not copy noCopy volatile conditions.
@@ -507,7 +476,7 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
           (user.gender === 'male' && target.gender === 'female') ||
           (user.gender === 'female' && target.gender === 'male');
         if (!compatible) {
-          fail(ctx);
+          failMove(ctx);
           return;
         }
         ctx.changeStages(targetSide, { spa: -2 }, { sourceSide: ctx.side });
@@ -559,7 +528,7 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
         ctx.dealMoveDamage();
         const targetSide = ctx.opponent(ctx.side);
         if (isUsable(ctx, targetSide) && ctx.trySecondary(100)) {
-          confuseTarget(ctx, targetSide, 'chatter');
+          confuseTarget(ctx, targetSide, { sourceMoveId: 'chatter' });
         }
       },
     },
@@ -570,7 +539,9 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
     hooks: {
       'move-effect': (ctx) => {
         const targetSide = ctx.opponent(ctx.side);
-        if (!confuseTarget(ctx, targetSide, 'confuse-ray')) fail(ctx);
+        if (!confuseTarget(ctx, targetSide, { sourceMoveId: 'confuse-ray' })) {
+          failMove(ctx);
+        }
       },
     },
   },
@@ -585,7 +556,7 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
         ctx.dealMoveDamage();
         const targetSide = ctx.opponent(ctx.side);
         if (isUsable(ctx, targetSide) && ctx.trySecondary(10)) {
-          confuseTarget(ctx, targetSide, 'confusion');
+          confuseTarget(ctx, targetSide, { sourceMoveId: 'confusion' });
         }
       },
     },
@@ -599,7 +570,7 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
         const targetSide = ctx.opponent(ctx.side);
         if (user.types.includes('ghost')) {
           if (ctx.getVolatile(targetSide, 'curse') !== undefined) {
-            fail(ctx);
+            failMove(ctx);
             return;
           }
           ctx.setVolatile(targetSide, {
@@ -660,7 +631,7 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
           counter = existing.data ?? 3;
           if (ctx.rng.nextInt(counter) !== 0) {
             ctx.removeVolatile(ctx.side, 'stall');
-            fail(ctx);
+            failMove(ctx);
             return;
           }
           counter = Math.min(729, counter * 3);
@@ -708,12 +679,12 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
           lastMoveId === 'struggle' ||
           ctx.getVolatile(targetSide, 'disable') !== undefined
         ) {
-          fail(ctx);
+          failMove(ctx);
           return;
         }
         const slot = target.moves.find((entry) => entry.moveId === lastMoveId);
         if (slot === undefined || slot.pp <= 0) {
-          fail(ctx);
+          failMove(ctx);
           return;
         }
         const turnsRemaining = ctx.state[targetSide].actedThisTurn ? 5 : 4;
@@ -766,7 +737,7 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
           lastMoveId === null ||
           ctx.getVolatile(targetSide, 'encore') !== undefined
         ) {
-          fail(ctx);
+          failMove(ctx);
           return;
         }
         const encoredMove = ctx.content.moves[lastMoveId];
@@ -774,12 +745,12 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
           encoredMove === undefined ||
           encoredMove.flags.includes('failencore')
         ) {
-          fail(ctx);
+          failMove(ctx);
           return;
         }
         const slot = target.moves.find((entry) => entry.moveId === lastMoveId);
         if (slot === undefined || slot.pp <= 0) {
-          fail(ctx);
+          failMove(ctx);
           return;
         }
         const turnsRemaining = ctx.state[targetSide].actedThisTurn ? 4 : 3;
@@ -836,7 +807,7 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
         const user = ctx.active(ctx.side);
         const target = ctx.active(targetSide);
         if (target.abilityId === user.abilityId) {
-          fail(ctx);
+          failMove(ctx);
           return;
         }
         target.abilityId = user.abilityId;
@@ -854,7 +825,7 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
         const targetSide = ctx.opponent(ctx.side);
         ctx.changeStages(targetSide, { spa: 1 }, { sourceSide: ctx.side });
         if (isUsable(ctx, targetSide)) {
-          confuseTarget(ctx, targetSide, 'flatter');
+          confuseTarget(ctx, targetSide, { sourceMoveId: 'flatter' });
         }
       },
     },
@@ -865,7 +836,7 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
     hooks: {
       'move-effect': (ctx) => {
         if (ctx.getVolatile(ctx.side, 'focus-energy') !== undefined) {
-          fail(ctx);
+          failMove(ctx);
           return;
         }
         const active = ctx.active(ctx.side);
@@ -887,7 +858,7 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
       'move-effect': (ctx) => {
         const targetSide = ctx.opponent(ctx.side);
         if (ctx.getVolatile(targetSide, 'foresight') !== undefined) {
-          fail(ctx);
+          failMove(ctx);
           return;
         }
         ctx.setVolatile(targetSide, {
@@ -1006,7 +977,7 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
             cured = true;
           }
         }
-        if (!cured) fail(ctx);
+        if (!cured) failMove(ctx);
       },
     },
   },
@@ -1022,7 +993,7 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
           Math.ceil(target.maxHp * 0.5),
           { source: 'move' },
         );
-        if (healed <= 0) fail(ctx);
+        if (healed <= 0) failMove(ctx);
       },
     },
   },
@@ -1116,7 +1087,7 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
         const targetSide = ctx.opponent(ctx.side);
         if (total <= 0 || !isUsable(ctx, targetSide)) {
           ctx.removeVolatile(ctx.side, 'bide');
-          fail(ctx);
+          failMove(ctx);
           return;
         }
         ctx.message(`${ctx.name(active)} unleashed its fury!`);
@@ -1301,7 +1272,7 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
             (effect) => effect.id === 'future-sight',
           )
         ) {
-          fail(ctx);
+          failMove(ctx);
           return;
         }
         const user = ctx.active(ctx.side);
@@ -1390,7 +1361,7 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
               )
             : Math.ceil(target.maxHp * 0.5);
         const healed = ctx.applyHeal(targetSide, amount, { source: 'move' });
-        if (healed <= 0) fail(ctx);
+        if (healed <= 0) failMove(ctx);
       },
     },
   },
@@ -1587,7 +1558,7 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
         ctx.dealMoveDamage();
         const targetSide = ctx.opponent(ctx.side);
         if (isUsable(ctx, targetSide) && ctx.trySecondary(30)) {
-          confuseTarget(ctx, targetSide, 'hurricane');
+          confuseTarget(ctx, targetSide, { sourceMoveId: 'hurricane' });
         }
       },
     },
@@ -1652,7 +1623,7 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
           }
         }
         if (candidates.length === 0) {
-          fail(ctx);
+          failMove(ctx);
           return;
         }
         ctx.useMove(
@@ -1668,12 +1639,12 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
       'move-effect': (ctx) => {
         const lastMoveId = ctx.state.lastMoveId;
         if (lastMoveId === null) {
-          fail(ctx);
+          failMove(ctx);
           return;
         }
         const lastMove = ctx.content.moves[lastMoveId];
         if (lastMove === undefined || lastMove.flags.includes('failcopycat')) {
-          fail(ctx);
+          failMove(ctx);
           return;
         }
         ctx.useMove(lastMoveId);

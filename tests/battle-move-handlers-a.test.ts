@@ -754,6 +754,11 @@ describe('M1-08a status, utility, and self-switch moves', () => {
       ),
     ).toBe(true);
     expect(
+      activeOf(result.state, 'opponent').volatiles.find(
+        (volatile) => volatile.id === 'confusion',
+      ),
+    ).toMatchObject({ sourceSide: 'player', sourceMoveId: 'chatter' });
+    expect(
       damageEvents(result, 'opponent', { moveId: 'chatter' }),
     ).toHaveLength(1);
   });

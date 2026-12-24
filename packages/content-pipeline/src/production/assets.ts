@@ -561,6 +561,29 @@ function validateEntrySemantics(
     );
   }
 
+  if (audioPartition && entry.fallbackColor !== undefined) {
+    issues.push(
+      validationIssue(
+        'ASSET-ENV-COLOR',
+        `${location}.fallbackColor`,
+        `Audio asset "${entry.id}" must not carry a fallback colour.`,
+        undefined,
+        entry.fallbackColor,
+      ),
+    );
+  }
+  if (partition === 'env' && entry.fallbackColor === undefined) {
+    issues.push(
+      validationIssue(
+        'ASSET-ENV-COLOR',
+        `${location}.fallbackColor`,
+        `Environment asset "${entry.id}" must author its fallbackColor.`,
+        'a lowercase #rrggbb colour',
+        undefined,
+      ),
+    );
+  }
+
   if (
     partition === 'font' &&
     !entry.placeholder &&

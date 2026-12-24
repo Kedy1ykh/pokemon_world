@@ -31,6 +31,8 @@ export interface WorldCatalog {
   readonly startMapId: string | null;
   readonly startAnchorId: string | null;
   readonly zonesById: Readonly<Record<string, ZoneRecord>>;
+  /** Content-authored fallback fill colours for environment art assets. */
+  readonly assetColors: Readonly<Record<string, string>>;
   /** The compiled Map-screen index keyed by map id (one site list per map). */
   readonly worldIndexByMapId: Readonly<Record<string, WorldIndexRecord>>;
   loadAppearance(appearanceId: string): Promise<ZoneAppearanceRecord>;
@@ -113,6 +115,13 @@ export async function loadWorldCatalog(
   }
   const zonesById: Record<string, ZoneRecord> = {};
   for (const zone of zones) zonesById[zone.id] = zone;
+  const assets = await session.listAssets();
+  const assetColors: Record<string, string> = {};
+  for (const asset of assets) {
+    if (asset.fallbackColor !== undefined) {
+      assetColors[asset.id] = asset.fallbackColor;
+    }
+  }
   const worldIndexByMapId: Record<string, WorldIndexRecord> = {};
   for (const record of worldIndexRecords) {
     worldIndexByMapId[record.id] = record;
@@ -124,6 +133,7 @@ export async function loadWorldCatalog(
     startMapId,
     startAnchorId,
     zonesById,
+    assetColors,
     worldIndexByMapId,
     loadAppearance: (appearanceId) =>
       session.getRecord(

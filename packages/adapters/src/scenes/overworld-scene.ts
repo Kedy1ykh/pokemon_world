@@ -33,6 +33,8 @@ export interface OverworldSceneState {
   readonly spawns?: readonly ActiveSpawn[];
   /** Stage-gated unique confrontations, drawn as a distinct marker (#84). */
   readonly uniqueSpawns?: readonly ActiveUniqueSpawn[];
+  /** Content-authored fallback fill colours keyed by environment asset id. */
+  readonly assetColors?: Readonly<Record<string, string>>;
 }
 
 /**
@@ -136,10 +138,14 @@ function tileLookup(map: RuntimeMapRecord): Map<number, RuntimeMapTile> {
   return lookup;
 }
 
-function propColor(assetId: string): number {
-  if (assetId === 'env:hearthplain-buildings') return 0x9a6a4f;
-  if (assetId === 'env:hearthplain-props') return 0x6b8f4b;
-  return 0x808080;
+const DEFAULT_PROP_COLOR = 0x808080;
+
+function propColor(
+  assetId: string,
+  assetColors: Readonly<Record<string, string>> | undefined,
+): number {
+  const hex = assetColors?.[assetId];
+  return hex === undefined ? DEFAULT_PROP_COLOR : rgbFromHex(hex);
 }
 
 function depthOfObject(object: RuntimeMapObject): number | null {
@@ -361,7 +367,9 @@ export class OverworldScene extends Scene {
       if (object.kind === 'light' || object.kind === 'transition') continue;
       if (!objectVisibleWithFlags(object, flags)) continue;
       const depth = depthOfObject(object);
-      if (depth !== null) this.drawSortedObject(object, depth);
+      if (depth !== null) {
+        this.drawSortedObject(object, depth, state.assetColors);
+      }
     }
 
     this.playerNode = this.makePlayerNode();
@@ -385,14 +393,18 @@ export class OverworldScene extends Scene {
     return shadow;
   }
 
-  private drawSortedObject(object: RuntimeMapObject, depth: number): void {
+  private drawSortedObject(
+    object: RuntimeMapObject,
+    depth: number,
+    assetColors: Readonly<Record<string, string>> | undefined,
+  ): void {
     if (object.kind === 'light' || object.kind === 'transition') return;
     const x = object.x * OVERWORLD_PIXEL_SCALE;
     const y = object.y * OVERWORLD_PIXEL_SCALE;
     const width = object.width * OVERWORLD_PIXEL_SCALE;
     const height = object.height * OVERWORLD_PIXEL_SCALE;
     if (object.kind === 'prop') {
-      const color = propColor(object.assetId);
+      const color = propColor(object.assetId, assetColors);
       this.drawShadow(x + width / 2, depth - 2, width * 0.82);
       const body = this.add
         .rectangle(x, y, width, height, color)

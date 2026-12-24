@@ -495,6 +495,8 @@ export {
   type MessageLogView,
 } from './selectors/dialogue';
 export {
+  selectBikeDashUnlocked,
+  selectFieldMusicId,
   selectWorldPresentation,
   selectZoneLabel,
   type WorldPresentation,

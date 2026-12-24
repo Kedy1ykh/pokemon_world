@@ -79,13 +79,16 @@ beforeAll(async () => {
   dialogue = loadDialogueCatalog(session);
   quests = await loadQuestCatalog(session);
   world = await loadWorldCatalog(session);
-  const archivist = await dialogue.getCastEntry('archivist');
-  const handoffMap = await findNpcMapIndex(world, 'archivist');
-  if (archivist?.scriptId === undefined || handoffMap === null) {
+  const handoffCast = await dialogue.getHandoffCast();
+  if (handoffCast?.scriptId === undefined) {
     throw new Error('The production handoff is not authored.');
   }
+  const handoffMap = await findNpcMapIndex(world, handoffCast.id);
+  if (handoffMap === null) {
+    throw new Error('The production handoff cast is not placed on a map.');
+  }
   handoff = {
-    scriptId: archivist.scriptId,
+    scriptId: handoffCast.scriptId,
     location: {
       zoneId: handoffMap.zoneId,
       subAreaId: handoffMap.subAreaId,

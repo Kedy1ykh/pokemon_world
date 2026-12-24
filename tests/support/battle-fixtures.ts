@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
+  BATTLE_HANDLER_REGISTRY,
   TYPE_IDS,
   createBattleHandlerRegistry,
   itemRecordSchema,
@@ -576,7 +577,12 @@ export function buildBattleContent(
     items: indexById(options.items ?? REAL_BALLS),
     species: indexById(options.species ?? STANDARD_SPECIES),
     forms: indexForms(options.forms ?? STANDARD_FORMS),
-    handlers: createBattleHandlerRegistry(options.handlers ?? []),
+    // A content fixture with no explicit handlers stands in for the real
+    // engine default: the production code-owned handler registry.
+    handlers:
+      options.handlers === undefined
+        ? BATTLE_HANDLER_REGISTRY
+        : createBattleHandlerRegistry(options.handlers),
   };
 }
 

@@ -1,9 +1,12 @@
 import type {
+  ItemRecord,
   MoveCategory,
   MoveRecord,
+  SpeciesRecord,
   TypeId,
 } from '../../content';
 import type {
+  BattleCatchContext,
   BattleSideId,
   BattleStatKey,
   BattleStatusId,
@@ -11,6 +14,11 @@ import type {
   DamageSource,
   VolatileCondition,
 } from '../types';
+import type {
+  BallCatchResolution,
+  CatchPlayerFacts,
+  CatchTargetFacts,
+} from '../catch';
 
 export const BATTLE_HOOK_NAMES = [
   'switch-in',
@@ -412,6 +420,25 @@ export interface BallFailHookEvent {
   readonly caught: boolean;
   readonly critical: boolean;
   readonly shakes: number;
+}
+
+/**
+ * Ball catch-modifier hook. Unlike the engine's trigger-point hooks, this
+ * runs during catch resolution before any shake roll, with the attempt facts
+ * instead of a mutable battle context or RNG. A ball handler declares it as
+ * `ballModifier` on the implementation and writes the resolution; a missing
+ * hook leaves the neutral 1× resolution, so it can never invent a bonus.
+ */
+export interface BallModifierHookEvent {
+  readonly hook: 'ball-modifier';
+  readonly ball: ItemRecord;
+  readonly species: SpeciesRecord;
+  readonly target: CatchTargetFacts;
+  readonly player: CatchPlayerFacts;
+  readonly turnsPassed: number;
+  readonly context: BattleCatchContext;
+  readonly targetEvolvesByMoonStone: boolean;
+  readonly resolution: BallCatchResolution;
 }
 
 export interface UseItemHookEvent {

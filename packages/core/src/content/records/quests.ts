@@ -360,6 +360,12 @@ export const castEntrySchema = z.strictObject({
   supportingRole: z.enum(SUPPORTING_CAST_ROLES).optional(),
   scriptId: scriptIdSchema.optional(),
   rosterRef: rosterRefSchema.optional(),
+  /**
+   * Marks the one cast entry that opens the new-game handoff. The script and
+   * map placement stay content references resolved from this entry, so the
+   * composition root never names a slice cast id.
+   */
+  handoff: z.literal(true).optional(),
 });
 export type CastEntry = z.infer<typeof castEntrySchema>;
 

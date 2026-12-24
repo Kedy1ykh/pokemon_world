@@ -110,6 +110,7 @@ describe('encounter and Glasshouse content', () => {
       levelBand: { min: 5, max: 10 },
       weatherCycle: { dawn: 'clear', day: 'clear', dusk: 'rain', night: 'mist' },
       firstHourBelt: true,
+      fieldMusicId: 'music:field-hearthplain',
     });
     await expect(session.getZone('glimmerwood')).resolves.toMatchObject({
       firstHourBelt: true,
@@ -458,6 +459,32 @@ describe('encounter validation negatives', () => {
     const { status, report } = validateContent(contentDir);
     expect(status).toBe(1);
     expectIssuePrefix(report, 'ENCOUNTER-EXHIBIT', 'design/encounters');
+  });
+
+  it('reads the authored zone field music and rejects a missing or dangling cue', () => {
+    const dangling = copyProductionContent();
+    editJson(zoneFile(dangling, 'hearthplain'), (value) => {
+      value.records[0].fieldMusicId = 'music:missing';
+    });
+    let outcome = validateContent(dangling);
+    expect(outcome.status).toBe(1);
+    expectIssuePrefix(
+      outcome.report,
+      'ZONE-FIELD-MUSIC',
+      'design/encounters/hearthplain.json.records[0].fieldMusicId',
+    );
+
+    const missing = copyProductionContent();
+    editJson(zoneFile(missing, 'hearthplain'), (value) => {
+      delete value.records[0].fieldMusicId;
+    });
+    outcome = validateContent(missing);
+    expect(outcome.status).toBe(1);
+    expectIssuePrefix(
+      outcome.report,
+      'ZONE-FIELD-MUSIC',
+      'design/encounters/hearthplain.json.records[0].fieldMusicId',
+    );
   });
 
   it('rejects a unique Legendary as a wild entry', () => {

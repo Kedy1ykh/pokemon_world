@@ -1,10 +1,10 @@
 # M1 gate: commands, exit criteria, and outstanding items
 
 This note records the M1 gate wiring from #96 and the assessment of the #45 §2
-exit criteria. The audit snapshot is based on `m1-integration` at `6f8440f`
+exit criteria. The audit snapshot is based on `m1-integration` at `fb44b09`
 (Marlow's gym #83, Diancie #84, the production Chromium smoke #95, the battle
 Bag-item handlers #97, and the #95 late-autosave race fix merged; 2026-12-25),
-with the CI/docs/audit work of #96 applied. Re-run the commands
+with the CI/docs/audit work of #96 and the #98 review fixes applied. Re-run the commands
 below for the current branch status; the gate is authoritative, not this note.
 
 ## Gate commands
@@ -63,7 +63,7 @@ audit snapshot:
 
 | Exit criterion | Status | Evidence / remaining item |
 |---|---|---|
-| A browser session completes every slice item on one save, with the PR smoke and slice tests green. | **Pass** | The #95 production Chromium journey exists and passes locally (~131 s test / ~136 s wall = 2.2 m with the system-Chrome fallback, well under the 10-minute budget); CI installs bundled Chromium in setup and runs it after the production build. The slice tests are green. |
+| A browser session completes every slice item on one save, with the PR smoke and slice tests green. | **Pass** | The #95 production Chromium journey exists and passes locally (~137–160 s test / ~2.4–2.7 m wall with the system-Chrome fallback, well under the 10-minute budget); CI installs bundled Chromium in setup and runs it after the production build. The slice tests are green. |
 | The 27-species pool and the full 312-species pool are isolated by configuration. | **Pass** | `design/starters.json` holds 312 records and `selection: { kind: "subset", speciesIds: [...27] }`; `selectStarterPool` applies the selection; coverage/validation reject drift. No pool records are rewritten. |
 | The slice's measured content-authoring velocity is recorded and filed as the first calibration checkpoint; re-baseline M3 if needed. | **Outstanding — human prerequisite #87 (M1-H3)** | No authoring-velocity log is checked in; no M3 re-baseline has been made. Do not fabricate hours or claim the calibration is done. |
 | The slice content is included in the acceptance plan from the start; no slice-only save format or content shortcut survives into M2. | **Pass for save/content/pipeline; human packs open** | The no-slice-shortcut audit is in [m1-audit.md](m1-audit.md). The full save shape, canonical IDs, starter configuration, handler milestones, and pipeline are in place. The human art (#85) and audio (#86) packs are still placeholders, so the slice's human-artifact acceptance items are not closed. |
@@ -87,7 +87,7 @@ replace them. No art/audio provenance or authoring hours are asserted here.
   (122 move / 68 ability / 41 item) are declared `M1` and implemented.
 - `pnpm slice:coverage` succeeds and reports `pendingRoots: []`.
 - `pnpm smoke:slice` exists and passes locally with the system-Chrome fallback
-  (about 131 s test / 136 s wall = 2.2 m); CI runs it with bundled Chromium
+  (about 137–160 s test / about 2.4–2.7 m wall); CI runs it with bundled Chromium
   after the production build.
 - Human prerequisites #85/#86/#87 remain open. The code/content gate and the
   smoke are green, but the M1 milestone record must not be reported complete

@@ -74,17 +74,18 @@ void (async () => {
         resolveAssetUrl: (file) => new URL(`assets/${file}`, contentBase).href,
       }),
     ]);
-  // The handoff happens wherever the core cast's Archivist is placed. The
-  // script id and destination come from content, not a slice-only code path.
-  const archivist = await dialogue.getCastEntry('archivist');
+  // The handoff happens wherever the content-marked handoff cast is placed.
+  // The cast, script id, and destination all come from content, not a
+  // slice-only code path.
+  const handoffCast = await dialogue.getHandoffCast();
   const handoffMap =
-    archivist?.scriptId === undefined
+    handoffCast === null
       ? null
-      : await findNpcMapIndex(world, 'archivist');
+      : await findNpcMapIndex(world, handoffCast.id);
   const handoff =
-    archivist?.scriptId !== undefined && handoffMap !== null
+    handoffCast?.scriptId !== undefined && handoffMap !== null
       ? {
-          scriptId: archivist.scriptId,
+          scriptId: handoffCast.scriptId,
           location: {
             zoneId: handoffMap.zoneId,
             subAreaId: handoffMap.subAreaId,

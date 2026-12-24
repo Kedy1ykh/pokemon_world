@@ -3,64 +3,16 @@ import type { BattleHandlerContext } from '../context';
 import type { CheckItemUseHookEvent, UseItemHookEvent } from '../hooks';
 import { BATTLE_STAT_KEYS } from '../../stages';
 import type { BattleStatKey, BattleStatusId, Combatant } from '../../types';
+import { BATTLE_BALL_HANDLERS } from './ball';
 
 /**
  * Slice item handler implementations.
  *
- * Ball catch modifiers are resolved by the #75 catch helpers from the ball
- * content data; each ball still owns a registered handler so its throw/catch/
- * fail hooks resolve through the engine instead of being reported as
- * unimplemented. Ordinary balls use the engine's canonical capture lines
- * (`A critical capture!`, `Gotcha! ...`, `Oh no! ...`); the Beast Ball adds
- * its required resonance and weak-reaction lines on throw.
+ * Ball handlers live in `ball.ts`: every ball declares its catch modifier
+ * through the handler contract and the Beast Ball adds its resonance and
+ * weak-reaction lines on throw. The engine's canonical capture lines
+ * (`A critical capture!`, `Gotcha! ...`, `Oh no! ...`) stay engine events.
  */
-const BALL_HANDLER_IDS = [
-  'beast-ball',
-  'dive-ball',
-  'dream-ball',
-  'dusk-ball',
-  'fast-ball',
-  'friend-ball',
-  'great-ball',
-  'heal-ball',
-  'heavy-ball',
-  'level-ball',
-  'love-ball',
-  'lure-ball',
-  'luxury-ball',
-  'master-ball',
-  'moon-ball',
-  'nest-ball',
-  'net-ball',
-  'poke-ball',
-  'premier-ball',
-  'quick-ball',
-  'repeat-ball',
-  'timer-ball',
-  'ultra-ball',
-] as const;
-
-const BEAST_BALL: BattleHandlerImplementation = {
-  kind: 'item',
-  handlerId: 'beast-ball',
-  hooks: {
-    'ball-throw': (context, event) => {
-      const species = context.content.species[event.target.speciesId];
-      const name = context.name(event.target);
-      context.message(
-        species?.isUltraBeast === true
-          ? `The Beast Ball resonates with ${name}!`
-          : `The Beast Ball seems to have little effect on ${name}...`,
-      );
-    },
-  },
-};
-
-function ordinaryBallHandler(
-  handlerId: string,
-): BattleHandlerImplementation {
-  return { kind: 'item', handlerId, hooks: {} };
-}
 
 function byHandlerId(
   left: BattleHandlerImplementation,
@@ -72,13 +24,6 @@ function byHandlerId(
       ? 1
       : 0;
 }
-
-const BALL_HANDLERS: readonly BattleHandlerImplementation[] =
-  BALL_HANDLER_IDS.map((handlerId) =>
-    handlerId === 'beast-ball'
-      ? BEAST_BALL
-      : ordinaryBallHandler(handlerId),
-  );
 
 /**
  * Miracle Seed's Showdown oracle modifier is chainModify([4915, 4096]),
@@ -373,7 +318,7 @@ const BAG_ITEM_HANDLERS: readonly BattleHandlerImplementation[] = [
 ];
 
 export const BATTLE_ITEM_HANDLERS: readonly BattleHandlerImplementation[] = [
-  ...BALL_HANDLERS,
+  ...BATTLE_BALL_HANDLERS,
   ...BAG_ITEM_HANDLERS,
   MIRACLE_SEED,
   ORAN_BERRY,

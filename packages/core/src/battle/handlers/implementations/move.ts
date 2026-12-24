@@ -12,8 +12,11 @@ import { BATTLE_MOVE_HANDLERS_B } from './move-b';
  * the implementation. The content list is the validation existence registry;
  * this list is the runtime hook registry.
  *
- * The slice handler tickets are split into segments: part A lives in
- * `move-a.ts` and part B in `move-b.ts`. Keep every segment's spread here.
+ * The historical ticket-based split is intentionally kept: handlers are
+ * already looked up by handler id, so renaming the ~3.7k-line modules would
+ * only churn history and imports. Shared helper logic lives in
+ * `move-helpers.ts` (part A in `move-a.ts`, part B in `move-b.ts`; keep every
+ * segment's spread here).
  */
 export const BATTLE_MOVE_HANDLERS: readonly BattleHandlerImplementation[] = [
   ...BATTLE_MOVE_HANDLERS_A,

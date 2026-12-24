@@ -126,7 +126,13 @@ function scripts(): Record<string, DialogueScript> {
 
 function cast(): Record<string, CastEntry> {
   return {
-    archivist: { id: 'archivist', name: 'The Archivist', kind: 'core', scriptId: TEST_HANDOFF_SCRIPT_ID },
+    archivist: {
+      id: 'archivist',
+      name: 'The Archivist',
+      kind: 'core',
+      handoff: true,
+      scriptId: TEST_HANDOFF_SCRIPT_ID,
+    },
     cobb: { id: 'cobb', name: 'Cobb', kind: 'supporting', supportingRole: 'site-resident' },
     wren: { id: 'wren', name: 'Wren', kind: 'core' },
     townsfolk: { id: 'townsfolk', name: 'Townsfolk', kind: 'one-off' },
@@ -234,6 +240,8 @@ export function testDialogueCatalog(
       return script;
     },
     getCastEntry: async (castId) => castById.get(castId) ?? null,
+    getHandoffCast: async () =>
+      [...castById.values()].find((entry) => entry.handoff === true) ?? null,
     getCastNames: async (castIds) => {
       const names: Record<string, string> = {};
       for (const castId of castIds) {

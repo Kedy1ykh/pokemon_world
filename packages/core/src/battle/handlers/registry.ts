@@ -1,6 +1,7 @@
 import type { HandlerKind } from '../../content';
 import type { BattleHandlerContext } from './context';
 import type {
+  BallModifierHookEvent,
   BattleHookEvent,
   BattleHookName,
   HookEventFor,
@@ -17,6 +18,12 @@ export type BattleHandlerHooks = {
 };
 
 /**
+ * A declared ball catch-modifier hook. It receives only attempt facts and
+ * writes the resolution, so the modifier is pure and cannot steer the roll.
+ */
+export type BallModifierHook = (event: BallModifierHookEvent) => void;
+
+/**
  * A code-owned handler implementation, keyed by (kind, handlerId). Move
  * handlers include bespoke move effects and persistent volatile hooks; ability
  * and item handlers receive the matching hooks at the engine's trigger points.
@@ -25,6 +32,12 @@ export interface BattleHandlerImplementation {
   readonly kind: HandlerKind;
   readonly handlerId: string;
   readonly hooks: BattleHandlerHooks;
+  /**
+   * The ball catch-modifier hook. Every ball handler counted as implemented
+   * supplies its multiplier, guarantee, and catch-rate adjustment here; other
+   * handlers omit it.
+   */
+  readonly ballModifier?: BallModifierHook;
 }
 
 export interface BattleHandlerRegistry {

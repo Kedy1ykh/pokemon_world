@@ -1,6 +1,7 @@
 import { useEffect, useRef, type ReactElement } from 'react';
 import {
   selectPauseAvailability,
+  selectBikeDashUnlocked,
   selectWorldPresentation,
   selectZoneLabel,
   type AppCommand,
@@ -31,6 +32,7 @@ interface PhaserGameLike extends PhaserSceneHost {
 function sceneStateFor(
   state: AppState,
   presentation: WorldPresentation | null,
+  world: WorldCatalog,
 ): OverworldSceneState | null {
   if (presentation === null || state.world === null) return null;
   return {
@@ -43,6 +45,7 @@ function sceneStateFor(
     spawns: state.world.spawns.spawns,
     uniqueSpawns: state.world.spawns.uniqueSpawns ?? [],
     flags: state.save?.flags ?? [],
+    assetColors: world.assetColors,
   };
 }
 
@@ -63,10 +66,10 @@ export function OverworldView({
   const bikeDashRef = useRef(false);
   const active = state.phase === 'overworld';
   const presentation = selectWorldPresentation(state, world);
-  const nextState = sceneStateFor(state, presentation);
+  const nextState = sceneStateFor(state, presentation, world);
   sceneStateRef.current = nextState;
   bikeDashRef.current =
-    state.save?.world.fieldAbilities.includes('bike-dash') === true;
+    selectBikeDashUnlocked(state);
   enabledRef.current =
     active &&
     state.screen === 'overworld' &&

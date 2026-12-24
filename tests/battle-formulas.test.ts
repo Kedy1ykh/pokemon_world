@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  BATTLE_HANDLER_REGISTRY,
   HAZARD_MAX_LAYERS,
   burnDamageMultiplier,
   calculateCombatantStats,
@@ -525,7 +526,10 @@ describe('catch formula, ball modifiers, shakes, and critical capture', () => {
     expect(REAL_BALLS).toHaveLength(23);
     for (const ball of REAL_BALLS) {
       const input = catchInput({ ballId: ball.id });
-      const resolution = resolveBallCatchModifier(input);
+      const resolution = resolveBallCatchModifier(
+        input,
+        BATTLE_HANDLER_REGISTRY,
+      );
       expect(resolution.guaranteed || resolution.multiplier > 0).toBe(true);
     }
     expect(
@@ -563,7 +567,7 @@ describe('catch formula, ball modifiers, shakes, and critical capture', () => {
 
   it('applies each ball condition and the Ultra Beast override', () => {
     const modifier = (overrides: Parameters<typeof catchInput>[0]) =>
-      resolveBallCatchModifier(catchInput(overrides));
+      resolveBallCatchModifier(catchInput(overrides), BATTLE_HANDLER_REGISTRY);
 
     expect(modifier({ ballId: 'net-ball', targetTypes: ['water'] }).multiplier).toBe(3.5);
     expect(modifier({ ballId: 'net-ball', targetTypes: ['bug'] }).multiplier).toBe(3.5);
@@ -642,6 +646,7 @@ describe('catch formula, ball modifiers, shakes, and critical capture', () => {
 
     const success = resolveCatchAttempt(
       catchInput({ catchRate: 255, rng: sequenceRng([0, 0, 0]) }),
+      BATTLE_HANDLER_REGISTRY,
     );
     expect(success.caught).toBe(true);
     expect(success.shakes).toBe(3);
@@ -649,6 +654,7 @@ describe('catch formula, ball modifiers, shakes, and critical capture', () => {
 
     const failure = resolveCatchAttempt(
       catchInput({ catchRate: 255, rng: sequenceRng([0, 0, 65535]) }),
+      BATTLE_HANDLER_REGISTRY,
     );
     expect(failure.caught).toBe(false);
     expect(failure.shakes).toBe(2);
@@ -657,6 +663,7 @@ describe('catch formula, ball modifiers, shakes, and critical capture', () => {
 
     const lowRate = resolveCatchAttempt(
       catchInput({ catchRate: 1, hpFraction: 0, rng: sequenceRng([65535]) }),
+      BATTLE_HANDLER_REGISTRY,
     );
     expect(lowRate.caught).toBe(false);
   });
@@ -669,6 +676,7 @@ describe('catch formula, ball modifiers, shakes, and critical capture', () => {
         caughtSpeciesIds: pokedex,
         rng: sequenceRng([0, 0]),
       }),
+      BATTLE_HANDLER_REGISTRY,
     );
     expect(critical.caught).toBe(true);
     expect(critical.critical).toBe(true);
@@ -681,6 +689,7 @@ describe('catch formula, ball modifiers, shakes, and critical capture', () => {
         caughtSpeciesIds: pokedex,
         rng: sequenceRng([0, 65535]),
       }),
+      BATTLE_HANDLER_REGISTRY,
     );
     expect(criticalFailure.caught).toBe(false);
     expect(criticalFailure.critical).toBe(true);
@@ -688,6 +697,7 @@ describe('catch formula, ball modifiers, shakes, and critical capture', () => {
 
     const master = resolveCatchAttempt(
       catchInput({ ballId: 'master-ball', rng: sequenceRng([]) }),
+      BATTLE_HANDLER_REGISTRY,
     );
     expect(master.caught).toBe(true);
     expect(master.critical).toBe(false);
@@ -701,6 +711,7 @@ describe('catch formula, ball modifiers, shakes, and critical capture', () => {
         catchRate: 255,
         rng: sequenceRng([0, 0, 0]),
       }),
+      BATTLE_HANDLER_REGISTRY,
     );
     expect(result.caught).toBe(true);
     expect(result.shakes).toBe(3);

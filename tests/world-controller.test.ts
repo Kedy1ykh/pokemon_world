@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
   createAppController,
+  selectBikeDashUnlocked,
+  selectFieldMusicId,
   selectWorldPresentation,
   type AppController,
+  type AppState,
   type WorldCatalog,
 } from '@pokeworld/application';
 import { validateSaveSnapshot } from '@pokeworld/core';
@@ -316,5 +319,27 @@ describe('overworld application flow', () => {
       selectWorldPresentation(h.controller.store.getState(), h.world.catalog)
         ?.prompt,
     ).toBe('Townsfolk');
+  });
+
+  it('reads field music from the zone and keeps the bike/dash check in rules', async () => {
+    const h = createHarness();
+    await h.controller.ready;
+    await startNewGame(h.controller);
+    await commitStarter(h.controller);
+    await enterWorld(h.controller);
+    const state = h.controller.store.getState();
+    if (state.save === null) throw new Error('The world save is missing.');
+    expect(selectFieldMusicId(state, h.world.catalog)).toBe(
+      'music:field-hearthplain',
+    );
+    expect(selectBikeDashUnlocked(state)).toBe(false);
+    const unlocked: AppState = {
+      ...state,
+      save: {
+        ...state.save,
+        world: { ...state.save.world, fieldAbilities: ['bike-dash'] },
+      },
+    };
+    expect(selectBikeDashUnlocked(unlocked)).toBe(true);
   });
 });

@@ -307,7 +307,7 @@ Stable code families:
 - `CONTENT-COUNT-SPECIES`, `CONTENT-COUNT-FORMS`, `SPECIES-*`, `FORM-*`, `CANONICAL-GENERATION-MISMATCH` — the 1,025-species and 1,143-form counts, classification counts, default-form linkage, form reference resolution, asset-key uniqueness and ownership, generation-file placement, form design rules (`FORM-DESIGN-*`, `FORM-COUNT-*`, `FORM-VARIANT-FLAG`, `FORM-ACQUISITION-RULE`, `FORM-SWITCH-RULE`, `FORM-ALTERNATIVE-*`, `FORM-BATTLE-*`, `FORM-CHANGE-ITEM-*`), and the ordered species `formKeys`.
 - `EVOLUTION-*` — the 522-outcome contract, canonical graph cross-check, typed conditions and external-condition rejection, item/move/zone/ability/nature/party references, choice groups, unique-slot rules, acyclicity, and the offline route proof.
 - `STARTER-*`, `LIMIT-*`, `UNIQUE-*` — the 312-species starter pool (count, eligibility, exclusions, selection subset), the named per-save limits (item/form references, item-economy agreement, double-spend, Kubfu Scroll grouping, both alternative branches), and the 94 unique species / 99 variant flags / four per-save alternatives / six dual-route unique species facts.
-- `ENCOUNTER-*` — the encounter-zone, habitat, wild-entry, appearance, Glasshouse, and crosswalk families: counts, zone facts and first-hour belt markers, habitat table and natural coverage, zone quotas, four rarity tiers and share bands, level bands with the Bloodmoon exception, condition gates against zone weather cycles, tier/spawn weight sums, primary/secondary placement, the Seam Ultra Beast/Paradox partition, the Rockruff ability guarantee, the Glasshouse roster and non-wild venue, and the research appearance crosswalk.
+- `ENCOUNTER-*` — the encounter-zone, habitat, wild-entry, appearance, Glasshouse, and crosswalk families: counts, zone facts and first-hour belt markers, habitat table and natural coverage, zone quotas, four rarity tiers and share bands, level bands with the Bloodmoon exception, condition gates against zone weather cycles, tier/spawn weight sums, primary/secondary placement, the Seam Ultra Beast/Paradox partition, the Rockruff ability guarantee, the Glasshouse roster and non-wild venue, and the research appearance crosswalk. Zone `fieldMusicId` references are checked as `ZONE-FIELD-MUSIC`.
 - `SIZE-*` — the deterministic app-shell (≤ 600 KB gzip), boot-content (≤ 1 MB gzip), runtime map chunk (≤ 1 MB gzip), and first-build audio (≤ 20 MB raw) budgets, plus the Phaser no-physics guard, reported separately by `pnpm size:check`.
 - `SAVE-*` — the pure save-facing record validators in `@pokeworld/core` (instance, dex record, unique slot, cross-record invariants). They are not part of the `pnpm validate` content report.
 - `CROSSWALK-SPECIES-MISMATCH` — a species crosswalk row that disagrees with its canonical dex number or slug.
@@ -322,6 +322,12 @@ the zone, gym, quest, field-task, shop, starter-kit item, and reward item
 roots. Rules, scenes, and UI never hold a slice root list or count. Authoring a
 root record in its normal family (a gym, quest, field task, shop, zone, or
 service) makes it resolvable without a coverage-code change.
+
+The slice's presentation facts are content too. A zone record authors its
+`fieldMusicId`; the gate requires every configured slice zone to name one and
+every referenced cue to resolve to a declared music asset (`ZONE-FIELD-MUSIC`).
+The cast entry marked `handoff: true` owns the new-game handoff script, and
+gate mode requires exactly one such core cast entry (`QST-ID`).
 
 `pnpm slice:coverage` is the deterministic report. It derives reachability from
 authored content — the zone's wild appearances, the configured starter
@@ -351,7 +357,9 @@ codes are:
 - `SLICE-HANDLER-UNIMPLEMENTED` — a reachable handler has no implementation;
 - `SLICE-HANDLER-NONSLICE-M1` — a non-slice handler is declared `M1`;
 - `SLICE-STARTER-SELECTION` — the selection is not the slice wild starter set;
-- `SLICE-DESIGN-MISSING` — `design/slice.json` is missing.
+- `SLICE-DESIGN-MISSING` — `design/slice.json` is missing;
+- `ZONE-FIELD-MUSIC` — a slice zone omits its field cue or a zone cue does not
+  resolve to a declared music asset.
 
 The handler-milestone rule is: every handler the slice can reach is declared
 `M1` and implemented; every handler it cannot reach stays `M2`. Declarations
@@ -385,7 +393,7 @@ is the authoring contract. `pnpm validate` and `pnpm content:build` read every
 `content/assets/manifest/*.json` category source plus the coverage `scope.json`,
 then validate stable logical ids, provenance fields, local vendored files,
 non-empty fallback chains, placeholder/AI policy, audio duration and loop
-points, partition ownership, form/type/status/ball references and required-slot
+points, environment `fallbackColor` fills, partition ownership, form/type/status/ball references and required-slot
 coverage. The derived slice forms come from the coverage zones' zone
 appearances, a configured starter subset, explicit scope form roots and
 reachable evolution targets; each requires its three form asset keys plus a
@@ -414,7 +422,7 @@ Stable codes: `ASSET-SCHEMA`, `ASSET-DUPLICATE`, `ASSET-MISSING`,
 `ASSET-DANGLING`, `ASSET-PARTITION`, `ASSET-FALLBACK-MISSING`,
 `ASSET-FALLBACK-CYCLE`, `ASSET-TIER-T3`, `ASSET-AI-AUTHORSHIP`,
 `ASSET-PLACEHOLDER`, `ASSET-PROVENANCE`, `ASSET-FILE-MISSING`,
-`ASSET-AUDIO-METADATA`, `ASSET-AUDIO-LOOP`, `ASSET-FONT-LICENSE`,
+`ASSET-AUDIO-METADATA`, `ASSET-AUDIO-LOOP`, `ASSET-ENV-COLOR`, `ASSET-FONT-LICENSE`,
 `ASSET-DIR-MISSING`, `ASSET-MANIFEST-MISSING`, `ASSET-SCOPE-MISSING`.
 
 The adapters are split by environment: `@pokeworld/adapters` (and

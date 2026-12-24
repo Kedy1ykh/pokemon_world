@@ -52,6 +52,14 @@ The slice is described by root IDs in `content/pokemon/design/slice.json`:
 zones, gyms, quests, field tasks, shops, starter-kit items, and reward items.
 No slice root list or derived count lives in rules, scenes, or UI.
 
+Presentation facts are authored content as well: a zone record names its
+`fieldMusicId` (the battle-end cue), environment art entries author a
+`fallbackColor` used by the overworld's placeholder prop blocks, and the cast
+entry marked `handoff` identifies the new-game handoff cast whose `scriptId`
+and map placement are resolved from content. The bike/dash check is a fixed
+core `FIELD_ABILITY_IDS` domain rule applied in an application selector, not
+slice content, so scenes and UI carry no slice literal.
+
 `pnpm slice:coverage` derives reachability from authored content: the zone's
 wild appearances, the configured starter selection, learnsets, abilities,
 forms, evolution outcomes gated by obtainable items/conditions, slice item
@@ -83,6 +91,12 @@ behavior is inert (`content/pokemon/design/items.json`,
 slice's reachable set is currently 122 move, 68 ability, and 41 item handlers
 (231 total) — all declared `M1` and implemented; counts are derived and will
 grow as M2/M3 content lands.
+
+Ball handlers declare the `ballModifier` hook on their implementation. Catch
+resolution dispatches that hook and holds no per-ball condition or formula
+switch; the handler tests require every counted handler to supply at least
+one runtime behavior (a hook or the ball-modifier hook), so a hollow stub
+cannot pass the gate.
 
 ## Save schema and recovery model
 

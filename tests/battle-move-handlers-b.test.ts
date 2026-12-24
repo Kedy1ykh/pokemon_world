@@ -586,6 +586,9 @@ describe('part B multi-turn, charge, and lock handlers', () => {
       expect(
         active(state, 'player').volatiles.some((v) => v.id === 'confusion'),
       ).toBe(true);
+      expect(
+        active(state, 'player').volatiles.find((v) => v.id === 'confusion'),
+      ).toMatchObject({ sourceSide: 'player', sourceMoveId: moveId });
     },
   );
 

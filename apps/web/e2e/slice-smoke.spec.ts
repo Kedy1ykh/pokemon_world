@@ -8,32 +8,40 @@ import { fileURLToPath } from 'node:url';
 import {
   parseSaveExport,
   validateSaveSnapshot,
+  type EvolutionOutcome,
+  type FormRuntimeRecord,
+  type MoveRecord,
   type SaveSnapshotV1,
+  type SpeciesRecord,
 } from '@pokeworld/core';
 import { DirectoryChunkSource } from '@pokeworld/adapters';
-import { loadSaveContentFacts, openContent } from '@pokeworld/application';
-import { loadContent } from './content.mjs';
+import {
+  loadSaveContentFacts,
+  openContent,
+  type BattleRuntimeState,
+} from '@pokeworld/application';
+import { loadContent } from './content';
 import { Navigator } from './support/navigator';
 
 const contentDir = fileURLToPath(
   new URL('../../../.generated/content', import.meta.url),
 );
 const content = loadContent(contentDir);
-const evolutions = content.family('evolutions');
-const species = content.family('species');
-const moves = content.family('moves');
-const forms = content.family('forms');
+const evolutions = content.family<EvolutionOutcome>('evolutions');
+const species = content.family<SpeciesRecord>('species');
+const moves = content.family<MoveRecord>('moves');
+const forms = content.family<FormRuntimeRecord>('forms');
 const speciesByDisplayName = new Map(
-  Object.values(species).map((entry: any) => [entry.name, entry]),
+  Object.values(species).map((entry) => [entry.name, entry] as const),
 );
 
 /** STAB types for the battle HUD's active display name. */
 function stabTypesForName(name: string | null): string[] {
   if (name === null) return [];
-  const speciesRecord: any = speciesByDisplayName.get(name);
+  const speciesRecord = speciesByDisplayName.get(name);
   if (speciesRecord === undefined) return [];
-  const form: any = forms[speciesRecord.defaultFormKey];
-  return Array.isArray(form?.types) ? form.types : [];
+  const form = forms[speciesRecord.defaultFormKey];
+  return form === undefined ? [] : [...form.types];
 }
 
 const time = (start: number): string => `${((Date.now() - start) / 1000).toFixed(1)}s`;
@@ -71,10 +79,10 @@ function experienceForLevel(growthRate: string, level: number): number {
 
 /** How many Lv 5 Audino battles this starter needs to reach an evolution. */
 function evolutionEffort(speciesId: string): number {
-  const sp: any = species[speciesId];
+  const sp = species[speciesId];
   if (sp === undefined) return Number.POSITIVE_INFINITY;
   let effort = Number.POSITIVE_INFINITY;
-  for (const evolution of Object.values(evolutions) as any[]) {
+  for (const evolution of Object.values(evolutions)) {
     if (evolution.sourceFormKey !== speciesId) continue;
     if (evolution.method === 'friendship') {
       // Friendship evolves around five Audino battles (level-ups + battles).
@@ -82,8 +90,12 @@ function evolutionEffort(speciesId: string): number {
       continue;
     }
     if (evolution.method !== 'level-up') continue;
-    const levelCondition = evolution.conditions.find((c: any) => c.kind === 'level');
-    if (levelCondition === undefined) continue;
+    const levelCondition = evolution.conditions.find(
+      (condition) => condition.kind === 'level',
+    );
+    if (levelCondition === undefined || levelCondition.kind !== 'level') {
+      continue;
+    }
     const needed =
       experienceForLevel(sp.growthRate, levelCondition.level) -
       experienceForLevel(sp.growthRate, 5);
@@ -93,23 +105,6 @@ function evolutionEffort(speciesId: string): number {
 }
 
 type MessageEntry = { kind: string; text: string };
-
-async function readDialogueLog(page: import('playwright').Page): Promise<MessageEntry[]> {
-  const logButton = page.locator('[data-action="message-log"]');
-  if ((await logButton.count()) === 0) return [];
-  await logButton.first().click();
-  await page.waitForSelector('[data-message-log-dialog]');
-  const entries = await page
-    .locator('[data-message-id]')
-    .evaluateAll((nodes) =>
-      nodes.map((node) => ({
-        kind: node.getAttribute('data-message-kind') ?? '',
-        text: (node.textContent ?? '').trim(),
-      })),
-    );
-  await page.getByRole('button', { name: 'Close' }).click();
-  return entries;
-}
 
 async function pauseMessageLog(
   page: import('playwright').Page,
@@ -168,7 +163,7 @@ async function waitForOverworld(
 
 async function chooseStarter(
   page: import('playwright').Page,
-  testInfo: import('playwright').TestInfo,
+  testInfo: import('playwright/test').TestInfo,
 ): Promise<{ speciesId: string; effort: number; rolls: number }> {
   let rolls = 0;
   for (;;) {
@@ -229,7 +224,7 @@ function bestMoveId(available: string[], stabTypes: string[] = []): string | nul
   let best: string | null = null;
   let bestScore = -1;
   for (const moveId of available) {
-    const move: any = moves[moveId];
+    const move = moves[moveId];
     const power = move?.basePower ?? 0;
     const stab = move !== undefined && stabTypes.includes(move.type) ? 1.5 : 1;
     const score = power * stab;
@@ -246,7 +241,7 @@ function weakestAttackId(available: string[]): string | null {
   let best: string | null = null;
   let bestPower = Number.POSITIVE_INFINITY;
   for (const moveId of available) {
-    const move: any = moves[moveId];
+    const move = moves[moveId];
     const power = move?.basePower ?? 0;
     if (power <= 0) continue;
     if (power < bestPower) {
@@ -464,23 +459,38 @@ async function battleDiagnostics(page: import('playwright').Page): Promise<unkno
     // Read-only React inspection for diagnosing a stalled battle. This never
     // mutates the app; it locates the BattleSession fiber and reports its
     // current beat/index so a failure names the exact presentation state.
+    interface FiberNode {
+      readonly memoizedProps?: { readonly battle?: BattleRuntimeState } | null;
+      readonly memoizedState?: HookNode | null;
+      readonly return: FiberNode | null;
+    }
+    interface HookNode {
+      readonly memoizedState?: unknown;
+      readonly next?: HookNode | null;
+    }
     let reactState: unknown = null;
     try {
       const fiberKey = root
         ? Object.keys(root).find((key) => key.startsWith('__reactFiber$'))
         : undefined;
-      let fiber = root && fiberKey ? (root as any)[fiberKey] : null;
-      while (fiber && !(fiber.memoizedProps && fiber.memoizedProps.battle)) {
+      const rootRecord =
+        root === null ? null : (root as unknown as Record<string, unknown>);
+      let fiber = (
+        rootRecord !== null && fiberKey !== undefined
+          ? rootRecord[fiberKey]
+          : null
+      ) as FiberNode | null;
+      while (fiber !== null && fiber.memoizedProps?.battle === undefined) {
         fiber = fiber.return;
       }
-      if (fiber) {
-        const battle = fiber.memoizedProps.battle;
+      const battle = fiber?.memoizedProps?.battle;
+      if (fiber !== null && battle !== undefined) {
         const hooks: unknown[] = [];
         const effects: unknown[] = [];
-        let hook = fiber.memoizedState;
+        let hook = fiber.memoizedState ?? null;
         let guard = 0;
         let index: number | null = null;
-        while (hook && guard < 40) {
+        while (hook !== null && guard < 40) {
           const value = hook.memoizedState;
           if (
             value !== null &&
@@ -508,7 +518,7 @@ async function battleDiagnostics(page: import('playwright').Page): Promise<unkno
             }
             hooks.push(value);
           }
-          hook = hook.next;
+          hook = hook.next ?? null;
           guard += 1;
         }
         const currentBeat = battle.beats[index ?? 0] ?? null;
@@ -516,16 +526,17 @@ async function battleDiagnostics(page: import('playwright').Page): Promise<unkno
           battleId: battle.battleId,
           eventId: battle.eventId,
           finished: battle.finished,
-          phase: battle.state?.phase,
-          beats: battle.beats?.length,
+          phase: battle.state.phase,
+          beats: battle.beats.length,
           index,
           currentBeat,
           hooks,
           effects,
           reward: battle.reward
             ? {
-                pendingMoveLearn: battle.reward.pendingMoveLearn?.moveId ?? null,
-                lines: battle.reward.lines?.length ?? null,
+                pendingMoveLearn:
+                  battle.reward.pendingMoveLearn?.moveId ?? null,
+                lines: battle.reward.lines.length,
               }
             : null,
         };
@@ -637,6 +648,7 @@ async function playDiancieCapture(
   // The slice currently has no battle-use handler for Potions; this journey
   // never spends a turn on a battle item and heals at the Hearthmark instead.
   const allowBattleItems = false;
+  const debug = process.env.PW_SMOKE_DEBUG === '1';
   for (let guard = 0; guard < 800; guard += 1) {
     if ((await root.count()) === 0) return;
     const learnDecline = page.locator('[data-battle-learn="decline"]');
@@ -871,15 +883,6 @@ async function closePauseScreen(
   await closePause(page);
 }
 
-async function readParty(page: import('playwright').Page): Promise<string[]> {
-  await openPauseScreen(page, 'Party', 'party');
-  const members = await page
-    .locator('.pw-mon')
-    .evaluateAll((nodes) => nodes.map((node) => (node.textContent ?? '').trim()));
-  await closePauseScreen(page);
-  return members;
-}
-
 async function readJournal(
   page: import('playwright').Page,
 ): Promise<Array<{ id: string; text: string }>> {
@@ -905,13 +908,24 @@ async function readStoredActiveSnapshot(
   money: number | null;
 } | null> {
   return page.evaluate(async () => {
-    const db = await new Promise<any>((resolve, reject) => {
+    interface StoredSlot {
+      readonly activeSnapshotId?: string | null;
+    }
+    interface StoredSnapshotRow {
+      readonly id: string;
+      readonly revision: number;
+      readonly snapshot?: {
+        readonly lastSavedAt?: string | null;
+        readonly player?: { readonly money?: number | null } | null;
+      } | null;
+    }
+    const db = await new Promise<IDBDatabase>((resolve, reject) => {
       const request = indexedDB.open('pokeworld-saves');
       request.onerror = () => reject(request.error);
       request.onsuccess = () => resolve(request.result);
     });
     try {
-      const slot = await new Promise<any>((resolve, reject) => {
+      const slot = await new Promise<StoredSlot | undefined>((resolve, reject) => {
         const tx = db.transaction('slots', 'readonly');
         const request = tx.objectStore('slots').get('slot-1');
         request.onerror = () => reject(request.error);
@@ -919,7 +933,7 @@ async function readStoredActiveSnapshot(
       });
       const activeId: string | null = slot?.activeSnapshotId ?? null;
       if (activeId === null) return null;
-      const snapshot = await new Promise<any>((resolve, reject) => {
+      const snapshot = await new Promise<StoredSnapshotRow | undefined>((resolve, reject) => {
         const tx = db.transaction('snapshots', 'readonly');
         const request = tx.objectStore('snapshots').get(activeId);
         request.onerror = () => reject(request.error);
@@ -974,7 +988,7 @@ async function saveNow(page: import('playwright').Page): Promise<void> {
 
 async function exportSnapshot(
   page: import('playwright').Page,
-  testInfo: import('playwright').TestInfo,
+  testInfo: import('playwright/test').TestInfo,
   fileName: string,
 ): Promise<string> {
   await openPauseScreen(page, 'Save', 'save-menu');
@@ -1042,7 +1056,9 @@ async function waitForOverworldFree(
   // swallowed (or its first Interact from consuming a leftover dialogue).
   await page.waitForFunction(
     () => {
-      const button = document.querySelector('.pw-world-actions button');
+      const button = document.querySelector<HTMLButtonElement>(
+        '.pw-world-actions button',
+      );
       return button !== null && !button.disabled;
     },
     null,
@@ -1182,7 +1198,7 @@ test('production slice journey on one save', async ({ page }, testInfo) => {
 
   // Save, reload the page, Continue from IndexedDB, then export and validate.
   const speciesIdByName = new Map(
-    Object.values(species).map((entry: any) => [entry.name, entry.id]),
+    Object.values(species).map((entry) => [entry.name, entry.id] as const),
   );
   const evolvedSpeciesId = speciesIdByName.get(evolvedName);
   expect(evolvedSpeciesId, `a species named ${evolvedName}`).toBeDefined();
@@ -1632,5 +1648,3 @@ test('production slice journey on one save', async ({ page }, testInfo) => {
   });
   console.log(`[slice-smoke] completed in ${time(started)} (${battlesFought} Audino battles)`);
 });
-
-
