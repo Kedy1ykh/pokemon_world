@@ -82,6 +82,8 @@ export interface MoveExecutionFlags {
   continued: boolean;
   /** A move-start hook blocked the move before PP was spent. */
   preventMove: boolean;
+  /** Skip the accuracy/immunity gate (two-turn charge setup). */
+  skipImmunity: boolean;
   /** The move called another move, which owns the battle's last-move fact. */
   calledOtherMove: boolean;
 }
@@ -95,6 +97,7 @@ export function createMoveExecutionFlags(): MoveExecutionFlags {
     forceTargetSwitch: false,
     continued: false,
     preventMove: false,
+    skipImmunity: false,
     calledOtherMove: false,
   };
 }
