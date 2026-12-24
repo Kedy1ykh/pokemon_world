@@ -418,12 +418,15 @@ The fixture is **not admitted game content**. Production commands (`fetch`, `imp
 
 A small pinned base-table cache lives at `packages/content-pipeline/fixtures/upstream-base-tables/` for offline base-table importer tests, a pinned moves source fixture lives at `packages/content-pipeline/fixtures/upstream-moves/` for the moves importer tests, a pinned abilities source fixture lives at `packages/content-pipeline/fixtures/upstream-abilities/` for the combined base-table/moves/abilities importer tests, a pinned species source fixture lives at `packages/content-pipeline/fixtures/upstream-species/` for the species, default-form, alternate-form, and gender-override importer tests, and a pinned items source fixture lives at `packages/content-pipeline/fixtures/upstream-items/` for the items importer tests. All are test-only and are not the production snapshot. The production cache is `.cache/upstream/`.
 
-## Quest and dialogue schema scaffold (M0-12)
+## Quest and dialogue schema (M0-12) and the M1 slice corpus
 
 The versioned quest and dialogue family is a separate authored design-content
-family under `content/quests/`, beside `content/pokemon/`. M0 has **no quest
-corpus**: `content/quests/version.json` declares `schemaVersion: 1` and no
-other family files are committed.
+family under `content/quests/`, beside `content/pokemon/`.
+`content/quests/version.json` declares `schemaVersion: 1`. M0 shipped the
+schema scaffold with no corpus; M1 authors the Hearthplain slice corpus:
+Orris's Request `side.orchard-second-harvest` with its dialogue states, flags,
+and crate interactions. The Diancie quest and the remaining side quests stay
+with their owning tickets; their slice roots remain pending until authored.
 
 Zod schemas in `@pokeworld/core` (`packages/core/src/content/records/quests.ts`)
 are the single source of truth for the unified quest model and its closed
@@ -447,19 +450,54 @@ chunk index. Loader lookups use the generic
 `CONTENT-UNKNOWN-RECORD`.
 
 Handler IDs resolve only against the code-owned registry. The production
-registry is intentionally empty in M0, so placeholder handler IDs in test
-fixtures cannot pass production validation; tests inject a test-only
-declaration. Corpus-scale rules (the 94 Legendary/Mythical coverage and side
-density) are parameterized by `QuestCorpusExpectations` and exercised locally
-by test fixtures. Production M0 passes no expectations because it has no
-corpus; M1 wires the real contract when the corpus arrives.
+registry carries only handlers with a declared scope and allowed writes: the
+slice's world field-service seams (`world.shop`, `world.heal`,
+`world.field-heal`, `world.field-task`) for M1 and the quest-scoped handlers
+their owning tickets add. Placeholder handler IDs in test fixtures cannot pass
+production validation; tests inject a test-only declaration. Corpus-scale
+rules (the 94 Legendary/Mythical coverage and side density) are parameterized
+by `QuestCorpusExpectations` and exercised locally by test fixtures. The 16
+`QST-*` codes and corpus-dependent rules are blocking for the real M1 slice
+content, not only for fixtures.
 
 The #42 worked fixtures are carried verbatim under
 `packages/content-pipeline/fixtures/quests/worked/` for schema tests. A small
 synthetic production-layout corpus under
 `packages/content-pipeline/fixtures/quests/corpus/` drives the validation,
 lazy-manifest, loader, and negative tests. Both are test-only and are not read
-by production commands.
+by production commands; no #42 fixture is admitted content.
+
+### Slice quest content and world changes
+
+The M1 Request `side.orchard-second-harvest` has two beats. The social lead is
+Orris's Starter Town interaction, which records the quest and selects the
+request, hand-over, or post-quest dialogue variant from saved state. Beat one
+is derived from the three world flags `world.orchard.crate.1` through `.3`,
+set by three authored Millrace Run crate interactions and their prop objects;
+the crate props carry `hiddenWhenFlag` so they disappear once recovered. Beat
+two derives from the recovered flag plus the hand-over prompt's
+`world.orchard.crates-returned` flag. Its effects set the quest-owned
+`side.orchard-second-harvest.orchard-replanted` flag, and the Starter Town
+orchard-row props carry `visibleWhenFlag` on that flag so the local world
+change appears after the quest. The reward is 1,000₽ plus one Miracle Seed,
+granted once on completion. The quest is optional and battle-free, with no
+fail state, timer, missable, marker, tracker, or waypoint.
+
+### Human review checks
+
+The validator enforces the mechanical `QST-*` invariants; some acceptance
+criteria stay human checks and are not validator claims:
+
+- Semantic originality of a quest's premise, beats, and signature content.
+- Prose quality, voice, and readability of dialogue and journal text.
+- Final naming of quests, beats, speakers, and flags.
+- Local-only scope of a world change: the orchard rows appear only in Starter
+  Town after this quest and do not alter another zone or quest.
+- The slice's content review confirms no marker, HUD tracker, waypoint, or
+  quest-available list is implied by the authored prose or UI.
+
+These checks are recorded with the content review; automated tests assert the
+content records, budgets, references, and the derived journal, not taste.
 
 ## Boundaries and offline contract
 

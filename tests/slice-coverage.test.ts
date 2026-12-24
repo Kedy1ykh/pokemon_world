@@ -757,6 +757,15 @@ describe('production slice configuration and coverage', () => {
     expectIssue(report, 'SLICE-DESIGN-MISSING', 'design/slice.json');
   });
 
+  it('resolves the Orris side-quest slice root from real content', () => {
+    const { result, report } = runCoverage();
+    expect(result.status).toBe(0);
+    expect(report.coverage.pendingRoots).toEqual([
+      { kind: 'gym', id: 'gym-hearthplain' },
+      { kind: 'quest', id: 'mythical.diancie' },
+    ]);
+  });
+
   it('reports pending slice roots and blocks them only in gate mode', () => {
     const contentDir = copyProductionContent();
     editJson(path.join(contentDir, 'design/slice.json'), (value) => {

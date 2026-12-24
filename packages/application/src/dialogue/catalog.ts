@@ -1,6 +1,7 @@
 import {
   QUEST_FAMILY_IDS,
   castEntrySchema,
+  conditionFactsFromSave,
   dialogueScriptSchema,
   evaluateQuestCondition,
   interactionSchema,
@@ -9,6 +10,7 @@ import {
   type ConditionFacts,
   type DialogueScript,
   type Interaction,
+  type Quest,
   type RuntimeMapObject,
   type SaveSnapshotV1,
 } from '@pokeworld/core';
@@ -24,6 +26,8 @@ export interface DialogueInteractionQuery {
 export interface DialogueFactOverrides {
   readonly weather?: string;
   readonly objectives?: ReadonlySet<string>;
+  /** Quest definitions let conditions read completed beats and objectives. */
+  readonly questDefinitions?: Readonly<Record<string, Quest>>;
 }
 
 /**
@@ -114,71 +118,15 @@ export function dialogueFactsFromSave(
   snapshot: SaveSnapshotV1,
   overrides: DialogueFactOverrides = {},
 ): ConditionFacts {
-  const items: Record<string, number> = {};
-  for (const stack of [
-    ...snapshot.bag.items,
-    ...snapshot.bag.keyItems,
-    ...snapshot.bag.tms,
-  ]) {
-    items[stack.itemId] = (items[stack.itemId] ?? 0) + stack.quantity;
-  }
-  const dex: Record<string, { seen: boolean; caught: boolean }> = {};
-  const variantFlags = new Set<string>();
-  for (const record of snapshot.dexRecords) {
-    dex[record.speciesId] = { seen: record.seen, caught: record.caught };
-    for (const formKey of record.obtainedVariantFlags) {
-      variantFlags.add(`${record.speciesId}/${formKey}`);
-    }
-  }
-  const uniqueSlots: Record<string, boolean> = {};
-  for (const slot of snapshot.uniqueSlots) {
-    uniqueSlots[slot.speciesId] = slot.state === 'acquired';
-  }
-  const owned = new Set<string>();
-  const instances = [
-    ...snapshot.party.instances,
-    ...snapshot.boxes.boxes.flatMap((box) => box.instances),
-  ];
-  for (const instance of instances) {
-    owned.add(instance.speciesId);
-    owned.add(`${instance.speciesId}/${instance.formKey}`);
-  }
-  const location = snapshot.location;
-  return {
-    flags: new Set(snapshot.flags),
-    quests: Object.fromEntries(
-      Object.entries(snapshot.quests).map(([questId, entry]) => [
-        questId,
-        {
-          status: entry.status,
-          beatId: entry.beatId,
-        },
-      ]),
-    ),
-    items,
-    money: snapshot.player.money,
-    dex,
-    variantFlags,
-    uniqueSlots,
-    owned,
-    fieldAbilities: new Set(snapshot.world.fieldAbilities),
-    badges: snapshot.progress.badges.length,
-    completionMarks: new Set(snapshot.completion.marks),
-    ...(location === null
-      ? {}
-      : {
-          zone: location.zoneId,
-          subArea: {
-            zoneId: location.zoneId,
-            subAreaId: location.subAreaId,
-          },
-        }),
-    timePhase: snapshot.time.phase,
+  return conditionFactsFromSave(snapshot, {
     ...(overrides.weather === undefined ? {} : { weather: overrides.weather }),
     ...(overrides.objectives === undefined
       ? {}
       : { objectives: overrides.objectives }),
-  };
+    ...(overrides.questDefinitions === undefined
+      ? {}
+      : { questDefinitions: overrides.questDefinitions }),
+  });
 }
 
 /**

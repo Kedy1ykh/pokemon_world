@@ -431,8 +431,12 @@ describe('production moves bundle and loader', () => {
     }
     expect(bootChunks.has(recordChunk('species', 'caterpie'))).toBe(true);
     expect(bootChunks.has(recordChunk('species', 'mew'))).toBe(false);
-    for (const familyId of ['quests', 'discoveries']) {
-      expect(family(familyId), familyId).toEqual({});
+    expect(family('discoveries')).toEqual({});
+    expect(Object.keys(family('quests'))).toEqual([
+      'side.orchard-second-harvest',
+    ]);
+    for (const chunkId of Object.values(family('quests'))) {
+      expect(bootChunks.has(chunkId), chunkId).toBe(false);
     }
     for (const familyId of ['cast', 'flags', 'dialogue', 'interactions']) {
       const records = family(familyId);

@@ -22,4 +22,5 @@ export {
 } from './capture';
 export { loadGameplayContent } from './content';
 export type { GameplaySaveHost } from './host';
+export { acquireUniqueInSnapshot } from './unique-acquire';
 

@@ -14,6 +14,7 @@ import {
   loadDialogueCatalog,
   loadGameplayContent,
   loadMenuCatalog,
+  loadQuestCatalog,
   loadSaveContentFacts,
   loadServiceCatalog,
   loadStarterCatalog,
@@ -38,7 +39,7 @@ void (async () => {
   installShellAudio();
   const contentBase = new URL('content/', document.baseURI);
   const session = await loadShellContent();
-  const [audio, facts, catalog, world, game, menu, dialogue, services] =
+  const [audio, facts, catalog, world, game, menu, dialogue, services, quests] =
     await Promise.all([
       shellAudio(),
       loadSaveContentFacts(session),
@@ -52,6 +53,7 @@ void (async () => {
       }),
       loadDialogueCatalog(session),
       loadServiceCatalog(session),
+      loadQuestCatalog(session),
     ]);
   // The handoff happens wherever the core cast's Archivist is placed. The
   // script id and destination come from content, not a slice-only code path.
@@ -88,6 +90,7 @@ void (async () => {
     game,
     audio,
     services,
+    quests,
   });
   // The accepted #25 best-effort tab-hidden write uses the shared controller
   // autosave path; it never adds a new trigger.
@@ -104,6 +107,7 @@ void (async () => {
       world={world}
       game={game}
       menu={menu}
+      quests={quests}
     />,
   );
 })().catch((error: unknown) => {

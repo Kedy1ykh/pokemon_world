@@ -93,6 +93,26 @@ export function objectCoversTile(
   );
 }
 
+const NO_FLAGS: ReadonlySet<string> = new Set();
+
+/**
+ * Authored world changes (#82): a prop may be drawn only after a flag is set
+ * or only until it is set. Everything else is always visible.
+ */
+export function objectVisibleWithFlags(
+  object: RuntimeMapObject,
+  flags: ReadonlySet<string> = NO_FLAGS,
+): boolean {
+  if (object.kind !== 'prop') return true;
+  if (object.visibleWhenFlag !== undefined && !flags.has(object.visibleWhenFlag)) {
+    return false;
+  }
+  if (object.hiddenWhenFlag !== undefined && flags.has(object.hiddenWhenFlag)) {
+    return false;
+  }
+  return true;
+}
+
 export function spawnAtAnchor(
   map: RuntimeMapRecord,
   anchorId: string,
@@ -212,6 +232,7 @@ function interactable(object: RuntimeMapObject): boolean {
 export function interactionTarget(
   map: RuntimeMapRecord,
   player: MapPlayerPosition,
+  flags: ReadonlySet<string> = NO_FLAGS,
 ): RuntimeMapObject | null {
   const offset = MAP_DIRECTION_OFFSETS[player.facing];
   const tileX = player.tileX + offset.dx;
@@ -219,6 +240,7 @@ export function interactionTarget(
   const candidates = map.objects.filter(
     (object) =>
       interactable(object) &&
+      objectVisibleWithFlags(object, flags) &&
       (object.kind === 'light' || objectCoversTile(map, object, tileX, tileY)),
   );
   candidates.sort((left, right) => {
@@ -258,12 +280,14 @@ export function enteredInteractionObject(
   map: RuntimeMapRecord,
   tileX: number,
   tileY: number,
+  flags: ReadonlySet<string> = NO_FLAGS,
 ): RuntimeMapObject | null {
   const candidates = map.objects.filter(
     (object) =>
       object.kind !== 'light' &&
       object.kind !== 'transition' &&
       object.interactionId !== undefined &&
+      objectVisibleWithFlags(object, flags) &&
       objectCoversTile(map, object, tileX, tileY),
   );
   candidates.sort((left, right) => {

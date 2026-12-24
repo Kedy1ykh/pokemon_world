@@ -5,6 +5,7 @@ import {
   createAppController,
   findNpcMapIndex,
   loadDialogueCatalog,
+  loadQuestCatalog,
   loadWorldCatalog,
   openContent,
   selectDialogueView,
@@ -12,13 +13,17 @@ import {
   type AppController,
   type ContentSession,
   type DialogueCatalog,
+  type QuestCatalog,
   type StarterHandoffConfig,
   type WorldCatalog,
 } from '@pokeworld/application';
 import {
   MAP_DIRECTION_OFFSETS,
+  QUEST_FAMILY_IDS,
+  interactionSchema,
   isTileBlocked,
   objectTileBounds,
+  objectVisibleWithFlags,
   validateSaveSnapshot,
   type ContentManifest,
   type MapDirection,
@@ -45,6 +50,7 @@ const FIXED_NOW = '2026-01-02T03:04:05.000Z';
 
 let session: ContentSession;
 let dialogue: DialogueCatalog;
+let quests: QuestCatalog;
 let world: WorldCatalog;
 let handoff: StarterHandoffConfig;
 
@@ -71,6 +77,7 @@ beforeAll(async () => {
     new DirectoryChunkSource(path.join(outDir, 'chunks')),
   );
   dialogue = loadDialogueCatalog(session);
+  quests = await loadQuestCatalog(session);
   world = await loadWorldCatalog(session);
   const archivist = await dialogue.getCastEntry('archivist');
   const handoffMap = await findNpcMapIndex(world, 'archivist');
@@ -95,7 +102,11 @@ function createHarness(
   readonly controller: AppController;
   readonly memory: MemorySaveServiceHandle;
 } {
-  const facts = testSaveFacts();
+  const baseFacts = testSaveFacts();
+  const facts = {
+    ...baseFacts,
+    itemIds: [...baseFacts.itemIds, 'miracle-seed'],
+  };
   const memory = createMemorySaveService({
     validate: (snapshot) => validateSaveSnapshot(snapshot, facts),
   });
@@ -109,6 +120,7 @@ function createHarness(
     ids: { next: (prefix) => `${prefix}-${++counter}` },
     world,
     dialogue,
+    quests,
     ...(options.handoff === undefined ? {} : { handoff: options.handoff }),
   });
   return { controller, memory };
@@ -348,6 +360,182 @@ describe('production dialogue and interaction content', () => {
     controller.dispose();
   });
 
+  it('completes the real Orris quest over two beats and persists the orchard world change', async () => {
+    const { controller, memory } = createHarness();
+    await controller.ready;
+    await startNewGame(controller);
+    await commitStarter(controller);
+    await until(() => {
+      const state = controller.store.getState();
+      return (
+        state.phase === 'handoff' &&
+        state.handoffStage === 'ready' &&
+        state.dialogue === null
+      );
+    });
+    await enterWorld(controller);
+    const moneyBefore = controller.store.getState().save!.player.money;
+
+    // The in-world lead discovers the quest; the first box is its request state.
+    await faceAndInteract(controller, 'orris');
+    let view = selectDialogueView(controller.store.getState());
+    expect(view).toMatchObject({
+      kind: 'line',
+      speakerLabel: 'Orris',
+      variantId: 'request',
+    });
+    expect(controller.store.getState().save?.quests).toEqual({
+      'side.orchard-second-harvest': {
+        status: 'active',
+        beatId: 'recover-crates',
+      },
+    });
+    for (let guard = 0; guard < 4; guard += 1) {
+      if (controller.store.getState().dialogue === null) break;
+      controller.dispatch({ type: 'dialogue.advance' });
+    }
+    expect(controller.store.getState().dialogue).toBeNull();
+
+    // The three authored crate interactions are the beat's flag producers,
+    // and the three Millrace Run prop objects bind to them.
+    const millrace = await world.loadMap('millrace-run');
+    const crateObjects = millrace.objects.filter(
+      (object) =>
+        object.kind === 'prop' && object.id.startsWith('orchard-seed-crate-'),
+    );
+    expect(crateObjects).toHaveLength(3);
+    for (const crate of crateObjects) {
+      expect(crate.kind === 'prop' ? crate.interactionId : undefined).toBeDefined();
+      expect(crate.kind === 'prop' ? crate.hiddenWhenFlag : undefined).toBeDefined();
+      expect(objectVisibleWithFlags(crate, new Set())).toBe(true);
+    }
+    const crates = await Promise.all(
+      [1, 2, 3].map((n) =>
+        session.getRecord(
+          QUEST_FAMILY_IDS.interactions,
+          `orchard-crate-${n}`,
+          interactionSchema,
+        ),
+      ),
+    );
+    for (const crate of crates) {
+      const snapshot = controller.store.getState().save;
+      expect(snapshot).not.toBeNull();
+      expect(
+        dialogue.conditionHolds(crate.condition!, snapshot as never),
+      ).toBe(true);
+      controller.dispatch({
+        type: 'internal.interactionEffects',
+        effects: crate.effects ?? [],
+      });
+    }
+    await until(
+      () =>
+        controller.store.getState().save?.quests['side.orchard-second-harvest']
+          ?.beatId === 'return-crates',
+    );
+    expect(controller.store.getState().save?.flags).toEqual(
+      expect.arrayContaining([
+        'world.orchard.crate.1',
+        'world.orchard.crate.2',
+        'world.orchard.crate.3',
+        'side.orchard-second-harvest.crates-recovered',
+      ]),
+    );
+    expect(controller.store.getState().save?.player.money).toBe(moneyBefore);
+    await until(
+      () =>
+        memory.stored.get('slot-1')?.[0]?.snapshot.quests[
+          'side.orchard-second-harvest'
+        ]?.beatId === 'return-crates',
+    );
+
+    // Returning to Orris offers the hand-over prompt; its effect closes beat
+    // two and the final beat grants the reward exactly once.
+    await faceAndInteract(controller, 'orris');
+    view = selectDialogueView(controller.store.getState());
+    expect(view).toMatchObject({
+      kind: 'line',
+      speakerLabel: 'Orris',
+      variantId: 'return',
+    });
+    controller.dispatch({ type: 'dialogue.advance' });
+    view = selectDialogueView(controller.store.getState());
+    expect(view).toMatchObject({ kind: 'prompt' });
+    controller.dispatch({ type: 'dialogue.choose', optionIndex: 0 });
+    expect(controller.store.getState().save?.quests).toEqual({
+      'side.orchard-second-harvest': {
+        status: 'complete',
+        beatId: 'return-crates',
+      },
+    });
+    expect(controller.store.getState().save?.flags).toEqual(
+      expect.arrayContaining([
+        'world.orchard.crates-returned',
+        'side.orchard-second-harvest.orchard-replanted',
+      ]),
+    );
+    expect(controller.store.getState().save?.player.money).toBe(
+      moneyBefore + 1000,
+    );
+    expect(controller.store.getState().save?.bag.items).toContainEqual({
+      itemId: 'miracle-seed',
+      quantity: 1,
+    });
+    for (let guard = 0; guard < 4; guard += 1) {
+      if (controller.store.getState().dialogue === null) break;
+      controller.dispatch({ type: 'dialogue.advance' });
+    }
+    expect(controller.store.getState().dialogue).toBeNull();
+    await until(
+      () =>
+        memory.stored.get('slot-1')?.[0]?.snapshot.quests[
+          'side.orchard-second-harvest'
+        ]?.status === 'complete',
+    );
+    const stored = memory.stored.get('slot-1')?.[0]?.snapshot;
+    expect(stored).toBeDefined();
+    expect(stored?.player.money).toBe(moneyBefore + 1000);
+    expect(stored?.bag.items).toContainEqual({
+      itemId: 'miracle-seed',
+      quantity: 1,
+    });
+    expect(stored?.flags).toEqual(
+      expect.arrayContaining([
+        'world.orchard.crates-returned',
+        'side.orchard-second-harvest.orchard-replanted',
+      ]),
+    );
+
+    // The Starter Town orchard rows exist but are hidden until replanted.
+    const town = await world.loadMap('starter-town');
+    const rows = town.objects.filter((object) =>
+      object.id.startsWith('orchard-row-'),
+    );
+    expect(rows).toHaveLength(3);
+    for (const row of rows) {
+      expect(objectVisibleWithFlags(row, new Set())).toBe(false);
+      expect(
+        objectVisibleWithFlags(
+          row,
+          new Set(['side.orchard-second-harvest.orchard-replanted']),
+        ),
+      ).toBe(true);
+    }
+    // Completed content is not farmable: a second talk never pays again.
+    await faceAndInteract(controller, 'orris');
+    view = selectDialogueView(controller.store.getState());
+    expect(view).toMatchObject({ variantId: 'world' });
+    for (let guard = 0; guard < 4; guard += 1) {
+      if (controller.store.getState().dialogue === null) break;
+      controller.dispatch({ type: 'dialogue.advance' });
+    }
+    expect(controller.store.getState().save?.player.money).toBe(
+      moneyBefore + 1000,
+    );
+    controller.dispose();
+  });
+
   it('dispatches the real Orris NPC interaction in Starter Town', async () => {
     const { controller } = createHarness();
     await controller.ready;
@@ -366,8 +554,20 @@ describe('production dialogue and interaction content', () => {
 
     await faceAndInteract(controller, 'orris');
     const view = selectDialogueView(controller.store.getState());
-    expect(view).toMatchObject({ kind: 'line', speakerLabel: 'Orris' });
-    expect(view?.text).toContain('The orchard rows are quiet today.');
+    expect(view).toMatchObject({
+      kind: 'line',
+      speakerLabel: 'Orris',
+      variantId: 'request',
+    });
+    expect(view?.text).toContain('The storm scattered the new orchard');
+    expect(controller.store.getState().save?.quests).toEqual({
+      'side.orchard-second-harvest': {
+        status: 'active',
+        beatId: 'recover-crates',
+      },
+    });
+    controller.dispatch({ type: 'dialogue.advance' });
+    expect(controller.store.getState().dialogue).not.toBeNull();
     controller.dispatch({ type: 'dialogue.advance' });
     expect(controller.store.getState().dialogue).toBeNull();
     controller.dispose();

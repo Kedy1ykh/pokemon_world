@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import {
   MAP_MAX_LIGHTS,
+  objectVisibleWithFlags,
   type ActiveSpawn,
   type MapPlayerPosition,
   type RuntimeMapObject,
@@ -21,6 +22,8 @@ export interface OverworldSceneState {
   readonly weather: string;
   readonly zoneName: string;
   readonly prompt: string | null;
+  /** Saved quest/world flags; authored map props may appear or disappear. */
+  readonly flags?: readonly string[];
   /**
    * Visible wild spawns for this visit (the app's transient spawn state).
    * The scene only draws them; defeat/respawn is application state.
@@ -158,6 +161,7 @@ export class OverworldScene extends Phaser.Scene {
   private pending: OverworldSceneState | null = null;
   private rendered: OverworldSceneState | null = null;
   private renderedMap: RuntimeMapRecord | null = null;
+  private renderedFlagsKey = '';
   private renderedPhase: TimePhase | null = null;
   private renderedWeather: string | null = null;
   private playerNode: Phaser.GameObjects.Container | null = null;
@@ -189,7 +193,8 @@ export class OverworldScene extends Phaser.Scene {
   applyState(state: OverworldSceneState): void {
     this.pending = state;
     if (!this.ready) return;
-    if (this.renderedMap !== state.map) {
+    const flagsKey = [...(state.flags ?? [])].sort().join('|');
+    if (this.renderedMap !== state.map || this.renderedFlagsKey !== flagsKey) {
       this.clearWorld();
       this.buildWorld(state);
     }
@@ -229,6 +234,7 @@ export class OverworldScene extends Phaser.Scene {
     this.playerNode = null;
     this.clearAtmosphere();
     this.renderedMap = null;
+    this.renderedFlagsKey = '';
     this.renderedPhase = null;
     this.renderedWeather = null;
     this.renderedTiles = 0;
@@ -326,8 +332,11 @@ export class OverworldScene extends Phaser.Scene {
     this.drawLayer(map, lookup, 'detail', -900);
     this.drawLayer(map, lookup, 'overhead', 5000);
 
+    const flags = new Set(state.flags ?? []);
+    this.renderedFlagsKey = [...flags].sort().join('|');
     for (const object of map.objects) {
       if (object.kind === 'light' || object.kind === 'transition') continue;
+      if (!objectVisibleWithFlags(object, flags)) continue;
       const depth = depthOfObject(object);
       if (depth !== null) this.drawSortedObject(object, depth);
     }

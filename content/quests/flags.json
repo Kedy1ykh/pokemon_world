@@ -29,6 +29,36 @@
       "id": "world.old-barrow-press-examined",
       "owner": "world",
       "initial": false
+    },
+    {
+      "id": "side.orchard-second-harvest.crates-recovered",
+      "owner": "side.orchard-second-harvest",
+      "initial": false
+    },
+    {
+      "id": "side.orchard-second-harvest.orchard-replanted",
+      "owner": "side.orchard-second-harvest",
+      "initial": false
+    },
+    {
+      "id": "world.orchard.crate.1",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.orchard.crate.2",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.orchard.crate.3",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.orchard.crates-returned",
+      "owner": "world",
+      "initial": false
     }
   ]
 }

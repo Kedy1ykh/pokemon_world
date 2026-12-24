@@ -14,7 +14,7 @@ by the production `content:build` or `validate` commands unless a test points
   data (no narrative content) exercising cast, flags, quests, dialogue,
   discoveries, and interactions.
 
-The production quest family stays empty in M0: `content/quests/version.json`
-declares schema version 1 and there is no quest, cast, flag, dialogue,
-discovery, or interaction corpus. Rules that need the full M1 corpus accept a
-`QuestCorpusExpectations` contract; without one only the local invariants run.
+M1 authors the Hearthplain slice quest family under `content/quests/`; these
+fixtures are not that corpus and stay test-only. Rules that need the full M1
+corpus accept a `QuestCorpusExpectations` contract; without one only the local
+invariants run.

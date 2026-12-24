@@ -34,6 +34,7 @@ export {
   isTileBlocked,
   objectCoversTile,
   objectTileBounds,
+  objectVisibleWithFlags,
   parsePositionAnchorId,
   playerStartSpawn,
   positionAnchorId,

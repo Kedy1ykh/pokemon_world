@@ -145,6 +145,30 @@ export interface SaveContentFacts {
    * pool). When present, starter rolls and the rival must stay inside it.
    */
   readonly starterPoolSpeciesIds?: readonly string[];
+  /**
+   * Authored quest ids with their ordered beat ids. When present, saved quest
+   * state must resolve (#42): unknown ids, unknown beats, and impossible
+   * status/beat pairs refuse the load.
+   */
+  readonly quests?: readonly SaveQuestFact[];
+  /**
+   * Declared quest/world flags and their optional exclusive groups. When
+   * present, saved flags must resolve and every exclusive group holds at
+   * most one member.
+   */
+  readonly flags?: readonly SaveFlagFact[];
+}
+
+export interface SaveQuestFact {
+  readonly id: string;
+  readonly beatIds: readonly string[];
+}
+
+export interface SaveFlagFact {
+  readonly id: string;
+  readonly owner: string;
+  readonly initial: boolean;
+  readonly group?: string;
 }
 
 export interface SaveValidationState {
