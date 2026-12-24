@@ -1,6 +1,4 @@
-import { weatherDefenseMultiplier } from '../../damage';
 import { formFactsForGender } from '../../forms';
-import { statStageMultiplier } from '../../stages';
 import type { BattleSideId, BattleStatKey } from '../../types';
 import type { BattleHandlerContext } from '../context';
 import type { BattleHandlerImplementation } from '../registry';
@@ -849,29 +847,11 @@ const MOVE_HANDLERS_B: readonly BattleHandlerImplementation[] = [
     kind: 'move',
     handlerId: 'psyshock',
     hooks: {
+      'move-start': (_ctx, event) => {
+        event.modifiers.defensiveStat = 'def';
+      },
       'move-effect': (ctx) => {
         ctx.dealMoveDamage();
-      },
-      'modify-damage': (ctx, event) => {
-        const attacker = event.attacker;
-        const defender = event.defender;
-        const attackStage =
-          event.critical && attacker.statStages.spa < 0
-            ? 0
-            : attacker.statStages.spa;
-        const defenseStage =
-          event.critical && defender.statStages.def > 0
-            ? 0
-            : defender.statStages.def;
-        const weather = ctx.state.field.weather?.kind ?? null;
-        event.damage.attack = Math.floor(
-          attacker.stats.spa * statStageMultiplier(attackStage),
-        );
-        event.damage.defense = Math.floor(
-          defender.stats.def *
-            statStageMultiplier(defenseStage) *
-            weatherDefenseMultiplier(weather, 'physical', defender.types),
-        );
       },
     },
   },

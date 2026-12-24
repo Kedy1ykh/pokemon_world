@@ -1990,6 +1990,7 @@ class BattleEngine {
       ignoreAccuracy: false,
       ignoreTypeImmunity: false,
       respectTypeImmunity: false,
+      defensiveStat: null,
       ignoreScreens: false,
       fail: false,
     };
@@ -2475,7 +2476,8 @@ class BattleEngine {
     const moveType = modifiers.type;
     const category = modifiers.category;
     const attackStat = category === 'physical' ? 'atk' : 'spa';
-    const defenseStat = category === 'physical' ? 'def' : 'spd';
+    const defenseStat =
+      modifiers.defensiveStat ?? (category === 'physical' ? 'def' : 'spd');
     const attackStage =
       critical && attacker.statStages[attackStat] < 0
         ? 0
@@ -2493,7 +2495,12 @@ class BattleEngine {
       defender.stats[defenseStat] * statStageMultiplier(defenseStage),
     );
     defense = Math.floor(
-      defense * weatherDefenseMultiplier(weather, category, defender.types),
+      defense *
+        weatherDefenseMultiplier(
+          weather,
+          defenseStat === 'def' ? 'physical' : 'special',
+          defender.types,
+        ),
     );
     let power = modifiers.power;
     if (!isStruggle) {
@@ -2699,6 +2706,7 @@ class BattleEngine {
       ignoreAccuracy: true,
       ignoreTypeImmunity: false,
       respectTypeImmunity: false,
+      defensiveStat: null,
       ignoreScreens: false,
       fail: false,
     };

@@ -62,6 +62,8 @@ export interface MoveModifiers {
   ignoreTypeImmunity: boolean;
   /** Status moves ignore type immunity by default; set to respect it. */
   respectTypeImmunity: boolean;
+  /** Override which defensive stat the damage formula reads. */
+  defensiveStat: 'def' | 'spd' | null;
   ignoreScreens: boolean;
   fail: boolean;
   failMessage?: string;
