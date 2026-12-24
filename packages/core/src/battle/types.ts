@@ -75,7 +75,11 @@ export interface VolatileCondition {
   data?: number;
   /** Side whose effect created the condition (Leech Seed, ...). */
   sourceSide?: BattleSideId;
+  /** Instance whose effect created the condition (trapping, ...). */
+  sourceInstanceId?: string;
   sourceMoveId?: string;
+  /** Prevents the holder from switching out or fleeing while present. */
+  traps?: boolean;
 }
 
 /** A delayed side-level effect that expires after a number of turns. */
@@ -85,6 +89,8 @@ export interface SideFieldEffect {
   turnsRemaining: number;
   data?: number;
   sourceSide?: BattleSideId;
+  /** Instance that created the effect, for delayed attacks resolved by its owner. */
+  sourceInstanceId?: string;
 }
 
 export interface CombatantDisplay {
@@ -128,6 +134,24 @@ export interface Combatant {
   lastConsumedItemId: string | null;
   /** Volatile critical-hit stage from Focus Energy and similar effects. */
   critStage: number;
+  /** Last move this combatant selected; cleared when it switches out. */
+  lastMoveId: string | null;
+  /** True once this combatant took damage during the current turn. */
+  hurtThisTurn: boolean;
+  /** Last opposing damaging move that hit this combatant this turn. */
+  damageTakenThisTurn: {
+    amount: number;
+    category: BattleCategory;
+    sourceSide: BattleSideId;
+  } | null;
+  /** Moves selected since this combatant last switched in. */
+  usedMoveIds: string[];
+  /** Held items consumed or eaten during this battle, in order. */
+  consumedItemIds: string[];
+  /** Move actions taken since this combatant last switched in. */
+  moveActions: number;
+  /** Multi-turn move this combatant is locked into, if any. */
+  lockedMove: { moveId: string; turnsRemaining: number } | null;
   fainted: boolean;
   weightKg: number;
   /** Display identity used by Illusion/Transform; mechanics never read it. */
@@ -144,6 +168,10 @@ export interface BattleSideState {
   effects: SideFieldEffect[];
   /** True once this side completed an action in the current turn. */
   actedThisTurn: boolean;
+  /** True when one of this side's Pokémon fainted during the previous turn. */
+  faintedLastTurn: boolean;
+  /** True when one of this side's Pokémon has fainted this turn. */
+  faintedThisTurn: boolean;
 }
 
 export interface BattleWeatherState {
@@ -311,6 +339,8 @@ export interface BattleState {
   shiftPrompt: ShiftPromptState | null;
   switchTransfer: SwitchTransfer | null;
   ai: BattleAiConfig;
+  /** Last completed move in the battle, including a called move. */
+  lastMoveId: string | null;
   participants: string[];
   defeatedOpponents: DefeatedOpponent[];
   runAttempts: number;

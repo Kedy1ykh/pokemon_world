@@ -60,6 +60,8 @@ export interface MoveModifiers {
   critStage: number;
   ignoreAccuracy: boolean;
   ignoreTypeImmunity: boolean;
+  /** Status moves ignore type immunity by default; set to respect it. */
+  respectTypeImmunity: boolean;
   ignoreScreens: boolean;
   fail: boolean;
   failMessage?: string;
@@ -72,8 +74,16 @@ export interface MoveExecutionFlags {
   selfSwitchRequested: boolean;
   /** Self-switch carries stat stages and volatiles to the replacement. */
   selfSwitchTransfer: boolean;
+  /** When set, a self-switch transfer copies only these volatiles. */
+  selfSwitchVolatileIds: readonly string[] | null;
   /** Handler asked to force the target out after this move. */
   forceTargetSwitch: boolean;
+  /** True when the engine is continuing a locked multi-turn move. */
+  continued: boolean;
+  /** A move-start hook blocked the move before PP was spent. */
+  preventMove: boolean;
+  /** The move called another move, which owns the battle's last-move fact. */
+  calledOtherMove: boolean;
 }
 
 export function createMoveExecutionFlags(): MoveExecutionFlags {
@@ -81,7 +91,11 @@ export function createMoveExecutionFlags(): MoveExecutionFlags {
     suppressTargetAbility: false,
     selfSwitchRequested: false,
     selfSwitchTransfer: false,
+    selfSwitchVolatileIds: null,
     forceTargetSwitch: false,
+    continued: false,
+    preventMove: false,
+    calledOtherMove: false,
   };
 }
 
@@ -223,6 +237,8 @@ export interface MoveImmunityHookEvent extends MoveHookBase {
   immune: boolean;
   silent: boolean;
   message?: string;
+  /** Repair the outcome into a missed attack with `message`. */
+  miss?: boolean;
 }
 
 export interface BeforeDamageHookEvent {
@@ -256,6 +272,7 @@ export interface CheckStatusHookEvent {
   readonly hook: 'check-status';
   readonly side: BattleSideId;
   readonly sourceSide?: BattleSideId;
+  readonly sourceMoveId?: string;
   readonly status: BattleStatusId;
   readonly target: Combatant;
   blocked: boolean;
@@ -382,6 +399,9 @@ export interface SideEffectEndHookEvent {
   readonly side: BattleSideId;
   readonly effectId: string;
   readonly handlerId: string;
+  readonly sourceSide?: BattleSideId;
+  readonly sourceInstanceId?: string;
+  readonly data?: number;
 }
 
 export interface CheckRunHookEvent {
