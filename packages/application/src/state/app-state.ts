@@ -19,6 +19,14 @@ export type {
   BattleRuntimeState,
   PendingEvolutionState,
 } from './battle';
+import type { EvolutionRuntimeState, ProgressBoxState } from './evolution';
+export type {
+  EvolutionBeat,
+  EvolutionRefusalState,
+  EvolutionRuntimeState,
+  EvolutionSceneState,
+  ProgressBoxState,
+} from './evolution';
 import {
   emptyMessageLogRuntime,
   type DialogueRuntimeState,
@@ -218,6 +226,10 @@ export interface AppState {
   readonly deviceSettings: DeviceSettings;
   /** Queued evolution offers from the last settled battle (#81 owns them). */
   readonly pendingEvolution: PendingEvolutionState | null;
+  /** The active #44 evolution queue (confirm, scene, refusal). */
+  readonly evolution: EvolutionRuntimeState | null;
+  /** Post-battle GBA system lines shown before the evolution queue. */
+  readonly progressBox: ProgressBoxState | null;
   /** True while an Exit-to-Title write is still awaited. */
   readonly exitAfterSave: boolean;
 }
@@ -260,6 +272,8 @@ export function createInitialAppState(): AppState {
     menuFeatures: createDefaultMenuFeatures(),
     deviceSettings: createDefaultDeviceSettings(),
     pendingEvolution: null,
+    evolution: null,
+    progressBox: null,
     exitAfterSave: false,
   };
 }

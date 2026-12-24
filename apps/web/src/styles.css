@@ -530,6 +530,169 @@ input[type='text'] {
   font-size: 0.85rem;
 }
 
+/* M1-13: post-battle GBA system lines and the #44 evolution flow. */
+.pw-system-box {
+  z-index: 35;
+}
+
+.pw-system-hint {
+  margin: 0.35rem 0 0;
+  font-size: 0.75rem;
+  color: #9fb3bf;
+}
+
+.pw-progress-box {
+  z-index: 35;
+}
+
+.pw-evolution-confirm {
+  z-index: 42;
+  align-items: center;
+}
+
+.pw-evolution-confirm .pw-evolution-dialog {
+  width: min(640px, 100%);
+}
+
+.pw-evolution-sprites {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 0.75rem 0;
+}
+
+.pw-evolution-sprite {
+  width: 6.5rem;
+  height: 6.5rem;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.pw-evolution-sprite-fallback {
+  display: grid;
+  place-items: center;
+  width: 6.5rem;
+  height: 6.5rem;
+  padding: 0.25rem;
+  border: 1px dashed #4c6170;
+  border-radius: 8px;
+  color: #a9b8bf;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.pw-evolution-branches {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0.5rem 0;
+}
+
+.pw-evolution-branches button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  text-align: left;
+}
+
+.pw-evolution-branches button[data-selected='true'] {
+  border-color: #e8e1c4;
+  background: #1c3a33;
+}
+
+.pw-evolution-reason {
+  color: #ffb38a;
+  font-size: 0.75rem;
+}
+
+.pw-evolution-target {
+  margin: 0.5rem 0;
+  font-weight: 600;
+}
+
+.pw-evolution-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 41;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 2rem;
+  text-align: center;
+  background: radial-gradient(circle at center, #22313c 0%, #0e1418 70%);
+  color: #f7f3e3;
+  outline: none;
+  cursor: pointer;
+}
+
+.pw-evolution-stage-art {
+  display: grid;
+  place-items: center;
+  min-height: 10rem;
+}
+
+.pw-evolution-stage .pw-evolution-sprite {
+  width: 10rem;
+  height: 10rem;
+}
+
+.pw-evolution-stage .pw-evolution-sprite-fallback {
+  width: 10rem;
+  height: 10rem;
+  font-size: 1rem;
+}
+
+.pw-evolution-caption {
+  min-height: 2.8rem;
+  margin: 0;
+  max-width: 46rem;
+  font-size: 1.35rem;
+  line-height: 1.4;
+}
+
+.pw-evolution-hint {
+  margin: 0;
+  color: #9fb3bf;
+  font-size: 0.8rem;
+}
+
+.pw-evolution-stage[data-beat='2'] .pw-evolution-sprite {
+  animation: pw-evolution-morph 1400ms ease-in-out both;
+}
+
+.pw-evolution-stage[data-reduced-motion='true'] .pw-evolution-sprite {
+  animation: none;
+}
+
+.pw-evolution-refusal {
+  z-index: 43;
+}
+
+@keyframes pw-evolution-morph {
+  0% {
+    filter: brightness(1);
+    transform: scale(1);
+  }
+  50% {
+    filter: brightness(2.4) saturate(0);
+    transform: scale(1.04);
+  }
+  100% {
+    filter: brightness(1);
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pw-evolution-stage[data-beat='2'] .pw-evolution-sprite {
+    animation: none;
+  }
+}
+
 .pw-overlay.pw-message-log {
   z-index: 40;
 }
@@ -1206,4 +1369,3 @@ input[type='text'] {
 .pw-journal-objective--done {
   color: #9fd3a8;
 }
-

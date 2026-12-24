@@ -74,6 +74,9 @@ export function OverworldView({
     !state.world.transitioning &&
     state.dialogue === null &&
     state.battle === null &&
+    state.evolution === null &&
+    state.progressBox === null &&
+    state.blockers.length === 0 &&
     !state.messageLog.open;
 
   useEffect(() => {
