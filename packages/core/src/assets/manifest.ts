@@ -63,6 +63,18 @@ export const ASSET_AUTHORSHIPS = ['human', 'placeholder'] as const;
 export type AssetAuthorship = (typeof ASSET_AUTHORSHIPS)[number];
 export const assetAuthorshipSchema = z.enum(ASSET_AUTHORSHIPS);
 
+/**
+ * A content-authored fallback fill colour for an environment art asset. The
+ * overworld uses it when drawing placeholder prop blocks, so scenes do not
+ * hardcode per-asset ids or colours.
+ */
+export const assetFallbackColorSchema = z
+  .string()
+  // Built from a string so the architecture tokenizer never sees a literal
+  // "#" inside a regex (it scans "#" as a PrivateIdentifier).
+  .regex(new RegExp('^#[0-9a-f]{6}$'), 'expected a lowercase #rrggbb colour');
+export type AssetFallbackColor = z.infer<typeof assetFallbackColorSchema>;
+
 export const assetAudioSchema = z
   .strictObject({
     durationSeconds: z.number().positive(),
@@ -109,6 +121,7 @@ export const assetEntrySchema = z.strictObject({
   format: z.string().min(1),
   file: assetFilePathSchema,
   fallback: z.array(assetIdSchema),
+  fallbackColor: assetFallbackColorSchema.optional(),
   audio: assetAudioSchema.optional(),
 });
 export type AssetEntryRecord = z.infer<typeof assetEntrySchema>;

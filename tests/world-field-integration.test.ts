@@ -768,3 +768,13 @@ describe('field services through the real content', () => {
     reloaded.controller.dispose();
   });
 });
+
+describe('world catalog presentation content', () => {
+  it('reads zone field music and environment fallback colors from content', () => {
+    expect(world.zonesById['hearthplain']?.fieldMusicId).toBe(
+      'music:field-hearthplain',
+    );
+    expect(world.assetColors['env:hearthplain-props']).toBe('#6b8f4b');
+    expect(world.assetColors['env:hearthplain-buildings']).toBe('#9a6a4f');
+  });
+});

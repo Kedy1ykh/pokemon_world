@@ -2,6 +2,7 @@ import { formFactsForGender } from '../../forms';
 import type { BattleSideId, BattleStatKey } from '../../types';
 import type { BattleHandlerContext } from '../context';
 import type { BattleHandlerImplementation } from '../registry';
+import { FAIL_MESSAGE, confuseTarget, failMove } from './move-helpers';
 
 /**
  * Slice move handler implementations, part B (ticket #91).
@@ -10,21 +11,6 @@ import type { BattleHandlerImplementation } from '../registry';
  * 71f3f3178ae50583272f9686a29c6c3a877f3e6f). Handlers are code-owned; no
  * Showdown callback bodies or move data are stored in content.
  */
-
-const FAIL_MESSAGE = 'But it failed!';
-
-function failMove(
-  ctx: BattleHandlerContext,
-  message: string = FAIL_MESSAGE,
-): void {
-  const moveId = ctx.currentMove?.move.id;
-  ctx.emit({
-    kind: 'move-failed',
-    side: ctx.side,
-    ...(moveId === undefined ? {} : { moveId }),
-    message,
-  });
-}
 
 function immuneMove(
   ctx: BattleHandlerContext,
@@ -59,29 +45,6 @@ function markSecondary(ctx: BattleHandlerContext): void {
 
 function rollSecondary(ctx: BattleHandlerContext, chance: number): boolean {
   return ctx.trySecondary(chance);
-}
-
-function confuseTarget(
-  ctx: BattleHandlerContext,
-  targetSide: BattleSideId,
-  sourceSide: BattleSideId,
-  sourceMoveId?: string,
-): boolean {
-  const target = ctx.active(targetSide);
-  if (target.fainted || target.hp <= 0) return false;
-  if (ctx.getVolatile(targetSide, 'confusion') !== undefined) return false;
-  const applied = ctx.setVolatile(targetSide, {
-    id: 'confusion',
-    sourceSide,
-    ...(sourceMoveId === undefined ? {} : { sourceMoveId }),
-  });
-  if (!applied) return false;
-  const volatile = ctx.getVolatile(targetSide, 'confusion');
-  if (volatile !== undefined) {
-    volatile.turnsRemaining = 2 + ctx.rng.nextInt(4);
-  }
-  ctx.message(`${ctx.name(target)} became confused!`);
-  return true;
 }
 
 function applyMoveStatus(
@@ -203,7 +166,10 @@ function applyBerryEatEffect(
     });
     const nature = ctx.content.natures[consumer.natureId];
     if (nature !== undefined && nature.decreasedStat === flavorStat) {
-      confuseTarget(ctx, consumerSide, consumerSide, itemId);
+      confuseTarget(ctx, consumerSide, {
+        sourceSide: consumerSide,
+        sourceMoveId: itemId,
+      });
     }
     return;
   }
@@ -377,7 +343,10 @@ function handleLockedMoveConfusion(
   }
   if (volatile.turnsRemaining !== undefined && volatile.turnsRemaining <= 1) {
     if (active.hp > 0) {
-      confuseTarget(ctx, ctx.side, ctx.side, moveId);
+      confuseTarget(ctx, ctx.side, {
+        sourceSide: ctx.side,
+        sourceMoveId: moveId,
+      });
     }
     ctx.clearMoveLock();
   }
@@ -806,7 +775,10 @@ const MOVE_HANDLERS_B: readonly BattleHandlerImplementation[] = [
         const target = ctx.active(event.targetSide);
         if (target.fainted || target.hp <= 0) return;
         if (rollSecondary(ctx, 10)) {
-          confuseTarget(ctx, event.targetSide, ctx.side, 'psybeam');
+          confuseTarget(ctx, event.targetSide, {
+            sourceSide: ctx.side,
+            sourceMoveId: 'psybeam',
+          });
         }
       },
     },
@@ -1339,7 +1311,12 @@ const MOVE_HANDLERS_B: readonly BattleHandlerImplementation[] = [
     handlerId: 'supersonic',
     hooks: {
       'move-effect': (ctx, event) => {
-        if (!confuseTarget(ctx, event.targetSide, ctx.side, 'supersonic')) {
+        if (
+          !confuseTarget(ctx, event.targetSide, {
+            sourceSide: ctx.side,
+            sourceMoveId: 'supersonic',
+          })
+        ) {
           failMove(ctx);
         }
       },
@@ -1356,12 +1333,10 @@ const MOVE_HANDLERS_B: readonly BattleHandlerImplementation[] = [
           sourceSide: ctx.side,
         });
         const boostedAtk = beforeAtk !== target.statStages.atk;
-        const confused = confuseTarget(
-          ctx,
-          event.targetSide,
-          ctx.side,
-          'swagger',
-        );
+        const confused = confuseTarget(ctx, event.targetSide, {
+          sourceSide: ctx.side,
+          sourceMoveId: 'swagger',
+        });
         if (!boostedAtk && !confused) failMove(ctx);
       },
     },
@@ -1398,7 +1373,12 @@ const MOVE_HANDLERS_B: readonly BattleHandlerImplementation[] = [
     handlerId: 'sweet-kiss',
     hooks: {
       'move-effect': (ctx, event) => {
-        if (!confuseTarget(ctx, event.targetSide, ctx.side, 'sweet-kiss')) {
+        if (
+          !confuseTarget(ctx, event.targetSide, {
+            sourceSide: ctx.side,
+            sourceMoveId: 'sweet-kiss',
+          })
+        ) {
           failMove(ctx);
         }
       },
@@ -1523,7 +1503,12 @@ const MOVE_HANDLERS_B: readonly BattleHandlerImplementation[] = [
     handlerId: 'teeter-dance',
     hooks: {
       'move-effect': (ctx, event) => {
-        if (!confuseTarget(ctx, event.targetSide, ctx.side, 'teeter-dance')) {
+        if (
+          !confuseTarget(ctx, event.targetSide, {
+            sourceSide: ctx.side,
+            sourceMoveId: 'teeter-dance',
+          })
+        ) {
           failMove(ctx);
         }
       },

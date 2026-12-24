@@ -14,10 +14,11 @@ import {
 } from '@pokeworld/core';
 import {
   locationKey,
+  type WorldRuntimeState,
   type WorldCatalog,
 } from '@pokeworld/application';
 
-const TEST_ZONE: ZoneRecord = {
+export const TEST_ZONE: ZoneRecord = {
   id: 'hearthplain',
   name: 'Hearthplain',
   levelBand: { min: 5, max: 10 },
@@ -25,6 +26,7 @@ const TEST_ZONE: ZoneRecord = {
   habitats: ['town_city_port_market'],
   signatureHabitats: ['town_city_port_market'],
   firstHourBelt: true,
+  fieldMusicId: 'music:field-hearthplain',
 };
 
 export const TOWN_START: MapPlayerPosition = {
@@ -37,6 +39,30 @@ export const LAB_ENTRY: MapPlayerPosition = {
   tileY: 2,
   facing: 'up',
 };
+
+/** A minimal overworld runtime snapshot for handlers that read the zone. */
+export function testWorldRuntime(
+  overrides: Partial<WorldRuntimeState> = {},
+): WorldRuntimeState {
+  return {
+    mapId: 'test-town',
+    map: testTownMap(),
+    zoneId: TEST_ZONE.id,
+    subAreaId: 'starter-town',
+    anchorId: 'town-start',
+    player: TOWN_START,
+    transitioning: false,
+    spawns: {
+      mapId: 'test-town',
+      timePhase: 'day',
+      weather: 'clear',
+      spawns: [],
+      defeatedSpawnIds: [],
+    },
+    fastTravelDisabledReason: null,
+    ...overrides,
+  };
+}
 
 function prop(id: string, tileX: number, tileY: number, blocks: boolean): RuntimeMapObject {
   return {
@@ -333,6 +359,7 @@ export function testWorld(
     startMapId: startIndex === undefined ? null : start,
     startAnchorId: startIndex?.startAnchorId ?? null,
     zonesById: { [TEST_ZONE.id]: TEST_ZONE },
+    assetColors: {},
     worldIndexByMapId,
     loadAppearance: async (appearanceId) => {
       const appearance = options.appearances?.find(

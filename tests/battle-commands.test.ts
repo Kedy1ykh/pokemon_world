@@ -23,8 +23,14 @@ import {
   makeCombatant,
   makeSide,
 } from './support/battle-fixtures';
+import {
+  TEST_ZONE,
+  testWorld,
+  testWorldRuntime,
+} from './support/world-fixtures';
 
 const content = testGameContent();
+const world = testWorld();
 const battleContent = buildGameBattleContent(undefined, content);
 const instance = gameInstance(content, {
   id: 'player-1',
@@ -92,6 +98,7 @@ function stateWith(
     screen: 'overworld',
     activeSlotId: 'slot-1',
     save: snapshot,
+    world: testWorldRuntime(),
     battle,
     busy: false,
     blockers: ['battle'],
@@ -196,12 +203,46 @@ describe('battle command handlers', () => {
     const closed = handleAppCommand(
       finished,
       { type: 'battle.end' },
-      { game: content },
+      { game: content, world: world.catalog },
     );
     expect(closed.state.battle).toBeNull();
     expect(closed.state.blockers).not.toContain('battle');
     expect(closed.effects).toEqual([
       { type: 'audio.playMusic', assetId: 'music:field-hearthplain' },
+    ]);
+  });
+
+  it('derives the post-battle field music from the zone record', () => {
+    const active = stateWith('wild', 'active');
+    const finished: AppState = {
+      ...active.state,
+      battle: {
+        ...active.battle,
+        finished: true,
+        reward: {
+          pendingMoveLearn: null,
+          lines: [],
+          resultBeats: [],
+          acquisition: null,
+          deferredEvolutionCheck: false,
+          leveledInstanceIds: [],
+        },
+      },
+    };
+    const customWorld = {
+      ...world.catalog,
+      zonesById: {
+        ...world.catalog.zonesById,
+        [TEST_ZONE.id]: { ...TEST_ZONE, fieldMusicId: 'music:town' },
+      },
+    };
+    const closed = handleAppCommand(
+      finished,
+      { type: 'battle.end' },
+      { game: content, world: customWorld },
+    );
+    expect(closed.effects).toEqual([
+      { type: 'audio.playMusic', assetId: 'music:town' },
     ]);
   });
 });

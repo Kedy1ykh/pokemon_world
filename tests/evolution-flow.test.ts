@@ -25,8 +25,10 @@ import {
   makeCombatant,
   makeSide,
 } from './support/battle-fixtures';
+import { testWorld, testWorldRuntime } from './support/world-fixtures';
 
 const content: GameContent = testGameContent();
+const world = testWorld();
 
 function offer(
   overrides: Partial<EvolutionOffer> = {},
@@ -58,6 +60,7 @@ function overworld(overrides: Partial<AppState> = {}): AppState {
     screen: 'overworld',
     activeSlotId: 'slot-1',
     save: gameSnapshot({ party: [gameInstance(content, { id: 'member', level: 6 })] }),
+    world: testWorldRuntime(),
     ...overrides,
   };
 }
@@ -77,7 +80,10 @@ function evolving(offers: readonly EvolutionOffer[] = [offer()]): AppState {
 }
 
 function run(state: AppState, command: AppCommand): CommandOutcome {
-  return handleAppCommand(state, command, { game: content });
+  return handleAppCommand(state, command, {
+    game: content,
+    world: world.catalog,
+  });
 }
 
 describe('evolution confirmation and queue', () => {

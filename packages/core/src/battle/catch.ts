@@ -3,6 +3,7 @@ import type {
   SpeciesRecord,
   TypeId,
 } from '../content';
+import type { BattleHandlerRegistry } from './handlers/registry';
 import type { BattleRng } from './rng';
 import type {
   BattleCatchContext,
@@ -44,9 +45,9 @@ export interface CatchAttemptInput {
 }
 
 export interface BallCatchResolution {
-  readonly guaranteed: boolean;
-  readonly multiplier: number;
-  readonly catchRateAdjustment: number;
+  guaranteed: boolean;
+  multiplier: number;
+  catchRateAdjustment: number;
 }
 
 export interface CatchAttemptResult {
@@ -87,140 +88,40 @@ export function pokedexCriticalModifier(caughtSpeciesCount: number): number {
   return 0;
 }
 
-function isWaterOrBug(types: readonly TypeId[]): boolean {
-  return types.includes('water') || types.includes('bug');
-}
-
-function isAsleepOrDrowsy(target: CatchTargetFacts): boolean {
-  return (
-    target.status === 'slp' ||
-    target.abilityId === 'comatose' ||
-    target.volatiles.some(
-      (volatile) => volatile.id === 'drowsy' || volatile.id === 'yawn',
-    )
-  );
-}
-
-function conditionalFixedMultiplier(
-  handlerId: string,
-  baseValue: number,
-  input: CatchAttemptInput,
-  caughtSpeciesIds: readonly string[],
-): number {
-  const { target, player, context } = input;
-  switch (handlerId) {
-    case 'net-ball':
-      return isWaterOrBug(target.types) ? baseValue : 1;
-    case 'dive-ball':
-    case 'lure-ball':
-      return context.inWater === true ? baseValue : 1;
-    case 'repeat-ball':
-      return caughtSpeciesIds.includes(target.speciesId) ? baseValue : 1;
-    case 'quick-ball':
-      return input.turnsPassed === 0 ? baseValue : 1;
-    case 'fast-ball':
-      return target.baseSpeed >= 100 ? baseValue : 1;
-    case 'dusk-ball':
-      return context.inCave === true ||
-        context.isNight === true ||
-        context.isDusk === true
-        ? baseValue
-        : 1;
-    case 'love-ball':
-      return player.speciesId === target.speciesId &&
-        player.gender !== 'genderless' &&
-        target.gender !== 'genderless' &&
-        player.gender !== target.gender
-        ? baseValue
-        : 1;
-    case 'moon-ball':
-      return input.targetEvolvesByMoonStone ? baseValue : 1;
-    case 'dream-ball':
-      return isAsleepOrDrowsy(target) ? baseValue : 1;
-    case 'beast-ball':
-      return input.species.isUltraBeast ? baseValue : 0.1;
-    default:
-      return baseValue;
-  }
-}
-
 /**
- * Resolves the ball's base multiplier, condition, Heavy Ball catch-rate
- * adjustment, and the Ultra Beast override from content data. All 23 ball
- * rows are accepted as injected content; ball-specific handler messages are
- * a separate handler concern.
+ * Resolves a ball's catch modifier through its registered handler. The
+ * handler's declared `ballModifier` hook owns every conditional, formula, and
+ * Ultra Beast rule, so catch resolution contains no per-ball ids. A missing
+ * hook leaves the neutral 1× resolution; the handler gate rejects such a
+ * stub for a ball the slice can reach.
  */
 export function resolveBallCatchModifier(
   input: CatchAttemptInput,
+  handlers: BattleHandlerRegistry,
 ): BallCatchResolution {
   const ball = input.ball;
   const data = ball.ball;
   if (data === undefined) {
     throw new Error(`Item "${ball.id}" is not a ball.`);
   }
-  const handlerId = data.handlerId;
-  const caughtSpeciesIds = input.context.pokedexCaughtSpeciesIds ?? [];
-
-  if (data.baseMultiplier.kind === 'guaranteed') {
-    return {
-      guaranteed: true,
-      multiplier: 1,
-      catchRateAdjustment: 0,
-    };
-  }
-
-  let multiplier = 1;
-  let catchRateAdjustment = 0;
-  const baseKind = data.baseMultiplier.kind;
-
-  if (handlerId === 'heavy-ball') {
-    const weight = input.target.weightKg;
-    catchRateAdjustment =
-      weight >= 300 ? 30 : weight >= 200 ? 20 : weight >= 100 ? 0 : -20;
-    multiplier = 1;
-  } else if (handlerId === 'timer-ball') {
-    multiplier = Math.min(4, 1 + (input.turnsPassed * 1229) / 4096);
-  } else if (handlerId === 'nest-ball') {
-    multiplier =
-      input.target.level < 30 ? (41 - input.target.level) / 10 : 1;
-  } else if (handlerId === 'level-ball') {
-    const playerLevel = input.player.level;
-    const targetLevel = input.target.level;
-    if (Math.floor(playerLevel / 4) >= targetLevel) multiplier = 8;
-    else if (Math.floor(playerLevel / 2) >= targetLevel) multiplier = 4;
-    else if (playerLevel > targetLevel) multiplier = 2;
-    else multiplier = 1;
-  } else if (baseKind === 'fixed') {
-    multiplier = conditionalFixedMultiplier(
-      handlerId,
-      data.baseMultiplier.value,
-      input,
-      caughtSpeciesIds,
-    );
-  } else {
-    // A formula rule the engine does not know yet cannot invent a bonus.
-    multiplier = 1;
-  }
-
-  if (input.species.isUltraBeast) {
-    const ultraBeastModifier = data.ultraBeastModifier;
-    if (ultraBeastModifier.kind === 'guaranteed') {
-      return {
-        guaranteed: true,
-        multiplier: 1,
-        catchRateAdjustment,
-      };
-    }
-    if (ultraBeastModifier.kind === 'fixed') {
-      multiplier = ultraBeastModifier.value;
-    }
-  }
-
-  return {
+  const resolution: BallCatchResolution = {
     guaranteed: false,
-    multiplier,
-    catchRateAdjustment,
+    multiplier: 1,
+    catchRateAdjustment: 0,
   };
+  const implementation = handlers.get('item', data.handlerId);
+  implementation?.ballModifier?.({
+    hook: 'ball-modifier',
+    ball,
+    species: input.species,
+    target: input.target,
+    player: input.player,
+    turnsPassed: input.turnsPassed,
+    context: input.context,
+    targetEvolvesByMoonStone: input.targetEvolvesByMoonStone,
+    resolution,
+  });
+  return resolution;
 }
 
 /**
@@ -278,8 +179,9 @@ export function criticalCaptureThreshold(
  */
 export function resolveCatchAttempt(
   input: CatchAttemptInput,
+  handlers: BattleHandlerRegistry,
 ): CatchAttemptResult {
-  const ballResolution = resolveBallCatchModifier(input);
+  const ballResolution = resolveBallCatchModifier(input, handlers);
   const catchRate = ballResolution.guaranteed
     ? 255
     : modifiedCatchRate({

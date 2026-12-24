@@ -122,6 +122,9 @@ describe('slice asset manifest', () => {
     });
     expect(title.fallback).toEqual(['placeholder:audio-loop']);
     expect(title.audio).toMatchObject({ loop: true, durationSeconds: 0.25 });
+    await expect(
+      session.getAsset('env:hearthplain-props'),
+    ).resolves.toMatchObject({ fallbackColor: '#6b8f4b' });
     const form = await session.getForm('pidgey');
     await expect(session.getAsset(form.assetKeys.battle)).resolves.toMatchObject({
       id: 'battle:pidgey',
@@ -325,6 +328,36 @@ describe('slice asset manifest', () => {
     expect(result.status).toBe(1);
     expectIssue(report, 'ASSET-AUDIO-LOOP', 'assets.music:title.audio.loop');
     expectStructuredIssues(report);
+  });
+
+  it('requires content-authored fallback colors on environment assets', () => {
+    const contentDir = copyProductionContent();
+    const assetsDir = assetsDirForContent(contentDir);
+    editSource(assetsDir, 'env.json', (value) => {
+      const entry = value.entries.find(
+        (candidate: any) => candidate.id === 'env:hearthplain-props',
+      );
+      delete entry.fallbackColor;
+    });
+    let outcome = validate(contentDir);
+    expect(outcome.result.status).toBe(1);
+    expectIssue(
+      outcome.report,
+      'ASSET-ENV-COLOR',
+      'assets.env:hearthplain-props.fallbackColor',
+    );
+    expectStructuredIssues(outcome.report);
+
+    const audioDir = copyProductionContent();
+    editSource(assetsDirForContent(audioDir), 'audio.json', (value) => {
+      const entry = value.entries.find(
+        (candidate: any) => candidate.id === 'music:title',
+      );
+      entry.fallbackColor = '#ffffff';
+    });
+    outcome = validate(audioDir);
+    expect(outcome.result.status).toBe(1);
+    expectIssue(outcome.report, 'ASSET-ENV-COLOR', 'assets.music:title.fallbackColor');
   });
 
   it('rejects a missing vendored file and a non-local file path', () => {

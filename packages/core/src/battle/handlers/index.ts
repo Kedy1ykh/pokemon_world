@@ -3,6 +3,7 @@ export * from './implementations';
 export {
   createBattleHandlerRegistry,
   runHandlerHook,
+  type BallModifierHook,
   type BattleHandlerHook,
   type BattleHandlerHooks,
   type BattleHandlerImplementation,

@@ -38,6 +38,8 @@ export interface DialogueCatalog {
   readonly contentVersion: string;
   getScript(scriptId: string): Promise<DialogueScript>;
   getCastEntry(castId: string): Promise<CastEntry | null>;
+  /** The content-marked cast entry that opens the new-game handoff. */
+  getHandoffCast(): Promise<CastEntry | null>;
   getCastNames(
     castIds: readonly string[],
   ): Promise<Readonly<Record<string, string>>>;
@@ -136,6 +138,7 @@ export function dialogueFactsFromSave(
 export function loadDialogueCatalog(session: ContentSession): DialogueCatalog {
   const castCache = new Map<string, CastEntry | null>();
   let interactionsPromise: Promise<readonly Interaction[]> | null = null;
+  let handoffCastPromise: Promise<CastEntry | null> | null = null;
 
   const getCastEntry = async (castId: string): Promise<CastEntry | null> => {
     if (castCache.has(castId)) return castCache.get(castId) ?? null;
@@ -174,6 +177,22 @@ export function loadDialogueCatalog(session: ContentSession): DialogueCatalog {
     return interactionsPromise;
   };
 
+  const getHandoffCast = (): Promise<CastEntry | null> => {
+    if (handoffCastPromise === null) {
+      handoffCastPromise = (async () => {
+        const ids = [...session.listRecordIds(QUEST_FAMILY_IDS.cast)].sort(
+          compareIds,
+        );
+        for (const id of ids) {
+          const entry = await getCastEntry(id);
+          if (entry?.handoff === true) return entry;
+        }
+        return null;
+      })();
+    }
+    return handoffCastPromise;
+  };
+
   const factsFor = dialogueFactsFromSave;
 
   return {
@@ -185,6 +204,7 @@ export function loadDialogueCatalog(session: ContentSession): DialogueCatalog {
         dialogueScriptSchema,
       ),
     getCastEntry,
+    getHandoffCast,
     getCastNames: async (castIds) => {
       const unique = [...new Set(castIds)].sort(compareIds);
       const entries = await Promise.all(

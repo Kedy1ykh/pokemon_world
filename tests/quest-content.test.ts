@@ -259,6 +259,34 @@ describe('quest content family registration', () => {
         location: expect.stringContaining('flags.json'),
       }),
     );
+
+    const validateGatedQuests = (questsDir: string) => {
+      const result = runCli('validate', [
+        '--content-dir',
+        productionContent,
+        '--quests-dir',
+        questsDir,
+        '--m1-gate',
+      ]);
+      return { status: result.status, report: JSON.parse(result.stdout) };
+    };
+    const noHandoff = copyProductionQuests();
+    editJson(path.join(noHandoff, 'cast.json'), (value) => {
+      const archivist = value.cast.find((entry: any) => entry.id === 'archivist');
+      delete archivist.handoff;
+    });
+    const noHandoffResult = validateGatedQuests(noHandoff);
+    expect(noHandoffResult.status).toBe(1);
+    expectIssue(noHandoffResult.report, 'QST-ID', 'cast.json');
+
+    const duplicateHandoff = copyProductionQuests();
+    editJson(path.join(duplicateHandoff, 'cast.json'), (value) => {
+      const wren = value.cast.find((entry: any) => entry.id === 'wren');
+      wren.handoff = true;
+    });
+    const duplicateHandoffResult = validateQuests(duplicateHandoff);
+    expect(duplicateHandoffResult.status).toBe(1);
+    expectIssue(duplicateHandoffResult.report, 'QST-ID', 'cast.json');
   });
 
   it('validates the small quest fixture corpus against the merged content', () => {

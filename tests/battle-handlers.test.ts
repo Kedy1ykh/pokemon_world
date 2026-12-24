@@ -77,9 +77,18 @@ function contentWith(options: {
 describe('handler dispatch and deterministic reporting', () => {
   it('has a runtime hook implementation for every handler the coverage gate counts', () => {
     for (const entry of HANDLER_IMPLEMENTATIONS) {
+      const implementation = BATTLE_HANDLER_REGISTRY.get(
+        entry.kind,
+        entry.handlerId,
+      );
+      const key = `${entry.kind}:${entry.handlerId}`;
+      expect(implementation, key).toBeDefined();
+      // A declaration or existence-list entry alone is not an implementation:
+      // the handler must supply at least one runtime behavior.
       expect(
-        BATTLE_HANDLER_REGISTRY.has(entry.kind, entry.handlerId),
-        `${entry.kind}:${entry.handlerId}`,
+        Object.keys(implementation?.hooks ?? {}).length > 0 ||
+          implementation?.ballModifier !== undefined,
+        `${key} has no runtime behavior`,
       ).toBe(true);
     }
   });

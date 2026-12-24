@@ -62,3 +62,22 @@ export function selectZoneLabel(
   if (presentation.levelBand === null) return presentation.zoneName;
   return `${presentation.zoneName}  Lv ${presentation.levelBand.min}–${presentation.levelBand.max}`;
 }
+
+/** Authored field-music cue for the current zone, or null when none is known. */
+export function selectFieldMusicId(
+  state: AppState,
+  catalog: Pick<WorldCatalog, 'zonesById'>,
+): string | null {
+  const zoneId = state.world?.zoneId ?? state.save?.location?.zoneId ?? null;
+  if (zoneId === null) return null;
+  return catalog.zonesById[zoneId]?.fieldMusicId ?? null;
+}
+
+/**
+ * The bike/dash capability is one of the fixed core `FIELD_ABILITY_IDS`
+ * vocabulary, not slice content. Keeping the check here leaves the scene/UI
+ * free of the id while the save still owns the unlocked ability.
+ */
+export function selectBikeDashUnlocked(state: AppState): boolean {
+  return state.save?.world.fieldAbilities.includes('bike-dash') === true;
+}

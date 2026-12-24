@@ -76,6 +76,8 @@ import type {
   WorldRuntimeState,
 } from '../state/app-state';
 import type { ServiceCatalog } from '../world/services';
+import type { WorldCatalog } from '../world/catalog';
+import { selectFieldMusicId } from '../selectors/world';
 import {
   emptyMessageLogRuntime,
   type DialogueRuntimeState,
@@ -93,6 +95,8 @@ export interface AppCommandContext {
   readonly services?: ServiceCatalog;
   /** Authored quest family: definitions, flags, and exclusive groups. */
   readonly quests?: QuestCatalog;
+  /** World catalog: authored zone facts such as the field-music cue. */
+  readonly world?: Pick<WorldCatalog, 'zonesById'>;
 }
 
 /** The neutral title state used by a normal return and by Save & Exit. */
@@ -2683,9 +2687,16 @@ export function handleAppCommand(
               }),
             }
           : maybeStartEvolution(closed);
+      const fieldMusicId =
+        context.world === undefined
+          ? null
+          : selectFieldMusicId(state, context.world);
       return {
         state: next,
-        effects: [{ type: 'audio.playMusic', assetId: 'music:field-hearthplain' }],
+        effects:
+          fieldMusicId === null
+            ? []
+            : [{ type: 'audio.playMusic', assetId: fieldMusicId }],
       };
     }
     case 'progress.advance': {

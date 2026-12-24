@@ -5,7 +5,12 @@ import {
   encounterNodesFromMap,
   resolveVisibleSpawns,
   type ActiveSpawn,
+  type MapIndexRecord,
+  type MoveRecord,
   type RuntimeMapRecord,
+  type TimePhase,
+  type WildEntryRecord,
+  type ZoneAppearanceRecord,
 } from '@pokeworld/core';
 import {
   DIRECTION_KEYS,
@@ -14,33 +19,43 @@ import {
   objectTiles,
   specialTiles,
   tileOfObject,
-} from '../content.mjs';
+  type DirectionName,
+  type LoadedContent,
+  type RuntimeMapTransition,
+  type TileObject,
+} from '../content';
 
 type Page = import('playwright').Page;
 type Tile = { x: number; y: number };
 
+export interface PlannedSpawn extends ActiveSpawn {
+  readonly path: readonly DirectionName[];
+  readonly from: Tile;
+  readonly direction: DirectionName;
+}
+
 export class Navigator {
   readonly page: Page;
-  readonly content: any;
+  readonly content: LoadedContent;
   readonly maps: Record<string, RuntimeMapRecord>;
-  readonly appearances: Record<string, any>;
-  readonly entries: Record<string, any>;
-  readonly mapIndex: Record<string, any>;
-  readonly moves: Record<string, any>;
+  readonly appearances: Record<string, ZoneAppearanceRecord>;
+  readonly entries: Record<string, WildEntryRecord>;
+  readonly mapIndex: Record<string, MapIndexRecord>;
+  readonly moves: Record<string, MoveRecord>;
   currentMapId: string | null = null;
   tile: Tile | null = null;
   active: ActiveSpawn[] = [];
-  timePhase = 'day';
+  timePhase: TimePhase = 'day';
   weather = 'clear';
 
-  constructor(page: Page, content: any) {
+  constructor(page: Page, content: LoadedContent) {
     this.page = page;
     this.content = content;
-    this.maps = content.family('maps');
-    this.appearances = content.family('zone-appearances');
-    this.entries = content.family('wild-entries');
-    this.mapIndex = content.family('map-index');
-    this.moves = content.family('moves');
+    this.maps = content.family<RuntimeMapRecord>('maps');
+    this.appearances = content.family<ZoneAppearanceRecord>('zone-appearances');
+    this.entries = content.family<WildEntryRecord>('wild-entries');
+    this.mapIndex = content.family<MapIndexRecord>('map-index');
+    this.moves = content.family<MoveRecord>('moves');
   }
 
   map(): RuntimeMapRecord {
@@ -72,8 +87,8 @@ export class Navigator {
 
   mapIdForSubArea(subAreaId: string): string {
     const match = Object.values(this.mapIndex).find(
-      (record: any) => record.subAreaId === subAreaId,
-    ) as { id: string } | undefined;
+      (record) => record.subAreaId === subAreaId,
+    );
     if (match === undefined) throw new Error(`No map for sub-area ${subAreaId}`);
     return match.id;
   }
@@ -91,7 +106,7 @@ export class Navigator {
     return blocked;
   }
 
-  pathTo(goal: Tile, blocked: Set<number>): string[] {
+  pathTo(goal: Tile, blocked: Set<number>): DirectionName[] {
     const map = this.map();
     const from = this.tile!;
     const path = findPath(map, from, goal, blocked);
@@ -103,11 +118,11 @@ export class Navigator {
     return path;
   }
 
-  async press(direction: string): Promise<void> {
+  async press(direction: DirectionName): Promise<void> {
     await this.page.keyboard.press(DIRECTION_KEYS[direction]);
   }
 
-  async walk(steps: string[]): Promise<void> {
+  async walk(steps: readonly DirectionName[]): Promise<void> {
     for (const step of steps) await this.press(step);
   }
 
@@ -134,7 +149,7 @@ export class Navigator {
 
   async walkToAny(tiles: Tile[], blocked: Set<number>): Promise<Tile> {
     const map = this.map();
-    let best: { tile: Tile; path: string[] } | null = null;
+    let best: { tile: Tile; path: DirectionName[] } | null = null;
     for (const goal of tiles) {
       const goalBlocked = new Set(blocked);
       goalBlocked.delete(goal.y * map.width + goal.x);
@@ -157,11 +172,11 @@ export class Navigator {
   async crossTransition(targetSubArea: string): Promise<void> {
     const map = this.map();
     const transition = map.objects.find(
-      (object: any) =>
+      (object): object is RuntimeMapTransition =>
         object.kind === 'transition' &&
         object.trigger === 'enter' &&
         object.target.subAreaId === targetSubArea,
-    ) as any;
+    );
     if (transition === undefined) {
       throw new Error(`No enter transition to ${targetSubArea} on ${map.id}`);
     }
@@ -202,7 +217,10 @@ export class Navigator {
   /** Step into the tile of an enter-bound object (crank-pin, bike, crossing). */
   async stepOntoObject(objectId: string): Promise<void> {
     const map = this.map();
-    const object = map.objects.find((candidate: any) => candidate.id === objectId) as any;
+    const object = map.objects.find(
+      (candidate): candidate is TileObject =>
+        candidate.kind !== 'light' && candidate.id === objectId,
+    );
     if (object === undefined) throw new Error(`No object ${objectId} on ${map.id}`);
     const blocked = this.blocked();
     const tiles = objectTiles(map, object);
@@ -213,14 +231,17 @@ export class Navigator {
   /** Face an interactable from an adjacent tile and press Interact (E). */
   async faceAndInteract(objectId: string): Promise<void> {
     const map = this.map();
-    const object = map.objects.find((candidate: any) => candidate.id === objectId) as any;
+    const object = map.objects.find(
+      (candidate): candidate is TileObject =>
+        candidate.kind !== 'light' && candidate.id === objectId,
+    );
     if (object === undefined) throw new Error(`No object ${objectId} on ${map.id}`);
     const blocked = this.blocked();
     const mapWidth = map.width;
     interface Approach {
-      readonly path: string[];
+      readonly path: DirectionName[];
       readonly stand: Tile;
-      readonly face: string;
+      readonly face: DirectionName;
       readonly faceAfterWalk: boolean;
     }
     let best: Approach | null = null;
@@ -237,7 +258,7 @@ export class Navigator {
         if (map.collision[stand.y * mapWidth + stand.x] === true) continue;
         if (blocked.has(stand.y * mapWidth + stand.x)) continue;
         const targetBlocks = map.collision[target.y * mapWidth + target.x] === true;
-        let path: string[] | null;
+        let path: DirectionName[] | null;
         let faceAfterWalk = false;
         if (targetBlocks) {
           path = findPath(map, this.tile!, stand, blocked);
@@ -274,15 +295,19 @@ export class Navigator {
   }
 
   /** Find the nearest active spawn tile (restricted to optional species). */
-  nearestSpawn(allowedSpecies?: Set<string>): any {
+  nearestSpawn(allowedSpecies?: Set<string>): PlannedSpawn | null {
     const map = this.map();
     const blocked = this.blocked();
-    let best: { spawn: ActiveSpawn; path: string[]; from: Tile; direction: string } | null =
-      null;
+    let best: {
+      spawn: ActiveSpawn;
+      path: DirectionName[];
+      from: Tile;
+      direction: DirectionName;
+    } | null = null;
     for (const spawn of this.active) {
       if (allowedSpecies !== undefined && !allowedSpecies.has(spawn.speciesId)) continue;
       const spawnTile = { x: spawn.tileX, y: spawn.tileY };
-      const neighbors: Array<{ tile: Tile; direction: string }> = [];
+      const neighbors: Array<{ tile: Tile; direction: DirectionName }> = [];
       for (const [name, delta] of [
         ['up', { dx: 0, dy: -1 }],
         ['down', { dx: 0, dy: 1 }],
@@ -311,7 +336,7 @@ export class Navigator {
   }
 
   async triggerSpawn(allowedSpecies?: Set<string>): Promise<ActiveSpawn> {
-    const planned: any = this.nearestSpawn(allowedSpecies);
+    const planned = this.nearestSpawn(allowedSpecies);
     if (planned === null) {
       throw new Error(`No active spawn of the requested species on ${this.currentMapId}`);
     }
@@ -319,7 +344,7 @@ export class Navigator {
     this.tile = { x: planned.from.x, y: planned.from.y };
     await this.press(planned.direction);
     await this.page.waitForSelector('[data-battle-kind]', { timeout: 30_000 });
-    return planned as ActiveSpawn;
+    return planned;
   }
 
   /** Step toward the map's active unique spawn (the Heart-Cut Diancie). */
@@ -330,7 +355,11 @@ export class Navigator {
       throw new Error(`No unique spawn on ${map.id}`);
     }
     const blocked = this.blocked();
-    let best: { tile: Tile; direction: string; path: string[] } | null = null;
+    let best: {
+      tile: Tile;
+      direction: DirectionName;
+      path: DirectionName[];
+    } | null = null;
     for (const [name, delta] of [
       ['up', { dx: 0, dy: -1 }],
       ['down', { dx: 0, dy: 1 }],

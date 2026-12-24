@@ -236,6 +236,17 @@ describe('slice item handler registration', () => {
 });
 
 describe('ball handler engine coverage', () => {
+  it('supplies every ball catch modifier through the handler contract', () => {
+    for (const ballId of BALL_IDS) {
+      const implementation = BATTLE_HANDLER_REGISTRY.get('item', ballId);
+      expect(implementation, ballId).toBeDefined();
+      expect(
+        implementation?.ballModifier,
+        `${ballId} must declare its ballModifier hook`,
+      ).toBeTypeOf('function');
+    }
+  });
+
   it('resolves every ball through its handler with the expected baseline modifier', () => {
     const baseline: readonly [string, number | 'guaranteed'][] = [
       ['beast-ball', 0.1],

@@ -4096,7 +4096,7 @@ class BattleEngine {
       targetEvolvesByMoonStone:
         context.targetEvolvesByMoonStone === true,
     };
-    const result = resolveCatchAttempt(input);
+    const result = resolveCatchAttempt(input, this.handlers);
     if (result.critical) {
       this.emit({ kind: 'catch-critical', message: 'A critical capture!' });
     }

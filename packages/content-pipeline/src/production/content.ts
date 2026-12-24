@@ -43,6 +43,7 @@ import {
   ZONE_FAMILY_ID,
   abilityRecordSchema,
   assetEntrySchema,
+  assetPartitionOf,
   battleRulesSchema,
   buildValidationReport,
   canonicalEvolutionGraphRecordSchema,
@@ -3694,6 +3695,57 @@ export interface ProductionContentOptions {
   handlerImplementationRegistry?: HandlerImplementationRegistry;
 }
 
+/**
+ * Zone field music is authored on the zone record and must resolve to a
+ * declared music asset. Every zone the slice config owns names one; a zone
+ * without a cue would leave the battle-end music effect with nothing to play.
+ */
+function validateZoneFieldMusic(
+  families: ReadonlyMap<string, FamilyRecords>,
+  designSlice: SliceDesignFile | null,
+  issues: ValidationIssue[],
+): void {
+  const zones = families.get(ZONE_FAMILY_ID)?.records ?? {};
+  const assets = families.get(ASSETS_FAMILY_ID)?.records ?? {};
+  const location = (zoneId: string): string =>
+    `design/encounters/${zoneId}.json.records[0].fieldMusicId`;
+  for (const [zoneId, record] of Object.entries(zones)) {
+    const fieldMusicId = (record as { fieldMusicId?: unknown }).fieldMusicId;
+    if (fieldMusicId === undefined) continue;
+    if (
+      typeof fieldMusicId !== 'string' ||
+      assetPartitionOf(fieldMusicId) !== 'music' ||
+      assets[fieldMusicId] === undefined
+    ) {
+      issues.push(
+        validationIssue(
+          'ZONE-FIELD-MUSIC',
+          location(zoneId),
+          `Zone "${zoneId}" field music must reference a declared music asset.`,
+          'a music asset id',
+          fieldMusicId,
+        ),
+      );
+    }
+  }
+  if (designSlice === null) return;
+  for (const zoneId of designSlice.zoneIds) {
+    const record = zones[zoneId] as { fieldMusicId?: unknown } | undefined;
+    if (record === undefined) continue;
+    if (typeof record.fieldMusicId !== 'string') {
+      issues.push(
+        validationIssue(
+          'ZONE-FIELD-MUSIC',
+          location(zoneId),
+          `Slice zone "${zoneId}" must author its field music cue.`,
+          'a music asset id',
+          undefined,
+        ),
+      );
+    }
+  }
+}
+
 function loadProductionContent(
   contentDirInput: string,
   options: ProductionContentOptions = {},
@@ -4010,6 +4062,7 @@ function loadProductionContent(
   if (assets.family !== null) {
     families.set(ASSETS_FAMILY_ID, assets.family);
   }
+  validateZoneFieldMusic(families, designSlice, issues);
 
   const mapsDir =
     options.mapsDir ?? path.join(path.dirname(contentDir), 'maps');
@@ -4024,11 +4077,15 @@ function loadProductionContent(
 
   const questsDir =
     options.questsDir ?? path.join(path.dirname(contentDir), 'quests');
+  const questReferences =
+    options.references ?? referenceCatalogFromFamilies(families);
   const quests = loadQuestContent(questsDir, {
     handlerRegistry:
       options.handlerRegistry ?? PRODUCTION_QUEST_HANDLER_REGISTRY,
     references:
-      options.references ?? referenceCatalogFromFamilies(families),
+      options.m1Gate === true
+        ? { ...questReferences, requireHandoff: true }
+        : questReferences,
     expectations: options.expectations,
   });
   issues.push(...quests.issues);

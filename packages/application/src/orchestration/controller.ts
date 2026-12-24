@@ -229,6 +229,7 @@ export function createAppController(
         ...(game === undefined ? {} : { game }),
         ...(services === undefined ? {} : { services }),
         ...(quests === undefined ? {} : { quests }),
+        ...(worldCatalog === undefined ? {} : { world: worldCatalog }),
       }),
   );
   const { store } = commandStore;

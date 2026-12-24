@@ -1,9 +1,10 @@
 # M1 no-slice-shortcut audit
 
 - **Audit date:** 2026-12-25
-- **Base:** `m1-integration` at `6f8440f` (Marlow's gym #83, Diancie #84, the
+- **Base:** `m1-integration` at `fb44b09` (Marlow's gym #83, Diancie #84, the
   production Chromium smoke #95, the battle Bag-item handlers #97, and the #95
-  late-autosave race fix merged), with the #96 CI/docs/audit work applied
+  late-autosave race fix merged), with the #96 CI/docs/audit work and the #98
+  review fixes applied
 - **Scope:** save shape, content IDs, starter configuration, handler staging and
   pipeline, and the absence of slice-only save formats, content shortcuts,
   test seams, or UI bypasses.
@@ -13,9 +14,10 @@
 
 The audit snapshot includes the final slice content (#83 Marlow gym, #84
 Diancie), the #95 production Chromium smoke (including its late-autosave race
-fix), and #97's battle Bag-item handlers. No slice content or journey ticket
-is pending at this snapshot; the human artifacts remain outstanding as
-recorded in [m1-gate.md](m1-gate.md).
+fix), #97's battle Bag-item handlers, and #98's handler-contract and
+content-driven presentation fixes. No slice content or journey ticket is
+pending at this snapshot; the human artifacts remain outstanding as recorded
+in [m1-gate.md](m1-gate.md).
 
 ## 1. Full save shape — pass
 
@@ -105,8 +107,15 @@ Evidence:
   includes them without a code list (`content/pokemon/design/items.json`,
   `sliceCoverage.ts`; #97).
 
-No stub or fake handler implementation was found. Non-slice handlers remain
-`M2` as the spec requires.
+Every ball handler counted as implemented supplies its behavior through the
+handler contract: each declares the `ballModifier` hook, and catch resolution
+dispatches that hook with no per-ball switch
+(`packages/core/src/battle/handlers/implementations/ball.ts`,
+`packages/core/src/battle/catch.ts`). `tests/battle-handlers.test.ts` requires
+every coverage-counted handler to expose at least one runtime behavior, and
+`tests/battle-item-handlers.test.ts` requires every ball handler to declare
+`ballModifier`, so a hollow `hooks: {}` stub cannot pass. Non-slice handlers
+remain `M2` as the spec requires.
 
 ## 5. Content pipeline and slice derivation — pass
 
@@ -137,7 +146,7 @@ alternate save path or gameplay-state injection. Tests work at the documented
 seams (content pipeline, headless rules, save service, and the production
 browser). The #95 production Chromium journey exists, uses the real app,
 IndexedDB, and content with no acceptance bridge, and is wired into CI after
-the production build. It passes locally (~131 s test / ~136 s wall = 2.2 m)
+the production build. It passes locally (~137–160 s test / ~2.4–2.7 m wall)
 with the documented system-Chrome fallback; CI installs bundled Chromium in
 setup.
 
@@ -166,25 +175,31 @@ hold private gameplay state or expose a hidden acceptance action.
 These are human prerequisites. They do not create a slice-only format or
 shortcut, but they do block closing the M1 milestone and #88 until delivered.
 
-## 9. Presentation observations (M2 handoff, not gate failures)
+## 9. Presentation content — pass
 
-A few presentation paths reference stable canonical IDs directly:
+The four presentation paths flagged in the #98 review are now content- or
+config-driven:
 
-- the battle-end music effect uses `music:field-hearthplain`
-  (`packages/application/src/handlers/app-handlers.ts`);
-- the overworld scene's fallback prop colors are keyed by
-  `env:hearthplain-buildings` / `env:hearthplain-props`
-  (`packages/adapters/src/scenes/overworld-scene.ts`);
-- the overworld view checks the canonical field-ability ID `bike-dash`
-  (`packages/adapters/src/ui/world-view.tsx`; one of the core
-  `FIELD_ABILITY_IDS`);
-- the title tagline names Hearthplain, and the shell locates the handoff through
-  the canonical cast ID `archivist` (`apps/web/src/main.tsx`, where the map and
-  script are resolved from content).
+- Battle-end field music reads the current zone's authored `fieldMusicId`
+  (`selectFieldMusicId`; `content/pokemon/design/encounters/hearthplain.json`).
+  Validation rejects a missing slice cue or a cue that does not resolve to a
+  declared music asset (`ZONE-FIELD-MUSIC`), and no cue id is hardcoded in
+  rules.
+- Overworld placeholder prop fills come from environment asset
+  `fallbackColor` metadata (`content/assets/manifest/env.json`,
+  `WorldCatalog.assetColors`), validated as `ASSET-ENV-COLOR`; the scene has
+  no per-asset id branches.
+- The handoff cast is the content entry marked `handoff: true`; its script and
+  map placement are resolved from that entry (`DialogueCatalog.getHandoffCast`,
+  `apps/web/src/main.tsx`). Gate mode requires exactly one core handoff entry
+  (`QST-ID`).
+- The bike/dash check is a fixed core `FIELD_ABILITY_IDS` vocabulary rule
+  applied in the application selector `selectBikeDashUnlocked`. `bike-dash` is
+  a domain-level capability id, not slice root content, and no scene or UI
+  holds the literal.
 
-These are presentation uses of validated/canonical IDs, not a second save
-format, content source, test seam, or UI bypass. M2 can broaden the zone/audio
-mapping and field-ability presentation as more content lands.
+No slice-only special case or new save field was introduced. M2 can add
+zones, field cues, and asset colours through the same content families.
 
 ## Conclusion
 
