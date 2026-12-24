@@ -34,6 +34,8 @@ export interface HandlerStatusOptions {
   sourceSide?: BattleSideId;
   /** Move that caused the status, for side effects such as Safeguard. */
   sourceMoveId?: string;
+  /** Deterministic sleep duration for Rest and similar moves. */
+  sleepTurns?: number;
 }
 
 export interface HandlerStageOptions {

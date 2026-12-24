@@ -84,6 +84,10 @@ export interface MoveExecutionFlags {
   preventMove: boolean;
   /** Skip the accuracy/immunity gate (two-turn charge setup). */
   skipImmunity: boolean;
+  /** Suppress secondary effects (Sheer Force and similar). */
+  suppressSecondary: boolean;
+  /** True when the move has a secondary effect. */
+  hasSecondary: boolean;
   /** The move called another move, which owns the battle's last-move fact. */
   calledOtherMove: boolean;
 }
@@ -98,6 +102,8 @@ export function createMoveExecutionFlags(): MoveExecutionFlags {
     continued: false,
     preventMove: false,
     skipImmunity: false,
+    suppressSecondary: false,
+    hasSecondary: false,
     calledOtherMove: false,
   };
 }
@@ -112,6 +118,8 @@ export interface ActiveMoveContext {
   hitsPlanned: number;
   /** True once accuracy and immunity checks pass. */
   hit: boolean;
+  /** True when the opposing active Substitute absorbed this move. */
+  hitSubstitute: boolean;
   /** Total HP actually lost to this move so far. */
   damageDealt: number;
 }
