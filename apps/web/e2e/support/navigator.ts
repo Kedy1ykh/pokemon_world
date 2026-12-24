@@ -80,7 +80,15 @@ export class Navigator {
 
   blocked(): Set<number> {
     const map = this.map();
-    return specialTiles(map, this.active);
+    const blocked = specialTiles(map, this.active);
+    // A unique confrontation spawn is an encounter too: never route through it
+    // unless the caller is deliberately stepping toward it.
+    for (const spawn of map.spawns) {
+      if (spawn.role === 'unique') {
+        blocked.add(spawn.tileY * map.width + spawn.tileX);
+      }
+    }
+    return blocked;
   }
 
   pathTo(goal: Tile, blocked: Set<number>): string[] {
@@ -276,6 +284,38 @@ export class Navigator {
     await this.press(planned.direction);
     await this.page.waitForSelector('[data-battle-kind]', { timeout: 30_000 });
     return planned as ActiveSpawn;
+  }
+
+  /** Step toward the map's active unique spawn (the Heart-Cut Diancie). */
+  async triggerUniqueSpawn(): Promise<void> {
+    const map = this.map();
+    const spawn = map.spawns.find((candidate) => candidate.role === 'unique');
+    if (spawn === undefined) {
+      throw new Error(`No unique spawn on ${map.id}`);
+    }
+    const blocked = this.blocked();
+    let best: { tile: Tile; direction: string; path: string[] } | null = null;
+    for (const [name, delta] of [
+      ['up', { dx: 0, dy: -1 }],
+      ['down', { dx: 0, dy: 1 }],
+      ['left', { dx: -1, dy: 0 }],
+      ['right', { dx: 1, dy: 0 }],
+    ] as const) {
+      const tile = { x: spawn.tileX - delta.dx, y: spawn.tileY - delta.dy };
+      if (tile.x < 0 || tile.y < 0 || tile.x >= map.width || tile.y >= map.height) continue;
+      if (map.collision[tile.y * map.width + tile.x] === true) continue;
+      if (blocked.has(tile.y * map.width + tile.x)) continue;
+      const path = findPath(map, this.tile!, tile, blocked);
+      if (path === null) continue;
+      if (best === null || path.length < best.path.length) {
+        best = { tile, direction: name, path };
+      }
+    }
+    if (best === null) throw new Error(`Cannot reach the unique spawn on ${map.id}`);
+    await this.walk(best.path);
+    this.tile = { x: best.tile.x, y: best.tile.y };
+    await this.press(best.direction);
+    await this.page.waitForSelector('[data-battle-kind]', { timeout: 30_000 });
   }
 
   removeSpawn(spawnId: string): void {

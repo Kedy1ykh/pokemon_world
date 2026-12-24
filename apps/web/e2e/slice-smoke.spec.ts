@@ -22,6 +22,19 @@ const content = loadContent(contentDir);
 const evolutions = content.family('evolutions');
 const species = content.family('species');
 const moves = content.family('moves');
+const forms = content.family('forms');
+const speciesByDisplayName = new Map(
+  Object.values(species).map((entry: any) => [entry.name, entry]),
+);
+
+/** STAB types for the battle HUD's active display name. */
+function stabTypesForName(name: string | null): string[] {
+  if (name === null) return [];
+  const speciesRecord: any = speciesByDisplayName.get(name);
+  if (speciesRecord === undefined) return [];
+  const form: any = forms[speciesRecord.defaultFormKey];
+  return Array.isArray(form?.types) ? form.types : [];
+}
 
 const time = (start: number): string => `${((Date.now() - start) / 1000).toFixed(1)}s`;
 
@@ -161,8 +174,11 @@ async function chooseStarter(
       body: JSON.stringify(ranked, null, 2),
       contentType: 'application/json',
     });
-    if (ranked[0]!.effort <= 9) {
-      const chosen = ranked[0]!;
+    // Mareep evolves early (Lv 15) and starts with Thunder Wave, the status
+    // move the Diancie confrontation needs. Re-roll the six legally when it is
+    // not offered; the pending save is deleted between rolls.
+    const chosen = ranked.find((card) => card.speciesId === 'mareep');
+    if (chosen !== undefined) {
       await page
         .locator(`.pw-starter-card[data-species="${chosen.speciesId}"] input[type="radio"]`)
         .check();
@@ -170,6 +186,7 @@ async function chooseStarter(
       await page.waitForSelector('.pw-handoff', { timeout: 30_000 });
       return { speciesId: chosen.speciesId, effort: chosen.effort, rolls };
     }
+    if (rolls >= 40) throw new Error('Mareep was not offered in 40 legal starter rolls');
     // Legal reroll: abandon the pending save, delete it, start a new game.
     await page.getByRole('button', { name: 'Back to saves' }).click();
     await page.waitForSelector('.pw-save-list');
@@ -195,14 +212,16 @@ async function chooseStarter(
   }
 }
 
-function bestMoveId(available: string[]): string | null {
+function bestMoveId(available: string[], stabTypes: string[] = []): string | null {
   let best: string | null = null;
-  let bestPower = -1;
+  let bestScore = -1;
   for (const moveId of available) {
     const move: any = moves[moveId];
     const power = move?.basePower ?? 0;
-    if (power > bestPower) {
-      bestPower = power;
+    const stab = move !== undefined && stabTypes.includes(move.type) ? 1.5 : 1;
+    const score = power * stab;
+    if (score > bestScore) {
+      bestScore = score;
       best = moveId;
     }
   }
@@ -271,17 +290,21 @@ const BATTLE_STOPS = [
 ];
 
 /**
- * Play one battle to completion. Capture mode throws the chosen ball on the
- * first command; fight mode uses the strongest available move.
+ * Play one battle to completion. Capture mode throws the chosen ball after one
+ * weakening hit; fight mode uses the strongest available move; run mode only
+ * attempts to flee. autoHeal uses a Potion when the active Pokémon is low.
  */
 async function playBattle(
   page: import('playwright').Page,
-  mode: 'capture' | 'fight',
+  mode: 'capture' | 'fight' | 'run',
   ballId = 'poke-ball',
+  autoHeal = false,
 ): Promise<void> {
   const root = page.locator('[data-battle-kind]');
   let weakenPending = mode === 'capture';
-  for (let guard = 0; guard < 400; guard += 1) {
+  let pendingHeal = false;
+  let healUnavailable = false;
+  for (let guard = 0; guard < 600; guard += 1) {
     if ((await root.count()) === 0) return;
     const debug = process.env.PW_SMOKE_DEBUG === '1';
     const learnDecline = page.locator('[data-battle-learn="decline"]');
@@ -298,10 +321,36 @@ async function playBattle(
       await page.waitForTimeout(40);
       continue;
     }
-    const bagItem = page.locator(`[data-battle-bag-item="${ballId}"]`);
-    if (await bagItem.isVisible().catch(() => false)) {
-      if (debug) console.log('battle: throw', ballId);
-      await bagItem.click();
+    // Target selection for a non-ball item (only auto-heal uses this).
+    const target = page.locator('[data-battle-target]:not([disabled])').first();
+    if (pendingHeal && (await target.isVisible().catch(() => false))) {
+      await target.click();
+      pendingHeal = false;
+      await page.waitForTimeout(40);
+      continue;
+    }
+    // The Bag list: either choose the healing Potion or throw a ball.
+    if (await page.locator('[data-battle-bag-list]').isVisible().catch(() => false)) {
+      if (pendingHeal) {
+        const potion = page.locator('[data-battle-bag-item="potion"]');
+        if (await potion.isVisible().catch(() => false)) {
+          await potion.click();
+        } else {
+          healUnavailable = true;
+          pendingHeal = false;
+          await page.locator('.pw-battle-back').first().click();
+        }
+        await page.waitForTimeout(40);
+        continue;
+      }
+      const ball = page.locator(`[data-battle-bag-item="${ballId}"]`);
+      if (await ball.isVisible().catch(() => false)) {
+        if (debug) console.log('battle: throw', ballId);
+        await ball.click();
+      } else {
+        const back = page.locator('.pw-battle-back');
+        if ((await back.count()) > 0) await back.first().click();
+      }
       await page.waitForTimeout(40);
       continue;
     }
@@ -311,7 +360,13 @@ async function playBattle(
         nodes.map((node) => node.getAttribute('data-battle-move') ?? ''),
       );
       const weakening = mode === 'capture' && weakenPending;
-      const moveId = weakening ? weakestAttackId(ids) : bestMoveId(ids);
+      const playerName = await page
+        .locator('[data-hud="player"]')
+        .getAttribute('data-name')
+        .catch(() => null);
+      const moveId = weakening
+        ? weakestAttackId(ids)
+        : bestMoveId(ids, stabTypesForName(playerName));
       if (moveId !== null && (mode === 'fight' || weakening)) {
         if (debug) console.log('battle: use move', moveId, weakening ? '(weaken)' : '');
         weakenPending = false;
@@ -322,6 +377,23 @@ async function playBattle(
     }
     const commands = page.locator('[data-battle-command]');
     if ((await commands.count()) > 0) {
+      if (mode === 'run') {
+        await page.locator('[data-battle-command="run"]').click();
+        await page.waitForTimeout(40);
+        continue;
+      }
+      if (autoHeal && !healUnavailable) {
+        const playerHud = page.locator('[data-hud="player"]');
+        const hp = Number((await playerHud.getAttribute('data-hp')) ?? '0');
+        const maxHp = Number((await playerHud.getAttribute('data-max-hp')) ?? '1');
+        if (maxHp > 0 && hp / maxHp < 0.5) {
+          if (debug) console.log('battle: auto-heal', hp, '/', maxHp);
+          await page.locator('[data-battle-command="bag"]').click();
+          pendingHeal = true;
+          await page.waitForTimeout(40);
+          continue;
+        }
+      }
       const command =
         mode === 'capture' && weakenPending
           ? page.locator('[data-battle-command="fight"]')
@@ -345,9 +417,49 @@ async function playBattle(
     // No decision is available: the game is playing a message/animation beat.
     const result = await mashConfirmUntil(page, BATTLE_STOPS, '[data-battle-kind]');
     if (result === 'gone') return;
-    if (result === 'exhausted') throw new Error('Battle presentation did not reach a decision');
+    if (result === 'exhausted') {
+      console.log('battle stall', JSON.stringify(await battleDiagnostics(page)));
+      throw new Error('Battle presentation did not reach a decision');
+    }
   }
   throw new Error('Battle did not finish');
+}
+
+async function battleDiagnostics(page: import('playwright').Page): Promise<unknown> {
+  return page.evaluate(() => {
+    const root = document.querySelector('[data-battle-kind]');
+    const player = document.querySelector('[data-hud="player"]');
+    const opponent = document.querySelector('[data-hud="opponent"]');
+    const message = document.querySelector('.pw-battle-message-text');
+    const buttons = Array.from(
+      document.querySelectorAll(
+        '[data-battle-command],[data-battle-move],[data-battle-bag-item],[data-battle-party],[data-battle-target],[data-battle-learn],[data-battle-shift]',
+      ),
+    ).map((node) => ({
+      text: (node.textContent ?? '').slice(0, 40),
+      tag: node.tagName,
+      disabled: (node as HTMLButtonElement).disabled,
+    }));
+    return {
+      kind: root?.getAttribute('data-battle-kind'),
+      phase: root?.getAttribute('data-battle-phase'),
+      done: root?.getAttribute('data-battle-done'),
+      paused: root?.getAttribute('data-paused'),
+      playerName: player?.getAttribute('data-name'),
+      playerHp: player?.getAttribute('data-hp'),
+      playerMax: player?.getAttribute('data-max-hp'),
+      opponentName: opponent?.getAttribute('data-name'),
+      opponentHp: opponent?.getAttribute('data-hp'),
+      opponentMax: opponent?.getAttribute('data-max-hp'),
+      opponentStatus: opponent?.querySelector('[data-status]')?.getAttribute('data-status'),
+      message: message?.textContent ?? null,
+      controls: document.querySelectorAll('[data-battle-command]').length,
+      learn: document.querySelectorAll('[data-battle-learn]').length,
+      shift: document.querySelectorAll('[data-battle-shift]').length,
+      party: document.querySelectorAll('[data-battle-party]').length,
+      buttons,
+    };
+  });
 }
 
 async function finishPostBattle(
@@ -355,8 +467,14 @@ async function finishPostBattle(
 ): Promise<{ evolved: boolean; targetName: string }> {
   let evolved = false;
   let targetName = '';
+  let lastState = '';
+  const debugPost = process.env.PW_SMOKE_DEBUG === '1';
   for (let guard = 0; guard < 400; guard += 1) {
     const confirm = page.locator('[data-evolution-confirm="true"]');
+    if (debugPost && ((await confirm.count()) > 0) !== (lastState === 'confirm')) {
+      lastState = (await confirm.count()) > 0 ? 'confirm' : lastState;
+      console.log('post: evolution confirm visible');
+    }
     if ((await confirm.count()) > 0) {
       const evolve = page.locator('[data-evolution-evolve="true"]');
       if (await evolve.isDisabled()) {
@@ -370,6 +488,7 @@ async function finishPostBattle(
         .catch(() => '');
       const match = /^Evolve into (.+)\?$/.exec(targetLabel.trim());
       if (match !== null) targetName = match[1]!;
+      if (debugPost) console.log('post: clicking evolve', targetName);
       await page.locator('[data-evolution-evolve="true"]').click();
       evolved = true;
       await page.waitForTimeout(60);
@@ -377,11 +496,19 @@ async function finishPostBattle(
     }
     const scene = page.locator('[data-evolution-scene="true"]');
     if ((await scene.count()) > 0) {
+      if (debugPost && lastState !== 'scene') {
+        lastState = 'scene';
+        console.log('post: evolution scene visible');
+      }
       await mashConfirmUntil(page, [], '[data-evolution-scene="true"]');
       continue;
     }
     const box = page.locator('[data-system-box]');
     if ((await box.count()) > 0) {
+      if (debugPost && lastState !== 'box') {
+        lastState = 'box';
+        console.log('post: system box visible');
+      }
       const result = await mashConfirmUntil(page, [], '[data-system-box]');
       if (result === 'exhausted') throw new Error('Progress box did not clear');
       continue;
@@ -395,6 +522,222 @@ async function finishPostBattle(
     await page.waitForTimeout(20);
   }
   throw new Error('Post-battle sequence did not finish');
+}
+
+/**
+ * The Heart-Cut confrontation. The unique target is a Lv 10 Mythical with a
+ * base catch rate of 3, so the journey paralyses it with Thunder Wave,
+ * weakens it carefully with HUD readouts, then throws T1 balls until caught or
+ * out. Balls are ordinary Bag items; every throw is a real catch attempt.
+ */
+async function playDiancieCapture(
+  page: import('playwright').Page,
+): Promise<void> {
+  const root = page.locator('[data-battle-kind]');
+  let pendingMove: 'status' | 'attack' | null = null;
+  let pendingHeal = false;
+  let healUnavailable = false;
+  let statusUnavailable = false;
+  let outOfBalls = false;
+  for (let guard = 0; guard < 800; guard += 1) {
+    if ((await root.count()) === 0) return;
+    const learnDecline = page.locator('[data-battle-learn="decline"]');
+    if (await learnDecline.isVisible().catch(() => false)) {
+      await learnDecline.click();
+      await page.waitForTimeout(40);
+      continue;
+    }
+    const shiftNo = page.locator('[data-battle-shift="no"]');
+    if (await shiftNo.isVisible().catch(() => false)) {
+      await shiftNo.click();
+      await page.waitForTimeout(40);
+      continue;
+    }
+    const target = page.locator('[data-battle-target]:not([disabled])').first();
+    if (pendingHeal && (await target.isVisible().catch(() => false))) {
+      await target.click();
+      pendingHeal = false;
+      await page.waitForTimeout(40);
+      continue;
+    }
+    if (await page.locator('[data-battle-bag-list]').isVisible().catch(() => false)) {
+      if (pendingHeal) {
+        const potion = page.locator('[data-battle-bag-item="potion"]');
+        if (await potion.isVisible().catch(() => false)) {
+          await potion.click();
+        } else {
+          healUnavailable = true;
+          pendingHeal = false;
+          await page.locator('.pw-battle-back').first().click();
+        }
+        await page.waitForTimeout(40);
+        continue;
+      }
+      const great = page.locator('[data-battle-bag-item="great-ball"]');
+      const poke = page.locator('[data-battle-bag-item="poke-ball"]');
+      if (await great.isVisible().catch(() => false)) {
+        await great.click();
+      } else if (await poke.isVisible().catch(() => false)) {
+        await poke.click();
+      } else {
+        outOfBalls = true;
+        await page.locator('.pw-battle-back').first().click();
+      }
+      await page.waitForTimeout(40);
+      continue;
+    }
+    const moveButtons = page.locator('[data-battle-move]:not([disabled])');
+    if ((await moveButtons.count()) > 0) {
+      const ids = await moveButtons.evaluateAll((nodes) =>
+        nodes.map((node) => node.getAttribute('data-battle-move') ?? ''),
+      );
+      const opponent = page.locator('[data-hud="opponent"]');
+      const hp = Number((await opponent.getAttribute('data-hp')) ?? '0');
+      const maxHp = Number((await opponent.getAttribute('data-max-hp')) ?? '1');
+      const ratio = maxHp > 0 ? hp / maxHp : 1;
+      let moveId: string | null;
+      const playerName = await page
+        .locator('[data-hud="player"]')
+        .getAttribute('data-name')
+        .catch(() => null);
+      const stabTypes = stabTypesForName(playerName);
+      if (pendingMove === 'status' && ids.includes('thunder-wave')) {
+        moveId = 'thunder-wave';
+      } else if (pendingMove === 'status') {
+        statusUnavailable = true;
+        moveId = ratio > 0.6 ? bestMoveId(ids, stabTypes) : weakestAttackId(ids);
+      } else {
+        moveId = ratio > 0.6 ? bestMoveId(ids, stabTypes) : weakestAttackId(ids);
+      }
+      if (moveId !== null) {
+        await page.locator(`[data-battle-move="${moveId}"]`).click();
+      }
+      pendingMove = null;
+      await page.waitForTimeout(40);
+      continue;
+    }
+    const commands = page.locator('[data-battle-command]');
+    if ((await commands.count()) > 0) {
+      if (outOfBalls) {
+        await page.locator('[data-battle-command="run"]').click();
+        await page.waitForTimeout(40);
+        continue;
+      }
+      if (!healUnavailable) {
+        const player = page.locator('[data-hud="player"]');
+        const hp = Number((await player.getAttribute('data-hp')) ?? '0');
+        const maxHp = Number((await player.getAttribute('data-max-hp')) ?? '1');
+        if (maxHp > 0 && hp / maxHp < 0.5) {
+          if (debug) console.log('battle: auto-heal', hp, '/', maxHp);
+          await page.locator('[data-battle-command="bag"]').click();
+          pendingHeal = true;
+          await page.waitForTimeout(40);
+          continue;
+        }
+      }
+      const statusBadge = page.locator('[data-hud="opponent"] [data-status]');
+      const status = (await statusBadge.count()) > 0
+        ? await statusBadge.first().getAttribute('data-status')
+        : null;
+      const opponent = page.locator('[data-hud="opponent"]');
+      const hp = Number((await opponent.getAttribute('data-hp')) ?? '0');
+      const maxHp = Number((await opponent.getAttribute('data-max-hp')) ?? '1');
+      const ratio = maxHp > 0 ? hp / maxHp : 1;
+      if (!statusUnavailable && status !== 'par') {
+        await page.locator('[data-battle-command="fight"]').click();
+        pendingMove = 'status';
+        await page.waitForTimeout(40);
+        continue;
+      }
+      if (ratio > 0.45) {
+        await page.locator('[data-battle-command="fight"]').click();
+        pendingMove = 'attack';
+        await page.waitForTimeout(40);
+        continue;
+      }
+      await page.locator('[data-battle-command="bag"]').click();
+      await page.waitForTimeout(40);
+      continue;
+    }
+    const replacement = page.locator('[data-battle-party]:not([disabled])');
+    if (await replacement.first().isVisible().catch(() => false)) {
+      await replacement.first().click();
+      await page.waitForTimeout(40);
+      continue;
+    }
+    const result = await mashConfirmUntil(page, BATTLE_STOPS, '[data-battle-kind]');
+    if (result === 'gone') return;
+    if (result === 'exhausted') throw new Error('Diancie battle presentation stalled');
+  }
+  throw new Error('Diancie battle did not finish');
+}
+
+async function createPendingSaveInSlot(
+  page: import('playwright').Page,
+  slotId: string,
+  playerName: string,
+): Promise<void> {
+  const card = page.locator(`[data-slot-id="${slotId}"]`);
+  if ((await card.getAttribute('data-slot-state')) !== 'empty') return;
+  await card.getByRole('button', { name: 'New Game' }).click();
+  await page.waitForSelector('.pw-overlay[data-overlay="name-entry"]');
+  await page.locator('#pw-player-name').fill(playerName);
+  await page.getByRole('button', { name: 'Create save' }).click();
+  await page.waitForSelector('.pw-starter-select', { timeout: 30_000 });
+  await page.getByRole('button', { name: 'Back to saves' }).click();
+  await page.waitForSelector('.pw-save-list');
+  await page.waitForFunction(
+    (id) =>
+      document.querySelector(`[data-slot-id="${id}"]`)?.getAttribute('data-slot-state') !==
+      'empty',
+    slotId,
+    { timeout: 30_000 },
+  );
+}
+
+/**
+ * A failed low-rate capture would otherwise need unlimited balls. The save
+ * contract deliberately permits export/import replay, so the journey keeps a
+ * pre-confrontation export and imports it back into its own slot when a real
+ * attempt runs out of balls. The two spare slots are filled so the import
+ * replaces the journey's slot instead of creating another save.
+ */
+async function importSaveReplacingSlot(
+  page: import('playwright').Page,
+  filePath: string,
+  slotId: string,
+): Promise<void> {
+  await createPendingSaveInSlot(page, 'slot-2', 'Spare');
+  await createPendingSaveInSlot(page, 'slot-3', 'Spare');
+  const input = page.locator('input[type="file"]');
+  await input.setInputFiles(filePath);
+  await page.waitForSelector('[data-overlay="import"]');
+  await page.waitForSelector(`#pw-import-target-${slotId}`, { timeout: 30_000 });
+  await page.locator(`#pw-import-target-${slotId}`).check();
+  await page.getByRole('button', { name: 'Import save' }).click();
+  await page.waitForSelector('[data-overlay="import"]', {
+    state: 'detached',
+    timeout: 30_000,
+  });
+}
+
+async function healPartyFromOverlay(
+  page: import('playwright').Page,
+): Promise<string[]> {
+  await page.getByRole('button', { name: 'Heal Party' }).click();
+  await page.waitForFunction(
+    () => document.querySelector('[data-message="notice.healed"]') !== null,
+    null,
+    { timeout: 30_000 },
+  );
+  const lines = await page.locator('.pw-healing-party li').allInnerTexts();
+  for (const line of lines) {
+    const match = /HP (\d+)\/(\d+)/.exec(line);
+    if (match !== null) expect(Number(match[1])).toBe(Number(match[2]));
+  }
+  await page.getByRole('button', { name: 'Back' }).click();
+  await page.waitForSelector('[data-overlay="healing"]', { state: 'detached' });
+  return lines;
 }
 
 async function openPause(page: import('playwright').Page): Promise<void> {
@@ -532,6 +875,10 @@ test('production slice journey on one save', async ({ page }, testInfo) => {
   const started = Date.now();
   test.setTimeout(Number(process.env.PW_SMOKE_TIMEOUT_MS ?? String(10 * 60 * 1000)));
   const collected: MessageEntry[] = [];
+  page.on('pageerror', (error) => console.log('[pageerror]', error.message));
+  page.on('console', (message) => {
+    if (message.type() === 'error') console.log('[console.error]', message.text());
+  });
   const step = async (name: string): Promise<void> => {
     console.log(`[slice-smoke] ${time(started)} ${name}`);
   };
@@ -591,10 +938,18 @@ test('production slice journey on one save', async ({ page }, testInfo) => {
     const spawn = await nav.triggerSpawn(new Set(['audino']));
     if (battlesFought === 0) {
       await step(`wild battle vs ${spawn.speciesId} Lv${spawn.level}`);
+    } else if (process.env.PW_SMOKE_DEBUG === '1') {
+      console.log(`[slice-smoke] ${time(started)} battle ${battlesFought + 1} vs ${spawn.speciesId}`);
     }
     const wantCapture = !captured;
-    await playBattle(page, wantCapture ? 'capture' : 'fight');
+    await playBattle(page, wantCapture ? 'capture' : 'fight', 'poke-ball', true);
+    if (process.env.PW_SMOKE_DEBUG === '1') {
+      console.log(`[slice-smoke] ${time(started)} battle settled, post-battle`);
+    }
     const post = await finishPostBattle(page);
+    if (process.env.PW_SMOKE_DEBUG === '1') {
+      console.log(`[slice-smoke] ${time(started)} post-battle done, evolved=${post.evolved}`);
+    }
     nav.removeSpawn(spawn.spawnId);
     battlesFought += 1;
     if (post.evolved) {
@@ -667,36 +1022,26 @@ test('production slice journey on one save', async ({ page }, testInfo) => {
   await nav.crossTransition('starter-town-healing');
   await nav.faceAndInteract('healer');
   await page.waitForSelector('[data-overlay="healing"]', { timeout: 30_000 });
-  await page.getByRole('button', { name: 'Heal Party' }).click();
-  await page.waitForFunction(
-    () => document.querySelector('[data-message="notice.healed"]') !== null,
-    null,
-    { timeout: 30_000 },
-  );
-  const healedParty = await page.locator('.pw-healing-party li').allInnerTexts();
+  const healedParty = await healPartyFromOverlay(page);
   expect(healedParty.length).toBeGreaterThan(0);
-  for (const line of healedParty) {
-    const match = /HP (\d+)\/(\d+)/.exec(line);
-    if (match !== null) expect(Number(match[1])).toBe(Number(match[2]));
-  }
-  await page.getByRole('button', { name: 'Back' }).click();
-  await page.waitForSelector('[data-overlay="healing"]', { state: 'detached' });
   await nav.crossTransition('starter-town');
   await step('healing service');
 
-  // Shop: buy one Potion, confirm, and check the wallet changes.
+  // Shop: buy a Great Ball, confirm, and check the wallet changes. The
+  // Great Ball is saved for the low-catch-rate Heart-Cut confrontation.
   await nav.crossTransition('starter-town-shop');
   await nav.faceAndInteract('shopkeeper');
   await page.waitForSelector('[data-overlay="shop"]', { timeout: 30_000 });
   expect(await page.locator('.pw-shop-money').innerText()).toContain('₽3000');
-  await page.getByRole('button', { name: /^Buy Potion — / }).click();
+  await page.getByRole('button', { name: /^Buy Great Ball — / }).click();
   await page.getByRole('button', { name: 'Confirm purchase' }).click();
   await page.waitForFunction(
-    () => document.querySelector('[data-message="notice.purchased"]') !== null,
+    () =>
+      document.querySelector('.pw-shop-money')?.textContent?.includes('₽2400') ??
+      false,
     null,
     { timeout: 30_000 },
   );
-  expect(await page.locator('.pw-shop-money').innerText()).toContain('₽2800');
   await page.getByRole('button', { name: 'Back' }).click();
   await page.waitForSelector('[data-overlay="shop"]', { state: 'detached' });
   await nav.crossTransition('starter-town');
@@ -721,12 +1066,185 @@ test('production slice journey on one save', async ({ page }, testInfo) => {
   await interactAndAdvance(page, nav, 'orris');
   await step('orris quest returned');
 
+  // Marlow's gym: enter the gym, read the pre-battle line, win the trainer
+  // battle, then talk to Marlow again for the badge line.
+  await nav.crossTransition('marlow-gym');
+  await nav.faceAndInteract('marlow');
+  await page.waitForSelector('.pw-dialogue', { timeout: 30_000 });
+  await advanceDialogue(page);
+  await page.waitForSelector('[data-battle-kind]', { timeout: 30_000 });
+  expect(await page.locator('[data-battle-kind]').getAttribute('data-battle-kind')).toBe(
+    'trainer',
+  );
+  await playBattle(page, 'fight', 'poke-ball', true);
+  await finishPostBattle(page);
+  const gymLog = await pauseMessageLog(page);
+  collected.push(...gymLog);
+  expect(gymLog.some((entry) => entry.text.includes('You defeated Marlow!'))).toBe(true);
+  expect(
+    gymLog.some((entry) => entry.text.includes('You got ₽1000 for winning!')),
+  ).toBe(true);
+  await interactAndAdvance(page, nav, 'marlow');
+  await nav.crossTransition('starter-town');
+  await step('Marlow gym battle and badge');
+
+  // Heal at the Hearthmark field point (an enter-bound site) before the final
+  // stretch.
+  await nav.stepOntoObject('hearthmark-field-heal');
+  await page.waitForSelector('[data-overlay="healing"]', { timeout: 30_000 });
+  await healPartyFromOverlay(page);
+  await step('hearthmark field heal');
+
+  // Second shop visit: spend the Orris and gym money on Great Balls for the
+  // low-catch-rate Diancie confrontation.
+  await nav.crossTransition('starter-town-shop');
+  await nav.faceAndInteract('shopkeeper');
+  await page.waitForSelector('[data-overlay="shop"]', { timeout: 30_000 });
+  expect(await page.locator('.pw-shop-money').innerText()).toContain('₽4400');
+  await page.getByRole('button', { name: /^Buy Great Ball — / }).click();
+  for (let index = 1; index < 7; index += 1) {
+    await page.getByRole('button', { name: 'Increase quantity' }).click();
+  }
+  await page.getByRole('button', { name: 'Confirm purchase' }).click();
+  await page.waitForFunction(
+    () =>
+      document.querySelector('.pw-shop-money')?.textContent?.includes('₽200') ??
+      false,
+    null,
+    { timeout: 30_000 },
+  );
+  await page.getByRole('button', { name: 'Back' }).click();
+  await page.waitForSelector('[data-overlay="shop"]', { state: 'detached' });
+  await nav.crossTransition('starter-town');
+  await step('bought Great Balls for the Heart-Cut');
+
   // Bike/dash: crank-pin, mill refit, and the test ride.
   await nav.crossTransition('millrace-run');
   await enterObjectAndAdvance(page, nav, 'bike-crank-pin');
   await enterObjectAndAdvance(page, nav, 'delivery-bike');
   await enterObjectAndAdvance(page, nav, 'millrace-crossing');
   await step('bike/dash task complete');
+  const beforeDiancieLog = await pauseMessageLog(page);
+  collected.push(...beforeDiancieLog);
+  expect(
+    beforeDiancieLog.some((entry) =>
+      entry.text.includes('The storm scattered the new orchard'),
+    ),
+  ).toBe(true);
+  expect(
+    beforeDiancieLog.some((entry) =>
+      entry.text.includes('The millrace crossing holds.'),
+    ),
+  ).toBe(true);
+
+  // Diancie: learn the Singing Seam, set the pattern-pegs in bow/brace/bloom
+  // order, then set the diamond struts in the same order to open the Heart-Cut.
+  await nav.crossTransition('quarry-stair');
+  await interactAndAdvance(page, nav, 'quarry-master');
+  for (const id of [
+    'diancie-crack-line-1',
+    'diancie-crack-line-2',
+    'diancie-crack-line-3',
+    'diancie-dance-marks',
+  ]) {
+    await interactAndAdvance(page, nav, id);
+  }
+  await step('diancie singing seam');
+  for (const id of [
+    'diancie-ledge-bow',
+    'diancie-ledge-brace',
+    'diancie-ledge-bloom',
+  ]) {
+    await interactAndAdvance(page, nav, id);
+  }
+  await step('diancie carbink dance');
+  for (const id of [
+    'diancie-seam-bow',
+    'diancie-seam-brace',
+    'diancie-seam-bloom',
+  ]) {
+    await interactAndAdvance(page, nav, id);
+  }
+  await step('diancie diamond storm: Heart-Cut open');
+
+  // Export the pre-confrontation journey. It is the legal replay point if the
+  // low catch rate exhausts the T1 balls.
+  const preDiancieMap = nav.currentMapId!;
+  const preDiancieTile = { ...nav.tile! };
+  await saveNow(page);
+  const preDianciePath = testInfo.outputPath('export-before-diancie.json');
+  const preDiancie = validateExport(
+    await exportSnapshot(page, testInfo, 'export-before-diancie.json'),
+    facts,
+    'before Diancie',
+  );
+  expect(preDiancie.quests['mythical.diancie']).toMatchObject({
+    status: 'active',
+    beatId: 'heart-cut',
+  });
+  expect(preDiancie.flags).toContain('mythical.diancie.heart-cut-open');
+  expect(
+    preDiancie.uniqueSlots.find((slot) => slot.speciesId === 'diancie')?.state,
+  ).toBe('unacquired');
+  await step('pre-Diancie save exported');
+
+  // Heart-Cut: run from the first confrontation to prove the retryable unique
+  // retreat, then re-engage and capture.
+  await nav.crossTransition('quarry-stair-heart-cut');
+  await nav.triggerUniqueSpawn();
+  expect(await page.locator('[data-battle-kind]').getAttribute('data-battle-kind')).toBe(
+    'unique',
+  );
+  await playBattle(page, 'run');
+  await finishPostBattle(page);
+  const retreatLog = await pauseMessageLog(page);
+  collected.push(...retreatLog);
+  expect(
+    retreatLog.some((entry) =>
+      entry.text.includes('presence fades... it will be there when you return.'),
+    ),
+  ).toBe(true);
+  expect(retreatLog.some((entry) => /Gotcha! Diancie was caught/.test(entry.text))).toBe(
+    false,
+  );
+  await step('unique retreat');
+
+  await nav.triggerUniqueSpawn();
+  let capturedDiancie = false;
+  let attempts = 0;
+  while (!capturedDiancie) {
+    attempts += 1;
+    await playDiancieCapture(page);
+    await finishPostBattle(page);
+    const captureLog = await pauseMessageLog(page);
+    collected.push(...captureLog);
+    capturedDiancie = captureLog.some((entry) =>
+      /Gotcha! Diancie was caught!/.test(entry.text),
+    );
+    if (capturedDiancie) break;
+    if (attempts >= 6) throw new Error('Diancie was not captured after six attempts');
+    await step(`Diancie attempt ${attempts} failed; replaying the pre-Diancie save`);
+    await page.reload();
+    await page.waitForSelector('.pw-title');
+    await expect(page.getByRole('button', { name: 'Play' })).toBeEnabled();
+    await page.getByRole('button', { name: 'Play' }).click();
+    await page.waitForSelector('.pw-save-list');
+    await importSaveReplacingSlot(page, preDianciePath, 'slot-1');
+    await page
+      .locator('[data-slot-id="slot-1"]')
+      .getByRole('button', { name: 'Continue' })
+      .click();
+    await waitForOverworld(page, 'Quarry Stair');
+    await page.waitForSelector('.pw-world-canvas canvas');
+    await page.waitForTimeout(500);
+    nav.setMap(preDiancieMap, preDiancieTile);
+    await nav.crossTransition('quarry-stair-heart-cut');
+    await nav.triggerUniqueSpawn();
+  }
+  await step(`Diancie captured after ${attempts} attempt(s)`);
+
+  await nav.crossTransition('quarry-stair');
+  await step('left the Heart-Cut');
 
   // Final save/export, journal and message log.
   await saveNow(page);
@@ -738,6 +1256,10 @@ test('production slice journey on one save', async ({ page }, testInfo) => {
   expect(finalExport.quests['side.orchard-second-harvest']).toMatchObject({
     status: 'complete',
   });
+  expect(finalExport.quests['mythical.diancie']).toMatchObject({
+    status: 'complete',
+  });
+  expect(finalExport.progress.badges).toContain('hearthplain-badge');
   expect(finalExport.flags).toEqual(
     expect.arrayContaining([
       'world.handoff-complete',
@@ -751,18 +1273,53 @@ test('production slice journey on one save', async ({ page }, testInfo) => {
       'world.bike-dash.crank-pin',
       'world.bike-dash.refit',
       'world.bike-dash.complete',
+      'world.diancie.quarry-master-heard',
+      'world.diancie.crack-line.1',
+      'world.diancie.crack-line.2',
+      'world.diancie.crack-line.3',
+      'world.diancie.dance-marks-read',
+      'mythical.diancie.dance-learned',
+      'mythical.diancie.peg-bow-held',
+      'mythical.diancie.peg-brace-held',
+      'mythical.diancie.peg-bloom-held',
+      'mythical.diancie.diamond-storm',
+      'mythical.diancie.strut-bow-held',
+      'mythical.diancie.strut-brace-held',
+      'mythical.diancie.strut-bloom-held',
+      'mythical.diancie.heart-cut-open',
+      'mythical.diancie.colony-settled',
     ]),
   );
   expect(finalExport.world.fieldAbilities).toContain('bike-dash');
-  expect(finalExport.player.money).toBe(3800);
+  expect(finalExport.player.money).toBe(200);
+  expect(finalExport.lastHealingPoint).not.toBeNull();
   const bagQuantity = (itemId: string): number =>
     finalExport.bag.items.find((stack) => stack.itemId === itemId)?.quantity ?? 0;
   expect(bagQuantity('miracle-seed')).toBe(1);
-  expect(bagQuantity('potion')).toBe(6);
+  expect(bagQuantity('potion')).toBeLessThanOrEqual(5);
+  expect(bagQuantity('great-ball')).toBeLessThanOrEqual(8);
   const finalStarter = finalExport.party.instances.find(
     (instance) => instance.id === finalExport.chosenStarter?.instanceId,
   );
   expect(finalStarter?.speciesId).toBe(evolvedSpeciesId);
+  const diancieSlot = finalExport.uniqueSlots.find(
+    (slot) => slot.speciesId === 'diancie',
+  );
+  expect(diancieSlot).toMatchObject({ speciesId: 'diancie', state: 'acquired' });
+  const allInstances = [
+    ...finalExport.party.instances,
+    ...finalExport.boxes.boxes.flatMap((box) => box.instances),
+  ];
+  const diancieInstance = allInstances.find(
+    (instance) => instance.speciesId === 'diancie',
+  );
+  expect(diancieInstance).toMatchObject({ speciesId: 'diancie', level: 10 });
+  expect((diancieSlot as { ownerInstanceId?: string } | undefined)?.ownerInstanceId).toBe(
+    diancieInstance?.id,
+  );
+  expect(
+    finalExport.dexRecords.find((record) => record.speciesId === 'diancie'),
+  ).toMatchObject({ seen: true, caught: true });
 
   const journal = await readJournal(page);
   const orchardEntry = journal.find(
@@ -772,21 +1329,18 @@ test('production slice journey on one save', async ({ page }, testInfo) => {
   expect(orchardEntry!.text).toContain("The Orchard's Second Harvest");
   expect(orchardEntry!.text).toContain('Done');
   expect(orchardEntry!.text).toContain('Recover the seed crates');
+  const diancieEntry = journal.find((entry) => entry.id === 'mythical.diancie');
+  expect(diancieEntry, 'Diancie quest journal entry').toBeDefined();
+  expect(diancieEntry!.text).toContain("The Heart-Cut's Song");
+  expect(diancieEntry!.text).toContain('Done');
   const finalLog = await pauseMessageLog(page);
   collected.push(...finalLog);
   expect(finalLog.length).toBeGreaterThan(0);
   expect(
-    finalLog.some((entry) =>
-      entry.text.includes('The storm scattered the new orchard'),
-    ),
-  ).toBe(true);
-  expect(
-    finalLog.some((entry) => entry.text.includes('The millrace crossing holds.')),
+    finalLog.some((entry) => /Gotcha! Diancie was caught!/.test(entry.text)),
   ).toBe(true);
   await step('journal and message log verified');
 
-  // #83 (Marlow's gym) and #84 (Diancie) journey beats are appended once those
-  // tickets have merged into m1-integration; the content is not present yet.
   await testInfo.attach('journey-messages.json', {
     body: JSON.stringify(collected, null, 2),
     contentType: 'application/json',
