@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "build": "vite build",
-    "dev": "vite"
+    "dev": "vite",
+    "smoke:slice": "playwright test --config playwright.config.ts"
   },
   "dependencies": {
     "@pokeworld/adapters": "workspace:*",
