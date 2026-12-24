@@ -35,6 +35,7 @@ import {
   makeMove,
   makeSide,
   makeSpecies,
+  sequenceRng,
 } from './support/battle-fixtures';
 
 const repoRoot = path.resolve(
@@ -1155,5 +1156,675 @@ describe('M1-08a status, utility, and self-switch moves', () => {
     expect(full.events.some((event) => event.kind === 'move-failed')).toBe(
       true,
     );
+  });
+});
+
+describe('M1-08a multi-turn, delayed, and edge-case moves', () => {
+  it('assist calls a party member move and fails without a legal candidate', () => {
+    const content = buildContent();
+    const state = startBattle(
+      content,
+      [
+        combatant('player-1', 'test-normal', ['assist']),
+        combatant('player-2', 'test-normal', ['tackle']),
+      ],
+      [combatant('opponent-1', 'test-normal', ['tackle'])],
+    );
+    const result = takeTurn(state, content, 'assist', pass);
+    expect(
+      damageEvents(result, 'opponent', { moveId: 'tackle' }),
+    ).toHaveLength(1);
+    expect(allMessages(result)).toContain('Test Normal used Tackle!');
+
+    const noBench = startBattle(
+      content,
+      [combatant('player-1', 'test-normal', ['assist'])],
+      [combatant('opponent-1', 'test-normal', ['tackle'])],
+    );
+    expect(
+      takeTurn(noBench, content, 'assist', pass).events.some(
+        (event) => event.kind === 'move-failed',
+      ),
+    ).toBe(true);
+
+    const noLegal = startBattle(
+      content,
+      [
+        combatant('player-1', 'test-normal', ['assist']),
+        combatant('player-2', 'test-normal', ['assist']),
+      ],
+      [combatant('opponent-1', 'test-normal', ['tackle'])],
+    );
+    expect(
+      takeTurn(noLegal, content, 'assist', pass).events.some(
+        (event) => event.kind === 'move-failed',
+      ),
+    ).toBe(true);
+  });
+
+  it('beak blast burns a contact attacker before its attack lands', () => {
+    const content = buildContent();
+    const state = startBattle(
+      content,
+      [combatant('player-1', 'test-normal', ['beak-blast'])],
+      [combatant('opponent-1', 'test-normal', ['tackle'])],
+    );
+    const result = takeTurn(state, content, 'beak-blast', 'tackle');
+    expect(activeOf(result.state, 'opponent').status).toBe('brn');
+    expect(
+      damageEvents(result, 'opponent', { moveId: 'beak-blast' }),
+    ).toHaveLength(1);
+  });
+
+  it('bide stores energy for two turns and returns double the damage taken', () => {
+    const content = buildContent();
+    const state = startBattle(
+      content,
+      [combatant('player-1', 'test-normal', ['bide'])],
+      [combatant('opponent-1', 'test-normal', ['tackle'])],
+    );
+    const turn1 = takeTurn(state, content, 'bide', pass);
+    expect(activeOf(turn1.state, 'player').lockedMove).toEqual({
+      moveId: 'bide',
+      turnsRemaining: 2,
+    });
+    const turn2 = takeTurn(turn1.state, content, pass, 'tackle');
+    const incoming = damageEvents(turn2, 'player', {
+      moveId: 'tackle',
+    })[0]!.amount;
+    const turn3 = takeTurn(turn2.state, content, pass, pass);
+    expect(
+      damageEvents(turn3, 'opponent', { moveId: 'bide' })[0]!.amount,
+    ).toBe(incoming * 2);
+    expect(activeOf(turn3.state, 'player').lockedMove).toBeNull();
+  });
+
+  it('bind traps and damages the target while its user stays in', () => {
+    const content = buildContent();
+    const state = startBattle(
+      content,
+      [combatant('player-1', 'test-normal', ['bind'])],
+      [combatant('opponent-1', 'test-normal', ['tackle'])],
+    );
+    const result = takeTurn(state, content, 'bind', pass);
+    const target = activeOf(result.state, 'opponent');
+    expect(
+      target.volatiles.some(
+        (volatile) => volatile.id === 'partiallytrapped' && volatile.traps,
+      ),
+    ).toBe(true);
+    expect(damageEvents(result, 'opponent', { moveId: 'bind' })).toHaveLength(
+      1,
+    );
+    expect(
+      damageEvents(result, 'opponent', { source: 'other' })[0]!.amount,
+    ).toBe(Math.max(1, Math.floor(target.maxHp / 8)));
+
+    const partyState = startBattle(
+      content,
+      [combatant('player-1', 'test-normal', ['bind'])],
+      [
+        combatant('opponent-1', 'test-normal', ['tackle']),
+        combatant('opponent-2', 'test-normal', ['tackle']),
+      ],
+    );
+    const bound = takeTurn(partyState, content, 'bind', pass);
+    const switchAttempt = resolveTurn(
+      bound.state,
+      { player: pass, opponent: { type: 'switch', partyIndex: 1 } },
+      content,
+      constantRng(50),
+    );
+    expect(
+      switchAttempt.events.some(
+        (event) =>
+          event.kind === 'action-rejected' && event.reason === 'trapped',
+      ),
+    ).toBe(true);
+  });
+
+  it('bounce is semi-invulnerable while charging and attacks on the next turn', () => {
+    const content = buildContent();
+    const state = startBattle(
+      content,
+      [combatant('player-1', 'test-fast', ['bounce'])],
+      [combatant('opponent-1', 'test-slow', ['tackle'])],
+    );
+    const turn1 = takeTurn(state, content, 'bounce', 'tackle');
+    expect(
+      activeOf(turn1.state, 'player').volatiles.some(
+        (volatile) => volatile.id === 'semi-invulnerable',
+      ),
+    ).toBe(true);
+    expect(
+      turn1.events.some(
+        (event) =>
+          event.kind === 'move-missed' &&
+          event.message.includes('avoided the attack!'),
+      ),
+    ).toBe(true);
+    expect(damageEvents(turn1, 'player')).toHaveLength(0);
+
+    const turn2 = takeTurn(turn1.state, content, pass, pass);
+    expect(
+      damageEvents(turn2, 'opponent', { moveId: 'bounce' }),
+    ).toHaveLength(1);
+    expect(
+      activeOf(turn2.state, 'player').volatiles.some(
+        (volatile) => volatile.id === 'semi-invulnerable',
+      ),
+    ).toBe(false);
+    expect(activeOf(turn2.state, 'player').lockedMove).toBeNull();
+  });
+
+  it('dig can be hit by earthquake while underground and attacks next turn', () => {
+    const content = buildContent();
+    const state = startBattle(
+      content,
+      [combatant('player-1', 'test-fast', ['dig'])],
+      [combatant('opponent-1', 'test-slow', ['earthquake'])],
+    );
+    const turn1 = takeTurn(state, content, 'dig', 'earthquake');
+    expect(
+      damageEvents(turn1, 'player', { moveId: 'earthquake' }),
+    ).toHaveLength(1);
+    expect(turn1.events.some((event) => event.kind === 'move-missed')).toBe(
+      false,
+    );
+    const turn2 = takeTurn(turn1.state, content, pass, pass);
+    expect(
+      damageEvents(turn2, 'opponent', { moveId: 'dig' }),
+    ).toHaveLength(1);
+  });
+
+  it('fly dodges ordinary moves but not hurricane, and attacks next turn', () => {
+    const content = buildContent();
+    const state = startBattle(
+      content,
+      [combatant('player-1', 'test-fast', ['fly'])],
+      [combatant('opponent-1', 'test-slow', ['tackle'])],
+    );
+    const turn1 = takeTurn(state, content, 'fly', 'tackle');
+    expect(
+      turn1.events.some(
+        (event) =>
+          event.kind === 'move-missed' &&
+          event.message.includes('avoided the attack!'),
+      ),
+    ).toBe(true);
+    const turn2 = takeTurn(turn1.state, content, pass, pass);
+    expect(damageEvents(turn2, 'opponent', { moveId: 'fly' })).toHaveLength(1);
+
+    const hurricaneState = startBattle(
+      content,
+      [combatant('player-1', 'test-fast', ['fly'])],
+      [combatant('opponent-1', 'test-slow', ['hurricane'])],
+    );
+    const hurricane = takeTurn(
+      hurricaneState,
+      content,
+      'fly',
+      'hurricane',
+    );
+    expect(
+      damageEvents(hurricane, 'player', { moveId: 'hurricane' }),
+    ).toHaveLength(1);
+    expect(
+      hurricane.events.some((event) => event.kind === 'move-missed'),
+    ).toBe(false);
+  });
+
+  it('focus energy raises the crit stage and cannot stack with itself', () => {
+    const content = buildContent();
+    const state = startBattle(
+      content,
+      [combatant('player-1', 'test-normal', ['focus-energy'])],
+      [combatant('opponent-1', 'test-normal', ['tackle'])],
+    );
+    const first = takeTurn(state, content, 'focus-energy', pass);
+    expect(activeOf(first.state, 'player').critStage).toBe(2);
+    expect(
+      activeOf(first.state, 'player').volatiles.some(
+        (volatile) => volatile.id === 'focus-energy',
+      ),
+    ).toBe(true);
+    const second = takeTurn(first.state, content, 'focus-energy', pass);
+    expect(
+      second.events.some((event) => event.kind === 'move-failed'),
+    ).toBe(true);
+    expect(activeOf(second.state, 'player').critStage).toBe(2);
+  });
+
+  it('foresight lets Normal moves hit Ghosts and ignores evasion boosts', () => {
+    const content = buildContent();
+    const ghostState = startBattle(
+      content,
+      [combatant('player-1', 'test-normal', ['foresight', 'tackle'])],
+      [
+        combatant('opponent-1', 'test-ghost', ['tackle'], {
+          statStages: { evasion: 6 },
+        }),
+      ],
+    );
+    const foresight = takeTurn(ghostState, content, 'foresight', pass);
+    expect(
+      activeOf(foresight.state, 'opponent').volatiles.some(
+        (volatile) => volatile.id === 'foresight',
+      ),
+    ).toBe(true);
+    const hit = takeTurn(foresight.state, content, 'tackle', pass);
+    expect(
+      damageEvents(hit, 'opponent', { moveId: 'tackle' }),
+    ).toHaveLength(1);
+
+    const missState = startBattle(
+      content,
+      [combatant('player-1', 'test-normal', ['foresight', 'tackle'])],
+      [
+        combatant('opponent-1', 'test-normal', ['tackle'], {
+          statStages: { evasion: 6 },
+        }),
+      ],
+    );
+    const missed = takeTurn(missState, content, 'tackle', pass);
+    expect(damageEvents(missed, 'opponent', { moveId: 'tackle' })).toHaveLength(
+      0,
+    );
+    const evasionState = startBattle(
+      content,
+      [combatant('player-1', 'test-normal', ['foresight', 'tackle'])],
+      [
+        combatant('opponent-1', 'test-normal', ['tackle'], {
+          statStages: { evasion: 6 },
+        }),
+      ],
+    );
+    const ignored = takeTurn(evasionState, content, 'foresight', pass);
+    const ignoredHit = takeTurn(ignored.state, content, 'tackle', pass);
+    expect(
+      damageEvents(ignoredHit, 'opponent', { moveId: 'tackle' }),
+    ).toHaveLength(1);
+  });
+
+  it('future sight resolves two turns later and respects type immunity then', () => {
+    const content = buildContent();
+    const state = startBattle(
+      content,
+      [combatant('player-1', 'test-normal', ['future-sight'])],
+      [combatant('opponent-1', 'test-normal', ['tackle'])],
+    );
+    const turn1 = takeTurn(state, content, 'future-sight', pass);
+    expect(
+      damageEvents(turn1, 'opponent', { moveId: 'future-sight' }),
+    ).toHaveLength(0);
+    expect(
+      turn1.state.opponent.effects.some(
+        (effect) => effect.id === 'future-sight',
+      ),
+    ).toBe(true);
+    const turn2 = takeTurn(turn1.state, content, pass, pass);
+    expect(
+      damageEvents(turn2, 'opponent', { moveId: 'future-sight' }),
+    ).toHaveLength(1);
+
+    const darkState = startBattle(
+      content,
+      [combatant('player-1', 'test-normal', ['future-sight'])],
+      [combatant('opponent-1', 'test-dark', ['tackle'])],
+    );
+    const darkTurn1 = takeTurn(darkState, content, 'future-sight', pass);
+    const darkTurn2 = takeTurn(darkTurn1.state, content, pass, pass);
+    expect(
+      damageEvents(darkTurn2, 'opponent', { moveId: 'future-sight' }),
+    ).toHaveLength(0);
+    expect(
+      darkTurn2.events.some(
+        (event) =>
+          event.kind === 'move-immune' &&
+          event.message.includes("doesn't affect"),
+      ),
+    ).toBe(true);
+  });
+
+  it('giga impact forces a recharge turn without spending another move PP', () => {
+    const content = buildContent();
+    const state = startBattle(
+      content,
+      [combatant('player-1', 'test-normal', ['giga-impact', 'tackle'])],
+      [combatant('opponent-1', 'test-normal', ['tackle'])],
+    );
+    const first = takeTurn(state, content, 'giga-impact', pass);
+    expect(
+      damageEvents(first, 'opponent', { moveId: 'giga-impact' }),
+    ).toHaveLength(1);
+    expect(
+      activeOf(first.state, 'player').volatiles.some(
+        (volatile) => volatile.id === 'mustrecharge',
+      ),
+    ).toBe(true);
+    const tacklePpBefore = activeOf(first.state, 'player').moves.find(
+      (slot) => slot.moveId === 'tackle',
+    )!.pp;
+    const second = takeTurn(first.state, content, 'tackle', pass);
+    expect(
+      second.events.some(
+        (event) => event.kind === 'move-blocked' && event.reason === 'recharge',
+      ),
+    ).toBe(true);
+    expect(
+      activeOf(second.state, 'player').moves.find(
+        (slot) => slot.moveId === 'tackle',
+      )!.pp,
+    ).toBe(tacklePpBefore);
+  });
+
+  it('growth raises Attack and Sp. Atk by two in sunshine', () => {
+    const content = buildContent();
+    const state = startBattle(
+      content,
+      [combatant('player-1', 'test-normal', ['growth', 'sunny-day'])],
+      [combatant('opponent-1', 'test-normal', ['tackle'])],
+    );
+    const first = takeTurn(state, content, 'growth', pass);
+    expect(activeOf(first.state, 'player').statStages).toMatchObject({
+      atk: 1,
+      spa: 1,
+    });
+    const sun = takeTurn(first.state, content, 'sunny-day', pass);
+    const sunnyGrowth = takeTurn(sun.state, content, 'growth', pass);
+    expect(activeOf(sunnyGrowth.state, 'player').statStages).toMatchObject({
+      atk: 3,
+      spa: 3,
+    });
+  });
+
+  it('guard split averages defenses and guard swap exchanges defense stages', () => {
+    const content = buildContent();
+    const splitState = startBattle(
+      content,
+      [combatant('player-1', 'test-normal', ['guard-split'])],
+      [combatant('opponent-1', 'test-bulky', ['tackle'])],
+    );
+    const beforeUser = activeOf(splitState, 'player');
+    const beforeTarget = activeOf(splitState, 'opponent');
+    const split = takeTurn(splitState, content, 'guard-split', pass);
+    const player = activeOf(split.state, 'player');
+    const target = activeOf(split.state, 'opponent');
+    expect(player.stats.def).toBe(
+      Math.floor((beforeUser.stats.def + beforeTarget.stats.def) / 2),
+    );
+    expect(target.stats.def).toBe(player.stats.def);
+    expect(player.stats.spd).toBe(target.stats.spd);
+
+    const swapState = startBattle(
+      content,
+      [
+        combatant('player-1', 'test-normal', ['guard-swap'], {
+          statStages: { def: 2, spd: -1 },
+        }),
+      ],
+      [
+        combatant('opponent-1', 'test-normal', ['tackle'], {
+          statStages: { def: -3, spd: 1 },
+        }),
+      ],
+    );
+    const swap = takeTurn(swapState, content, 'guard-swap', pass);
+    const swapPlayer = activeOf(swap.state, 'player');
+    const swapTarget = activeOf(swap.state, 'opponent');
+    expect(swapPlayer.statStages).toMatchObject({ def: -3, spd: 1 });
+    expect(swapTarget.statStages).toMatchObject({ def: 2, spd: -1 });
+  });
+
+  it('hammer arm drops Speed only when it hits', () => {
+    const content = buildContent();
+    const state = startBattle(
+      content,
+      [combatant('player-1', 'test-normal', ['hammer-arm'])],
+      [combatant('opponent-1', 'test-normal', ['tackle'])],
+    );
+    const hit = takeTurn(state, content, 'hammer-arm', pass);
+    expect(
+      damageEvents(hit, 'opponent', { moveId: 'hammer-arm' }),
+    ).toHaveLength(1);
+    expect(activeOf(hit.state, 'player').statStages.spe).toBe(-1);
+    const miss = takeTurn(
+      state,
+      content,
+      'hammer-arm',
+      pass,
+      sequenceRng([95]),
+    );
+    expect(damageEvents(miss, 'opponent', { moveId: 'hammer-arm' })).toHaveLength(
+      0,
+    );
+    expect(activeOf(miss.state, 'player').statStages.spe).toBe(0);
+  });
+
+  it('hurricane never misses in rain and can confuse', () => {
+    const content = buildContent();
+    const state = startBattle(
+      content,
+      [combatant('player-1', 'test-normal', ['rain-dance', 'hurricane'])],
+      [
+        combatant('opponent-1', 'test-normal', ['tackle'], {
+          statStages: { evasion: 6 },
+        }),
+      ],
+    );
+    const rain = takeTurn(state, content, 'rain-dance', pass);
+    const hit = takeTurn(rain.state, content, 'hurricane', pass, constantRng(1));
+    expect(
+      damageEvents(hit, 'opponent', { moveId: 'hurricane' }),
+    ).toHaveLength(1);
+    expect(
+      activeOf(hit.state, 'opponent').volatiles.some(
+        (volatile) => volatile.id === 'confusion',
+      ),
+    ).toBe(true);
+  });
+
+  it('knock off removes a held item and gets stronger when it does', () => {
+    const content = buildContent();
+    const holdingState = startBattle(
+      content,
+      [combatant('player-1', 'test-normal', ['knock-off'])],
+      [
+        combatant('opponent-1', 'test-normal', ['tackle'], {
+          heldItemId: 'test-orb',
+        }),
+      ],
+    );
+    const holding = takeTurn(holdingState, content, 'knock-off', pass);
+    expect(activeOf(holding.state, 'opponent').heldItemId).toBeNull();
+    expect(allMessages(holding)).toContain(
+      "Test Normal's Test Orb was knocked off!",
+    );
+    const bareState = startBattle(
+      content,
+      [combatant('player-1', 'test-normal', ['knock-off'])],
+      [combatant('opponent-1', 'test-normal', ['tackle'])],
+    );
+    const bare = takeTurn(bareState, content, 'knock-off', pass);
+    expect(
+      damageEvents(holding, 'opponent', { moveId: 'knock-off' })[0]!.amount,
+    ).toBeGreaterThan(
+      damageEvents(bare, 'opponent', { moveId: 'knock-off' })[0]!.amount,
+    );
+  });
+
+  it('covet steals a held item when the user is not holding one', () => {
+    const content = buildContent();
+    const state = startBattle(
+      content,
+      [combatant('player-1', 'test-normal', ['covet'])],
+      [
+        combatant('opponent-1', 'test-normal', ['tackle'], {
+          heldItemId: 'test-orb',
+        }),
+      ],
+    );
+    const result = takeTurn(state, content, 'covet', pass);
+    expect(activeOf(result.state, 'player').heldItemId).toBe('test-orb');
+    expect(activeOf(result.state, 'opponent').heldItemId).toBeNull();
+  });
+
+  it('laser focus guarantees a critical hit and then expires', () => {
+    const content = buildContent();
+    const state = startBattle(
+      content,
+      [combatant('player-1', 'test-normal', ['laser-focus', 'tackle'])],
+      [combatant('opponent-1', 'test-normal', ['tackle'])],
+    );
+    const first = takeTurn(state, content, 'laser-focus', pass);
+    expect(activeOf(first.state, 'player').critStage).toBe(5);
+    const second = takeTurn(first.state, content, 'tackle', pass);
+    expect(
+      second.events.some((event) => event.kind === 'critical-hit'),
+    ).toBe(true);
+    expect(activeOf(second.state, 'player').critStage).toBe(0);
+    expect(
+      activeOf(second.state, 'player').volatiles.some(
+        (volatile) => volatile.id === 'laser-focus',
+      ),
+    ).toBe(false);
+  });
+
+  it('last resort fails until every other move has been used', () => {
+    const content = buildContent();
+    const state = startBattle(
+      content,
+      [combatant('player-1', 'test-normal', ['tackle', 'last-resort'])],
+      [combatant('opponent-1', 'test-normal', ['tackle'])],
+    );
+    const early = takeTurn(state, content, 'last-resort', pass);
+    expect(early.events.some((event) => event.kind === 'move-failed')).toBe(
+      true,
+    );
+    const first = takeTurn(state, content, 'tackle', pass);
+    const allowed = takeTurn(first.state, content, 'last-resort', pass);
+    expect(
+      damageEvents(allowed, 'opponent', { moveId: 'last-resort' }),
+    ).toHaveLength(1);
+
+    const soloState = startBattle(
+      content,
+      [combatant('player-1', 'test-normal', ['last-resort'])],
+      [combatant('opponent-1', 'test-normal', ['tackle'])],
+    );
+    expect(
+      takeTurn(soloState, content, 'last-resort', pass).events.some(
+        (event) => event.kind === 'move-failed',
+      ),
+    ).toBe(true);
+  });
+
+  it('leaf storm drops Sp. Atk only when it hits', () => {
+    const content = buildContent();
+    const state = startBattle(
+      content,
+      [combatant('player-1', 'test-normal', ['leaf-storm'])],
+      [combatant('opponent-1', 'test-normal', ['tackle'])],
+    );
+    const hit = takeTurn(state, content, 'leaf-storm', pass);
+    expect(
+      damageEvents(hit, 'opponent', { moveId: 'leaf-storm' }),
+    ).toHaveLength(1);
+    expect(activeOf(hit.state, 'player').statStages.spa).toBe(-2);
+    const miss = takeTurn(
+      state,
+      content,
+      'leaf-storm',
+      pass,
+      sequenceRng([95]),
+    );
+    expect(
+      damageEvents(miss, 'opponent', { moveId: 'leaf-storm' }),
+    ).toHaveLength(0);
+    expect(activeOf(miss.state, 'player').statStages.spa).toBe(0);
+  });
+
+  it('fire fang and ice fang apply their status secondaries and flinch', () => {
+    const content = buildContent();
+    const fireState = startBattle(
+      content,
+      [combatant('player-1', 'test-fast', ['fire-fang'])],
+      [combatant('opponent-1', 'test-normal', ['tackle'])],
+    );
+    const fire = takeTurn(
+      fireState,
+      content,
+      'fire-fang',
+      'tackle',
+      constantRng(1),
+    );
+    expect(activeOf(fire.state, 'opponent').status).toBe('brn');
+    expect(
+      fire.events.some(
+        (event) => event.kind === 'move-blocked' && event.reason === 'flinch',
+      ),
+    ).toBe(true);
+
+    const iceState = startBattle(
+      content,
+      [combatant('player-1', 'test-fast', ['ice-fang'])],
+      [combatant('opponent-1', 'test-normal', ['tackle'])],
+    );
+    const ice = takeTurn(
+      iceState,
+      content,
+      'ice-fang',
+      'tackle',
+      constantRng(1),
+    );
+    expect(activeOf(ice.state, 'opponent').status).toBe('frz');
+  });
+
+  it('flare blitz deals recoil and thaws the user', () => {
+    const content = buildContent();
+    const state = startBattle(
+      content,
+      [combatant('player-1', 'test-normal', ['flare-blitz'])],
+      [combatant('opponent-1', 'test-normal', ['tackle'])],
+    );
+    const result = takeTurn(state, content, 'flare-blitz', pass);
+    const dealt = damageEvents(result, 'opponent', {
+      moveId: 'flare-blitz',
+    })[0]!.amount;
+    expect(
+      damageEvents(result, 'player', { source: 'recoil' })[0]!.amount,
+    ).toBe(Math.max(1, Math.round((dealt * 33) / 100)));
+    expect(result.events.some((event) => event.kind === 'recoil')).toBe(true);
+
+    const frozenState = startBattle(
+      content,
+      [
+        combatant('player-1', 'test-normal', ['flare-blitz'], {
+          status: 'frz',
+        }),
+      ],
+      [combatant('opponent-1', 'test-normal', ['tackle'])],
+    );
+    const thawed = takeTurn(frozenState, content, 'flare-blitz', pass);
+    expect(activeOf(thawed.state, 'player').status).toBeNull();
+    expect(
+      damageEvents(thawed, 'opponent', { moveId: 'flare-blitz' }),
+    ).toHaveLength(1);
+  });
+
+  it('flower trick always scores a critical hit', () => {
+    const content = buildContent();
+    const state = startBattle(
+      content,
+      [combatant('player-1', 'test-normal', ['flower-trick'])],
+      [combatant('opponent-1', 'test-normal', ['tackle'])],
+    );
+    const result = takeTurn(state, content, 'flower-trick', pass);
+    expect(
+      result.events.some((event) => event.kind === 'critical-hit'),
+    ).toBe(true);
+    expect(
+      damageEvents(result, 'opponent', { moveId: 'flower-trick' }),
+    ).toHaveLength(1);
   });
 });

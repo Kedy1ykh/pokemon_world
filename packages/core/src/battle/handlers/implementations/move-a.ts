@@ -1,7 +1,10 @@
 import { moveAccuracyChance } from '../../accuracy';
 import { BATTLE_STAT_KEYS } from '../../stages';
 import type { BattleHandlerContext } from '../context';
-import type { MoveImmunityHookEvent } from '../hooks';
+import type {
+  ModifyDamageHookEvent,
+  MoveImmunityHookEvent,
+} from '../hooks';
 import type { BattleHandlerImplementation } from '../registry';
 import type { BattleSideId } from '../../types';
 
@@ -76,6 +79,18 @@ const FLY_HIT_BY = new Set([
 ]);
 
 const DIG_HIT_BY = new Set(['earthquake', 'magnitude']);
+
+function semiInvulnerableDoubleDamage(
+  ctx: BattleHandlerContext,
+  event: ModifyDamageHookEvent,
+  moves: ReadonlySet<string>,
+): void {
+  if (ctx.currentMove === null || ctx.currentMove.targetSide !== ctx.side) {
+    return;
+  }
+  if (!moves.has(ctx.currentMove.move.id)) return;
+  event.damage.power *= 2;
+}
 
 function semiInvulnerableCharge(
   ctx: BattleHandlerContext,
@@ -1197,6 +1212,13 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
       'move-immunity': (ctx, event) => {
         semiInvulnerableImmunity(ctx, event, FLY_HIT_BY);
       },
+      'modify-damage': (ctx, event) => {
+        semiInvulnerableDoubleDamage(
+          ctx,
+          event,
+          new Set(['gust', 'twister']),
+        );
+      },
     },
   },
   {
@@ -1223,6 +1245,9 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
       'move-immunity': (ctx, event) => {
         semiInvulnerableImmunity(ctx, event, DIG_HIT_BY);
       },
+      'modify-damage': (ctx, event) => {
+        semiInvulnerableDoubleDamage(ctx, event, DIG_HIT_BY);
+      },
     },
   },
   {
@@ -1244,6 +1269,13 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
       },
       'move-immunity': (ctx, event) => {
         semiInvulnerableImmunity(ctx, event, FLY_HIT_BY);
+      },
+      'modify-damage': (ctx, event) => {
+        semiInvulnerableDoubleDamage(
+          ctx,
+          event,
+          new Set(['gust', 'twister']),
+        );
       },
     },
   },
