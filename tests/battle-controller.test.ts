@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  BATTLE_HANDLER_IMPLEMENTATIONS,
   experienceForLevel,
   replaceSaveBody,
   validateSaveSnapshot,
@@ -92,6 +93,8 @@ async function createBattleHarness(
     readonly lastHealingPoint?: SaveSnapshotV1['lastHealingPoint'];
     readonly fighterMoves?: readonly { readonly moveId: string }[];
     readonly fighterExperience?: number;
+    readonly fighterHp?: number;
+    readonly useProductionHandlers?: boolean;
   } = {},
 ): Promise<BattleHarness> {
   const content = testGameContent();
@@ -142,7 +145,12 @@ async function createBattleHarness(
       },
     ],
   });
-  const battleContent = buildGameBattleContent(undefined, content);
+  const battleContent = buildGameBattleContent(
+    options.useProductionHandlers === true
+      ? { handlers: [...BATTLE_HANDLER_IMPLEMENTATIONS] }
+      : undefined,
+    content,
+  );
   const audio = new RecordingAudio();
   let counter = 0;
   const controller = createAppController({
@@ -195,6 +203,9 @@ async function createBattleHarness(
     speciesId: 'species-a',
     level: options.playerLevel ?? 50,
     moves: options.fighterMoves ?? [{ moveId: 'move-a' }, { moveId: 'move-b' }],
+    ...(options.fighterHp === undefined
+      ? {}
+      : { currentHp: options.fighterHp }),
     ...(options.fighterExperience === undefined
       ? {}
       : { experience: options.fighterExperience }),
@@ -374,6 +385,67 @@ describe('wild encounter orchestration', () => {
     expect(caughtAfterReload!.moves.length).toBeGreaterThan(0);
     expect(caughtAfterReload!.currentHp).toBeGreaterThan(0);
     reloaded.dispose();
+  });
+
+  it('heals with a Potion through the battle Bag and consumes it from the save', async () => {
+    const h = await createBattleHarness({
+      includeStarter: false,
+      fighterHp: 10,
+      useProductionHandlers: true,
+      bag: {
+        items: [{ itemId: 'potion', quantity: 1 }],
+        keyItems: [],
+        tms: [],
+      },
+    });
+    await startBattle(h.controller);
+    const before = h.controller.store.getState().battle!.state.player.party[0]!.hp;
+    expect(before).toBe(10);
+    h.controller.dispatch({
+      type: 'battle.useItem',
+      itemId: 'potion',
+      targetPartyIndex: 0,
+    });
+    await until(() => {
+      const state = h.controller.store.getState();
+      return state.battle?.state.turn === 1 && !state.busy;
+    });
+    const state = h.controller.store.getState();
+    expect(state.battle!.state.player.party[0]!.hp).toBeGreaterThan(before);
+    expect(
+      state.save!.bag.items.some((stack) => stack.itemId === 'potion'),
+    ).toBe(false);
+    h.controller.dispose();
+  });
+
+  it('leaves the Potion and turn untouched when used at full HP in battle', async () => {
+    const h = await createBattleHarness({
+      includeStarter: false,
+      useProductionHandlers: true,
+      bag: {
+        items: [{ itemId: 'potion', quantity: 1 }],
+        keyItems: [],
+        tms: [],
+      },
+    });
+    await startBattle(h.controller);
+    h.controller.dispatch({
+      type: 'battle.useItem',
+      itemId: 'potion',
+      targetPartyIndex: 0,
+    });
+    await until(() => {
+      const state = h.controller.store.getState();
+      return (
+        state.battle?.beats.some(
+          (beat) => beat.message === "It won't have any effect.",
+        ) ?? false
+      );
+    });
+    const state = h.controller.store.getState();
+    expect(state.battle!.state.turn).toBe(0);
+    expect(state.save!.bag.items).toEqual([{ itemId: 'potion', quantity: 1 }]);
+    h.controller.dispose();
   });
 
   it('flees, keeps the visible spawn, and returns to the same overworld state', async () => {
