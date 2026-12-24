@@ -1,0 +1,160 @@
+import type { TypeId } from '../../content';
+import type { BattleContent } from '../content';
+import type { BattleRng } from '../rng';
+import type {
+  BattleEvent,
+  BattleSideId,
+  BattleStatKey,
+  BattleStatusId,
+  BattleState,
+  Combatant,
+  DamageSource,
+  HealSource,
+  VolatileCondition,
+} from '../types';
+import type {
+  ActiveMoveContext,
+  MoveExecutionFlags,
+} from './hooks';
+
+export interface HandlerDamageOptions {
+  partyIndex?: number;
+  source?: DamageSource;
+  sourceSide?: BattleSideId;
+  moveId?: string;
+}
+
+export interface HandlerHealOptions {
+  partyIndex?: number;
+  source?: HealSource;
+}
+
+export interface HandlerStatusOptions {
+  partyIndex?: number;
+  sourceSide?: BattleSideId;
+}
+
+export interface HandlerStageOptions {
+  partyIndex?: number;
+  sourceSide?: BattleSideId;
+  silent?: boolean;
+}
+
+export interface HandlerCureOptions {
+  partyIndex?: number;
+  message?: string;
+  silent?: boolean;
+}
+
+export interface MoveDamageResult {
+  damage: number;
+  critical: boolean;
+  effectiveness: number;
+  fainted: boolean;
+}
+
+/**
+ * The code-owned handler context. Handlers are synchronous, pure with respect
+ * to the outside world, and mutate only the battle draft through these
+ * helpers (or the exposed serializable state).
+ *
+ * `side` names the side that owns the ability/item/move/volatile being
+ * dispatched. For attacker-owned hooks it is the attacker; for defender-owned
+ * hooks (immunity, damage taken, status checks) it is the defender.
+ */
+export interface BattleHandlerContext {
+  readonly state: BattleState;
+  readonly content: BattleContent;
+  readonly rng: BattleRng;
+  readonly side: BattleSideId;
+  readonly currentMove: ActiveMoveContext | null;
+  readonly flags: MoveExecutionFlags | null;
+
+  active(side: BattleSideId): Combatant;
+  opponent(side: BattleSideId): BattleSideId;
+  combatant(side: BattleSideId, partyIndex?: number): Combatant;
+  name(combatant: Combatant): string;
+  emit(event: BattleEvent): void;
+  message(text: string): void;
+
+  /** Runs the full damage pipeline for the current move and applies it. */
+  dealMoveDamage(): MoveDamageResult;
+  /** Uses another move for this side without consuming PP (Dancer, ...). */
+  useMove(moveId: string): void;
+  applyDamage(
+    side: BattleSideId,
+    amount: number,
+    options?: HandlerDamageOptions,
+  ): number;
+  applyHeal(
+    side: BattleSideId,
+    amount: number,
+    options?: HandlerHealOptions,
+  ): number;
+  applyStatus(
+    side: BattleSideId,
+    status: BattleStatusId,
+    options?: HandlerStatusOptions,
+  ): boolean;
+  cureStatus(side: BattleSideId, options?: HandlerCureOptions): void;
+  changeStages(
+    side: BattleSideId,
+    boosts: Partial<Record<BattleStatKey, number>>,
+    options?: HandlerStageOptions,
+  ): void;
+
+  setVolatile(side: BattleSideId, volatile: VolatileCondition): boolean;
+  removeVolatile(side: BattleSideId, id: string): boolean;
+  getVolatile(
+    side: BattleSideId,
+    id: string,
+  ): VolatileCondition | undefined;
+  consumeHeldItem(side: BattleSideId): boolean;
+  changeForm(side: BattleSideId, formKey: string): boolean;
+
+  addHazard(
+    side: BattleSideId,
+    hazard: 'stealth-rock' | 'spikes' | 'toxic-spikes' | 'sticky-web',
+  ): boolean;
+  removeHazard(
+    side: BattleSideId,
+    hazard: 'stealth-rock' | 'spikes' | 'toxic-spikes' | 'sticky-web',
+  ): boolean;
+  clearHazards(side: BattleSideId): void;
+  addScreen(
+    side: BattleSideId,
+    screen: 'reflect' | 'light-screen' | 'aurora-veil',
+    turns?: number,
+  ): boolean;
+  removeScreen(
+    side: BattleSideId,
+    screen: 'reflect' | 'light-screen' | 'aurora-veil',
+  ): boolean;
+  setWeather(weather: 'sun' | 'rain' | 'sandstorm' | 'snow', turns?: number): void;
+  setTerrain(
+    terrain: 'electric' | 'grassy' | 'misty' | 'psychic',
+    turns?: number,
+  ): void;
+  setTrickRoom(turns?: number): void;
+  addSideEffect(
+    side: BattleSideId,
+    effect: {
+      id: string;
+      handlerId: string;
+      turnsRemaining: number;
+      data?: number;
+      sourceSide?: BattleSideId;
+    },
+  ): void;
+  removeSideEffect(side: BattleSideId, id: string): boolean;
+
+  requestSelfSwitch(side: BattleSideId, options?: { transfer?: boolean }): void;
+  forceTargetSwitch(): void;
+  suppressTargetAbility(): void;
+
+  activateAbility(side: BattleSideId, message: string): void;
+  activateItem(side: BattleSideId, message: string): void;
+  grounded(side: BattleSideId): boolean;
+  typeEffectiveness(moveType: TypeId, targetSide: BattleSideId): number;
+  effectiveSpeed(side: BattleSideId): number;
+}
