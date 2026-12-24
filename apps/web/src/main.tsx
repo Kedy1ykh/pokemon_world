@@ -10,6 +10,8 @@ import {
 } from '@pokeworld/adapters/browser';
 import {
   createAppController,
+  findNpcMapIndex,
+  loadDialogueCatalog,
   loadGameplayContent,
   loadMenuCatalog,
   loadSaveContentFacts,
@@ -35,18 +37,38 @@ void (async () => {
   installShellAudio();
   const contentBase = new URL('content/', document.baseURI);
   const session = await loadShellContent();
-  const [audio, facts, catalog, world, game, menu] = await Promise.all([
-    shellAudio(),
-    loadSaveContentFacts(session),
-    loadStarterCatalog(session, {
-      resolveAssetUrl: (file) => new URL(`assets/${file}`, contentBase).href,
-    }),
-    loadWorldCatalog(session),
-    loadGameplayContent(session),
-    loadMenuCatalog(session, {
-      resolveAssetUrl: (file) => new URL(`assets/${file}`, contentBase).href,
-    }),
-  ]);
+  const [audio, facts, catalog, world, game, menu, dialogue] =
+    await Promise.all([
+      shellAudio(),
+      loadSaveContentFacts(session),
+      loadStarterCatalog(session, {
+        resolveAssetUrl: (file) => new URL(`assets/${file}`, contentBase).href,
+      }),
+      loadWorldCatalog(session),
+      loadGameplayContent(session),
+      loadMenuCatalog(session, {
+        resolveAssetUrl: (file) => new URL(`assets/${file}`, contentBase).href,
+      }),
+      loadDialogueCatalog(session),
+    ]);
+  // The handoff happens wherever the core cast's Archivist is placed. The
+  // script id and destination come from content, not a slice-only code path.
+  const archivist = await dialogue.getCastEntry('archivist');
+  const handoffMap =
+    archivist?.scriptId === undefined
+      ? null
+      : await findNpcMapIndex(world, 'archivist');
+  const handoff =
+    archivist?.scriptId !== undefined && handoffMap !== null
+      ? {
+          scriptId: archivist.scriptId,
+          location: {
+            zoneId: handoffMap.zoneId,
+            subAreaId: handoffMap.subAreaId,
+            anchorId: handoffMap.startAnchorId,
+          },
+        }
+      : undefined;
   const save = createIdbSaveService({
     validate: (snapshot) => validateSaveSnapshot(snapshot, facts),
   });
@@ -59,6 +81,8 @@ void (async () => {
     ids: createBrowserIdGenerator(),
     download: downloadTextFile,
     world,
+    dialogue,
+    ...(handoff === undefined ? {} : { handoff }),
     game,
     audio,
   });

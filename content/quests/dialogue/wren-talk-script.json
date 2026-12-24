@@ -1,0 +1,14 @@
+{
+  "id": "wren-talk-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "wren",
+          "text": "My partner and I will be right behind you.\nTry not to let the grass get the better of you both."
+        }
+      ]
+    }
+  ]
+}

@@ -13,6 +13,8 @@ import type { GameContent } from '@pokeworld/core';
 import { BagScreen } from './bag';
 import { FutureMenuScreen } from './future-menu';
 import { HandoffScreen } from './handoff';
+import { DialogueBox } from './dialogue';
+import { MessageLogOverlay, MessageLogScreen } from './message-log';
 import { NameEntryScreen } from './name-entry';
 import {
   ConfirmDeleteScreen,
@@ -120,6 +122,8 @@ export function App({
   const menuScreen = menuOverlayFor(state);
   const base = baseFor(state);
   const modalOpen = overlay !== null || menuScreen !== null;
+  const modalSurface =
+    modalOpen || state.dialogue !== null || state.messageLog.open;
   const menuProps = { state, dispatch, catalog, ...(game === undefined ? {} : { game }), ...(menu === undefined ? {} : { menu }) };
   return (
     <main
@@ -130,7 +134,7 @@ export function App({
     >
       <div
         className="pw-base"
-        aria-hidden={modalOpen ? true : undefined}
+        aria-hidden={modalSurface ? true : undefined}
       >
         {base === 'title' && (
           <TitleScreen
@@ -165,6 +169,7 @@ export function App({
           <OverworldView state={state} dispatch={dispatch} world={world} />
         )}
       </div>
+      <DialogueBox state={state} dispatch={dispatch} />
       {overlay === 'name-entry' && (
         <NameEntryScreen state={state} dispatch={dispatch} />
       )}
@@ -199,11 +204,13 @@ export function App({
       {menuScreen === 'save-menu' && <SaveScreen {...menuProps} />}
       {menuScreen === 'exit-to-title' && <ExitToTitleScreen {...menuProps} />}
       {menuScreen === 'settings' && <SettingsScreen {...menuProps} />}
-      {(menuScreen === 'map' ||
-        menuScreen === 'journal' ||
-        menuScreen === 'message-log') && (
+      {menuScreen === 'message-log' && (
+        <MessageLogScreen state={state} dispatch={dispatch} />
+      )}
+      {(menuScreen === 'map' || menuScreen === 'journal') && (
         <FutureMenuScreen {...menuProps} screen={menuScreen} />
       )}
+      <MessageLogOverlay state={state} dispatch={dispatch} />
       <StatusMessages state={state} />
     </main>
   );

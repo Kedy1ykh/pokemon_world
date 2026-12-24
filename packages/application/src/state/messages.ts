@@ -22,6 +22,8 @@ export const APP_MESSAGE_CODES = [
   'error.storage-unavailable',
   'error.build-failed',
   'error.world-failed',
+  'error.dialogue-failed',
+  'error.effect-failed',
   'error.menu-unavailable',
   'error.item-use-failed',
   'error.item-give-failed',
@@ -41,6 +43,7 @@ export const APP_MESSAGE_CODES = [
   'notice.imported',
   'notice.deleted',
   'notice.saved',
+  'notice.interaction-unavailable',
 ] as const;
 
 export type AppMessageCode = (typeof APP_MESSAGE_CODES)[number];

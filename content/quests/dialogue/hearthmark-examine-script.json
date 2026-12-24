@@ -1,0 +1,13 @@
+{
+  "id": "hearthmark-examine-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Hearthmark's old fracture catches the light.\nThe stone is warm under your palm."
+        }
+      ]
+    }
+  ]
+}

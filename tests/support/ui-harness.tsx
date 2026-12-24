@@ -2,8 +2,13 @@ import { render } from '@testing-library/react';
 import { App } from '@pokeworld/adapters/browser';
 import {
   createAppController,
+  type AudioService,
   type AppController,
+  type DialogueCatalog,
+  type MenuCatalog,
+  type StarterHandoffConfig,
   type StarterCatalog,
+  type WorldCatalog,
 } from '@pokeworld/application';
 import {
   validateSaveSnapshot,
@@ -12,11 +17,6 @@ import {
   type SaveSnapshotV1,
   type ValidationIssue,
 } from '@pokeworld/core';
-import type {
-  AudioService,
-  MenuCatalog,
-  WorldCatalog,
-} from '@pokeworld/application';
 import {
   createMemorySaveService,
   type MemorySaveServiceHandle,
@@ -44,6 +44,8 @@ export interface RenderUiOptions {
   ) => Promise<void> | void;
   readonly catalog?: StarterCatalog;
   readonly facts?: SaveContentFacts;
+  readonly dialogue?: DialogueCatalog;
+  readonly handoff?: StarterHandoffConfig;
   /** Menu rules for the app state; tests that open pause menus pass this. */
   readonly game?: GameContent;
   readonly menu?: MenuCatalog;
@@ -78,6 +80,8 @@ export async function renderUiApp(
     random: zeroRandom(),
     ids: { next: (prefix) => `${prefix}-${++counter}` },
     download: (file) => downloads.push(file),
+    ...(options.dialogue === undefined ? {} : { dialogue: options.dialogue }),
+    ...(options.handoff === undefined ? {} : { handoff: options.handoff }),
     ...(options.game === undefined ? {} : { game: options.game }),
     ...(options.audio === undefined ? {} : { audio: options.audio }),
     ...(options.world === undefined ? {} : { world: options.world }),

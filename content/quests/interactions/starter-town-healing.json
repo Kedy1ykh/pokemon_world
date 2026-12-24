@@ -1,0 +1,10 @@
+{
+  "id": "starter-town-healing",
+  "target": {
+    "kind": "object",
+    "objectId": "starter-town-healing-service",
+    "site": { "zoneId": "hearthplain", "subAreaId": "starter-town" }
+  },
+  "event": "interact",
+  "scriptId": "starter-town-healing-script"
+}

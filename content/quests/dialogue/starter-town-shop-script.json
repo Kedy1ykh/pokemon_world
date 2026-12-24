@@ -1,0 +1,14 @@
+{
+  "id": "starter-town-shop-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "shopkeeper",
+          "text": "The T1 shelves are stocked with Poké Balls, Potions, and the usual travel goods."
+        }
+      ]
+    }
+  ]
+}

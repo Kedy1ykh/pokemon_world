@@ -479,15 +479,15 @@ describe('production abilities bundle and loader', () => {
     }
     expect(bootChunks.has(recordChunk('species', 'caterpie'))).toBe(true);
     expect(bootChunks.has(recordChunk('species', 'mew'))).toBe(false);
-    for (const familyId of [
-      'quests',
-      'cast',
-      'flags',
-      'dialogue',
-      'discoveries',
-      'interactions',
-    ]) {
+    for (const familyId of ['quests', 'discoveries']) {
       expect(family(familyId), familyId).toEqual({});
+    }
+    for (const familyId of ['cast', 'flags', 'dialogue', 'interactions']) {
+      const records = family(familyId);
+      expect(Object.keys(records).length, familyId).toBeGreaterThan(0);
+      for (const [recordId, chunkId] of Object.entries(records)) {
+        expect(bootChunks.has(chunkId), `${familyId}.${recordId}`).toBe(false);
+      }
     }
     const referenced = new Set(manifest.bootChunks);
     for (const entry of manifest.families) {

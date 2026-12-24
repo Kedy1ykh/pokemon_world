@@ -1,0 +1,14 @@
+{
+  "flags": [
+    {
+      "id": "world.starter-kit-given",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.handoff-complete",
+      "owner": "world",
+      "initial": false
+    }
+  ]
+}

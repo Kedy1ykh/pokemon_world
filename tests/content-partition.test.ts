@@ -141,15 +141,15 @@ describe('accepted boot and lazy partition', () => {
     ]) {
       expectFamilyBooted(familyId);
     }
-    for (const familyId of [
-      'quests',
-      'cast',
-      'flags',
-      'dialogue',
-      'discoveries',
-      'interactions',
-    ]) {
+    for (const familyId of ['quests', 'discoveries']) {
       expect(familyRecords(familyId), familyId).toEqual({});
+    }
+    for (const familyId of ['cast', 'flags', 'dialogue', 'interactions']) {
+      const records = familyRecords(familyId);
+      expect(Object.keys(records).length, familyId).toBeGreaterThan(0);
+      for (const [recordId, chunkId] of Object.entries(records)) {
+        expect(boot.has(chunkId), `${familyId}.${recordId}`).toBe(false);
+      }
     }
 
     const speciesFamily = familyRecords('species');

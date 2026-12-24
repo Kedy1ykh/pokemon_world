@@ -7,9 +7,17 @@ import {
   type SaveSlotStatus,
   type SaveSnapshotV1,
 } from '@pokeworld/core';
-import type { DeviceSettings } from '../device-settings';
-import { createDefaultDeviceSettings } from '../device-settings';
+import {
+  createDefaultDeviceSettings,
+  type DeviceSettings,
+} from '../device-settings';
 import type { SaveImportInspectionSuccess } from '../ports';
+import {
+  emptyMessageLogRuntime,
+  type DialogueRuntimeState,
+  type HandoffStage,
+  type MessageLogRuntimeState,
+} from './dialogue';
 import type { AppMessage, AppMessageCode } from './messages';
 
 export const APP_PHASES = [
@@ -53,7 +61,7 @@ export const MENU_SCREENS = [
   'save-menu',
   'exit-to-title',
   'settings',
-  // Seams owned by #73/#74/#82: the entries stay disabled until the owning
+  // Seams owned by #74/#82: the entries stay disabled until the owning
   // ticket flips the matching MenuFeatures flag and supplies its screen.
   'map',
   'journal',
@@ -75,7 +83,8 @@ export type MenuBlocker = (typeof MENU_BLOCKERS)[number];
 
 /**
  * Optional pause-hub entries owned by later tickets. Each entry stays visible
- * but disabled until its runtime lands and flips the feature on.
+ * but disabled until its runtime lands and flips the feature on. The Message
+ * Log feature is live from M1-05.
  */
 export interface MenuFeatures {
   readonly map: boolean;
@@ -84,7 +93,8 @@ export interface MenuFeatures {
 }
 
 export function createDefaultMenuFeatures(): MenuFeatures {
-  return { map: false, journal: false, messageLog: false };
+  // #73 supplies the Message Log screen and flips its pause-footer entry on.
+  return { map: false, journal: false, messageLog: true };
 }
 
 export type SaveStatus = 'idle' | 'saving' | 'saved' | 'failed';
@@ -156,6 +166,9 @@ export interface AppState {
   readonly notice: AppMessage | null;
   readonly world: WorldRuntimeState | null;
   readonly interaction: WorldInteractionState | null;
+  readonly dialogue: DialogueRuntimeState | null;
+  readonly messageLog: MessageLogRuntimeState;
+  readonly handoffStage: HandoffStage;
   /** Current pause-hub overlay path; the last entry is the visible screen. */
   readonly menuStack: readonly MenuScreen[];
   /** The just-closed menu screen, so the opener can regain focus on Back. */
@@ -195,6 +208,9 @@ export function createInitialAppState(): AppState {
     notice: null,
     world: null,
     interaction: null,
+    dialogue: null,
+    messageLog: emptyMessageLogRuntime(),
+    handoffStage: 'ready',
     menuStack: [],
     menuReturnFocus: null,
     blockers: [],

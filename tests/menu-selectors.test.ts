@@ -84,14 +84,19 @@ describe('pause and save availability', () => {
     }
   });
 
-  it('keeps Map, Journal, and Message Log visible but disabled until their seams flip', () => {
+  it('keeps Map and Journal disabled until their seams flip, while the Message Log is live from M1-05', () => {
     const state = overworldState();
     const entries = selectPauseEntries(state);
-    for (const id of ['map', 'journal', 'message-log'] as const) {
+    for (const id of ['map', 'journal'] as const) {
       const entry = entries.find((candidate) => candidate.id === id)!;
       expect(entry.available).toBe(false);
       expect(entry.reason).toBe('feature-unavailable');
     }
+    expect(entries.find((entry) => entry.id === 'message-log')).toEqual({
+      id: 'message-log',
+      available: true,
+      reason: null,
+    });
     expect(entries.find((entry) => entry.id === 'party')?.available).toBe(true);
     expect(entries.find((entry) => entry.id === 'save')?.available).toBe(true);
 
@@ -103,6 +108,31 @@ describe('pause and save availability', () => {
     for (const id of ['map', 'journal', 'message-log'] as const) {
       expect(flipped.find((candidate) => candidate.id === id)?.available).toBe(true);
     }
+  });
+
+  it('treats an active dialogue beat as a scripted blocker for pause and save', () => {
+    const state = overworldState({
+      dialogue: {
+        scriptId: 'talk-script',
+        variantIndex: 0,
+        variantId: null,
+        cursor: {
+          variantIndex: 0,
+          statements: [{ kind: 'line', speakerId: 'archivist', text: 'Hello.' }],
+          index: 0,
+        },
+        castNames: { archivist: 'The Archivist' },
+        handoffLocation: null,
+      },
+    });
+    expect(selectPauseAvailability(state)).toEqual({
+      available: false,
+      reason: 'scripted',
+    });
+    expect(selectSaveAvailability(state)).toEqual({
+      available: false,
+      reason: 'scripted',
+    });
   });
 
   it('refuses save while a pending non-save write exists and exposes retry state', () => {

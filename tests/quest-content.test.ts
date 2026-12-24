@@ -14,6 +14,7 @@ import {
 } from '@pokeworld/core';
 import {
   cleanupTempDirs,
+  copyProductionContent,
   editJson,
   expectIssue,
   makeTempDir,
@@ -43,8 +44,11 @@ function validateCorpus(dir: string) {
 }
 
 describe('quest content family registration', () => {
-  it('validates M0 production with no quest corpus and adds no quest boot chunk', () => {
-    const validated = runCli('validate', ['--content-dir', productionContent]);
+  it('validates an empty quest corpus and adds no quest boot chunk', () => {
+    // A production copy without its sibling content/quests directory is the
+    // valid empty-corpus shape; M0's no-corpus contract still holds.
+    const emptyCorpusContent = copyProductionContent();
+    const validated = runCli('validate', ['--content-dir', emptyCorpusContent]);
     expect(validated.status).toBe(0);
     const report = JSON.parse(validated.stdout);
     expect(report).toMatchObject({ ok: true, scope: 'production', issues: [] });
@@ -60,7 +64,7 @@ describe('quest content family registration', () => {
     const outDir = makeTempDir();
     const built = runCli('build-content', [
       '--content-dir',
-      productionContent,
+      emptyCorpusContent,
       '--out',
       outDir,
     ]);
@@ -128,6 +132,107 @@ describe('quest content family registration', () => {
     for (const chunk of manifest.chunks) {
       expect(referenced.has(chunk.id), chunk.id).toBe(true);
     }
+  });
+
+  it('validates the production slice cast, flags, dialogue, and interactions', () => {
+    const result = runCli('validate', ['--content-dir', productionContent]);
+    expect(result.status).toBe(0);
+    const report = JSON.parse(result.stdout);
+    expect(report).toMatchObject({
+      ok: true,
+      scope: 'production',
+      counts: {
+        quests: 0,
+        cast: 9,
+        flags: 2,
+        dialogue: 12,
+        discoveries: 0,
+        interactions: 12,
+      },
+    });
+  });
+
+  it('applies the real dialogue rules to the production corpus', () => {
+    const copyProductionQuests = (): string => {
+      const target = path.join(makeTempDir('quests-copy'), 'quests');
+      cpSync(path.join(repoRoot, 'content/quests'), target, { recursive: true });
+      return target;
+    };
+    const validateQuests = (questsDir: string) => {
+      const result = runCli('validate', [
+        '--content-dir',
+        productionContent,
+        '--quests-dir',
+        questsDir,
+      ]);
+      return { status: result.status, report: JSON.parse(result.stdout) };
+    };
+
+    const duplicateDefault = copyProductionQuests();
+    editJson(
+      path.join(duplicateDefault, 'dialogue/cobb-talk-script.json'),
+      (value) => {
+        delete value.variants[0].condition;
+      },
+    );
+    const duplicateResult = validateQuests(duplicateDefault);
+    expect(duplicateResult.status).toBe(1);
+    expectIssue(
+      duplicateResult.report,
+      'QST-DIALOGUE',
+      'dialogue/cobb-talk-script.json.variants',
+    );
+
+    const fourLineBox = copyProductionQuests();
+    editJson(
+      path.join(fourLineBox, 'dialogue/starter-handoff.json'),
+      (value) => {
+        value.variants[1].statements[0].text = 'one\ntwo\nthree\nfour';
+      },
+    );
+    const fourLineResult = validateQuests(fourLineBox);
+    expect(fourLineResult.status).toBe(1);
+    expectIssue(
+      fourLineResult.report,
+      'QST-DIALOGUE',
+      'dialogue/starter-handoff.json.variants[1].statements[0].text',
+    );
+
+    const unknownItem = copyProductionQuests();
+    editJson(
+      path.join(unknownItem, 'dialogue/starter-handoff.json'),
+      (value) => {
+        value.variants[1].statements[4].options[0].effects[0].grantItem.itemId =
+          'not-an-item';
+      },
+    );
+    const unknownItemResult = validateQuests(unknownItem);
+    expect(unknownItemResult.status).toBe(1);
+    expect(unknownItemResult.report.issues).toContainEqual(
+      expect.objectContaining({
+        code: 'QST-ID',
+        location: expect.stringContaining(
+          'dialogue/starter-handoff.json.variants[1].statements[4].options[0].effects[0].grantItem.itemId',
+        ),
+      }),
+    );
+
+    const missingProducer = copyProductionQuests();
+    editJson(
+      path.join(missingProducer, 'dialogue/starter-handoff.json'),
+      (value) => {
+        value.variants[1].statements[4].options[0].effects =
+          value.variants[1].statements[4].options[0].effects.slice(0, 2);
+      },
+    );
+    const missingProducerResult = validateQuests(missingProducer);
+    expect(missingProducerResult.status).toBe(1);
+    expect(missingProducerResult.report.issues).toContainEqual(
+      expect.objectContaining({
+        code: 'QST-FLAG',
+        location: expect.stringContaining('flags.json'),
+      }),
+    );
   });
 
   it('validates the small quest fixture corpus against the merged content', () => {

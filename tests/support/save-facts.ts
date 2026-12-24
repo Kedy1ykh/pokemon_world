@@ -79,7 +79,7 @@ export function testSaveFacts(
     abilityIds: [...TEST_ABILITY_IDS],
     natureIds: [...TEST_NATURE_IDS],
     moveIds: [...TEST_MOVE_IDS],
-    itemIds: ['potion', 'master-ball', 'leftovers'],
+    itemIds: ['poke-ball', 'potion', 'master-ball', 'leftovers'],
     uniqueSpeciesIds: [...TEST_UNIQUE_SPECIES_IDS],
     variantFlagFormKeys: [],
     perSaveAlternatives: [],

@@ -1,5 +1,6 @@
 export { App, type AppProps } from './App';
 export { BagScreen } from './bag';
+export { DialogueBox, type DialogueBoxProps } from './dialogue';
 export { FutureMenuScreen } from './future-menu';
 export { MenuFrame, type MenuFrameProps } from './menu-frame';
 export { MonSummary } from './menu-parts';
@@ -10,6 +11,11 @@ export { SettingsScreen } from './settings';
 export { StorageScreen } from './storage';
 export { useFocusTrap, type FocusTrapOptions } from './focus';
 export { HandoffScreen } from './handoff';
+export {
+  MessageLogOverlay,
+  MessageLogScreen,
+  type MessageLogOverlayProps,
+} from './message-log';
 export { NameEntryScreen } from './name-entry';
 export {
   ConfirmDeleteScreen,

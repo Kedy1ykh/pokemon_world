@@ -66,7 +66,9 @@ export function OverworldView({
     state.screen === 'overworld' &&
     !state.busy &&
     state.world !== null &&
-    !state.world.transitioning;
+    !state.world.transitioning &&
+    state.dialogue === null &&
+    !state.messageLog.open;
 
   useEffect(() => {
     if (!active) return undefined;

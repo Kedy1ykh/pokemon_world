@@ -47,6 +47,26 @@ export function findStartMapIndex(
 }
 
 /**
+ * The map holding a named NPC. Used by the composition root to resolve the
+ * handoff entry from content (where the Archivist is) instead of duplicating
+ * a sub-area id in application code.
+ */
+export async function findNpcMapIndex(
+  catalog: WorldCatalog,
+  npcId: string,
+): Promise<MapIndexRecord | null> {
+  const ids = Object.keys(catalog.indexByMapId).sort();
+  for (const id of ids) {
+    const index = catalog.indexByMapId[id]!;
+    const map = await catalog.loadMap(index.id);
+    if (map.objects.some((object) => object.kind === 'npc' && object.id === npcId)) {
+      return index;
+    }
+  }
+  return null;
+}
+
+/**
  * Build the world catalog from content. Index records are a boot family, so
  * this loads no map chunk; `loadMap` resolves one lazy map chunk on demand.
  */

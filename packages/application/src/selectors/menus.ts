@@ -30,6 +30,8 @@ export interface MenuAvailability {
 
 function blocked(state: AppState): MenuBlockReason | null {
   if (state.busy) return 'busy';
+  // Dialogue is a scripted beat: it pauses the overworld and refuses the hub.
+  if (state.dialogue !== null) return 'scripted';
   return state.blockers[0] ?? null;
 }
 

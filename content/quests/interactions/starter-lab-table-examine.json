@@ -1,0 +1,10 @@
+{
+  "id": "starter-lab-table-examine",
+  "target": {
+    "kind": "object",
+    "objectId": "starter-lab-table",
+    "site": { "zoneId": "hearthplain", "subAreaId": "starter-archive" }
+  },
+  "event": "interact",
+  "scriptId": "starter-lab-table-script"
+}

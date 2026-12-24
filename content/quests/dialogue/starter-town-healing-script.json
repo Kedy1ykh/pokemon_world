@@ -1,0 +1,14 @@
+{
+  "id": "starter-town-healing-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "healer",
+          "text": "Rest here whenever you need. We'll have you and your team back on your feet."
+        }
+      ]
+    }
+  ]
+}

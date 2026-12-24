@@ -1,0 +1,6 @@
+{
+  "id": "marlow-talk",
+  "target": { "kind": "npc", "castId": "marlow" },
+  "event": "interact",
+  "scriptId": "marlow-talk-script"
+}

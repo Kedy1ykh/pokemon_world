@@ -1,0 +1,14 @@
+{
+  "id": "orris-talk-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "orris",
+          "text": "The orchard rows are quiet today. A good keeper learns to read the weather in the blossom."
+        }
+      ]
+    }
+  ]
+}

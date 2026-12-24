@@ -170,12 +170,13 @@ describe('pause hub overlay', () => {
     for (const label of ['Party', 'Bag', 'Storage', 'Save', 'Settings', 'Exit to Title']) {
       expect(within(dialog).getByRole('button', { name: label }).hasAttribute('disabled')).toBe(false);
     }
-    for (const label of ['Map', 'Journal', 'Message Log']) {
+    for (const label of ['Map', 'Journal']) {
       const button = within(dialog).getByRole('button', { name: label });
       expect(button.hasAttribute('disabled')).toBe(true);
       expect(button.getAttribute('aria-describedby')).not.toBeNull();
     }
-    expect(within(dialog).getAllByText('Not available in this slice yet.').length).toBeGreaterThanOrEqual(3);
+    expect(within(dialog).getByRole('button', { name: 'Message Log' }).hasAttribute('disabled')).toBe(false);
+    expect(within(dialog).getAllByText('Not available in this slice yet.').length).toBeGreaterThanOrEqual(2);
 
     fireEvent.click(within(dialog).getByRole('button', { name: 'Party' }));
     const party = await screen.findByRole('dialog', { name: 'Party' });

@@ -459,10 +459,12 @@ describe('IDB SaveService export, import, and device settings', () => {
     expect(defaults).toEqual({
       schemaVersion: 1,
       audio: { music: 0.7, sfx: 0.8, cries: 0.7, muted: false },
+      dialogue: { textSpeed: 'normal', autoAdvance: 'off', reducedMotion: false },
     });
     await service.writeDeviceSettings({
       schemaVersion: 1,
       audio: { music: 0.25, sfx: 0.5, cries: 0.75, muted: true },
+      dialogue: { textSpeed: 'fast', autoAdvance: 'slow', reducedMotion: true },
     });
     const stored = await service.readDeviceSettings();
     expect(stored.audio).toEqual({

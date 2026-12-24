@@ -11,15 +11,31 @@ import {
  */
 export const DEVICE_SETTINGS_SCHEMA_VERSION = 1 as const;
 
+/** #26 text speeds; Normal is the default. */
+export const DIALOGUE_TEXT_SPEEDS = ['slow', 'normal', 'fast', 'instant'] as const;
+export type DialogueTextSpeed = (typeof DIALOGUE_TEXT_SPEEDS)[number];
+
+/** #26 auto-advance cadence; off is the default and prompts always stop it. */
+export const DIALOGUE_AUTO_ADVANCE = ['off', 'slow', 'normal', 'fast'] as const;
+export type DialogueAutoAdvance = (typeof DIALOGUE_AUTO_ADVANCE)[number];
+
+export interface DialogueSettings {
+  readonly textSpeed: DialogueTextSpeed;
+  readonly autoAdvance: DialogueAutoAdvance;
+  readonly reducedMotion: boolean;
+}
+
 export interface DeviceSettings {
   readonly schemaVersion: typeof DEVICE_SETTINGS_SCHEMA_VERSION;
   readonly audio: AudioMix;
+  readonly dialogue: DialogueSettings;
 }
 
 export function createDefaultDeviceSettings(): DeviceSettings {
   return {
     schemaVersion: DEVICE_SETTINGS_SCHEMA_VERSION,
     audio: { ...DEFAULT_AUDIO_MIX },
+    dialogue: { textSpeed: 'normal', autoAdvance: 'off', reducedMotion: false },
   };
 }
 
@@ -33,6 +49,16 @@ function volume(value: unknown, fallback: number): number {
     value >= 0 &&
     value <= 1
     ? value
+    : fallback;
+}
+
+function oneOf<T extends string>(
+  value: unknown,
+  allowed: readonly T[],
+  fallback: T,
+): T {
+  return typeof value === 'string' && (allowed as readonly string[]).includes(value)
+    ? (value as T)
     : fallback;
 }
 
@@ -50,6 +76,7 @@ export function normalizeDeviceSettings(input: unknown): DeviceSettings {
     return defaults;
   }
   const audio = isRecord(input['audio']) ? input['audio'] : {};
+  const dialogue = isRecord(input['dialogue']) ? input['dialogue'] : {};
   return {
     schemaVersion: DEVICE_SETTINGS_SCHEMA_VERSION,
     audio: {
@@ -60,6 +87,22 @@ export function normalizeDeviceSettings(input: unknown): DeviceSettings {
         typeof audio['muted'] === 'boolean'
           ? audio['muted']
           : defaults.audio.muted,
+    },
+    dialogue: {
+      textSpeed: oneOf(
+        dialogue['textSpeed'],
+        DIALOGUE_TEXT_SPEEDS,
+        defaults.dialogue.textSpeed,
+      ),
+      autoAdvance: oneOf(
+        dialogue['autoAdvance'],
+        DIALOGUE_AUTO_ADVANCE,
+        defaults.dialogue.autoAdvance,
+      ),
+      reducedMotion:
+        typeof dialogue['reducedMotion'] === 'boolean'
+          ? dialogue['reducedMotion']
+          : defaults.dialogue.reducedMotion,
     },
   };
 }
@@ -95,5 +138,6 @@ export function updateDeviceAudio(
           : clampedVolume(patch.cries, audio.cries),
       muted: patch.muted === undefined ? audio.muted : patch.muted,
     },
+    dialogue: settings.dialogue,
   };
 }
