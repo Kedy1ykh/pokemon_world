@@ -268,11 +268,12 @@ async function mashConfirmUntil(
   goneSelector?: string,
   key = 'Enter',
 ): Promise<'stop' | 'gone' | 'exhausted'> {
+  const maxIterations = Number(process.env.PW_SMOKE_MASH_ITERS ?? '800');
   return page.evaluate(
-    async ({ stopSelectors: stops, gone, keyName }) => {
+    async ({ stopSelectors: stops, gone, keyName, maxIterations: limit }) => {
       const stopped = (): boolean =>
         stops.some((selector) => document.querySelector(selector) !== null);
-      for (let iteration = 0; iteration < 800; iteration += 1) {
+      for (let iteration = 0; iteration < limit; iteration += 1) {
         if (stopped()) return 'stop';
         if (gone !== undefined && document.querySelector(gone) === null) {
           return 'gone';
@@ -289,7 +290,7 @@ async function mashConfirmUntil(
       }
       return 'exhausted';
     },
-    { stopSelectors, gone: goneSelector, keyName: key },
+    { stopSelectors, gone: goneSelector, keyName: key, maxIterations },
   );
 }
 
@@ -436,7 +437,7 @@ async function playBattle(
       if (process.env.PW_SMOKE_DEBUG === '1') {
         console.log('battle stall', stallAttempts, JSON.stringify(await battleDiagnostics(page)));
       }
-      if (stallAttempts > 4) throw new Error('Battle presentation did not reach a decision');
+      if (stallAttempts > Number(process.env.PW_SMOKE_STALL_LIMIT ?? '4')) throw new Error('Battle presentation did not reach a decision');
       // Stop spamming and let React's passive effects (the silent-beat
       // auto-advance) run before pressing more keys.
       await page.waitForTimeout(700);
@@ -475,17 +476,42 @@ async function battleDiagnostics(page: import('playwright').Page): Promise<unkno
       if (fiber) {
         const battle = fiber.memoizedProps.battle;
         const hooks: unknown[] = [];
+        const effects: unknown[] = [];
         let hook = fiber.memoizedState;
         let guard = 0;
-        while (hook && guard < 20) {
-          hooks.push(hook.memoizedState);
+        let index: number | null = null;
+        while (hook && guard < 40) {
+          const value = hook.memoizedState;
+          if (
+            value !== null &&
+            typeof value === 'object' &&
+            'create' in value &&
+            'deps' in value
+          ) {
+            const effect = value as { create: unknown; deps: unknown };
+            effects.push({
+              deps: effect.deps,
+              create:
+                typeof effect.create === 'function'
+                  ? String(effect.create).slice(0, 260)
+                  : null,
+            });
+          } else if (
+            value !== null &&
+            typeof value === 'object' &&
+            'current' in value
+          ) {
+            hooks.push('ref');
+          } else {
+            if (typeof value === 'number' && Number.isInteger(value) && index === null) {
+              index = value;
+            }
+            hooks.push(value);
+          }
           hook = hook.next;
           guard += 1;
         }
-        const index = hooks.find(
-          (value) => typeof value === 'number' && Number.isInteger(value),
-        );
-        const currentBeat = battle.beats[index as number] ?? null;
+        const currentBeat = battle.beats[index ?? 0] ?? null;
         reactState = {
           battleId: battle.battleId,
           eventId: battle.eventId,
@@ -494,9 +520,8 @@ async function battleDiagnostics(page: import('playwright').Page): Promise<unkno
           beats: battle.beats?.length,
           index,
           currentBeat,
-          hooks: hooks.map((value) =>
-            typeof value === 'object' ? Object.keys(value ?? {}).slice(0, 8) : value,
-          ),
+          hooks,
+          effects,
           reward: battle.reward
             ? {
                 pendingMoveLearn: battle.reward.pendingMoveLearn?.moveId ?? null,
@@ -745,7 +770,7 @@ async function playDiancieCapture(
       if (process.env.PW_SMOKE_DEBUG === '1') {
         console.log('diancie battle stall', stallAttempts, JSON.stringify(await battleDiagnostics(page)));
       }
-      if (stallAttempts > 4) throw new Error('Diancie battle presentation stalled');
+      if (stallAttempts > Number(process.env.PW_SMOKE_STALL_LIMIT ?? '4')) throw new Error('Diancie battle presentation stalled');
       await page.waitForTimeout(700);
     }
   }
@@ -1456,4 +1481,5 @@ test('production slice journey on one save', async ({ page }, testInfo) => {
   });
   console.log(`[slice-smoke] completed in ${time(started)} (${battlesFought} Audino battles)`);
 });
+
 
