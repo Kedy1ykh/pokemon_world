@@ -369,11 +369,13 @@ The compiler validates source shape, layer kinds/sizes, gid bounds, tile
 definitions, object ids/types/coordinates, required sites, player-start
 spawns, every transition target map and anchor across the map set, the
 128×128-tile cap, the ten-light cap, and each compiled map's 1 MB gzip
-budget. Stables codes include `MAP-SOURCE-SCHEMA`, `MAP-ID`, `MAP-SIZE`,
+budget. Stables codes include `MAP-SOURCE-SCHEMA`, `MAP-FILE-NAME`, `MAP-ID`,
+`MAP-SIZE`,
 `MAP-PROPERTY`, `MAP-LAYER-MISSING`, `MAP-LAYER-DUPLICATE`,
 `MAP-LAYER-KIND`, `MAP-LAYER-SIZE`, `MAP-LAYER-ENCODING`, `MAP-LAYER-DATA`,
 `MAP-TILE-BOUNDS`, `MAP-TILE-FLAG`, `MAP-TILE-DEFINITION`,
-`MAP-TILESET-RANGE`, `MAP-TILESET-SIZE`, `MAP-OBJECT-ID`,
+`MAP-TILESET-RANGE`, `MAP-TILESET-SIZE`, `MAP-TILESET-DEFINITION`,
+`MAP-OBJECT-ID`,
 `MAP-OBJECT-TYPE`, `MAP-OBJECT-BOUNDS`, `MAP-OBJECT-PROPERTY`,
 `MAP-SITE-REQUIRED`, `MAP-PLAYER-START`, `MAP-SPAWN-ANCHOR`,
 `MAP-SPAWN-BLOCKED`, `MAP-TRANSITION-MISSING`, `MAP-TRANSITION-BLOCKED`,
