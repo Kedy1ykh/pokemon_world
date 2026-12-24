@@ -1,0 +1,435 @@
+import { computeSaveChecksum } from '../save/checksum';
+import type { ItemStack } from '../save/sections/bag';
+import type {
+  PokemonInstance,
+  PokemonStatus,
+} from '../save/records';
+import {
+  saveSnapshotBodyV1Schema,
+  type SaveSnapshotV1,
+} from '../save/snapshot';
+import {
+  findInstance,
+  findInstanceLocation,
+  replaceInstance,
+} from './storage';
+import { maxHpForInstance } from './stats';
+import type { ProgressionContent } from './types';
+
+/**
+ * Field item effects are code-owned rules keyed by the canonical item id, the
+ * same handler pattern the battle engine uses. Content supplies the id, name,
+ * and record flags; these numbers are game rules, not content data. Only the
+ * slice-reachable medicine set is implemented; evolution, mint, ability, and
+ * other M2 item use stays unavailable here.
+ */
+export type FieldItemEffect =
+  | { readonly kind: 'heal-hp'; readonly amount: number | 'max' }
+  | {
+      readonly kind: 'heal-hp-and-cure';
+      readonly amount: number | 'max';
+      readonly statuses: readonly PokemonStatus[] | 'all';
+    }
+  | { readonly kind: 'revive'; readonly fraction: number }
+  | {
+      readonly kind: 'cure-status';
+      readonly statuses: readonly PokemonStatus[] | 'all';
+    }
+  | {
+      readonly kind: 'restore-pp';
+      readonly amount: number | 'max';
+      readonly scope: 'one' | 'all';
+    };
+
+const ALL_STATUSES: readonly PokemonStatus[] = [
+  'brn',
+  'par',
+  'psn',
+  'tox',
+  'slp',
+  'frz',
+];
+
+const FIELD_ITEM_EFFECTS: Readonly<Record<string, FieldItemEffect>> = {
+  potion: { kind: 'heal-hp', amount: 20 },
+  'super-potion': { kind: 'heal-hp', amount: 60 },
+  'hyper-potion': { kind: 'heal-hp', amount: 120 },
+  'max-potion': { kind: 'heal-hp', amount: 'max' },
+  'full-restore': {
+    kind: 'heal-hp-and-cure',
+    amount: 'max',
+    statuses: ALL_STATUSES,
+  },
+  revive: { kind: 'revive', fraction: 0.5 },
+  'max-revive': { kind: 'revive', fraction: 1 },
+  antidote: { kind: 'cure-status', statuses: ['psn', 'tox'] },
+  'burn-heal': { kind: 'cure-status', statuses: ['brn'] },
+  'ice-heal': { kind: 'cure-status', statuses: ['frz'] },
+  awakening: { kind: 'cure-status', statuses: ['slp'] },
+  'paralyze-heal': { kind: 'cure-status', statuses: ['par'] },
+  'full-heal': { kind: 'cure-status', statuses: 'all' },
+  ether: { kind: 'restore-pp', amount: 10, scope: 'one' },
+  'max-ether': { kind: 'restore-pp', amount: 'max', scope: 'one' },
+  elixir: { kind: 'restore-pp', amount: 10, scope: 'all' },
+  'max-elixir': { kind: 'restore-pp', amount: 'max', scope: 'all' },
+};
+
+/** The field effect for an item, or null when it has none outside battle. */
+export function fieldItemEffect(itemId: string): FieldItemEffect | null {
+  return FIELD_ITEM_EFFECTS[itemId] ?? null;
+}
+
+export function hasFieldItemEffect(itemId: string): boolean {
+  return FIELD_ITEM_EFFECTS[itemId] !== undefined;
+}
+
+export type BagPocketId = 'items' | 'keyItems' | 'tms';
+
+export type ItemUseFailure =
+  | 'item-not-found'
+  | 'item-not-usable'
+  | 'target-not-found'
+  | 'target-not-in-party'
+  | 'target-fainted'
+  | 'not-fainted'
+  | 'no-effect'
+  | 'move-required'
+  | 'move-not-found';
+
+export type ItemUseResult =
+  | { readonly ok: true; readonly snapshot: SaveSnapshotV1 }
+  | { readonly ok: false; readonly reason: ItemUseFailure };
+
+export interface ItemUseTarget {
+  readonly instanceId: string;
+  readonly moveId?: string;
+}
+
+function withSnapshot(
+  snapshot: SaveSnapshotV1,
+  changes: {
+    readonly bag?: SaveSnapshotV1['bag'];
+    readonly party?: SaveSnapshotV1['party'];
+    readonly boxes?: SaveSnapshotV1['boxes'];
+  },
+): SaveSnapshotV1 {
+  const { checksum: _checksum, ...rest } = snapshot;
+  const body = saveSnapshotBodyV1Schema.parse({ ...rest, ...changes });
+  return { ...body, checksum: computeSaveChecksum(body) };
+}
+
+function totalInPocket(
+  stacks: readonly ItemStack[],
+  itemId: string,
+): number {
+  return stacks
+    .filter((stack) => stack.itemId === itemId)
+    .reduce((sum, stack) => sum + stack.quantity, 0);
+}
+
+function removeFromPocket(
+  stacks: readonly ItemStack[],
+  itemId: string,
+  quantity: number,
+): ItemStack[] {
+  let remaining = quantity;
+  const next: ItemStack[] = [];
+  for (const stack of stacks) {
+    if (stack.itemId !== itemId || remaining <= 0) {
+      next.push({ ...stack });
+      continue;
+    }
+    const taken = Math.min(stack.quantity, remaining);
+    remaining -= taken;
+    const left = stack.quantity - taken;
+    if (left > 0) next.push({ ...stack, quantity: left });
+  }
+  return next;
+}
+
+function addToPocket(
+  stacks: readonly ItemStack[],
+  itemId: string,
+  quantity: number,
+): ItemStack[] {
+  const found = stacks.find((stack) => stack.itemId === itemId);
+  if (found === undefined) {
+    return [...stacks.map((stack) => ({ ...stack })), { itemId, quantity }];
+  }
+  return stacks.map((stack) =>
+    stack.itemId === itemId
+      ? { ...stack, quantity: stack.quantity + quantity }
+      : { ...stack },
+  );
+}
+
+function consumeFromBag(
+  snapshot: SaveSnapshotV1,
+  itemId: string,
+): SaveSnapshotV1 | null {
+  if (totalInPocket(snapshot.bag.items, itemId) < 1) return null;
+  return withSnapshot(snapshot, {
+    bag: {
+      ...snapshot.bag,
+      items: removeFromPocket(snapshot.bag.items, itemId, 1),
+    },
+  });
+}
+
+function replaceOwnedInstance(
+  snapshot: SaveSnapshotV1,
+  updated: PokemonInstance,
+): SaveSnapshotV1 {
+  const replaced = replaceInstance(snapshot, updated);
+  if (!replaced.ok) return snapshot;
+  return replaced.snapshot;
+}
+
+function maxPp(moveId: string, content: ProgressionContent): number {
+  return content.moves[moveId]?.pp ?? 0;
+}
+
+function applyEffect(
+  instance: PokemonInstance,
+  effect: FieldItemEffect,
+  target: ItemUseTarget,
+  content: ProgressionContent,
+): { readonly ok: true; readonly instance: PokemonInstance } | { readonly ok: false; readonly reason: ItemUseFailure } {
+  const maxHp = maxHpForInstance(instance, content);
+  switch (effect.kind) {
+    case 'heal-hp': {
+      if (instance.currentHp <= 0) return { ok: false, reason: 'target-fainted' };
+      if (instance.currentHp >= maxHp) return { ok: false, reason: 'no-effect' };
+      const amount = effect.amount === 'max' ? maxHp : effect.amount;
+      return {
+        ok: true,
+        instance: {
+          ...instance,
+          currentHp: Math.min(maxHp, instance.currentHp + amount),
+        },
+      };
+    }
+    case 'heal-hp-and-cure': {
+      if (instance.currentHp <= 0) return { ok: false, reason: 'target-fainted' };
+      const amount = effect.amount === 'max' ? maxHp : effect.amount;
+      const cured =
+        instance.status !== 'none' &&
+        (effect.statuses === 'all' || effect.statuses.includes(instance.status));
+      if (instance.currentHp >= maxHp && !cured) {
+        return { ok: false, reason: 'no-effect' };
+      }
+      return {
+        ok: true,
+        instance: {
+          ...instance,
+          currentHp: Math.min(maxHp, instance.currentHp + amount),
+          status: cured ? 'none' : instance.status,
+        },
+      };
+    }
+    case 'revive': {
+      if (instance.currentHp > 0) return { ok: false, reason: 'not-fainted' };
+      const restored = Math.max(1, Math.floor(maxHp * effect.fraction));
+      return {
+        ok: true,
+        instance: { ...instance, currentHp: Math.min(maxHp, restored) },
+      };
+    }
+    case 'cure-status': {
+      if (instance.status === 'none') {
+        return { ok: false, reason: 'no-effect' };
+      }
+      if (
+        effect.statuses !== 'all' &&
+        !effect.statuses.includes(instance.status)
+      ) {
+        return { ok: false, reason: 'no-effect' };
+      }
+      return { ok: true, instance: { ...instance, status: 'none' } };
+    }
+    case 'restore-pp': {
+      if (effect.scope === 'all') {
+        let changed = false;
+        const moves = instance.moves.map((slot) => {
+          const max = maxPp(slot.moveId, content);
+          if (max <= slot.currentPp) return { ...slot };
+          changed = true;
+          const amount = effect.amount === 'max' ? max : effect.amount;
+          return {
+            ...slot,
+            currentPp: Math.min(max, slot.currentPp + amount),
+          };
+        });
+        if (!changed) return { ok: false, reason: 'no-effect' };
+        return { ok: true, instance: { ...instance, moves } };
+      }
+      if (target.moveId === undefined) {
+        return { ok: false, reason: 'move-required' };
+      }
+      const index = instance.moves.findIndex(
+        (slot) => slot.moveId === target.moveId,
+      );
+      if (index < 0) return { ok: false, reason: 'move-not-found' };
+      const slot = instance.moves[index]!;
+      const max = maxPp(slot.moveId, content);
+      if (slot.currentPp >= max) return { ok: false, reason: 'no-effect' };
+      const amount = effect.amount === 'max' ? max : effect.amount;
+      const moves = instance.moves.map((entry, entryIndex) =>
+        entryIndex === index
+          ? { ...entry, currentPp: Math.min(max, entry.currentPp + amount) }
+          : { ...entry },
+      );
+      return { ok: true, instance: { ...instance, moves } };
+    }
+  }
+}
+
+/**
+ * Use a field medicine on one party Pokémon. The item is consumed only when
+ * the effect actually applies; a rejected use changes nothing. `moveId` is
+ * required only for the single-move PP restore items (Ether/Max Ether).
+ */
+export function useItemOnParty(
+  snapshot: SaveSnapshotV1,
+  itemId: string,
+  target: ItemUseTarget,
+  content: ProgressionContent,
+): ItemUseResult {
+  if (totalInPocket(snapshot.bag.items, itemId) < 1) {
+    return { ok: false, reason: 'item-not-found' };
+  }
+  const effect = fieldItemEffect(itemId);
+  if (effect === null) return { ok: false, reason: 'item-not-usable' };
+  const location = findInstanceLocation(snapshot, target.instanceId);
+  if (location === null) return { ok: false, reason: 'target-not-found' };
+  if (location.area !== 'party') {
+    return { ok: false, reason: 'target-not-in-party' };
+  }
+  const instance = findInstance(snapshot, target.instanceId);
+  if (instance === null) return { ok: false, reason: 'target-not-found' };
+  const applied = applyEffect(instance, effect, target, content);
+  if (!applied.ok) return applied;
+  const replaced = replaceOwnedInstance(snapshot, applied.instance);
+  const consumed = consumeFromBag(replaced, itemId);
+  if (consumed === null) return { ok: false, reason: 'item-not-found' };
+  return { ok: true, snapshot: consumed };
+}
+
+export type HeldItemFailure =
+  | 'item-not-found'
+  | 'target-not-found'
+  | 'already-holds-item'
+  | 'no-held-item'
+  | 'item-not-holdable';
+
+export type HeldItemResult =
+  | { readonly ok: true; readonly snapshot: SaveSnapshotV1 }
+  | { readonly ok: false; readonly reason: HeldItemFailure };
+
+/** Give one Bag item to an owned Pokémon that is not already holding one. */
+export function giveHeldItem(
+  snapshot: SaveSnapshotV1,
+  itemId: string,
+  instanceId: string,
+): HeldItemResult {
+  if (totalInPocket(snapshot.bag.items, itemId) < 1) {
+    return { ok: false, reason: 'item-not-found' };
+  }
+  const instance = findInstance(snapshot, instanceId);
+  if (instance === null) return { ok: false, reason: 'target-not-found' };
+  if (instance.heldItemId !== null) {
+    return { ok: false, reason: 'already-holds-item' };
+  }
+  const updated = { ...instance, heldItemId: itemId };
+  const replaced = replaceOwnedInstance(snapshot, updated);
+  return {
+    ok: true,
+    snapshot: withSnapshot(replaced, {
+      bag: {
+        ...replaced.bag,
+        items: removeFromPocket(replaced.bag.items, itemId, 1),
+      },
+    }),
+  };
+}
+
+/** Take a held item off an owned Pokémon and put it back in the Bag. */
+export function takeHeldItem(
+  snapshot: SaveSnapshotV1,
+  instanceId: string,
+): HeldItemResult {
+  const instance = findInstance(snapshot, instanceId);
+  if (instance === null) return { ok: false, reason: 'target-not-found' };
+  if (instance.heldItemId === null) {
+    return { ok: false, reason: 'no-held-item' };
+  }
+  const itemId = instance.heldItemId;
+  const replaced = replaceOwnedInstance(snapshot, {
+    ...instance,
+    heldItemId: null,
+  });
+  return {
+    ok: true,
+    snapshot: withSnapshot(replaced, {
+      bag: {
+        ...replaced.bag,
+        items: addToPocket(replaced.bag.items, itemId, 1),
+      },
+    }),
+  };
+}
+
+export type TossFailure =
+  | 'key-item-not-tossable'
+  | 'item-not-found'
+  | 'invalid-quantity';
+
+export type TossResult =
+  | { readonly ok: true; readonly snapshot: SaveSnapshotV1 }
+  | { readonly ok: false; readonly reason: TossFailure };
+
+/**
+ * Toss items from a Bag pocket. Key items are never tossable; the caller
+ * supplies the pocket so the key-item rule is enforced here, not in the UI.
+ */
+export function tossBagItem(
+  snapshot: SaveSnapshotV1,
+  pocket: BagPocketId,
+  itemId: string,
+  quantity = 1,
+): TossResult {
+  if (pocket === 'keyItems') {
+    return { ok: false, reason: 'key-item-not-tossable' };
+  }
+  if (!Number.isInteger(quantity) || quantity <= 0) {
+    return { ok: false, reason: 'invalid-quantity' };
+  }
+  if (totalInPocket(snapshot.bag[pocket], itemId) < quantity) {
+    return { ok: false, reason: 'item-not-found' };
+  }
+  return {
+    ok: true,
+    snapshot: withSnapshot(snapshot, {
+      bag: {
+        ...snapshot.bag,
+        [pocket]: removeFromPocket(snapshot.bag[pocket], itemId, quantity),
+      },
+    }),
+  };
+}
+
+/** Add a stack to a Bag pocket; used by held-item return and rewards. */
+export function addBagItem(
+  snapshot: SaveSnapshotV1,
+  pocket: BagPocketId,
+  itemId: string,
+  quantity = 1,
+): SaveSnapshotV1 {
+  if (!Number.isInteger(quantity) || quantity <= 0) return snapshot;
+  return withSnapshot(snapshot, {
+    bag: {
+      ...snapshot.bag,
+      [pocket]: addToPocket(snapshot.bag[pocket], itemId, quantity),
+    },
+  });
+}

@@ -8,13 +8,21 @@ import type {
   SaveSlotStatus,
   SaveSnapshotV1,
 } from '@pokeworld/core';
+import type { AudioMixPatch } from '../audio';
+import type { DeviceSettings } from '../device-settings';
 import type { AutosaveTrigger } from '../autosave';
 import type {
   SaveImportInspection,
   SaveReadResult,
   SaveWriteFailureReason,
 } from '../ports';
-import type { PendingWrite, WritePurpose } from '../state/app-state';
+import type {
+  MenuBlocker,
+  MenuFeatures,
+  MenuScreen,
+  PendingWrite,
+  WritePurpose,
+} from '../state/app-state';
 
 /**
  * Semantic commands. User commands come from overlays; internal result
@@ -52,6 +60,60 @@ export type AppCommand =
   | { readonly type: 'world.step'; readonly direction: MapDirection }
   | { readonly type: 'world.interact' }
   | { readonly type: 'world.clearInteraction' }
+  /** Open the pause hub. Refused while a battle/cutscene/script blocks it. */
+  | { readonly type: 'menu.open' }
+  /** Push one menu screen; `settings` is also reachable from the title. */
+  | { readonly type: 'menu.openScreen'; readonly screen: MenuScreen }
+  /** Unwind exactly one overlay level. */
+  | { readonly type: 'menu.back' }
+  /** Use a field medicine on one party Pokémon. */
+  | {
+      readonly type: 'item.use';
+      readonly itemId: string;
+      readonly instanceId: string;
+      readonly moveId?: string;
+    }
+  /** Give one Bag item to an owned Pokémon. */
+  | {
+      readonly type: 'item.give';
+      readonly itemId: string;
+      readonly instanceId: string;
+    }
+  /** Take the held item off an owned Pokémon. */
+  | { readonly type: 'item.take'; readonly instanceId: string }
+  /** Toss items from the items pocket (key items are refused). */
+  | {
+      readonly type: 'item.toss';
+      readonly itemId: string;
+      readonly quantity: number;
+    }
+  /** Direct forget move from the Party summary. */
+  | {
+      readonly type: 'move.forget';
+      readonly instanceId: string;
+      readonly moveId: string;
+    }
+  | {
+      readonly type: 'storage.deposit';
+      readonly instanceId: string;
+      readonly boxId?: string;
+    }
+  | { readonly type: 'storage.withdraw'; readonly instanceId: string }
+  | {
+      readonly type: 'storage.move';
+      readonly instanceId: string;
+      readonly toBoxId: string;
+      readonly toIndex?: number;
+    }
+  | { readonly type: 'storage.createBox' }
+  /** Change the device-level audio mix and persist it outside the save. */
+  | { readonly type: 'settings.setAudio'; readonly patch: AudioMixPatch }
+  /** Leave the pause hub for the title, optionally saving first. */
+  | { readonly type: 'title.exit'; readonly save: boolean }
+  | { readonly type: 'internal.menuFeatures'; readonly features: MenuFeatures }
+  | { readonly type: 'internal.menuBlockers'; readonly blockers: readonly MenuBlocker[] }
+  | { readonly type: 'internal.deviceSettingsLoaded'; readonly settings: DeviceSettings }
+  | { readonly type: 'internal.deviceWriteFailed' }
   | {
       /**
        * Gameplay orchestration replaces the in-memory journey snapshot. It is
@@ -138,4 +200,6 @@ export type AppEffect =
   | { readonly type: 'world.resolveStart' }
   | { readonly type: 'world.loadLocation'; readonly location: LocationState }
   | { readonly type: 'world.transition'; readonly target: MapTransitionTarget }
-  | { readonly type: 'save.autosave'; readonly trigger: AutosaveTrigger };
+  | { readonly type: 'save.autosave'; readonly trigger: AutosaveTrigger }
+  | { readonly type: 'device.writeSettings'; readonly settings: DeviceSettings }
+  | { readonly type: 'audio.setMix'; readonly patch: AudioMixPatch };

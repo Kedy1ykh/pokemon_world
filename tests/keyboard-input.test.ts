@@ -110,6 +110,30 @@ describe('overworld keyboard to semantic commands', () => {
     unbind();
   });
 
+  it('opens the pause hub from M and Escape, without auto-repeat', () => {
+    const commands: AppCommand[] = [];
+    const unbind = bindOverworldKeyboard({
+      dispatch: (command) => commands.push(command),
+      target: window,
+    });
+    window.dispatchEvent(
+      new KeyboardEvent('keydown', { code: 'KeyM', bubbles: true, cancelable: true }),
+    );
+    window.dispatchEvent(
+      new KeyboardEvent('keydown', { code: 'Escape', bubbles: true, cancelable: true }),
+    );
+    window.dispatchEvent(
+      new KeyboardEvent('keydown', {
+        code: 'KeyM',
+        repeat: true,
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
+    expect(commands).toEqual([{ type: 'menu.open' }, { type: 'menu.open' }]);
+    unbind();
+  });
+
   it('ignores input while disabled', () => {
     const commands: AppCommand[] = [];
     let enabled = false;

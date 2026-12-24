@@ -12,6 +12,7 @@ import {
   type SaveSlotId,
   type SaveSnapshotV1,
   type StarterRandomSource,
+  type GameContent,
   type LocationState,
   type MapTransitionTarget,
 } from '@pokeworld/core';
@@ -20,7 +21,13 @@ import {
   type AutosaveScheduler,
   type AutosaveTrigger,
 } from '../autosave';
+import type { AudioService } from '../audio';
 import type { AppCommand, AppEffect } from '../commands/commands';
+import {
+  createDefaultDeviceSettings,
+  normalizeDeviceSettings,
+  type DeviceSettings,
+} from '../device-settings';
 import { handleAppCommand } from '../handlers/app-handlers';
 import type {
   Clock,
@@ -64,6 +71,10 @@ export interface CreateAppControllerOptions {
    * title/save test harnesses) keeps every world command a no-op.
    */
   readonly world?: WorldCatalog;
+  /** Content facts for pure menu rules (item use, summaries). */
+  readonly game?: GameContent;
+  /** The device audio port; settings changes are applied here. */
+  readonly audio?: AudioService;
   /** Writes the exported JSON text to a user-visible download/file. */
   readonly download?: (file: { filename: string; text: string }) => void;
   readonly autosave?: AutosaveOptions;
@@ -105,10 +116,19 @@ function failure(
 export function createAppController(
   options: CreateAppControllerOptions,
 ): AppController {
-  const { save, catalog, facts, clock, random, ids, world: worldCatalog } = options;
+  const {
+    save,
+    catalog,
+    facts,
+    clock,
+    random,
+    ids,
+    world: worldCatalog,
+    game,
+  } = options;
   const commandStore = createCommandStore<AppState, AppCommand, AppEffect>(
     createInitialAppState(),
-    handleAppCommand,
+    (state, command) => handleAppCommand(state, command, { ...(game === undefined ? {} : { game }) }),
   );
   const { store } = commandStore;
   let disposed = false;
@@ -578,6 +598,20 @@ export function createAppController(
         case 'save.autosave':
           autosave.trigger(effect.trigger);
           return;
+        case 'device.writeSettings':
+          try {
+            await save.writeDeviceSettings(effect.settings);
+          } catch {
+            dispatch({ type: 'internal.deviceWriteFailed' });
+          }
+          return;
+        case 'audio.setMix':
+          try {
+            options.audio?.setMix(effect.patch);
+          } catch {
+            // A bad patch must never stall settings; the stored value stays.
+          }
+          return;
       }
     } catch {
       // Every branch handles its own domain failures; this is the last guard
@@ -620,6 +654,11 @@ export function createAppController(
           return;
         case 'save.autosave':
           return;
+        case 'device.writeSettings':
+          dispatch({ type: 'internal.deviceWriteFailed' });
+          return;
+        case 'audio.setMix':
+          return;
       }
     }
   }
@@ -642,7 +681,25 @@ export function createAppController(
     ...(options.autosave ?? {}),
   });
 
-  const ready = refreshSlots();
+  async function loadDeviceSettings(): Promise<void> {
+    let settings: DeviceSettings = createDefaultDeviceSettings();
+    try {
+      settings = normalizeDeviceSettings(await save.readDeviceSettings());
+    } catch {
+      // A damaged or missing settings record falls back to accepted defaults.
+    }
+    dispatch({ type: 'internal.deviceSettingsLoaded', settings });
+    try {
+      options.audio?.setMix(settings.audio);
+    } catch {
+      // The audio adapter validates its own mix; never block startup on it.
+    }
+  }
+
+  const ready = (async () => {
+    await refreshSlots();
+    await loadDeviceSettings();
+  })();
   void save.requestPersistentStorage().catch(() => undefined);
 
   return {

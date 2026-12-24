@@ -8,9 +8,10 @@ import {
 } from '@pokeworld/adapters/browser';
 
 /**
- * Minimal shell wiring for #70. The title screen and new-game flow (#71) own
- * the real UI; this only proves the shell can unlock from a gesture and play a
- * manifest cue against the locally served content bundle.
+ * Shell audio wiring for #70/#80. The AudioService object is created before
+ * the first gesture (no AudioContext exists yet), so the #80 Settings screen
+ * can change the device mix immediately; the first gesture still unlocks
+ * playback, preloads the first-build SFX, and starts title music.
  */
 
 const CONTENT_BASE_URL = new URL('content/', document.baseURI);
@@ -35,8 +36,9 @@ const FIRST_BUILD_SFX = [
 ];
 
 let contentPromise: Promise<ContentSession> | null = null;
-let backend: AudioBackend | null = null;
+const backend: AudioBackend = createWebAudioBackend();
 let service: AudioService | null = null;
+let servicePromise: Promise<AudioService> | null = null;
 let installed = false;
 
 /**
@@ -54,22 +56,27 @@ export function loadShellContent(): Promise<ContentSession> {
   return contentPromise;
 }
 
-async function ensureService(
-  granted: Promise<void> | undefined,
-): Promise<AudioService> {
+async function ensureService(): Promise<AudioService> {
   if (service !== null) return service;
-  if (backend === null) backend = createWebAudioBackend();
-  const audioBackend = backend;
-  if (granted !== undefined) await granted.catch(() => undefined);
+  if (servicePromise === null) {
+    servicePromise = (async () => {
       const session = await loadShellContent();
-  const created = createAudioService({
-    assets: session,
-    resolveAssetUrl: (file) => new URL(`assets/${file}`, CONTENT_BASE_URL).href,
-    backend: audioBackend,
-  });
-  service = created;
-  bindAudioVisibility(created, document);
-  return created;
+      const created = createAudioService({
+        assets: session,
+        resolveAssetUrl: (file) => new URL(`assets/${file}`, CONTENT_BASE_URL).href,
+        backend,
+      });
+      bindAudioVisibility(created, document);
+      service = created;
+      return created;
+    })();
+  }
+  return servicePromise;
+}
+
+/** The shared port for the app controller; safe before the first gesture. */
+export async function shellAudio(): Promise<AudioService> {
+  return ensureService();
 }
 
 /**
@@ -86,11 +93,10 @@ export function installShellAudio(): void {
     started = true;
     window.removeEventListener('pointerdown', start);
     window.removeEventListener('keydown', start);
-    const audioBackend = backend ?? createWebAudioBackend();
-    backend = audioBackend;
-    const granted = audioBackend.unlock();
+    const granted = backend.unlock();
     void (async () => {
-      const audio = await ensureService(granted);
+      await granted;
+      const audio = await ensureService();
       await audio.unlock();
       await audio.preloadSfx(FIRST_BUILD_SFX);
       await audio.playMusic(TITLE_CUE);

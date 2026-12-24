@@ -7,6 +7,8 @@ import {
   type SaveSlotStatus,
   type SaveSnapshotV1,
 } from '@pokeworld/core';
+import type { DeviceSettings } from '../device-settings';
+import { createDefaultDeviceSettings } from '../device-settings';
 import type { SaveImportInspectionSuccess } from '../ports';
 import type { AppMessage, AppMessageCode } from './messages';
 
@@ -29,8 +31,61 @@ export const APP_SCREENS = [
   'confirm-overwrite',
   'confirm-delete',
   'overworld',
+  'pause',
+  'party',
+  'bag',
+  'storage',
+  'save-menu',
+  'exit-to-title',
+  'settings',
+  'map',
+  'journal',
+  'message-log',
 ] as const;
 export type AppScreen = (typeof APP_SCREENS)[number];
+
+/** Slice menu screens rendered as focus-trapped overlays above the world. */
+export const MENU_SCREENS = [
+  'pause',
+  'party',
+  'bag',
+  'storage',
+  'save-menu',
+  'exit-to-title',
+  'settings',
+  // Seams owned by #73/#74/#82: the entries stay disabled until the owning
+  // ticket flips the matching MenuFeatures flag and supplies its screen.
+  'map',
+  'journal',
+  'message-log',
+] as const;
+export type MenuScreen = (typeof MENU_SCREENS)[number];
+
+export function isMenuScreen(screen: AppScreen): screen is MenuScreen {
+  return (MENU_SCREENS as readonly string[]).includes(screen);
+}
+
+/**
+ * A transient beat that owns the screen and forbids pausing/saving. Battle,
+ * dialogue, cutscene, and scripted-beat orchestration set these; M1 has no
+ * such beat yet, so the default is empty and the gate is already in place.
+ */
+export const MENU_BLOCKERS = ['battle', 'cutscene', 'scripted'] as const;
+export type MenuBlocker = (typeof MENU_BLOCKERS)[number];
+
+/**
+ * Optional pause-hub entries owned by later tickets. Each entry stays visible
+ * but disabled until its runtime lands and flips the feature on.
+ */
+export interface MenuFeatures {
+  readonly map: boolean;
+  readonly journal: boolean;
+  readonly messageLog: boolean;
+}
+
+export function createDefaultMenuFeatures(): MenuFeatures {
+  return { map: false, journal: false, messageLog: false };
+}
 
 export type SaveStatus = 'idle' | 'saving' | 'saved' | 'failed';
 
@@ -101,6 +156,16 @@ export interface AppState {
   readonly notice: AppMessage | null;
   readonly world: WorldRuntimeState | null;
   readonly interaction: WorldInteractionState | null;
+  /** Current pause-hub overlay path; the last entry is the visible screen. */
+  readonly menuStack: readonly MenuScreen[];
+  /** The just-closed menu screen, so the opener can regain focus on Back. */
+  readonly menuReturnFocus: string | null;
+  readonly blockers: readonly MenuBlocker[];
+  readonly menuFeatures: MenuFeatures;
+  /** Device-level settings, loaded from SaveService and never saved in a slot. */
+  readonly deviceSettings: DeviceSettings;
+  /** True while an Exit-to-Title write is still awaited. */
+  readonly exitAfterSave: boolean;
 }
 
 export function emptySlotStatuses(): readonly SaveSlotStatus[] {
@@ -130,5 +195,11 @@ export function createInitialAppState(): AppState {
     notice: null,
     world: null,
     interaction: null,
+    menuStack: [],
+    menuReturnFocus: null,
+    blockers: [],
+    menuFeatures: createDefaultMenuFeatures(),
+    deviceSettings: createDefaultDeviceSettings(),
+    exitAfterSave: false,
   };
 }
