@@ -1,4 +1,5 @@
-import Phaser from 'phaser';
+import { AUTO, BlendModes, Game, HEADLESS, Scale, Scene } from 'phaser';
+import type Phaser from 'phaser';
 import {
   MAP_MAX_LIGHTS,
   objectVisibleWithFlags,
@@ -156,7 +157,7 @@ function depthOfObject(object: RuntimeMapObject): number | null {
  * the save. Movement, collision, facing, transitions and interaction live in
  * `@pokeworld/core` and `@pokeworld/application`.
  */
-export class OverworldScene extends Phaser.Scene {
+export class OverworldScene extends Scene {
   private ready = false;
   private pending: OverworldSceneState | null = null;
   private rendered: OverworldSceneState | null = null;
@@ -469,7 +470,7 @@ export class OverworldScene extends Phaser.Scene {
       const graphics = this.add
         .graphics()
         .setDepth(100001)
-        .setBlendMode(Phaser.BlendModes.ADD);
+        .setBlendMode(BlendModes.ADD);
       for (const light of lights) {
         if (light.kind !== 'light') continue;
         graphics.fillStyle(rgbFromHex(light.color), light.intensity * 0.35);
@@ -522,7 +523,7 @@ export class OverworldScene extends Phaser.Scene {
 
 export interface OverworldGameOptions {
   readonly parent: HTMLElement;
-  /** `headless` boots the same scene under Phaser.HEADLESS for tests. */
+  /** `headless` boots the same scene under HEADLESS for tests. */
   readonly renderer?: 'auto' | 'headless';
   readonly width?: number;
   readonly height?: number;
@@ -534,7 +535,7 @@ export function createOverworldGame(options: OverworldGameOptions): Phaser.Game 
   const width = options.width ?? 480;
   const height = options.height ?? 270;
   const config: Phaser.Types.Core.GameConfig = {
-    type: headless ? Phaser.HEADLESS : Phaser.AUTO,
+    type: headless ? HEADLESS : AUTO,
     parent: options.parent,
     width,
     height,
@@ -543,15 +544,15 @@ export function createOverworldGame(options: OverworldGameOptions): Phaser.Game 
     autoFocus: false,
     scene: [OverworldScene],
     scale: headless
-      ? { mode: Phaser.Scale.NONE, width, height }
+      ? { mode: Scale.NONE, width, height }
       : {
-          mode: Phaser.Scale.RESIZE,
-          autoCenter: Phaser.Scale.CENTER_BOTH,
+          mode: Scale.RESIZE,
+          autoCenter: Scale.CENTER_BOTH,
           width: '100%',
           height: '100%',
         },
     render: { antialias: false, pixelArt: true },
     audio: { noAudio: true },
   };
-  return new Phaser.Game(config);
+  return new Game(config);
 }

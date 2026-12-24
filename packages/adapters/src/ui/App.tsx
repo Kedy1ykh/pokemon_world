@@ -1,8 +1,10 @@
 import { useSyncExternalStore, type ReactElement } from 'react';
 import {
   isMenuScreen,
+  type AudioService,
   type AppCommand,
   type AppState,
+  type BattleCatalog,
   type MenuScreen,
   type StarterCatalog,
   type Store,
@@ -12,6 +14,7 @@ import {
 } from '@pokeworld/application';
 import type { GameContent } from '@pokeworld/core';
 import { BagScreen } from './bag';
+import { BattleView } from './battle';
 import { HealingScreen } from './healing';
 import { HandoffScreen } from './handoff';
 import { JournalScreen } from './journal';
@@ -47,6 +50,10 @@ export interface AppProps {
   readonly game?: GameContent;
   /** Display facts for the pause menus (item/ability names, sprites). */
   readonly menu?: MenuCatalog;
+  /** Battle display assets from the #70 manifest (backdrop, sprites, balls). */
+  readonly battle?: BattleCatalog;
+  /** The device audio port for battle cues, cries, and SFX. */
+  readonly audio?: AudioService;
   /** Authored quest family for the Journal projection. */
   readonly quests?: QuestCatalog;
 }
@@ -118,6 +125,8 @@ export function App({
   world,
   game,
   menu,
+  battle,
+  audio,
   quests,
 }: AppProps): ReactElement {
   const state = useSyncExternalStore(
@@ -130,7 +139,10 @@ export function App({
   const base = baseFor(state);
   const modalOpen = overlay !== null || menuScreen !== null;
   const modalSurface =
-    modalOpen || state.dialogue !== null || state.messageLog.open;
+    modalOpen ||
+    state.dialogue !== null ||
+    state.battle !== null ||
+    state.messageLog.open;
   const menuProps = {
     state,
     dispatch,
@@ -184,6 +196,16 @@ export function App({
         )}
       </div>
       <DialogueBox state={state} dispatch={dispatch} />
+      {state.battle !== null && (
+        <BattleView
+          state={state}
+          dispatch={dispatch}
+          {...(game === undefined ? {} : { game })}
+          {...(menu === undefined ? {} : { menu })}
+          {...(battle === undefined ? {} : { battleAssets: battle })}
+          {...(audio === undefined ? {} : { audio })}
+        />
+      )}
       {overlay === 'name-entry' && (
         <NameEntryScreen state={state} dispatch={dispatch} />
       )}

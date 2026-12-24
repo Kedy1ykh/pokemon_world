@@ -182,6 +182,16 @@ function pathToTile(
   forbidden: ReadonlySet<string>,
 ): MapDirection[] | null {
   const key = (x: number, y: number): string => `${x},${y}`;
+  // Visible wild spawns are now encounter tiles: a route to a field service
+  // must walk around them rather than starting a battle on the way.
+  const encounterTiles = new Set(
+    map.spawns
+      .filter(
+        (spawn) =>
+          spawn.role === 'wild' && spawn.referenceId !== undefined,
+      )
+      .map((spawn) => key(spawn.tileX, spawn.tileY)),
+  );
   const queue: Array<{ x: number; y: number; path: MapDirection[] }> = [
     { x: start.tileX, y: start.tileY, path: [] },
   ];
@@ -195,7 +205,7 @@ function pathToTile(
       const y = node.y + offset.dy;
       const id = key(x, y);
       if (seen.has(id)) continue;
-      if (id !== target && forbidden.has(id)) continue;
+      if (id !== target && (forbidden.has(id) || encounterTiles.has(id))) continue;
       if (isTileBlocked(map, x, y)) continue;
       seen.add(id);
       queue.push({ x, y, path: [...node.path, direction] });

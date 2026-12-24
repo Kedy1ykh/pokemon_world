@@ -1,4 +1,5 @@
 import {
+  MAP_DIRECTION_OFFSETS,
   activeDialogueStatement,
   advanceDialogueCursor,
   advanceQuests,
@@ -21,6 +22,7 @@ import {
   interactionTarget,
   moveBetweenBoxes,
   moveWithinStorage,
+  ownedItemCount,
   positionAnchorId,
   replaceInstance,
   replaceSaveBody,
@@ -33,6 +35,7 @@ import {
   tossBagItem,
   useItemOnParty,
   validatePlayerName,
+  visibleSpawnAtTile,
   whiteoutAtLastHealingPoint,
   validateStarterNickname,
   withdrawInstance,
@@ -50,6 +53,7 @@ import {
   type StageAction,
 } from '@pokeworld/core';
 import type { AppCommand, AppEffect } from '../commands/commands';
+import { buildProgressBeats } from '../battle/presentation';
 import type { SaveWriteFailureReason } from '../ports';
 import { updateDeviceAudio } from '../device-settings';
 import { acquireUniqueInSnapshot } from '../gameplay/unique-acquire';
@@ -104,12 +108,14 @@ function toTitle(state: AppState): AppState {
     world: null,
     interaction: null,
     dialogue: null,
+    battle: null,
     service: null,
     messageLog: emptyMessageLogRuntime(),
     handoffStage: 'ready',
     menuStack: [],
     menuReturnFocus: null,
     blockers: [],
+    pendingEvolution: null,
     exitAfterSave: false,
   };
 }
@@ -153,6 +159,17 @@ function menuActionGuard(state: AppState): boolean {
 }
 
 const IDLE = (state: AppState): CommandOutcome => ({ state, effects: [] });
+
+/** Add the battle blocker without duplicating it. */
+function withBattleBlocker(state: AppState): readonly MenuBlocker[] {
+  return state.blockers.includes('battle')
+    ? state.blockers
+    : [...state.blockers, 'battle'];
+}
+
+function withoutBattleBlocker(state: AppState): readonly MenuBlocker[] {
+  return state.blockers.filter((blocker) => blocker !== 'battle');
+}
 
 function slotStatus(state: AppState, slotId: SaveSlotId): SaveSlotStatus {
   const found = state.slots.find((status) => status.slotId === slotId);
@@ -983,9 +1000,35 @@ export function handleAppCommand(
         state.save === null ||
         state.world.transitioning ||
         state.dialogue !== null ||
+        state.battle !== null ||
         state.messageLog.open
       ) {
         return IDLE(state);
+      }
+      // A visible wild spawn is an encounter: stepping toward its tile starts
+      // the battle without moving (so the overworld position is preserved).
+      const offset = MAP_DIRECTION_OFFSETS[command.direction];
+      const spawn = visibleSpawnAtTile(
+        state.world.spawns,
+        state.world.player.tileX + offset.dx,
+        state.world.player.tileY + offset.dy,
+      );
+      if (spawn !== null) {
+        return {
+          state: {
+            ...state,
+            world: {
+              ...state.world,
+              player: { ...state.world.player, facing: command.direction },
+            },
+            interaction: null,
+            busy: true,
+            blockers: withBattleBlocker(state),
+            error: null,
+            notice: null,
+          },
+          effects: [{ type: 'battle.start', spawnId: spawn.spawnId }],
+        };
       }
       const step = stepPlayer(
         state.world.map,
@@ -1067,6 +1110,7 @@ export function handleAppCommand(
         state.world === null ||
         state.world.transitioning ||
         state.dialogue !== null ||
+        state.battle !== null ||
         state.messageLog.open
       ) {
         return IDLE(state);
@@ -1242,7 +1286,9 @@ export function handleAppCommand(
     case 'menu.openScreen': {
       if (state.busy) return IDLE(state);
       const target = command.screen;
-      if (state.blockers.length > 0 && target !== 'settings') {
+      // Battle/cutscene/scripted beat blocks every menu screen, including
+      // Settings; only the title's own Settings entry is blocker-free.
+      if (state.blockers.length > 0) {
         return menuFailure(state, 'error.menu-unavailable');
       }
       const fromTitle =
@@ -2248,6 +2294,295 @@ export function handleAppCommand(
           ...state,
           busy: false,
           error: appMessage('error.import-failed'),
+          notice: null,
+        },
+        effects: [],
+      };
+    }
+    case 'battle.useMove': {
+      const battle = state.battle;
+      if (
+        battle === null ||
+        state.busy ||
+        battle.finished ||
+        battle.reward !== null ||
+        battle.state.phase !== 'active'
+      ) {
+        return IDLE(state);
+      }
+      return {
+        state: { ...state, busy: true, error: null, notice: null },
+        effects: [
+          { type: 'battle.act', action: { type: 'move', moveId: command.moveId } },
+        ],
+      };
+    }
+    case 'battle.throwBall': {
+      const battle = state.battle;
+      if (
+        battle === null ||
+        state.busy ||
+        battle.finished ||
+        battle.reward !== null ||
+        battle.state.phase !== 'active' ||
+        state.save === null ||
+        ownedItemCount(state.save, command.ballId) <= 0
+      ) {
+        return IDLE(state);
+      }
+      return {
+        state: { ...state, busy: true, error: null, notice: null },
+        effects: [
+          { type: 'battle.act', action: { type: 'catch', ballId: command.ballId } },
+        ],
+      };
+    }
+    case 'battle.useItem': {
+      const battle = state.battle;
+      if (
+        battle === null ||
+        state.busy ||
+        battle.finished ||
+        battle.reward !== null ||
+        battle.state.phase !== 'active' ||
+        state.save === null ||
+        ownedItemCount(state.save, command.itemId) <= 0
+      ) {
+        return IDLE(state);
+      }
+      return {
+        state: { ...state, busy: true, error: null, notice: null },
+        effects: [
+          {
+            type: 'battle.act',
+            action: {
+              type: 'item',
+              itemId: command.itemId,
+              ...(command.targetPartyIndex === undefined
+                ? {}
+                : { targetPartyIndex: command.targetPartyIndex }),
+            },
+          },
+        ],
+      };
+    }
+    case 'battle.switch': {
+      const battle = state.battle;
+      if (
+        battle === null ||
+        state.busy ||
+        battle.finished ||
+        battle.reward !== null ||
+        (battle.state.phase !== 'active' &&
+          battle.state.phase !== 'replacement')
+      ) {
+        return IDLE(state);
+      }
+      return {
+        state: { ...state, busy: true, error: null, notice: null },
+        effects: [
+          {
+            type: 'battle.act',
+            action: { type: 'switch', partyIndex: command.partyIndex },
+          },
+        ],
+      };
+    }
+    case 'battle.run': {
+      const battle = state.battle;
+      if (
+        battle === null ||
+        state.busy ||
+        battle.finished ||
+        battle.reward !== null ||
+        battle.state.phase !== 'active' ||
+        battle.kind === 'trainer'
+      ) {
+        return IDLE(state);
+      }
+      return {
+        state: { ...state, busy: true, error: null, notice: null },
+        effects: [{ type: 'battle.act', action: { type: 'run' } }],
+      };
+    }
+    case 'battle.shift': {
+      const battle = state.battle;
+      if (
+        battle === null ||
+        state.busy ||
+        battle.finished ||
+        battle.reward !== null ||
+        battle.state.phase !== 'shift-prompt'
+      ) {
+        return IDLE(state);
+      }
+      return {
+        state: { ...state, busy: true, error: null, notice: null },
+        effects: [
+          {
+            type: 'battle.act',
+            action: { type: 'shift', accept: command.accept },
+          },
+        ],
+      };
+    }
+    case 'battle.resolveMoveLearn': {
+      const offer = state.battle?.reward?.pendingMoveLearn ?? null;
+      if (
+        offer === null ||
+        state.busy ||
+        (command.action === 'learn' &&
+          (command.moveId === undefined ||
+            !offer.knownMoves.some((move) => move.moveId === command.moveId)))
+      ) {
+        return IDLE(state);
+      }
+      const decision =
+        command.action === 'decline'
+          ? {
+              instanceId: offer.instanceId,
+              level: offer.level,
+              moveId: offer.moveId,
+              action: 'decline' as const,
+            }
+          : {
+              instanceId: offer.instanceId,
+              level: offer.level,
+              moveId: offer.moveId,
+              action: 'learn' as const,
+              forgetMoveId: command.moveId as string,
+            };
+      return {
+        // No busy flag here: the reward session commits its battle-end
+        // autosave from inside the resolution, and the autosave gate refuses
+        // a busy state. A duplicate click is ignored by the orchestration.
+        state,
+        effects: [{ type: 'battle.resolveMoveLearn', decision }],
+      };
+    }
+    case 'battle.end': {
+      const battle = state.battle;
+      if (
+        battle === null ||
+        state.busy ||
+        !battle.finished ||
+        battle.reward?.pendingMoveLearn !== null &&
+          battle.reward?.pendingMoveLearn !== undefined
+      ) {
+        return IDLE(state);
+      }
+      return {
+        state: {
+          ...state,
+          battle: null,
+          blockers: withoutBattleBlocker(state),
+          busy: false,
+          interaction: null,
+          error: null,
+        },
+        effects: [{ type: 'audio.playMusic', assetId: 'music:field-hearthplain' }],
+      };
+    }
+    case 'internal.battleStarted': {
+      return {
+        state: {
+          ...state,
+          battle: {
+            battleId: command.battleId,
+            kind: command.kind,
+            spawnId: command.spawnId,
+            opponentSpeciesId: command.opponentSpeciesId,
+            opponentFormKey: command.opponentFormKey,
+            state: command.state,
+            beats: command.beats,
+            eventId: 1,
+            reward: null,
+            finished: false,
+          },
+          busy: false,
+          blockers: withBattleBlocker(state),
+          interaction: null,
+          error: null,
+          notice: null,
+        },
+        effects: [],
+      };
+    }
+    case 'internal.battleUpdated': {
+      if (state.battle === null) return IDLE(state);
+      return {
+        state: {
+          ...state,
+          battle: {
+            ...state.battle,
+            state: command.state,
+            beats: command.beats,
+            eventId: state.battle.eventId + 1,
+          },
+          busy: false,
+        },
+        effects: [],
+      };
+    }
+    case 'internal.battleMoveLearn': {
+      if (state.battle === null) return IDLE(state);
+      return {
+        state: {
+          ...state,
+          battle: {
+            ...state.battle,
+            reward: {
+              pendingMoveLearn: command.offer,
+              lines: [],
+              resultBeats: [],
+              acquisition: null,
+              deferredEvolutionCheck: false,
+              leveledInstanceIds: [],
+            },
+          },
+          busy: false,
+        },
+        effects: [],
+      };
+    }
+    case 'internal.battleFinished': {
+      if (state.battle === null) return IDLE(state);
+      return {
+        state: {
+          ...state,
+          battle: {
+            ...state.battle,
+            reward: {
+              pendingMoveLearn: null,
+              lines: command.lines,
+              resultBeats: buildProgressBeats(command.lines),
+              acquisition: command.acquisition,
+              deferredEvolutionCheck: command.deferredEvolutionCheck,
+              leveledInstanceIds: command.leveledInstanceIds,
+            },
+            finished: true,
+          },
+          pendingEvolution:
+            command.evolutionOffers.length === 0 &&
+            !command.deferredEvolutionCheck
+              ? null
+              : {
+                  offers: command.evolutionOffers,
+                  afterWhiteout: command.deferredEvolutionCheck,
+                },
+          busy: false,
+        },
+        effects: [],
+      };
+    }
+    case 'internal.battleFailed': {
+      return {
+        state: {
+          ...state,
+          battle: null,
+          blockers: withoutBattleBlocker(state),
+          busy: false,
+          error: appMessage('error.battle-failed'),
           notice: null,
         },
         effects: [],

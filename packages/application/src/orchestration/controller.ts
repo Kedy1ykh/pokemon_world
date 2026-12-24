@@ -1,4 +1,6 @@
 import {
+  applyAction,
+  createBattle,
   encounterNodesFromMap,
   interactionLabel,
   playerStartSpawn,
@@ -13,6 +15,13 @@ import {
   serializeSaveFile,
   SAVE_SLOT_IDS,
   touchSaveSnapshot,
+  seededPrng,
+  type ActiveSpawn,
+  type BattleAction,
+  type BattleContent,
+  type BattleKind,
+  type BattleOutcome,
+  type BattleState,
   type SaveContentFacts,
   type SaveSlotId,
   type SaveSnapshotV1,
@@ -33,6 +42,16 @@ import {
   type AutosaveTrigger,
 } from '../autosave';
 import type { AudioService } from '../audio';
+import {
+  createBattleRewardSession,
+  consumeThrownBall,
+  markObservedSpecies,
+  type BattleRewardSession,
+  type GameplaySaveHost,
+} from '../gameplay';
+import { battleActionOptions, buildWildBattleInit } from '../battle/init';
+import { buildBattleBeats } from '../battle/presentation';
+import type { MoveLearnDecision } from '@pokeworld/core';
 import type { AppCommand, AppEffect } from '../commands/commands';
 import {
   createDefaultDeviceSettings,
@@ -109,6 +128,12 @@ export interface CreateAppControllerOptions {
   ) => void;
   /** Content facts for pure menu rules (item use, summaries). */
   readonly game?: GameContent;
+  /**
+   * Lazy headless battle content. The composition root passes
+   * `loadBattleContent(session)`; tests may inject a fixture. Absent means
+   * no battle can start.
+   */
+  readonly battleContent?: () => Promise<BattleContent>;
   /** Authored field services: shops and field tasks. */
   readonly services?: ServiceCatalog;
   /** Authored quest family: definitions, flags, and exclusive groups. */
@@ -192,6 +217,292 @@ export function createAppController(
     if (disposed) return;
     const effects = commandStore.dispatch(command);
     for (const effect of effects) void interpret(effect);
+  }
+
+  interface BattleRuntime {
+    readonly content: BattleContent;
+    readonly rng: ReturnType<typeof seededPrng>;
+    readonly spawn: ActiveSpawn;
+    readonly kind: BattleKind;
+    readonly battleId: string;
+    outcome: BattleOutcome | null;
+    rewardSession: BattleRewardSession | null;
+  }
+  let battleContentPromise: Promise<BattleContent> | null = null;
+  let battleRuntime: BattleRuntime | null = null;
+
+  /**
+   * The narrow write surface gameplay orchestration receives. The controller
+   * stays the only writer and every commit goes through the autosave path.
+   */
+  const host: GameplaySaveHost = {
+    currentSnapshot: () => store.getState().save,
+    applySnapshot: (snapshot) => {
+      dispatch({ type: 'internal.gameplaySnapshot', snapshot });
+    },
+    commitAutosave: (trigger) => commitAutosaveInternal(trigger),
+  };
+
+  function battleSeed(): number {
+    return random.nextUint32();
+  }
+
+  async function getBattleContent(): Promise<BattleContent> {
+    if (options.battleContent === undefined) {
+      throw new Error('No battle content provider is configured.');
+    }
+    if (battleContentPromise === null) {
+      battleContentPromise = options.battleContent();
+    }
+    return battleContentPromise;
+  }
+
+  function failBattle(): void {
+    battleRuntime = null;
+    dispatch({ type: 'internal.battleFailed' });
+  }
+
+  function battleCueFor(kind: BattleKind): string {
+    return kind === 'trainer' ? 'music:battle-trainer' : 'music:battle-wild';
+  }
+
+  /** Start one battle from a visible spawn; the save is not written yet. */
+  async function startBattle(spawnId: string): Promise<void> {
+    const state = store.getState();
+    if (
+      state.battle !== null ||
+      state.save === null ||
+      state.world === null ||
+      game === undefined
+    ) {
+      failBattle();
+      return;
+    }
+    const spawn = state.world.spawns.spawns.find(
+      (candidate) => candidate.spawnId === spawnId,
+    );
+    if (spawn === undefined) {
+      failBattle();
+      return;
+    }
+    try {
+      const content = await getBattleContent();
+      let abilityGuarantee: string | undefined;
+      try {
+        abilityGuarantee = (
+          await worldCatalog?.loadAppearance(spawn.appearanceId)
+        )?.abilityGuarantee;
+      } catch {
+        abilityGuarantee = undefined;
+      }
+      const latest = store.getState();
+      if (
+        latest.save === null ||
+        latest.world === null ||
+        latest.battle !== null
+      ) {
+        failBattle();
+        return;
+      }
+      const battleId = ids.next('battle');
+      const init = buildWildBattleInit({
+        battleId,
+        save: latest.save,
+        encounter: {
+          spawn,
+          ...(abilityGuarantee === undefined ? {} : { abilityGuarantee }),
+        },
+        game,
+        content,
+      });
+      if (init === null) {
+        failBattle();
+        return;
+      }
+      markObservedSpecies(host, [spawn.speciesId]);
+      const rng = seededPrng(battleSeed());
+      const created = createBattle(init, content, rng);
+      battleRuntime = {
+        content,
+        rng,
+        spawn,
+        kind: init.kind,
+        battleId,
+        outcome: null,
+        rewardSession: null,
+      };
+      dispatch({
+        type: 'internal.battleStarted',
+        battleId,
+        kind: init.kind,
+        spawnId: spawn.spawnId,
+        opponentSpeciesId: spawn.speciesId,
+        opponentFormKey: spawn.formKey,
+        state: created.state,
+        beats: buildBattleBeats(created.events, {
+          state: created.state,
+          content,
+          reducedMotion:
+            store.getState().deviceSettings.dialogue.reducedMotion,
+        }),
+      });
+      try {
+        void options.audio?.playMusic(battleCueFor(init.kind));
+      } catch {
+        // Audio is best-effort; the battle still runs.
+      }
+    } catch {
+      failBattle();
+    }
+  }
+
+  /** Drive one engine action, consume its ball, and start rewards at the end. */
+  function actBattle(action: BattleAction): void {
+    const runtime = battleRuntime;
+    const state = store.getState();
+    if (runtime === null || state.battle === null || state.save === null) return;
+    try {
+      const result = applyAction(
+        state.battle.state,
+        action,
+        runtime.content,
+        runtime.rng,
+        battleActionOptions(state.save, state.battle.opponentSpeciesId),
+      );
+      for (const event of result.events) {
+        if (event.kind === 'ball-thrown' && event.consumed) {
+          consumeThrownBall(host, event.ballId);
+        }
+      }
+      markObservedSpecies(
+        host,
+        result.state.opponent.party.map((combatant) => combatant.speciesId),
+      );
+      dispatch({
+        type: 'internal.battleUpdated',
+        state: result.state,
+        beats: buildBattleBeats(result.events, {
+          state: result.state,
+          content: runtime.content,
+          reducedMotion:
+            store.getState().deviceSettings.dialogue.reducedMotion,
+        }),
+      });
+      if (
+        result.outcome !== null &&
+        runtime.rewardSession === null &&
+        result.state.outcome !== null
+      ) {
+        beginBattleRewards(runtime, result.outcome, result.state);
+      }
+    } catch {
+      failBattle();
+    }
+  }
+
+  function beginBattleRewards(
+    runtime: BattleRuntime,
+    outcome: BattleOutcome,
+    battleState: BattleState,
+  ): void {
+    if (game === undefined) {
+      failBattle();
+      return;
+    }
+    const state = store.getState();
+    const zone =
+      state.world === null ? undefined : worldCatalog?.zonesById[state.world.zoneId];
+    const session = createBattleRewardSession({
+      host,
+      content: game,
+      outcome,
+      battleState,
+      seenSpeciesIds: battleState.opponent.party.map(
+        (combatant) => combatant.speciesId,
+      ),
+      ...(outcome.capture === null
+        ? {}
+        : { captureInstanceId: ids.next('pokemon') }),
+      nickname: null,
+      evolutionContext: {
+        zoneId: state.world?.zoneId ?? state.save?.location?.zoneId ?? null,
+        ...(state.save === null
+          ? {}
+          : {
+              timePhase: state.save.time.phase,
+              ...(zone === undefined
+                ? {}
+                : { weatherState: zoneWeatherForPhase(zone, state.save.time.phase) }),
+            }),
+      },
+    });
+    runtime.rewardSession = session;
+    runtime.outcome = outcome;
+    const current = session.current();
+    if (current.pendingOffer !== null) {
+      dispatch({
+        type: 'internal.battleMoveLearn',
+        offer: current.pendingOffer,
+      });
+      return;
+    }
+    void finalizeBattleRewards(runtime, session);
+  }
+
+  function resolveBattleMoveLearn(decision: MoveLearnDecision): void {
+    const runtime = battleRuntime;
+    if (runtime === null || runtime.rewardSession === null) return;
+    if (runtime.rewardSession.current().pendingOffer === null) return;
+    try {
+      const current = runtime.rewardSession.resolveMoveLearn(decision);
+      if (current.pendingOffer !== null) {
+        dispatch({
+          type: 'internal.battleMoveLearn',
+          offer: current.pendingOffer,
+        });
+        return;
+      }
+      void finalizeBattleRewards(runtime, runtime.rewardSession);
+    } catch {
+      failBattle();
+    }
+  }
+
+  async function finalizeBattleRewards(
+    runtime: BattleRuntime,
+    session: BattleRewardSession,
+  ): Promise<void> {
+    const result = await session.commit();
+    runtime.rewardSession = null;
+    dispatch({
+      type: 'internal.battleFinished',
+      lines: result.lines,
+      acquisition: result.acquisition,
+      deferredEvolutionCheck: result.deferredEvolutionCheck,
+      leveledInstanceIds: result.leveledInstanceIds,
+      evolutionOffers: result.evolutionOffers,
+    });
+    const outcome = runtime.outcome;
+    if (
+      runtime.spawn !== null &&
+      (outcome?.kind === 'victory' || outcome?.kind === 'captured')
+    ) {
+      dispatch({ type: 'world.spawnDefeated', spawnId: runtime.spawn.spawnId });
+    }
+    try {
+      if (outcome?.kind === 'captured') {
+        void options.audio?.playStinger(
+          runtime.kind === 'unique' ? 'stinger:acquisition' : 'stinger:victory',
+        );
+      } else if (outcome?.kind === 'victory') {
+        void options.audio?.playStinger('stinger:victory');
+      }
+    } catch {
+      // The stinger is best-effort.
+    }
+    if (outcome?.kind === 'defeat') {
+      dispatch({ type: 'world.whiteout' });
+    }
   }
 
   function payloadFilename(slotId: SaveSlotId, raw: boolean): string {
@@ -1038,6 +1349,29 @@ export function createAppController(
             // A bad patch must never stall settings; the stored value stays.
           }
           return;
+        case 'battle.start':
+          await startBattle(effect.spawnId);
+          return;
+        case 'battle.act':
+          actBattle(effect.action);
+          return;
+        case 'battle.resolveMoveLearn':
+          resolveBattleMoveLearn(effect.decision);
+          return;
+        case 'audio.playMusic':
+          try {
+            await options.audio?.playMusic(effect.assetId);
+          } catch {
+            // Music is best-effort.
+          }
+          return;
+        case 'audio.playStinger':
+          try {
+            await options.audio?.playStinger(effect.assetId);
+          } catch {
+            // Stingers are best-effort.
+          }
+          return;
       }
     } catch {
       // Every branch handles its own domain failures; this is the last guard
@@ -1098,6 +1432,17 @@ export function createAppController(
           return;
         case 'audio.setMix':
           return;
+        case 'battle.start':
+          failBattle();
+          return;
+        case 'battle.act':
+          failBattle();
+          return;
+        case 'battle.resolveMoveLearn':
+          return;
+        case 'audio.playMusic':
+        case 'audio.playStinger':
+          return;
       }
     }
   }
@@ -1113,6 +1458,27 @@ export function createAppController(
     }
     dispatch({ type: 'internal.saveStarted' });
     return writeCurrentSnapshot();
+  }
+
+  async function commitAutosaveInternal(
+    trigger: AutosaveTrigger,
+  ): Promise<SaveWriteResult> {
+    const state = store.getState();
+    if (!canAutosave(state)) {
+      return failure(
+        state.activeSlotId ?? SAVE_SLOT_IDS[0],
+        'unavailable',
+        'There is no active journey to autosave.',
+      );
+    }
+    autosave.trigger(trigger);
+    const result = await autosave.flush();
+    if (result !== null) return result;
+    return failure(
+      state.activeSlotId ?? SAVE_SLOT_IDS[0],
+      'unknown',
+      'The autosave did not complete.',
+    );
   }
 
   const autosave: AutosaveScheduler = createAutosaveScheduler({
@@ -1155,22 +1521,7 @@ export function createAppController(
       autosave.trigger(trigger);
     },
     commitAutosave: async (trigger) => {
-      const state = store.getState();
-      if (!canAutosave(state)) {
-        return failure(
-          state.activeSlotId ?? SAVE_SLOT_IDS[0],
-          'unavailable',
-          'There is no active journey to autosave.',
-        );
-      }
-      autosave.trigger(trigger);
-      const result = await autosave.flush();
-      if (result !== null) return result;
-      return failure(
-        state.activeSlotId ?? SAVE_SLOT_IDS[0],
-        'unknown',
-        'The autosave did not complete.',
-      );
+      return commitAutosaveInternal(trigger);
     },
     flushAutosave: async () => {
       await autosave.flush();

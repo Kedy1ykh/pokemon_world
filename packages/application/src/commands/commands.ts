@@ -1,10 +1,17 @@
 import type {
+  AcquiredSummary,
+  BattleKind,
+  BattleState,
   Effect,
+  EvolutionOffer,
   LocationState,
   MapDirection,
   MapPlayerPosition,
   MapTransitionTarget,
   MessageLogKind,
+  MoveLearnDecision,
+  MoveLearnOffer,
+  ProgressionLine,
   RuntimeMapRecord,
   RuntimeMapObject,
   SaveSlotId,
@@ -149,6 +156,27 @@ export type AppCommand =
    * the party for free, lose nothing, and do not write a save (#25).
    */
   | { readonly type: 'world.whiteout' }
+  /**
+   * Battle commands. They never carry an engine rule: the orchestration
+   * validates and drives the headless engine, then reports a new snapshot.
+   */
+  | { readonly type: 'battle.useMove'; readonly moveId: string }
+  | { readonly type: 'battle.throwBall'; readonly ballId: string }
+  | {
+      readonly type: 'battle.useItem';
+      readonly itemId: string;
+      readonly targetPartyIndex?: number;
+    }
+  | { readonly type: 'battle.switch'; readonly partyIndex: number }
+  | { readonly type: 'battle.run' }
+  | { readonly type: 'battle.shift'; readonly accept: boolean }
+  | {
+      readonly type: 'battle.resolveMoveLearn';
+      readonly action: 'learn' | 'decline';
+      readonly moveId?: string;
+    }
+  /** Close a settled battle after all results were presented. */
+  | { readonly type: 'battle.end' }
   | { readonly type: 'internal.openShop'; readonly shopId: string }
   | { readonly type: 'internal.openHealing'; readonly point: HealingPointState }
   | { readonly type: 'internal.worldSpawns'; readonly spawns: SpawnRuntimeState }
@@ -230,7 +258,35 @@ export type AppCommand =
   | { readonly type: 'internal.interactionUnavailable' }
   | { readonly type: 'internal.handoffStarted' }
   | { readonly type: 'internal.handoffReady' }
-  | { readonly type: 'internal.handoffDialogueFailed' };
+  | { readonly type: 'internal.handoffDialogueFailed' }
+  | {
+      readonly type: 'internal.battleStarted';
+      readonly battleId: string;
+      readonly kind: BattleKind;
+      readonly spawnId: string | null;
+      readonly opponentSpeciesId: string;
+      readonly opponentFormKey: string;
+      readonly state: BattleState;
+      readonly beats: readonly import('../battle/presentation').BattlePresentationBeat[];
+    }
+  | {
+      readonly type: 'internal.battleUpdated';
+      readonly state: BattleState;
+      readonly beats: readonly import('../battle/presentation').BattlePresentationBeat[];
+    }
+  | {
+      readonly type: 'internal.battleMoveLearn';
+      readonly offer: MoveLearnOffer;
+    }
+  | {
+      readonly type: 'internal.battleFinished';
+      readonly lines: readonly ProgressionLine[];
+      readonly acquisition: AcquiredSummary | null;
+      readonly deferredEvolutionCheck: boolean;
+      readonly leveledInstanceIds: readonly string[];
+      readonly evolutionOffers: readonly EvolutionOffer[];
+    }
+  | { readonly type: 'internal.battleFailed' };
 
 /** Data-only side effects; the orchestration interprets them against ports. */
 export type AppEffect =
@@ -281,4 +337,15 @@ export type AppEffect =
   | { readonly type: 'world.fastTravel'; readonly waypointId: string }
   | { readonly type: 'world.refreshSpawns' }
   | { readonly type: 'device.writeSettings'; readonly settings: DeviceSettings }
-  | { readonly type: 'audio.setMix'; readonly patch: AudioMixPatch };
+  | { readonly type: 'audio.setMix'; readonly patch: AudioMixPatch }
+  | { readonly type: 'battle.start'; readonly spawnId: string }
+  | {
+      readonly type: 'battle.act';
+      readonly action: import('@pokeworld/core').BattleAction;
+    }
+  | {
+      readonly type: 'battle.resolveMoveLearn';
+      readonly decision: MoveLearnDecision;
+    }
+  | { readonly type: 'audio.playMusic'; readonly assetId: string }
+  | { readonly type: 'audio.playStinger'; readonly assetId: string };

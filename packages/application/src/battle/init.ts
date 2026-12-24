@@ -1,0 +1,171 @@
+import {
+  PARTY_LIMIT,
+  defaultMoveSlotsForLevel,
+  spawnSeed,
+  type ActiveSpawn,
+  type BattleActionOptions,
+  type BattleCombatantInit,
+  type BattleContent,
+  type BattleInit,
+  type BattleKind,
+  type GameContent,
+  type PokemonGender,
+  type SaveSnapshotV1,
+} from '@pokeworld/core';
+
+/** Facts the application knows about the wild target that the engine cannot read. */
+export interface WildEncounterFacts {
+  readonly spawn: Pick<
+    ActiveSpawn,
+    'spawnId' | 'speciesId' | 'formKey' | 'level'
+  >;
+  /** The authored ability guarantee, when the appearance declares one. */
+  readonly abilityGuarantee?: string | null;
+}
+
+export interface BuildWildBattleInitOptions {
+  readonly battleId: string;
+  readonly save: SaveSnapshotV1;
+  readonly encounter: WildEncounterFacts;
+  readonly game: GameContent;
+  readonly content: BattleContent;
+  /** `unique` battles keep Run available; trainer battles are not built here. */
+  readonly kind?: BattleKind;
+}
+
+function pickAbility(
+  content: BattleContent,
+  game: GameContent,
+  formKey: string,
+  guarantee: string | null | undefined,
+): string {
+  if (guarantee !== null && guarantee !== undefined) {
+    if (content.abilities[guarantee] !== undefined) return guarantee;
+  }
+  const form = game.progression.forms[formKey];
+  const slots = form?.abilitySlots;
+  const normal = slots
+    ?.filter((slot) => !slot.hidden)
+    .sort((left, right) => left.slot - right.slot)[0];
+  const fallback = normal ?? slots?.[0];
+  if (fallback !== undefined) return fallback.abilityId;
+  throw new Error(`No ability for form "${formKey}".`);
+}
+
+function pickNature(content: BattleContent, seed: number): string {
+  const ids = Object.keys(content.natures).sort();
+  if (ids.length === 0) throw new Error('Battle content has no natures.');
+  return ids[seed % ids.length]!;
+}
+
+function pickGender(
+  content: BattleContent,
+  speciesId: string,
+  seed: number,
+): PokemonGender {
+  const ratio = content.species[speciesId]?.genderRatio;
+  if (ratio === null || ratio === undefined) return 'genderless';
+  const roll = seed % 100;
+  return roll < Math.round(ratio.male * 100) ? 'male' : 'female';
+}
+
+function playerCombatants(
+  save: SaveSnapshotV1,
+): readonly BattleCombatantInit[] {
+  return save.party.instances.map((instance) => ({
+    instanceId: instance.id,
+    speciesId: instance.speciesId,
+    formKey: instance.formKey,
+    ...(instance.nickname === null ? {} : { nickname: instance.nickname }),
+    level: instance.level,
+    abilityId: instance.abilityId,
+    natureId: instance.nature,
+    gender: instance.gender,
+    currentHp: instance.currentHp,
+    status: instance.status === 'none' ? null : instance.status,
+    moves: instance.moves.map((move) => ({
+      moveId: move.moveId,
+      pp: move.currentPp,
+    })),
+    heldItemId: instance.heldItemId,
+  }));
+}
+
+/**
+ * Start one wild (or unique) battle from a visible spawn. Returns null when
+ * the party has no usable Pokémon, so the overworld never enters a battle it
+ * cannot fight. The save is not mutated; the caller owns every commit.
+ */
+export function buildWildBattleInit(
+  options: BuildWildBattleInitOptions,
+): BattleInit | null {
+  const { battleId, save, encounter, game, content } = options;
+  const player = playerCombatants(save);
+  const activeIndex = save.party.instances.findIndex(
+    (instance) => instance.currentHp > 0,
+  );
+  if (activeIndex < 0) return null;
+
+  const { spawn } = encounter;
+  const seed = spawnSeed(`${battleId}|${spawn.spawnId}`);
+  const form = game.progression.forms[spawn.formKey];
+  if (form === undefined) {
+    throw new Error(`Unknown wild form "${spawn.formKey}".`);
+  }
+  const gender = pickGender(content, spawn.speciesId, seed);
+  const moves = defaultMoveSlotsForLevel(
+    game.progression,
+    form,
+    gender,
+    spawn.level,
+  );
+  const opponent: BattleCombatantInit = {
+    instanceId: `wild-${battleId}`,
+    speciesId: spawn.speciesId,
+    formKey: spawn.formKey,
+    level: spawn.level,
+    abilityId: pickAbility(
+      content,
+      game,
+      spawn.formKey,
+      encounter.abilityGuarantee,
+    ),
+    natureId: pickNature(content, spawnSeed(`${seed}|nature`)),
+    gender,
+    moves: moves.map((move) => ({
+      moveId: move.moveId,
+      pp: move.currentPp,
+    })),
+    heldItemId: null,
+  };
+  return {
+    battleId,
+    kind: options.kind ?? 'wild',
+    style: 'shift',
+    player: { party: player, activeIndex },
+    opponent: { party: [opponent], activeIndex: 0 },
+    ai: { tier: 'wild' },
+  };
+}
+
+/**
+ * Dex and party facts the engine's catch action needs from the save, resolved
+ * without letting the engine import the save layer.
+ */
+export function battleActionOptions(
+  save: SaveSnapshotV1,
+  targetSpeciesId: string,
+): BattleActionOptions {
+  const caught = new Set(
+    save.dexRecords
+      .filter((record) => record.caught)
+      .map((record) => record.speciesId),
+  );
+  return {
+    capture: {
+      pokedexCaughtSpeciesIds: [...caught],
+      isNewSpecies: !caught.has(targetSpeciesId),
+      partyFull: save.party.instances.length >= PARTY_LIMIT,
+    },
+  };
+}
