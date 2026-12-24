@@ -14,6 +14,7 @@ import {
   FORM_FAMILY_ID,
   GLASSHOUSE_EXHIBIT_FAMILY_ID,
   HABITAT_FAMILY_ID,
+  HANDLER_IMPLEMENTATION_REGISTRY,
   HANDLER_REGISTRY,
   ITEM_ECONOMY_FAMILY_ID,
   ITEM_FAMILY_ID,
@@ -36,6 +37,7 @@ import {
   ZONE_FAMILY_ID,
   abilityRecordSchema,
   battleRulesSchema,
+  buildValidationReport,
   canonicalEvolutionGraphRecordSchema,
   canonicalJson,
   computeContentVersion,
@@ -66,11 +68,13 @@ import {
   type ContentManifestBody,
   type FormDesignRule,
   type FormRecord,
+  type HandlerImplementationRegistry,
   type ItemEconomyRecord,
   type ItemRecord,
   type LearnsetRecord,
   type MoveRecord,
   type QuestHandlerDeclaration,
+  type SliceCoverage,
   type SpeciesRecord,
   type ValidationIssue,
 } from '@pokeworld/core';
@@ -87,7 +91,12 @@ import {
 } from './encounters';
 import { validateEvolutionFacts } from './evolutions';
 import { compareRejections, rejectionCounts } from './rejections';
-import { productionReport, type ProductionCounts, type ProductionReport } from './report';
+import {
+  productionReport,
+  type ProductionCounts,
+  type ProductionReport,
+  type SliceCoverageReport,
+} from './report';
 import { validateScopeAllowlist } from './scope';
 import {
   abilitiesDesignFileSchema,
@@ -120,6 +129,7 @@ import {
   overridesFileSchema,
   rejectionReportSchema,
   rosterDesignFileSchema,
+  sliceDesignFileSchema,
   startersDesignFileSchema,
   typesDesignFileSchema,
   type AbilitiesDesignFile,
@@ -133,6 +143,7 @@ import {
   type Override,
   type RejectionReport,
   type RosterDesignFile,
+  type SliceDesignFile,
   type StartersDesignFile,
   type TypesDesignFile,
 } from './schemas';
@@ -147,6 +158,7 @@ import {
 } from './quests';
 import { validateLimitFacts } from './limits';
 import { validateStarterFacts } from './starters';
+import { deriveSliceCoverage } from './sliceCoverage';
 import {
   buildUniquenessFamilies,
   validateUniquenessFacts,
@@ -370,6 +382,8 @@ interface LoadedProductionContent {
   designEvolutions: EvolutionsDesignFile | null;
   designStarters: StartersDesignFile | null;
   designLimits: LimitsDesignFile | null;
+  designSlice: SliceDesignFile | null;
+  sliceCoverage: SliceCoverage | null;
 }
 
 interface BundlePlan {
@@ -756,6 +770,7 @@ function loadDesign(
   designEvolutions: EvolutionsDesignFile | null;
   designStarters: StartersDesignFile | null;
   designLimits: LimitsDesignFile | null;
+  designSlice: SliceDesignFile | null;
   battleRulesFamily: FamilyRecords | null;
   itemEconomyFamily: FamilyRecords | null;
   startersFamily: FamilyRecords | null;
@@ -880,6 +895,25 @@ function loadDesign(
       ),
     );
   }
+  let designSlice: SliceDesignFile | null = null;
+  const designSlicePath = path.join(contentDir, 'design/slice.json');
+  if (existsSync(designSlicePath)) {
+    designSlice = loadJsonFile({
+      filePath: designSlicePath,
+      location: 'design/slice.json',
+      schema: sliceDesignFileSchema,
+      schemaCode: 'CONTENT-SCHEMA',
+      issues,
+    });
+  } else {
+    issues.push(
+      validationIssue(
+        'SLICE-DESIGN-MISSING',
+        'design/slice.json',
+        'The design slice configuration is required; it names the zone, gym, quest, field-task, shop, starter-kit, and reward roots.',
+      ),
+    );
+  }
   const battleRulesFile = loadJsonFile({
     filePath: path.join(contentDir, 'design/battle-rules.json'),
     location: 'design/battle-rules.json',
@@ -1000,6 +1034,7 @@ function loadDesign(
     designEvolutions,
     designStarters,
     designLimits,
+    designSlice,
     battleRulesFamily,
     itemEconomyFamily,
     startersFamily,
@@ -3635,6 +3670,8 @@ export interface ProductionContentOptions {
   handlerRegistry?: readonly QuestHandlerDeclaration[];
   references?: QuestReferenceCatalog;
   expectations?: QuestCorpusExpectations;
+  m1Gate?: boolean;
+  handlerImplementationRegistry?: HandlerImplementationRegistry;
 }
 
 function loadProductionContent(
@@ -3683,6 +3720,7 @@ function loadProductionContent(
     designEvolutions,
     designStarters,
     designLimits,
+    designSlice,
     battleRulesFamily,
     itemEconomyFamily,
     startersFamily,
@@ -3962,6 +4000,39 @@ function loadProductionContent(
     families.set(familyId, family);
   }
 
+  let sliceCoverage: SliceCoverage | null = null;
+  if (designSlice !== null) {
+    const result = deriveSliceCoverage({
+      families,
+      sliceDesign: designSlice,
+      starterSelection: designStarters?.selection ?? null,
+      formDesignRules: designForms?.records ?? null,
+      handlerRegistry: HANDLER_REGISTRY,
+      handlerImplementationRegistry:
+        options.handlerImplementationRegistry ?? HANDLER_IMPLEMENTATION_REGISTRY,
+      gate: options.m1Gate === true,
+    });
+    issues.push(...result.issues);
+    sliceCoverage = result.coverage;
+    const sliceCounts = result.coverage.counts;
+    counts.sliceWildEntries = sliceCounts.wildEntries;
+    counts.sliceStarterSpecies = sliceCounts.starterSpecies;
+    counts.sliceSpecies = sliceCounts.species;
+    counts.sliceForms = sliceCounts.forms;
+    counts.sliceMoves = sliceCounts.moves;
+    counts.sliceAbilities = sliceCounts.abilities;
+    counts.sliceItems = sliceCounts.items;
+    counts.sliceBalls = sliceCounts.balls;
+    counts.sliceEvolutionOutcomes = sliceCounts.evolutionOutcomes;
+    counts.sliceMoveHandlers = sliceCounts.moveHandlers;
+    counts.sliceAbilityHandlers = sliceCounts.abilityHandlers;
+    counts.sliceItemHandlers = sliceCounts.itemHandlers;
+    counts.sliceHandlersDeclaredM2 = sliceCounts.handlersDeclaredM2;
+    counts.sliceHandlersUndeclared = sliceCounts.handlersUndeclared;
+    counts.sliceHandlersUnimplemented = sliceCounts.handlersUnimplemented;
+    counts.slicePendingRoots = sliceCounts.pendingRoots;
+  }
+
   return {
     issues,
     counts,
@@ -3976,6 +4047,8 @@ function loadProductionContent(
     designEvolutions,
     designStarters,
     designLimits,
+    designSlice,
+    sliceCoverage,
   };
 }
 
@@ -4561,6 +4634,21 @@ export async function runProductionValidation(
     loaded.counts,
     planned.plan?.contentVersion,
   );
+}
+
+export async function runProductionCoverage(
+  contentDirInput: string,
+  options: ProductionContentOptions = {},
+): Promise<SliceCoverageReport> {
+  const loaded = loadProductionContent(contentDirInput, options);
+  const base = buildValidationReport(loaded.issues);
+  return {
+    ok: base.ok,
+    scope: 'slice-coverage',
+    issues: base.issues,
+    coverage: loaded.sliceCoverage,
+    counts: loaded.counts,
+  };
 }
 
 export async function runProductionContentBuild(

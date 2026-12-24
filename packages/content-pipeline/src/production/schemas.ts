@@ -18,6 +18,7 @@ import {
   saveLimitRecordSchema,
   speciesIdSchema,
   speciesRecordSchema,
+  sliceDesignSchema,
   starterPoolEntrySchema,
   starterSelectionConfigSchema,
   typeChartRowSchema,
@@ -276,6 +277,8 @@ export const startersDesignFileSchema = z.object({
   selection: starterSelectionConfigSchema,
 });
 
+export const sliceDesignFileSchema = sliceDesignSchema;
+
 export const limitsDesignFileSchema = z.object({
   schemaVersion: z.literal(DESIGN_SCHEMA_VERSION),
   family: z.literal('limits'),
@@ -481,6 +484,7 @@ export type RosterDesignFile = z.infer<typeof rosterDesignFileSchema>;
 export type FormsDesignFile = z.infer<typeof formsDesignFileSchema>;
 export type BattleRulesDesignFile = z.infer<typeof battleRulesDesignFileSchema>;
 export type StartersDesignFile = z.infer<typeof startersDesignFileSchema>;
+export type SliceDesignFile = z.infer<typeof sliceDesignFileSchema>;
 export type LimitsDesignFile = z.infer<typeof limitsDesignFileSchema>;
 export type EvolutionsDesignFile = z.infer<typeof evolutionsDesignFileSchema>;
 export type CanonicalEvolutionFactsFile = z.infer<typeof canonicalEvolutionFactsFileSchema>;
