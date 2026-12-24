@@ -906,6 +906,11 @@
               "name": "label",
               "type": "string",
               "value": "Archive counter"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "archive-counter-examine"
             }
           ],
           "rotation": 0,
@@ -929,6 +934,11 @@
               "name": "blocks",
               "type": "bool",
               "value": true
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "starter-lab-table-examine"
             }
           ],
           "rotation": 0,
@@ -1095,6 +1105,11 @@
               "name": "facing",
               "type": "string",
               "value": "down"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "archivist-talk"
             }
           ],
           "rotation": 0,
@@ -1123,6 +1138,11 @@
               "name": "facing",
               "type": "string",
               "value": "left"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "cobb-talk"
             }
           ],
           "rotation": 0,
@@ -1151,6 +1171,11 @@
               "name": "facing",
               "type": "string",
               "value": "up"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "wren-talk"
             }
           ],
           "rotation": 0,

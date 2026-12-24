@@ -1,0 +1,13 @@
+{
+  "id": "starter-lab-table-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Six starter capsules sit on the lab table, each one open and empty."
+        }
+      ]
+    }
+  ]
+}

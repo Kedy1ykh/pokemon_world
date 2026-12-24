@@ -387,6 +387,26 @@ export {
   type WorldRuntimeState,
   type WritePurpose,
 } from './state/app-state';
+export {
+  HANDOFF_STAGES,
+  emptyMessageLogRuntime,
+  type DialogueRuntimeState,
+  type HandoffStage,
+  type MessageLogRuntimeState,
+} from './state/dialogue';
+export {
+  dialogueFactsFromSave,
+  loadDialogueCatalog,
+  type DialogueCatalog,
+  type DialogueFactOverrides,
+  type DialogueInteractionQuery,
+} from './dialogue/catalog';
+export {
+  scriptSpeakerIds,
+  startDialogueScript,
+  statementSpeakerIds,
+  type StartedDialogue,
+} from './dialogue/runtime';
 export type { AppCommand, AppEffect } from './commands/commands';
 export {
   handleAppCommand,
@@ -395,7 +415,12 @@ export {
 export {
   createDefaultDeviceSettings,
   normalizeDeviceSettings,
+  DIALOGUE_AUTO_ADVANCE,
+  DIALOGUE_TEXT_SPEEDS,
   DEVICE_SETTINGS_SCHEMA_VERSION,
+  type DialogueAutoAdvance,
+  type DialogueSettings,
+  type DialogueTextSpeed,
   type DeviceSettings,
 } from './device-settings';
 export type {
@@ -417,6 +442,7 @@ export {
   type AppController,
   type AutosaveOptions,
   type CreateAppControllerOptions,
+  type StarterHandoffConfig,
 } from './orchestration/controller';
 export { createCommandStore, createStore, type CommandOutcome as StoreCommandOutcome, type CommandStore, type Store } from './store';
 export {
@@ -429,12 +455,23 @@ export {
   selectStarterCandidates,
 } from './selectors/title';
 export {
+  selectDialogueClock,
+  selectDialogueSettings,
+  selectDialogueView,
+  selectMessageLog,
+  selectMessageLogState,
+  type DialoguePromptView,
+  type DialogueView,
+  type MessageLogView,
+} from './selectors/dialogue';
+export {
   selectWorldPresentation,
   selectZoneLabel,
   type WorldPresentation,
 } from './selectors/world';
 export {
   findMapIndex,
+  findNpcMapIndex,
   findStartMapIndex,
   loadWorldCatalog,
   locationKey,

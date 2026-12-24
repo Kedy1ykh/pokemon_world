@@ -2111,6 +2111,11 @@
               "name": "label",
               "type": "string",
               "value": "The Hearthmark"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "starter-town-hearthmark"
             }
           ],
           "rotation": 0,
@@ -2203,6 +2208,11 @@
               "name": "label",
               "type": "string",
               "value": "Healing service"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "starter-town-healing"
             }
           ],
           "rotation": 0,
@@ -2226,6 +2236,11 @@
               "name": "label",
               "type": "string",
               "value": "Starter Town shop"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "starter-town-shop"
             }
           ],
           "rotation": 0,
@@ -2315,6 +2330,11 @@
               "name": "facing",
               "type": "string",
               "value": "down"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "orris-talk"
             }
           ],
           "rotation": 0,
@@ -2343,6 +2363,11 @@
               "name": "facing",
               "type": "string",
               "value": "up"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "marlow-talk"
             }
           ],
           "rotation": 0,

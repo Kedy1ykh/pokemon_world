@@ -14,6 +14,8 @@ import {
   type StarterRandomSource,
   type LocationState,
   type MapTransitionTarget,
+  type RuntimeMapObject,
+  type StageAction,
 } from '@pokeworld/core';
 import {
   createAutosaveScheduler,
@@ -22,6 +24,11 @@ import {
 } from '../autosave';
 import type { AppCommand, AppEffect } from '../commands/commands';
 import { handleAppCommand } from '../handlers/app-handlers';
+import {
+  startDialogueScript,
+  statementSpeakerIds,
+  type DialogueCatalog,
+} from '../dialogue';
 import type {
   Clock,
   IdGenerator,
@@ -64,9 +71,26 @@ export interface CreateAppControllerOptions {
    * title/save test harnesses) keeps every world command a no-op.
    */
   readonly world?: WorldCatalog;
+  /** Dialogue/interaction content lookup; absent keeps the title-only harness. */
+  readonly dialogue?: DialogueCatalog;
+  /**
+   * The real new-game handoff: the script id and the location that completing
+   * it resolves and commits. Supplied by the composition root from content.
+   */
+  readonly handoff?: StarterHandoffConfig;
+  /** A scene-side consumer for the stage statements a dialogue crossed. */
+  readonly onDialogueStage?: (
+    scriptId: string,
+    actions: readonly StageAction[],
+  ) => void;
   /** Writes the exported JSON text to a user-visible download/file. */
   readonly download?: (file: { filename: string; text: string }) => void;
   readonly autosave?: AutosaveOptions;
+}
+
+export interface StarterHandoffConfig {
+  readonly scriptId: string;
+  readonly location: LocationState;
 }
 
 export interface AppController {
@@ -105,7 +129,18 @@ function failure(
 export function createAppController(
   options: CreateAppControllerOptions,
 ): AppController {
-  const { save, catalog, facts, clock, random, ids, world: worldCatalog } = options;
+  const {
+    save,
+    catalog,
+    facts,
+    clock,
+    random,
+    ids,
+    world: worldCatalog,
+    dialogue: dialogueCatalog,
+    handoff,
+    onDialogueStage,
+  } = options;
   const commandStore = createCommandStore<AppState, AppCommand, AppEffect>(
     createInitialAppState(),
     handleAppCommand,
@@ -326,6 +361,8 @@ export function createAppController(
       state.activeSlotId !== null &&
       state.save.chosenStarter !== null &&
       !state.busy &&
+      state.dialogue === null &&
+      !state.messageLog.open &&
       (state.pendingWrite === null ||
         state.pendingWrite.purpose === 'save')
     );
@@ -395,6 +432,148 @@ export function createAppController(
 
   function failWorld(): void {
     dispatch({ type: 'internal.worldResolveFailed' });
+  }
+
+  async function loadDeviceSettings(): Promise<void> {
+    try {
+      const settings = await save.readDeviceSettings();
+      dispatch({ type: 'internal.deviceSettingsLoaded', settings });
+    } catch {
+      // The defaults stay in place; a damaged settings record never blocks play.
+    }
+  }
+
+  /**
+   * Run the new-game handoff script. With no dialogue content (title-only
+   * harnesses) the handoff is immediately ready; production always supplies a
+   * catalog and the composition root's handoff config.
+   */
+  function startHandoff(): void {
+    if (dialogueCatalog === undefined || handoff === undefined) {
+      dispatch({ type: 'internal.handoffReady' });
+      return;
+    }
+    const state = store.getState();
+    if (
+      state.phase !== 'handoff' ||
+      state.dialogue !== null ||
+      state.save === null
+    ) {
+      return;
+    }
+    dispatch({ type: 'internal.handoffStarted' });
+    void (async () => {
+      try {
+        const current = store.getState();
+        if (
+          current.phase !== 'handoff' ||
+          current.dialogue !== null ||
+          current.save === null
+        ) {
+          return;
+        }
+        const snapshot = current.save;
+        const script = await dialogueCatalog.getScript(handoff.scriptId);
+        const selected = startDialogueScript(script, (condition) =>
+          dialogueCatalog.conditionHolds(condition, snapshot),
+        );
+        const castNames = await dialogueCatalog.getCastNames(
+          statementSpeakerIds(selected.statements),
+        );
+        const latest = store.getState();
+        if (
+          latest.phase !== 'handoff' ||
+          latest.dialogue !== null ||
+          latest.save === null
+        ) {
+          return;
+        }
+        dispatch({
+          type: 'internal.dialogueStarted',
+          scriptId: handoff.scriptId,
+          variantIndex: selected.variantIndex,
+          variantId: selected.variantId,
+          statements: selected.statements,
+          castNames,
+          handoffLocation: handoff.location,
+        });
+      } catch {
+        dispatch({ type: 'internal.handoffDialogueFailed' });
+      }
+    })();
+  }
+
+  async function dispatchInteraction(
+    effect: Extract<AppEffect, { type: 'world.interaction' }>,
+  ): Promise<void> {
+    if (dialogueCatalog === undefined) return;
+    const state = store.getState();
+    if (
+      state.phase !== 'overworld' ||
+      state.dialogue !== null ||
+      state.messageLog.open ||
+      state.save === null
+    ) {
+      return;
+    }
+    try {
+      const interactions = await dialogueCatalog.findInteractions({
+        object: effect.object as RuntimeMapObject,
+        zoneId: effect.zoneId,
+        subAreaId: effect.subAreaId,
+        event: 'interact',
+      });
+      let snapshot = store.getState().save;
+      if (snapshot === null) return;
+      const matched = interactions.find(
+        (interaction) =>
+          interaction.condition === undefined ||
+          dialogueCatalog.conditionHolds(
+            interaction.condition,
+            snapshot as SaveSnapshotV1,
+          ),
+      );
+      if (matched === undefined) return;
+      // Handler-backed interactions (quests, services, gyms) arrive in later
+      // tickets. Until then the interaction fails gracefully instead of
+      // pretending the handler ran.
+      if (matched.handlerId !== undefined) {
+        dispatch({ type: 'internal.interactionUnavailable' });
+        return;
+      }
+      if ((matched.effects?.length ?? 0) > 0) {
+        dispatch({
+          type: 'internal.interactionEffects',
+          effects: matched.effects ?? [],
+        });
+        const afterEffects = store.getState();
+        if (afterEffects.error?.code === 'error.effect-failed') return;
+        snapshot = afterEffects.save;
+      }
+      if (matched.scriptId === undefined || snapshot === null) return;
+      const current = store.getState();
+      if (current.phase !== 'overworld' || current.dialogue !== null) return;
+      const script = await dialogueCatalog.getScript(matched.scriptId);
+      const selected = startDialogueScript(script, (condition) =>
+        dialogueCatalog.conditionHolds(condition, snapshot as SaveSnapshotV1),
+      );
+      const castNames = await dialogueCatalog.getCastNames(
+        statementSpeakerIds(selected.statements),
+      );
+      const latest = store.getState();
+      if (latest.phase !== 'overworld' || latest.dialogue !== null) return;
+      dispatch({
+        type: 'internal.dialogueStarted',
+        scriptId: matched.scriptId,
+        variantIndex: selected.variantIndex,
+        variantId: selected.variantId,
+        statements: selected.statements,
+        castNames,
+        handoffLocation: null,
+      });
+    } catch {
+      dispatch({ type: 'internal.interactionUnavailable' });
+    }
   }
 
   /** Resolve the handoff entry point from the content map index. */
@@ -575,6 +754,15 @@ export function createAppController(
         case 'world.transition':
           await transitionWorld(effect.target);
           return;
+        case 'world.interaction':
+          await dispatchInteraction(effect);
+          return;
+        case 'dialogue.startHandoff':
+          startHandoff();
+          return;
+        case 'dialogue.stage':
+          onDialogueStage?.(effect.scriptId, effect.actions);
+          return;
         case 'save.autosave':
           autosave.trigger(effect.trigger);
           return;
@@ -618,6 +806,14 @@ export function createAppController(
         case 'world.transition':
           failWorld();
           return;
+        case 'world.interaction':
+          dispatch({ type: 'internal.interactionUnavailable' });
+          return;
+        case 'dialogue.startHandoff':
+          dispatch({ type: 'internal.handoffDialogueFailed' });
+          return;
+        case 'dialogue.stage':
+          return;
         case 'save.autosave':
           return;
       }
@@ -642,7 +838,9 @@ export function createAppController(
     ...(options.autosave ?? {}),
   });
 
-  const ready = refreshSlots();
+  const ready = Promise.all([refreshSlots(), loadDeviceSettings()]).then(
+    () => undefined,
+  );
   void save.requestPersistentStorage().catch(() => undefined);
 
   return {

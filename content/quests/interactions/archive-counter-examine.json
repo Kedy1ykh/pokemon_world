@@ -1,0 +1,10 @@
+{
+  "id": "archive-counter-examine",
+  "target": {
+    "kind": "object",
+    "objectId": "archive-counter",
+    "site": { "zoneId": "hearthplain", "subAreaId": "starter-archive" }
+  },
+  "event": "interact",
+  "scriptId": "archive-counter-script"
+}

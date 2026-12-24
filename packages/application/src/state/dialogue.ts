@@ -1,0 +1,39 @@
+import type {
+  DialogueCursor,
+  LocationState,
+  MessageLogEntry,
+} from '@pokeworld/core';
+
+/** New-game handoff is either waiting on its intro dialogue or ready to enter. */
+export const HANDOFF_STAGES = ['ready', 'dialogue'] as const;
+export type HandoffStage = (typeof HANDOFF_STAGES)[number];
+
+/**
+ * Transient dialogue position. The script id and variant are kept for
+ * selectors and tests, while the save stores only the effects a prompt has
+ * applied (kit, handoff flags) plus the resolved location. Reloading in the
+ * middle of a line intentionally restarts the selected variant.
+ */
+export interface DialogueRuntimeState {
+  readonly scriptId: string;
+  readonly variantIndex: number;
+  readonly variantId: string | null;
+  readonly cursor: DialogueCursor;
+  readonly castNames: Readonly<Record<string, string>>;
+  /**
+   * Set only for the new-game handoff script: finishing it resolves this
+   * location and commits the handoff snapshot.
+   */
+  readonly handoffLocation: LocationState | null;
+}
+
+/** The last-100 log is session state; it is never part of a save snapshot. */
+export interface MessageLogRuntimeState {
+  readonly entries: readonly MessageLogEntry[];
+  readonly nextId: number;
+  readonly open: boolean;
+}
+
+export function emptyMessageLogRuntime(): MessageLogRuntimeState {
+  return { entries: [], nextId: 1, open: false };
+}

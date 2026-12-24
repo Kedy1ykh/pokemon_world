@@ -10,6 +10,8 @@ import {
 } from '@pokeworld/adapters/browser';
 import {
   createAppController,
+  findNpcMapIndex,
+  loadDialogueCatalog,
   loadSaveContentFacts,
   loadStarterCatalog,
   loadWorldCatalog,
@@ -28,13 +30,32 @@ void (async () => {
   installShellAudio();
   const contentBase = new URL('content/', document.baseURI);
   const session = await loadShellContent();
-  const [facts, catalog, world] = await Promise.all([
+  const [facts, catalog, world, dialogue] = await Promise.all([
     loadSaveContentFacts(session),
     loadStarterCatalog(session, {
       resolveAssetUrl: (file) => new URL(`assets/${file}`, contentBase).href,
     }),
     loadWorldCatalog(session),
+    loadDialogueCatalog(session),
   ]);
+  // The handoff happens wherever the core cast's Archivist is placed. The
+  // script id and destination come from content, not a slice-only code path.
+  const archivist = await dialogue.getCastEntry('archivist');
+  const handoffMap =
+    archivist?.scriptId === undefined
+      ? null
+      : await findNpcMapIndex(world, 'archivist');
+  const handoff =
+    archivist?.scriptId !== undefined && handoffMap !== null
+      ? {
+          scriptId: archivist.scriptId,
+          location: {
+            zoneId: handoffMap.zoneId,
+            subAreaId: handoffMap.subAreaId,
+            anchorId: handoffMap.startAnchorId,
+          },
+        }
+      : undefined;
   const save = createIdbSaveService({
     validate: (snapshot) => validateSaveSnapshot(snapshot, facts),
   });
@@ -47,6 +68,8 @@ void (async () => {
     ids: createBrowserIdGenerator(),
     download: downloadTextFile,
     world,
+    dialogue,
+    ...(handoff === undefined ? {} : { handoff }),
   });
   root.render(
     <App

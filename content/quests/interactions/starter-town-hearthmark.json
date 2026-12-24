@@ -1,0 +1,10 @@
+{
+  "id": "starter-town-hearthmark",
+  "target": {
+    "kind": "object",
+    "objectId": "cracked-hearthmark",
+    "site": { "zoneId": "hearthplain", "subAreaId": "starter-town" }
+  },
+  "event": "interact",
+  "scriptId": "hearthmark-examine-script"
+}

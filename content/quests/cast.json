@@ -1,0 +1,58 @@
+{
+  "cast": [
+    {
+      "id": "archivist",
+      "name": "The Archivist",
+      "kind": "core",
+      "scriptId": "starter-handoff"
+    },
+    {
+      "id": "cobb",
+      "name": "Cobb",
+      "kind": "supporting",
+      "supportingRole": "site-resident",
+      "scriptId": "cobb-talk-script"
+    },
+    {
+      "id": "wren",
+      "name": "Wren",
+      "kind": "core",
+      "scriptId": "wren-talk-script"
+    },
+    {
+      "id": "orris",
+      "name": "Orris",
+      "kind": "supporting",
+      "supportingRole": "zone-local"
+    },
+    {
+      "id": "marlow",
+      "name": "Marlow",
+      "kind": "battle",
+      "scriptId": "marlow-talk-script"
+    },
+    {
+      "id": "quarry-master",
+      "name": "Quarry-master",
+      "kind": "one-off",
+      "scriptId": "quarry-master-talk-script"
+    },
+    {
+      "id": "shopkeeper",
+      "name": "Shopkeeper",
+      "kind": "one-off",
+      "scriptId": "starter-town-shop-script"
+    },
+    {
+      "id": "healer",
+      "name": "Healer",
+      "kind": "one-off",
+      "scriptId": "starter-town-healing-script"
+    },
+    {
+      "id": "player",
+      "name": "Player",
+      "kind": "core"
+    }
+  ]
+}

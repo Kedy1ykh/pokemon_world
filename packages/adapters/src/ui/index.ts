@@ -1,6 +1,8 @@
 export { App, type AppProps } from './App';
+export { DialogueBox, type DialogueBoxProps } from './dialogue';
 export { useFocusTrap, type FocusTrapOptions } from './focus';
 export { HandoffScreen } from './handoff';
+export { MessageLogOverlay, type MessageLogOverlayProps } from './message-log';
 export { NameEntryScreen } from './name-entry';
 export {
   ConfirmDeleteScreen,

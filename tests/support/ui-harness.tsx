@@ -3,7 +3,10 @@ import { App } from '@pokeworld/adapters/browser';
 import {
   createAppController,
   type AppController,
+  type DialogueCatalog,
+  type StarterHandoffConfig,
   type StarterCatalog,
+  type WorldCatalog,
 } from '@pokeworld/application';
 import {
   validateSaveSnapshot,
@@ -36,6 +39,9 @@ export interface RenderUiOptions {
     memory: MemorySaveServiceHandle,
   ) => Promise<void> | void;
   readonly catalog?: StarterCatalog;
+  readonly dialogue?: DialogueCatalog;
+  readonly handoff?: StarterHandoffConfig;
+  readonly world?: WorldCatalog;
 }
 
 /** Render the real application controller and DOM tree against a memory save port. */
@@ -61,6 +67,9 @@ export async function renderUiApp(
     random: zeroRandom(),
     ids: { next: (prefix) => `${prefix}-${++counter}` },
     download: (file) => downloads.push(file),
+    ...(options.world === undefined ? {} : { world: options.world }),
+    ...(options.dialogue === undefined ? {} : { dialogue: options.dialogue }),
+    ...(options.handoff === undefined ? {} : { handoff: options.handoff }),
   });
   await controller.ready;
   const view = render(
@@ -68,6 +77,7 @@ export async function renderUiApp(
       store={controller.store}
       dispatch={controller.dispatch}
       catalog={catalog}
+      {...(options.world === undefined ? {} : { world: options.world })}
     />,
   );
   return {

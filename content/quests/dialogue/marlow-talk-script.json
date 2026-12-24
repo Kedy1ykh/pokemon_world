@@ -1,0 +1,25 @@
+{
+  "id": "marlow-talk-script",
+  "variants": [
+    {
+      "id": "after-badge",
+      "condition": { "badgeAtLeast": 1 },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "marlow",
+          "text": "A good yield. The Hearthplain badge is yours."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "marlow",
+          "text": "Welcome to the mill. Let's see if your team can keep pace with the harvest."
+        }
+      ]
+    }
+  ]
+}

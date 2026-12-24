@@ -106,11 +106,30 @@ export const UI_STRINGS = {
   },
   handoff: {
     heading: 'Starter chosen',
-    body: 'Your journey is saved. The Archivist handoff continues from here.',
+    body: 'The Archivist has the handoff ready in the archive.',
     chosenStarter: 'Your starter',
+    rivalStarter: "Wren's partner",
+    rolledCompanions: 'Companions rolled for this save',
+    chosenBadge: 'Chosen',
+    rollLabel: (name: string) => name,
+    summaryLabel: 'Starter handoff summary',
     backToTitle: 'Back to title',
-    enterWorld: 'Enter Starter Town',
+    enterWorld: 'Enter the Archive',
     notSaved: 'Your starter is not saved yet.',
+    dialogueLoading: 'The handoff dialogue is loading…',
+  },
+  dialogue: {
+    log: 'Message Log',
+    logHint: 'Open the last 100 dialogue and system messages.',
+    promptLabel: 'Choose a response',
+    paused: 'Paused while the message log is open.',
+  },
+  messageLog: {
+    heading: 'Message Log',
+    empty: 'No messages yet.',
+    close: 'Close',
+    speakerLabel: (label: string) => label,
+    narration: '—',
   },
   world: {
     loading: 'Loading the world…',
@@ -203,12 +222,16 @@ export const UI_STRINGS = {
     'error.build-failed': 'The new game could not be prepared.',
     'error.world-failed':
       'The world could not be loaded. Try again or return to the title.',
+    'error.dialogue-failed':
+      'The dialogue could not be loaded. Your save is safe.',
+    'error.effect-failed': 'That action could not be completed.',
     'notice.recovered':
       'The latest save was damaged; the newest valid recovery copy was loaded.',
     'notice.exported': 'Save exported.',
     'notice.imported': 'Save imported.',
     'notice.deleted': 'Save deleted.',
     'notice.saved': 'Saved.',
+    'notice.interaction-unavailable': 'Nothing more happens here yet.',
   } satisfies Record<AppMessageCode, string>,
   completionMarks: {
     'renewed-bargain': 'Renewed Bargain',

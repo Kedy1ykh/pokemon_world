@@ -22,11 +22,14 @@ export const APP_MESSAGE_CODES = [
   'error.storage-unavailable',
   'error.build-failed',
   'error.world-failed',
+  'error.dialogue-failed',
+  'error.effect-failed',
   'notice.recovered',
   'notice.exported',
   'notice.imported',
   'notice.deleted',
   'notice.saved',
+  'notice.interaction-unavailable',
 ] as const;
 
 export type AppMessageCode = (typeof APP_MESSAGE_CODES)[number];

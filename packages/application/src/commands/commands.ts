@@ -1,14 +1,20 @@
 import type {
+  Effect,
   LocationState,
   MapDirection,
   MapPlayerPosition,
   MapTransitionTarget,
+  MessageLogKind,
   RuntimeMapRecord,
+  RuntimeMapObject,
   SaveSlotId,
   SaveSlotStatus,
   SaveSnapshotV1,
+  StageAction,
+  Statement,
 } from '@pokeworld/core';
 import type { AutosaveTrigger } from '../autosave';
+import type { DeviceSettings } from '../device-settings';
 import type {
   SaveImportInspection,
   SaveReadResult,
@@ -36,6 +42,17 @@ export type AppCommand =
       readonly nickname: string;
     }
   | { readonly type: 'starter.back' }
+  | { readonly type: 'handoff.begin' }
+  | { readonly type: 'dialogue.advance' }
+  | { readonly type: 'dialogue.choose'; readonly optionIndex: number }
+  | { readonly type: 'messageLog.open' }
+  | { readonly type: 'messageLog.close' }
+  | {
+      readonly type: 'messageLog.append';
+      readonly kind: MessageLogKind;
+      readonly speaker?: string | null;
+      readonly text: string;
+    }
   | { readonly type: 'slot.continue'; readonly slotId: SaveSlotId }
   | { readonly type: 'slot.deleteRequest'; readonly slotId: SaveSlotId }
   | { readonly type: 'slot.deleteConfirm' }
@@ -104,7 +121,28 @@ export type AppCommand =
       /** `save` commits the handoff entry write; `autosave` is a transition; `none` is a reload. */
       readonly persist: 'save' | 'autosave' | 'none';
     }
-  | { readonly type: 'internal.worldResolveFailed' };
+  | { readonly type: 'internal.worldResolveFailed' }
+  | {
+      readonly type: 'internal.dialogueStarted';
+      readonly scriptId: string;
+      readonly variantIndex: number;
+      readonly variantId: string | null;
+      readonly statements: readonly Statement[];
+      readonly castNames: Readonly<Record<string, string>>;
+      readonly handoffLocation: LocationState | null;
+    }
+  | {
+      readonly type: 'internal.interactionEffects';
+      readonly effects: readonly Effect[];
+    }
+  | { readonly type: 'internal.interactionUnavailable' }
+  | { readonly type: 'internal.handoffStarted' }
+  | { readonly type: 'internal.handoffReady' }
+  | { readonly type: 'internal.handoffDialogueFailed' }
+  | {
+      readonly type: 'internal.deviceSettingsLoaded';
+      readonly settings: DeviceSettings;
+    };
 
 /** Data-only side effects; the orchestration interprets them against ports. */
 export type AppEffect =
@@ -138,4 +176,16 @@ export type AppEffect =
   | { readonly type: 'world.resolveStart' }
   | { readonly type: 'world.loadLocation'; readonly location: LocationState }
   | { readonly type: 'world.transition'; readonly target: MapTransitionTarget }
+  | {
+      readonly type: 'world.interaction';
+      readonly object: RuntimeMapObject;
+      readonly zoneId: string;
+      readonly subAreaId: string;
+    }
+  | { readonly type: 'dialogue.startHandoff' }
+  | {
+      readonly type: 'dialogue.stage';
+      readonly scriptId: string;
+      readonly actions: readonly StageAction[];
+    }
   | { readonly type: 'save.autosave'; readonly trigger: AutosaveTrigger };

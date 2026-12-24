@@ -1,0 +1,6 @@
+{
+  "id": "archivist-talk",
+  "target": { "kind": "npc", "castId": "archivist" },
+  "event": "interact",
+  "scriptId": "starter-handoff"
+}

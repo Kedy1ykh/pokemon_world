@@ -1,15 +1,25 @@
 import {
+  activeDialogueStatement,
+  advanceDialogueCursor,
+  appendMessageLog,
+  applyQuestEffects,
+  isDialogueComplete,
   interactionLabel,
   interactionTarget,
   positionAnchorId,
   setSaveLocation,
+  startDialogueCursor,
   stepPlayer,
   validatePlayerName,
   validateStarterNickname,
+  type AppendMessage,
+  type DialogueCursor,
   type DisplayNameIssue,
+  type Effect,
   type LocationState,
   type SaveSlotId,
   type SaveSlotStatus,
+  type StageAction,
 } from '@pokeworld/core';
 import type { AppCommand, AppEffect } from '../commands/commands';
 import type { SaveWriteFailureReason } from '../ports';
@@ -23,6 +33,11 @@ import type {
   PendingWrite,
   WorldRuntimeState,
 } from '../state/app-state';
+import {
+  emptyMessageLogRuntime,
+  type DialogueRuntimeState,
+  type MessageLogRuntimeState,
+} from '../state/dialogue';
 
 export interface CommandOutcome {
   readonly state: AppState;
@@ -84,6 +99,132 @@ function worldLocation(
   return { zoneId: world.zoneId, subAreaId: world.subAreaId, anchorId };
 }
 
+function logMessage(
+  state: AppState,
+  message: AppendMessage,
+): MessageLogRuntimeState {
+  const next = appendMessageLog(
+    { entries: state.messageLog.entries, nextId: state.messageLog.nextId },
+    message,
+  );
+  return {
+    ...state.messageLog,
+    entries: next.entries,
+    nextId: next.nextId,
+  };
+}
+
+function appendActiveLine(
+  state: AppState,
+  cursor: DialogueCursor,
+  castNames: Readonly<Record<string, string>>,
+): AppState {
+  const statement = activeDialogueStatement(cursor);
+  if (statement === null || statement.kind !== 'line') return state;
+  const speaker =
+    statement.speakerId === undefined
+      ? null
+      : castNames[statement.speakerId] ?? statement.speakerId;
+  return {
+    ...state,
+    messageLog: logMessage(state, {
+      kind: 'dialogue',
+      speaker,
+      text: statement.text,
+    }),
+  };
+}
+
+function applyEffectsToState(
+  state: AppState,
+  effects: readonly Effect[],
+): { readonly ok: boolean; readonly state: AppState } {
+  if (state.save === null) return { ok: true, state };
+  const result = applyQuestEffects(state.save, effects);
+  if (!result.ok) {
+    return {
+      ok: false,
+      state: {
+        ...state,
+        error: appMessage('error.effect-failed'),
+        notice: null,
+      },
+    };
+  }
+  return {
+    ok: true,
+    state: { ...state, save: result.snapshot, error: null, notice: null },
+  };
+}
+
+function finishDialogue(
+  state: AppState,
+  dialogue: DialogueRuntimeState,
+): CommandOutcome {
+  if (dialogue.handoffLocation !== null && state.save !== null) {
+    const save = setSaveLocation(state.save, dialogue.handoffLocation);
+    return {
+      state: {
+        ...state,
+        save,
+        dialogue: null,
+        handoffStage: 'ready',
+        busy: true,
+        saveStatus: 'saving',
+        error: null,
+        notice: null,
+      },
+      effects: [{ type: 'save.writeCurrent' }],
+    };
+  }
+  return { state: { ...state, dialogue: null }, effects: [] };
+}
+
+function withStageEffects(
+  outcome: CommandOutcome,
+  scriptId: string,
+  actions: readonly StageAction[],
+): CommandOutcome {
+  if (actions.length === 0) return outcome;
+  return {
+    state: outcome.state,
+    effects: [
+      { type: 'dialogue.stage', scriptId, actions },
+      ...outcome.effects,
+    ],
+  };
+}
+
+function advanceDialogue(
+  state: AppState,
+  dialogue: DialogueRuntimeState,
+): CommandOutcome {
+  const stepped = advanceDialogueCursor(dialogue.cursor);
+  if (isDialogueComplete(stepped.cursor)) {
+    return withStageEffects(
+      finishDialogue(state, dialogue),
+      dialogue.scriptId,
+      stepped.stageActions,
+    );
+  }
+  const nextDialogue: DialogueRuntimeState = {
+    ...dialogue,
+    cursor: stepped.cursor,
+  };
+  return withStageEffects(
+    {
+      state: appendActiveLine(
+        { ...state, dialogue: nextDialogue },
+        stepped.cursor,
+        dialogue.castNames,
+      ),
+      effects: [],
+    },
+    dialogue.scriptId,
+    stepped.stageActions,
+  );
+}
+
 /**
  * Pure command handler for the title, save-list, and new-game flow. It never
  * touches storage, content, randomness, or the clock; anything with side
@@ -112,6 +253,9 @@ export function handleAppCommand(
           notice: null,
           world: null,
           interaction: null,
+          dialogue: null,
+          messageLog: emptyMessageLogRuntime(),
+          handoffStage: 'ready',
         },
         effects: [{ type: 'save.listSlots' }],
       };
@@ -184,6 +328,9 @@ export function handleAppCommand(
           saveStatus: 'saving',
           error: null,
           notice: null,
+          dialogue: null,
+          messageLog: emptyMessageLogRuntime(),
+          handoffStage: 'ready',
         },
         effects: [
           {
@@ -236,6 +383,8 @@ export function handleAppCommand(
         (state.pendingWrite !== null &&
           state.pendingWrite.purpose !== 'save') ||
         (state.phase !== 'handoff' && state.phase !== 'overworld') ||
+        state.dialogue !== null ||
+        state.messageLog.open ||
         state.save === null ||
         state.activeSlotId === null
       ) {
@@ -322,8 +471,89 @@ export function handleAppCommand(
           notice: null,
           world: null,
           interaction: null,
+          dialogue: null,
+          messageLog: emptyMessageLogRuntime(),
+          handoffStage: 'ready',
         },
         effects: [{ type: 'save.listSlots' }],
+      };
+    }
+    case 'handoff.begin': {
+      if (
+        state.busy ||
+        state.phase !== 'handoff' ||
+        state.dialogue !== null ||
+        state.pendingWrite !== null ||
+        state.save === null ||
+        state.save.chosenStarter === null
+      ) {
+        return IDLE(state);
+      }
+      return {
+        state: { ...state, error: null, notice: null },
+        effects: [{ type: 'dialogue.startHandoff' }],
+      };
+    }
+    case 'dialogue.advance': {
+      if (state.messageLog.open || state.dialogue === null) return IDLE(state);
+      const statement = activeDialogueStatement(state.dialogue.cursor);
+      if (statement === null || statement.kind !== 'line') return IDLE(state);
+      return advanceDialogue(state, state.dialogue);
+    }
+    case 'dialogue.choose': {
+      if (state.messageLog.open || state.dialogue === null) return IDLE(state);
+      const statement = activeDialogueStatement(state.dialogue.cursor);
+      if (statement === null || statement.kind !== 'prompt') return IDLE(state);
+      const optionIndex = command.optionIndex;
+      if (
+        !Number.isInteger(optionIndex) ||
+        optionIndex < 0 ||
+        optionIndex >= statement.options.length
+      ) {
+        return IDLE(state);
+      }
+      const option = statement.options[optionIndex]!;
+      const applied = applyEffectsToState(state, option.effects);
+      if (!applied.ok) return { state: applied.state, effects: [] };
+      return advanceDialogue(applied.state, state.dialogue);
+    }
+    case 'messageLog.open': {
+      if (
+        state.messageLog.open ||
+        (state.phase !== 'handoff' && state.phase !== 'overworld')
+      ) {
+        return IDLE(state);
+      }
+      return {
+        state: {
+          ...state,
+          messageLog: { ...state.messageLog, open: true },
+        },
+        effects: [],
+      };
+    }
+    case 'messageLog.close': {
+      if (!state.messageLog.open) return IDLE(state);
+      return {
+        state: {
+          ...state,
+          messageLog: { ...state.messageLog, open: false },
+        },
+        effects: [],
+      };
+    }
+    case 'messageLog.append': {
+      if (command.text.trim().length === 0) return IDLE(state);
+      return {
+        state: {
+          ...state,
+          messageLog: logMessage(state, {
+            kind: command.kind,
+            speaker: command.speaker ?? null,
+            text: command.text,
+          }),
+        },
+        effects: [],
       };
     }
     case 'slot.continue': {
@@ -497,6 +727,11 @@ export function handleAppCommand(
       if (
         state.busy ||
         state.phase !== 'handoff' ||
+        state.handoffStage !== 'ready' ||
+        state.dialogue !== null ||
+        state.messageLog.open ||
+        state.pendingWrite !== null ||
+        state.error?.code === 'error.dialogue-failed' ||
         state.save === null ||
         state.save.chosenStarter === null ||
         state.activeSlotId === null
@@ -527,7 +762,9 @@ export function handleAppCommand(
         state.phase !== 'overworld' ||
         state.world === null ||
         state.save === null ||
-        state.world.transitioning
+        state.world.transitioning ||
+        state.dialogue !== null ||
+        state.messageLog.open
       ) {
         return IDLE(state);
       }
@@ -583,7 +820,9 @@ export function handleAppCommand(
         state.busy ||
         state.phase !== 'overworld' ||
         state.world === null ||
-        state.world.transitioning
+        state.world.transitioning ||
+        state.dialogue !== null ||
+        state.messageLog.open
       ) {
         return IDLE(state);
       }
@@ -613,12 +852,110 @@ export function handleAppCommand(
             label: interactionLabel(target),
           },
         },
-        effects: [],
+        effects: [
+          {
+            type: 'world.interaction',
+            object: target,
+            zoneId: state.world.zoneId,
+            subAreaId: state.world.subAreaId,
+          },
+        ],
       };
     }
     case 'world.clearInteraction': {
       if (state.interaction === null) return IDLE(state);
       return { state: { ...state, interaction: null }, effects: [] };
+    }
+    case 'internal.dialogueStarted': {
+      if (state.save === null || state.dialogue !== null) return IDLE(state);
+      const started = startDialogueCursor(
+        command.variantIndex,
+        command.statements,
+      );
+      const dialogue: DialogueRuntimeState = {
+        scriptId: command.scriptId,
+        variantIndex: command.variantIndex,
+        variantId: command.variantId,
+        cursor: started.cursor,
+        castNames: command.castNames,
+        handoffLocation: command.handoffLocation,
+      };
+      if (isDialogueComplete(started.cursor)) {
+        return withStageEffects(
+          finishDialogue({ ...state, dialogue }, dialogue),
+          command.scriptId,
+          started.stageActions,
+        );
+      }
+      return withStageEffects(
+        {
+          state: appendActiveLine(
+            { ...state, dialogue },
+            started.cursor,
+            command.castNames,
+          ),
+          effects: [],
+        },
+        command.scriptId,
+        started.stageActions,
+      );
+    }
+    case 'internal.interactionEffects': {
+      if (state.save === null || command.effects.length === 0) return IDLE(state);
+      return { state: applyEffectsToState(state, command.effects).state, effects: [] };
+    }
+    case 'internal.interactionUnavailable': {
+      return {
+        state: {
+          ...state,
+          error: null,
+          notice: appMessage('notice.interaction-unavailable'),
+        },
+        effects: [],
+      };
+    }
+    case 'internal.handoffStarted': {
+      if (
+        state.phase !== 'handoff' ||
+        state.dialogue !== null ||
+        state.save === null
+      ) {
+        return IDLE(state);
+      }
+      return {
+        state: {
+          ...state,
+          handoffStage: 'dialogue',
+          error: null,
+          notice: null,
+        },
+        effects: [],
+      };
+    }
+    case 'internal.handoffReady': {
+      if (state.phase !== 'handoff') return IDLE(state);
+      return {
+        state: { ...state, handoffStage: 'ready' },
+        effects: [],
+      };
+    }
+    case 'internal.handoffDialogueFailed': {
+      return {
+        state: {
+          ...state,
+          dialogue: null,
+          handoffStage: 'ready',
+          error: appMessage('error.dialogue-failed'),
+          notice: null,
+        },
+        effects: [],
+      };
+    }
+    case 'internal.deviceSettingsLoaded': {
+      return {
+        state: { ...state, deviceSettings: command.settings },
+        effects: [],
+      };
     }
     case 'internal.worldResolved': {
       if (state.save === null || state.activeSlotId === null) {
@@ -770,6 +1107,8 @@ export function handleAppCommand(
             error: null,
             world: null,
             interaction: null,
+            dialogue: null,
+            handoffStage: 'ready',
             notice:
               result.outcome === 'recovered'
                 ? appMessage('notice.recovered')
@@ -778,7 +1117,9 @@ export function handleAppCommand(
           effects:
             inWorld && savedLocation !== null
               ? [{ type: 'world.loadLocation', location: savedLocation }]
-              : [],
+              : !inWorld && !starterPending
+                ? [{ type: 'dialogue.startHandoff' }]
+                : [],
         };
       }
       if (result.outcome === 'unrecoverable') {
@@ -798,6 +1139,8 @@ export function handleAppCommand(
             notice: null,
             world: null,
             interaction: null,
+            dialogue: null,
+            handoffStage: 'ready',
           },
           effects: [],
         };
@@ -815,6 +1158,8 @@ export function handleAppCommand(
           notice: null,
           world: null,
           interaction: null,
+          dialogue: null,
+          handoffStage: 'ready',
         },
         effects: [{ type: 'save.listSlots' }],
       };
@@ -853,6 +1198,9 @@ export function handleAppCommand(
               importState: null,
               world: null,
               interaction: null,
+              dialogue: null,
+              messageLog: emptyMessageLogRuntime(),
+              handoffStage: 'ready',
             },
             effects: [],
           };
@@ -867,8 +1215,11 @@ export function handleAppCommand(
               pendingSlotId: null,
               world: null,
               interaction: null,
+              dialogue: null,
+              messageLog: emptyMessageLogRuntime(),
+              handoffStage: 'ready',
             },
-            effects: [],
+            effects: [{ type: 'dialogue.startHandoff' }],
           };
         case 'import':
           return {
@@ -882,6 +1233,9 @@ export function handleAppCommand(
               pendingSlotId: null,
               world: null,
               interaction: null,
+              dialogue: null,
+              messageLog: emptyMessageLogRuntime(),
+              handoffStage: 'ready',
               notice: appMessage('notice.imported'),
             },
             effects: [],
@@ -939,6 +1293,8 @@ export function handleAppCommand(
                 ...base,
                 phase: 'starter-pending',
                 screen: 'starter-select',
+                dialogue: null,
+                handoffStage: 'ready',
               },
               effects: [],
             };
@@ -970,6 +1326,8 @@ export function handleAppCommand(
               save: command.snapshot,
               activeSlotId: command.slotId,
               pendingSlotId: null,
+              dialogue: null,
+              handoffStage: 'ready',
             },
             effects: [],
           };

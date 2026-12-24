@@ -8,6 +8,16 @@ import {
   type SaveSnapshotV1,
 } from '@pokeworld/core';
 import type { SaveImportInspectionSuccess } from '../ports';
+import {
+  createDefaultDeviceSettings,
+  type DeviceSettings,
+} from '../device-settings';
+import {
+  emptyMessageLogRuntime,
+  type DialogueRuntimeState,
+  type HandoffStage,
+  type MessageLogRuntimeState,
+} from './dialogue';
 import type { AppMessage, AppMessageCode } from './messages';
 
 export const APP_PHASES = [
@@ -101,6 +111,10 @@ export interface AppState {
   readonly notice: AppMessage | null;
   readonly world: WorldRuntimeState | null;
   readonly interaction: WorldInteractionState | null;
+  readonly dialogue: DialogueRuntimeState | null;
+  readonly messageLog: MessageLogRuntimeState;
+  readonly deviceSettings: DeviceSettings;
+  readonly handoffStage: HandoffStage;
 }
 
 export function emptySlotStatuses(): readonly SaveSlotStatus[] {
@@ -130,5 +144,9 @@ export function createInitialAppState(): AppState {
     notice: null,
     world: null,
     interaction: null,
+    dialogue: null,
+    messageLog: emptyMessageLogRuntime(),
+    deviceSettings: createDefaultDeviceSettings(),
+    handoffStage: 'ready',
   };
 }

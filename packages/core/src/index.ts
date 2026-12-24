@@ -40,6 +40,7 @@ export {
 } from './content';
 export * from './save';
 export * from './world';
+export * from './quests';
 export * from './content/records/maps';
 export * from './progression';
 export {

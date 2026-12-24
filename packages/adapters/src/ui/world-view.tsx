@@ -65,7 +65,9 @@ export function OverworldView({
     state.screen === 'overworld' &&
     !state.busy &&
     state.world !== null &&
-    !state.world.transitioning;
+    !state.world.transitioning &&
+    state.dialogue === null &&
+    !state.messageLog.open;
 
   useEffect(() => {
     if (!active) return undefined;
@@ -129,14 +131,19 @@ export function OverworldView({
           <div className="pw-world-actions">
             <button
               type="button"
-              disabled={state.busy || state.save === null}
+              disabled={
+                state.busy ||
+                state.save === null ||
+                state.dialogue !== null ||
+                state.messageLog.open
+              }
               onClick={() => dispatch({ type: 'save.now' })}
             >
               {UI_STRINGS.world.save}
             </button>
             <button
               type="button"
-              disabled={state.busy}
+              disabled={state.busy || state.dialogue !== null}
               onClick={() => dispatch({ type: 'title.open' })}
             >
               {UI_STRINGS.world.title}

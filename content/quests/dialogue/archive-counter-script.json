@@ -1,0 +1,13 @@
+{
+  "id": "archive-counter-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A ledger lies open on the counter, its columns filled in a careful hand."
+        }
+      ]
+    }
+  ]
+}

@@ -7,6 +7,8 @@ import type {
   WorldCatalog,
 } from '@pokeworld/application';
 import { HandoffScreen } from './handoff';
+import { DialogueBox } from './dialogue';
+import { MessageLogOverlay } from './message-log';
 import { NameEntryScreen } from './name-entry';
 import {
   ConfirmDeleteScreen,
@@ -84,6 +86,8 @@ export function App({
   );
   const overlay = overlayFor(state.screen);
   const base = baseFor(state.screen);
+  const modalSurface =
+    overlay !== null || state.dialogue !== null || state.messageLog.open;
   return (
     <main
       className={`pw-app pw-app--${base}`}
@@ -92,7 +96,7 @@ export function App({
     >
       <div
         className="pw-base"
-        aria-hidden={overlay !== null ? true : undefined}
+        aria-hidden={modalSurface ? true : undefined}
       >
         {base === 'title' && (
           <TitleScreen
@@ -127,6 +131,7 @@ export function App({
           <OverworldView state={state} dispatch={dispatch} world={world} />
         )}
       </div>
+      <DialogueBox state={state} dispatch={dispatch} />
       {overlay === 'name-entry' && (
         <NameEntryScreen state={state} dispatch={dispatch} />
       )}
@@ -154,6 +159,7 @@ export function App({
       {overlay === 'recovery' && (
         <RecoveryScreen state={state} dispatch={dispatch} />
       )}
+      <MessageLogOverlay state={state} dispatch={dispatch} />
       <StatusMessages state={state} />
     </main>
   );

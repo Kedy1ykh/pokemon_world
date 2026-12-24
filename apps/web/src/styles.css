@@ -456,3 +456,144 @@ input[type='text'] {
   align-items: center;
   margin: 0.35rem 0;
 }
+
+/* M1-05: GBA-style bottom dialogue box and the last-100 message log. */
+.pw-dialogue {
+  position: fixed;
+  left: 50%;
+  bottom: 1rem;
+  z-index: 30;
+  width: min(860px, calc(100% - 2rem));
+  transform: translateX(-50%);
+  background: #101a1f;
+  border: 3px solid #e8e1c4;
+  box-shadow:
+    0 0 0 3px #26363d,
+    0 8px 24px rgba(0, 0, 0, 0.45);
+  border-radius: 6px;
+  padding: 1.25rem 1.1rem 0.75rem;
+  color: #f7f3e3;
+  image-rendering: pixelated;
+}
+
+.pw-dialogue[hidden] {
+  display: none;
+}
+
+.pw-dialogue-speaker {
+  position: absolute;
+  top: -0.9rem;
+  left: 1rem;
+  padding: 0.1rem 0.65rem;
+  background: #e8e1c4;
+  color: #17242a;
+  border: 2px solid #26363d;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+}
+
+.pw-dialogue-body {
+  min-height: 4.5rem;
+  cursor: pointer;
+}
+
+.pw-dialogue-text {
+  margin: 0;
+  line-height: 1.5;
+  white-space: pre-line;
+  font-size: 1.05rem;
+}
+
+.pw-dialogue-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.pw-dialogue-options button {
+  background: #17242a;
+  border-color: #e8e1c4;
+}
+
+.pw-dialogue-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.35rem;
+}
+
+.pw-dialogue-footer button {
+  min-height: 2rem;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.85rem;
+}
+
+.pw-overlay.pw-message-log {
+  z-index: 40;
+}
+
+.pw-message-log-list {
+  list-style: none;
+  margin: 0.75rem 0;
+  padding: 0;
+  max-height: 55vh;
+  overflow-y: auto;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.pw-message-log-list li {
+  display: grid;
+  grid-template-columns: minmax(6rem, 10rem) 1fr;
+  gap: 0.65rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: 6px;
+  background: #17242a;
+}
+
+.pw-message-log-speaker {
+  color: #ffd166;
+  font-weight: 600;
+}
+
+.pw-message-log-text {
+  white-space: pre-line;
+}
+
+.pw-handoff-summary {
+  margin: 1rem 0;
+}
+
+.pw-handoff-roll {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  margin: 0.5rem 0;
+  padding: 0;
+}
+
+.pw-handoff-roll li {
+  padding: 0.25rem 0.6rem;
+  border: 1px solid #3a4a52;
+  border-radius: 999px;
+  background: #17242a;
+}
+
+.pw-handoff-roll li[data-chosen='true'] {
+  border-color: #ffd166;
+}
+
+.pw-handoff-chosen-badge {
+  margin-left: 0.4rem;
+  color: #ffd166;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.pw-handoff-rival {
+  margin: 0.5rem 0 0;
+}
