@@ -22,8 +22,16 @@ export type MapTransitionTrigger = (typeof MAP_TRANSITION_TRIGGERS)[number];
 export const MAP_ENVIRONMENTS = ['town', 'field', 'interior'] as const;
 export type MapEnvironment = (typeof MAP_ENVIRONMENTS)[number];
 
-/** Player-start, a transition entry anchor, or a later wild spawn node. */
-export const MAP_SPAWN_ROLES = ['player-start', 'entry', 'wild'] as const;
+/**
+ * Player-start, a transition entry anchor, a wild spawn node, or a unique
+ * confrontation node (the unique's species is its `referenceId`).
+ */
+export const MAP_SPAWN_ROLES = [
+  'player-start',
+  'entry',
+  'wild',
+  'unique',
+] as const;
 export type MapSpawnRole = (typeof MAP_SPAWN_ROLES)[number];
 
 const objectBase = {
@@ -92,6 +100,10 @@ export const transitionObjectSchema = z.strictObject({
   trigger: z.enum(MAP_TRANSITION_TRIGGERS),
   target: transitionTargetSchema,
   label: z.string().min(1).optional(),
+  /** Draw/trigger only while the flag is set (e.g. an opened lair gate). */
+  visibleWhenFlag: flagIdSchema.optional(),
+  /** Draw/trigger until the flag is set. */
+  hiddenWhenFlag: flagIdSchema.optional(),
 });
 export type MapTransitionObject = z.infer<typeof transitionObjectSchema>;
 

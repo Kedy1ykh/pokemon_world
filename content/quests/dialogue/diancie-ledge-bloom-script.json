@@ -1,0 +1,24 @@
+{
+  "id": "diancie-ledge-bloom-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": { "flag": "mythical.diancie.peg-bloom-held" },
+      "budgetFor": [{ "questId": "mythical.diancie" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Carbink bloom, and the third pattern-peg locks into place."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The peg slips. The Carbink's bloom breaks, and the ledge resets."
+        }
+      ]
+    }
+  ]
+}

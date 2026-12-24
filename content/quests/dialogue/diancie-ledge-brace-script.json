@@ -1,0 +1,24 @@
+{
+  "id": "diancie-ledge-brace-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": { "flag": "mythical.diancie.peg-brace-held" },
+      "budgetFor": [{ "questId": "mythical.diancie" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Carbink brace, and the second pattern-peg settles into the dance-mark."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The peg slips. The Carbink's brace breaks, and the ledge resets."
+        }
+      ]
+    }
+  ]
+}

@@ -837,6 +837,7 @@ describe('production bundle and loader', () => {
 
     expect(familyRecords('discoveries')).toEqual({});
     expect(Object.keys(familyRecords('quests'))).toEqual([
+      'mythical.diancie',
       'side.orchard-second-harvest',
     ]);
     for (const chunkId of Object.values(familyRecords('quests'))) {

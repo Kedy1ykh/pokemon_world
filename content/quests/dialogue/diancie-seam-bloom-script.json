@@ -1,0 +1,35 @@
+{
+  "id": "diancie-seam-bloom-script",
+  "variants": [
+    {
+      "id": "heart-cut-open",
+      "condition": { "flag": "mythical.diancie.heart-cut-open" },
+      "budgetFor": [{ "questId": "mythical.diancie" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third strut holds. Diamonds flower in a storm of sparks, and the Heart-Cut opens."
+        }
+      ]
+    },
+    {
+      "id": "held",
+      "condition": { "flag": "mythical.diancie.strut-bloom-held" },
+      "budgetFor": [{ "questId": "mythical.diancie" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The diamond strut catches the last seam. Its light wakes the stone."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The strut drops. The final seam grinds, and the ledge resets."
+        }
+      ]
+    }
+  ]
+}

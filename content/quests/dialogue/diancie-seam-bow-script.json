@@ -1,0 +1,24 @@
+{
+  "id": "diancie-seam-bow-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": { "flag": "mythical.diancie.strut-bow-held" },
+      "budgetFor": [{ "questId": "mythical.diancie" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The diamond strut catches the first seam. A vein of light wakes in the stone."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The strut drops. The seam grinds, and the ledge resets."
+        }
+      ]
+    }
+  ]
+}

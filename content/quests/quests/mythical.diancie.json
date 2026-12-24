@@ -1,0 +1,151 @@
+{
+  "id": "mythical.diancie",
+  "kind": "legendary-mythical",
+  "speciesId": "diancie",
+  "title": "The Heart-Cut's Song",
+  "journal": {
+    "lead": "The quarry-master says the Carbink stopped singing the day they cut the new seam, and three cracks have opened along the cutting face. The dance-marks on the gallery wall read in three steps: bow, brace, bloom."
+  },
+  "leads": [
+    {
+      "id": "singing-seam-social",
+      "kind": "social",
+      "source": { "interactionId": "quarry-master-talk" }
+    },
+    {
+      "id": "singing-seam-environmental",
+      "kind": "environmental",
+      "source": { "interactionId": "diancie-dance-marks" }
+    }
+  ],
+  "beats": [
+    {
+      "id": "singing-seam",
+      "role": "lead",
+      "title": "The Singing Seam",
+      "goal": "Learn why the Carbink have gone silent and the stone is cracking.",
+      "objectives": [
+        {
+          "id": "hear-quarry-master",
+          "text": "Hear the quarry-master's account",
+          "doneWhen": { "flag": "world.diancie.quarry-master-heard" }
+        },
+        {
+          "id": "read-the-seam",
+          "text": "Read the crack-lines and the dance-marks",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.diancie.crack-line.1",
+                "world.diancie.crack-line.2",
+                "world.diancie.crack-line.3",
+                "world.diancie.dance-marks-read"
+              ],
+              "n": 4
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.diancie.crack-line.1",
+              "world.diancie.crack-line.2",
+              "world.diancie.crack-line.3",
+              "world.diancie.dance-marks-read"
+            ],
+            "target": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "carbink-dance",
+      "role": "trial",
+      "title": "The Carbink Dance",
+      "goal": "Read the three-step cutting pattern at the gallery ledges.",
+      "objectives": [
+        {
+          "id": "set-dance-pegs",
+          "text": "Set the pattern-pegs in the dance order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "mythical.diancie.peg-bow-held",
+                "mythical.diancie.peg-brace-held",
+                "mythical.diancie.peg-bloom-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "mythical.diancie.peg-bow-held",
+              "mythical.diancie.peg-brace-held",
+              "mythical.diancie.peg-bloom-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [{ "setFlag": "mythical.diancie.dance-learned" }]
+    },
+    {
+      "id": "diamond-storm",
+      "role": "trial",
+      "signatureId": "mythical.diancie.diamond-storm",
+      "title": "The Diamond Storm",
+      "goal": "Hold the three failing seams with diamond struts in the dance order and open the Heart-Cut.",
+      "objectives": [
+        {
+          "id": "set-diamond-struts",
+          "text": "Set the diamond struts in the dance order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "mythical.diancie.strut-bow-held",
+                "mythical.diancie.strut-brace-held",
+                "mythical.diancie.strut-bloom-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "mythical.diancie.strut-bow-held",
+              "mythical.diancie.strut-brace-held",
+              "mythical.diancie.strut-bloom-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        { "setFlag": "mythical.diancie.diamond-storm" },
+        { "setFlag": "mythical.diancie.heart-cut-open" }
+      ]
+    },
+    {
+      "id": "heart-cut",
+      "role": "confrontation",
+      "title": "The Heart-Cut",
+      "goal": "Meet and capture Diancie in the Heart-Cut.",
+      "objectives": [
+        {
+          "id": "capture-diancie",
+          "text": "Capture Diancie",
+          "doneWhen": {
+            "uniqueSlot": { "speciesId": "diancie", "state": "acquired" }
+          }
+        }
+      ],
+      "effects": [
+        { "acquireUnique": { "speciesId": "diancie" } },
+        { "setFlag": "mythical.diancie.colony-settled" }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "diancie",
+    "site": { "lairId": "quarry-stair-lair" },
+    "level": 10,
+    "acquisition": "capture"
+  }
+}

@@ -38,6 +38,10 @@ export {
   type QuestHandlerRunResult,
 } from './handlers';
 export {
+  DIANCIE_CARBINK_DANCE_HANDLER_ID,
+  DIANCIE_DIAMOND_STORM_HANDLER_ID,
+} from './diancie-handlers';
+export {
   JOURNAL_CATEGORIES,
   advanceQuests,
   discoverQuestInSnapshot,

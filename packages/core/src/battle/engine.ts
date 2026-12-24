@@ -4,6 +4,7 @@ import {
   type HandlerKind,
   type MoveSecondary,
   type MoveRecord,
+  type TypeId,
 } from '../content';
 import { moveAccuracyChance } from './accuracy';
 import { chooseOpponentChoice } from './ai';
@@ -2429,7 +2430,11 @@ class BattleEngine {
         : typeEffectiveness(
             this.content.typeChart,
             current.modifiers.type,
-            defender.types,
+            this.defenderTypesForMove(
+              current.modifiers.type,
+              current.targetSide,
+              defender.types,
+            ),
           ) === 0;
     const attackerEvent: MoveImmunityHookEvent = {
       hook: 'move-immunity',
@@ -2582,7 +2587,11 @@ class BattleEngine {
       : stabMultiplier(moveType, attacker.types);
     const rawEffectiveness = isStruggle
       ? 1
-      : typeEffectiveness(this.content.typeChart, moveType, defender.types);
+      : typeEffectiveness(
+          this.content.typeChart,
+          moveType,
+          this.defenderTypesForMove(moveType, current.targetSide, defender.types),
+        );
     const effectiveness =
       !isStruggle &&
       rawEffectiveness === 0 &&
@@ -3934,6 +3943,21 @@ class BattleEngine {
       ability: !this.shouldSuppressAbility(side),
     });
     return event.grounded;
+  }
+
+  /**
+   * Ground moves ignore the Flying type's immunity while the target is
+   * grounded (Smack Down, a grounded ability, ...). The type chart still
+   * supplies the multiplier for the target's remaining types.
+   */
+  private defenderTypesForMove(
+    moveType: TypeId,
+    targetSide: BattleSideId,
+    types: readonly TypeId[],
+  ): readonly TypeId[] {
+    if (moveType !== 'ground') return types;
+    if (!this.grounded(targetSide)) return types;
+    return types.filter((type) => type !== 'flying');
   }
 
   // -- Catch, run, bag items ----------------------------------------------
