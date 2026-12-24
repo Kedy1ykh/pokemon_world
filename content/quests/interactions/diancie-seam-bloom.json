@@ -1,0 +1,16 @@
+{
+  "id": "diancie-seam-bloom",
+  "target": {
+    "kind": "object",
+    "objectId": "diancie-seam-bloom",
+    "site": { "zoneId": "hearthplain", "subAreaId": "quarry-stair" }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.diancie",
+    "status": "active",
+    "beatId": "diamond-storm"
+  },
+  "handlerId": "mythical.diancie.diamond-storm",
+  "scriptId": "diancie-seam-bloom-script"
+}

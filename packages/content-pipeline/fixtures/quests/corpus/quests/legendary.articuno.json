@@ -8,8 +8,8 @@
   },
   "uniqueEncounter": {
     "speciesId": "articuno",
-    "site": { "lairId": "fixture-lair" },
-    "level": 70,
+    "site": { "lairId": "quarry-stair-lair" },
+    "level": 10,
     "formChoice": {
       "groupId": "fixture-spirit-form",
       "options": [

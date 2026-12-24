@@ -41,6 +41,7 @@ function sceneStateFor(
     zoneName: presentation.zoneName,
     prompt: presentation.prompt,
     spawns: state.world.spawns.spawns,
+    uniqueSpawns: state.world.spawns.uniqueSpawns ?? [],
     flags: state.save?.flags ?? [],
   };
 }

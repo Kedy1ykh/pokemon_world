@@ -76,6 +76,24 @@ export interface SpawnRuntimeState {
   readonly weather: string;
   readonly spawns: readonly ActiveSpawn[];
   readonly defeatedSpawnIds: readonly string[];
+  /**
+   * Stage-gated unique confrontations on this map. They are not wild entries
+   * and never respawn: the application derives them from quest state and the
+   * unique slot, so a failed attempt leaves the same node available.
+   */
+  readonly uniqueSpawns?: readonly ActiveUniqueSpawn[];
+}
+
+/** One visible unique confrontation: the quest species at the authored node. */
+export interface ActiveUniqueSpawn {
+  readonly spawnId: string;
+  readonly questId: string;
+  readonly speciesId: string;
+  readonly formKey: string;
+  readonly level: number;
+  readonly tileX: number;
+  readonly tileY: number;
+  readonly facing: MapDirection;
 }
 
 /** FNV-1a over UTF-16 code units: deterministic, timestamp-free, seedless. */
@@ -202,6 +220,7 @@ export function resolveVisibleSpawns(input: SpawnResolutionInput): SpawnRuntimeS
     weather: input.weather,
     spawns,
     defeatedSpawnIds: [],
+    uniqueSpawns: [],
   };
 }
 
@@ -226,9 +245,13 @@ export function defeatVisibleSpawn(
   spawnId: string,
 ): SpawnRuntimeState {
   if (state.defeatedSpawnIds.includes(spawnId)) return state;
+  const uniqueSpawns = (state.uniqueSpawns ?? []).filter(
+    (spawn) => spawn.spawnId !== spawnId,
+  );
   return {
     ...state,
     spawns: state.spawns.filter((spawn) => spawn.spawnId !== spawnId),
+    ...(state.uniqueSpawns === undefined ? {} : { uniqueSpawns }),
     defeatedSpawnIds: [...state.defeatedSpawnIds, spawnId],
   };
 }
@@ -241,6 +264,19 @@ export function visibleSpawnAtTile(
 ): ActiveSpawn | null {
   return (
     state.spawns.find(
+      (spawn) => spawn.tileX === tileX && spawn.tileY === tileY,
+    ) ?? null
+  );
+}
+
+/** The visible unique confrontation on a tile, if any. */
+export function visibleUniqueSpawnAtTile(
+  state: SpawnRuntimeState,
+  tileX: number,
+  tileY: number,
+): ActiveUniqueSpawn | null {
+  return (
+    (state.uniqueSpawns ?? []).find(
       (spawn) => spawn.tileX === tileX && spawn.tileY === tileY,
     ) ?? null
   );

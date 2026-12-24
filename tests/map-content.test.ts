@@ -68,6 +68,7 @@ describe('authored Hearthplain map sources compile to runtime scene data', () =>
       'millrace-run',
       'old-barrow',
       'quarry-stair',
+      'quarry-stair-heart-cut',
       'starter-archive',
       'starter-town',
       'starter-town-healing',

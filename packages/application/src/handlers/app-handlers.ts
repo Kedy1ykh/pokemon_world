@@ -36,6 +36,7 @@ import {
   useItemOnParty,
   validatePlayerName,
   visibleSpawnAtTile,
+  visibleUniqueSpawnAtTile,
   whiteoutAtLastHealingPoint,
   validateStarterNickname,
   withdrawInstance,
@@ -1013,7 +1014,12 @@ export function handleAppCommand(
         state.world.player.tileX + offset.dx,
         state.world.player.tileY + offset.dy,
       );
-      if (spawn !== null) {
+      const uniqueSpawn = visibleUniqueSpawnAtTile(
+        state.world.spawns,
+        state.world.player.tileX + offset.dx,
+        state.world.player.tileY + offset.dy,
+      );
+      if (spawn !== null || uniqueSpawn !== null) {
         return {
           state: {
             ...state,
@@ -1027,13 +1033,19 @@ export function handleAppCommand(
             error: null,
             notice: null,
           },
-          effects: [{ type: 'battle.start', spawnId: spawn.spawnId }],
+          effects: [
+            {
+              type: 'battle.start',
+              spawnId: (uniqueSpawn ?? spawn)!.spawnId,
+            },
+          ],
         };
       }
       const step = stepPlayer(
         state.world.map,
         state.world.player,
         command.direction,
+        new Set(state.save?.flags ?? []),
       );
       if (!step.moved) {
         return {
