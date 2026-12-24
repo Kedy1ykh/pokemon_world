@@ -13320,8 +13320,142 @@
       "id": "melmetal"
     },
     "meltan": {
-      "entries": [],
-      "generation": 9,
+      "entries": [
+        {
+          "methods": {
+            "level-up": 32,
+            "virtual-console": true
+          },
+          "moveId": "acid-armor"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "endure"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "facade"
+        },
+        {
+          "methods": {
+            "level-up": 40,
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "flash-cannon"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "gyro-ball"
+        },
+        {
+          "methods": {
+            "level-up": 1,
+            "virtual-console": true
+          },
+          "moveId": "harden"
+        },
+        {
+          "methods": {
+            "level-up": 16,
+            "virtual-console": true
+          },
+          "moveId": "headbutt"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "iron-defense"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "protect"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "rest"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "round"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "sleep-talk"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "snore"
+        },
+        {
+          "methods": {
+            "tutor": true
+          },
+          "moveId": "steel-beam"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "substitute"
+        },
+        {
+          "methods": {
+            "level-up": 8,
+            "virtual-console": true
+          },
+          "moveId": "tail-whip"
+        },
+        {
+          "methods": {
+            "level-up": 1,
+            "virtual-console": true
+          },
+          "moveId": "thunder-shock"
+        },
+        {
+          "methods": {
+            "level-up": 24,
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "thunder-wave"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "thunderbolt"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "toxic"
+        }
+      ],
+      "generation": 8,
       "id": "meltan"
     },
     "mimikyu": {

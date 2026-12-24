@@ -48,6 +48,8 @@ export const BATTLE_HOOK_NAMES = [
   'side-effect-end',
   'check-run',
   'after-item-consumed',
+  'check-item',
+  'flinch',
 ] as const;
 export type BattleHookName = (typeof BATTLE_HOOK_NAMES)[number];
 
@@ -60,7 +62,19 @@ export interface MoveModifiers {
   critStage: number;
   ignoreAccuracy: boolean;
   ignoreTypeImmunity: boolean;
+  /** Status moves ignore type immunity by default; set to respect it. */
+  respectTypeImmunity: boolean;
+  /** Override which defensive stat the damage formula reads. */
+  defensiveStat: 'def' | 'spd' | null;
   ignoreScreens: boolean;
+  /** Ignore the attacker's stat stages (including accuracy) for this move. */
+  ignoreAttackerStages: boolean;
+  /** Ignore the defender's stat stages (including evasion) for this move. */
+  ignoreDefenderStages: boolean;
+  /** Ignore only the defender's evasion stages for this move. */
+  ignoreDefenderEvasion: boolean;
+  /** PP the move costs; Pressure raises this from 1 to 2. */
+  ppCost: number;
   fail: boolean;
   failMessage?: string;
 }
@@ -72,8 +86,22 @@ export interface MoveExecutionFlags {
   selfSwitchRequested: boolean;
   /** Self-switch carries stat stages and volatiles to the replacement. */
   selfSwitchTransfer: boolean;
+  /** When set, a self-switch transfer copies only these volatiles. */
+  selfSwitchVolatileIds: readonly string[] | null;
   /** Handler asked to force the target out after this move. */
   forceTargetSwitch: boolean;
+  /** True when the engine is continuing a locked multi-turn move. */
+  continued: boolean;
+  /** A move-start hook blocked the move before PP was spent. */
+  preventMove: boolean;
+  /** Skip the accuracy/immunity gate (two-turn charge setup). */
+  skipImmunity: boolean;
+  /** Suppress secondary effects (Sheer Force and similar). */
+  suppressSecondary: boolean;
+  /** True when the move has a secondary effect (set by the engine/move). */
+  hasSecondary: boolean;
+  /** The move called another move, which owns the battle's last-move fact. */
+  calledOtherMove: boolean;
 }
 
 export function createMoveExecutionFlags(): MoveExecutionFlags {
@@ -81,7 +109,14 @@ export function createMoveExecutionFlags(): MoveExecutionFlags {
     suppressTargetAbility: false,
     selfSwitchRequested: false,
     selfSwitchTransfer: false,
+    selfSwitchVolatileIds: null,
     forceTargetSwitch: false,
+    continued: false,
+    preventMove: false,
+    skipImmunity: false,
+    suppressSecondary: false,
+    hasSecondary: false,
+    calledOtherMove: false,
   };
 }
 
@@ -95,6 +130,10 @@ export interface ActiveMoveContext {
   hitsPlanned: number;
   /** True once accuracy and immunity checks pass. */
   hit: boolean;
+  /** True when the opposing active Substitute absorbed this move. */
+  hitSubstitute: boolean;
+  /** True when this execution intercepted the target's switch. */
+  interceptSwitch: boolean;
   /** Total HP actually lost to this move so far. */
   damageDealt: number;
 }
@@ -223,6 +262,8 @@ export interface MoveImmunityHookEvent extends MoveHookBase {
   immune: boolean;
   silent: boolean;
   message?: string;
+  /** Repair the outcome into a missed attack with `message`. */
+  miss?: boolean;
 }
 
 export interface BeforeDamageHookEvent {
@@ -256,6 +297,7 @@ export interface CheckStatusHookEvent {
   readonly hook: 'check-status';
   readonly side: BattleSideId;
   readonly sourceSide?: BattleSideId;
+  readonly sourceMoveId?: string;
   readonly status: BattleStatusId;
   readonly target: Combatant;
   blocked: boolean;
@@ -282,6 +324,8 @@ export interface StatStageHookEvent {
   readonly hook: 'stat-stage';
   readonly side: BattleSideId;
   readonly sourceSide?: BattleSideId;
+  /** Stable id of the causing effect, e.g. `intimidate`. */
+  readonly effectId?: string;
   readonly target: Combatant;
   readonly boosts: Partial<Record<BattleStatKey, number>>;
   blocked: boolean;
@@ -382,6 +426,9 @@ export interface SideEffectEndHookEvent {
   readonly side: BattleSideId;
   readonly effectId: string;
   readonly handlerId: string;
+  readonly sourceSide?: BattleSideId;
+  readonly sourceInstanceId?: string;
+  readonly data?: number;
 }
 
 export interface CheckRunHookEvent {
@@ -396,6 +443,22 @@ export interface AfterItemConsumedHookEvent {
   readonly side: BattleSideId;
   readonly itemId: string;
   readonly target: Combatant;
+}
+
+export interface CheckItemHookEvent {
+  readonly hook: 'check-item';
+  /** Side whose ability is being asked (the holder or its opponent). */
+  readonly side: BattleSideId;
+  /** Side that holds the item whose effect would run. */
+  readonly holderSide: BattleSideId;
+  readonly itemId: string;
+  suppressed: boolean;
+}
+
+export interface FlinchHookEvent {
+  readonly hook: 'flinch';
+  readonly side: BattleSideId;
+  readonly combatant: Combatant;
 }
 
 export interface VolatileExpiryHookEvent {
@@ -439,7 +502,9 @@ export type BattleHookEvent =
   | UseItemHookEvent
   | SideEffectEndHookEvent
   | CheckRunHookEvent
-  | AfterItemConsumedHookEvent;
+  | AfterItemConsumedHookEvent
+  | CheckItemHookEvent
+  | FlinchHookEvent;
 
 export type HookEventFor<K extends BattleHookName> = Extract<
   BattleHookEvent,
