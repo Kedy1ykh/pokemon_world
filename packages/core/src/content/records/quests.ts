@@ -526,4 +526,11 @@ export const PRODUCTION_QUEST_HANDLER_REGISTRY: readonly QuestHandlerDeclaration
     allowedFlagWrites: [],
     allowedEffectKinds: ['setFlag', 'grantFieldAbility'],
   },
+  {
+    id: 'world.gym',
+    scope: 'world',
+    milestone: 'M1',
+    allowedFlagWrites: [],
+    allowedEffectKinds: [],
+  },
 ];

@@ -9,6 +9,11 @@
           "kind": "line",
           "speakerId": "marlow",
           "text": "A good yield. The Hearthplain badge is yours."
+        },
+        {
+          "kind": "line",
+          "speakerId": "marlow",
+          "text": "The mill's door will stay open to you."
         }
       ]
     },
@@ -17,7 +22,12 @@
         {
           "kind": "line",
           "speakerId": "marlow",
-          "text": "Welcome to the mill. Let's see if your team can keep pace with the harvest."
+          "text": "Welcome to Marlow's Gym. Let's see if your team can keep pace with the harvest."
+        },
+        {
+          "kind": "line",
+          "speakerId": "marlow",
+          "text": "Best my three Pokémon, and the Hearthplain badge is yours."
         }
       ]
     }

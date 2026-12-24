@@ -174,7 +174,14 @@ function collectReferences(
   for (const key of ['abilityId', 'abilityIds', 'ability']) {
     if (value[key] !== undefined) addKnownId(refs.abilities, known.abilities, value[key]);
   }
-  for (const key of ['moveId', 'moveIds', 'moves', 'move']) {
+  for (const key of [
+    'moveId',
+    'moveIds',
+    'moves',
+    'move',
+    'openingMoveId',
+    'preferredMoveIds',
+  ]) {
     if (value[key] !== undefined) addKnownId(refs.moves, known.moves, value[key]);
   }
   for (const key of [
@@ -185,6 +192,7 @@ function collectReferences(
     'heldItem',
     'rewardItemId',
     'rewardItemIds',
+    'healingItemIds',
     'item',
     'items',
   ]) {

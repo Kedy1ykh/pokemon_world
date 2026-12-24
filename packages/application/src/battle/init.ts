@@ -9,6 +9,7 @@ import {
   type BattleInit,
   type BattleKind,
   type GameContent,
+  type GymRecord,
   type PokemonGender,
   type SaveSnapshotV1,
 } from '@pokeworld/core';
@@ -145,6 +146,72 @@ export function buildWildBattleInit(
     player: { party: player, activeIndex },
     opponent: { party: [opponent], activeIndex: 0 },
     ai: { tier: 'wild' },
+  };
+}
+
+export interface BuildTrainerBattleInitOptions {
+  readonly battleId: string;
+  readonly save: SaveSnapshotV1;
+  readonly gym: GymRecord;
+  readonly game: GameContent;
+  readonly content: BattleContent;
+}
+
+/**
+ * Start one authored trainer battle. The fixed roster, ability, nature, held
+ * item, moves, and Boss plan all come from the gym record; the engine owns
+ * every rule (prize money, capture/Run refusal, Shift prompt, Boss AI).
+ */
+export function buildTrainerBattleInit(
+  options: BuildTrainerBattleInitOptions,
+): BattleInit | null {
+  const { battleId, save, gym, game, content } = options;
+  const player = playerCombatants(save);
+  const activeIndex = save.party.instances.findIndex(
+    (instance) => instance.currentHp > 0,
+  );
+  if (activeIndex < 0) return null;
+
+  const seed = spawnSeed(`${battleId}|${gym.id}`);
+  const party = gym.roster.map((member, index) => {
+    if (game.progression.forms[member.formKey] === undefined) {
+      throw new Error(`Unknown trainer form "${member.formKey}".`);
+    }
+    const moves = member.moves.map((moveId) => {
+      const move = content.moves[moveId];
+      if (move === undefined) {
+        throw new Error(`Unknown trainer move "${moveId}".`);
+      }
+      return { moveId, pp: move.pp };
+    });
+    return {
+      instanceId: `trainer-${battleId}-${index + 1}`,
+      speciesId: member.speciesId,
+      formKey: member.formKey,
+      level: member.level,
+      abilityId: member.abilityId,
+      natureId: member.natureId,
+      gender: pickGender(
+        content,
+        member.speciesId,
+        spawnSeed(`${seed}|${index}`),
+      ),
+      moves,
+      heldItemId: member.heldItemId ?? null,
+    };
+  });
+  return {
+    battleId,
+    kind: 'trainer',
+    style: 'shift',
+    player: { party: player, activeIndex },
+    opponent: {
+      trainerName: gym.leader.trainerName,
+      trainerKind: 'gym',
+      party,
+      activeIndex: 0,
+    },
+    ai: { tier: gym.ai.tier, plan: gym.ai.plan },
   };
 }
 

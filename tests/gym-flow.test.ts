@@ -1,0 +1,804 @@
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import {
+  createAppController,
+  loadBattleContent,
+  loadDialogueCatalog,
+  loadGameplayContent,
+  loadGymCatalog,
+  loadQuestCatalog,
+  loadServiceCatalog,
+  loadWorldCatalog,
+  starterPoolFacts,
+  type AppController,
+  type AudioService,
+  type DialogueCatalog,
+  type GymCatalog,
+  type QuestCatalog,
+  type ServiceCatalog,
+  type WorldCatalog,
+} from '@pokeworld/application';
+import {
+  awardBadge,
+  commitStarterChoice,
+  createStarterInstance,
+  createStarterPendingSnapshot,
+  experienceForLevel,
+  isTileBlocked,
+  maxHpAtLevel,
+  replaceSaveBody,
+  rollRivalStarter,
+  rollStarterCandidates,
+  startingMoveIds,
+  validateSaveSnapshot,
+  type BattleContent,
+  type GameContent,
+  type LocationState,
+  type MapDirection,
+  type PokemonInstance,
+  type RuntimeMapRecord,
+  type SaveSnapshotV1,
+} from '@pokeworld/core';
+import { buildTrainerBattleInit } from '@pokeworld/application';
+import { cleanupTempDirs } from './support/content-fixtures';
+import {
+  createMemorySaveService,
+  type MemorySaveServiceHandle,
+} from './support/memory-save-service';
+import { zeroRandom } from './support/save-facts';
+import {
+  loadProductionSaveContent,
+  type ProductionSaveContent,
+} from './support/save-content';
+
+const FIXED_NOW = '2026-01-02T03:04:05.000Z';
+const GYM_LOCATION: LocationState = {
+  zoneId: 'hearthplain',
+  subAreaId: 'marlow-gym',
+  anchorId: 'gym-entry',
+};
+
+let content: ProductionSaveContent;
+let world: WorldCatalog;
+let dialogue: DialogueCatalog;
+let services: ServiceCatalog;
+let quests: QuestCatalog;
+let gyms: GymCatalog;
+let game: GameContent;
+let battleContent: BattleContent;
+
+class RecordingAudio implements AudioService {
+  unlocked = true;
+  readonly music: string[] = [];
+  readonly stingers: string[] = [];
+  readonly sfx: string[] = [];
+  readonly cries: string[] = [];
+  isSuspended(): boolean {
+    return false;
+  }
+  getMix(): { music: number; sfx: number; cries: number; muted: boolean } {
+    return { music: 0.7, sfx: 0.8, cries: 0.7, muted: false };
+  }
+  setMix(): void {}
+  async unlock(): Promise<void> {}
+  async suspend(): Promise<void> {}
+  async resume(): Promise<void> {}
+  async playMusic(assetId: string): Promise<void> {
+    this.music.push(assetId);
+  }
+  async stopMusic(): Promise<void> {}
+  currentMusicId(): string | null {
+    return this.music[this.music.length - 1] ?? null;
+  }
+  async playStinger(assetId: string): Promise<void> {
+    this.stingers.push(assetId);
+  }
+  async playSfx(assetId: string): Promise<void> {
+    this.sfx.push(assetId);
+  }
+  async playCry(formKey: string): Promise<void> {
+    this.cries.push(formKey);
+  }
+  async playAmbience(): Promise<void> {}
+  async stopAmbience(): Promise<void> {}
+  async preloadSfx(): Promise<void> {}
+  dispose(): void {}
+}
+
+beforeAll(async () => {
+  content = await loadProductionSaveContent();
+  const session = content.session;
+  [world, dialogue, services, quests, gyms, game, battleContent] =
+    await Promise.all([
+      loadWorldCatalog(session),
+      loadDialogueCatalog(session),
+      loadServiceCatalog(session),
+      loadQuestCatalog(session),
+      loadGymCatalog(session),
+      loadGameplayContent(session),
+      loadBattleContent(session),
+    ]);
+}, 180000);
+
+afterAll(cleanupTempDirs);
+
+async function until(predicate: () => boolean): Promise<void> {
+  for (let attempt = 0; attempt < 1000; attempt += 1) {
+    if (predicate()) return;
+    await new Promise((resolve) => setTimeout(resolve, 0));
+  }
+  throw new Error('The expected gym state was not reached.');
+}
+
+function createController(
+  memory: MemorySaveServiceHandle,
+  audio?: RecordingAudio,
+): AppController {
+  let counter = 0;
+  return createAppController({
+    save: memory.service,
+    catalog: content.catalog,
+    facts: content.facts,
+    clock: { now: () => new Date(FIXED_NOW) },
+    random: zeroRandom(),
+    ids: { next: (prefix) => `${prefix}-${++counter}` },
+    world,
+    dialogue,
+    services,
+    quests,
+    gyms,
+    game,
+    battleContent: async () => battleContent,
+    ...(audio === undefined ? {} : { audio }),
+  });
+}
+
+function baseCommittedSnapshot(): SaveSnapshotV1 {
+  const pool = starterPoolFacts(content.catalog);
+  const roll = rollStarterCandidates(
+    pool,
+    content.catalog.natureIds,
+    zeroRandom(),
+  );
+  const pending = createStarterPendingSnapshot({
+    facts: content.facts,
+    contentVersion: content.contentVersion,
+    playerName: 'Player',
+    starterRoll: roll,
+    savedAt: FIXED_NOW,
+  });
+  const candidate = roll.candidates.find(
+    (entry) => entry.speciesId === 'pidgey',
+  );
+  if (candidate === undefined) throw new Error('Pidgey is not rolled.');
+  const rival = rollRivalStarter(
+    pool,
+    candidate.speciesId,
+    content.catalog.natureIds,
+    zeroRandom(),
+  );
+  return commitStarterChoice(pending, {
+    candidate,
+    speciesFacts: content.catalog.factsById['pidgey']!,
+    nickname: null,
+    rivalStarter: rival,
+    instanceId: 'pokemon-starter',
+    savedAt: FIXED_NOW,
+    battleRules: content.catalog.battleRules,
+  });
+}
+
+function pidgeyAt(level: number, experience: number): PokemonInstance {
+  const facts = content.catalog.factsById['pidgey']!;
+  const starter = baseCommittedSnapshot().party.instances[0]!;
+  return {
+    ...starter,
+    level,
+    experience,
+    currentHp: maxHpAtLevel(
+      facts.baseStats.hp,
+      level,
+      content.catalog.battleRules.ivs,
+      content.catalog.battleRules.evs,
+    ),
+    moves: startingMoveIds(facts.learnsetEntries, level).map((moveId) => ({
+      moveId,
+      currentPp: battleContent.moves[moveId]!.pp,
+    })),
+  };
+}
+
+function fighterEevee(): PokemonInstance {
+  const facts = content.catalog.factsById['eevee']!;
+  const level = 60;
+  const base = createStarterInstance({
+    instanceId: 'fighter-eevee',
+    candidate: {
+      speciesId: 'eevee',
+      formKey: 'eevee',
+      abilityId: facts.standardAbilityIds[0]!,
+      nature: 'adamant',
+      gender: 'male',
+    },
+    facts,
+    nickname: null,
+    battleRules: content.catalog.battleRules,
+  });
+  return {
+    ...base,
+    level,
+    experience: experienceForLevel(facts.growthRate, level),
+    currentHp: maxHpAtLevel(
+      facts.baseStats.hp,
+      level,
+      content.catalog.battleRules.ivs,
+      content.catalog.battleRules.evs,
+    ),
+    moves: startingMoveIds(facts.learnsetEntries, level).map((moveId) => ({
+      moveId,
+      currentPp: battleContent.moves[moveId]!.pp,
+    })),
+  };
+}
+
+function victorySnapshot(): SaveSnapshotV1 {
+  const base = baseCommittedSnapshot();
+  const facts = content.catalog.factsById['pidgey']!;
+  const starter = {
+    ...pidgeyAt(5, experienceForLevel(facts.growthRate, 6) - 1),
+  };
+  return replaceSaveBody(base, {
+    party: { instances: [fighterEevee(), starter] },
+    dexRecords: base.dexRecords.map((record) =>
+      record.speciesId === 'eevee'
+        ? { ...record, seen: true, caught: true }
+        : record,
+    ),
+    bag: {
+      ...base.bag,
+      items: [{ itemId: 'poke-ball', quantity: 1 }],
+    },
+    location: GYM_LOCATION,
+    lastHealingPoint: GYM_LOCATION,
+  });
+}
+
+function defeatSnapshot(): SaveSnapshotV1 {
+  const base = baseCommittedSnapshot();
+  const facts = content.catalog.factsById['pidgey']!;
+  return replaceSaveBody(base, {
+    party: {
+      instances: [
+        pidgeyAt(2, experienceForLevel(facts.growthRate, 2)),
+      ],
+    },
+    location: GYM_LOCATION,
+    lastHealingPoint: GYM_LOCATION,
+  });
+}
+
+function seedMemory(
+  snapshot: SaveSnapshotV1,
+): MemorySaveServiceHandle {
+  const memory = createMemorySaveService({
+    validate: (candidate) =>
+      validateSaveSnapshot(candidate, content.facts),
+  });
+  memory.stored.set('slot-1', [{ id: 'seed', snapshot }]);
+  return memory;
+}
+
+async function startInGym(
+  controller: AppController,
+): Promise<void> {
+  await controller.ready;
+  controller.dispatch({ type: 'title.openSaveList' });
+  controller.dispatch({ type: 'slot.continue', slotId: 'slot-1' });
+  await until(() => {
+    const state = controller.store.getState();
+    return (
+      state.phase === 'overworld' &&
+      state.world?.mapId === 'marlow-gym' &&
+      !state.busy
+    );
+  });
+}
+
+function transitionTiles(map: RuntimeMapRecord): Set<string> {
+  const tiles = new Set<string>();
+  for (const object of map.objects) {
+    if (object.kind !== 'transition') continue;
+    for (let x = object.x / map.tileWidth; x < (object.x + object.width) / map.tileWidth; x += 1) {
+      for (let y = object.y / map.tileHeight; y < (object.y + object.height) / map.tileHeight; y += 1) {
+        tiles.add(`${x},${y}`);
+      }
+    }
+  }
+  return tiles;
+}
+
+function pathToTile(
+  map: RuntimeMapRecord,
+  from: { tileX: number; tileY: number },
+  targetX: number,
+  targetY: number,
+): MapDirection[] | null {
+  const blockedTriggers = transitionTiles(map);
+  const key = (x: number, y: number): string => `${x},${y}`;
+  const queue: Array<{ x: number; y: number; path: MapDirection[] }> = [
+    { x: from.tileX, y: from.tileY, path: [] },
+  ];
+  const seen = new Set<string>([key(from.tileX, from.tileY)]);
+  const offsets: Record<MapDirection, { dx: number; dy: number }> = {
+    up: { dx: 0, dy: -1 },
+    down: { dx: 0, dy: 1 },
+    left: { dx: -1, dy: 0 },
+    right: { dx: 1, dy: 0 },
+  };
+  while (queue.length > 0) {
+    const node = queue.shift()!;
+    if (node.x === targetX && node.y === targetY) return node.path;
+    for (const direction of ['up', 'down', 'left', 'right'] as const) {
+      const offset = offsets[direction];
+      const x = node.x + offset.dx;
+      const y = node.y + offset.dy;
+      const id = key(x, y);
+      if (seen.has(id)) continue;
+      if (id !== key(targetX, targetY) && blockedTriggers.has(id)) continue;
+      if (x < 0 || y < 0 || x >= map.width || y >= map.height) continue;
+      if (isTileBlocked(map, x, y)) continue;
+      seen.add(id);
+      queue.push({ x, y, path: [...node.path, direction] });
+    }
+  }
+  return null;
+}
+
+async function walk(
+  controller: AppController,
+  path: readonly MapDirection[],
+): Promise<void> {
+  for (const direction of path) {
+    controller.dispatch({ type: 'world.step', direction });
+    await until(() => !controller.store.getState().busy);
+  }
+}
+
+async function standBeforeMarlow(controller: AppController): Promise<void> {
+  const state = controller.store.getState();
+  if (state.world === null) throw new Error('The world is not active.');
+  const map = state.world.map;
+  const marlow = map.objects.find(
+    (object) => object.kind === 'npc' && object.id === 'marlow',
+  );
+  if (marlow === undefined) throw new Error('Marlow is not in the gym.');
+  const tileX = marlow.x / map.tileWidth;
+  const tileY = marlow.y / map.tileHeight;
+  for (const direction of ['up', 'down', 'left', 'right'] as const) {
+    const offset = {
+      up: { dx: 0, dy: -1 },
+      down: { dx: 0, dy: 1 },
+      left: { dx: -1, dy: 0 },
+      right: { dx: 1, dy: 0 },
+    }[direction];
+    const candidateX = tileX - offset.dx;
+    const candidateY = tileY - offset.dy;
+    const path = pathToTile(
+      map,
+      state.world.player,
+      candidateX,
+      candidateY,
+    );
+    if (path === null) continue;
+    await walk(controller, path);
+    controller.dispatch({ type: 'world.step', direction });
+    await until(() => !controller.store.getState().busy);
+    return;
+  }
+  throw new Error('No walkable tile adjacent to Marlow.');
+}
+
+async function advanceDialogue(controller: AppController): Promise<void> {
+  for (let guard = 0; guard < 20; guard += 1) {
+    if (controller.store.getState().dialogue === null) return;
+    controller.dispatch({ type: 'dialogue.advance' });
+  }
+  throw new Error('The dialogue did not finish.');
+}
+
+/**
+ * Close the accepted post-battle GBA panels (progress lines, then any queued
+ * evolution offers) before the overworld accepts another interaction.
+ */
+async function finishPostBattlePanels(
+  controller: AppController,
+): Promise<void> {
+  for (let guard = 0; guard < 50; guard += 1) {
+    const state = controller.store.getState();
+    if (state.progressBox !== null) {
+      controller.dispatch({ type: 'progress.advance' });
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      continue;
+    }
+    if (state.evolution !== null) {
+      if (state.evolution.scene !== null) {
+        throw new Error('Unexpected evolution scene in the gym flow test.');
+      }
+      controller.dispatch({ type: 'evolution.cancel' });
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      continue;
+    }
+    return;
+  }
+  throw new Error('The post-battle panels did not close.');
+}
+
+async function startGymBattle(
+  controller: AppController,
+): Promise<void> {
+  await standBeforeMarlow(controller);
+  controller.dispatch({ type: 'world.interact' });
+  await until(() => controller.store.getState().dialogue !== null);
+  const pre = controller.store.getState();
+  expect(pre.dialogue?.scriptId).toBe('marlow-talk-script');
+  expect(pre.dialogue?.variantId).toBeNull();
+  await advanceDialogue(controller);
+  await until(() => controller.store.getState().battle !== null);
+}
+
+function chosenAttack(active: {
+  readonly moves: readonly { readonly moveId: string; readonly pp: number }[];
+}): string | null {
+  const candidates = active.moves
+    .filter((slot) => slot.pp > 0)
+    .map((slot) => ({
+      slot,
+      move: battleContent.moves[slot.moveId],
+    }))
+    .filter(
+      ({ move }) =>
+        move !== undefined &&
+        move.category !== 'status' &&
+        (move.basePower ?? 0) > 0 &&
+        move.effect.kind !== 'bespoke',
+    )
+    .sort(
+      (left, right) =>
+        (right.move?.basePower ?? 0) - (left.move?.basePower ?? 0),
+    );
+  return (
+    candidates[0]?.slot.moveId ??
+    active.moves.find((slot) => slot.pp > 0)?.moveId ??
+    null
+  );
+}
+
+async function fightToEnd(
+  controller: AppController,
+): Promise<{ readonly shiftSeen: boolean }> {
+  let shiftSeen = false;
+  for (let guard = 0; guard < 300; guard += 1) {
+    await until(() => !controller.store.getState().busy);
+    const state = controller.store.getState();
+    const battle = state.battle;
+    if (battle === null) return { shiftSeen };
+    if (battle.reward?.pendingMoveLearn !== null && battle.reward !== null) {
+      const pending = battle.reward.pendingMoveLearn;
+      controller.dispatch({
+        type: 'battle.resolveMoveLearn',
+        action: 'decline',
+      });
+      await until(() => {
+        const next = controller.store.getState().battle;
+        return (
+          next === null ||
+          next.finished ||
+          next.reward?.pendingMoveLearn !== pending
+        );
+      });
+      continue;
+    }
+    if (battle.state.outcome !== null || battle.finished) {
+      await until(() => {
+        const next = controller.store.getState().battle;
+        return next === null || next.finished;
+      });
+      return { shiftSeen };
+    }
+    if (battle.state.phase === 'shift-prompt') {
+      shiftSeen = true;
+      controller.dispatch({ type: 'battle.shift', accept: false });
+      await until(() => !controller.store.getState().busy);
+      continue;
+    }
+    if (battle.state.phase === 'replacement') {
+      const activeIndex = battle.state.player.activeIndex;
+      const bench = battle.state.player.party.findIndex(
+        (combatant, index) => index !== activeIndex && !combatant.fainted,
+      );
+      if (bench < 0) return { shiftSeen };
+      controller.dispatch({ type: 'battle.switch', partyIndex: bench });
+      await until(() => !controller.store.getState().busy);
+      continue;
+    }
+    if (battle.state.phase !== 'active') {
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      continue;
+    }
+    const active =
+      battle.state.player.party[battle.state.player.activeIndex];
+    if (active === undefined) throw new Error('No active player Pokémon.');
+    const moveId = chosenAttack(active);
+    if (moveId === null) throw new Error('The player has no usable move.');
+    controller.dispatch({ type: 'battle.useMove', moveId });
+    await until(() => !controller.store.getState().busy);
+  }
+  throw new Error('The gym battle did not finish.');
+}
+
+function newestStored(memory: MemorySaveServiceHandle): SaveSnapshotV1 {
+  const stored = memory.stored.get('slot-1')?.[0]?.snapshot;
+  if (stored === undefined) throw new Error('No stored snapshot.');
+  return stored;
+}
+
+describe('trainer battle construction', () => {
+  it('builds a trainer init from the authored roster, held items, and Boss plan', async () => {
+    const gym = await content.session.getGym('gym-hearthplain');
+    const init = buildTrainerBattleInit({
+      battleId: 'battle-1',
+      save: victorySnapshot(),
+      gym,
+      game,
+      content: battleContent,
+    });
+    expect(init).not.toBeNull();
+    expect(init).toMatchObject({
+      kind: 'trainer',
+      style: 'shift',
+      ai: { tier: 'boss' },
+    });
+    expect(init!.ai?.plan).toEqual(gym.ai.plan);
+    expect(init!.opponent.trainerName).toBe('Marlow');
+    expect(init!.opponent.trainerKind).toBe('gym');
+    expect(
+      init!.opponent.party.map((member) => ({
+        speciesId: member.speciesId,
+        formKey: member.formKey,
+        level: member.level,
+        abilityId: member.abilityId,
+        natureId: member.natureId,
+        heldItemId: member.heldItemId,
+        moves: member.moves.map((move) => move.moveId),
+      })),
+    ).toEqual([
+      {
+        speciesId: 'lillipup',
+        formKey: 'lillipup',
+        level: 10,
+        abilityId: 'vital-spirit',
+        natureId: 'adamant',
+        heldItemId: 'oran-berry',
+        moves: ['tackle', 'leer', 'bite', 'work-up'],
+      },
+      {
+        speciesId: 'wooloo',
+        formKey: 'wooloo',
+        level: 10,
+        abilityId: 'fluffy',
+        natureId: 'impish',
+        heldItemId: 'oran-berry',
+        moves: ['tackle', 'growl', 'defense-curl', 'copycat'],
+      },
+      {
+        speciesId: 'eevee',
+        formKey: 'eevee',
+        level: 10,
+        abilityId: 'adaptability',
+        natureId: 'jolly',
+        heldItemId: 'silk-scarf',
+        moves: ['tackle', 'growl', 'sand-attack', 'quick-attack'],
+      },
+    ]);
+  });
+
+  it('awards a badge once and round-trips the save through validation', () => {
+    const base = baseCommittedSnapshot();
+    const once = awardBadge(base, 'hearthplain-badge');
+    expect(once.progress.badges).toEqual(['hearthplain-badge']);
+    expect(awardBadge(once, 'hearthplain-badge')).toBe(once);
+    expect(validateSaveSnapshot(once, content.facts)).toEqual([]);
+  });
+});
+
+describe('Marlow gym battle flow', () => {
+  it('enters the gym through the Starter Town marlow-gym site transition', async () => {
+    const snapshot = replaceSaveBody(victorySnapshot(), {
+      location: {
+        zoneId: 'hearthplain',
+        subAreaId: 'starter-town',
+        anchorId: 'starter-town-gym-door',
+      },
+    });
+    const controller = createController(seedMemory(snapshot));
+    await controller.ready;
+    controller.dispatch({ type: 'title.openSaveList' });
+    controller.dispatch({ type: 'slot.continue', slotId: 'slot-1' });
+    await until(() => {
+      const state = controller.store.getState();
+      return (
+        state.phase === 'overworld' &&
+        state.world?.mapId === 'starter-town' &&
+        !state.busy
+      );
+    });
+    controller.dispatch({ type: 'world.step', direction: 'down' });
+    await until(() => !controller.store.getState().busy);
+    controller.dispatch({ type: 'world.step', direction: 'up' });
+    await until(() => {
+      const state = controller.store.getState();
+      return (
+        state.world?.mapId === 'marlow-gym' &&
+        state.world.subAreaId === 'marlow-gym' &&
+        !state.busy
+      );
+    });
+    expect(controller.store.getState().world?.anchorId).toBe('gym-entry');
+    controller.dispose();
+  });
+
+  it('plays Marlow, wins with Boss AI, pays ₽1,000, awards the badge once, and survives reload', async () => {
+    const memory = seedMemory(victorySnapshot());
+    const audio = new RecordingAudio();
+    const controller = createController(memory, audio);
+    await startInGym(controller);
+    const loaded = controller.store.getState();
+    expect(loaded.save?.location).toEqual(GYM_LOCATION);
+    expect(loaded.save?.player.money).toBe(3000);
+    expect(loaded.save?.progress.badges).toEqual([]);
+
+    await startGymBattle(controller);
+    let state = controller.store.getState();
+    const battle = state.battle;
+    expect(battle).not.toBeNull();
+    expect(battle!.kind).toBe('trainer');
+    expect(battle!.spawnId).toBeNull();
+    expect(state.blockers).toContain('battle');
+    expect(battle!.state.opponent.trainerName).toBe('Marlow');
+    expect(battle!.state.opponent.trainerKind).toBe('gym');
+    expect(battle!.state.ai.tier).toBe('boss');
+    expect(battle!.state.ai.plan).toEqual({
+      lookahead: true,
+      openingMoveId: 'work-up',
+      preferredMoveIds: ['bite', 'quick-attack', 'tackle'],
+    });
+    expect(battle!.beats.map((beat) => beat.kind)).toContain('trainer-intro');
+    expect(
+      battle!.beats.find((beat) => beat.kind === 'trainer-intro')?.message,
+    ).toBe('Marlow wants to battle!');
+    expect(audio.music).toContain('music:battle-trainer');
+
+    // Run and capture are refused in a trainer battle.
+    const beforeRefusals = controller.store.getState();
+    controller.dispatch({ type: 'battle.run' });
+    controller.dispatch({ type: 'battle.throwBall', ballId: 'poke-ball' });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    state = controller.store.getState();
+    expect(state.busy).toBe(false);
+    expect(state.battle?.battleId).toBe(beforeRefusals.battle?.battleId);
+    expect(state.battle?.state.phase).toBe('active');
+    expect(
+      state.save?.bag.items.find((stack) => stack.itemId === 'poke-ball')
+        ?.quantity,
+    ).toBe(1);
+
+    const { shiftSeen } = await fightToEnd(controller);
+    expect(shiftSeen).toBe(true);
+    await until(
+      () => controller.store.getState().battle?.finished === true,
+    );
+    state = controller.store.getState();
+    expect(state.battle!.state.outcome?.kind).toBe('victory');
+    expect(state.battle!.state.outcome?.prizeMoney).toBe(1000);
+    expect(state.battle!.reward?.pendingMoveLearn).toBeNull();
+    expect(
+      state.battle!.reward?.lines.some(
+        (line) =>
+          line.kind === 'level-up' && line.instanceId === 'pokemon-starter',
+      ),
+    ).toBe(true);
+
+    // ₽1,000 at 50 x highest level 10 x 2 for the gym, and the badge once.
+    expect(state.save?.player.money).toBe(4000);
+    expect(state.save?.progress.badges).toEqual(['hearthplain-badge']);
+    // Exp. Share levels the starter from just below Lv. 6 to Lv. 9 and it
+    // learns Gust at Lv. 9 with the room available.
+    const starter = state.save!.party.instances.find(
+      (instance) => instance.id === 'pokemon-starter',
+    );
+    expect(starter?.level).toBe(9);
+    expect(starter?.moves.map((move) => move.moveId)).toContain('gust');
+    expect(validateSaveSnapshot(state.save!, content.facts)).toEqual([]);
+    const stored = newestStored(memory);
+    expect(stored.progress.badges).toEqual(['hearthplain-badge']);
+    expect(stored.player.money).toBe(4000);
+    expect(
+      stored.party.instances.find(
+        (instance) => instance.id === 'pokemon-starter',
+      )?.level,
+    ).toBe(9);
+
+    controller.dispatch({ type: 'battle.end' });
+    await until(() => controller.store.getState().battle === null);
+    await finishPostBattlePanels(controller);
+    // Talking again shows the badge-conditioned post-battle lines and never
+    // starts a rematch.
+    controller.dispatch({ type: 'world.interact' });
+    await until(() => controller.store.getState().dialogue !== null);
+    const post = controller.store.getState();
+    expect(post.dialogue?.variantId).toBe('after-badge');
+    await advanceDialogue(controller);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(controller.store.getState().battle).toBeNull();
+    controller.dispose();
+
+    const reloaded = createController(memory);
+    await startInGym(reloaded);
+    state = reloaded.store.getState();
+    expect(state.save?.progress.badges).toEqual(['hearthplain-badge']);
+    expect(state.save?.player.money).toBe(4000);
+    expect(
+      state.save!.party.instances.find(
+        (instance) => instance.id === 'pokemon-starter',
+      )?.level,
+    ).toBe(9);
+    // After reload the badge still gates the battle: facing Marlow shows the
+    // post-battle line instead of restarting the gym.
+    reloaded.dispatch({ type: 'world.step', direction: 'up' });
+    await until(() => !reloaded.store.getState().busy);
+    reloaded.dispatch({ type: 'world.interact' });
+    await until(() => reloaded.store.getState().dialogue !== null);
+    expect(reloaded.store.getState().dialogue?.variantId).toBe('after-badge');
+    await advanceDialogue(reloaded);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(reloaded.store.getState().battle).toBeNull();
+    reloaded.dispose();
+  });
+
+  it('commits a defeat, whiteouts to the last healing point, and allows a retry', async () => {
+    const memory = seedMemory(defeatSnapshot());
+    const controller = createController(memory, new RecordingAudio());
+    await startInGym(controller);
+    await startGymBattle(controller);
+
+    await fightToEnd(controller);
+    await until(() => {
+      const state = controller.store.getState();
+      return (
+        state.battle?.finished === true &&
+        state.notice?.code === 'notice.whiteout' &&
+        state.world?.anchorId === GYM_LOCATION.anchorId &&
+        !state.busy
+      );
+    });
+    let state = controller.store.getState();
+    expect(state.battle!.state.outcome?.kind).toBe('defeat');
+    expect(state.battle!.state.outcome?.prizeMoney).toBe(0);
+    expect(state.save?.progress.badges).toEqual([]);
+    expect(state.save?.player.money).toBe(3000);
+    expect(state.save?.location).toEqual(GYM_LOCATION);
+    expect(state.save?.lastHealingPoint).toEqual(GYM_LOCATION);
+    const retryParty = state.save!.party.instances[0]!;
+    expect(retryParty.currentHp).toBeGreaterThan(0);
+    expect(retryParty.status).toBe('none');
+
+    controller.dispatch({ type: 'battle.end' });
+    await until(() => controller.store.getState().battle === null);
+    // The badge is still unawarded, so the same leader can be challenged again.
+    await startGymBattle(controller);
+    state = controller.store.getState();
+    expect(state.battle?.kind).toBe('trainer');
+    expect(state.battle?.state.opponent.trainerName).toBe('Marlow');
+    expect(state.save?.progress.badges).toEqual([]);
+    controller.dispose();
+  });
+});

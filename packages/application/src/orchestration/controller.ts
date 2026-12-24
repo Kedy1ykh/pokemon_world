@@ -3,6 +3,7 @@ import {
   computePostBattleEvolutionOffers,
   createBattle,
   encounterNodesFromMap,
+  hasBadge,
   interactionLabel,
   playerStartSpawn,
   positionAnchorId,
@@ -52,7 +53,11 @@ import {
   type BattleRewardSession,
   type GameplaySaveHost,
 } from '../gameplay';
-import { battleActionOptions, buildWildBattleInit } from '../battle/init';
+import {
+  battleActionOptions,
+  buildTrainerBattleInit,
+  buildWildBattleInit,
+} from '../battle/init';
 import { buildBattleBeats } from '../battle/presentation';
 import type { MoveLearnDecision } from '@pokeworld/core';
 import type { AppCommand, AppEffect } from '../commands/commands';
@@ -98,6 +103,7 @@ import {
   serviceTargetFor,
   type ServiceCatalog,
 } from '../world/services';
+import { findGymAt, type GymCatalog } from '../world/gyms';
 
 export interface AutosaveOptions {
   readonly debounceMs?: number;
@@ -139,6 +145,8 @@ export interface CreateAppControllerOptions {
   readonly battleContent?: () => Promise<BattleContent>;
   /** Authored field services: shops and field tasks. */
   readonly services?: ServiceCatalog;
+  /** Authored gym battles: fixed rosters, Boss plans, and badges. */
+  readonly gyms?: GymCatalog;
   /** Authored quest family: definitions, flags, and exclusive groups. */
   readonly quests?: QuestCatalog;
   /** The device audio port; settings changes are applied here. */
@@ -202,6 +210,7 @@ export function createAppController(
     onDialogueStage,
     game,
     services,
+    gyms,
     quests,
   } = options;
   const commandStore = createCommandStore<AppState, AppCommand, AppEffect>(
@@ -225,7 +234,8 @@ export function createAppController(
   interface BattleRuntime {
     readonly content: BattleContent;
     readonly rng: ReturnType<typeof seededPrng>;
-    readonly spawn: ActiveSpawn;
+    readonly spawn: ActiveSpawn | null;
+    readonly gymId: string | null;
     readonly kind: BattleKind;
     readonly battleId: string;
     outcome: BattleOutcome | null;
@@ -334,6 +344,7 @@ export function createAppController(
         content,
         rng,
         spawn,
+        gymId: null,
         kind: init.kind,
         battleId,
         outcome: null,
@@ -347,6 +358,98 @@ export function createAppController(
         spawnId: spawn.spawnId,
         opponentSpeciesId: spawn.speciesId,
         opponentFormKey: spawn.formKey,
+        state: created.state,
+        beats: buildBattleBeats(created.events, {
+          state: created.state,
+          content,
+          reducedMotion:
+            store.getState().deviceSettings.dialogue.reducedMotion,
+        }),
+      });
+      try {
+        void options.audio?.playMusic(battleCueFor(init.kind));
+      } catch {
+        // Audio is best-effort; the battle still runs.
+      }
+    } catch {
+      failBattle();
+    }
+  }
+
+  /** Start one authored trainer battle from a gym interaction. */
+  async function startGymBattle(gymId: string): Promise<void> {
+    const state = store.getState();
+    if (
+      state.battle !== null ||
+      state.save === null ||
+      state.world === null ||
+      game === undefined ||
+      gyms === undefined
+    ) {
+      failBattle();
+      return;
+    }
+    const gym = gyms.gyms[gymId];
+    if (gym === undefined) {
+      failBattle();
+      return;
+    }
+    try {
+      const content = await getBattleContent();
+      const latest = store.getState();
+      if (
+        latest.save === null ||
+        latest.world === null ||
+        latest.battle !== null ||
+        latest.dialogue !== null
+      ) {
+        failBattle();
+        return;
+      }
+      // A badge already earned means there is no rematch in the slice.
+      if (hasBadge(latest.save, gym.badgeId)) return;
+      const battleId = ids.next('battle');
+      const init = buildTrainerBattleInit({
+        battleId,
+        save: latest.save,
+        gym,
+        game,
+        content,
+      });
+      if (init === null) {
+        failBattle();
+        return;
+      }
+      markObservedSpecies(
+        host,
+        gym.roster.map((member) => member.speciesId),
+      );
+      const rng = seededPrng(battleSeed());
+      const created = createBattle(init, content, rng);
+      const activeOpponent =
+        created.state.opponent.party[created.state.opponent.activeIndex];
+      if (activeOpponent === undefined) {
+        failBattle();
+        return;
+      }
+      battleRuntime = {
+        content,
+        rng,
+        spawn: null,
+        gymId: gym.id,
+        kind: init.kind,
+        battleId,
+        outcome: null,
+        rewardSession: null,
+        evolutionContext: {},
+      };
+      dispatch({
+        type: 'internal.battleStarted',
+        battleId,
+        kind: init.kind,
+        spawnId: null,
+        opponentSpeciesId: activeOpponent.speciesId,
+        opponentFormKey: activeOpponent.formKey,
         state: created.state,
         beats: buildBattleBeats(created.events, {
           state: created.state,
@@ -421,6 +524,8 @@ export function createAppController(
     const state = store.getState();
     const zone =
       state.world === null ? undefined : worldCatalog?.zonesById[state.world.zoneId];
+    const gym =
+      runtime.gymId === null ? undefined : gyms?.gyms[runtime.gymId];
     const evolutionContext: EvolutionContext = {
       zoneId: state.world?.zoneId ?? state.save?.location?.zoneId ?? null,
       ...(state.save === null
@@ -444,6 +549,9 @@ export function createAppController(
         ? {}
         : { captureInstanceId: ids.next('pokemon') }),
       nickname: null,
+      ...(outcome.kind === 'victory' && gym !== undefined
+        ? { badgeIds: [gym.badgeId] }
+        : {}),
       evolutionContext,
     });
     runtime.rewardSession = session;
@@ -1025,7 +1133,21 @@ export function createAppController(
       }
       let scriptId = matched.scriptId;
       let autosaveTrigger: AutosaveTrigger | undefined;
-      if (matched.handlerId !== undefined) {
+      let battleGymId: string | undefined;
+      if (matched.handlerId === 'world.gym') {
+        if (gyms === undefined) {
+          dispatch({ type: 'internal.interactionUnavailable' });
+          return;
+        }
+        const gym = findGymAt(gyms, target);
+        if (gym === null) {
+          dispatch({ type: 'internal.interactionUnavailable' });
+          return;
+        }
+        // After the badge is earned the badge-conditioned script shows the
+        // post-battle lines; there is no rematch in the slice.
+        if (!hasBadge(snapshot, gym.badgeId)) battleGymId = gym.id;
+      } else if (matched.handlerId !== undefined) {
         if (matched.handlerId !== 'world.field-task' || services === undefined) {
           dispatch({ type: 'internal.interactionUnavailable' });
           return;
@@ -1072,7 +1194,12 @@ export function createAppController(
           castNames,
           handoffLocation: null,
           ...(autosaveTrigger === undefined ? {} : { autosaveTrigger }),
+          ...(battleGymId === undefined ? {} : { battleGymId }),
         });
+        return;
+      }
+      if (battleGymId !== undefined) {
+        await startGymBattle(battleGymId);
         return;
       }
       if (autosaveTrigger !== undefined) autosave.trigger(autosaveTrigger);
@@ -1386,6 +1513,9 @@ export function createAppController(
         case 'battle.start':
           await startBattle(effect.spawnId);
           return;
+        case 'battle.startGym':
+          await startGymBattle(effect.gymId);
+          return;
         case 'battle.act':
           actBattle(effect.action);
           return;
@@ -1509,6 +1639,9 @@ export function createAppController(
         case 'audio.setMix':
           return;
         case 'battle.start':
+          failBattle();
+          return;
+        case 'battle.startGym':
           failBattle();
           return;
         case 'battle.act':
