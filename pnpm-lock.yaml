@@ -267,6 +267,9 @@ importers:
 
   packages/adapters:
     dependencies:
+      '@pokeworld/application':
+        specifier: workspace:*
+        version: link:../application
       '@pokeworld/core':
         specifier: workspace:*
         version: link:../core

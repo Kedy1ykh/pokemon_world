@@ -378,6 +378,7 @@ describe('production moves bundle and loader', () => {
     const manifest = readJson<ContentManifest>(path.join(outDir, 'manifest.json'));
     expect(manifest.families.map((family) => family.id)).toEqual([
       'abilities',
+      'assets',
       'battle-rules',
       'cast',
       'dialogue',

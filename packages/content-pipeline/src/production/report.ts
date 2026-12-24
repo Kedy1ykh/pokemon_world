@@ -80,6 +80,7 @@ export interface ProductionCounts {
   sliceHandlersUndeclared?: number;
   sliceHandlersUnimplemented?: number;
   slicePendingRoots?: number;
+  assets?: number;
 }
 
 export interface ProductionReport extends ValidationReport {

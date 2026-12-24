@@ -1,4 +1,5 @@
 export { canonicalJson } from './canonical-json';
+export * from './assets';
 export {
   HANDLER_KINDS,
   HANDLER_MILESTONES,

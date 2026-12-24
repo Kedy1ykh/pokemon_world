@@ -1,9 +1,10 @@
 import { existsSync, readdirSync } from 'node:fs';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { z } from 'zod';
 import {
   ABILITY_FAMILY_ID,
+  ASSETS_FAMILY_ID,
   BASE_TABLE_FAMILY_IDS,
   BATTLE_RULES_ID,
   CONTENT_FORMAT_VERSION,
@@ -36,6 +37,7 @@ import {
   ZONE_APPEARANCE_FAMILY_ID,
   ZONE_FAMILY_ID,
   abilityRecordSchema,
+  assetEntrySchema,
   battleRulesSchema,
   buildValidationReport,
   canonicalEvolutionGraphRecordSchema,
@@ -157,6 +159,11 @@ import {
   type QuestReferenceCatalog,
 } from './quests';
 import { validateLimitFacts } from './limits';
+import {
+  loadAssetContent,
+  renderAssetCredits,
+  renderOflNotices,
+} from './assets';
 import { validateStarterFacts } from './starters';
 import { deriveSliceCoverage } from './sliceCoverage';
 import {
@@ -3667,6 +3674,7 @@ function validateMergedRecordShapes(
 
 export interface ProductionContentOptions {
   questsDir?: string;
+  assetsDir?: string;
   handlerRegistry?: readonly QuestHandlerDeclaration[];
   references?: QuestReferenceCatalog;
   expectations?: QuestCorpusExpectations;
@@ -4031,6 +4039,14 @@ function loadProductionContent(
     counts.sliceHandlersUndeclared = sliceCounts.handlersUndeclared;
     counts.sliceHandlersUnimplemented = sliceCounts.handlersUnimplemented;
     counts.slicePendingRoots = sliceCounts.pendingRoots;
+  }
+
+  const assetsDir =
+    options.assetsDir ?? path.join(path.dirname(contentDir), 'assets');
+  const assets = loadAssetContent(assetsDir, families, issues);
+  counts.assets = assets.count;
+  if (assets.family !== null) {
+    families.set(ASSETS_FAMILY_ID, assets.family);
   }
 
   return {
@@ -4617,6 +4633,14 @@ function planContentBundle(
   const files = new Map<string, string>();
   files.set('manifest.json', canonicalJson(manifest));
   for (const [name, content] of chunkFiles) files.set(name, content);
+  const assetsFamily = runtimeFamilies.get(ASSETS_FAMILY_ID);
+  if (assetsFamily !== undefined) {
+    const entries = Object.values(assetsFamily.records).map((record) =>
+      assetEntrySchema.parse(record),
+    );
+    files.set('ASSETS.md', renderAssetCredits(entries));
+    files.set('OFL-NOTICES.md', renderOflNotices(entries));
+  }
   return { plan: { manifest, files, contentVersion }, issues };
 }
 
@@ -4669,6 +4693,21 @@ export async function runProductionContentBuild(
     const absolutePath = path.join(outDir, relativePath);
     await mkdir(path.dirname(absolutePath), { recursive: true });
     await writeFile(absolutePath, content, 'utf8');
+  }
+  const assetFamily = loaded.families.get(ASSETS_FAMILY_ID);
+  if (assetFamily !== undefined) {
+    const assetsDir = path.resolve(
+      options.assetsDir ?? path.join(path.dirname(contentDirInput), 'assets'),
+    );
+    const assetFiles = new Set<string>();
+    for (const record of Object.values(assetFamily.records)) {
+      assetFiles.add(assetEntrySchema.parse(record).file);
+    }
+    for (const assetFile of [...assetFiles].sort(compareRecordIds)) {
+      const destination = path.join(outDir, 'assets', assetFile);
+      await mkdir(path.dirname(destination), { recursive: true });
+      await copyFile(path.join(assetsDir, 'files', assetFile), destination);
+    }
   }
   return productionReport([], loaded.counts, planned.plan.contentVersion);
 }
