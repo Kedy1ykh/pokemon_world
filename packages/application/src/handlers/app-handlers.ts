@@ -44,6 +44,7 @@ import {
   type DialogueCursor,
   type DisplayNameIssue,
   type Effect,
+  type EvolutionOffer,
   type GameContent,
   type LocationState,
   type QuestAdvanceEvent,
@@ -66,6 +67,8 @@ import {
 import type {
   AppScreen,
   AppState,
+  EvolutionRuntimeState,
+  EvolutionSceneState,
   MenuBlocker,
   MenuScreen,
   PendingWrite,
@@ -117,6 +120,8 @@ function toTitle(state: AppState): AppState {
     menuReturnFocus: null,
     blockers: [],
     pendingEvolution: null,
+    evolution: null,
+    progressBox: null,
     exitAfterSave: false,
   };
 }
@@ -170,6 +175,142 @@ function withBattleBlocker(state: AppState): readonly MenuBlocker[] {
 
 function withoutBattleBlocker(state: AppState): readonly MenuBlocker[] {
   return state.blockers.filter((blocker) => blocker !== 'battle');
+}
+
+function withScriptedBlocker(state: AppState): readonly MenuBlocker[] {
+  return state.blockers.includes('scripted')
+    ? state.blockers
+    : [...state.blockers, 'scripted'];
+}
+
+function withoutScriptedBlocker(state: AppState): readonly MenuBlocker[] {
+  return state.blockers.filter((blocker) => blocker !== 'scripted');
+}
+
+function defaultEvolutionSelection(offer: EvolutionOffer | undefined): string | null {
+  return offer?.options.find((option) => !option.disabled)?.outcomeId ?? null;
+}
+
+function startEvolution(
+  state: AppState,
+  offers: readonly EvolutionOffer[],
+): AppState {
+  return {
+    ...state,
+    pendingEvolution: null,
+    evolution: {
+      offers,
+      index: 0,
+      selectedOutcomeId: defaultEvolutionSelection(offers[0]),
+      scene: null,
+      refusal: null,
+    },
+    blockers: withScriptedBlocker(state),
+  };
+}
+
+/**
+ * Begin the queued evolution check once the battle and any post-battle GBA
+ * lines have closed. A whiteout check waits for its deferred offers, and an
+ * all-disabled check is already silent.
+ */
+function maybeStartEvolution(state: AppState): AppState {
+  if (
+    state.battle !== null ||
+    state.progressBox !== null ||
+    state.evolution !== null
+  ) {
+    return state;
+  }
+  const pending = state.pendingEvolution;
+  if (
+    pending === null ||
+    pending.afterWhiteout ||
+    pending.offers.length === 0
+  ) {
+    return {
+      ...state,
+      pendingEvolution: pending?.afterWhiteout === true ? pending : null,
+      blockers: withoutScriptedBlocker(state),
+    };
+  }
+  return startEvolution(state, pending.offers);
+}
+
+function afterEvolutionOffer(
+  state: AppState,
+  evolution: EvolutionRuntimeState,
+  effects: readonly AppEffect[],
+): CommandOutcome {
+  const nextIndex = evolution.index + 1;
+  if (nextIndex < evolution.offers.length) {
+    const nextOffer = evolution.offers[nextIndex]!;
+    return {
+      state: {
+        ...state,
+        pendingEvolution: null,
+        evolution: {
+          offers: evolution.offers,
+          index: nextIndex,
+          selectedOutcomeId: defaultEvolutionSelection(nextOffer),
+          scene: null,
+          refusal: null,
+        },
+      },
+      effects,
+    };
+  }
+  return {
+    state: {
+      ...state,
+      pendingEvolution: null,
+      evolution: null,
+      blockers: withoutScriptedBlocker(state),
+    },
+    effects,
+  };
+}
+
+function finishEvolutionScene(
+  state: AppState,
+  evolution: EvolutionRuntimeState,
+  scene: EvolutionSceneState,
+): CommandOutcome {
+  const effects: readonly AppEffect[] = scene.uniqueSlotFilled
+    ? [{ type: 'audio.playStinger', assetId: 'stinger:acquisition' }]
+    : [];
+  return afterEvolutionOffer(state, evolution, effects);
+}
+
+function revealEvolution(
+  state: AppState,
+  evolution: EvolutionRuntimeState,
+  scene: EvolutionSceneState,
+): CommandOutcome {
+  if (scene.revealRequested) return IDLE(state);
+  const nextScene: EvolutionSceneState = {
+    ...scene,
+    beat: 3,
+    revealRequested: true,
+  };
+  return {
+    state: {
+      ...state,
+      evolution: { ...evolution, scene: nextScene },
+      messageLog: logMessage(state, {
+        kind: 'progress',
+        text: scene.endCaption,
+      }),
+    },
+    effects: [
+      { type: 'audio.playCry', formKey: scene.targetFormKey },
+      {
+        type: 'evolution.commit',
+        instanceId: scene.instanceId,
+        outcomeId: scene.outcomeId,
+      },
+    ],
+  };
 }
 
 function slotStatus(state: AppState, slotId: SaveSlotId): SaveSlotStatus {
@@ -1002,6 +1143,9 @@ export function handleAppCommand(
         state.world.transitioning ||
         state.dialogue !== null ||
         state.battle !== null ||
+        state.evolution !== null ||
+        state.progressBox !== null ||
+        state.blockers.length > 0 ||
         state.messageLog.open
       ) {
         return IDLE(state);
@@ -1123,6 +1267,9 @@ export function handleAppCommand(
         state.world.transitioning ||
         state.dialogue !== null ||
         state.battle !== null ||
+        state.evolution !== null ||
+        state.progressBox !== null ||
+        state.blockers.length > 0 ||
         state.messageLog.open
       ) {
         return IDLE(state);
@@ -1957,6 +2104,9 @@ export function handleAppCommand(
             interaction: null,
             dialogue: null,
             service: null,
+            pendingEvolution: null,
+            evolution: null,
+            progressBox: null,
             handoffStage: 'ready',
             menuStack: [],
             menuReturnFocus: null,
@@ -2483,16 +2633,211 @@ export function handleAppCommand(
       ) {
         return IDLE(state);
       }
+      const lines = (battle.reward?.lines ?? []).map((line) => line.message);
+      const closed: AppState = {
+        ...state,
+        battle: null,
+        blockers: withoutBattleBlocker(state),
+        busy: false,
+        interaction: null,
+        error: null,
+      };
+      const next =
+        lines.length > 0
+          ? {
+              ...closed,
+              progressBox: { lines, index: 0 },
+              blockers: withScriptedBlocker(closed),
+              messageLog: logMessage(closed, {
+                kind: 'progress',
+                text: lines[0]!,
+              }),
+            }
+          : maybeStartEvolution(closed);
+      return {
+        state: next,
+        effects: [{ type: 'audio.playMusic', assetId: 'music:field-hearthplain' }],
+      };
+    }
+    case 'progress.advance': {
+      const box = state.progressBox;
+      if (box === null || state.busy) return IDLE(state);
+      const nextIndex = box.index + 1;
+      if (nextIndex < box.lines.length) {
+        return {
+          state: {
+            ...state,
+            progressBox: { lines: box.lines, index: nextIndex },
+            messageLog: logMessage(state, {
+              kind: 'progress',
+              text: box.lines[nextIndex]!,
+            }),
+          },
+          effects: [],
+        };
+      }
+      return {
+        state: maybeStartEvolution({ ...state, progressBox: null }),
+        effects: [],
+      };
+    }
+    case 'evolution.confirm': {
+      const evolution = state.evolution;
+      if (
+        evolution === null ||
+        evolution.scene !== null ||
+        evolution.refusal !== null
+      ) {
+        return IDLE(state);
+      }
+      const offer = evolution.offers[evolution.index];
+      if (offer === undefined) return IDLE(state);
+      const option = offer.options.find(
+        (candidate) =>
+          candidate.outcomeId === evolution.selectedOutcomeId &&
+          !candidate.disabled,
+      );
+      if (option === undefined) return IDLE(state);
+      const startCaption = `What? ${offer.instanceName} is evolving!`;
+      const endCaption = `${offer.instanceName} evolved into ${option.targetName}!`;
+      const scene: EvolutionSceneState = {
+        beat: 1,
+        outcomeId: option.outcomeId,
+        instanceId: offer.instanceId,
+        sourceFormKey: offer.sourceFormKey,
+        targetFormKey: option.targetFormKey,
+        targetName: option.targetName,
+        instanceName: offer.instanceName,
+        startCaption,
+        endCaption,
+        revealRequested: false,
+        committed: false,
+        uniqueSlotFilled: false,
+        done: false,
+        skipRequested: false,
+      };
       return {
         state: {
           ...state,
-          battle: null,
-          blockers: withoutBattleBlocker(state),
-          busy: false,
-          interaction: null,
-          error: null,
+          evolution: { ...evolution, scene },
+          messageLog: logMessage(state, {
+            kind: 'progress',
+            text: startCaption,
+          }),
         },
-        effects: [{ type: 'audio.playMusic', assetId: 'music:field-hearthplain' }],
+        effects: [{ type: 'audio.playSfx', assetId: 'sfx:evolution' }],
+      };
+    }
+    case 'evolution.cancel': {
+      const evolution = state.evolution;
+      if (
+        evolution === null ||
+        evolution.scene !== null ||
+        evolution.refusal !== null
+      ) {
+        return IDLE(state);
+      }
+      return afterEvolutionOffer(state, evolution, []);
+    }
+    case 'evolution.select': {
+      const evolution = state.evolution;
+      if (
+        evolution === null ||
+        evolution.scene !== null ||
+        evolution.refusal !== null
+      ) {
+        return IDLE(state);
+      }
+      const offer = evolution.offers[evolution.index];
+      const option = offer?.options.find(
+        (candidate) =>
+          candidate.outcomeId === command.outcomeId && !candidate.disabled,
+      );
+      if (option === undefined) return IDLE(state);
+      return {
+        state: {
+          ...state,
+          evolution: {
+            ...evolution,
+            selectedOutcomeId: option.outcomeId,
+          },
+        },
+        effects: [],
+      };
+    }
+    case 'evolution.advance': {
+      const evolution = state.evolution;
+      if (evolution === null) return IDLE(state);
+      if (evolution.refusal !== null) {
+        return afterEvolutionOffer(state, evolution, []);
+      }
+      const scene = evolution.scene;
+      if (scene === null) return IDLE(state);
+      if (scene.done) {
+        return scene.committed
+          ? finishEvolutionScene(state, evolution, scene)
+          : IDLE(state);
+      }
+      if (scene.beat === 1) {
+        return {
+          state: {
+            ...state,
+            evolution: { ...evolution, scene: { ...scene, beat: 2 } },
+          },
+          effects: [],
+        };
+      }
+      if (scene.beat === 2) {
+        return revealEvolution(state, evolution, scene);
+      }
+      if (scene.committed) {
+        return finishEvolutionScene(state, evolution, scene);
+      }
+      return {
+        state: {
+          ...state,
+          evolution: { ...evolution, scene: { ...scene, done: true } },
+        },
+        effects: [],
+      };
+    }
+    case 'evolution.skip': {
+      const evolution = state.evolution;
+      if (evolution === null) return IDLE(state);
+      if (evolution.refusal !== null) {
+        return afterEvolutionOffer(state, evolution, []);
+      }
+      const scene = evolution.scene;
+      if (scene === null) return IDLE(state);
+      if (scene.committed) {
+        return finishEvolutionScene(state, evolution, scene);
+      }
+      if (!scene.revealRequested) {
+        const revealed = revealEvolution(state, evolution, scene);
+        const nextEvolution = revealed.state.evolution;
+        if (nextEvolution === null || nextEvolution.scene === null) {
+          return revealed;
+        }
+        return {
+          state: {
+            ...revealed.state,
+            evolution: {
+              ...nextEvolution,
+              scene: { ...nextEvolution.scene, skipRequested: true },
+            },
+          },
+          effects: revealed.effects,
+        };
+      }
+      return {
+        state: {
+          ...state,
+          evolution: {
+            ...evolution,
+            scene: { ...scene, done: true, skipRequested: true },
+          },
+        },
+        effects: [],
       };
     }
     case 'internal.battleStarted': {
@@ -2596,6 +2941,64 @@ export function handleAppCommand(
           busy: false,
           error: appMessage('error.battle-failed'),
           notice: null,
+        },
+        effects: [],
+      };
+    }
+    case 'internal.evolutionChecked': {
+      if (state.evolution !== null) return IDLE(state);
+      return {
+        state: maybeStartEvolution({
+          ...state,
+          pendingEvolution: {
+            offers: command.offers,
+            afterWhiteout: false,
+          },
+        }),
+        effects: [],
+      };
+    }
+    case 'internal.evolutionCommitted': {
+      const evolution = state.evolution;
+      const scene = evolution?.scene ?? null;
+      if (evolution === null || scene === null) return IDLE(state);
+      if (
+        scene.instanceId !== command.instanceId ||
+        scene.outcomeId !== command.outcomeId
+      ) {
+        return IDLE(state);
+      }
+      if (!command.ok) {
+        const text = `${scene.instanceName} can't evolve because you already have ${scene.targetName}.`;
+        return {
+          state: {
+            ...state,
+            evolution: {
+              ...evolution,
+              scene: null,
+              refusal: { outcomeId: scene.outcomeId, text },
+            },
+            messageLog: logMessage(state, { kind: 'progress', text }),
+          },
+          effects: [],
+        };
+      }
+      const committed: EvolutionSceneState = {
+        ...scene,
+        committed: true,
+        uniqueSlotFilled: command.uniqueSlotFilled,
+      };
+      if (committed.done || committed.skipRequested) {
+        return finishEvolutionScene(
+          state,
+          { ...evolution, scene: committed },
+          committed,
+        );
+      }
+      return {
+        state: {
+          ...state,
+          evolution: { ...evolution, scene: committed },
         },
         effects: [],
       };

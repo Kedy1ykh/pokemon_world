@@ -1,6 +1,7 @@
 import {
   applyAction,
   conditionFactsFromSave,
+  computePostBattleEvolutionOffers,
   createBattle,
   encounterNodesFromMap,
   interactionLabel,
@@ -28,6 +29,7 @@ import {
   type BattleKind,
   type BattleOutcome,
   type BattleState,
+  type EvolutionContext,
   type SaveContentFacts,
   type SaveSlotId,
   type SaveSnapshotV1,
@@ -50,6 +52,7 @@ import {
 } from '../autosave';
 import type { AudioService } from '../audio';
 import {
+  commitEvolution,
   createBattleRewardSession,
   consumeThrownBall,
   markObservedSpecies,
@@ -235,9 +238,14 @@ export function createAppController(
     readonly battleId: string;
     outcome: BattleOutcome | null;
     rewardSession: BattleRewardSession | null;
+    evolutionContext: EvolutionContext;
   }
   let battleContentPromise: Promise<BattleContent> | null = null;
   let battleRuntime: BattleRuntime | null = null;
+  let deferredEvolution: {
+    readonly outcome: BattleOutcome;
+    readonly context: EvolutionContext;
+  } | null = null;
 
   /**
    * The narrow write surface gameplay orchestration receives. The controller
@@ -350,6 +358,7 @@ export function createAppController(
         battleId,
         outcome: null,
         rewardSession: null,
+        evolutionContext: {},
       };
       dispatch({
         type: 'internal.battleStarted',
@@ -465,6 +474,17 @@ export function createAppController(
     const state = store.getState();
     const zone =
       state.world === null ? undefined : worldCatalog?.zonesById[state.world.zoneId];
+    const evolutionContext: EvolutionContext = {
+      zoneId: state.world?.zoneId ?? state.save?.location?.zoneId ?? null,
+      ...(state.save === null
+        ? {}
+        : {
+            timePhase: state.save.time.phase,
+            ...(zone === undefined
+              ? {}
+              : { weatherState: zoneWeatherForPhase(zone, state.save.time.phase) }),
+          }),
+    };
     const captureMetadata =
       runtime.kind === 'unique' && outcome.capture !== null
         ? uniqueCaptureMetadata(runtime.spawn.speciesId)
@@ -482,20 +502,11 @@ export function createAppController(
         : { captureInstanceId: ids.next('pokemon') }),
       ...(captureMetadata === undefined ? {} : { captureMetadata }),
       nickname: null,
-      evolutionContext: {
-        zoneId: state.world?.zoneId ?? state.save?.location?.zoneId ?? null,
-        ...(state.save === null
-          ? {}
-          : {
-              timePhase: state.save.time.phase,
-              ...(zone === undefined
-                ? {}
-                : { weatherState: zoneWeatherForPhase(zone, state.save.time.phase) }),
-            }),
-      },
+      evolutionContext,
     });
     runtime.rewardSession = session;
     runtime.outcome = outcome;
+    runtime.evolutionContext = evolutionContext;
     const current = session.current();
     if (current.pendingOffer !== null) {
       dispatch({
@@ -541,6 +552,12 @@ export function createAppController(
       evolutionOffers: result.evolutionOffers,
     });
     const outcome = runtime.outcome;
+    if (outcome?.kind === 'defeat') {
+      deferredEvolution = {
+        outcome,
+        context: runtime.evolutionContext,
+      };
+    }
     if (
       runtime.spawn !== null &&
       (outcome?.kind === 'victory' || outcome?.kind === 'captured') &&
@@ -1271,6 +1288,23 @@ export function createAppController(
         fastTravelDisabledReason: fastTravelDisabledReasonFor(index.id),
         persist: 'none',
       });
+      const deferred = deferredEvolution;
+      const afterRestore = store.getState();
+      if (
+        deferred !== null &&
+        afterRestore.pendingEvolution?.afterWhiteout === true
+      ) {
+        deferredEvolution = null;
+        if (afterRestore.save !== null && game !== undefined) {
+          const offers = computePostBattleEvolutionOffers({
+            snapshot: afterRestore.save,
+            outcome: deferred.outcome,
+            content: game,
+            context: { ...deferred.context, afterWhiteout: true },
+          });
+          dispatch({ type: 'internal.evolutionChecked', offers });
+        }
+      }
     } catch {
       failWorld();
     }
@@ -1482,6 +1516,34 @@ export function createAppController(
         case 'battle.resolveMoveLearn':
           resolveBattleMoveLearn(effect.decision);
           return;
+        case 'evolution.commit': {
+          if (game === undefined) {
+            dispatch({
+              type: 'internal.evolutionCommitted',
+              ok: false,
+              instanceId: effect.instanceId,
+              outcomeId: effect.outcomeId,
+              uniqueSlotFilled: false,
+              reason: 'unavailable',
+            });
+            return;
+          }
+          const committed = await commitEvolution(host, game, {
+            instanceId: effect.instanceId,
+            outcomeId: effect.outcomeId,
+          });
+          dispatch({
+            type: 'internal.evolutionCommitted',
+            ok: committed.ok,
+            instanceId: effect.instanceId,
+            outcomeId: effect.outcomeId,
+            uniqueSlotFilled: committed.ok
+              ? committed.acquired.uniqueSlotFilled
+              : false,
+            ...(committed.ok ? {} : { reason: committed.reason }),
+          });
+          return;
+        }
         case 'audio.playMusic':
           try {
             await options.audio?.playMusic(effect.assetId);
@@ -1494,6 +1556,20 @@ export function createAppController(
             await options.audio?.playStinger(effect.assetId);
           } catch {
             // Stingers are best-effort.
+          }
+          return;
+        case 'audio.playSfx':
+          try {
+            await options.audio?.playSfx(effect.assetId);
+          } catch {
+            // Cues are best-effort.
+          }
+          return;
+        case 'audio.playCry':
+          try {
+            await options.audio?.playCry(effect.formKey);
+          } catch {
+            // Cries are best-effort.
           }
           return;
       }
@@ -1564,8 +1640,21 @@ export function createAppController(
           return;
         case 'battle.resolveMoveLearn':
           return;
+        case 'evolution.commit': {
+          dispatch({
+            type: 'internal.evolutionCommitted',
+            ok: false,
+            instanceId: effect.instanceId,
+            outcomeId: effect.outcomeId,
+            uniqueSlotFilled: false,
+            reason: 'unknown',
+          });
+          return;
+        }
         case 'audio.playMusic':
         case 'audio.playStinger':
+        case 'audio.playSfx':
+        case 'audio.playCry':
           return;
       }
     }

@@ -29,7 +29,12 @@ import type {
   BattleSceneCombatant,
 } from '../scenes/battle-scene';
 import { useFocusTrap } from './focus';
+import { onPhaserScene, type PhaserSceneHost } from './phaser-scene';
 import { UI_STRINGS } from './strings';
+
+type BattleGameHandle = PhaserSceneHost & {
+  destroy(removeCanvas: boolean): void;
+};
 
 export interface BattleViewProps {
   readonly state: AppState;
@@ -394,8 +399,9 @@ function BattleSession({
   const settings = state.deviceSettings.dialogue;
   const paused = state.messageLog.open;
   const instant = settings.reducedMotion || settings.textSpeed === 'instant';
-  const resultBeats = battle.finished ? battle.reward?.resultBeats ?? [] : [];
-  const beats = battle.finished ? [...battle.beats, ...resultBeats] : battle.beats;
+  // Result lines are post-battle narration: the battle closes after its own
+  // beats, then the GBA system box shows the Progress lines (#44/#81).
+  const beats = battle.beats;
   const beat = index < beats.length ? beats[index] ?? null : null;
   const beatMessage = beat?.message ?? null;
   const beatDuration =
@@ -688,22 +694,26 @@ function BattleSession({
   useEffect(() => {
     if (!hasWebGl) return undefined;
     let cancelled = false;
-    let gameHandle: { destroy(removeCanvas: boolean): void } | null = null;
+    let gameHandle: BattleGameHandle | null = null;
+    let stopWaiting: (() => void) | null = null;
     void (async () => {
       if (stageHostRef.current === null) return;
       const module = await import('../scenes/battle-scene');
       if (cancelled || stageHostRef.current === null) return;
       const created = module.createBattleGame({ parent: stageHostRef.current });
       gameHandle = created;
-      const scene = created.scene.getScene(module.BATTLE_SCENE_KEY) as unknown as {
+      stopWaiting = onPhaserScene<{
         applyState(state: BattleSceneState): void;
-      };
-      sceneRef.current = scene;
-      const initial = sceneStateRef.current;
-      if (initial !== null) scene.applyState(initial);
+      }>(created, module.BATTLE_SCENE_KEY, (scene) => {
+        if (cancelled) return;
+        sceneRef.current = scene;
+        const initial = sceneStateRef.current;
+        if (initial !== null) scene.applyState(initial);
+      });
     })();
     return () => {
       cancelled = true;
+      stopWaiting?.();
       sceneRef.current = null;
       gameHandle?.destroy(true);
       gameHandle = null;

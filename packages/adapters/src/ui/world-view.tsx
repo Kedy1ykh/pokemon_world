@@ -10,6 +10,7 @@ import {
 } from '@pokeworld/application';
 import type { OverworldSceneState } from '../scenes/overworld-scene';
 import { bindOverworldKeyboard } from '../input/keyboard';
+import { onPhaserScene, type PhaserSceneHost } from './phaser-scene';
 import { SaveStatusLine } from './parts';
 import { UI_STRINGS } from './strings';
 
@@ -23,8 +24,7 @@ interface OverworldSceneLike {
   applyState(state: OverworldSceneState): void;
 }
 
-interface PhaserGameLike {
-  scene: { getScene(key: string): unknown };
+interface PhaserGameLike extends PhaserSceneHost {
   destroy(removeCanvas: boolean, noReturn?: boolean): void;
 }
 
@@ -75,12 +75,16 @@ export function OverworldView({
     !state.world.transitioning &&
     state.dialogue === null &&
     state.battle === null &&
+    state.evolution === null &&
+    state.progressBox === null &&
+    state.blockers.length === 0 &&
     !state.messageLog.open;
 
   useEffect(() => {
     if (!active) return undefined;
     let cancelled = false;
     let game: PhaserGameLike | null = null;
+    let stopWaiting: (() => void) | null = null;
     let unbind: (() => void) | null = null;
     void (async () => {
       const module = await import('../scenes/overworld-scene');
@@ -88,20 +92,25 @@ export function OverworldView({
       game = module.createOverworldGame({
         parent: hostRef.current,
       }) as unknown as PhaserGameLike;
-      const scene = game.scene.getScene(
+      stopWaiting = onPhaserScene<OverworldSceneLike>(
+        game,
         module.OVERWORLD_SCENE_KEY,
-      ) as unknown as OverworldSceneLike;
-      sceneRef.current = scene;
-      const initial = sceneStateRef.current;
-      if (initial !== null) scene.applyState(initial);
-      unbind = bindOverworldKeyboard({
-        dispatch,
-        isEnabled: () => enabledRef.current,
-        hasBikeDash: () => bikeDashRef.current,
-      });
+        (scene) => {
+          if (cancelled) return;
+          sceneRef.current = scene;
+          const initial = sceneStateRef.current;
+          if (initial !== null) scene.applyState(initial);
+          unbind = bindOverworldKeyboard({
+            dispatch,
+            isEnabled: () => enabledRef.current,
+            hasBikeDash: () => bikeDashRef.current,
+          });
+        },
+      );
     })();
     return () => {
       cancelled = true;
+      stopWaiting?.();
       unbind?.();
       sceneRef.current = null;
       game?.destroy(true);

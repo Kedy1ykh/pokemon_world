@@ -124,6 +124,26 @@ export const UI_STRINGS = {
     promptLabel: 'Choose a response',
     paused: 'Paused while the message log is open.',
   },
+  systemBox: {
+    hint: 'Enter or Space to continue',
+  },
+  evolution: {
+    confirmLabel: 'Evolution confirmation',
+    ready: (name: string) => `${name} is ready to evolve!`,
+    confirmTarget: (target: string) => `Evolve into ${target}?`,
+    choose: 'Choose the evolution',
+    evolve: 'Evolve',
+    cancel: 'Cancel',
+    spriteAlt: (name: string) => `${name} sprite`,
+    stageLabel: 'Evolution',
+    refusalLabel: 'Progress',
+    skipHint: 'Esc skips to the end',
+    disabledReasons: {
+      'unique-slot-filled': 'Already owned',
+      'unique-slot-missing': 'Unavailable',
+      'form-alternative-taken': 'The other form is already owned',
+    } as Readonly<Record<string, string>>,
+  },
   messageLog: {
     heading: 'Message Log',
     empty: 'No messages yet.',

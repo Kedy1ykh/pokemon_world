@@ -1,5 +1,6 @@
 import { createReadStream, existsSync, statSync } from 'node:fs';
 import type { IncomingMessage, ServerResponse } from 'node:http';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 
@@ -86,8 +87,51 @@ function pokeworldContent(): Plugin {
   };
 }
 
+/**
+ * Vite-only module aliases for the app bundle; TypeScript still resolves
+ * Phaser's normal declarations from the package entry, so scene code keeps the
+ * full types.
+ *
+ * The default `phaser` entry includes Arcade and Matter physics, which the
+ * slice does not use, so bare `phaser` imports resolve to the package's
+ * supported no-physics entry (ADR-0002). `phaser3spectorjs` is Phaser's
+ * optional DEBUG-only dependency: the WebGL renderer requires it only under
+ * `typeof WEBGL_DEBUG`, which production never defines, but the bundler still
+ * resolves the require, so it points at a local stub.
+ *
+ * Paths are resolved from the package that owns this config, never from the
+ * temporary location Vite may bundle the config into.
+ */
+function phaserAliases(): Record<string, string> {
+  const webRequire = createRequire(
+    path.join(import.meta.dirname, 'package.json'),
+  );
+  const phaserDirectory = path.dirname(
+    webRequire.resolve('phaser/package.json'),
+  );
+  return {
+    phaser: path.join(phaserDirectory, 'src', 'phaser-no-physics.js'),
+    phaser3spectorjs: path.join(
+      import.meta.dirname,
+      'src',
+      'phaser-specter-stub.ts',
+    ),
+  };
+}
+
 export default defineConfig({
   plugins: [pokeworldContent()],
+  resolve: {
+    alias: phaserAliases(),
+  },
+  // Phaser's source entries, including the no-physics entry, finish with
+  // `global.Phaser = Phaser` for browser consumers. The browser build has no
+  // Node `global`, so map the unbound identifier to `globalThis`. This is
+  // scope-aware: local variables named `global` inside Phaser (for example
+  // text measurement offsets) are left untouched.
+  define: {
+    global: 'globalThis',
+  },
   build: {
     target: 'es2022',
     sourcemap: false,

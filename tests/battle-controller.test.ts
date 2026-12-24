@@ -304,8 +304,14 @@ describe('wild encounter orchestration', () => {
     expect(h.audio.stingers).toContain('stinger:victory');
     h.controller.dispatch({ type: 'battle.end' });
     await until(() => h.controller.store.getState().battle === null);
+    // The settled battle queues the evolution check; cancelling it leaves the
+    // overworld free to walk again.
+    while (h.controller.store.getState().evolution !== null) {
+      h.controller.dispatch({ type: 'evolution.cancel' });
+    }
     state = h.controller.store.getState();
     expect(state.blockers).not.toContain('battle');
+    expect(state.blockers).not.toContain('scripted');
     expect(state.world!.mapId).toBe(mapId);
     expect(state.world!.player).toEqual({ ...player, facing: 'down' });
     expect(selectPauseAvailability(state).available).toBe(true);
