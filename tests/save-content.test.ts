@@ -83,13 +83,7 @@ describe('save content facts from production content', () => {
       expect(view!.name.length).toBeGreaterThan(0);
       expect(view!.types.length).toBeGreaterThan(0);
       expect(view!.startingMoves.length).toBeLessThanOrEqual(4);
-      // The canonical latest learnset of Pidgey and Rattata carries only
-      // Virtual Console rows (see the follow-up noted in the ticket report).
-      if (speciesId === 'pidgey' || speciesId === 'rattata') {
-        expect(view!.startingMoves, speciesId).toHaveLength(0);
-      } else {
-        expect(view!.startingMoves.length, speciesId).toBeGreaterThan(0);
-      }
+      expect(view!.startingMoves.length, speciesId).toBeGreaterThan(0);
       expect(Object.keys(view!.abilityNames).length).toBeGreaterThan(0);
       expect(view!.spriteUrl).toMatch(/^\/content\/assets\//);
       const facts = content.catalog.factsById[speciesId];
