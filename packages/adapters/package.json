@@ -19,6 +19,10 @@
     "./audio": {
       "types": "./dist/audio/index.d.ts",
       "import": "./src/audio/index.ts"
+    },
+    "./scenes": {
+      "types": "./dist/scenes/index.d.ts",
+      "import": "./src/scenes/index.ts"
     }
   },
   "types": "./dist/index.d.ts",
@@ -26,6 +30,7 @@
     "@pokeworld/application": "workspace:*",
     "@pokeworld/core": "workspace:*",
     "idb": "8.0.4",
+    "phaser": "4.3.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },

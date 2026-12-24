@@ -1,8 +1,14 @@
 import type {
+  LocationState,
+  MapDirection,
+  MapPlayerPosition,
+  MapTransitionTarget,
+  RuntimeMapRecord,
   SaveSlotId,
   SaveSlotStatus,
   SaveSnapshotV1,
 } from '@pokeworld/core';
+import type { AutosaveTrigger } from '../autosave';
 import type {
   SaveImportInspection,
   SaveReadResult,
@@ -42,6 +48,10 @@ export type AppCommand =
   | { readonly type: 'import.cancel' }
   | { readonly type: 'recovery.back' }
   | { readonly type: 'ui.clearMessages' }
+  | { readonly type: 'world.enter' }
+  | { readonly type: 'world.step'; readonly direction: MapDirection }
+  | { readonly type: 'world.interact' }
+  | { readonly type: 'world.clearInteraction' }
   | {
       /**
        * Gameplay orchestration replaces the in-memory journey snapshot. It is
@@ -84,7 +94,17 @@ export type AppCommand =
   | { readonly type: 'internal.deleteFailed' }
   | { readonly type: 'internal.exportSucceeded'; readonly raw: boolean }
   | { readonly type: 'internal.exportFailed' }
-  | { readonly type: 'internal.importFailed' };
+  | { readonly type: 'internal.importFailed' }
+  | {
+      readonly type: 'internal.worldResolved';
+      readonly mapId: string;
+      readonly map: RuntimeMapRecord;
+      readonly player: MapPlayerPosition;
+      readonly location: LocationState;
+      /** `save` commits the handoff entry write; `autosave` is a transition; `none` is a reload. */
+      readonly persist: 'save' | 'autosave' | 'none';
+    }
+  | { readonly type: 'internal.worldResolveFailed' };
 
 /** Data-only side effects; the orchestration interprets them against ports. */
 export type AppEffect =
@@ -114,4 +134,8 @@ export type AppEffect =
       readonly type: 'save.importSnapshot';
       readonly slotId: SaveSlotId;
       readonly snapshot: SaveSnapshotV1;
-    };
+    }
+  | { readonly type: 'world.resolveStart' }
+  | { readonly type: 'world.loadLocation'; readonly location: LocationState }
+  | { readonly type: 'world.transition'; readonly target: MapTransitionTarget }
+  | { readonly type: 'save.autosave'; readonly trigger: AutosaveTrigger };

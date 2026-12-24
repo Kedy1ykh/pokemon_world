@@ -1,4 +1,6 @@
 import {
+  playerStartSpawn,
+  resolveAnchor,
   commitStarterChoice,
   createStarterPendingSnapshot,
   rollRivalStarter,
@@ -10,6 +12,8 @@ import {
   type SaveSlotId,
   type SaveSnapshotV1,
   type StarterRandomSource,
+  type LocationState,
+  type MapTransitionTarget,
 } from '@pokeworld/core';
 import {
   createAutosaveScheduler,
@@ -36,6 +40,11 @@ import {
   starterPoolFacts,
   type StarterCatalog,
 } from '../starter/catalog';
+import {
+  findMapIndex,
+  findStartMapIndex,
+  type WorldCatalog,
+} from '../world/catalog';
 
 export interface AutosaveOptions {
   readonly debounceMs?: number;
@@ -50,6 +59,11 @@ export interface CreateAppControllerOptions {
   readonly clock: Clock;
   readonly random: StarterRandomSource;
   readonly ids: IdGenerator;
+  /**
+   * The map index + lazy map loader. A build without a world catalog (the
+   * title/save test harnesses) keeps every world command a no-op.
+   */
+  readonly world?: WorldCatalog;
   /** Writes the exported JSON text to a user-visible download/file. */
   readonly download?: (file: { filename: string; text: string }) => void;
   readonly autosave?: AutosaveOptions;
@@ -91,7 +105,7 @@ function failure(
 export function createAppController(
   options: CreateAppControllerOptions,
 ): AppController {
-  const { save, catalog, facts, clock, random, ids } = options;
+  const { save, catalog, facts, clock, random, ids, world: worldCatalog } = options;
   const commandStore = createCommandStore<AppState, AppCommand, AppEffect>(
     createInitialAppState(),
     handleAppCommand,
@@ -379,6 +393,130 @@ export function createAppController(
     await writeAndReport(slotId, snapshot, 'import', true, true);
   }
 
+  function failWorld(): void {
+    dispatch({ type: 'internal.worldResolveFailed' });
+  }
+
+  /** Resolve the handoff entry point from the content map index. */
+  async function startWorld(): Promise<void> {
+    const state = store.getState();
+    if (state.save === null || worldCatalog === undefined) {
+      failWorld();
+      return;
+    }
+    const start = findStartMapIndex(worldCatalog);
+    if (start === null || worldCatalog.startAnchorId === null) {
+      failWorld();
+      return;
+    }
+    try {
+      const map = await worldCatalog.loadMap(start.id);
+      const player = resolveAnchor(map, start.startAnchorId);
+      if (player === null) {
+        failWorld();
+        return;
+      }
+      dispatch({
+        type: 'internal.worldResolved',
+        mapId: start.id,
+        map,
+        player,
+        location: {
+          zoneId: start.zoneId,
+          subAreaId: start.subAreaId,
+          anchorId: start.startAnchorId,
+        },
+        persist: 'save',
+      });
+    } catch {
+      failWorld();
+    }
+  }
+
+  /** Resume a saved location after Continue, falling back to the map start. */
+  async function resumeWorld(location: LocationState): Promise<void> {
+    const state = store.getState();
+    if (state.save === null || worldCatalog === undefined) {
+      failWorld();
+      return;
+    }
+    const index = findMapIndex(worldCatalog, location.zoneId, location.subAreaId);
+    if (index === null) {
+      failWorld();
+      return;
+    }
+    try {
+      const map = await worldCatalog.loadMap(index.id);
+      const resolved = resolveAnchor(map, location.anchorId);
+      const fallback = resolved === null ? playerStartSpawn(map) : null;
+      const player =
+        resolved ??
+        (fallback === null
+          ? null
+          : {
+              tileX: fallback.tileX,
+              tileY: fallback.tileY,
+              facing: fallback.facing,
+            });
+      if (player === null) {
+        failWorld();
+        return;
+      }
+      dispatch({
+        type: 'internal.worldResolved',
+        mapId: index.id,
+        map,
+        player,
+        location: {
+          ...location,
+          anchorId:
+            resolved === null && fallback !== null
+              ? fallback.anchorId
+              : location.anchorId,
+        },
+        persist: 'none',
+      });
+    } catch {
+      failWorld();
+    }
+  }
+
+  /** Commit a map transition after its target map and entry anchor load. */
+  async function transitionWorld(target: MapTransitionTarget): Promise<void> {
+    const state = store.getState();
+    if (state.save === null || worldCatalog === undefined) {
+      failWorld();
+      return;
+    }
+    const index = findMapIndex(worldCatalog, target.zoneId, target.subAreaId);
+    if (index === null) {
+      failWorld();
+      return;
+    }
+    try {
+      const map = await worldCatalog.loadMap(index.id);
+      const player = resolveAnchor(map, target.anchorId);
+      if (player === null) {
+        failWorld();
+        return;
+      }
+      dispatch({
+        type: 'internal.worldResolved',
+        mapId: index.id,
+        map,
+        player,
+        location: {
+          zoneId: target.zoneId,
+          subAreaId: target.subAreaId,
+          anchorId: target.anchorId,
+        },
+        persist: 'autosave',
+      });
+    } catch {
+      failWorld();
+    }
+  }
+
   async function readSlot(slotId: SaveSlotId): Promise<void> {
     let result: SaveReadResult;
     try {
@@ -428,6 +566,18 @@ export function createAppController(
         case 'save.importSnapshot':
           await importSnapshot(effect.slotId, effect.snapshot);
           return;
+        case 'world.resolveStart':
+          await startWorld();
+          return;
+        case 'world.loadLocation':
+          await resumeWorld(effect.location);
+          return;
+        case 'world.transition':
+          await transitionWorld(effect.target);
+          return;
+        case 'save.autosave':
+          autosave.trigger(effect.trigger);
+          return;
       }
     } catch {
       // Every branch handles its own domain failures; this is the last guard
@@ -462,6 +612,13 @@ export function createAppController(
         case 'save.commitStarter':
         case 'save.writePending':
           // The specific branches already converted failures to commands.
+          return;
+        case 'world.resolveStart':
+        case 'world.loadLocation':
+        case 'world.transition':
+          failWorld();
+          return;
+        case 'save.autosave':
           return;
       }
     }

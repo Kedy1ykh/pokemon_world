@@ -21,6 +21,7 @@ export const APP_MESSAGE_CODES = [
   'error.import-failed',
   'error.storage-unavailable',
   'error.build-failed',
+  'error.world-failed',
   'notice.recovered',
   'notice.exported',
   'notice.imported',

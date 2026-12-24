@@ -11,6 +11,7 @@ import {
 import {
   APP_SHELL_BUDGET_GZIP_BYTES,
   BOOT_BUDGET_GZIP_BYTES,
+  MAP_CHUNK_BUDGET_GZIP_BYTES,
   runSizeCheck,
 } from '../tools/size-check';
 import {
@@ -24,6 +25,7 @@ afterEach(cleanupTempDirs);
 function writeContentBundle(
   contentDir: string,
   chunks: { id: string; dependencies: string[]; records: Record<string, unknown> }[],
+  familyId = 'fixture-records',
 ): void {
   mkdirSync(path.join(contentDir, 'chunks'), { recursive: true });
   const manifestChunks = chunks
@@ -55,7 +57,7 @@ function writeContentBundle(
     chunks: manifestChunks,
     families: [
       {
-        id: 'fixture-records',
+        id: familyId,
         schemaVersion: 1,
         records: Object.fromEntries(
           Object.entries(recordIndex).sort(([left], [right]) =>
@@ -159,5 +161,39 @@ describe('deterministic size checks', () => {
       'SIZE-CONTENT-MISSING',
       'SIZE-DIST-MISSING',
     ]);
+  });
+
+  it('gives each runtime map chunk its own gzip budget', () => {
+    const contentDir = makeTempDir();
+    writeContentBundle(
+      contentDir,
+      [
+        { id: 'boot', dependencies: [], records: {} },
+        {
+          id: 'map-over',
+          dependencies: [],
+          records: { huge: { payload: randomBytes(2 * 1024 * 1024).toString('base64') } },
+        },
+      ],
+      'maps',
+    );
+    const distDir = makeTempDir();
+    writeFileSync(path.join(distDir, 'index.html'), '<!doctype html>', 'utf8');
+    const report = runSizeCheck({ distDir, contentDir });
+    expect(report.ok).toBe(false);
+    expect(report.issues).toContainEqual(
+      expect.objectContaining({
+        code: 'SIZE-MAP-BUDGET',
+        severity: 'error',
+        expected: MAP_CHUNK_BUDGET_GZIP_BYTES,
+      }),
+    );
+    expect(
+      report.checks.find((check) => check.id === 'runtime-map:map-over'),
+    ).toMatchObject({
+      budgetGzipBytes: MAP_CHUNK_BUDGET_GZIP_BYTES,
+      files: 1,
+    });
+    expect(report.checks.some((check) => check.id === 'runtime-map:boot')).toBe(false);
   });
 });

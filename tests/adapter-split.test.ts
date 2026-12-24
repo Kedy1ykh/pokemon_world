@@ -64,6 +64,7 @@ describe('adapter entry split', () => {
       './audio',
       './browser',
       './node',
+      './scenes',
     ]);
     expect(manifest.dependencies['@pokeworld/application']).toBe('workspace:*');
     expect(MemoryChunkSource).toBeTypeOf('function');
@@ -89,6 +90,7 @@ describe('adapter entry split', () => {
       'react-dom',
       'react/jsx-runtime',
       'idb',
+      'phaser',
     ]);
     for (const specifier of external) {
       expect(

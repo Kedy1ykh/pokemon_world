@@ -75,6 +75,7 @@ export {
   type ZoneWeatherCycle,
 } from './records/encounters';
 export * from './records/quests';
+export * from './records/maps';
 export {
   HANDLER_KINDS,
   HANDLER_MILESTONES,

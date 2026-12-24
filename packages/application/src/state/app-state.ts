@@ -1,5 +1,8 @@
 import {
   SAVE_SLOT_IDS,
+  type MapPlayerPosition,
+  type RuntimeMapObject,
+  type RuntimeMapRecord,
   type SaveSlotId,
   type SaveSlotStatus,
   type SaveSnapshotV1,
@@ -7,7 +10,12 @@ import {
 import type { SaveImportInspectionSuccess } from '../ports';
 import type { AppMessage, AppMessageCode } from './messages';
 
-export const APP_PHASES = ['title', 'starter-pending', 'handoff'] as const;
+export const APP_PHASES = [
+  'title',
+  'starter-pending',
+  'handoff',
+  'overworld',
+] as const;
 export type AppPhase = (typeof APP_PHASES)[number];
 
 export const APP_SCREENS = [
@@ -20,6 +28,7 @@ export const APP_SCREENS = [
   'import',
   'confirm-overwrite',
   'confirm-delete',
+  'overworld',
 ] as const;
 export type AppScreen = (typeof APP_SCREENS)[number];
 
@@ -46,6 +55,29 @@ export interface ImportState {
   readonly needsReplacement: boolean;
 }
 
+/**
+ * The active map and player as the scene renders them. The map is the
+ * compiled runtime record; movement rules and the scene both read the same
+ * snapshot. This is transient runtime state and is never written to the save.
+ */
+export interface WorldRuntimeState {
+  readonly mapId: string;
+  readonly map: RuntimeMapRecord;
+  readonly zoneId: string;
+  readonly subAreaId: string;
+  readonly anchorId: string;
+  readonly player: MapPlayerPosition;
+  /** True while a map transition is loading; movement is ignored. */
+  readonly transitioning: boolean;
+}
+
+/** The interactable the player currently faces, for the HUD prompt. */
+export interface WorldInteractionState {
+  readonly objectId: string;
+  readonly kind: RuntimeMapObject['kind'];
+  readonly label: string;
+}
+
 export type { AppMessage, AppMessageCode };
 
 /**
@@ -67,6 +99,8 @@ export interface AppState {
   readonly saveStatus: SaveStatus;
   readonly error: AppMessage | null;
   readonly notice: AppMessage | null;
+  readonly world: WorldRuntimeState | null;
+  readonly interaction: WorldInteractionState | null;
 }
 
 export function emptySlotStatuses(): readonly SaveSlotStatus[] {
@@ -94,5 +128,7 @@ export function createInitialAppState(): AppState {
     saveStatus: 'idle',
     error: null,
     notice: null,
+    world: null,
+    interaction: null,
   };
 }

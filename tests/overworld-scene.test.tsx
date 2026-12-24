@@ -1,0 +1,147 @@
+// @vitest-environment jsdom
+// @vitest-environment-options {"pretendToBeVisual": true}
+import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
+import type { OverworldSceneState } from '@pokeworld/adapters/scenes';
+import type { OverworldScene } from '@pokeworld/adapters/scenes';
+import { installCanvas2dShim } from './support/canvas-shim';
+import {
+  LAB_ENTRY,
+  TOWN_START,
+  testLabMap,
+  testTownMap,
+} from './support/world-fixtures';
+
+async function waitFor(
+  predicate: () => boolean,
+  timeoutMs = 5000,
+): Promise<void> {
+  const started = Date.now();
+  while (!predicate()) {
+    if (Date.now() - started > timeoutMs) {
+      throw new Error('The scene did not reach the expected state.');
+    }
+    await new Promise((resolve) => setTimeout(resolve, 5));
+  }
+}
+
+function townState(overrides: Partial<OverworldSceneState> = {}): OverworldSceneState {
+  return {
+    map: testTownMap(),
+    player: TOWN_START,
+    timePhase: 'night',
+    weather: 'rain',
+    zoneName: 'Hearthplain',
+    prompt: null,
+    ...overrides,
+  };
+}
+
+describe('Phaser HEADLESS overworld scene', () => {
+  type SceneModule = typeof import('@pokeworld/adapters/scenes');
+  let scenes: SceneModule;
+  let restoreCanvas: (() => void) | null = null;
+
+  beforeAll(async () => {
+    restoreCanvas = installCanvas2dShim();
+    scenes = await import('@pokeworld/adapters/scenes');
+  });
+
+  afterAll(() => {
+    restoreCanvas?.();
+  });
+
+  const games: Array<{
+    game: ReturnType<SceneModule['createOverworldGame']>;
+    parent: HTMLElement;
+  }> = [];
+
+  afterEach(() => {
+    for (const { game, parent } of games.splice(0)) {
+      game.destroy(true);
+      parent.remove();
+    }
+  });
+
+  it('boots, renders one map with y-sorted actors/props, and follows state transitions', async () => {
+    const parent = document.createElement('div');
+    document.body.append(parent);
+    const game = scenes.createOverworldGame({
+      parent,
+      renderer: 'headless',
+      width: 320,
+      height: 180,
+    });
+    games.push({ game, parent });
+
+    let scene: OverworldScene | null = null;
+    await waitFor(() => {
+      try {
+        const found = game.scene.getScene(scenes.OVERWORLD_SCENE_KEY) as
+          | OverworldScene
+          | undefined;
+        if (found === undefined || found === null) return false;
+        scene = found;
+        return found.getSnapshot().booted;
+      } catch {
+        return false;
+      }
+    });
+    expect(scene).not.toBeNull();
+    const activeScene = scene as unknown as OverworldScene;
+
+    activeScene.applyState(townState());
+    await waitFor(() => activeScene.getSnapshot().mapId === 'test-town');
+    let snapshot = activeScene.getSnapshot();
+    expect(snapshot).toMatchObject({
+      booted: true,
+      mapId: 'test-town',
+      player: TOWN_START,
+      timePhase: 'night',
+      weather: 'rain',
+      renderedTiles: 35,
+      renderedObjects: 3,
+      renderedLights: 1,
+      ySorted: true,
+    });
+
+    // Walking updates the rendered player without rebuilding the map.
+    activeScene.applyState(townState({ player: { tileX: 2, tileY: 3, facing: 'down' } }));
+    snapshot = activeScene.getSnapshot();
+    expect(snapshot.player).toEqual({ tileX: 2, tileY: 3, facing: 'down' });
+    expect(snapshot.renderedTiles).toBe(35);
+    expect(snapshot.renderedObjects).toBe(3);
+
+    // A map transition swaps the active map and its presentation.
+    activeScene.applyState({
+      map: testLabMap(),
+      player: LAB_ENTRY,
+      timePhase: 'day',
+      weather: 'clear',
+      zoneName: 'Hearthplain',
+      prompt: 'Archive',
+    });
+    await waitFor(() => activeScene.getSnapshot().mapId === 'test-lab');
+    snapshot = activeScene.getSnapshot();
+    expect(snapshot).toMatchObject({
+      mapId: 'test-lab',
+      player: LAB_ENTRY,
+      timePhase: 'day',
+      weather: 'clear',
+      prompt: 'Archive',
+      renderedTiles: 20,
+      renderedObjects: 1,
+      renderedLights: 0,
+      ySorted: true,
+    });
+
+    // Returning to the town restores its presentation from state.
+    activeScene.applyState(townState({ timePhase: 'dusk' }));
+    await waitFor(() => activeScene.getSnapshot().mapId === 'test-town');
+    expect(activeScene.getSnapshot()).toMatchObject({
+      mapId: 'test-town',
+      timePhase: 'dusk',
+      weather: 'rain',
+      renderedTiles: 35,
+    });
+  });
+});

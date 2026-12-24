@@ -747,6 +747,8 @@ describe('production bundle and loader', () => {
       'items',
       'learnsets',
       'limits',
+      'map-index',
+      'maps',
       'moves',
       'natures',
       'quests',

@@ -97,12 +97,21 @@ export function copyProductionContent(): string {
   if (existsSync(assetsSource)) {
     cpSync(assetsSource, path.join(parent, 'assets'), { recursive: true });
   }
+  const mapsSource = path.join(repoRoot, 'content/maps');
+  if (existsSync(mapsSource)) {
+    cpSync(mapsSource, path.join(parent, 'maps'), { recursive: true });
+  }
   return dir;
 }
 
 /** The asset directory that sits beside a production content directory. */
 export function assetsDirForContent(contentDir: string): string {
   return path.join(path.dirname(contentDir), 'assets');
+}
+
+/** The map directory that sits beside a production content directory. */
+export function mapsDirForContent(contentDir: string): string {
+  return path.join(path.dirname(contentDir), 'maps');
 }
 
 /** Asserts the report is a structured, blocking failure for the intended rule. */

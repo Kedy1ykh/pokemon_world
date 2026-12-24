@@ -22,6 +22,7 @@ import {
   timeStateSchema,
   worldStateSchema,
 } from './sections';
+import type { LocationState } from './sections';
 
 /**
  * The first production save schema. It is the canonical full #25/#42/#48
@@ -85,5 +86,21 @@ export function touchSaveSnapshot(
     ...stripSaveChecksum(snapshot),
     lastSavedAt,
   });
+  return { ...body, checksum: computeSaveChecksum(body) };
+}
+
+/**
+ * Move the saved location without touching anything else. Movement and map
+ * transitions use this so the in-memory snapshot always carries a matching
+ * checksum; the next write persists it through the shared snapshot path.
+ */
+export function setSaveLocation(
+  snapshot: SaveSnapshotV1,
+  location: LocationState,
+): SaveSnapshotV1 {
+  const body = {
+    ...stripSaveChecksum(snapshot),
+    location,
+  } as SaveSnapshotV1Body;
   return { ...body, checksum: computeSaveChecksum(body) };
 }

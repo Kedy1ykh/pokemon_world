@@ -100,6 +100,87 @@ button.pw-danger {
   border-color: #b91c1c;
 }
 
+/* M1-04 overworld: one Phaser canvas with a thin DOM HUD above it. */
+.pw-overworld {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: #151a1f;
+}
+
+.pw-world-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.pw-world-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.pw-world-hud {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  right: 0.75rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  pointer-events: none;
+}
+
+.pw-world-zone,
+.pw-world-status {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  padding: 0.4rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid #2f4048;
+  background: rgba(10, 16, 20, 0.78);
+}
+
+.pw-world-zone span,
+.pw-world-status span {
+  color: #b8c7cf;
+}
+
+.pw-world-actions {
+  position: absolute;
+  top: 4rem;
+  right: 0.75rem;
+  display: flex;
+  gap: 0.4rem;
+}
+
+.pw-world-prompt {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid #3a4a52;
+  background: rgba(10, 16, 20, 0.85);
+  white-space: nowrap;
+}
+
+.pw-world-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  color: #b8c7cf;
+}
+
 :focus-visible {
   outline: 3px solid #ffd166;
   outline-offset: 2px;
