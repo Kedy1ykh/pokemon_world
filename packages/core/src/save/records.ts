@@ -2,6 +2,7 @@ import { z } from 'zod';
 import type { FormKind } from '../content/records/forms';
 import { moveStatusConditionSchema } from '../content/records/moves';
 import { speciesIdSchema } from '../content/records/species';
+import { displayNameSchema } from './naming';
 
 /** The Pokédex completes at the 1,025th caught species, never at variant flags. */
 export const POKEDEX_SPECIES_COUNT = 1025 as const;
@@ -35,6 +36,8 @@ export type PokemonMoveSlot = z.infer<typeof pokemonMoveSlotSchema>;
  */
 export const pokemonInstanceSchema = z.strictObject({
   id: z.string().min(1),
+  /** A player-chosen name; `null` means the species name is shown. */
+  nickname: displayNameSchema.nullable(),
   speciesId: referenceIdSchema,
   formKey: referenceIdSchema,
   level: z.number().int().min(1).max(100),
@@ -103,6 +106,18 @@ export interface SaveFormAlternativeFact {
   readonly alternativeFormKey: string;
 }
 
+/** One unique species evolving into another unique species (#43 ledger chain). */
+export interface SaveUniqueEvolutionRouteFact {
+  readonly sourceSpeciesId: string;
+  readonly targetSpeciesId: string;
+}
+
+/** One named per-save item limit (Master Ball, Kubfu Scroll, Gimmighoul Coins). */
+export interface SaveItemLimitFact {
+  readonly itemIds: readonly string[];
+  readonly limit: number;
+}
+
 /**
  * Content facts the save-facing validators consume. Passing these explicitly
  * keeps the validators pure and free of loader, storage, or runtime state.
@@ -117,6 +132,19 @@ export interface SaveContentFacts {
   readonly uniqueSpeciesIds: readonly string[];
   readonly variantFlagFormKeys: readonly string[];
   readonly perSaveAlternatives: readonly SaveFormAlternativeFact[];
+  /**
+   * Unique-species evolution edges. When present, an acquired slot's owner may
+   * be a descendant reached through an evolution chain whose unique species
+   * all share the same owner instance (#43).
+   */
+  readonly uniqueEvolutionRoutes?: readonly SaveUniqueEvolutionRouteFact[];
+  /** Named per-save item limits enforced over the Bag. */
+  readonly itemLimits?: readonly SaveItemLimitFact[];
+  /**
+   * The configured starter selection (the 27-species M1 subset, later the 312
+   * pool). When present, starter rolls and the rival must stay inside it.
+   */
+  readonly starterPoolSpeciesIds?: readonly string[];
 }
 
 export interface SaveValidationState {

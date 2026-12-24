@@ -5,6 +5,7 @@
     "outDir": "dist-types",
     "lib": ["ES2023", "DOM", "DOM.Iterable"],
     "types": ["node", "vite/client"],
+    "jsx": "react-jsx",
     "tsBuildInfoFile": "dist-types/.tsbuildinfo"
   },
   "include": ["src", "vite.config.ts"],

@@ -13,3 +13,16 @@ export {
   createWebAudioBackend,
   type WebAudioBackendOptions,
 } from './audio/web-audio-backend';
+export {
+  createIdbSaveService,
+  classifySaveError,
+  type IdbSaveServiceOptions,
+} from './save/idb-save-service';
+export {
+  createBrowserClock,
+  createBrowserIdGenerator,
+  createBrowserRandomSource,
+  downloadTextFile,
+  type DownloadTextFile,
+} from './platform/browser';
+export * from './ui';

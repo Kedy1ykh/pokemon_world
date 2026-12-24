@@ -39,7 +39,11 @@ let backend: AudioBackend | null = null;
 let service: AudioService | null = null;
 let installed = false;
 
-function loadContent(): Promise<ContentSession> {
+/**
+ * The one content session shared by the shell audio and the #71 title flow.
+ * Opening the manifest/chunks twice would duplicate boot work.
+ */
+export function loadShellContent(): Promise<ContentSession> {
   if (contentPromise === null) {
     contentPromise = (async () => {
       const source = new BrowserChunkSource(CONTENT_BASE_URL);
@@ -57,7 +61,7 @@ async function ensureService(
   if (backend === null) backend = createWebAudioBackend();
   const audioBackend = backend;
   if (granted !== undefined) await granted.catch(() => undefined);
-  const session = await loadContent();
+      const session = await loadShellContent();
   const created = createAudioService({
     assets: session,
     resolveAssetUrl: (file) => new URL(`assets/${file}`, CONTENT_BASE_URL).href,
@@ -95,7 +99,7 @@ export function installShellAudio(): void {
   window.addEventListener('pointerdown', start);
   window.addEventListener('keydown', start);
   // Warm the local content bundle without creating or playing any audio.
-  void loadContent().catch(() => undefined);
+  void loadShellContent().catch(() => undefined);
 }
 
 /** The service once the first gesture has built it; #71 can consume this. */

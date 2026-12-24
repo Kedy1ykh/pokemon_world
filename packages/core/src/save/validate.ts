@@ -24,9 +24,16 @@ interface ContentIndex {
   itemIds: ReadonlySet<string>;
   uniqueSpeciesIds: ReadonlySet<string>;
   variantFlagFormKeys: ReadonlySet<string>;
+  uniqueEvolutionRoutes: ReadonlyMap<string, readonly string[]>;
 }
 
 function buildIndex(facts: SaveContentFacts): ContentIndex {
+  const uniqueEvolutionRoutes = new Map<string, string[]>();
+  for (const route of facts.uniqueEvolutionRoutes ?? []) {
+    const targets = uniqueEvolutionRoutes.get(route.sourceSpeciesId) ?? [];
+    targets.push(route.targetSpeciesId);
+    uniqueEvolutionRoutes.set(route.sourceSpeciesId, targets);
+  }
   return {
     speciesById: new Map(facts.species.map((species) => [species.id, species])),
     formsByKey: new Map(facts.forms.map((form) => [form.key, form])),
@@ -36,7 +43,44 @@ function buildIndex(facts: SaveContentFacts): ContentIndex {
     itemIds: new Set(facts.itemIds),
     uniqueSpeciesIds: new Set(facts.uniqueSpeciesIds),
     variantFlagFormKeys: new Set(facts.variantFlagFormKeys),
+    uniqueEvolutionRoutes,
   };
+}
+
+/**
+ * #43 ledger chain: an acquired slot may be owned by a descendant instance
+ * reached through evolution, provided every unique species on that chain is
+ * also acquired by the same owner instance. A path is accepted only when each
+ * unique node on it carries the owner (the source is validated by the caller).
+ */
+function hasOwnedEvolutionChain(
+  sourceSpeciesId: string,
+  ownerInstanceId: string,
+  ownerSpeciesId: string,
+  index: ContentIndex,
+  slotsBySpecies: ReadonlyMap<string, readonly UniqueSlot[]>,
+): boolean {
+  const queue: string[] = [sourceSpeciesId];
+  const visited = new Set<string>([sourceSpeciesId]);
+  const slotOwnedBy = (speciesId: string): boolean => {
+    if (!index.uniqueSpeciesIds.has(speciesId)) return true;
+    const slot = slotsBySpecies.get(speciesId)?.at(0);
+    return slot?.state === 'acquired' && slot.ownerInstanceId === ownerInstanceId;
+  };
+  while (queue.length > 0) {
+    const current = queue.shift()!;
+    for (const next of index.uniqueEvolutionRoutes.get(current) ?? []) {
+      if (next === ownerSpeciesId) {
+        if (slotOwnedBy(next)) return true;
+        continue;
+      }
+      if (visited.has(next)) continue;
+      if (!slotOwnedBy(next)) continue;
+      visited.add(next);
+      queue.push(next);
+    }
+  }
+  return false;
 }
 
 function schemaIssues(
@@ -448,22 +492,37 @@ export function validateSaveState(
         continue;
       }
       if (owner.speciesId !== speciesId) {
-        issues.push(
-          shapeIssue(
-            'SAVE-UNIQUE-SLOT-OWNER-SPECIES',
-            'uniqueSlots',
-            `Unique slot "${speciesId}" is owned by instance "${owner.id}" of species "${owner.speciesId}".`,
+        if (
+          !hasOwnedEvolutionChain(
             speciesId,
+            owner.id,
             owner.speciesId,
-          ),
-        );
+            index,
+            slotsBySpecies,
+          )
+        ) {
+          issues.push(
+            shapeIssue(
+              'SAVE-UNIQUE-SLOT-OWNER-SPECIES',
+              'uniqueSlots',
+              `Unique slot "${speciesId}" is owned by instance "${owner.id}" of species "${owner.speciesId}", which is not an owned evolution descendant.`,
+              speciesId,
+              owner.speciesId,
+            ),
+          );
+        }
       }
-      if (owned.length > 1) {
+      if (
+        (owner.speciesId === speciesId && owned.length !== 1) ||
+        (owner.speciesId !== speciesId && owned.length > 0)
+      ) {
         issues.push(
           shapeIssue(
             'SAVE-UNIQUE-SLOT-EXTRA-INSTANCE',
             'uniqueSlots',
-            `Unique species "${speciesId}" has ${owned.length} owned instances; exactly one may be held.`,
+            owner.speciesId === speciesId
+              ? `Unique species "${speciesId}" has ${owned.length} owned instances; exactly one may be held.`
+              : `Unique species "${speciesId}" has ${owned.length} owned instances while its slot is owned by a descendant of another species.`,
             'one owned instance',
             owned.map((instance) => instance.id).sort(),
           ),

@@ -103,6 +103,11 @@ export async function createLearnsetResolver(
   });
   if (!design) return null;
   const allowedMoveIds = new Set(design.records.map((entry) => entry.id));
+  // The game ships only the accepted TM catalogue, so legacy machine rows for
+  // other moves must not expand machine coverage.
+  const tmMoveIds = new Set(
+    design.records.filter((entry) => entry.tm).map((entry) => entry.id),
+  );
 
   const readPinned = async (
     sourceId: string,
@@ -188,11 +193,25 @@ export async function createLearnsetResolver(
     }
 
     const generationSet = new Set<number>();
-    for (const codes of Object.values(raw)) {
+    const substantiveGenerationSet = new Set<number>();
+    for (const [showdownMoveKey, codes] of Object.entries(raw)) {
       if (!Array.isArray(codes)) continue;
       for (const code of codes) {
         if (typeof code !== 'string' || !/^[1-9][A-Z]/.test(code)) continue;
-        generationSet.add(Number(code[0]));
+        const codeGeneration = Number(code[0]);
+        generationSet.add(codeGeneration);
+        const moveId = moveIdByShowdownKey.get(showdownMoveKey);
+        if (moveId === undefined) continue;
+        const methodCode = code[1]!;
+        if (
+          methodCode === 'L' ||
+          methodCode === 'E' ||
+          methodCode === 'T' ||
+          methodCode === 'R' ||
+          (methodCode === 'M' && tmMoveIds.has(moveId))
+        ) {
+          substantiveGenerationSet.add(codeGeneration);
+        }
       }
     }
     if (generationSet.size === 0) {
@@ -206,7 +225,13 @@ export async function createLearnsetResolver(
       resolvedBySourceKey.set(sourceKey, null);
       return null;
     }
-    const generation = Math.max(...generationSet);
+    // A generation that contributes only virtual-console rows (or only event/
+    // Dream World rows, which are not admitted) does not shadow the latest
+    // generation with actual substantive learnset rows.
+    const generation =
+      substantiveGenerationSet.size > 0
+        ? Math.max(...substantiveGenerationSet)
+        : Math.max(...generationSet);
 
     const methodsByMove = new Map<string, Record<string, boolean | number>>();
     const levelsByMove = new Map<string, Set<number>>();
@@ -236,8 +261,14 @@ export async function createLearnsetResolver(
           );
           continue;
         }
-        if (Number(code[0]) !== generation) continue;
+        const codeGeneration = Number(code[0]);
         const methodCode = code[1]!;
+        if (
+          codeGeneration !== generation &&
+          !(codeGeneration > generation && methodCode === 'V')
+        ) {
+          continue;
+        }
         if (methodCode === 'S' || methodCode === 'D') continue;
         if (methodCode === 'L') {
           const rawLevel = Number(code.slice(2) || '0');
@@ -273,6 +304,7 @@ export async function createLearnsetResolver(
           );
           continue;
         }
+        if (method === 'machine' && !tmMoveIds.has(moveId)) continue;
         const methods = methodsByMove.get(moveId) ?? {};
         methods[method] = true;
         methodsByMove.set(moveId, methods);
