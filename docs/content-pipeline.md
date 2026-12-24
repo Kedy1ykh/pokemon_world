@@ -1,8 +1,16 @@
-# Content pipeline (M0 production content)
+# Content pipeline (M0 foundation and M1 Hearthplain slice)
 
-This note records the M0 production pipeline: pinned PokeAPI and Pokémon Showdown snapshots become the generated content that later families build on. It is an implementation note for the M1 implementer, not a new design decision.
+This note records the production content pipeline: pinned PokeAPI and Pokémon
+Showdown snapshots become the generated content that later families build on,
+and M1 adds the authored Hearthplain slice content, derived slice coverage, and
+the strict M1 gate. It is an implementation note, not a new design decision.
 
 M0-02 admitted the base tables: the 18 types, the 18×18 type chart, the 25 natures, and the battle-rules input facts. M0-03 adds the 778 in-scope moves and the shared handler contract. M0-04 adds the 295 in-scope abilities with a handler id or an explicit inert-in-singles marker. M0-05 adds the 1,025 species and their default forms. M0-06 admits the 118 alternate forms and their design rules, bringing forms to 1,143. M0-07 resolves one learnset per admitted form, keyed by learnset id, with event rows stripped. M0-08 adds the 600 items and their item economy. M0-09 adds the 15 encounter zones, 487 wild entries, 833 zone appearances, and 8 Glasshouse exhibits. M0-10 adds the 522 offline evolution outcomes. M0-11 adds the 312-species starter pool, the named per-save limits, the unique/variant facts, and the save-facing record shapes. M0-12 adds the versioned quest/dialogue schema and its 16 `QST-*` codes with no corpus. M0-13 fixes the boot/lazy bundle partition. M0-14 completes the validation gate, the negative suite, offline CI, and this documentation.
+
+M1 adds the slice root configuration (`design/slice.json`), the authored
+Hearthplain map, quest/dialogue, shop, field-task, and asset/audio content,
+derived slice coverage, and the strict `pnpm validate` gate. It does not
+change the M0 counts or the canonical content IDs.
 
 ## Layers and merge order
 
@@ -29,7 +37,7 @@ One merge order, applied in this sequence:
   - `design/forms.json` — one design rule for every admitted form, including defaults: kind, variant flag, acquisition and switch rules, battle-form base and trigger, and per-save alternative status.
   - `design/items.json` and `design/item-economy.json` — the 600-item allowlist/role table and the 600-row item economy.
   - `design/evolutions.json` — the 522 offline evolution outcomes with typed conditions, item consumption, cancellability, and player-choice groups. The canonical PokeAPI rows and evolution graph stay for provenance and cross-checking.
-  - `design/starters.json` — the fixed 312-species starter pool plus the selection configuration (`all` or a `subset` of pool species). The pool is never rewritten to isolate the M1 slice.
+  - `design/starters.json` — the fixed 312-species starter pool plus the selection configuration (`all` or a `subset` of pool species). The committed M1 selection is the 27-species slice subset; the 312 records are never rewritten to isolate the slice.
    - `design/limits.json` — the named per-save limits: one Master Ball, one Kubfu Scroll shared by Scroll of Darkness and Scroll of Waters, 999 Gimmighoul Coins, and the four per-save form alternatives. Item limits must agree with the item economy’s `perSaveLimit`.
    - `design/battle-rules.json` — the accepted battle-rules input facts. Design-only families are merged after overrides and revalidated.
    - `design/encounters/<zone-slug>.json` — one file per encounter zone, carrying that zone's definition and appearances. `design/encounters/habitats.json`, `wild-entries.json`, and `glasshouse.json` carry the habitat table, two-level wild entries, and Glasshouse exhibits. `crosswalk/zone-appearances.json` maps game appearance ids to the exact research appearance ids.
@@ -76,12 +84,19 @@ content/pokemon/
   design/starters.json                       # 312-species starter pool + selection configuration
   design/limits.json                         # named per-save item limits + four form alternatives
   design/battle-rules.json
+  design/slice.json                          # M1 slice root ids (zone/gym/quest/task/shop/kits/rewards)
+  design/shops.json                          # shop stock and service bindings
+  design/field-tasks.json                    # field-ability tasks (M1: bike/dash)
   design/encounters/<zone-slug>.json          # 15 zone files: zone definition + its appearances
   design/encounters/habitats.json             # 27 habitat ids: 25 natural + 2 Seam special
   design/encounters/wild-entries.json         # 487 research sp-/rf-/pf- wild entries
   design/encounters/glasshouse.json           # 8 Glasshouse exhibits
   crosswalk/zone-appearances.json              # game appearance id -> research appearance id
 ```
+
+The M1 authored families beside `content/pokemon/` are `content/quests/`
+(quests, cast, flags, dialogue, discoveries, interactions), `content/maps/`
+(Tiled sources), and `content/assets/` (manifest sources and vendored files).
 
 Generated files use sorted object keys, sorted record ids, no timestamps, no paths, and no build metadata, and end with a newline. Repeated imports are byte-identical.
 
@@ -173,7 +188,7 @@ Raw snapshots live at `.cache/upstream/<sourceId>/<repo-relative-path>` and are 
 - **Starter pool.** `design/starters.json` holds the fixed 312-species pool plus `selection` (`{ "kind": "all" }` or a validated `subset` of pool species). Core's `selectStarterPool` applies the selection, so M1 can isolate the slice from configuration without rewriting the pool. Validation derives eligibility from the roster, design form rules, and design evolution outcomes (Basic, evolving, not Legendary/Mythical/Baby/Ultra Beast, with no pre-evolution and no regional-only route) and compares that derived set with the pool; no species is special-cased in code. Species such as Basculin fall out because their default form has no evolution outcome. Validation then checks the count, duplicates, admitted-species resolution, and the selection subset.
 - **Per-save limits.** `design/limits.json` has exactly seven records: one `master-ball`, one `kubfu-scroll` shared by Scroll of Darkness and Scroll of Waters, 999 `gimmighoul-coin`, and four form-alternative records. Item limits must agree with the item economy's `perSaveLimit`; `LIMIT-*` covers counts, duplicate ids, unknown items/forms, double-spending, split Kubfu counters, economy mismatch and uncovered economy limits, missing expected limits, and both branches of an alternative.
 - **Unique and variant facts.** The generated `unique-species` family has one fact for each of the 94 Legendary/Mythical species, each listing every form key that shares its species-level slot, its route flag, and its evolution routes. The generated `variant-forms` family lists the 99 admitted persistent forms (58 regional + 41 persistent non-regional). Six unique species have an evolution route; four forms are per-save alternatives. `UNIQUE-*` rejects wrong counts, mismatched forms, dangling routes, invalid variant facts, and a completion rule that would count variant flags.
-- **Save-facing records.** `@pokeworld/core` defines `pokemonInstanceSchema`, `dexRecordSchema`, and `uniqueSlotSchema` and the pure validators `validatePokemonInstance`, `validateDexRecord`, `validateUniqueSlot`, and `validateSaveState`. They resolve every reference against merged content facts and enforce: no battle form persisted; form belongs to the instance species; one species-level unique slot per unique species shared by all its forms; exactly one owned instance for an acquired slot; no owned instance for an unacquired slot; no save holding both branches of a per-save alternative; variant flags only for admitted persistent forms and only on their own species; and a Pokédex completion count of 1,025 species, never variant flags. M0 adds no save storage, slots, autosave, migrations, or recovery.
+- **Save-facing records.** `@pokeworld/core` defines `pokemonInstanceSchema`, `dexRecordSchema`, and `uniqueSlotSchema` and the pure validators `validatePokemonInstance`, `validateDexRecord`, `validateUniqueSlot`, and `validateSaveState`. They resolve every reference against merged content facts and enforce: no battle form persisted; form belongs to the instance species; one species-level unique slot per unique species shared by all its forms; exactly one owned instance for an acquired slot; no owned instance for an unacquired slot; no save holding both branches of a per-save alternative; variant flags only for admitted persistent forms and only on their own species; and a Pokédex completion count of 1,025 species, never variant flags. M0 adds no save storage, slots, autosave, migrations, or recovery; M1 adds the canonical full save schema version 1, the IndexedDB save service, three slots with active-plus-three recovery, export/import, migrations, and autosave. See [architecture.md](architecture.md).
 
 ### Scope filtering and rejection report
 
@@ -293,12 +308,71 @@ Stable code families:
 - `EVOLUTION-*` — the 522-outcome contract, canonical graph cross-check, typed conditions and external-condition rejection, item/move/zone/ability/nature/party references, choice groups, unique-slot rules, acyclicity, and the offline route proof.
 - `STARTER-*`, `LIMIT-*`, `UNIQUE-*` — the 312-species starter pool (count, eligibility, exclusions, selection subset), the named per-save limits (item/form references, item-economy agreement, double-spend, Kubfu Scroll grouping, both alternative branches), and the 94 unique species / 99 variant flags / four per-save alternatives / six dual-route unique species facts.
 - `ENCOUNTER-*` — the encounter-zone, habitat, wild-entry, appearance, Glasshouse, and crosswalk families: counts, zone facts and first-hour belt markers, habitat table and natural coverage, zone quotas, four rarity tiers and share bands, level bands with the Bloodmoon exception, condition gates against zone weather cycles, tier/spawn weight sums, primary/secondary placement, the Seam Ultra Beast/Paradox partition, the Rockruff ability guarantee, the Glasshouse roster and non-wild venue, and the research appearance crosswalk.
-- `SIZE-*` — the deterministic app-shell (≤ 600 KB gzip) and boot-content (≤ 1 MB gzip) budgets, reported separately by `pnpm size:check`.
+- `SIZE-*` — the deterministic app-shell (≤ 600 KB gzip), boot-content (≤ 1 MB gzip), runtime map chunk (≤ 1 MB gzip), and first-build audio (≤ 20 MB raw) budgets, plus the Phaser no-physics guard, reported separately by `pnpm size:check`.
 - `SAVE-*` — the pure save-facing record validators in `@pokeworld/core` (instance, dex record, unique slot, cross-record invariants). They are not part of the `pnpm validate` content report.
 - `CROSSWALK-SPECIES-MISMATCH` — a species crosswalk row that disagrees with its canonical dex number or slug.
 - `SCOPE-REJECTED-SPECIES-ADMITTED` — a roster-rejected species appearing in canonical data.
 
 Negative tests drive the command surface, mutate a copied content directory, and assert the stable code and location. Tests do not assert on importer internals. The shared helper lives in `tests/support/content-fixtures.ts`; `tests/validation-gate.test.ts` covers the report count contract and the missing-economy-row, missing-limit-row, and classification-drift failures, while each family's test file covers its own negative cases.
+
+## Slice configuration, derived coverage, and the M1 gate
+
+The M1 slice is described by root IDs in `content/pokemon/design/slice.json`:
+the zone, gym, quest, field-task, shop, starter-kit item, and reward item
+roots. Rules, scenes, and UI never hold a slice root list or count. Authoring a
+root record in its normal family (a gym, quest, field task, shop, zone, or
+service) makes it resolvable without a coverage-code change.
+
+`pnpm slice:coverage` is the deterministic report. It derives reachability from
+authored content — the zone's wild appearances, the configured starter
+selection, learnsets, abilities, forms, evolution outcomes gated by
+obtainable items and conditions, slice item roots, and the 23-ball catch
+family — and reports:
+
+- the derived IDs (zones, wild entries, starter species, species, forms,
+  moves, abilities, items, balls, evolution outcomes);
+- the reachable move, ability, and item handlers, split into declared `M1`,
+  declared `M2`, undeclared, implemented, unimplemented, and non-slice `M1`;
+- `pendingRoots`: configured root IDs with no authored record yet.
+
+The `pnpm validate` script passes `--m1-gate`, so the package command always
+runs the blocking M1 gate; `validate:m1-gate` is its explicit alias. The
+lower-level CLI `validate` command remains available as a non-blocking report
+for authoring (and for the two-mode negative tests); `pnpm slice:coverage` is
+the report-only command. The strict contract enforces
+the slice roots, the 35 Hearthplain entries, the 4 sub-areas, the configured
+27-species starter subset, the Orris/Diancie/Marlow/bike-dash content, maps,
+waypoints, healing, POIs, and all slice-reachable handlers. Gate-mode failure
+codes are:
+
+- `SLICE-ROOT-PENDING` — a configured root has no authored record;
+- `SLICE-HANDLER-MILESTONE` — a reachable handler is declared `M2`;
+- `SLICE-HANDLER-UNDECLARED` — a reachable handler has no declaration;
+- `SLICE-HANDLER-UNIMPLEMENTED` — a reachable handler has no implementation;
+- `SLICE-HANDLER-NONSLICE-M1` — a non-slice handler is declared `M1`;
+- `SLICE-STARTER-SELECTION` — the selection is not the slice wild starter set;
+- `SLICE-DESIGN-MISSING` — `design/slice.json` is missing.
+
+The handler-milestone rule is: every handler the slice can reach is declared
+`M1` and implemented; every handler it cannot reach stays `M2`. Declarations
+and implementations live with the code-owned handler registry in
+`packages/core/src/content/handlers/`; the per-family `*-implementations.ts`
+existence lists are what coverage reads. A declaration or test fixture alone
+never counts as an implementation. The M1 suite includes positive derivations
+and negative fixtures for each gate-mode code (`tests/slice-coverage.test.ts`).
+
+At the final M1 content snapshot the gate is fully green with `pendingRoots:
+[]`: the authored slice has 2 quests, 9 map sources, 35 wild entries, and the
+27-species starter subset. All 216 reachable handlers (122 move / 68 ability /
+26 item) are declared `M1` and implemented. See
+[m1-gate.md](m1-gate.md) for the current gate status and the human
+prerequisites.
+
+For M2, flip `design/starters.json` `selection` from the 27-species subset to
+`{ "kind": "all" }`, implement the remaining rules/handlers and mark every
+newly reachable handler `M1` with a real implementation, and add content
+through the same families. Keep `SAVE_SCHEMA_VERSION = 1` and the canonical
+IDs; no slice save migration is needed.
 
 ## Asset manifest pipeline
 
@@ -323,6 +397,15 @@ The runtime `assets` family holds the validated entries and is booted as
 entry `url` is provenance metadata, while runtime playback uses the local
 `file`. T3 and AI-generated entries are rejected.
 
+The committed M1 pack is placeholder-only until the human #85 (art) and #86
+(audio) packs land; every manifest entry is marked `placeholder` with the
+placeholder authorship and a local placeholder file. The same validation,
+fallback, credit, and coverage checks apply when the human files and
+provenance replace them. `pnpm size:check` measures the first-build audio
+package as the unique local files named by the `assets` family's audio entries:
+at most 20 MB raw (`first-build-audio`, `SIZE-AUDIO-BUDGET`; a missing file
+fails with `SIZE-AUDIO-FILE-MISSING`). Art files are excluded from that budget.
+
 Stable codes: `ASSET-SCHEMA`, `ASSET-DUPLICATE`, `ASSET-MISSING`,
 `ASSET-DANGLING`, `ASSET-PARTITION`, `ASSET-FALLBACK-MISSING`,
 `ASSET-FALLBACK-CYCLE`, `ASSET-TIER-T3`, `ASSET-AI-AUTHORSHIP`,
@@ -339,7 +422,9 @@ backend and portable audio service without importing any Node built-in.
 ## Map compiler and runtime scene data (M1-04)
 
 Authored Tiled maps live one per file at `content/maps/<map-id>.tmj`; the
-source directory is read at build time only. A source is an orthogonal finite
+source directory is read at build time only. The M1 slice authors 9 maps: the
+four Hearthplain sub-areas, the archive, healing and shop interiors, Marlow's
+gym, and the Quarry Stair Heart-Cut lair. A source is an orthogonal finite
 map with embedded tilesets, required `ground`, `detail`, `overhead` tile
 layers and one `objects` object layer. Layer data is either CSV/plain JSON
 (`data` as a number array) or uncompressed Base64 (`encoding: "base64"`);
@@ -432,11 +517,11 @@ family under `content/quests/`, beside `content/pokemon/`.
 `content/quests/version.json` declares `schemaVersion: 1`. M0 shipped the
 schema scaffold with no corpus; M1 authors the Hearthplain slice corpus:
 Orris's Request `side.orchard-second-harvest` with its dialogue states, flags,
-and crate interactions, and Diancie's four-beat quest `mythical.diancie`
-(the Singing Seam, Carbink Dance, Diamond Storm, and Heart-Cut confrontation)
-with its trial handlers, lair interior, and unique encounter. The remaining
-side quests and the rest of the Legendary/Mythical roster stay with their
-owning tickets.
+and crate interactions, Marlow's gym dialogue, and Diancie's four-beat quest
+`mythical.diancie` (the Singing Seam, Carbink Dance, Diamond Storm, and
+Heart-Cut confrontation) with its trial handlers, lair interior, and unique
+encounter. The remaining side quests and the rest of the Legendary/Mythical
+roster stay with their owning tickets.
 
 Zod schemas in `@pokeworld/core` (`packages/core/src/content/records/quests.ts`)
 are the single source of truth for the unified quest model and its closed
@@ -466,9 +551,9 @@ slice's world field-service seams (`world.shop`, `world.heal`,
 `mythical.diancie.carbink-dance` and `mythical.diancie.diamond-storm`, each
 declared with the exclusive flag groups it may `choose`. Placeholder handler
 IDs in test fixtures cannot pass production validation; tests inject a
-test-only declaration. Corpus-scale
-rules (the 94 Legendary/Mythical coverage and side density) are parameterized
-by `QuestCorpusExpectations` and exercised locally by test fixtures. The 16
+test-only declaration. Corpus-scale rules (the 94 Legendary/Mythical coverage
+and side density) are parameterized by `QuestCorpusExpectations` and exercised
+locally by test fixtures. The 16
 `QST-*` codes and corpus-dependent rules are blocking for the real M1 slice
 content, not only for fixtures.
 
@@ -540,9 +625,24 @@ content records, budgets, references, and the derived journal, not taste.
 
 - `@pokeworld/core` may import only `zod`; `@pokeworld/application` may import only the core. Neither may use DOM, IndexedDB, Node built-ins, or network globals. `pnpm arch:check` enforces this, together with the inward package dependency matrix.
 - Adapters and the content pipeline are the only layers that touch environment I/O. The web shell is the only Vite entry.
-- `pnpm validate`, `pnpm test`, `pnpm typecheck`, `pnpm build`, and `pnpm size:check` never fetch upstream content.
-- PR CI installs from the frozen lockfile and runs typecheck, architecture check, validation, tests, production build, and deterministic size checks with package fetching disabled.
-- Accepted deterministic budgets: production app shell ≤ 600 KB gzip, boot content ≤ 1 MB gzip. `pnpm size:check` checks both against `.generated/content` and reports a stable JSON report.
+- `pnpm validate`, `pnpm slice:coverage`, `pnpm test`, `pnpm typecheck`, `pnpm build`, and `pnpm size:check` never fetch upstream content.
+- PR CI performs the frozen install and Playwright Chromium download in setup only. Gate steps run with package fetching disabled: typecheck, architecture check, the strict M1 validation, slice coverage, tests, production build, deterministic size checks, and the production Chromium slice smoke (#95) against the built app with real IndexedDB and content.
+- Accepted deterministic budgets: production app shell ≤ 600 KB gzip (614,400 bytes), boot content ≤ 1 MB gzip, each runtime map chunk ≤ 1 MB gzip, and the first-build audio package ≤ 20 MB raw; the Phaser no-physics guard must also pass. `pnpm size:check` reports all checks against `.generated/content` in one stable JSON report.
+
+## M1 to M2 handoff
+
+1. Flip `design/starters.json` `selection` from the 27-species subset to `all`;
+   keep the 312 pool records, save schema version, and IDs unchanged.
+2. Implement the remaining rules and handlers; mark every newly slice-reachable
+   handler `M1` with a real implementation and leave non-reachable handlers
+   `M2`. Coverage derives the required set from content.
+3. Add content through the same canonical → override → design families, map
+   compiler, quest corpus, and asset/audio manifests. Add new slice roots to
+   `design/slice.json` only when they are part of the configured scope.
+4. Keep `SAVE_SCHEMA_VERSION = 1` and the canonical save shape; later
+   milestones add content, not a migration, unless an ID is removed or renamed.
+5. M2 adds the remaining interface/accessibility work and acceptance matrices
+   on the same command-driven state tree. See [architecture.md](architecture.md).
 
 ## Adding a later family
 

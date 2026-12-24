@@ -1,0 +1,179 @@
+# M1 no-slice-shortcut audit
+
+- **Audit date:** 2026-12-25
+- **Base:** `m1-integration` at `6ebbf86` (Marlow's gym #83 and Diancie #84
+  merged), with the #96 CI/docs/audit work applied
+- **Scope:** save shape, content IDs, starter configuration, handler staging and
+  pipeline, and the absence of slice-only save formats, content shortcuts,
+  test seams, or UI bypasses.
+- **Method:** read the production sources and authored content, ran the
+  validation/coverage/size/test commands, and searched the runtime sources for
+  test hooks, acceptance bridges, and slice-specific IDs.
+
+The audit snapshot includes #83 (Marlow gym) and #84 (Diancie) and is before
+the final merge of #95 (production Chromium smoke). That is a journey
+deliverable, not a shortcut; its pending status is recorded in
+[m1-gate.md](m1-gate.md).
+
+## 1. Full save shape — pass
+
+The save is the canonical full #25/#42/#48 snapshot, version 1, defined by
+`saveSnapshotBodyV1Schema` in `packages/core/src/save/snapshot.ts`. It carries
+player, bag, party, boxes, Dex records, **all 94 unique slots**, quests, flags,
+world state, location, last healing point, time, starter roll, chosen starter,
+rival starter, progress (badges/league), completion marks, playtime, and
+last-saved time. Device settings are stored separately and derived state is
+never stored.
+
+Evidence:
+
+- `packages/core/src/save/snapshot.ts` (`SAVE_SCHEMA_VERSION = 1`, strict
+  schema); `sections/` contains every section.
+- `packages/core/src/save/validate.ts` iterates every unique species in
+  `SaveContentFacts` and fails with `SAVE-UNIQUE-SLOT-MISSING` /
+  `SAVE-UNIQUE-SLOT-DUPLICATE`; battle forms are rejected.
+- `tests/save-fixture.test.ts` asserts the checked-in fixture has 94 unique
+  slots; `tests/save-snapshot.test.ts`, `tests/save-records.test.ts`,
+  `tests/save-migration-export.test.ts`, and `tests/idb-save-service.test.ts`
+  cover the schema, recovery, export/import, and migrations.
+- Three slots and active-plus-three-recovery snapshots are implemented in
+  `packages/adapters/src/save/idb-save-service.ts` (`slice(0, 3)` recovery
+  window) through the `SaveService` port in
+  `packages/application/src/ports.ts`.
+
+No slice-only save fields, reduced slot count, or slice-only schema were found.
+
+## 2. Canonical IDs and content source — pass
+
+Slice records use the same canonical content families and IDs as the M0 spine
+and later milestones: species/form/move/ability/item/evolution IDs are the
+canonical game keys; new slice records (maps, quests, shops, field tasks,
+assets) live in the normal authored layers and reference those IDs. Save
+references are resolved through `SaveContentFacts` (`species`, `forms`,
+`abilityIds`, `natureIds`, `moveIds`, `itemIds`, unique species, quests, flags,
+and starter pool); there is no slice ID remapping.
+
+The slice's scope is configuration, not a second content source:
+`content/pokemon/design/slice.json` contains only root IDs (zone, gym, quest,
+field-task, shop, starter-kit, and reward IDs), and content coverage is derived
+from authored records. Canonical M0 counts remain unchanged: 1,025 species,
+1,143 forms, 778 moves, 295 abilities, 600 items, 522 evolution outcomes, 487
+wild entries, 833 zone appearances, 8 Glasshouse exhibits, 94 unique species,
+and the 312-species starter pool.
+
+## 3. Starter pool configuration — pass
+
+`content/pokemon/design/starters.json` contains the fixed **312** pool records
+and `selection: { kind: "subset", speciesIds: [...27] }`. The 27 are the
+starter-eligible primary wild species of Hearthplain (Pidgey … Smoliv), not a
+rewritten pool. `selectStarterPool` applies the selection at runtime; coverage
+and validation reject a selection that drifts from the slice wild set
+(`SLICE-STARTER-SELECTION`). The slice tests assert the 312 records and the
+27-species selection; M2 flips the selection to `all` without editing records
+or migrating saves.
+
+## 4. Handler milestones and implementations — pass
+
+The rule is enforced by derived coverage, not by hand lists: every
+slice-reachable move, ability, and item handler must be declared `M1` and have
+a registered implementation. At the audit snapshot `pnpm slice:coverage`
+reports **122 move + 68 ability + 26 item = 216** reachable handlers, all
+declared `M1` and all implemented; declared `M2`, undeclared, unimplemented,
+and non-slice `M1` counts are zero.
+
+Evidence:
+
+- Declarations and implementations live in
+  `packages/core/src/content/handlers/` and
+  `packages/core/src/battle/handlers/implementations/`; the
+  `*-implementations.ts` existence lists drive coverage.
+- `packages/content-pipeline/src/production/sliceCoverage.ts` emits
+  `SLICE-HANDLER-MILESTONE`, `SLICE-HANDLER-UNDECLARED`,
+  `SLICE-HANDLER-UNIMPLEMENTED`, and `SLICE-HANDLER-NONSLICE-M1` in gate mode.
+- `tests/slice-coverage.test.ts` covers the positive derivation and each
+  negative handler case; `pnpm validate` enables the gate by default.
+
+No stub or fake handler implementation was found. Non-slice handlers remain
+`M2` as the spec requires.
+
+## 5. Content pipeline and slice derivation — pass
+
+M1 content enters through the same M0 layers (`canonical/` generated,
+`overrides/`, `design/`), the same quest/dialogue family, the map compiler, and
+the asset/audio manifest pipeline. Maps are authored `.tmj` sources compiled
+offline; quests are validated by the 16 `QST-*` codes; assets/audio are
+manifest entries with provenance, fallback chains, and local files; the
+generated bundle is content-addressed and timestamp-free. `pnpm content:build`
+writes `.generated/content` from the same validated content.
+
+The slice content itself is the accepted M1 content: 35 Hearthplain wild
+entries, four sub-areas plus Heart-Cut and service interiors, Orris's request,
+the starter configuration, the 23-ball family, and the derived handler/asset
+coverage. All configured slice roots are now authored (`pendingRoots: []`):
+Marlow's gym and Diancie are merged, and the strict gate reports no pending
+roots. No hand-picked coverage list or slice-only content family was found.
+
+## 6. Test seams — pass
+
+No test-only acceptance bridge, no `window.__*` debug hook, and no test-only
+save/memory path in the production shell were found (the runtime search for
+`window.__`, `acceptance`, `test-only`, `testOnly`, and `bypass` returned no
+hits). `apps/web/src/main.tsx` composes the real catalogs with
+`createIdbSaveService` and the real browser content session; there is no
+alternate save path or gameplay-state injection. Tests work at the documented
+seams (content pipeline, headless rules, save service, and the production
+browser). The #95 smoke is required to use the real app, IndexedDB, and
+content; it is referenced by the CI gate.
+
+## 7. UI bypass — pass
+
+The UI dispatches commands and subscribes to the application state; it does
+not mutate gameplay state or write saves directly. `OverworldView` /
+`OverworldScene` are readers/commanders, and the Phaser scene is a pure view.
+`main.tsx` wires the save service into the controller; autosaves and manual
+saves share the controller/save-service path. The slice-minimum screens do not
+hold private gameplay state or expose a hidden acceptance action.
+
+## 8. Human artifacts — NOT MET (outstanding)
+
+- **#85 (M1-H1) slice art pack:** the asset manifest currently consists of
+  documented placeholders (all 429 entries are `placeholder: true` across art,
+  forms, UI, environment, font, audio, and cries). No final art provenance is
+  claimed.
+- **#86 (M1-H2) first-build audio pack:** all 27 audio entries and 86 cry
+  entries are placeholders; the first-build audio budget currently reports
+  4,044 raw bytes against the 20 MB limit. The human pack has not landed.
+- **#87 (M1-H3) authoring-velocity log:** no checked-in log or first
+  calibration checkpoint exists; no hours were invented, and the M3 estimate
+  has not been re-baselined.
+
+These are human prerequisites. They do not create a slice-only format or
+shortcut, but they do block closing the M1 milestone and #88 until delivered.
+
+## 9. Presentation observations (M2 handoff, not gate failures)
+
+A few presentation paths reference stable canonical IDs directly:
+
+- the battle-end music effect uses `music:field-hearthplain`
+  (`packages/application/src/handlers/app-handlers.ts`);
+- the overworld scene's fallback prop colors are keyed by
+  `env:hearthplain-buildings` / `env:hearthplain-props`
+  (`packages/adapters/src/scenes/overworld-scene.ts`);
+- the overworld view checks the canonical field-ability ID `bike-dash`
+  (`packages/adapters/src/ui/world-view.tsx`; one of the core
+  `FIELD_ABILITY_IDS`);
+- the title tagline names Hearthplain, and the shell locates the handoff through
+  the canonical cast ID `archivist` (`apps/web/src/main.tsx`, where the map and
+  script are resolved from content).
+
+These are presentation uses of validated/canonical IDs, not a second save
+format, content source, test seam, or UI bypass. M2 can broaden the zone/audio
+mapping and field-ability presentation as more content lands.
+
+## Conclusion
+
+The save shape, canonical IDs, starter pool configuration, handler
+milestones/implementations, content pipeline, test seams, and UI path pass the
+no-slice-shortcut audit. The audit does **not** close M1: the #95 production
+Chromium smoke and the human artifacts #85/#86/#87 remain outstanding as
+recorded in [m1-gate.md](m1-gate.md).

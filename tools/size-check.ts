@@ -15,6 +15,7 @@ import {
 export const APP_SHELL_BUDGET_GZIP_BYTES = 600 * 1024;
 export const BOOT_BUDGET_GZIP_BYTES = 1024 * 1024;
 export const MAP_CHUNK_BUDGET_GZIP_BYTES = 1024 * 1024;
+export const AUDIO_BUDGET_BYTES = 20 * 1024 * 1024;
 
 /**
  * Phaser's default entry ships Arcade and Matter physics. The slice uses
@@ -27,9 +28,13 @@ const SCRIPT_EXTENSIONS = new Set(['.js', '.mjs', '.cjs', '.html']);
 
 export interface SizeCheck {
   id: string;
-  budgetGzipBytes: number;
-  actualGzipBytes: number;
   files: number;
+  /** Gzip budgets are used for the app shell, boot content and map chunks. */
+  budgetGzipBytes?: number;
+  actualGzipBytes?: number;
+  /** Raw-byte budgets are used for the first-build audio package. */
+  budgetBytes?: number;
+  actualBytes?: number;
 }
 
 export interface SizeCheckReport {
@@ -60,6 +65,10 @@ function collectFiles(directory: string, relative = ''): string[] {
 
 function gzipBytes(filePath: string): number {
   return gzipSync(readFileSync(filePath), { level: 9 }).length;
+}
+
+function isPlainRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
 export function runSizeCheck(options: SizeCheckOptions): SizeCheckReport {
@@ -217,8 +226,127 @@ export function runSizeCheck(options: SizeCheckOptions): SizeCheckReport {
                 BOOT_BUDGET_GZIP_BYTES,
                 actual,
               ),
+            );
+          }
+
+          // The first-build audio package is measured as raw vendored bytes
+          // (#21/#48). Every audio logical entry names a local file; fallback
+          // format entries may share a file, so each unique file counts once.
+          const assetsFamily = manifest.families.find(
+            (family) => family.id === 'assets',
+          );
+          if (assetsFamily !== undefined) {
+            const audioFiles = new Set<string>();
+            const audioChunkIds = [
+              ...new Set(Object.values(assetsFamily.records)),
+            ].sort(compareStrings);
+            for (const chunkId of audioChunkIds) {
+              const chunk = chunksById.get(chunkId);
+              if (chunk === undefined) {
+                issues.push(
+                  validationIssue(
+                    'SIZE-AUDIO-CHUNK-MISSING',
+                    `manifest.chunks.${chunkId}`,
+                    `Audio asset chunk "${chunkId}" is not described by the manifest.`,
+                  ),
+                );
+                continue;
+              }
+              const chunkPath = path.join(
+                contentDir,
+                'chunks',
+                `${contentHashDigest(chunk.contentHash)}.json`,
+              );
+              if (!existsSync(chunkPath)) {
+                issues.push(
+                  validationIssue(
+                    'SIZE-AUDIO-CHUNK-MISSING',
+                    `manifest.chunks.${chunkId}`,
+                    `Audio asset chunk "${chunkId}" is missing from generated output.`,
+                  ),
+                );
+                continue;
+              }
+              let payload: unknown;
+              try {
+                payload = JSON.parse(readFileSync(chunkPath, 'utf8'));
+              } catch {
+                issues.push(
+                  validationIssue(
+                    'SIZE-AUDIO-CHUNK-MANIFEST',
+                    path.relative(process.cwd(), chunkPath) || chunkPath,
+                    `Audio asset chunk "${chunkId}" is not valid JSON.`,
+                  ),
+                );
+                continue;
+              }
+              if (
+                !isPlainRecord(payload) ||
+                !isPlainRecord(payload['records'])
+              ) {
+                issues.push(
+                  validationIssue(
+                    'SIZE-AUDIO-CHUNK-MANIFEST',
+                    path.relative(process.cwd(), chunkPath) || chunkPath,
+                    `Audio asset chunk "${chunkId}" has no records object.`,
+                  ),
+                );
+                continue;
+              }
+              for (const raw of Object.values(payload['records'])) {
+                if (!isPlainRecord(raw) || raw['audio'] === undefined) continue;
+                const file = raw['file'];
+                if (typeof file !== 'string' || file.length === 0) {
+                  issues.push(
+                    validationIssue(
+                      'SIZE-AUDIO-ENTRY',
+                      'assets',
+                      'An audio asset record is missing its local file path.',
+                    ),
+                  );
+                  continue;
+                }
+                audioFiles.add(file);
+              }
+            }
+
+            let actualAudioBytes = 0;
+            let audioFileCount = 0;
+            for (const file of [...audioFiles].sort(compareStrings)) {
+              const audioPath = path.join(contentDir, 'assets', file);
+              if (!existsSync(audioPath) || !statSync(audioPath).isFile()) {
+                issues.push(
+                  validationIssue(
+                    'SIZE-AUDIO-FILE-MISSING',
+                    `assets/${file}`,
+                    `Audio asset file "${file}" is missing from generated output.`,
+                    'a local audio file under assets/',
+                    file,
+                  ),
+                );
+                continue;
+              }
+              actualAudioBytes += statSync(audioPath).size;
+              audioFileCount += 1;
+            }
+            checks.push({
+              id: 'first-build-audio',
+              budgetBytes: AUDIO_BUDGET_BYTES,
+              actualBytes: actualAudioBytes,
+              files: audioFileCount,
+            });
+            if (actualAudioBytes > AUDIO_BUDGET_BYTES) {
+              issues.push(
+                validationIssue(
+                  'SIZE-AUDIO-BUDGET',
+                  path.relative(process.cwd(), contentDir) || contentDir,
+                  `First-build audio package is ${actualAudioBytes} bytes, over the ${AUDIO_BUDGET_BYTES}-byte budget.`,
+                  AUDIO_BUDGET_BYTES,
+                  actualAudioBytes,
+                ),
               );
             }
+          }
 
           // One runtime map chunk has its own accepted budget (#48/#72).
           const mapsFamily = manifest.families.find(
