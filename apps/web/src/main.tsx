@@ -10,12 +10,18 @@ import {
 } from '@pokeworld/adapters/browser';
 import {
   createAppController,
+  loadGameplayContent,
+  loadMenuCatalog,
   loadSaveContentFacts,
   loadStarterCatalog,
   loadWorldCatalog,
 } from '@pokeworld/application';
 import { validateSaveSnapshot } from '@pokeworld/core';
-import { installShellAudio, loadShellContent } from './audio-shell';
+import {
+  installShellAudio,
+  loadShellContent,
+  shellAudio,
+} from './audio-shell';
 import './styles.css';
 
 const rootElement = document.getElementById('app');
@@ -24,16 +30,22 @@ const root = createRoot(rootElement);
 root.render(<p className="pw-loading">{UI_STRINGS.loading}</p>);
 
 void (async () => {
-  // The #70 audio shell unlocks on the first gesture and owns title music.
+  // The #70 audio shell unlocks on the first gesture and owns title music;
+  // the #80 menus consume the same AudioService port for the device mix.
   installShellAudio();
   const contentBase = new URL('content/', document.baseURI);
   const session = await loadShellContent();
-  const [facts, catalog, world] = await Promise.all([
+  const [audio, facts, catalog, world, game, menu] = await Promise.all([
+    shellAudio(),
     loadSaveContentFacts(session),
     loadStarterCatalog(session, {
       resolveAssetUrl: (file) => new URL(`assets/${file}`, contentBase).href,
     }),
     loadWorldCatalog(session),
+    loadGameplayContent(session),
+    loadMenuCatalog(session, {
+      resolveAssetUrl: (file) => new URL(`assets/${file}`, contentBase).href,
+    }),
   ]);
   const save = createIdbSaveService({
     validate: (snapshot) => validateSaveSnapshot(snapshot, facts),
@@ -47,6 +59,15 @@ void (async () => {
     ids: createBrowserIdGenerator(),
     download: downloadTextFile,
     world,
+    game,
+    audio,
+  });
+  // The accepted #25 best-effort tab-hidden write uses the shared controller
+  // autosave path; it never adds a new trigger.
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') {
+      controller.triggerAutosave('tab-hidden');
+    }
   });
   root.render(
     <App
@@ -54,6 +75,8 @@ void (async () => {
       dispatch={controller.dispatch}
       catalog={catalog}
       world={world}
+      game={game}
+      menu={menu}
     />,
   );
 })().catch((error: unknown) => {

@@ -1,4 +1,8 @@
-import { DEFAULT_AUDIO_MIX, type AudioMix } from './audio';
+import {
+  DEFAULT_AUDIO_MIX,
+  type AudioMix,
+  type AudioMixPatch,
+} from './audio';
 
 /**
  * Device-level settings: audio, input, accessibility, and text speed. They
@@ -56,6 +60,40 @@ export function normalizeDeviceSettings(input: unknown): DeviceSettings {
         typeof audio['muted'] === 'boolean'
           ? audio['muted']
           : defaults.audio.muted,
+    },
+  };
+}
+
+function clampedVolume(value: number, fallback: number): number {
+  if (!Number.isFinite(value)) return fallback;
+  return Math.min(1, Math.max(0, value));
+}
+
+/**
+ * Apply a device audio patch to the stored settings. Pure and range-safe so
+ * the application handler can update state before the adapter persists it.
+ */
+export function updateDeviceAudio(
+  settings: DeviceSettings,
+  patch: AudioMixPatch,
+): DeviceSettings {
+  const audio = settings.audio;
+  return {
+    schemaVersion: DEVICE_SETTINGS_SCHEMA_VERSION,
+    audio: {
+      music:
+        patch.music === undefined
+          ? audio.music
+          : clampedVolume(patch.music, audio.music),
+      sfx:
+        patch.sfx === undefined
+          ? audio.sfx
+          : clampedVolume(patch.sfx, audio.sfx),
+      cries:
+        patch.cries === undefined
+          ? audio.cries
+          : clampedVolume(patch.cries, audio.cries),
+      muted: patch.muted === undefined ? audio.muted : patch.muted,
     },
   };
 }

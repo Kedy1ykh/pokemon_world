@@ -1,0 +1,283 @@
+import { useState, type ReactElement } from 'react';
+import {
+  selectBagView,
+  selectPartyView,
+  type MenuMonView,
+} from '@pokeworld/application';
+import { MenuFrame } from './menu-frame';
+import { MonSummary } from './menu-parts';
+import { UI_STRINGS } from './strings';
+import type { MenuScreenProps } from './types';
+
+type Tray =
+  | { readonly kind: 'use'; readonly instanceId: string }
+  | { readonly kind: 'give'; readonly instanceId: string }
+  | {
+      readonly kind: 'forget';
+      readonly instanceId: string;
+      readonly moveId: string;
+    }
+  | null;
+
+function PartyMon({
+  view,
+  tray,
+  setTray,
+  dispatch,
+  state,
+  menu,
+}: {
+  readonly view: MenuMonView;
+  readonly tray: Tray;
+  readonly setTray: (tray: Tray) => void;
+  readonly dispatch: MenuScreenProps['dispatch'];
+  readonly state: MenuScreenProps['state'];
+  readonly menu: MenuScreenProps['menu'];
+}): ReactElement {
+  const strings = UI_STRINGS.menus.party;
+  const mine = tray !== null && tray.instanceId === view.instanceId ? tray : null;
+  const bagView = selectBagView(state, menu);
+  const trayItems =
+    bagView === null
+      ? []
+      : bagView.categories
+          .flatMap((category) => category.items)
+          .filter((item) => item.canUse || item.requiresMoveTarget);
+  const giveItems =
+    bagView === null
+      ? []
+      : bagView.categories
+          .flatMap((category) => category.items)
+          .filter((item) => item.canGive);
+  const forgetting =
+    mine !== null && mine.kind === 'forget'
+      ? view.moves.find((move) => move.moveId === mine.moveId) ?? null
+      : null;
+  return (
+    <li className="pw-mon" data-instance-id={view.instanceId}>
+      <h2>
+        {view.name}{' '}
+        <span className="pw-mon-level">{strings.level(view.level)}</span>
+      </h2>
+      <MonSummary view={view} />
+      <h3>{strings.movesHeading}</h3>
+      {view.moves.length === 0 ? (
+        <p className="pw-hint">{strings.noMoves}</p>
+      ) : (
+        <ul className="pw-moves">
+          {view.moves.map((move) => (
+            <li key={move.moveId}>
+              <span>
+                {move.name} — {strings.pp(move.currentPp, move.pp)}
+              </span>{' '}
+              <button
+                type="button"
+                onClick={() =>
+                  setTray({
+                    kind: 'forget',
+                    instanceId: view.instanceId,
+                    moveId: move.moveId,
+                  })
+                }
+              >
+                {strings.forget(move.name)}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <div className="pw-mon-actions">
+        <button
+          type="button"
+          onClick={() => setTray({ kind: 'use', instanceId: view.instanceId })}
+        >
+          {strings.useItem}
+        </button>
+        <button
+          type="button"
+          disabled={view.heldItemId !== null}
+          aria-describedby={
+            view.heldItemId === null
+              ? undefined
+              : `pw-held-${view.instanceId}-reason`
+          }
+          onClick={() => setTray({ kind: 'give', instanceId: view.instanceId })}
+        >
+          {strings.giveItem}
+        </button>
+        {view.heldItemId !== null && (
+          <p id={`pw-held-${view.instanceId}-reason`} className="pw-hint">
+            {strings.alreadyHolds}
+          </p>
+        )}
+        <button
+          type="button"
+          disabled={view.heldItemId === null}
+          aria-describedby={
+            view.heldItemId === null
+              ? `pw-take-${view.instanceId}-reason`
+              : undefined
+          }
+          onClick={() =>
+            dispatch({ type: 'item.take', instanceId: view.instanceId })
+          }
+        >
+          {strings.takeItem}
+        </button>
+        {view.heldItemId === null && (
+          <p id={`pw-take-${view.instanceId}-reason`} className="pw-hint">
+            {strings.noHeldItem}
+          </p>
+        )}
+      </div>
+      {mine !== null && mine.kind === 'use' && (
+        <div className="pw-tray" aria-label={strings.useTrayHeading(view.name)}>
+          <h3>{strings.useTrayHeading(view.name)}</h3>
+          {trayItems.length === 0 ? (
+            <p className="pw-hint">{strings.noUsableItems}</p>
+          ) : (
+            <ul>
+              {trayItems.map((item) => (
+                <li key={item.itemId}>
+                  {item.requiresMoveTarget ? (
+                    <>
+                      <strong>{item.name}</strong>
+                      <ul>
+                        {view.moves.map((move) => (
+                          <li key={move.moveId}>
+                            <button
+                              type="button"
+                              disabled={move.currentPp >= move.pp}
+                              onClick={() =>
+                                dispatch({
+                                  type: 'item.use',
+                                  itemId: item.itemId,
+                                  instanceId: view.instanceId,
+                                  moveId: move.moveId,
+                                })
+                              }
+                            >
+                              {strings.useOnMove(move.name)}
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        dispatch({
+                          type: 'item.use',
+                          itemId: item.itemId,
+                          instanceId: view.instanceId,
+                        })
+                      }
+                    >
+                      {strings.useItemNamed(item.name)}
+                    </button>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
+          <button type="button" onClick={() => setTray(null)}>
+            {strings.closeTray}
+          </button>
+        </div>
+      )}
+      {mine !== null && mine.kind === 'give' && (
+        <div className="pw-tray" aria-label={strings.giveTrayHeading(view.name)}>
+          <h3>{strings.giveTrayHeading(view.name)}</h3>
+          {giveItems.length === 0 ? (
+            <p className="pw-hint">{strings.noHoldableItems}</p>
+          ) : (
+            <ul>
+              {giveItems.map((item) => (
+                <li key={item.itemId}>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      dispatch({
+                        type: 'item.give',
+                        itemId: item.itemId,
+                        instanceId: view.instanceId,
+                      })
+                    }
+                  >
+                    {strings.giveItemNamed(item.name)}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+          <button type="button" onClick={() => setTray(null)}>
+            {strings.closeTray}
+          </button>
+        </div>
+      )}
+      {mine !== null && mine.kind === 'forget' && forgetting !== null && (
+        <div className="pw-tray" role="alertdialog" aria-label={strings.forgetHeading(view.name, forgetting.name)}>
+          <h3>{strings.forgetHeading(view.name, forgetting.name)}</h3>
+          <button
+            type="button"
+            className="pw-danger"
+            onClick={() => {
+              dispatch({
+                type: 'move.forget',
+                instanceId: view.instanceId,
+                moveId: forgetting.moveId,
+              });
+              setTray(null);
+            }}
+          >
+            {strings.forgetConfirm}
+          </button>
+          <button type="button" onClick={() => setTray(null)}>
+            {strings.cancel}
+          </button>
+        </div>
+      )}
+    </li>
+  );
+}
+
+export function PartyScreen({
+  state,
+  dispatch,
+  game,
+  menu,
+}: MenuScreenProps): ReactElement {
+  const [tray, setTray] = useState<Tray>(null);
+  const view = selectPartyView(state, game, menu);
+  return (
+    <MenuFrame
+      screen="party"
+      heading={UI_STRINGS.menus.party.heading}
+      dispatch={dispatch}
+    >
+      {view === null ? (
+        <p className="pw-hint">{UI_STRINGS.menus.future.body}</p>
+      ) : (
+        <ul className="pw-party-list">
+          {view.slots.map((slot) => (
+            <PartyMon
+              key={slot.instanceId}
+              view={slot}
+              tray={tray}
+              setTray={setTray}
+              dispatch={dispatch}
+              state={state}
+              menu={menu}
+            />
+          ))}
+          {Array.from({ length: view.emptySlots }, (_, index) => (
+            <li key={`empty-${index}`} className="pw-mon pw-mon--empty">
+              {UI_STRINGS.menus.party.emptySlot}
+            </li>
+          ))}
+        </ul>
+      )}
+    </MenuFrame>
+  );
+}

@@ -1,5 +1,6 @@
 import { useEffect, useRef, type ReactElement } from 'react';
 import {
+  selectPauseAvailability,
   selectWorldPresentation,
   selectZoneLabel,
   type AppCommand,
@@ -129,17 +130,15 @@ export function OverworldView({
           <div className="pw-world-actions">
             <button
               type="button"
-              disabled={state.busy || state.save === null}
-              onClick={() => dispatch({ type: 'save.now' })}
+              disabled={!selectPauseAvailability(state).available}
+              aria-keyshortcuts="M Escape"
+              onClick={() => dispatch({ type: 'menu.open' })}
             >
-              {UI_STRINGS.world.save}
-            </button>
-            <button
-              type="button"
-              disabled={state.busy}
-              onClick={() => dispatch({ type: 'title.open' })}
-            >
-              {UI_STRINGS.world.title}
+              {UI_STRINGS.world.menu}
+              <span className="pw-hint">
+                {' '}
+                ({UI_STRINGS.world.menuHint})
+              </span>
             </button>
           </div>
           {presentation.prompt !== null && (

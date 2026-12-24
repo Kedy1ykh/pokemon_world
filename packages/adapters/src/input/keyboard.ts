@@ -134,6 +134,13 @@ export function bindOverworldKeyboard(
     if (isInteractCode(event.code)) {
       event.preventDefault();
       if (!event.repeat) options.dispatch({ type: 'world.interact' });
+      return;
+    }
+    if (actionsForCode(event.code).includes('menu')) {
+      // Esc and M open the pause hub from the overworld (#26); Escape inside
+      // a menu is owned by the overlay focus trap, one level at a time.
+      event.preventDefault();
+      if (!event.repeat) options.dispatch({ type: 'menu.open' });
     }
   };
 

@@ -37,6 +37,24 @@ export {
 } from './capture';
 export { syncBattlePartyToSnapshot } from './battle-sync';
 export {
+  addBagItem,
+  fieldItemEffect,
+  giveHeldItem,
+  hasFieldItemEffect,
+  takeHeldItem,
+  tossBagItem,
+  useItemOnParty,
+  type BagPocketId,
+  type FieldItemEffect,
+  type HeldItemFailure,
+  type HeldItemResult,
+  type ItemUseFailure,
+  type ItemUseResult,
+  type ItemUseTarget,
+  type TossFailure,
+  type TossResult,
+} from './items';
+export {
   DEFAULT_STORAGE_BOX_ID,
   allOwnedInstances,
   createStorageBox,
