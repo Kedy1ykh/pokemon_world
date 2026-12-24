@@ -1992,43 +1992,45 @@ class BattleEngine {
       return;
     }
 
-    const immunity = this.checkMoveImmunity(current);
-    if (immunity.immune || immunity.miss === true) {
-      if (immunity.miss === true) {
+    if (!flags.skipImmunity) {
+      const immunity = this.checkMoveImmunity(current);
+      if (immunity.immune || immunity.miss === true) {
+        if (immunity.miss === true) {
+          this.emit({
+            kind: 'move-missed',
+            side,
+            moveId: move.id,
+            message:
+              immunity.message ?? `${this.nameOf(active)}'s attack missed!`,
+          });
+          this.finishMove(current);
+          return;
+        }
+        if (!immunity.silent) {
+          this.emit({
+            kind: 'move-immune',
+            side,
+            targetSide,
+            moveId: move.id,
+            message:
+              immunity.message ??
+              `It doesn't affect ${this.nameOf(target)}...`,
+          });
+        }
+        this.finishMove(current);
+        return;
+      }
+
+      if (!this.rollMoveAccuracy(active, target, current)) {
         this.emit({
           kind: 'move-missed',
           side,
           moveId: move.id,
-          message:
-            immunity.message ?? `${this.nameOf(active)}'s attack missed!`,
+          message: `${this.nameOf(active)}'s attack missed!`,
         });
         this.finishMove(current);
         return;
       }
-      if (!immunity.silent) {
-        this.emit({
-          kind: 'move-immune',
-          side,
-          targetSide,
-          moveId: move.id,
-          message:
-            immunity.message ??
-            `It doesn't affect ${this.nameOf(target)}...`,
-        });
-      }
-      this.finishMove(current);
-      return;
-    }
-
-    if (!this.rollMoveAccuracy(active, target, current)) {
-      this.emit({
-        kind: 'move-missed',
-        side,
-        moveId: move.id,
-        message: `${this.nameOf(active)}'s attack missed!`,
-      });
-      this.finishMove(current);
-      return;
     }
     current.hit = true;
 
