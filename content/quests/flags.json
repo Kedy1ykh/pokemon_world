@@ -59,6 +59,123 @@
       "id": "world.orchard.crates-returned",
       "owner": "world",
       "initial": false
+    },
+    {
+      "id": "world.diancie.quarry-master-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.diancie.crack-line.1",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.diancie.crack-line.2",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.diancie.crack-line.3",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.diancie.dance-marks-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "mythical.diancie.peg-bow-held",
+      "owner": "mythical.diancie",
+      "initial": false,
+      "group": "diancie-peg-bow"
+    },
+    {
+      "id": "mythical.diancie.peg-bow-unheld",
+      "owner": "mythical.diancie",
+      "initial": false,
+      "group": "diancie-peg-bow"
+    },
+    {
+      "id": "mythical.diancie.peg-brace-held",
+      "owner": "mythical.diancie",
+      "initial": false,
+      "group": "diancie-peg-brace"
+    },
+    {
+      "id": "mythical.diancie.peg-brace-unheld",
+      "owner": "mythical.diancie",
+      "initial": false,
+      "group": "diancie-peg-brace"
+    },
+    {
+      "id": "mythical.diancie.peg-bloom-held",
+      "owner": "mythical.diancie",
+      "initial": false,
+      "group": "diancie-peg-bloom"
+    },
+    {
+      "id": "mythical.diancie.peg-bloom-unheld",
+      "owner": "mythical.diancie",
+      "initial": false,
+      "group": "diancie-peg-bloom"
+    },
+    {
+      "id": "mythical.diancie.strut-bow-held",
+      "owner": "mythical.diancie",
+      "initial": false,
+      "group": "diancie-strut-bow"
+    },
+    {
+      "id": "mythical.diancie.strut-bow-unheld",
+      "owner": "mythical.diancie",
+      "initial": false,
+      "group": "diancie-strut-bow"
+    },
+    {
+      "id": "mythical.diancie.strut-brace-held",
+      "owner": "mythical.diancie",
+      "initial": false,
+      "group": "diancie-strut-brace"
+    },
+    {
+      "id": "mythical.diancie.strut-brace-unheld",
+      "owner": "mythical.diancie",
+      "initial": false,
+      "group": "diancie-strut-brace"
+    },
+    {
+      "id": "mythical.diancie.strut-bloom-held",
+      "owner": "mythical.diancie",
+      "initial": false,
+      "group": "diancie-strut-bloom"
+    },
+    {
+      "id": "mythical.diancie.strut-bloom-unheld",
+      "owner": "mythical.diancie",
+      "initial": false,
+      "group": "diancie-strut-bloom"
+    },
+    {
+      "id": "mythical.diancie.dance-learned",
+      "owner": "mythical.diancie",
+      "initial": false
+    },
+    {
+      "id": "mythical.diancie.diamond-storm",
+      "owner": "mythical.diancie",
+      "initial": false
+    },
+    {
+      "id": "mythical.diancie.heart-cut-open",
+      "owner": "mythical.diancie",
+      "initial": false
+    },
+    {
+      "id": "mythical.diancie.colony-settled",
+      "owner": "mythical.diancie",
+      "initial": false
     }
   ]
 }

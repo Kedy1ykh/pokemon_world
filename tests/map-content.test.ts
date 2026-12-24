@@ -65,9 +65,11 @@ function object(map: any, name: string): any {
 describe('authored Hearthplain map sources compile to runtime scene data', () => {
   it('builds all Hearthplain maps, boots only the index, and emits one lazy chunk per map', async () => {
     const mapIds = [
+      'marlow-gym',
       'millrace-run',
       'old-barrow',
       'quarry-stair',
+      'quarry-stair-heart-cut',
       'starter-archive',
       'starter-town',
       'starter-town-healing',
@@ -144,6 +146,7 @@ describe('authored Hearthplain map sources compile to runtime scene data', () =>
       'starter-town-from-millrace',
       'starter-town-healing-door',
       'starter-town-shop-door',
+      'starter-town-gym-door',
     ]) {
       expect(town.spawns.map((spawn) => spawn.anchorId)).toContain(anchor);
     }
@@ -310,10 +313,14 @@ describe('map compiler negative cases', () => {
 
     contentDir = copyProductionContent();
     editMap(contentDir, 'starter-town', (map) => {
-      object(map, 'orris').name = 'marlow';
+      object(map, 'orris').name = 'gym-building';
     });
     report = validateCopy(contentDir).report;
-    expectIssue(report, 'MAP-OBJECT-ID', 'maps.starter-town.objects.marlow');
+    expectIssue(
+      report,
+      'MAP-OBJECT-ID',
+      'maps.starter-town.objects.gym-building',
+    );
   }, 120000);
 
   it('rejects a missing required site and a missing player start', () => {

@@ -1,0 +1,16 @@
+{
+  "id": "diancie-ledge-bow",
+  "target": {
+    "kind": "object",
+    "objectId": "diancie-ledge-bow",
+    "site": { "zoneId": "hearthplain", "subAreaId": "quarry-stair" }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.diancie",
+    "status": "active",
+    "beatId": "carbink-dance"
+  },
+  "handlerId": "mythical.diancie.carbink-dance",
+  "scriptId": "diancie-ledge-bow-script"
+}

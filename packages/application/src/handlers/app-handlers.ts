@@ -36,6 +36,7 @@ import {
   useItemOnParty,
   validatePlayerName,
   visibleSpawnAtTile,
+  visibleUniqueSpawnAtTile,
   whiteoutAtLastHealingPoint,
   validateStarterNickname,
   withdrawInstance,
@@ -526,10 +527,19 @@ function finishDialogue(
   }
   return {
     state: { ...state, dialogue: null },
-    effects:
-      dialogue.autosaveTrigger === undefined
+    effects: [
+      ...(dialogue.battleGymId === undefined
         ? []
-        : [{ type: 'save.autosave', trigger: dialogue.autosaveTrigger }],
+        : [{ type: 'battle.startGym' as const, gymId: dialogue.battleGymId }]),
+      ...(dialogue.autosaveTrigger === undefined
+        ? []
+        : [
+            {
+              type: 'save.autosave' as const,
+              trigger: dialogue.autosaveTrigger,
+            },
+          ]),
+    ],
   };
 }
 
@@ -1157,7 +1167,12 @@ export function handleAppCommand(
         state.world.player.tileX + offset.dx,
         state.world.player.tileY + offset.dy,
       );
-      if (spawn !== null) {
+      const uniqueSpawn = visibleUniqueSpawnAtTile(
+        state.world.spawns,
+        state.world.player.tileX + offset.dx,
+        state.world.player.tileY + offset.dy,
+      );
+      if (spawn !== null || uniqueSpawn !== null) {
         return {
           state: {
             ...state,
@@ -1171,13 +1186,19 @@ export function handleAppCommand(
             error: null,
             notice: null,
           },
-          effects: [{ type: 'battle.start', spawnId: spawn.spawnId }],
+          effects: [
+            {
+              type: 'battle.start',
+              spawnId: (uniqueSpawn ?? spawn)!.spawnId,
+            },
+          ],
         };
       }
       const step = stepPlayer(
         state.world.map,
         state.world.player,
         command.direction,
+        new Set(state.save?.flags ?? []),
       );
       if (!step.moved) {
         return {
@@ -1323,6 +1344,9 @@ export function handleAppCommand(
         ...(command.autosaveTrigger === undefined
           ? {}
           : { autosaveTrigger: command.autosaveTrigger }),
+        ...(command.battleGymId === undefined
+          ? {}
+          : { battleGymId: command.battleGymId }),
       };
       if (isDialogueComplete(started.cursor)) {
         return withStageEffects(
@@ -2475,6 +2499,7 @@ export function handleAppCommand(
         battle.finished ||
         battle.reward !== null ||
         battle.state.phase !== 'active' ||
+        battle.kind === 'trainer' ||
         state.save === null ||
         ownedItemCount(state.save, command.ballId) <= 0
       ) {

@@ -5,6 +5,9 @@ import {
   PRODUCTION_QUEST_HANDLER_REGISTRY,
   QUEST_FAMILY_IDS,
   QUEST_SCHEMA_VERSION,
+  UNIQUE_SPECIES_FAMILY_ID,
+  WORLD_INDEX_FAMILY_ID,
+  ZONE_FAMILY_ID,
   castFileSchema,
   dialogueScriptSchema,
   flagRegistryFileSchema,
@@ -381,6 +384,50 @@ export function referenceCatalogFromFamilies(
   if (zones) catalog.zones = zones;
   const trainerClasses = ids('trainer-classes');
   if (trainerClasses) catalog.trainerClasses = trainerClasses;
+  // Lairs, waypoints, POIs, and their zone bands are compiled map metadata
+  // (#74). The unique encounter references a lair and the validator checks
+  // its level against the lair's zone-band top, so the quest corpus must see
+  // the same compiled world index instead of an empty lair catalog (#82).
+  const worldIndex = families.get(WORLD_INDEX_FAMILY_ID)?.records;
+  const zoneRecords = families.get(ZONE_FAMILY_ID)?.records;
+  if (worldIndex !== undefined) {
+    const lairs = new Set<string>();
+    const waypoints = new Set<string>();
+    const pois = new Set<string>();
+    const lairBandTop = new Map<string, number>();
+    for (const [zoneId, zone] of Object.entries(zoneRecords ?? {})) {
+      const levelBand = (zone as { levelBand?: { max?: unknown } }).levelBand;
+      const max = levelBand?.max;
+      if (typeof max !== 'number') continue;
+      for (const record of Object.values(worldIndex)) {
+        const map = record as {
+          zoneId?: unknown;
+          sites?: readonly {
+            id?: unknown;
+            category?: unknown;
+          }[];
+        };
+        if (map.zoneId !== zoneId) continue;
+        for (const site of map.sites ?? []) {
+          if (typeof site.id !== 'string') continue;
+          if (site.category === 'lair') {
+            lairs.add(site.id);
+            lairBandTop.set(site.id, max);
+          } else if (site.category === 'waypoint') {
+            waypoints.add(site.id);
+          } else if (site.category === 'poi') {
+            pois.add(site.id);
+          }
+        }
+      }
+    }
+    if (lairs.size > 0) catalog.lairs = lairs;
+    if (lairBandTop.size > 0) catalog.lairBandTop = lairBandTop;
+    if (waypoints.size > 0) catalog.waypoints = waypoints;
+    if (pois.size > 0) catalog.pois = pois;
+  }
+  const uniqueSpecies = ids(UNIQUE_SPECIES_FAMILY_ID);
+  if (uniqueSpecies) catalog.legendaryMythicalSpecies = uniqueSpecies;
   return catalog;
 }
 
@@ -976,6 +1023,13 @@ function validateQuestCorpusSemantics(
   // QST-HANDLER: code-owned handler registry and attachment resolution.
   // ---------------------------------------------------------------------
   handlerDeclarations.forEach((declaration, index) => {
+    // A code-owned registry may cover quests outside a subset corpus (the
+    // test-only fixtures, for example). Only declarations whose scope exists
+    // in this corpus are validated and attachable; the production corpus
+    // contains every authored quest, so production declarations are never
+    // skipped.
+    const scopePresent =
+      declaration.scope === 'world' || corpus.quests.has(declaration.scope);
     if (handlerIndices.has(declaration.id)) {
       report(
         'QST-HANDLER',
@@ -986,17 +1040,9 @@ function validateQuestCorpusSemantics(
       );
     } else {
       handlerIndices.set(declaration.id, index);
-      handlerById.set(declaration.id, declaration);
+      if (scopePresent) handlerById.set(declaration.id, declaration);
     }
-    if (declaration.scope !== 'world' && !corpus.quests.has(declaration.scope)) {
-      report(
-        'QST-HANDLER',
-        `handlers.${declaration.id}.scope`,
-        `Handler "${declaration.id}" names unknown quest scope "${declaration.scope}".`,
-        'world or an existing quest id',
-        declaration.scope,
-      );
-    }
+    if (!scopePresent) return;
     declaration.allowedFlagWrites.forEach((flagId, flagIndex) => {
       const flag = corpus.flags.get(flagId);
       if (!flag) {

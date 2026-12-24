@@ -23,4 +23,4 @@ export {
 export { loadGameplayContent } from './content';
 export type { GameplaySaveHost } from './host';
 export { acquireUniqueInSnapshot } from './unique-acquire';
-
+export { resolveActiveUniqueSpawns } from './unique-spawns';

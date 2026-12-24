@@ -174,6 +174,7 @@ import {
   loadServicesContent,
   validateServiceBindings,
 } from './services';
+import { loadGymsContent, validateGymBindings } from './gyms';
 import { validateStarterFacts } from './starters';
 import { deriveSliceCoverage } from './sliceCoverage';
 import {
@@ -3999,6 +4000,28 @@ function loadProductionContent(
     (record) => (record as { hasEvolutionRoute?: boolean }).hasEvolutionRoute === true,
   ).length;
 
+  // Assets and maps compile before quests so the quest reference catalog sees
+  // the authored lairs, waypoints, POIs, and zone bands (#82/#84). Lairs live
+  // in compiled map metadata, not in a standalone content family.
+  const assetsDir =
+    options.assetsDir ?? path.join(path.dirname(contentDir), 'assets');
+  const assets = loadAssetContent(assetsDir, families, issues);
+  counts.assets = assets.count;
+  if (assets.family !== null) {
+    families.set(ASSETS_FAMILY_ID, assets.family);
+  }
+
+  const mapsDir =
+    options.mapsDir ?? path.join(path.dirname(contentDir), 'maps');
+  const maps = loadMapContent(mapsDir, families, issues);
+  counts.maps = maps.count;
+  for (const [familyId, family] of maps.families) {
+    families.set(familyId, family);
+  }
+  counts.worldIndexMaps = Object.keys(
+    families.get(WORLD_INDEX_FAMILY_ID)?.records ?? {},
+  ).length;
+
   const questsDir =
     options.questsDir ?? path.join(path.dirname(contentDir), 'quests');
   const quests = loadQuestContent(questsDir, {
@@ -4021,11 +4044,19 @@ function loadProductionContent(
 
   // The slice's service families (shop stock and field tasks) are ordinary
   // content: authored before slice coverage so their roots resolve, and
-  // cross-checked against the compiled maps after the maps load.
+  // cross-checked against the compiled maps.
   const services = loadServicesContent(contentDir, families, issues);
   counts.shops = services.counts.shops;
   counts.fieldTasks = services.counts.fieldTasks;
   for (const [familyId, family] of services.families) {
+    families.set(familyId, family);
+  }
+
+  // Gyms are ordinary content families too: the roster, Boss plan, and badge
+  // are authored records resolved through the generic slice-root lookup.
+  const gyms = loadGymsContent(contentDir, families, issues);
+  counts.gyms = gyms.counts.gyms;
+  for (const [familyId, family] of gyms.families) {
     families.set(familyId, family);
   }
 
@@ -4062,25 +4093,8 @@ function loadProductionContent(
     counts.slicePendingRoots = sliceCounts.pendingRoots;
   }
 
-  const assetsDir =
-    options.assetsDir ?? path.join(path.dirname(contentDir), 'assets');
-  const assets = loadAssetContent(assetsDir, families, issues);
-  counts.assets = assets.count;
-  if (assets.family !== null) {
-    families.set(ASSETS_FAMILY_ID, assets.family);
-  }
-
-  const mapsDir =
-    options.mapsDir ?? path.join(path.dirname(contentDir), 'maps');
-  const maps = loadMapContent(mapsDir, families, issues);
-  counts.maps = maps.count;
-  for (const [familyId, family] of maps.families) {
-    families.set(familyId, family);
-  }
-  counts.worldIndexMaps = Object.keys(
-    families.get(WORLD_INDEX_FAMILY_ID)?.records ?? {},
-  ).length;
   validateServiceBindings(families, issues);
+  validateGymBindings(families, issues);
 
   return {
     issues,

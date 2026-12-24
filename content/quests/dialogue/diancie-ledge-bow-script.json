@@ -1,0 +1,24 @@
+{
+  "id": "diancie-ledge-bow-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": { "flag": "mythical.diancie.peg-bow-held" },
+      "budgetFor": [{ "questId": "mythical.diancie" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Carbink bow, and the first pattern-peg seats itself in the dance-mark."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The peg slips. The Carbink's bow breaks, and the ledge resets."
+        }
+      ]
+    }
+  ]
+}

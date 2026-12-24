@@ -1,6 +1,7 @@
 import {
   acquire,
   applyBattleRewards,
+  awardBadge,
   computePostBattleEvolutionOffers,
   createCapturedInstanceDraft,
   markSpeciesSeen,
@@ -67,6 +68,12 @@ export interface BattleRewardSessionOptions {
   readonly nickname?: string | null;
   readonly seenSpeciesIds?: readonly string[];
   readonly evolutionContext?: EvolutionContext;
+  /**
+   * Badges this victory earns. The controller passes only the gym's badge;
+   * the session awards it once, inside the same battle-end snapshot/autosave
+   * as the rewards. A loss never awards a badge.
+   */
+  readonly badgeIds?: readonly string[];
 }
 
 export interface BattleRewardSession {
@@ -227,6 +234,11 @@ export function createBattleRewardSession(
         }
         snapshot = acquired.snapshot;
         acquisition = acquired.acquired;
+      }
+      if (outcome.kind === 'victory' && options.badgeIds !== undefined) {
+        for (const badgeId of options.badgeIds) {
+          snapshot = awardBadge(snapshot, badgeId);
+        }
       }
       host.applySnapshot(snapshot);
       const write = await host.commitAutosave('battle-end');

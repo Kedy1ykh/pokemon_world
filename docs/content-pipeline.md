@@ -407,6 +407,13 @@ dispatches commands or mutates the save. Later map tickets add object kinds by
 extending that union and the compiler branch, not by rewriting the loader,
 application, or scene.
 
+Transitions accept the same optional `visibleWhenFlag`/`hiddenWhenFlag`
+authoring as props, so an opened lair gate is content, not a hardcoded map
+branch. A spawn role of `unique` names the confronted species in its
+`referenceId`; the application derives its visibility from the owning mythical
+quest's confrontation beat and the unique slot, never from a wild entry. The
+Heart-Cut's interior is the first authored lair room.
+
 ## Test-only fixture family
 
 The M0-01 walking-skeleton fixture remains at `packages/content-pipeline/fixtures/fixture-family/` and its commands remain for test-only use:
@@ -425,8 +432,11 @@ family under `content/quests/`, beside `content/pokemon/`.
 `content/quests/version.json` declares `schemaVersion: 1`. M0 shipped the
 schema scaffold with no corpus; M1 authors the Hearthplain slice corpus:
 Orris's Request `side.orchard-second-harvest` with its dialogue states, flags,
-and crate interactions. The Diancie quest and the remaining side quests stay
-with their owning tickets; their slice roots remain pending until authored.
+and crate interactions, and Diancie's four-beat quest `mythical.diancie`
+(the Singing Seam, Carbink Dance, Diamond Storm, and Heart-Cut confrontation)
+with its trial handlers, lair interior, and unique encounter. The remaining
+side quests and the rest of the Legendary/Mythical roster stay with their
+owning tickets.
 
 Zod schemas in `@pokeworld/core` (`packages/core/src/content/records/quests.ts`)
 are the single source of truth for the unified quest model and its closed
@@ -452,9 +462,11 @@ chunk index. Loader lookups use the generic
 Handler IDs resolve only against the code-owned registry. The production
 registry carries only handlers with a declared scope and allowed writes: the
 slice's world field-service seams (`world.shop`, `world.heal`,
-`world.field-heal`, `world.field-task`) for M1 and the quest-scoped handlers
-their owning tickets add. Placeholder handler IDs in test fixtures cannot pass
-production validation; tests inject a test-only declaration. Corpus-scale
+`world.field-heal`, `world.field-task`) for M1 plus the Diancie trial handlers
+`mythical.diancie.carbink-dance` and `mythical.diancie.diamond-storm`, each
+declared with the exclusive flag groups it may `choose`. Placeholder handler
+IDs in test fixtures cannot pass production validation; tests inject a
+test-only declaration. Corpus-scale
 rules (the 94 Legendary/Mythical coverage and side density) are parameterized
 by `QuestCorpusExpectations` and exercised locally by test fixtures. The 16
 `QST-*` codes and corpus-dependent rules are blocking for the real M1 slice
@@ -482,6 +494,31 @@ orchard-row props carry `visibleWhenFlag` on that flag so the local world
 change appears after the quest. The reward is 1,000₽ plus one Miracle Seed,
 granted once on completion. The quest is optional and battle-free, with no
 fail state, timer, missable, marker, tracker, or waypoint.
+
+### Diancie quest and the Heart-Cut
+
+`mythical.diancie` is authored from the #36 design. The Singing Seam lead
+records the world observations on the Quarry Stair cutting face and
+dance-marks; the three pattern-peg and three strut flags are written only by
+the two code-owned trial handlers. Each trial step is a two-member exclusive
+flag group (`held` and `reset`); a wrong attempt chooses the reset member, so
+the earlier held step is cleared without a counter or pending instance.
+Progress is derived from the three `held` flags.
+
+The two handlers are invoked by authored interactions through the one guarded
+dispatcher (`runQuestHandler`), which checks the declaration scope and every
+returned effect kind and flag write before the shared effect path applies
+them. The Diamond Storm beat sets `mythical.diancie.heart-cut-open`, which
+gates the Quarry Stair lair transition into the authored Heart-Cut map. The
+Heart-Cut disables fast travel with a visible reason; its stage-gated unique
+spawn node appears only while the quest is on its confrontation beat and the
+Diancie unique slot is unacquired. Capturing the level-10 Diancie fills the
+unique slot, records the Dex state, closes the quest at its final beat, and
+sets the local `mythical.diancie.colony-settled` world flag in the single
+battle-end acquisition write. Flee, defeat, and knockout leave the slot
+unacquired, the quest on the confrontation beat, and the same node available.
+The quest grants no inventory item, currency, form choice, Mega form, or
+Diancite.
 
 ### Human review checks
 

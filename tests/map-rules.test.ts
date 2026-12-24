@@ -58,6 +58,22 @@ describe('tile-stepped movement', () => {
     });
   });
 
+  it('gates an enter transition on its authored flag', () => {
+    const gated = {
+      ...town,
+      objects: town.objects.map((object) =>
+        object.kind === 'transition' && object.id === 'to-lab'
+          ? { ...object, visibleWhenFlag: 'test.gate' }
+          : object,
+      ),
+    };
+    const start = { tileX: 6, tileY: 3, facing: 'down' as const };
+    expect(stepPlayer(gated, start, 'up').transition).toBeNull();
+    expect(
+      stepPlayer(gated, start, 'up', new Set(['test.gate'])).transition?.id,
+    ).toBe('to-lab');
+  });
+
   it('reads tile layers by cell and returns null off-map', () => {
     expect(tileAt(town, 'ground', 0, 0)).toBe(1);
     expect(tileAt(town, 'ground', 3, 2)).toBe(2);

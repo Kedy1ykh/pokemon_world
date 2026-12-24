@@ -1,5 +1,6 @@
 import { experienceForLevel } from './exp';
 import { computeSaveChecksum } from '../save/checksum';
+import { replaceSaveBody } from '../save/mutate';
 import type { PokemonInstance } from '../save/records';
 import {
   saveSnapshotBodyV1Schema,
@@ -109,7 +110,20 @@ export function applyBattleRewards(
 ): BattleRewardResult {
   const { content } = input;
   const { awards, participants } = computeAwards(input);
-  const instances = cloneParty(input.snapshot.party.instances);
+  const prizeMoney =
+    input.outcome.kind === 'victory'
+      ? Math.max(0, Math.floor(input.outcome.prizeMoney))
+      : 0;
+  const base =
+    prizeMoney > 0
+      ? replaceSaveBody(input.snapshot, {
+          player: {
+            ...input.snapshot.player,
+            money: input.snapshot.player.money + prizeMoney,
+          },
+        })
+      : input.snapshot;
+  const instances = cloneParty(base.party.instances);
   const decisions = input.moveDecisions ?? [];
   const lines: ProgressionLine[] = [];
   const levelsGained: Record<string, number> = {};
@@ -218,7 +232,7 @@ export function applyBattleRewards(
           };
           instances[index] = current;
           return {
-            snapshot: withParty(input.snapshot, instances),
+            snapshot: withParty(base, instances),
             lines,
             pendingOffer,
             done: false,
@@ -245,7 +259,7 @@ export function applyBattleRewards(
   }
 
   return {
-    snapshot: withParty(input.snapshot, instances),
+    snapshot: withParty(base, instances),
     lines,
     pendingOffer: null,
     done: true,

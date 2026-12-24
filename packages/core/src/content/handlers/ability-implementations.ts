@@ -12,6 +12,7 @@ export const ABILITY_HANDLER_IMPLEMENTATIONS: readonly string[] = [
   'bulletproof',
   'cheek-pouch',
   'chlorophyll',
+  'clear-body',
   'competitive',
   'cotton-down',
   'cute-charm',

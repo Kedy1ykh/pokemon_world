@@ -71,11 +71,11 @@ function hasBerryBeenEaten(ctx: BattleHandlerContext): boolean {
 const FLY_HIT_BY = new Set([
   'gust',
   'twister',
-  'skyuppercut',
+  'sky-uppercut',
   'thunder',
   'hurricane',
-  'smackdown',
-  'thousandarrows',
+  'smack-down',
+  'thousand-arrows',
 ]);
 
 const DIG_HIT_BY = new Set(['earthquake', 'magnitude']);
@@ -1699,6 +1699,54 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
         ctx.message(
           `${ctx.name(user)} stole ${ctx.name(target)}'s ${itemName}!`,
         );
+      },
+    },
+  },
+  {
+    kind: 'move',
+    handlerId: 'diamond-storm',
+    hooks: {
+      'move-start': (_ctx, event) => {
+        event.flags.hasSecondary = true;
+      },
+      'move-effect': (ctx) => {
+        ctx.dealMoveDamage();
+        if (!ctx.trySecondary(50)) return;
+        ctx.changeStages(ctx.side, { def: 2 }, { sourceSide: ctx.side });
+      },
+    },
+  },
+  {
+    kind: 'move',
+    handlerId: 'smack-down',
+    hooks: {
+      'move-effect': (ctx) => {
+        ctx.dealMoveDamage();
+        const targetSide = ctx.opponent(ctx.side);
+        if (!isUsable(ctx, targetSide)) return;
+        if (ctx.grounded(targetSide)) return;
+        const target = ctx.active(targetSide);
+        // Hitting a Fly/Bounce user knocks it out of the air and cancels the
+        // rest of its two-turn move, matching the Smack Down oracle.
+        if (ctx.removeVolatile(targetSide, 'semi-invulnerable')) {
+          target.lockedMove = null;
+        }
+        ctx.setVolatile(targetSide, {
+          id: 'smack-down',
+          handlerId: 'smack-down',
+          sourceSide: ctx.side,
+          sourceMoveId: 'smack-down',
+        });
+        ctx.message(`${ctx.name(target)} was knocked down!`);
+      },
+      'check-grounded': (_ctx, event) => {
+        event.grounded = true;
+      },
+      'move-immunity': (ctx, event) => {
+        if (event.side !== event.current.targetSide) return;
+        if (event.move.type !== 'ground') return;
+        if (ctx.getVolatile(ctx.side, 'smack-down') === undefined) return;
+        event.immune = false;
       },
     },
   },

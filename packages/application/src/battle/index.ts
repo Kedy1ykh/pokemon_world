@@ -1,7 +1,9 @@
 export { loadBattleContent } from './content';
 export {
   battleActionOptions,
+  buildTrainerBattleInit,
   buildWildBattleInit,
+  type BuildTrainerBattleInitOptions,
   type BuildWildBattleInitOptions,
   type WildEncounterFacts,
 } from './init';

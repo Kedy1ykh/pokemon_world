@@ -15,6 +15,7 @@ import {
   loadBattleContent,
   loadDialogueCatalog,
   loadGameplayContent,
+  loadGymCatalog,
   loadMenuCatalog,
   loadQuestCatalog,
   loadSaveContentFacts,
@@ -50,6 +51,7 @@ void (async () => {
     menu,
     dialogue,
     services,
+    gyms,
     quests,
     battle,
   ] =
@@ -66,6 +68,7 @@ void (async () => {
       }),
       loadDialogueCatalog(session),
       loadServiceCatalog(session),
+      loadGymCatalog(session),
       loadQuestCatalog(session),
       loadBattleCatalog(session, {
         resolveAssetUrl: (file) => new URL(`assets/${file}`, contentBase).href,
@@ -106,6 +109,7 @@ void (async () => {
     game,
     audio,
     services,
+    gyms,
     quests,
     battleContent: () => loadBattleContent(session),
   });

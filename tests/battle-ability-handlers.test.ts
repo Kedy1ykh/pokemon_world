@@ -193,7 +193,7 @@ describe('ability handler registration', () => {
       expect(handlerId).toMatch(/^[a-z][a-z0-9-]*$/);
     }
     expect(ABILITY_HANDLER_IDS.has('attract')).toBe(false);
-    expect(ABILITY_HANDLER_IDS.size).toBe(67);
+    expect(ABILITY_HANDLER_IDS.size).toBe(68);
   });
 });
 
@@ -1107,6 +1107,52 @@ describe('switch, contact, and volatile abilities', () => {
       constantRng(1),
     );
     expect(active(allowedResult.state, 'player').statStages.def).toBe(-1);
+  });
+
+  it('Clear Body blocks all stat drops from others but allows self drops', () => {
+    const clearDrop = makeMove({
+      id: 'test-clear-drop',
+      category: 'status',
+      target: 'all-adjacent-foes',
+      basePower: null,
+      effect: { kind: 'stat-stage', boosts: { atk: -1, def: -1 } },
+    });
+    const blocked = createTestBattle({
+      playerAbility: 'clear-body',
+      opponentMoves: ['test-clear-drop'],
+      moves: [clearDrop],
+    });
+    const blockedResult = resolveTurn(
+      blocked.state,
+      { player: pass, opponent: move('test-clear-drop') },
+      blocked.content,
+      constantRng(1),
+    );
+    expect(active(blockedResult.state, 'player').statStages.atk).toBe(0);
+    expect(active(blockedResult.state, 'player').statStages.def).toBe(0);
+    expect(transcriptMessages(blockedResult.events)).toContain(
+      "Test Player's Clear Body!",
+    );
+
+    const selfDrop = makeMove({
+      id: 'test-clear-self-drop',
+      category: 'status',
+      target: 'self',
+      basePower: null,
+      effect: { kind: 'stat-stage', boosts: { atk: -1 } },
+    });
+    const allowed = createTestBattle({
+      playerAbility: 'clear-body',
+      playerMoves: ['test-clear-self-drop'],
+      moves: [selfDrop],
+    });
+    const allowedResult = resolveTurn(
+      allowed.state,
+      { player: move('test-clear-self-drop'), opponent: pass },
+      allowed.content,
+      constantRng(1),
+    );
+    expect(active(allowedResult.state, 'player').statStages.atk).toBe(-1);
   });
 
   it('Bulletproof blocks bullet moves and not other moves', () => {

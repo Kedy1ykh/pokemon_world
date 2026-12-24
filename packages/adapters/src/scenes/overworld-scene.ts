@@ -4,6 +4,7 @@ import {
   MAP_MAX_LIGHTS,
   objectVisibleWithFlags,
   type ActiveSpawn,
+  type ActiveUniqueSpawn,
   type MapPlayerPosition,
   type RuntimeMapObject,
   type RuntimeMapRecord,
@@ -30,6 +31,8 @@ export interface OverworldSceneState {
    * The scene only draws them; defeat/respawn is application state.
    */
   readonly spawns?: readonly ActiveSpawn[];
+  /** Stage-gated unique confrontations, drawn as a distinct marker (#84). */
+  readonly uniqueSpawns?: readonly ActiveUniqueSpawn[];
 }
 
 /**
@@ -261,7 +264,10 @@ export class OverworldScene extends Scene {
     const map = this.renderedMap;
     if (map === null) return;
     const spawns = state.spawns ?? [];
-    const key = `${map.id}|${spawns.map((spawn) => spawn.spawnId).join(',')}`;
+    const uniqueSpawns = state.uniqueSpawns ?? [];
+    const key = `${map.id}|${spawns.map((spawn) => spawn.spawnId).join(',')}|unique:${uniqueSpawns
+      .map((spawn) => spawn.spawnId)
+      .join(',')}`;
     if (key === this.renderedSpawnKey) return;
     this.clearSpawnNodes();
     const tile = map.tileWidth * OVERWORLD_PIXEL_SCALE;
@@ -279,6 +285,22 @@ export class OverworldScene extends Scene {
         .circle(x + 4, footY - 20, 2.4, 0x101418, 0.85)
         .setDepth(footY + 0.01);
       this.spawnDrawn.push(shadow, body, eye);
+      this.renderedSpawns += 1;
+    }
+    for (const spawn of uniqueSpawns) {
+      const x = (spawn.tileX + 0.5) * tile;
+      const footY = (spawn.tileY + 1) * tile;
+      const shadow = this.add
+        .ellipse(x, footY - 2, 24, 9, 0x000000, 0.3)
+        .setDepth(footY - 0.5);
+      const body = this.add
+        .rectangle(x, footY - 22, 22, 22, 0xffd35c, 0.98)
+        .setDepth(footY)
+        .setAngle(45);
+      const core = this.add
+        .circle(x, footY - 22, 4, 0xfff6d6, 0.95)
+        .setDepth(footY + 0.01);
+      this.spawnDrawn.push(shadow, body, core);
       this.renderedSpawns += 1;
     }
     this.renderedSpawnKey = key;

@@ -390,6 +390,7 @@ describe('production moves bundle and loader', () => {
       'form-index',
       'forms',
       'glasshouse-exhibits',
+      'gyms',
       'habitats',
       'interactions',
       'item-economy',
@@ -433,6 +434,7 @@ describe('production moves bundle and loader', () => {
     expect(bootChunks.has(recordChunk('species', 'mew'))).toBe(false);
     expect(family('discoveries')).toEqual({});
     expect(Object.keys(family('quests'))).toEqual([
+      'mythical.diancie',
       'side.orchard-second-harvest',
     ]);
     for (const chunkId of Object.values(family('quests'))) {

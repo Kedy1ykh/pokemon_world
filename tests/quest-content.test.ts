@@ -146,12 +146,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 1,
+        quests: 2,
         cast: 9,
-        flags: 12,
-        dialogue: 20,
+        flags: 33,
+        dialogue: 29,
         discoveries: 0,
-        interactions: 24,
+        interactions: 35,
       },
     });
   });
@@ -655,10 +655,23 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
   it('registers the world field-service handlers and resolves test-only handlers', () => {
     expect(
       PRODUCTION_QUEST_HANDLER_REGISTRY.map((declaration) => declaration.id),
-    ).toEqual(['world.shop', 'world.heal', 'world.field-heal', 'world.field-task']);
+    ).toEqual([
+      'world.shop',
+      'world.heal',
+      'world.field-heal',
+      'world.field-task',
+      'world.gym',
+      'mythical.diancie.carbink-dance',
+      'mythical.diancie.diamond-storm',
+    ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY) {
-      expect(declaration.scope).toBe('world');
       expect(declaration.milestone).toBe('M1');
+    }
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 5)) {
+      expect(declaration.scope).toBe('world');
+    }
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(5)) {
+      expect(declaration.scope).toBe('mythical.diancie');
     }
 
     const dir = copyQuestCorpus();
