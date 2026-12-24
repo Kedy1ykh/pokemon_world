@@ -76,7 +76,7 @@ Declarations live with the canonical handler contract
 registry and are listed in the per-family `*-implementations.ts` existence
 lists consumed by coverage. A handler is never considered implemented just
 because a declaration or test fixture exists. The M1 slice's reachable set is
-currently 120 move, 67 ability, and 26 item handlers (213 total) — all declared
+currently 122 move, 68 ability, and 26 item handlers (216 total) — all declared
 `M1` and implemented; counts are derived and will grow as M2/M3 content lands.
 
 ## Save schema and recovery model

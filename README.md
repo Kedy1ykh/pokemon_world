@@ -14,6 +14,12 @@ a second content source or a slice-only save format. See
 [docs/m1-gate.md](docs/m1-gate.md) for the current gate status and
 [docs/m1-audit.md](docs/m1-audit.md) for the no-slice-shortcut audit.
 
+At the final M1 content state, `pnpm slice:coverage` reports zero pending
+roots: two quests (Orris and Diancie), nine map sources, the 35 Hearthplain
+wild entries, the configured 27-species starter subset, and 216
+slice-reachable handlers (122 move / 68 ability / 26 item), all declared `M1`
+and implemented.
+
 The human-owned slice art pack (#85), first-build audio pack (#86), and
 authoring-velocity checkpoint (#87) are still outstanding prerequisites. The
 asset manifest currently uses clearly marked placeholders; no art or audio

@@ -361,9 +361,10 @@ existence lists are what coverage reads. A declaration or test fixture alone
 never counts as an implementation. The M1 suite includes positive derivations
 and negative fixtures for each gate-mode code (`tests/slice-coverage.test.ts`).
 
-After #83 merged, at the #96 audit snapshot the gate reported only the one
-still-unauthored root (`mythical.diancie` for #84); all 213 reachable handlers
-were declared `M1` and implemented. See
+At the final M1 content snapshot the gate is fully green with `pendingRoots:
+[]`: the authored slice has 2 quests, 9 map sources, 35 wild entries, and the
+27-species starter subset. All 216 reachable handlers (122 move / 68 ability /
+26 item) are declared `M1` and implemented. See
 [m1-gate.md](m1-gate.md) for the current gate status and the human
 prerequisites.
 
@@ -421,7 +422,9 @@ backend and portable audio service without importing any Node built-in.
 ## Map compiler and runtime scene data (M1-04)
 
 Authored Tiled maps live one per file at `content/maps/<map-id>.tmj`; the
-source directory is read at build time only. A source is an orthogonal finite
+source directory is read at build time only. The M1 slice authors 9 maps: the
+four Hearthplain sub-areas, the archive, healing and shop interiors, Marlow's
+gym, and the Quarry Stair Heart-Cut lair. A source is an orthogonal finite
 map with embedded tilesets, required `ground`, `detail`, `overhead` tile
 layers and one `objects` object layer. Layer data is either CSV/plain JSON
 (`data` as a number array) or uncompressed Base64 (`encoding: "base64"`);
