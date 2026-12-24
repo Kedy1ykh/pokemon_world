@@ -106,6 +106,11 @@ state rather than sleeping past a fixed animation:
   `world.transitioning` to be false) and lets the Phaser scene settle before
   walking; otherwise the first movement keys can be dropped and the first
   interaction after a transition silently misses.
+- After an overworld dialogue, the helpers wait for the Menu action (the
+  dialogue is fully closed and no blocker/busy state owns the world) and let
+  the scene settle before moving to the next target. Without that, the first
+  interaction after a dialogue can consume a leftover line instead of the
+  intended ledge or object.
 - Battle Confirm mashing yields when a message-less/readout beat has not
   advanced instead of treating the presentation as a decision point.
 
