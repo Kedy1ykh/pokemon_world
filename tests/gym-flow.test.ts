@@ -405,6 +405,33 @@ async function advanceDialogue(controller: AppController): Promise<void> {
   throw new Error('The dialogue did not finish.');
 }
 
+/**
+ * Close the accepted post-battle GBA panels (progress lines, then any queued
+ * evolution offers) before the overworld accepts another interaction.
+ */
+async function finishPostBattlePanels(
+  controller: AppController,
+): Promise<void> {
+  for (let guard = 0; guard < 50; guard += 1) {
+    const state = controller.store.getState();
+    if (state.progressBox !== null) {
+      controller.dispatch({ type: 'progress.advance' });
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      continue;
+    }
+    if (state.evolution !== null) {
+      if (state.evolution.scene !== null) {
+        throw new Error('Unexpected evolution scene in the gym flow test.');
+      }
+      controller.dispatch({ type: 'evolution.cancel' });
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      continue;
+    }
+    return;
+  }
+  throw new Error('The post-battle panels did not close.');
+}
+
 async function startGymBattle(
   controller: AppController,
 ): Promise<void> {
@@ -702,6 +729,7 @@ describe('Marlow gym battle flow', () => {
 
     controller.dispatch({ type: 'battle.end' });
     await until(() => controller.store.getState().battle === null);
+    await finishPostBattlePanels(controller);
     // Talking again shows the badge-conditioned post-battle lines and never
     // starts a rematch.
     controller.dispatch({ type: 'world.interact' });
