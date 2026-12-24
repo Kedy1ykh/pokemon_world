@@ -348,3 +348,77 @@ export async function openContent(
 }
 
 export * from './audio';
+export * from './autosave';
+export {
+  APP_MESSAGE_CODES,
+  appMessage,
+  type AppMessage,
+  type AppMessageCode,
+} from './state/messages';
+export {
+  APP_PHASES,
+  APP_SCREENS,
+  createInitialAppState,
+  emptySlotStatuses,
+  type AppPhase,
+  type AppScreen,
+  type AppState,
+  type ImportState,
+  type PendingWrite,
+  type SaveStatus,
+  type WritePurpose,
+} from './state/app-state';
+export type { AppCommand, AppEffect } from './commands/commands';
+export {
+  handleAppCommand,
+  type CommandOutcome,
+} from './handlers/app-handlers';
+export {
+  createDefaultDeviceSettings,
+  normalizeDeviceSettings,
+  DEVICE_SETTINGS_SCHEMA_VERSION,
+  type DeviceSettings,
+} from './device-settings';
+export type {
+  Clock,
+  IdGenerator,
+  SaveImportInspection,
+  SaveImportInspectionFailure,
+  SaveImportInspectionSuccess,
+  SaveReadOutcome,
+  SaveReadResult,
+  SaveService,
+  SaveWriteFailure,
+  SaveWriteFailureReason,
+  SaveWriteResult,
+  SaveWriteSuccess,
+} from './ports';
+export {
+  createAppController,
+  type AppController,
+  type AutosaveOptions,
+  type CreateAppControllerOptions,
+} from './orchestration/controller';
+export { createCommandStore, createStore, type CommandOutcome as StoreCommandOutcome, type CommandStore, type Store } from './store';
+export {
+  selectCanRetrySave,
+  selectChosenStarterName,
+  selectImportTarget,
+  selectIsStarterPending,
+  selectSlot,
+  selectSlots,
+  selectStarterCandidates,
+} from './selectors/title';
+export { loadSaveContentFacts } from './save/content-facts';
+export {
+  buildStarterCandidateViews,
+  loadStarterCatalog,
+  starterPoolFacts,
+  type LoadStarterCatalogOptions,
+  type StarterCandidateView,
+  type StarterCatalog,
+  type StarterEvolutionNode,
+  type StarterLocationView,
+  type StarterMoveView,
+  type StarterSpeciesView,
+} from './starter/catalog';

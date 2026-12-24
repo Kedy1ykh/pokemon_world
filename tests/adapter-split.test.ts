@@ -24,7 +24,13 @@ function specifiers(filePath: string): string[] {
 
 function resolveRelative(fromFile: string, specifier: string): string {
   const base = path.resolve(path.dirname(fromFile), specifier);
-  for (const candidate of [base, `${base}.ts`, path.join(base, 'index.ts')]) {
+  for (const candidate of [
+    base,
+    `${base}.ts`,
+    `${base}.tsx`,
+    path.join(base, 'index.ts'),
+    path.join(base, 'index.tsx'),
+  ]) {
     if (existsSync(candidate) && statSync(candidate).isFile()) return candidate;
   }
   throw new Error(`Cannot resolve ${specifier} from ${fromFile}`);
@@ -78,17 +84,28 @@ describe('adapter entry split', () => {
     expect(external).not.toContain('node:fs');
     expect(external).not.toContain('node:fs/promises');
     expect(external).not.toContain('node:path');
+    const browserLibraries = new Set([
+      'react',
+      'react-dom',
+      'react/jsx-runtime',
+      'idb',
+    ]);
     for (const specifier of external) {
       expect(
-        specifier.startsWith('@pokeworld/') || specifier === 'zod',
+        specifier.startsWith('@pokeworld/') ||
+          specifier === 'zod' ||
+          browserLibraries.has(specifier),
         specifier,
       ).toBe(true);
     }
+    // #71 adds the browser UI and the IndexedDB save service to this graph.
+    expect(external).toContain('react');
+    expect(external).toContain('idb');
   });
 
   it('keeps the web shell on the browser subpath and makes no network request', () => {
     const shellFiles = [
-      path.join(repoRoot, 'apps/web/src/main.ts'),
+      path.join(repoRoot, 'apps/web/src/main.tsx'),
       path.join(repoRoot, 'apps/web/src/audio-shell.ts'),
     ];
     for (const file of shellFiles) {
