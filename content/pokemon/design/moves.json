@@ -1482,7 +1482,8 @@
       "machineOnly": false,
       "methods": [
         "E",
-        "L"
+        "L",
+        "V"
       ],
       "reminder": true,
       "tm": false
@@ -1514,7 +1515,8 @@
       "methods": [
         "E",
         "L",
-        "S"
+        "S",
+        "V"
       ],
       "reminder": true,
       "tm": false
@@ -1862,6 +1864,7 @@
       "methods": [
         "L",
         "M",
+        "T",
         "V"
       ],
       "reminder": true,
@@ -2224,7 +2227,8 @@
       "machineOnly": false,
       "methods": [
         "L",
-        "M"
+        "M",
+        "V"
       ],
       "reminder": true,
       "tm": true
@@ -2255,7 +2259,9 @@
       "id": "feint-attack",
       "machineOnly": false,
       "methods": [
-        "L"
+        "E",
+        "L",
+        "V"
       ],
       "reminder": true,
       "tm": false
@@ -2419,7 +2425,8 @@
       "machineOnly": false,
       "methods": [
         "E",
-        "L"
+        "L",
+        "V"
       ],
       "reminder": true,
       "tm": false
@@ -2450,7 +2457,8 @@
       "machineOnly": false,
       "methods": [
         "E",
-        "L"
+        "L",
+        "V"
       ],
       "reminder": true,
       "tm": false
@@ -2646,7 +2654,8 @@
       "machineOnly": false,
       "methods": [
         "E",
-        "L"
+        "L",
+        "V"
       ],
       "reminder": true,
       "tm": false
@@ -2729,7 +2738,8 @@
       "methods": [
         "E",
         "L",
-        "S"
+        "S",
+        "V"
       ],
       "reminder": true,
       "tm": false
@@ -3487,7 +3497,8 @@
         "E",
         "L",
         "M",
-        "T"
+        "T",
+        "V"
       ],
       "reminder": true,
       "tm": true
@@ -4445,7 +4456,8 @@
       "methods": [
         "E",
         "L",
-        "M"
+        "M",
+        "V"
       ],
       "reminder": true,
       "tm": true
@@ -4514,6 +4526,7 @@
       "id": "natural-gift",
       "machineOnly": false,
       "methods": [
+        "E",
         "L"
       ],
       "reminder": true,
@@ -5263,7 +5276,9 @@
       "id": "pursuit",
       "machineOnly": false,
       "methods": [
-        "E"
+        "E",
+        "L",
+        "V"
       ],
       "reminder": true,
       "tm": false
@@ -5414,6 +5429,7 @@
       "id": "razor-wind",
       "machineOnly": false,
       "methods": [
+        "E",
         "V"
       ],
       "reminder": true,
@@ -5528,7 +5544,8 @@
       "methods": [
         "E",
         "L",
-        "M"
+        "M",
+        "V"
       ],
       "reminder": true,
       "tm": true
@@ -5619,7 +5636,8 @@
       "machineOnly": false,
       "methods": [
         "E",
-        "L"
+        "L",
+        "V"
       ],
       "reminder": true,
       "tm": false
@@ -5692,6 +5710,7 @@
       "id": "rototiller",
       "machineOnly": false,
       "methods": [
+        "E",
         "L"
       ],
       "reminder": true,
@@ -5826,7 +5845,8 @@
         "E",
         "L",
         "M",
-        "S"
+        "S",
+        "V"
       ],
       "reminder": true,
       "tm": true
@@ -6636,7 +6656,8 @@
       "methods": [
         "E",
         "L",
-        "M"
+        "M",
+        "V"
       ],
       "reminder": true,
       "tm": true
@@ -7467,6 +7488,7 @@
       "id": "tri-attack",
       "machineOnly": false,
       "methods": [
+        "E",
         "L",
         "M",
         "S",
@@ -7565,6 +7587,7 @@
       "id": "twineedle",
       "machineOnly": false,
       "methods": [
+        "L",
         "V"
       ],
       "reminder": true,
