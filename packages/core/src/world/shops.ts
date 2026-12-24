@@ -1,5 +1,5 @@
 import type { ShopRecord } from '../content/records/shops';
-import { addUniqueValue, replaceSaveBody } from '../save/mutate';
+import { replaceSaveBody } from '../save/mutate';
 import type { SaveSnapshotV1 } from '../save/snapshot';
 
 export type ShopFailureReason =
@@ -118,9 +118,4 @@ export function sellableItems(snapshot: SaveSnapshotV1): readonly {
     itemId: stack.itemId,
     quantity: stack.quantity,
   }));
-}
-
-/** A defensive copy helper for callers merging unique id lists. */
-export function addUniqueId(values: readonly string[], value: string): string[] {
-  return addUniqueValue(values, value);
 }

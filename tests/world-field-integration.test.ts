@@ -685,6 +685,7 @@ describe('field services through the real content', () => {
     expect(state.save!.location).not.toEqual(movedLocation);
     expect(state.save!.time).toEqual(timeBeforeWhiteout);
     expect(state.world?.mapId).toBe('starter-town-healing');
+    expect(state.notice?.code).toBe('notice.whiteout');
     expect(state.save!.player.money).toBe(stored.player.money);
     expect(state.save!.bag).toEqual(stored.bag);
     await new Promise((resolve) => setTimeout(resolve, 20));

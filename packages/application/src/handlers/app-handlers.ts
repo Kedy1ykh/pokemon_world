@@ -1635,7 +1635,8 @@ export function handleAppCommand(
         phase: 'overworld',
         screen: 'overworld',
         error: null,
-        notice: null,
+        notice:
+          state.notice?.code === 'notice.whiteout' ? state.notice : null,
         world: {
           mapId,
           map,

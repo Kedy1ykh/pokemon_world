@@ -64,8 +64,8 @@ export const MENU_SCREENS = [
   'save-menu',
   'exit-to-title',
   'settings',
-  // Seams owned by #74/#82: the entries stay disabled until the owning
-  // ticket flips the matching MenuFeatures flag and supplies its screen.
+  // #74 supplies the Map screen; #82's Journal entry stays disabled until
+  // its owning ticket flips the matching MenuFeatures flag.
   'map',
   'journal',
   'message-log',

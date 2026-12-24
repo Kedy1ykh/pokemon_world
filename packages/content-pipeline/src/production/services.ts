@@ -161,7 +161,6 @@ export function loadServicesContent(
     fieldTaskDesignFileSchema,
     issues,
   );
-  const countIssuesBefore = issues.length;
   const items = recordsOf(families, ITEM_FAMILY_ID);
   const economy = recordsOf(families, ITEM_ECONOMY_FAMILY_ID);
   const flags = recordsOf(families, QUEST_FAMILY_IDS.flags);
@@ -176,7 +175,6 @@ export function loadServicesContent(
     }
   }
   if (fieldTasks !== null) {
-    const shopIds = new Set((shops?.records ?? []).map((shop) => shop.id));
     for (const task of fieldTasks.records) {
       validateFieldTask(task, flags, scripts, interactions, issues);
     }
@@ -226,7 +224,6 @@ export function loadServicesContent(
         }
       }
     }
-    void shopIds;
   }
 
   // A shop or field-task record whose id is not referenced by its own family
@@ -254,11 +251,10 @@ export function loadServicesContent(
       ),
     });
   }
-  void countIssuesBefore;
   return {
     families: out,
     counts: {
-      shops: issues.length === 0 || shops !== null ? (shops?.records.length ?? 0) : 0,
+      shops: shops?.records.length ?? 0,
       fieldTasks: fieldTasks?.records.length ?? 0,
     },
   };
