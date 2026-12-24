@@ -1,0 +1,85 @@
+# M1 gate: commands, exit criteria, and outstanding items
+
+This note records the M1 gate wiring from #96 and the assessment of the #45 §2
+exit criteria. The audit snapshot is based on `m1-integration` at `48c63af`
+(2026-12-25), with the CI/docs/audit work of #96 applied. Re-run the commands
+below for the current branch status; the gate is authoritative, not this note.
+
+## Gate commands
+
+| Command | Role |
+|---|---|
+| `pnpm typecheck` | Strict TypeScript build. |
+| `pnpm arch:check` | Package boundaries and headless-environment check. |
+| `pnpm validate` | **Blocking** offline M1 gate. Runs `validate --m1-gate`: full M0 content contract plus the M1 slice roots, 35 Hearthplain entries, 4 sub-areas, 27-species starter subset, Orris, Diancie, Marlow, bike/dash, maps/waypoints/healing/POIs, handler staging/implementation, and asset/audio manifest coverage/fallback. |
+| `pnpm validate:m1-gate` | Explicit alias of the strict gate. |
+| `pnpm slice:coverage` | Deterministic report of derived slice coverage and pending roots; not the blocking gate. |
+| `pnpm test` | Full Vitest suite at the content, rules, save-service, adapter, and UI seams. |
+| `pnpm build` | Production web build, content bundle build, and size checks. |
+| `pnpm size:check` | Deterministic budgets (shell, boot, maps, first-build audio) and the Phaser no-physics guard. |
+| `pnpm smoke:slice` | Production-build Chromium slice journey from #95; requires the built shell/content and starts/cleans up its own local preview server. |
+
+## CI gate
+
+`.github/workflows/ci.yml` keeps setup and gate steps separate:
+
+1. **Setup (network only here):** checkout, pinned pnpm, pinned Node, frozen
+   lockfile install, and `pnpm --filter @pokeworld/web exec playwright install
+   --with-deps chromium`. The browser cache is
+   `.cache/ms-playwright` under the workspace and is passed to the smoke step
+   through `PLAYWRIGHT_BROWSERS_PATH`.
+2. **Offline proof:** the gate steps assert the job-level
+   `npm_config_offline=true` / `pnpm_config_offline=true` environment before
+   running.
+3. **Gate (offline):** typecheck, architecture boundaries, full M1 validation,
+   the strict gate alias, slice coverage, tests, production build,
+   deterministic size checks, and the production Chromium slice smoke.
+
+The job timeout is 30 minutes; the smoke budget is at most 10 minutes. Setup
+steps override offline mode only for package fetching and the browser download.
+
+## M0 contracts kept intact
+
+The M0 count/validation contract remains enforced in M1: 1,025 species, 1,143
+forms (1,025/58/41/19), 778 moves, 295 abilities, 600 items, 522 evolution
+outcomes, 487 wild entries, 833 appearances, 25 natural habitats, 8 Glasshouse
+exhibits, 94 unique species, and the 312-species starter pool. Validation
+reports those counts together with the derived slice counts. The negative M0
+fixtures and the M0 report test are unchanged; the new M1 checks are additive.
+
+## M1 exit criteria from #45 §2
+
+The accepted criteria are in `research/22-build-plan.md` §2. Assessment at the
+audit snapshot:
+
+| Exit criterion | Status | Evidence / remaining item |
+|---|---|---|
+| A browser session completes every slice item on one save, with the PR smoke and slice tests green. | **Not yet verified** | The production Chromium journey is #95 (`pnpm smoke:slice`); it is referenced by CI but was not present at this audit snapshot. The slice tests and the rest of the gate are green. The full journey also needs the final Marlow/Diancie content. |
+| The 27-species pool and the full 312-species pool are isolated by configuration. | **Pass** | `design/starters.json` holds 312 records and `selection: { kind: "subset", speciesIds: [...27] }`; `selectStarterPool` applies the selection; coverage/validation reject drift. No pool records are rewritten. |
+| The slice's measured content-authoring velocity is recorded and filed as the first calibration checkpoint; re-baseline M3 if needed. | **Outstanding — human prerequisite #87 (M1-H3)** | No authoring-velocity log is checked in; no M3 re-baseline has been made. Do not fabricate hours or claim the calibration is done. |
+| The slice content is included in the acceptance plan from the start; no slice-only save format or content shortcut survives into M2. | **Pass for save/content/pipeline; human packs open** | The no-slice-shortcut audit is in [m1-audit.md](m1-audit.md). The full save shape, canonical IDs, starter configuration, handler milestones, and pipeline are in place. The human art (#85) and audio (#86) packs are still placeholders, so the slice's human-artifact acceptance items are not closed. |
+
+## Human prerequisites (do not close #88 without them)
+
+| Ticket | Requirement | Status at audit |
+|---|---|---|
+| #85 (M1-H1) | Slice T0/T1/T2 art pack and manifest provenance. | **Open.** All current art/form/UI/environment/font manifest entries are documented placeholders. |
+| #86 (M1-H2) | First-build audio pack (five loops, victory/acquisition stingers, 16 SFX, two ambience beds, cries + fallback) and provenance. | **Open.** All current audio/cry entries are documented placeholders. |
+| #87 (M1-H3) | Authoring-velocity log and first calibration checkpoint, with any M3 re-baseline. | **Open.** Artifact absent. |
+
+Placeholders are labelled as such in the manifest and generated credits; the
+validation and first-build audio budget remain active when the human packs
+replace them. No art/audio provenance or authoring hours are asserted here.
+
+## Gate status at the audit snapshot
+
+- `pnpm validate` / `pnpm validate:m1-gate` fail only with `SLICE-ROOT-PENDING`
+  for `gym-hearthplain` (#83) and `mythical.diancie` (#84). All 211
+  slice-reachable handlers are declared `M1` and implemented.
+- `pnpm slice:coverage` succeeds and reports those two pending roots.
+- `pnpm smoke:slice` is not yet available at this snapshot (#95).
+- Human prerequisites #85/#86/#87 are open, so the M1 milestone record must not
+  be reported as complete even once the two content roots and the smoke land.
+
+The lead merge after #83/#84/#95 land should re-run the full gate, update this
+status section, and only then assess M1 closure.

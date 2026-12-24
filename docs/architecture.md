@@ -1,0 +1,210 @@
+# Architecture (M0 spine and M1 Hearthplain slice)
+
+This note records the implemented architecture for the M1 slice on the M0
+spine. It complements [content-pipeline.md](content-pipeline.md) (authoring and
+validation) and [m1-gate.md](m1-gate.md) (gate and exit criteria). The accepted
+design authorities remain #23 (stack, architecture, budgets), #25 (save
+lifecycle), #42 (quests/dialogue), #44 (evolution/level-up) and #48 (M1 spec).
+
+## Packages and dependency direction
+
+```text
+@pokeworld/web
+  -> @pokeworld/adapters (browser-safe entry)
+  -> @pokeworld/application
+  -> @pokeworld/core
+
+@pokeworld/content-pipeline (authoring/build side)
+  -> @pokeworld/core
+```
+
+| Package | M1 responsibility |
+|---|---|
+| `@pokeworld/core` | Headless content schemas/handler contracts, battle engine and slice handlers, progression, quests/dialogue, encounters, economy, world and map rules, the full save schema/validators, and asset/manifest types. Imports only `zod`; no Phaser, DOM, IndexedDB, Node, or network. |
+| `@pokeworld/application` | One serializable `AppState`, typed commands, pure handlers/selectors, the app controller and command effects, autosave, new-game/starter orchestration, catalogs, and save content facts. No environment I/O. |
+| `@pokeworld/adapters` | Phaser overworld and battle scenes, React DOM overlays, the IndexedDB save service, the audio service/backend, input bindings, and browser clock/random/id sources. |
+| `@pokeworld/content-pipeline` | Canonical import, overrides, design merge, maps, quests, assets/audio manifests, slice-coverage derivation, validation, and deterministic bundle emission. |
+| `apps/web` | The playable shell: loads the built content manifest, composes the real catalogs, IndexedDB save service, audio, and UI, and renders the game. |
+
+`pnpm arch:check` enforces the inward dependency matrix, forbids cross-package
+relative imports, and rejects environment access in the headless layers.
+
+## State ownership
+
+- The application owns one serializable state tree (`AppState`). UI and scenes
+  dispatch commands and subscribe to state; they never mutate gameplay state
+  directly.
+- Pure handlers reduce a command to the next state plus explicit effects
+  (audio, save writes, catalogs). The controller executes effects; the battle
+  engine, quests, capture, progression, and evolution rules stay in core.
+- The overworld pauses while a battle runs rather than being destroyed; the
+  battle result is committed atomically through the application and save
+  service.
+- The Phaser scenes are views: they receive snapshots and redraw. The
+  overworld scene never dispatches commands or writes a save.
+- Content is accessed only through the generated content manifest and
+  `ContentSession`; there is no runtime directory scanning and no runtime fetch
+  of authored content.
+
+## Slice configuration and handler milestones
+
+The slice is described by root IDs in `content/pokemon/design/slice.json`:
+zones, gyms, quests, field tasks, shops, starter-kit items, and reward items.
+No slice root list or derived count lives in rules, scenes, or UI.
+
+`pnpm slice:coverage` derives reachability from authored content: the zone's
+wild appearances, the configured starter selection, learnsets, abilities,
+forms, evolution outcomes gated by obtainable items/conditions, slice item
+roots, and the 23-ball catch family. It reports every reachable move, ability,
+and item handler. `pnpm validate` runs the same derivation in **M1 gate mode**
+(`--m1-gate`) and fails on:
+
+- `SLICE-ROOT-PENDING` — a configured root has no authored record;
+- `SLICE-HANDLER-MILESTONE` — a slice-reachable handler is declared `M2`;
+- `SLICE-HANDLER-UNDECLARED` — a slice-reachable handler has no declaration;
+- `SLICE-HANDLER-UNIMPLEMENTED` — a slice-reachable handler has no runtime
+  implementation;
+- `SLICE-HANDLER-NONSLICE-M1` — a non-slice handler is declared `M1`;
+- `SLICE-STARTER-SELECTION` — the configured 27-species subset is not the
+  starter-eligible primary wild set;
+- `SLICE-DESIGN-MISSING` — the slice configuration is absent.
+
+The rule is: every handler the slice can reach is declared `M1` and has a
+registered implementation; every handler the slice cannot reach stays `M2`.
+Declarations live with the canonical handler contract
+(`packages/core/src/content/handlers/`); implementations live in the same
+registry and are listed in the per-family `*-implementations.ts` existence
+lists consumed by coverage. A handler is never considered implemented just
+because a declaration or test fixture exists. The M1 slice's reachable set is
+currently 120 move, 67 ability, and 24 item handlers (211 total) — all declared
+`M1` and implemented; counts are derived and will grow as M2/M3 content lands.
+
+## Save schema and recovery model
+
+The save is the canonical full #25/#42/#48 snapshot, not a slice-only shape.
+The first production schema version is `SAVE_SCHEMA_VERSION = 1`; a checked-in
+fixture and migration-chain tests cover it. The schema (`saveSnapshotBodyV1Schema`
+in `packages/core/src/save/snapshot.ts`) contains:
+
+- `schemaVersion`, `contentVersion`, and a payload checksum;
+- player name/money, bag/key/held items and TMs, party and boxes as Pokémon
+  instances, every DexRecord, and all 94 unique slots;
+- quests and flags, world flags/NPC/side-quest state, location, last healing
+  point, time phase/progress, starter roll, chosen starter, and rival starter;
+- badges/league progress facts, completion marks, playtime, and last-saved
+  time.
+
+Derived state (weather, Dex counts, completion predicates, battle forms) and
+device settings are never stored in the save. A battle form is rejected by
+load validation. All 94 unique species require a slot even though only Diancie
+is reachable in M1; an acquired slot needs exactly one owned instance, an
+unacquired slot needs none, and per-save form alternatives share one ledger.
+
+Storage and lifecycle (`packages/adapters/src/save/idb-save-service.ts` and
+`packages/application/src/save/`):
+
+- Three slots (`slot-1`…`slot-3`) with automatic labels; device settings live
+  in a separate IndexedDB store.
+- Each write commits an immutable snapshot row and the slot's active/recovery
+  pointer in one transaction. The active snapshot plus the three most recent
+  prior successful snapshots are retained as the recovery window.
+- A failed, aborted, quota-limited, or unavailable write leaves the previous
+  active snapshot and recovery window untouched and reports a truthful failure
+  reason for retry.
+- The checksum excludes the checksum field itself. On load the service checks
+  schema version and checksum, refuses newer schemas, runs the pure migration
+  chain, then runs content-dependent load invariants. A violation does not load
+  gameplay state; it preserves the bad data for raw export and offers the
+  recovery path.
+- Export is one checksummed JSON envelope per slot; import inspects, migrates,
+  and validates before writing a chosen slot. Recovery starts from the newest
+  valid snapshot in the active-plus-recovery window.
+- Autosave uses the shared snapshot path and the accepted trigger list:
+  `zone-transition`, `battle-end`, `healing-rest`, `unique-acquisition`,
+  `evolution`, `key-item-pickup`, `quest-beat`, `gym-league-milestone`, and
+  `tab-hidden`. M1 adds no others. Manual save and autosave share the same
+  service.
+- New Game writes a starter-pending snapshot immediately with the six rolled
+  species, abilities, and natures stored as values. Choosing the starter
+  commits it as seen and caught, rolls the rival's starter, and moves to the
+  handoff. The one domain acquisition operation commits the instance, unique
+  slot, Dex update, quest state, and completion state in one write.
+
+The full contract is covered by `tests/save-*.test.ts`, `tests/autosave.test.ts`,
+`tests/idb-save-service.test.ts`, and `tests/acquisition.test.ts`.
+
+## World, maps, assets, and audio
+
+- **Maps.** Tiled `.tmj` sources under `content/maps/` (one map per file) are
+  compiled at build time into typed runtime scene data. The game never parses
+  Tiled files at runtime. Maps have ground/detail/overhead/object layers,
+  validated object kinds, required site/spawn/transition rules, a 128×128 tile
+  cap, a ten-light cap, and a per-map 1 MB gzip budget.
+- **World state.** Visible spawn nodes (no tall-grass random encounters),
+  fixed levels/rarities/weights/gates/respawn rules, waypoints/fog/fast travel,
+  service interactions, field tasks, and local world changes are authored
+  content and saved flags. No quest changes another quest's state.
+- **Assets.** `content/assets/manifest/*.json` carries stable logical IDs,
+  provenance, license, local vendored files, fallback chains, audio metadata,
+  and derived slice-form/UI/ball coverage. `content:build` copies local files
+  and emits deterministic `ASSETS.md` and `OFL-NOTICES.md`. Runtime playback
+  reads local files only; the source URL is provenance metadata.
+- **Audio.** `createAudioService` implements the #21 playback contract:
+  gesture unlock, no audio before a gesture, three-channel mix with master
+  mute and accepted defaults, suspend/resume, 0.3–0.5 s crossfades, one-shot
+  stingers, lazy music, preloaded SFX, on-demand cries, ambience, and fallback
+  to placeholders. The current human audio pack is placeholder-only; see
+  [m1-gate.md](m1-gate.md).
+- **Budgets.** `pnpm size:check` enforces the app shell ≤ 600 KB gzip, boot
+  content ≤ 1 MB gzip, each runtime map chunk ≤ 1 MB gzip, the first-build
+  audio package ≤ 20 MB raw, and the Phaser no-physics guard from ADR-0002.
+
+## Test seams and proofs
+
+M1 tests at the seams named in #48: the content pipeline (authored inputs in;
+validated chunks/manifests/reports out), the headless rules (serializable state
+plus commands in; deterministic results out), the save service (snapshot plus
+storage port in; atomic snapshots/recovery/export out), and the production-built
+browser (real app and IndexedDB in; the completed slice journey out).
+
+- `tests/slice-coverage.test.ts`, `tests/validation-gate.test.ts`,
+  `tests/map-content.test.ts`, `tests/asset-manifest.test.ts`, and
+  `tests/quest-content.test.ts` cover the pipeline and its negative cases.
+- Battle, progression, quest, save, world, and UI tests use deterministic RNG
+  and fixtures; negative cases assert the intended code/location.
+- `apps/web` composes the real IndexedDB save service and real content in
+  `main.tsx`. There is no test-only acceptance bridge, no window debug hook,
+  and no bypass of a real acquisition/battle/save/validation step. The #95
+  production Chromium journey is the browser smoke for the gate.
+
+## M1 handoff to M2
+
+M1 leaves the following contracts in place so M2/M3 add content and rules
+without a slice migration or rewrite:
+
+1. **Save schema and IDs.** Keep `SAVE_SCHEMA_VERSION = 1` and the canonical
+   content IDs. Later milestones add content, not a migration, unless an ID is
+   removed or renamed. The full save shape, all 94 unique slots, quests/flags,
+   starter roll/rival starter, badges/league facts, and completion marks are
+   already present.
+2. **Starter pool.** Flip `design/starters.json` `selection` from the 27-species
+   `subset` to `{ "kind": "all" }` when M2 enables the full 312-species pool.
+   The pool records and save shape do not change.
+3. **Handlers.** Implement the remaining rules/moves/abilities/items/forms and
+   mark every newly slice-reachable handler `M1` with a real implementation;
+   keep non-reachable handlers `M2`. Do not replace the handler registry with
+   content-specific branches.
+4. **Content.** Add maps, quests, shops, field tasks, species/forms, dialogue,
+   and assets through the same canonical → override → design pipeline and the
+   same `design/slice.json` root/coverage mechanism. No second content source
+   or slice-only save format is introduced.
+5. **UI and accessibility.** M2 adds the full screen set, remapping, text
+   scaling/speed, reduced motion, stronger hints, and the accessibility pass
+   on top of the same command-driven state tree. The slice-minimum screens do
+   not hold private gameplay state.
+6. **Acceptance.** M2 adds the U1–U21/S1–S16 matrices and headless/browser
+   acceptance layers. The M1 PR smoke remains the production-browser gate.
+
+The human art pack (#85), first-build audio pack (#86), and authoring-velocity
+log (#87) are M1 prerequisites, not M2 work; their status is recorded in
+[m1-gate.md](m1-gate.md).

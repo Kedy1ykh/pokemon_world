@@ -14,20 +14,24 @@ concurrency:
 
 jobs:
   gate:
-    name: Typecheck, validate, test, build, size
+    name: Offline M1 gate (typecheck, validate, test, build, size, Chromium smoke)
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     env:
-      # Only the frozen install may reach the registry. Every gate step runs
-      # with package fetching disabled and does not touch the network.
+      # Setup steps override these only where the frozen install or the
+      # Playwright browser download genuinely needs the network. Every gate
+      # step runs with package fetching disabled and does not touch the network.
       npm_config_offline: 'true'
       pnpm_config_offline: 'true'
+      # Keep the browser binaries at one CI-safe, git-ignored path shared by
+      # the setup step and the smoke step.
+      PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/.cache/ms-playwright
     steps:
       - name: Check out repository
         # The repository uses SHA-256 object ids; checkout v6.0.3+ is required.
         uses: actions/checkout@v7.0.1
 
-      - name: Set up pinned pnpm
+      - name: Set up pinned pnpm (setup)
         uses: pnpm/action-setup@v6.1.1
         env:
           npm_config_offline: 'false'
@@ -35,7 +39,7 @@ jobs:
         with:
           run_install: false
 
-      - name: Set up pinned Node
+      - name: Set up pinned Node (setup)
         uses: actions/setup-node@v7.2.0
         env:
           npm_config_offline: 'false'
@@ -44,11 +48,23 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
 
-      - name: Install from frozen lockfile
+      - name: Install from frozen lockfile (setup)
         run: pnpm install --frozen-lockfile
         env:
           npm_config_offline: 'false'
           pnpm_config_offline: 'false'
+
+      - name: Install Playwright Chromium (setup)
+        run: pnpm --filter @pokeworld/web exec playwright install --with-deps chromium
+        env:
+          npm_config_offline: 'false'
+          pnpm_config_offline: 'false'
+
+      - name: Verify offline gate environment
+        run: |
+          test "${npm_config_offline}" = "true"
+          test "${pnpm_config_offline}" = "true"
+          test -d "${PLAYWRIGHT_BROWSERS_PATH}"
 
       - name: Typecheck
         run: pnpm typecheck
@@ -56,8 +72,14 @@ jobs:
       - name: Architecture boundaries
         run: pnpm arch:check
 
-      - name: Validate content
+      - name: Validate full M1 slice contract
         run: pnpm validate
+
+      - name: Validate strict M1 gate alias
+        run: pnpm validate:m1-gate
+
+      - name: Slice coverage report
+        run: pnpm slice:coverage
 
       - name: Run tests
         run: pnpm test
@@ -67,3 +89,6 @@ jobs:
 
       - name: Deterministic size checks
         run: pnpm size:check
+
+      - name: Production Chromium slice smoke
+        run: pnpm smoke:slice
