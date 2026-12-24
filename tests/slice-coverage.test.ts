@@ -757,54 +757,10 @@ describe('production slice configuration and coverage', () => {
     expectIssue(report, 'SLICE-DESIGN-MISSING', 'design/slice.json');
   });
 
-  it('resolves the Orris side-quest slice root from real content', () => {
+  it('resolves all authored slice roots from real content', () => {
     const { result, report } = runCoverage();
     expect(result.status).toBe(0);
-    // Orris is authored. Any remaining pending roots belong to other accepted
-    // slice owners; the strict M1 gate blocks them until their content lands.
-    expect(report.coverage.pendingRoots).not.toContainEqual({
-      kind: 'quest',
-      id: 'side.orchard-second-harvest',
-    });
-    const sliceConfig = readJson(
-      path.join(productionContentPath, 'design/slice.json'),
-    );
-    const configuredRootIds = new Set<string>([
-      ...sliceConfig.zoneIds,
-      ...sliceConfig.gymIds,
-      ...sliceConfig.questIds,
-      ...sliceConfig.fieldTaskIds,
-      ...sliceConfig.shopIds,
-      ...sliceConfig.starterKitItemIds,
-      ...sliceConfig.rewardItemIds,
-    ]);
-    for (const root of report.coverage.pendingRoots) {
-      expect(configuredRootIds.has(root.id), `${root.kind}:${root.id}`).toBe(true);
-    }
-
-    const gate = runCli('validate', [
-      '--content-dir',
-      productionContentPath,
-      '--m1-gate',
-    ]);
-    const gateReport = JSON.parse(gate.stdout);
-    expect(
-      gateReport.issues
-        .filter((issue: any) => issue.code === 'SLICE-ROOT-PENDING')
-        .map((issue: any) => issue.location),
-    ).toEqual(
-      report.coverage.pendingRoots.map(
-        (root: any) => `slice.root.${root.kind}.${root.id}`,
-      ),
-    );
-    expect(
-      gateReport.issues.filter(
-        (issue: any) => issue.code !== 'SLICE-ROOT-PENDING',
-      ),
-    ).toEqual([]);
-    expect(gate.status).toBe(
-      report.coverage.pendingRoots.length === 0 ? 0 : 1,
-    );
+    expect(report.coverage.pendingRoots).toEqual([]);
   });
 
   it('reports pending slice roots and blocks them only in gate mode', () => {

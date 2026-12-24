@@ -1,0 +1,13 @@
+{
+  "id": "quarry-stair-lair-sealed-interact",
+  "target": {
+    "kind": "object",
+    "objectId": "quarry-stair-lair",
+    "site": { "zoneId": "hearthplain", "subAreaId": "quarry-stair" }
+  },
+  "event": "interact",
+  "condition": {
+    "not": { "flag": "mythical.diancie.heart-cut-open" }
+  },
+  "scriptId": "diancie-heart-cut-sealed-script"
+}

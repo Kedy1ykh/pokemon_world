@@ -5770,6 +5770,407 @@
           "width": 16,
           "x": 32,
           "y": 464
+        },
+        {
+          "height": 16,
+          "id": 60,
+          "name": "diancie-crack-line-1",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:hearthplain-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Crack-line"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "diancie-crack-line-1"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 448,
+          "y": 128
+        },
+        {
+          "height": 16,
+          "id": 61,
+          "name": "diancie-crack-line-2",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:hearthplain-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Crack-line"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "diancie-crack-line-2"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 464,
+          "y": 128
+        },
+        {
+          "height": 16,
+          "id": 62,
+          "name": "diancie-crack-line-3",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:hearthplain-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Crack-line"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "diancie-crack-line-3"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 480,
+          "y": 128
+        },
+        {
+          "height": 16,
+          "id": 63,
+          "name": "diancie-dance-marks",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:hearthplain-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Dance-marks"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "diancie-dance-marks"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 448,
+          "y": 160
+        },
+        {
+          "height": 16,
+          "id": 64,
+          "name": "diancie-ledge-bow",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:hearthplain-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Gallery ledge"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "diancie-ledge-bow"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 448,
+          "y": 176
+        },
+        {
+          "height": 16,
+          "id": 65,
+          "name": "diancie-ledge-brace",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:hearthplain-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Gallery ledge"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "diancie-ledge-brace"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 464,
+          "y": 176
+        },
+        {
+          "height": 16,
+          "id": 66,
+          "name": "diancie-ledge-bloom",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:hearthplain-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Gallery ledge"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "diancie-ledge-bloom"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 480,
+          "y": 176
+        },
+        {
+          "height": 16,
+          "id": 67,
+          "name": "diancie-seam-bow",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:hearthplain-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Crack-seam"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "diancie-seam-bow"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 448,
+          "y": 192
+        },
+        {
+          "height": 16,
+          "id": 68,
+          "name": "diancie-seam-brace",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:hearthplain-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Crack-seam"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "diancie-seam-brace"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 464,
+          "y": 192
+        },
+        {
+          "height": 16,
+          "id": 69,
+          "name": "diancie-seam-bloom",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:hearthplain-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Crack-seam"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "diancie-seam-bloom"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 480,
+          "y": 192
+        },
+        {
+          "height": 16,
+          "id": 70,
+          "name": "quarry-stair-heart-cut-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "hearthplain"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "quarry-stair-heart-cut"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "heart-cut-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Heart-Cut"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "mythical.diancie.heart-cut-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 416,
+          "y": 160
+        },
+        {
+          "height": 16,
+          "id": 71,
+          "name": "quarry-stair-heart-cut-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "quarry-stair-heart-cut-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "right"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 432,
+          "y": 160
         }
       ],
       "opacity": 1,

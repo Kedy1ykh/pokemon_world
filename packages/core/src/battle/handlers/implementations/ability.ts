@@ -253,6 +253,23 @@ export const BATTLE_ABILITY_HANDLERS: readonly BattleHandlerImplementation[] = [
   },
   {
     kind: 'ability',
+    handlerId: 'clear-body',
+    hooks: {
+      'stat-stage': (context, event) => {
+        if (event.sourceSide === context.side) return;
+        let blocked = false;
+        for (const stat of BATTLE_STAT_KEYS) {
+          const delta = event.boosts[stat];
+          if (delta === undefined || delta >= 0) continue;
+          delete event.boosts[stat];
+          blocked = true;
+        }
+        if (blocked) announce(context);
+      },
+    },
+  },
+  {
+    kind: 'ability',
     handlerId: 'competitive',
     hooks: {
       'after-stat-stage': (context, event) => {

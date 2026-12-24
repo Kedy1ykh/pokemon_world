@@ -533,4 +533,32 @@ export const PRODUCTION_QUEST_HANDLER_REGISTRY: readonly QuestHandlerDeclaration
     allowedFlagWrites: [],
     allowedEffectKinds: [],
   },
+  {
+    id: 'mythical.diancie.carbink-dance',
+    scope: 'mythical.diancie',
+    milestone: 'M1',
+    allowedFlagWrites: [
+      'mythical.diancie.peg-bow-held',
+      'mythical.diancie.peg-bow-unheld',
+      'mythical.diancie.peg-brace-held',
+      'mythical.diancie.peg-brace-unheld',
+      'mythical.diancie.peg-bloom-held',
+      'mythical.diancie.peg-bloom-unheld',
+    ],
+    allowedEffectKinds: ['choose'],
+  },
+  {
+    id: 'mythical.diancie.diamond-storm',
+    scope: 'mythical.diancie',
+    milestone: 'M1',
+    allowedFlagWrites: [
+      'mythical.diancie.strut-bow-held',
+      'mythical.diancie.strut-bow-unheld',
+      'mythical.diancie.strut-brace-held',
+      'mythical.diancie.strut-brace-unheld',
+      'mythical.diancie.strut-bloom-held',
+      'mythical.diancie.strut-bloom-unheld',
+    ],
+    allowedEffectKinds: ['choose'],
+  },
 ];

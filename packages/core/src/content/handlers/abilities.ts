@@ -35,7 +35,7 @@ const ABILITY_HANDLER_MILESTONES = {
   'cheek-pouch': 'M1',
   'chilling-neigh': 'M2',
   'chlorophyll': 'M1',
-  'clear-body': 'M2',
+  'clear-body': 'M1',
   'cloud-nine': 'M2',
   'color-change': 'M2',
   'comatose': 'M2',

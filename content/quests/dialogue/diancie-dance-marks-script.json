@@ -1,0 +1,13 @@
+{
+  "id": "diancie-dance-marks-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Three dance-marks are cut into the gallery wall: bow, brace, bloom."
+        }
+      ]
+    }
+  ]
+}

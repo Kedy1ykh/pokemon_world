@@ -1,0 +1,13 @@
+{
+  "id": "diancie-heart-cut-sealed-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A wall of singing stone seals the Heart-Cut. The seam has not been opened."
+        }
+      ]
+    }
+  ]
+}

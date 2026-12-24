@@ -103,7 +103,7 @@ export function objectVisibleWithFlags(
   object: RuntimeMapObject,
   flags: ReadonlySet<string> = NO_FLAGS,
 ): boolean {
-  if (object.kind !== 'prop') return true;
+  if (object.kind !== 'prop' && object.kind !== 'transition') return true;
   if (object.visibleWhenFlag !== undefined && !flags.has(object.visibleWhenFlag)) {
     return false;
   }
@@ -181,6 +181,7 @@ export function stepPlayer(
   map: RuntimeMapRecord,
   player: MapPlayerPosition,
   direction: MapDirection,
+  flags: ReadonlySet<string> = NO_FLAGS,
 ): PlayerStepResult {
   const offset = MAP_DIRECTION_OFFSETS[direction];
   const tileX = player.tileX + offset.dx;
@@ -193,6 +194,7 @@ export function stepPlayer(
       (object): object is RuntimeMapTransition =>
         object.kind === 'transition' &&
         object.trigger === 'enter' &&
+        objectVisibleWithFlags(object, flags) &&
         objectCoversTile(map, object, tileX, tileY),
     ) ?? null;
   return {

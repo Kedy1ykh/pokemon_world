@@ -6,6 +6,7 @@ import {
 } from '../content/records/quests';
 import type { SaveSnapshotV1 } from '../save/snapshot';
 import type { ConditionFacts } from './condition';
+import { DIANCIE_QUEST_HANDLER_IMPLEMENTATIONS } from './diancie-handlers';
 
 /**
  * Code-owned quest handler seam (#42/#48/#82). A handler is ID-addressed,
@@ -19,6 +20,12 @@ export interface QuestHandlerInvocation {
   readonly ownerQuestId: string | null;
   readonly snapshot: SaveSnapshotV1;
   readonly facts: ConditionFacts;
+  /**
+   * The interaction that triggered the handler, when it was an authored
+   * interaction. Step-based handlers use it to identify the ledge/seam the
+   * player acted on without reading the map layer.
+   */
+  readonly interactionId?: string;
 }
 
 export type QuestHandlerImplementation = (
@@ -29,9 +36,14 @@ export type QuestHandlerImplementationRegistry = Readonly<
   Record<string, QuestHandlerImplementation>
 >;
 
-/** M1 owns no quest-scoped handlers: the Orris quest is data-only. */
+/**
+ * M1 quest-scoped handler implementations. The Orris quest is data-only;
+ * Diancie's Carbink Dance and Diamond Storm own their trial state (#84).
+ */
 export const PRODUCTION_QUEST_HANDLER_IMPLEMENTATIONS: QuestHandlerImplementationRegistry =
-  {};
+  {
+    ...DIANCIE_QUEST_HANDLER_IMPLEMENTATIONS,
+  };
 
 export type QuestHandlerFailureReason =
   | 'handler-unregistered'

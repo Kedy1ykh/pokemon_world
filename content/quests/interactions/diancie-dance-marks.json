@@ -1,0 +1,14 @@
+{
+  "id": "diancie-dance-marks",
+  "target": {
+    "kind": "object",
+    "objectId": "diancie-dance-marks",
+    "site": { "zoneId": "hearthplain", "subAreaId": "quarry-stair" }
+  },
+  "event": "interact",
+  "scriptId": "diancie-dance-marks-script",
+  "effects": [
+    { "discoverQuest": "mythical.diancie" },
+    { "setFlag": "world.diancie.dance-marks-read" }
+  ]
+}

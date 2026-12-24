@@ -1879,4 +1879,69 @@ describe('M1-08a multi-turn, delayed, and edge-case moves', () => {
       damageEvents(plain, 'opponent', { moveId: 'fire-fang' })[0]!.amount,
     );
   });
+
+  it('diamond storm raises the user Defense by two on its 50% self secondary', () => {
+    const content = buildContent();
+    const state = startBattle(
+      content,
+      [combatant('player-1', 'test-fast', ['diamond-storm'])],
+      [combatant('opponent-1', 'test-normal', ['tackle'], { level: 100 })],
+    );
+    const boosted = takeTurn(
+      state,
+      content,
+      'diamond-storm',
+      pass,
+      constantRng(1),
+    );
+    expect(
+      damageEvents(boosted, 'opponent', { moveId: 'diamond-storm' }),
+    ).toHaveLength(1);
+    expect(activeOf(boosted.state, 'player').statStages.def).toBe(2);
+
+    const noBoost = takeTurn(
+      state,
+      content,
+      'diamond-storm',
+      pass,
+      constantRng(50),
+    );
+    expect(activeOf(noBoost.state, 'player').statStages.def).toBe(0);
+  });
+
+  it('smack down grounds a Flying target so Ground moves can hit it', () => {
+    const flying = {
+      species: makeSpecies({ id: 'test-flying', formKeys: ['test-flying'] }),
+      form: makeForm({
+        key: 'test-flying',
+        types: ['flying'],
+        baseStats: { hp: 200, atk: 50, def: 100, spa: 50, spd: 100, spe: 50 },
+      }),
+    };
+    const content = buildContent({
+      species: [flying.species],
+      forms: [flying.form],
+    });
+    const state = startBattle(
+      content,
+      [combatant('player-1', 'test-fast', ['smack-down', 'earthquake'])],
+      [combatant('opponent-1', 'test-flying', ['tackle'])],
+    );
+    const grounded = takeTurn(state, content, 'smack-down', pass);
+    expect(
+      damageEvents(grounded, 'opponent', { moveId: 'smack-down' }),
+    ).toHaveLength(1);
+    expect(
+      grounded.events.some(
+        (event) =>
+          event.kind === 'move-immune' &&
+          event.moveId === 'earthquake',
+      ),
+    ).toBe(false);
+
+    const hit = takeTurn(grounded.state, content, 'earthquake', pass);
+    expect(
+      damageEvents(hit, 'opponent', { moveId: 'earthquake' }),
+    ).toHaveLength(1);
+  });
 });

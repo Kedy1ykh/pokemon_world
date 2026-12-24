@@ -1,0 +1,24 @@
+{
+  "id": "diancie-seam-brace-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": { "flag": "mythical.diancie.strut-brace-held" },
+      "budgetFor": [{ "questId": "mythical.diancie" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second strut holds. The stone settles, and the gallery light steadies."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The strut drops. The seam grinds, and the ledge resets."
+        }
+      ]
+    }
+  ]
+}

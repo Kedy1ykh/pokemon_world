@@ -1,5 +1,6 @@
 import {
   applyAction,
+  conditionFactsFromSave,
   computePostBattleEvolutionOffers,
   createBattle,
   encounterNodesFromMap,
@@ -7,7 +8,10 @@ import {
   interactionLabel,
   playerStartSpawn,
   positionAnchorId,
+  PRODUCTION_QUEST_HANDLER_IMPLEMENTATIONS,
+  PRODUCTION_QUEST_HANDLER_REGISTRY,
   resolveVisibleSpawns,
+  runQuestHandler,
   resolveAnchor,
   zoneWeatherForPhase,
   commitStarterChoice,
@@ -19,6 +23,8 @@ import {
   touchSaveSnapshot,
   seededPrng,
   type ActiveSpawn,
+  type ActiveUniqueSpawn,
+  type AcquisitionMetadata,
   type BattleAction,
   type BattleContent,
   type BattleKind,
@@ -30,6 +36,7 @@ import {
   type SaveSnapshotV1,
   type StarterRandomSource,
   type GameContent,
+  type Effect,
   type LocationState,
   type MapTransitionTarget,
   type RuntimeMapRecord,
@@ -50,6 +57,7 @@ import {
   createBattleRewardSession,
   consumeThrownBall,
   markObservedSpecies,
+  resolveActiveUniqueSpawns,
   type BattleRewardSession,
   type GameplaySaveHost,
 } from '../gameplay';
@@ -234,7 +242,7 @@ export function createAppController(
   interface BattleRuntime {
     readonly content: BattleContent;
     readonly rng: ReturnType<typeof seededPrng>;
-    readonly spawn: ActiveSpawn | null;
+    readonly spawn: ActiveSpawn | ActiveUniqueSpawn | null;
     readonly gymId: string | null;
     readonly kind: BattleKind;
     readonly battleId: string;
@@ -296,9 +304,13 @@ export function createAppController(
       failBattle();
       return;
     }
-    const spawn = state.world.spawns.spawns.find(
+    const uniqueSpawn = (state.world.spawns.uniqueSpawns ?? []).find(
       (candidate) => candidate.spawnId === spawnId,
     );
+    const wildSpawn = state.world.spawns.spawns.find(
+      (candidate) => candidate.spawnId === spawnId,
+    );
+    const spawn = uniqueSpawn ?? wildSpawn;
     if (spawn === undefined) {
       failBattle();
       return;
@@ -306,12 +318,14 @@ export function createAppController(
     try {
       const content = await getBattleContent();
       let abilityGuarantee: string | undefined;
-      try {
-        abilityGuarantee = (
-          await worldCatalog?.loadAppearance(spawn.appearanceId)
-        )?.abilityGuarantee;
-      } catch {
-        abilityGuarantee = undefined;
+      if (wildSpawn !== undefined) {
+        try {
+          abilityGuarantee = (
+            await worldCatalog?.loadAppearance(wildSpawn.appearanceId)
+          )?.abilityGuarantee;
+        } catch {
+          abilityGuarantee = undefined;
+        }
       }
       const latest = store.getState();
       if (
@@ -327,9 +341,15 @@ export function createAppController(
         battleId,
         save: latest.save,
         encounter: {
-          spawn,
+          spawn: {
+            spawnId: spawn.spawnId,
+            speciesId: spawn.speciesId,
+            formKey: spawn.formKey,
+            level: spawn.level,
+          },
           ...(abilityGuarantee === undefined ? {} : { abilityGuarantee }),
         },
+        ...(uniqueSpawn === undefined ? {} : { kind: 'unique' as const }),
         game,
         content,
       });
@@ -512,6 +532,39 @@ export function createAppController(
     }
   }
 
+  /**
+   * The one-commit unique capture payload (#78/#79/#84): the battle-end
+   * acquisition fills the unique slot, records dex/variant state, closes the
+   * quest at its confrontation beat, and writes the final beat's world flags
+   * in the same snapshot. Nothing is queued for a later write.
+   */
+  function uniqueCaptureMetadata(
+    speciesId: string,
+  ): AcquisitionMetadata | undefined {
+    if (quests === undefined) return undefined;
+    const quest = Object.values(quests.quests)
+      .filter((candidate) => candidate.kind === 'legendary-mythical')
+      .sort((left, right) =>
+        left.id < right.id ? -1 : left.id > right.id ? 1 : 0,
+      )
+      .find((candidate) => candidate.uniqueEncounter.speciesId === speciesId);
+    if (quest === undefined || quest.kind !== 'legendary-mythical') {
+      return undefined;
+    }
+    const finalBeat = quest.beats[quest.beats.length - 1];
+    if (finalBeat === undefined) return undefined;
+    const flags = new Set<string>();
+    for (const effect of [...(finalBeat.effects ?? []), ...(quest.rewards ?? [])]) {
+      if ('setFlag' in effect) flags.add(effect.setFlag);
+    }
+    return {
+      questUpdates: {
+        [quest.id]: { status: 'complete', beatId: finalBeat.id },
+      },
+      ...(flags.size === 0 ? {} : { flags: [...flags].sort() }),
+    };
+  }
+
   function beginBattleRewards(
     runtime: BattleRuntime,
     outcome: BattleOutcome,
@@ -537,6 +590,12 @@ export function createAppController(
               : { weatherState: zoneWeatherForPhase(zone, state.save.time.phase) }),
           }),
     };
+    const captureMetadata =
+      runtime.kind === 'unique' &&
+      outcome.capture !== null &&
+      runtime.spawn !== null
+        ? uniqueCaptureMetadata(runtime.spawn.speciesId)
+        : undefined;
     const session = createBattleRewardSession({
       host,
       content: game,
@@ -548,6 +607,7 @@ export function createAppController(
       ...(outcome.capture === null
         ? {}
         : { captureInstanceId: ids.next('pokemon') }),
+      ...(captureMetadata === undefined ? {} : { captureMetadata }),
       nickname: null,
       ...(outcome.kind === 'victory' && gym !== undefined
         ? { badgeIds: [gym.badgeId] }
@@ -610,7 +670,10 @@ export function createAppController(
     }
     if (
       runtime.spawn !== null &&
-      (outcome?.kind === 'victory' || outcome?.kind === 'captured')
+      (outcome?.kind === 'victory' || outcome?.kind === 'captured') &&
+      // A unique instance remains after a knockout; only a capture removes
+      // its visible confrontation. Flee/defeat never reaches this branch.
+      !(runtime.kind === 'unique' && outcome?.kind !== 'captured')
     ) {
       dispatch({ type: 'world.spawnDefeated', spawnId: runtime.spawn.spawnId });
     }
@@ -924,15 +987,22 @@ export function createAppController(
     const zone = worldCatalog?.zonesById[map.zoneId];
     const weather =
       zone === undefined ? 'clear' : zoneWeatherForPhase(zone, timePhase);
+    const uniqueSpawns =
+      quests === undefined || game === undefined
+        ? []
+        : resolveActiveUniqueSpawns({ map, snapshot, catalog: quests, game });
     if (nodes.length === 0 || worldCatalog === undefined) {
-      return resolveVisibleSpawns({
-        mapId: map.id,
-        nodes: [],
-        appearances: {},
-        entries: {},
-        timePhase,
-        weather,
-      });
+      return {
+        ...resolveVisibleSpawns({
+          mapId: map.id,
+          nodes: [],
+          appearances: {},
+          entries: {},
+          timePhase,
+          weather,
+        }),
+        uniqueSpawns,
+      };
     }
     const appearanceIds = [...new Set(nodes.map((node) => node.appearanceId))].sort();
     const appearanceList = await Promise.all(
@@ -946,14 +1016,17 @@ export function createAppController(
     for (const appearance of appearanceList) appearances[appearance.id] = appearance;
     const entries: Record<string, WildEntryRecord> = {};
     for (const entry of entryList) entries[entry.id] = entry;
-    return resolveVisibleSpawns({
-      mapId: map.id,
-      nodes,
-      appearances,
-      entries,
-      timePhase,
-      weather,
-    });
+    return {
+      ...resolveVisibleSpawns({
+        mapId: map.id,
+        nodes,
+        appearances,
+        entries,
+        timePhase,
+        weather,
+      }),
+      uniqueSpawns,
+    };
   }
 
   /** The visible fast-travel block reason of a map, from the compiled index. */
@@ -1133,6 +1206,7 @@ export function createAppController(
       }
       let scriptId = matched.scriptId;
       let autosaveTrigger: AutosaveTrigger | undefined;
+      let handlerEffects: readonly Effect[] = [];
       let battleGymId: string | undefined;
       if (matched.handlerId === 'world.gym') {
         if (gyms === undefined) {
@@ -1147,8 +1221,8 @@ export function createAppController(
         // After the badge is earned the badge-conditioned script shows the
         // post-battle lines; there is no rematch in the slice.
         if (!hasBadge(snapshot, gym.badgeId)) battleGymId = gym.id;
-      } else if (matched.handlerId !== undefined) {
-        if (matched.handlerId !== 'world.field-task' || services === undefined) {
+      } else if (matched.handlerId === 'world.field-task') {
+        if (services === undefined) {
           dispatch({ type: 'internal.interactionUnavailable' });
           return;
         }
@@ -1159,15 +1233,65 @@ export function createAppController(
         }
         scriptId = found.step.scriptId ?? matched.scriptId;
         autosaveTrigger = found.step.autosaveTrigger;
+      } else if (matched.handlerId !== undefined) {
+        // Quest-scoped code handlers run through the one guarded dispatcher
+        // (#82/#84). The declaration fixes the scope; the invocation only
+        // receives the save, facts, and the interaction that fired.
+        const declaration = PRODUCTION_QUEST_HANDLER_REGISTRY.find(
+          (candidate) => candidate.id === matched.handlerId,
+        );
+        const before = store.getState().save;
+        if (declaration === undefined || before === null) {
+          dispatch({ type: 'internal.interactionUnavailable' });
+          return;
+        }
+        const result = runQuestHandler(
+          {
+            handlerId: matched.handlerId,
+            ownerQuestId:
+              declaration.scope === 'world' ? null : declaration.scope,
+            snapshot: before,
+            facts: conditionFactsFromSave(before, {
+              ...(quests === undefined
+                ? {}
+                : { questDefinitions: quests.quests }),
+              ...(overrides.weather === undefined
+                ? {}
+                : { weather: overrides.weather }),
+            }),
+            interactionId: matched.id,
+          },
+          PRODUCTION_QUEST_HANDLER_IMPLEMENTATIONS,
+          PRODUCTION_QUEST_HANDLER_REGISTRY,
+        );
+        if (!result.ok) {
+          dispatch({ type: 'internal.interactionUnavailable' });
+          return;
+        }
+        handlerEffects = result.effects;
       }
-      if ((matched.effects?.length ?? 0) > 0) {
+      const appliedEffects = [...(matched.effects ?? []), ...handlerEffects];
+      const questsBefore = snapshot?.quests;
+      if (appliedEffects.length > 0) {
         dispatch({
           type: 'internal.interactionEffects',
-          effects: matched.effects ?? [],
+          effects: appliedEffects,
         });
         const afterEffects = store.getState();
         if (afterEffects.error?.code === 'error.effect-failed') return;
         snapshot = afterEffects.save;
+      }
+      // A handler or interaction effect can close a quest beat. When a script
+      // follows, defer the accepted quest-beat autosave to the dialogue close
+      // (as dialogue prompt effects already do); otherwise the write would be
+      // refused while the dialogue owns the screen.
+      if (
+        autosaveTrigger === undefined &&
+        snapshot !== null &&
+        questsBefore !== undefined &&
+        JSON.stringify(snapshot.quests) !== JSON.stringify(questsBefore)
+      ) {
+        autosaveTrigger = 'quest-beat';
       }
       if (scriptId !== undefined && snapshot !== null) {
         const current = store.getState();

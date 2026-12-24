@@ -9,6 +9,7 @@ import {
   MAP_MAX_GZIP_BYTES,
   MAP_MAX_TILES,
   MAP_SCHEMA_VERSION,
+  SPECIES_FAMILY_ID,
   WILD_ENTRY_FAMILY_ID,
   WORLD_INDEX_FAMILY_ID,
   ZONE_APPEARANCE_FAMILY_ID,
@@ -67,7 +68,7 @@ const MAP_ENVIRONMENT_VALUES: readonly MapEnvironment[] = [
   'interior',
 ];
 const DIRECTIONS = new Set(['up', 'down', 'left', 'right']);
-const SPAWN_ROLES = new Set(['player-start', 'entry', 'wild']);
+const SPAWN_ROLES = new Set(['player-start', 'entry', 'wild', 'unique']);
 const TRANSITION_TRIGGERS = new Set(['enter', 'interact']);
 const FLIP_FLAGS = 0xe0000000;
 
@@ -657,6 +658,20 @@ function compileObject(
     const targetZone = stringProperty(bag, 'targetZone', base, issues, true);
     const targetSubArea = stringProperty(bag, 'targetSubArea', base, issues, true);
     const targetAnchor = stringProperty(bag, 'targetAnchor', base, issues, true);
+    const visibleWhenFlag = stringProperty(
+      bag,
+      'visibleWhenFlag',
+      base,
+      issues,
+      false,
+    );
+    const hiddenWhenFlag = stringProperty(
+      bag,
+      'hiddenWhenFlag',
+      base,
+      issues,
+      false,
+    );
     if (trigger !== undefined && !TRANSITION_TRIGGERS.has(trigger)) {
       issue(issues, 'MAP-OBJECT-PROPERTY', `${base}.properties.trigger`, 'Unknown transition trigger.', 'enter|interact', trigger);
       return null;
@@ -684,6 +699,8 @@ function compileObject(
         anchorId: targetAnchor,
       },
       ...(label === undefined ? {} : { label }),
+      ...(visibleWhenFlag === undefined ? {} : { visibleWhenFlag }),
+      ...(hiddenWhenFlag === undefined ? {} : { hiddenWhenFlag }),
     });
     if (!parsed.success) {
       for (const entry of parsed.error.issues) {
@@ -1358,6 +1375,38 @@ export function loadMapContent(
       'at least one visible wild spawn node',
       appearance.id,
     );
+  }
+
+  // Unique confrontation nodes are not wild entries. Their reference names an
+  // admitted species; the application derives visibility from the mythical
+  // quest's confrontation beat and the unique slot (#84).
+  const species = new Set(
+    Object.keys(families.get(SPECIES_FAMILY_ID)?.records ?? {}),
+  );
+  for (const map of compiled) {
+    for (const spawn of map.record.spawns) {
+      if (spawn.role !== 'unique') continue;
+      const location = `${MAPS_SOURCE_DIRECTORY}.${map.index.id}.objects.${spawn.id}`;
+      if (spawn.referenceId === undefined) {
+        issue(
+          issues,
+          'MAP-SPAWN-REFERENCE',
+          location,
+          'A unique spawn node must name the species it confronts.',
+        );
+        continue;
+      }
+      if (!species.has(spawn.referenceId)) {
+        issue(
+          issues,
+          'MAP-SPAWN-REFERENCE',
+          location,
+          `Unique spawn node "${spawn.id}" references unknown species "${spawn.referenceId}".`,
+          'an admitted species id',
+          spawn.referenceId,
+        );
+      }
+    }
   }
 
   const worldIndex = buildWorldIndex(
