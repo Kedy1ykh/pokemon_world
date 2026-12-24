@@ -44,6 +44,7 @@ export const BATTLE_HOOK_NAMES = [
   'ball-throw',
   'ball-catch',
   'ball-fail',
+  'check-item-use',
   'use-item',
   'side-effect-end',
   'check-run',
@@ -421,6 +422,21 @@ export interface UseItemHookEvent {
   readonly targetPartyIndex?: number;
 }
 
+/**
+ * Pre-turn check for a Battle Bag item. The engine rejects the action before
+ * a turn starts when the handler reports no effect, so the item and turn are
+ * not consumed (full-HP Potion, wrong-status heal, maxed X item, active Guard
+ * Spec, already-pumped Dire Hit).
+ */
+export interface CheckItemUseHookEvent {
+  readonly hook: 'check-item-use';
+  readonly side: BattleSideId;
+  readonly itemId: string;
+  readonly itemName: string;
+  readonly targetPartyIndex?: number;
+  usable: boolean;
+}
+
 export interface SideEffectEndHookEvent {
   readonly hook: 'side-effect-end';
   readonly side: BattleSideId;
@@ -499,6 +515,7 @@ export type BattleHookEvent =
   | BallThrowHookEvent
   | BallCatchHookEvent
   | BallFailHookEvent
+  | CheckItemUseHookEvent
   | UseItemHookEvent
   | SideEffectEndHookEvent
   | CheckRunHookEvent

@@ -1,4 +1,4 @@
-import type { TypeId } from '../../content';
+import type { HandlerKind, TypeId } from '../../content';
 import type { BattleContent } from '../content';
 import type { BattleRng } from '../rng';
 import type {
@@ -150,6 +150,7 @@ export interface BattleHandlerContext {
     effect: {
       id: string;
       handlerId: string;
+      handlerKind?: HandlerKind;
       turnsRemaining: number;
       data?: number;
       sourceSide?: BattleSideId;

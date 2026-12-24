@@ -489,7 +489,7 @@ describe('ability and item hooks', () => {
     expect(active(missing.state, 'player').hp).toBe(50);
     expect(missing.diagnostics).toContainEqual(
       expect.objectContaining({
-        code: 'BATTLE-HANDLER-MISSING',
+        code: 'BATTLE-HANDLER-UNIMPLEMENTED',
         handlerKind: 'item',
         handlerId: 'potion',
         hook: 'use-item',

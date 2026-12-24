@@ -36,15 +36,21 @@ import {
 } from './support/battle-fixtures';
 
 const EXPECTED_ITEM_HANDLER_IDS = [
+  'antidote',
+  'awakening',
   'beast-ball',
+  'burn-heal',
+  'dire-hit',
   'dive-ball',
   'dream-ball',
   'dusk-ball',
   'fast-ball',
   'friend-ball',
   'great-ball',
+  'guard-spec',
   'heal-ball',
   'heavy-ball',
+  'ice-heal',
   'level-ball',
   'love-ball',
   'lure-ball',
@@ -55,13 +61,22 @@ const EXPECTED_ITEM_HANDLER_IDS = [
   'nest-ball',
   'net-ball',
   'oran-berry',
+  'paralyze-heal',
   'poke-ball',
+  'potion',
   'premier-ball',
   'quick-ball',
   'repeat-ball',
   'silk-scarf',
+  'super-potion',
   'timer-ball',
   'ultra-ball',
+  'x-accuracy',
+  'x-attack',
+  'x-defense',
+  'x-sp-atk',
+  'x-sp-def',
+  'x-speed',
 ] as const;
 
 const BALL_IDS = EXPECTED_ITEM_HANDLER_IDS.filter(
@@ -201,7 +216,7 @@ function eventOf<K extends BattleEvent['kind']>(
 }
 
 describe('slice item handler registration', () => {
-  it('registers exactly the 26 slice item handlers in both registries', () => {
+  it('registers exactly the 41 slice item handlers in both registries', () => {
     expect(ITEM_HANDLER_IMPLEMENTATIONS).toEqual([
       ...EXPECTED_ITEM_HANDLER_IDS,
     ]);

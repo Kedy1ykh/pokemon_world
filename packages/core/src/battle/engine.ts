@@ -31,6 +31,7 @@ import {
   runHandlerHook,
   type ActiveMoveContext,
   type BattleHandlerContext,
+  type BattleHandlerImplementation,
   type BattleHandlerRegistry,
   type BattleHookEvent,
   type BattleHookName,
@@ -50,6 +51,7 @@ import type {
   BeforeDamageHookEvent,
   BlockSecondaryHookEvent,
   CheckGroundedHookEvent,
+  CheckItemUseHookEvent,
   CheckItemHookEvent,
   CheckRunHookEvent,
   CheckStatusHookEvent,
@@ -403,6 +405,7 @@ function createInitialState(
 // ---------------------------------------------------------------------------
 
 const FAIL_MESSAGE = 'But it failed!';
+const NO_EFFECT_MESSAGE = "It won't have any effect.";
 
 class BattleEngine {
   readonly state: BattleState;
@@ -579,7 +582,13 @@ class BattleEngine {
     }
     if (options.sideEffects === true) {
       for (const effect of [...this.side(side).effects]) {
-        this.runHandler(side, 'move', effect.handlerId, hook, event);
+        this.runHandler(
+          side,
+          effect.handlerKind ?? 'move',
+          effect.handlerId,
+          hook,
+          event,
+        );
       }
     }
   }
@@ -955,6 +964,7 @@ class BattleEngine {
 
   private choiceRejectionMessage(side: BattleSideId, reason: string): string {
     if (reason === 'run-forbidden') return "Can't escape!";
+    if (reason === 'item-no-effect') return NO_EFFECT_MESSAGE;
     if (reason === 'trapped') {
       return `${this.nameOf(this.active(side))} can't be switched out!`;
     }
@@ -1006,7 +1016,8 @@ class BattleEngine {
       return null;
     }
     if (choice.type === 'item') {
-      if (this.content.items[choice.itemId] === undefined) return 'unknown-item';
+      const item = this.content.items[choice.itemId];
+      if (item === undefined) return 'unknown-item';
       if (choice.targetPartyIndex !== undefined) {
         if (
           !Number.isInteger(choice.targetPartyIndex) ||
@@ -1015,6 +1026,26 @@ class BattleEngine {
         ) {
           return 'invalid-item-target';
         }
+      }
+      const handler = this.bagItemHandler(choice.itemId);
+      if (handler.implementation?.hooks['use-item'] !== undefined) {
+        const event: CheckItemUseHookEvent = {
+          hook: 'check-item-use',
+          side,
+          itemId: choice.itemId,
+          itemName: item.name,
+          ...(choice.targetPartyIndex === undefined
+            ? {}
+            : { targetPartyIndex: choice.targetPartyIndex }),
+          usable: true,
+        };
+        runHandlerHook(
+          handler.implementation,
+          'check-item-use',
+          this.createContext(side),
+          event,
+        );
+        if (!event.usable) return 'item-no-effect';
       }
       return null;
     }
@@ -1522,9 +1553,15 @@ class BattleEngine {
             : { sourceInstanceId: effect.sourceInstanceId }),
           ...(effect.data === undefined ? {} : { data: effect.data }),
         };
-        const implementation = this.handlers.get('move', effect.handlerId);
+        const handlerKind = effect.handlerKind ?? 'move';
+        const implementation = this.handlers.get(handlerKind, effect.handlerId);
         if (implementation === undefined) {
-          this.reportMissingHandler('move', effect.handlerId, 'side-effect-end', side);
+          this.reportMissingHandler(
+            handlerKind,
+            effect.handlerId,
+            'side-effect-end',
+            side,
+          );
           continue;
         }
         runHandlerHook(
@@ -3513,6 +3550,7 @@ class BattleEngine {
       };
       this.dispatchCombatantHooks(side, 'stat-stage', event, {
         ability: !this.shouldSuppressAbility(side),
+        sideEffects: true,
       });
       if (event.blocked) return;
     }
@@ -3857,6 +3895,7 @@ class BattleEngine {
     effect: {
       id: string;
       handlerId: string;
+      handlerKind?: HandlerKind;
       turnsRemaining: number;
       data?: number;
       sourceSide?: BattleSideId;
@@ -4139,6 +4178,25 @@ class BattleEngine {
     this.runBallHandler(ballHandlerId, 'ball-fail', failEvent, 'player');
   }
 
+  /**
+   * Resolves the runtime handler for a Battle Bag item. Bag use is keyed by
+   * the item id even when the item's held behavior is inert or different.
+   */
+  private bagItemHandler(itemId: string): {
+    handlerId: string;
+    implementation: BattleHandlerImplementation | undefined;
+  } {
+    let handlerId = itemId;
+    const item = this.content.items[itemId];
+    if (
+      !this.handlers.has('item', handlerId) &&
+      item?.behavior.kind === 'handler'
+    ) {
+      handlerId = item.behavior.handlerId;
+    }
+    return { handlerId, implementation: this.handlers.get('item', handlerId) };
+  }
+
   private useBagItem(
     side: BattleSideId,
     itemId: string,
@@ -4149,27 +4207,24 @@ class BattleEngine {
     const sideState = this.side(side);
     const active = sideState.party[sideState.activeIndex]!;
     const target = targetPartyIndex ?? sideState.activeIndex;
+    const handler = this.bagItemHandler(itemId);
+    if (
+      handler.implementation === undefined ||
+      handler.implementation.hooks['use-item'] === undefined
+    ) {
+      this.reportMissingHandler('item', handler.handlerId, 'use-item', side);
+      this.emitMessage(FAIL_MESSAGE);
+      return;
+    }
     this.emit({
       kind: 'bag-item-used',
       side,
       itemId,
       itemName: item.name,
       targetPartyIndex: target,
+      consumed: true,
       message: `${this.nameOf(active)} used the ${item.name}!`,
     });
-    let handlerId = itemId;
-    if (
-      !this.handlers.has('item', handlerId) &&
-      item.behavior.kind === 'handler'
-    ) {
-      handlerId = item.behavior.handlerId;
-    }
-    const implementation = this.handlers.get('item', handlerId);
-    if (implementation === undefined) {
-      this.reportMissingHandler('item', handlerId, 'use-item', side);
-      this.emitMessage(FAIL_MESSAGE);
-      return;
-    }
     const event: UseItemHookEvent = {
       hook: 'use-item',
       side,
@@ -4180,7 +4235,7 @@ class BattleEngine {
         : { targetPartyIndex: targetPartyIndex }),
     };
     runHandlerHook(
-      implementation,
+      handler.implementation,
       'use-item',
       this.createContext(side),
       event,

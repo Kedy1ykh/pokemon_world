@@ -368,6 +368,13 @@ export const itemDesignEntrySchema = z.strictObject({
   group: z.enum(ITEM_GROUP_IDS),
   holdable: z.boolean(),
   consumable: z.boolean(),
+  /**
+   * True when the item can be used from the Battle Bag. The runtime use-item
+   * rules are code-owned handlers keyed by the item id; this marker makes
+   * slice coverage include those handlers without changing the item's held
+   * behavior.
+   */
+  battleUse: z.literal(true).optional(),
   name: z.string().min(1).optional(),
   ball: itemBallModifiersSchema.optional(),
 });

@@ -4062,6 +4062,11 @@ function loadProductionContent(
 
   let sliceCoverage: SliceCoverage | null = null;
   if (designSlice !== null) {
+    const battleUseItemIds = new Set(
+      (designItems?.records ?? [])
+        .filter((entry) => entry.battleUse === true)
+        .map((entry) => entry.id),
+    );
     const result = deriveSliceCoverage({
       families,
       sliceDesign: designSlice,
@@ -4070,6 +4075,7 @@ function loadProductionContent(
       handlerRegistry: HANDLER_REGISTRY,
       handlerImplementationRegistry:
         options.handlerImplementationRegistry ?? HANDLER_IMPLEMENTATION_REGISTRY,
+      battleUseItemIds,
       gate: options.m1Gate === true,
     });
     issues.push(...result.issues);

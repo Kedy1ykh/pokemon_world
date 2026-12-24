@@ -56,6 +56,7 @@ import {
   commitEvolution,
   createBattleRewardSession,
   consumeThrownBall,
+  consumeUsedBagItem,
   markObservedSpecies,
   resolveActiveUniqueSpawns,
   type BattleRewardSession,
@@ -504,6 +505,13 @@ export function createAppController(
       for (const event of result.events) {
         if (event.kind === 'ball-thrown' && event.consumed) {
           consumeThrownBall(host, event.ballId);
+        }
+        if (
+          event.kind === 'bag-item-used' &&
+          event.consumed &&
+          event.side === 'player'
+        ) {
+          consumeUsedBagItem(host, event.itemId);
         }
       }
       markObservedSpecies(
