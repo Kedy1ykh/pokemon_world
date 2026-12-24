@@ -182,6 +182,21 @@ export class Navigator {
     const anchor = findAnchor(targetMap, transition.target.anchorId);
     if (anchor === null) throw new Error(`No anchor ${transition.target.anchorId}`);
     this.setMap(targetMapId, { x: anchor.tileX, y: anchor.tileY });
+    // The map label can update while the transition/fade is still blocking
+    // input. The Menu button is enabled only once world.transitioning is
+    // false, so waiting for it keeps the next movement keys from being lost.
+    await this.page.waitForFunction(
+      () => {
+        const button = document.querySelector<HTMLButtonElement>('.pw-world-actions button');
+        return button !== null && !button.disabled;
+      },
+      null,
+      { timeout: 30_000 },
+    );
+    // The state can report the transition finished a moment before the
+    // overworld scene is ready for the next key, so let the scene settle
+    // before routing the first steps through it.
+    await this.page.waitForTimeout(650);
   }
 
   /** Step into the tile of an enter-bound object (crank-pin, bike, crossing). */

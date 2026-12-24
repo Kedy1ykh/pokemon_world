@@ -896,18 +896,79 @@ async function readJournal(
   return entries;
 }
 
+async function readStoredActiveSnapshot(
+  page: import('playwright').Page,
+): Promise<{
+  id: string;
+  revision: number;
+  lastSavedAt: string | null;
+  money: number | null;
+} | null> {
+  return page.evaluate(async () => {
+    const db = await new Promise<any>((resolve, reject) => {
+      const request = indexedDB.open('pokeworld-saves');
+      request.onerror = () => reject(request.error);
+      request.onsuccess = () => resolve(request.result);
+    });
+    try {
+      const slot = await new Promise<any>((resolve, reject) => {
+        const tx = db.transaction('slots', 'readonly');
+        const request = tx.objectStore('slots').get('slot-1');
+        request.onerror = () => reject(request.error);
+        request.onsuccess = () => resolve(request.result);
+      });
+      const activeId: string | null = slot?.activeSnapshotId ?? null;
+      if (activeId === null) return null;
+      const snapshot = await new Promise<any>((resolve, reject) => {
+        const tx = db.transaction('snapshots', 'readonly');
+        const request = tx.objectStore('snapshots').get(activeId);
+        request.onerror = () => reject(request.error);
+        request.onsuccess = () => resolve(request.result);
+      });
+      if (snapshot === null || snapshot === undefined) return null;
+      return {
+        id: snapshot.id,
+        revision: snapshot.revision,
+        lastSavedAt: snapshot.snapshot?.lastSavedAt ?? null,
+        money: snapshot.snapshot?.player?.money ?? null,
+      };
+    } finally {
+      db.close();
+    }
+  });
+}
+
+async function waitForSaveCommit(
+  page: import('playwright').Page,
+  before: Awaited<ReturnType<typeof readStoredActiveSnapshot>>,
+  timeoutMs = 30_000,
+): Promise<void> {
+  const started = Date.now();
+  for (;;) {
+    const current = await readStoredActiveSnapshot(page);
+    if (
+      current !== null &&
+      (before === null ||
+        current.id !== before.id ||
+        current.revision !== before.revision ||
+        current.lastSavedAt !== before.lastSavedAt)
+    ) {
+      return;
+    }
+    if (Date.now() - started > timeoutMs) {
+      throw new Error('Manual save did not commit to IndexedDB within 30s');
+    }
+    await page.waitForTimeout(100);
+  }
+}
+
 async function saveNow(page: import('playwright').Page): Promise<void> {
+  const before = await readStoredActiveSnapshot(page);
   await openPauseScreen(page, 'Save', 'save-menu');
-  await page.getByRole('button', { name: 'Save Now' }).click();
-  await page.waitForFunction(
-    () => {
-      const menu = document.querySelector('[data-overlay="save-menu"]');
-      return menu?.textContent?.includes('Saved.') ?? false;
-    },
-    null,
-    { timeout: 30_000 },
-  );
-  await page.waitForTimeout(200);
+  await page.getByRole('button', { name: 'Save Now' }).click({ timeout: 10_000 });
+  // The menu's "Saved." label can already be on screen from an earlier write;
+  // wait for the actual stored snapshot to change before relying on it.
+  await waitForSaveCommit(page, before);
   await closePauseScreen(page);
 }
 
@@ -1198,6 +1259,30 @@ test('production slice journey on one save', async ({ page }, testInfo) => {
   await nav.crossTransition('starter-town');
   await interactAndAdvance(page, nav, 'orris');
   await step('orris quest returned');
+  await saveNow(page);
+  const afterOrris = validateExport(
+    await exportSnapshot(page, testInfo, 'export-after-orris.json'),
+    facts,
+    'after Orris',
+  );
+  console.log(
+    '[slice-smoke] after Orris',
+    JSON.stringify({
+      money: afterOrris.player.money,
+      quest: afterOrris.quests['side.orchard-second-harvest'],
+      miracleSeed:
+        afterOrris.bag.items.find((stack) => stack.itemId === 'miracle-seed')
+          ?.quantity ?? 0,
+    }),
+  );
+  expect(afterOrris.quests['side.orchard-second-harvest']).toMatchObject({
+    status: 'complete',
+  });
+  expect(afterOrris.player.money).toBe(3400);
+  expect(
+    afterOrris.bag.items.find((stack) => stack.itemId === 'miracle-seed')
+      ?.quantity,
+  ).toBe(1);
 
   // Marlow's gym: enter the gym, read the pre-battle line, win the trainer
   // battle, then talk to Marlow again for the badge line.
@@ -1220,6 +1305,25 @@ test('production slice journey on one save', async ({ page }, testInfo) => {
   await interactAndAdvance(page, nav, 'marlow');
   await nav.crossTransition('starter-town');
   await step('Marlow gym battle and badge');
+  await saveNow(page);
+  const afterGym = validateExport(
+    await exportSnapshot(page, testInfo, 'export-after-gym.json'),
+    facts,
+    'after gym',
+  );
+  console.log(
+    '[slice-smoke] after gym',
+    JSON.stringify({
+      money: afterGym.player.money,
+      badges: afterGym.progress.badges,
+      orris: afterGym.quests['side.orchard-second-harvest'],
+    }),
+  );
+  expect(afterGym.progress.badges).toContain('hearthplain-badge');
+  expect(afterGym.quests['side.orchard-second-harvest']).toMatchObject({
+    status: 'complete',
+  });
+  expect(afterGym.player.money).toBe(4400);
 
   // Heal at the Hearthmark field point (an enter-bound site) before the final
   // stretch.
@@ -1291,6 +1395,30 @@ test('production slice journey on one save', async ({ page }, testInfo) => {
     await interactAndAdvance(page, nav, id);
   }
   await step('diancie carbink dance');
+  await saveNow(page);
+  const afterDance = validateExport(
+    await exportSnapshot(page, testInfo, 'export-after-dance.json'),
+    facts,
+    'after carbink dance',
+  );
+  console.log(
+    '[slice-smoke] after dance',
+    JSON.stringify({
+      quest: afterDance.quests['mythical.diancie'],
+      flags: afterDance.flags.filter((flag) => flag.startsWith('mythical.diancie.')),
+    }),
+  );
+  expect(afterDance.quests['mythical.diancie']).toMatchObject({
+    status: 'active',
+    beatId: 'diamond-storm',
+  });
+  expect(afterDance.flags).toEqual(
+    expect.arrayContaining([
+      'mythical.diancie.peg-bow-held',
+      'mythical.diancie.peg-brace-held',
+      'mythical.diancie.peg-bloom-held',
+    ]),
+  );
   for (const id of [
     'diancie-seam-bow',
     'diancie-seam-brace',
@@ -1302,8 +1430,6 @@ test('production slice journey on one save', async ({ page }, testInfo) => {
 
   // Export the pre-confrontation journey. It is the legal replay point if the
   // low catch rate exhausts the T1 balls.
-  const preDiancieMap = nav.currentMapId!;
-  const preDiancieTile = { ...nav.tile! };
   await saveNow(page);
   const preDianciePath = testInfo.outputPath('export-before-diancie.json');
   const preDiancie = validateExport(
@@ -1462,7 +1588,11 @@ test('production slice journey on one save', async ({ page }, testInfo) => {
   expect(orchardEntry, 'Orris quest journal entry').toBeDefined();
   expect(orchardEntry!.text).toContain("The Orchard's Second Harvest");
   expect(orchardEntry!.text).toContain('Done');
-  expect(orchardEntry!.text).toContain('Recover the seed crates');
+  // A finished quest shows its final beat, so the return objective is the
+  // visible one; the recovered-crates beat is covered by the save flags.
+  expect(orchardEntry!.text).toContain('Return them');
+  expect(orchardEntry!.text).toContain('Bring the seed crates back to Orris');
+  expect(orchardEntry!.text).toContain('Return the seed crates to Orris');
   const diancieEntry = journal.find((entry) => entry.id === 'mythical.diancie');
   expect(diancieEntry, 'Diancie quest journal entry').toBeDefined();
   expect(diancieEntry!.text).toContain("The Heart-Cut's Song");
