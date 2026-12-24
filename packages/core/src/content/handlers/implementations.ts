@@ -1,4 +1,11 @@
+import { ABILITY_HANDLER_IMPLEMENTATIONS } from './ability-implementations';
+import { ITEM_HANDLER_IMPLEMENTATIONS } from './item-implementations';
+import { MOVE_HANDLER_IMPLEMENTATIONS } from './move-implementations';
 import { HANDLER_KINDS, type HandlerKind } from './registry';
+
+export { ABILITY_HANDLER_IMPLEMENTATIONS } from './ability-implementations';
+export { ITEM_HANDLER_IMPLEMENTATIONS } from './item-implementations';
+export { MOVE_HANDLER_IMPLEMENTATIONS } from './move-implementations';
 
 /**
  * Code-owned handler implementation existence registry.
@@ -9,8 +16,9 @@ import { HANDLER_KINDS, type HandlerKind } from './registry';
  * slice-reachable handler that is declared M1 but still unimplemented.
  *
  * M1-01 creates the seam with empty per-family lists. The slice handler tickets
- * register implemented handler ids here (moves in the move list, abilities and
- * items in theirs); they do not add fake entries to satisfy the gate.
+ * register implemented handler ids in `move-implementations.ts`,
+ * `ability-implementations.ts`, and `item-implementations.ts`; they do not add
+ * fake entries to satisfy the gate.
  */
 export interface HandlerImplementation {
   readonly kind: HandlerKind;
@@ -60,11 +68,6 @@ export function createHandlerImplementationRegistry(
       ),
   };
 }
-
-/** Slice handler implementations registered by the handler tickets. */
-export const MOVE_HANDLER_IMPLEMENTATIONS: readonly string[] = [];
-export const ABILITY_HANDLER_IMPLEMENTATIONS: readonly string[] = [];
-export const ITEM_HANDLER_IMPLEMENTATIONS: readonly string[] = [];
 
 export const HANDLER_IMPLEMENTATIONS: readonly HandlerImplementation[] = [
   ...MOVE_HANDLER_IMPLEMENTATIONS.map((handlerId) => ({
