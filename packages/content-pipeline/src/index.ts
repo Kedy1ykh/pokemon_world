@@ -27,6 +27,7 @@ export {
 } from './pipeline';
 export {
   runProductionValidation,
+  runProductionCoverage,
   runProductionContentBuild,
   type ProductionContentOptions,
 } from './production/content';
@@ -47,4 +48,11 @@ export {
   type FetchReport,
   type ProductionCounts,
   type ProductionReport,
+  type SliceCoverageReport,
 } from './production/report';
+export {
+  deriveSliceCoverage,
+  type SliceCoverageInput,
+  type SliceCoverageResult,
+} from './production/sliceCoverage';
+export type { FamilyRecords } from './production/familyRecords';

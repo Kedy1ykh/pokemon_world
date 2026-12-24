@@ -1,0 +1,677 @@
+{
+  "schemaVersion": 1,
+  "category": "audio",
+  "requiredSlots": [
+    "music:title",
+    "music:field-hearthplain",
+    "music:town",
+    "music:battle-wild",
+    "music:battle-trainer",
+    "stinger:victory",
+    "stinger:acquisition",
+    "sfx:menu-move",
+    "sfx:confirm",
+    "sfx:cancel",
+    "sfx:error",
+    "sfx:text-tick",
+    "sfx:encounter-whoosh",
+    "sfx:ball-throw",
+    "sfx:ball-shake",
+    "sfx:ball-catch",
+    "sfx:ball-break",
+    "sfx:hit",
+    "sfx:faint",
+    "sfx:level-up",
+    "sfx:evolution",
+    "sfx:heal",
+    "sfx:item-get",
+    "ambience:field-outdoor",
+    "ambience:town"
+  ],
+  "entries": [
+    {
+      "id": "ambience:field-outdoor",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
+      "modifications": [
+        "generated placeholder tone"
+      ],
+      "format": "wav",
+      "file": "placeholders/placeholder-audio.wav",
+      "fallback": [
+        "placeholder:audio-loop"
+      ],
+      "audio": {
+        "durationSeconds": 0.25,
+        "loop": true,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.25
+      }
+    },
+    {
+      "id": "ambience:town",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
+      "modifications": [
+        "generated placeholder tone"
+      ],
+      "format": "wav",
+      "file": "placeholders/placeholder-audio.wav",
+      "fallback": [
+        "placeholder:audio-loop"
+      ],
+      "audio": {
+        "durationSeconds": 0.25,
+        "loop": true,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.25
+      }
+    },
+    {
+      "id": "music:battle-trainer",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
+      "modifications": [
+        "generated placeholder tone"
+      ],
+      "format": "wav",
+      "file": "placeholders/placeholder-audio.wav",
+      "fallback": [
+        "placeholder:audio-loop"
+      ],
+      "audio": {
+        "durationSeconds": 0.25,
+        "loop": true,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.25
+      }
+    },
+    {
+      "id": "music:battle-wild",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
+      "modifications": [
+        "generated placeholder tone"
+      ],
+      "format": "wav",
+      "file": "placeholders/placeholder-audio.wav",
+      "fallback": [
+        "placeholder:audio-loop"
+      ],
+      "audio": {
+        "durationSeconds": 0.25,
+        "loop": true,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.25
+      }
+    },
+    {
+      "id": "music:field-hearthplain",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
+      "modifications": [
+        "generated placeholder tone"
+      ],
+      "format": "wav",
+      "file": "placeholders/placeholder-audio.wav",
+      "fallback": [
+        "placeholder:audio-loop"
+      ],
+      "audio": {
+        "durationSeconds": 0.25,
+        "loop": true,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.25
+      }
+    },
+    {
+      "id": "music:title",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
+      "modifications": [
+        "generated placeholder tone"
+      ],
+      "format": "wav",
+      "file": "placeholders/placeholder-audio.wav",
+      "fallback": [
+        "placeholder:audio-loop"
+      ],
+      "audio": {
+        "durationSeconds": 0.25,
+        "loop": true,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.25
+      }
+    },
+    {
+      "id": "music:town",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
+      "modifications": [
+        "generated placeholder tone"
+      ],
+      "format": "wav",
+      "file": "placeholders/placeholder-audio.wav",
+      "fallback": [
+        "placeholder:audio-loop"
+      ],
+      "audio": {
+        "durationSeconds": 0.25,
+        "loop": true,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.25
+      }
+    },
+    {
+      "id": "placeholder:audio-loop",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
+      "modifications": [
+        "generated placeholder tone"
+      ],
+      "format": "wav",
+      "file": "placeholders/placeholder-audio.wav",
+      "fallback": [],
+      "audio": {
+        "durationSeconds": 0.25,
+        "loop": true,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.25
+      }
+    },
+    {
+      "id": "placeholder:audio-one-shot",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
+      "modifications": [
+        "generated placeholder tone"
+      ],
+      "format": "wav",
+      "file": "placeholders/placeholder-audio.wav",
+      "fallback": [],
+      "audio": {
+        "durationSeconds": 0.25,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.25
+      }
+    },
+    {
+      "id": "sfx:ball-break",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
+      "modifications": [
+        "generated placeholder tone"
+      ],
+      "format": "wav",
+      "file": "placeholders/placeholder-audio.wav",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.25,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.25
+      }
+    },
+    {
+      "id": "sfx:ball-catch",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
+      "modifications": [
+        "generated placeholder tone"
+      ],
+      "format": "wav",
+      "file": "placeholders/placeholder-audio.wav",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.25,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.25
+      }
+    },
+    {
+      "id": "sfx:ball-shake",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
+      "modifications": [
+        "generated placeholder tone"
+      ],
+      "format": "wav",
+      "file": "placeholders/placeholder-audio.wav",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.25,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.25
+      }
+    },
+    {
+      "id": "sfx:ball-throw",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
+      "modifications": [
+        "generated placeholder tone"
+      ],
+      "format": "wav",
+      "file": "placeholders/placeholder-audio.wav",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.25,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.25
+      }
+    },
+    {
+      "id": "sfx:cancel",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
+      "modifications": [
+        "generated placeholder tone"
+      ],
+      "format": "wav",
+      "file": "placeholders/placeholder-audio.wav",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.25,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.25
+      }
+    },
+    {
+      "id": "sfx:confirm",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
+      "modifications": [
+        "generated placeholder tone"
+      ],
+      "format": "wav",
+      "file": "placeholders/placeholder-audio.wav",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.25,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.25
+      }
+    },
+    {
+      "id": "sfx:encounter-whoosh",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
+      "modifications": [
+        "generated placeholder tone"
+      ],
+      "format": "wav",
+      "file": "placeholders/placeholder-audio.wav",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.25,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.25
+      }
+    },
+    {
+      "id": "sfx:error",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
+      "modifications": [
+        "generated placeholder tone"
+      ],
+      "format": "wav",
+      "file": "placeholders/placeholder-audio.wav",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.25,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.25
+      }
+    },
+    {
+      "id": "sfx:evolution",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
+      "modifications": [
+        "generated placeholder tone"
+      ],
+      "format": "wav",
+      "file": "placeholders/placeholder-audio.wav",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.25,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.25
+      }
+    },
+    {
+      "id": "sfx:faint",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
+      "modifications": [
+        "generated placeholder tone"
+      ],
+      "format": "wav",
+      "file": "placeholders/placeholder-audio.wav",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.25,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.25
+      }
+    },
+    {
+      "id": "sfx:heal",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
+      "modifications": [
+        "generated placeholder tone"
+      ],
+      "format": "wav",
+      "file": "placeholders/placeholder-audio.wav",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.25,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.25
+      }
+    },
+    {
+      "id": "sfx:hit",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
+      "modifications": [
+        "generated placeholder tone"
+      ],
+      "format": "wav",
+      "file": "placeholders/placeholder-audio.wav",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.25,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.25
+      }
+    },
+    {
+      "id": "sfx:item-get",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
+      "modifications": [
+        "generated placeholder tone"
+      ],
+      "format": "wav",
+      "file": "placeholders/placeholder-audio.wav",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.25,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.25
+      }
+    },
+    {
+      "id": "sfx:level-up",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
+      "modifications": [
+        "generated placeholder tone"
+      ],
+      "format": "wav",
+      "file": "placeholders/placeholder-audio.wav",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.25,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.25
+      }
+    },
+    {
+      "id": "sfx:menu-move",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
+      "modifications": [
+        "generated placeholder tone"
+      ],
+      "format": "wav",
+      "file": "placeholders/placeholder-audio.wav",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.25,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.25
+      }
+    },
+    {
+      "id": "sfx:text-tick",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
+      "modifications": [
+        "generated placeholder tone"
+      ],
+      "format": "wav",
+      "file": "placeholders/placeholder-audio.wav",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.25,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.25
+      }
+    },
+    {
+      "id": "stinger:acquisition",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
+      "modifications": [
+        "generated placeholder tone"
+      ],
+      "format": "wav",
+      "file": "placeholders/placeholder-audio.wav",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.25,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.25
+      }
+    },
+    {
+      "id": "stinger:victory",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
+      "modifications": [
+        "generated placeholder tone"
+      ],
+      "format": "wav",
+      "file": "placeholders/placeholder-audio.wav",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.25,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.25
+      }
+    }
+  ]
+}

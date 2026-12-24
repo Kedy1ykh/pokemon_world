@@ -1,5 +1,6 @@
 import {
   ABILITY_FAMILY_ID,
+  ASSETS_FAMILY_ID,
   BASE_TABLE_FAMILY_IDS,
   BATTLE_RULES_ID,
   EVOLUTION_FAMILY_ID,
@@ -26,6 +27,7 @@ import {
   ZONE_APPEARANCE_FAMILY_ID,
   ZONE_FAMILY_ID,
   abilityRecordSchema,
+  assetEntrySchema,
   battleRulesSchema,
   canonicalEvolutionGraphRecordSchema,
   evolutionOutcomeSchema,
@@ -55,6 +57,7 @@ import {
   type ChunkSource,
   type ContentRecordCodec,
   type AbilityRecord,
+  type AssetEntryRecord,
   type CanonicalEvolutionGraphRecord,
   type EvolutionOutcome,
   type FormRuntimeRecord,
@@ -86,6 +89,8 @@ export interface ContentSession {
   readonly contentVersion: string;
   getRecord<T>(familyId: string, recordId: string, codec: ContentRecordCodec<T>): Promise<T>;
   listRecordIds(familyId: string): readonly string[];
+  getAsset(assetId: string): Promise<AssetEntryRecord>;
+  listAssets(): Promise<readonly AssetEntryRecord[]>;
   getType(id: string): Promise<TypeRecord>;
   listTypes(): Promise<readonly TypeRecord[]>;
   getTypeChart(): Promise<TypeChart>;
@@ -205,6 +210,9 @@ export async function openContent(
     contentVersion: loader.contentVersion,
     getRecord: (familyId, recordId, codec) => loader.getRecord(familyId, recordId, codec),
     listRecordIds: (familyId) => loader.listRecordIds(familyId),
+    getAsset: (assetId) =>
+      loader.getRecord(ASSETS_FAMILY_ID, assetId, assetEntrySchema),
+    listAssets: () => listFamily(ASSETS_FAMILY_ID, assetEntrySchema),
     getType: (id) => loader.getRecord(BASE_TABLE_FAMILY_IDS.types, id, typeRecordSchema),
     listTypes: () => listFamily(BASE_TABLE_FAMILY_IDS.types, typeRecordSchema),
     getTypeChart: async () =>
@@ -338,3 +346,5 @@ export async function openContent(
       listFamily(VARIANT_FORMS_FAMILY_ID, variantFormFactSchema),
   };
 }
+
+export * from './audio';

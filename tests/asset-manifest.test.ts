@@ -1,0 +1,412 @@
+import { existsSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import path from 'node:path';
+import { afterEach, describe, expect, it } from 'vitest';
+import { DirectoryChunkSource } from '@pokeworld/adapters';
+import { openContent } from '@pokeworld/application';
+import type { AssetEntryRecord, ContentManifest } from '@pokeworld/core';
+import {
+  assetsDirForContent,
+  cleanupTempDirs,
+  copyProductionContent,
+  editJson,
+  expectIssue,
+  expectIssuePrefix,
+  expectStructuredIssues,
+  makeTempDir,
+  productionContentPath,
+  readJson,
+  runCli,
+  snapshotTree,
+} from './support/content-fixtures';
+
+afterEach(cleanupTempDirs);
+
+function validate(contentDir: string, extra: string[] = []) {
+  const result = runCli('validate', ['--content-dir', contentDir, ...extra]);
+  return { result, report: JSON.parse(result.stdout) };
+}
+
+function readSource(assetsDir: string, name: string): any {
+  return readJson(path.join(assetsDir, 'manifest', name));
+}
+
+function editSource(
+  assetsDir: string,
+  name: string,
+  edit: (value: any) => void,
+): void {
+  editJson(path.join(assetsDir, 'manifest', name), edit);
+}
+
+function sourceEntries(assetsDir: string): AssetEntryRecord[] {
+  const entries: AssetEntryRecord[] = [];
+  const manifestDir = path.join(assetsDir, 'manifest');
+  for (const name of readdirSync(manifestDir)
+    .filter((file) => file.endsWith('.json') && file !== 'scope.json')
+    .sort()) {
+    entries.push(...readSource(assetsDir, name).entries);
+  }
+  return entries;
+}
+
+function placeholderEntry(id: string, overrides: Record<string, unknown> = {}) {
+  return {
+    id,
+    tier: 'T0',
+    placeholder: true,
+    authorship: 'placeholder',
+    source: 'placeholder',
+    author: 'pokemon_world project',
+    license: 'CC0-1.0',
+    url: 'local:content/assets/files/placeholders/placeholder-art.svg',
+    modifications: ['generated placeholder'],
+    format: 'svg',
+    file: 'placeholders/placeholder-art.svg',
+    fallback: ['placeholder:art'],
+    ...overrides,
+  };
+}
+
+describe('slice asset manifest', () => {
+  it('validates the authored manifest and counts every source entry', () => {
+    const { result, report } = validate(productionContentPath);
+    expect(result.status).toBe(0);
+    expect(report).toMatchObject({ ok: true, issues: [], scope: 'production' });
+    expect(report.counts.assets).toBe(
+      new Set(sourceEntries(assetsDirForContent(productionContentPath)).map((entry) => entry.id)).size,
+    );
+    expect(report.counts.assets).toBeGreaterThan(0);
+  });
+
+  it('emits the runtime assets family in boot, vendors files and serves entries through the session', async () => {
+    const outDir = makeTempDir();
+    const built = runCli('build-content', [
+      '--content-dir',
+      productionContentPath,
+      '--out',
+      outDir,
+    ]);
+    expect(built.status).toBe(0);
+    const manifest = readJson<ContentManifest>(path.join(outDir, 'manifest.json'));
+    const assetsFamily = manifest.families.find((family) => family.id === 'assets');
+    expect(assetsFamily).toBeDefined();
+    expect(manifest.bootChunks).toContain('assets-boot');
+    expect(existsSync(path.join(outDir, 'ASSETS.md'))).toBe(true);
+    expect(existsSync(path.join(outDir, 'OFL-NOTICES.md'))).toBe(true);
+    const placeholderFile = path.join(
+      outDir,
+      'assets/placeholders/placeholder-art.svg',
+    );
+    expect(existsSync(placeholderFile)).toBe(true);
+    expect(readFileSync(placeholderFile, 'utf8')).toBe(
+      readFileSync(
+        path.join(
+          assetsDirForContent(productionContentPath),
+          'files/placeholders/placeholder-art.svg',
+        ),
+        'utf8',
+      ),
+    );
+
+    const session = await openContent(
+      manifest,
+      new DirectoryChunkSource(path.join(outDir, 'chunks')),
+    );
+    const title = await session.getAsset('music:title');
+    expect(title).toMatchObject({
+      id: 'music:title',
+      tier: 'T0',
+      placeholder: true,
+      authorship: 'placeholder',
+      format: 'wav',
+    });
+    expect(title.fallback).toEqual(['placeholder:audio-loop']);
+    expect(title.audio).toMatchObject({ loop: true, durationSeconds: 0.25 });
+    const form = await session.getForm('pidgey');
+    await expect(session.getAsset(form.assetKeys.battle)).resolves.toMatchObject({
+      id: 'battle:pidgey',
+    });
+    await expect(session.getAsset('cry:pidgey')).resolves.toMatchObject({
+      id: 'cry:pidgey',
+    });
+    const assetIds = (await session.listAssets()).map((entry) => entry.id);
+    expect(assetIds).toContain('ui:type-badge-fire');
+    expect(assetIds).toContain('ui:status-badge-brn');
+    expect(assetIds).toContain('ui:ball-poke-ball');
+  });
+
+  it('gives every slice asset a fallback and never ships a T3 asset', async () => {
+    const outDir = makeTempDir();
+    const built = runCli('build-content', [
+      '--content-dir',
+      productionContentPath,
+      '--out',
+      outDir,
+    ]);
+    expect(built.status).toBe(0);
+    const manifest = readJson<ContentManifest>(path.join(outDir, 'manifest.json'));
+    const session = await openContent(
+      manifest,
+      new DirectoryChunkSource(path.join(outDir, 'chunks')),
+    );
+    const assets = await session.listAssets();
+    for (const entry of assets) {
+      expect(['T0', 'T1', 'T2']).toContain(entry.tier);
+      if (!entry.id.startsWith('placeholder:')) {
+        expect(entry.fallback.length, entry.id).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it('repeats byte-identically and generates deterministic timestamp-free credits', () => {
+    const firstOut = makeTempDir();
+    const secondOut = makeTempDir();
+    const first = runCli('build-content', [
+      '--content-dir',
+      productionContentPath,
+      '--out',
+      firstOut,
+    ]);
+    const second = runCli('build-content', [
+      '--content-dir',
+      productionContentPath,
+      '--out',
+      secondOut,
+    ]);
+    expect(first.status).toBe(0);
+    expect(second.status).toBe(0);
+    expect(snapshotTree(secondOut)).toEqual(snapshotTree(firstOut));
+    const generated = Object.values(snapshotTree(firstOut)).join('\n');
+    expect(generated).not.toMatch(/\d{4}-\d{2}-\d{2}T\d{2}:/);
+
+    const credits = readFileSync(path.join(firstOut, 'ASSETS.md'), 'utf8');
+    expect(credits).toContain('# Asset credits');
+    expect(credits).toContain('Entries marked `placeholder`');
+    expect(credits).toContain('`music:title`');
+    expect(credits).toContain('`battle:pidgey`');
+    expect(credits).toContain('`placeholder:audio-loop`');
+    expect(credits).toContain('| Logical ID | Tier | Status |');
+    expect(credits.endsWith('\n')).toBe(true);
+    const notices = readFileSync(path.join(firstOut, 'OFL-NOTICES.md'), 'utf8');
+    expect(notices).toContain('# OFL notices');
+  });
+
+  it('generates OFL notices from a manifest font entry', () => {
+    const contentDir = copyProductionContent();
+    const assetsDir = assetsDirForContent(contentDir);
+    editSource(assetsDir, 'font.json', (value) => {
+      value.entries.push(
+        placeholderEntry('font:test-ofl', {
+          license: 'OFL-1.1',
+          licenseUrl: 'https://openfontlicense.org/open-font-license-official-text/',
+          copyright: 'Copyright 2026 Example Author',
+          author: 'Example Author',
+        }),
+      );
+    });
+    expect(validate(contentDir).result.status).toBe(0);
+    const outDir = makeTempDir();
+    const built = runCli('build-content', ['--content-dir', contentDir, '--out', outDir]);
+    expect(built.status).toBe(0);
+    const notices = readFileSync(path.join(outDir, 'OFL-NOTICES.md'), 'utf8');
+    expect(notices).toContain('## font:test-ofl');
+    expect(notices).toContain('Copyright 2026 Example Author');
+    expect(notices).toContain('OFL-1.1');
+    expect(notices).toContain('https://openfontlicense.org/open-font-license-official-text/');
+    expect(notices).not.toContain('No OFL-licensed font');
+  });
+
+  it('rejects a missing required slot', () => {
+    const contentDir = copyProductionContent();
+    editSource(assetsDirForContent(contentDir), 'audio.json', (value) => {
+      const index = value.entries.findIndex((entry: any) => entry.id === 'music:title');
+      expect(index).toBeGreaterThanOrEqual(0);
+      value.entries.splice(index, 1);
+    });
+    const { result, report } = validate(contentDir);
+    expect(result.status).toBe(1);
+    expectIssue(report, 'ASSET-MISSING', 'assets.music:title');
+    expectStructuredIssues(report);
+  });
+
+  it('rejects duplicate logical ids across source files', () => {
+    const contentDir = copyProductionContent();
+    editSource(assetsDirForContent(contentDir), 'audio.json', (value) => {
+      const entry = value.entries.find((candidate: any) => candidate.id === 'sfx:confirm');
+      value.entries.push({ ...entry });
+    });
+    const { result, report } = validate(contentDir);
+    expect(result.status).toBe(1);
+    expectIssue(report, 'ASSET-DUPLICATE', 'assets.sfx:confirm');
+    expectStructuredIssues(report);
+  });
+
+  it('rejects a dangling fallback reference', () => {
+    const contentDir = copyProductionContent();
+    editSource(assetsDirForContent(contentDir), 'audio.json', (value) => {
+      const entry = value.entries.find((candidate: any) => candidate.id === 'music:title');
+      entry.fallback = ['placeholder:missing'];
+    });
+    const { result, report } = validate(contentDir);
+    expect(result.status).toBe(1);
+    expectIssue(report, 'ASSET-DANGLING', 'assets.music:title.fallback[0]');
+    expectStructuredIssues(report);
+  });
+
+  it('rejects an asset key from the wrong partition', () => {
+    const contentDir = copyProductionContent();
+    editSource(assetsDirForContent(contentDir), 'art.json', (value) => {
+      const entry = value.entries.find((candidate: any) => candidate.id === 'sprite:player');
+      value.entries.push({ ...entry, id: 'music:player' });
+    });
+    const { result, report } = validate(contentDir);
+    expect(result.status).toBe(1);
+    expectIssue(report, 'ASSET-PARTITION', 'assets.music:player');
+    expectStructuredIssues(report);
+  });
+
+  it('rejects a non-placeholder asset without a fallback', () => {
+    const contentDir = copyProductionContent();
+    editSource(assetsDirForContent(contentDir), 'audio.json', (value) => {
+      const entry = value.entries.find((candidate: any) => candidate.id === 'music:title');
+      entry.fallback = [];
+    });
+    const { result, report } = validate(contentDir);
+    expect(result.status).toBe(1);
+    expectIssue(report, 'ASSET-FALLBACK-MISSING', 'assets.music:title.fallback');
+    expectStructuredIssues(report);
+  });
+
+  it('rejects a fallback cycle', () => {
+    const contentDir = copyProductionContent();
+    editSource(assetsDirForContent(contentDir), 'audio.json', (value) => {
+      const title = value.entries.find((candidate: any) => candidate.id === 'music:title');
+      const loop = value.entries.find((candidate: any) => candidate.id === 'placeholder:audio-loop');
+      title.fallback = ['placeholder:audio-loop'];
+      loop.fallback = ['music:title'];
+    });
+    const { result, report } = validate(contentDir);
+    expect(result.status).toBe(1);
+    expect(report.issues.some((issue: any) => issue.code === 'ASSET-FALLBACK-CYCLE')).toBe(true);
+    expectStructuredIssues(report);
+  });
+
+  it('rejects a T3 asset', () => {
+    const contentDir = copyProductionContent();
+    editSource(assetsDirForContent(contentDir), 'audio.json', (value) => {
+      const entry = value.entries.find((candidate: any) => candidate.id === 'music:title');
+      entry.tier = 'T3';
+    });
+    const { result, report } = validate(contentDir);
+    expect(result.status).toBe(1);
+    expectIssuePrefix(report, 'ASSET-TIER-T3', 'assets/manifest/audio.json.entries[');
+    expectStructuredIssues(report);
+  });
+
+  it('rejects an AI-generated authorship claim', () => {
+    const contentDir = copyProductionContent();
+    editSource(assetsDirForContent(contentDir), 'audio.json', (value) => {
+      const entry = value.entries.find((candidate: any) => candidate.id === 'music:title');
+      entry.authorship = 'ai-generated';
+    });
+    const { result, report } = validate(contentDir);
+    expect(result.status).toBe(1);
+    expectIssuePrefix(report, 'ASSET-AI-AUTHORSHIP', 'assets/manifest/audio.json.entries[');
+    expectStructuredIssues(report);
+  });
+
+  it('rejects audio loop semantics that disagree with the partition', () => {
+    const contentDir = copyProductionContent();
+    editSource(assetsDirForContent(contentDir), 'audio.json', (value) => {
+      const entry = value.entries.find((candidate: any) => candidate.id === 'music:title');
+      entry.audio.loop = false;
+    });
+    const { result, report } = validate(contentDir);
+    expect(result.status).toBe(1);
+    expectIssue(report, 'ASSET-AUDIO-LOOP', 'assets.music:title.audio.loop');
+    expectStructuredIssues(report);
+  });
+
+  it('rejects a missing vendored file and a non-local file path', () => {
+    const contentDir = copyProductionContent();
+    const assetsDir = assetsDirForContent(contentDir);
+    editSource(assetsDir, 'audio.json', (value) => {
+      const entry = value.entries.find((candidate: any) => candidate.id === 'sfx:confirm');
+      entry.file = 'placeholders/missing.wav';
+    });
+    let outcome = validate(contentDir);
+    expect(outcome.result.status).toBe(1);
+    expectIssue(outcome.report, 'ASSET-FILE-MISSING', 'assets.sfx:confirm.file');
+
+    editSource(assetsDir, 'audio.json', (value) => {
+      const entry = value.entries.find((candidate: any) => candidate.id === 'sfx:confirm');
+      entry.file = 'https://example.com/confirm.wav';
+    });
+    outcome = validate(contentDir);
+    expect(outcome.result.status).toBe(1);
+    expectIssuePrefix(outcome.report, 'ASSET-SCHEMA', 'assets/manifest/audio.json.entries[');
+    expectStructuredIssues(outcome.report);
+  });
+
+  it('rejects dangling form and cry slots', () => {
+    const contentDir = copyProductionContent();
+    const assetsDir = assetsDirForContent(contentDir);
+    editSource(assetsDir, 'forms.json', (value) => {
+      const entry = value.entries.find((candidate: any) => candidate.id === 'battle:pidgey');
+      value.entries.push({ ...entry, id: 'battle:missingno' });
+    });
+    editSource(assetsDir, 'cries.json', (value) => {
+      const entry = value.entries.find((candidate: any) => candidate.id === 'cry:pidgey');
+      value.entries.push({ ...entry, id: 'cry:missingno' });
+    });
+    const { result, report } = validate(contentDir);
+    expect(result.status).toBe(1);
+    expectIssue(report, 'ASSET-DANGLING', 'assets.battle:missingno');
+    expectIssue(report, 'ASSET-DANGLING', 'assets.cry:missingno');
+    expectStructuredIssues(report);
+  });
+
+  it('rejects an unknown scope zone and a missing scope file', () => {
+    const contentDir = copyProductionContent();
+    const assetsDir = assetsDirForContent(contentDir);
+    editSource(assetsDir, 'scope.json', (value) => {
+      value.coverage.zoneIds = ['missing-zone'];
+    });
+    let outcome = validate(contentDir);
+    expect(outcome.result.status).toBe(1);
+    expectIssue(
+      outcome.report,
+      'ASSET-DANGLING',
+      'assets/manifest/scope.json.coverage.zoneIds[0]',
+    );
+
+    rmSync(path.join(assetsDir, 'manifest/scope.json'));
+    outcome = validate(contentDir);
+    expect(outcome.result.status).toBe(1);
+    expectIssue(outcome.report, 'ASSET-SCOPE-MISSING', 'assets/manifest/scope.json');
+    expectStructuredIssues(outcome.report);
+  });
+
+  it('rejects a missing asset directory and a final font without an OFL license', () => {
+    const missing = path.join(makeTempDir('missing-assets'), 'does-not-exist');
+    let outcome = validate(productionContentPath, ['--assets-dir', missing]);
+    expect(outcome.result.status).toBe(1);
+    expectIssue(outcome.report, 'ASSET-DIR-MISSING', 'assets');
+
+    const contentDir = copyProductionContent();
+    editSource(assetsDirForContent(contentDir), 'font.json', (value) => {
+      const entry = value.entries.find((candidate: any) => candidate.id === 'font:body');
+      entry.placeholder = false;
+      entry.authorship = 'human';
+      entry.source = 'Example foundry';
+      entry.author = 'Example Author';
+      entry.license = 'CC0-1.0';
+      entry.url = 'https://example.com/font';
+      entry.fallback = ['placeholder:art'];
+    });
+    outcome = validate(contentDir);
+    expect(outcome.result.status).toBe(1);
+    expectIssue(outcome.report, 'ASSET-FONT-LICENSE', 'assets.font:body.license');
+    expectStructuredIssues(outcome.report);
+  });
+});

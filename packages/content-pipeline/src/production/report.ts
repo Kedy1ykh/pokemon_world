@@ -1,5 +1,6 @@
 import {
   buildValidationReport,
+  type SliceCoverage,
   type ValidationIssue,
   type ValidationReport,
 } from '@pokeworld/core';
@@ -63,12 +64,35 @@ export interface ProductionCounts {
   dialogue?: number;
   discoveries?: number;
   interactions?: number;
+  sliceWildEntries?: number;
+  sliceStarterSpecies?: number;
+  sliceSpecies?: number;
+  sliceForms?: number;
+  sliceMoves?: number;
+  sliceAbilities?: number;
+  sliceItems?: number;
+  sliceBalls?: number;
+  sliceEvolutionOutcomes?: number;
+  sliceMoveHandlers?: number;
+  sliceAbilityHandlers?: number;
+  sliceItemHandlers?: number;
+  sliceHandlersDeclaredM2?: number;
+  sliceHandlersUndeclared?: number;
+  sliceHandlersUnimplemented?: number;
+  slicePendingRoots?: number;
+  assets?: number;
 }
 
 export interface ProductionReport extends ValidationReport {
   scope: 'production';
   counts: ProductionCounts;
   contentVersion?: string;
+}
+
+export interface SliceCoverageReport extends ValidationReport {
+  scope: 'slice-coverage';
+  coverage: SliceCoverage | null;
+  counts: ProductionCounts;
 }
 
 export function productionReport(

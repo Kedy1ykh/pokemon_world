@@ -1,19 +1,19 @@
 import type { BattleHandlerRegistry } from '../registry';
 import { createBattleHandlerRegistry } from '../registry';
-import { ABILITY_HANDLER_IMPLEMENTATIONS } from './ability';
-import { ITEM_HANDLER_IMPLEMENTATIONS } from './item';
-import { MOVE_HANDLER_IMPLEMENTATIONS } from './move';
+import { BATTLE_ABILITY_HANDLERS } from './ability';
+import { BATTLE_ITEM_HANDLERS } from './item';
+import { BATTLE_MOVE_HANDLERS } from './move';
 
 export {
-  ABILITY_HANDLER_IMPLEMENTATIONS,
-  ITEM_HANDLER_IMPLEMENTATIONS,
-  MOVE_HANDLER_IMPLEMENTATIONS,
+  BATTLE_ABILITY_HANDLERS,
+  BATTLE_ITEM_HANDLERS,
+  BATTLE_MOVE_HANDLERS,
 };
 
 export const BATTLE_HANDLER_IMPLEMENTATIONS = [
-  ...MOVE_HANDLER_IMPLEMENTATIONS,
-  ...ABILITY_HANDLER_IMPLEMENTATIONS,
-  ...ITEM_HANDLER_IMPLEMENTATIONS,
+  ...BATTLE_MOVE_HANDLERS,
+  ...BATTLE_ABILITY_HANDLERS,
+  ...BATTLE_ITEM_HANDLERS,
 ] as const;
 
 export const BATTLE_HANDLER_REGISTRY: BattleHandlerRegistry =

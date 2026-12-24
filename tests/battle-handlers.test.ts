@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
+  BATTLE_HANDLER_REGISTRY,
+  HANDLER_IMPLEMENTATIONS,
   createBattle,
   resolveTurn,
   transcriptMessages,
@@ -73,6 +75,15 @@ function contentWith(options: {
 }
 
 describe('handler dispatch and deterministic reporting', () => {
+  it('has a runtime hook implementation for every handler the coverage gate counts', () => {
+    for (const entry of HANDLER_IMPLEMENTATIONS) {
+      expect(
+        BATTLE_HANDLER_REGISTRY.has(entry.kind, entry.handlerId),
+        `${entry.kind}:${entry.handlerId}`,
+      ).toBe(true);
+    }
+  });
+
   it('runs a bespoke move handler through move-effect and lets it deal damage', () => {
     let calls = 0;
     const handler: BattleHandlerImplementation = {

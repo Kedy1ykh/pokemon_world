@@ -1,0 +1,4651 @@
+{
+  "schemaVersion": 1,
+  "category": "art",
+  "requiredSlots": [],
+  "entries": [
+    {
+      "id": "battle:alcremie",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:ampharos",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:arboliva",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:aromatisse",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:audino",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:azumarill",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:azurill",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:bibarel",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:bidoof",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:blissey",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:bunnelby",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:carbink",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:chansey",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:chatot",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:cinccino",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:comfey",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:corviknight",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:corvisquire",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:cyclizar",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:dachsbun",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:deerling",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:delcatty",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:diancie",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:diggersby",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:dodrio",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:doduo",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:dolliv",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:drowzee",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:dubwool",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:eevee",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:eldegoss",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:electrike",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:espeon",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:fidough",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:flaaffy",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:flabebe",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:flareon",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:fletchinder",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:fletchling",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:floette",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:floragato",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:florges",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:glaceon",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:gossifleur",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:greedent",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:happiny",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:herdier",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:hypno",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:igglybuff",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:jigglypuff",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:jolteon",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:leafeon",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:lillipup",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:manectric",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:mareep",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:marill",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:meowscarada",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:milcery",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:minccino",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:oricorio",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:patrat",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:pidgeot",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:pidgeotto",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:pidgey",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:pikipek",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:raticate",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:rattata",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:rookidee",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:sawsbuck",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:skitty",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:skwovet",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:slurpuff",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:smoliv",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:sprigatito",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:spritzee",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:stoutland",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:swirlix",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:sylveon",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:talonflame",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:toucannon",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:trumbeak",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:umbreon",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:vaporeon",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:watchog",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:wigglytuff",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "battle:wooloo",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:alcremie",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:ampharos",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:arboliva",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:aromatisse",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:audino",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:azumarill",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:azurill",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:bibarel",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:bidoof",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:blissey",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:bunnelby",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:carbink",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:chansey",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:chatot",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:cinccino",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:comfey",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:corviknight",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:corvisquire",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:cyclizar",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:dachsbun",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:deerling",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:delcatty",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:diancie",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:diggersby",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:dodrio",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:doduo",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:dolliv",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:drowzee",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:dubwool",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:eevee",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:eldegoss",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:electrike",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:espeon",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:fidough",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:flaaffy",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:flabebe",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:flareon",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:fletchinder",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:fletchling",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:floette",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:floragato",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:florges",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:glaceon",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:gossifleur",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:greedent",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:happiny",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:herdier",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:hypno",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:igglybuff",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:jigglypuff",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:jolteon",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:leafeon",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:lillipup",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:manectric",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:mareep",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:marill",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:meowscarada",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:milcery",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:minccino",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:oricorio",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:patrat",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:pidgeot",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:pidgeotto",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:pidgey",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:pikipek",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:raticate",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:rattata",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:rookidee",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:sawsbuck",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:skitty",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:skwovet",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:slurpuff",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:smoliv",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:sprigatito",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:spritzee",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:stoutland",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:swirlix",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:sylveon",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:talonflame",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:toucannon",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:trumbeak",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:umbreon",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:vaporeon",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:watchog",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:wigglytuff",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "dex:wooloo",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:alcremie",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:ampharos",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:arboliva",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:aromatisse",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:audino",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:azumarill",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:azurill",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:bibarel",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:bidoof",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:blissey",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:bunnelby",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:carbink",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:chansey",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:chatot",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:cinccino",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:comfey",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:corviknight",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:corvisquire",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:cyclizar",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:dachsbun",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:deerling",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:delcatty",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:diancie",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:diggersby",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:dodrio",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:doduo",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:dolliv",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:drowzee",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:dubwool",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:eevee",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:eldegoss",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:electrike",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:espeon",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:fidough",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:flaaffy",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:flabebe",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:flareon",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:fletchinder",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:fletchling",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:floette",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:floragato",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:florges",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:glaceon",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:gossifleur",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:greedent",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:happiny",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:herdier",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:hypno",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:igglybuff",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:jigglypuff",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:jolteon",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:leafeon",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:lillipup",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:manectric",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:mareep",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:marill",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:meowscarada",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:milcery",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:minccino",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:oricorio",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:patrat",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:pidgeot",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:pidgeotto",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:pidgey",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:pikipek",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:raticate",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:rattata",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:rookidee",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:sawsbuck",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:skitty",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:skwovet",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:slurpuff",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:smoliv",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:sprigatito",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:spritzee",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:stoutland",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:swirlix",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:sylveon",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:talonflame",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:toucannon",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:trumbeak",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:umbreon",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:vaporeon",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:watchog",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:wigglytuff",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    },
+    {
+      "id": "overworld:wooloo",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": [
+        "placeholder:art"
+      ]
+    }
+  ]
+}

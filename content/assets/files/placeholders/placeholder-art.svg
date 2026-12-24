@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <rect width="64" height="64" fill="#3b3f46"/>
+  <rect x="2" y="2" width="60" height="60" fill="none" stroke="#e7d9a8" stroke-width="2"/>
+  <text x="32" y="37" text-anchor="middle" font-family="monospace" font-size="9" fill="#e7d9a8">PLACEHOLDER</text>
+</svg>
