@@ -655,7 +655,13 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
   it('registers the world field-service handlers and resolves test-only handlers', () => {
     expect(
       PRODUCTION_QUEST_HANDLER_REGISTRY.map((declaration) => declaration.id),
-    ).toEqual(['world.shop', 'world.heal', 'world.field-heal', 'world.field-task']);
+    ).toEqual([
+      'world.shop',
+      'world.heal',
+      'world.field-heal',
+      'world.field-task',
+      'world.gym',
+    ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY) {
       expect(declaration.scope).toBe('world');
       expect(declaration.milestone).toBe('M1');

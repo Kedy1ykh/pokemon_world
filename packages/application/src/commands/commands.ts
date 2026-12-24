@@ -250,6 +250,8 @@ export type AppCommand =
       readonly handoffLocation: LocationState | null;
       /** Commit an accepted autosave when this script finishes (if any). */
       readonly autosaveTrigger?: AutosaveTrigger;
+      /** Start this gym battle when the pre-battle script finishes. */
+      readonly battleGymId?: string;
     }
   | {
       readonly type: 'internal.interactionEffects';
@@ -339,6 +341,7 @@ export type AppEffect =
   | { readonly type: 'device.writeSettings'; readonly settings: DeviceSettings }
   | { readonly type: 'audio.setMix'; readonly patch: AudioMixPatch }
   | { readonly type: 'battle.start'; readonly spawnId: string }
+  | { readonly type: 'battle.startGym'; readonly gymId: string }
   | {
       readonly type: 'battle.act';
       readonly action: import('@pokeworld/core').BattleAction;

@@ -1,0 +1,55 @@
+{
+  "family": "gyms",
+  "records": [
+    {
+      "ai": {
+        "plan": {
+          "lookahead": true,
+          "openingMoveId": "work-up",
+          "preferredMoveIds": ["bite", "quick-attack", "tackle"]
+        },
+        "tier": "boss"
+      },
+      "badgeId": "hearthplain-badge",
+      "id": "gym-hearthplain",
+      "leader": {
+        "castId": "marlow",
+        "trainerName": "Marlow"
+      },
+      "name": "Marlow's Gym",
+      "objectId": "marlow",
+      "roster": [
+        {
+          "abilityId": "vital-spirit",
+          "formKey": "lillipup",
+          "heldItemId": "oran-berry",
+          "level": 10,
+          "moves": ["tackle", "leer", "bite", "work-up"],
+          "natureId": "adamant",
+          "speciesId": "lillipup"
+        },
+        {
+          "abilityId": "fluffy",
+          "formKey": "wooloo",
+          "heldItemId": "oran-berry",
+          "level": 10,
+          "moves": ["tackle", "growl", "defense-curl", "copycat"],
+          "natureId": "impish",
+          "speciesId": "wooloo"
+        },
+        {
+          "abilityId": "adaptability",
+          "formKey": "eevee",
+          "heldItemId": "silk-scarf",
+          "level": 10,
+          "moves": ["tackle", "growl", "sand-attack", "quick-attack"],
+          "natureId": "jolly",
+          "speciesId": "eevee"
+        }
+      ],
+      "subAreaId": "marlow-gym",
+      "zoneId": "hearthplain"
+    }
+  ],
+  "schemaVersion": 1
+}

@@ -109,20 +109,21 @@ export function copyProductionContent(): string {
 }
 
 /**
- * The production content without its field-service design files. Tests that
- * swap in the small quest fixture corpus use this shape so the production
- * services (which bind to the production flag/interaction corpus) do not
- * shadow the corpus under test.
+ * The production content without its world-service design files (shops, field
+ * tasks, and gyms). Tests that swap in the small quest fixture corpus use this
+ * shape so the production services (which bind to the production
+ * flag/interaction corpus) do not shadow the corpus under test.
  */
 export function copyProductionContentWithoutServices(): string {
   const dir = copyProductionContent();
   rmSync(path.join(dir, 'design/shops.json'), { force: true });
   rmSync(path.join(dir, 'design/field-tasks.json'), { force: true });
+  rmSync(path.join(dir, 'design/gyms.json'), { force: true });
   return dir;
 }
 
 /**
- * The M0 empty-quest-corpus shape: no sibling quests directory and no field
+ * The M0 empty-quest-corpus shape: no sibling quests directory and no world
  * services that depend on it.
  */
 export function copyProductionContentWithoutQuests(): string {

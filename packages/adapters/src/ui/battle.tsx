@@ -726,6 +726,14 @@ function BattleSession({
       info: menu?.items[stack.itemId],
     }))
     .filter(({ info, stack }) => {
+      // Trainer battles cannot capture; keep balls out of the battle bag so
+      // the command never offers an action the engine refuses.
+      if (
+        battle.kind === 'trainer' &&
+        (info?.ball === true || isBallItemId(stack.itemId))
+      ) {
+        return false;
+      }
       if (info === undefined) return isBallItemId(stack.itemId);
       return info.ball || info.consumable;
     });

@@ -22,10 +22,12 @@ export const ITEM_HANDLER_IMPLEMENTATIONS: readonly string[] = [
   'moon-ball',
   'nest-ball',
   'net-ball',
+  'oran-berry',
   'poke-ball',
   'premier-ball',
   'quick-ball',
   'repeat-ball',
+  'silk-scarf',
   'timer-ball',
   'ultra-ball',
 ];

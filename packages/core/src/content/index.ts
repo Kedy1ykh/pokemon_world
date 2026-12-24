@@ -78,6 +78,7 @@ export * from './records/quests';
 export * from './records/maps';
 export * from './records/shops';
 export * from './records/field-tasks';
+export * from './records/gyms';
 export * from './records/world-index';
 export {
   HANDLER_KINDS,

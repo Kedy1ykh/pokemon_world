@@ -8,6 +8,7 @@ import {
   FORM_INDEX_FAMILY_ID,
   FORM_FAMILY_ID,
   GLASSHOUSE_EXHIBIT_FAMILY_ID,
+  GYMS_FAMILY_ID,
   HABITAT_FAMILY_ID,
   ContentLoader,
   ContentLoaderError,
@@ -36,6 +37,7 @@ import {
   formIndexRecordSchema,
   formRuntimeRecordSchema,
   glasshouseExhibitRecordSchema,
+  gymRecordSchema,
   habitatRecordSchema,
   itemEconomyRecordSchema,
   itemRecordSchema,
@@ -67,6 +69,7 @@ import {
   type FormRuntimeRecord,
   type FormIndexRecord,
   type GlasshouseExhibitRecord,
+  type GymRecord,
   type HabitatRecord,
   type ItemEconomyRecord,
   type ItemRecord,
@@ -158,6 +161,8 @@ export interface ContentSession {
   listUniqueSpecies(): Promise<readonly UniqueSpeciesFact[]>;
   getVariantForm(id: string): Promise<VariantFormFact>;
   listVariantForms(): Promise<readonly VariantFormFact[]>;
+  getGym(id: string): Promise<GymRecord>;
+  listGyms(): Promise<readonly GymRecord[]>;
 }
 
 function toTypeChart(rows: readonly TypeChartRow[]): TypeChart {
@@ -360,6 +365,8 @@ export async function openContent(
       loader.getRecord(VARIANT_FORMS_FAMILY_ID, id, variantFormFactSchema),
     listVariantForms: () =>
       listFamily(VARIANT_FORMS_FAMILY_ID, variantFormFactSchema),
+    getGym: (id) => loader.getRecord(GYMS_FAMILY_ID, id, gymRecordSchema),
+    listGyms: () => listFamily(GYMS_FAMILY_ID, gymRecordSchema),
   };
 }
 
@@ -503,6 +510,11 @@ export {
   type ServiceCatalog,
   type ServiceTarget,
 } from './world/services';
+export {
+  findGymAt,
+  loadGymCatalog,
+  type GymCatalog,
+} from './world/gyms';
 export { loadSaveContentFacts } from './save/content-facts';
 export {
   buildStarterCandidateViews,
