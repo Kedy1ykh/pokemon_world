@@ -22,6 +22,7 @@ export const APP_MESSAGE_CODES = [
   'error.storage-unavailable',
   'error.build-failed',
   'error.world-failed',
+  'error.battle-failed',
   'error.dialogue-failed',
   'error.effect-failed',
   'error.menu-unavailable',

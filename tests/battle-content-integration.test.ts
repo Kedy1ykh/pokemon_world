@@ -1,7 +1,14 @@
 import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { DirectoryChunkSource } from '@pokeworld/adapters';
-import { openContent, type ContentSession } from '@pokeworld/application';
+import {
+  BATTLE_ARCHETYPES,
+  loadBattleCatalog,
+  loadBattleContent as loadBattleContentFromSession,
+  moveArchetype,
+  openContent,
+  type ContentSession,
+} from '@pokeworld/application';
 import {
   createBattle,
   createBattleHandlerRegistry,
@@ -47,6 +54,76 @@ beforeAll(async () => {
     manifest,
     new DirectoryChunkSource(path.join(outDir, 'chunks')),
   );
+});
+
+describe('move archetype coverage', () => {
+  it('assembles every record family into the injected battle content', async () => {
+    const content = await loadBattleContentFromSession(session);
+    expect(Object.keys(content.moves).sort()).toEqual(
+      (await session.listMoves()).map((move) => move.id).sort(),
+    );
+    expect(Object.keys(content.abilities).sort()).toEqual(
+      (await session.listAbilities()).map((ability) => ability.id).sort(),
+    );
+    expect(Object.keys(content.items).sort()).toEqual(
+      (await session.listItems()).map((item) => item.id).sort(),
+    );
+    expect(Object.keys(content.species).sort()).toEqual(
+      (await session.listSpecies()).map((species) => species.id).sort(),
+    );
+    expect(Object.keys(content.forms).sort()).toEqual(
+      (await session.listForms()).map((form) => form.key).sort(),
+    );
+    expect(content.rules.generation).toBe(9);
+    expect(content.rules.format).toBe('singles');
+    expect(Object.keys(content.natures).length).toBeGreaterThan(0);
+  });
+
+  it('resolves the battle backdrop, form sprites, 23 balls, and 18/6 badges', async () => {
+    const catalog = await loadBattleCatalog(session, {
+      resolveAssetUrl: (file) => file,
+    });
+    expect(catalog.backdropUrl).not.toBeNull();
+    expect(Object.keys(catalog.ballSprites)).toHaveLength(23);
+    expect(Object.keys(catalog.typeBadges)).toHaveLength(18);
+    expect(Object.keys(catalog.statusBadges)).toHaveLength(6);
+    const forms = await session.listForms();
+    for (const form of forms) {
+      expect(catalog.sprites[form.key]).toBeDefined();
+    }
+  });
+
+  it('resolves every canonical move to exactly one of the 16 shared archetypes', async () => {
+    const moves = await session.listMoves();
+    expect(moves.length).toBeGreaterThan(0);
+    for (const move of moves) {
+      expect(BATTLE_ARCHETYPES).toContain(moveArchetype(move));
+    }
+  });
+
+  it('maps the named archetype examples from #29', async () => {
+    const expected: Readonly<Record<string, string>> = {
+      tackle: 'strike',
+      'double-kick': 'flurry',
+      'rock-throw': 'projectile',
+      'ice-beam': 'beam',
+      flamethrower: 'stream',
+      earthquake: 'burst',
+      'swords-dance': 'aura',
+      growl: 'hex',
+      reflect: 'field',
+      'giga-drain': 'drain',
+      explosion: 'sacrifice',
+      fissure: 'oneShot',
+      'revival-blessing': 'revive',
+      'u-turn': 'pivot',
+      counter: 'counter',
+      fly: 'vanish',
+    };
+    for (const [moveId, archetype] of Object.entries(expected)) {
+      expect(moveArchetype(await session.getMove(moveId))).toBe(archetype);
+    }
+  });
 });
 
 afterAll(cleanupTempDirs);

@@ -1,5 +1,6 @@
 export { App, type AppProps } from './App';
 export { BagScreen } from './bag';
+export { BattleView, type BattleViewProps } from './battle';
 export { DialogueBox, type DialogueBoxProps } from './dialogue';
 export { FutureMenuScreen } from './future-menu';
 export { HealingScreen } from './healing';

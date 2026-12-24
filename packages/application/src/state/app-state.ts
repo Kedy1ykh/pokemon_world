@@ -13,6 +13,12 @@ import {
   type DeviceSettings,
 } from '../device-settings';
 import type { SaveImportInspectionSuccess } from '../ports';
+import type { BattleRuntimeState, PendingEvolutionState } from './battle';
+export type {
+  BattleRewardRuntimeState,
+  BattleRuntimeState,
+  PendingEvolutionState,
+} from './battle';
 import {
   emptyMessageLogRuntime,
   type DialogueRuntimeState,
@@ -197,6 +203,8 @@ export interface AppState {
   readonly world: WorldRuntimeState | null;
   readonly interaction: WorldInteractionState | null;
   readonly dialogue: DialogueRuntimeState | null;
+  /** The active wild/unique battle; null outside battle. */
+  readonly battle: BattleRuntimeState | null;
   readonly service: ServiceRuntimeState | null;
   readonly messageLog: MessageLogRuntimeState;
   readonly handoffStage: HandoffStage;
@@ -208,6 +216,8 @@ export interface AppState {
   readonly menuFeatures: MenuFeatures;
   /** Device-level settings, loaded from SaveService and never saved in a slot. */
   readonly deviceSettings: DeviceSettings;
+  /** Queued evolution offers from the last settled battle (#81 owns them). */
+  readonly pendingEvolution: PendingEvolutionState | null;
   /** True while an Exit-to-Title write is still awaited. */
   readonly exitAfterSave: boolean;
 }
@@ -240,6 +250,7 @@ export function createInitialAppState(): AppState {
     world: null,
     interaction: null,
     dialogue: null,
+    battle: null,
     service: null,
     messageLog: emptyMessageLogRuntime(),
     handoffStage: 'ready',
@@ -248,6 +259,7 @@ export function createInitialAppState(): AppState {
     blockers: [],
     menuFeatures: createDefaultMenuFeatures(),
     deviceSettings: createDefaultDeviceSettings(),
+    pendingEvolution: null,
     exitAfterSave: false,
   };
 }

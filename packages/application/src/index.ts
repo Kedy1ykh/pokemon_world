@@ -366,6 +366,7 @@ export async function openContent(
 export * from './audio';
 export * from './autosave';
 export * from './gameplay';
+export * from './battle';
 export {
   APP_MESSAGE_CODES,
   appMessage,
@@ -390,6 +391,9 @@ export {
   type MenuScreen,
   type PendingWrite,
   type SaveStatus,
+  type BattleRuntimeState,
+  type BattleRewardRuntimeState,
+  type PendingEvolutionState,
   type WorldInteractionState,
   type WorldRuntimeState,
   type WritePurpose,

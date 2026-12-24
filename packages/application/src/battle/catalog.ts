@@ -1,0 +1,86 @@
+import {
+  BATTLE_STATUS_IDS,
+  TYPE_IDS,
+  type ItemRecord,
+} from '@pokeworld/core';
+import type { ContentSession } from '../index';
+
+/**
+ * Display assets the battle stage and HUD need: one shared backdrop, the
+ * battle sprite per form, all 23 ball sprites, and the type/status badges.
+ * Every URL comes from the #70 manifest fallback chain; a missing slot falls
+ * back to the documented placeholder, never a hardcoded path.
+ */
+export interface BattleCatalog {
+  readonly contentVersion: string;
+  /** `battle:<formKey>` with the documented dex/placeholder fallback. */
+  readonly sprites: Readonly<Record<string, string>>;
+  /** Ball item id to its `ui:ball-*` sprite URL. */
+  readonly ballSprites: Readonly<Record<string, string>>;
+  readonly backdropUrl: string | null;
+  readonly typeBadges: Readonly<Record<string, string>>;
+  readonly statusBadges: Readonly<Record<string, string>>;
+}
+
+export interface LoadBattleCatalogOptions {
+  resolveAssetUrl(file: string): string;
+}
+
+export async function loadBattleCatalog(
+  session: ContentSession,
+  options: LoadBattleCatalogOptions,
+): Promise<BattleCatalog> {
+  const [forms, items] = await Promise.all([
+    session.listForms(),
+    session.listItems(),
+  ]);
+  const resolve = async (ids: readonly string[]): Promise<string | null> => {
+    for (const id of ids) {
+      try {
+        const entry = await session.getAsset(id);
+        return options.resolveAssetUrl(entry.file);
+      } catch {
+        // Try the documented fallback slot.
+      }
+    }
+    return null;
+  };
+  const sprites: Record<string, string> = {};
+  for (const form of forms) {
+    const url = await resolve([
+      form.assetKeys.battle,
+      `battle:${form.key}`,
+      form.assetKeys.dex,
+      `dex:${form.key}`,
+      'placeholder:art',
+    ]);
+    if (url !== null) sprites[form.key] = url;
+  }
+  const ballSprites: Record<string, string> = {};
+  const balls: readonly ItemRecord[] = items.filter(
+    (item) => item.ball !== undefined,
+  );
+  for (const ball of balls) {
+    const url = await resolve([`ui:ball-${ball.id}`, 'placeholder:art']);
+    if (url !== null) ballSprites[ball.id] = url;
+  }
+  const typeBadges: Record<string, string> = {};
+  for (const type of TYPE_IDS) {
+    const url = await resolve([`ui:type-badge-${type}`, 'placeholder:art']);
+    if (url !== null) typeBadges[type] = url;
+  }
+  const statusBadges: Record<string, string> = {};
+  for (const status of BATTLE_STATUS_IDS) {
+    const url = await resolve([`ui:status-badge-${status}`, 'placeholder:art']);
+    if (url !== null) statusBadges[status] = url;
+  }
+  const backdropUrl = await resolve(['env:backdrop-battle', 'placeholder:art']);
+  return {
+    contentVersion: session.contentVersion,
+    sprites,
+    ballSprites,
+    backdropUrl,
+    typeBadges,
+    statusBadges,
+  };
+}
