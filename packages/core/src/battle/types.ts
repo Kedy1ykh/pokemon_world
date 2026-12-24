@@ -134,6 +134,8 @@ export interface Combatant {
   heldItemId: string | null;
   /** Last held item consumed in this battle, for Harvest-style handlers. */
   lastConsumedItemId: string | null;
+  /** Turn on which the last held item was consumed, for Pickup-style handlers. */
+  lastConsumedItemTurn: number | null;
   /** Volatile critical-hit stage from Focus Energy and similar effects. */
   critStage: number;
   /** Last move this combatant selected; cleared when it switches out. */
