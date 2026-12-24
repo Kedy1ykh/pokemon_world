@@ -115,6 +115,24 @@ describe('deterministic size checks', () => {
     );
   });
 
+  it('fails with a stable code when the shell ships Phaser physics', () => {
+    const distDir = makeTempDir();
+    writeFileSync(
+      path.join(distDir, 'shell.js'),
+      'const plugin = "ArcadePhysics";',
+      'utf8',
+    );
+    const report = runSizeCheck({ distDir });
+    expect(report.ok).toBe(false);
+    expect(report.issues).toContainEqual(
+      expect.objectContaining({
+        code: 'SIZE-PHASER-PHYSICS',
+        severity: 'error',
+        location: 'shell.js',
+      }),
+    );
+  });
+
   it('counts transitive boot dependencies toward the boot budget', () => {
     const contentDir = makeTempDir();
     writeContentBundle(contentDir, [
