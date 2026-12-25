@@ -59,7 +59,11 @@ export const assetFilePathSchema = z
   .string()
   .regex(/^[a-z0-9][a-z0-9._-]*(?:\/[a-z0-9][a-z0-9._-]*)*$/);
 
-export const ASSET_AUTHORSHIPS = ['human', 'placeholder'] as const;
+export const ASSET_AUTHORSHIPS = [
+  'human',
+  'ai-generated',
+  'placeholder',
+] as const;
 export type AssetAuthorship = (typeof ASSET_AUTHORSHIPS)[number];
 export const assetAuthorshipSchema = z.enum(ASSET_AUTHORSHIPS);
 

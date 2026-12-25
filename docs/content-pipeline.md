@@ -377,7 +377,7 @@ At the final M1 content snapshot the gate is fully green with `pendingRoots:
 []`: the authored slice has 2 quests, 9 map sources, 35 wild entries, 41 slice
 items, and the 27-species starter subset. All 231 reachable handlers (122
 move / 68 ability / 41 item) are declared `M1` and implemented. See
-[m1-gate.md](m1-gate.md) for the current gate status and the human
+[m1-gate.md](m1-gate.md) for the current gate status and the open
 prerequisites.
 
 For M2, flip `design/starters.json` `selection` from the 27-species subset to
@@ -392,7 +392,7 @@ The slice asset manifest is authored under `content/assets/`; `content/assets/RE
 is the authoring contract. `pnpm validate` and `pnpm content:build` read every
 `content/assets/manifest/*.json` category source plus the coverage `scope.json`,
 then validate stable logical ids, provenance fields, local vendored files,
-non-empty fallback chains, placeholder/AI policy, audio duration and loop
+non-empty fallback chains, placeholder and authorship policy, audio duration and loop
 points, environment `fallbackColor` fills, partition ownership, form/type/status/ball references and required-slot
 coverage. The derived slice forms come from the coverage zones' zone
 appearances, a configured starter subset, explicit scope form roots and
@@ -407,23 +407,25 @@ The runtime `assets` family holds the validated entries and is booted as
 `.generated/content/assets/<entry.file>` and writes deterministic, timestamp-free
 `ASSETS.md` credits and `OFL-NOTICES.md`. No runtime network fetch occurs: the
 entry `url` is provenance metadata, while runtime playback uses the local
-`file`. T3 and AI-generated entries are rejected.
+`file`. T3 entries are rejected. AI-generated or AI-assisted entries are
+accepted when their authorship is recorded and disclosed; the generated
+credits carry an Authorship column.
 
 The committed M1 pack has 346 final entries and 83 placeholders. The final
 entries cover the web-vendored T1 battle/dex sprites, T2 PMD Idle overworld
 sheets, TPC cries, two CC0 ambience beds, and the OFL font; their pinned
 provenance and upstream license texts are recorded in `content/assets/`.
 The remaining placeholders are the original T0 art, the Trumbeak overworld
-gap, the commissioned music/stingers/SFX, and the three terminal entries.
+gap, the music/stingers/SFX, and the three terminal entries.
 The same validation, fallback, credit, and coverage checks apply when the
-human files and provenance replace them. `pnpm size:check` measures the first-build audio
+final files and provenance replace them. `pnpm size:check` measures the first-build audio
 package as the unique local files named by the `assets` family's audio entries:
 at most 20 MB raw (`first-build-audio`, `SIZE-AUDIO-BUDGET`; a missing file
 fails with `SIZE-AUDIO-FILE-MISSING`). Art files are excluded from that budget.
 
 Stable codes: `ASSET-SCHEMA`, `ASSET-DUPLICATE`, `ASSET-MISSING`,
 `ASSET-DANGLING`, `ASSET-PARTITION`, `ASSET-FALLBACK-MISSING`,
-`ASSET-FALLBACK-CYCLE`, `ASSET-TIER-T3`, `ASSET-AI-AUTHORSHIP`,
+`ASSET-FALLBACK-CYCLE`, `ASSET-TIER-T3`,
 `ASSET-PLACEHOLDER`, `ASSET-PROVENANCE`, `ASSET-FILE-MISSING`,
 `ASSET-AUDIO-METADATA`, `ASSET-AUDIO-LOOP`, `ASSET-ENV-COLOR`, `ASSET-FONT-LICENSE`,
 `ASSET-DIR-MISSING`, `ASSET-MANIFEST-MISSING`, `ASSET-SCOPE-MISSING`.

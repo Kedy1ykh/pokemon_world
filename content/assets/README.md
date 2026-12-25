@@ -33,8 +33,8 @@ At this snapshot the manifest has 346 final entries and 83 placeholders
 entries are vendored from the pinned web sources recorded in
 [`licenses/README.md`](licenses/README.md); they are accepted under the #10
 tiers, not legal clearance. The remaining placeholders are the 56 original
-T0 art slots, one PMD overworld gap, the 23 commissioned music/stinger/SFX
-slots, and the three terminals. The human-authored synthesized cry fallback
+T0 art slots, one PMD overworld gap, the 23 music/stinger/SFX
+slots, and the three terminals. The synthesized cry fallback
 bank and separate animated/back/shiny T1 slots are additional work, not
 existing manifest entries.
 
@@ -63,8 +63,9 @@ Every entry carries stable provenance and fallback facts:
   `overworld:`, `ui:`, `env:`, `sprite:`, `font:`, `music:`, `stinger:`, `sfx:`,
   `ambience:`, `cry:` or `placeholder:`;
 - `tier` — `T0`, `T1` or `T2`; T3 never ships and is rejected;
-- `placeholder` + `authorship` — `true`/`placeholder` or `false`/`human`;
-  `ai-generated` claims are rejected;
+- `placeholder` + `authorship` — `true`/`placeholder` for stand-ins, or
+  `false`/`human` or `false`/`ai-generated` for final assets; AI-generated
+  entries are permitted and must be disclosed;
 - `source`, `author`, `license`, optional `licenseUrl`, optional `copyright`,
   `url`, `modifications` — provenance metadata; final entries need an
   `https://` URL, placeholders use `local:`;
@@ -83,10 +84,10 @@ Art and audio source files may only declare ids from their own category;
 license (`OFL-*`) and a copyright notice so `OFL-NOTICES.md` can be generated.
 An error location is either a source-file path or `assets.<logical-id>`.
 
-## Replacing the remaining placeholders (human art #85 / audio #86)
+## Replacing the remaining placeholders (T0 art #85 / audio #86)
 
 The 346 final web-vendored entries cover the accepted T1/T2 primary slots,
-the two CC0 ambience beds, and the OFL font. The human packs replace the
+the two CC0 ambience beds, and the OFL font. Final art and audio replace the
 remaining 83 placeholder entries without a code change:
 
 1. Put the delivered file under `files/` and keep the entry's `id` (and the
@@ -94,7 +95,9 @@ remaining 83 placeholder entries without a code change:
 2. Update `tier`, `source`, `author`, `license` (and `licenseUrl`/`copyright`
    for OFL or other attribution requirements), `url`, `modifications`,
    `format` and `file`.
-3. Set `placeholder: false` and `authorship: "human"`.
+3. Set `placeholder: false` and `authorship: "human"` or `"ai-generated"` as
+   applicable. For AI-generated work, name the generating tool/model in
+   `author` and disclose the authorship in the credits.
 4. Keep a fallback chain ending in the relevant `placeholder:*` entry (for
    example animated T1 sprites fall back to static, then to placeholder). A
    format fallback (OGG primary to MP3) is a separate logical entry in the same

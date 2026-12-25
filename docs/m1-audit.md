@@ -16,7 +16,7 @@ The audit snapshot includes the final slice content (#83 Marlow gym, #84
 Diancie), the #95 production Chromium smoke (including its late-autosave race
 fix), #97's battle Bag-item handlers, and #98's handler-contract and
 content-driven presentation fixes. No slice content or journey ticket is
-pending at this snapshot; the human artifacts remain outstanding as recorded
+pending at this snapshot; the remaining artifacts remain outstanding as recorded
 in [m1-gate.md](m1-gate.md).
 
 ## 1. Full save shape — pass
@@ -159,7 +159,7 @@ not mutate gameplay state or write saves directly. `OverworldView` /
 saves share the controller/save-service path. The slice-minimum screens do not
 hold private gameplay state or expose a hidden acceptance action.
 
-## 8. Human artifacts — NOT MET (outstanding)
+## 8. Remaining artifacts — NOT MET (outstanding)
 
 - **#85 (M1-H1) slice art pack:** 346 manifest entries are now final: all 86
   T1 `battle:` and 86 T1 `dex:` PokeAPI sprites, 85 T2 PMD SpriteCollab
@@ -169,14 +169,14 @@ hold private gameplay state or expose a hidden acceptance action.
   T1 manifest entries exist. No original T0 provenance is claimed.
 - **#86 (M1-H2) first-build audio pack:** the 86 TPC cry primaries and both
   CC0 ambience beds are final and vendored. The 5 loops, 2 stingers, and 16
-  signature SFX remain placeholders; the human-authored synthesized cry
+  signature SFX remain placeholders; the synthesized cry
   fallback bank is absent. The first-build audio budget reports 2,371,907 raw
   bytes across 89 files against the 20 MB limit.
 - **#87 (M1-H3) authoring-velocity log:** no checked-in log or first
   calibration checkpoint exists; no hours were invented, and the M3 estimate
   has not been re-baselined.
 
-These remaining artifacts are human prerequisites. They do not create a
+These remaining artifacts are open prerequisites. They do not create a
 slice-only format or shortcut, but they do block closing the M1 milestone and
 #88 until delivered.
 
@@ -211,6 +211,6 @@ zones, field cues, and asset colours through the same content families.
 The save shape, canonical IDs, starter pool configuration, handler
 milestones/implementations, content pipeline, test seams, and UI path pass the
 no-slice-shortcut audit. The #95 production Chromium smoke is present and
-wired into the gate. The audit does **not** close M1: the human artifacts
+wired into the gate. The audit does **not** close M1: the remaining artifacts
 #85/#86/#87 remain outstanding, and #88 must not be closed until they land
 (see [m1-gate.md](m1-gate.md)).

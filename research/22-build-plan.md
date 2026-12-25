@@ -157,7 +157,7 @@ Person-weeks (1 pw = 40 focused hours), low / expected / high.
 
 - These are **planning estimates**, not measured rates: no time, benchmark, or pricing data exists in the blueprint. The M1 and first-hour-belt checkpoints re-baseline them.
 - **1 pw = 40 focused hours**; the grid is delivery effort, not elapsed time.
-- **Engineering assumes AI coding tooling.** Writing and art remain human-authored per [Fan-project asset stance and distribution](https://github.com/Kedy1ykh/pokemon_world/issues/10) (generative AI is internal-only; no AI-generated art, music, or player-facing writing ships), so tooling compresses engineering, not the two largest human content streams.
+- **Engineering assumes AI coding tooling.** These estimates were built when writing and art were human-authored under [Fan-project asset stance and distribution](https://github.com/Kedy1ykh/pokemon_world/issues/10) and audio was commissioned under [Audio direction and sourcing](https://github.com/Kedy1ykh/pokemon_world/issues/21). #10 and #21 now permit AI-generated or AI-assisted art, music, and writing (amended 2026-12-25). The content and audio estimates here have not been re-baselined on that basis; the #87 checkpoint owns that revision.
 - **The high column is the envelope.** No separate contingency buffer is added.
 - The build starts from zero implementation (the repository holds the blueprint and research only).
 - Commissioned audio's 27 pw is external production effort, not owner hours; the owner's commissioning/review time is small and absorbed in the milestones.
@@ -199,7 +199,7 @@ These are conversions of the same effort grid, not schedule commitments; no rele
 ## 7. Risks and levers
 
 - **Calendar is the headline risk.** The accepted solo part-time baseline implies a ~13-year expected build (range ~9–19). The plan records that plainly rather than treating it as a schedule commitment; the FTE table shows the lever.
-- **Art and writing are human-authored** under the accepted asset stance, and together they are 133 of the 268 expected person-weeks. AI tooling shortens the engineering row (85 pw), not these.
+- **The art, audio, and writing estimates assumed human authorship or commission.** Art and writing together are 133 of the 268 expected person-weeks, and audio is a separate 27 pw commission row. #10 and #21 now permit AI-generated or AI-assisted art, music, and writing (amended 2026-12-25), so these rows may be far off; do not treat them as current until the #87 checkpoint re-baselines M3.
 - **The first-hour belt is the calibration gate.** If measured authoring velocity is worse than the expected 63 pw M3 content row implies, the correction happens before the zone and quest waves, not after them.
 - **Audio lead time and price are unverified.** Obtaining quotes early in M1 de-risks the only planned cash outlay and the commissioned lead time.
 - **Known asset gaps are handled by the manifest/fallback chain** settled in #10/#18/#27: 60 missing PMD overworld entries, the Xerneas animated-sprite gap, the 14 Gen-9 static fallbacks, and the 99-form art coverage are placeholders/fallbacks, not scope changes.

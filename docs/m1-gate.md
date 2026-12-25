@@ -66,22 +66,22 @@ audit snapshot:
 | A browser session completes every slice item on one save, with the PR smoke and slice tests green. | **Pass** | The #95 production Chromium journey exists and passes locally (~137–160 s test / ~2.4–2.7 m wall with the system-Chrome fallback, well under the 10-minute budget); CI installs bundled Chromium in setup and runs it after the production build. The slice tests are green. |
 | The 27-species pool and the full 312-species pool are isolated by configuration. | **Pass** | `design/starters.json` holds 312 records and `selection: { kind: "subset", speciesIds: [...27] }`; `selectStarterPool` applies the selection; coverage/validation reject drift. No pool records are rewritten. |
 | The slice's measured content-authoring velocity is recorded and filed as the first calibration checkpoint; re-baseline M3 if needed. | **Outstanding — human prerequisite #87 (M1-H3)** | No authoring-velocity log is checked in; no M3 re-baseline has been made. Do not fabricate hours or claim the calibration is done. |
-| The slice content is included in the acceptance plan from the start; no slice-only save format or content shortcut survives into M2. | **Pass for save/content/pipeline; human packs open** | The no-slice-shortcut audit is in [m1-audit.md](m1-audit.md). The full save shape, canonical IDs, starter configuration, handler milestones, and pipeline are in place. The art (#85) and audio (#86) packs are partially web-supplied but still open, so the slice's human-artifact acceptance items are not closed. |
+| The slice content is included in the acceptance plan from the start; no slice-only save format or content shortcut survives into M2. | **Pass for save/content/pipeline; art/audio packs open** | The no-slice-shortcut audit is in [m1-audit.md](m1-audit.md). The full save shape, canonical IDs, starter configuration, handler milestones, and pipeline are in place. The art (#85) and audio (#86) packs are partially web-supplied but still open, so the slice's art/audio acceptance items are not closed. |
 
-## Human prerequisites (do not close #88 without them)
+## Open prerequisites (do not close #88 without them)
 
 | Ticket | Requirement | Status at audit |
 |---|---|---|
 | #85 (M1-H1) | Slice T0/T1/T2 art pack and manifest provenance. | **Open — partially supplied.** All 86 `battle:`/`dex:` T1 slots, 85 `overworld:` T2 PMD Idle slots, and the OFL font have vendored files and pinned provenance. The 56 original T0 art slots (50 UI, 4 environment, 2 sprite) remain placeholders, as does the Trumbeak overworld gap. No separate animated/back/shiny manifest entries exist. |
-| #86 (M1-H2) | First-build audio pack (five loops, victory/acquisition stingers, 16 SFX, two ambience beds, cries + fallback) and provenance. | **Open — partially supplied.** All 86 TPC cry primaries and both CC0 ambience beds have vendored files and provenance. The 5 loops, 2 stingers, and 16 signature SFX remain placeholders; the human-authored synthesized cry fallback bank is still absent. |
+| #86 (M1-H2) | First-build audio pack (five loops, victory/acquisition stingers, 16 SFX, two ambience beds, cries + fallback) and provenance. | **Open — partially supplied.** All 86 TPC cry primaries and both CC0 ambience beds have vendored files and provenance. The 5 loops, 2 stingers, and 16 signature SFX remain placeholders; the synthesized cry fallback bank is still absent. |
 | #87 (M1-H3) | Authoring-velocity log and first calibration checkpoint, with any M3 re-baseline. | **Open.** Artifact absent. |
 
 The manifest has 346 final and 83 placeholder entries (three of them
 `placeholder:` terminals). Placeholders remain labelled in the manifest and
 generated credits; validation and the first-build audio budget remain active.
 The T1/T2/CC0/OFL provenance is pinned in the vendored pack and
-`content/assets/licenses/`, but it is not legal clearance. No original T0 or
-commissioned-audio provenance and no authoring hours are asserted here.
+`content/assets/licenses/`, but it is not legal clearance. No T0 art or
+score/signature-SFX provenance and no authoring hours are asserted here.
 
 ## Final gate status at the audit snapshot
 
@@ -92,6 +92,7 @@ commissioned-audio provenance and no authoring hours are asserted here.
 - `pnpm smoke:slice` exists and passes locally with the system-Chrome fallback
   (about 137–160 s test / about 2.4–2.7 m wall); CI runs it with bundled Chromium
   after the production build.
-- Human prerequisites #85/#86/#87 remain open. The code/content gate and the
+- Art/audio prerequisites #85/#86 and the measurement prerequisite #87 remain
+  open. The code/content gate and the
   smoke are green, but the M1 milestone record must not be reported complete
   and #88 must not be closed until those artifacts land.

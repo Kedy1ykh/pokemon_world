@@ -225,6 +225,6 @@ without a slice migration or rewrite:
 6. **Acceptance.** M2 adds the U1–U21/S1–S16 matrices and headless/browser
    acceptance layers. The M1 PR smoke remains the production-browser gate.
 
-The human art pack (#85), first-build audio pack (#86), and authoring-velocity
+The art pack (#85), first-build audio pack (#86), and authoring-velocity
 log (#87) are M1 prerequisites, not M2 work; their status is recorded in
 [m1-gate.md](m1-gate.md).

@@ -20,14 +20,16 @@ wild entries, the configured 27-species starter subset, 41 slice items, and
 231 slice-reachable handlers (122 move / 68 ability / 41 item), all declared
 `M1` and implemented.
 
-The human-owned slice art pack (#85), first-build audio pack (#86), and
+The slice art pack (#85), first-build audio pack (#86), and
 authoring-velocity checkpoint (#87) are still outstanding prerequisites. The
 manifest has 346 final entries — pinned T1 battle/dex sprites, 85 T2 PMD
 overworld sprites, TPC cries, two CC0 ambience beds, and an OFL font — with
-83 clearly marked placeholders remaining for original T0 art, commissioned
-music/SFX, and the terminal entries. No provenance is fabricated. The
-code/content gate and the production Chromium smoke are green; the M1
-milestone is not closed until those human prerequisites land.
+83 clearly marked placeholders remaining for original T0 art, music/SFX, and
+the terminal entries. No provenance is fabricated. The 2026-12-25 amendments
+to #10 and #21 permit AI-generated art, music, and writing with disclosure;
+none has been added to the pack yet. The code/content gate and the production
+Chromium smoke are green; the M1 milestone is not closed until those
+prerequisites land.
 
 ## The slice at a glance
 
@@ -162,7 +164,7 @@ headless layers.
   layout, maps, the quest corpus, asset/audio manifests, derived slice coverage,
   and stable validation codes.
 - [docs/m1-gate.md](docs/m1-gate.md) — the M1 gate commands, CI steps, the #45
-  §2 exit-criteria assessment, and the outstanding human prerequisites.
+  §2 exit-criteria assessment, and the outstanding prerequisites.
 - [docs/m1-audit.md](docs/m1-audit.md) — the no-slice-shortcut audit.
 - [docs/adr/](docs/adr/) — accepted architecture decisions (learnset
   resolution, the Phaser no-physics entry, and the Phaser scene-ready guard).
@@ -178,6 +180,6 @@ fetching and the browser download are the only network steps. See
 [.github/workflows/ci.yml](.github/workflows/ci.yml).
 
 The accepted M1 exit criteria and their current assessment are recorded in
-[docs/m1-gate.md](docs/m1-gate.md); the human art pack (#85), audio pack (#86),
+[docs/m1-gate.md](docs/m1-gate.md); the art pack (#85), audio pack (#86),
 and authoring-velocity log (#87) are still open (the art and audio packs are
 partially web-supplied) and must not be reported as delivered until they land.

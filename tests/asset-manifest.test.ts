@@ -306,7 +306,36 @@ describe('slice asset manifest', () => {
     expectStructuredIssues(report);
   });
 
-  it('rejects an AI-generated authorship claim', () => {
+  it('accepts an AI-generated final asset and discloses it in credits', () => {
+    const contentDir = copyProductionContent();
+    editSource(assetsDirForContent(contentDir), 'audio.json', (value) => {
+      const entry = value.entries.find(
+        (candidate: any) => candidate.id === 'ambience:field-outdoor',
+      );
+      entry.authorship = 'ai-generated';
+      entry.author = 'Test synthesizer';
+      entry.modifications = [...entry.modifications, 'AI-generated test asset'];
+    });
+    const { result, report } = validate(contentDir);
+    expect(result.status).toBe(0);
+    expect(report).toMatchObject({ ok: true, issues: [] });
+
+    const outDir = makeTempDir();
+    const built = runCli('build-content', [
+      '--content-dir',
+      contentDir,
+      '--out',
+      outDir,
+    ]);
+    expect(built.status).toBe(0);
+    const credits = readFileSync(path.join(outDir, 'ASSETS.md'), 'utf8');
+    const row = credits
+      .split('\n')
+      .find((line) => line.startsWith('| `ambience:field-outdoor` |'));
+    expect(row).toContain('| ai-generated |');
+  });
+
+  it('keeps AI-generated authorship off placeholder entries', () => {
     const contentDir = copyProductionContent();
     editSource(assetsDirForContent(contentDir), 'audio.json', (value) => {
       const entry = value.entries.find((candidate: any) => candidate.id === 'music:title');
@@ -314,7 +343,7 @@ describe('slice asset manifest', () => {
     });
     const { result, report } = validate(contentDir);
     expect(result.status).toBe(1);
-    expectIssuePrefix(report, 'ASSET-AI-AUTHORSHIP', 'assets/manifest/audio.json.entries[');
+    expectIssuePrefix(report, 'ASSET-PLACEHOLDER', 'assets.music:title.authorship');
     expectStructuredIssues(report);
   });
 

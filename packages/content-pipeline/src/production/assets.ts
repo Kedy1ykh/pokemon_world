@@ -89,13 +89,13 @@ function modificationsCell(entry: AssetEntryRecord): string {
 }
 
 const ART_CREDIT_HEADER = [
-  '| Logical ID | Tier | Status | Author | Source | License | Source URL | Modifications | Format | File | Fallback |',
-  '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |',
+  '| Logical ID | Tier | Status | Authorship | Author | Source | License | Source URL | Modifications | Format | File | Fallback |',
+  '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |',
 ];
 
 const AUDIO_CREDIT_HEADER = [
-  '| Logical ID | Tier | Status | Author | Source | License | Source URL | Modifications | Format | File | Duration (s) | Loop | Loop start (s) | Loop end (s) | Fallback |',
-  '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |',
+  '| Logical ID | Tier | Status | Authorship | Author | Source | License | Source URL | Modifications | Format | File | Duration (s) | Loop | Loop start (s) | Loop end (s) | Fallback |',
+  '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |',
 ];
 
 function artCreditRow(entry: AssetEntryRecord): string {
@@ -103,6 +103,7 @@ function artCreditRow(entry: AssetEntryRecord): string {
     `\`${entry.id}\``,
     entry.tier,
     entry.placeholder ? 'placeholder' : 'final',
+    entry.authorship,
     markdownCell(entry.author),
     markdownCell(entry.source),
     markdownCell(entry.license),
@@ -120,6 +121,7 @@ function audioCreditRow(entry: AssetEntryRecord): string {
     `\`${entry.id}\``,
     entry.tier,
     entry.placeholder ? 'placeholder' : 'final',
+    entry.authorship,
     markdownCell(entry.author),
     markdownCell(entry.source),
     markdownCell(entry.license),
@@ -153,8 +155,8 @@ export function renderAssetCredits(
     '',
     'Generated from the authored asset manifest by the content pipeline. Do not edit by hand.',
     '',
-    'Entries marked `placeholder` are documented stand-ins for the human art and audio packs.',
-    'They are not final shipped art or audio and make no AI-generated authorship claim.',
+    'Entries marked `placeholder` are documented stand-ins for the final art and audio packs.',
+    'They are not final shipped assets. Final entries record their authorship in the Authorship column and in the manifest; AI-generated work is identified there.',
     'The `file` path is local to the asset files root; the source URL is provenance metadata and is never fetched at runtime.',
     '',
     `- Total assets: ${sorted.length}`,
@@ -375,8 +377,8 @@ function validateEntrySemantics(
       validationIssue(
         'ASSET-PLACEHOLDER',
         `${location}.authorship`,
-        `Asset "${entry.id}" must pair placeholder=true with the placeholder authorship and final assets with the human authorship.`,
-        entry.placeholder ? 'placeholder' : 'human',
+        `Asset "${entry.id}" must pair placeholder=true with the placeholder authorship and final assets with human or AI-generated authorship.`,
+        entry.placeholder ? 'placeholder' : 'human or AI-generated',
         entry.authorship,
       ),
     );
@@ -734,18 +736,6 @@ export function loadAssetContent(
               'T3 assets never ship.',
               'T0, T1 or T2',
               raw.tier,
-            ),
-          );
-          return;
-        }
-        if (raw.authorship === 'ai-generated') {
-          issues.push(
-            validationIssue(
-              'ASSET-AI-AUTHORSHIP',
-              `${entryLocation}.authorship`,
-              'AI-generated assets never ship.',
-              'human or placeholder authorship',
-              raw.authorship,
             ),
           );
           return;
