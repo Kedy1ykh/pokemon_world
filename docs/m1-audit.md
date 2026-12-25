@@ -161,19 +161,24 @@ hold private gameplay state or expose a hidden acceptance action.
 
 ## 8. Human artifacts — NOT MET (outstanding)
 
-- **#85 (M1-H1) slice art pack:** the asset manifest currently consists of
-  documented placeholders (all 429 entries are `placeholder: true` across art,
-  forms, UI, environment, font, audio, and cries). No final art provenance is
-  claimed.
-- **#86 (M1-H2) first-build audio pack:** all 27 audio entries and 86 cry
-  entries are placeholders; the first-build audio budget currently reports
-  4,044 raw bytes against the 20 MB limit. The human pack has not landed.
+- **#85 (M1-H1) slice art pack:** 346 manifest entries are now final: all 86
+  T1 `battle:` and 86 T1 `dex:` PokeAPI sprites, 85 T2 PMD SpriteCollab
+  overworld Idle sheets (Trumbeak remains on placeholder), and the OFL
+  Silkscreen font. The 56 original T0 art slots (50 UI, 4 environment, 2
+  player/NPC sprites) remain placeholders. No separate animated/back/shiny
+  T1 manifest entries exist. No original T0 provenance is claimed.
+- **#86 (M1-H2) first-build audio pack:** the 86 TPC cry primaries and both
+  CC0 ambience beds are final and vendored. The 5 loops, 2 stingers, and 16
+  signature SFX remain placeholders; the human-authored synthesized cry
+  fallback bank is absent. The first-build audio budget reports 2,371,907 raw
+  bytes across 89 files against the 20 MB limit.
 - **#87 (M1-H3) authoring-velocity log:** no checked-in log or first
   calibration checkpoint exists; no hours were invented, and the M3 estimate
   has not been re-baselined.
 
-These are human prerequisites. They do not create a slice-only format or
-shortcut, but they do block closing the M1 milestone and #88 until delivered.
+These remaining artifacts are human prerequisites. They do not create a
+slice-only format or shortcut, but they do block closing the M1 milestone and
+#88 until delivered.
 
 ## 9. Presentation content — pass
 

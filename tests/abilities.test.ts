@@ -556,8 +556,28 @@ describe('production abilities bundle and loader', () => {
     const secondReport = JSON.parse(second.stdout);
     expect(secondReport.contentVersion).toBe(firstReport.contentVersion);
     expect(snapshotTree(secondOut)).toEqual(snapshotTree(firstOut));
-    expect(Object.values(snapshotTree(firstOut)).join('\n')).not.toMatch(
-      /pokeapi|showdown|"num"/,
+    // Asset provenance URLs are required to name their upstream source. The
+    // guard is about generated gameplay/import data, not the assets family's
+    // source metadata.
+    const manifest = readJson<ContentManifest>(
+      path.join(firstOut, 'manifest.json'),
     );
+    const assetsChunk = manifest.chunks.find(
+      (chunk) => chunk.id === 'assets-boot',
+    );
+    const assetMetadataFiles = new Set([
+      'ASSETS.md',
+      'OFL-NOTICES.md',
+      ...(assetsChunk === undefined
+        ? []
+        : [
+            `chunks/${assetsChunk.contentHash.slice('sha256-'.length)}.json`,
+          ]),
+    ]);
+    const gameplayText = Object.entries(snapshotTree(firstOut))
+      .filter(([file]) => !assetMetadataFiles.has(file))
+      .map(([, text]) => text)
+      .join('\n');
+    expect(gameplayText).not.toMatch(/pokeapi|showdown|"num"/);
   });
 });

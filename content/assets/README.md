@@ -18,9 +18,25 @@ content/assets/
     audio.json   # first-build music, stingers, SFX, ambience + placeholders
     cries.json   # cry slots for the slice forms
   files/         # vendored local files, paths referenced by entries
+    art/pokeapi/ # T1 battle/dex sprites (86 files, shared by both slots)
+    art/pmd/     # T2 PMD SpriteCollab Idle overworld sheets (85 files)
+    audio/cries/ # T1 TPC cries (86 files)
+    audio/ambience/ # two CC0 ambience beds
+    fonts/silkscreen/ # one OFL font
     placeholders/placeholder-art.svg
     placeholders/placeholder-audio.wav
+  licenses/      # pack-level license texts and source record
 ```
+
+At this snapshot the manifest has 346 final entries and 83 placeholders
+(including the three `placeholder:` terminals). The final T1/T2/CC0/OFL
+entries are vendored from the pinned web sources recorded in
+[`licenses/README.md`](licenses/README.md); they are accepted under the #10
+tiers, not legal clearance. The remaining placeholders are the 56 original
+T0 art slots, one PMD overworld gap, the 23 commissioned music/stinger/SFX
+slots, and the three terminals. The human-authored synthesized cry fallback
+bank and separate animated/back/shiny T1 slots are additional work, not
+existing manifest entries.
 
 The pack is slice-scoped, not corpus-scoped. The `m1-integration` content
 derives the slice forms from `scope.json`:
@@ -67,10 +83,11 @@ Art and audio source files may only declare ids from their own category;
 license (`OFL-*`) and a copyright notice so `OFL-NOTICES.md` can be generated.
 An error location is either a source-file path or `assets.<logical-id>`.
 
-## Replacing the placeholders (human art #85 / audio #86)
+## Replacing the remaining placeholders (human art #85 / audio #86)
 
-All current entries are documented placeholders. The human packs replace the
-metadata and files in the category files without a code change:
+The 346 final web-vendored entries cover the accepted T1/T2 primary slots,
+the two CC0 ambience beds, and the OFL font. The human packs replace the
+remaining 83 placeholder entries without a code change:
 
 1. Put the delivered file under `files/` and keep the entry's `id` (and the
    form `assetKey`/cry slot) unchanged.

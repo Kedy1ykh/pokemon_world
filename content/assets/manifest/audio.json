@@ -32,49 +32,51 @@
     {
       "id": "ambience:field-outdoor",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "OpenGameArt - Ambient Bird Sounds",
+      "author": "isaiah658",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://opengameart.org/content/ambient-bird-sounds",
       "modifications": [
-        "generated placeholder tone"
+        "downloaded 2026-12-25 from OpenGameArt; renamed birds-isaiah658_0.ogg to field-outdoor.ogg; no content edits"
       ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "format": "ogg",
+      "file": "audio/ambience/field-outdoor.ogg",
       "fallback": [
         "placeholder:audio-loop"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 30.688,
         "loop": true,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 30.688
       }
     },
     {
       "id": "ambience:town",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "Freesound - Town Square Ambience.aif (sound 119934)",
+      "author": "ftpalad",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/ftpalad/sounds/119934/",
       "modifications": [
-        "generated placeholder tone"
+        "downloaded the public HQ preview https://cdn.freesound.org/previews/119/119934_1990698-hq.mp3 on 2026-12-25; transcoded to OGG Vorbis at 48 kHz; renamed to town.ogg"
       ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "format": "ogg",
+      "file": "audio/ambience/town.ogg",
       "fallback": [
         "placeholder:audio-loop"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 57.357,
         "loop": true,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 57.357
       }
     },
     {

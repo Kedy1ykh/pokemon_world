@@ -409,11 +409,14 @@ The runtime `assets` family holds the validated entries and is booted as
 entry `url` is provenance metadata, while runtime playback uses the local
 `file`. T3 and AI-generated entries are rejected.
 
-The committed M1 pack is placeholder-only until the human #85 (art) and #86
-(audio) packs land; every manifest entry is marked `placeholder` with the
-placeholder authorship and a local placeholder file. The same validation,
-fallback, credit, and coverage checks apply when the human files and
-provenance replace them. `pnpm size:check` measures the first-build audio
+The committed M1 pack has 346 final entries and 83 placeholders. The final
+entries cover the web-vendored T1 battle/dex sprites, T2 PMD Idle overworld
+sheets, TPC cries, two CC0 ambience beds, and the OFL font; their pinned
+provenance and upstream license texts are recorded in `content/assets/`.
+The remaining placeholders are the original T0 art, the Trumbeak overworld
+gap, the commissioned music/stingers/SFX, and the three terminal entries.
+The same validation, fallback, credit, and coverage checks apply when the
+human files and provenance replace them. `pnpm size:check` measures the first-build audio
 package as the unique local files named by the `assets` family's audio entries:
 at most 20 MB raw (`first-build-audio`, `SIZE-AUDIO-BUDGET`; a missing file
 fails with `SIZE-AUDIO-FILE-MISSING`). Art files are excluded from that budget.

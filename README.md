@@ -22,10 +22,12 @@ wild entries, the configured 27-species starter subset, 41 slice items, and
 
 The human-owned slice art pack (#85), first-build audio pack (#86), and
 authoring-velocity checkpoint (#87) are still outstanding prerequisites. The
-asset manifest currently uses clearly marked placeholders; no art or audio
-provenance is fabricated. The code/content gate and the production Chromium
-smoke are green; the M1 milestone is not closed until those human
-prerequisites land.
+manifest has 346 final entries — pinned T1 battle/dex sprites, 85 T2 PMD
+overworld sprites, TPC cries, two CC0 ambience beds, and an OFL font — with
+83 clearly marked placeholders remaining for original T0 art, commissioned
+music/SFX, and the terminal entries. No provenance is fabricated. The
+code/content gate and the production Chromium smoke are green; the M1
+milestone is not closed until those human prerequisites land.
 
 ## The slice at a glance
 
@@ -177,5 +179,5 @@ fetching and the browser download are the only network steps. See
 
 The accepted M1 exit criteria and their current assessment are recorded in
 [docs/m1-gate.md](docs/m1-gate.md); the human art pack (#85), audio pack (#86),
-and authoring-velocity log (#87) are still open and must not be reported as
-delivered until they land.
+and authoring-velocity log (#87) are still open (the art and audio packs are
+partially web-supplied) and must not be reported as delivered until they land.

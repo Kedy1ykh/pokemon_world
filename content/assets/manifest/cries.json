@@ -5,2066 +5,2066 @@
   "entries": [
     {
       "id": "cry:alcremie",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/869.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/869.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 1.537,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 1.537
       }
     },
     {
       "id": "cry:ampharos",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/181.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/181.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 0.907,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 0.907
       }
     },
     {
       "id": "cry:arboliva",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/930.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/930.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 2.801,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 2.801
       }
     },
     {
       "id": "cry:aromatisse",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/683.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/683.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 1.69,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 1.69
       }
     },
     {
       "id": "cry:audino",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/531.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/531.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 0.813,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 0.813
       }
     },
     {
       "id": "cry:azumarill",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/184.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/184.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 0.876,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 0.876
       }
     },
     {
       "id": "cry:azurill",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/298.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/298.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 0.563,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 0.563
       }
     },
     {
       "id": "cry:bibarel",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/400.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/400.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 1.158,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 1.158
       }
     },
     {
       "id": "cry:bidoof",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/399.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/399.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 0.939,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 0.939
       }
     },
     {
       "id": "cry:blissey",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/242.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/242.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 0.907,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 0.907
       }
     },
     {
       "id": "cry:bunnelby",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/659.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/659.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 0.532,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 0.532
       }
     },
     {
       "id": "cry:carbink",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/703.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/703.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 1.596,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 1.596
       }
     },
     {
       "id": "cry:chansey",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/113.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/113.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 0.813,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 0.813
       }
     },
     {
       "id": "cry:chatot",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/441.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/441.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 0.751,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 0.751
       }
     },
     {
       "id": "cry:cinccino",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/573.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/573.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 1.345,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 1.345
       }
     },
     {
       "id": "cry:comfey",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/764.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/764.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 1.647,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 1.647
       }
     },
     {
       "id": "cry:corviknight",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/823.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/823.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 1.461,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 1.461
       }
     },
     {
       "id": "cry:corvisquire",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/822.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/822.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 1.394,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 1.394
       }
     },
     {
       "id": "cry:cyclizar",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/967.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/967.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 2.2,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 2.2
       }
     },
     {
       "id": "cry:dachsbun",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/927.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/927.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 1.232,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 1.232
       }
     },
     {
       "id": "cry:deerling",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/585.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/585.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 0.594,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 0.594
       }
     },
     {
       "id": "cry:delcatty",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/301.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/301.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 1.126,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 1.126
       }
     },
     {
       "id": "cry:diancie",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/719.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/719.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 1.909,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 1.909
       }
     },
     {
       "id": "cry:diggersby",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/660.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/660.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 1.471,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 1.471
       }
     },
     {
       "id": "cry:dodrio",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/85.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/85.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 1.158,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 1.158
       }
     },
     {
       "id": "cry:doduo",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/84.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/84.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 1.064,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 1.064
       }
     },
     {
       "id": "cry:dolliv",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/929.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/929.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 2.201,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 2.201
       }
     },
     {
       "id": "cry:drowzee",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/96.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/96.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 1.502,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 1.502
       }
     },
     {
       "id": "cry:dubwool",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/832.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/832.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 0.987,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 0.987
       }
     },
     {
       "id": "cry:eevee",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/133.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/133.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 0.782,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 0.782
       }
     },
     {
       "id": "cry:eldegoss",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/830.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/830.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 1.591,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 1.591
       }
     },
     {
       "id": "cry:electrike",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/309.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/309.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 0.626,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 0.626
       }
     },
     {
       "id": "cry:espeon",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/196.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/196.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 1.095,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 1.095
       }
     },
     {
       "id": "cry:fidough",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/926.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/926.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 0.522,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 0.522
       }
     },
     {
       "id": "cry:flaaffy",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/180.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/180.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 0.97,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 0.97
       }
     },
     {
       "id": "cry:flabebe",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/669.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/669.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 1.033,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 1.033
       }
     },
     {
       "id": "cry:flareon",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/136.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/136.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 1.345,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 1.345
       }
     },
     {
       "id": "cry:fletchinder",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/662.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/662.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 0.845,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 0.845
       }
     },
     {
       "id": "cry:fletchling",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/661.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/661.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 0.751,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 0.751
       }
     },
     {
       "id": "cry:floette",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/670.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/670.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 1.439,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 1.439
       }
     },
     {
       "id": "cry:floragato",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/907.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/907.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 1.056,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 1.056
       }
     },
     {
       "id": "cry:florges",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/671.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/671.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 1.658,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 1.658
       }
     },
     {
       "id": "cry:glaceon",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/471.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/471.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 1.909,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 1.909
       }
     },
     {
       "id": "cry:gossifleur",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/829.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/829.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 1.248,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 1.248
       }
     },
     {
       "id": "cry:greedent",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/820.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/820.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 1.305,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 1.305
       }
     },
     {
       "id": "cry:happiny",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/440.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/440.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 0.626,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 0.626
       }
     },
     {
       "id": "cry:herdier",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/507.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/507.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 0.438,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 0.438
       }
     },
     {
       "id": "cry:hypno",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/97.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/97.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 1.564,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 1.564
       }
     },
     {
       "id": "cry:igglybuff",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/174.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/174.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 0.626,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 0.626
       }
     },
     {
       "id": "cry:jigglypuff",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/39.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/39.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 0.375,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 0.375
       }
     },
     {
       "id": "cry:jolteon",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/135.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/135.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 0.907,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 0.907
       }
     },
     {
       "id": "cry:leafeon",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/470.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/470.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 1.158,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 1.158
       }
     },
     {
       "id": "cry:lillipup",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/506.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/506.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 0.375,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 0.375
       }
     },
     {
       "id": "cry:manectric",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/310.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/310.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 1.252,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 1.252
       }
     },
     {
       "id": "cry:mareep",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/179.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/179.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 0.532,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 0.532
       }
     },
     {
       "id": "cry:marill",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/183.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/183.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 0.72,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 0.72
       }
     },
     {
       "id": "cry:meowscarada",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/908.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/908.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 1.86,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 1.86
       }
     },
     {
       "id": "cry:milcery",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/868.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/868.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 0.856,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 0.856
       }
     },
     {
       "id": "cry:minccino",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/572.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/572.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 0.657,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 0.657
       }
     },
     {
       "id": "cry:oricorio",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/741.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/741.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 1.353,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 1.353
       }
     },
     {
       "id": "cry:patrat",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/504.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/504.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 0.563,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 0.563
       }
     },
     {
       "id": "cry:pidgeot",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/18.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/18.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 1.001,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 1.001
       }
     },
     {
       "id": "cry:pidgeotto",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/17.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/17.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 0.845,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 0.845
       }
     },
     {
       "id": "cry:pidgey",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/16.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/16.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 0.375,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 0.375
       }
     },
     {
       "id": "cry:pikipek",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/731.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/731.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 0.903,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 0.903
       }
     },
     {
       "id": "cry:raticate",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/20.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/20.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 0.532,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 0.532
       }
     },
     {
       "id": "cry:rattata",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/19.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/19.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 0.438,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 0.438
       }
     },
     {
       "id": "cry:rookidee",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/821.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/821.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 1.467,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 1.467
       }
     },
     {
       "id": "cry:sawsbuck",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/586.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/586.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 0.97,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 0.97
       }
     },
     {
       "id": "cry:skitty",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/300.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/300.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 0.532,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 0.532
       }
     },
     {
       "id": "cry:skwovet",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/819.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/819.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 0.843,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 0.843
       }
     },
     {
       "id": "cry:slurpuff",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/685.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/685.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 1.283,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 1.283
       }
     },
     {
       "id": "cry:smoliv",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/928.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/928.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 0.857,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 0.857
       }
     },
     {
       "id": "cry:sprigatito",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/906.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/906.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 0.396,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 0.396
       }
     },
     {
       "id": "cry:spritzee",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/682.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/682.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 0.876,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 0.876
       }
     },
     {
       "id": "cry:stoutland",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/508.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/508.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 1.189,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 1.189
       }
     },
     {
       "id": "cry:swirlix",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/684.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/684.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 1.095,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 1.095
       }
     },
     {
       "id": "cry:sylveon",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/700.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/700.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 1.596,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 1.596
       }
     },
     {
       "id": "cry:talonflame",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/663.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/663.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 1.408,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 1.408
       }
     },
     {
       "id": "cry:toucannon",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/733.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/733.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 1.8,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 1.8
       }
     },
     {
       "id": "cry:trumbeak",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/732.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/732.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 1.335,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 1.335
       }
     },
     {
       "id": "cry:umbreon",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/197.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/197.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 0.845,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 0.845
       }
     },
     {
       "id": "cry:vaporeon",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/134.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/134.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 1.627,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 1.627
       }
     },
     {
       "id": "cry:watchog",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/505.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/505.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 0.532,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 0.532
       }
     },
     {
       "id": "cry:wigglytuff",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/40.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/40.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 0.469,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 0.469
       }
     },
     {
       "id": "cry:wooloo",
-      "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
-      "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
-      "modifications": [
-        "generated placeholder tone"
-      ],
-      "format": "wav",
-      "file": "placeholders/placeholder-audio.wav",
+      "tier": "T1",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "PokeAPI/cries latest",
+      "author": "The Pokémon Company",
+      "license": "TPC-Copyright (audio © The Pokémon Company; repository CC0-1.0)",
+      "licenseUrl": "https://github.com/PokeAPI/cries/blob/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/LICENSE",
+      "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
+      "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/831.ogg",
+      "modifications": [],
+      "format": "ogg",
+      "file": "audio/cries/831.ogg",
       "fallback": [
         "placeholder:audio-one-shot"
       ],
       "audio": {
-        "durationSeconds": 0.25,
+        "durationSeconds": 1.137,
         "loop": false,
         "loopStartSeconds": 0,
-        "loopEndSeconds": 0.25
+        "loopEndSeconds": 1.137
       }
     }
   ]
