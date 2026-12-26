@@ -913,7 +913,7 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
     handlerId: 'growth',
     hooks: {
       'move-effect': (ctx) => {
-        const boost = ctx.state.field.weather?.kind === 'sun' ? 2 : 1;
+        const boost = ctx.effectiveWeather() === 'sun' ? 2 : 1;
         ctx.changeStages(
           ctx.side,
           { atk: boost, spa: boost },
@@ -1547,7 +1547,7 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
     hooks: {
       'move-start': (ctx, event) => {
         event.flags.hasSecondary = true;
-        const weather = ctx.state.field.weather?.kind;
+        const weather = ctx.effectiveWeather();
         if (weather === 'rain') {
           event.modifiers.ignoreAccuracy = true;
         } else if (weather === 'sun') {

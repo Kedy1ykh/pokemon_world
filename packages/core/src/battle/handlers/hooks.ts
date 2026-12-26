@@ -39,6 +39,7 @@ export const BATTLE_HOOK_NAMES = [
   'before-damage',
   'after-damage',
   'check-status',
+  'check-status-immunity',
   'after-status',
   'check-volatile',
   'stat-stage',
@@ -56,9 +57,11 @@ export const BATTLE_HOOK_NAMES = [
   'use-item',
   'side-effect-end',
   'check-run',
+  'check-trap',
   'after-item-consumed',
   'check-item',
   'flinch',
+  'after-faint',
 ] as const;
 export type BattleHookName = (typeof BATTLE_HOOK_NAMES)[number];
 
@@ -111,6 +114,8 @@ export interface MoveExecutionFlags {
   hasSecondary: boolean;
   /** The move called another move, which owns the battle's last-move fact. */
   calledOtherMove: boolean;
+  /** Aura Break reverses any aura bonus for this move. */
+  auraBroken: boolean;
 }
 
 export function createMoveExecutionFlags(): MoveExecutionFlags {
@@ -126,6 +131,7 @@ export function createMoveExecutionFlags(): MoveExecutionFlags {
     suppressSecondary: false,
     hasSecondary: false,
     calledOtherMove: false,
+    auraBroken: false,
   };
 }
 
@@ -145,6 +151,8 @@ export interface ActiveMoveContext {
   interceptSwitch: boolean;
   /** Total HP actually lost to this move so far. */
   damageDealt: number;
+  /** True when the critical-hit roll succeeded for the current hit. */
+  critical: boolean;
 }
 
 export interface MoveHookBase {
@@ -221,6 +229,8 @@ export interface DamageModifierState {
   screen: number;
   finalMultiplier: number;
   critical: boolean;
+  /** An aura ability has already applied its power modifier to this damage. */
+  auraApplied: boolean;
 }
 
 export interface ModifyDamageHookEvent extends MoveHookBase {
@@ -313,6 +323,21 @@ export interface CheckStatusHookEvent {
   message?: string;
 }
 
+/**
+ * Source-side check that may bypass the target's type immunity to a status.
+ * Corrosion uses it to poison Steel and Poison types.
+ */
+export interface CheckStatusImmunityHookEvent {
+  readonly hook: 'check-status-immunity';
+  /** Side of the target whose type would block the status. */
+  readonly side: BattleSideId;
+  /** Side applying the status. */
+  readonly sourceSide: BattleSideId;
+  readonly status: BattleStatusId;
+  readonly target: Combatant;
+  ignored: boolean;
+}
+
 export interface AfterStatusHookEvent {
   readonly hook: 'after-status';
   readonly side: BattleSideId;
@@ -387,6 +412,21 @@ export interface FaintHookEvent {
   readonly hook: 'faint';
   readonly side: BattleSideId;
   readonly combatant: Combatant;
+}
+
+/**
+ * Runs on the defeating side's active handlers after a foe faints to damage
+ * from that side. Beast Boost, Chilling Neigh, and Moxie-style abilities read
+ * it; `source` distinguishes a move KO from recoil or self-effects.
+ */
+export interface AfterFaintHookEvent {
+  readonly hook: 'after-faint';
+  /** Side whose combatant fainted. */
+  readonly side: BattleSideId;
+  readonly sourceSide: BattleSideId;
+  readonly target: Combatant;
+  readonly source: DamageSource;
+  readonly move?: MoveRecord;
 }
 
 export interface BallThrowHookEvent {
@@ -481,6 +521,19 @@ export interface CheckRunHookEvent {
   success: boolean;
 }
 
+/**
+ * Asks the opposing active ability whether the switching or fleeing side is
+ * trapped. Arena Trap, Shadow Tag, and Magnet Pull use it.
+ */
+export interface CheckTrapHookEvent {
+  readonly hook: 'check-trap';
+  /** Side attempting to switch out or flee. */
+  readonly side: BattleSideId;
+  readonly combatant: Combatant;
+  readonly fleeing: boolean;
+  trapped: boolean;
+}
+
 export interface AfterItemConsumedHookEvent {
   readonly hook: 'after-item-consumed';
   readonly side: BattleSideId;
@@ -529,6 +582,7 @@ export type BattleHookEvent =
   | BeforeDamageHookEvent
   | AfterDamageHookEvent
   | CheckStatusHookEvent
+  | CheckStatusImmunityHookEvent
   | AfterStatusHookEvent
   | CheckVolatileHookEvent
   | StatStageHookEvent
@@ -546,9 +600,11 @@ export type BattleHookEvent =
   | UseItemHookEvent
   | SideEffectEndHookEvent
   | CheckRunHookEvent
+  | CheckTrapHookEvent
   | AfterItemConsumedHookEvent
   | CheckItemHookEvent
-  | FlinchHookEvent;
+  | FlinchHookEvent
+  | AfterFaintHookEvent;
 
 export type HookEventFor<K extends BattleHookName> = Extract<
   BattleHookEvent,

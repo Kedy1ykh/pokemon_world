@@ -45,6 +45,7 @@ import {
 } from './handlers';
 import type {
   AfterDamageHookEvent,
+  AfterFaintHookEvent,
   AfterItemConsumedHookEvent,
   AfterStatStageHookEvent,
   AfterStatusHookEvent,
@@ -55,6 +56,8 @@ import type {
   CheckItemHookEvent,
   CheckRunHookEvent,
   CheckStatusHookEvent,
+  CheckStatusImmunityHookEvent,
+  CheckTrapHookEvent,
   CheckVolatileHookEvent,
   FaintHookEvent,
   FlinchHookEvent,
@@ -162,6 +165,7 @@ import {
   type BattleState,
   type BattleStatKey,
   type BattleStatusId,
+  type BattleWeather,
   type BattleTurnChoices,
   type Combatant,
   type DamageSource,
@@ -297,6 +301,7 @@ function buildCombatant(
     damageTakenThisTurn: null,
     usedMoveIds: [],
     consumedItemIds: [],
+    oncePerBattleAbilityIds: [],
     moveActions: 0,
     lockedMove: null,
     fainted,
@@ -760,6 +765,7 @@ class BattleEngine {
         this.activateAbilityFor(target, message),
       activateItem: (target, message) => this.activateItemFor(target, message),
       grounded: (target) => this.grounded(target),
+      effectiveWeather: () => this.effectiveWeatherKind(),
       typeEffectiveness: (moveType, targetSide) =>
         typeEffectiveness(
           this.content.typeChart,
@@ -992,6 +998,22 @@ class BattleEngine {
       }
       if (active.volatiles.some((volatile) => volatile.traps === true)) {
         return 'trapped';
+      }
+      if (isCombatantUsable(active)) {
+        const trapEvent: CheckTrapHookEvent = {
+          hook: 'check-trap',
+          side,
+          combatant: active,
+          fleeing: false,
+          trapped: false,
+        };
+        this.dispatchCombatantHooks(
+          otherSide(side),
+          'check-trap',
+          trapEvent,
+          { item: false, volatile: false, sideEffects: false },
+        );
+        if (trapEvent.trapped) return 'trapped';
       }
       return null;
     }
@@ -1418,7 +1440,9 @@ class BattleEngine {
       if (!this.bothSidesUsable()) return;
       const active = this.active(side);
       if (!isCombatantUsable(active)) continue;
-      const currentWeather = this.state.field.weather;
+      const currentWeather = this.weatherSuppressed()
+        ? null
+        : this.state.field.weather;
       if (currentWeather !== null) {
         const damage = weatherResidualDamage(
           currentWeather.kind,
@@ -2063,7 +2087,7 @@ class BattleEngine {
       accuracy: move.accuracy,
       type: move.type,
       category: move.category,
-      priority: move.priority,
+      priority: this.effectiveMovePriority(side, move),
       critStage: move.critStage + active.critStage,
       ignoreAccuracy: false,
       ignoreTypeImmunity: false,
@@ -2093,6 +2117,7 @@ class BattleEngine {
       hitSubstitute: false,
       interceptSwitch: options.interceptSwitch === true,
       damageDealt: 0,
+      critical: false,
     };
     this.currentMove = current;
     this.emit({
@@ -2153,7 +2178,7 @@ class BattleEngine {
       return;
     }
 
-    const effectivePriority = this.effectiveMovePriority(side, move);
+    const effectivePriority = Math.floor(modifiers.priority);
     if (
       moveTargetsOpponentActive(move) &&
       effectivePriority > 0 &&
@@ -2575,6 +2600,7 @@ class BattleEngine {
     if (!defenderCrit.blocked) {
       critical = threshold === 0 || this.rng.nextInt(threshold) === 0;
     }
+    current.critical = critical;
 
     const isStruggle = move.id === STRUGGLE_MOVE_ID;
     const moveType = modifiers.type;
@@ -2595,7 +2621,7 @@ class BattleEngine {
     const attack = Math.floor(
       attacker.stats[attackStat] * statStageMultiplier(attackStage),
     );
-    const weather = this.state.field.weather?.kind ?? null;
+    const weather = this.effectiveWeatherKind();
     const terrain = this.state.field.terrain?.kind ?? null;
     let defense = Math.floor(
       defender.stats[defenseStat] * statStageMultiplier(defenseStage),
@@ -2667,6 +2693,7 @@ class BattleEngine {
       screen,
       finalMultiplier: 1,
       critical,
+      auraApplied: false,
     };
     const attackerDamage: ModifyDamageHookEvent = {
       hook: 'modify-damage',
@@ -2839,6 +2866,7 @@ class BattleEngine {
       hitSubstitute: false,
       interceptSwitch: false,
       damageDealt: 0,
+      critical: false,
     };
     sourceSideState.activeIndex = sourceIndex;
     this.currentMove = current;
@@ -3373,6 +3401,24 @@ class BattleEngine {
     if (target.hp <= 0) {
       target.hp = 0;
       this.handleFaint(side, target);
+      if (
+        options.sourceSide !== undefined &&
+        options.sourceSide !== side
+      ) {
+        const afterFaint: AfterFaintHookEvent = {
+          hook: 'after-faint',
+          side,
+          sourceSide: options.sourceSide,
+          target,
+          source,
+          ...(move === undefined ? {} : { move }),
+        };
+        this.dispatchCombatantHooks(
+          options.sourceSide,
+          'after-faint',
+          afterFaint,
+        );
+      }
       return actual;
     }
     if (isActive) {
@@ -3434,8 +3480,31 @@ class BattleEngine {
     const target = sideState.party[partyIndex];
     if (target === undefined || !isCombatantUsable(target)) return false;
     if (target.status !== null) return false;
-    if (statusBlockedByType(status, target.types)) return false;
-    const weather = this.state.field.weather?.kind ?? null;
+    if (statusBlockedByType(status, target.types)) {
+      let ignored = false;
+      if (
+        options.sourceSide !== undefined &&
+        options.sourceSide !== side
+      ) {
+        const immunityEvent: CheckStatusImmunityHookEvent = {
+          hook: 'check-status-immunity',
+          side,
+          sourceSide: options.sourceSide,
+          status,
+          target,
+          ignored: false,
+        };
+        this.dispatchCombatantHooks(
+          options.sourceSide,
+          'check-status-immunity',
+          immunityEvent,
+          { item: false, volatile: false, sideEffects: false },
+        );
+        ignored = immunityEvent.ignored;
+      }
+      if (!ignored) return false;
+    }
+    const weather = this.effectiveWeatherKind();
     if (status === 'frz' && weatherPreventsFreeze(weather)) return false;
     const isActive = partyIndex === sideState.activeIndex;
     const grounded = isActive
@@ -3984,6 +4053,23 @@ class BattleEngine {
     return event.grounded;
   }
 
+  private weatherSuppressed(): boolean {
+    for (const side of ['player', 'opponent'] as const) {
+      const combatant = this.active(side);
+      if (!isCombatantUsable(combatant)) continue;
+      const ability = this.content.abilities[combatant.abilityId];
+      if (ability?.handlerId === undefined) continue;
+      const implementation = this.handlers.get('ability', ability.handlerId);
+      if (implementation?.suppressesWeather === true) return true;
+    }
+    return false;
+  }
+
+  private effectiveWeatherKind(): BattleWeather | null {
+    if (this.weatherSuppressed()) return null;
+    return this.state.field.weather?.kind ?? null;
+  }
+
   /**
    * Ground moves ignore the Flying type's immunity while the target is
    * grounded (Smack Down, a grounded ability, ...). The type chart still
@@ -4006,6 +4092,24 @@ class BattleEngine {
     if (this.active('player').volatiles.some((volatile) => volatile.traps === true)) {
       this.emit({ kind: 'run-failed', message: "Can't escape!" });
       return;
+    }
+    if (isCombatantUsable(this.active('player'))) {
+      const trapEvent: CheckTrapHookEvent = {
+        hook: 'check-trap',
+        side: 'player',
+        combatant: this.active('player'),
+        fleeing: true,
+        trapped: false,
+      };
+      this.dispatchCombatantHooks('opponent', 'check-trap', trapEvent, {
+        item: false,
+        volatile: false,
+        sideEffects: false,
+      });
+      if (trapEvent.trapped) {
+        this.emit({ kind: 'run-failed', message: "Can't escape!" });
+        return;
+      }
     }
     this.state.runAttempts += 1;
     const runEvent: CheckRunHookEvent = {
@@ -4176,6 +4280,11 @@ class BattleEngine {
       shakes: result.shakes,
     };
     this.runBallHandler(ballHandlerId, 'ball-fail', failEvent, 'player');
+    this.dispatchCombatantHooks('player', 'ball-fail', failEvent, {
+      item: false,
+      volatile: false,
+      sideEffects: false,
+    });
   }
 
   /**

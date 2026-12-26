@@ -61,7 +61,7 @@ function applyMoveStatus(
 
 function healWeatherMove(ctx: BattleHandlerContext): void {
   const user = ctx.active(ctx.side);
-  const weather = ctx.state.field.weather?.kind ?? null;
+  const weather = ctx.effectiveWeather();
   let numerator = 1;
   let denominator = 2;
   if (weather === 'sun') {
@@ -141,7 +141,7 @@ function isBerry(itemId: string | null): itemId is string {
  * berries through the oracle's Eat event; the item handler milestone does not
  * cover berries, so the accepted onEat semantics live with the eating moves.
  */
-function applyBerryEatEffect(
+export function applyBerryEatEffect(
   ctx: BattleHandlerContext,
   consumerSide: BattleSideId,
   itemId: string,
@@ -1194,7 +1194,7 @@ const MOVE_HANDLERS_B: readonly BattleHandlerImplementation[] = [
         const alreadyCharged =
           user.lockedMove?.moveId === 'solar-beam' ||
           ctx.flags?.continued === true;
-        const sun = ctx.state.field.weather?.kind === 'sun';
+        const sun = ctx.effectiveWeather() === 'sun';
         if (!alreadyCharged && !sun) {
           event.flags.skipImmunity = true;
         }
@@ -1202,13 +1202,13 @@ const MOVE_HANDLERS_B: readonly BattleHandlerImplementation[] = [
       'move-effect': (ctx, event) => {
         const user = ctx.active(ctx.side);
         const continued = ctx.flags?.continued === true;
-        const sun = ctx.state.field.weather?.kind === 'sun';
+        const sun = ctx.effectiveWeather() === 'sun';
         if (!continued && !sun) {
           ctx.setMoveLock('solar-beam', 1);
           ctx.message(`${ctx.name(user)} absorbed light!`);
           return;
         }
-        const weather = ctx.state.field.weather?.kind ?? null;
+        const weather = ctx.effectiveWeather();
         if (
           weather === 'rain' ||
           weather === 'sandstorm' ||
@@ -1561,7 +1561,7 @@ const MOVE_HANDLERS_B: readonly BattleHandlerImplementation[] = [
     handlerId: 'thunder',
     hooks: {
       'move-start': (ctx, event) => {
-        const weather = ctx.state.field.weather?.kind ?? null;
+        const weather = ctx.effectiveWeather();
         if (weather === 'rain') event.modifiers.accuracy = null;
         else if (weather === 'sun') event.modifiers.accuracy = 50;
       },
