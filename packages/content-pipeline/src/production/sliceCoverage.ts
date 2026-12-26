@@ -66,7 +66,20 @@ export interface SliceCoverageInput {
    * item handler coverage even though their held-item behavior stays inert.
    */
   battleUseItemIds?: ReadonlySet<string>;
+  /**
+   * Content location reported when the active selection does not match the
+   * slice wild starter set. The M1 gate passes its pin location; other callers
+   * pass the design selection location.
+   */
+  starterSelectionLocation?: string;
   gate: boolean;
+  /**
+   * Whether gate mode also enforces the M1 handler staging rules. The
+   * cumulative M2 gate keeps the slice-root check (`gate`) but replaces handler
+   * staging with full in-scope handler coverage, so it passes `false` here.
+   * Defaults to `gate`.
+   */
+  handlerGate?: boolean;
 }
 
 export interface SliceCoverageResult {
@@ -422,7 +435,9 @@ export function deriveSliceCoverage(input: SliceCoverageInput): SliceCoverageRes
     handlerRegistry,
     handlerImplementationRegistry,
     battleUseItemIds = new Set<string>(),
+    starterSelectionLocation = 'design/starters.json.selection',
     gate,
+    handlerGate = gate,
   } = input;
 
   const known: KnownRecords = {
@@ -760,7 +775,7 @@ export function deriveSliceCoverage(input: SliceCoverageInput): SliceCoverageRes
       issues.push(
         validationIssue(
           'SLICE-STARTER-SELECTION',
-          'design/starters.json.selection',
+          starterSelectionLocation,
           'The slice starter selection must be the set of starter-eligible primary wild species of the slice zones.',
           expectedStarterIds,
           starterSelection,
@@ -769,7 +784,7 @@ export function deriveSliceCoverage(input: SliceCoverageInput): SliceCoverageRes
     }
   }
 
-  if (gate) {
+  if (handlerGate) {
     for (const kind of HANDLER_KINDS) {
       const family = handlers[kind];
       for (const handlerId of family.declaredM2) {
@@ -817,6 +832,8 @@ export function deriveSliceCoverage(input: SliceCoverageInput): SliceCoverageRes
         );
       }
     }
+  }
+  if (gate) {
     for (const root of pendingRoots) {
       issues.push(
         validationIssue(

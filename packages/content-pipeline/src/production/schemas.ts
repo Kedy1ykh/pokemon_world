@@ -277,6 +277,25 @@ export const startersDesignFileSchema = z.object({
   selection: starterSelectionConfigSchema,
 });
 
+/**
+ * The checked-in M1 gate pin. The design starter selection may move on to the
+ * full pool (`{ "kind": "all" }`) for M2, so the M1 gate reads the starter
+ * configuration it was accepted with from this file instead.
+ */
+export const m1GateConfigFileSchema = z.strictObject({
+  schemaVersion: z.literal(DESIGN_SCHEMA_VERSION),
+  family: z.literal('m1-gate'),
+  starterSelection: z.strictObject({
+    kind: z.literal('subset'),
+    speciesIds: z
+      .array(speciesIdSchema)
+      .min(1)
+      .refine((ids) => new Set(ids).size === ids.length, {
+        message: 'M1 gate pin species ids must be unique.',
+      }),
+  }),
+});
+
 export const sliceDesignFileSchema = sliceDesignSchema;
 
 export const limitsDesignFileSchema = z.object({
@@ -491,6 +510,7 @@ export type RosterDesignFile = z.infer<typeof rosterDesignFileSchema>;
 export type FormsDesignFile = z.infer<typeof formsDesignFileSchema>;
 export type BattleRulesDesignFile = z.infer<typeof battleRulesDesignFileSchema>;
 export type StartersDesignFile = z.infer<typeof startersDesignFileSchema>;
+export type M1GateConfigFile = z.infer<typeof m1GateConfigFileSchema>;
 export type SliceDesignFile = z.infer<typeof sliceDesignFileSchema>;
 export type LimitsDesignFile = z.infer<typeof limitsDesignFileSchema>;
 export type EvolutionsDesignFile = z.infer<typeof evolutionsDesignFileSchema>;

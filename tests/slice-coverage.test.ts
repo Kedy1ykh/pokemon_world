@@ -797,17 +797,21 @@ describe('production slice configuration and coverage', () => {
     });
   });
 
-  it('rejects a starter selection that drifts from the slice wild entries', () => {
+  it('rejects a pinned starter selection that drifts from the slice wild entries', () => {
     const contentDir = copyProductionContent();
-    editJson(path.join(contentDir, 'design/starters.json'), (value) => {
-      value.selection.speciesIds = value.selection.speciesIds.filter(
+    editJson(path.join(contentDir, 'design/m1-gate.json'), (value) => {
+      value.starterSelection.speciesIds = value.starterSelection.speciesIds.filter(
         (speciesId: string) => speciesId !== 'pidgey',
       );
     });
     const result = runCli('validate', ['--content-dir', contentDir]);
     expect(result.status).toBe(1);
     const report = JSON.parse(result.stdout);
-    expectIssue(report, 'SLICE-STARTER-SELECTION', 'design/starters.json.selection');
+    expectIssue(
+      report,
+      'SLICE-STARTER-SELECTION',
+      'design/m1-gate.json.starterSelection',
+    );
   });
 
   it('fails when the slice configuration is missing', () => {

@@ -159,8 +159,28 @@ describe('asset coverage validation', () => {
     expect(coverage.report.gaps.missingM2Required).toContain('battle:bulbasaur');
 
     const validation = validate(contentDir);
-    expect(validation.result.status).toBe(1);
-    expectIssue(validation.report, 'ASSET-MISSING', 'assets.battle:bulbasaur');
+    expect(validation.result.status).toBe(0);
+    expect(validation.report).toMatchObject({
+      ok: true,
+      counts: { sliceStarterSpecies: 27 },
+    });
+    expect(
+      validation.report.issues.some(
+        (issue: any) => issue.code === 'ASSET-MISSING',
+      ),
+    ).toBe(false);
+
+    const cumulative = runCli('validate', [
+      '--content-dir',
+      contentDir,
+      '--m2-gate',
+    ]);
+    expect(cumulative.status).toBe(1);
+    expectIssue(
+      JSON.parse(cumulative.stdout),
+      'ASSET-MISSING',
+      'assets.battle:bulbasaur',
+    );
   });
 
   it('reports dangling and cyclic fallback chains', () => {

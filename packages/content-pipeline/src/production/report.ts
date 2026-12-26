@@ -4,6 +4,7 @@ import {
   type ValidationIssue,
   type ValidationReport,
 } from '@pokeworld/core';
+import type { HandlerCoverage } from './handlerCoverage';
 
 export interface ProductionCounts {
   types?: number;
@@ -80,6 +81,19 @@ export interface ProductionCounts {
   sliceHandlersUndeclared?: number;
   sliceHandlersUnimplemented?: number;
   slicePendingRoots?: number;
+  moveHandlers?: number;
+  declarativeMoves?: number;
+  abilityHandlers?: number;
+  inertAbilities?: number;
+  heldItemHandlers?: number;
+  ballHandlers?: number;
+  battleUseItems?: number;
+  handlersInScope?: number;
+  handlersDeclared?: number;
+  handlersImplemented?: number;
+  handlersUndeclared?: number;
+  handlersUnimplemented?: number;
+  declaredUnimplemented?: number;
   assets?: number;
   maps?: number;
   shops?: number;
@@ -92,6 +106,8 @@ export interface ProductionReport extends ValidationReport {
   scope: 'production';
   counts: ProductionCounts;
   contentVersion?: string;
+  /** Present on a cumulative M2 gate report: the full derived handler scope. */
+  handlerCoverage?: HandlerCoverage;
 }
 
 export interface SliceCoverageReport extends ValidationReport {
@@ -100,10 +116,17 @@ export interface SliceCoverageReport extends ValidationReport {
   counts: ProductionCounts;
 }
 
+export interface HandlerCoverageReport extends ValidationReport {
+  scope: 'handler-coverage';
+  coverage: HandlerCoverage | null;
+  counts: ProductionCounts;
+}
+
 export function productionReport(
   issues: readonly ValidationIssue[],
   counts: ProductionCounts,
   contentVersion?: string,
+  handlerCoverage?: HandlerCoverage,
 ): ProductionReport {
   const base = buildValidationReport(issues);
   const report: ProductionReport = {
@@ -113,6 +136,7 @@ export function productionReport(
     counts,
   };
   if (contentVersion !== undefined) report.contentVersion = contentVersion;
+  if (handlerCoverage !== undefined) report.handlerCoverage = handlerCoverage;
   return report;
 }
 

@@ -330,7 +330,7 @@ The cast entry marked `handoff: true` owns the new-game handoff script, and
 gate mode requires exactly one such core cast entry (`QST-ID`).
 
 `pnpm slice:coverage` is the deterministic report. It derives reachability from
-authored content — the zone's wild appearances, the configured starter
+authored content — the zone's wild appearances, the pinned M1 starter
 selection, learnsets, abilities, forms, evolution outcomes gated by
 obtainable items and conditions, slice item roots, and the 23-ball catch
 family — and reports:
@@ -345,8 +345,23 @@ The `pnpm validate` script passes `--m1-gate`, so the package command always
 runs the blocking M1 gate; `validate:m1-gate` is its explicit alias. The
 lower-level CLI `validate` command remains available as a non-blocking report
 for authoring (and for the two-mode negative tests); `pnpm slice:coverage` is
-the report-only command. The strict contract enforces
-the slice roots, the 35 Hearthplain entries, the 4 sub-areas, the configured
+the report-only command.
+
+The M1 starter configuration is pinned in `design/m1-gate.json` (the
+27-species subset). Slice coverage reads that pin rather than the mutable
+`design/starters.json` `selection`, so the M1 gate and slice coverage stay on
+the M1 contract after M2 flips the design selection to the full pool. The
+same pinned selection is supplied to asset loading as the starter-selection
+family input, so the required starter art/audio slots, the slice asset forms,
+and the asset-coverage classification all follow the pin for M1/slice runs.
+The cumulative M2 gate and the whole-corpus `pnpm assets:coverage` report use
+the live design selection, so M2 still sees the full 312-starter asset scope.
+A gate
+run fails with `M1-GATE-PIN-MISSING` when the pin is absent and
+`M1-GATE-PIN-UNKNOWN-SPECIES` when the pin names a species outside the fixed
+starter pool; `SLICE-STARTER-SELECTION` reports at the pin location when it
+drifts from the slice wild starter set. The strict contract enforces
+the slice roots, the 35 Hearthplain entries, the 4 sub-areas, the pinned
 27-species starter subset, the Orris/Diancie/Marlow/bike-dash content, maps,
 waypoints, healing, POIs, and all slice-reachable handlers. Gate-mode failure
 codes are:
@@ -357,6 +372,8 @@ codes are:
 - `SLICE-HANDLER-UNIMPLEMENTED` — a reachable handler has no implementation;
 - `SLICE-HANDLER-NONSLICE-M1` — a non-slice handler is declared `M1`;
 - `SLICE-STARTER-SELECTION` — the selection is not the slice wild starter set;
+- `M1-GATE-PIN-MISSING` — the checked-in M1 pin is absent;
+- `M1-GATE-PIN-UNKNOWN-SPECIES` — the pin names a species outside the pool;
 - `SLICE-DESIGN-MISSING` — `design/slice.json` is missing;
 - `ZONE-FIELD-MUSIC` — a slice zone omits its field cue or a zone cue does not
   resolve to a declared music asset.
@@ -381,11 +398,59 @@ move / 68 ability / 41 item) are declared `M1` and implemented. See
 prerequisites.
 
 For M2, flip `design/starters.json` `selection` from the 27-species subset to
-`{ "kind": "all" }`, implement the remaining rules/handlers and mark every
-newly reachable handler `M1` with a real implementation, and add content
-through the same families. Keep the canonical content IDs; the accepted M2
-save change is the schema-version-2 pins section with its pure v1→v2
-migration (#102).
+`{ "kind": "all" }` (#126); the checked-in `design/m1-gate.json` pin keeps the
+M1 contract unchanged. Implement the remaining rules/handlers and keep
+milestone declarations as staging metadata: the cumulative M2 gate enforces
+declaration and implementation completeness, not labels. Keep the canonical
+content IDs; the accepted M2 save change is the schema-version-2 pins section
+with its pure v1→v2 migration (#102).
+
+## Full-roster handler coverage and the M2 gate
+
+`pnpm coverage:handlers` (CLI `coverage-handlers`) derives the full in-scope
+handler set from content and reports it without failing on known gaps. The
+scope is every bespoke move handler, handler-bearing ability, held-item
+handler, ball catch handler, and design-declared `battleUse` item, plus the
+explicit non-handler behaviors: declarative-effect moves and
+`inertInSingles` abilities. The report shape is `{ ok, scope:
+"handler-coverage", issues, coverage, counts }`. `coverage` carries:
+
+- `scopes.move`, `scopes.ability`, `scopes['held-item']`, `scopes.ball`, and
+  `scopes['battle-use-item']`, each with its content `entries`, distinct
+  `handlerIds`, and `declared`, `implemented`, `undeclared`, and
+  `unimplemented` lists;
+- `declarativeMoves` — the sorted behavior table of 350 `{ id, effectKind }`
+  rows;
+- `inertAbilities` — the sorted 14 ability ids that are inert in singles;
+- `counts` — derived totals for the 778 moves (428 bespoke handlers + 350
+  declarative), 295 abilities (281 handlers + 14 inert), 204 held items, 23
+  balls, 25 battle-use items, and 961 in-scope handlers, with declaration and
+  implementation totals.
+
+At #100 the report derives 961 in-scope handlers: 951 declared, 231
+implemented, 10 undeclared, 730 unimplemented, and 720 declared-but-
+unimplemented. The 10 undeclared ids are the battle-use items `elixir`,
+`ether`, `full-heal`, `full-restore`, `hyper-potion`, `max-elixir`,
+`max-ether`, `max-potion`, `max-revive`, and `revive`.
+
+`pnpm validate:m2-gate` (CLI `validate --m2-gate`) is the cumulative gate. It
+keeps the slice-root checks but replaces the M1 handler-staging rule with
+full in-scope handler completeness (`M2-HANDLER-UNDECLARED` and
+`M2-HANDLER-UNIMPLEMENTED`), replaces the 27-subset assertion with the
+full-pool selection requirement (`M2-STARTER-SELECTION`), and reports the same
+full-roster counts in its production report, including the same
+`handlerCoverage` object shown by `pnpm coverage:handlers`. `--m1-gate` and `--m2-gate` are
+mutually exclusive (`GATE-MODE-CONFLICT`). The default `pnpm validate` remains
+on the M1 gate until M2-29.
+
+`tests/roster-behavior-table.test.ts` is the deterministic behavior-test table:
+it runs every declarative-effect move through the headless battle engine,
+checks the effect family's observable behavior, and runs every
+`inertInSingles` ability to prove it leaves the battle transcript and state
+unchanged. Its negative tests make an undeclared handler report
+`BATTLE-HANDLER-MISSING` and a declared but unimplemented handler report
+`BATTLE-HANDLER-UNIMPLEMENTED`; `tests/handler-coverage.test.ts` drives the
+matching M2 gate codes and the content-derived gap lists.
 
 ## Asset manifest pipeline
 
