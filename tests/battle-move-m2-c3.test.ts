@@ -1301,6 +1301,27 @@ describe('M2 move batch c3 — recharge, two-turn, and self-KO moves', () => {
     expect(active(strike.state, 'player').lockedMove).toBeNull();
   });
 
+  it('Shadow Force clears semi-invulnerability when the strike misses', () => {
+    const state = start(
+      singleBattle({
+        playerSpecies: 'test-fast',
+        opponentSpecies: 'test-water',
+        playerMoves: ['shadow-force'],
+        opponentMoves: ['test-swords-dance'],
+        opponentExtra: { statStages: { evasion: 6 } },
+      }),
+    );
+    const charge = attack(state, 'shadow-force', 'test-swords-dance');
+    const missed = attack(charge.state, pass, pass, sequenceRng([50]));
+    expect(eventOf(missed.events, 'move-missed')).toBeDefined();
+    expect(
+      active(missed.state, 'player').volatiles.some(
+        (volatile) => volatile.id === 'semi-invulnerable',
+      ),
+    ).toBe(false);
+    expect(active(missed.state, 'player').lockedMove).toBeNull();
+  });
+
   it('Shadow Force breaks Protect used on the striking turn', () => {
     const state = start(
       singleBattle({

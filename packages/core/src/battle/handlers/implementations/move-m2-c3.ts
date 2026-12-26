@@ -30,6 +30,7 @@ function applySecondaryStatus(
   moveId: string,
   chance: number,
 ): void {
+  if (ctx.currentMove?.hitSubstitute === true) return;
   if (!isUsable(ctx, targetSide)) return;
   if (!ctx.trySecondary(chance)) return;
   ctx.applyStatus(targetSide, status, {
@@ -44,6 +45,7 @@ function applyConfusionSecondary(
   moveId: string,
   chance: number,
 ): void {
+  if (ctx.currentMove?.hitSubstitute === true) return;
   if (!isUsable(ctx, targetSide)) return;
   if (!ctx.trySecondary(chance)) return;
   confuseTarget(ctx, targetSide, {
@@ -89,12 +91,16 @@ function semiInvulnerableCharge(
   moveId: string,
   prepareMessage: string,
 ): void {
-  ctx.setVolatile(ctx.side, {
+  const applied = ctx.setVolatile(ctx.side, {
     id: 'semi-invulnerable',
     handlerId: moveId,
     sourceSide: ctx.side,
     sourceMoveId: moveId,
   });
+  if (!applied) {
+    failMove(ctx);
+    return;
+  }
   ctx.setMoveLock(moveId, 1);
   ctx.message(`${ctx.name(ctx.active(ctx.side))} ${prepareMessage}`);
 }
@@ -138,9 +144,16 @@ const PROTECT_VOLATILE_IDS = [
  * that exist in this content set are listed.
  */
 const ROLE_PLAY_FAIL_TARGET = new Set<string>([
+  'as-one-glastrier',
+  'as-one-spectrier',
+  'battle-bond',
   'comatose',
   'commander',
   'disguise',
+  'embody-aspect-cornerstone',
+  'embody-aspect-hearthflame',
+  'embody-aspect-teal',
+  'embody-aspect-wellspring',
   'flower-gift',
   'forecast',
   'hunger-switch',
@@ -159,6 +172,8 @@ const ROLE_PLAY_FAIL_TARGET = new Set<string>([
   'schooling',
   'shields-down',
   'stance-change',
+  'tera-form-zero',
+  'tera-shell',
   'tera-shift',
   'trace',
   'wonder-guard',
@@ -167,6 +182,9 @@ const ROLE_PLAY_FAIL_TARGET = new Set<string>([
 ]);
 
 const ROLE_PLAY_FAIL_SOURCE = new Set<string>([
+  'as-one-glastrier',
+  'as-one-spectrier',
+  'battle-bond',
   'comatose',
   'disguise',
   'gulp-missile',
@@ -318,6 +336,7 @@ export const BATTLE_MOVE_HANDLERS_M2_C3: readonly BattleHandlerImplementation[] 
     hooks: {
       'move-effect': (ctx) => {
         const targetSide = ctx.opponent(ctx.side);
+        if (!isUsable(ctx, targetSide)) return;
         const target = ctx.active(targetSide);
         dealFixedDamage(
           ctx,
@@ -350,6 +369,7 @@ export const BATTLE_MOVE_HANDLERS_M2_C3: readonly BattleHandlerImplementation[] 
       },
       'move-effect': (ctx, event) => {
         ctx.dealMoveDamage();
+        if (ctx.currentMove?.hitSubstitute === true) return;
         if (!isUsable(ctx, event.targetSide)) return;
         if (!ctx.trySecondary(100)) return;
         ctx.setVolatile(event.targetSide, {
@@ -480,6 +500,7 @@ export const BATTLE_MOVE_HANDLERS_M2_C3: readonly BattleHandlerImplementation[] 
         // target hit by Scald cannot be burned on that same hit.
         const wasFrozen = ctx.active(targetSide).status === 'frz';
         ctx.dealMoveDamage();
+        if (ctx.currentMove?.hitSubstitute === true) return;
         if (wasFrozen) {
           if (isUsable(ctx, targetSide)) ctx.trySecondary(30);
           return;
@@ -547,6 +568,7 @@ export const BATTLE_MOVE_HANDLERS_M2_C3: readonly BattleHandlerImplementation[] 
         const targetSide = ctx.opponent(ctx.side);
         const wasFrozen = ctx.active(targetSide).status === 'frz';
         ctx.dealMoveDamage();
+        if (ctx.currentMove?.hitSubstitute === true) return;
         if (wasFrozen) {
           if (isUsable(ctx, targetSide)) ctx.trySecondary(30);
           return;
@@ -578,8 +600,10 @@ export const BATTLE_MOVE_HANDLERS_M2_C3: readonly BattleHandlerImplementation[] 
     handlerId: 'seismic-toss',
     hooks: {
       'move-effect': (ctx) => {
+        const targetSide = ctx.opponent(ctx.side);
+        if (!isUsable(ctx, targetSide)) return;
         const user = ctx.active(ctx.side);
-        dealFixedDamage(ctx, ctx.opponent(ctx.side), user.level, 'seismic-toss');
+        dealFixedDamage(ctx, targetSide, Math.max(1, user.level), 'seismic-toss');
       },
     },
   },
@@ -587,14 +611,11 @@ export const BATTLE_MOVE_HANDLERS_M2_C3: readonly BattleHandlerImplementation[] 
     kind: 'move',
     handlerId: 'self-destruct',
     hooks: {
+      'move-start': (_ctx, event) => {
+        event.flags.selfDestruct = true;
+      },
       'move-effect': (ctx) => {
         ctx.dealMoveDamage();
-      },
-      'move-end': (ctx, event) => {
-        if (event.move.id !== 'self-destruct') return;
-        if (!isUsable(ctx, ctx.side)) return;
-        const user = ctx.active(ctx.side);
-        ctx.applyDamage(ctx.side, user.hp, { source: 'other' });
       },
     },
   },
@@ -606,19 +627,18 @@ export const BATTLE_MOVE_HANDLERS_M2_C3: readonly BattleHandlerImplementation[] 
         if (ctx.currentMove?.side !== ctx.side) return;
         if (event.flags.continued !== true) {
           event.flags.skipImmunity = true;
-          return;
         }
-        const targetSide = event.targetSide;
-        let broke = false;
-        for (const id of PROTECT_VOLATILE_IDS) {
-          if (ctx.removeVolatile(targetSide, id)) broke = true;
-        }
-        if (ctx.removeVolatile(targetSide, 'stall')) broke = true;
-        if (broke) ctx.message('It broke through the protection!');
       },
       'move-effect': (ctx) => {
         if (ctx.flags?.continued === true) {
           ctx.removeVolatile(ctx.side, 'semi-invulnerable');
+          const targetSide = ctx.opponent(ctx.side);
+          let broke = false;
+          for (const id of PROTECT_VOLATILE_IDS) {
+            if (ctx.removeVolatile(targetSide, id)) broke = true;
+          }
+          if (ctx.removeVolatile(targetSide, 'stall')) broke = true;
+          if (broke) ctx.message('It broke through the protection!');
           ctx.dealMoveDamage();
           return;
         }
@@ -626,6 +646,13 @@ export const BATTLE_MOVE_HANDLERS_M2_C3: readonly BattleHandlerImplementation[] 
       },
       'move-immunity': (ctx, event) => {
         semiInvulnerableImmunity(ctx, event);
+      },
+      'move-end': (ctx, event) => {
+        if (event.flags.continued !== true) return;
+        if (ctx.getVolatile(ctx.side, 'semi-invulnerable') === undefined) {
+          return;
+        }
+        ctx.removeVolatile(ctx.side, 'semi-invulnerable');
       },
     },
   },
