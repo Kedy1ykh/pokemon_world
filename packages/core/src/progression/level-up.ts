@@ -1,11 +1,7 @@
 import { experienceForLevel } from './exp';
-import { computeSaveChecksum } from '../save/checksum';
 import { replaceSaveBody } from '../save/mutate';
 import type { PokemonInstance } from '../save/records';
-import {
-  saveSnapshotBodyV2Schema,
-  type SaveSnapshot,
-} from '../save/snapshot';
+import type { SaveSnapshot } from '../save/snapshot';
 import { expShareGain, experienceGainForDefeat } from './exp';
 import {
   instanceDisplayName,
@@ -34,12 +30,7 @@ function withParty(
   snapshot: SaveSnapshot,
   instances: readonly PokemonInstance[],
 ): SaveSnapshot {
-  const { checksum: _checksum, ...rest } = snapshot;
-  const body = saveSnapshotBodyV2Schema.parse({
-    ...rest,
-    party: { instances: [...instances] },
-  });
-  return { ...body, checksum: computeSaveChecksum(body) };
+  return replaceSaveBody(snapshot, { party: { instances: [...instances] } });
 }
 
 function computeAwards(

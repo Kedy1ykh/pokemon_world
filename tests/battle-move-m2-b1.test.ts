@@ -1107,6 +1107,68 @@ describe('M2 move batch b1 — items, combos, and field control', () => {
     expect(eventOf(shielded.events, 'move-failed')).toBeDefined();
   });
 
+  it('Gastro Acid suppression ends when the target switches out and back in', () => {
+    const partyBattle = () =>
+      start(
+        makeBattleInit({
+          kind: 'wild',
+          player: makeSide([
+            makeCombatant({
+              instanceId: 'player-1',
+              speciesId: 'test-slow',
+              level: 50,
+              abilityId: 'battery',
+              moves: [{ moveId: 'gastro-acid' }, { moveId: 'test-tackle' }],
+            }),
+          ]),
+          opponent: makeSide([
+            makeCombatant({
+              instanceId: 'opponent-1',
+              speciesId: 'test-huge-power',
+              level: 50,
+              abilityId: 'huge-power',
+              moves: [{ moveId: 'test-tackle' }],
+            }),
+            makeCombatant({
+              instanceId: 'opponent-2',
+              speciesId: 'test-normal',
+              level: 50,
+              abilityId: 'battery',
+              moves: [{ moveId: 'test-tackle' }],
+            }),
+          ]),
+        }),
+      );
+    const suppressed = attack(partyBattle(), 'gastro-acid', pass);
+    expect(
+      active(suppressed.state, 'opponent').volatiles.some(
+        (volatile) => volatile.id === 'gastro-acid',
+      ),
+    ).toBe(true);
+    const switchedOut = attack(suppressed.state, pass, {
+      type: 'switch',
+      partyIndex: 1,
+    });
+    const switchedBack = attack(switchedOut.state, pass, {
+      type: 'switch',
+      partyIndex: 0,
+    });
+    expect(
+      active(switchedBack.state, 'opponent').volatiles.some(
+        (volatile) => volatile.id === 'gastro-acid',
+      ),
+    ).toBe(false);
+    const restored = damageEvents(
+      attack(switchedBack.state, pass, 'test-tackle'),
+      { side: 'player' },
+    )[0]?.amount;
+    const baseline = damageEvents(
+      attack(partyBattle(), pass, 'test-tackle'),
+      { side: 'player' },
+    )[0]?.amount;
+    expect(restored).toBe(baseline);
+  });
+
   it('Gear Up boosts a Plus or Minus user and fails otherwise', () => {
     const boosted = attack(
       start(

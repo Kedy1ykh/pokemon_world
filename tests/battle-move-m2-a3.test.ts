@@ -1151,6 +1151,35 @@ describe('batch move-a3 — protection, self-KO, trapping, and field effects', (
     );
   });
 
+  it('fairy-lock blocks fleeing except for Ghost types', () => {
+    const locked = startBattle(
+      [combatant('player-1', 'test-fast', ['fairy-lock'])],
+      [combatant('opponent-1', 'test-slow', ['test-tackle'])],
+    );
+    const cast = takeTurn(locked, 'fairy-lock', pass, constantRng(1));
+    const blocked = takeTurn(
+      cast.state,
+      { type: 'run' },
+      pass,
+      constantRng(1),
+    );
+    expect(eventsOf(blocked, 'run-failed')).toHaveLength(1);
+
+    const ghost = startBattle(
+      [combatant('player-1', 'test-ghost', ['fairy-lock'])],
+      [combatant('opponent-1', 'test-slow', ['test-tackle'])],
+    );
+    const ghostCast = takeTurn(ghost, 'fairy-lock', pass, constantRng(1));
+    const escaped = takeTurn(
+      ghostCast.state,
+      { type: 'run' },
+      pass,
+      constantRng(1),
+    );
+    expect(eventsOf(escaped, 'run-failed')).toHaveLength(0);
+    expect(escaped.state.phase).toBe('ended');
+  });
+
   it('fire-spin traps and chips the target each turn, but Ghost types can switch', () => {
     const state = startBattle(
       [combatant('player-1', 'test-normal', ['fire-spin'])],

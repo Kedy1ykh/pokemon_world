@@ -281,7 +281,10 @@ function bagFor(outcome: EvolutionOutcome): BagState {
   };
 }
 
-function contextFor(outcome: EvolutionOutcome): EvolutionContext {
+function contextFor(
+  outcome: EvolutionOutcome,
+  instanceId: string,
+): EvolutionContext {
   const context: {
     timePhase?: EvolutionContext['timePhase'];
     zoneId?: string;
@@ -314,19 +317,24 @@ function contextFor(outcome: EvolutionOutcome): EvolutionContext {
   );
   if (damage !== undefined || critical !== undefined || defeated !== undefined) {
     const battle: {
-      damageTaken?: { zoneId: string; site: string; amount: number };
-      criticalHitsInOneBattle?: number;
+      damageTakenByInstance?: Record<
+        string,
+        { zoneId: string; site: string; amount: number }
+      >;
+      criticalHitsByInstance?: Record<string, number>;
       defeatedSpeciesCounts?: Record<string, number>;
     } = {};
     if (damage !== undefined && damage.kind === 'damage-taken') {
-      battle.damageTaken = {
-        zoneId: damage.zoneId,
-        site: damage.site,
-        amount: damage.minimum,
+      battle.damageTakenByInstance = {
+        [instanceId]: {
+          zoneId: damage.zoneId,
+          site: damage.site,
+          amount: damage.minimum,
+        },
       };
     }
     if (critical !== undefined && critical.kind === 'critical-hits') {
-      battle.criticalHitsInOneBattle = critical.count;
+      battle.criticalHitsByInstance = { [instanceId]: critical.count };
     }
     if (defeated !== undefined && defeated.kind === 'defeated-species') {
       battle.defeatedSpeciesCounts = { [defeated.speciesId]: defeated.count };
@@ -382,7 +390,7 @@ function fixtureFor(outcome: EvolutionOutcome): {
   return {
     snapshot: snapshotFor(party, bagFor(outcome)),
     instanceId: source.id,
-    context: contextFor(outcome),
+    context: contextFor(outcome, source.id),
   };
 }
 

@@ -1,13 +1,11 @@
-import { computeSaveChecksum } from '../save/checksum';
 import type { ItemStack } from '../save/sections/bag';
 import type {
   PokemonInstance,
   PokemonStatus,
 } from '../save/records';
-import {
-  saveSnapshotBodyV2Schema,
-  type SaveSnapshot,
-} from '../save/snapshot';
+import { replaceSaveBody } from '../save/mutate';
+import { consumeBagItem } from '../save/bag-ops';
+import type { SaveSnapshot } from '../save/snapshot';
 import { changeInstanceForm, isFormChangeItem } from './form-change';
 import {
   findInstance,
@@ -27,7 +25,6 @@ import {
 import { acquire } from '../save/acquisition';
 import { computeItemEvolutionOffers } from './evolution';
 import type {
-  EvolutionContext,
   GameContent,
   ProgressionContent,
 } from './types';
@@ -219,9 +216,7 @@ function withSnapshot(
     readonly boxes?: SaveSnapshot['boxes'];
   },
 ): SaveSnapshot {
-  const { checksum: _checksum, ...rest } = snapshot;
-  const body = saveSnapshotBodyV2Schema.parse({ ...rest, ...changes });
-  return { ...body, checksum: computeSaveChecksum(body) };
+  return replaceSaveBody(snapshot, changes);
 }
 
 function totalInPocket(
@@ -267,19 +262,6 @@ function addToPocket(
       ? { ...stack, quantity: stack.quantity + quantity }
       : { ...stack },
   );
-}
-
-function consumeFromBag(
-  snapshot: SaveSnapshot,
-  itemId: string,
-): SaveSnapshot | null {
-  if (totalInPocket(snapshot.bag.items, itemId) < 1) return null;
-  return withSnapshot(snapshot, {
-    bag: {
-      ...snapshot.bag,
-      items: removeFromPocket(snapshot.bag.items, itemId, 1),
-    },
-  });
 }
 
 /** Every Bag pocket counts as owning an item; TMs may sit in the TM pocket. */
@@ -518,14 +500,9 @@ export function useItemOnParty(
   itemId: string,
   target: ItemUseTarget,
   content: ProgressionContent | GameContent,
-  options: {
-    readonly game?: GameContent;
-    readonly context?: EvolutionContext;
-  } = {},
 ): ItemUseResult {
   const progression = 'progression' in content ? content.progression : content;
-  const game =
-    options.game ?? ('save' in content ? content : undefined);
+  const game = 'save' in content ? content : undefined;
   if (isFormChangeItem(progression, itemId)) {
     const location = findInstanceLocation(snapshot, target.instanceId);
     if (location === null) return { ok: false, reason: 'target-not-found' };
@@ -575,9 +552,6 @@ export function useItemOnParty(
       itemId,
       instanceId: target.instanceId,
       content: game,
-      ...(options.context === undefined
-        ? {}
-        : { context: options.context }),
     });
     const option = offers
       .flatMap((offer) => offer.options)
@@ -601,9 +575,9 @@ export function useItemOnParty(
   if (effect.kind === 'teach-move') {
     return { ok: true, snapshot: replaced };
   }
-  const consumed = consumeFromBag(replaced, itemId);
-  if (consumed === null) return { ok: false, reason: 'item-not-found' };
-  return { ok: true, snapshot: consumed };
+  const consumed = consumeBagItem(replaced, itemId);
+  if (!consumed.ok) return { ok: false, reason: 'item-not-found' };
+  return { ok: true, snapshot: consumed.snapshot };
 }
 
 /**

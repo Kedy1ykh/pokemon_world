@@ -1,8 +1,5 @@
-import { computeSaveChecksum } from '../save/checksum';
-import {
-  saveSnapshotBodyV2Schema,
-  type SaveSnapshot,
-} from '../save/snapshot';
+import { replaceSaveBody } from '../save/mutate';
+import type { SaveSnapshot } from '../save/snapshot';
 import type { BattleState } from '../battle/types';
 
 /**
@@ -48,10 +45,5 @@ export function syncBattlePartyToSnapshot(
       },
     };
   });
-  const { checksum: _checksum, ...rest } = snapshot;
-  const body = saveSnapshotBodyV2Schema.parse({
-    ...rest,
-    party: { instances },
-  });
-  return { ...body, checksum: computeSaveChecksum(body) };
+  return replaceSaveBody(snapshot, { party: { instances } });
 }

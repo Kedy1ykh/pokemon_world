@@ -1,9 +1,6 @@
-import { computeSaveChecksum } from './checksum';
+import { replaceSaveBody } from './mutate';
 import type { ItemStack } from './sections/bag';
-import {
-  saveSnapshotBodyV2Schema,
-  type SaveSnapshot,
-} from './snapshot';
+import type { SaveSnapshot } from './snapshot';
 
 export type BagConsumeFailure = 'insufficient-items' | 'invalid-quantity';
 
@@ -48,12 +45,7 @@ export function consumeBagItem(
     keyItems: consumePocket(snapshot.bag.keyItems),
     tms: consumePocket(snapshot.bag.tms),
   };
-  const { checksum: _checksum, ...rest } = snapshot;
-  const body = saveSnapshotBodyV2Schema.parse({ ...rest, bag });
-  return {
-    ok: true,
-    snapshot: { ...body, checksum: computeSaveChecksum(body) },
-  };
+  return { ok: true, snapshot: replaceSaveBody(snapshot, { bag }) };
 }
 
 /** One thrown ball is consumed even when the catch fails. */
@@ -63,4 +55,3 @@ export function consumeBall(
 ): BagConsumeResult {
   return consumeBagItem(snapshot, ballId, 1);
 }
-

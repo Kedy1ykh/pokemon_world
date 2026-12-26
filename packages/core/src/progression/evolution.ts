@@ -59,13 +59,8 @@ function bagCount(snapshot: SaveSnapshot, itemId: string): number {
     .reduce((sum, stack) => sum + stack.quantity, 0);
 }
 
-function everstoneSuppresses(
-  instance: PokemonInstance,
-  snapshot: SaveSnapshot,
-): boolean {
-  return (
-    instance.heldItemId === 'everstone' || bagCount(snapshot, 'everstone') > 0
-  );
+function everstoneSuppresses(instance: PokemonInstance): boolean {
+  return instance.heldItemId === 'everstone';
 }
 
 function timePhaseSatisfies(
@@ -172,7 +167,7 @@ function conditionMet(
         instance.evolutionCounters.partySteps >= condition.minimum
       );
     case 'damage-taken': {
-      const battle = context.battle?.damageTaken;
+      const battle = context.battle?.damageTakenByInstance?.[instance.id];
       return (
         battle !== undefined &&
         battle.zoneId === condition.zoneId &&
@@ -183,7 +178,8 @@ function conditionMet(
     case 'critical-hits':
       return (
         condition.inOneBattle === true &&
-        (context.battle?.criticalHitsInOneBattle ?? 0) >= condition.count
+        (context.battle?.criticalHitsByInstance?.[instance.id] ?? 0) >=
+          condition.count
       );
     case 'defeated-species':
       return (
@@ -383,7 +379,7 @@ function offersForParty(
   const offers: EvolutionOffer[] = [];
   for (const instance of snapshot.party.instances) {
     if (filter.level !== undefined && instance.level !== filter.level) continue;
-    if (everstoneSuppresses(instance, snapshot)) continue;
+    if (everstoneSuppresses(instance)) continue;
     const eligible = content.progression.evolutionOutcomes.filter((entry) => {
       if (entry.sourceFormKey !== instance.formKey) return false;
       if (!filter.include(entry)) return false;
@@ -479,7 +475,7 @@ export function computeItemEvolutionOffers(
     (member) => member.id === instanceId,
   );
   if (instance === undefined) return [];
-  if (everstoneSuppresses(instance, snapshot)) return [];
+  if (everstoneSuppresses(instance)) return [];
   const resolvedZone = context.zoneId ?? snapshot.location?.zoneId ?? null;
   const resolvedTime = context.timePhase ?? snapshot.time.phase;
   const instances = allInstances(snapshot);

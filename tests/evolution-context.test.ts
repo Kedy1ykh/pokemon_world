@@ -28,10 +28,15 @@ function battleFor() {
     level: 6,
     evolutionCounters: { recoilDamage: 10, partySteps: 0 },
   });
+  const bench = gameInstance(content, {
+    id: 'bench',
+    speciesId: 'species-c',
+    level: 6,
+  });
   const created = createBattle(
     makeBattleInit({
       kind: 'wild',
-      player: battleSideFromInstances([member], battleContent),
+      player: battleSideFromInstances([member, bench], battleContent),
       opponent: makeSide([
         makeCombatant({
           instanceId: 'opponent-1',
@@ -46,7 +51,7 @@ function battleFor() {
     battleContent,
     constantRng(1),
   );
-  return { content, member, state: created.state };
+  return { content, member, bench, state: created.state };
 }
 
 function outcome(defeated: number): BattleOutcome {
@@ -75,6 +80,8 @@ describe('production evolution battle facts', () => {
     const { state } = battleFor();
     state.player.party[0]!.maxHitTaken = 60;
     state.player.party[0]!.criticalHitsLanded = 3;
+    state.player.party[1]!.maxHitTaken = 49;
+    state.player.party[1]!.criticalHitsLanded = 1;
     expect(
       evolutionBattleFacts(
         state,
@@ -83,16 +90,23 @@ describe('production evolution battle facts', () => {
         'written-stair',
       ),
     ).toEqual({
-      damageTaken: {
-        zoneId: 'wayfarer',
-        site: 'written-stair',
-        amount: 60,
+      damageTakenByInstance: {
+        member: {
+          zoneId: 'wayfarer',
+          site: 'written-stair',
+          amount: 60,
+        },
+        bench: {
+          zoneId: 'wayfarer',
+          site: 'written-stair',
+          amount: 49,
+        },
       },
-      criticalHitsInOneBattle: 3,
+      criticalHitsByInstance: { member: 3, bench: 1 },
       defeatedSpeciesCounts: { 'species-g': 2 },
     });
     expect(evolutionBattleFacts(state, outcome(0), null, null)).toEqual({
-      criticalHitsInOneBattle: 3,
+      criticalHitsByInstance: { member: 3, bench: 1 },
     });
   });
 

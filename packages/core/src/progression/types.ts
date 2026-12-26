@@ -185,12 +185,19 @@ export interface EvolutionOffer {
 }
 
 export interface EvolutionBattleFacts {
-  readonly damageTaken?: {
-    readonly zoneId: string;
-    readonly site: string;
-    readonly amount: number;
-  };
-  readonly criticalHitsInOneBattle?: number;
+  /** Per instance id: the member's largest single hit at the settled site. */
+  readonly damageTakenByInstance?: Readonly<
+    Record<
+      string,
+      {
+        readonly zoneId: string;
+        readonly site: string;
+        readonly amount: number;
+      }
+    >
+  >;
+  /** Per instance id: critical hits that member landed in the settled battle. */
+  readonly criticalHitsByInstance?: Readonly<Record<string, number>>;
   readonly defeatedSpeciesCounts?: Readonly<Record<string, number>>;
 }
 

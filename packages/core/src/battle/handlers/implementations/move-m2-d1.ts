@@ -4,17 +4,13 @@ import {
   moveName,
   restoreFormTypes,
 } from './shared';
-import type { MoveRecord } from '../../../content';
 import { BATTLE_STAT_KEYS } from '../../stages';
 import { TERRAIN_END_MESSAGES } from '../../terrain';
 import type { BattleSideId, BattleStatKey } from '../../types';
 import type { BattleHandlerContext } from '../context';
 import type { MoveImmunityHookEvent } from '../hooks';
 import type { BattleHandlerImplementation } from '../registry';
-import {
-  failMove,
-  moveMakesContact as moveMakesContactShared,
-} from './move-helpers';
+import { failMove, moveMakesContact } from './move-helpers';
 
 /**
  * M2 remaining move handlers for batch move-d1 (issue #106).
@@ -31,18 +27,6 @@ function isAsleepForMoves(
 ): boolean {
   const active = ctx.active(side);
   return active.status === 'slp' || active.abilityId === 'comatose';
-}
-
-function moveMakesContact(
-  ctx: BattleHandlerContext,
-  attackerSide: BattleSideId,
-  move: MoveRecord,
-): boolean {
-  return moveMakesContactShared(
-    ctx.active(attackerSide),
-    move,
-    ctx.currentMove?.modifiers,
-  );
 }
 
 /** Shared stall check and volatile setup for Protect-like moves. */
@@ -111,7 +95,15 @@ export const BATTLE_MOVE_HANDLERS_M2_D1: readonly BattleHandlerImplementation[] 
           if (!protectBlocksMove(ctx, event, false)) return;
           const attackerSide = ctx.opponent(ctx.side);
           if (!isUsable(ctx, attackerSide)) return;
-          if (!moveMakesContact(ctx, attackerSide, event.move)) return;
+          if (
+            !moveMakesContact(
+              ctx.active(attackerSide),
+              event.move,
+              ctx.currentMove?.modifiers,
+            )
+          ) {
+            return;
+          }
           ctx.changeStages(attackerSide, { spe: -1 }, { sourceSide: ctx.side });
         },
       },
@@ -542,7 +534,15 @@ export const BATTLE_MOVE_HANDLERS_M2_D1: readonly BattleHandlerImplementation[] 
           if (!protectBlocksMove(ctx, event)) return;
           const attackerSide = ctx.opponent(ctx.side);
           if (!isUsable(ctx, attackerSide)) return;
-          if (!moveMakesContact(ctx, attackerSide, event.move)) return;
+          if (
+            !moveMakesContact(
+              ctx.active(attackerSide),
+              event.move,
+              ctx.currentMove?.modifiers,
+            )
+          ) {
+            return;
+          }
           const attacker = ctx.active(attackerSide);
           const damage = Math.max(1, Math.floor(attacker.maxHp / 8));
           ctx.message(

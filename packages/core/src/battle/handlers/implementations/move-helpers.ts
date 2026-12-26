@@ -6,13 +6,13 @@ export const FAIL_MESSAGE = 'But it failed!';
 
 /**
  * Whether the active move makes contact with its target. `modifiers.contact`
- * carries ability and item changes (Long Reach, Protective Pads are also read
- * from the combatant so callers that predate modifiers keep working).
+ * carries the move-start changes (Long Reach, Punching Glove); callers pass
+ * the current move's modifiers, and undefined falls back to the move flags.
  */
 export function moveMakesContact(
   source: { readonly heldItemId: string | null },
   move: MoveRecord | undefined,
-  modifiers?: { readonly contact: boolean },
+  modifiers: { readonly contact: boolean } | undefined,
 ): boolean {
   if (move === undefined) return false;
   if (modifiers === undefined) {

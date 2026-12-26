@@ -2,7 +2,8 @@ import {
   byHandlerId,
   hasUsableBench,
   itemName,
-  typeLabel,
+  resistanceBerry,
+  typeBoostItem,
 } from './shared';
 import type { TypeId } from '../../../content';
 import type { BattleHandlerContext } from '../context';
@@ -93,33 +94,6 @@ function withTakeProtection(
 }
 
 /**
- * Type-boosting items multiply damage from their type by Showdown's
- * `chainModify([4915, 4096])`. Plates and type-boost items are passive and
- * stay held.
- */
-function typeBoostItem(
-  handlerId: string,
-  types: readonly TypeId[],
-): BattleHandlerImplementation {
-  return {
-    kind: 'item',
-    handlerId,
-    hooks: {
-      'modify-damage': (context, event) => {
-        if (context.side !== event.current.side) return;
-        const type = event.current.modifiers.type;
-        if (!types.includes(type)) return;
-        event.damage.finalMultiplier *= TYPE_BOOST_MULTIPLIER;
-        context.activateItem(
-          context.side,
-          `The ${itemName(context, handlerId)} boosted the power of ${typeLabel(type)}-type moves!`,
-        );
-      },
-    },
-  };
-}
-
-/**
  * Ogerpon's Cornerstone Mask boosts only attacks made while the holder is in
  * Ogerpon-Cornerstone form (Showdown checks the base species name).
  */
@@ -164,35 +138,7 @@ function moveTypeOverrideItem(
   };
 }
 
-/**
- * Type-resist Berries halve damage from a matching super-effective move and
- * are consumed. A substitute absorbing the hit does not expose the holder.
- */
-function resistanceBerryItem(
-  handlerId: string,
-  moveType: TypeId,
-): BattleHandlerImplementation {
-  return {
-    kind: 'item',
-    handlerId,
-    hooks: {
-      'modify-damage': (context, event) => {
-        if (context.side !== event.current.targetSide) return;
-        if (event.current.hitSubstitute) return;
-        if (event.current.modifiers.type !== moveType) return;
-        if (event.damage.typeEffectiveness <= 1) return;
-        context.activateItem(
-          context.side,
-          `${context.name(context.active(context.side))}'s ${itemName(context, handlerId)} weakened the damage!`,
-        );
-        event.damage.finalMultiplier *= 0.5;
-        context.consumeHeldItem(context.side);
-      },
-    },
-  };
-}
-
-const COLBUR_BERRY = resistanceBerryItem('colbur-berry', 'dark');
+const COLBUR_BERRY = resistanceBerry('colbur-berry', 'dark');
 
 /**
  * Expert Belt boosts super-effective moves by Showdown's 4915/4096 modifier.
@@ -616,13 +562,13 @@ const ITEM_HANDLERS: readonly BattleHandlerImplementation[] = [
   EJECT_BUTTON,
   EJECT_PACK,
   FLOAT_STONE,
-  typeBoostItem('dragon-fang', ['dragon']),
-  typeBoostItem('fairy-feather', ['fairy']),
-  withTakeProtection(typeBoostItem('draco-plate', ['dragon']), ARCEUS),
-  withTakeProtection(typeBoostItem('dread-plate', ['dark']), ARCEUS),
-  withTakeProtection(typeBoostItem('earth-plate', ['ground']), ARCEUS),
-  withTakeProtection(typeBoostItem('fist-plate', ['fighting']), ARCEUS),
-  withTakeProtection(typeBoostItem('flame-plate', ['fire']), ARCEUS),
+  typeBoostItem('dragon-fang', 'dragon'),
+  typeBoostItem('fairy-feather', 'fairy'),
+  withTakeProtection(typeBoostItem('draco-plate', 'dragon'), ARCEUS),
+  withTakeProtection(typeBoostItem('dread-plate', 'dark'), ARCEUS),
+  withTakeProtection(typeBoostItem('earth-plate', 'ground'), ARCEUS),
+  withTakeProtection(typeBoostItem('fist-plate', 'fighting'), ARCEUS),
+  withTakeProtection(typeBoostItem('flame-plate', 'fire'), ARCEUS),
   withTakeProtection(
     ogerponFormBoostItem('cornerstone-mask'),
     OGERPON,

@@ -88,6 +88,8 @@ export interface VolatileCondition {
   traps?: boolean;
   /** Prevents forced switches (Roar, Dragon Tail, ...) while present. */
   blocksForcedSwitch?: boolean;
+  /** Suppresses the holder's Ability while present (Gastro Acid). */
+  suppressesAbility?: boolean;
 }
 
 /** A delayed side-level effect that expires after a number of turns. */
