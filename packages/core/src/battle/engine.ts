@@ -1233,6 +1233,14 @@ class BattleEngine {
       if (active.volatiles.some((volatile) => volatile.traps === true)) {
         return 'trapped';
       }
+      if (
+        this.state.field.fieldEffects.some(
+          (effect) => effect.id === 'fairy-lock',
+        ) &&
+        !active.types.includes('ghost')
+      ) {
+        return 'trapped';
+      }
       if (isCombatantUsable(active)) {
         const trapEvent: CheckTrapHookEvent = {
           hook: 'check-trap',
@@ -4824,6 +4832,15 @@ class BattleEngine {
   private attemptRun(): void {
     if (this.state.kind === 'trainer') return;
     if (this.active('player').volatiles.some((volatile) => volatile.traps === true)) {
+      this.emit({ kind: 'run-failed', message: "Can't escape!" });
+      return;
+    }
+    if (
+      this.state.field.fieldEffects.some(
+        (effect) => effect.id === 'fairy-lock',
+      ) &&
+      !this.active('player').types.includes('ghost')
+    ) {
       this.emit({ kind: 'run-failed', message: "Can't escape!" });
       return;
     }
