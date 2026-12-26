@@ -294,9 +294,10 @@ export const BATTLE_MOVE_HANDLERS_M2_B2: readonly BattleHandlerImplementation[] 
     handlerId: 'heat-crash',
     hooks: {
       'move-effect': (ctx, event) => {
-        const user = ctx.active(ctx.side);
-        const target = ctx.active(event.targetSide);
-        event.modifiers.power = weightPower(user.weightKg, target.weightKg);
+        event.modifiers.power = weightPower(
+          ctx.effectiveWeight(ctx.side),
+          ctx.effectiveWeight(event.targetSide),
+        );
         ctx.dealMoveDamage();
       },
     },
@@ -306,9 +307,10 @@ export const BATTLE_MOVE_HANDLERS_M2_B2: readonly BattleHandlerImplementation[] 
     handlerId: 'heavy-slam',
     hooks: {
       'move-effect': (ctx, event) => {
-        const user = ctx.active(ctx.side);
-        const target = ctx.active(event.targetSide);
-        event.modifiers.power = weightPower(user.weightKg, target.weightKg);
+        event.modifiers.power = weightPower(
+          ctx.effectiveWeight(ctx.side),
+          ctx.effectiveWeight(event.targetSide),
+        );
         ctx.dealMoveDamage();
       },
     },
