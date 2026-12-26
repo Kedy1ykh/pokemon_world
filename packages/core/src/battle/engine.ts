@@ -744,7 +744,13 @@ class BattleEngine {
     if (options.volatile !== false) {
       for (const volatile of [...combatant.volatiles]) {
         if (volatile.handlerId === undefined) continue;
-        this.runHandler(side, 'move', volatile.handlerId, hook, event);
+        this.runHandler(
+          side,
+          volatile.handlerKind ?? 'move',
+          volatile.handlerId,
+          hook,
+          event,
+        );
       }
     }
     if (options.sideEffects === true) {
@@ -3836,10 +3842,14 @@ class BattleEngine {
         continue;
       }
       if (volatile.handlerId === undefined) continue;
-      const implementation = this.handlers.get('move', volatile.handlerId);
+      const volatileKind = volatile.handlerKind ?? 'move';
+      const implementation = this.handlers.get(
+        volatileKind,
+        volatile.handlerId,
+      );
       if (implementation === undefined) {
         this.reportMissingHandler(
-          'move',
+          volatileKind,
           volatile.handlerId,
           'volatile-turn-end',
           side,

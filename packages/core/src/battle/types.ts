@@ -70,6 +70,8 @@ export interface VolatileCondition {
   id: string;
   /** Move handler that owns persistent hook behavior for this condition. */
   handlerId?: string;
+  /** Handler family that owns the condition; defaults to a move handler. */
+  handlerKind?: HandlerKind;
   turnsRemaining?: number;
   /** Small numeric payload (substitute HP, toxic counter, ...). */
   data?: number;
