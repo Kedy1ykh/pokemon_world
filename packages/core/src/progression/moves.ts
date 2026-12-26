@@ -1,5 +1,8 @@
 import { startingMoveIds } from '../save/starter';
-import type { LearnsetEntry } from '../content/records/learnsets';
+import type {
+  LearnsetEntry,
+  LearnsetMethodId,
+} from '../content/records/learnsets';
 import type {
   PokemonInstance,
   PokemonMoveSlot,
@@ -64,6 +67,25 @@ export function learnsetForInstance(
     return form.femaleLearnsetEntries;
   }
   return form.learnsetEntries;
+}
+
+/**
+ * Whether the form's resolved learnset lists the move under one method. TM
+ * legality reads the `machine` method, while the Move Reminder reads every
+ * non-machine method, so both follow the current form after a form change.
+ */
+export function formLearnsetAllowsMove(
+  form: ProgressionFormFacts,
+  gender: PokemonInstance['gender'],
+  moveId: string,
+  method: LearnsetMethodId,
+): boolean {
+  return learnsetForInstance(form, gender).some(
+    (entry) =>
+      entry.moveId === moveId &&
+      entry.methods[method] !== undefined &&
+      entry.methods[method] !== false,
+  );
 }
 
 /** Level-up moves newly offered at exactly this level, in learnset order. */

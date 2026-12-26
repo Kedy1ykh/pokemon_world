@@ -1555,6 +1555,7 @@ export function handleAppCommand(
         ...(command.forgetMoveId === undefined
           ? {}
           : { forgetMoveId: command.forgetMoveId }),
+        ...(command.formKey === undefined ? {} : { formKey: command.formKey }),
       };
       let result: ReturnType<typeof useItemOnParty>;
       try {
@@ -1569,14 +1570,18 @@ export function handleAppCommand(
       }
       if (!result.ok) return menuFailure(state, 'error.item-use-failed');
       const effect = fieldItemEffect(command.itemId);
-      return {
-        state: withMenuSnapshot(
-          state,
-          result.snapshot,
-          effect?.kind === 'teach-move'
+      const before = findInstance(state.save!, command.instanceId);
+      const after = findInstance(result.snapshot, command.instanceId);
+      const notice =
+        before !== null &&
+        after !== null &&
+        before.formKey !== after.formKey
+          ? 'notice.form-changed'
+          : effect?.kind === 'teach-move'
             ? 'notice.move-learned'
-            : 'notice.item-used',
-        ),
+            : 'notice.item-used';
+      return {
+        state: withMenuSnapshot(state, result.snapshot, notice),
         effects: [],
       };
     }

@@ -7,6 +7,7 @@ import type {
 } from '../../content';
 import type {
   BattleCatchContext,
+  BattleOutcomeKind,
   BattleSideId,
   BattleStatKey,
   BattleStatusId,
@@ -41,16 +42,19 @@ export const BATTLE_HOOK_NAMES = [
   'modify-accuracy',
   'modify-crit',
   'modify-speed',
+  'modify-weight',
   'modify-priority',
   'move-immunity',
   'before-damage',
   'after-damage',
   'check-status',
   'check-status-immunity',
+  'check-heal',
   'after-status',
   'check-volatile',
   'stat-stage',
   'after-stat-stage',
+  'after-stat-stage-observed',
   'modify-multi-hit',
   'modify-secondary-chance',
   'block-secondary',
@@ -71,6 +75,8 @@ export const BATTLE_HOOK_NAMES = [
   'check-item',
   'flinch',
   'after-faint',
+  'check-drag-out',
+  'after-battle',
 ] as const;
 export type BattleHookName = (typeof BATTLE_HOOK_NAMES)[number];
 
@@ -79,10 +85,14 @@ export interface MoveModifiers {
   accuracy: number | null;
   type: TypeId;
   category: MoveCategory;
+  /** True when the move makes contact after ability/item modifications. */
+  contact: boolean;
   priority: number;
   critStage: number;
   ignoreAccuracy: boolean;
   ignoreTypeImmunity: boolean;
+  /** Bypass Substitute and the target-side blocking that comes with it. */
+  ignoreSubstitute: boolean;
   /** Status moves ignore type immunity by default; set to respect it. */
   respectTypeImmunity: boolean;
   /** Override which defensive stat the damage formula reads. */
@@ -133,6 +143,8 @@ export interface MoveExecutionFlags {
   calledOtherMove: boolean;
   /** Aura Break reverses any aura bonus for this move. */
   auraBroken: boolean;
+  /** Infiltrator: the move bypasses Substitute and side protection. */
+  infiltrates: boolean;
 }
 
 export function createMoveExecutionFlags(): MoveExecutionFlags {
@@ -153,6 +165,7 @@ export function createMoveExecutionFlags(): MoveExecutionFlags {
     missed: false,
     calledOtherMove: false,
     auraBroken: false,
+    infiltrates: false,
   };
 }
 
@@ -366,6 +379,18 @@ export interface ModifySpeedHookEvent {
   speed: number;
 }
 
+/**
+ * Weight as read by weight-based moves (Grass Knot, Low Kick, ...). Handlers
+ * such as Light Metal modify it without rewiring the combatant's base weight,
+ * so Autotomize and switching keep their own accounting.
+ */
+export interface ModifyWeightHookEvent {
+  readonly hook: 'modify-weight';
+  readonly side: BattleSideId;
+  readonly combatant: Combatant;
+  weightKg: number;
+}
+
 export interface ModifyPriorityHookEvent {
   readonly hook: 'modify-priority';
   readonly side: BattleSideId;
@@ -445,6 +470,19 @@ export interface AfterStatusHookEvent {
   readonly target: Combatant;
 }
 
+/**
+ * Target-side gate on HP recovery. Heal Block and similar effects block all
+ * healing for the active combatant while they last.
+ */
+export interface CheckHealHookEvent {
+  readonly hook: 'check-heal';
+  readonly side: BattleSideId;
+  readonly target: Combatant;
+  readonly amount: number;
+  readonly source: HealSource;
+  blocked: boolean;
+}
+
 export interface CheckVolatileHookEvent {
   readonly hook: 'check-volatile';
   readonly side: BattleSideId;
@@ -472,6 +510,25 @@ export interface AfterStatStageHookEvent {
   readonly stat: BattleStatKey;
   readonly delta: number;
   readonly stage: number;
+}
+
+/**
+ * The opposing side's view of a stat-stage change after it has been applied.
+ * Opportunist copies the foe's positive boosts through it; it is separate from
+ * `after-stat-stage`, which stays on the combatant whose stage changed.
+ */
+export interface AfterStatStageObservedHookEvent {
+  readonly hook: 'after-stat-stage-observed';
+  /** Side whose ability is observing (the opposite of `targetSide`). */
+  readonly side: BattleSideId;
+  /** Side whose combatant's stat stage changed. */
+  readonly targetSide: BattleSideId;
+  readonly target: Combatant;
+  readonly stat: BattleStatKey;
+  readonly delta: number;
+  readonly stage: number;
+  /** Stable id of the causing effect, when known. */
+  readonly effectId?: string;
 }
 
 export interface ModifyMultiHitHookEvent extends MoveHookBase {
@@ -535,6 +592,12 @@ export interface FaintHookEvent {
   readonly hook: 'faint';
   readonly side: BattleSideId;
   readonly combatant: Combatant;
+  /** The damage instance that caused the faint. */
+  readonly source: DamageSource;
+  readonly sourceSide?: BattleSideId;
+  readonly move?: MoveRecord;
+  /** Actual HP lost to the fatal damage instance. */
+  readonly amount: number;
 }
 
 /**
@@ -550,6 +613,29 @@ export interface AfterFaintHookEvent {
   readonly target: Combatant;
   readonly source: DamageSource;
   readonly move?: MoveRecord;
+}
+
+/**
+ * Checks whether the holder can be forced out (Roar, Dragon Tail, Red Card,
+ * Emergency Exit-style effects). Guard Dog and Suction Cups block it.
+ */
+export interface CheckDragOutHookEvent {
+  readonly hook: 'check-drag-out';
+  readonly side: BattleSideId;
+  readonly combatant: Combatant;
+  blocked: boolean;
+}
+
+/**
+ * Runs for every usable party member when the battle outcome is settled, so
+ * out-of-battle abilities such as Honey Gather can resolve.
+ */
+export interface AfterBattleHookEvent {
+  readonly hook: 'after-battle';
+  readonly side: BattleSideId;
+  readonly combatant: Combatant;
+  readonly partyIndex: number;
+  readonly outcome: BattleOutcomeKind;
 }
 
 export interface BallThrowHookEvent {
@@ -708,16 +794,19 @@ export type BattleHookEvent =
   | ModifyAccuracyHookEvent
   | ModifyCritHookEvent
   | ModifySpeedHookEvent
+  | ModifyWeightHookEvent
   | ModifyPriorityHookEvent
   | MoveImmunityHookEvent
   | BeforeDamageHookEvent
   | AfterDamageHookEvent
   | CheckStatusHookEvent
   | CheckStatusImmunityHookEvent
+  | CheckHealHookEvent
   | AfterStatusHookEvent
   | CheckVolatileHookEvent
   | StatStageHookEvent
   | AfterStatStageHookEvent
+  | AfterStatStageObservedHookEvent
   | ModifyMultiHitHookEvent
   | ModifySecondaryChanceHookEvent
   | BlockSecondaryHookEvent
@@ -737,7 +826,9 @@ export type BattleHookEvent =
   | AfterItemConsumedHookEvent
   | CheckItemHookEvent
   | FlinchHookEvent
-  | AfterFaintHookEvent;
+  | AfterFaintHookEvent
+  | CheckDragOutHookEvent
+  | AfterBattleHookEvent;
 
 export type HookEventFor<K extends BattleHookName> = Extract<
   BattleHookEvent,

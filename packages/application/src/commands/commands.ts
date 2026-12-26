@@ -108,6 +108,8 @@ export type AppCommand =
       readonly moveId?: string;
       /** The known move replaced when a TM target already has four moves. */
       readonly forgetMoveId?: string;
+      /** Target form for a reusable form-change item. */
+      readonly formKey?: string;
     }
   /** Give one Bag item to an owned Pokémon. */
   | {

@@ -187,6 +187,12 @@ export interface BattleHandlerContext {
     },
   ): void;
   forceTargetSwitch(): void;
+  /**
+   * Requests that `side` leave the field. During a move this becomes the
+   * move's self-switch or forced-target-switch; after residual damage it is
+   * resolved at the next turn boundary.
+   */
+  requestSwitchOut(side: BattleSideId): void;
   suppressTargetAbility(): void;
 
   /** Locks the active combatant into a multi-turn move for future turns. */
@@ -210,10 +216,20 @@ export interface BattleHandlerContext {
   activateItem(side: BattleSideId, message: string): void;
   grounded(side: BattleSideId): boolean;
   /**
+   * Rolls the current move's accuracy again through the engine's normal
+   * accuracy pipeline. Multi-accuracy moves (Population Bomb) use it for
+   * every hit after the first.
+   */
+  rollAccuracy(): boolean;
+  /**
    * Field weather that currently has mechanical effect. Air Lock and Cloud
    * Nine suppress it without clearing the weather or stopping its duration.
    */
   effectiveWeather(): BattleWeather | null;
   typeEffectiveness(moveType: TypeId, targetSide: BattleSideId): number;
   effectiveSpeed(side: BattleSideId): number;
+  /** Weight after ability and item modifiers such as Heavy Metal. */
+  effectiveWeight(side: BattleSideId): number;
+  /** True when the active combatant has this ability and it is not suppressed. */
+  hasAbility(side: BattleSideId, abilityId: string): boolean;
 }

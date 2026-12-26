@@ -12,8 +12,21 @@ export {
 } from './stats';
 export {
   canLearnMoveByMachine,
+} from './moves';
+export {
+  changeInstanceForm,
+  formChangeItemIds,
+  formChangeOptions,
+  formChangeTargetsForItem,
+  isFormChangeItem,
+  type FormChangeFailure,
+  type FormChangeOption,
+  type FormChangeResult,
+} from './form-change';
+export {
   defaultMoveSlotsForLevel,
   forgetMove,
+  formLearnsetAllowsMove,
   instanceDisplayName,
   learnsetForInstance,
   machineMoveIds,

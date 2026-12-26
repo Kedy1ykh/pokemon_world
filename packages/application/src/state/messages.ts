@@ -41,6 +41,7 @@ export const APP_MESSAGE_CODES = [
   'error.pin-unavailable',
   'error.no-healing-point',
   'notice.item-used',
+  'notice.form-changed',
   'notice.item-given',
   'notice.item-taken',
   'notice.item-tossed',

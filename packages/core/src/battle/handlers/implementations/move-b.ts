@@ -541,8 +541,7 @@ const MOVE_HANDLERS_B: readonly BattleHandlerImplementation[] = [
     handlerId: 'low-kick',
     hooks: {
       'move-effect': (ctx, event) => {
-        const target = ctx.active(event.targetSide);
-        const weight = target.weightKg;
+        const weight = ctx.effectiveWeight(event.targetSide);
         const power =
           weight >= 200
             ? 120
@@ -1101,14 +1100,16 @@ const MOVE_HANDLERS_B: readonly BattleHandlerImplementation[] = [
           `${ctx.side === 'player' ? 'Your team' : 'The opposing team'} became cloaked in a mystical veil!`,
         );
       },
-      'check-status': (_ctx, event) => {
+      'check-status': (ctx, event) => {
+        if (ctx.flags?.infiltrates === true) return;
         if (event.status === undefined) return;
         if (event.sourceMoveId === 'yawn') return;
         if (event.sourceSide === undefined) return;
         if (event.sourceSide === event.side) return;
         event.blocked = true;
       },
-      'check-volatile': (_ctx, event) => {
+      'check-volatile': (ctx, event) => {
+        if (ctx.flags?.infiltrates === true) return;
         if (event.volatile.id !== 'confusion' && event.volatile.id !== 'yawn') {
           return;
         }
