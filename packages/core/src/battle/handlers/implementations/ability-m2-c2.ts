@@ -1,7 +1,8 @@
 import {
-  isUsable,
   abilityTitle,
   announce,
+  crossesHalf,
+  isUsable,
 } from './shared';
 import type { MoveRecord } from '../../../content';
 import { CANNOT_BE_SUPPRESSED_ABILITY_IDS } from '../../ability-suppression';
@@ -88,13 +89,6 @@ const FAIL_SKILL_SWAP_ABILITY_IDS: ReadonlySet<string> = new Set([
   'zen-mode',
   'zero-to-hero',
 ]);
-
-/** Half-trigger predicate: crossed from above half to at or below half. */
-function crossesHalf(amount: number, remainingHp: number, maxHp: number): boolean {
-  if (remainingHp <= 0) return false;
-  if (remainingHp * 2 > maxHp) return false;
-  return (remainingHp + amount) * 2 > maxHp;
-}
 
 function defenseStatFor(
   modifiers: {

@@ -166,19 +166,21 @@ export default defineConfig({
   // text measurement offsets) are left untouched.
   define: {
     global: 'globalThis',
+    // Both shipped Phaser games configure `audio: { noAudio: true }`, and the
+    // WebGL debug bridge is never enabled in production. Phaser's build flags
+    // are `typeof` checks; leaving them undefined makes `typeof` return the
+    // truthy string "undefined", so state them explicitly the way Phaser's own
+    // production bundle does.
+    'typeof FEATURE_SOUND': 'false',
+    'typeof WEBGL_DEBUG': 'false',
   },
   build: {
     target: 'es2022',
-    rolldownOptions: {
-      // The app's records are plain objects and its class getters are pure.
-      // Treating unused property reads/writes as side-effect-free lets
-      // Rolldown drop unreachable library code (notably unused Phaser and Zod
-      // helpers) without changing runtime behavior.
-      treeshake: {
-        propertyReadSideEffects: false,
-        propertyWriteSideEffects: false,
-      },
-    },
+    // Property tree-shake flags are deliberately absent. With
+    // `propertyWriteSideEffects: false`, Rolldown drops Phaser's
+    // `Geom.Triangle` and both Phaser scenes throw on construction
+    // ("Triangle is not a constructor"); `propertyReadSideEffects: false`
+    // breaks the production React boot.
     sourcemap: false,
     reportCompressedSize: false,
   },

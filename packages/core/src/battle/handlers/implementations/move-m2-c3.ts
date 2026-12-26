@@ -1,25 +1,15 @@
 import {
+  dealFixedDamage,
   isUsable,
+  PROTECT_VOLATILE_IDS,
+  semiInvulnerableCharge,
+  semiInvulnerableImmunity,
 } from './shared';
 import { statStageMultiplier } from '../../stages';
 import type { Combatant, BattleSideId } from '../../types';
 import type { BattleHandlerContext } from '../context';
-import type { MoveImmunityHookEvent } from '../hooks';
 import type { BattleHandlerImplementation } from '../registry';
 import { confuseTarget, failMove } from './move-helpers';
-
-function dealFixedDamage(
-  ctx: BattleHandlerContext,
-  targetSide: BattleSideId,
-  amount: number,
-  moveId: string,
-): void {
-  ctx.applyDamage(targetSide, amount, {
-    source: 'move',
-    sourceSide: ctx.side,
-    moveId,
-  });
-}
 
 function applySecondaryStatus(
   ctx: BattleHandlerContext,
@@ -84,38 +74,6 @@ function rechargeMove(moveId: string): BattleHandlerImplementation {
   };
 }
 
-function semiInvulnerableCharge(
-  ctx: BattleHandlerContext,
-  moveId: string,
-  prepareMessage: string,
-): void {
-  const applied = ctx.setVolatile(ctx.side, {
-    id: 'semi-invulnerable',
-    handlerId: moveId,
-    sourceSide: ctx.side,
-    sourceMoveId: moveId,
-  });
-  if (!applied) {
-    failMove(ctx);
-    return;
-  }
-  ctx.setMoveLock(moveId, 1);
-  ctx.message(`${ctx.name(ctx.active(ctx.side))} ${prepareMessage}`);
-}
-
-function semiInvulnerableImmunity(
-  ctx: BattleHandlerContext,
-  event: MoveImmunityHookEvent,
-): void {
-  if (ctx.currentMove === null || ctx.currentMove.targetSide !== ctx.side) {
-    return;
-  }
-  if (event.miss === true || event.immune) return;
-  if (ctx.getVolatile(ctx.side, 'semi-invulnerable') === undefined) return;
-  event.miss = true;
-  event.message = `${ctx.name(ctx.active(ctx.side))} avoided the attack!`;
-}
-
 function stageAdjustedStat(
   combatant: Combatant,
   stat: 'atk' | 'def' | 'spa' | 'spd',
@@ -125,16 +83,6 @@ function stageAdjustedStat(
       statStageMultiplier(combatant.statStages[stat]),
   );
 }
-
-const PROTECT_VOLATILE_IDS = [
-  'baneful-bunker',
-  'burning-bulwark',
-  'kings-shield',
-  'obstruct',
-  'protect',
-  'silk-trap',
-  'spiky-shield',
-] as const;
 
 /**
  * Role Play copies the target's Ability. Showdown refuses abilities marked
@@ -632,7 +580,7 @@ export const BATTLE_MOVE_HANDLERS_M2_C3: readonly BattleHandlerImplementation[] 
           ctx.dealMoveDamage();
           return;
         }
-        semiInvulnerableCharge(ctx, 'shadow-force', 'vanished instantly!');
+        semiInvulnerableCharge(ctx, 'shadow-force', 'vanished instantly!', true);
       },
       'move-immunity': (ctx, event) => {
         semiInvulnerableImmunity(ctx, event);

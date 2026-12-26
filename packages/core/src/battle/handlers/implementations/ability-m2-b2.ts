@@ -1,8 +1,9 @@
 import {
-  isUsable,
   abilityTitle,
   announce,
   blocksPriorityMove,
+  isUsable,
+  MEMORY_TYPES,
 } from './shared';
 import type { TypeId } from '../../../content';
 import type { Combatant } from '../../types';
@@ -35,28 +36,6 @@ const CRASH_DAMAGE_MOVE_IDS: ReadonlySet<string> = new Set([
 /** The three Paradox "best stat" boosts use this fixed tie-break order. */
 const PARADOX_BEST_STAT_ORDER = ['atk', 'def', 'spa', 'spd', 'spe'] as const;
 type ParadoxBestStat = (typeof PARADOX_BEST_STAT_ORDER)[number];
-
-/** Memory items that RKS System maps to a type. */
-const MEMORY_TYPES: Readonly<Record<string, TypeId>> = {
-  'bug-memory': 'bug',
-  'dark-memory': 'dark',
-  'dragon-memory': 'dragon',
-  'electric-memory': 'electric',
-  'fairy-memory': 'fairy',
-  'fighting-memory': 'fighting',
-  'fire-memory': 'fire',
-  'flying-memory': 'flying',
-  'ghost-memory': 'ghost',
-  'grass-memory': 'grass',
-  'ground-memory': 'ground',
-  'ice-memory': 'ice',
-  'normal-memory': 'normal',
-  'poison-memory': 'poison',
-  'psychic-memory': 'psychic',
-  'rock-memory': 'rock',
-  'steel-memory': 'steel',
-  'water-memory': 'water',
-};
 
 /** Type-resist Berries that Ripen weakens a second time. */
 const RESIST_BERRY_TYPES: Readonly<Record<string, TypeId>> = {

@@ -1,5 +1,7 @@
 import {
+  hasUsableBench,
   isUsable,
+  OHKO_MOVE_IDS,
   targetIsUsingDamagingMove,
 } from './shared';
 import { typeEffectiveness } from '../../damage';
@@ -9,14 +11,6 @@ import type { BattleHandlerContext } from '../context';
 import type { BattleHandlerImplementation } from '../registry';
 import { applyBerryEatEffect } from './move-b';
 import { confuseTarget, failMove } from './move-helpers';
-
-function canSwitchOut(ctx: BattleHandlerContext, side: BattleSideId): boolean {
-  const sideState = ctx.state[side];
-  return sideState.party.some(
-    (member, index) =>
-      index !== sideState.activeIndex && !member.fainted && member.hp > 0,
-  );
-}
 
 /**
  * Showdown's Sucker Punch/Thunderclap gate: the target must still be queued
@@ -29,13 +23,6 @@ const GROUND_HAZARDS = [
   'toxic-spikes',
   'sticky-web',
 ] as const;
-
-const OHKO_MOVE_IDS: ReadonlySet<string> = new Set([
-  'fissure',
-  'guillotine',
-  'horn-drill',
-  'sheer-cold',
-]);
 
 const TELEKINESIS_IMMUNE_SPECIES: ReadonlySet<string> = new Set([
   'diglett',
@@ -402,7 +389,7 @@ export const BATTLE_MOVE_HANDLERS_M2_D2: readonly BattleHandlerImplementation[] 
     handlerId: 'teleport',
     hooks: {
       'move-effect': (ctx) => {
-        if (!canSwitchOut(ctx, ctx.side)) {
+        if (!hasUsableBench(ctx, ctx.side)) {
           failMove(ctx);
           return;
         }

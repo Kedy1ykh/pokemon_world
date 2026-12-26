@@ -1,10 +1,11 @@
 import {
   byHandlerId,
   itemName,
+  memoryItem,
   resistanceBerry,
+  TYPE_BOOST_MULTIPLIER,
   typeBoostItem,
 } from './shared';
-import type { TypeId } from '../../../content';
 import type { BattleHandlerContext } from '../context';
 import type { BattleHandlerImplementation } from '../registry';
 import { confuseTarget } from './move-helpers';
@@ -17,7 +18,6 @@ import { confuseTarget } from './move-helpers';
  * reaction Berries, and the generic held-item utility effects.
  */
 
-const MIRACLE_SEED_MULTIPLIER = 4915 / 4096;
 const LIFE_ORB_MULTIPLIER = 5324 / 4096;
 
 function giratinaBoostItem(handlerId: string): BattleHandlerImplementation {
@@ -30,7 +30,7 @@ function giratinaBoostItem(handlerId: string): BattleHandlerImplementation {
         if (event.attacker.speciesId !== 'giratina') return;
         const type = event.current.modifiers.type;
         if (type !== 'ghost' && type !== 'dragon') return;
-        event.damage.finalMultiplier *= MIRACLE_SEED_MULTIPLIER;
+        event.damage.finalMultiplier *= TYPE_BOOST_MULTIPLIER;
         context.activateItem(
           context.side,
           `The ${itemName(context, handlerId)} boosted Giratina's Ghost- and Dragon-type moves!`,
@@ -437,7 +437,7 @@ const HEARTHFLAME_MASK: BattleHandlerImplementation = {
     'modify-damage': (context, event) => {
       if (event.side !== event.current.side) return;
       if (event.attacker.formKey !== 'ogerpon-hearthflame-mask') return;
-      event.damage.finalMultiplier *= MIRACLE_SEED_MULTIPLIER;
+      event.damage.finalMultiplier *= TYPE_BOOST_MULTIPLIER;
       context.activateItem(
         context.side,
         `The ${itemName(context, 'hearthflame-mask')} boosted Ogerpon's moves!`,
@@ -445,28 +445,6 @@ const HEARTHFLAME_MASK: BattleHandlerImplementation = {
     },
   },
 };
-
-/**
- * The Memories change Multi-Attack's type (and would key Silvally's form).
- * Multi-Attack's Showdown onModifyType reads the held Memory; the engine
- * exposes the same point as the move-start modifiers.
- */
-function memoryItem(
-  handlerId: string,
-  moveType: TypeId,
-): BattleHandlerImplementation {
-  return {
-    kind: 'item',
-    handlerId,
-    hooks: {
-      'move-start': (_context, event) => {
-        if (event.side !== event.current.side) return;
-        if (event.move.id !== 'multi-attack') return;
-        event.modifiers.type = moveType;
-      },
-    },
-  };
-}
 
 const GHOST_MEMORY = memoryItem('ghost-memory', 'ghost');
 const GRASS_MEMORY = memoryItem('grass-memory', 'grass');

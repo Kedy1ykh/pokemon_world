@@ -1,7 +1,9 @@
 import {
   announce,
   applyAuraBoost,
+  crossesHalf,
   isUsable,
+  TRANSFORM_CRIT_VOLATILES,
 } from './shared';
 import { STRUGGLE_MOVE_ID, moveTargetsOpponentActive } from '../../move-utils';
 import { BATTLE_STAT_KEYS } from '../../stages';
@@ -24,24 +26,6 @@ const GALVANIZE_DOES_NOT_CHANGE: ReadonlySet<string> = new Set([
   'terrain-pulse',
   'weather-ball',
 ]);
-
-/** Attack-stage/volatile snapshots copied by Transform. */
-const TRANSFORM_CRIT_VOLATILES: readonly string[] = [
-  'focus-energy',
-  'dragon-cheer',
-  'laser-focus',
-];
-
-/** Half-trigger predicate: was above half before this damage, at/below after. */
-function crossesHalf(
-  amount: number,
-  remainingHp: number,
-  maxHp: number,
-): boolean {
-  if (remainingHp <= 0) return false;
-  if (remainingHp * 2 > maxHp) return false;
-  return (remainingHp + amount) * 2 > maxHp;
-}
 
 /** Applies an aura's power modifier once per damage calculation. */
 function blocksStatDrops(

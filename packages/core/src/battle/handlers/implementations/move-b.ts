@@ -1,5 +1,8 @@
 import {
   byHandlerId,
+  changeAbility,
+  dealFixedDamage,
+  hasUsableBench,
   hasTrappingVolatile,
   hasVolatile,
   immuneMove,
@@ -24,10 +27,6 @@ function sideStateFor(
   side: BattleSideId,
 ): BattleHandlerContext['state']['player'] {
   return side === 'player' ? ctx.state.player : ctx.state.opponent;
-}
-
-function moveIdOf(ctx: BattleHandlerContext): string | undefined {
-  return ctx.currentMove?.move.id;
 }
 
 function markSecondary(ctx: BattleHandlerContext): void {
@@ -347,19 +346,6 @@ function handleLockedMoveConfusion(
   }
 }
 
-function dealFixedDamage(
-  ctx: BattleHandlerContext,
-  targetSide: BattleSideId,
-  amount: number,
-): void {
-  const moveId = moveIdOf(ctx);
-  ctx.applyDamage(targetSide, amount, {
-    source: 'move',
-    sourceSide: ctx.side,
-    ...(moveId === undefined ? {} : { moveId }),
-  });
-}
-
 function targetSharesType(
   ctx: BattleHandlerContext,
   targetSide: BattleSideId,
@@ -367,27 +353,6 @@ function targetSharesType(
   const userTypes = ctx.active(ctx.side).types;
   const targetTypes = ctx.active(targetSide).types;
   return userTypes.some((type) => targetTypes.includes(type));
-}
-
-function canSwitchOut(ctx: BattleHandlerContext, side: BattleSideId): boolean {
-  const sideState = sideStateFor(ctx, side);
-  if (sideState.party.length < 2) return false;
-  return sideState.party.some(
-    (member, index) =>
-      index !== sideState.activeIndex && !member.fainted && member.hp > 0,
-  );
-}
-
-function changeAbility(
-  ctx: BattleHandlerContext,
-  side: BattleSideId,
-  abilityId: string,
-): boolean {
-  const target = ctx.active(side);
-  if (target.abilityId === abilityId) return false;
-  if (!ctx.canChangeAbility(side, abilityId)) return false;
-  target.abilityId = abilityId;
-  return true;
 }
 
 function swapHeldItems(
@@ -1088,7 +1053,7 @@ const MOVE_HANDLERS_B: readonly BattleHandlerImplementation[] = [
     hooks: {
       'move-effect': (ctx) => {
         const user = ctx.active(ctx.side);
-        if (!canSwitchOut(ctx, ctx.side)) {
+        if (!hasUsableBench(ctx, ctx.side)) {
           failMove(ctx);
           return;
         }

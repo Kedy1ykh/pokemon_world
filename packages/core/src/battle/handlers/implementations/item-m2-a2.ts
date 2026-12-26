@@ -2,10 +2,11 @@ import {
   byHandlerId,
   hasUsableBench,
   itemName,
+  moveTypeOverrideItem,
   resistanceBerry,
+  TYPE_BOOST_MULTIPLIER,
   typeBoostItem,
 } from './shared';
-import type { TypeId } from '../../../content';
 import type { BattleHandlerContext } from '../context';
 import type { BattleHandlerImplementation } from '../registry';
 import type { BattleSideId } from '../../types';
@@ -18,9 +19,6 @@ import { confuseTarget } from './move-helpers';
  * handlers only subscribe to the engine's trigger points and use the handler
  * context to mutate the battle.
  */
-
-/** Showdown `chainModify([4915, 4096])`: ~1.2x item modifiers. */
-const TYPE_BOOST_MULTIPLIER = 4915 / 4096;
 
 const ARCEUS_DEX_NUMBER = 493;
 const SILVALLY_DEX_NUMBER = 773;
@@ -110,29 +108,6 @@ function ogerponFormBoostItem(handlerId: string): BattleHandlerImplementation {
           context.side,
           `The ${itemName(context, handlerId)} boosted Ogerpon's moves!`,
         );
-      },
-    },
-  };
-}
-
-/**
- * Memories change Multi-Attack's type and Drives change Techno Blast's type.
- * The engine exposes the Showdown `onModifyType` point as move-start
- * modifiers.
- */
-function moveTypeOverrideItem(
-  handlerId: string,
-  moveId: string,
-  type: TypeId,
-): BattleHandlerImplementation {
-  return {
-    kind: 'item',
-    handlerId,
-    hooks: {
-      'move-start': (context, event) => {
-        if (context.side !== event.current.side) return;
-        if (event.move.id !== moveId) return;
-        event.modifiers.type = type;
       },
     },
   };

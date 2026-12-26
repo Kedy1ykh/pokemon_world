@@ -1,8 +1,10 @@
 import {
-  abilityTitle,
+  announce,
   isAttacker,
   isDefender,
   isUsable,
+  MAGIC_BOUNCE_MARKER,
+  OHKO_MOVE_IDS,
   typeDisplay,
 } from './shared';
 import type { MoveRecord } from '../../../content';
@@ -22,13 +24,6 @@ import { moveMakesContact } from './move-helpers';
  * every handler by `(kind:'ability', handlerId)` at the #75 hook points; this
  * file only mutates the battle draft through the handler context.
  */
-
-const OHKO_MOVE_IDS: ReadonlySet<string> = new Set([
-  'fissure',
-  'guillotine',
-  'horn-drill',
-  'sheer-cold',
-]);
 
 const MOVES_NORMALIZE_DOES_NOT_CHANGE: ReadonlySet<string> = new Set([
   'hidden-power',
@@ -69,22 +64,6 @@ const AROMA_VEIL_VOLATILES: ReadonlySet<string> = new Set([
   'taunt',
   'torment',
 ]);
-
-/** Internal marker used to stop a reflected move from bouncing twice. */
-const MAGIC_BOUNCE_MARKER = 'magic-bounce-reflecting';
-
-/** Emits the authored activation line naming the active ability. */
-function announce(
-  context: BattleHandlerContext,
-  message?: string,
-  side: BattleSideId = context.side,
-): void {
-  const active = context.active(side);
-  context.activateAbility(
-    side,
-    message ?? `${context.name(active)}'s ${abilityTitle(context, side)}!`,
-  );
-}
 
 function isBerryItem(itemId: string): boolean {
   return itemId.endsWith('-berry');
