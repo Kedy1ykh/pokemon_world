@@ -6,7 +6,10 @@ import type { BattleSideId, BattleStatKey } from '../../types';
 import type { BattleHandlerContext } from '../context';
 import type { MoveImmunityHookEvent } from '../hooks';
 import type { BattleHandlerImplementation } from '../registry';
-import { failMove } from './move-helpers';
+import {
+  failMove,
+  moveMakesContact as moveMakesContactShared,
+} from './move-helpers';
 
 /**
  * M2 remaining move handlers for batch move-d1 (issue #106).
@@ -52,8 +55,11 @@ function moveMakesContact(
   attackerSide: BattleSideId,
   move: MoveRecord,
 ): boolean {
-  if (!move.flags.includes('contact')) return false;
-  return ctx.active(attackerSide).heldItemId !== 'protective-pads';
+  return moveMakesContactShared(
+    ctx.active(attackerSide),
+    move,
+    ctx.currentMove?.modifiers,
+  );
 }
 
 /** Shared stall check and volatile setup for Protect-like moves. */

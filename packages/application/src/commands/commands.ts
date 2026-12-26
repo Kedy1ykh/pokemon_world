@@ -105,6 +105,8 @@ export type AppCommand =
       readonly itemId: string;
       readonly instanceId: string;
       readonly moveId?: string;
+      /** Target form for a reusable form-change item. */
+      readonly formKey?: string;
     }
   /** Give one Bag item to an owned Pokémon. */
   | {

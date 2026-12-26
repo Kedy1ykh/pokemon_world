@@ -194,7 +194,7 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
     handlerId: 'grass-knot',
     hooks: {
       'move-effect': (ctx, event) => {
-        const weight = ctx.active(ctx.opponent(ctx.side)).weightKg;
+        const weight = ctx.effectiveWeight(ctx.opponent(ctx.side));
         event.modifiers.power =
           weight >= 200
             ? 120
@@ -447,6 +447,8 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
               'disable',
               'encore',
               'foresight',
+              'lockon',
+              'magic-powder',
               'smack-down',
               'syrup-bomb',
               'torment',
@@ -1606,7 +1608,7 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
       'before-damage': (ctx, event) => {
         if (ctx.getVolatile(ctx.side, 'beak-blast') === undefined) return;
         if (event.source !== 'move' || event.move === undefined) return;
-        if (!event.move.flags.includes('contact')) return;
+        if (event.current?.modifiers.contact !== true) return;
         if (event.sourceSide === undefined || event.sourceSide === ctx.side) {
           return;
         }
