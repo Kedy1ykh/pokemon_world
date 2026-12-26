@@ -28,6 +28,7 @@ export const BATTLE_HOOK_NAMES = [
   'turn-end',
   'volatile-turn-end',
   'move-start',
+  'check-opponent-move',
   'move-effect',
   'move-end',
   'move-observed',
@@ -114,6 +115,8 @@ export interface MoveExecutionFlags {
   continued: boolean;
   /** A move-start hook blocked the move before PP was spent. */
   preventMove: boolean;
+  /** The move faints its user once it has resolved, even on a miss/immunity. */
+  selfDestruct: boolean;
   /** The move can be used while the user is asleep (Snore, Sleep Talk). */
   sleepUsable: boolean;
   /** The move resolved as a failure; feeds Stomping Tantrum/Temper Flare. */
@@ -141,6 +144,7 @@ export function createMoveExecutionFlags(): MoveExecutionFlags {
     forceTargetSwitch: false,
     continued: false,
     preventMove: false,
+    selfDestruct: false,
     sleepUsable: false,
     failed: false,
     skipImmunity: false,
@@ -203,6 +207,18 @@ export interface TurnEndHookEvent {
 
 export interface MoveStartHookEvent extends MoveHookBase {
   readonly hook: 'move-start';
+  readonly modifiers: MoveModifiers;
+  readonly flags: MoveExecutionFlags;
+}
+
+/**
+ * Defender-side reaction to an incoming move, dispatched on the target's
+ * volatiles before the move resolves. Imprison uses it to forbid moves the
+ * opponent's Imprison user knows; setting `flags.preventMove` aborts the move
+ * before PP is spent.
+ */
+export interface CheckOpponentMoveHookEvent extends MoveHookBase {
+  readonly hook: 'check-opponent-move';
   readonly modifiers: MoveModifiers;
   readonly flags: MoveExecutionFlags;
 }
@@ -679,6 +695,7 @@ export type BattleHookEvent =
   | TurnEndHookEvent
   | VolatileExpiryHookEvent
   | MoveStartHookEvent
+  | CheckOpponentMoveHookEvent
   | MoveEffectHookEvent
   | MoveEndHookEvent
   | MoveObservedHookEvent

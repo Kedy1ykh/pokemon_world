@@ -1,4 +1,30 @@
 /**
  * Handler ids with a working implementation for batch move-b2.
  */
-export const MOVE_M2_B2_IMPLEMENTATIONS: readonly string[] = [];
+export const MOVE_M2_B2_IMPLEMENTATIONS: readonly string[] = [
+  'grudge',
+  'guillotine',
+  'hard-press',
+  'haze',
+  'headlong-rush',
+  'healing-wish',
+  'heart-swap',
+  'heat-crash',
+  'heavy-slam',
+  'hex',
+  'high-jump-kick',
+  'horn-drill',
+  'hydro-cannon',
+  'hydro-steam',
+  'hyper-beam',
+  'hyperspace-fury',
+  'hyperspace-hole',
+  'ice-hammer',
+  'ice-spinner',
+  'imprison',
+  'incinerate',
+  'infernal-parade',
+  'infestation',
+  'ingrain',
+  'instruct',
+];
