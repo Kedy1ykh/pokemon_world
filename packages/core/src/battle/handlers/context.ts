@@ -217,10 +217,20 @@ export interface BattleHandlerContext {
   activateItem(side: BattleSideId, message: string): void;
   grounded(side: BattleSideId): boolean;
   /**
+   * Rolls the current move's accuracy again through the engine's normal
+   * accuracy pipeline. Multi-accuracy moves (Population Bomb) use it for
+   * every hit after the first.
+   */
+  rollAccuracy(): boolean;
+  /**
    * Field weather that currently has mechanical effect. Air Lock and Cloud
    * Nine suppress it without clearing the weather or stopping its duration.
    */
   effectiveWeather(): BattleWeather | null;
   typeEffectiveness(moveType: TypeId, targetSide: BattleSideId): number;
   effectiveSpeed(side: BattleSideId): number;
+  /** Weight after ability/item modifiers (Light Metal, ...). */
+  effectiveWeight(side: BattleSideId): number;
+  /** True when the active combatant has this ability and it is not suppressed. */
+  hasAbility(side: BattleSideId, abilityId: string): boolean;
 }

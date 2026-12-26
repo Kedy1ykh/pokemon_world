@@ -714,25 +714,11 @@ export const BATTLE_MOVE_HANDLERS_M2_C3: readonly BattleHandlerImplementation[] 
           (physical === special && ctx.rng.nextInt(2) === 0)
         ) {
           event.modifiers.category = 'physical';
+          event.modifiers.contact = true;
         }
       },
       'move-effect': (ctx, event) => {
-        if (event.modifiers.category === 'physical') {
-          // The physical category makes Shell Side Arm a contact move. The
-          // engine exposes contact only through the move record, so swap the
-          // record's flags for the synchronous damage resolution and restore
-          // them before any later hook reads the move.
-          const move = event.current.move;
-          const originalFlags = move.flags;
-          move.flags = [...originalFlags, 'contact'];
-          try {
-            ctx.dealMoveDamage();
-          } finally {
-            move.flags = originalFlags;
-          }
-        } else {
-          ctx.dealMoveDamage();
-        }
+        ctx.dealMoveDamage();
         applySecondaryStatus(
           ctx,
           event.targetSide,

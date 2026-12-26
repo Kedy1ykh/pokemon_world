@@ -1,4 +1,30 @@
 /**
  * Handler ids with a working implementation for batch move-d2.
  */
-export const MOVE_M2_D2_IMPLEMENTATIONS: readonly string[] = [];
+export const MOVE_M2_D2_IMPLEMENTATIONS: readonly string[] = [
+  'storm-throw',
+  'strange-steam',
+  'strength-sap',
+  'substitute',
+  'sunsteel-strike',
+  'supercell-slam',
+  'surging-strikes',
+  'syrup-bomb',
+  'take-heart',
+  'tar-shot',
+  'teatime',
+  'techno-blast',
+  'telekinesis',
+  'teleport',
+  'temper-flare',
+  'tera-starstorm',
+  'thief',
+  'thousand-arrows',
+  'thousand-waves',
+  'throat-chop',
+  'thunder-cage',
+  'thunderclap',
+  'tidy-up',
+  'topsy-turvy',
+  'torment',
+];

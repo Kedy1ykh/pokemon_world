@@ -45,6 +45,17 @@ export interface BattleHandlerImplementation {
    * damage, status, or residuals (the weather still counts down).
    */
   readonly suppressesWeather?: boolean;
+  /**
+   * Neutralizing Gas: while this ability is active it suppresses every other
+   * active combatant's Ability.
+   */
+  readonly suppressesAbilities?: boolean;
+  /**
+   * Relative ordering for switch-in ability triggers at battle start. Higher
+   * values run first (Neutralizing Gas 2, Mimicry -1), with Speed breaking
+   * ties just like the engine's entry order.
+   */
+  readonly switchInPriority?: number;
 }
 
 export interface BattleHandlerRegistry {
