@@ -1,3 +1,7 @@
+import {
+  byHandlerId,
+  typeLabel,
+} from './shared';
 import type { TypeId } from '../../../content';
 import { BATTLE_STAT_KEYS } from '../../stages';
 import type { BattleHandlerContext } from '../context';
@@ -27,10 +31,6 @@ const OHKO_MOVE_IDS: ReadonlySet<string> = new Set([
   'horn-drill',
   'sheer-cold',
 ]);
-
-function typeLabel(type: TypeId): string {
-  return type.charAt(0).toUpperCase() + type.slice(1);
-}
 
 function itemDisplayName(
   context: BattleHandlerContext,
@@ -752,17 +752,6 @@ const ITEM_HANDLERS: readonly BattleHandlerImplementation[] = [
   hitTypeBoostHandler('absorb-bulb', 'water', 'spa', 'Sp. Atk'),
   hitTypeBoostHandler('cell-battery', 'electric', 'atk', 'Attack'),
 ];
-
-function byHandlerId(
-  left: BattleHandlerImplementation,
-  right: BattleHandlerImplementation,
-): number {
-  return left.handlerId < right.handlerId
-    ? -1
-    : left.handlerId > right.handlerId
-      ? 1
-      : 0;
-}
 
 export const BATTLE_ITEM_HANDLERS_M2_A1: readonly BattleHandlerImplementation[] =
   [...ITEM_HANDLERS].sort(byHandlerId);

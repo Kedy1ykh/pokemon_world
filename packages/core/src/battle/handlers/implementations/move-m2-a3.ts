@@ -1,4 +1,9 @@
-import { formFactsForGender } from '../../forms';
+import {
+  flinchTarget,
+  isUsable,
+  restoreFormTypes,
+  targetWillMove,
+} from './shared';
 import type { BattleSideId } from '../../types';
 import type { BattleHandlerContext } from '../context';
 import type { BattleHandlerImplementation } from '../registry';
@@ -6,47 +11,7 @@ import { confuseTarget, failMove } from './move-helpers';
 
 /** M2-05/06/07 remaining move handlers for batch move-a3 (issue #103). */
 
-function isUsable(ctx: BattleHandlerContext, side: BattleSideId): boolean {
-  const combatant = ctx.active(side);
-  return !combatant.fainted && combatant.hp > 0;
-}
-
-function flinchTarget(
-  ctx: BattleHandlerContext,
-  targetSide: BattleSideId,
-  sourceMoveId: string,
-): void {
-  ctx.setVolatile(targetSide, {
-    id: 'flinch',
-    turnsRemaining: 1,
-    sourceSide: ctx.side,
-    sourceMoveId,
-  });
-}
-
-function restoreFormTypes(ctx: BattleHandlerContext): void {
-  const user = ctx.active(ctx.side);
-  const form = ctx.content.forms[user.formKey];
-  if (form === undefined) return;
-  user.types = formFactsForGender(form, user.gender).types;
-}
-
 /** True when the target still has a queued move later this turn. */
-function targetWillMove(
-  ctx: BattleHandlerContext,
-  targetSide: BattleSideId,
-): boolean {
-  const target = ctx.active(targetSide);
-  const pending = ctx.state.pendingTurn?.actions ?? [];
-  return pending.some(
-    (action) =>
-      action.side === targetSide &&
-      action.choice.type === 'move' &&
-      (action.actorInstanceId === null ||
-        action.actorInstanceId === target.instanceId),
-  );
-}
-
 /**
  * Resolves a fixed number of hits for a bespoke multi-hit move, mirroring the
  * engine's declarative multi-hit loop (per-hit index, landed count, and the

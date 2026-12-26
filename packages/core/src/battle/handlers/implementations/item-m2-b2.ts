@@ -1,3 +1,9 @@
+import {
+  byHandlerId,
+  itemName,
+  resistanceBerry,
+  typeLabel,
+} from './shared';
 import type { TypeId } from '../../../content';
 import type { BattleHandlerContext } from '../context';
 import type { BattleHandlerImplementation } from '../registry';
@@ -57,25 +63,6 @@ const MENTAL_HERB_VOLATILES: readonly string[] = [
 const MICLE_VOLATILE = 'micle-berry';
 const METRONOME_VOLATILE = 'metronome';
 const METRONOME_TURN_VOLATILE = 'metronome-turn';
-
-function byHandlerId(
-  left: BattleHandlerImplementation,
-  right: BattleHandlerImplementation,
-): number {
-  return left.handlerId < right.handlerId
-    ? -1
-    : left.handlerId > right.handlerId
-      ? 1
-      : 0;
-}
-
-function itemName(context: BattleHandlerContext, handlerId: string): string {
-  return context.content.items[handlerId]?.name ?? handlerId;
-}
-
-function typeLabel(type: TypeId): string {
-  return type.charAt(0).toUpperCase() + type.slice(1);
-}
 
 function matchesSpecies(
   context: BattleHandlerContext,
@@ -256,31 +243,6 @@ const NORMAL_GEM: BattleHandlerImplementation = {
  * A substitute absorbing the hit or a non-super-effective hit leaves the
  * Berry untouched.
  */
-function resistanceBerry(
-  handlerId: string,
-  moveType: TypeId,
-): BattleHandlerImplementation {
-  return {
-    kind: 'item',
-    handlerId,
-    hooks: {
-      'modify-damage': (context, event) => {
-        if (event.side === event.current.side) return;
-        if (event.current.hitSubstitute) return;
-        if (event.current.modifiers.type !== moveType) return;
-        if (event.damage.typeEffectiveness <= 1) return;
-        const active = context.active(context.side);
-        context.activateItem(
-          context.side,
-          `${context.name(active)}'s ${itemName(context, handlerId)} weakened the damage!`,
-        );
-        event.damage.finalMultiplier *= 0.5;
-        context.consumeHeldItem(context.side);
-      },
-    },
-  };
-}
-
 /**
  * Luminous Moss raises Sp. Def by one stage when a damaging Water-type move
  * hits the holder, consuming itself.

@@ -1,3 +1,6 @@
+import {
+  isUsable,
+} from './shared';
 import { BATTLE_STAT_KEYS, emptyStatStages } from '../../stages';
 import { TERRAIN_END_MESSAGES } from '../../terrain';
 import type { BattleHandlerContext } from '../context';
@@ -89,11 +92,6 @@ function isBerryOrGem(ctx: BattleHandlerContext, itemId: string): boolean {
   if (!itemId.endsWith('-gem')) return false;
   // TM "Power Gem" is an item id ending in -gem, but it is a TM, not a Gem.
   return ctx.content.items[itemId]?.tm === undefined;
-}
-
-function isUsable(ctx: BattleHandlerContext, side: BattleSideId) {
-  const combatant = ctx.active(side);
-  return !combatant.fainted && combatant.hp > 0;
 }
 
 function hardPressPower(hp: number, maxHp: number): number {

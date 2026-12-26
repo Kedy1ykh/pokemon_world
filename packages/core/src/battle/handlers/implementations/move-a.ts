@@ -1,3 +1,8 @@
+import {
+  flinchTarget,
+  isUsable,
+  moveName,
+} from './shared';
 import { moveAccuracyChance } from '../../accuracy';
 import { BATTLE_STAT_KEYS } from '../../stages';
 import type { BattleHandlerContext } from '../context';
@@ -6,30 +11,7 @@ import type {
   MoveImmunityHookEvent,
 } from '../hooks';
 import type { BattleHandlerImplementation } from '../registry';
-import type { BattleSideId } from '../../types';
 import { confuseTarget, failMove } from './move-helpers';
-
-function moveName(ctx: BattleHandlerContext, moveId: string): string {
-  return ctx.content.moves[moveId]?.name ?? moveId;
-}
-
-function isUsable(ctx: BattleHandlerContext, side: BattleSideId): boolean {
-  const combatant = ctx.active(side);
-  return !combatant.fainted && combatant.hp > 0;
-}
-
-function flinchTarget(
-  ctx: BattleHandlerContext,
-  targetSide: BattleSideId,
-  sourceMoveId: string,
-): void {
-  ctx.setVolatile(targetSide, {
-    id: 'flinch',
-    turnsRemaining: 1,
-    sourceSide: ctx.side,
-    sourceMoveId,
-  });
-}
 
 function hasBerryBeenEaten(ctx: BattleHandlerContext): boolean {
   return ctx

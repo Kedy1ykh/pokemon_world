@@ -1,3 +1,7 @@
+import {
+  isUsable,
+  targetIsUsingDamagingMove,
+} from './shared';
 import { typeEffectiveness } from '../../damage';
 import { BATTLE_STAT_KEYS, statStageMultiplier } from '../../stages';
 import type { BattleSideId } from '../../types';
@@ -5,11 +9,6 @@ import type { BattleHandlerContext } from '../context';
 import type { BattleHandlerImplementation } from '../registry';
 import { applyBerryEatEffect } from './move-b';
 import { confuseTarget, failMove } from './move-helpers';
-
-function isUsable(ctx: BattleHandlerContext, side: BattleSideId): boolean {
-  const combatant = ctx.active(side);
-  return !combatant.fainted && combatant.hp > 0;
-}
 
 function canSwitchOut(ctx: BattleHandlerContext, side: BattleSideId): boolean {
   const sideState = ctx.state[side];
@@ -24,29 +23,6 @@ function canSwitchOut(ctx: BattleHandlerContext, side: BattleSideId): boolean {
  * to use a damaging move this turn. A target that already acted, is
  * recharging, switched, or selected a status move lets the move fail.
  */
-function targetIsUsingDamagingMove(
-  ctx: BattleHandlerContext,
-  side: BattleSideId,
-): boolean {
-  const actions = ctx.state.pendingTurn?.actions;
-  if (actions === undefined) return false;
-  const target = ctx.active(side);
-  if (
-    target.volatiles.some(
-      (volatile) =>
-        volatile.id === 'mustrecharge' || volatile.id === 'recharge',
-    )
-  ) {
-    return false;
-  }
-  const action = actions.find((entry) => entry.side === side);
-  if (action === undefined || action.choice.type !== 'move') return false;
-  if (action.choice.moveId === 'struggle') return true;
-  const move = ctx.content.moves[action.choice.moveId];
-  if (move === undefined) return false;
-  return move.category !== 'status' || move.id === 'me-first';
-}
-
 const GROUND_HAZARDS = [
   'stealth-rock',
   'spikes',

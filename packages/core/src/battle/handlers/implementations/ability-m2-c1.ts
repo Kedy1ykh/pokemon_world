@@ -1,4 +1,9 @@
-import type { BattleSideId, Combatant } from '../../types';
+import {
+  announce,
+  isAttacker,
+  isDefender,
+  isUsable,
+} from './shared';
 import type { BattleHandlerContext } from '../context';
 import type { BattleHandlerImplementation } from '../registry';
 
@@ -15,42 +20,6 @@ const SLOW_START_VOLATILE = 'slow-start';
 const SPEED_BOOST_VOLATILE = 'speed-boost';
 const SUPREME_OVERLORD_VOLATILE = 'supreme-overlord';
 const SUPREME_OVERLORD_POWER = [4096, 4506, 4915, 5325, 5734, 6144] as const;
-
-function isUsable(combatant: Combatant): boolean {
-  return !combatant.fainted && combatant.hp > 0;
-}
-
-function abilityTitle(
-  context: BattleHandlerContext,
-  side: BattleSideId,
-): string {
-  const active = context.active(side);
-  return context.content.abilities[active.abilityId]?.name ?? active.abilityId;
-}
-
-function announce(
-  context: BattleHandlerContext,
-  side: BattleSideId = context.side,
-): void {
-  context.activateAbility(
-    side,
-    `${context.name(context.active(side))}'s ${abilityTitle(context, side)}!`,
-  );
-}
-
-function isAttacker(
-  context: BattleHandlerContext,
-  current: { readonly side: BattleSideId },
-): boolean {
-  return context.side === current.side;
-}
-
-function isDefender(
-  context: BattleHandlerContext,
-  current: { readonly targetSide: BattleSideId },
-): boolean {
-  return context.side === current.targetSide;
-}
 
 function activeHasVolatile(
   context: BattleHandlerContext,

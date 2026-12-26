@@ -1,3 +1,6 @@
+import {
+  byHandlerId,
+} from './shared';
 import type { BattleHandlerImplementation } from '../registry';
 import type { BattleHandlerContext } from '../context';
 import type { CheckItemUseHookEvent, UseItemHookEvent } from '../hooks';
@@ -13,17 +16,6 @@ import { BATTLE_BALL_HANDLERS } from './ball';
  * weak-reaction lines on throw. The engine's canonical capture lines
  * (`A critical capture!`, `Gotcha! ...`, `Oh no! ...`) stay engine events.
  */
-
-function byHandlerId(
-  left: BattleHandlerImplementation,
-  right: BattleHandlerImplementation,
-): number {
-  return left.handlerId < right.handlerId
-    ? -1
-    : left.handlerId > right.handlerId
-      ? 1
-      : 0;
-}
 
 /**
  * Miracle Seed's Showdown oracle modifier is chainModify([4915, 4096]),

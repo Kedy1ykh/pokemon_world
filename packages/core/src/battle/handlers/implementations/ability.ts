@@ -1,10 +1,16 @@
+import {
+  abilityTitle,
+  isAttacker,
+  isDefender,
+  isUsable,
+  typeDisplay,
+} from './shared';
 import type { MoveRecord } from '../../../content';
 import { moveTargetsOpponentActive } from '../../move-utils';
 import { BATTLE_STAT_KEYS } from '../../stages';
 import type {
   BattleSideId,
   BattleStatKey,
-  Combatant,
 } from '../../types';
 import type { BattleHandlerContext } from '../context';
 import type { BattleHandlerImplementation } from '../registry';
@@ -67,14 +73,6 @@ const AROMA_VEIL_VOLATILES: ReadonlySet<string> = new Set([
 /** Internal marker used to stop a reflected move from bouncing twice. */
 const MAGIC_BOUNCE_MARKER = 'magic-bounce-reflecting';
 
-function abilityTitle(
-  context: BattleHandlerContext,
-  side: BattleSideId,
-): string {
-  const active = context.active(side);
-  return context.content.abilities[active.abilityId]?.name ?? active.abilityId;
-}
-
 /** Emits the authored activation line naming the active ability. */
 function announce(
   context: BattleHandlerContext,
@@ -88,30 +86,8 @@ function announce(
   );
 }
 
-function isUsable(combatant: Combatant): boolean {
-  return !combatant.fainted && combatant.hp > 0;
-}
-
-function isAttacker(
-  context: BattleHandlerContext,
-  current: { readonly side: BattleSideId },
-): boolean {
-  return context.side === current.side;
-}
-
-function isDefender(
-  context: BattleHandlerContext,
-  current: { readonly targetSide: BattleSideId },
-): boolean {
-  return context.side === current.targetSide;
-}
-
 function isBerryItem(itemId: string): boolean {
   return itemId.endsWith('-berry');
-}
-
-function typeDisplay(type: string): string {
-  return type.charAt(0).toUpperCase() + type.slice(1);
 }
 
 function sourceSideOf(

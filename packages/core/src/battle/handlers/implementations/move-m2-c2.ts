@@ -1,20 +1,11 @@
+import {
+  hasVolatile,
+  isUsable,
+} from './shared';
 import type { BattleSideId } from '../../types';
 import type { BattleHandlerContext } from '../context';
 import type { BattleHandlerImplementation } from '../registry';
 import { confuseTarget, failMove } from './move-helpers';
-
-function isUsable(ctx: BattleHandlerContext, side: BattleSideId): boolean {
-  const combatant = ctx.active(side);
-  return !combatant.fainted && combatant.hp > 0;
-}
-
-function hasVolatile(
-  ctx: BattleHandlerContext,
-  side: BattleSideId,
-  id: string,
-): boolean {
-  return ctx.active(side).volatiles.some((volatile) => volatile.id === id);
-}
 
 function removeScreens(
   ctx: BattleHandlerContext,

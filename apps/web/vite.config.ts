@@ -169,6 +169,16 @@ export default defineConfig({
   },
   build: {
     target: 'es2022',
+    rolldownOptions: {
+      // The app's records are plain objects and its class getters are pure.
+      // Treating unused property reads/writes as side-effect-free lets
+      // Rolldown drop unreachable library code (notably unused Phaser and Zod
+      // helpers) without changing runtime behavior.
+      treeshake: {
+        propertyReadSideEffects: false,
+        propertyWriteSideEffects: false,
+      },
+    },
     sourcemap: false,
     reportCompressedSize: false,
   },

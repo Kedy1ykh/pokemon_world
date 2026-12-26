@@ -1,3 +1,6 @@
+import {
+  byHandlerId,
+} from './shared';
 import type { BattleStatusId } from '../../types';
 import type { BattleHandlerContext } from '../context';
 import type { CheckItemUseHookEvent, UseItemHookEvent } from '../hooks';
@@ -229,17 +232,6 @@ const ITEM_HANDLERS: readonly BattleHandlerImplementation[] = [
   reviveItemHandler('max-revive', 'max'),
   reviveItemHandler('revive', 0.5),
 ];
-
-function byHandlerId(
-  left: BattleHandlerImplementation,
-  right: BattleHandlerImplementation,
-): number {
-  return left.handlerId < right.handlerId
-    ? -1
-    : left.handlerId > right.handlerId
-      ? 1
-      : 0;
-}
 
 export const BATTLE_ITEM_HANDLERS_M2_BATTLE_USE: readonly BattleHandlerImplementation[] =
   [...ITEM_HANDLERS].sort(byHandlerId);

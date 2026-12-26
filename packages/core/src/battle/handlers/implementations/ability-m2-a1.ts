@@ -1,13 +1,19 @@
+import {
+  abilityTitle,
+  announce,
+  applyAuraBoost,
+  isUsable,
+  typeDisplay,
+} from './shared';
 import { moveTargetsOpponentActive } from '../../move-utils';
 import {
   BATTLE_STAT_KEYS,
   statStageMultiplier,
 } from '../../stages';
-import type { BattleSideId, Combatant } from '../../types';
+import type { BattleSideId } from '../../types';
 import type { BattleHandlerContext } from '../context';
 import type {
   AfterDamageHookEvent,
-  ModifyDamageHookEvent,
   MoveStartHookEvent,
 } from '../hooks';
 import type { BattleHandlerImplementation } from '../registry';
@@ -35,35 +41,12 @@ const BEST_STAT_ORDER = ['atk', 'def', 'spa', 'spd', 'spe'] as const;
 /** Internal volatile used to remember a stat drop Defiant has not answered. */
 const DEFIANT_PENDING_VOLATILE = 'defiant-pending';
 
-function isUsable(combatant: Combatant): boolean {
-  return !combatant.fainted && combatant.hp > 0;
-}
-
 function abilityHandlerId(
   context: BattleHandlerContext,
   side: BattleSideId,
 ): string | undefined {
   const active = context.active(side);
   return context.content.abilities[active.abilityId]?.handlerId;
-}
-
-function abilityTitle(
-  context: BattleHandlerContext,
-  side: BattleSideId,
-): string {
-  const active = context.active(side);
-  return context.content.abilities[active.abilityId]?.name ?? active.abilityId;
-}
-
-function announce(
-  context: BattleHandlerContext,
-  side: BattleSideId = context.side,
-): void {
-  const active = context.active(side);
-  context.activateAbility(
-    side,
-    `${context.name(active)}'s ${abilityTitle(context, side)}!`,
-  );
 }
 
 /** True when either side's usable active Pokémon has this ability handler. */
@@ -76,10 +59,6 @@ function activeHasAbility(
     if (abilityHandlerId(context, side) === handlerId) return true;
   }
   return false;
-}
-
-function typeDisplay(type: string): string {
-  return type.charAt(0).toUpperCase() + type.slice(1);
 }
 
 /**
@@ -126,19 +105,6 @@ function blocksPriorityMove(
 }
 
 /** Applies an aura's power modifier once per damage calculation. */
-function applyAuraBoost(
-  event: ModifyDamageHookEvent,
-  normalMultiplier: number,
-  brokenMultiplier: number,
-): void {
-  if (event.damage.auraApplied) return;
-  event.damage.auraApplied = true;
-  const multiplier = event.flags.auraBroken
-    ? brokenMultiplier
-    : normalMultiplier;
-  event.damage.power = Math.floor(event.damage.power * multiplier);
-}
-
 export const BATTLE_ABILITY_HANDLERS_M2_A1: readonly BattleHandlerImplementation[] = [
   {
     kind: 'ability',

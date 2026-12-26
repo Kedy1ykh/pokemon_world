@@ -1,13 +1,15 @@
+import {
+  announce,
+  applyAuraBoost,
+  isUsable,
+} from './shared';
 import type { MoveRecord } from '../../../content';
 import { STRUGGLE_MOVE_ID, moveTargetsOpponentActive } from '../../move-utils';
 import { BATTLE_STAT_KEYS } from '../../stages';
 import { usableBenchIndexes } from '../../state';
 import type { BattleSideId, Combatant } from '../../types';
 import type { BattleHandlerContext } from '../context';
-import type {
-  FaintHookEvent,
-  ModifyDamageHookEvent,
-} from '../hooks';
+import type { FaintHookEvent } from '../hooks';
 import type { BattleHandlerImplementation } from '../registry';
 
 /** M2-05/06/07 remaining ability handlers for batch ability-a2 (issue #107). */
@@ -29,29 +31,6 @@ const TRANSFORM_CRIT_VOLATILES: readonly string[] = [
   'dragon-cheer',
   'laser-focus',
 ];
-
-function isUsable(combatant: Combatant): boolean {
-  return !combatant.fainted && combatant.hp > 0;
-}
-
-function abilityTitle(
-  context: BattleHandlerContext,
-  side: BattleSideId,
-): string {
-  const active = context.active(side);
-  return context.content.abilities[active.abilityId]?.name ?? active.abilityId;
-}
-
-function announce(
-  context: BattleHandlerContext,
-  side: BattleSideId = context.side,
-): void {
-  const active = context.active(side);
-  context.activateAbility(
-    side,
-    `${context.name(active)}'s ${abilityTitle(context, side)}!`,
-  );
-}
 
 function moveMakesContact(
   source: Combatant,
@@ -75,19 +54,6 @@ function crossesHalf(
 }
 
 /** Applies an aura's power modifier once per damage calculation. */
-function applyAuraBoost(
-  event: ModifyDamageHookEvent,
-  normalMultiplier: number,
-  brokenMultiplier: number,
-): void {
-  if (event.damage.auraApplied) return;
-  event.damage.auraApplied = true;
-  const multiplier = event.flags.auraBroken
-    ? brokenMultiplier
-    : normalMultiplier;
-  event.damage.power = Math.floor(event.damage.power * multiplier);
-}
-
 function blocksStatDrops(
   context: BattleHandlerContext,
   event: {
