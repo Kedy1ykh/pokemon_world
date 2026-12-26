@@ -154,6 +154,11 @@ export interface Combatant {
   usedMoveIds: string[];
   /** Held items consumed or eaten during this battle, in order. */
   consumedItemIds: string[];
+  /**
+   * Abilities whose once-per-battle effects have already activated. Unlike
+   * volatiles this survives switching out and back in.
+   */
+  oncePerBattleAbilityIds: string[];
   /** Move actions taken since this combatant last switched in. */
   moveActions: number;
   /** Multi-turn move this combatant is locked into, if any. */

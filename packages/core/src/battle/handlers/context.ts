@@ -6,6 +6,7 @@ import type {
   BattleSideId,
   BattleStatKey,
   BattleStatusId,
+  BattleWeather,
   BattleState,
   Combatant,
   DamageSource,
@@ -201,6 +202,11 @@ export interface BattleHandlerContext {
   activateAbility(side: BattleSideId, message: string): void;
   activateItem(side: BattleSideId, message: string): void;
   grounded(side: BattleSideId): boolean;
+  /**
+   * Field weather that currently has mechanical effect. Air Lock and Cloud
+   * Nine suppress it without clearing the weather or stopping its duration.
+   */
+  effectiveWeather(): BattleWeather | null;
   typeEffectiveness(moveType: TypeId, targetSide: BattleSideId): number;
   effectiveSpeed(side: BattleSideId): number;
 }
