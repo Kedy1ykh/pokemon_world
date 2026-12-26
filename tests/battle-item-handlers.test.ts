@@ -83,6 +83,10 @@ const BALL_IDS = EXPECTED_ITEM_HANDLER_IDS.filter(
   (handlerId) => handlerId.endsWith('-ball'),
 );
 
+const COMPLETED_ITEM_HANDLER_IDS = BATTLE_HANDLER_REGISTRY.list()
+  .filter((handler) => handler.kind === 'item')
+  .map((handler) => handler.handlerId);
+
 interface Mon {
   species: SpeciesRecord;
   form: FormRuntimeRecord;
@@ -215,18 +219,23 @@ function eventOf<K extends BattleEvent['kind']>(
   );
 }
 
-describe('slice item handler registration', () => {
-  it('registers exactly the 41 slice item handlers in both registries', () => {
-    expect(ITEM_HANDLER_IMPLEMENTATIONS).toEqual([
-      ...EXPECTED_ITEM_HANDLER_IDS,
-    ]);
-    expect(BATTLE_ITEM_HANDLERS.map((handler) => handler.handlerId)).toEqual([
-      ...EXPECTED_ITEM_HANDLER_IDS,
+describe('item handler registration', () => {
+  it('registers the completed 252 item handlers in both registries and includes the 41 slice ids', () => {
+    expect(COMPLETED_ITEM_HANDLER_IDS).toHaveLength(252);
+    expect(new Set(COMPLETED_ITEM_HANDLER_IDS).size).toBe(252);
+    expect([...COMPLETED_ITEM_HANDLER_IDS].sort()).toEqual([
+      ...ITEM_HANDLER_IMPLEMENTATIONS,
     ]);
     expect(
       BATTLE_ITEM_HANDLERS.every((handler) => handler.kind === 'item'),
     ).toBe(true);
+    for (const handler of BATTLE_ITEM_HANDLERS) {
+      expect(COMPLETED_ITEM_HANDLER_IDS, handler.handlerId).toContain(
+        handler.handlerId,
+      );
+    }
     for (const handlerId of EXPECTED_ITEM_HANDLER_IDS) {
+      expect(COMPLETED_ITEM_HANDLER_IDS, handlerId).toContain(handlerId);
       expect(
         BATTLE_HANDLER_REGISTRY.has('item', handlerId),
         handlerId,

@@ -70,6 +70,8 @@ export interface VolatileCondition {
   id: string;
   /** Move handler that owns persistent hook behavior for this condition. */
   handlerId?: string;
+  /** Handler family that owns the condition; defaults to a move handler. */
+  handlerKind?: HandlerKind;
   turnsRemaining?: number;
   /** Small numeric payload (substitute HP, toxic counter, ...). */
   data?: number;
@@ -80,8 +82,14 @@ export interface VolatileCondition {
   sourceMoveId?: string;
   /** Move this volatile intercepts an opposing voluntary switch with. */
   interceptSwitchMoveId?: string;
+  /** Move flag this volatile intercepts from the opposing move (Snatch). */
+  interceptMoveFlag?: string;
   /** Prevents the holder from switching out or fleeing while present. */
   traps?: boolean;
+  /** Prevents forced switches (Roar, Dragon Tail, ...) while present. */
+  blocksForcedSwitch?: boolean;
+  /** Suppresses the holder's Ability while present (Gastro Acid). */
+  suppressesAbility?: boolean;
 }
 
 /** A delayed side-level effect that expires after a number of turns. */
@@ -97,10 +105,34 @@ export interface SideFieldEffect {
   sourceInstanceId?: string;
 }
 
+/** A field-wide pseudo-weather such as Mud Sport or Ion Deluge. */
+export interface BattleFieldEffect {
+  id: string;
+  handlerId: string;
+  /** Handler family that owns the effect; move handlers when omitted. */
+  handlerKind?: HandlerKind;
+  turnsRemaining: number;
+  sourceSide?: BattleSideId;
+  sourceInstanceId?: string;
+}
+
 export interface CombatantDisplay {
   speciesId?: string;
   formKey?: string;
   nickname?: string;
+}
+
+/**
+ * Original combatant values stashed while Transform/Imposter is active. The
+ * engine restores them when the combatant leaves the field or the battle ends.
+ */
+export interface TransformSnapshot {
+  readonly abilityId: string;
+  readonly types: TypeId[];
+  readonly stats: BattleStats;
+  readonly statStages: BattleStatStages;
+  readonly moves: BattleMoveState[];
+  readonly weightKg: number;
 }
 
 export interface BattleMoveState {
@@ -144,6 +176,18 @@ export interface Combatant {
   lastMoveId: string | null;
   /** True once this combatant took damage during the current turn. */
   hurtThisTurn: boolean;
+  /** Recoil damage this combatant took during the battle. */
+  recoilDamageTaken?: number;
+  /** Largest single move hit this combatant took during the battle. */
+  maxHitTaken?: number;
+  /** Critical hits this combatant landed during the battle. */
+  criticalHitsLanded?: number;
+  /** True once this combatant's stat stages increased during the current turn. */
+  statsRaisedThisTurn: boolean;
+  /** True once this combatant's stat stages decreased during the current turn. */
+  statsLoweredThisTurn: boolean;
+  /** True during the turn this combatant switched in. */
+  newlySwitched: boolean;
   /** Last opposing damaging move that hit this combatant this turn. */
   damageTakenThisTurn: {
     amount: number;
@@ -154,14 +198,32 @@ export interface Combatant {
   usedMoveIds: string[];
   /** Held items consumed or eaten during this battle, in order. */
   consumedItemIds: string[];
+  /**
+   * Abilities whose once-per-battle effects have already activated. Unlike
+   * volatiles this survives switching out and back in.
+   */
+  oncePerBattleAbilityIds: string[];
   /** Move actions taken since this combatant last switched in. */
   moveActions: number;
+  /** Times this combatant has been damaged by an opposing damaging move. */
+  timesAttacked: number;
+  /** True when the move this combatant used during this turn failed. */
+  moveFailedThisTurn: boolean;
+  /** True when this combatant's move on the previous turn failed. */
+  lastMoveFailed: boolean;
   /** Multi-turn move this combatant is locked into, if any. */
   lockedMove: { moveId: string; turnsRemaining: number } | null;
   fainted: boolean;
   weightKg: number;
   /** Display identity used by Illusion/Transform; mechanics never read it. */
   display: CombatantDisplay | null;
+  /** Original values while Transform/Imposter is active. */
+  transform?: TransformSnapshot;
+  /**
+   * Set by Emergency Exit-style effects when the holder must switch out at
+   * the next boundary (for example after residual damage).
+   */
+  switchOutRequested?: boolean;
 }
 
 export interface BattleSideState {
@@ -193,8 +255,14 @@ export interface BattleTerrainState {
 export interface BattleFieldState {
   weather: BattleWeatherState | null;
   terrain: BattleTerrainState | null;
+  /** Active field-wide effects such as Mud Sport and Ion Deluge. */
+  fieldEffects: BattleFieldEffect[];
   /** Remaining turns of Trick Room; 0 when inactive. */
   trickRoomTurns: number;
+  /** Remaining turns of Wonder Room; 0 when inactive. */
+  wonderRoomTurns: number;
+  /** Remaining turns of Gravity; 0 when inactive. */
+  gravityTurns: number;
 }
 
 export type BattleChoice =
@@ -347,6 +415,8 @@ export interface BattleState {
   ai: BattleAiConfig;
   /** Last completed move in the battle, including a called move. */
   lastMoveId: string | null;
+  /** Last successful move this turn; reset at the start of each turn. */
+  lastSuccessfulMoveId: string | null;
   participants: string[];
   defeatedOpponents: DefeatedOpponent[];
   runAttempts: number;

@@ -1,10 +1,7 @@
 import type { Effect } from '../content/records/quests';
-import { computeSaveChecksum } from '../save/checksum';
+import { replaceSaveBody } from '../save/mutate';
 import type { SaveContentFacts } from '../save/records';
-import {
-  saveSnapshotBodyV2Schema,
-  type SaveSnapshot,
-} from '../save/snapshot';
+import type { SaveSnapshot } from '../save/snapshot';
 
 /**
  * Effect application is a reusable seam. Dialogue prompt options, interaction
@@ -38,15 +35,6 @@ export type QuestEffectApplyResult =
       readonly reason: QuestEffectFailureReason;
       readonly effectIndex: number;
     };
-
-function replaceBody(
-  snapshot: SaveSnapshot,
-  changes: Partial<Omit<SaveSnapshot, 'checksum'>>,
-): SaveSnapshot {
-  const { checksum: _checksum, ...body } = snapshot;
-  const parsed = saveSnapshotBodyV2Schema.parse({ ...body, ...changes });
-  return { ...parsed, checksum: computeSaveChecksum(parsed) };
-}
 
 function addFlag<T extends string>(flags: readonly T[], flagId: T): T[] {
   return flags.includes(flagId) ? [...flags] : [...flags, flagId];
@@ -86,17 +74,17 @@ export function applyQuestEffects(
                 ? { ...stack, quantity: stack.quantity + quantity }
                 : stack,
             );
-      current = replaceBody(current, { bag: { ...current.bag, items } });
+      current = replaceSaveBody(current, { bag: { ...current.bag, items } });
       continue;
     }
     if ('grantMoney' in effect) {
-      current = replaceBody(current, {
+      current = replaceSaveBody(current, {
         player: { ...current.player, money: current.player.money + effect.grantMoney },
       });
       continue;
     }
     if ('setFlag' in effect) {
-      current = replaceBody(current, {
+      current = replaceSaveBody(current, {
         flags: addFlag(current.flags, effect.setFlag),
       });
       continue;
@@ -113,11 +101,11 @@ export function applyQuestEffects(
         );
         flags = flags.filter((member) => !members.has(member) || member === flagId);
       }
-      current = replaceBody(current, { flags: addFlag(flags, flagId) });
+      current = replaceSaveBody(current, { flags: addFlag(flags, flagId) });
       continue;
     }
     if ('discoverWaypoint' in effect) {
-      current = replaceBody(current, {
+      current = replaceSaveBody(current, {
         world: {
           ...current.world,
           discoveredWaypoints: addUnique(
@@ -129,7 +117,7 @@ export function applyQuestEffects(
       continue;
     }
     if ('grantFieldAbility' in effect) {
-      current = replaceBody(current, {
+      current = replaceSaveBody(current, {
         world: {
           ...current.world,
           fieldAbilities: addUnique(
@@ -141,13 +129,13 @@ export function applyQuestEffects(
       continue;
     }
     if ('recordDiscovery' in effect) {
-      current = replaceBody(current, {
+      current = replaceSaveBody(current, {
         flags: addFlag(current.flags, `discovery.${effect.recordDiscovery}`),
       });
       continue;
     }
     if ('setCompletionMark' in effect) {
-      current = replaceBody(current, {
+      current = replaceSaveBody(current, {
         completion: {
           ...current.completion,
           marks: addUnique(current.completion.marks, effect.setCompletionMark),

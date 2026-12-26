@@ -1,5 +1,8 @@
 import { startingMoveIds } from '../save/starter';
-import type { LearnsetEntry } from '../content/records/learnsets';
+import type {
+  LearnsetEntry,
+  LearnsetMethodId,
+} from '../content/records/learnsets';
 import type {
   PokemonInstance,
   PokemonMoveSlot,
@@ -64,6 +67,25 @@ export function learnsetForInstance(
     return form.femaleLearnsetEntries;
   }
   return form.learnsetEntries;
+}
+
+/**
+ * Whether the form's resolved learnset lists the move under one method. TM
+ * legality reads the `machine` method, while the Move Reminder reads every
+ * non-machine method, so both follow the current form after a form change.
+ */
+export function formLearnsetAllowsMove(
+  form: ProgressionFormFacts,
+  gender: PokemonInstance['gender'],
+  moveId: string,
+  method: LearnsetMethodId,
+): boolean {
+  return learnsetForInstance(form, gender).some(
+    (entry) =>
+      entry.moveId === moveId &&
+      entry.methods[method] !== undefined &&
+      entry.methods[method] !== false,
+  );
 }
 
 /** Level-up moves newly offered at exactly this level, in learnset order. */
@@ -224,4 +246,37 @@ export function moveReminderMoveIds(
     moveIds.push(entry.moveId);
   }
   return moveIds;
+}
+
+/**
+ * Moves the current form's canonical learnset marks with the machine flag, in
+ * learnset order. TMs teach only these moves; the same helper feeds the Bag's
+ * legality checks and the reusable TM item effect.
+ */
+export function machineMoveIds(
+  content: ProgressionContent,
+  instance: PokemonInstance,
+): string[] {
+  const form = content.forms[instance.formKey];
+  if (form === undefined) throw new Error(`Unknown form "${instance.formKey}".`);
+  const seen = new Set<string>();
+  const moveIds: string[] = [];
+  for (const entry of learnsetForInstance(form, instance.gender)) {
+    if (seen.has(entry.moveId)) continue;
+    if (entry.methods.machine === undefined || entry.methods.machine === false) {
+      continue;
+    }
+    seen.add(entry.moveId);
+    moveIds.push(entry.moveId);
+  }
+  return moveIds;
+}
+
+/** True when the current form's learnset lists this move as a machine move. */
+export function canLearnMoveByMachine(
+  content: ProgressionContent,
+  instance: PokemonInstance,
+  moveId: string,
+): boolean {
+  return machineMoveIds(content, instance).includes(moveId);
 }

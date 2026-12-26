@@ -3,7 +3,21 @@
  * tickets (#76/#90/#91) append every slice-reachable move handler here after
  * its behavior and tests land; non-slice move handlers stay M2.
  */
-export const MOVE_HANDLER_IMPLEMENTATIONS: readonly string[] = [
+import { MOVE_M2_A1_IMPLEMENTATIONS } from './m2/move-m2-a1';
+import { MOVE_M2_A2_IMPLEMENTATIONS } from './m2/move-m2-a2';
+import { MOVE_M2_A3_IMPLEMENTATIONS } from './m2/move-m2-a3';
+import { MOVE_M2_B1_IMPLEMENTATIONS } from './m2/move-m2-b1';
+import { MOVE_M2_B2_IMPLEMENTATIONS } from './m2/move-m2-b2';
+import { MOVE_M2_B3_IMPLEMENTATIONS } from './m2/move-m2-b3';
+import { MOVE_M2_C1_IMPLEMENTATIONS } from './m2/move-m2-c1';
+import { MOVE_M2_C2_IMPLEMENTATIONS } from './m2/move-m2-c2';
+import { MOVE_M2_C3_IMPLEMENTATIONS } from './m2/move-m2-c3';
+import { MOVE_M2_D1_IMPLEMENTATIONS } from './m2/move-m2-d1';
+import { MOVE_M2_D2_IMPLEMENTATIONS } from './m2/move-m2-d2';
+import { MOVE_M2_D3_IMPLEMENTATIONS } from './m2/move-m2-d3';
+import { FORM_TRIGGER_MOVE_IMPLEMENTATIONS } from './m2/form-triggers-m2';
+
+const SLICE_MOVE_HANDLER_IMPLEMENTATIONS: readonly string[] = [
   'acrobatics',
   'acupressure',
   'after-you',
@@ -127,3 +141,21 @@ export const MOVE_HANDLER_IMPLEMENTATIONS: readonly string[] = [
   'wrap',
   'yawn',
 ];
+
+/** Every implemented id, sorted; the M2 batches append their ids above. */
+export const MOVE_HANDLER_IMPLEMENTATIONS: readonly string[] = [
+  ...SLICE_MOVE_HANDLER_IMPLEMENTATIONS,
+  ...MOVE_M2_A1_IMPLEMENTATIONS,
+  ...MOVE_M2_A2_IMPLEMENTATIONS,
+  ...MOVE_M2_A3_IMPLEMENTATIONS,
+  ...MOVE_M2_B1_IMPLEMENTATIONS,
+  ...MOVE_M2_B2_IMPLEMENTATIONS,
+  ...MOVE_M2_B3_IMPLEMENTATIONS,
+  ...MOVE_M2_C1_IMPLEMENTATIONS,
+  ...MOVE_M2_C2_IMPLEMENTATIONS,
+  ...MOVE_M2_C3_IMPLEMENTATIONS,
+  ...MOVE_M2_D1_IMPLEMENTATIONS,
+  ...MOVE_M2_D2_IMPLEMENTATIONS,
+  ...MOVE_M2_D3_IMPLEMENTATIONS,
+  ...FORM_TRIGGER_MOVE_IMPLEMENTATIONS,
+].sort();

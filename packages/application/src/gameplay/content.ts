@@ -57,6 +57,7 @@ export async function loadGameplayContent(
       baseFriendship: record.baseFriendship,
       defaultFormKey: record.defaultFormKey,
       formKeys: [...record.formKeys],
+      genderRatio: record.genderRatio,
     };
   }
 
@@ -138,6 +139,13 @@ function progressionFormFacts(
       form.design.kind === 'battle'
         ? form.design.battleForm?.baseFormKey ?? null
         : null,
+    switchItemIds:
+      form.design.switchRule.kind === 'item'
+        ? [...form.design.switchRule.itemIds]
+        : [],
+    formChangeItemIds:
+      form.design.acquisition.kind === 'form-change'
+        ? [...form.design.acquisition.itemIds]
+        : [],
   };
 }
-

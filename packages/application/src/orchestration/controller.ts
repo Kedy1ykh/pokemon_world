@@ -57,6 +57,7 @@ import {
   createBattleRewardSession,
   consumeThrownBall,
   consumeUsedBagItem,
+  evolutionBattleFacts,
   markObservedSpecies,
   resolveActiveUniqueSpawns,
   type BattleRewardSession,
@@ -589,8 +590,18 @@ export function createAppController(
       state.world === null ? undefined : worldCatalog?.zonesById[state.world.zoneId];
     const gym =
       runtime.gymId === null ? undefined : gyms?.gyms[runtime.gymId];
+    const evolutionZoneId =
+      state.world?.zoneId ?? state.save?.location?.zoneId ?? null;
+    const evolutionSiteId =
+      state.world?.subAreaId ?? state.save?.location?.subAreaId ?? null;
+    const battleFacts = evolutionBattleFacts(
+      battleState,
+      outcome,
+      evolutionZoneId,
+      evolutionSiteId,
+    );
     const evolutionContext: EvolutionContext = {
-      zoneId: state.world?.zoneId ?? state.save?.location?.zoneId ?? null,
+      zoneId: evolutionZoneId,
       ...(state.save === null
         ? {}
         : {
@@ -599,6 +610,7 @@ export function createAppController(
               ? {}
               : { weatherState: zoneWeatherForPhase(zone, state.save.time.phase) }),
           }),
+      ...(battleFacts === undefined ? {} : { battle: battleFacts }),
     };
     const captureMetadata =
       runtime.kind === 'unique' &&

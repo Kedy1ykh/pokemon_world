@@ -2,6 +2,7 @@ import type {
   AbilityRecord,
   BattleRules,
   FormRuntimeRecord,
+  HandlerKind,
   ItemRecord,
   MoveRecord,
   Nature,
@@ -29,4 +30,15 @@ export interface BattleContent {
    * composed from the code-owned handler implementation files.
    */
   readonly handlers?: BattleHandlerRegistry;
+  /**
+   * Code-owned handler declarations, used only to tell an undeclared handler
+   * (`BATTLE-HANDLER-MISSING`) from a declared-but-unimplemented one
+   * (`BATTLE-HANDLER-UNIMPLEMENTED`). It is build/validation metadata and is
+   * not shipped in the production app: when omitted, a missing handler is
+   * treated as declared-and-unimplemented, which is the only case production
+   * content can contain because the content pipeline rejects undeclared ids.
+   */
+  readonly handlerDeclarations?: {
+    has(kind: HandlerKind, handlerId: string): boolean;
+  };
 }

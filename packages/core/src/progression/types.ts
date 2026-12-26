@@ -5,7 +5,7 @@ import type {
   FormKind,
 } from '../content/records/forms';
 import type { LearnsetEntry } from '../content/records/learnsets';
-import type { GrowthRate } from '../content/records/species';
+import type { GenderRatio, GrowthRate } from '../content/records/species';
 import type { TypeId } from '../content/records/base-tables';
 import type { BattleRules, Nature } from '../content/records/base-tables';
 import type { EvolutionOutcome } from '../content/records/evolutions';
@@ -29,6 +29,7 @@ export interface ProgressionSpeciesFacts {
   readonly baseFriendship: number;
   readonly defaultFormKey: string;
   readonly formKeys: readonly string[];
+  readonly genderRatio?: GenderRatio | null;
 }
 
 /** One resolved form's stat, type, ability, and learnset facts. */
@@ -48,6 +49,17 @@ export interface ProgressionFormFacts {
   readonly variantFlag: boolean;
   /** The persisted base form when this is a battle-only form. */
   readonly battleBaseFormKey: string | null;
+  /**
+   * Items that can switch the current form, from the form's design switch
+   * rule. Empty, or absent, when the form cannot be switched by an item.
+   */
+  readonly switchItemIds?: readonly string[];
+  /**
+   * Items that obtain this form through a form-change action, from the form's
+   * design acquisition. Default forms have none because they are not obtained
+   * by a form-change action.
+   */
+  readonly formChangeItemIds?: readonly string[];
 }
 
 export interface ProgressionMoveFacts {
@@ -173,12 +185,19 @@ export interface EvolutionOffer {
 }
 
 export interface EvolutionBattleFacts {
-  readonly damageTaken?: {
-    readonly zoneId: string;
-    readonly site: string;
-    readonly amount: number;
-  };
-  readonly criticalHitsInOneBattle?: number;
+  /** Per instance id: the member's largest single hit at the settled site. */
+  readonly damageTakenByInstance?: Readonly<
+    Record<
+      string,
+      {
+        readonly zoneId: string;
+        readonly site: string;
+        readonly amount: number;
+      }
+    >
+  >;
+  /** Per instance id: critical hits that member landed in the settled battle. */
+  readonly criticalHitsByInstance?: Readonly<Record<string, number>>;
   readonly defeatedSpeciesCounts?: Readonly<Record<string, number>>;
 }
 

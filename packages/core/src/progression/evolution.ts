@@ -1,5 +1,8 @@
 import type { BattleOutcome } from '../battle/types';
-import type { EvolutionCondition } from '../content/records/evolutions';
+import type {
+  EvolutionCondition,
+  EvolutionOutcome,
+} from '../content/records/evolutions';
 import {
   PARTY_LIMIT,
 } from '../save/sections/party';
@@ -32,6 +35,17 @@ export interface EvolutionOfferInput {
   readonly context?: EvolutionContext;
 }
 
+export interface EvolutionCheckInput {
+  readonly snapshot: SaveSnapshot;
+  readonly content: GameContent;
+  readonly context?: EvolutionContext;
+}
+
+export interface EvolutionItemOfferInput extends EvolutionCheckInput {
+  readonly itemId: string;
+  readonly instanceId: string;
+}
+
 function allInstances(snapshot: SaveSnapshot): readonly PokemonInstance[] {
   return [
     ...snapshot.party.instances,
@@ -43,6 +57,27 @@ function bagCount(snapshot: SaveSnapshot, itemId: string): number {
   return [...snapshot.bag.items, ...snapshot.bag.keyItems, ...snapshot.bag.tms]
     .filter((stack) => stack.itemId === itemId)
     .reduce((sum, stack) => sum + stack.quantity, 0);
+}
+
+function everstoneSuppresses(instance: PokemonInstance): boolean {
+  return instance.heldItemId === 'everstone';
+}
+
+function timePhaseSatisfies(
+  phases: readonly SaveSnapshot['time']['phase'][],
+  phase: SaveSnapshot['time']['phase'],
+): boolean {
+  if (phases.includes(phase)) return true;
+  const expanded = new Set<string>(phases);
+  if (phases.includes('day')) {
+    expanded.add('dawn');
+    expanded.add('day');
+  }
+  if (phases.includes('night')) {
+    expanded.add('dusk');
+    expanded.add('night');
+  }
+  return expanded.has(phase);
 }
 
 function compareStat(
@@ -78,7 +113,7 @@ function conditionMet(
         (slot) => progression.moves[slot.moveId]?.type === condition.typeId,
       );
     case 'time':
-      return condition.phases.includes(resolvedTime);
+      return timePhaseSatisfies(condition.phases, resolvedTime);
     case 'zone':
       return resolvedZone === condition.zoneId;
     case 'weather':
@@ -132,7 +167,7 @@ function conditionMet(
         instance.evolutionCounters.partySteps >= condition.minimum
       );
     case 'damage-taken': {
-      const battle = context.battle?.damageTaken;
+      const battle = context.battle?.damageTakenByInstance?.[instance.id];
       return (
         battle !== undefined &&
         battle.zoneId === condition.zoneId &&
@@ -143,7 +178,8 @@ function conditionMet(
     case 'critical-hits':
       return (
         condition.inOneBattle === true &&
-        (context.battle?.criticalHitsInOneBattle ?? 0) >= condition.count
+        (context.battle?.criticalHitsByInstance?.[instance.id] ?? 0) >=
+          condition.count
       );
     case 'defeated-species':
       return (
@@ -176,6 +212,33 @@ function outcomeConditionsMet(
       resolvedZone,
       resolvedTime,
     ),
+  );
+}
+
+export interface EvolutionConditionCheckInput {
+  readonly outcome: EvolutionOutcome;
+  readonly instance: PokemonInstance;
+  readonly snapshot: SaveSnapshot;
+  readonly content: GameContent;
+  readonly context?: EvolutionContext;
+}
+
+/** Whether every typed condition of one outcome holds for its instance. */
+export function evolutionConditionsMet(
+  input: EvolutionConditionCheckInput,
+): boolean {
+  const context = input.context ?? {};
+  const resolvedZone =
+    context.zoneId ?? input.snapshot.location?.zoneId ?? null;
+  const resolvedTime = context.timePhase ?? input.snapshot.time.phase;
+  return outcomeConditionsMet(
+    input.outcome,
+    input.instance,
+    input.snapshot,
+    input.content,
+    context,
+    resolvedZone,
+    resolvedTime,
   );
 }
 
@@ -229,6 +292,133 @@ function disabledReason(
   return null;
 }
 
+function applyTrothPrecedence(
+  eligible: readonly EvolutionOutcome[],
+  content: GameContent,
+): EvolutionOutcome[] {
+  // Troth-zone regional precedence: while an eligible regional outcome holds
+  // for a target species, its default form is not offered.
+  const regionalSpecies = new Set(
+    eligible.flatMap((entry) => {
+      const form = content.progression.forms[entry.targetFormKey];
+      return form !== undefined && form.kind === 'regional'
+        ? [form.speciesId]
+        : [];
+    }),
+  );
+  return eligible.filter((entry) => {
+    const form = content.progression.forms[entry.targetFormKey]!;
+    if (!regionalSpecies.has(form.speciesId)) return true;
+    const species = content.progression.species[form.speciesId];
+    return form.key !== species?.defaultFormKey;
+  });
+}
+
+function buildOffer(
+  instance: PokemonInstance,
+  eligible: readonly EvolutionOutcome[],
+  snapshot: SaveSnapshot,
+  content: GameContent,
+  instances: readonly PokemonInstance[],
+): EvolutionOffer | null {
+  if (eligible.length === 0) return null;
+  const precedence = applyTrothPrecedence(eligible, content);
+  if (precedence.length === 0) return null;
+  const options: EvolutionOption[] = precedence
+    .map((entry) => {
+      const targetForm = content.progression.forms[entry.targetFormKey]!;
+      const reason = disabledReason(
+        targetForm.key,
+        targetForm.speciesId,
+        instance,
+        snapshot,
+        content,
+        instances,
+      );
+      return {
+        outcomeId: entry.id,
+        targetFormKey: targetForm.key,
+        targetSpeciesId: targetForm.speciesId,
+        targetName: targetForm.label,
+        disabled: reason !== null,
+        disabledReason: reason,
+      } satisfies EvolutionOption;
+    })
+    .sort(
+      (left, right) =>
+        left.targetFormKey.localeCompare(right.targetFormKey) ||
+        left.outcomeId.localeCompare(right.outcomeId),
+    );
+  if (!options.some((option) => !option.disabled)) return null;
+  return {
+    instanceId: instance.id,
+    sourceFormKey: instance.formKey,
+    instanceName: instanceDisplayName(instance, content.progression),
+    options,
+    available: true,
+  };
+}
+
+interface EligibleFilter {
+  readonly include: (
+    entry: GameContent['progression']['evolutionOutcomes'][number],
+  ) => boolean;
+  readonly leveled?: ReadonlySet<string>;
+  readonly level?: number;
+}
+
+function offersForParty(
+  snapshot: SaveSnapshot,
+  content: GameContent,
+  context: EvolutionContext,
+  filter: EligibleFilter,
+): EvolutionOffer[] {
+  const resolvedZone = context.zoneId ?? snapshot.location?.zoneId ?? null;
+  const resolvedTime = context.timePhase ?? snapshot.time.phase;
+  const instances = allInstances(snapshot);
+  const offers: EvolutionOffer[] = [];
+  for (const instance of snapshot.party.instances) {
+    if (filter.level !== undefined && instance.level !== filter.level) continue;
+    if (everstoneSuppresses(instance)) continue;
+    const eligible = content.progression.evolutionOutcomes.filter((entry) => {
+      if (entry.sourceFormKey !== instance.formKey) return false;
+      if (!filter.include(entry)) return false;
+      if (entry.method === 'level-up-move') {
+        if (filter.leveled !== undefined && !filter.leveled.has(instance.id)) {
+          return false;
+        }
+      }
+      if (content.progression.forms[entry.targetFormKey] === undefined) {
+        return false;
+      }
+      return outcomeConditionsMet(
+        entry,
+        instance,
+        snapshot,
+        content,
+        context,
+        resolvedZone,
+        resolvedTime,
+      );
+    });
+    const offer = buildOffer(
+      instance,
+      eligible,
+      snapshot,
+      content,
+      instances,
+    );
+    if (offer !== null) offers.push(offer);
+  }
+  return offers;
+}
+
+function isAutomaticOutcome(
+  entry: GameContent['progression']['evolutionOutcomes'][number],
+): boolean {
+  return entry.itemUse === undefined && AUTOMATIC_METHODS.has(entry.method);
+}
+
 /**
  * Evolution offers for one settled battle, computed from the final
  * post-battle snapshot. At most one offer per party member; options are the
@@ -245,93 +435,78 @@ export function computePostBattleEvolutionOffers(
   const context = input.context ?? {};
   if (outcome.kind === 'fled') return [];
   if (outcome.kind === 'defeat' && context.afterWhiteout !== true) return [];
+  return offersForParty(snapshot, content, context, {
+    include: isAutomaticOutcome,
+    leveled: new Set(context.leveledInstanceIds ?? []),
+  });
+}
 
+/**
+ * The Party/summary Evolve action for a level-100 Pokémon. It uses the same
+ * accepted automatic methods and conditions as a level-up check, but the cap
+ * means no level can be gained, so `level-up-move` no longer needs one.
+ */
+export function computeSummaryEvolutionOffers(
+  input: EvolutionCheckInput,
+): EvolutionOffer[] {
+  return offersForParty(
+    input.snapshot,
+    input.content,
+    input.context ?? {},
+    {
+      include: isAutomaticOutcome,
+      level: 100,
+    },
+  );
+}
+
+/**
+ * Evolution offers for a use-item evolution on one party Pokémon. The item is
+ * consumed by the acquisition that commits the chosen outcome, never by the
+ * offer check itself, so a cancelled prompt changes nothing.
+ */
+export function computeItemEvolutionOffers(
+  input: EvolutionItemOfferInput,
+): EvolutionOffer[] {
+  const { snapshot, itemId, instanceId, content } = input;
+  const context = input.context ?? {};
+  if (bagCount(snapshot, itemId) < 1) return [];
+  const instance = snapshot.party.instances.find(
+    (member) => member.id === instanceId,
+  );
+  if (instance === undefined) return [];
+  if (everstoneSuppresses(instance)) return [];
   const resolvedZone = context.zoneId ?? snapshot.location?.zoneId ?? null;
   const resolvedTime = context.timePhase ?? snapshot.time.phase;
   const instances = allInstances(snapshot);
-  const leveled = new Set(context.leveledInstanceIds ?? []);
-  const offers: EvolutionOffer[] = [];
-
-  for (const instance of snapshot.party.instances) {
-    let eligible = content.progression.evolutionOutcomes.filter((entry) => {
-      if (entry.sourceFormKey !== instance.formKey) return false;
-      if (entry.itemUse !== undefined) return false;
-      if (!AUTOMATIC_METHODS.has(entry.method)) return false;
-      if (entry.method === 'level-up-move' && !leveled.has(instance.id)) {
-        return false;
-      }
-      if (content.progression.forms[entry.targetFormKey] === undefined) {
-        return false;
-      }
-      return outcomeConditionsMet(
-        entry,
-        instance,
-        snapshot,
-        content,
-        context,
-        resolvedZone,
-        resolvedTime,
-      );
-    });
-    if (eligible.length === 0) continue;
-
-    // Troth-zone regional precedence: while an eligible regional outcome
-    // holds for a target species, its default form is not offered.
-    const regionalSpecies = new Set(
-      eligible
-        .flatMap((entry) => {
-          const form = content.progression.forms[entry.targetFormKey];
-          return form !== undefined && form.kind === 'regional'
-            ? [form.speciesId]
-            : [];
-        }),
+  const eligible = content.progression.evolutionOutcomes.filter((entry) => {
+    if (entry.sourceFormKey !== instance.formKey) return false;
+    if (entry.method !== 'use-item') return false;
+    if (entry.itemUse?.itemId !== itemId) return false;
+    if (content.progression.forms[entry.targetFormKey] === undefined) {
+      return false;
+    }
+    return outcomeConditionsMet(
+      entry,
+      instance,
+      snapshot,
+      content,
+      context,
+      resolvedZone,
+      resolvedTime,
     );
-    eligible = eligible.filter((entry) => {
-      const form = content.progression.forms[entry.targetFormKey]!;
-      if (!regionalSpecies.has(form.speciesId)) return true;
-      const species = content.progression.species[form.speciesId];
-      return form.key !== species?.defaultFormKey;
-    });
-    if (eligible.length === 0) continue;
-
-    const options: EvolutionOption[] = eligible
-      .map((entry) => {
-        const targetForm = content.progression.forms[entry.targetFormKey]!;
-        const reason = disabledReason(
-          targetForm.key,
-          targetForm.speciesId,
-          instance,
-          snapshot,
-          content,
-          instances,
-        );
-        return {
-          outcomeId: entry.id,
-          targetFormKey: targetForm.key,
-          targetSpeciesId: targetForm.speciesId,
-          targetName: targetForm.label,
-          disabled: reason !== null,
-          disabledReason: reason,
-        } satisfies EvolutionOption;
-      })
-      .sort(
-        (left, right) =>
-          left.targetFormKey.localeCompare(right.targetFormKey) ||
-          left.outcomeId.localeCompare(right.outcomeId),
-      );
-    if (!options.some((option) => !option.disabled)) continue;
-    offers.push({
-      instanceId: instance.id,
-      sourceFormKey: instance.formKey,
-      instanceName: instanceDisplayName(instance, content.progression),
-      options,
-      available: true,
-    });
-  }
-  return offers;
+  });
+  const offer = buildOffer(
+    instance,
+    eligible,
+    snapshot,
+    content,
+    instances,
+  );
+  return offer === null ? [] : [offer];
 }
 
-function selectEvolvedAbility(
+export function selectFormAbility(
   instance: PokemonInstance,
   source: ProgressionContent['forms'][string],
   target: ProgressionContent['forms'][string],
@@ -389,7 +564,7 @@ export function evolveInstance(
     ...instance,
     speciesId: targetForm.speciesId,
     formKey: targetForm.key,
-    abilityId: selectEvolvedAbility(instance, sourceForm, targetForm),
+    abilityId: selectFormAbility(instance, sourceForm, targetForm),
     moves: instance.moves.map((move) => ({ ...move })),
     evolutionCounters: { ...instance.evolutionCounters },
   };

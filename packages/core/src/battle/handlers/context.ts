@@ -6,6 +6,7 @@ import type {
   BattleSideId,
   BattleStatKey,
   BattleStatusId,
+  BattleWeather,
   BattleState,
   Combatant,
   DamageSource,
@@ -27,6 +28,11 @@ export interface HandlerDamageOptions {
 export interface HandlerHealOptions {
   partyIndex?: number;
   source?: HealSource;
+  /**
+   * Stable id of the healing effect when it is not the current move (drain,
+   * leechseed, aquaring, ...). Big Root keys its boost off this id.
+   */
+  effectId?: string;
 }
 
 export interface HandlerStatusOptions {
@@ -90,11 +96,18 @@ export interface BattleHandlerContext {
   dealMoveDamage(): MoveDamageResult;
   /** Uses another move for this side without consuming PP (Dancer, ...). */
   useMove(moveId: string): void;
+  /**
+   * Makes another side use a move without consuming PP (Instruct). The move
+   * resolves as a called move, so it does not replace the side's last move.
+   */
+  useMoveForSide(side: BattleSideId, moveId: string): void;
   applyDamage(
     side: BattleSideId,
     amount: number,
     options?: HandlerDamageOptions,
   ): number;
+  /** Directly faints the active combatant on a side (Perish Song, ...). */
+  faint(side: BattleSideId): void;
   applyHeal(
     side: BattleSideId,
     amount: number,
@@ -120,6 +133,12 @@ export interface BattleHandlerContext {
   ): VolatileCondition | undefined;
   consumeHeldItem(side: BattleSideId): boolean;
   changeForm(side: BattleSideId, formKey: string): boolean;
+  /** False when a held item (Ability Shield) blocks an ability change. */
+  canChangeAbility(side: BattleSideId, abilityId: string): boolean;
+  /** False when the holder's item cannot be taken by `sourceSide`. */
+  canTakeItem(holderSide: BattleSideId, sourceSide: BattleSideId): boolean;
+  /** Residual damage from a partial-trapping volatile, before Binding Band. */
+  partialTrapDamage(targetSide: BattleSideId, sourceSide: BattleSideId): number;
 
   addHazard(
     side: BattleSideId,
@@ -168,6 +187,12 @@ export interface BattleHandlerContext {
     },
   ): void;
   forceTargetSwitch(): void;
+  /**
+   * Requests that `side` leave the field. During a move this becomes the
+   * move's self-switch or forced-target-switch; after residual damage it is
+   * resolved at the next turn boundary.
+   */
+  requestSwitchOut(side: BattleSideId): void;
   suppressTargetAbility(): void;
 
   /** Locks the active combatant into a multi-turn move for future turns. */
@@ -175,7 +200,12 @@ export interface BattleHandlerContext {
   /** Ends a multi-turn move lock early. */
   clearMoveLock(): void;
   /** Runs the secondary-effect gates and rolls `chance` percent. */
-  trySecondary(chance: number): boolean;
+  trySecondary(
+    chance: number,
+    options?: { selfTargeted?: boolean },
+  ): boolean;
+  /** Effective priority for a side's move, including all modifiers. */
+  movePriority(side: BattleSideId, moveId: string): number;
   /**
    * Resolves a delayed move hit as if sourced by a specific combatant,
    * without PP, move-use narration, accuracy, or immunity checks.
@@ -189,7 +219,33 @@ export interface BattleHandlerContext {
 
   activateAbility(side: BattleSideId, message: string): void;
   activateItem(side: BattleSideId, message: string): void;
+  /**
+   * Re-runs the side's current ability switch-in behavior after that ability
+   * was copied or swapped (Trace, Wandering Spirit).
+   */
+  refreshAbility(side: BattleSideId): void;
   grounded(side: BattleSideId): boolean;
+  /**
+   * Rolls the current move's accuracy again through the engine's normal
+   * accuracy pipeline. Multi-accuracy moves (Triple Kick, Triple Axel,
+   * Population Bomb) use it for every hit after the first.
+   */
+  rollAccuracy(): boolean;
+  /**
+   * Field weather that currently has mechanical effect. Air Lock and Cloud
+   * Nine suppress it without clearing the weather or stopping its duration.
+   */
+  effectiveWeather(): BattleWeather | null;
+  /**
+   * Field weather as it applies to one side's active combatant. Accuracy
+   * modifiers such as Thunder read the target's side, where Utility Umbrella
+   * can ignore sun and rain.
+   */
+  effectiveWeatherForSide(side: BattleSideId): BattleWeather | null;
   typeEffectiveness(moveType: TypeId, targetSide: BattleSideId): number;
   effectiveSpeed(side: BattleSideId): number;
+  /** Weight after ability and item modifiers such as Heavy Metal. */
+  effectiveWeight(side: BattleSideId): number;
+  /** True when the active combatant has this ability and it is not suppressed. */
+  hasAbility(side: BattleSideId, abilityId: string): boolean;
 }

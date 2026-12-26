@@ -1,8 +1,5 @@
-import { computeSaveChecksum } from '../save/checksum';
-import {
-  saveSnapshotBodyV2Schema,
-  type SaveSnapshot,
-} from '../save/snapshot';
+import { replaceSaveBody } from '../save/mutate';
+import type { SaveSnapshot } from '../save/snapshot';
 import type { BattleState } from '../battle/types';
 
 /**
@@ -40,13 +37,13 @@ export function syncBattlePartyToSnapshot(
           : { ...slot, currentPp: Math.max(0, battleMove.pp) };
       }),
       heldItemId: combatant.heldItemId,
+      evolutionCounters: {
+        ...instance.evolutionCounters,
+        recoilDamage:
+          instance.evolutionCounters.recoilDamage +
+          (combatant.recoilDamageTaken ?? 0),
+      },
     };
   });
-  const { checksum: _checksum, ...rest } = snapshot;
-  const body = saveSnapshotBodyV2Schema.parse({
-    ...rest,
-    party: { instances },
-  });
-  return { ...body, checksum: computeSaveChecksum(body) };
+  return replaceSaveBody(snapshot, { party: { instances } });
 }
-

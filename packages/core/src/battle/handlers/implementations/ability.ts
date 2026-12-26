@@ -1,13 +1,22 @@
+import {
+  announce,
+  isAttacker,
+  isDefender,
+  isUsable,
+  MAGIC_BOUNCE_MARKER,
+  OHKO_MOVE_IDS,
+  typeDisplay,
+} from './shared';
 import type { MoveRecord } from '../../../content';
 import { moveTargetsOpponentActive } from '../../move-utils';
 import { BATTLE_STAT_KEYS } from '../../stages';
 import type {
   BattleSideId,
   BattleStatKey,
-  Combatant,
 } from '../../types';
 import type { BattleHandlerContext } from '../context';
 import type { BattleHandlerImplementation } from '../registry';
+import { moveMakesContact } from './move-helpers';
 
 /**
  * Slice ability handler implementations. Behavior follows the frozen Gen IX
@@ -15,13 +24,6 @@ import type { BattleHandlerImplementation } from '../registry';
  * every handler by `(kind:'ability', handlerId)` at the #75 hook points; this
  * file only mutates the battle draft through the handler context.
  */
-
-const OHKO_MOVE_IDS: ReadonlySet<string> = new Set([
-  'fissure',
-  'guillotine',
-  'horn-drill',
-  'sheer-cold',
-]);
 
 const MOVES_NORMALIZE_DOES_NOT_CHANGE: ReadonlySet<string> = new Set([
   'hidden-power',
@@ -63,64 +65,8 @@ const AROMA_VEIL_VOLATILES: ReadonlySet<string> = new Set([
   'torment',
 ]);
 
-/** Internal marker used to stop a reflected move from bouncing twice. */
-const MAGIC_BOUNCE_MARKER = 'magic-bounce-reflecting';
-
-function abilityTitle(
-  context: BattleHandlerContext,
-  side: BattleSideId,
-): string {
-  const active = context.active(side);
-  return context.content.abilities[active.abilityId]?.name ?? active.abilityId;
-}
-
-/** Emits the authored activation line naming the active ability. */
-function announce(
-  context: BattleHandlerContext,
-  message?: string,
-  side: BattleSideId = context.side,
-): void {
-  const active = context.active(side);
-  context.activateAbility(
-    side,
-    message ?? `${context.name(active)}'s ${abilityTitle(context, side)}!`,
-  );
-}
-
-function isUsable(combatant: Combatant): boolean {
-  return !combatant.fainted && combatant.hp > 0;
-}
-
-function isAttacker(
-  context: BattleHandlerContext,
-  current: { readonly side: BattleSideId },
-): boolean {
-  return context.side === current.side;
-}
-
-function isDefender(
-  context: BattleHandlerContext,
-  current: { readonly targetSide: BattleSideId },
-): boolean {
-  return context.side === current.targetSide;
-}
-
-function moveMakesContact(
-  source: Combatant,
-  move: MoveRecord | undefined,
-): boolean {
-  if (move === undefined) return false;
-  if (!move.flags.includes('contact')) return false;
-  if (source.heldItemId === 'protective-pads') return false;
-  return true;
-}
-
 function isBerryItem(itemId: string): boolean {
   return itemId.endsWith('-berry');
-}
-
-function typeDisplay(type: string): string {
-  return type.charAt(0).toUpperCase() + type.slice(1);
 }
 
 function sourceSideOf(
@@ -245,7 +191,7 @@ export const BATTLE_ABILITY_HANDLERS: readonly BattleHandlerImplementation[] = [
     handlerId: 'chlorophyll',
     hooks: {
       'modify-speed': (context, event) => {
-        if (context.state.field.weather?.kind === 'sun') {
+        if (context.effectiveWeather() === 'sun') {
           event.speed *= 2;
         }
       },
@@ -304,7 +250,9 @@ export const BATTLE_ABILITY_HANDLERS: readonly BattleHandlerImplementation[] = [
         if (sourceSide === undefined) return;
         const source = context.active(sourceSide);
         if (!isUsable(source)) return;
-        if (!moveMakesContact(source, event.move)) return;
+        if (!moveMakesContact(source, event.move, event.current?.modifiers)) {
+          return;
+        }
         if (context.rng.nextInt(100) >= 30) return;
         const target = context.active(context.side);
         const oppositeGenders =
@@ -357,7 +305,9 @@ export const BATTLE_ABILITY_HANDLERS: readonly BattleHandlerImplementation[] = [
         if (sourceSide === undefined) return;
         const source = context.active(sourceSide);
         if (!isUsable(source)) return;
-        if (!moveMakesContact(source, event.move)) return;
+        if (!moveMakesContact(source, event.move, event.current?.modifiers)) {
+          return;
+        }
         if (source.types.includes('grass')) return;
         if (source.abilityId === 'overcoat') return;
         const roll = context.rng.nextInt(100);
@@ -378,7 +328,9 @@ export const BATTLE_ABILITY_HANDLERS: readonly BattleHandlerImplementation[] = [
         if (sourceSide === undefined) return;
         const source = context.active(sourceSide);
         if (!isUsable(source)) return;
-        if (!moveMakesContact(source, event.move)) return;
+        if (!moveMakesContact(source, event.move, event.current?.modifiers)) {
+          return;
+        }
         if (context.rng.nextInt(100) >= 30) return;
         announce(context);
         context.applyStatus(sourceSide, 'brn', { sourceSide: context.side });
@@ -423,7 +375,7 @@ export const BATTLE_ABILITY_HANDLERS: readonly BattleHandlerImplementation[] = [
         if (!isDefender(context, event.current)) return;
         let modifier = 1;
         if (event.current.modifiers.type === 'fire') modifier *= 2;
-        if (event.move.flags.includes('contact')) modifier *= 0.5;
+        if (event.current.modifiers.contact) modifier *= 0.5;
         if (modifier !== 1) event.damage.finalMultiplier *= modifier;
       },
     },
@@ -518,7 +470,7 @@ export const BATTLE_ABILITY_HANDLERS: readonly BattleHandlerImplementation[] = [
         if (last === null || !isBerryItem(last)) return;
         const item = context.content.items[last];
         if (item === undefined) return;
-        const sun = context.state.field.weather?.kind === 'sun';
+        const sun = context.effectiveWeather() === 'sun';
         if (!sun && context.rng.nextInt(2) !== 0) return;
         active.heldItemId = last;
         active.lastConsumedItemId = null;
@@ -659,6 +611,7 @@ export const BATTLE_ABILITY_HANDLERS: readonly BattleHandlerImplementation[] = [
     hooks: {
       'check-item': (context, event) => {
         if (event.holderSide !== context.side) return;
+        if (event.ignoreKlutz) return;
         event.suppressed = true;
       },
     },
@@ -951,13 +904,13 @@ export const BATTLE_ABILITY_HANDLERS: readonly BattleHandlerImplementation[] = [
     handlerId: 'sand-rush',
     hooks: {
       'modify-speed': (context, event) => {
-        if (context.state.field.weather?.kind === 'sandstorm') {
+        if (context.effectiveWeather() === 'sandstorm') {
           event.speed *= 2;
         }
       },
       'before-damage': (context, event) => {
         if (event.source !== 'weather') return;
-        if (context.state.field.weather?.kind !== 'sandstorm') return;
+        if (context.effectiveWeather() !== 'sandstorm') return;
         event.amount = 0;
       },
     },
@@ -1078,7 +1031,9 @@ export const BATTLE_ABILITY_HANDLERS: readonly BattleHandlerImplementation[] = [
         if (sourceSide === undefined) return;
         const source = context.active(sourceSide);
         if (!isUsable(source)) return;
-        if (!moveMakesContact(source, event.move)) return;
+        if (!moveMakesContact(source, event.move, event.current?.modifiers)) {
+          return;
+        }
         if (context.rng.nextInt(100) >= 30) return;
         announce(context);
         context.applyStatus(sourceSide, 'par', { sourceSide: context.side });

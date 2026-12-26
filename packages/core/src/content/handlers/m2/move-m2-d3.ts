@@ -1,0 +1,30 @@
+/**
+ * Handler ids with a working implementation for batch move-d3.
+ */
+export const MOVE_M2_D3_IMPLEMENTATIONS: readonly string[] = [
+  'toxic-thread',
+  'transform',
+  'trick-or-treat',
+  'trick-room',
+  'triple-arrows',
+  'triple-axel',
+  'triple-kick',
+  'twineedle',
+  'upper-hand',
+  'v-create',
+  'venom-drench',
+  'venoshock',
+  'volt-tackle',
+  'water-pledge',
+  'water-pulse',
+  'water-shuriken',
+  'water-sport',
+  'water-spout',
+  'weather-ball',
+  'whirlpool',
+  'wicked-blow',
+  'wide-guard',
+  'wildbolt-storm',
+  'wonder-room',
+  'wring-out',
+];

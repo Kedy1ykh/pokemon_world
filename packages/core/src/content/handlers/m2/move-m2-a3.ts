@@ -1,0 +1,30 @@
+/**
+ * Handler ids with a working implementation for batch move-a3.
+ */
+export const MOVE_M2_A3_IMPLEMENTATIONS: readonly string[] = [
+  'double-iron-bash',
+  'double-shock',
+  'draco-meteor',
+  'dragon-ascent',
+  'dragon-darts',
+  'dragon-energy',
+  'dream-eater',
+  'dynamic-punch',
+  'eerie-spell',
+  'electrify',
+  'electro-drift',
+  'electro-shot',
+  'endure',
+  'eruption',
+  'expanding-force',
+  'explosion',
+  'facade',
+  'fairy-lock',
+  'false-swipe',
+  'fell-stinger',
+  'fickle-beam',
+  'fillet-away',
+  'final-gambit',
+  'fire-pledge',
+  'fire-spin',
+];

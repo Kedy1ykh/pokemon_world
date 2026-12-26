@@ -1,4 +1,4 @@
-import { computeSaveChecksum } from '../save/checksum';
+import { replaceSaveBody } from '../save/mutate';
 import {
   PARTY_LIMIT,
   type StorageBox,
@@ -7,10 +7,7 @@ import type {
   PokemonInstance,
   SaveContentFacts,
 } from '../save/records';
-import {
-  saveSnapshotBodyV2Schema,
-  type SaveSnapshot,
-} from '../save/snapshot';
+import type { SaveSnapshot } from '../save/snapshot';
 
 export const DEFAULT_STORAGE_BOX_ID = 'box-1' as const;
 
@@ -51,9 +48,7 @@ function updateSnapshot(
     readonly boxes?: SaveSnapshot['boxes'];
   },
 ): SaveSnapshot {
-  const { checksum: _checksum, ...rest } = snapshot;
-  const body = saveSnapshotBodyV2Schema.parse({ ...rest, ...changes });
-  return { ...body, checksum: computeSaveChecksum(body) };
+  return replaceSaveBody(snapshot, changes);
 }
 
 function cloneBoxes(boxes: readonly StorageBox[]): StorageBox[] {
@@ -417,4 +412,3 @@ export function placeNewInstance(
     boxId,
   };
 }
-

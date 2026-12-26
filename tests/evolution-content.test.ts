@@ -42,9 +42,10 @@ function instanceFor(
   speciesId: string,
   level: number,
   overrides: Partial<PokemonInstance> = {},
+  formKey: string = speciesId,
 ): PokemonInstance {
   const species = content.progression.species[speciesId];
-  const form = content.progression.forms[speciesId];
+  const form = content.progression.forms[formKey];
   if (species === undefined || form === undefined) {
     throw new Error(`Missing production species facts for "${speciesId}".`);
   }
@@ -217,5 +218,76 @@ describe('production slice evolutions', () => {
       friendship: 255,
       level: 16,
     });
+  });
+
+  it('keeps damage-taken and critical-hit battle facts with the member that earned them', async () => {
+    const production = await loadProductionSaveContent();
+    const content = await loadGameplayContent(production.session);
+    const base = buildSaveFixture(production);
+    const yamask = instanceFor(content, 'real-yamask', 'yamask', 50, {}, 'yamask-galar');
+    const farfetchd = instanceFor(
+      content,
+      'real-farfetchd',
+      'farfetchd',
+      50,
+      {},
+      'farfetchd-galar',
+    );
+    const snapshot = replaceSaveBody(
+      caught(caught(base, 'yamask'), 'farfetchd'),
+      { party: { instances: [yamask, farfetchd] } },
+    );
+    expect(validateSaveSnapshot(snapshot, content.save)).toEqual([]);
+    const outcome = settled([yamask.id, farfetchd.id]);
+
+    const crossed = computePostBattleEvolutionOffers({
+      snapshot,
+      outcome,
+      content,
+      context: {
+        zoneId: 'wayfarer',
+        battle: {
+          damageTakenByInstance: {
+            [farfetchd.id]: {
+              zoneId: 'wayfarer',
+              site: 'written-stair',
+              amount: 49,
+            },
+          },
+          criticalHitsByInstance: { [yamask.id]: 3 },
+        },
+      },
+    });
+    expect(crossed).toEqual([]);
+
+    const earned = computePostBattleEvolutionOffers({
+      snapshot,
+      outcome,
+      content,
+      context: {
+        zoneId: 'wayfarer',
+        battle: {
+          damageTakenByInstance: {
+            [yamask.id]: {
+              zoneId: 'wayfarer',
+              site: 'written-stair',
+              amount: 49,
+            },
+          },
+          criticalHitsByInstance: { [farfetchd.id]: 3 },
+        },
+      },
+    });
+    expect(
+      earned
+        .map((offer) => ({
+          instanceId: offer.instanceId,
+          targets: offer.options.map((option) => option.targetFormKey),
+        }))
+        .sort((left, right) => left.instanceId.localeCompare(right.instanceId)),
+    ).toEqual([
+      { instanceId: farfetchd.id, targets: ['sirfetchd'] },
+      { instanceId: yamask.id, targets: ['runerigus'] },
+    ]);
   });
 });

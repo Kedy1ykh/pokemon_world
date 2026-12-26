@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "family": "forms",
+  "overrides": [
+    {
+      "entity": "zygarde",
+      "operation": "set",
+      "path": "abilitySlots",
+      "reason": "PokeAPI models Power Construct as a separate Zygarde form and omits it from base Zygarde, while Showdown lists Power Construct as base Zygarde's hidden ability; the Complete Forme battle trigger needs it on the base form.",
+      "source": {
+        "name": "Pokémon Showdown",
+        "url": "https://github.com/smogon/pokemon-showdown/blob/71f3f3178ae50583272f9686a29c6c3a877f3e6f/data/pokedex.ts",
+        "retrievedAt": "2026-12-18"
+      },
+      "value": [
+        {
+          "abilityId": "aura-break",
+          "hidden": false,
+          "slot": 1
+        },
+        {
+          "abilityId": "power-construct",
+          "hidden": true,
+          "slot": 3
+        }
+      ]
+    }
+  ]
+}

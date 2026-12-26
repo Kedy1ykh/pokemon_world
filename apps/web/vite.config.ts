@@ -72,6 +72,40 @@ function contentMiddleware(rootDirectory: string): Middleware {
   };
 }
 
+/**
+ * The game validates saves and content with Zod's parse path and never turns a
+ * schema into JSON Schema. Zod's classic entry still imports its JSON Schema
+ * processors and helpers statically (~18 KB minified), so the production build
+ * resolves those two internal modules to throwing stubs. Tests and the content
+ * pipeline keep the real package.
+ */
+function zodJsonSchemaStubs(): Plugin {
+  return {
+    name: 'pokeworld-zod-json-schema-stubs',
+    enforce: 'pre',
+    resolveId(source, importer) {
+      if (importer === undefined || !importer.includes(`${path.sep}zod${path.sep}`)) {
+        return null;
+      }
+      if (source.endsWith('/json-schema-processors.js')) {
+        return path.join(
+          import.meta.dirname,
+          'src',
+          'zod-json-schema-processors-stub.ts',
+        );
+      }
+      if (source.endsWith('/to-json-schema.js')) {
+        return path.join(
+          import.meta.dirname,
+          'src',
+          'zod-to-json-schema-stub.ts',
+        );
+      }
+      return null;
+    },
+  };
+}
+
 function pokeworldContent(): Plugin {
   return {
     name: 'pokeworld-content',
@@ -121,7 +155,7 @@ function phaserAliases(): Record<string, string> {
 }
 
 export default defineConfig({
-  plugins: [pokeworldContent()],
+  plugins: [zodJsonSchemaStubs(), pokeworldContent()],
   resolve: {
     alias: phaserAliases(),
   },
@@ -132,9 +166,21 @@ export default defineConfig({
   // text measurement offsets) are left untouched.
   define: {
     global: 'globalThis',
+    // Both shipped Phaser games configure `audio: { noAudio: true }`, and the
+    // WebGL debug bridge is never enabled in production. Phaser's build flags
+    // are `typeof` checks; leaving them undefined makes `typeof` return the
+    // truthy string "undefined", so state them explicitly the way Phaser's own
+    // production bundle does.
+    'typeof FEATURE_SOUND': 'false',
+    'typeof WEBGL_DEBUG': 'false',
   },
   build: {
     target: 'es2022',
+    // Property tree-shake flags are deliberately absent. With
+    // `propertyWriteSideEffects: false`, Rolldown drops Phaser's
+    // `Geom.Triangle` and both Phaser scenes throw on construction
+    // ("Triangle is not a constructor"); `propertyReadSideEffects: false`
+    // breaks the production React boot.
     sourcemap: false,
     reportCompressedSize: false,
   },

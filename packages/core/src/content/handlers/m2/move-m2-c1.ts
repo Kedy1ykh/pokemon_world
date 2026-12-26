@@ -1,0 +1,31 @@
+/**
+ * Handler ids with a working implementation for batch move-c1.
+ */
+export const MOVE_M2_C1_IMPLEMENTATIONS: readonly string[] = [
+  'minimize',
+  'mist',
+  'misty-explosion',
+  'moongeist-beam',
+  'mortal-spin',
+  'mud-sport',
+  'multi-attack',
+  'natural-gift',
+  'nature-power',
+  'natures-madness',
+  'night-shade',
+  'no-retreat',
+  'obstruct',
+  'octolock',
+  'odor-sleuth',
+  'order-up',
+  'outrage',
+  'overheat',
+  'pain-split',
+  'parting-shot',
+  'payback',
+  'perish-song',
+  'phantom-force',
+  'photon-geyser',
+  'plasma-fists',
+  'pollen-puff',
+];

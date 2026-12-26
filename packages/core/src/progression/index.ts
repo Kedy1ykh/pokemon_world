@@ -11,10 +11,25 @@ export {
   type InstanceStats,
 } from './stats';
 export {
+  canLearnMoveByMachine,
+} from './moves';
+export {
+  changeInstanceForm,
+  formChangeItemIds,
+  formChangeOptions,
+  formChangeTargetsForItem,
+  isFormChangeItem,
+  type FormChangeFailure,
+  type FormChangeOption,
+  type FormChangeResult,
+} from './form-change';
+export {
   defaultMoveSlotsForLevel,
   forgetMove,
+  formLearnsetAllowsMove,
   instanceDisplayName,
   learnsetForInstance,
+  machineMoveIds,
   moveDisplayName,
   moveReminderMoveIds,
   movesAtLevel,
@@ -28,7 +43,13 @@ export {
 } from './level-up';
 export {
   computePostBattleEvolutionOffers,
+  computeItemEvolutionOffers,
+  computeSummaryEvolutionOffers,
+  evolutionConditionsMet,
   evolveInstance,
+  type EvolutionConditionCheckInput,
+  type EvolutionCheckInput,
+  type EvolutionItemOfferInput,
   type EvolutionOfferInput,
 } from './evolution';
 export {
@@ -44,6 +65,7 @@ export {
   takeHeldItem,
   tossBagItem,
   useItemOnParty,
+  useMoveReminder,
   type BagPocketId,
   type FieldItemEffect,
   type HeldItemFailure,

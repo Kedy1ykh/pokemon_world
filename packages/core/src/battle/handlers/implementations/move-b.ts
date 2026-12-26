@@ -1,3 +1,13 @@
+import {
+  byHandlerId,
+  changeAbility,
+  dealFixedDamage,
+  hasUsableBench,
+  hasTrappingVolatile,
+  hasVolatile,
+  immuneMove,
+  targetIsUsingDamagingMove,
+} from './shared';
 import { formFactsForGender } from '../../forms';
 import type { BattleSideId, BattleStatKey } from '../../types';
 import type { BattleHandlerContext } from '../context';
@@ -12,22 +22,6 @@ import { FAIL_MESSAGE, confuseTarget, failMove } from './move-helpers';
  * Showdown callback bodies or move data are stored in content.
  */
 
-function immuneMove(
-  ctx: BattleHandlerContext,
-  targetSide: BattleSideId,
-  message: string,
-): void {
-  const moveId = ctx.currentMove?.move.id;
-  if (moveId === undefined) return;
-  ctx.emit({
-    kind: 'move-immune',
-    side: ctx.side,
-    targetSide,
-    moveId,
-    message,
-  });
-}
-
 function sideStateFor(
   ctx: BattleHandlerContext,
   side: BattleSideId,
@@ -35,16 +29,16 @@ function sideStateFor(
   return side === 'player' ? ctx.state.player : ctx.state.opponent;
 }
 
-function moveIdOf(ctx: BattleHandlerContext): string | undefined {
-  return ctx.currentMove?.move.id;
-}
-
 function markSecondary(ctx: BattleHandlerContext): void {
   if (ctx.flags !== null) ctx.flags.hasSecondary = true;
 }
 
-function rollSecondary(ctx: BattleHandlerContext, chance: number): boolean {
-  return ctx.trySecondary(chance);
+function rollSecondary(
+  ctx: BattleHandlerContext,
+  chance: number,
+  options?: { selfTargeted?: boolean },
+): boolean {
+  return ctx.trySecondary(chance, options);
 }
 
 function applyMoveStatus(
@@ -61,7 +55,7 @@ function applyMoveStatus(
 
 function healWeatherMove(ctx: BattleHandlerContext): void {
   const user = ctx.active(ctx.side);
-  const weather = ctx.state.field.weather?.kind ?? null;
+  const weather = ctx.effectiveWeather();
   let numerator = 1;
   let denominator = 2;
   if (weather === 'sun') {
@@ -101,10 +95,10 @@ function swapBoostValue(
 
 const BERRY_FLAVOR_STAT: Readonly<Record<string, BattleStatKey>> = {
   'figy-berry': 'atk',
-  'wiki-berry': 'def',
-  'mago-berry': 'spa',
+  'wiki-berry': 'spa',
+  'mago-berry': 'spe',
   'aguav-berry': 'spd',
-  'iapapa-berry': 'spe',
+  'iapapa-berry': 'def',
 };
 
 const HEAL_BERRY_FRACTION: Readonly<Record<string, readonly [number, number]>> =
@@ -132,7 +126,7 @@ const STATUS_CURE_BERRIES: Readonly<
   'aspear-berry': ['frz'],
 };
 
-function isBerry(itemId: string | null): itemId is string {
+export function isBerry(itemId: string | null): itemId is string {
   return itemId !== null && itemId.endsWith('-berry');
 }
 
@@ -141,7 +135,7 @@ function isBerry(itemId: string | null): itemId is string {
  * berries through the oracle's Eat event; the item handler milestone does not
  * cover berries, so the accepted onEat semantics live with the eating moves.
  */
-function applyBerryEatEffect(
+export function applyBerryEatEffect(
   ctx: BattleHandlerContext,
   consumerSide: BattleSideId,
   itemId: string,
@@ -224,7 +218,7 @@ function applyBerryEatEffect(
   }
 }
 
-function takeAndEatBerry(
+export function takeAndEatBerry(
   ctx: BattleHandlerContext,
   holderSide: BattleSideId,
   consumerSide: BattleSideId,
@@ -352,19 +346,6 @@ function handleLockedMoveConfusion(
   }
 }
 
-function dealFixedDamage(
-  ctx: BattleHandlerContext,
-  targetSide: BattleSideId,
-  amount: number,
-): void {
-  const moveId = moveIdOf(ctx);
-  ctx.applyDamage(targetSide, amount, {
-    source: 'move',
-    sourceSide: ctx.side,
-    ...(moveId === undefined ? {} : { moveId }),
-  });
-}
-
 function targetSharesType(
   ctx: BattleHandlerContext,
   targetSide: BattleSideId,
@@ -372,64 +353,6 @@ function targetSharesType(
   const userTypes = ctx.active(ctx.side).types;
   const targetTypes = ctx.active(targetSide).types;
   return userTypes.some((type) => targetTypes.includes(type));
-}
-
-function canSwitchOut(ctx: BattleHandlerContext, side: BattleSideId): boolean {
-  const sideState = sideStateFor(ctx, side);
-  if (sideState.party.length < 2) return false;
-  return sideState.party.some(
-    (member, index) =>
-      index !== sideState.activeIndex && !member.fainted && member.hp > 0,
-  );
-}
-
-function targetIsUsingDamagingMove(
-  ctx: BattleHandlerContext,
-  side: BattleSideId,
-): boolean {
-  const actions = ctx.state.pendingTurn?.actions;
-  if (actions === undefined) return false;
-  const target = ctx.active(side);
-  if (
-    target.volatiles.some(
-      (volatile) =>
-        volatile.id === 'mustrecharge' || volatile.id === 'recharge',
-    )
-  ) {
-    return false;
-  }
-  const action = actions.find((entry) => entry.side === side);
-  if (action === undefined || action.choice.type !== 'move') return false;
-  if (action.choice.moveId === 'struggle') return true;
-  const move = ctx.content.moves[action.choice.moveId];
-  if (move === undefined) return false;
-  return move.category !== 'status' || move.id === 'me-first';
-}
-
-function changeAbility(
-  ctx: BattleHandlerContext,
-  side: BattleSideId,
-  abilityId: string,
-): boolean {
-  const target = ctx.active(side);
-  if (target.abilityId === abilityId) return false;
-  target.abilityId = abilityId;
-  return true;
-}
-
-function hasVolatile(
-  ctx: BattleHandlerContext,
-  side: BattleSideId,
-  id: string,
-): boolean {
-  return ctx.active(side).volatiles.some((volatile) => volatile.id === id);
-}
-
-function hasTrappingVolatile(
-  ctx: BattleHandlerContext,
-  side: BattleSideId,
-): boolean {
-  return ctx.active(side).volatiles.some((volatile) => volatile.traps === true);
 }
 
 function swapHeldItems(
@@ -444,6 +367,12 @@ function swapHeldItems(
   const userItem = user.heldItemId;
   const targetItem = target.heldItemId;
   if (userItem === null && targetItem === null) return false;
+  if (userItem !== null && !ctx.canTakeItem(ctx.side, targetSide)) {
+    return false;
+  }
+  if (targetItem !== null && !ctx.canTakeItem(targetSide, ctx.side)) {
+    return false;
+  }
   user.heldItemId = targetItem;
   target.heldItemId = userItem;
   return true;
@@ -457,6 +386,8 @@ function swapAbility(
   const target = ctx.active(targetSide);
   const userAbility = user.abilityId;
   const targetAbility = target.abilityId;
+  if (!ctx.canChangeAbility(targetSide, userAbility)) return false;
+  if (!ctx.canChangeAbility(ctx.side, targetAbility)) return false;
   user.abilityId = targetAbility;
   target.abilityId = userAbility;
   return true;
@@ -519,7 +450,10 @@ const MOVE_HANDLERS_B: readonly BattleHandlerImplementation[] = [
           moveId: 'leech-seed',
         });
         if (dealt > 0 && source.hp > 0) {
-          ctx.applyHeal(sourceSide, dealt, { source: 'drain' });
+          ctx.applyHeal(sourceSide, dealt, {
+            source: 'drain',
+            effectId: 'leechseed',
+          });
         }
       },
     },
@@ -529,8 +463,7 @@ const MOVE_HANDLERS_B: readonly BattleHandlerImplementation[] = [
     handlerId: 'low-kick',
     hooks: {
       'move-effect': (ctx, event) => {
-        const target = ctx.active(event.targetSide);
-        const weight = target.weightKg;
+        const weight = ctx.effectiveWeight(event.targetSide);
         const power =
           weight >= 200
             ? 120
@@ -846,7 +779,7 @@ const MOVE_HANDLERS_B: readonly BattleHandlerImplementation[] = [
           ctx.message(`${ctx.name(user)} was freed from the bind!`);
         }
         ctx.clearHazards(ctx.side);
-        if (rollSecondary(ctx, 100)) {
+        if (rollSecondary(ctx, 100, { selfTargeted: true })) {
           ctx.changeStages(ctx.side, { spe: 1 }, { sourceSide: ctx.side });
         }
       },
@@ -1089,14 +1022,16 @@ const MOVE_HANDLERS_B: readonly BattleHandlerImplementation[] = [
           `${ctx.side === 'player' ? 'Your team' : 'The opposing team'} became cloaked in a mystical veil!`,
         );
       },
-      'check-status': (_ctx, event) => {
+      'check-status': (ctx, event) => {
+        if (ctx.flags?.infiltrates === true) return;
         if (event.status === undefined) return;
         if (event.sourceMoveId === 'yawn') return;
         if (event.sourceSide === undefined) return;
         if (event.sourceSide === event.side) return;
         event.blocked = true;
       },
-      'check-volatile': (_ctx, event) => {
+      'check-volatile': (ctx, event) => {
+        if (ctx.flags?.infiltrates === true) return;
         if (event.volatile.id !== 'confusion' && event.volatile.id !== 'yawn') {
           return;
         }
@@ -1118,7 +1053,7 @@ const MOVE_HANDLERS_B: readonly BattleHandlerImplementation[] = [
     hooks: {
       'move-effect': (ctx) => {
         const user = ctx.active(ctx.side);
-        if (!canSwitchOut(ctx, ctx.side)) {
+        if (!hasUsableBench(ctx, ctx.side)) {
           failMove(ctx);
           return;
         }
@@ -1178,7 +1113,10 @@ const MOVE_HANDLERS_B: readonly BattleHandlerImplementation[] = [
       'move-effect': (ctx, event) => {
         const user = ctx.active(ctx.side);
         const target = ctx.active(event.targetSide);
-        swapAbility(ctx, event.targetSide);
+        if (!swapAbility(ctx, event.targetSide)) {
+          failMove(ctx);
+          return;
+        }
         ctx.message(
           `${ctx.name(user)} swapped Abilities with ${ctx.name(target)}!`,
         );
@@ -1194,7 +1132,7 @@ const MOVE_HANDLERS_B: readonly BattleHandlerImplementation[] = [
         const alreadyCharged =
           user.lockedMove?.moveId === 'solar-beam' ||
           ctx.flags?.continued === true;
-        const sun = ctx.state.field.weather?.kind === 'sun';
+        const sun = ctx.effectiveWeather() === 'sun';
         if (!alreadyCharged && !sun) {
           event.flags.skipImmunity = true;
         }
@@ -1202,13 +1140,13 @@ const MOVE_HANDLERS_B: readonly BattleHandlerImplementation[] = [
       'move-effect': (ctx, event) => {
         const user = ctx.active(ctx.side);
         const continued = ctx.flags?.continued === true;
-        const sun = ctx.state.field.weather?.kind === 'sun';
+        const sun = ctx.effectiveWeather() === 'sun';
         if (!continued && !sun) {
           ctx.setMoveLock('solar-beam', 1);
           ctx.message(`${ctx.name(user)} absorbed light!`);
           return;
         }
-        const weather = ctx.state.field.weather?.kind ?? null;
+        const weather = ctx.effectiveWeather();
         if (
           weather === 'rain' ||
           weather === 'sandstorm' ||
@@ -1561,7 +1499,9 @@ const MOVE_HANDLERS_B: readonly BattleHandlerImplementation[] = [
     handlerId: 'thunder',
     hooks: {
       'move-start': (ctx, event) => {
-        const weather = ctx.state.field.weather?.kind ?? null;
+        // Showdown's Thunder onModifyMove checks the target's effective
+        // weather, so a Utility Umbrella on the target ignores rain and sun.
+        const weather = ctx.effectiveWeatherForSide(event.targetSide);
         if (weather === 'rain') event.modifiers.accuracy = null;
         else if (weather === 'sun') event.modifiers.accuracy = 50;
       },
@@ -1830,7 +1770,7 @@ const MOVE_HANDLERS_B: readonly BattleHandlerImplementation[] = [
         if (target.fainted || target.hp <= 0) return;
         ctx.applyDamage(
           event.side,
-          Math.max(1, Math.floor(target.maxHp / 8)),
+          ctx.partialTrapDamage(event.side, volatile.sourceSide),
           {
             source: 'move',
             sourceSide: volatile.sourceSide,
@@ -1930,17 +1870,6 @@ const MOVE_HANDLERS_B: readonly BattleHandlerImplementation[] = [
     },
   },
 ];
-
-function byHandlerId(
-  left: BattleHandlerImplementation,
-  right: BattleHandlerImplementation,
-): number {
-  return left.handlerId < right.handlerId
-    ? -1
-    : left.handlerId > right.handlerId
-      ? 1
-      : 0;
-}
 
 export const BATTLE_MOVE_HANDLERS_B: readonly BattleHandlerImplementation[] =
   [...MOVE_HANDLERS_B].sort(byHandlerId);

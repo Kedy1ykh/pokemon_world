@@ -3,7 +3,15 @@
  * handler ticket (#77 / #92) appends every slice-reachable ability handler
  * here after its behavior and tests land; non-slice abilities stay M2.
  */
-export const ABILITY_HANDLER_IMPLEMENTATIONS: readonly string[] = [
+import { ABILITY_M2_A1_IMPLEMENTATIONS } from './m2/ability-m2-a1';
+import { ABILITY_M2_A2_IMPLEMENTATIONS } from './m2/ability-m2-a2';
+import { ABILITY_M2_B1_IMPLEMENTATIONS } from './m2/ability-m2-b1';
+import { ABILITY_M2_B2_IMPLEMENTATIONS } from './m2/ability-m2-b2';
+import { ABILITY_M2_C1_IMPLEMENTATIONS } from './m2/ability-m2-c1';
+import { ABILITY_M2_C2_IMPLEMENTATIONS } from './m2/ability-m2-c2';
+import { FORM_TRIGGER_ABILITY_IMPLEMENTATIONS } from './m2/form-triggers-m2';
+
+const SLICE_ABILITY_HANDLER_IMPLEMENTATIONS: readonly string[] = [
   'adaptability',
   'analytic',
   'anticipation',
@@ -73,3 +81,15 @@ export const ABILITY_HANDLER_IMPLEMENTATIONS: readonly string[] = [
   'well-baked-body',
   'wonder-skin',
 ];
+
+/** Every implemented id, sorted; the M2 batches append their ids above. */
+export const ABILITY_HANDLER_IMPLEMENTATIONS: readonly string[] = [
+  ...SLICE_ABILITY_HANDLER_IMPLEMENTATIONS,
+  ...ABILITY_M2_A1_IMPLEMENTATIONS,
+  ...ABILITY_M2_A2_IMPLEMENTATIONS,
+  ...ABILITY_M2_B1_IMPLEMENTATIONS,
+  ...ABILITY_M2_B2_IMPLEMENTATIONS,
+  ...ABILITY_M2_C1_IMPLEMENTATIONS,
+  ...ABILITY_M2_C2_IMPLEMENTATIONS,
+  ...FORM_TRIGGER_ABILITY_IMPLEMENTATIONS,
+].sort();

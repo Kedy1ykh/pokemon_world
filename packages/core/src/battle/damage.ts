@@ -22,11 +22,13 @@ export function typeEffectiveness(
   typeChart: TypeChart,
   moveType: TypeId,
   defenderTypes: readonly TypeId[],
+  options: { readonly ignoreImmunity?: boolean } = {},
 ): number {
   let multiplier = 1;
   for (const defenderType of defenderTypes) {
     const row = typeChart[moveType];
     const value = row.multipliers[defenderType] ?? 1;
+    if (value === 0 && options.ignoreImmunity === true) continue;
     multiplier *= value;
   }
   return multiplier;

@@ -1,0 +1,30 @@
+/**
+ * Handler ids with a working implementation for batch move-b3.
+ */
+export const MOVE_M2_B3_IMPLEMENTATIONS: readonly string[] = [
+  'ivy-cudgel',
+  'jaw-lock',
+  'judgment',
+  'jungle-healing',
+  'kings-shield',
+  'lash-out',
+  'last-respects',
+  'lock-on',
+  'lucky-chant',
+  'lunar-blessing',
+  'lunar-dance',
+  'magic-coat',
+  'magic-powder',
+  'magic-room',
+  'magma-storm',
+  'magnet-rise',
+  'make-it-rain',
+  'matcha-gotcha',
+  'memento',
+  'metal-burst',
+  'meteor-assault',
+  'meteor-beam',
+  'metronome',
+  'mind-blown',
+  'mind-reader',
+];

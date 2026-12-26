@@ -1,35 +1,16 @@
+import {
+  flinchTarget,
+  isUsable,
+  moveName,
+  semiInvulnerableCharge,
+  semiInvulnerableDoubleDamage,
+  semiInvulnerableImmunity,
+} from './shared';
 import { moveAccuracyChance } from '../../accuracy';
 import { BATTLE_STAT_KEYS } from '../../stages';
 import type { BattleHandlerContext } from '../context';
-import type {
-  ModifyDamageHookEvent,
-  MoveImmunityHookEvent,
-} from '../hooks';
 import type { BattleHandlerImplementation } from '../registry';
-import type { BattleSideId } from '../../types';
 import { confuseTarget, failMove } from './move-helpers';
-
-function moveName(ctx: BattleHandlerContext, moveId: string): string {
-  return ctx.content.moves[moveId]?.name ?? moveId;
-}
-
-function isUsable(ctx: BattleHandlerContext, side: BattleSideId): boolean {
-  const combatant = ctx.active(side);
-  return !combatant.fainted && combatant.hp > 0;
-}
-
-function flinchTarget(
-  ctx: BattleHandlerContext,
-  targetSide: BattleSideId,
-  sourceMoveId: string,
-): void {
-  ctx.setVolatile(targetSide, {
-    id: 'flinch',
-    turnsRemaining: 1,
-    sourceSide: ctx.side,
-    sourceMoveId,
-  });
-}
 
 function hasBerryBeenEaten(ctx: BattleHandlerContext): boolean {
   return ctx
@@ -48,55 +29,6 @@ const FLY_HIT_BY = new Set([
 ]);
 
 const DIG_HIT_BY = new Set(['earthquake', 'magnitude']);
-
-function semiInvulnerableDoubleDamage(
-  ctx: BattleHandlerContext,
-  event: ModifyDamageHookEvent,
-  moves: ReadonlySet<string>,
-): void {
-  if (ctx.currentMove === null || ctx.currentMove.targetSide !== ctx.side) {
-    return;
-  }
-  if (!moves.has(ctx.currentMove.move.id)) return;
-  event.damage.power *= 2;
-}
-
-function semiInvulnerableCharge(
-  ctx: BattleHandlerContext,
-  moveId: string,
-  prepareMessage: string,
-): void {
-  if (ctx.flags?.continued === true) {
-    ctx.removeVolatile(ctx.side, 'semi-invulnerable');
-    return;
-  }
-  ctx.setVolatile(ctx.side, {
-    id: 'semi-invulnerable',
-    handlerId: moveId,
-    sourceSide: ctx.side,
-    sourceMoveId: moveId,
-  });
-  ctx.setMoveLock(moveId, 1);
-  ctx.message(
-    `${ctx.name(ctx.active(ctx.side))} ${prepareMessage}`,
-  );
-}
-
-function semiInvulnerableImmunity(
-  ctx: BattleHandlerContext,
-  event: MoveImmunityHookEvent,
-  allowedMoves: ReadonlySet<string>,
-): void {
-  if (ctx.currentMove === null || ctx.currentMove.targetSide !== ctx.side) {
-    return;
-  }
-  if (ctx.getVolatile(ctx.side, 'semi-invulnerable') === undefined) return;
-  if (event.miss === true || event.immune) return;
-  const move = ctx.currentMove.move;
-  if (allowedMoves.has(move.id)) return;
-  event.miss = true;
-  event.message = `${ctx.name(ctx.active(ctx.side))} avoided the attack!`;
-}
 
 export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
   // -------------------------------------------------------------------------
@@ -194,7 +126,7 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
     handlerId: 'grass-knot',
     hooks: {
       'move-effect': (ctx, event) => {
-        const weight = ctx.active(ctx.opponent(ctx.side)).weightKg;
+        const weight = ctx.effectiveWeight(ctx.opponent(ctx.side));
         event.modifiers.power =
           weight >= 200
             ? 120
@@ -323,7 +255,7 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
         const healed = ctx.applyHeal(
           ctx.side,
           Math.max(1, Math.floor(active.maxHp / 16)),
-          { source: 'other' },
+          { source: 'other', effectId: 'aquaring' },
         );
         if (healed > 0) {
           ctx.message(
@@ -442,9 +374,18 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
         const active = ctx.active(ctx.side);
         active.volatiles = active.volatiles.filter(
           (volatile) =>
-            !['attract', 'disable', 'encore', 'foresight', 'trapped'].includes(
-              volatile.id,
-            ),
+            ![
+              'attract',
+              'disable',
+              'encore',
+              'foresight',
+              'lockon',
+              'magic-powder',
+              'smack-down',
+              'syrup-bomb',
+              'torment',
+              'trapped',
+            ].includes(volatile.id),
         );
         ctx.requestSelfSwitch(ctx.side, { transfer: true });
       },
@@ -810,6 +751,10 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
           failMove(ctx);
           return;
         }
+        if (!ctx.canChangeAbility(targetSide, user.abilityId)) {
+          failMove(ctx);
+          return;
+        }
         target.abilityId = user.abilityId;
         ctx.message(
           `${ctx.name(target)} acquired ${ctx.content.abilities[user.abilityId]?.name ?? user.abilityId}!`,
@@ -913,7 +858,7 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
     handlerId: 'growth',
     hooks: {
       'move-effect': (ctx) => {
-        const boost = ctx.state.field.weather?.kind === 'sun' ? 2 : 1;
+        const boost = ctx.effectiveWeather() === 'sun' ? 2 : 1;
         ctx.changeStages(
           ctx.side,
           { atk: boost, spa: boost },
@@ -1149,9 +1094,13 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
           ctx.removeVolatile(ctx.side, 'partially-trapped');
           return;
         }
+        if (sourceSide === undefined) {
+          ctx.removeVolatile(ctx.side, 'partially-trapped');
+          return;
+        }
         const damaged = ctx.applyDamage(
           ctx.side,
-          Math.max(1, Math.floor(active.maxHp / 8)),
+          ctx.partialTrapDamage(ctx.side, sourceSide),
           { source: 'other', sourceSide },
         );
         if (damaged > 0) {
@@ -1269,7 +1218,8 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
         const targetSide = ctx.opponent(ctx.side);
         if (
           ctx.state[targetSide].effects.some(
-            (effect) => effect.id === 'future-sight',
+            (effect) =>
+              effect.id === 'future-sight' || effect.id === 'doom-desire',
           )
         ) {
           failMove(ctx);
@@ -1439,11 +1389,14 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
         const targetSide = ctx.opponent(ctx.side);
         const target = ctx.active(targetSide);
         const itemId = target.heldItemId;
-        if (itemId !== null) {
+        // Showdown's TakeItem call passes the holder as both sides for Knock
+        // Off, so only the holder's species can protect the item here.
+        const canTake = itemId !== null && ctx.canTakeItem(targetSide, targetSide);
+        if (itemId !== null && canTake) {
           event.modifiers.power = Math.floor(65 * 1.5);
         }
         ctx.dealMoveDamage();
-        if (itemId === null) return;
+        if (itemId === null || !canTake) return;
         const itemName = ctx.content.items[itemId]?.name ?? itemId;
         target.heldItemId = null;
         ctx.emit({ kind: 'item-consumed', side: targetSide, itemId });
@@ -1547,7 +1500,9 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
     hooks: {
       'move-start': (ctx, event) => {
         event.flags.hasSecondary = true;
-        const weather = ctx.state.field.weather?.kind;
+        // Showdown's Hurricane onModifyMove checks the target's effective
+        // weather, so a Utility Umbrella on the target ignores rain and sun.
+        const weather = ctx.effectiveWeatherForSide(event.targetSide);
         if (weather === 'rain') {
           event.modifiers.ignoreAccuracy = true;
         } else if (weather === 'sun') {
@@ -1587,7 +1542,7 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
       'before-damage': (ctx, event) => {
         if (ctx.getVolatile(ctx.side, 'beak-blast') === undefined) return;
         if (event.source !== 'move' || event.move === undefined) return;
-        if (!event.move.flags.includes('contact')) return;
+        if (event.current?.modifiers.contact !== true) return;
         if (event.sourceSide === undefined || event.sourceSide === ctx.side) {
           return;
         }
@@ -1662,6 +1617,7 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
         const target = ctx.active(targetSide);
         if (user.heldItemId !== null) return;
         if (target.heldItemId === null) return;
+        if (!ctx.canTakeItem(targetSide, ctx.side)) return;
         if (!isUsable(ctx, ctx.side)) return;
         const itemId = target.heldItemId;
         target.heldItemId = null;
@@ -1682,7 +1638,7 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
       },
       'move-effect': (ctx) => {
         ctx.dealMoveDamage();
-        if (!ctx.trySecondary(50)) return;
+        if (!ctx.trySecondary(50, { selfTargeted: true })) return;
         ctx.changeStages(ctx.side, { def: 2 }, { sourceSide: ctx.side });
       },
     },

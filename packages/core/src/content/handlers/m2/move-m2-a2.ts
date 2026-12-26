@@ -1,0 +1,31 @@
+/**
+ * Handler ids with a working implementation for batch move-a2.
+ */
+export const MOVE_M2_A2_IMPLEMENTATIONS: readonly string[] = [
+  'ceaseless-edge',
+  'chilly-reception',
+  'chloroblast',
+  'clamp',
+  'clanging-scales',
+  'clangorous-soul',
+  'clear-smog',
+  'close-combat',
+  'collision-course',
+  'comeuppance',
+  'conversion',
+  'conversion-2',
+  'core-enforcer',
+  'corrosive-gas',
+  'court-change',
+  'crafty-shield',
+  'crush-grip',
+  'dark-void',
+  'darkest-lariat',
+  'defog',
+  'destiny-bond',
+  'dire-claw',
+  'dive',
+  'dizzy-punch',
+  'doodle',
+  'doom-desire',
+];

@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   BATTLE_HANDLER_REGISTRY,
+  HANDLER_REGISTRY,
   TYPE_IDS,
   createBattleHandlerRegistry,
   itemRecordSchema,
@@ -168,6 +169,7 @@ export function makeSpecies(args: {
   isUltraBeast?: boolean;
   isLegendary?: boolean;
   isMythical?: boolean;
+  isNfe?: boolean;
   formKeys?: readonly string[];
 }): SpeciesRecord {
   const formKeys = args.formKeys ?? [args.id];
@@ -181,6 +183,7 @@ export function makeSpecies(args: {
     isUltraBeast: args.isUltraBeast ?? false,
     isParadox: false,
     isBaby: false,
+    ...(args.isNfe === undefined ? {} : { isNfe: args.isNfe }),
     growthRate: args.growthRate ?? 'medium-fast',
     baseExperience: args.baseExperience ?? 100,
     catchRate: args.catchRate ?? 45,
@@ -199,6 +202,7 @@ export interface MonSpec {
   abilitySlots?: readonly FormAbilitySlot[];
   catchRate?: number;
   isUltraBeast?: boolean;
+  isNfe?: boolean;
   formKeys?: readonly string[];
   battleForms?: readonly {
     key: string;
@@ -217,6 +221,7 @@ export function makeMon(spec: MonSpec): {
     id: spec.id,
     catchRate: spec.catchRate,
     isUltraBeast: spec.isUltraBeast,
+    isNfe: spec.isNfe,
     formKeys: [spec.id, ...battleFormKeys],
   });
   const forms: FormRuntimeRecord[] = [
@@ -583,6 +588,9 @@ export function buildBattleContent(
       options.handlers === undefined
         ? BATTLE_HANDLER_REGISTRY
         : createBattleHandlerRegistry(options.handlers),
+    // Tests exercise the declaration/implementation diagnostics distinction;
+    // the production app intentionally omits this build/validation metadata.
+    handlerDeclarations: HANDLER_REGISTRY,
   };
 }
 
