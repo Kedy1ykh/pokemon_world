@@ -51,6 +51,16 @@ export interface WorldArt {
   readonly actorUrls: Readonly<Record<string, string>>;
   /** T0 NPC sheet row keyed by content cast id; the player has its own sheet. */
   readonly npcSpriteRows: Readonly<Record<string, number>>;
+  /** T2 PMD overworld sheets keyed by form key. */
+  readonly overworldSprites: Readonly<Record<string, WorldOverworldSprite>>;
+}
+
+export interface WorldOverworldSprite {
+  readonly url: string;
+  readonly frameWidth: number;
+  readonly frameHeight: number;
+  readonly columns: number;
+  readonly rows: number;
 }
 
 export interface LoadWorldCatalogOptions {
@@ -138,20 +148,25 @@ export async function loadWorldCatalog(
   const assetColors: Record<string, string> = {};
   const environmentUrls: Record<string, string> = {};
   const actorUrls: Record<string, string> = {};
+  const overworldSprites: Record<string, WorldOverworldSprite> = {};
   for (const asset of assets) {
     if (asset.fallbackColor !== undefined) {
       assetColors[asset.id] = asset.fallbackColor;
     }
-    if (
-      options.resolveAssetUrl !== undefined &&
-      asset.tier === 'T0' &&
-      !asset.placeholder &&
-      (asset.id.startsWith('env:') || asset.id.startsWith('sprite:'))
-    ) {
-      if (asset.id.startsWith('env:')) {
+    if (options.resolveAssetUrl !== undefined && !asset.placeholder) {
+      if (asset.tier === 'T0' && asset.id.startsWith('env:')) {
         environmentUrls[asset.id] = options.resolveAssetUrl(asset.file);
-      } else {
+      } else if (asset.tier === 'T0' && asset.id.startsWith('sprite:')) {
         actorUrls[asset.id] = options.resolveAssetUrl(asset.file);
+      } else if (
+        asset.tier === 'T2' &&
+        asset.id.startsWith('overworld:') &&
+        asset.spriteSheet !== undefined
+      ) {
+        overworldSprites[asset.id.slice('overworld:'.length)] = {
+          url: options.resolveAssetUrl(asset.file),
+          ...asset.spriteSheet,
+        };
       }
     }
   }
@@ -183,7 +198,7 @@ export async function loadWorldCatalog(
     assetColors,
     ...(options.resolveAssetUrl === undefined
       ? {}
-      : { art: { environmentUrls, actorUrls, npcSpriteRows } }),
+      : { art: { environmentUrls, actorUrls, npcSpriteRows, overworldSprites } }),
     worldIndexByMapId,
     loadAppearance: (appearanceId) =>
       session.getRecord(

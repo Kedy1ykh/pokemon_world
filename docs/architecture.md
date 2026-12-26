@@ -168,7 +168,9 @@ The full contract is covered by `tests/save-*.test.ts`, `tests/autosave.test.ts`
   can load the T0 environment tileset by tile type, and the player/NPC sheets
   load from T0 actor assets using each cast entry's `overworldSpriteRow`;
   map props/buildings use authored `artFrame` cells from the T0 environment
-  sheets, with flat-colour fallbacks where no frame is authored.
+  sheets, with flat-colour fallbacks where no frame is authored. Visible wild
+  spawns use T2 PMD Idle sheets, whose frame grid and columns come from the
+  manifest; rows 0/2/4/6 face down/left/up/right.
 - **Assets.** `content/assets/manifest/*.json` carries stable logical IDs,
   provenance, license, local vendored files, fallback chains, audio metadata,
   and derived slice-form/UI/ball coverage. `content:build` copies local files

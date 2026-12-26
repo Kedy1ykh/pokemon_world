@@ -131,6 +131,7 @@ describe('Phaser HEADLESS overworld scene', () => {
       renderedArtTiles: 0,
       renderedActorSprites: 0,
       renderedArtObjects: 0,
+      renderedArtSpawns: 0,
       renderedObjects: 3,
       renderedLights: 1,
       ySorted: true,
@@ -285,28 +286,35 @@ describe('Phaser HEADLESS overworld scene', () => {
         32,
       );
     }
-    const addFrames = (key: string, width: number, height: number): void => {
+    const addFrames = (
+      key: string,
+      width: number,
+      height: number,
+      frameWidth = 32,
+      frameHeight = 32,
+    ): void => {
       const sheet = document.createElement('canvas');
       sheet.width = width;
       sheet.height = height;
       const added = game.textures.addCanvas(key, sheet);
       expect(added).not.toBeNull();
-      const columns = width / 32;
-      const rows = height / 32;
+      const columns = width / frameWidth;
+      const rows = height / frameHeight;
       for (let index = 0; index < columns * rows; index += 1) {
         added!.add(
           index,
           0,
-          (index % columns) * 32,
-          Math.floor(index / columns) * 32,
-          32,
-          32,
+          (index % columns) * frameWidth,
+          Math.floor(index / columns) * frameHeight,
+          frameWidth,
+          frameHeight,
         );
       }
     };
     addFrames('actor:sprite:player', 128, 128);
     addFrames('actor:sprite:npc-set', 128, 256);
     addFrames('sheet:env:hearthplain-props', 256, 128);
+    addFrames('pmd:pidgey', 120, 320, 24, 40);
     expect(game.textures.exists('tileset:env:hearthplain-tileset')).toBe(true);
     expect(
       game.textures.get('tileset:env:hearthplain-tileset').frameTotal,
@@ -325,7 +333,17 @@ describe('Phaser HEADLESS overworld scene', () => {
             'sprite:npc-set': 'memory://npc-art-test',
           },
           npcSpriteRows: { townsfolk: 0 },
+          overworldSprites: {
+            pidgey: {
+              url: 'memory://pidgey-art-test',
+              frameWidth: 24,
+              frameHeight: 40,
+              columns: 5,
+              rows: 8,
+            },
+          },
         },
+        spawns: [VISIBLE_SPAWN],
       }),
     );
     await waitFor(() => activeScene.getSnapshot().mapId === 'test-town');
@@ -334,6 +352,8 @@ describe('Phaser HEADLESS overworld scene', () => {
       renderedArtTiles: 35,
       renderedActorSprites: 2,
       renderedArtObjects: 1,
+      renderedSpawns: 1,
+      renderedArtSpawns: 1,
     });
   });
 });

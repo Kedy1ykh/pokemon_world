@@ -113,6 +113,15 @@ export const assetAudioSchema = z
   });
 export type AssetAudio = z.infer<typeof assetAudioSchema>;
 
+/** Fixed frame grid for an animated image sheet (the T2 PMD overworld sheets). */
+export const assetSpriteSheetSchema = z.strictObject({
+  frameWidth: z.number().int().positive(),
+  frameHeight: z.number().int().positive(),
+  columns: z.number().int().positive(),
+  rows: z.number().int().positive(),
+});
+export type AssetSpriteSheet = z.infer<typeof assetSpriteSheetSchema>;
+
 /**
  * One slice asset. Every entry records authorship and provenance, its local
  * file, its fallback chain (logical ids tried in order), and its audio shape
@@ -136,6 +145,7 @@ export const assetEntrySchema = z.strictObject({
   fallback: z.array(assetIdSchema),
   fallbackColor: assetFallbackColorSchema.optional(),
   audio: assetAudioSchema.optional(),
+  spriteSheet: assetSpriteSheetSchema.optional(),
 });
 export type AssetEntryRecord = z.infer<typeof assetEntrySchema>;
 

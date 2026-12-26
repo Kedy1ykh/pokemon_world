@@ -25,6 +25,16 @@ export interface OverworldSceneArt {
   readonly actorUrls: Readonly<Record<string, string>>;
   /** T0 NPC sheet row keyed by content cast id. */
   readonly npcSpriteRows: Readonly<Record<string, number>>;
+  /** T2 PMD Idle sheets keyed by form key. */
+  readonly overworldSprites: Readonly<Record<string, OverworldSpriteSheet>>;
+}
+
+export interface OverworldSpriteSheet {
+  readonly url: string;
+  readonly frameWidth: number;
+  readonly frameHeight: number;
+  readonly columns: number;
+  readonly rows: number;
 }
 
 export interface OverworldSceneState {
@@ -64,6 +74,7 @@ export interface OverworldSceneSnapshot {
   readonly renderedArtTiles: number;
   readonly renderedActorSprites: number;
   readonly renderedArtObjects: number;
+  readonly renderedArtSpawns: number;
   readonly renderedObjects: number;
   readonly renderedLights: number;
   readonly renderedSpawns: number;
@@ -105,6 +116,13 @@ const ACTOR_DIRECTION_COLUMN: Readonly<Record<MapDirection, number>> = {
   left: 1,
   right: 2,
   up: 3,
+};
+const OVERWORLD_SPRITE_TEXTURE_PREFIX = 'pmd:';
+const PMD_DIRECTION_ROW: Readonly<Record<MapDirection, number>> = {
+  down: 0,
+  left: 2,
+  right: 6,
+  up: 4,
 };
 const T0_TILESET_COLUMNS = 8;
 const PROP_ART_COLUMNS = 8;
@@ -272,6 +290,10 @@ function environmentSheetTextureKey(assetId: string): string {
   return `sheet:${assetId}`;
 }
 
+function overworldSpriteTextureKey(formKey: string): string {
+  return `${OVERWORLD_SPRITE_TEXTURE_PREFIX}${formKey}`;
+}
+
 function propArtFrame(
   assetId: string,
   artFrame: string,
@@ -339,6 +361,7 @@ export class OverworldScene extends Scene {
   private renderedArtTiles = 0;
   private renderedActorSprites = 0;
   private renderedArtObjects = 0;
+  private renderedArtSpawns = 0;
   private renderedObjects = 0;
   private renderedLights = 0;
   private renderedSpawns = 0;
@@ -396,6 +419,7 @@ export class OverworldScene extends Scene {
       renderedArtTiles: this.renderedArtTiles,
       renderedActorSprites: this.renderedActorSprites,
       renderedArtObjects: this.renderedArtObjects,
+      renderedArtSpawns: this.renderedArtSpawns,
       renderedObjects: this.renderedObjects,
       renderedLights: this.renderedLights,
       renderedSpawns: this.renderedSpawns,
@@ -429,6 +453,7 @@ export class OverworldScene extends Scene {
     this.spawnDrawn = [];
     this.renderedSpawnKey = '';
     this.renderedSpawns = 0;
+    this.renderedArtSpawns = 0;
   }
 
   private queueArtSheet(
@@ -503,6 +528,23 @@ export class OverworldScene extends Scene {
         queued = true;
       }
     }
+    const visibleForms = new Set<string>();
+    for (const spawn of state.spawns ?? []) visibleForms.add(spawn.formKey);
+    for (const spawn of state.uniqueSpawns ?? []) visibleForms.add(spawn.formKey);
+    for (const formKey of visibleForms) {
+      const sheet = art.overworldSprites[formKey];
+      if (sheet === undefined) continue;
+      if (
+        this.queueArtSheet(
+          overworldSpriteTextureKey(formKey),
+          sheet.url,
+          sheet.frameWidth,
+          sheet.frameHeight,
+        )
+      ) {
+        queued = true;
+      }
+    }
     if (!queued) return;
     if (!this.artLoadStarted) {
       this.artLoadStarted = true;
@@ -534,9 +576,47 @@ export class OverworldScene extends Scene {
     if (key === this.renderedSpawnKey) return;
     this.clearSpawnNodes();
     const tile = map.tileWidth * OVERWORLD_PIXEL_SCALE;
+    const drawSpecies = (
+      formKey: string,
+      facing: MapDirection,
+      x: number,
+      footY: number,
+      shadowWidth: number,
+    ): Phaser.GameObjects.Sprite | null => {
+      const sheet = state.art?.overworldSprites[formKey];
+      const texture = overworldSpriteTextureKey(formKey);
+      if (sheet === undefined || !this.textures.exists(texture)) return null;
+      this.spawnDrawn.push(
+        this.add
+          .ellipse(x, footY - 2, shadowWidth, 7, 0x000000, 0.26)
+          .setDepth(footY - 0.5),
+      );
+      this.renderedArtSpawns += 1;
+      return this.add
+        .sprite(
+          x,
+          footY,
+          texture,
+          PMD_DIRECTION_ROW[facing] * sheet.columns,
+        )
+        .setOrigin(0.5, 1)
+        .setDepth(footY);
+    };
     for (const spawn of spawns) {
       const x = (spawn.tileX + 0.5) * tile;
       const footY = (spawn.tileY + 1) * tile;
+      const artSprite = drawSpecies(
+        spawn.formKey,
+        spawn.facing,
+        x,
+        footY,
+        19,
+      );
+      if (artSprite !== null) {
+        this.spawnDrawn.push(artSprite);
+        this.renderedSpawns += 1;
+        continue;
+      }
       const color = RARITY_COLORS[spawn.rarity] ?? 0xffffff;
       const shadow = this.add
         .ellipse(x, footY - 2, 19, 7, 0x000000, 0.26)
@@ -553,6 +633,34 @@ export class OverworldScene extends Scene {
     for (const spawn of uniqueSpawns) {
       const x = (spawn.tileX + 0.5) * tile;
       const footY = (spawn.tileY + 1) * tile;
+      const artSprite = drawSpecies(
+        spawn.formKey,
+        spawn.facing,
+        x,
+        footY,
+        24,
+      );
+      if (artSprite !== null) {
+        const sheet = state.art?.overworldSprites[spawn.formKey];
+        if (sheet !== undefined) {
+          this.spawnDrawn.push(
+            this.add
+              .rectangle(
+                x,
+                footY - sheet.frameHeight / 2,
+                30,
+                30,
+                0xffd35c,
+                0.22,
+              )
+              .setAngle(45)
+              .setDepth(footY - 0.01),
+          );
+        }
+        this.spawnDrawn.push(artSprite);
+        this.renderedSpawns += 1;
+        continue;
+      }
       const shadow = this.add
         .ellipse(x, footY - 2, 24, 9, 0x000000, 0.3)
         .setDepth(footY - 0.5);

@@ -512,6 +512,7 @@ export {
   type LoadWorldCatalogOptions,
   type WorldArt,
   type WorldCatalog,
+  type WorldOverworldSprite,
 } from './world/catalog';
 export {
   installWorldAudioDirector,

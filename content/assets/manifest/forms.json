@@ -3117,7 +3117,13 @@
       "file": "art/pmd/0869/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 24,
+        "frameHeight": 40,
+        "columns": 4,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:ampharos",
@@ -3137,7 +3143,13 @@
       "file": "art/pmd/0181/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 64,
+        "columns": 7,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:arboliva",
@@ -3157,7 +3169,13 @@
       "file": "art/pmd/0930/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 48,
+        "frameHeight": 64,
+        "columns": 7,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:aromatisse",
@@ -3177,7 +3195,13 @@
       "file": "art/pmd/0683/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 24,
+        "frameHeight": 40,
+        "columns": 1,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:audino",
@@ -3197,7 +3221,13 @@
       "file": "art/pmd/0531/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 48,
+        "columns": 4,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:azumarill",
@@ -3217,7 +3247,13 @@
       "file": "art/pmd/0184/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 48,
+        "columns": 4,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:azurill",
@@ -3237,7 +3273,13 @@
       "file": "art/pmd/0298/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 24,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:bibarel",
@@ -3257,7 +3299,13 @@
       "file": "art/pmd/0400/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 48,
+        "columns": 6,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:bidoof",
@@ -3277,7 +3325,13 @@
       "file": "art/pmd/0399/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:blissey",
@@ -3297,7 +3351,13 @@
       "file": "art/pmd/0242/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 40,
+        "columns": 2,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:bunnelby",
@@ -3317,7 +3377,13 @@
       "file": "art/pmd/0659/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 24,
+        "frameHeight": 48,
+        "columns": 7,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:carbink",
@@ -3337,7 +3403,13 @@
       "file": "art/pmd/0703/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 24,
+        "frameHeight": 48,
+        "columns": 6,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:chansey",
@@ -3357,7 +3429,13 @@
       "file": "art/pmd/0113/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 24,
+        "frameHeight": 40,
+        "columns": 6,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:chatot",
@@ -3377,7 +3455,13 @@
       "file": "art/pmd/0441/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 48,
+        "columns": 8,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:cinccino",
@@ -3397,7 +3481,13 @@
       "file": "art/pmd/0573/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 40,
+        "columns": 6,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:comfey",
@@ -3417,7 +3507,13 @@
       "file": "art/pmd/0764/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 56,
+        "columns": 4,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:corviknight",
@@ -3437,7 +3533,13 @@
       "file": "art/pmd/0823/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 48,
+        "columns": 4,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:corvisquire",
@@ -3457,7 +3559,13 @@
       "file": "art/pmd/0822/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 40,
+        "columns": 4,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:cyclizar",
@@ -3477,7 +3585,13 @@
       "file": "art/pmd/0967/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 56,
+        "frameHeight": 48,
+        "columns": 10,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:dachsbun",
@@ -3497,7 +3611,13 @@
       "file": "art/pmd/0927/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 40,
+        "frameHeight": 40,
+        "columns": 6,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:deerling",
@@ -3517,7 +3637,13 @@
       "file": "art/pmd/0585/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 24,
+        "frameHeight": 48,
+        "columns": 7,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:delcatty",
@@ -3537,7 +3663,13 @@
       "file": "art/pmd/0301/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 48,
+        "columns": 9,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:diancie",
@@ -3557,7 +3689,13 @@
       "file": "art/pmd/0719/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 24,
+        "frameHeight": 56,
+        "columns": 8,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:diggersby",
@@ -3577,7 +3715,13 @@
       "file": "art/pmd/0660/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 40,
+        "frameHeight": 56,
+        "columns": 11,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:dodrio",
@@ -3597,7 +3741,13 @@
       "file": "art/pmd/0085/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 40,
+        "frameHeight": 48,
+        "columns": 6,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:doduo",
@@ -3617,7 +3767,13 @@
       "file": "art/pmd/0084/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 40,
+        "frameHeight": 40,
+        "columns": 4,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:dolliv",
@@ -3637,7 +3793,13 @@
       "file": "art/pmd/0929/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 24,
+        "frameHeight": 40,
+        "columns": 1,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:drowzee",
@@ -3657,7 +3819,13 @@
       "file": "art/pmd/0096/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 40,
+        "columns": 4,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:dubwool",
@@ -3677,7 +3845,13 @@
       "file": "art/pmd/0832/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 40,
+        "frameHeight": 48,
+        "columns": 14,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:eevee",
@@ -3697,7 +3871,13 @@
       "file": "art/pmd/0133/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 24,
+        "frameHeight": 32,
+        "columns": 2,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:eldegoss",
@@ -3717,7 +3897,13 @@
       "file": "art/pmd/0830/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 48,
+        "frameHeight": 56,
+        "columns": 9,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:electrike",
@@ -3737,7 +3923,13 @@
       "file": "art/pmd/0309/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 40,
+        "columns": 14,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:espeon",
@@ -3757,7 +3949,13 @@
       "file": "art/pmd/0196/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 48,
+        "columns": 4,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:fidough",
@@ -3777,7 +3975,13 @@
       "file": "art/pmd/0926/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 24,
+        "frameHeight": 32,
+        "columns": 7,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:flaaffy",
@@ -3797,7 +4001,13 @@
       "file": "art/pmd/0180/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 48,
+        "columns": 6,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:flabebe",
@@ -3817,7 +4027,13 @@
       "file": "art/pmd/0669/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 24,
+        "frameHeight": 56,
+        "columns": 8,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:flareon",
@@ -3837,7 +4053,13 @@
       "file": "art/pmd/0136/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 40,
+        "columns": 4,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:fletchinder",
@@ -3857,7 +4079,13 @@
       "file": "art/pmd/0662/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 40,
+        "columns": 3,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:fletchling",
@@ -3877,7 +4105,13 @@
       "file": "art/pmd/0661/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 5,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:floette",
@@ -3897,7 +4131,13 @@
       "file": "art/pmd/0670/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 56,
+        "columns": 8,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:floragato",
@@ -3917,7 +4157,13 @@
       "file": "art/pmd/0907/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 24,
+        "frameHeight": 40,
+        "columns": 4,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:florges",
@@ -3937,7 +4183,13 @@
       "file": "art/pmd/0671/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 40,
+        "frameHeight": 48,
+        "columns": 4,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:glaceon",
@@ -3957,7 +4209,13 @@
       "file": "art/pmd/0471/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 40,
+        "columns": 6,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:gossifleur",
@@ -3977,7 +4235,13 @@
       "file": "art/pmd/0829/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 40,
+        "columns": 2,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:greedent",
@@ -3997,7 +4261,13 @@
       "file": "art/pmd/0820/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 48,
+        "frameHeight": 48,
+        "columns": 2,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:happiny",
@@ -4017,7 +4287,13 @@
       "file": "art/pmd/0440/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 40,
+        "columns": 5,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:herdier",
@@ -4037,7 +4313,13 @@
       "file": "art/pmd/0507/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 48,
+        "frameHeight": 48,
+        "columns": 6,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:hypno",
@@ -4057,7 +4339,13 @@
       "file": "art/pmd/0097/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 40,
+        "frameHeight": 48,
+        "columns": 8,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:igglybuff",
@@ -4077,7 +4365,13 @@
       "file": "art/pmd/0174/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 24,
+        "frameHeight": 24,
+        "columns": 2,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:jigglypuff",
@@ -4097,7 +4391,13 @@
       "file": "art/pmd/0039/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 24,
+        "frameHeight": 32,
+        "columns": 5,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:jolteon",
@@ -4117,7 +4417,13 @@
       "file": "art/pmd/0135/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 40,
+        "columns": 2,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:leafeon",
@@ -4137,7 +4443,13 @@
       "file": "art/pmd/0470/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 48,
+        "columns": 6,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:lillipup",
@@ -4157,7 +4469,13 @@
       "file": "art/pmd/0506/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 24,
+        "frameHeight": 40,
+        "columns": 7,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:manectric",
@@ -4177,7 +4495,13 @@
       "file": "art/pmd/0310/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 40,
+        "frameHeight": 48,
+        "columns": 14,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:mareep",
@@ -4197,7 +4521,13 @@
       "file": "art/pmd/0179/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 40,
+        "columns": 6,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:marill",
@@ -4217,7 +4547,13 @@
       "file": "art/pmd/0183/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 40,
+        "columns": 2,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:meowscarada",
@@ -4237,7 +4573,13 @@
       "file": "art/pmd/0908/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 40,
+        "frameHeight": 56,
+        "columns": 9,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:milcery",
@@ -4257,7 +4599,13 @@
       "file": "art/pmd/0868/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 24,
+        "frameHeight": 40,
+        "columns": 6,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:minccino",
@@ -4277,7 +4625,13 @@
       "file": "art/pmd/0572/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 48,
+        "columns": 4,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:oricorio",
@@ -4297,7 +4651,13 @@
       "file": "art/pmd/0741/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 40,
+        "frameHeight": 64,
+        "columns": 7,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:patrat",
@@ -4317,7 +4677,13 @@
       "file": "art/pmd/0504/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:pidgeot",
@@ -4337,7 +4703,13 @@
       "file": "art/pmd/0018/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 48,
+        "columns": 4,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:pidgeotto",
@@ -4357,7 +4729,13 @@
       "file": "art/pmd/0017/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 48,
+        "columns": 4,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:pidgey",
@@ -4377,7 +4755,13 @@
       "file": "art/pmd/0016/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 24,
+        "frameHeight": 40,
+        "columns": 5,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:pikipek",
@@ -4397,7 +4781,13 @@
       "file": "art/pmd/0731/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 40,
+        "columns": 5,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:raticate",
@@ -4417,7 +4807,13 @@
       "file": "art/pmd/0020/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 48,
+        "columns": 6,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:rattata",
@@ -4437,7 +4833,13 @@
       "file": "art/pmd/0019/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 8,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:rookidee",
@@ -4457,7 +4859,13 @@
       "file": "art/pmd/0821/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 24,
+        "frameHeight": 32,
+        "columns": 5,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:sawsbuck",
@@ -4477,7 +4885,13 @@
       "file": "art/pmd/0586/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 40,
+        "frameHeight": 56,
+        "columns": 14,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:skitty",
@@ -4497,7 +4911,13 @@
       "file": "art/pmd/0300/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 40,
+        "columns": 4,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:skwovet",
@@ -4517,7 +4937,13 @@
       "file": "art/pmd/0819/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 48,
+        "columns": 6,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:slurpuff",
@@ -4537,7 +4963,13 @@
       "file": "art/pmd/0685/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 48,
+        "columns": 16,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:smoliv",
@@ -4557,7 +4989,13 @@
       "file": "art/pmd/0928/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 24,
+        "frameHeight": 32,
+        "columns": 8,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:sprigatito",
@@ -4577,7 +5015,13 @@
       "file": "art/pmd/0906/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 24,
+        "frameHeight": 48,
+        "columns": 7,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:spritzee",
@@ -4597,7 +5041,13 @@
       "file": "art/pmd/0682/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 24,
+        "frameHeight": 48,
+        "columns": 10,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:stoutland",
@@ -4617,7 +5067,13 @@
       "file": "art/pmd/0508/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 48,
+        "frameHeight": 56,
+        "columns": 14,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:swirlix",
@@ -4637,7 +5093,13 @@
       "file": "art/pmd/0684/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 24,
+        "frameHeight": 24,
+        "columns": 5,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:sylveon",
@@ -4657,7 +5119,13 @@
       "file": "art/pmd/0700/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 48,
+        "columns": 8,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:talonflame",
@@ -4677,7 +5145,13 @@
       "file": "art/pmd/0663/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 40,
+        "frameHeight": 64,
+        "columns": 4,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:toucannon",
@@ -4697,7 +5171,13 @@
       "file": "art/pmd/0733/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 48,
+        "frameHeight": 48,
+        "columns": 1,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:trumbeak",
@@ -4735,7 +5215,13 @@
       "file": "art/pmd/0197/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 24,
+        "frameHeight": 48,
+        "columns": 14,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:vaporeon",
@@ -4755,7 +5241,13 @@
       "file": "art/pmd/0134/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 40,
+        "frameHeight": 56,
+        "columns": 2,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:watchog",
@@ -4775,7 +5267,13 @@
       "file": "art/pmd/0505/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 56,
+        "columns": 6,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:wigglytuff",
@@ -4795,7 +5293,13 @@
       "file": "art/pmd/0040/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 48,
+        "columns": 4,
+        "rows": 8
+      }
     },
     {
       "id": "overworld:wooloo",
@@ -4815,7 +5319,13 @@
       "file": "art/pmd/0831/idle-anim.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 40,
+        "columns": 6,
+        "rows": 8
+      }
     },
     {
       "id": "battle-animated:alcremie",

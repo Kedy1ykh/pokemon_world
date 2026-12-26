@@ -805,6 +805,18 @@ describe('world catalog presentation content', () => {
       shopkeeper: 6,
       healer: 7,
     });
+    expect(withArt.art?.overworldSprites['pidgey']).toMatchObject({
+      frameWidth: 24,
+      frameHeight: 40,
+      columns: 5,
+      rows: 8,
+    });
+    expect(withArt.art?.overworldSprites['audino']).toMatchObject({
+      frameWidth: 32,
+      frameHeight: 48,
+      columns: 4,
+      rows: 8,
+    });
     expect(withArt.art?.environmentUrls['sprite:player']).toBeUndefined();
     const town = await withArt.loadMap('starter-town');
     expect(
