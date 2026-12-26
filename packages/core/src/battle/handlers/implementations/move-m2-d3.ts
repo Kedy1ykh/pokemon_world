@@ -274,11 +274,13 @@ export const BATTLE_MOVE_HANDLERS_M2_D3: readonly BattleHandlerImplementation[] 
           const current = ctx.currentMove;
           if (current === null) return;
           const targetSide = ctx.opponent(ctx.side);
+          const loadedDice =
+            ctx.active(ctx.side).heldItemId === 'loaded-dice';
           current.hitsPlanned = 3;
           let landed = 0;
           for (let index = 0; index < 3; index += 1) {
             if (!isUsable(ctx, targetSide)) break;
-            if (index > 0 && !ctx.rollAccuracy()) {
+            if (index > 0 && !loadedDice && !ctx.rollAccuracy()) {
               ctx.emit({
                 kind: 'move-missed',
                 side: ctx.side,
@@ -306,11 +308,13 @@ export const BATTLE_MOVE_HANDLERS_M2_D3: readonly BattleHandlerImplementation[] 
           const current = ctx.currentMove;
           if (current === null) return;
           const targetSide = ctx.opponent(ctx.side);
+          const loadedDice =
+            ctx.active(ctx.side).heldItemId === 'loaded-dice';
           current.hitsPlanned = 3;
           let landed = 0;
           for (let index = 0; index < 3; index += 1) {
             if (!isUsable(ctx, targetSide)) break;
-            if (index > 0 && !ctx.rollAccuracy()) {
+            if (index > 0 && !loadedDice && !ctx.rollAccuracy()) {
               ctx.emit({
                 kind: 'move-missed',
                 side: ctx.side,
