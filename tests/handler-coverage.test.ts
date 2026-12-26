@@ -471,7 +471,7 @@ describe('cumulative M2 gate mode', () => {
     );
   });
 
-  it('reports the handler gaps and the superseded starter assertion without stage-label checks', () => {
+  it('reports only the handler gaps without stage-label checks', () => {
     const result = runCli('validate', [
       '--content-dir',
       productionContentPath,
@@ -538,13 +538,22 @@ describe('cumulative M2 gate mode', () => {
         location: 'm2.handler.move.fire-spin',
       }),
     );
-    expect(report.issues).toContainEqual(
-      expect.objectContaining({
-        code: 'M2-STARTER-SELECTION',
-        location: 'design/starters.json.selection',
-        expected: { kind: 'all' },
-      }),
-    );
+    expect(report.issues).toHaveLength(740);
+    expect(
+      report.issues.every(
+        (issue: any) =>
+          issue.code === 'M2-HANDLER-UNIMPLEMENTED' ||
+          issue.code === 'M2-HANDLER-UNDECLARED',
+      ),
+    ).toBe(true);
+    expect(
+      report.issues.some(
+        (issue: any) => issue.code === 'M2-STARTER-SELECTION',
+      ),
+    ).toBe(false);
+    expect(
+      report.issues.some((issue: any) => issue.code === 'ASSET-MISSING'),
+    ).toBe(false);
     expect(
       report.issues.some((issue: any) =>
         String(issue.code).startsWith('SLICE-HANDLER-'),
@@ -552,10 +561,14 @@ describe('cumulative M2 gate mode', () => {
     ).toBe(false);
   });
 
-  it('accepts the all-selection assertion once the design selection flips without changing the pinned M1 gate', () => {
+  it('fails the all-selection assertion for a subset without changing the pinned M1 gate', () => {
     const contentDir = copyProductionContent();
+    const pin = readJson(path.join(contentDir, 'design/m1-gate.json'));
     editJson(path.join(contentDir, 'design/starters.json'), (value) => {
-      value.selection = { kind: 'all' };
+      value.selection = {
+        kind: 'subset',
+        speciesIds: pin.starterSelection.speciesIds,
+      };
     });
     const m2 = runCli('validate', [
       '--content-dir',
@@ -564,11 +577,14 @@ describe('cumulative M2 gate mode', () => {
     ]);
     expect(m2.status).toBe(1);
     const m2Report = JSON.parse(m2.stdout);
+    expectIssue(
+      m2Report,
+      'M2-STARTER-SELECTION',
+      'design/starters.json.selection',
+    );
     expect(
-      m2Report.issues.find(
-        (issue: any) => issue.code === 'M2-STARTER-SELECTION',
-      ),
-    ).toBeUndefined();
+      m2Report.issues.some((issue: any) => issue.code === 'ASSET-MISSING'),
+    ).toBe(false);
 
     const m1 = runCli('validate', [
       '--content-dir',

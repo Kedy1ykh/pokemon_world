@@ -72,14 +72,20 @@ function placeholderEntry(id: string, overrides: Record<string, unknown> = {}) {
 }
 
 describe('slice asset manifest', () => {
-  it('validates the authored manifest and counts every source entry', () => {
+  it('validates the authored manifest and counts authored plus derived entries', () => {
     const { result, report } = validate(productionContentPath);
     expect(result.status).toBe(0);
     expect(report).toMatchObject({ ok: true, issues: [], scope: 'production' });
-    expect(report.counts.assets).toBe(
-      new Set(sourceEntries(assetsDirForContent(productionContentPath)).map((entry) => entry.id)).size,
+    const authored = new Set(
+      sourceEntries(assetsDirForContent(productionContentPath)).map(
+        (entry) => entry.id,
+      ),
     );
-    expect(report.counts.assets).toBeGreaterThan(0);
+    // The authored pack stays at 864; the 2,565 starter placeholders
+    // (285 starter forms x 9 slots) are derived at load time from the fixed
+    // starter pool and are part of the runtime content.
+    expect(authored.size).toBe(864);
+    expect(report.counts.assets).toBe(3429);
   });
 
   it('emits the runtime assets family in boot, vendors files and serves entries through the session', async () => {
@@ -149,6 +155,82 @@ describe('slice asset manifest', () => {
     expect(assetIds).toContain('ui:type-badge-fire');
     expect(assetIds).toContain('ui:status-badge-brn');
     expect(assetIds).toContain('ui:ball-poke-ball');
+  });
+
+  it('derives labeled starter placeholders for the full pool in runtime content and credits', async () => {
+    const outDir = makeTempDir();
+    const built = runCli('build-content', [
+      '--content-dir',
+      productionContentPath,
+      '--out',
+      outDir,
+    ]);
+    expect(built.status).toBe(0);
+    const manifest = readJson<ContentManifest>(path.join(outDir, 'manifest.json'));
+    const session = await openContent(
+      manifest,
+      new DirectoryChunkSource(path.join(outDir, 'chunks')),
+    );
+    const assets = await session.listAssets();
+    expect(assets).toHaveLength(3429);
+    expect(assets.filter((entry) => entry.placeholder)).toHaveLength(2569);
+    const byId = new Map(assets.map((entry) => [entry.id, entry] as const));
+
+    const bulbasaurSlots = [
+      'battle:bulbasaur',
+      'dex:bulbasaur',
+      'overworld:bulbasaur',
+      'battle-animated:bulbasaur',
+      'battle-back:bulbasaur',
+      'battle-shiny:bulbasaur',
+      'battle-back-shiny:bulbasaur',
+      'cry:bulbasaur',
+      'cry-fallback:bulbasaur',
+    ];
+    for (const id of bulbasaurSlots) {
+      expect(byId.get(id), id).toMatchObject({
+        tier: 'T0',
+        placeholder: true,
+        authorship: 'placeholder',
+        source: 'placeholder',
+        author: 'pokemon_world project',
+        license: 'CC0-1.0',
+        url: expect.stringMatching(/^local:/),
+      });
+    }
+    expect(byId.get('battle:bulbasaur')?.fallback).toEqual(['placeholder:art']);
+    expect(byId.get('battle-animated:bulbasaur')?.fallback).toEqual([
+      'placeholder:art',
+    ]);
+    expect(byId.get('cry:bulbasaur')?.fallback).toEqual([
+      'cry-fallback:bulbasaur',
+      'placeholder:audio-one-shot',
+    ]);
+    expect(byId.get('cry-fallback:bulbasaur')?.fallback).toEqual([
+      'placeholder:audio-one-shot',
+    ]);
+    expect(byId.get('battle:bulbasaur')?.audio).toBeUndefined();
+    expect(byId.get('cry:bulbasaur')?.audio).toEqual({
+      durationSeconds: 0.25,
+      loop: false,
+      loopStartSeconds: 0,
+      loopEndSeconds: 0.25,
+    });
+
+    // Every fallback target resolves; the derived entries never mask finals.
+    for (const entry of assets) {
+      for (const fallbackId of entry.fallback) {
+        expect(byId.has(fallbackId), `${entry.id} -> ${fallbackId}`).toBe(true);
+      }
+    }
+    expect(byId.get('battle:pidgey')?.placeholder).toBe(false);
+    expect(byId.get('cry:pidgey')?.placeholder).toBe(false);
+
+    const credits = readFileSync(path.join(outDir, 'ASSETS.md'), 'utf8');
+    expect(credits).toContain('`battle:bulbasaur`');
+    expect(credits).toContain('`cry-fallback:bulbasaur`');
+    expect(credits).toContain('- Total assets: 3429');
+    expect(credits).toContain('- Placeholder assets: 2569');
   });
 
   it('gives every slice asset a fallback and never ships a T3 asset', async () => {
@@ -484,6 +566,8 @@ describe('slice asset manifest', () => {
     const remaining = all.filter(
       (entry) => entry.placeholder && !entry.id.startsWith('placeholder:'),
     );
+    // Authored source placeholders only; the 2,565 starter placeholders are
+    // derived at load time and never hand-authored here.
     expect(remaining.map((entry) => entry.id)).toEqual(['overworld:trumbeak']);
     expect(
       all

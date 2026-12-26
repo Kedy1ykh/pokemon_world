@@ -44,7 +44,7 @@ import {
   createMemorySaveService,
   type MemorySaveServiceHandle,
 } from './support/memory-save-service';
-import { zeroRandom } from './support/save-facts';
+import { sequenceRandom, zeroRandom } from './support/save-facts';
 import {
   loadProductionSaveContent,
   type ProductionSaveContent,
@@ -154,10 +154,15 @@ function createController(
 
 function baseCommittedSnapshot(): SaveSnapshot {
   const pool = starterPoolFacts(content.catalog);
+  // The full-pool all-selection no longer offers Pidgey in the zero roll, so
+  // seed the first draw with Pidgey's pool index while the rest of the draw
+  // stays deterministic. Any legal six-species roll is a valid new game.
+  const pidgeyIndex = pool.findIndex((entry) => entry.speciesId === 'pidgey');
+  if (pidgeyIndex < 0) throw new Error('Pidgey is not in the starter pool.');
   const roll = rollStarterCandidates(
     pool,
     content.catalog.natureIds,
-    zeroRandom(),
+    sequenceRandom([pidgeyIndex, 0]),
   );
   const pending = createStarterPendingSnapshot({
     facts: content.facts,

@@ -35,8 +35,8 @@ dropped. This keeps the accepted 277-TM, 766-reminder-covered, and
 ## Consequences
 
 - Pidgey and Rattata recover their Gen VII level-up moves while keeping the
-  accepted `8V` virtual-console rows. Every starter-subset species has a
-  level-up move at level 5 or lower.
+  accepted `8V` virtual-console rows. Every species in the M1 27-species
+  starter pin has a level-up move at level 5 or lower.
 - Meltan now resolves from Generation VIII instead of an empty Gen IX
   learnset.
 - Generation counts change from 820/282/41 (IX/VIII/VII) to 819/269/55.

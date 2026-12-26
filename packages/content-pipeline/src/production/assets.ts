@@ -692,6 +692,88 @@ function formAudioSlotIds(formKey: string): string[] {
   return [`cry:${formKey}`, `cry-fallback:${formKey}`];
 }
 
+/**
+ * Labeled fallback entries for starter slots that have no authored asset.
+ * They are derived from the fixed 312-species starter pool, not from the
+ * validation pin or the mutable selection, so the full pool is covered in
+ * every build. Forms already inside the slice asset scope are excluded: a
+ * missing final slot on a slice form must stay blocking rather than be masked
+ * by a placeholder. On the remaining starter forms, an authored entry for a
+ * slot always wins, so M3 can replace placeholders one slot at a time.
+ */
+function deriveStarterPlaceholderEntries(
+  families: ReadonlyMap<string, FamilyRecords>,
+  entries: ReadonlyMap<string, AssetEntryRecord>,
+  sliceFormKeys: ReadonlySet<string>,
+): AssetEntryRecord[] {
+  const starterRecords = families.get(STARTERS_FAMILY_ID)?.records ?? {};
+  const speciesRecords = families.get(SPECIES_FAMILY_ID)?.records ?? {};
+  const formRecords = families.get(FORM_FAMILY_ID)?.records ?? {};
+  const placeholders: AssetEntryRecord[] = [];
+  for (const speciesId of Object.keys(starterRecords).sort(compareRecordIds)) {
+    const species = speciesRecords[speciesId] as SpeciesRecord | undefined;
+    if (species === undefined) continue;
+    const form = formRecords[species.defaultFormKey] as FormRecord | undefined;
+    if (form === undefined) continue;
+    if (sliceFormKeys.has(form.key)) continue;
+    for (const id of formArtSlotIds(form)) {
+      if (!entries.has(id)) placeholders.push(placeholderArtEntry(id));
+    }
+    for (const id of formAudioSlotIds(form.key)) {
+      if (!entries.has(id)) {
+        placeholders.push(placeholderAudioEntry(id, form.key));
+      }
+    }
+  }
+  return placeholders;
+}
+
+function placeholderArtEntry(id: string): AssetEntryRecord {
+  return {
+    id,
+    tier: 'T0',
+    placeholder: true,
+    authorship: 'placeholder',
+    source: 'placeholder',
+    author: 'pokemon_world project',
+    license: 'CC0-1.0',
+    url: 'local:content/assets/files/placeholders/placeholder-art.svg',
+    modifications: ['generated placeholder'],
+    format: 'svg',
+    file: 'placeholders/placeholder-art.svg',
+    fallback: ['placeholder:art'],
+  };
+}
+
+function placeholderAudioEntry(
+  id: string,
+  formKey: string,
+): AssetEntryRecord {
+  const isFallback = id === `cry-fallback:${formKey}`;
+  return {
+    id,
+    tier: 'T0',
+    placeholder: true,
+    authorship: 'placeholder',
+    source: 'placeholder',
+    author: 'pokemon_world project',
+    license: 'CC0-1.0',
+    url: 'local:content/assets/files/placeholders/placeholder-audio.wav',
+    modifications: ['generated placeholder tone'],
+    format: 'wav',
+    file: 'placeholders/placeholder-audio.wav',
+    fallback: isFallback
+      ? ['placeholder:audio-one-shot']
+      : [`cry-fallback:${formKey}`, 'placeholder:audio-one-shot'],
+    audio: {
+      durationSeconds: 0.25,
+      loop: false,
+      loopStartSeconds: 0,
+      loopEndSeconds: 0.25,
+    },
+  };
+}
+
 /** Starter-eligible species in the current starter-selection configuration. */
 function selectedStarterSpeciesIds(
   families: ReadonlyMap<string, FamilyRecords>,
@@ -1197,6 +1279,17 @@ export function loadAssetContent(
     validateCategoryFileShape(file, location, issues);
   }
 
+  const formRecords = families.get(FORM_FAMILY_ID)?.records ?? {};
+  const scopeFormKeys =
+    scope === null ? [] : deriveSliceFormKeys(scope.coverage, families, issues);
+  for (const placeholder of deriveStarterPlaceholderEntries(
+    families,
+    entries,
+    new Set(scopeFormKeys),
+  )) {
+    entries.set(placeholder.id, placeholder);
+  }
+
   const filesRoot = path.join(assetsDir, 'files');
   for (const entry of sortedEntries(entries)) {
     validateEntrySemantics(entry, families, filesRoot, issues);
@@ -1217,9 +1310,6 @@ export function loadAssetContent(
     }
   }
 
-  const formRecords = families.get(FORM_FAMILY_ID)?.records ?? {};
-  const scopeFormKeys =
-    scope === null ? [] : deriveSliceFormKeys(scope.coverage, families, issues);
   const starterFormKeys = selectedStarterFormKeys(families);
   const m2FormKeys = new Set<string>([...scopeFormKeys, ...starterFormKeys]);
   const requiredArt = new Set(fixedRequiredArt);

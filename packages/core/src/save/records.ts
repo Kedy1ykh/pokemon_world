@@ -147,8 +147,9 @@ export interface SaveContentFacts {
    */
   readonly mapSiteIds: readonly string[];
   /**
-   * The configured starter selection (the 27-species M1 subset, later the 312
-   * pool). When present, starter rolls and the rival must stay inside it.
+   * The configured starter selection (the full 312-species pool in M2; the M1
+   * gate pins the 27-species subset). When present, starter rolls and the
+   * rival must stay inside it.
    */
   readonly starterPoolSpeciesIds?: readonly string[];
   /**

@@ -16,13 +16,17 @@ a second content source or a slice-only save format. See
 
 At the final M1 content state, `pnpm slice:coverage` reports zero pending
 roots: two quests (Orris and Diancie), nine map sources, the 35 Hearthplain
-wild entries, the configured 27-species starter subset, 41 slice items, and
-231 slice-reachable handlers (122 move / 68 ability / 41 item), all declared
-`M1` and implemented.
+wild entries, the pinned 27-species M1 starter subset (the live selection is
+the full 312-species pool), 41 slice items, and 231 slice-reachable handlers
+(122 move / 68 ability / 41 item), all declared `M1` and implemented.
 
 The first-build audio pack (#86) and the slice art pack (#85) are complete and
-wired into the runtime. The manifest has 860 final entries and four placeholders: the `overworld:trumbeak`
-PMD gap (no PMD sheet exists) and the three `placeholder:` terminals.
+wired into the runtime. The authored manifest has 860 final entries and four
+placeholders: the `overworld:trumbeak` PMD gap (no PMD sheet exists) and the
+three `placeholder:` terminals. At load time the pipeline also derives labeled
+placeholders for all nine per-form slots of the 285 starters outside the slice
+asset scope (2,565 entries), so the full 312-starter pool has no missing
+references and the runtime `assets` family holds 3,429 entries.
 The final pack includes AI-generated T0 art, music, stingers, signature SFX and
 86 synthesized cry fallbacks; T1 battle sprites with animated/back/shiny
 variants; TPC cries; two CC0 ambience beds; and the OFL font. AI authorship is
@@ -45,8 +49,8 @@ is complete.
 ## The slice at a glance
 
 - **New game and saves.** Three independent save slots; a starter-pending save
-  with six distinct rolled candidates from the configured 27-species subset of
-  the fixed 312-species pool; rolled ability, nature, and gender; starter
+  with six distinct rolled candidates from the full fixed 312-species starter
+  pool; rolled ability, nature, and gender; starter
   selection with evolution preview; Archivist handoff; the rival's separately
   rolled starter; the full save snapshot schema with active plus three recovery
   snapshots, checksum, export/import, recovery, and migrations.

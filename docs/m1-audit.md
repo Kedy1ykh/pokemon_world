@@ -82,8 +82,12 @@ starter-eligible primary wild species of Hearthplain (Pidgey … Smoliv), not a
 rewritten pool. `selectStarterPool` applies the selection at runtime; coverage
 and validation reject a selection that drifts from the slice wild set
 (`SLICE-STARTER-SELECTION`). The slice tests assert the 312 records and the
-27-species selection; M2 flips the selection to `all` without editing records
-or migrating saves.
+27-species selection; M2 (#126) flipped the live selection to `all` without
+editing records or migrating saves.
+
+This section records the M1 audit snapshot. After #126 the live selection is
+`{ "kind": "all" }`; the checked-in `design/m1-gate.json` pin holds the same
+27-species subset, and the 312 records are unchanged.
 
 ## 4. Handler milestones and implementations — pass
 
