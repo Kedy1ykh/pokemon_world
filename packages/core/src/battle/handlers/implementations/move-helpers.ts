@@ -8,6 +8,7 @@ export function failMove(
   ctx: BattleHandlerContext,
   message: string = FAIL_MESSAGE,
 ): void {
+  if (ctx.flags !== null) ctx.flags.failed = true;
   const moveId = ctx.currentMove?.move.id;
   ctx.emit({
     kind: 'move-failed',
