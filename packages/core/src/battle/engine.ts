@@ -53,6 +53,7 @@ import type {
   CheckGroundedHookEvent,
   CheckItemUseHookEvent,
   CheckItemHookEvent,
+  CheckOpponentMoveHookEvent,
   CheckRunHookEvent,
   CheckStatusHookEvent,
   CheckVolatileHookEvent,
@@ -707,6 +708,8 @@ class BattleEngine {
       message: (text) => this.events.push({ kind: 'message', message: text }),
       dealMoveDamage: () => this.applyCurrentMoveDamage(),
       useMove: (moveId) => this.executeCalledMove(side, moveId),
+      useMoveForSide: (targetSide, moveId) =>
+        this.executeCalledMove(targetSide, moveId),
       applyDamage: (target, amount, options) =>
         this.damageCombatant(target, amount, options),
       applyHeal: (target, amount, options) =>
@@ -1891,7 +1894,9 @@ class BattleEngine {
       side,
       combatant: incoming,
     };
-    this.dispatchCombatantHooks(side, 'switch-in', switchInEvent);
+    this.dispatchCombatantHooks(side, 'switch-in', switchInEvent, {
+      sideEffects: true,
+    });
   }
 
   private applyEntryHazards(side: BattleSideId): void {
@@ -1973,6 +1978,13 @@ class BattleEngine {
   private triggerForcedSwitch(side: BattleSideId): void {
     const active = this.active(side);
     if (!isCombatantUsable(active)) return;
+    if (
+      active.volatiles.some(
+        (volatile) => volatile.blocksForcedSwitch === true,
+      )
+    ) {
+      return;
+    }
     if (usableBenchIndexes(this.state, side).length === 0) return;
     if (side === 'player') {
       this.state.phase = 'replacement';
@@ -2136,6 +2148,26 @@ class BattleEngine {
       sideEffects: false,
     });
     this.runCurrentMoveHandler('move-start', moveStartEvent);
+    const opponentMoveEvent: CheckOpponentMoveHookEvent = {
+      hook: 'check-opponent-move',
+      side,
+      targetSide,
+      move,
+      current,
+      modifiers,
+      flags,
+    };
+    this.dispatchCombatantHooks(
+      targetSide,
+      'check-opponent-move',
+      opponentMoveEvent,
+      {
+        ability: false,
+        item: false,
+        volatile: true,
+        sideEffects: false,
+      },
+    );
 
     if (flags.preventMove) {
       this.currentMove = null;
