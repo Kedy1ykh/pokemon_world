@@ -7,6 +7,7 @@ import type {
 } from '../../content';
 import type {
   BattleCatchContext,
+  BattleOutcomeKind,
   BattleSideId,
   BattleStatKey,
   BattleStatusId,
@@ -70,6 +71,9 @@ export const BATTLE_HOOK_NAMES = [
   'check-item',
   'flinch',
   'after-faint',
+  'modify-weight',
+  'check-drag-out',
+  'after-battle',
 ] as const;
 export type BattleHookName = (typeof BATTLE_HOOK_NAMES)[number];
 
@@ -126,6 +130,8 @@ export interface MoveExecutionFlags {
   calledOtherMove: boolean;
   /** Aura Break reverses any aura bonus for this move. */
   auraBroken: boolean;
+  /** Infiltrator: the move bypasses Substitute and side protection. */
+  infiltrates: boolean;
 }
 
 export function createMoveExecutionFlags(): MoveExecutionFlags {
@@ -143,6 +149,7 @@ export function createMoveExecutionFlags(): MoveExecutionFlags {
     missed: false,
     calledOtherMove: false,
     auraBroken: false,
+    infiltrates: false,
   };
 }
 
@@ -513,6 +520,12 @@ export interface FaintHookEvent {
   readonly hook: 'faint';
   readonly side: BattleSideId;
   readonly combatant: Combatant;
+  /** The damage instance that caused the faint. */
+  readonly source: DamageSource;
+  readonly sourceSide?: BattleSideId;
+  readonly move?: MoveRecord;
+  /** Actual HP lost to the fatal damage instance. */
+  readonly amount: number;
 }
 
 /**
@@ -528,6 +541,37 @@ export interface AfterFaintHookEvent {
   readonly target: Combatant;
   readonly source: DamageSource;
   readonly move?: MoveRecord;
+}
+
+export interface ModifyWeightHookEvent {
+  readonly hook: 'modify-weight';
+  readonly side: BattleSideId;
+  readonly combatant: Combatant;
+  /** Mutable effective weight in kilograms before the final clamp. */
+  weightKg: number;
+}
+
+/**
+ * Checks whether the holder can be forced out (Roar, Dragon Tail, Red Card,
+ * Emergency Exit-style effects). Guard Dog and Suction Cups block it.
+ */
+export interface CheckDragOutHookEvent {
+  readonly hook: 'check-drag-out';
+  readonly side: BattleSideId;
+  readonly combatant: Combatant;
+  blocked: boolean;
+}
+
+/**
+ * Runs for every usable party member when the battle outcome is settled, so
+ * out-of-battle abilities such as Honey Gather can resolve.
+ */
+export interface AfterBattleHookEvent {
+  readonly hook: 'after-battle';
+  readonly side: BattleSideId;
+  readonly combatant: Combatant;
+  readonly partyIndex: number;
+  readonly outcome: BattleOutcomeKind;
 }
 
 export interface BallThrowHookEvent {
@@ -714,7 +758,10 @@ export type BattleHookEvent =
   | AfterItemConsumedHookEvent
   | CheckItemHookEvent
   | FlinchHookEvent
-  | AfterFaintHookEvent;
+  | AfterFaintHookEvent
+  | ModifyWeightHookEvent
+  | CheckDragOutHookEvent
+  | AfterBattleHookEvent;
 
 export type HookEventFor<K extends BattleHookName> = Extract<
   BattleHookEvent,

@@ -194,7 +194,7 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
     handlerId: 'grass-knot',
     hooks: {
       'move-effect': (ctx, event) => {
-        const weight = ctx.active(ctx.opponent(ctx.side)).weightKg;
+        const weight = ctx.effectiveWeight(ctx.opponent(ctx.side));
         event.modifiers.power =
           weight >= 200
             ? 120
