@@ -4,6 +4,7 @@ import type { GenderRatio, GrowthRate } from '../content/records/species';
 import {
   EMPTY_BAG,
   EMPTY_BOXES,
+  EMPTY_PINS,
   EMPTY_PARTY,
   EMPTY_QUESTS,
   EMPTY_WORLD,
@@ -28,8 +29,9 @@ import {
 import { validateStarterNickname } from './naming';
 import { computeSaveChecksum } from './checksum';
 import {
-  saveSnapshotBodyV1Schema,
-  type SaveSnapshotV1,
+  SAVE_SCHEMA_VERSION,
+  saveSnapshotBodyV2Schema,
+  type SaveSnapshot,
 } from './snapshot';
 import { experienceForLevel } from '../progression/exp';
 
@@ -317,13 +319,13 @@ export interface StarterPendingInit {
  */
 export function createStarterPendingSnapshot(
   init: StarterPendingInit,
-): SaveSnapshotV1 {
+): SaveSnapshot {
   const speciesIds = [...init.facts.species]
     .map((species) => species.id)
     .sort();
   const uniqueSpeciesIds = [...init.facts.uniqueSpeciesIds].sort();
-  const body = saveSnapshotBodyV1Schema.parse({
-    schemaVersion: 1,
+  const body = saveSnapshotBodyV2Schema.parse({
+    schemaVersion: SAVE_SCHEMA_VERSION,
     contentVersion: init.contentVersion,
     player: { name: init.playerName, money: NEW_GAME_STARTING_MONEY },
     bag: EMPTY_BAG,
@@ -352,6 +354,7 @@ export function createStarterPendingSnapshot(
     completion: NEW_GAME_COMPLETION,
     playtimeSeconds: 0,
     lastSavedAt: init.savedAt,
+    pins: EMPTY_PINS,
   });
   return { ...body, checksum: computeSaveChecksum(body) };
 }
@@ -372,9 +375,9 @@ export interface CommitStarterInit {
  * and refresh the timestamp/checksum. The starter roll itself is unchanged.
  */
 export function commitStarterChoice(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   init: CommitStarterInit,
-): SaveSnapshotV1 {
+): SaveSnapshot {
   if (snapshot.chosenStarter !== null) {
     throw new Error('This save has already committed a starter.');
   }
@@ -405,7 +408,7 @@ export function commitStarterChoice(
     speciesId: instance.speciesId,
   };
   const { checksum: _checksum, ...snapshotBody } = snapshot;
-  const body = saveSnapshotBodyV1Schema.parse({
+  const body = saveSnapshotBodyV2Schema.parse({
     ...snapshotBody,
     party: { instances: [instance] },
     dexRecords: snapshot.dexRecords.map((record) =>

@@ -15,7 +15,7 @@ import {
   validateSaveSnapshot,
   type GameContent,
   type SaveContentFacts,
-  type SaveSnapshotV1,
+  type SaveSnapshot,
   type ValidationIssue,
 } from '@pokeworld/core';
 import {
@@ -39,7 +39,7 @@ export interface UiHarness {
 }
 
 export interface RenderUiOptions {
-  readonly validate?: (snapshot: SaveSnapshotV1) => readonly ValidationIssue[];
+  readonly validate?: (snapshot: SaveSnapshot) => readonly ValidationIssue[];
   readonly beforeStart?: (
     memory: MemorySaveServiceHandle,
   ) => Promise<void> | void;

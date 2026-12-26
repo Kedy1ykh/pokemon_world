@@ -4,7 +4,7 @@ import {
   PARTY_LIMIT,
 } from '../save/sections/party';
 import type { PokemonInstance } from '../save/records';
-import type { SaveSnapshotV1 } from '../save/snapshot';
+import type { SaveSnapshot } from '../save/snapshot';
 import { instanceDisplayName } from './moves';
 import { applyMaxHpChange, calculateInstanceStats } from './stats';
 import type {
@@ -26,20 +26,20 @@ const AUTOMATIC_METHODS = new Set([
 ]);
 
 export interface EvolutionOfferInput {
-  readonly snapshot: SaveSnapshotV1;
+  readonly snapshot: SaveSnapshot;
   readonly outcome: BattleOutcome;
   readonly content: GameContent;
   readonly context?: EvolutionContext;
 }
 
-function allInstances(snapshot: SaveSnapshotV1): readonly PokemonInstance[] {
+function allInstances(snapshot: SaveSnapshot): readonly PokemonInstance[] {
   return [
     ...snapshot.party.instances,
     ...snapshot.boxes.boxes.flatMap((box) => box.instances),
   ];
 }
 
-function bagCount(snapshot: SaveSnapshotV1, itemId: string): number {
+function bagCount(snapshot: SaveSnapshot, itemId: string): number {
   return [...snapshot.bag.items, ...snapshot.bag.keyItems, ...snapshot.bag.tms]
     .filter((stack) => stack.itemId === itemId)
     .reduce((sum, stack) => sum + stack.quantity, 0);
@@ -58,11 +58,11 @@ function compareStat(
 function conditionMet(
   condition: EvolutionCondition,
   instance: PokemonInstance,
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   content: GameContent,
   context: EvolutionContext,
   resolvedZone: string | null,
-  resolvedTime: SaveSnapshotV1['time']['phase'],
+  resolvedTime: SaveSnapshot['time']['phase'],
 ): boolean {
   const party = snapshot.party.instances;
   const progression = content.progression;
@@ -160,11 +160,11 @@ function conditionMet(
 function outcomeConditionsMet(
   outcome: GameContent['progression']['evolutionOutcomes'][number],
   instance: PokemonInstance,
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   content: GameContent,
   context: EvolutionContext,
   resolvedZone: string | null,
-  resolvedTime: SaveSnapshotV1['time']['phase'],
+  resolvedTime: SaveSnapshot['time']['phase'],
 ): boolean {
   return outcome.conditions.every((condition) =>
     conditionMet(
@@ -183,7 +183,7 @@ function disabledReason(
   targetFormKey: string,
   targetSpeciesId: string,
   instance: PokemonInstance,
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   content: GameContent,
   instances: readonly PokemonInstance[],
 ): EvolutionDisabledReason | null {

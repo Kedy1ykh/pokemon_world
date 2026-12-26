@@ -4,7 +4,7 @@ import {
   type AcquisitionRequest,
   type AcquiredSummary,
   type GameContent,
-  type SaveSnapshotV1,
+  type SaveSnapshot,
 } from '@pokeworld/core';
 import type { AutosaveTrigger } from '../autosave';
 import type { SaveWriteResult } from '../ports';
@@ -17,7 +17,7 @@ export type EvolutionAcquisitionRequest = Omit<
 
 export interface AcquisitionCommitResult {
   readonly ok: true;
-  readonly snapshot: SaveSnapshotV1;
+  readonly snapshot: SaveSnapshot;
   readonly acquired: AcquiredSummary;
   readonly write: SaveWriteResult;
 }

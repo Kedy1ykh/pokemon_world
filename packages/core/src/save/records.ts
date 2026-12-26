@@ -141,6 +141,12 @@ export interface SaveContentFacts {
   /** Named per-save item limits enforced over the Bag. */
   readonly itemLimits?: readonly SaveItemLimitFact[];
   /**
+   * Every authored Map-site id (waypoints, POIs, healing points, lairs). A
+   * player pin must name one of these and its site must be discovered in the
+   * save's world state.
+   */
+  readonly mapSiteIds: readonly string[];
+  /**
    * The configured starter selection (the 27-species M1 subset, later the 312
    * pool). When present, starter rolls and the rival must stay inside it.
    */

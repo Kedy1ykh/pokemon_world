@@ -1,7 +1,9 @@
 import {
+  SAVE_PIN_LIMIT,
   calculateInstanceStats,
   ownedItemCount,
   type GameContent,
+  type WorldSiteCategory,
 } from '@pokeworld/core';
 import type { MenuCatalog } from '../menu/catalog';
 import type { AppState } from '../state/app-state';
@@ -15,6 +17,8 @@ export interface MapSiteView {
   readonly category: 'waypoint' | 'poi' | 'healing' | 'lair';
   readonly subAreaId: string;
   readonly subAreaName: string;
+  /** True when this discovered location carries one of the save's pins. */
+  readonly pinned: boolean;
 }
 
 export type FastTravelBlockCode = 'not-discovered' | 'map-disabled' | 'current-location';
@@ -24,6 +28,18 @@ export interface MapWaypointView extends MapSiteView {
   readonly current: boolean;
   readonly available: boolean;
   readonly reason: FastTravelBlockCode | null;
+}
+
+/** One discovered map location as the accessible pin list presents it. */
+export interface MapPinView {
+  readonly id: string;
+  readonly label: string;
+  readonly category: WorldSiteCategory;
+  readonly zoneId: string;
+  readonly zoneName: string;
+  readonly subAreaId: string;
+  readonly subAreaName: string;
+  readonly pinned: boolean;
 }
 
 /** A coarse fog-of-war grid (one cell per 4x4 tiles) for one visited map. */
@@ -46,6 +62,11 @@ export interface MapScreenView {
   readonly pois: readonly MapSiteView[];
   readonly healingPoints: readonly MapSiteView[];
   readonly fog: readonly MapFogView[];
+  /** The save's placed pins in save order, resolved to authored locations. */
+  readonly pins: readonly MapPinView[];
+  /** Every discovered location the save may pin, sorted by map and site id. */
+  readonly pinLocations: readonly MapPinView[];
+  readonly pinLimit: number;
   /** Content-stated reason fast travel is disabled here, or null. */
   readonly fastTravelBlockedReason: string | null;
 }
@@ -99,17 +120,48 @@ export function selectMapScreenView(
   if (state.world === null || state.save === null) return null;
   const zoneId = state.world.zoneId;
   const zone = catalog.zonesById[zoneId];
-  const records = Object.values(catalog.worldIndexByMapId)
-    .filter((record) => record.zoneId === zoneId)
-    .sort((left, right) =>
+  const allRecords = Object.values(catalog.worldIndexByMapId).sort(
+    (left, right) =>
       left.id < right.id ? -1 : left.id > right.id ? 1 : 0,
-    );
+  );
+  const records = allRecords.filter((record) => record.zoneId === zoneId);
   const waypoints: MapWaypointView[] = [];
   const pois: MapSiteView[] = [];
   const healingPoints: MapSiteView[] = [];
   const fog: MapFogView[] = [];
+  const pinLocations: MapPinView[] = [];
+  const pinById = new Map<string, MapPinView>();
+  const pinnedIds = new Set(state.save.pins);
   const discoveredWaypoints = new Set(state.save.world.discoveredWaypoints);
   const discoveredPois = new Set(state.save.world.discoveredPois);
+  for (const record of allRecords) {
+    const recordZone = catalog.zonesById[record.zoneId];
+    for (const site of [...record.sites].sort((left, right) =>
+      left.id < right.id ? -1 : left.id > right.id ? 1 : 0,
+    )) {
+      const discovered =
+        site.category === 'waypoint'
+          ? discoveredWaypoints.has(site.id)
+          : discoveredPois.has(site.id);
+      if (!discovered) continue;
+      const pin: MapPinView = {
+        id: site.id,
+        label: site.label,
+        category: site.category,
+        zoneId: record.zoneId,
+        zoneName: recordZone?.name ?? record.zoneId,
+        subAreaId: record.subAreaId,
+        subAreaName: record.name,
+        pinned: pinnedIds.has(site.id),
+      };
+      pinLocations.push(pin);
+      pinById.set(site.id, pin);
+    }
+  }
+  const pins = state.save.pins.flatMap((pinId) => {
+    const pin = pinById.get(pinId);
+    return pin === undefined ? [] : [pin];
+  });
   for (const record of records) {
     for (const site of [...record.sites].sort((left, right) =>
       left.id < right.id ? -1 : left.id > right.id ? 1 : 0,
@@ -120,6 +172,7 @@ export function selectMapScreenView(
         category: site.category,
         subAreaId: record.subAreaId,
         subAreaName: record.name,
+        pinned: pinnedIds.has(site.id),
       };
       if (site.category === 'waypoint') {
         const discovered = discoveredWaypoints.has(site.id);
@@ -158,6 +211,9 @@ export function selectMapScreenView(
     pois,
     healingPoints,
     fog,
+    pins,
+    pinLocations,
+    pinLimit: SAVE_PIN_LIMIT,
     fastTravelBlockedReason: state.world.fastTravelDisabledReason,
   };
 }

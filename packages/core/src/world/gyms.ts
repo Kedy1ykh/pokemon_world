@@ -1,10 +1,10 @@
 import { badgeIdSchema } from '../save/sections/progress';
-import type { SaveSnapshotV1 } from '../save/snapshot';
+import type { SaveSnapshot } from '../save/snapshot';
 import { addUniqueValue, replaceSaveBody } from '../save/mutate';
 
 /** True when the save has earned this badge. */
 export function hasBadge(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   badgeId: string,
 ): boolean {
   return snapshot.progress.badges.includes(badgeId);
@@ -16,9 +16,9 @@ export function hasBadge(
  * duplicate the fact.
  */
 export function awardBadge(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   badgeId: string,
-): SaveSnapshotV1 {
+): SaveSnapshot {
   badgeIdSchema.parse(badgeId);
   if (hasBadge(snapshot, badgeId)) return snapshot;
   return replaceSaveBody(snapshot, {

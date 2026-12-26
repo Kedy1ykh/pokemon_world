@@ -2,8 +2,8 @@ import type { Effect } from '../content/records/quests';
 import { computeSaveChecksum } from '../save/checksum';
 import type { SaveContentFacts } from '../save/records';
 import {
-  saveSnapshotBodyV1Schema,
-  type SaveSnapshotV1,
+  saveSnapshotBodyV2Schema,
+  type SaveSnapshot,
 } from '../save/snapshot';
 
 /**
@@ -18,13 +18,13 @@ export interface QuestEffectContext {
   readonly flagGroups?: Readonly<Record<string, string>>;
   /** Domain operations that need quest or unique-slot machinery (#78/#82). */
   readonly acquireUnique?: (
-    snapshot: SaveSnapshotV1,
+    snapshot: SaveSnapshot,
     speciesId: string,
-  ) => SaveSnapshotV1;
+  ) => SaveSnapshot;
   readonly discoverQuest?: (
-    snapshot: SaveSnapshotV1,
+    snapshot: SaveSnapshot,
     questId: string,
-  ) => SaveSnapshotV1;
+  ) => SaveSnapshot;
 }
 
 export type QuestEffectFailureReason =
@@ -32,7 +32,7 @@ export type QuestEffectFailureReason =
   | 'unknown-item';
 
 export type QuestEffectApplyResult =
-  | { readonly ok: true; readonly snapshot: SaveSnapshotV1 }
+  | { readonly ok: true; readonly snapshot: SaveSnapshot }
   | {
       readonly ok: false;
       readonly reason: QuestEffectFailureReason;
@@ -40,11 +40,11 @@ export type QuestEffectApplyResult =
     };
 
 function replaceBody(
-  snapshot: SaveSnapshotV1,
-  changes: Partial<Omit<SaveSnapshotV1, 'checksum'>>,
-): SaveSnapshotV1 {
+  snapshot: SaveSnapshot,
+  changes: Partial<Omit<SaveSnapshot, 'checksum'>>,
+): SaveSnapshot {
   const { checksum: _checksum, ...body } = snapshot;
-  const parsed = saveSnapshotBodyV1Schema.parse({ ...body, ...changes });
+  const parsed = saveSnapshotBodyV2Schema.parse({ ...body, ...changes });
   return { ...parsed, checksum: computeSaveChecksum(parsed) };
 }
 
@@ -64,7 +64,7 @@ function addUnique<T extends string>(
  * an effect cannot be applied, the original snapshot is returned untouched.
  */
 export function applyQuestEffects(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   effects: readonly Effect[],
   context: QuestEffectContext = {},
 ): QuestEffectApplyResult {

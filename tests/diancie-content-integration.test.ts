@@ -13,7 +13,7 @@ import {
   type BattleContent,
   type GameContent,
   type LocationState,
-  type SaveSnapshotV1,
+  type SaveSnapshot,
 } from '@pokeworld/core';
 import {
   createAppController,
@@ -51,7 +51,7 @@ let battleContent: BattleContent;
 
 const fixture = JSON.parse(
   readFileSync(SAVE_FIXTURE_PATH, 'utf8'),
-) as SaveSnapshotV1;
+) as SaveSnapshot;
 
 beforeAll(async () => {
   content = await loadProductionSaveContent();
@@ -116,7 +116,7 @@ function boostedSave(
   beatId: string,
   flags: readonly string[],
   location: LocationState,
-): SaveSnapshotV1 {
+): SaveSnapshot {
   const party = fixture.party.instances.map((instance) => {
     if (instance.id !== 'pokemon-1') return instance;
     const species = game.progression.species[instance.speciesId];
@@ -181,7 +181,7 @@ interface Journey {
   readonly audio: RecordingAudio;
 }
 
-async function openJourney(snapshot: SaveSnapshotV1): Promise<Journey> {
+async function openJourney(snapshot: SaveSnapshot): Promise<Journey> {
   const memory = createMemorySaveService({
     validate: (candidate) => validateSaveSnapshot(candidate, content.facts),
   });

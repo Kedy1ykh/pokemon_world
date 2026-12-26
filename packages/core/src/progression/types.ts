@@ -118,7 +118,7 @@ export interface ExperienceAward {
 }
 
 export interface BattleRewardInput {
-  readonly snapshot: import('../save/snapshot').SaveSnapshotV1;
+  readonly snapshot: import('../save/snapshot').SaveSnapshot;
   readonly outcome: BattleOutcome;
   readonly content: ProgressionContent;
   /**
@@ -135,7 +135,7 @@ export interface BattleRewardInput {
 }
 
 export interface BattleRewardResult {
-  readonly snapshot: import('../save/snapshot').SaveSnapshotV1;
+  readonly snapshot: import('../save/snapshot').SaveSnapshot;
   readonly lines: readonly ProgressionLine[];
   readonly pendingOffer: MoveLearnOffer | null;
   readonly done: boolean;

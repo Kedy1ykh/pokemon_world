@@ -268,7 +268,8 @@ describe('canonical starter state', () => {
 describe('starter-pending save', () => {
   it('writes the canonical full save shape with every DexRecord and UniqueSlot', () => {
     const { snapshot, facts } = pendingSnapshot();
-    expect(snapshot.schemaVersion).toBe(1);
+    expect(snapshot.schemaVersion).toBe(2);
+    expect(snapshot.pins).toEqual([]);
     expect(verifySaveChecksum(snapshot)).toBe(true);
     expect(snapshot.player).toEqual({ name: 'Player', money: 3000 });
     expect(snapshot.bag).toEqual({ items: [], keyItems: [], tms: [] });

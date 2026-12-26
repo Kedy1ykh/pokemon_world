@@ -5,7 +5,7 @@ import type {
 } from '../content/records/quests';
 import { replaceSaveBody } from '../save/mutate';
 import type { SaveContentFacts } from '../save/records';
-import type { SaveSnapshotV1 } from '../save/snapshot';
+import type { SaveSnapshot } from '../save/snapshot';
 import { evaluateQuestCondition, type ConditionFacts } from './condition';
 import {
   applyQuestEffects,
@@ -48,7 +48,7 @@ export type QuestAdvanceFailureReason =
 export type QuestAdvanceResult =
   | {
       readonly ok: true;
-      readonly snapshot: SaveSnapshotV1;
+      readonly snapshot: SaveSnapshot;
       readonly events: readonly QuestAdvanceEvent[];
     }
   | {
@@ -80,10 +80,10 @@ function effectContext(
  * already-discovered quest keeps its current beat and status.
  */
 export function discoverQuestInSnapshot(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   questId: string,
   questDefinitions: Readonly<Record<string, Quest>>,
-): SaveSnapshotV1 {
+): SaveSnapshot {
   if (snapshot.quests[questId] !== undefined) return snapshot;
   const firstBeat = questDefinitions[questId]?.beats[0];
   if (firstBeat === undefined) return snapshot;
@@ -130,7 +130,7 @@ function objectivesDone(
  * beat was completed.
  */
 export function advanceQuests(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   options: QuestRuntimeOptions,
 ): QuestAdvanceResult {
   let current = snapshot;
@@ -294,7 +294,7 @@ function progressCount(
  * appear, and every objective's done/progress is recomputed from the save.
  */
 export function projectJournal(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   options: JournalProjectionOptions,
 ): JournalView {
   const facts = conditionFactsFromSave(snapshot, {

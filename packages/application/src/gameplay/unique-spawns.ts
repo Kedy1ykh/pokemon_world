@@ -3,13 +3,13 @@ import type {
   GameContent,
   Quest,
   RuntimeMapRecord,
-  SaveSnapshotV1,
+  SaveSnapshot,
 } from '@pokeworld/core';
 import type { QuestCatalog } from '../quests/catalog';
 
 export interface ResolveUniqueSpawnsInput {
   readonly map: Pick<RuntimeMapRecord, 'spawns'>;
-  readonly snapshot: SaveSnapshotV1;
+  readonly snapshot: SaveSnapshot;
   readonly catalog: QuestCatalog;
   readonly game: GameContent;
 }

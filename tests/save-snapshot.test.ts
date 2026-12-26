@@ -5,9 +5,9 @@ import {
   createStarterPendingSnapshot,
   rollRivalStarter,
   rollStarterCandidates,
-  saveSnapshotBodyV1Schema,
+  saveSnapshotBodyV2Schema,
   validateSaveSnapshot,
-  type SaveSnapshotV1,
+  type SaveSnapshot,
   type PokemonInstance,
 } from '@pokeworld/core';
 import {
@@ -21,9 +21,9 @@ import {
 const CONTENT_VERSION = `sha256-${'a'.repeat(64)}`;
 const SAVED_AT = '2026-01-01T00:00:00.000Z';
 
-function rechecksum(snapshot: SaveSnapshotV1): SaveSnapshotV1 {
+function rechecksum(snapshot: SaveSnapshot): SaveSnapshot {
   const { checksum: _checksum, ...body } = snapshot;
-  const parsed = saveSnapshotBodyV1Schema.parse(body);
+  const parsed = saveSnapshotBodyV2Schema.parse(body);
   return { ...parsed, checksum: computeSaveChecksum(parsed) };
 }
 
@@ -65,7 +65,7 @@ function issueCodes(snapshot: unknown, facts = testSaveFacts()): string[] {
   return validateSaveSnapshot(snapshot, facts).map((issue) => issue.code);
 }
 
-function withBox(snapshot: SaveSnapshotV1, instance: PokemonInstance) {
+function withBox(snapshot: SaveSnapshot, instance: PokemonInstance) {
   return rechecksum({
     ...snapshot,
     boxes: { boxes: [{ id: 'box-1', name: 'Box 1', instances: [instance] }] },
@@ -266,9 +266,9 @@ describe('full save invariants', () => {
 
 describe('#43 unique-slot evolution chains', () => {
   function withChainOwner(
-    snapshot: SaveSnapshotV1,
-    slots: SaveSnapshotV1['uniqueSlots'],
-  ): SaveSnapshotV1 {
+    snapshot: SaveSnapshot,
+    slots: SaveSnapshot['uniqueSlots'],
+  ): SaveSnapshot {
     const withInstance = withBox(snapshot, ownedInstance('owner-1', 'unique-b'));
     return rechecksum({
       ...withInstance,

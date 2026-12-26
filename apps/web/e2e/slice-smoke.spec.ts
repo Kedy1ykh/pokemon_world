@@ -11,7 +11,7 @@ import {
   type EvolutionOutcome,
   type FormRuntimeRecord,
   type MoveRecord,
-  type SaveSnapshotV1,
+  type SaveSnapshot,
   type SpeciesRecord,
 } from '@pokeworld/core';
 import { DirectoryChunkSource } from '@pokeworld/adapters';
@@ -1011,7 +1011,7 @@ function validateExport(
   text: string,
   facts: import('@pokeworld/core').SaveContentFacts,
   label: string,
-): SaveSnapshotV1 {
+): SaveSnapshot {
   const parsed = parseSaveExport(JSON.parse(text));
   if (!parsed.ok) {
     throw new Error(`Export ${label} is invalid: ${parsed.code} ${parsed.message}`);

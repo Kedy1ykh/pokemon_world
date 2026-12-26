@@ -8,7 +8,7 @@ import {
 import {
   createBattle,
   type BattleState,
-  type SaveSnapshotV1,
+  type SaveSnapshot,
 } from '@pokeworld/core';
 import {
   battleSideFromInstances,
@@ -38,7 +38,7 @@ const instance = gameInstance(content, {
   level: 5,
   moves: [{ moveId: 'move-a' }],
 });
-const snapshot: SaveSnapshotV1 = gameSnapshot({
+const snapshot: SaveSnapshot = gameSnapshot({
   party: [instance],
   bag: {
     items: [{ itemId: 'poke-ball', quantity: 1 }],

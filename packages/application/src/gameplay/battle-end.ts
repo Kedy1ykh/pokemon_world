@@ -18,13 +18,13 @@ import {
   type MoveLearnOffer,
   type NewPokemonInstance,
   type ProgressionLine,
-  type SaveSnapshotV1,
+  type SaveSnapshot,
 } from '@pokeworld/core';
 import type { SaveWriteResult } from '../ports';
 import type { GameplaySaveHost } from './host';
 
 export interface BattleRewardSessionState {
-  readonly snapshot: SaveSnapshotV1;
+  readonly snapshot: SaveSnapshot;
   readonly lines: readonly ProgressionLine[];
   readonly pendingOffer: MoveLearnOffer | null;
   readonly done: boolean;
@@ -34,7 +34,7 @@ export interface BattleRewardSessionState {
 
 export interface BattleEndResult {
   readonly write: SaveWriteResult;
-  readonly snapshot: SaveSnapshotV1;
+  readonly snapshot: SaveSnapshot;
   readonly lines: readonly ProgressionLine[];
   readonly evolutionOffers: readonly EvolutionOffer[];
   /**

@@ -4,7 +4,7 @@ import {
   replaceSaveBody,
   validateSaveSnapshot,
   type GameContent,
-  type SaveSnapshotV1,
+  type SaveSnapshot,
 } from '@pokeworld/core';
 import {
   createAppController,
@@ -76,7 +76,7 @@ interface EvolutionHarness {
   readonly memory: MemorySaveServiceHandle;
   readonly content: GameContent;
   readonly audio: RecordingAudio;
-  stored(): SaveSnapshotV1;
+  stored(): SaveSnapshot;
   storedCount(): number;
 }
 
@@ -86,7 +86,7 @@ async function createHarness(
     readonly fighterExperience?: number;
     readonly wildLevel?: number;
     readonly wildSpeciesId?: string;
-    readonly lastHealingPoint?: SaveSnapshotV1['lastHealingPoint'];
+    readonly lastHealingPoint?: SaveSnapshot['lastHealingPoint'];
   } = {},
 ): Promise<EvolutionHarness> {
   const content = testGameContent();
@@ -244,7 +244,7 @@ async function winBattle(controller: AppController): Promise<void> {
   }
 }
 
-function fighterOf(snapshot: SaveSnapshotV1) {
+function fighterOf(snapshot: SaveSnapshot) {
   return snapshot.party.instances.find(
     (instance) => instance.id === 'fighter-1',
   );

@@ -57,14 +57,24 @@ export {
   SAVE_SCHEMA_VERSION,
   isStarterPendingSave,
   saveSnapshotBodyV1Schema,
+  saveSnapshotBodyV2Schema,
   saveSnapshotV1Schema,
+  saveSnapshotV2Schema,
   setSaveLocation,
   touchSaveSnapshot,
   type SaveSchemaVersion,
   type SaveSnapshot,
+  type SaveSnapshotV2,
+  type SaveSnapshotV2Body,
   type SaveSnapshotV1,
   type SaveSnapshotV1Body,
 } from './snapshot';
+export {
+  placeSavePin,
+  removeSavePin,
+  type SavePinEditFailureCode,
+  type SavePinEditResult,
+} from './pins';
 export {
   STARTER_BATTLE_INPUTS,
   UINT32_RANGE,

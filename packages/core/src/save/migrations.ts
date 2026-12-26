@@ -1,6 +1,10 @@
 import type { ValidationIssue } from '../content/report';
-import { saveSnapshotV1Schema, SAVE_SCHEMA_VERSION, type SaveSnapshotV1 } from './snapshot';
-import { verifySaveChecksum } from './checksum';
+import {
+  SAVE_SCHEMA_VERSION,
+  saveSnapshotV2Schema,
+  type SaveSnapshot,
+} from './snapshot';
+import { computeSaveChecksum, verifySaveChecksum } from './checksum';
 
 /**
  * One pure migration step. Steps form a chain from an older schema version to
@@ -14,8 +18,32 @@ export interface SaveMigrationStep {
   migrate(snapshot: unknown): unknown;
 }
 
-/** No earlier production saves exist; schema version 1 is the first. */
-export const SAVE_MIGRATIONS: readonly SaveMigrationStep[] = [];
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
+/**
+ * Version 1 → version 2: add the per-save pins section, defaulting it empty,
+ * and recompute the checksum over the new canonical body. The step is pure
+ * and never mutates its input; the original v1 snapshot stays in recovery
+ * history unchanged until the next successful write rotates it.
+ */
+function migrateV1ToV2(snapshot: unknown): unknown {
+  if (!isRecord(snapshot)) {
+    throw new Error('The schema-version-1 save is not a JSON object.');
+  }
+  const { checksum: _checksum, ...body } = snapshot;
+  const nextBody = {
+    ...body,
+    schemaVersion: SAVE_SCHEMA_VERSION,
+    pins: [],
+  };
+  return { ...nextBody, checksum: computeSaveChecksum(nextBody) };
+}
+
+export const SAVE_MIGRATIONS: readonly SaveMigrationStep[] = [
+  { from: 1, to: 2, migrate: migrateV1ToV2 },
+];
 
 export type SaveMigrationFailureCode =
   | 'SAVE-SCHEMA-MISSING'
@@ -29,7 +57,7 @@ export type SaveMigrationFailureCode =
 export type SaveMigrationResult =
   | {
       readonly ok: true;
-      readonly snapshot: SaveSnapshotV1;
+      readonly snapshot: SaveSnapshot;
       /** The original version when a migration ran; null for current saves. */
       readonly migratedFrom: number | null;
     }
@@ -39,10 +67,6 @@ export type SaveMigrationResult =
       readonly message: string;
       readonly issues?: readonly ValidationIssue[];
     };
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return value !== null && typeof value === 'object' && !Array.isArray(value);
-}
 
 function fail(
   code: SaveMigrationFailureCode,
@@ -161,7 +185,7 @@ export function migrateSaveSnapshot(
   );
   if (!chained.ok) return fail(chained.code, chained.message);
 
-  const parsed = saveSnapshotV1Schema.safeParse(chained.value);
+  const parsed = saveSnapshotV2Schema.safeParse(chained.value);
   if (!parsed.success) {
     return fail(
       'SAVE-SNAPSHOT-INVALID',

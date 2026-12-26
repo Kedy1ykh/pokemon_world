@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   advanceQuests,
   type Quest,
-  type SaveSnapshotV1,
+  type SaveSnapshot,
 } from '@pokeworld/core';
 import {
   acquireUniqueInSnapshot,
@@ -64,14 +64,14 @@ const catalog: QuestCatalog = {
   flagGroups: {},
 };
 
-function discoveredSnapshot(): SaveSnapshotV1 {
+function discoveredSnapshot(): SaveSnapshot {
   return gameSnapshot({
     quests: { [QUEST_ID]: { status: 'active', beatId: 'confrontation' } },
     flags: [],
   });
 }
 
-function instanceIdsFor(snapshot: SaveSnapshotV1, speciesId: string): string[] {
+function instanceIdsFor(snapshot: SaveSnapshot, speciesId: string): string[] {
   return [
     ...snapshot.party.instances,
     ...snapshot.boxes.boxes.flatMap((box) => box.instances),

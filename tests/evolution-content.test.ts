@@ -10,10 +10,10 @@ import {
   type BattleOutcome,
   type GameContent,
   type PokemonInstance,
-  type SaveSnapshotV1,
+  type SaveSnapshot,
 } from '@pokeworld/core';
 import { loadGameplayContent } from '@pokeworld/application';
-import { buildSaveFixtureV1 } from './support/save-fixture';
+import { buildSaveFixture } from './support/save-fixture';
 import {
   cleanupTempDirs,
   loadProductionSaveContent,
@@ -83,7 +83,7 @@ function instanceFor(
   };
 }
 
-function caught(snapshot: SaveSnapshotV1, speciesId: string): SaveSnapshotV1 {
+function caught(snapshot: SaveSnapshot, speciesId: string): SaveSnapshot {
   return replaceSaveBody(snapshot, {
     dexRecords: snapshot.dexRecords.map((record) =>
       record.speciesId === speciesId
@@ -97,7 +97,7 @@ describe('production slice evolutions', () => {
   it('offers and commits a real level-up evolution with the shared acquisition operation', async () => {
     const production = await loadProductionSaveContent();
     const content = await loadGameplayContent(production.session);
-    const base = buildSaveFixtureV1(production);
+    const base = buildSaveFixture(production);
     const member = instanceFor(content, 'real-bidoof', 'bidoof', 15);
     let snapshot = caught(
       replaceSaveBody(base, { party: { instances: [member] } }),
@@ -154,7 +154,7 @@ describe('production slice evolutions', () => {
   it('offers real Eevee branches and commits the chosen Espeon branch', async () => {
     const production = await loadProductionSaveContent();
     const content = await loadGameplayContent(production.session);
-    const base = buildSaveFixtureV1(production);
+    const base = buildSaveFixture(production);
     const starter = base.party.instances.find(
       (instance) => instance.speciesId === 'eevee',
     );
