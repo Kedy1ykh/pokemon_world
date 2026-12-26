@@ -17,9 +17,9 @@ The audit snapshot includes the final slice content (#83 Marlow gym, #84
 Diancie), the #95 production Chromium smoke (including its late-autosave race
 fix), #97's battle Bag-item handlers, and #98's handler-contract and
 content-driven presentation fixes. No slice content or journey ticket is
-pending at this snapshot; the art and audio packs are complete and the
-authoring-velocity checkpoint (#87) remains outstanding as recorded in
-[m1-gate.md](m1-gate.md).
+pending at this snapshot; the art and audio pack files are delivered, but their
+runtime consumption and the authoring-velocity checkpoint (#87) remain
+outstanding as recorded in [m1-gate.md](m1-gate.md).
 
 ## 1. Full save shape — pass
 
@@ -161,27 +161,31 @@ not mutate gameplay state or write saves directly. `OverworldView` /
 saves share the controller/save-service path. The slice-minimum screens do not
 hold private gameplay state or expose a hidden acceptance action.
 
-## 8. Authoring velocity — NOT MET (outstanding)
+## 8. Remaining runtime integration and authoring velocity — NOT MET (outstanding)
 
-- **#85 (M1-H1) slice art pack — complete:** the 56 AI-generated T0 art slots
+- **#85 (M1-H1) slice art pack — pack delivered, runtime consumption open:** the 56 AI-generated T0 art slots
   (50 UI, 4 environment, 2 player/NPC), 86 T1 `battle:` and 86 T1 `dex:`
   PokeAPI default sprites, the four T1 battle variants (86 animated, 86 back,
   86 shiny-front and 86 shiny-back), 85 T2 PMD SpriteCollab overworld Idle
   sheets with Trumbeak on the documented placeholder, and the OFL Silkscreen
   font are recorded in the manifest. AI authorship is disclosed on the generated
-  entries.
-- **#86 (M1-H2) first-build audio pack — complete:** the 86 TPC cry primaries,
+  entries. The game currently consumes only the battle/dex sprites, the shared
+  backdrop, ball sprites and type/status badges; the T0 UI/environment, T2
+  overworld and T1 variant slots remain manifest-only.
+- **#86 (M1-H2) first-build audio pack — pack delivered, runtime triggers open:** the 86 TPC cry primaries,
   both CC0 ambience beds, the AI-generated 5 loops, 2 stingers and 16 signature
   SFX, and the 86 synthesized cry fallbacks are final and vendored. The
   first-build audio budget reports 8,876,805 raw bytes across 198 files against
-  the 20 MB limit.
+  the 20 MB limit. The audio service can play the cues, but the town cue and
+  both ambience beds have no production trigger yet.
 - **#87 (M1-H3) authoring-velocity log:** no checked-in log or first
   calibration checkpoint exists; no hours were invented, and the M3 estimate
   has not been re-baselined.
 
-The authoring-velocity checkpoint is the remaining open prerequisite. It does
-not create a slice-only format or shortcut, but it does block closing the M1
-milestone and #88 until delivered.
+The remaining open prerequisites are the runtime consumption of the art/audio
+pack and the authoring-velocity checkpoint. They do not create a slice-only
+format or shortcut, but they do block closing the M1 milestone and #88 until
+delivered.
 
 ## 9. Presentation content — pass
 
@@ -214,6 +218,7 @@ zones, field cues, and asset colours through the same content families.
 The save shape, canonical IDs, starter pool configuration, handler
 milestones/implementations, content pipeline, test seams, and UI path pass the
 no-slice-shortcut audit. The #95 production Chromium smoke is present and
-wired into the gate. The audit does **not** close M1: the authoring-velocity
-checkpoint (#87) remains outstanding, and #88 must not be closed until it lands
-(see [m1-gate.md](m1-gate.md)).
+wired into the gate. The audit does **not** close M1: the runtime integration
+of the #85/#86 packs and the authoring-velocity checkpoint (#87) remain
+outstanding, and #88 must not be closed until they land (see
+[m1-gate.md](m1-gate.md)).

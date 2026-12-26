@@ -4,6 +4,7 @@ import { z } from 'zod';
 import {
   ASSET_SCHEMA_VERSION,
   BASE_TABLE_FAMILY_IDS,
+  BATTLE_VARIANT_ASSET_PARTITIONS,
   EVOLUTION_FAMILY_ID,
   FORM_FAMILY_ID,
   ITEM_FAMILY_ID,
@@ -37,12 +38,13 @@ import { appendPath, compareRecordIds, loadJsonFile } from './json';
 export const ASSET_MANIFEST_DIRECTORY = 'assets/manifest';
 const ASSET_SCOPE_FILE = 'scope.json';
 const ASSET_SOURCE_SCHEMA_VERSION = 1;
-const BATTLE_VARIANT_PARTITIONS = [
-  'battle-animated',
-  'battle-back',
-  'battle-shiny',
-  'battle-back-shiny',
-] as const;
+const FORM_ASSET_KEY_PARTITIONS = ['battle', 'dex', 'overworld'] as const;
+const FORM_REFERENCE_PARTITIONS = new Set<string>([
+  ...FORM_ASSET_KEY_PARTITIONS,
+  ...BATTLE_VARIANT_ASSET_PARTITIONS,
+  'cry',
+  'cry-fallback',
+]);
 
 const assetCategoryFileSchema = z.strictObject({
   schemaVersion: z.literal(ASSET_SOURCE_SCHEMA_VERSION),
@@ -441,7 +443,7 @@ function validateEntrySemantics(
     );
   }
 
-  if (partition === 'battle' || partition === 'dex' || partition === 'overworld') {
+  if (FORM_REFERENCE_PARTITIONS.has(partition)) {
     const formKey = entry.id.slice(partition.length + 1);
     const form = forms[formKey] as FormRecord | undefined;
     if (form === undefined) {
@@ -450,11 +452,15 @@ function validateEntrySemantics(
           'ASSET-DANGLING',
           location,
           `Asset "${entry.id}" references unknown form "${formKey}".`,
-          'a form assetKey',
+          'an existing form key',
           entry.id,
         ),
       );
-    } else {
+    } else if (
+      partition === 'battle' ||
+      partition === 'dex' ||
+      partition === 'overworld'
+    ) {
       const expectedId = form.assetKeys[partition];
       if (expectedId !== entry.id) {
         issues.push(
@@ -467,36 +473,6 @@ function validateEntrySemantics(
           ),
         );
       }
-    }
-  } else if (
-    (BATTLE_VARIANT_PARTITIONS as readonly string[]).includes(partition)
-  ) {
-    const formKey = entry.id.slice(partition.length + 1);
-    if (forms[formKey] === undefined) {
-      issues.push(
-        validationIssue(
-          'ASSET-DANGLING',
-          location,
-          `Asset "${entry.id}" references unknown form "${formKey}".`,
-          'an existing form key',
-          entry.id,
-        ),
-      );
-    }
-  }
-
-  if (partition === 'cry' || partition === 'cry-fallback') {
-    const formKey = entry.id.slice(partition.length + 1);
-    if (forms[formKey] === undefined) {
-      issues.push(
-        validationIssue(
-          'ASSET-DANGLING',
-          location,
-          `Cry asset "${entry.id}" references unknown form "${formKey}".`,
-          'an existing form key',
-          formKey,
-        ),
-      );
     }
   }
 
@@ -839,7 +815,7 @@ export function loadAssetContent(
       requiredArt.add(form.assetKeys.battle);
       requiredArt.add(form.assetKeys.dex);
       requiredArt.add(form.assetKeys.overworld);
-      for (const variant of BATTLE_VARIANT_PARTITIONS) {
+      for (const variant of BATTLE_VARIANT_ASSET_PARTITIONS) {
         requiredArt.add(`${variant}:${form.key}`);
       }
       requiredAudio.add(`cry:${form.key}`);

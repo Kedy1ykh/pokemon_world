@@ -3,7 +3,11 @@ import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { DirectoryChunkSource } from '@pokeworld/adapters';
 import { openContent } from '@pokeworld/application';
-import type { AssetEntryRecord, ContentManifest } from '@pokeworld/core';
+import {
+  BATTLE_VARIANT_ASSET_PARTITIONS,
+  type AssetEntryRecord,
+  type ContentManifest,
+} from '@pokeworld/core';
 import {
   assetsDirForContent,
   cleanupTempDirs,
@@ -397,12 +401,9 @@ describe('slice asset manifest', () => {
 
     const battleForms = forms.filter((entry: any) => entry.id.startsWith('battle:'));
     expect(battleForms).toHaveLength(86);
-    const variantPrefixes = [
-      'battle-animated:',
-      'battle-back:',
-      'battle-shiny:',
-      'battle-back-shiny:',
-    ];
+    const variantPrefixes = BATTLE_VARIANT_ASSET_PARTITIONS.map(
+      (partition) => `${partition}:`,
+    );
     for (const prefix of variantPrefixes) {
       expect(forms.filter((entry: any) => entry.id.startsWith(prefix))).toHaveLength(86);
       for (const entry of forms.filter((candidate: any) =>
@@ -552,12 +553,7 @@ describe('slice asset manifest', () => {
   });
 
   it('requires the T1 animated, back, shiny, and shiny-back battle slots for each slice form', () => {
-    for (const variant of [
-      'battle-animated',
-      'battle-back',
-      'battle-shiny',
-      'battle-back-shiny',
-    ]) {
+    for (const variant of BATTLE_VARIANT_ASSET_PARTITIONS) {
       const contentDir = copyProductionContent();
       editSource(assetsDirForContent(contentDir), 'forms.json', (value) => {
         const entryId = `${variant}:pidgey`;

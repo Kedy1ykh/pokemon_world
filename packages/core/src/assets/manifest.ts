@@ -14,17 +14,21 @@ export type ShippableAssetTier = (typeof SHIPPABLE_ASSET_TIERS)[number];
 export const assetTierSchema = z.enum(SHIPPABLE_ASSET_TIERS);
 
 /**
- * Form slots are the three asset keys every form record already carries:
- * `battle:<formKey>`, `dex:<formKey>` and `overworld:<formKey>`. The other art
- * partitions cover the slice interface, environment, original sprites and the
- * OFL font. Audio partitions mirror the accepted #21 first-build package.
+ * Form slots are the three keys every form record carries (`battle:`,
+ * `dex:`, `overworld:`) plus the four T1 battle variants, `cry:` and
+ * `cry-fallback:`. The other art partitions cover the slice interface,
+ * environment, original sprites and the OFL font. Audio partitions mirror the
+ * accepted #21 first-build package.
  */
-export const ART_ASSET_PARTITIONS = [
-  'battle',
+export const BATTLE_VARIANT_ASSET_PARTITIONS = [
   'battle-animated',
   'battle-back',
   'battle-shiny',
   'battle-back-shiny',
+] as const;
+export const ART_ASSET_PARTITIONS = [
+  'battle',
+  ...BATTLE_VARIANT_ASSET_PARTITIONS,
   'dex',
   'overworld',
   'ui',
