@@ -46,6 +46,7 @@ import {
 } from './handlers';
 import type {
   AfterDamageHookEvent,
+  AfterAnyFaintHookEvent,
   AfterFaintHookEvent,
   AfterBattleHookEvent,
   AfterItemConsumedHookEvent,
@@ -638,7 +639,6 @@ class BattleEngine {
       blocked: false,
     };
     this.dispatchCombatantHooks(holderSide, 'check-take-item', event, {
-      ability: false,
       volatile: false,
       sideEffects: false,
     });
@@ -2537,6 +2537,7 @@ class BattleEngine {
       ignoreAttackerStages: false,
       ignoreDefenderStages: false,
       ignoreDefenderEvasion: false,
+      tracksTarget: false,
       ppCost: 1,
       fail: false,
     };
@@ -3394,6 +3395,7 @@ class BattleEngine {
       ignoreAttackerStages: false,
       ignoreDefenderStages: false,
       ignoreDefenderEvasion: false,
+      tracksTarget: false,
       ppCost: 1,
       fail: false,
     };
@@ -4598,6 +4600,30 @@ class BattleEngine {
         baseExperience:
           this.content.species[target.speciesId]?.baseExperience ?? 0,
       });
+    }
+    for (const observerSide of ['player', 'opponent'] as const) {
+      if (!isCombatantUsable(this.active(observerSide))) continue;
+      const afterAnyFaint: AfterAnyFaintHookEvent = {
+        hook: 'after-any-faint',
+        side,
+        target,
+        source: cause.source,
+        ...(cause.sourceSide === undefined
+          ? {}
+          : { sourceSide: cause.sourceSide }),
+        ...(cause.move === undefined ? {} : { move: cause.move }),
+        amount: cause.amount,
+      };
+      this.dispatchCombatantHooks(
+        observerSide,
+        'after-any-faint',
+        afterAnyFaint,
+        {
+          item: false,
+          volatile: false,
+          sideEffects: false,
+        },
+      );
     }
   }
 
