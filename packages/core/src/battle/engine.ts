@@ -401,6 +401,7 @@ function createInitialState(
       terrain: null,
       trickRoomTurns: 0,
       gravityTurns: 0,
+      fairyLockTurns: 0,
     },
     turn: 0,
     phase: 'active',
@@ -1092,6 +1093,12 @@ class BattleEngine {
       if (active.volatiles.some((volatile) => volatile.traps === true)) {
         return 'trapped';
       }
+      if (
+        this.state.field.fairyLockTurns > 0 &&
+        !active.types.includes('ghost')
+      ) {
+        return 'trapped';
+      }
       if (isCombatantUsable(active)) {
         const trapEvent: CheckTrapHookEvent = {
           hook: 'check-trap',
@@ -1670,6 +1677,12 @@ class BattleEngine {
       if (this.state.field.gravityTurns <= 0) {
         this.state.field.gravityTurns = 0;
         this.emitMessage('The gravity returned to normal!');
+      }
+    }
+    if (this.state.field.fairyLockTurns > 0) {
+      this.state.field.fairyLockTurns -= 1;
+      if (this.state.field.fairyLockTurns <= 0) {
+        this.state.field.fairyLockTurns = 0;
       }
     }
     for (const side of ['player', 'opponent'] as const) {
@@ -4398,6 +4411,13 @@ class BattleEngine {
   private attemptRun(): void {
     if (this.state.kind === 'trainer') return;
     if (this.active('player').volatiles.some((volatile) => volatile.traps === true)) {
+      this.emit({ kind: 'run-failed', message: "Can't escape!" });
+      return;
+    }
+    if (
+      this.state.field.fairyLockTurns > 0 &&
+      !this.active('player').types.includes('ghost')
+    ) {
       this.emit({ kind: 'run-failed', message: "Can't escape!" });
       return;
     }
