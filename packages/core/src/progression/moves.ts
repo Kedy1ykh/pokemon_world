@@ -247,3 +247,36 @@ export function moveReminderMoveIds(
   }
   return moveIds;
 }
+
+/**
+ * Moves the current form's canonical learnset marks with the machine flag, in
+ * learnset order. TMs teach only these moves; the same helper feeds the Bag's
+ * legality checks and the reusable TM item effect.
+ */
+export function machineMoveIds(
+  content: ProgressionContent,
+  instance: PokemonInstance,
+): string[] {
+  const form = content.forms[instance.formKey];
+  if (form === undefined) throw new Error(`Unknown form "${instance.formKey}".`);
+  const seen = new Set<string>();
+  const moveIds: string[] = [];
+  for (const entry of learnsetForInstance(form, instance.gender)) {
+    if (seen.has(entry.moveId)) continue;
+    if (entry.methods.machine === undefined || entry.methods.machine === false) {
+      continue;
+    }
+    seen.add(entry.moveId);
+    moveIds.push(entry.moveId);
+  }
+  return moveIds;
+}
+
+/** True when the current form's learnset lists this move as a machine move. */
+export function canLearnMoveByMachine(
+  content: ProgressionContent,
+  instance: PokemonInstance,
+  moveId: string,
+): boolean {
+  return machineMoveIds(content, instance).includes(moveId);
+}

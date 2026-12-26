@@ -14,7 +14,16 @@ import {
   findInstanceLocation,
   replaceInstance,
 } from './storage';
-import { maxHpForInstance } from './stats';
+import {
+  applyMaxHpChange,
+  maxHpForInstance,
+} from './stats';
+import { experienceForLevel } from './exp';
+import {
+  canLearnMoveByMachine,
+  moveReminderMoveIds,
+  resolveMoveLearn,
+} from './moves';
 import { acquire } from '../save/acquisition';
 import { computeItemEvolutionOffers } from './evolution';
 import type {
@@ -26,9 +35,9 @@ import type {
 /**
  * Field item effects are code-owned rules keyed by the canonical item id, the
  * same handler pattern the battle engine uses. Content supplies the id, name,
- * and record flags; these numbers are game rules, not content data. Only the
- * slice-reachable medicine set is implemented; evolution, mint, ability, and
- * other M2 item use stays unavailable here.
+ * and record flags; these numbers are game rules, not content data. Medicine,
+ * TMs, mints, Ability Capsule/Patch, and Rare Candy all resolve here; the
+ * reusable TM effect follows the target's current form.
  */
 export type FieldItemEffect =
   | { readonly kind: 'heal-hp'; readonly amount: number | 'max' }
@@ -47,7 +56,12 @@ export type FieldItemEffect =
       readonly amount: number | 'max';
       readonly scope: 'one' | 'all';
     }
-  | { readonly kind: 'evolution' };
+  | { readonly kind: 'evolution' }
+  | { readonly kind: 'teach-move'; readonly moveId: string }
+  | { readonly kind: 'change-nature'; readonly nature: string }
+  | { readonly kind: 'ability-capsule' }
+  | { readonly kind: 'ability-patch' }
+  | { readonly kind: 'rare-candy' };
 
 const ALL_STATUSES: readonly PokemonStatus[] = [
   'brn',
@@ -80,6 +94,9 @@ const FIELD_ITEM_EFFECTS: Record<string, FieldItemEffect> = {
   'max-ether': { kind: 'restore-pp', amount: 'max', scope: 'one' },
   elixir: { kind: 'restore-pp', amount: 10, scope: 'all' },
   'max-elixir': { kind: 'restore-pp', amount: 'max', scope: 'all' },
+  'ability-capsule': { kind: 'ability-capsule' },
+  'ability-patch': { kind: 'ability-patch' },
+  'rare-candy': { kind: 'rare-candy' },
 };
 
 /**
@@ -141,11 +158,25 @@ for (const itemId of EVOLUTION_USE_ITEM_IDS) {
 
 /** The field effect for an item, or null when it has none outside battle. */
 export function fieldItemEffect(itemId: string): FieldItemEffect | null {
-  return FIELD_ITEM_EFFECTS[itemId] ?? null;
+  const fixed = FIELD_ITEM_EFFECTS[itemId];
+  if (fixed !== undefined) return fixed;
+  // Canonical TM ids are tm-<moveSlug>; content validation enforces this, so
+  // the overlaid move resolves without a parallel per-TM rules table.
+  if (itemId.startsWith('tm-') && itemId.length > 'tm-'.length) {
+    return { kind: 'teach-move', moveId: itemId.slice('tm-'.length) };
+  }
+  // Every canonical mint is <nature>-mint and changes the nature it names.
+  if (itemId.endsWith('-mint') && itemId.length > '-mint'.length) {
+    return {
+      kind: 'change-nature',
+      nature: itemId.slice(0, -'-mint'.length),
+    };
+  }
+  return null;
 }
 
 export function hasFieldItemEffect(itemId: string): boolean {
-  return FIELD_ITEM_EFFECTS[itemId] !== undefined;
+  return fieldItemEffect(itemId) !== null;
 }
 
 export type BagPocketId = 'items' | 'keyItems' | 'tms';
@@ -160,6 +191,11 @@ export type ItemUseFailure =
   | 'no-effect'
   | 'move-required'
   | 'move-not-found'
+  | 'move-unknown'
+  | 'move-not-legal'
+  | 'moves-full'
+  | 'forget-move-not-known'
+  | 'level-cap'
   | 'form-target-required';
 
 export type ItemUseResult =
@@ -169,6 +205,8 @@ export type ItemUseResult =
 export interface ItemUseTarget {
   readonly instanceId: string;
   readonly moveId?: string;
+  /** The known move replaced when a move-learning target already has four. */
+  readonly forgetMoveId?: string;
   /** Target form for a reusable form-change item. */
   readonly formKey?: string;
 }
@@ -242,6 +280,24 @@ function consumeFromBag(
       items: removeFromPocket(snapshot.bag.items, itemId, 1),
     },
   });
+}
+
+/** Every Bag pocket counts as owning an item; TMs may sit in the TM pocket. */
+function totalInBag(snapshot: SaveSnapshot, itemId: string): number {
+  return (
+    totalInPocket(snapshot.bag.items, itemId) +
+    totalInPocket(snapshot.bag.keyItems, itemId) +
+    totalInPocket(snapshot.bag.tms, itemId)
+  );
+}
+
+function abilitySlots(
+  instance: PokemonInstance,
+  content: ProgressionContent,
+): readonly { readonly slot: number; readonly abilityId: string; readonly hidden: boolean }[] {
+  const form = content.forms[instance.formKey];
+  if (form === undefined) throw new Error(`Unknown form "${instance.formKey}".`);
+  return [...form.abilitySlots].sort((left, right) => left.slot - right.slot);
 }
 
 function replaceOwnedInstance(
@@ -351,13 +407,111 @@ function applyEffect(
     }
     case 'evolution':
       return { ok: false, reason: 'item-not-usable' };
+    case 'teach-move': {
+      if (content.moves[effect.moveId] === undefined) {
+        return { ok: false, reason: 'move-unknown' };
+      }
+      if (!canLearnMoveByMachine(content, instance, effect.moveId)) {
+        return { ok: false, reason: 'move-not-legal' };
+      }
+      if (instance.moves.some((slot) => slot.moveId === effect.moveId)) {
+        return { ok: false, reason: 'no-effect' };
+      }
+      const resolution = resolveMoveLearn(
+        instance,
+        effect.moveId,
+        target.forgetMoveId === undefined
+          ? { kind: 'learn' }
+          : { kind: 'learn', forgetMoveId: target.forgetMoveId },
+        content,
+      );
+      if (!resolution.ok) return { ok: false, reason: resolution.reason };
+      if (!resolution.learned) return { ok: false, reason: 'no-effect' };
+      return { ok: true, instance: resolution.instance };
+    }
+    case 'change-nature': {
+      if (content.natures[effect.nature] === undefined) {
+        return { ok: false, reason: 'item-not-usable' };
+      }
+      if (instance.nature === effect.nature) {
+        return { ok: false, reason: 'no-effect' };
+      }
+      return {
+        ok: true,
+        instance: { ...instance, nature: effect.nature },
+      };
+    }
+    case 'ability-capsule': {
+      const slots = abilitySlots(instance, content);
+      const current = slots.find((slot) => slot.abilityId === instance.abilityId);
+      if (current === undefined || current.hidden) {
+        return { ok: false, reason: 'no-effect' };
+      }
+      const normal = slots.filter((slot) => !slot.hidden);
+      if (normal.length < 2) return { ok: false, reason: 'no-effect' };
+      const index = normal.findIndex(
+        (slot) => slot.abilityId === current.abilityId,
+      );
+      const next = normal[(index + 1) % normal.length]!;
+      if (next.abilityId === current.abilityId) {
+        return { ok: false, reason: 'no-effect' };
+      }
+      return { ok: true, instance: { ...instance, abilityId: next.abilityId } };
+    }
+    case 'ability-patch': {
+      const slots = abilitySlots(instance, content);
+      const current = slots.find((slot) => slot.abilityId === instance.abilityId);
+      if (current === undefined) return { ok: false, reason: 'no-effect' };
+      const hidden = slots.find((slot) => slot.hidden);
+      if (hidden === undefined) return { ok: false, reason: 'no-effect' };
+      if (current.hidden) {
+        const normal = slots.find((slot) => !slot.hidden);
+        if (normal === undefined) return { ok: false, reason: 'no-effect' };
+        return {
+          ok: true,
+          instance: { ...instance, abilityId: normal.abilityId },
+        };
+      }
+      return {
+        ok: true,
+        instance: { ...instance, abilityId: hidden.abilityId },
+      };
+    }
+    case 'rare-candy': {
+      const cap = content.rules.levelCap;
+      if (instance.level >= cap) {
+        return { ok: false, reason: 'level-cap' };
+      }
+      const species = content.species[instance.speciesId];
+      if (species === undefined) return { ok: false, reason: 'no-effect' };
+      const nextLevel = instance.level + 1;
+      const raised: PokemonInstance = {
+        ...instance,
+        level: nextLevel,
+        experience: Math.max(
+          instance.experience,
+          experienceForLevel(species.growthRate, nextLevel),
+        ),
+        friendship: Math.min(255, instance.friendship + 10),
+      };
+      const newMaxHp = maxHpForInstance(raised, content);
+      return {
+        ok: true,
+        instance: {
+          ...raised,
+          currentHp: applyMaxHpChange(instance.currentHp, maxHp, newMaxHp),
+        },
+      };
+    }
   }
 }
 
 /**
- * Use a field medicine on one party Pokémon. The item is consumed only when
- * the effect actually applies; a rejected use changes nothing. `moveId` is
- * required only for the single-move PP restore items (Ether/Max Ether).
+ * Use a field item on one party Pokémon. Consumables are consumed only when
+ * the effect actually applies; reusable TMs never consume their stack. A
+ * rejected use changes nothing. `moveId` is required only for the single-move
+ * PP restore items (Ether/Max Ether); `forgetMoveId` chooses the replaced move
+ * when learning a move with four already known.
  */
 export function useItemOnParty(
   snapshot: SaveSnapshot,
@@ -402,7 +556,7 @@ export function useItemOnParty(
     }
     return { ok: true, snapshot: changed.snapshot };
   }
-  if (totalInPocket(snapshot.bag.items, itemId) < 1) {
+  if (totalInBag(snapshot, itemId) < 1) {
     return { ok: false, reason: 'item-not-found' };
   }
   const effect = fieldItemEffect(itemId);
@@ -444,9 +598,57 @@ export function useItemOnParty(
   const applied = applyEffect(instance, effect, target, progression);
   if (!applied.ok) return applied;
   const replaced = replaceOwnedInstance(snapshot, applied.instance);
+  if (effect.kind === 'teach-move') {
+    return { ok: true, snapshot: replaced };
+  }
   const consumed = consumeFromBag(replaced, itemId);
   if (consumed === null) return { ok: false, reason: 'item-not-found' };
   return { ok: true, snapshot: consumed };
+}
+
+/**
+ * Teach one move through the free, unlimited Move Reminder service. Only a
+ * non-machine move in the target's current form learnset is legal; the
+ * service never touches money or the Bag. `forgetMoveId` resolves a full set.
+ */
+export function useMoveReminder(
+  snapshot: SaveSnapshot,
+  target: ItemUseTarget,
+  content: ProgressionContent,
+): ItemUseResult {
+  const location = findInstanceLocation(snapshot, target.instanceId);
+  if (location === null) return { ok: false, reason: 'target-not-found' };
+  if (location.area !== 'party') {
+    return { ok: false, reason: 'target-not-in-party' };
+  }
+  const instance = findInstance(snapshot, target.instanceId);
+  if (instance === null) return { ok: false, reason: 'target-not-found' };
+  if (target.moveId === undefined) {
+    return { ok: false, reason: 'move-required' };
+  }
+  if (content.moves[target.moveId] === undefined) {
+    return { ok: false, reason: 'move-unknown' };
+  }
+  if (!moveReminderMoveIds(content, instance).includes(target.moveId)) {
+    return { ok: false, reason: 'move-not-legal' };
+  }
+  if (instance.moves.some((slot) => slot.moveId === target.moveId)) {
+    return { ok: false, reason: 'no-effect' };
+  }
+  const resolution = resolveMoveLearn(
+    instance,
+    target.moveId,
+    target.forgetMoveId === undefined
+      ? { kind: 'learn' }
+      : { kind: 'learn', forgetMoveId: target.forgetMoveId },
+    content,
+  );
+  if (!resolution.ok) return { ok: false, reason: resolution.reason };
+  if (!resolution.learned) return { ok: false, reason: 'no-effect' };
+  return {
+    ok: true,
+    snapshot: replaceOwnedInstance(snapshot, resolution.instance),
+  };
 }
 
 export type HeldItemFailure =

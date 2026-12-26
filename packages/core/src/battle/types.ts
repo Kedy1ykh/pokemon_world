@@ -255,6 +255,8 @@ export interface BattleFieldState {
   fieldEffects: BattleFieldEffect[];
   /** Remaining turns of Trick Room; 0 when inactive. */
   trickRoomTurns: number;
+  /** Remaining turns of Wonder Room; 0 when inactive. */
+  wonderRoomTurns: number;
   /** Remaining turns of Gravity; 0 when inactive. */
   gravityTurns: number;
 }
