@@ -84,6 +84,8 @@ export interface VolatileCondition {
   interceptMoveFlag?: string;
   /** Prevents the holder from switching out or fleeing while present. */
   traps?: boolean;
+  /** Prevents forced switches (Roar, Dragon Tail, ...) while present. */
+  blocksForcedSwitch?: boolean;
 }
 
 /** A delayed side-level effect that expires after a number of turns. */

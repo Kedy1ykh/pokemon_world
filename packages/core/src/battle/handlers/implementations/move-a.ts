@@ -449,6 +449,9 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
               'foresight',
               'lockon',
               'magic-powder',
+              'smack-down',
+              'syrup-bomb',
+              'torment',
               'trapped',
             ].includes(volatile.id),
         );
