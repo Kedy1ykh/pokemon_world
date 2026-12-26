@@ -72,6 +72,40 @@ function contentMiddleware(rootDirectory: string): Middleware {
   };
 }
 
+/**
+ * The game validates saves and content with Zod's parse path and never turns a
+ * schema into JSON Schema. Zod's classic entry still imports its JSON Schema
+ * processors and helpers statically (~18 KB minified), so the production build
+ * resolves those two internal modules to throwing stubs. Tests and the content
+ * pipeline keep the real package.
+ */
+function zodJsonSchemaStubs(): Plugin {
+  return {
+    name: 'pokeworld-zod-json-schema-stubs',
+    enforce: 'pre',
+    resolveId(source, importer) {
+      if (importer === undefined || !importer.includes(`${path.sep}zod${path.sep}`)) {
+        return null;
+      }
+      if (source.endsWith('/json-schema-processors.js')) {
+        return path.join(
+          import.meta.dirname,
+          'src',
+          'zod-json-schema-processors-stub.ts',
+        );
+      }
+      if (source.endsWith('/to-json-schema.js')) {
+        return path.join(
+          import.meta.dirname,
+          'src',
+          'zod-to-json-schema-stub.ts',
+        );
+      }
+      return null;
+    },
+  };
+}
+
 function pokeworldContent(): Plugin {
   return {
     name: 'pokeworld-content',
@@ -121,7 +155,7 @@ function phaserAliases(): Record<string, string> {
 }
 
 export default defineConfig({
-  plugins: [pokeworldContent()],
+  plugins: [zodJsonSchemaStubs(), pokeworldContent()],
   resolve: {
     alias: phaserAliases(),
   },
