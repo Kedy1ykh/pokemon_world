@@ -1,4 +1,30 @@
 /**
  * Handler ids with a working implementation for batch move-c2.
  */
-export const MOVE_M2_C2_IMPLEMENTATIONS: readonly string[] = [];
+export const MOVE_M2_C2_IMPLEMENTATIONS: readonly string[] = [
+  'poltergeist',
+  'population-bomb',
+  'power-split',
+  'power-trick',
+  'present',
+  'prismatic-laser',
+  'protect',
+  'psyblade',
+  'psychic-fangs',
+  'psychic-noise',
+  'psycho-boost',
+  'psycho-shift',
+  'psystrike',
+  'psywave',
+  'purify',
+  'quash',
+  'quick-guard',
+  'rage',
+  'rage-fist',
+  'rage-powder',
+  'raging-bull',
+  'raging-fury',
+  'razor-wind',
+  'recycle',
+  'reflect-type',
+];
