@@ -41,6 +41,7 @@ export const BATTLE_HOOK_NAMES = [
   'modify-accuracy',
   'modify-crit',
   'modify-speed',
+  'modify-weight',
   'modify-priority',
   'move-immunity',
   'before-damage',
@@ -52,6 +53,7 @@ export const BATTLE_HOOK_NAMES = [
   'check-volatile',
   'stat-stage',
   'after-stat-stage',
+  'after-stat-stage-observed',
   'modify-multi-hit',
   'modify-secondary-chance',
   'block-secondary',
@@ -80,6 +82,8 @@ export interface MoveModifiers {
   accuracy: number | null;
   type: TypeId;
   category: MoveCategory;
+  /** True when the move makes contact after ability/item modifications. */
+  contact: boolean;
   priority: number;
   critStage: number;
   ignoreAccuracy: boolean;
@@ -369,6 +373,18 @@ export interface ModifySpeedHookEvent {
   speed: number;
 }
 
+/**
+ * Weight as read by weight-based moves (Grass Knot, Low Kick, ...). Handlers
+ * such as Light Metal modify it without rewiring the combatant's base weight,
+ * so Autotomize and switching keep their own accounting.
+ */
+export interface ModifyWeightHookEvent {
+  readonly hook: 'modify-weight';
+  readonly side: BattleSideId;
+  readonly combatant: Combatant;
+  weightKg: number;
+}
+
 export interface ModifyPriorityHookEvent {
   readonly hook: 'modify-priority';
   readonly side: BattleSideId;
@@ -488,6 +504,25 @@ export interface AfterStatStageHookEvent {
   readonly stat: BattleStatKey;
   readonly delta: number;
   readonly stage: number;
+}
+
+/**
+ * The opposing side's view of a stat-stage change after it has been applied.
+ * Opportunist copies the foe's positive boosts through it; it is separate from
+ * `after-stat-stage`, which stays on the combatant whose stage changed.
+ */
+export interface AfterStatStageObservedHookEvent {
+  readonly hook: 'after-stat-stage-observed';
+  /** Side whose ability is observing (the opposite of `targetSide`). */
+  readonly side: BattleSideId;
+  /** Side whose combatant's stat stage changed. */
+  readonly targetSide: BattleSideId;
+  readonly target: Combatant;
+  readonly stat: BattleStatKey;
+  readonly delta: number;
+  readonly stage: number;
+  /** Stable id of the causing effect, when known. */
+  readonly effectId?: string;
 }
 
 export interface ModifyMultiHitHookEvent extends MoveHookBase {
@@ -724,6 +759,7 @@ export type BattleHookEvent =
   | ModifyAccuracyHookEvent
   | ModifyCritHookEvent
   | ModifySpeedHookEvent
+  | ModifyWeightHookEvent
   | ModifyPriorityHookEvent
   | MoveImmunityHookEvent
   | BeforeDamageHookEvent
@@ -735,6 +771,7 @@ export type BattleHookEvent =
   | CheckVolatileHookEvent
   | StatStageHookEvent
   | AfterStatStageHookEvent
+  | AfterStatStageObservedHookEvent
   | ModifyMultiHitHookEvent
   | ModifySecondaryChanceHookEvent
   | BlockSecondaryHookEvent

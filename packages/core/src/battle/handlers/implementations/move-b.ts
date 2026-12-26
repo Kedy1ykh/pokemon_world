@@ -541,8 +541,7 @@ const MOVE_HANDLERS_B: readonly BattleHandlerImplementation[] = [
     handlerId: 'low-kick',
     hooks: {
       'move-effect': (ctx, event) => {
-        const target = ctx.active(event.targetSide);
-        const weight = target.weightKg;
+        const weight = ctx.effectiveWeight(event.targetSide);
         const power =
           weight >= 200
             ? 120

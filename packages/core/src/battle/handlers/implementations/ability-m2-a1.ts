@@ -1,4 +1,3 @@
-import type { MoveRecord } from '../../../content';
 import { moveTargetsOpponentActive } from '../../move-utils';
 import {
   BATTLE_STAT_KEYS,
@@ -13,6 +12,7 @@ import type {
 } from '../hooks';
 import type { BattleHandlerImplementation } from '../registry';
 import { applyBerryEatEffect } from './move-b';
+import { moveMakesContact } from './move-helpers';
 
 /** M2-05/06/07 remaining ability handlers for batch ability-a1 (issue #107). */
 
@@ -76,16 +76,6 @@ function activeHasAbility(
     if (abilityHandlerId(context, side) === handlerId) return true;
   }
   return false;
-}
-
-function moveMakesContact(
-  source: Combatant,
-  move: MoveRecord | undefined,
-): boolean {
-  if (move === undefined) return false;
-  if (!move.flags.includes('contact')) return false;
-  if (source.heldItemId === 'protective-pads') return false;
-  return true;
 }
 
 function typeDisplay(type: string): string {
@@ -163,7 +153,9 @@ export const BATTLE_ABILITY_HANDLERS_M2_A1: readonly BattleHandlerImplementation
         const sourceSide = current.side;
         const source = context.active(sourceSide);
         if (!isUsable(source)) return;
-        if (!moveMakesContact(source, current.move)) return;
+        if (!moveMakesContact(source, current.move, current.modifiers)) {
+          return;
+        }
         if (activeHasAbility(context, 'damp')) return;
         context.applyDamage(
           sourceSide,
