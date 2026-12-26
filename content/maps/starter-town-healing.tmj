@@ -642,6 +642,11 @@
        "name": "label",
        "type": "string",
        "value": "Healing counter"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "bench"
       }
      ],
      "rotation": 0,
@@ -721,6 +726,11 @@
        "name": "blocks",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "planter"
       }
      ],
      "rotation": 0,
@@ -744,6 +754,11 @@
        "name": "blocks",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "planter"
       }
      ],
      "rotation": 0,

@@ -1866,6 +1866,11 @@
        "name": "label",
        "type": "string",
        "value": "The Archivist's Archive"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "archive"
       }
      ],
      "rotation": 0,
@@ -1894,6 +1899,11 @@
        "name": "label",
        "type": "string",
        "value": "Town care"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "healing-shop"
       }
      ],
      "rotation": 0,
@@ -1922,6 +1932,11 @@
        "name": "label",
        "type": "string",
        "value": "Marlow's Gym"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "gym"
       }
      ],
      "rotation": 0,
@@ -1945,6 +1960,11 @@
        "name": "blocks",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "tree-big"
       }
      ],
      "rotation": 0,
@@ -1968,6 +1988,11 @@
        "name": "blocks",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "tree-big"
       }
      ],
      "rotation": 0,
@@ -1991,6 +2016,11 @@
        "name": "blocks",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "tree-big"
       }
      ],
      "rotation": 0,
@@ -2019,6 +2049,11 @@
        "name": "label",
        "type": "string",
        "value": "Old well"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "well"
       }
      ],
      "rotation": 0,
@@ -2042,6 +2077,11 @@
        "name": "blocks",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "lantern"
       }
      ],
      "rotation": 0,
@@ -2065,6 +2105,11 @@
        "name": "blocks",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "lantern"
       }
      ],
      "rotation": 0,
@@ -2088,6 +2133,11 @@
        "name": "blocks",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "lantern"
       }
      ],
      "rotation": 0,
@@ -3656,6 +3706,11 @@
        "name": "visibleWhenFlag",
        "type": "string",
        "value": "side.orchard-second-harvest.orchard-replanted"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "tree-small"
       }
      ],
      "rotation": 0,
@@ -3689,6 +3744,11 @@
        "name": "visibleWhenFlag",
        "type": "string",
        "value": "side.orchard-second-harvest.orchard-replanted"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "tree-small"
       }
      ],
      "rotation": 0,
@@ -3722,6 +3782,11 @@
        "name": "visibleWhenFlag",
        "type": "string",
        "value": "side.orchard-second-harvest.orchard-replanted"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "tree-small"
       }
      ],
      "rotation": 0,

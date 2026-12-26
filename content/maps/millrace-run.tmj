@@ -5826,6 +5826,11 @@
        "name": "label",
        "type": "string",
        "value": "Millrace mill"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "cottage"
       }
      ],
      "rotation": 0,
@@ -8866,6 +8871,11 @@
        "name": "hiddenWhenFlag",
        "type": "string",
        "value": "world.orchard.crate.1"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "crate"
       }
      ],
      "rotation": 0,
@@ -8904,6 +8914,11 @@
        "name": "hiddenWhenFlag",
        "type": "string",
        "value": "world.orchard.crate.2"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "crate"
       }
      ],
      "rotation": 0,
@@ -8942,6 +8957,11 @@
        "name": "hiddenWhenFlag",
        "type": "string",
        "value": "world.orchard.crate.3"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "crate"
       }
      ],
      "rotation": 0,

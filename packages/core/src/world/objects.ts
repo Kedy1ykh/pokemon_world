@@ -49,6 +49,8 @@ export const propObjectSchema = z.strictObject({
   assetId: assetIdSchema,
   /** True when the prop footprint blocks movement. */
   blocks: z.boolean(),
+  /** Frame name in the prop's T0 environment sheet; absent keeps the colour block. */
+  artFrame: z.string().min(1).optional(),
   label: z.string().min(1).optional(),
   interactionId: interactionIdSchema.optional(),
   /**

@@ -806,5 +806,9 @@ describe('world catalog presentation content', () => {
       healer: 7,
     });
     expect(withArt.art?.environmentUrls['sprite:player']).toBeUndefined();
+    const town = await withArt.loadMap('starter-town');
+    expect(
+      town.objects.find((object) => object.id === 'archive-building'),
+    ).toMatchObject({ kind: 'prop', artFrame: 'archive' });
   });
 });

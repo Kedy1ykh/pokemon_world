@@ -130,6 +130,7 @@ describe('Phaser HEADLESS overworld scene', () => {
       renderedTiles: 35,
       renderedArtTiles: 0,
       renderedActorSprites: 0,
+      renderedArtObjects: 0,
       renderedObjects: 3,
       renderedLights: 1,
       ySorted: true,
@@ -305,6 +306,7 @@ describe('Phaser HEADLESS overworld scene', () => {
     };
     addFrames('actor:sprite:player', 128, 128);
     addFrames('actor:sprite:npc-set', 128, 256);
+    addFrames('sheet:env:hearthplain-props', 256, 128);
     expect(game.textures.exists('tileset:env:hearthplain-tileset')).toBe(true);
     expect(
       game.textures.get('tileset:env:hearthplain-tileset').frameTotal,
@@ -316,6 +318,7 @@ describe('Phaser HEADLESS overworld scene', () => {
         art: {
           environmentUrls: {
             'env:hearthplain-tileset': 'memory://overworld-art-test',
+            'env:hearthplain-props': 'memory://props-art-test',
           },
           actorUrls: {
             'sprite:player': 'memory://player-art-test',
@@ -330,6 +333,7 @@ describe('Phaser HEADLESS overworld scene', () => {
       renderedTiles: 35,
       renderedArtTiles: 35,
       renderedActorSprites: 2,
+      renderedArtObjects: 1,
     });
   });
 });

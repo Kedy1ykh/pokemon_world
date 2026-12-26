@@ -167,7 +167,8 @@ The full contract is covered by `tests/save-*.test.ts`, `tests/autosave.test.ts`
   and props, lighting and weather draw from runtime map data. The ground layer
   can load the T0 environment tileset by tile type, and the player/NPC sheets
   load from T0 actor assets using each cast entry's `overworldSpriteRow`;
-  unmapped types and the light/prop fallbacks keep their flat-colour rendering.
+  map props/buildings use authored `artFrame` cells from the T0 environment
+  sheets, with flat-colour fallbacks where no frame is authored.
 - **Assets.** `content/assets/manifest/*.json` carries stable logical IDs,
   provenance, license, local vendored files, fallback chains, audio metadata,
   and derived slice-form/UI/ball coverage. `content:build` copies local files

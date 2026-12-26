@@ -569,6 +569,7 @@ function compileObject(
       const blocks = booleanProperty(bag, 'blocks', base, issues, true);
       if (blocks === undefined) return null;
       const label = stringProperty(bag, 'label', base, issues, false);
+      const artFrame = stringProperty(bag, 'artFrame', base, issues, false);
       const visibleWhenFlag = stringProperty(
         bag,
         'visibleWhenFlag',
@@ -592,6 +593,7 @@ function compileObject(
         height,
         assetId,
         blocks,
+        ...(artFrame === undefined ? {} : { artFrame }),
         ...(label === undefined ? {} : { label }),
         ...(interactionId === undefined ? {} : { interactionId }),
         ...(visibleWhenFlag === undefined ? {} : { visibleWhenFlag }),

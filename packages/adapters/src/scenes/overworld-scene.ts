@@ -63,6 +63,7 @@ export interface OverworldSceneSnapshot {
   readonly renderedTiles: number;
   readonly renderedArtTiles: number;
   readonly renderedActorSprites: number;
+  readonly renderedArtObjects: number;
   readonly renderedObjects: number;
   readonly renderedLights: number;
   readonly renderedSpawns: number;
@@ -95,6 +96,8 @@ const TILESET_TEXTURE_PREFIX = 'tileset:';
 const ACTOR_TEXTURE_PREFIX = 'actor:';
 const PLAYER_ART_ID = 'sprite:player';
 const NPC_ART_ID = 'sprite:npc-set';
+const PROPS_ART_ID = 'env:hearthplain-props';
+const BUILDINGS_ART_ID = 'env:hearthplain-buildings';
 const ACTOR_SHEET_CELL = 32;
 const ACTOR_SHEET_COLUMNS = 4;
 const ACTOR_DIRECTION_COLUMN: Readonly<Record<MapDirection, number>> = {
@@ -104,6 +107,13 @@ const ACTOR_DIRECTION_COLUMN: Readonly<Record<MapDirection, number>> = {
   up: 3,
 };
 const T0_TILESET_COLUMNS = 8;
+const PROP_ART_COLUMNS = 8;
+const ENVIRONMENT_SHEETS: Readonly<
+  Record<string, { readonly frameWidth: number; readonly frameHeight: number }>
+> = {
+  [PROPS_ART_ID]: { frameWidth: 32, frameHeight: 32 },
+  [BUILDINGS_ART_ID]: { frameWidth: 256, frameHeight: 128 },
+};
 
 function tileFrame(row: number, column: number): number {
   return row * T0_TILESET_COLUMNS + column;
@@ -137,6 +147,54 @@ const TILE_ART_BASE: Readonly<Record<string, string>> = {
   bridge: 'water',
   door: 'floor',
   rail: 'grass',
+};
+
+function propFrame(row: number, column: number): number {
+  return row * PROP_ART_COLUMNS + column;
+}
+
+/** T0 props sheet cells, row-major (trees, crops/fences, furniture/well). */
+const PROP_ART_FRAMES: Readonly<Record<string, number>> = {
+  'tree-big': propFrame(0, 0),
+  'tree-small': propFrame(0, 1),
+  bush: propFrame(0, 2),
+  'bush-flower': propFrame(0, 3),
+  rock: propFrame(0, 4),
+  'rock-pair': propFrame(0, 5),
+  signpost: propFrame(0, 6),
+  lantern: propFrame(0, 7),
+  'flower-clump-white': propFrame(1, 0),
+  'flower-clump-yellow': propFrame(1, 1),
+  'flower-clump-rose': propFrame(1, 2),
+  'tall-grass': propFrame(1, 3),
+  'crop-sprout': propFrame(1, 4),
+  'crop-grown': propFrame(1, 5),
+  scarecrow: propFrame(1, 6),
+  haystack: propFrame(1, 7),
+  'fence-straight': propFrame(2, 0),
+  'fence-post': propFrame(2, 1),
+  'fence-corner': propFrame(2, 2),
+  gate: propFrame(2, 3),
+  stump: propFrame(2, 4),
+  log: propFrame(2, 5),
+  'stone-wall': propFrame(2, 6),
+  mushrooms: propFrame(2, 7),
+  well: propFrame(3, 0),
+  barrel: propFrame(3, 1),
+  crate: propFrame(3, 2),
+  bench: propFrame(3, 3),
+  basket: propFrame(3, 4),
+  'trail-marker': propFrame(3, 5),
+  beehive: propFrame(3, 6),
+  planter: propFrame(3, 7),
+};
+
+/** T0 buildings sheet is 2x2, row-major. */
+const BUILDING_ART_FRAMES: Readonly<Record<string, number>> = {
+  archive: 0,
+  gym: 1,
+  'healing-shop': 2,
+  cottage: 3,
 };
 
 const PHASE_TINT: Readonly<
@@ -210,6 +268,23 @@ function actorTextureKey(assetId: string): string {
   return `${ACTOR_TEXTURE_PREFIX}${assetId}`;
 }
 
+function environmentSheetTextureKey(assetId: string): string {
+  return `sheet:${assetId}`;
+}
+
+function propArtFrame(
+  assetId: string,
+  artFrame: string,
+): number | null {
+  if (assetId === BUILDINGS_ART_ID) {
+    return BUILDING_ART_FRAMES[artFrame] ?? null;
+  }
+  if (assetId === PROPS_ART_ID) {
+    return PROP_ART_FRAMES[artFrame] ?? null;
+  }
+  return null;
+}
+
 function playerFrame(facing: MapDirection): number {
   return ACTOR_DIRECTION_COLUMN[facing] * ACTOR_SHEET_COLUMNS;
 }
@@ -263,6 +338,7 @@ export class OverworldScene extends Scene {
   private renderedTiles = 0;
   private renderedArtTiles = 0;
   private renderedActorSprites = 0;
+  private renderedArtObjects = 0;
   private renderedObjects = 0;
   private renderedLights = 0;
   private renderedSpawns = 0;
@@ -319,6 +395,7 @@ export class OverworldScene extends Scene {
       renderedTiles: this.renderedTiles,
       renderedArtTiles: this.renderedArtTiles,
       renderedActorSprites: this.renderedActorSprites,
+      renderedArtObjects: this.renderedArtObjects,
       renderedObjects: this.renderedObjects,
       renderedLights: this.renderedLights,
       renderedSpawns: this.renderedSpawns,
@@ -340,6 +417,7 @@ export class OverworldScene extends Scene {
     this.renderedTiles = 0;
     this.renderedArtTiles = 0;
     this.renderedActorSprites = 0;
+    this.renderedArtObjects = 0;
     this.renderedObjects = 0;
     this.renderedLights = 0;
     this.renderedSpawns = 0;
@@ -353,7 +431,12 @@ export class OverworldScene extends Scene {
     this.renderedSpawns = 0;
   }
 
-  private queueArtSheet(key: string, url: string, cell: number): boolean {
+  private queueArtSheet(
+    key: string,
+    url: string,
+    frameWidth: number,
+    frameHeight: number,
+  ): boolean {
     if (
       this.textures.exists(key) ||
       this.artLoadKeys.has(key) ||
@@ -364,8 +447,8 @@ export class OverworldScene extends Scene {
     this.artLoadAttempted.add(key);
     this.artLoadKeys.add(key);
     this.load.spritesheet(key, url, {
-      frameWidth: cell,
-      frameHeight: cell,
+      frameWidth,
+      frameHeight,
     });
     return true;
   }
@@ -386,6 +469,7 @@ export class OverworldScene extends Scene {
           tilesetTextureKey(tileset.assetId),
           url,
           ART_TILESET_CELL,
+          ART_TILESET_CELL,
         )
       ) {
         queued = true;
@@ -395,7 +479,26 @@ export class OverworldScene extends Scene {
       const url = art.actorUrls[assetId];
       if (url === undefined) continue;
       if (
-        this.queueArtSheet(actorTextureKey(assetId), url, ACTOR_SHEET_CELL)
+        this.queueArtSheet(
+          actorTextureKey(assetId),
+          url,
+          ACTOR_SHEET_CELL,
+          ACTOR_SHEET_CELL,
+        )
+      ) {
+        queued = true;
+      }
+    }
+    for (const [assetId, sheet] of Object.entries(ENVIRONMENT_SHEETS)) {
+      const url = art.environmentUrls[assetId];
+      if (url === undefined) continue;
+      if (
+        this.queueArtSheet(
+          environmentSheetTextureKey(assetId),
+          url,
+          sheet.frameWidth,
+          sheet.frameHeight,
+        )
       ) {
         queued = true;
       }
@@ -599,6 +702,35 @@ export class OverworldScene extends Scene {
     const width = object.width * OVERWORLD_PIXEL_SCALE;
     const height = object.height * OVERWORLD_PIXEL_SCALE;
     if (object.kind === 'prop') {
+      const frame =
+        object.artFrame === undefined
+          ? null
+          : propArtFrame(object.assetId, object.artFrame);
+      const sheetKey = environmentSheetTextureKey(object.assetId);
+      if (
+        frame !== null &&
+        art?.environmentUrls[object.assetId] !== undefined &&
+        this.textures.exists(sheetKey)
+      ) {
+        this.drawShadow(x + width / 2, depth - 2, width * 0.82);
+        const sprite =
+          object.assetId === BUILDINGS_ART_ID
+            ? this.add
+                .image(x + width / 2, depth, sheetKey, frame)
+                .setOrigin(0.5, 1)
+            : this.add.tileSprite(
+                x + width / 2,
+                y + height / 2,
+                width,
+                height,
+                sheetKey,
+                frame,
+              );
+        this.worldDrawn.push(sprite.setDepth(depth));
+        this.renderedArtObjects += 1;
+        this.renderedObjects += 1;
+        return;
+      }
       const color = propColor(object.assetId, assetColors);
       this.drawShadow(x + width / 2, depth - 2, width * 0.82);
       const body = this.add

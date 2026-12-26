@@ -911,6 +911,11 @@
               "name": "interactionId",
               "type": "string",
               "value": "archive-counter-examine"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "bench"
             }
           ],
           "rotation": 0,
@@ -939,6 +944,11 @@
               "name": "interactionId",
               "type": "string",
               "value": "starter-lab-table-examine"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "bench"
             }
           ],
           "rotation": 0,
@@ -962,6 +972,11 @@
               "name": "blocks",
               "type": "bool",
               "value": true
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "crate"
             }
           ],
           "rotation": 0,
@@ -985,6 +1000,11 @@
               "name": "blocks",
               "type": "bool",
               "value": true
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "crate"
             }
           ],
           "rotation": 0,
@@ -1008,6 +1028,11 @@
               "name": "blocks",
               "type": "bool",
               "value": true
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "bench"
             }
           ],
           "rotation": 0,
@@ -1031,6 +1056,11 @@
               "name": "blocks",
               "type": "bool",
               "value": true
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "planter"
             }
           ],
           "rotation": 0,

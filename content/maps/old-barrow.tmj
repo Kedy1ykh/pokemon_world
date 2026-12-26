@@ -4559,6 +4559,11 @@
        "name": "interactionId",
        "type": "string",
        "value": "old-barrow-press-examine"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "barrel"
       }
      ],
      "rotation": 0,

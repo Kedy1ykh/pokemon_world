@@ -64,7 +64,13 @@ export function testWorldRuntime(
   };
 }
 
-function prop(id: string, tileX: number, tileY: number, blocks: boolean): RuntimeMapObject {
+function prop(
+  id: string,
+  tileX: number,
+  tileY: number,
+  blocks: boolean,
+  artFrame?: string,
+): RuntimeMapObject {
   return {
     kind: 'prop',
     id,
@@ -74,6 +80,7 @@ function prop(id: string, tileX: number, tileY: number, blocks: boolean): Runtim
     height: 16,
     assetId: 'env:hearthplain-props',
     blocks,
+    ...(artFrame === undefined ? {} : { artFrame }),
   };
 }
 
@@ -86,7 +93,7 @@ export function testTownMap(): RuntimeMapRecord {
   collision[0 * width + 0] = true; // the blocking prop at (0, 0)
   collision[1 * width + 2] = true; // the NPC at (2, 1)
   const objects: RuntimeMapObject[] = [
-    prop('sign', 0, 0, true),
+    prop('sign', 0, 0, true, 'signpost'),
     {
       kind: 'npc',
       id: 'townsfolk',

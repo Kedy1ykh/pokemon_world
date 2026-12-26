@@ -642,6 +642,11 @@
        "name": "label",
        "type": "string",
        "value": "Gym bench"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "bench"
       }
      ],
      "rotation": 0,
@@ -670,6 +675,11 @@
        "name": "label",
        "type": "string",
        "value": "Gym bench"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "bench"
       }
      ],
      "rotation": 0,

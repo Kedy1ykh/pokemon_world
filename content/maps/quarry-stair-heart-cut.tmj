@@ -768,6 +768,11 @@
               "name": "label",
               "type": "string",
               "value": "Carbink circle"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
             }
           ],
           "rotation": 0,
@@ -796,6 +801,11 @@
               "name": "label",
               "type": "string",
               "value": "Carbink circle"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
             }
           ],
           "rotation": 0,
@@ -824,6 +834,11 @@
               "name": "label",
               "type": "string",
               "value": "Carbink circle"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
             }
           ],
           "rotation": 0,
@@ -857,6 +872,11 @@
               "name": "visibleWhenFlag",
               "type": "string",
               "value": "mythical.diancie.colony-settled"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock-pair"
             }
           ],
           "rotation": 0,
@@ -890,6 +910,11 @@
               "name": "visibleWhenFlag",
               "type": "string",
               "value": "mythical.diancie.colony-settled"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
             }
           ],
           "rotation": 0,

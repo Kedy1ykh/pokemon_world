@@ -3934,6 +3934,11 @@
               "name": "blocks",
               "type": "bool",
               "value": true
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock-pair"
             }
           ],
           "rotation": 0,
@@ -3957,6 +3962,11 @@
               "name": "blocks",
               "type": "bool",
               "value": true
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock-pair"
             }
           ],
           "rotation": 0,
@@ -3980,6 +3990,11 @@
               "name": "blocks",
               "type": "bool",
               "value": true
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
             }
           ],
           "rotation": 0,
@@ -5894,6 +5909,11 @@
               "name": "interactionId",
               "type": "string",
               "value": "diancie-dance-marks"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "flower-clump-rose"
             }
           ],
           "rotation": 0,
@@ -5927,6 +5947,11 @@
               "name": "interactionId",
               "type": "string",
               "value": "diancie-ledge-bow"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
             }
           ],
           "rotation": 0,
@@ -5960,6 +5985,11 @@
               "name": "interactionId",
               "type": "string",
               "value": "diancie-ledge-brace"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
             }
           ],
           "rotation": 0,
@@ -5993,6 +6023,11 @@
               "name": "interactionId",
               "type": "string",
               "value": "diancie-ledge-bloom"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
             }
           ],
           "rotation": 0,
@@ -6026,6 +6061,11 @@
               "name": "interactionId",
               "type": "string",
               "value": "diancie-seam-bow"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
             }
           ],
           "rotation": 0,
@@ -6059,6 +6099,11 @@
               "name": "interactionId",
               "type": "string",
               "value": "diancie-seam-brace"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
             }
           ],
           "rotation": 0,
@@ -6092,6 +6137,11 @@
               "name": "interactionId",
               "type": "string",
               "value": "diancie-seam-bloom"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
             }
           ],
           "rotation": 0,
