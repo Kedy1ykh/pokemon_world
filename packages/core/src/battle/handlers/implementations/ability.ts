@@ -8,6 +8,7 @@ import type {
 } from '../../types';
 import type { BattleHandlerContext } from '../context';
 import type { BattleHandlerImplementation } from '../registry';
+import { moveMakesContact } from './move-helpers';
 
 /**
  * Slice ability handler implementations. Behavior follows the frozen Gen IX
@@ -103,16 +104,6 @@ function isDefender(
   current: { readonly targetSide: BattleSideId },
 ): boolean {
   return context.side === current.targetSide;
-}
-
-function moveMakesContact(
-  source: Combatant,
-  move: MoveRecord | undefined,
-): boolean {
-  if (move === undefined) return false;
-  if (!move.flags.includes('contact')) return false;
-  if (source.heldItemId === 'protective-pads') return false;
-  return true;
 }
 
 function isBerryItem(itemId: string): boolean {
@@ -304,7 +295,9 @@ export const BATTLE_ABILITY_HANDLERS: readonly BattleHandlerImplementation[] = [
         if (sourceSide === undefined) return;
         const source = context.active(sourceSide);
         if (!isUsable(source)) return;
-        if (!moveMakesContact(source, event.move)) return;
+        if (!moveMakesContact(source, event.move, event.current?.modifiers)) {
+          return;
+        }
         if (context.rng.nextInt(100) >= 30) return;
         const target = context.active(context.side);
         const oppositeGenders =
@@ -357,7 +350,9 @@ export const BATTLE_ABILITY_HANDLERS: readonly BattleHandlerImplementation[] = [
         if (sourceSide === undefined) return;
         const source = context.active(sourceSide);
         if (!isUsable(source)) return;
-        if (!moveMakesContact(source, event.move)) return;
+        if (!moveMakesContact(source, event.move, event.current?.modifiers)) {
+          return;
+        }
         if (source.types.includes('grass')) return;
         if (source.abilityId === 'overcoat') return;
         const roll = context.rng.nextInt(100);
@@ -378,7 +373,9 @@ export const BATTLE_ABILITY_HANDLERS: readonly BattleHandlerImplementation[] = [
         if (sourceSide === undefined) return;
         const source = context.active(sourceSide);
         if (!isUsable(source)) return;
-        if (!moveMakesContact(source, event.move)) return;
+        if (!moveMakesContact(source, event.move, event.current?.modifiers)) {
+          return;
+        }
         if (context.rng.nextInt(100) >= 30) return;
         announce(context);
         context.applyStatus(sourceSide, 'brn', { sourceSide: context.side });
@@ -423,7 +420,7 @@ export const BATTLE_ABILITY_HANDLERS: readonly BattleHandlerImplementation[] = [
         if (!isDefender(context, event.current)) return;
         let modifier = 1;
         if (event.current.modifiers.type === 'fire') modifier *= 2;
-        if (event.move.flags.includes('contact')) modifier *= 0.5;
+        if (event.current.modifiers.contact) modifier *= 0.5;
         if (modifier !== 1) event.damage.finalMultiplier *= modifier;
       },
     },
@@ -1079,7 +1076,9 @@ export const BATTLE_ABILITY_HANDLERS: readonly BattleHandlerImplementation[] = [
         if (sourceSide === undefined) return;
         const source = context.active(sourceSide);
         if (!isUsable(source)) return;
-        if (!moveMakesContact(source, event.move)) return;
+        if (!moveMakesContact(source, event.move, event.current?.modifiers)) {
+          return;
+        }
         if (context.rng.nextInt(100) >= 30) return;
         announce(context);
         context.applyStatus(sourceSide, 'par', { sourceSide: context.side });

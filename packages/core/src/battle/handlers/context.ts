@@ -209,4 +209,8 @@ export interface BattleHandlerContext {
   effectiveWeather(): BattleWeather | null;
   typeEffectiveness(moveType: TypeId, targetSide: BattleSideId): number;
   effectiveSpeed(side: BattleSideId): number;
+  /** Weight after ability/item modifiers (Light Metal, ...). */
+  effectiveWeight(side: BattleSideId): number;
+  /** True when the active combatant has this ability and it is not suppressed. */
+  hasAbility(side: BattleSideId, abilityId: string): boolean;
 }

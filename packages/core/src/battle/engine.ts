@@ -7,6 +7,10 @@ import {
   type TypeId,
 } from '../content';
 import { moveAccuracyChance } from './accuracy';
+import {
+  BREAKABLE_ABILITY_IDS,
+  CANNOT_BE_SUPPRESSED_ABILITY_IDS,
+} from './ability-suppression';
 import { chooseOpponentChoice } from './ai';
 import {
   resolveCatchAttempt,
@@ -48,6 +52,7 @@ import type {
   AfterFaintHookEvent,
   AfterItemConsumedHookEvent,
   AfterStatStageHookEvent,
+  AfterStatStageObservedHookEvent,
   AfterStatusHookEvent,
   BeforeDamageHookEvent,
   BlockSecondaryHookEvent,
@@ -72,6 +77,7 @@ import type {
   ModifyPriorityHookEvent,
   ModifySecondaryChanceHookEvent,
   ModifySpeedHookEvent,
+  ModifyWeightHookEvent,
   ModifyTrapDamageHookEvent,
   MoveEffectHookEvent,
   MoveImmunityHookEvent,
@@ -494,8 +500,13 @@ class BattleEngine {
     const suppressedByMove =
       this.currentMove !== null &&
       this.currentMove.flags.suppressTargetAbility &&
-      this.currentMove.targetSide === targetSide;
-    if (!suppressedByVolatile && !suppressedByMove) return false;
+      this.currentMove.targetSide === targetSide &&
+      this.currentMove.side !== targetSide &&
+      BREAKABLE_ABILITY_IDS.has(this.active(targetSide).abilityId);
+    const suppressedByGas = this.neutralizingGasSuppresses(targetSide);
+    if (!suppressedByVolatile && !suppressedByMove && !suppressedByGas) {
+      return false;
+    }
     const event: CheckAbilityChangeHookEvent = {
       hook: 'check-ability-change',
       side: targetSide,
@@ -511,6 +522,75 @@ class BattleEngine {
     return !event.blocked;
   }
 
+  /** True when the combatant's Ability suppresses other active Abilities. */
+  private abilitySuppressesAbilities(combatant: Combatant): boolean {
+    const ability = this.content.abilities[combatant.abilityId];
+    if (ability?.handlerId === undefined) return false;
+    return (
+      this.handlers.get('ability', ability.handlerId)?.suppressesAbilities ===
+      true
+    );
+  }
+
+  private neutralizingGasSuppresses(targetSide: BattleSideId): boolean {
+    const target = this.active(targetSide);
+    if (!isCombatantUsable(target)) return false;
+    if (CANNOT_BE_SUPPRESSED_ABILITY_IDS.has(target.abilityId)) return false;
+    // Neutralizing Gas never suppresses itself.
+    if (this.abilitySuppressesAbilities(target)) return false;
+    for (const side of ['player', 'opponent'] as const) {
+      if (side === targetSide) continue;
+      const gas = this.active(side);
+      if (!isCombatantUsable(gas)) continue;
+      if (gas.volatiles.some((volatile) => volatile.id === 'gastro-acid')) {
+        continue;
+      }
+      if (this.abilitySuppressesAbilities(gas)) return true;
+    }
+    return false;
+  }
+
+  private hasActiveNeutralizingGas(): boolean {
+    for (const side of ['player', 'opponent'] as const) {
+      const combatant = this.active(side);
+      if (!isCombatantUsable(combatant)) continue;
+      if (
+        combatant.volatiles.some((volatile) => volatile.id === 'gastro-acid')
+      ) {
+        continue;
+      }
+      if (this.abilitySuppressesAbilities(combatant)) return true;
+    }
+    return false;
+  }
+
+  /**
+   * Neutralizing Gas ending restarts the other active abilities (Showdown's
+   * `onEnd` singleEvent('Start')). Abilities still blocked by Gastro Acid or
+   * an Ability Shield are left alone, and an Ability Shield blocks still hold.
+   */
+  private restartAbilitiesAfterGas(gasSide: BattleSideId): void {
+    if (this.hasActiveNeutralizingGas()) return;
+    for (const side of ['player', 'opponent'] as const) {
+      if (side === gasSide) continue;
+      const active = this.active(side);
+      if (!isCombatantUsable(active)) continue;
+      if (CANNOT_BE_SUPPRESSED_ABILITY_IDS.has(active.abilityId)) continue;
+      if (active.heldItemId === 'ability-shield') continue;
+      if (this.shouldSuppressAbility(side)) continue;
+      const event: BattleHookEvent = {
+        hook: 'switch-in',
+        side,
+        combatant: active,
+      };
+      this.dispatchCombatantHooks(side, 'switch-in', event, {
+        item: false,
+        volatile: false,
+        sideEffects: false,
+      });
+    }
+  }
+
   private canChangeAbility(
     side: BattleSideId,
     abilityId: string,
@@ -524,7 +604,6 @@ class BattleEngine {
       blocked: false,
     };
     this.dispatchCombatantHooks(side, 'check-ability-change', event, {
-      ability: false,
       volatile: false,
       sideEffects: false,
     });
@@ -861,6 +940,10 @@ class BattleEngine {
         ),
       effectiveSpeed: (target) =>
         this.effectiveSpeed(target, this.state.field.trickRoomTurns > 0),
+      effectiveWeight: (target) => this.effectiveWeight(target),
+      hasAbility: (target, abilityId) =>
+        this.active(target).abilityId === abilityId &&
+        !this.shouldSuppressAbility(target),
       setMoveLock: (moveId, turnsRemaining) => {
         this.active(side).lockedMove = {
           moveId,
@@ -927,11 +1010,27 @@ class BattleEngine {
   }
 
   private entryAbilityOrder(): BattleSideId[] {
+    const playerPriority = this.switchInPriority('player');
+    const opponentPriority = this.switchInPriority('opponent');
+    if (playerPriority !== opponentPriority) {
+      return playerPriority > opponentPriority
+        ? ['player', 'opponent']
+        : ['opponent', 'player'];
+    }
     const playerSpeed = this.effectiveSpeed('player', false);
     const opponentSpeed = this.effectiveSpeed('opponent', false);
     return playerSpeed >= opponentSpeed
       ? ['player', 'opponent']
       : ['opponent', 'player'];
+  }
+
+  private switchInPriority(side: BattleSideId): number {
+    const active = this.active(side);
+    const ability = this.content.abilities[active.abilityId];
+    if (ability?.handlerId === undefined) return 0;
+    return (
+      this.handlers.get('ability', ability.handlerId)?.switchInPriority ?? 0
+    );
   }
 
   private emitSentOut(side: BattleSideId, combatant: Combatant): void {
@@ -1951,6 +2050,10 @@ class BattleEngine {
       return;
     }
     const oldFainted = !isCombatantUsable(old);
+    const gasWasActive =
+      !oldFainted &&
+      !old.volatiles.some((volatile) => volatile.id === 'gastro-acid') &&
+      this.abilitySuppressesAbilities(old);
     if (!oldFainted) {
       const switchOutEvent: BattleHookEvent = {
         hook: 'switch-out',
@@ -2007,6 +2110,7 @@ class BattleEngine {
       this.state.switchTransfer = null;
     }
     this.emitSentOut(side, incoming);
+    if (gasWasActive) this.restartAbilitiesAfterGas(side);
     if (
       side === 'player' &&
       !this.state.participants.includes(incoming.instanceId)
@@ -2261,6 +2365,7 @@ class BattleEngine {
       accuracy: move.accuracy,
       type: move.type,
       category: move.category,
+      contact: move.flags.includes('contact'),
       priority: this.effectiveMovePriority(side, move),
       critStage: move.critStage + active.critStage,
       ignoreAccuracy: false,
@@ -3046,6 +3151,7 @@ class BattleEngine {
       accuracy: move.accuracy,
       type: move.type,
       category: move.category,
+      contact: move.flags.includes('contact'),
       priority: move.priority,
       critStage: move.critStage + source.critStage,
       ignoreAccuracy: true,
@@ -3696,6 +3802,19 @@ class BattleEngine {
         sideEffects: false,
       });
       amount = event.amount;
+      // The heal's source-side Ability can replace the heal (Liquid Ooze).
+      const sourceSideEvent: ModifyHealHookEvent = { ...event };
+      this.dispatchCombatantHooks(
+        otherSide(side),
+        'modify-heal',
+        sourceSideEvent,
+        {
+          item: false,
+          volatile: false,
+          sideEffects: false,
+        },
+      );
+      amount = sourceSideEvent.amount;
     }
     const actual = Math.min(
       Math.floor(amount),
@@ -3928,6 +4047,25 @@ class BattleEngine {
         this.dispatchCombatantHooks(side, 'after-stat-stage', after, {
           ability: !this.shouldSuppressAbility(side),
         });
+        const observerSide = otherSide(side);
+        const observed: AfterStatStageObservedHookEvent = {
+          hook: 'after-stat-stage-observed',
+          side: observerSide,
+          targetSide: side,
+          target,
+          stat,
+          delta: actualDelta,
+          stage: nextStage,
+          ...(options.effectId === undefined
+            ? {}
+            : { effectId: options.effectId }),
+        };
+        this.dispatchCombatantHooks(
+          observerSide,
+          'after-stat-stage-observed',
+          observed,
+          { item: false, volatile: false, sideEffects: false },
+        );
       }
     }
   }
@@ -4041,6 +4179,9 @@ class BattleEngine {
 
   private handleFaint(side: BattleSideId, target: Combatant): void {
     if (target.fainted) return;
+    const gasWasActive =
+      !target.volatiles.some((volatile) => volatile.id === 'gastro-acid') &&
+      this.abilitySuppressesAbilities(target);
     target.fainted = true;
     target.hp = 0;
     this.side(side).faintedThisTurn = true;
@@ -4069,6 +4210,7 @@ class BattleEngine {
     target.volatiles = [];
     target.critStage = 0;
     target.display = null;
+    if (gasWasActive) this.restartAbilitiesAfterGas(side);
     if (
       side === 'opponent' &&
       !this.state.defeatedOpponents.some(
@@ -4338,6 +4480,20 @@ class BattleEngine {
     return event.priority;
   }
 
+  private effectiveWeight(side: BattleSideId): number {
+    const active = this.active(side);
+    const event: ModifyWeightHookEvent = {
+      hook: 'modify-weight',
+      side,
+      combatant: active,
+      weightKg: active.weightKg,
+    };
+    this.dispatchCombatantHooks(side, 'modify-weight', event, {
+      sideEffects: true,
+    });
+    return Math.max(0, event.weightKg);
+  }
+
   private grounded(side: BattleSideId): boolean {
     const active = this.active(side);
     const event: CheckGroundedHookEvent = {
@@ -4356,6 +4512,7 @@ class BattleEngine {
     for (const side of ['player', 'opponent'] as const) {
       const combatant = this.active(side);
       if (!isCombatantUsable(combatant)) continue;
+      if (this.shouldSuppressAbility(side)) continue;
       const ability = this.content.abilities[combatant.abilityId];
       if (ability?.handlerId === undefined) continue;
       const implementation = this.handlers.get('ability', ability.handlerId);
