@@ -17,9 +17,9 @@ The audit snapshot includes the final slice content (#83 Marlow gym, #84
 Diancie), the #95 production Chromium smoke (including its late-autosave race
 fix), #97's battle Bag-item handlers, and #98's handler-contract and
 content-driven presentation fixes. No slice content or journey ticket is
-pending at this snapshot; the audio pack and its runtime wiring are complete,
-while art runtime consumption and the authoring-velocity checkpoint (#87) remain
-outstanding as recorded in [m1-gate.md](m1-gate.md).
+pending at this snapshot; the art and audio packs and their runtime wiring are
+complete, while the authoring-velocity checkpoint (#87) remains outstanding as
+recorded in [m1-gate.md](m1-gate.md).
 
 ## 1. Full save shape — pass
 
@@ -161,19 +161,29 @@ not mutate gameplay state or write saves directly. `OverworldView` /
 saves share the controller/save-service path. The slice-minimum screens do not
 hold private gameplay state or expose a hidden acceptance action.
 
-## 8. Remaining art runtime integration and authoring velocity — NOT MET (outstanding)
+## 8. Art runtime integration and authoring velocity — art pass, velocity NOT MET
 
-- **#85 (M1-H1) slice art pack — pack delivered, runtime consumption open:** the 56 AI-generated T0 art slots
-  (50 UI, 4 environment, 2 player/NPC), 86 T1 `battle:` and 86 T1 `dex:`
+- **#85 (M1-H1) slice art pack — complete:** the 61 AI-generated T0 art slots
+  (55 UI, 4 environment, 2 player/NPC), 86 T1 `battle:` and 86 T1 `dex:`
   PokeAPI default sprites, the four T1 battle variants (86 animated, 86 back,
   86 shiny-front and 86 shiny-back), 85 T2 PMD SpriteCollab overworld Idle
   sheets with Trumbeak on the documented placeholder, and the OFL Silkscreen
   font are recorded in the manifest. AI authorship is disclosed on the generated
-  entries. The game currently consumes battle/dex, back and animated front
-  sprites, the shared backdrop, ball sprites and type/status badges, the T0
-  environment tileset/props/buildings, the T0 player/NPC sheets, the T2 PMD
-  overworld sprites, the T0 item-icon sheet and the OFL font; the T0
-  chrome/battle-UI sheets and T1 shiny slots remain manifest-only.
+  entries. The game consumes battle/dex, back and animated front sprites, the
+  shared backdrop, ball sprites and type/status badges, the T0 environment
+  tileset/props/buildings, the T0 player/NPC sheets, the T2 PMD overworld
+  sprites, the T0 item-icon sheet and the OFL font. It also consumes the five
+  clean runtime T0 components derived from the chrome/battle-UI design
+  (`ui:panel`, `ui:battle-panel`, `ui:button`, `ui:button-primary`,
+  `ui:button-danger`) through the menu and battle catalogs; the labelled
+  presentation atlases remain the reference pack art. The panel frame covers
+  menus, dialogs, the GBA dialogue/system boxes, and battle HUD, message and
+  control panels; the title and save-list screens retain their layouts and use
+  the T0 button skin. The 79 animated GIFs
+  with non-96×96 native canvases are normalized to 96×96 logical canvases,
+  preserving native scale, frame timing and loop. T1 shiny slots are validated
+  and fallback-wired, but M1 has no shiny source so the runtime does not select
+  them; that is an M2-or-later display path, not a missing pack slot.
 - **#86 (M1-H2) first-build audio pack — complete:** the 86 TPC cry primaries,
   both CC0 ambience beds, the AI-generated 5 loops, 2 stingers and 16 signature
   SFX, and the 86 synthesized cry fallbacks are final and vendored. The
@@ -187,10 +197,9 @@ hold private gameplay state or expose a hidden acceptance action.
   calibration checkpoint exists; no hours were invented, and the M3 estimate
   has not been re-baselined.
 
-The remaining open prerequisites are the runtime consumption of the art pack
-and the authoring-velocity checkpoint. They do not create a slice-only format
-or shortcut, but they do block closing the M1 milestone and #88 until
-delivered.
+The remaining open prerequisite is the authoring-velocity checkpoint. It does
+not create a slice-only format or shortcut, but it blocks closing the M1
+milestone and #88 until delivered.
 
 ## 9. Presentation content — pass
 
@@ -223,7 +232,6 @@ zones, field cues, and asset colours through the same content families.
 The save shape, canonical IDs, starter pool configuration, handler
 milestones/implementations, content pipeline, test seams, and UI path pass the
 no-slice-shortcut audit. The #95 production Chromium smoke is present and
-wired into the gate. The audit does **not** close M1: runtime integration of
-the #85 art pack and the authoring-velocity checkpoint (#87) remain
-outstanding, and #88 must not be closed until they land (see
-[m1-gate.md](m1-gate.md)).
+wired into the gate. The audit does **not** close M1: the authoring-velocity
+checkpoint (#87) remains outstanding, and #88 must not be closed until it lands
+(see [m1-gate.md](m1-gate.md)).

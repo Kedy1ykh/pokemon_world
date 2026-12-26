@@ -30,6 +30,7 @@ import type {
 } from '../scenes/battle-scene';
 import { useFocusTrap } from './focus';
 import { onPhaserScene, type PhaserSceneHost } from './phaser-scene';
+import { cssAssetUrl } from './skin';
 import { UI_STRINGS } from './strings';
 
 type BattleGameHandle = PhaserSceneHost & {
@@ -490,6 +491,13 @@ function BattleSession({
     (opponentStaticUrl !== null || opponentAnimatedUrl !== null);
   const done = index >= beats.length;
   const pendingMoveLearn = battle.reward?.pendingMoveLearn ?? null;
+  const battleSkinStyle =
+    assets?.battlePanelUrl === null ||
+    assets?.battlePanelUrl === undefined
+      ? undefined
+      : ({
+          '--pw-panel-url': cssAssetUrl(assets.battlePanelUrl),
+        } as CSSProperties);
   const presentationComplete = done && !paused;
   const acceptedPhase =
     battle.state.phase === 'active' ||
@@ -900,6 +908,8 @@ function BattleSession({
     <section
       ref={rootRef}
       className="pw-battle"
+      data-skin={battleSkinStyle === undefined ? undefined : 't0'}
+      style={battleSkinStyle}
       role="dialog"
       aria-modal="true"
       aria-label={UI_STRINGS.battle.label}

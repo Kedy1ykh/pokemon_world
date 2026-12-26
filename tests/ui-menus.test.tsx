@@ -161,6 +161,24 @@ async function openScreen(
 }
 
 describe('pause hub overlay', () => {
+  it('applies the content-resolved T0 chrome skin to the app shell', async () => {
+    const harness = await renderMenuApp();
+    const root = harness.container.querySelector<HTMLElement>('.pw-app');
+    expect(root?.dataset.skin).toBe('t0');
+    expect(root?.style.getPropertyValue('--pw-panel-url')).toContain(
+      'test-panel.png',
+    );
+    expect(root?.style.getPropertyValue('--pw-button-url')).toContain(
+      'test-button.png',
+    );
+    expect(root?.style.getPropertyValue('--pw-button-primary-url')).toContain(
+      'test-button-primary.png',
+    );
+    expect(root?.style.getPropertyValue('--pw-button-danger-url')).toContain(
+      'test-button-danger.png',
+    );
+  });
+
   it('opens with the slice entries, disables pending tickets with reasons, and unwinds one level', async () => {
     const harness = await renderMenuApp();
     const dialog = screen.getByRole('dialog', { name: 'Paused' });

@@ -70,6 +70,7 @@ const assets: BattleCatalog = {
   animatedSprites: { 'species-b': 'b-animated.gif' },
   ballSprites: { 'poke-ball': 'ball.png' },
   backdropUrl: 'backdrop.png',
+  battlePanelUrl: 'battle-panel.png',
   typeBadges: { normal: 'type.png' },
   statusBadges: { brn: 'status.png' },
 };
@@ -205,6 +206,15 @@ afterEach(() => {
 });
 
 describe('battle command UI', () => {
+  it('applies the content-resolved T0 battle frame to the battle shell', () => {
+    const { container } = renderBattle(runtimeFor(battleState()));
+    const battle = container.querySelector<HTMLElement>('.pw-battle');
+    expect(battle?.dataset.skin).toBe('t0');
+    expect(battle?.style.getPropertyValue('--pw-panel-url')).toContain(
+      'battle-panel.png',
+    );
+  });
+
   it('renders the opponent front from the animated slot with a static fallback', () => {
     const { container } = renderBattle(runtimeFor(battleState()));
     expect(

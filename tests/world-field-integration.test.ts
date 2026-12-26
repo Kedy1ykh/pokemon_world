@@ -821,6 +821,10 @@ describe('world catalog presentation content', () => {
     expect(menu.itemIconUrl).toBe('art/t0/ui/item-icons.png');
     expect(menu.itemIconCells['potion']).toBe(0);
     expect(menu.fontUrl).toBe('fonts/silkscreen/silkscreen-regular.ttf');
+    expect(menu.skin.panelUrl).toBe('art/t0/ui/panel.png');
+    expect(menu.skin.buttonUrl).toBe('art/t0/ui/button.png');
+    expect(menu.skin.buttonPrimaryUrl).toBe('art/t0/ui/button-primary.png');
+    expect(menu.skin.buttonDangerUrl).toBe('art/t0/ui/button-danger.png');
     const town = await withArt.loadMap('starter-town');
     expect(
       town.objects.find((object) => object.id === 'archive-building'),

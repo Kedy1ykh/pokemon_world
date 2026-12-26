@@ -1,4 +1,8 @@
-import { useSyncExternalStore, type ReactElement } from 'react';
+import {
+  useSyncExternalStore,
+  type CSSProperties,
+  type ReactElement,
+} from 'react';
 import {
   isMenuScreen,
   type AudioService,
@@ -37,6 +41,7 @@ import { StatusMessages } from './parts';
 import { SaveListScreen } from './save-list';
 import { ExitToTitleScreen, SaveScreen } from './save-menu';
 import { SettingsScreen } from './settings';
+import { cssAssetUrl } from './skin';
 import { StarterSelectScreen } from './starter-select';
 import { StorageScreen } from './storage';
 import { TitleScreen } from './title';
@@ -114,6 +119,25 @@ function menuOverlayFor(
   return isMenuScreen(state.screen) ? state.screen : null;
 }
 
+function t0SkinStyle(menu: MenuCatalog | undefined): CSSProperties | undefined {
+  const skin = menu?.skin;
+  if (
+    skin === undefined ||
+    skin.panelUrl === null ||
+    skin.buttonUrl === null ||
+    skin.buttonPrimaryUrl === null ||
+    skin.buttonDangerUrl === null
+  ) {
+    return undefined;
+  }
+  return {
+    '--pw-panel-url': cssAssetUrl(skin.panelUrl),
+    '--pw-button-url': cssAssetUrl(skin.buttonUrl),
+    '--pw-button-primary-url': cssAssetUrl(skin.buttonPrimaryUrl),
+    '--pw-button-danger-url': cssAssetUrl(skin.buttonDangerUrl),
+  } as CSSProperties;
+}
+
 /**
  * Root DOM overlay tree. The world (or title/save list) stays mounted under
  * the pause hub so Escape can unwind one level and focus returns to where it
@@ -139,6 +163,7 @@ export function App({
   const overlay = overlayFor(state.screen);
   const menuScreen = menuOverlayFor(state);
   const base = baseFor(state);
+  const skinStyle = t0SkinStyle(menu);
   const modalOpen = overlay !== null || menuScreen !== null;
   const modalSurface =
     modalOpen ||
@@ -158,6 +183,8 @@ export function App({
   return (
     <main
       className={`pw-app pw-app--${base}`}
+      data-skin={skinStyle === undefined ? undefined : 't0'}
+      style={skinStyle}
       data-screen={state.screen}
       data-phase={state.phase}
       data-menu-open={menuScreen !== null ? 'true' : undefined}

@@ -6,10 +6,11 @@ import {
 import type { ContentSession } from '../index';
 
 /**
- * Display assets the battle stage and HUD need: one shared backdrop, the
- * battle sprite per form, all 23 ball sprites, and the type/status badges.
- * Every URL comes from the #70 manifest fallback chain; a missing slot falls
- * back to the documented placeholder, never a hardcoded path.
+ * Display assets the battle stage and HUD need: the clean T0 battle panel,
+ * one shared backdrop, the battle sprite per form, all 23 ball sprites, and
+ * the type/status badges. Every URL comes from the #70 manifest fallback
+ * chain; a missing slot falls back to the documented placeholder, never a
+ * hardcoded path.
  */
 export interface BattleCatalog {
   readonly contentVersion: string;
@@ -22,6 +23,8 @@ export interface BattleCatalog {
   /** Ball item id to its `ui:ball-*` sprite URL. */
   readonly ballSprites: Readonly<Record<string, string>>;
   readonly backdropUrl: string | null;
+  /** Clean T0 battle HUD/message frame URL. */
+  readonly battlePanelUrl: string | null;
   readonly typeBadges: Readonly<Record<string, string>>;
   readonly statusBadges: Readonly<Record<string, string>>;
 }
@@ -97,6 +100,7 @@ export async function loadBattleCatalog(
     if (url !== null) statusBadges[status] = url;
   }
   const backdropUrl = await resolve(['env:backdrop-battle', 'placeholder:art']);
+  const battlePanelUrl = await resolve(['ui:battle-panel', 'placeholder:art']);
   return {
     contentVersion: session.contentVersion,
     sprites,
@@ -104,6 +108,7 @@ export async function loadBattleCatalog(
     animatedSprites,
     ballSprites,
     backdropUrl,
+    battlePanelUrl,
     typeBadges,
     statusBadges,
   };

@@ -41,6 +41,7 @@ const assets: BattleCatalog = {
   },
   ballSprites: {},
   backdropUrl: null,
+  battlePanelUrl: null,
   typeBadges: {},
   statusBadges: {},
 };

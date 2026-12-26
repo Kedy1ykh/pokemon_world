@@ -413,7 +413,7 @@ entry `url` is provenance metadata, while runtime playback uses the local
 accepted when their authorship is recorded and disclosed; the generated
 credits carry an Authorship column.
 
-The committed M1 pack has 855 final entries and four placeholders. The final
+The committed M1 pack has 860 final entries and four placeholders. The final
 entries cover the AI-generated T0 art and first-build audio, T1 battle/dex and
 animated/back/shiny battle variants, T2 PMD Idle overworld sheets, TPC cries
 with synthesized fallbacks, two CC0 ambience beds, and the OFL font. The

@@ -4,7 +4,12 @@
   "requiredSlots": [
     "ui:chrome",
     "ui:battle-ui",
-    "ui:item-icons"
+    "ui:item-icons",
+    "ui:panel",
+    "ui:battle-panel",
+    "ui:button",
+    "ui:button-primary",
+    "ui:button-danger"
   ],
   "entries": [
     {
@@ -445,6 +450,25 @@
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
+      "id": "ui:battle-panel",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated clean runtime component derived from the T0 battle UI art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
+      "modifications": [
+        "clean label-free runtime panel derived from the T0 battle UI frame design"
+      ],
+      "format": "png",
+      "file": "art/t0/ui/battle-panel.png",
+      "fallback": [
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
       "id": "ui:battle-ui",
       "tier": "T0",
       "placeholder": false,
@@ -458,6 +482,63 @@
       ],
       "format": "png",
       "file": "art/t0/ui/battle-ui.png",
+      "fallback": [
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "ui:button",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated clean runtime component derived from the T0 chrome art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
+      "modifications": [
+        "clean label-free normal button derived from the T0 chrome button design"
+      ],
+      "format": "png",
+      "file": "art/t0/ui/button.png",
+      "fallback": [
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "ui:button-danger",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated clean runtime component derived from the T0 chrome art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
+      "modifications": [
+        "clean label-free danger button derived from the T0 chrome button design"
+      ],
+      "format": "png",
+      "file": "art/t0/ui/button-danger.png",
+      "fallback": [
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "ui:button-primary",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated clean runtime component derived from the T0 chrome art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
+      "modifications": [
+        "clean label-free primary button derived from the T0 chrome button design"
+      ],
+      "format": "png",
+      "file": "art/t0/ui/button-primary.png",
       "fallback": [
         "placeholder:art"
       ],
@@ -496,6 +577,25 @@
       ],
       "format": "png",
       "file": "art/t0/ui/item-icons.png",
+      "fallback": [
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "ui:panel",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated clean runtime component derived from the T0 chrome art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
+      "modifications": [
+        "clean label-free runtime panel derived from the T0 chrome frame design"
+      ],
+      "format": "png",
+      "file": "art/t0/ui/panel.png",
       "fallback": [
         "placeholder:art"
       ],

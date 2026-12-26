@@ -5338,7 +5338,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/869.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/869.gif",
       "fallback": [
@@ -5415,7 +5417,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/181.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/181.gif",
       "fallback": [
@@ -5492,7 +5496,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/930.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/930.gif",
       "fallback": [
@@ -5569,7 +5575,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/683.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/683.gif",
       "fallback": [
@@ -5646,7 +5654,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/531.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/531.gif",
       "fallback": [
@@ -5723,7 +5733,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/184.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/184.gif",
       "fallback": [
@@ -5800,7 +5812,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/298.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/298.gif",
       "fallback": [
@@ -5877,7 +5891,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/400.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/400.gif",
       "fallback": [
@@ -5954,7 +5970,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/399.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/399.gif",
       "fallback": [
@@ -6031,7 +6049,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/242.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/242.gif",
       "fallback": [
@@ -6108,7 +6128,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/659.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/659.gif",
       "fallback": [
@@ -6185,7 +6207,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/703.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/703.gif",
       "fallback": [
@@ -6262,7 +6286,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/113.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/113.gif",
       "fallback": [
@@ -6339,7 +6365,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/441.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/441.gif",
       "fallback": [
@@ -6416,7 +6444,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/573.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/573.gif",
       "fallback": [
@@ -6493,7 +6523,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/764.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/764.gif",
       "fallback": [
@@ -6647,7 +6679,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/822.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/822.gif",
       "fallback": [
@@ -6724,7 +6758,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/967.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/967.gif",
       "fallback": [
@@ -6801,7 +6837,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/927.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/927.gif",
       "fallback": [
@@ -6878,7 +6916,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/585.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/585.gif",
       "fallback": [
@@ -6955,7 +6995,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/301.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/301.gif",
       "fallback": [
@@ -7032,7 +7074,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/719.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/719.gif",
       "fallback": [
@@ -7109,7 +7153,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/660.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/660.gif",
       "fallback": [
@@ -7186,7 +7232,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/85.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/85.gif",
       "fallback": [
@@ -7263,7 +7311,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/84.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/84.gif",
       "fallback": [
@@ -7340,7 +7390,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/929.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/929.gif",
       "fallback": [
@@ -7417,7 +7469,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/96.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/96.gif",
       "fallback": [
@@ -7494,7 +7548,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/832.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/832.gif",
       "fallback": [
@@ -7571,7 +7627,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/133.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/133.gif",
       "fallback": [
@@ -7725,7 +7783,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/309.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/309.gif",
       "fallback": [
@@ -7802,7 +7862,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/196.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/196.gif",
       "fallback": [
@@ -7879,7 +7941,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/926.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/926.gif",
       "fallback": [
@@ -7956,7 +8020,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/180.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/180.gif",
       "fallback": [
@@ -8033,7 +8099,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/669.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/669.gif",
       "fallback": [
@@ -8110,7 +8178,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/136.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/136.gif",
       "fallback": [
@@ -8187,7 +8257,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/662.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/662.gif",
       "fallback": [
@@ -8341,7 +8413,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/670.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/670.gif",
       "fallback": [
@@ -8418,7 +8492,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/907.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/907.gif",
       "fallback": [
@@ -8495,7 +8571,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/671.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/671.gif",
       "fallback": [
@@ -8572,7 +8650,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/471.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/471.gif",
       "fallback": [
@@ -8649,7 +8729,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/829.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/829.gif",
       "fallback": [
@@ -8726,7 +8808,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/820.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/820.gif",
       "fallback": [
@@ -8803,7 +8887,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/440.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/440.gif",
       "fallback": [
@@ -8880,7 +8966,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/507.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/507.gif",
       "fallback": [
@@ -8957,7 +9045,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/97.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/97.gif",
       "fallback": [
@@ -9034,7 +9124,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/174.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/174.gif",
       "fallback": [
@@ -9111,7 +9203,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/39.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/39.gif",
       "fallback": [
@@ -9188,7 +9282,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/135.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/135.gif",
       "fallback": [
@@ -9265,7 +9361,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/470.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/470.gif",
       "fallback": [
@@ -9342,7 +9440,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/506.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/506.gif",
       "fallback": [
@@ -9419,7 +9519,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/310.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/310.gif",
       "fallback": [
@@ -9496,7 +9598,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/179.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/179.gif",
       "fallback": [
@@ -9573,7 +9677,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/183.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/183.gif",
       "fallback": [
@@ -9650,7 +9756,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/908.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/908.gif",
       "fallback": [
@@ -9804,7 +9912,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/572.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/572.gif",
       "fallback": [
@@ -9881,7 +9991,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/741.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/741.gif",
       "fallback": [
@@ -9958,7 +10070,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/504.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/504.gif",
       "fallback": [
@@ -10035,7 +10149,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/18.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/18.gif",
       "fallback": [
@@ -10112,7 +10228,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/17.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/17.gif",
       "fallback": [
@@ -10189,7 +10307,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/16.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/16.gif",
       "fallback": [
@@ -10266,7 +10386,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/731.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/731.gif",
       "fallback": [
@@ -10343,7 +10465,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/20.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/20.gif",
       "fallback": [
@@ -10420,7 +10544,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/19.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/19.gif",
       "fallback": [
@@ -10574,7 +10700,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/586.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/586.gif",
       "fallback": [
@@ -10651,7 +10779,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/300.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/300.gif",
       "fallback": [
@@ -10728,7 +10858,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/819.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/819.gif",
       "fallback": [
@@ -10805,7 +10937,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/685.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/685.gif",
       "fallback": [
@@ -10882,7 +11016,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/928.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/928.gif",
       "fallback": [
@@ -10959,7 +11095,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/906.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/906.gif",
       "fallback": [
@@ -11113,7 +11251,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/508.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/508.gif",
       "fallback": [
@@ -11190,7 +11330,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/684.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/684.gif",
       "fallback": [
@@ -11267,7 +11409,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/700.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/700.gif",
       "fallback": [
@@ -11344,7 +11488,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/663.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/663.gif",
       "fallback": [
@@ -11421,7 +11567,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/733.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/733.gif",
       "fallback": [
@@ -11575,7 +11723,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/197.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/197.gif",
       "fallback": [
@@ -11652,7 +11802,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/134.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/134.gif",
       "fallback": [
@@ -11729,7 +11881,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/505.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/505.gif",
       "fallback": [
@@ -11806,7 +11960,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/40.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/40.gif",
       "fallback": [
@@ -11883,7 +12039,9 @@
       "licenseUrl": "https://github.com/PokeAPI/sprites/blob/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/LICENCE.txt",
       "copyright": "All image contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white/animated/831.gif",
-      "modifications": [],
+      "modifications": [
+        "normalized to a 96x96 logical canvas; native scale preserved (downscaled only when larger), frame timing and loop preserved"
+      ],
       "format": "gif",
       "file": "art/pokeapi/animated/831.gif",
       "fallback": [

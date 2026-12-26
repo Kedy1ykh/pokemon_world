@@ -552,6 +552,7 @@ export {
   type MenuAbilityInfo,
   type MenuCatalog,
   type MenuItemInfo,
+  type MenuSkin,
   type MenuShopStockView,
   type MenuShopView,
 } from './menu/catalog';

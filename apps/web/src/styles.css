@@ -1425,3 +1425,78 @@ input[type='text'] {
 .pw-journal-objective--done {
   color: #9fd3a8;
 }
+
+/* T0 runtime skin: clean label-free frames derived from the art pack (#85). */
+.pw-app[data-skin='t0'] button {
+  border: 8px solid transparent;
+  border-image-source: var(--pw-button-url);
+  border-image-slice: 8 fill;
+  border-image-width: 8px;
+  border-image-repeat: stretch;
+  border-radius: 0;
+  background: transparent;
+  color: #fff3d9;
+  image-rendering: pixelated;
+}
+
+.pw-app[data-skin='t0'] button:hover:not(:disabled) {
+  background: transparent;
+  filter: brightness(1.08);
+}
+
+.pw-app[data-skin='t0'] button:disabled {
+  filter: grayscale(0.25);
+  opacity: 0.55;
+}
+
+.pw-app[data-skin='t0'] button:focus-visible {
+  outline: 3px solid #ffd166;
+  outline-offset: 2px;
+}
+
+.pw-app[data-skin='t0'] button.pw-primary {
+  border-image-source: var(--pw-button-primary-url);
+}
+
+.pw-app[data-skin='t0'] button.pw-danger {
+  border-image-source: var(--pw-button-danger-url);
+}
+
+.pw-app[data-skin='t0'] .pw-shop-tabs button[aria-pressed='true'],
+.pw-app[data-skin='t0'] .pw-journal-filters button[aria-pressed='true'],
+.pw-app[data-skin='t0'] .pw-evolution-branches button[data-selected='true'] {
+  border-image-source: var(--pw-button-primary-url);
+  color: #fff3d9;
+}
+
+.pw-app[data-skin='t0'] .pw-menu,
+.pw-app[data-skin='t0'] .pw-dialog,
+.pw-app[data-skin='t0'] .pw-dialogue,
+.pw-battle[data-skin='t0'] .pw-battle-hud-card,
+.pw-battle[data-skin='t0'] .pw-battle-message,
+.pw-battle[data-skin='t0'] .pw-battle-controls {
+  border: 12px solid transparent;
+  border-image-source: var(--pw-panel-url);
+  border-image-slice: 18 fill;
+  border-image-width: 12px;
+  border-image-repeat: stretch;
+  border-radius: 0;
+  background: #1f1b17;
+  background-clip: padding-box;
+  image-rendering: pixelated;
+}
+
+.pw-app[data-skin='t0'] .pw-menu {
+  padding: 1rem 1.1rem 1.1rem;
+}
+
+.pw-app[data-skin='t0'] .pw-dialog {
+  padding: 1rem 1.1rem 1.1rem;
+}
+
+.pw-app[data-skin='t0'] .pw-menu :focus-visible,
+.pw-app[data-skin='t0'] .pw-menu button:focus-visible,
+.pw-app[data-skin='t0'] .pw-menu input:focus-visible,
+.pw-app[data-skin='t0'] .pw-menu summary:focus-visible {
+  outline-color: #ffd166;
+}

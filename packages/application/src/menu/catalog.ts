@@ -30,6 +30,14 @@ export interface MenuShopView {
   readonly stock: readonly MenuShopStockView[];
 }
 
+/** Clean T0 runtime skin URLs resolved for the non-battle interface. */
+export interface MenuSkin {
+  readonly panelUrl: string | null;
+  readonly buttonUrl: string | null;
+  readonly buttonPrimaryUrl: string | null;
+  readonly buttonDangerUrl: string | null;
+}
+
 export interface MenuCatalog {
   readonly contentVersion: string;
   readonly items: Readonly<Record<string, MenuItemInfo>>;
@@ -42,6 +50,8 @@ export interface MenuCatalog {
   readonly itemIconCells: Readonly<Record<string, number>>;
   /** Resolved OFL body font URL, or null when the pack slot is absent. */
   readonly fontUrl: string | null;
+  /** Clean T0 frame and button skin URLs for the non-battle interface. */
+  readonly skin: MenuSkin;
   readonly shops: Readonly<Record<string, MenuShopView>>;
   /** The item economy's 50% sell price for every sellable item. */
   readonly sellPrices: Readonly<Record<string, number>>;
@@ -107,6 +117,10 @@ export async function loadMenuCatalog(
     shopIds,
     itemIconEntry,
     fontEntry,
+    panelEntry,
+    buttonEntry,
+    buttonPrimaryEntry,
+    buttonDangerEntry,
   ] = await Promise.all([
     session.listItems(),
     session.listAbilities(),
@@ -115,6 +129,10 @@ export async function loadMenuCatalog(
     Promise.resolve([...session.listRecordIds(SHOPS_FAMILY_ID)].sort()),
     session.getAsset('ui:item-icons').catch(() => null),
     session.getAsset('font:body').catch(() => null),
+    session.getAsset('ui:panel').catch(() => null),
+    session.getAsset('ui:button').catch(() => null),
+    session.getAsset('ui:button-primary').catch(() => null),
+    session.getAsset('ui:button-danger').catch(() => null),
   ]);
   const shops = await Promise.all(
     shopIds.map((id) =>
@@ -168,6 +186,20 @@ export async function loadMenuCatalog(
     itemIconCells: ITEM_ICON_CELLS,
     fontUrl:
       fontEntry === null ? null : options.resolveAssetUrl(fontEntry.file),
+    skin: {
+      panelUrl:
+        panelEntry === null ? null : options.resolveAssetUrl(panelEntry.file),
+      buttonUrl:
+        buttonEntry === null ? null : options.resolveAssetUrl(buttonEntry.file),
+      buttonPrimaryUrl:
+        buttonPrimaryEntry === null
+          ? null
+          : options.resolveAssetUrl(buttonPrimaryEntry.file),
+      buttonDangerUrl:
+        buttonDangerEntry === null
+          ? null
+          : options.resolveAssetUrl(buttonDangerEntry.file),
+    },
     shops: Object.fromEntries(
       shops.map((shop) => [
         shop.id,

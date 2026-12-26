@@ -84,6 +84,7 @@ describe('move archetype coverage', () => {
       resolveAssetUrl: (file) => file,
     });
     expect(catalog.backdropUrl).not.toBeNull();
+    expect(catalog.battlePanelUrl).toBe('art/t0/ui/battle-panel.png');
     expect(Object.keys(catalog.ballSprites)).toHaveLength(23);
     expect(Object.keys(catalog.typeBadges)).toHaveLength(18);
     expect(Object.keys(catalog.statusBadges)).toHaveLength(6);

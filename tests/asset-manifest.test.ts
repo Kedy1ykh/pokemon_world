@@ -174,6 +174,57 @@ describe('slice asset manifest', () => {
     }
   });
 
+  it('ships and requires the clean runtime T0 chrome components', () => {
+    const assetsDir = assetsDirForContent(productionContentPath);
+    const ui = readSource(assetsDir, 'ui.json');
+    const byId = new Map(
+      ui.entries.map((entry: any) => [entry.id, entry] as const),
+    );
+    const expected = [
+      ['ui:panel', 'art/t0/ui/panel.png', 144, 112],
+      ['ui:battle-panel', 'art/t0/ui/battle-panel.png', 220, 100],
+      ['ui:button', 'art/t0/ui/button.png', 96, 40],
+      ['ui:button-primary', 'art/t0/ui/button-primary.png', 96, 40],
+      ['ui:button-danger', 'art/t0/ui/button-danger.png', 96, 40],
+    ] as const;
+    expect(ui.requiredSlots).toEqual(
+      expect.arrayContaining(expected.map(([id]) => id)),
+    );
+    for (const [id, file, width, height] of expected) {
+      const entry = byId.get(id);
+      expect(entry, id).toMatchObject({
+        tier: 'T0',
+        placeholder: false,
+        authorship: 'ai-generated',
+        format: 'png',
+        file,
+      });
+      const png = readFileSync(path.join(assetsDir, 'files', file));
+      expect(png.subarray(1, 4).toString('ascii'), id).toBe('PNG');
+      expect(png.readUInt32BE(16), id).toBe(width);
+      expect(png.readUInt32BE(20), id).toBe(height);
+    }
+  });
+
+  it('normalizes every animated T1 battle sprite to a 96x96 canvas', () => {
+    const assetsDir = assetsDirForContent(productionContentPath);
+    const forms = readSource(assetsDir, 'forms.json').entries;
+    const animated = forms.filter((entry: any) =>
+      entry.id.startsWith('battle-animated:'),
+    );
+    expect(animated).toHaveLength(86);
+    for (const entry of animated) {
+      const header = readFileSync(
+        path.join(assetsDir, 'files', entry.file),
+      ).subarray(0, 10);
+      expect(header.subarray(0, 6).toString('ascii'), entry.id).toMatch(
+        /^GIF8[79]a$/,
+      );
+      expect(header.readUInt16LE(6), entry.id).toBe(96);
+      expect(header.readUInt16LE(8), entry.id).toBe(96);
+    }
+  });
+
   it('repeats byte-identically and generates deterministic timestamp-free credits', () => {
     const firstOut = makeTempDir();
     const secondOut = makeTempDir();
@@ -379,7 +430,7 @@ describe('slice asset manifest', () => {
     const sprites = readSource(assetsDir, 'art.json').entries.filter(
       (entry: any) => entry.id.startsWith('sprite:'),
     );
-    expect(ui).toHaveLength(50);
+    expect(ui).toHaveLength(55);
     expect(env).toHaveLength(4);
     expect(sprites).toHaveLength(2);
     for (const entry of [...ui, ...env, ...sprites]) {
@@ -444,9 +495,9 @@ describe('slice asset manifest', () => {
       'placeholder:audio-loop',
       'placeholder:audio-one-shot',
     ]);
-    expect(all).toHaveLength(859);
+    expect(all).toHaveLength(864);
     expect(all.filter((entry) => entry.placeholder)).toHaveLength(4);
-    expect(all.filter((entry) => !entry.placeholder)).toHaveLength(855);
+    expect(all.filter((entry) => !entry.placeholder)).toHaveLength(860);
   });
 
   it('rejects audio loop semantics that disagree with the partition', () => {

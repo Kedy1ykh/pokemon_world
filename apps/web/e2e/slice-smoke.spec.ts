@@ -1103,6 +1103,17 @@ test('production slice journey on one save', async ({ page }, testInfo) => {
 
   await page.goto('/');
   await page.waitForSelector('.pw-title');
+  const t0Skin = await page.locator('.pw-app').evaluate((node) => ({
+    skin: node.getAttribute('data-skin'),
+    panel: getComputedStyle(node).getPropertyValue('--pw-panel-url'),
+  }));
+  expect(t0Skin.skin).toBe('t0');
+  expect(t0Skin.panel).toContain('art/t0/ui/panel.png');
+  expect(
+    await page
+      .getByRole('button', { name: 'Play' })
+      .evaluate((node) => getComputedStyle(node).borderImageSource),
+  ).toMatch(/art\/t0\/ui\/button(?:-primary)?\.png/);
   await expect(page.getByRole('button', { name: 'Play' })).toBeEnabled();
   await page.getByRole('button', { name: 'Play' }).click();
   await page.waitForSelector('.pw-save-list');

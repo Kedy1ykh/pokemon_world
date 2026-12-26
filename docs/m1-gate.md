@@ -68,17 +68,17 @@ audit snapshot:
 | A browser session completes every slice item on one save, with the PR smoke and slice tests green. | **Pass** | The #95 production Chromium journey exists and passes locally (~134–252 s test / ~2.2–4.2 m wall with the system-Chrome fallback, well under the 10-minute budget); CI installs bundled Chromium in setup and runs it after the production build. The slice tests are green. |
 | The 27-species pool and the full 312-species pool are isolated by configuration. | **Pass** | `design/starters.json` holds 312 records and `selection: { kind: "subset", speciesIds: [...27] }`; `selectStarterPool` applies the selection; coverage/validation reject drift. No pool records are rewritten. |
 | The slice's measured content-authoring velocity is recorded and filed as the first calibration checkpoint; re-baseline M3 if needed. | **Outstanding — human prerequisite #87 (M1-H3)** | No authoring-velocity log is checked in; no M3 re-baseline has been made. Do not fabricate hours or claim the calibration is done. |
-| The slice content is included in the acceptance plan from the start; no slice-only save format or content shortcut survives into M2. | **Pass for save/content/pipeline; #85 runtime integration open** | The no-slice-shortcut audit is in [m1-audit.md](m1-audit.md). The full save shape, canonical IDs, starter configuration, handler milestones, and pipeline are in place. #86 is complete; #85 art runtime consumption and #87 remain open. |
+| The slice content is included in the acceptance plan from the start; no slice-only save format or content shortcut survives into M2. | **Pass for save/content/pipeline/art** | The no-slice-shortcut audit is in [m1-audit.md](m1-audit.md). The full save shape, canonical IDs, starter configuration, handler milestones, and pipeline are in place. #85 and #86 are complete; #87 remains open. |
 
-## M1 prerequisite status (do not close #88 without #85 runtime integration and #87)
+## M1 prerequisite status (do not close #88 without #87)
 
 | Ticket | Requirement | Status at audit |
 |---|---|---|
-| #85 (M1-H1) | Slice T0/T1/T2 art pack and manifest provenance. | **Open — pack delivered; art runtime consumption open.** The 56 T0 art slots (50 UI, 4 environment, 2 player/NPC), 86 T1 `battle:`/`dex:` sprites, the four T1 battle variants (86 animated, 86 back, 86 shiny, 86 shiny-back), 85 T2 PMD overworld sheets and the OFL font are final. The runtime now consumes battle/dex, back and animated front sprites, the backdrop, ball/type/status art, the T0 environment tileset/props/buildings, the T0 player/NPC sheets, the T2 PMD overworld sprites, the T0 item-icon sheet and the OFL font; the T0 chrome/battle-UI sheets and T1 shiny slots remain manifest-only. Trumbeak's overworld gap is the one allowed non-terminal placeholder. |
+| #85 (M1-H1) | Slice T0/T1/T2 art pack and manifest provenance. | **Closed — complete.** The 61 T0 art slots (55 UI, 4 environment, 2 player/NPC), 86 T1 `battle:`/`dex:` sprites, the four T1 battle variants (86 animated, 86 back, 86 shiny, 86 shiny-back), 85 T2 PMD overworld sheets and the OFL font are final. The runtime consumes battle/dex, back and animated front sprites, the backdrop, ball/type/status art, the T0 environment tileset/props/buildings, the T0 player/NPC sheets, the T2 PMD overworld sprites, the T0 item-icon sheet and the OFL font, plus the five clean T0 runtime components (menu/dialog/dialogue frame, battle frame, and normal/primary/danger button skins) resolved through the menu and battle catalogs. The pack grew from 56 to 61 T0 entries for those clean components; the original labelled presentation atlases remain reference art, not runtime UI. The 79 non-96×96 animated GIFs are normalized to 96×96 logical canvases with native scale, frame timing and loop preserved. T1 shiny slots are validated and fallback-wired but not selected by M1 content because the slice has no shiny source; that is an M2-or-later display path, not a missing pack slot. Trumbeak's overworld gap is the one allowed non-terminal placeholder. |
 | #86 (M1-H2) | First-build audio pack (five loops, victory/acquisition stingers, 16 SFX, two ambience beds, cries + fallback) and provenance. | **Closed — complete.** The 5 loops, 2 stingers, 16 signature SFX, 86-form synthesized cry fallback, 86 TPC cry primaries and both CC0 ambience beds are final. Title, field/town and battle music, stingers, SFX, cries, and the environment-driven ambience beds are wired into the runtime. The full-corpus fallback bank remains M2/M3. The technical loudness/format/loop verification record is committed at [audio-verification.md](audio-verification.md); it is not a listening test. |
 | #87 (M1-H3) | Authoring-velocity log and first calibration checkpoint, with any M3 re-baseline. | **Open.** Artifact absent. |
 
-The manifest has 855 final and four placeholder entries (the Trumbeak
+The manifest has 860 final and four placeholder entries (the Trumbeak
 overworld gap and three `placeholder:` terminals). Placeholders remain labelled
 in the manifest and generated credits; validation and the first-build audio
 budget remain active. The T1/T2/CC0/OFL provenance is pinned in the vendored
@@ -96,7 +96,6 @@ asserted here.
 - `pnpm smoke:slice` exists and passes locally with the system-Chrome fallback
   (about 134–252 s test / about 2.2–4.2 m wall); CI runs it with bundled Chromium
   after the production build.
-- #86 is complete; the #85 art runtime consumption and the measurement
-  prerequisite #87 remain open. The code/content gate and the smoke are green,
-  but the M1 milestone record must not be reported complete and #88 must not be
-  closed until those inputs land.
+- #85 and #86 are complete; the measurement prerequisite #87 remains open. The
+  code/content gate and the smoke are green, but the M1 milestone record must
+  not be reported complete and #88 must not be closed until #87 lands.

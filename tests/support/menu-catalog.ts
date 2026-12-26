@@ -77,6 +77,12 @@ export function testMenuCatalog(): MenuCatalog {
       'miracle-seed': 27,
     },
     fontUrl: null,
+    skin: {
+      panelUrl: '/test-panel.png',
+      buttonUrl: '/test-button.png',
+      buttonPrimaryUrl: '/test-button-primary.png',
+      buttonDangerUrl: '/test-button-danger.png',
+    },
     shops: {},
     sellPrices: {},
   };

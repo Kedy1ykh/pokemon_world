@@ -12,7 +12,7 @@ content/assets/
     scope.json   # slice coverage roots (zones, extra form keys, evolutions)
     forms.json   # battle/dex/overworld + T1 battle variant slots
     art.json     # T0 player/NPC sprite slots + the placeholder terminal
-    ui.json      # T0 UI chrome, type/status badges, ball sprites, item icons
+    ui.json      # T0 UI chrome, clean runtime components, badges, balls, item icons
     env.json     # T0 environment, props, buildings and the shared backdrop
     font.json    # the one OFL font slot
     audio.json   # first-build music, stingers, SFX, ambience + placeholders
@@ -32,7 +32,7 @@ content/assets/
   licenses/      # pack-level license texts and source record
 ```
 
-At this snapshot the manifest has 855 final entries and four placeholders: the
+At this snapshot the manifest has 860 final entries and four placeholders: the
 `overworld:trumbeak` gap (PMD SpriteCollab has no sheet for it) and the three
 `placeholder:` terminals. The final pack includes the AI-generated T0 art,
 music, stingers, signature SFX and 86 synthesized cry fallbacks; T1
@@ -62,6 +62,15 @@ four T1 battle variant slots (`battle-animated:<formKey>`,
 `battle-back-shiny:<formKey>`), both `cry:<formKey>` and
 `cry-fallback:<formKey>`. It also derives the 18 type badges, 6 status badges,
 23 ball sprites and the fixed `requiredSlots` declared by each category file.
+The `ui` category additionally requires the five clean runtime components
+(`ui:panel`, `ui:battle-panel`, `ui:button`, `ui:button-primary`,
+`ui:button-danger`) derived from the T0 chrome and battle-UI frame design.
+Those components carry no baked text so the runtime can draw dynamic menu and
+battle content over them; the two T0 presentation atlases remain the reference
+pack art. The 79 animated T1 battle GIFs whose native canvas was not 96×96 are
+normalized to 96×96 logical canvases, preserving native scale (downscaling
+only when larger), frame timing and loop; the manifest records the
+modification.
 
 ## Manifest entry fields
 
