@@ -196,6 +196,13 @@ export interface BattleHandlerContext {
   /** Runs the secondary-effect gates and rolls `chance` percent. */
   trySecondary(chance: number): boolean;
   /**
+   * Re-rolls the current move's accuracy. Used by multiaccuracy moves such
+   * as Triple Kick and Triple Axel for each hit after the first.
+   */
+  rollAccuracy(): boolean;
+  /** Effective priority for a side's move, including all modifiers. */
+  movePriority(side: BattleSideId, moveId: string): number;
+  /**
    * Resolves a delayed move hit as if sourced by a specific combatant,
    * without PP, move-use narration, accuracy, or immunity checks.
    */

@@ -124,6 +124,19 @@ export interface BattleMoveState {
   maxPp: number;
 }
 
+/** Original identity replaced by Transform, restored on switch-out. */
+export interface TransformOrigin {
+  speciesId: string;
+  formKey: string;
+  abilityId: string;
+  types: TypeId[];
+  baseStats: FormBaseStats;
+  stats: BattleStats;
+  maxHp: number;
+  weightKg: number;
+  moves: BattleMoveState[];
+}
+
 /**
  * One Pokémon's complete, serializable battle state. Every derived value
  * (types, stats, max HP) is stored so a battle can resume from a snapshot.
@@ -190,6 +203,8 @@ export interface Combatant {
   weightKg: number;
   /** Display identity used by Illusion/Transform; mechanics never read it. */
   display: CombatantDisplay | null;
+  /** Snapshot of the identity Transform replaced, while it is active. */
+  transformOrigin?: TransformOrigin | null;
 }
 
 export interface BattleSideState {
@@ -225,6 +240,8 @@ export interface BattleFieldState {
   fieldEffects: BattleFieldEffect[];
   /** Remaining turns of Trick Room; 0 when inactive. */
   trickRoomTurns: number;
+  /** Remaining turns of Wonder Room; 0 when inactive. */
+  wonderRoomTurns: number;
   /** Remaining turns of Gravity; 0 when inactive. */
   gravityTurns: number;
 }
