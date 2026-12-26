@@ -100,6 +100,24 @@ const TEST_ITEMS: readonly ItemRecord[] = [
     holdable: true,
     consumable: false,
   }),
+  makeItem({
+    id: 'wiki-berry',
+    name: 'Wiki Berry',
+    holdable: true,
+    consumable: true,
+  }),
+  makeItem({
+    id: 'mago-berry',
+    name: 'Mago Berry',
+    holdable: true,
+    consumable: true,
+  }),
+  makeItem({
+    id: 'iapapa-berry',
+    name: 'Iapapa Berry',
+    holdable: true,
+    consumable: true,
+  }),
 ];
 
 const CUSTOM_MOVES: readonly MoveRecord[] = [
@@ -871,6 +889,46 @@ describe('M2 move batch b1 — items, combos, and field control', () => {
       40 - dealt + Math.floor(maxHp / 4),
     );
     expect(active(healed.state, 'player').heldItemId).toBeNull();
+  });
+
+  it('Fling confuses a target that eats a thrown Berry of its decreased flavor', () => {
+    const cases = [
+      { berry: 'wiki-berry', confusedNature: 'adamant', safeNature: 'lonely' },
+      { berry: 'mago-berry', confusedNature: 'brave', safeNature: 'adamant' },
+      {
+        berry: 'iapapa-berry',
+        confusedNature: 'lonely',
+        safeNature: 'brave',
+      },
+    ] as const;
+    for (const entry of cases) {
+      const flingWithNature = (natureId: string) =>
+        attack(
+          start(
+            singleBattle({
+              playerMoves: ['fling'],
+              opponentSpecies: 'test-tank',
+              playerExtra: { heldItemId: entry.berry },
+              opponentExtra: { natureId },
+            }),
+          ),
+          'fling',
+        );
+      const confused = flingWithNature(entry.confusedNature);
+      expect(
+        active(confused.state, 'opponent').volatiles.some(
+          (volatile) => volatile.id === 'confusion',
+        ),
+        entry.berry,
+      ).toBe(true);
+      const safe = flingWithNature(entry.safeNature);
+      expect(
+        active(safe.state, 'opponent').volatiles.some(
+          (volatile) => volatile.id === 'confusion',
+        ),
+        entry.berry,
+      ).toBe(false);
+    }
   });
 
   it('Fusion Bolt and Fusion Flare double after the partner moved successfully', () => {
