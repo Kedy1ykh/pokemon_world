@@ -40,6 +40,12 @@ export function syncBattlePartyToSnapshot(
           : { ...slot, currentPp: Math.max(0, battleMove.pp) };
       }),
       heldItemId: combatant.heldItemId,
+      evolutionCounters: {
+        ...instance.evolutionCounters,
+        recoilDamage:
+          instance.evolutionCounters.recoilDamage +
+          (combatant.recoilDamageTaken ?? 0),
+      },
     };
   });
   const { checksum: _checksum, ...rest } = snapshot;
@@ -49,4 +55,3 @@ export function syncBattlePartyToSnapshot(
   });
   return { ...body, checksum: computeSaveChecksum(body) };
 }
-
