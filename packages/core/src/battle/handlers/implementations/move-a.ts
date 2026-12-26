@@ -447,6 +447,8 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
               'disable',
               'encore',
               'foresight',
+              'lockon',
+              'magic-powder',
               'smack-down',
               'syrup-bomb',
               'torment',
@@ -1606,7 +1608,7 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
       'before-damage': (ctx, event) => {
         if (ctx.getVolatile(ctx.side, 'beak-blast') === undefined) return;
         if (event.source !== 'move' || event.move === undefined) return;
-        if (!event.move.flags.includes('contact')) return;
+        if (event.current?.modifiers.contact !== true) return;
         if (event.sourceSide === undefined || event.sourceSide === ctx.side) {
           return;
         }

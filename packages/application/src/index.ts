@@ -592,6 +592,7 @@ export {
   type BagView,
   type MenuAvailability,
   type MenuBlockReason,
+  type MenuFormChangeView,
   type MenuMonView,
   type MenuMoveView,
   type PartyView,

@@ -138,6 +138,14 @@ function progressionFormFacts(
       form.design.kind === 'battle'
         ? form.design.battleForm?.baseFormKey ?? null
         : null,
+    switchItemIds:
+      form.design.switchRule.kind === 'item'
+        ? [...form.design.switchRule.itemIds]
+        : [],
+    formChangeItemIds:
+      form.design.acquisition.kind === 'form-change'
+        ? [...form.design.acquisition.itemIds]
+        : [],
   };
 }
 

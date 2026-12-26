@@ -1410,7 +1410,7 @@ describe('Eject Button', () => {
     expect(result.state.phase).toBe('replacement');
     expect(result.state.pendingReplacement).toEqual({
       side: 'player',
-      reason: 'self-switch',
+      reason: 'forced-switch',
     });
 
     const after = applyAction(
@@ -1566,7 +1566,7 @@ describe('Eject Pack', () => {
     expect(eventOf(result.events, 'item-consumed')?.itemId).toBe('eject-pack');
     expect(active(result.state, 'player').statStages.atk).toBe(-1);
     expect(result.state.phase).toBe('replacement');
-    expect(result.state.pendingReplacement?.reason).toBe('self-switch');
+    expect(result.state.pendingReplacement?.reason).toBe('forced-switch');
   });
 
   it('does not activate for Parting Shot or when no switch is available', () => {
@@ -1633,7 +1633,7 @@ describe('Eject Pack', () => {
     expect(started.state.phase).toBe('replacement');
     expect(started.state.pendingReplacement).toEqual({
       side: 'player',
-      reason: 'self-switch',
+      reason: 'forced-switch',
     });
 
     const after = applyAction(

@@ -565,12 +565,7 @@ const EJECT_BUTTON: BattleHandlerImplementation = {
       if (event.move.flags.includes('futuremove')) return;
       const active = context.active(context.side);
       if (active.fainted || active.hp <= 0) return;
-      if (
-        event.flags.forceTargetSwitch ||
-        event.flags.targetSelfSwitchRequested
-      ) {
-        return;
-      }
+      if (event.flags.forceTargetSwitch) return;
       if (!hasUsableBench(context, context.side)) return;
       context.activateItem(
         context.side,
@@ -584,7 +579,7 @@ const EJECT_BUTTON: BattleHandlerImplementation = {
         event.flags.selfSwitchTransfer = false;
         event.flags.selfSwitchVolatileIds = null;
       }
-      context.requestSelfSwitch(context.side);
+      context.requestSwitchOut(context.side);
     },
   },
 };
@@ -606,13 +601,7 @@ const EJECT_PACK: BattleHandlerImplementation = {
       if (active.fainted || active.hp <= 0) return;
       if (context.currentMove !== null) {
         const flags = context.currentMove.flags;
-        if (
-          flags.selfSwitchRequested ||
-          flags.forceTargetSwitch ||
-          flags.targetSelfSwitchRequested
-        ) {
-          return;
-        }
+        if (flags.selfSwitchRequested || flags.forceTargetSwitch) return;
       }
       if (!hasUsableBench(context, context.side)) return;
       context.activateItem(
@@ -620,7 +609,7 @@ const EJECT_PACK: BattleHandlerImplementation = {
         `${context.name(active)}'s ${itemName(context, 'eject-pack')} activated!`,
       );
       context.consumeHeldItem(context.side);
-      context.requestSelfSwitch(context.side);
+      context.requestSwitchOut(context.side);
     },
   },
 };

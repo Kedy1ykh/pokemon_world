@@ -1,11 +1,11 @@
-import type { MoveRecord, TypeId } from '../../../content';
+import type { TypeId } from '../../../content';
 import { formFactsForGender } from '../../forms';
 import { statStageMultiplier } from '../../stages';
 import type { BattleSideId } from '../../types';
 import type { BattleHandlerContext } from '../context';
 import type { MoveImmunityHookEvent } from '../hooks';
 import type { BattleHandlerImplementation } from '../registry';
-import { confuseTarget, failMove } from './move-helpers';
+import { confuseTarget, failMove, moveMakesContact } from './move-helpers';
 import { takeAndEatBerry } from './move-b';
 
 /** M2-05/06/07 remaining move handlers for batch move-a1 (issue #103). */
@@ -20,19 +20,6 @@ function hasTrappingVolatile(
   side: BattleSideId,
 ): boolean {
   return ctx.active(side).volatiles.some((volatile) => volatile.traps === true);
-}
-
-function moveMakesContact(source: {
-  heldItemId: string | null;
-  abilityId: string;
-}, move: MoveRecord | undefined): boolean {
-  if (move === undefined || !move.flags.includes('contact')) return false;
-  if (source.heldItemId === 'protective-pads') return false;
-  if (source.heldItemId === 'punching-glove' && move.flags.includes('punch')) {
-    return false;
-  }
-  if (source.abilityId === 'long-reach') return false;
-  return true;
 }
 
 function restoreFormTypes(ctx: BattleHandlerContext): void {
@@ -92,7 +79,9 @@ function protectMoveImmunity(
   const attackerSide = ctx.currentMove.side;
   if (!isUsable(ctx, attackerSide)) return;
   const attacker = ctx.active(attackerSide);
-  if (!moveMakesContact(attacker, event.move)) return;
+  if (!moveMakesContact(attacker, event.move, ctx.currentMove.modifiers)) {
+    return;
+  }
   ctx.applyStatus(attackerSide, contactStatus, {
     sourceSide: ctx.side,
     sourceMoveId: protectMoveId,
