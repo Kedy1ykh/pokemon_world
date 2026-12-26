@@ -54,6 +54,7 @@ import type {
   CheckAbilityChangeHookEvent,
   CheckEntryHazardHookEvent,
   CheckGroundedHookEvent,
+  CheckHealHookEvent,
   CheckItemUseHookEvent,
   CheckItemHookEvent,
   CheckMoveChoiceHookEvent,
@@ -313,6 +314,7 @@ function buildCombatant(
     consumedItemIds: [],
     oncePerBattleAbilityIds: [],
     moveActions: 0,
+    timesAttacked: 0,
     moveFailedThisTurn: false,
     lastMoveFailed: false,
     lockedMove: null,
@@ -887,6 +889,15 @@ class BattleEngine {
         this.activateAbilityFor(target, message),
       activateItem: (target, message) => this.activateItemFor(target, message),
       grounded: (target) => this.grounded(target),
+      rollAccuracy: () => {
+        const current = this.currentMove;
+        if (current === null) return true;
+        return this.rollMoveAccuracy(
+          this.active(current.side),
+          this.active(current.targetSide),
+          current,
+        );
+      },
       effectiveWeather: () => this.effectiveWeatherKind(),
       typeEffectiveness: (moveType, targetSide) =>
         typeEffectiveness(
@@ -2335,6 +2346,7 @@ class BattleEngine {
       critStage: move.critStage + active.critStage,
       ignoreAccuracy: false,
       ignoreTypeImmunity: false,
+      ignoreSubstitute: false,
       respectTypeImmunity: false,
       defensiveStat: null,
       ignoreScreens: false,
@@ -2529,7 +2541,10 @@ class BattleEngine {
       }
     }
     current.hit = true;
-    if (this.moveBlockedBySubstitute(move, targetSide)) {
+    if (
+      this.moveBlockedBySubstitute(move, targetSide) &&
+      !modifiers.ignoreSubstitute
+    ) {
       if (move.category === 'status') {
         current.flags.failed = true;
         this.emit({
@@ -3174,6 +3189,7 @@ class BattleEngine {
       critStage: move.critStage + source.critStage,
       ignoreAccuracy: true,
       ignoreTypeImmunity: false,
+      ignoreSubstitute: false,
       respectTypeImmunity: false,
       defensiveStat: null,
       ignoreScreens: false,
@@ -3751,6 +3767,7 @@ class BattleEngine {
         category: move.category,
         sourceSide: options.sourceSide,
       };
+      target.timesAttacked += 1;
     }
     this.emit({
       kind: 'damage',
@@ -3841,6 +3858,20 @@ class BattleEngine {
       target.maxHp - target.hp,
     );
     if (actual <= 0) return 0;
+    if (partyIndex === sideState.activeIndex) {
+      const healEvent: CheckHealHookEvent = {
+        hook: 'check-heal',
+        side,
+        target,
+        amount: actual,
+        source: options.source ?? 'other',
+        blocked: false,
+      };
+      this.dispatchCombatantHooks(side, 'check-heal', healEvent, {
+        ability: !this.shouldSuppressAbility(side),
+      });
+      if (healEvent.blocked) return 0;
+    }
     target.hp += actual;
     if (target.hp > 0) target.fainted = false;
     this.emit({
