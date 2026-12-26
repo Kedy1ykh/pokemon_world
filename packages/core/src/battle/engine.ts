@@ -2835,6 +2835,34 @@ class BattleEngine {
         sideEffects: true,
       },
     );
+    // A bespoke move may need to override the target's ability/item immunity
+    // itself (Thousand Arrows ignores Levitate and Air Balloon). The move's
+    // own hook runs after the target's so it can clear that immunity.
+    const moveHandlerEvent: MoveImmunityHookEvent = {
+      hook: 'move-immunity',
+      side: current.side,
+      targetSide: current.targetSide,
+      move: current.move,
+      current,
+      flags: current.flags,
+      immune: defenderEvent.immune,
+      silent: defenderEvent.silent,
+      ...(defenderEvent.miss === undefined
+        ? {}
+        : { miss: defenderEvent.miss }),
+      ...(defenderEvent.message === undefined
+        ? {}
+        : { message: defenderEvent.message }),
+    };
+    this.runCurrentMoveHandler('move-immunity', moveHandlerEvent);
+    defenderEvent.immune = moveHandlerEvent.immune;
+    defenderEvent.silent = moveHandlerEvent.silent;
+    if (moveHandlerEvent.miss !== undefined) {
+      defenderEvent.miss = moveHandlerEvent.miss;
+    }
+    if (moveHandlerEvent.message !== undefined) {
+      defenderEvent.message = moveHandlerEvent.message;
+    }
     return defenderEvent;
   }
 
@@ -3291,9 +3319,17 @@ class BattleEngine {
       }
       case 'stat-stage': {
         const targetForStage = moveTargetsSelf(move) ? side : targetSide;
+        const target = this.active(targetForStage);
+        const before = { ...target.statStages };
         this.changeStagesOn(targetForStage, effect.boosts, {
           sourceSide: side,
         });
+        const changed = BATTLE_STAT_KEYS.some(
+          (stat) =>
+            effect.boosts[stat] !== undefined &&
+            target.statStages[stat] !== before[stat],
+        );
+        if (!changed) current.flags.failed = true;
         return;
       }
       case 'heal': {
