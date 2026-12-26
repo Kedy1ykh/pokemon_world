@@ -1,17 +1,29 @@
 import { useState, type ReactElement } from 'react';
 import {
   selectBagView,
+  selectMoveLearnTargets,
   selectPartyView,
   type BagItemView,
   type BagCategoryId,
 } from '@pokeworld/application';
 import { MenuFrame } from './menu-frame';
-import { ItemIcon } from './menu-parts';
+import { ConfirmItemUse, ItemIcon, MoveLearnPrompt } from './menu-parts';
 import { UI_STRINGS, menuReasonText } from './strings';
 import type { MenuScreenProps } from './types';
 
 type Tray =
   | { readonly kind: 'use'; readonly itemId: string }
+  | {
+      readonly kind: 'confirm';
+      readonly itemId: string;
+      readonly instanceId: string;
+    }
+  | {
+      readonly kind: 'learn';
+      readonly itemId: string;
+      readonly instanceId: string;
+      readonly moveId: string;
+    }
   | { readonly kind: 'give'; readonly itemId: string }
   | { readonly kind: 'toss'; readonly itemId: string; readonly quantity: number }
   | null;
@@ -38,8 +50,27 @@ function BagRow({
   readonly game: MenuScreenProps['game'];
 }): ReactElement {
   const strings = UI_STRINGS.menus.bag;
+  const fieldStrings = UI_STRINGS.menus.fieldUse;
   const party = selectPartyView(state, game, menu);
   const mine = tray !== null && tray.itemId === item.itemId ? tray : null;
+  const tmTargets =
+    item.tmMoveId === null
+      ? null
+      : selectMoveLearnTargets(state, game, menu, item.tmMoveId, 'tm');
+  const targetMon =
+    mine !== null && (mine.kind === 'confirm' || mine.kind === 'learn')
+      ? party?.slots.find((mon) => mon.instanceId === mine.instanceId)
+      : undefined;
+  const learnTarget =
+    mine !== null && mine.kind === 'learn'
+      ? selectMoveLearnTargets(state, game, menu, mine.moveId, 'tm').find(
+          (target) => target.instanceId === mine.instanceId,
+        )
+      : undefined;
+  const learnMoveName =
+    mine !== null && mine.kind === 'learn'
+      ? game?.progression.moves[mine.moveId]?.name ?? mine.moveId
+      : '';
   return (
     <li className="pw-bag-item" data-item-id={item.itemId}>
       <div className="pw-bag-item-head">
@@ -99,7 +130,47 @@ function BagRow({
       {mine !== null && mine.kind === 'use' && (
         <div className="pw-tray" aria-label={strings.useTargetHeading(item.name)}>
           <h3>{strings.useTargetHeading(item.name)}</h3>
-          {party === null || party.slots.length === 0 ? (
+          {tmTargets !== null ? (
+            tmTargets.length === 0 ? (
+              <p className="pw-hint">{strings.noTargets}</p>
+            ) : (
+              <ul>
+                {tmTargets.map((target) => (
+                  <li key={target.instanceId}>
+                    <button
+                      type="button"
+                      disabled={!target.canLearn}
+                      aria-describedby={
+                        target.canLearn
+                          ? undefined
+                          : `pw-tm-${item.itemId}-${target.instanceId}-reason`
+                      }
+                      onClick={() =>
+                        setTray({
+                          kind: 'learn',
+                          itemId: item.itemId,
+                          instanceId: target.instanceId,
+                          moveId: item.tmMoveId!,
+                        })
+                      }
+                    >
+                      {target.name}
+                    </button>
+                    {!target.canLearn && target.reason !== null && (
+                      <p
+                        id={`pw-tm-${item.itemId}-${target.instanceId}-reason`}
+                        className="pw-hint"
+                      >
+                        {target.reason === 'cannot-learn'
+                          ? fieldStrings.cannotLearn
+                          : fieldStrings.alreadyKnown}
+                      </p>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )
+          ) : party === null || party.slots.length === 0 ? (
             <p className="pw-hint">{strings.noTargets}</p>
           ) : (
             <ul>
@@ -108,12 +179,20 @@ function BagRow({
                   <button
                     type="button"
                     onClick={() => {
-                      dispatch({
-                        type: 'item.use',
-                        itemId: item.itemId,
-                        instanceId: mon.instanceId,
-                      });
-                      setTray(null);
+                      if (item.confirmUse) {
+                        setTray({
+                          kind: 'confirm',
+                          itemId: item.itemId,
+                          instanceId: mon.instanceId,
+                        });
+                      } else {
+                        dispatch({
+                          type: 'item.use',
+                          itemId: item.itemId,
+                          instanceId: mon.instanceId,
+                        });
+                        setTray(null);
+                      }
                     }}
                   >
                     {mon.name}
@@ -127,6 +206,39 @@ function BagRow({
           </button>
         </div>
       )}
+      {mine !== null && mine.kind === 'confirm' && targetMon !== undefined && (
+        <ConfirmItemUse
+          itemName={item.name}
+          targetName={targetMon.name}
+          onConfirm={() => {
+            dispatch({
+              type: 'item.use',
+              itemId: item.itemId,
+              instanceId: mine.instanceId,
+            });
+            setTray(null);
+          }}
+          onCancel={() => setTray({ kind: 'use', itemId: item.itemId })}
+        />
+      )}
+      {mine !== null &&
+        mine.kind === 'learn' &&
+        targetMon !== undefined && (
+          <MoveLearnPrompt
+            moveName={learnMoveName}
+            knownMoves={learnTarget?.knownMoves ?? targetMon.moves}
+            onLearn={(forgetMoveId) => {
+              dispatch({
+                type: 'item.use',
+                itemId: item.itemId,
+                instanceId: mine.instanceId,
+                ...(forgetMoveId === undefined ? {} : { forgetMoveId }),
+              });
+              setTray(null);
+            }}
+            onDecline={() => setTray({ kind: 'use', itemId: item.itemId })}
+          />
+        )}
       {mine !== null && mine.kind === 'give' && (
         <div className="pw-tray" aria-label={strings.giveTargetHeading(item.name)}>
           <h3>{strings.giveTargetHeading(item.name)}</h3>
@@ -201,6 +313,7 @@ function BagRow({
                 type: 'item.toss',
                 itemId: item.itemId,
                 quantity: mine.quantity,
+                pocket: item.pocket,
               });
               setTray(null);
             }}
@@ -228,6 +341,7 @@ export function BagScreen({
     'medicine',
     'balls',
     'items',
+    'tms',
     'key-items',
   ];
   return (
@@ -240,9 +354,6 @@ export function BagScreen({
         <p className="pw-hint">{UI_STRINGS.menus.future.body}</p>
       ) : (
         <>
-          {view.tmsHidden && (
-            <p className="pw-hint">{UI_STRINGS.menus.bag.tmsHiddenNote}</p>
-          )}
           {categories.map((category) => {
             const group = view.categories.find((entry) => entry.id === category);
             if (group === undefined) return null;

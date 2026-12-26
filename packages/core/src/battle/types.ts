@@ -70,6 +70,8 @@ export interface VolatileCondition {
   id: string;
   /** Move handler that owns persistent hook behavior for this condition. */
   handlerId?: string;
+  /** Handler family that owns the condition; defaults to a move handler. */
+  handlerKind?: HandlerKind;
   turnsRemaining?: number;
   /** Small numeric payload (substitute HP, toxic counter, ...). */
   data?: number;
@@ -118,6 +120,19 @@ export interface CombatantDisplay {
   nickname?: string;
 }
 
+/**
+ * Original combatant values stashed while Transform/Imposter is active. The
+ * engine restores them when the combatant leaves the field or the battle ends.
+ */
+export interface TransformSnapshot {
+  readonly abilityId: string;
+  readonly types: TypeId[];
+  readonly stats: BattleStats;
+  readonly statStages: BattleStatStages;
+  readonly moves: BattleMoveState[];
+  readonly weightKg: number;
+}
+
 export interface BattleMoveState {
   moveId: string;
   pp: number;
@@ -161,6 +176,8 @@ export interface Combatant {
   hurtThisTurn: boolean;
   /** True once this combatant's stat stages increased during the current turn. */
   statsRaisedThisTurn: boolean;
+  /** True once this combatant's stat stages decreased during the current turn. */
+  statsLoweredThisTurn: boolean;
   /** True during the turn this combatant switched in. */
   newlySwitched: boolean;
   /** Last opposing damaging move that hit this combatant this turn. */
@@ -192,6 +209,13 @@ export interface Combatant {
   weightKg: number;
   /** Display identity used by Illusion/Transform; mechanics never read it. */
   display: CombatantDisplay | null;
+  /** Original values while Transform/Imposter is active. */
+  transform?: TransformSnapshot;
+  /**
+   * Set by Emergency Exit-style effects when the holder must switch out at
+   * the next boundary (for example after residual damage).
+   */
+  switchOutRequested?: boolean;
 }
 
 export interface BattleSideState {
@@ -227,6 +251,8 @@ export interface BattleFieldState {
   fieldEffects: BattleFieldEffect[];
   /** Remaining turns of Trick Room; 0 when inactive. */
   trickRoomTurns: number;
+  /** Remaining turns of Wonder Room; 0 when inactive. */
+  wonderRoomTurns: number;
   /** Remaining turns of Gravity; 0 when inactive. */
   gravityTurns: number;
 }

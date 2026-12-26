@@ -48,6 +48,17 @@ export interface ProgressionFormFacts {
   readonly variantFlag: boolean;
   /** The persisted base form when this is a battle-only form. */
   readonly battleBaseFormKey: string | null;
+  /**
+   * Items that can switch the current form, from the form's design switch
+   * rule. Empty, or absent, when the form cannot be switched by an item.
+   */
+  readonly switchItemIds?: readonly string[];
+  /**
+   * Items that obtain this form through a form-change action, from the form's
+   * design acquisition. Default forms have none because they are not obtained
+   * by a form-change action.
+   */
+  readonly formChangeItemIds?: readonly string[];
 }
 
 export interface ProgressionMoveFacts {

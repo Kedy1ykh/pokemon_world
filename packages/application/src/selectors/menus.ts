@@ -1,8 +1,12 @@
 import {
   PARTY_LIMIT,
+  canLearnMoveByMachine,
   calculateInstanceStats,
   fieldItemEffect,
+  formChangeOptions,
   hasFieldItemEffect,
+  moveReminderMoveIds,
+  type BagPocketId,
   type GameContent,
   type InstanceStats,
   type PokemonInstance,
@@ -147,6 +151,12 @@ export interface MenuMoveView {
   readonly currentPp: number;
 }
 
+export interface MenuFormChangeView {
+  readonly itemId: string;
+  readonly formKey: string;
+  readonly label: string;
+}
+
 export interface MenuMonView {
   readonly instanceId: string;
   readonly name: string;
@@ -166,6 +176,8 @@ export interface MenuMonView {
   readonly moves: readonly MenuMoveView[];
   readonly stats: InstanceStats['stats'] | null;
   readonly spriteUrl: string | null;
+  /** Forms reachable from this mon with the owned form-change items. */
+  readonly formChanges: readonly MenuFormChangeView[];
 }
 
 export interface PartyView {
@@ -177,8 +189,13 @@ function monView(
   instance: PokemonInstance,
   game: GameContent,
   menu: MenuCatalog | undefined,
+  ownedItemIds: readonly string[] = [],
 ): MenuMonView {
   const content = game.progression;
+  const formChangeItems =
+    instance.heldItemId === null
+      ? ownedItemIds
+      : [...ownedItemIds, instance.heldItemId];
   const form = content.forms[instance.formKey];
   const species = content.species[instance.speciesId];
   let stats: InstanceStats['stats'] | null = null;
@@ -228,7 +245,22 @@ function monView(
     }),
     stats,
     spriteUrl: menu?.sprites[instance.formKey] ?? null,
+    formChanges: formChangeOptions(content, instance, formChangeItems).map(
+      (option) => ({
+        itemId: option.itemId,
+        formKey: option.formKey,
+        label: option.label,
+      }),
+    ),
   };
+}
+
+function ownedBagItemIds(save: AppState['save']): string[] {
+  if (save === null) return [];
+  return [
+    ...save.bag.items.map((stack) => stack.itemId),
+    ...save.bag.keyItems.map((stack) => stack.itemId),
+  ];
 }
 
 export function selectPartyView(
@@ -238,13 +270,21 @@ export function selectPartyView(
 ): PartyView | null {
   if (state.save === null || game === undefined) return null;
   const instances = state.save.party.instances;
+  const ownedItemIds = ownedBagItemIds(state.save);
   return {
-    slots: instances.map((instance) => monView(instance, game, menu)),
+    slots: instances.map((instance) =>
+      monView(instance, game, menu, ownedItemIds),
+    ),
     emptySlots: Math.max(0, PARTY_LIMIT - instances.length),
   };
 }
 
-export type BagCategoryId = 'medicine' | 'balls' | 'items' | 'key-items';
+export type BagCategoryId =
+  | 'medicine'
+  | 'balls'
+  | 'items'
+  | 'tms'
+  | 'key-items';
 
 /** Why an item action is unavailable; the UI maps it to catalog text. */
 export type BagItemDisabledReason =
@@ -260,6 +300,7 @@ export interface BagItemView {
   readonly name: string;
   readonly quantity: number;
   readonly category: BagCategoryId;
+  readonly pocket: BagPocketId;
   readonly canUse: boolean;
   readonly useReason: BagItemDisabledReason | null;
   readonly canGive: boolean;
@@ -268,6 +309,10 @@ export interface BagItemView {
   readonly tossReason: BagItemDisabledReason | null;
   /** Ether/Max Ether pick a move target and are used from the Party screen. */
   readonly requiresMoveTarget: boolean;
+  /** The one move a TM teaches, or null for every other item. */
+  readonly tmMoveId: string | null;
+  /** Moves, mints, and ability/level items confirm before they are used. */
+  readonly confirmUse: boolean;
 }
 
 export interface BagCategoryView {
@@ -277,6 +322,7 @@ export interface BagCategoryView {
 
 export interface BagView {
   readonly categories: readonly BagCategoryView[];
+  /** Kept for callers from M1; the TM pocket is now a real visible pocket. */
   readonly tmsHidden: boolean;
 }
 
@@ -287,14 +333,15 @@ function classifyItem(
   const info = menu?.items[itemId];
   if (info?.ball === true) return 'balls';
   if (info?.holdable === true) return 'items';
+  if (info?.tm === true || itemId.startsWith('tm-')) return 'tms';
   if (hasFieldItemEffect(itemId)) return 'medicine';
   return 'items';
 }
 
 /**
- * The Bag's M1 pockets: medicine, balls, items, and key items. TMs are not
- * offered in the slice and evolution/form/mint/ability use stays M2, so those
- * items land in `items` with every action explaining why it is unavailable.
+ * The Bag's pockets: medicine, balls, items, TMs, and key items. The TM
+ * catalogue is a real reusable pocket; the remaining unavailable items still
+ * land in `items` with every action explaining why it is unavailable.
  */
 export function selectBagView(
   state: AppState,
@@ -306,6 +353,7 @@ export function selectBagView(
     quantity: number,
     category: BagCategoryId,
     keyItem: boolean,
+    pocket: BagPocketId,
   ): BagItemView => {
     const info = menu?.items[itemId];
     const hasEffect = hasFieldItemEffect(itemId);
@@ -314,6 +362,15 @@ export function selectBagView(
       effect !== null &&
       effect.kind === 'restore-pp' &&
       effect.scope === 'one';
+    const tmMoveId =
+      effect !== null && effect.kind === 'teach-move' ? effect.moveId : null;
+    const confirmUse =
+      effect !== null &&
+      (effect.kind === 'teach-move' ||
+        effect.kind === 'change-nature' ||
+        effect.kind === 'ability-capsule' ||
+        effect.kind === 'ability-patch' ||
+        effect.kind === 'rare-candy');
     const holdable = info?.holdable === true;
     const isBall = info?.ball === true;
     const canUse = !keyItem && hasEffect && !requiresMoveTarget;
@@ -339,6 +396,7 @@ export function selectBagView(
       name: info?.name ?? itemId,
       quantity,
       category,
+      pocket,
       canUse,
       useReason,
       canGive,
@@ -346,23 +404,31 @@ export function selectBagView(
       canToss: !keyItem,
       tossReason: keyItem ? 'key-item' : null,
       requiresMoveTarget,
+      tmMoveId,
+      confirmUse,
     };
   };
   const byCategory: Record<BagCategoryId, BagItemView[]> = {
     medicine: [],
     balls: [],
     items: [],
+    tms: [],
     'key-items': [],
   };
   for (const stack of state.save.bag.items) {
     const category = classifyItem(stack.itemId, menu);
     byCategory[category].push(
-      make(stack.itemId, stack.quantity, category, false),
+      make(stack.itemId, stack.quantity, category, false, 'items'),
+    );
+  }
+  for (const stack of state.save.bag.tms) {
+    byCategory.tms.push(
+      make(stack.itemId, stack.quantity, 'tms', false, 'tms'),
     );
   }
   for (const stack of state.save.bag.keyItems) {
     byCategory['key-items'].push(
-      make(stack.itemId, stack.quantity, 'key-items', true),
+      make(stack.itemId, stack.quantity, 'key-items', true, 'keyItems'),
     );
   }
   return {
@@ -370,10 +436,90 @@ export function selectBagView(
       { id: 'medicine', items: byCategory.medicine },
       { id: 'balls', items: byCategory.balls },
       { id: 'items', items: byCategory.items },
+      { id: 'tms', items: byCategory.tms },
       { id: 'key-items', items: byCategory['key-items'] },
     ],
-    tmsHidden: state.save.bag.tms.length > 0,
+    tmsHidden: false,
   };
+}
+
+export type MoveLearnSource = 'tm' | 'reminder';
+export type MoveLearnTargetBlock = 'cannot-learn' | 'already-known';
+
+/** One party target as the shared move-learning prompt presents it. */
+export interface MoveLearnTargetView {
+  readonly instanceId: string;
+  readonly name: string;
+  readonly canLearn: boolean;
+  readonly reason: MoveLearnTargetBlock | null;
+  readonly knownMoves: readonly MenuMoveView[];
+}
+
+/**
+ * Party targets with current-form legality for a TM or Move Reminder move.
+ * The UI only offers enabled targets; the core item rules still enforce the
+ * same legality when the command resolves.
+ */
+export function selectMoveLearnTargets(
+  state: AppState,
+  game: GameContent | undefined,
+  menu: MenuCatalog | undefined,
+  moveId: string,
+  source: MoveLearnSource,
+): readonly MoveLearnTargetView[] {
+  if (state.save === null || game === undefined) return [];
+  return state.save.party.instances.map((instance) => {
+    const view = monView(instance, game, menu);
+    const legal =
+      source === 'tm'
+        ? canLearnMoveByMachine(game.progression, instance, moveId)
+        : moveReminderMoveIds(game.progression, instance).includes(moveId);
+    const known = instance.moves.some((slot) => slot.moveId === moveId);
+    const reason: MoveLearnTargetBlock | null = known
+      ? 'already-known'
+      : !legal
+        ? 'cannot-learn'
+        : null;
+    return {
+      instanceId: instance.id,
+      name: view.name,
+      canLearn: reason === null,
+      reason,
+      knownMoves: view.moves,
+    };
+  });
+}
+
+/** One non-machine current-form learnset move offered by the Move Reminder. */
+export interface MoveReminderMoveView {
+  readonly moveId: string;
+  readonly name: string;
+  readonly type: string;
+  readonly known: boolean;
+}
+
+export function selectMoveReminderMoves(
+  state: AppState,
+  game: GameContent | undefined,
+  instanceId: string,
+): readonly MoveReminderMoveView[] {
+  if (state.save === null || game === undefined) return [];
+  const instance = state.save.party.instances.find(
+    (candidate) => candidate.id === instanceId,
+  );
+  if (instance === undefined) return [];
+  return moveReminderMoveIds(game.progression, instance).flatMap((moveId) => {
+    const move = game.progression.moves[moveId];
+    if (move === undefined) return [];
+    return [
+      {
+        moveId,
+        name: move.name,
+        type: move.type,
+        known: instance.moves.some((slot) => slot.moveId === moveId),
+      },
+    ];
+  });
 }
 
 export interface StorageBoxView {
@@ -394,14 +540,17 @@ export function selectStorageView(
   menu?: MenuCatalog,
 ): StorageView | null {
   if (state.save === null || game === undefined) return null;
+  const ownedItemIds = ownedBagItemIds(state.save);
   return {
     party: state.save.party.instances.map((instance) =>
-      monView(instance, game, menu),
+      monView(instance, game, menu, ownedItemIds),
     ),
     boxes: state.save.boxes.boxes.map((box) => ({
       id: box.id,
       name: box.name,
-      instances: box.instances.map((instance) => monView(instance, game, menu)),
+      instances: box.instances.map((instance) =>
+        monView(instance, game, menu, ownedItemIds),
+      ),
     })),
     partyFull: state.save.party.instances.length >= PARTY_LIMIT,
   };

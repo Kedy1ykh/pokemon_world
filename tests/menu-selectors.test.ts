@@ -164,13 +164,13 @@ describe('pause and save availability', () => {
 });
 
 describe('Bag view model', () => {
-  it('splits the items pocket into content-driven medicine, balls, and items and hides TMs', () => {
+  it('splits the Bag into content-driven medicine, balls, items, TMs, and key items', () => {
     const view = selectBagView(overworldState(), menu)!;
-    expect(view.tmsHidden).toBe(true);
     expect(view.categories.map((category) => category.id)).toEqual([
       'medicine',
       'balls',
       'items',
+      'tms',
       'key-items',
     ]);
     const categoryOf = (itemId: string) =>
@@ -182,6 +182,7 @@ describe('Bag view model', () => {
     expect(categoryOf('x-attack')).toBe('items');
     expect(categoryOf('leftovers')).toBe('items');
     expect(categoryOf('pokedex')).toBe('key-items');
+    expect(categoryOf('tm-test')).toBe('tms');
     const key = view.categories
       .flatMap((category) => category.items)
       .find((item) => item.itemId === 'pokedex')!;

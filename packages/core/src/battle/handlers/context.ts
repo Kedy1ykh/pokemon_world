@@ -187,6 +187,12 @@ export interface BattleHandlerContext {
     },
   ): void;
   forceTargetSwitch(): void;
+  /**
+   * Requests that `side` leave the field. During a move this becomes the
+   * move's self-switch or forced-target-switch; after residual damage it is
+   * resolved at the next turn boundary.
+   */
+  requestSwitchOut(side: BattleSideId): void;
   suppressTargetAbility(): void;
 
   /** Locks the active combatant into a multi-turn move for future turns. */
@@ -194,7 +200,12 @@ export interface BattleHandlerContext {
   /** Ends a multi-turn move lock early. */
   clearMoveLock(): void;
   /** Runs the secondary-effect gates and rolls `chance` percent. */
-  trySecondary(chance: number): boolean;
+  trySecondary(
+    chance: number,
+    options?: { selfTargeted?: boolean },
+  ): boolean;
+  /** Effective priority for a side's move, including all modifiers. */
+  movePriority(side: BattleSideId, moveId: string): number;
   /**
    * Resolves a delayed move hit as if sourced by a specific combatant,
    * without PP, move-use narration, accuracy, or immunity checks.
@@ -211,8 +222,8 @@ export interface BattleHandlerContext {
   grounded(side: BattleSideId): boolean;
   /**
    * Rolls the current move's accuracy again through the engine's normal
-   * accuracy pipeline. Multi-accuracy moves (Population Bomb) use it for
-   * every hit after the first.
+   * accuracy pipeline. Multi-accuracy moves (Triple Kick, Triple Axel,
+   * Population Bomb) use it for every hit after the first.
    */
   rollAccuracy(): boolean;
   /**
@@ -222,7 +233,7 @@ export interface BattleHandlerContext {
   effectiveWeather(): BattleWeather | null;
   typeEffectiveness(moveType: TypeId, targetSide: BattleSideId): number;
   effectiveSpeed(side: BattleSideId): number;
-  /** Weight after ability/item modifiers (Light Metal, ...). */
+  /** Weight after ability and item modifiers such as Heavy Metal. */
   effectiveWeight(side: BattleSideId): number;
   /** True when the active combatant has this ability and it is not suppressed. */
   hasAbility(side: BattleSideId, abilityId: string): boolean;
