@@ -323,7 +323,7 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
         const healed = ctx.applyHeal(
           ctx.side,
           Math.max(1, Math.floor(active.maxHp / 16)),
-          { source: 'other' },
+          { source: 'other', effectId: 'aquaring' },
         );
         if (healed > 0) {
           ctx.message(
@@ -810,6 +810,10 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
           failMove(ctx);
           return;
         }
+        if (!ctx.canChangeAbility(targetSide, user.abilityId)) {
+          failMove(ctx);
+          return;
+        }
         target.abilityId = user.abilityId;
         ctx.message(
           `${ctx.name(target)} acquired ${ctx.content.abilities[user.abilityId]?.name ?? user.abilityId}!`,
@@ -913,7 +917,7 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
     handlerId: 'growth',
     hooks: {
       'move-effect': (ctx) => {
-        const boost = ctx.state.field.weather?.kind === 'sun' ? 2 : 1;
+        const boost = ctx.effectiveWeather() === 'sun' ? 2 : 1;
         ctx.changeStages(
           ctx.side,
           { atk: boost, spa: boost },
@@ -1149,9 +1153,13 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
           ctx.removeVolatile(ctx.side, 'partially-trapped');
           return;
         }
+        if (sourceSide === undefined) {
+          ctx.removeVolatile(ctx.side, 'partially-trapped');
+          return;
+        }
         const damaged = ctx.applyDamage(
           ctx.side,
-          Math.max(1, Math.floor(active.maxHp / 8)),
+          ctx.partialTrapDamage(ctx.side, sourceSide),
           { source: 'other', sourceSide },
         );
         if (damaged > 0) {
@@ -1439,11 +1447,14 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
         const targetSide = ctx.opponent(ctx.side);
         const target = ctx.active(targetSide);
         const itemId = target.heldItemId;
-        if (itemId !== null) {
+        // Showdown's TakeItem call passes the holder as both sides for Knock
+        // Off, so only the holder's species can protect the item here.
+        const canTake = itemId !== null && ctx.canTakeItem(targetSide, targetSide);
+        if (itemId !== null && canTake) {
           event.modifiers.power = Math.floor(65 * 1.5);
         }
         ctx.dealMoveDamage();
-        if (itemId === null) return;
+        if (itemId === null || !canTake) return;
         const itemName = ctx.content.items[itemId]?.name ?? itemId;
         target.heldItemId = null;
         ctx.emit({ kind: 'item-consumed', side: targetSide, itemId });
@@ -1547,7 +1558,7 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
     hooks: {
       'move-start': (ctx, event) => {
         event.flags.hasSecondary = true;
-        const weather = ctx.state.field.weather?.kind;
+        const weather = ctx.effectiveWeather();
         if (weather === 'rain') {
           event.modifiers.ignoreAccuracy = true;
         } else if (weather === 'sun') {
@@ -1662,6 +1673,7 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
         const target = ctx.active(targetSide);
         if (user.heldItemId !== null) return;
         if (target.heldItemId === null) return;
+        if (!ctx.canTakeItem(targetSide, ctx.side)) return;
         if (!isUsable(ctx, ctx.side)) return;
         const itemId = target.heldItemId;
         target.heldItemId = null;
