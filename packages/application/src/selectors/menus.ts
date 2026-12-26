@@ -2,6 +2,7 @@ import {
   PARTY_LIMIT,
   calculateInstanceStats,
   fieldItemEffect,
+  formChangeOptions,
   hasFieldItemEffect,
   type GameContent,
   type InstanceStats,
@@ -147,6 +148,12 @@ export interface MenuMoveView {
   readonly currentPp: number;
 }
 
+export interface MenuFormChangeView {
+  readonly itemId: string;
+  readonly formKey: string;
+  readonly label: string;
+}
+
 export interface MenuMonView {
   readonly instanceId: string;
   readonly name: string;
@@ -166,6 +173,8 @@ export interface MenuMonView {
   readonly moves: readonly MenuMoveView[];
   readonly stats: InstanceStats['stats'] | null;
   readonly spriteUrl: string | null;
+  /** Forms reachable from this mon with the owned form-change items. */
+  readonly formChanges: readonly MenuFormChangeView[];
 }
 
 export interface PartyView {
@@ -177,8 +186,13 @@ function monView(
   instance: PokemonInstance,
   game: GameContent,
   menu: MenuCatalog | undefined,
+  ownedItemIds: readonly string[] = [],
 ): MenuMonView {
   const content = game.progression;
+  const formChangeItems =
+    instance.heldItemId === null
+      ? ownedItemIds
+      : [...ownedItemIds, instance.heldItemId];
   const form = content.forms[instance.formKey];
   const species = content.species[instance.speciesId];
   let stats: InstanceStats['stats'] | null = null;
@@ -228,7 +242,22 @@ function monView(
     }),
     stats,
     spriteUrl: menu?.sprites[instance.formKey] ?? null,
+    formChanges: formChangeOptions(content, instance, formChangeItems).map(
+      (option) => ({
+        itemId: option.itemId,
+        formKey: option.formKey,
+        label: option.label,
+      }),
+    ),
   };
+}
+
+function ownedBagItemIds(save: AppState['save']): string[] {
+  if (save === null) return [];
+  return [
+    ...save.bag.items.map((stack) => stack.itemId),
+    ...save.bag.keyItems.map((stack) => stack.itemId),
+  ];
 }
 
 export function selectPartyView(
@@ -238,8 +267,11 @@ export function selectPartyView(
 ): PartyView | null {
   if (state.save === null || game === undefined) return null;
   const instances = state.save.party.instances;
+  const ownedItemIds = ownedBagItemIds(state.save);
   return {
-    slots: instances.map((instance) => monView(instance, game, menu)),
+    slots: instances.map((instance) =>
+      monView(instance, game, menu, ownedItemIds),
+    ),
     emptySlots: Math.max(0, PARTY_LIMIT - instances.length),
   };
 }
@@ -394,14 +426,17 @@ export function selectStorageView(
   menu?: MenuCatalog,
 ): StorageView | null {
   if (state.save === null || game === undefined) return null;
+  const ownedItemIds = ownedBagItemIds(state.save);
   return {
     party: state.save.party.instances.map((instance) =>
-      monView(instance, game, menu),
+      monView(instance, game, menu, ownedItemIds),
     ),
     boxes: state.save.boxes.boxes.map((box) => ({
       id: box.id,
       name: box.name,
-      instances: box.instances.map((instance) => monView(instance, game, menu)),
+      instances: box.instances.map((instance) =>
+        monView(instance, game, menu, ownedItemIds),
+      ),
     })),
     partyFull: state.save.party.instances.length >= PARTY_LIMIT,
   };

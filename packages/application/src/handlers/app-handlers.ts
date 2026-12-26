@@ -1547,10 +1547,11 @@ export function handleAppCommand(
       if (context.game === undefined) {
         return menuFailure(state, 'error.menu-unavailable');
       }
-      const target =
-        command.moveId === undefined
-          ? { instanceId: command.instanceId }
-          : { instanceId: command.instanceId, moveId: command.moveId };
+      const target = {
+        instanceId: command.instanceId,
+        ...(command.moveId === undefined ? {} : { moveId: command.moveId }),
+        ...(command.formKey === undefined ? {} : { formKey: command.formKey }),
+      };
       let result: ReturnType<typeof useItemOnParty>;
       try {
         result = useItemOnParty(
@@ -1563,8 +1564,16 @@ export function handleAppCommand(
         return menuFailure(state, 'error.item-use-failed');
       }
       if (!result.ok) return menuFailure(state, 'error.item-use-failed');
+      const before = findInstance(state.save!, command.instanceId);
+      const after = findInstance(result.snapshot, command.instanceId);
+      const notice =
+        before !== null &&
+        after !== null &&
+        before.formKey !== after.formKey
+          ? 'notice.form-changed'
+          : 'notice.item-used';
       return {
-        state: withMenuSnapshot(state, result.snapshot, 'notice.item-used'),
+        state: withMenuSnapshot(state, result.snapshot, notice),
         effects: [],
       };
     }
