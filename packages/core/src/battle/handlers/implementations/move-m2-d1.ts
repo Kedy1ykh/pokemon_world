@@ -25,6 +25,15 @@ function moveName(ctx: BattleHandlerContext, moveId: string): string {
   return ctx.content.moves[moveId]?.name ?? moveId;
 }
 
+/** Snore and Sleep Talk are usable while asleep or by Comatose. */
+function isAsleepForMoves(
+  ctx: BattleHandlerContext,
+  side: BattleSideId,
+): boolean {
+  const active = ctx.active(side);
+  return active.status === 'slp' || active.abilityId === 'comatose';
+}
+
 function flinchTarget(
   ctx: BattleHandlerContext,
   targetSide: BattleSideId,
@@ -82,12 +91,16 @@ function beginProtection(ctx: BattleHandlerContext, moveId: string): boolean {
 function protectBlocksMove(
   ctx: BattleHandlerContext,
   event: MoveImmunityHookEvent,
+  blockStatus = true,
 ): boolean {
   if (ctx.currentMove === null || ctx.currentMove.targetSide !== ctx.side) {
     return false;
   }
   if (event.miss === true || event.immune) return false;
   if (ctx.getVolatile(ctx.side, 'protect') === undefined) return false;
+  if (!blockStatus && ctx.currentMove.move.category === 'status') {
+    return false;
+  }
   if (!event.move.flags.includes('protect')) return false;
   event.miss = true;
   event.message = `${ctx.name(ctx.active(ctx.side))} protected itself!`;
@@ -111,7 +124,9 @@ export const BATTLE_MOVE_HANDLERS_M2_D1: readonly BattleHandlerImplementation[] 
           beginProtection(ctx, 'silk-trap');
         },
         'move-immunity': (ctx, event) => {
-          if (!protectBlocksMove(ctx, event)) return;
+          // Silk Trap only protects from damaging moves (Showdown passes
+          // blockStatus=false); status moves go through.
+          if (!protectBlocksMove(ctx, event, false)) return;
           const attackerSide = ctx.opponent(ctx.side);
           if (!isUsable(ctx, attackerSide)) return;
           if (!moveMakesContact(ctx, attackerSide, event.move)) return;
@@ -207,13 +222,13 @@ export const BATTLE_MOVE_HANDLERS_M2_D1: readonly BattleHandlerImplementation[] 
       hooks: {
         'move-start': (ctx, event) => {
           event.flags.sleepUsable = true;
-          if (ctx.active(ctx.side).status !== 'slp') {
+          if (!isAsleepForMoves(ctx, ctx.side)) {
             event.modifiers.fail = true;
           }
         },
         'move-effect': (ctx) => {
           const user = ctx.active(ctx.side);
-          if (user.status !== 'slp') {
+          if (!isAsleepForMoves(ctx, ctx.side)) {
             failMove(ctx);
             return;
           }
@@ -355,12 +370,12 @@ export const BATTLE_MOVE_HANDLERS_M2_D1: readonly BattleHandlerImplementation[] 
         'move-start': (ctx, event) => {
           event.flags.sleepUsable = true;
           event.flags.hasSecondary = true;
-          if (ctx.active(ctx.side).status !== 'slp') {
+          if (!isAsleepForMoves(ctx, ctx.side)) {
             event.modifiers.fail = true;
           }
         },
         'move-effect': (ctx) => {
-          if (ctx.active(ctx.side).status !== 'slp') {
+          if (!isAsleepForMoves(ctx, ctx.side)) {
             failMove(ctx);
             return;
           }

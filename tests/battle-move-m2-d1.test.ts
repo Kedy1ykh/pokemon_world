@@ -196,6 +196,26 @@ describe('M2 move handlers batch D1 — protection and utility', () => {
     ).toEqual([]);
   });
 
+  it('silk-trap lets status moves through while spiky-shield blocks them', () => {
+    const content = buildContent();
+    const silkState = startBattle(
+      content,
+      [combatant('player-1', 'test-normal', ['silk-trap'])],
+      [combatant('opponent-1', 'test-normal', ['toxic'])],
+    );
+    const silk = takeTurn(silkState, content, 'silk-trap', 'toxic');
+    expect(activeOf(silk.state, 'player').status).toBe('tox');
+
+    const spikyState = startBattle(
+      content,
+      [combatant('player-1', 'test-normal', ['spiky-shield'])],
+      [combatant('opponent-1', 'test-normal', ['toxic'])],
+    );
+    const spiky = takeTurn(spikyState, content, 'spiky-shield', 'toxic');
+    expect(activeOf(spiky.state, 'player').status).toBeNull();
+    expect(allMessages(spiky)).toContain('Test Normal protected itself!');
+  });
+
   it('sketch copies the target last move into the Sketch slot', () => {
     const content = buildContent();
     const state = startBattle(
