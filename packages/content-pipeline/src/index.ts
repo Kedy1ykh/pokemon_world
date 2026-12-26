@@ -28,6 +28,7 @@ export {
 export {
   runProductionValidation,
   runProductionCoverage,
+  runProductionHandlerCoverage,
   runProductionContentBuild,
   type ProductionContentOptions,
 } from './production/content';
@@ -46,6 +47,7 @@ export { runProductionImport, type ProductionImportResult } from './production/i
 export {
   productionReport,
   type FetchReport,
+  type HandlerCoverageReport,
   type ProductionCounts,
   type ProductionReport,
   type SliceCoverageReport,
@@ -55,4 +57,17 @@ export {
   type SliceCoverageInput,
   type SliceCoverageResult,
 } from './production/sliceCoverage';
+export {
+  deriveHandlerCoverage,
+  HANDLER_COVERAGE_SCHEMA_VERSION,
+  HANDLER_COVERAGE_SCOPES,
+  type DeclarativeMoveBehavior,
+  type HandlerCoverage,
+  type HandlerCoverageCounts,
+  type HandlerCoverageEntry,
+  type HandlerCoverageInput,
+  type HandlerCoverageResult,
+  type HandlerCoverageScope,
+  type HandlerScopeCoverage,
+} from './production/handlerCoverage';
 export type { FamilyRecords } from './production/familyRecords';

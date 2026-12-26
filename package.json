@@ -13,6 +13,8 @@
     "arch:check": "tsx tools/arch-check.ts",
     "validate": "tsx packages/content-pipeline/src/cli.ts validate --m1-gate",
     "validate:m1-gate": "tsx packages/content-pipeline/src/cli.ts validate --m1-gate",
+    "validate:m2-gate": "tsx packages/content-pipeline/src/cli.ts validate --m2-gate",
+    "coverage:handlers": "tsx packages/content-pipeline/src/cli.ts coverage-handlers",
     "slice:coverage": "tsx packages/content-pipeline/src/cli.ts coverage-slice",
     "test": "vitest run",
     "data:fetch": "tsx packages/content-pipeline/src/cli.ts fetch",

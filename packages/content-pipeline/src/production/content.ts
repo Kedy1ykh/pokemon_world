@@ -101,6 +101,7 @@ import { validateEvolutionFacts } from './evolutions';
 import { compareRejections, rejectionCounts } from './rejections';
 import {
   productionReport,
+  type HandlerCoverageReport,
   type ProductionCounts,
   type ProductionReport,
   type SliceCoverageReport,
@@ -180,6 +181,7 @@ import {
 import { loadGymsContent, validateGymBindings } from './gyms';
 import { validateM1GatePin, validateStarterFacts } from './starters';
 import { deriveSliceCoverage } from './sliceCoverage';
+import { deriveHandlerCoverage, type HandlerCoverage } from './handlerCoverage';
 import {
   buildUniquenessFamilies,
   validateUniquenessFacts,
@@ -406,6 +408,7 @@ interface LoadedProductionContent {
   designLimits: LimitsDesignFile | null;
   designSlice: SliceDesignFile | null;
   sliceCoverage: SliceCoverage | null;
+  handlerCoverage: HandlerCoverage | null;
 }
 
 interface BundlePlan {
@@ -3771,6 +3774,21 @@ function loadProductionContent(
   const issues: ValidationIssue[] = [];
   const counts: ProductionCounts = {};
   const families = new Map<string, FamilyRecords>();
+  const m1GateRequested = options.m1Gate === true;
+  const m2GateRequested = options.m2Gate === true;
+  if (m1GateRequested && m2GateRequested) {
+    issues.push(
+      validationIssue(
+        'GATE-MODE-CONFLICT',
+        'cli.gate',
+        'The M1 gate and the cumulative M2 gate cannot run in the same invocation.',
+        'one gate mode',
+        'm1 and m2',
+      ),
+    );
+  }
+  const m1Gate = m1GateRequested && !m2GateRequested;
+  const m2Gate = m2GateRequested && !m1GateRequested;
 
   const lock = loadJsonFile({
     filePath: path.join(contentDir, UPSTREAM_LOCK_FILE),
@@ -3943,7 +3961,7 @@ function loadProductionContent(
   );
   validateM1GatePin(designM1Gate, designStarters, issues);
   if (
-    (options.m1Gate === true || options.m2Gate === true) &&
+    (m1Gate || m2Gate) &&
     designM1Gate === null &&
     !existsSync(path.join(contentDir, 'design/m1-gate.json'))
   ) {
@@ -4117,7 +4135,7 @@ function loadProductionContent(
     handlerRegistry:
       options.handlerRegistry ?? PRODUCTION_QUEST_HANDLER_REGISTRY,
     references:
-      options.m1Gate === true
+      m1Gate
         ? { ...questReferences, requireHandoff: true }
         : questReferences,
     expectations: options.expectations,
@@ -4151,13 +4169,14 @@ function loadProductionContent(
     families.set(familyId, family);
   }
 
+  const battleUseItemIds = new Set(
+    (designItems?.records ?? [])
+      .filter((entry) => entry.battleUse === true)
+      .map((entry) => entry.id),
+  );
+
   let sliceCoverage: SliceCoverage | null = null;
   if (designSlice !== null) {
-    const battleUseItemIds = new Set(
-      (designItems?.records ?? [])
-        .filter((entry) => entry.battleUse === true)
-        .map((entry) => entry.id),
-    );
     const result = deriveSliceCoverage({
       families,
       sliceDesign: designSlice,
@@ -4175,7 +4194,10 @@ function loadProductionContent(
       handlerImplementationRegistry:
         options.handlerImplementationRegistry ?? HANDLER_IMPLEMENTATION_REGISTRY,
       battleUseItemIds,
-      gate: options.m1Gate === true,
+      // The cumulative M2 gate keeps the slice-root contract but replaces the
+      // M1 staging rule with full in-scope handler coverage below.
+      gate: m1Gate || m2Gate,
+      handlerGate: m1Gate,
     });
     issues.push(...result.issues);
     sliceCoverage = result.coverage;
@@ -4198,6 +4220,46 @@ function loadProductionContent(
     counts.slicePendingRoots = sliceCounts.pendingRoots;
   }
 
+  if (m2Gate) {
+    const selection = designStarters?.selection ?? null;
+    if (selection === null || selection.kind !== 'all') {
+      issues.push(
+        validationIssue(
+          'M2-STARTER-SELECTION',
+          'design/starters.json.selection',
+          'The cumulative M2 gate requires the full-pool starter selection.',
+          { kind: 'all' },
+          selection,
+        ),
+      );
+    }
+  }
+
+  const handlerCoverageResult = deriveHandlerCoverage({
+    families,
+    battleUseItemIds,
+    handlerRegistry: HANDLER_REGISTRY,
+    handlerImplementationRegistry:
+      options.handlerImplementationRegistry ?? HANDLER_IMPLEMENTATION_REGISTRY,
+    gate: m2Gate,
+  });
+  if (m2Gate) issues.push(...handlerCoverageResult.issues);
+  const handlerCoverage = handlerCoverageResult.coverage;
+  const handlerCounts = handlerCoverage.counts;
+  counts.moveHandlers = handlerCounts.moveHandlers;
+  counts.declarativeMoves = handlerCounts.declarativeMoves;
+  counts.abilityHandlers = handlerCounts.abilityHandlers;
+  counts.inertAbilities = handlerCounts.inertAbilities;
+  counts.heldItemHandlers = handlerCounts.heldItemHandlers;
+  counts.ballHandlers = handlerCounts.ballHandlers;
+  counts.battleUseItems = handlerCounts.battleUseItems;
+  counts.handlersInScope = handlerCounts.handlersInScope;
+  counts.handlersDeclared = handlerCounts.handlersDeclared;
+  counts.handlersImplemented = handlerCounts.handlersImplemented;
+  counts.handlersUndeclared = handlerCounts.handlersUndeclared;
+  counts.handlersUnimplemented = handlerCounts.handlersUnimplemented;
+  counts.declaredUnimplemented = handlerCounts.declaredUnimplemented;
+
   validateServiceBindings(families, issues);
   validateGymBindings(families, issues);
 
@@ -4218,6 +4280,7 @@ function loadProductionContent(
     designLimits,
     designSlice,
     sliceCoverage,
+    handlerCoverage,
   };
 }
 
@@ -4862,6 +4925,30 @@ export async function runProductionCoverage(
     scope: 'slice-coverage',
     issues: base.issues,
     coverage: loaded.sliceCoverage,
+    counts: loaded.counts,
+  };
+}
+
+/**
+ * Report-only full in-scope handler coverage. Gaps live in `coverage`, and
+ * `validate --m2-gate` is the blocking gate that turns the same gaps into
+ * issues.
+ */
+export async function runProductionHandlerCoverage(
+  contentDirInput: string,
+  options: ProductionContentOptions = {},
+): Promise<HandlerCoverageReport> {
+  const loaded = loadProductionContent(contentDirInput, {
+    ...options,
+    m1Gate: false,
+    m2Gate: false,
+  });
+  const base = buildValidationReport(loaded.issues);
+  return {
+    ok: base.ok,
+    scope: 'handler-coverage',
+    issues: base.issues,
+    coverage: loaded.handlerCoverage,
     counts: loaded.counts,
   };
 }

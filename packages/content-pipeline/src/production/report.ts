@@ -4,6 +4,7 @@ import {
   type ValidationIssue,
   type ValidationReport,
 } from '@pokeworld/core';
+import type { HandlerCoverage } from './handlerCoverage';
 
 export interface ProductionCounts {
   types?: number;
@@ -80,6 +81,19 @@ export interface ProductionCounts {
   sliceHandlersUndeclared?: number;
   sliceHandlersUnimplemented?: number;
   slicePendingRoots?: number;
+  moveHandlers?: number;
+  declarativeMoves?: number;
+  abilityHandlers?: number;
+  inertAbilities?: number;
+  heldItemHandlers?: number;
+  ballHandlers?: number;
+  battleUseItems?: number;
+  handlersInScope?: number;
+  handlersDeclared?: number;
+  handlersImplemented?: number;
+  handlersUndeclared?: number;
+  handlersUnimplemented?: number;
+  declaredUnimplemented?: number;
   assets?: number;
   maps?: number;
   shops?: number;
@@ -97,6 +111,12 @@ export interface ProductionReport extends ValidationReport {
 export interface SliceCoverageReport extends ValidationReport {
   scope: 'slice-coverage';
   coverage: SliceCoverage | null;
+  counts: ProductionCounts;
+}
+
+export interface HandlerCoverageReport extends ValidationReport {
+  scope: 'handler-coverage';
+  coverage: HandlerCoverage | null;
   counts: ProductionCounts;
 }
 
