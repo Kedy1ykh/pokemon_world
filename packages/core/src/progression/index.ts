@@ -11,8 +11,19 @@ export {
   type InstanceStats,
 } from './stats';
 export {
+  changeInstanceForm,
+  formChangeItemIds,
+  formChangeOptions,
+  formChangeTargetsForItem,
+  isFormChangeItem,
+  type FormChangeFailure,
+  type FormChangeOption,
+  type FormChangeResult,
+} from './form-change';
+export {
   defaultMoveSlotsForLevel,
   forgetMove,
+  formLearnsetAllowsMove,
   instanceDisplayName,
   learnsetForInstance,
   moveDisplayName,

@@ -510,7 +510,7 @@ export function computeItemEvolutionOffers(
   return offer === null ? [] : [offer];
 }
 
-function selectEvolvedAbility(
+export function selectFormAbility(
   instance: PokemonInstance,
   source: ProgressionContent['forms'][string],
   target: ProgressionContent['forms'][string],
@@ -568,7 +568,7 @@ export function evolveInstance(
     ...instance,
     speciesId: targetForm.speciesId,
     formKey: targetForm.key,
-    abilityId: selectEvolvedAbility(instance, sourceForm, targetForm),
+    abilityId: selectFormAbility(instance, sourceForm, targetForm),
     moves: instance.moves.map((move) => ({ ...move })),
     evolutionCounters: { ...instance.evolutionCounters },
   };

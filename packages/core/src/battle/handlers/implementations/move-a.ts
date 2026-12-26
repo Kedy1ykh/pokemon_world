@@ -447,6 +447,8 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
               'disable',
               'encore',
               'foresight',
+              'lockon',
+              'magic-powder',
               'smack-down',
               'syrup-bomb',
               'torment',

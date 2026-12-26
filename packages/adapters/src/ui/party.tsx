@@ -12,6 +12,7 @@ import type { MenuScreenProps } from './types';
 type Tray =
   | { readonly kind: 'use'; readonly instanceId: string }
   | { readonly kind: 'give'; readonly instanceId: string }
+  | { readonly kind: 'form'; readonly instanceId: string }
   | {
       readonly kind: 'forget';
       readonly instanceId: string;
@@ -104,6 +105,16 @@ function PartyMon({
             }
           >
             {strings.evolve}
+          </button>
+        )}
+        {view.formChanges.length > 0 && (
+          <button
+            type="button"
+            onClick={() =>
+              setTray({ kind: 'form', instanceId: view.instanceId })
+            }
+          >
+            {strings.changeForm}
           </button>
         )}
         <button
@@ -224,6 +235,37 @@ function PartyMon({
               ))}
             </ul>
           )}
+          <button type="button" onClick={() => setTray(null)}>
+            {strings.closeTray}
+          </button>
+        </div>
+      )}
+      {mine !== null && mine.kind === 'form' && (
+        <div
+          className="pw-tray"
+          aria-label={strings.changeFormTrayHeading(view.name)}
+        >
+          <h3>{strings.changeFormTrayHeading(view.name)}</h3>
+          <ul>
+            {view.formChanges.map((change) => (
+              <li key={change.formKey}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    dispatch({
+                      type: 'item.use',
+                      itemId: change.itemId,
+                      instanceId: view.instanceId,
+                      formKey: change.formKey,
+                    });
+                    setTray(null);
+                  }}
+                >
+                  {strings.changeFormTo(change.label)}
+                </button>
+              </li>
+            ))}
+          </ul>
           <button type="button" onClick={() => setTray(null)}>
             {strings.closeTray}
           </button>

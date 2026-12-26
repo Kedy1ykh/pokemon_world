@@ -8,6 +8,7 @@ import {
   saveSnapshotBodyV2Schema,
   type SaveSnapshot,
 } from '../save/snapshot';
+import { changeInstanceForm, isFormChangeItem } from './form-change';
 import {
   findInstance,
   findInstanceLocation,
@@ -158,7 +159,8 @@ export type ItemUseFailure =
   | 'not-fainted'
   | 'no-effect'
   | 'move-required'
-  | 'move-not-found';
+  | 'move-not-found'
+  | 'form-target-required';
 
 export type ItemUseResult =
   | { readonly ok: true; readonly snapshot: SaveSnapshot }
@@ -167,6 +169,8 @@ export type ItemUseResult =
 export interface ItemUseTarget {
   readonly instanceId: string;
   readonly moveId?: string;
+  /** Target form for a reusable form-change item. */
+  readonly formKey?: string;
 }
 
 function withSnapshot(
@@ -368,6 +372,36 @@ export function useItemOnParty(
   const progression = 'progression' in content ? content.progression : content;
   const game =
     options.game ?? ('save' in content ? content : undefined);
+  if (isFormChangeItem(progression, itemId)) {
+    const location = findInstanceLocation(snapshot, target.instanceId);
+    if (location === null) return { ok: false, reason: 'target-not-found' };
+    if (location.area !== 'party') {
+      return { ok: false, reason: 'target-not-in-party' };
+    }
+    const changed = changeInstanceForm(
+      snapshot,
+      target.instanceId,
+      itemId,
+      target.formKey,
+      progression,
+    );
+    if (!changed.ok) {
+      switch (changed.reason) {
+        case 'instance-not-found':
+          return { ok: false, reason: 'target-not-found' };
+        case 'item-not-owned':
+          return { ok: false, reason: 'item-not-found' };
+        case 'form-target-required':
+          return { ok: false, reason: 'form-target-required' };
+        case 'item-not-form-change':
+          return { ok: false, reason: 'item-not-usable' };
+        case 'form-target-not-reachable':
+        case 'dex-record-missing':
+          return { ok: false, reason: 'no-effect' };
+      }
+    }
+    return { ok: true, snapshot: changed.snapshot };
+  }
   if (totalInPocket(snapshot.bag.items, itemId) < 1) {
     return { ok: false, reason: 'item-not-found' };
   }
