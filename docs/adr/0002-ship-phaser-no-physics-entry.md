@@ -73,6 +73,18 @@ bundle, but the marker guard still catches a return to the full entry after
 other size work. `tests/size-check.test.ts` covers the guard. It is a guard
 for this M1 decision, not a substitute for the budget.
 
+### M2 build-flag update
+
+M2's app-shell size work adds two `define` entries to
+`apps/web/vite.config.ts`: `'typeof FEATURE_SOUND': 'false'` and
+`'typeof WEBGL_DEBUG': 'false'`. Both shipped Phaser games already set
+`audio: { noAudio: true }`, and the WebGL debug bridge is never enabled in
+production; stating Phaser's production build flags explicitly lets the
+bundler remove that dead code. The Spector stub above remains as the
+resolution fallback, the no-physics alias is unchanged, and the marker guard
+still runs. Deleting the defines or the stub would only re-introduce dead
+weight or a module-resolution failure.
+
 ## Consequences
 
 - The app shell measures **561,849 / 614,400 gzip bytes**: 76,702 bytes below
