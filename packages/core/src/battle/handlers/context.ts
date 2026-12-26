@@ -194,7 +194,10 @@ export interface BattleHandlerContext {
   /** Ends a multi-turn move lock early. */
   clearMoveLock(): void;
   /** Runs the secondary-effect gates and rolls `chance` percent. */
-  trySecondary(chance: number): boolean;
+  trySecondary(
+    chance: number,
+    options?: { selfTargeted?: boolean },
+  ): boolean;
   /**
    * Resolves a delayed move hit as if sourced by a specific combatant,
    * without PP, move-use narration, accuracy, or immunity checks.
@@ -216,4 +219,6 @@ export interface BattleHandlerContext {
   effectiveWeather(): BattleWeather | null;
   typeEffectiveness(moveType: TypeId, targetSide: BattleSideId): number;
   effectiveSpeed(side: BattleSideId): number;
+  /** Weight after item/ability weight modifiers such as Float Stone. */
+  effectiveWeight(side: BattleSideId): number;
 }

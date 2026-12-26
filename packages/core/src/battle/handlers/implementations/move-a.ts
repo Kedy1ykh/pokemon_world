@@ -194,7 +194,7 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
     handlerId: 'grass-knot',
     hooks: {
       'move-effect': (ctx, event) => {
-        const weight = ctx.active(ctx.opponent(ctx.side)).weightKg;
+        const weight = ctx.effectiveWeight(ctx.opponent(ctx.side));
         event.modifiers.power =
           weight >= 200
             ? 120
@@ -1702,7 +1702,7 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
       },
       'move-effect': (ctx) => {
         ctx.dealMoveDamage();
-        if (!ctx.trySecondary(50)) return;
+        if (!ctx.trySecondary(50, { selfTargeted: true })) return;
         ctx.changeStages(ctx.side, { def: 2 }, { sourceSide: ctx.side });
       },
     },

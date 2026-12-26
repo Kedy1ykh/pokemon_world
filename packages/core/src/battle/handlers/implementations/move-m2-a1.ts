@@ -195,7 +195,7 @@ export const BATTLE_MOVE_HANDLERS_M2_A1: readonly BattleHandlerImplementation[] 
       'move-effect': (ctx) => {
         ctx.dealMoveDamage();
         if (ctx.currentMove?.hitSubstitute === true) return;
-        if (!ctx.trySecondary(100)) return;
+        if (!ctx.trySecondary(100, { selfTargeted: true })) return;
         ctx.changeStages(ctx.side, { spe: 1 }, { sourceSide: ctx.side });
       },
     },

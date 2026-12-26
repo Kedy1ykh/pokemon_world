@@ -73,6 +73,7 @@ import type {
   ModifyPriorityHookEvent,
   ModifySecondaryChanceHookEvent,
   ModifySpeedHookEvent,
+  ModifyWeightHookEvent,
   ModifyTrapDamageHookEvent,
   MoveEffectHookEvent,
   MoveImmunityHookEvent,
@@ -896,6 +897,7 @@ class BattleEngine {
         ),
       effectiveSpeed: (target) =>
         this.effectiveSpeed(target, this.state.field.trickRoomTurns > 0),
+      effectiveWeight: (target) => this.effectiveWeight(target),
       setMoveLock: (moveId, turnsRemaining) => {
         this.active(side).lockedMove = {
           moveId,
@@ -905,7 +907,8 @@ class BattleEngine {
       clearMoveLock: () => {
         this.active(side).lockedMove = null;
       },
-      trySecondary: (chance) => this.trySecondaryRoll(side, chance),
+      trySecondary: (chance, options) =>
+        this.trySecondaryRoll(side, chance, options?.selfTargeted === true),
       resolveDelayedMoveDamage: (
         sourceSide,
         sourceInstanceId,
@@ -1242,6 +1245,9 @@ class BattleEngine {
       return;
     }
     this.performSwitchIn('player', action.partyIndex);
+    // A switch-in trigger (Intimidate, Sticky Web, ...) may itself ask the
+    // incoming holder to switch out (Eject Pack). Preserve that new request.
+    if (this.state.pendingReplacement !== pending) return;
     this.state.pendingReplacement = null;
     if (this.state.pendingTurn !== null) {
       this.state.phase = 'active';
@@ -1789,6 +1795,9 @@ class BattleEngine {
     if (this.state.outcome !== null) return;
     for (;;) {
       if (this.state.outcome !== null) return;
+      // A switch-in trigger may have queued a player replacement (Eject
+      // Pack); leave the phase and pending replacement for the caller.
+      if (this.state.pendingReplacement !== null) return;
       if (!hasUsablePokemon(this.state, 'opponent')) {
         this.finishBattleByFaint();
         return;
@@ -2076,6 +2085,9 @@ class BattleEngine {
     }
     this.applyEntryHazards(side);
     if (!isCombatantUsable(incoming)) return;
+    // An entry-hazard trigger (Sticky Web + Eject Pack) may have switched the
+    // incoming Pokémon straight back out; do not narrate it as active.
+    if (this.active(side) !== incoming) return;
     const switchInEvent: BattleHookEvent = {
       hook: 'switch-in',
       side,
@@ -3466,7 +3478,15 @@ class BattleEngine {
     if (current.flags.suppressSecondary) return;
     const target = this.active(current.targetSide);
     if (!isCombatantUsable(target)) return;
-    if (!this.trySecondaryRoll(current.side, secondary.chance)) return;
+    if (
+      !this.trySecondaryRoll(
+        current.side,
+        secondary.chance,
+        secondary.selfBoosts !== undefined,
+      )
+    ) {
+      return;
+    }
     if (secondary.status !== undefined) {
       this.applyStatusTo(current.targetSide, secondary.status, {
         sourceSide: current.side,
@@ -3492,7 +3512,11 @@ class BattleEngine {
    * blockers) and rolls the final percentage. Applicability of the effect is
    * left to the caller.
    */
-  private trySecondaryRoll(side: BattleSideId, chance: number): boolean {
+  private trySecondaryRoll(
+    side: BattleSideId,
+    chance: number,
+    selfTargeted = false,
+  ): boolean {
     const current = this.currentMove;
     if (current === null) return false;
     if (current.flags.suppressSecondary) return false;
@@ -3514,6 +3538,7 @@ class BattleEngine {
       move: current.move,
       current,
       flags: current.flags,
+      selfTargeted,
       blocked: false,
     };
     this.dispatchCombatantHooks(targetSide, 'block-secondary', blockEvent, {
@@ -3593,6 +3618,9 @@ class BattleEngine {
         flags.selfSwitchTransfer,
         flags.selfSwitchVolatileIds,
       );
+    }
+    if (flags.targetSelfSwitchRequested) {
+      this.triggerSelfSwitch(current.targetSide, false);
     }
     if (flags.forceTargetSwitch) {
       this.triggerForcedSwitch(current.targetSide);
@@ -4447,6 +4475,18 @@ class BattleEngine {
     return Math.max(0, Math.floor(event.speed));
   }
 
+  private effectiveWeight(side: BattleSideId): number {
+    const active = this.active(side);
+    const event: ModifyWeightHookEvent = {
+      hook: 'modify-weight',
+      side,
+      combatant: active,
+      weightKg: active.weightKg,
+    };
+    this.dispatchCombatantHooks(side, 'modify-weight', event);
+    return Math.max(0, event.weightKg);
+  }
+
   private effectiveMovePriority(
     side: BattleSideId,
     move: MoveRecord,
@@ -4619,7 +4659,7 @@ class BattleEngine {
         status: target.status,
         gender: target.gender,
         types: target.types,
-        weightKg: target.weightKg,
+        weightKg: this.effectiveWeight('opponent'),
         baseSpeed:
           this.content.forms[target.formKey]?.baseStats.spe ??
           target.stats.spe,
@@ -4796,16 +4836,26 @@ class BattleEngine {
       transferVolatileIds?: readonly string[];
     },
   ): void {
-    if (this.currentMove === null) return;
-    if (side !== this.currentMove.side) return;
-    this.currentMove.flags.selfSwitchRequested = true;
-    if (options?.transferVolatileIds !== undefined) {
-      this.currentMove.flags.selfSwitchTransfer = true;
-      this.currentMove.flags.selfSwitchVolatileIds = [
-        ...options.transferVolatileIds,
-      ];
-    } else if (options?.transfer === true) {
-      this.currentMove.flags.selfSwitchTransfer = true;
+    if (this.currentMove === null) {
+      // An item reaction outside a move (Intimidate, Sticky Web) switches
+      // immediately; this is how Eject Pack leaves the field.
+      this.triggerSelfSwitch(side, false);
+      return;
+    }
+    if (side === this.currentMove.side) {
+      this.currentMove.flags.selfSwitchRequested = true;
+      if (options?.transferVolatileIds !== undefined) {
+        this.currentMove.flags.selfSwitchTransfer = true;
+        this.currentMove.flags.selfSwitchVolatileIds = [
+          ...options.transferVolatileIds,
+        ];
+      } else if (options?.transfer === true) {
+        this.currentMove.flags.selfSwitchTransfer = true;
+      }
+      return;
+    }
+    if (side === this.currentMove.targetSide) {
+      this.currentMove.flags.targetSelfSwitchRequested = true;
     }
   }
 

@@ -41,6 +41,7 @@ export const BATTLE_HOOK_NAMES = [
   'modify-accuracy',
   'modify-crit',
   'modify-speed',
+  'modify-weight',
   'modify-priority',
   'move-immunity',
   'before-damage',
@@ -133,6 +134,8 @@ export interface MoveExecutionFlags {
   calledOtherMove: boolean;
   /** Aura Break reverses any aura bonus for this move. */
   auraBroken: boolean;
+  /** Item asked for the move's target side to switch out (Eject Button). */
+  targetSelfSwitchRequested: boolean;
 }
 
 export function createMoveExecutionFlags(): MoveExecutionFlags {
@@ -153,6 +156,7 @@ export function createMoveExecutionFlags(): MoveExecutionFlags {
     missed: false,
     calledOtherMove: false,
     auraBroken: false,
+    targetSelfSwitchRequested: false,
   };
 }
 
@@ -374,6 +378,17 @@ export interface ModifyPriorityHookEvent {
   priority: number;
 }
 
+/**
+ * The holder's effective weight. Float Stone halves it; weight-reading moves
+ * and the Heavy Ball catch modifier read this instead of `weightKg`.
+ */
+export interface ModifyWeightHookEvent {
+  readonly hook: 'modify-weight';
+  readonly side: BattleSideId;
+  readonly combatant: Combatant;
+  weightKg: number;
+}
+
 export interface MoveImmunityHookEvent extends MoveHookBase {
   readonly hook: 'move-immunity';
   readonly flags: MoveExecutionFlags;
@@ -489,6 +504,8 @@ export interface ModifySecondaryChanceHookEvent extends MoveHookBase {
 export interface BlockSecondaryHookEvent extends MoveHookBase {
   readonly hook: 'block-secondary';
   readonly flags: MoveExecutionFlags;
+  /** The secondary effect targets the move's user, not the opponent. */
+  readonly selfTargeted: boolean;
   blocked: boolean;
 }
 
@@ -708,6 +725,7 @@ export type BattleHookEvent =
   | ModifyAccuracyHookEvent
   | ModifyCritHookEvent
   | ModifySpeedHookEvent
+  | ModifyWeightHookEvent
   | ModifyPriorityHookEvent
   | MoveImmunityHookEvent
   | BeforeDamageHookEvent
