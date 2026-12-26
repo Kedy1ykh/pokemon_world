@@ -777,4 +777,18 @@ describe('world catalog presentation content', () => {
     expect(world.assetColors['env:hearthplain-props']).toBe('#6b8f4b');
     expect(world.assetColors['env:hearthplain-buildings']).toBe('#9a6a4f');
   });
+
+  it('resolves T0 environment sheets only when the composition root supplies URLs', async () => {
+    expect(world.art).toBeUndefined();
+    const withArt = await loadWorldCatalog(session, {
+      resolveAssetUrl: (file) => file,
+    });
+    expect(
+      withArt.art?.environmentUrls['env:hearthplain-tileset'],
+    ).toBe('art/t0/env/hearthplain-tileset.png');
+    expect(
+      withArt.art?.environmentUrls['env:hearthplain-buildings'],
+    ).toBe('art/t0/env/hearthplain-buildings.png');
+    expect(withArt.art?.environmentUrls['sprite:player']).toBeUndefined();
+  });
 });

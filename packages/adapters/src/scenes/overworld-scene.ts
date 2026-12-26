@@ -17,6 +17,11 @@ export const OVERWORLD_SCENE_KEY = 'overworld';
 /** Pixel-art world scale: a 16px tile renders at 32px. */
 export const OVERWORLD_PIXEL_SCALE = 2;
 
+export interface OverworldSceneArt {
+  /** Resolved T0 environment sheet URLs keyed by manifest asset id. */
+  readonly environmentUrls: Readonly<Record<string, string>>;
+}
+
 export interface OverworldSceneState {
   readonly map: RuntimeMapRecord;
   readonly player: MapPlayerPosition;
@@ -35,6 +40,8 @@ export interface OverworldSceneState {
   readonly uniqueSpawns?: readonly ActiveUniqueSpawn[];
   /** Content-authored fallback fill colours keyed by environment asset id. */
   readonly assetColors?: Readonly<Record<string, string>>;
+  /** Resolved environment art; absent keeps the colour-block fallback. */
+  readonly art?: OverworldSceneArt;
 }
 
 /**
@@ -49,6 +56,7 @@ export interface OverworldSceneSnapshot {
   readonly weather: string | null;
   readonly prompt: string | null;
   readonly renderedTiles: number;
+  readonly renderedArtTiles: number;
   readonly renderedObjects: number;
   readonly renderedLights: number;
   readonly renderedSpawns: number;
@@ -74,6 +82,45 @@ const TILE_PALETTE: Readonly<Record<string, number>> = {
   rail: 0x707070,
 };
 const DEFAULT_TILE_COLOR = 0x777777;
+
+/** T0 environment tiles are authored as 32 px cells, like the scaled world. */
+const ART_TILESET_CELL = 32;
+const TILESET_TEXTURE_PREFIX = 'tileset:';
+const T0_TILESET_COLUMNS = 8;
+
+function tileFrame(row: number, column: number): number {
+  return row * T0_TILESET_COLUMNS + column;
+}
+
+/**
+ * Tile-vocabulary to T0 tileset cell. Cells follow the art pack's 8x8
+ * row-major sheet (grass-0, path, water, cobble, fences, walls, overlays).
+ * A type without a cell keeps the existing flat-colour fallback.
+ */
+const TILE_ART_FRAME: Readonly<Record<string, number>> = {
+  grass: tileFrame(0, 0),
+  path: tileFrame(1, 4),
+  plaza: tileFrame(3, 1),
+  water: tileFrame(2, 0),
+  bridge: tileFrame(5, 5),
+  floor: tileFrame(3, 1),
+  wall: tileFrame(6, 7),
+  door: tileFrame(7, 3),
+  lane: tileFrame(3, 3),
+  flowers: tileFrame(0, 3),
+  stone: tileFrame(3, 0),
+  counter: tileFrame(7, 0),
+  shelf: tileFrame(7, 0),
+  leaf: tileFrame(4, 1),
+  rail: tileFrame(5, 0),
+};
+
+/** Transparent atlas cells need an opaque base from the same sheet. */
+const TILE_ART_BASE: Readonly<Record<string, string>> = {
+  bridge: 'water',
+  door: 'floor',
+  rail: 'grass',
+};
 
 const PHASE_TINT: Readonly<
   Record<TimePhase, { readonly color: number; readonly alpha: number }>
@@ -138,6 +185,10 @@ function tileLookup(map: RuntimeMapRecord): Map<number, RuntimeMapTile> {
   return lookup;
 }
 
+function tilesetTextureKey(assetId: string): string {
+  return `${TILESET_TEXTURE_PREFIX}${assetId}`;
+}
+
 const DEFAULT_PROP_COLOR = 0x808080;
 
 function propColor(
@@ -180,10 +231,14 @@ export class OverworldScene extends Scene {
   private spawnDrawn: Array<{ destroy(): void }> = [];
   private renderedSpawnKey = '';
   private renderedTiles = 0;
+  private renderedArtTiles = 0;
   private renderedObjects = 0;
   private renderedLights = 0;
   private renderedSpawns = 0;
   private ySorted = true;
+  private artLoadStarted = false;
+  private readonly artLoadKeys = new Set<string>();
+  private readonly artLoadAttempted = new Set<string>();
 
   constructor() {
     super({ key: OVERWORLD_SCENE_KEY });
@@ -203,6 +258,7 @@ export class OverworldScene extends Scene {
   applyState(state: OverworldSceneState): void {
     this.pending = state;
     if (!this.ready) return;
+    this.ensureArtTextures(state);
     const flagsKey = [...(state.flags ?? [])].sort().join('|');
     if (this.renderedMap !== state.map || this.renderedFlagsKey !== flagsKey) {
       this.clearWorld();
@@ -230,6 +286,7 @@ export class OverworldScene extends Scene {
       weather: state?.weather ?? null,
       prompt: state?.prompt ?? null,
       renderedTiles: this.renderedTiles,
+      renderedArtTiles: this.renderedArtTiles,
       renderedObjects: this.renderedObjects,
       renderedLights: this.renderedLights,
       renderedSpawns: this.renderedSpawns,
@@ -248,6 +305,7 @@ export class OverworldScene extends Scene {
     this.renderedPhase = null;
     this.renderedWeather = null;
     this.renderedTiles = 0;
+    this.renderedArtTiles = 0;
     this.renderedObjects = 0;
     this.renderedLights = 0;
     this.renderedSpawns = 0;
@@ -259,6 +317,48 @@ export class OverworldScene extends Scene {
     this.spawnDrawn = [];
     this.renderedSpawnKey = '';
     this.renderedSpawns = 0;
+  }
+
+  /**
+   * Load the map tileset artwork once. The first draw may start with the
+   * colour fallback; when the sheet lands the world is rebuilt in place.
+   */
+  private ensureArtTextures(state: OverworldSceneState): void {
+    const urls = state.art?.environmentUrls;
+    if (urls === undefined) return;
+    let queued = false;
+    for (const tileset of state.map.tilesets) {
+      const url = urls[tileset.assetId];
+      if (url === undefined) continue;
+      const key = tilesetTextureKey(tileset.assetId);
+      if (
+        this.textures.exists(key) ||
+        this.artLoadKeys.has(key) ||
+        this.artLoadAttempted.has(key)
+      ) {
+        continue;
+      }
+      this.artLoadAttempted.add(key);
+      this.artLoadKeys.add(key);
+      this.load.spritesheet(key, url, {
+        frameWidth: ART_TILESET_CELL,
+        frameHeight: ART_TILESET_CELL,
+      });
+      queued = true;
+    }
+    if (!queued) return;
+    if (!this.artLoadStarted) {
+      this.artLoadStarted = true;
+      this.load.once('complete', () => {
+        this.artLoadStarted = false;
+        this.artLoadKeys.clear();
+        if (!this.ready || this.rendered === null) return;
+        this.renderedMap = null;
+        this.renderedFlagsKey = '';
+        this.applyState(this.rendered);
+      });
+    }
+    if (!this.load.isLoading()) this.load.start();
   }
 
   /**
@@ -322,6 +422,7 @@ export class OverworldScene extends Scene {
     lookup: ReadonlyMap<number, RuntimeMapTile>,
     layer: 'ground' | 'detail' | 'overhead',
     depth: number,
+    artKey: string | null = null,
   ): Phaser.GameObjects.Graphics {
     const graphics = this.add.graphics().setDepth(depth);
     const size = map.tileWidth * OVERWORLD_PIXEL_SCALE;
@@ -343,10 +444,43 @@ export class OverworldScene extends Scene {
         graphics.fillStyle(0x000000, 0.08);
         graphics.fillRect(x, y + size - 2, size, 2);
       }
+      if (layer === 'ground' && artKey !== null) {
+        const type = tile?.type ?? '';
+        const frames: number[] = [];
+        const baseType = TILE_ART_BASE[type];
+        if (baseType !== undefined) {
+          const baseFrame = TILE_ART_FRAME[baseType];
+          if (baseFrame !== undefined) frames.push(baseFrame);
+        }
+        const frame = TILE_ART_FRAME[type];
+        if (frame !== undefined) frames.push(frame);
+        for (const artFrame of frames) {
+          this.worldDrawn.push(
+            this.add
+              .image(x + size / 2, y + size / 2, artKey, artFrame)
+              .setDisplaySize(size, size)
+              .setDepth(depth + 0.1),
+          );
+          this.renderedArtTiles += 1;
+        }
+      }
       this.renderedTiles += 1;
     }
     this.worldDrawn.push(graphics);
     return graphics;
+  }
+
+  private tilesetArtKey(
+    map: RuntimeMapRecord,
+    art: OverworldSceneArt | undefined,
+  ): string | null {
+    if (art === undefined) return null;
+    for (const tileset of map.tilesets) {
+      if (art.environmentUrls[tileset.assetId] === undefined) continue;
+      const key = tilesetTextureKey(tileset.assetId);
+      if (this.textures.exists(key)) return key;
+    }
+    return null;
   }
 
   private buildWorld(state: OverworldSceneState): void {
@@ -357,7 +491,13 @@ export class OverworldScene extends Scene {
     const worldHeight = map.height * map.tileHeight * OVERWORLD_PIXEL_SCALE;
     this.cameras.main.setBounds(0, 0, worldWidth, worldHeight);
     const lookup = tileLookup(map);
-    this.drawLayer(map, lookup, 'ground', -1000);
+    this.drawLayer(
+      map,
+      lookup,
+      'ground',
+      -1000,
+      this.tilesetArtKey(map, state.art),
+    );
     this.drawLayer(map, lookup, 'detail', -900);
     this.drawLayer(map, lookup, 'overhead', 5000);
 

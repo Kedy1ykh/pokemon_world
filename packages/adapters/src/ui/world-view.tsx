@@ -46,6 +46,7 @@ function sceneStateFor(
     uniqueSpawns: state.world.spawns.uniqueSpawns ?? [],
     flags: state.save?.flags ?? [],
     assetColors: world.assetColors,
+    ...(world.art === undefined ? {} : { art: world.art }),
   };
 }
 

@@ -128,6 +128,7 @@ describe('Phaser HEADLESS overworld scene', () => {
       timePhase: 'night',
       weather: 'rain',
       renderedTiles: 35,
+      renderedArtTiles: 0,
       renderedObjects: 3,
       renderedLights: 1,
       ySorted: true,
@@ -239,5 +240,68 @@ describe('Phaser HEADLESS overworld scene', () => {
     expect(activeScene.getSnapshot().renderedSpawns).toBe(1);
     activeScene.applyState(townState({ uniqueSpawns: [] }));
     expect(activeScene.getSnapshot().renderedSpawns).toBe(0);
+  });
+
+  it('draws ground art from an existing T0 tileset texture, falling back to colours otherwise', async () => {
+    const parent = document.createElement('div');
+    document.body.append(parent);
+    const game = scenes.createOverworldGame({
+      parent,
+      renderer: 'headless',
+      width: 320,
+      height: 180,
+    });
+    games.push({ game, parent });
+    let scene: OverworldScene | null = null;
+    await waitFor(() => {
+      try {
+        const found = game.scene.getScene(scenes.OVERWORLD_SCENE_KEY) as
+          | OverworldScene
+          | undefined;
+        if (found === undefined || found === null) return false;
+        scene = found;
+        return found.getSnapshot().booted;
+      } catch {
+        return false;
+      }
+    });
+    const source = document.createElement('canvas');
+    source.width = 256;
+    source.height = 256;
+    const texture = game.textures.addCanvas(
+      'tileset:env:hearthplain-tileset',
+      source,
+    );
+    expect(texture).not.toBeNull();
+    for (let index = 0; index < 64; index += 1) {
+      texture!.add(
+        index,
+        0,
+        (index % 8) * 32,
+        Math.floor(index / 8) * 32,
+        32,
+        32,
+      );
+    }
+    expect(game.textures.exists('tileset:env:hearthplain-tileset')).toBe(true);
+    expect(
+      game.textures.get('tileset:env:hearthplain-tileset').frameTotal,
+    ).toBeGreaterThan(1);
+
+    const activeScene = scene as unknown as OverworldScene;
+    activeScene.applyState(
+      townState({
+        art: {
+          environmentUrls: {
+            'env:hearthplain-tileset': 'memory://overworld-art-test',
+          },
+        },
+      }),
+    );
+    await waitFor(() => activeScene.getSnapshot().mapId === 'test-town');
+    expect(activeScene.getSnapshot()).toMatchObject({
+      renderedTiles: 35,
+      renderedArtTiles: 35,
+    });
   });
 });

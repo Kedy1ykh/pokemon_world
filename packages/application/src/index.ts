@@ -509,6 +509,8 @@ export {
   findStartMapIndex,
   loadWorldCatalog,
   locationKey,
+  type LoadWorldCatalogOptions,
+  type WorldArt,
   type WorldCatalog,
 } from './world/catalog';
 export {

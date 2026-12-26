@@ -33,11 +33,23 @@ export interface WorldCatalog {
   readonly zonesById: Readonly<Record<string, ZoneRecord>>;
   /** Content-authored fallback fill colours for environment art assets. */
   readonly assetColors: Readonly<Record<string, string>>;
+  /** Resolved T0 overworld sheets when the composition root supplies a URL resolver. */
+  readonly art?: WorldArt;
   /** The compiled Map-screen index keyed by map id (one site list per map). */
   readonly worldIndexByMapId: Readonly<Record<string, WorldIndexRecord>>;
   loadAppearance(appearanceId: string): Promise<ZoneAppearanceRecord>;
   loadWildEntry(entryId: string): Promise<WildEntryRecord>;
   loadMap(mapId: string): Promise<RuntimeMapRecord>;
+}
+
+export interface WorldArt {
+  /** Environment sheet URLs keyed by manifest asset id (`env:*`). */
+  readonly environmentUrls: Readonly<Record<string, string>>;
+}
+
+export interface LoadWorldCatalogOptions {
+  /** Maps a manifest-local file to the local URL the scene loads. */
+  resolveAssetUrl?(file: string): string;
 }
 
 export function locationKey(zoneId: string, subAreaId: string): string {
@@ -87,6 +99,7 @@ export async function findNpcMapIndex(
  */
 export async function loadWorldCatalog(
   session: ContentSession,
+  options: LoadWorldCatalogOptions = {},
 ): Promise<WorldCatalog> {
   const indexIds = [...session.listRecordIds(MAP_INDEX_FAMILY_ID)].sort();
   const indexRecords = await Promise.all(
@@ -117,9 +130,18 @@ export async function loadWorldCatalog(
   for (const zone of zones) zonesById[zone.id] = zone;
   const assets = await session.listAssets();
   const assetColors: Record<string, string> = {};
+  const environmentUrls: Record<string, string> = {};
   for (const asset of assets) {
     if (asset.fallbackColor !== undefined) {
       assetColors[asset.id] = asset.fallbackColor;
+    }
+    if (
+      options.resolveAssetUrl !== undefined &&
+      asset.tier === 'T0' &&
+      !asset.placeholder &&
+      asset.id.startsWith('env:')
+    ) {
+      environmentUrls[asset.id] = options.resolveAssetUrl(asset.file);
     }
   }
   const worldIndexByMapId: Record<string, WorldIndexRecord> = {};
@@ -134,6 +156,9 @@ export async function loadWorldCatalog(
     startAnchorId,
     zonesById,
     assetColors,
+    ...(options.resolveAssetUrl === undefined
+      ? {}
+      : { art: { environmentUrls } }),
     worldIndexByMapId,
     loadAppearance: (appearanceId) =>
       session.getRecord(

@@ -31,11 +31,12 @@ disclosed in the manifest and generated credits (see
 [`content/assets/licenses/README.md`](content/assets/licenses/README.md)).
 The code/content gate and the production Chromium smoke are green. The runtime
 uses battle/dex, back and animated front sprites, the backdrop, ball and badge
-art; the opponent front uses the animated T1 slot with a static/reduced-motion
-fallback. The review's remaining runtime gap is the T0 UI/environment, T2
-overworld and T1 shiny assets, which are still manifest-only. #85 remains open
-for that art runtime integration. The authoring-velocity checkpoint (#87) is
-also still outstanding, so M1 is not closed until both land.
+art, and the T0 environment tileset for overworld ground; the opponent front
+uses the animated T1 slot with a static/reduced-motion fallback. The review's
+remaining runtime gap is the T0 UI, environment props/buildings and player/NPC
+sheets, T2 overworld and T1 shiny assets, which are still manifest-only. #85
+remains open for that art runtime integration. The authoring-velocity
+checkpoint (#87) is also still outstanding, so M1 is not closed until both land.
 
 ## The slice at a glance
 

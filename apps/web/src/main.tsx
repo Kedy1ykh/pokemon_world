@@ -62,7 +62,9 @@ void (async () => {
       loadStarterCatalog(session, {
         resolveAssetUrl: (file) => new URL(`assets/${file}`, contentBase).href,
       }),
-      loadWorldCatalog(session),
+      loadWorldCatalog(session, {
+        resolveAssetUrl: (file) => new URL(`assets/${file}`, contentBase).href,
+      }),
       loadGameplayContent(session),
       loadMenuCatalog(session, {
         resolveAssetUrl: (file) => new URL(`assets/${file}`, contentBase).href,
