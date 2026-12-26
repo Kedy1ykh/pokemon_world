@@ -80,6 +80,8 @@ export interface VolatileCondition {
   sourceMoveId?: string;
   /** Move this volatile intercepts an opposing voluntary switch with. */
   interceptSwitchMoveId?: string;
+  /** Move flag this volatile intercepts from the opposing move (Snatch). */
+  interceptMoveFlag?: string;
   /** Prevents the holder from switching out or fleeing while present. */
   traps?: boolean;
 }
@@ -144,6 +146,10 @@ export interface Combatant {
   lastMoveId: string | null;
   /** True once this combatant took damage during the current turn. */
   hurtThisTurn: boolean;
+  /** True once this combatant's stat stages increased during the current turn. */
+  statsRaisedThisTurn: boolean;
+  /** True during the turn this combatant switched in. */
+  newlySwitched: boolean;
   /** Last opposing damaging move that hit this combatant this turn. */
   damageTakenThisTurn: {
     amount: number;
@@ -154,10 +160,19 @@ export interface Combatant {
   usedMoveIds: string[];
   /** Held items consumed or eaten during this battle, in order. */
   consumedItemIds: string[];
+  /**
+   * Abilities whose once-per-battle effects have already activated. Unlike
+   * volatiles this survives switching out and back in.
+   */
+  oncePerBattleAbilityIds: string[];
   /** Move actions taken since this combatant last switched in. */
   moveActions: number;
   /** Times this combatant has been damaged by an opposing damaging move. */
   timesAttacked: number;
+  /** True when the move this combatant used during this turn failed. */
+  moveFailedThisTurn: boolean;
+  /** True when this combatant's move on the previous turn failed. */
+  lastMoveFailed: boolean;
   /** Multi-turn move this combatant is locked into, if any. */
   lockedMove: { moveId: string; turnsRemaining: number } | null;
   fainted: boolean;
