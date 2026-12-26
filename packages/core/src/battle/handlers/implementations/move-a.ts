@@ -1568,7 +1568,9 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
     hooks: {
       'move-start': (ctx, event) => {
         event.flags.hasSecondary = true;
-        const weather = ctx.effectiveWeather();
+        // Showdown's Hurricane onModifyMove checks the target's effective
+        // weather, so a Utility Umbrella on the target ignores rain and sun.
+        const weather = ctx.effectiveWeatherForSide(event.targetSide);
         if (weather === 'rain') {
           event.modifiers.ignoreAccuracy = true;
         } else if (weather === 'sun') {
