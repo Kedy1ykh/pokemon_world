@@ -29,8 +29,23 @@ export {
   runProductionValidation,
   runProductionCoverage,
   runProductionContentBuild,
+  runProductionAssetCoverage,
   type ProductionContentOptions,
 } from './production/content';
+export {
+  ASSET_COVERAGE_SCHEMA_VERSION,
+  type AssetCoverageClassification,
+  type AssetCoverageCounts,
+  type AssetCoverageForm,
+  type AssetCoverageGaps,
+  type AssetCoverageReport,
+  type AssetCoverageSlot,
+  type AssetCoverageSlotRecord,
+  type AssetCoverageSlotSummary,
+  type AssetCoverageStarter,
+  type AssetCoverageState,
+  type AssetCoverageSummary,
+} from './production/assets';
 export { runProductionFetch } from './production/fetch';
 export {
   loadQuestContent,
