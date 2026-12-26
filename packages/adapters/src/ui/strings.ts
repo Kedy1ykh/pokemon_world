@@ -329,6 +329,8 @@ export const UI_STRINGS = {
       tossQuantityFor: (item: string) => `Toss quantity for ${item}`,
       tossConfirm: 'Confirm toss',
       cancel: 'Cancel',
+      // Retained for older callers; the Bag no longer renders a hidden-TM note.
+      tmsHiddenNote: 'TMs are not used in this slice.',
     },
     storage: {
       heading: 'Storage',

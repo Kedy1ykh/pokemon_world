@@ -322,6 +322,8 @@ export interface BagCategoryView {
 
 export interface BagView {
   readonly categories: readonly BagCategoryView[];
+  /** Kept for callers from M1; the TM pocket is now a real visible pocket. */
+  readonly tmsHidden: boolean;
 }
 
 function classifyItem(
@@ -437,6 +439,7 @@ export function selectBagView(
       { id: 'tms', items: byCategory.tms },
       { id: 'key-items', items: byCategory['key-items'] },
     ],
+    tmsHidden: false,
   };
 }
 
