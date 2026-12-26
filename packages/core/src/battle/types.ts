@@ -118,6 +118,19 @@ export interface CombatantDisplay {
   nickname?: string;
 }
 
+/**
+ * Original combatant values stashed while Transform/Imposter is active. The
+ * engine restores them when the combatant leaves the field or the battle ends.
+ */
+export interface TransformSnapshot {
+  readonly abilityId: string;
+  readonly types: TypeId[];
+  readonly stats: BattleStats;
+  readonly statStages: BattleStatStages;
+  readonly moves: BattleMoveState[];
+  readonly weightKg: number;
+}
+
 export interface BattleMoveState {
   moveId: string;
   pp: number;
@@ -192,6 +205,13 @@ export interface Combatant {
   weightKg: number;
   /** Display identity used by Illusion/Transform; mechanics never read it. */
   display: CombatantDisplay | null;
+  /** Original values while Transform/Imposter is active. */
+  transform?: TransformSnapshot;
+  /**
+   * Set by Emergency Exit-style effects when the holder must switch out at
+   * the next boundary (for example after residual damage).
+   */
+  switchOutRequested?: boolean;
 }
 
 export interface BattleSideState {
