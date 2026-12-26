@@ -116,6 +116,17 @@ const PSYSHOCK_MOVE = makeMove({
   basePower: 80,
   effect: { kind: 'bespoke', handlerId: 'psyshock' },
 });
+const HEAVY_SLAM_MOVE = makeMove({
+  id: 'heavy-slam',
+  basePower: 1,
+  effect: { kind: 'bespoke', handlerId: 'heavy-slam' },
+});
+const HEAT_CRASH_MOVE = makeMove({
+  id: 'heat-crash',
+  type: 'fire',
+  basePower: 1,
+  effect: { kind: 'bespoke', handlerId: 'heat-crash' },
+});
 const SAFEGUARD_MOVE = makeMove({
   id: 'safeguard',
   category: 'status',
@@ -1374,6 +1385,31 @@ describe('weight, out-of-battle, transformation, and infiltration abilities', ()
       'test-low-kick',
     ).damage!;
     expect(heavy).toBeGreaterThan(base);
+  });
+
+  it('Heavy Metal feeds the Heavy Slam and Heat Crash weight handlers', () => {
+    for (const [moveId, record] of [
+      ['heavy-slam', HEAVY_SLAM_MOVE],
+      ['heat-crash', HEAT_CRASH_MOVE],
+    ] as const) {
+      const base = attackOnce(
+        {
+          playerAbility: 'battery',
+          playerMoves: [moveId],
+          moves: [record],
+        },
+        moveId,
+      ).damage!;
+      const heavy = attackOnce(
+        {
+          playerAbility: 'heavy-metal',
+          playerMoves: [moveId],
+          moves: [record],
+        },
+        moveId,
+      ).damage!;
+      expect(heavy, moveId).toBeGreaterThan(base);
+    }
   });
 
   it('Honey Gather may find Honey after the battle when the holder has no item', () => {
