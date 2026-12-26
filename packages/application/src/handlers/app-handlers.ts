@@ -269,6 +269,38 @@ function startEvolutionFromMenu(
 }
 
 /**
+ * Count one overworld step for party members that have a steps-gated
+ * evolution outcome. Other members keep the untouched snapshot identity.
+ */
+function withPartyStep(
+  save: SaveSnapshot,
+  game: GameContent | undefined,
+): SaveSnapshot {
+  if (game === undefined) return save;
+  const trackedForms = new Set(
+    game.progression.evolutionOutcomes
+      .filter((outcome) =>
+        outcome.conditions.some((condition) => condition.kind === 'steps'),
+      )
+      .map((outcome) => outcome.sourceFormKey),
+  );
+  if (trackedForms.size === 0) return save;
+  let changed = false;
+  const instances = save.party.instances.map((instance) => {
+    if (!trackedForms.has(instance.formKey)) return instance;
+    changed = true;
+    return {
+      ...instance,
+      evolutionCounters: {
+        ...instance.evolutionCounters,
+        partySteps: instance.evolutionCounters.partySteps + 1,
+      },
+    };
+  });
+  return changed ? replaceSaveBody(save, { party: { instances } }) : save;
+}
+
+/**
  * Begin the queued evolution check once the battle and any post-battle GBA
  * lines have closed. A whiteout check waits for its deferred offers, and an
  * all-disabled check is already silent.
@@ -1270,9 +1302,11 @@ export function handleAppCommand(
         };
       }
       if (step.transition !== null) {
+        const transitionSave = withPartyStep(state.save, context.game);
         return {
           state: {
             ...state,
+            save: transitionSave,
             world: {
               ...state.world,
               player: step.player,
@@ -1287,7 +1321,7 @@ export function handleAppCommand(
       }
       const anchorId = positionAnchorId(step.player.tileX, step.player.tileY);
       const location = worldLocation(state.world, anchorId);
-      const save = replaceSaveBody(state.save, {
+      const moved = replaceSaveBody(state.save, {
         location,
         world: exploreAroundTile(
           state.save.world,
@@ -1296,6 +1330,7 @@ export function handleAppCommand(
           step.player.tileY,
         ),
       });
+      const save = withPartyStep(moved, context.game);
       const entered = enteredInteractionObject(
         state.world.map,
         step.player.tileX,

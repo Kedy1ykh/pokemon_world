@@ -464,6 +464,38 @@ describe('field evolution actions', () => {
       }).state.evolution,
     ).toBeNull();
   });
+
+  it('counts overworld steps for a member with a steps-gated evolution', () => {
+    const game = testGameContent({
+      evolutionOutcomes: [
+        {
+          id: 'evo-steps-a-b',
+          sourceFormKey: 'species-a',
+          targetFormKey: 'species-b',
+          method: 'level-up',
+          conditions: [{ kind: 'steps', minimum: 2, inParty: true }],
+          cancellable: true,
+          designText: 'level up after two steps in the party',
+        },
+      ],
+    });
+    const member = gameInstance(game, {
+      id: 'member',
+      speciesId: 'species-a',
+      level: 6,
+    });
+    const before = overworld({
+      save: gameSnapshot({ party: [member] }),
+    });
+    const stepped = runWith(
+      before,
+      { type: 'world.step', direction: 'down' },
+      game,
+    );
+    expect(
+      stepped.state.save?.party.instances[0]?.evolutionCounters.partySteps,
+    ).toBe(1);
+  });
 });
 
 describe('post-battle result lines in the GBA system box', () => {
