@@ -199,6 +199,8 @@ export interface BattleFieldState {
   terrain: BattleTerrainState | null;
   /** Remaining turns of Trick Room; 0 when inactive. */
   trickRoomTurns: number;
+  /** Remaining turns of Gravity; 0 when inactive. */
+  gravityTurns: number;
 }
 
 export type BattleChoice =
@@ -351,6 +353,8 @@ export interface BattleState {
   ai: BattleAiConfig;
   /** Last completed move in the battle, including a called move. */
   lastMoveId: string | null;
+  /** Last successful move this turn; reset at the start of each turn. */
+  lastSuccessfulMoveId: string | null;
   participants: string[];
   defeatedOpponents: DefeatedOpponent[];
   runAttempts: number;
