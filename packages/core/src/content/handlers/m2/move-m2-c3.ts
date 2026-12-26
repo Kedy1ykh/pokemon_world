@@ -1,4 +1,30 @@
 /**
  * Handler ids with a working implementation for batch move-c3.
  */
-export const MOVE_M2_C3_IMPLEMENTATIONS: readonly string[] = [];
+export const MOVE_M2_C3_IMPLEMENTATIONS: readonly string[] = [
+  'refresh',
+  'revenge',
+  'revival-blessing',
+  'rising-voltage',
+  'roar-of-time',
+  'rock-climb',
+  'rock-wrecker',
+  'role-play',
+  'ruination',
+  'sacred-sword',
+  'salt-cure',
+  'sand-tomb',
+  'sandsear-storm',
+  'scald',
+  'scale-shot',
+  'scorching-sands',
+  'secret-sword',
+  'seismic-toss',
+  'self-destruct',
+  'shadow-force',
+  'sheer-cold',
+  'shell-side-arm',
+  'shell-trap',
+  'shore-up',
+  'signal-beam',
+];
