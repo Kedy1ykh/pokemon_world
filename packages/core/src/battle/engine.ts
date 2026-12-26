@@ -51,6 +51,7 @@ import type {
   AfterStatusHookEvent,
   BeforeDamageHookEvent,
   BlockSecondaryHookEvent,
+  CheckEntryHazardHookEvent,
   CheckGroundedHookEvent,
   CheckItemUseHookEvent,
   CheckItemHookEvent,
@@ -60,6 +61,7 @@ import type {
   CheckTrapHookEvent,
   CheckVolatileHookEvent,
   FaintHookEvent,
+  FieldSetHookEvent,
   FlinchHookEvent,
   ModifyFieldDurationHookEvent,
   ModifyMultiHitHookEvent,
@@ -389,6 +391,7 @@ function createInitialState(
       weather: null,
       terrain: null,
       trickRoomTurns: 0,
+      gravityTurns: 0,
     },
     turn: 0,
     phase: 'active',
@@ -399,6 +402,7 @@ function createInitialState(
     switchTransfer: null,
     ai: { tier: aiTier, plan: init.ai?.plan ?? null },
     lastMoveId: null,
+    lastSuccessfulMoveId: null,
     participants: [player.party[player.activeIndex]!.instanceId],
     defeatedOpponents: [],
     runAttempts: 0,
@@ -473,6 +477,13 @@ class BattleEngine {
   }
 
   private shouldSuppressAbility(targetSide: BattleSideId): boolean {
+    if (
+      this.active(targetSide).volatiles.some(
+        (volatile) => volatile.id === 'gastro-acid',
+      )
+    ) {
+      return true;
+    }
     return (
       this.currentMove !== null &&
       this.currentMove.flags.suppressTargetAbility &&
@@ -561,7 +572,7 @@ class BattleEngine {
     } = {},
   ): void {
     const combatant = this.active(side);
-    if (options.ability !== false) {
+    if (options.ability !== false && !this.shouldSuppressAbility(side)) {
       const ability = this.content.abilities[combatant.abilityId];
       if (ability?.handlerId !== undefined) {
         this.runHandler(side, 'ability', ability.handlerId, hook, event);
@@ -1170,6 +1181,7 @@ class BattleEngine {
     opponentChoice: BattleChoice,
   ): void {
     this.state.turn += 1;
+    this.state.lastSuccessfulMoveId = null;
     this.state.player.actedThisTurn = false;
     this.state.opponent.actedThisTurn = false;
     for (const side of ['player', 'opponent'] as const) {
@@ -1552,6 +1564,13 @@ class BattleEngine {
         this.emitMessage('The twisted dimensions returned to normal!');
       }
     }
+    if (this.state.field.gravityTurns > 0) {
+      this.state.field.gravityTurns -= 1;
+      if (this.state.field.gravityTurns <= 0) {
+        this.state.field.gravityTurns = 0;
+        this.emitMessage('The gravity returned to normal!');
+      }
+    }
     for (const side of ['player', 'opponent'] as const) {
       const sideState = this.side(side);
       for (const effect of [...sideState.effects]) {
@@ -1905,6 +1924,14 @@ class BattleEngine {
     const sideState = this.side(side);
     const combatant = this.active(side);
     if (!isCombatantUsable(combatant)) return;
+    const hazardEvent: CheckEntryHazardHookEvent = {
+      hook: 'check-entry-hazard',
+      side,
+      combatant,
+      immune: false,
+    };
+    this.dispatchCombatantHooks(side, 'check-entry-hazard', hazardEvent);
+    if (hazardEvent.immune) return;
     const hazards = sideState.hazards;
     const rockDamage = stealthRockDamage(
       hazards,
@@ -2150,6 +2177,20 @@ class BattleEngine {
       return;
     }
     if (!this.checkCanAct(active, side, move)) {
+      this.currentMove = null;
+      return;
+    }
+    if (
+      this.state.field.gravityTurns > 0 &&
+      move.flags.includes('gravity')
+    ) {
+      this.emit({
+        kind: 'move-blocked',
+        side,
+        reason: 'gravity',
+        moveId: move.id,
+        message: `${this.nameOf(active)} can't use ${move.name} because of gravity!`,
+      });
       this.currentMove = null;
       return;
     }
@@ -2461,6 +2502,10 @@ class BattleEngine {
       { ability: !this.shouldSuppressAbility(current.targetSide) },
     );
     accuracy = defenderEvent.accuracy;
+    if (this.state.field.gravityTurns > 0 && Number.isFinite(accuracy)) {
+      // Showdown's Gravity condition runs chainModify([6840, 4096]).
+      accuracy = Math.floor((accuracy * 6840 + 2047) / 4096);
+    }
     const chance = Math.max(0, Math.min(100, Math.floor(accuracy)));
     if (chance <= 0) return false;
     if (chance >= 100) return true;
@@ -3208,6 +3253,10 @@ class BattleEngine {
     }
     if (!current.flags.calledOtherMove) {
       this.state.lastMoveId = current.move.id;
+      const succeeded =
+        current.hit &&
+        (current.move.category === 'status' || current.damageDealt > 0);
+      this.state.lastSuccessfulMoveId = succeeded ? current.move.id : null;
     }
     if (current.flags.continued) {
       const lockedCombatant = this.active(current.side);
@@ -3928,6 +3977,15 @@ class BattleEngine {
       turnsRemaining: turns,
       message: WEATHER_SET_MESSAGES[weather],
     });
+    for (const observerSide of ['player', 'opponent'] as const) {
+      const event: FieldSetHookEvent = {
+        hook: 'field-set',
+        side: observerSide,
+        field: 'weather',
+        id: weather,
+      };
+      this.dispatchCombatantHooks(observerSide, 'field-set', event);
+    }
   }
 
   private changeTerrain(
@@ -3953,6 +4011,15 @@ class BattleEngine {
       turnsRemaining: turns,
       message: TERRAIN_SET_MESSAGES[terrain],
     });
+    for (const observerSide of ['player', 'opponent'] as const) {
+      const event: FieldSetHookEvent = {
+        hook: 'field-set',
+        side: observerSide,
+        field: 'terrain',
+        id: terrain,
+      };
+      this.dispatchCombatantHooks(observerSide, 'field-set', event);
+    }
   }
 
   private changeTrickRoom(turns: number = 5): void {
@@ -4036,7 +4103,21 @@ class BattleEngine {
       priority: move.priority,
     };
     this.dispatchCombatantHooks(side, 'modify-priority', event);
-    return Math.floor(event.priority);
+    if (move.effect.kind === 'bespoke') {
+      const implementation = this.handlers.get(
+        'move',
+        move.effect.handlerId,
+      );
+      if (implementation !== undefined) {
+        runHandlerHook(
+          implementation,
+          'modify-priority',
+          this.createContext(side),
+          event,
+        );
+      }
+    }
+    return event.priority;
   }
 
   private grounded(side: BattleSideId): boolean {
@@ -4050,7 +4131,7 @@ class BattleEngine {
     this.dispatchCombatantHooks(side, 'check-grounded', event, {
       ability: !this.shouldSuppressAbility(side),
     });
-    return event.grounded;
+    return this.state.field.gravityTurns > 0 || event.grounded;
   }
 
   private weatherSuppressed(): boolean {
