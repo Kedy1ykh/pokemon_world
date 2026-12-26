@@ -77,7 +77,7 @@ import type {
 } from '../state/app-state';
 import type { ServiceCatalog } from '../world/services';
 import type { WorldCatalog } from '../world/catalog';
-import { selectFieldMusicId } from '../selectors/world';
+import { selectWorldMusicId } from '../selectors/world';
 import {
   emptyMessageLogRuntime,
   type DialogueRuntimeState,
@@ -2690,7 +2690,7 @@ export function handleAppCommand(
       const fieldMusicId =
         context.world === undefined
           ? null
-          : selectFieldMusicId(state, context.world);
+          : selectWorldMusicId(state, context.world);
       return {
         state: next,
         effects:

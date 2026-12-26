@@ -79,7 +79,7 @@ describe('move archetype coverage', () => {
     expect(Object.keys(content.natures).length).toBeGreaterThan(0);
   });
 
-  it('resolves the battle backdrop, form sprites, 23 balls, and 18/6 badges', async () => {
+  it('resolves the battle backdrop, front/back form sprites, 23 balls, and 18/6 badges', async () => {
     const catalog = await loadBattleCatalog(session, {
       resolveAssetUrl: (file) => file,
     });
@@ -90,7 +90,9 @@ describe('move archetype coverage', () => {
     const forms = await session.listForms();
     for (const form of forms) {
       expect(catalog.sprites[form.key]).toBeDefined();
+      expect(catalog.backSprites[form.key]).toBeDefined();
     }
+    expect(catalog.backSprites.pidgey).not.toBe(catalog.sprites.pidgey);
   });
 
   it('resolves every canonical move to exactly one of the 16 shared archetypes', async () => {

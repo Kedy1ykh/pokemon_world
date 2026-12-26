@@ -161,19 +161,14 @@ export class BattleScene extends Scene {
       xFraction: number,
       yFraction: number,
       color: number,
-      flip: boolean,
+      texturePrefix: 'battle' | 'battle-back',
     ): void => {
       if (combatant === null) return;
       const x = width * xFraction;
       const y = height * yFraction;
-      const key = textureKey('battle', combatant.formKey);
-      if (
-        this.textures.exists(key) &&
-        (this.rendered?.player?.formKey === combatant.formKey ||
-          this.rendered?.opponent?.formKey === combatant.formKey)
-      ) {
+      const key = textureKey(texturePrefix, combatant.formKey);
+      if (this.textures.exists(key)) {
         const image = this.add.image(x, y, key).setDepth(2);
-        if (flip) image.setFlipX(true);
         if (combatant.fainted) image.setAlpha(0.2);
         this.drawn.push(image);
         this.renderedSprites += 1;
@@ -185,8 +180,8 @@ export class BattleScene extends Scene {
       this.drawn.push(token);
       this.renderedSprites += 1;
     };
-    drawCombatant(state.opponent, 0.72, 0.35, PLACEHOLDER_OPPONENT, false);
-    drawCombatant(state.player, 0.28, 0.62, PLACEHOLDER_PLAYER, true);
+    drawCombatant(state.opponent, 0.72, 0.35, PLACEHOLDER_OPPONENT, 'battle');
+    drawCombatant(state.player, 0.28, 0.62, PLACEHOLDER_PLAYER, 'battle-back');
 
     if (state.ball?.visible === true) {
       const ballKey = textureKey('ball', state.ball.ballId);

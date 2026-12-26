@@ -174,7 +174,8 @@ The full contract is covered by `tests/save-*.test.ts`, `tests/autosave.test.ts`
   stingers, lazy music, preloaded SFX, on-demand cries, ambience, and fallback
   to placeholders. The current pack carries vendored TPC cries and CC0
   ambience, AI-generated first-build music/stingers/SFX, and the slice's
-  synthesized cry fallback; see [m1-gate.md](m1-gate.md).
+  synthesized cry fallback. World music and the matching ambience are selected
+  from the authored map environment; see [m1-gate.md](m1-gate.md).
 - **Budgets.** `pnpm size:check` enforces the app shell ≤ 600 KB gzip, boot
   content ≤ 1 MB gzip, each runtime map chunk ≤ 1 MB gzip, the first-build
   audio package ≤ 20 MB raw, and the Phaser no-physics guard from ADR-0002.

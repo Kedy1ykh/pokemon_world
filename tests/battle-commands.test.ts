@@ -208,14 +208,18 @@ describe('battle command handlers', () => {
     expect(closed.state.battle).toBeNull();
     expect(closed.state.blockers).not.toContain('battle');
     expect(closed.effects).toEqual([
-      { type: 'audio.playMusic', assetId: 'music:field-hearthplain' },
+      { type: 'audio.playMusic', assetId: 'music:town' },
     ]);
   });
 
-  it('derives the post-battle field music from the zone record', () => {
+  it('derives post-battle field music from the zone record for a field map', () => {
     const active = stateWith('wild', 'active');
     const finished: AppState = {
       ...active.state,
+      world: {
+        ...active.state.world!,
+        map: { ...active.state.world!.map, environment: 'field' },
+      },
       battle: {
         ...active.battle,
         finished: true,

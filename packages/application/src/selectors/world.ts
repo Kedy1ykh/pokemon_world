@@ -74,6 +74,29 @@ export function selectFieldMusicId(
 }
 
 /**
+ * World music for the current map: settlements and their interiors use the
+ * shared town cue, while field maps use the zone's authored field cue.
+ */
+export function selectWorldMusicId(
+  state: AppState,
+  catalog: Pick<WorldCatalog, 'zonesById'>,
+): string | null {
+  const environment = state.world?.map.environment ?? null;
+  if (environment === 'town' || environment === 'interior') {
+    return 'music:town';
+  }
+  return selectFieldMusicId(state, catalog);
+}
+
+/** The outdoor ambience bed for the current map, or null for interiors. */
+export function selectAmbienceId(state: AppState): string | null {
+  const environment = state.world?.map.environment ?? null;
+  if (environment === 'town') return 'ambience:town';
+  if (environment === 'field') return 'ambience:field-outdoor';
+  return null;
+}
+
+/**
  * The bike/dash capability is one of the fixed core `FIELD_ABILITY_IDS`
  * vocabulary, not slice content. Keeping the check here leaves the scene/UI
  * free of the id while the save still owns the unlocked ability.

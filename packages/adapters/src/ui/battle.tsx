@@ -670,7 +670,10 @@ function BattleSession({
       return {
         formKey: active.formKey,
         name: displayNameOf(active, game),
-        spriteUrl: assets?.sprites[active.formKey] ?? null,
+        spriteUrl:
+          side === 'player'
+            ? assets?.backSprites[active.formKey] ?? null
+            : assets?.sprites[active.formKey] ?? null,
         fainted: active.fainted,
       };
     };

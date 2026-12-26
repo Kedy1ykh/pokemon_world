@@ -326,7 +326,7 @@ describe('wild encounter orchestration', () => {
     expect(state.world!.mapId).toBe(mapId);
     expect(state.world!.player).toEqual({ ...player, facing: 'down' });
     expect(selectPauseAvailability(state).available).toBe(true);
-    expect(h.audio.music).toContain('music:field-hearthplain');
+    expect(h.audio.music).toContain('music:town');
     h.controller.dispose();
   });
 

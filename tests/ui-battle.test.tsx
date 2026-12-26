@@ -62,6 +62,7 @@ const snapshot = gameSnapshot({
 const assets: BattleCatalog = {
   contentVersion: 'test',
   sprites: { 'species-a': 'a.png', 'species-g': 'g.png' },
+  backSprites: { 'species-a': 'a-back.png', 'species-g': 'g-back.png' },
   ballSprites: { 'poke-ball': 'ball.png' },
   backdropUrl: 'backdrop.png',
   typeBadges: { normal: 'type.png' },

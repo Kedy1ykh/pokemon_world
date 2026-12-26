@@ -29,6 +29,11 @@ const assets: BattleCatalog = {
     'species-b': 'b.png',
     'species-c': 'c.png',
   },
+  backSprites: {
+    'species-a': 'a-back.png',
+    'species-b': 'b-back.png',
+    'species-c': 'c-back.png',
+  },
   ballSprites: {},
   backdropUrl: null,
   typeBadges: {},

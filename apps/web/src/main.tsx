@@ -11,6 +11,7 @@ import {
 import {
   createAppController,
   findNpcMapIndex,
+  installWorldAudioDirector,
   loadBattleCatalog,
   loadBattleContent,
   loadDialogueCatalog,
@@ -113,6 +114,11 @@ void (async () => {
     gyms,
     quests,
     battleContent: () => loadBattleContent(session),
+  });
+  installWorldAudioDirector({
+    store: controller.store,
+    audio,
+    catalog: world,
   });
   // The accepted #25 best-effort tab-hidden write uses the shared controller
   // autosave path; it never adds a new trigger.

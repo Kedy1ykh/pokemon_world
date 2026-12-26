@@ -376,7 +376,7 @@ describe('post-battle result lines in the GBA system box', () => {
     });
     expect(closed.state.blockers).toEqual(['scripted']);
     expect(closed.effects).toEqual([
-      { type: 'audio.playMusic', assetId: 'music:field-hearthplain' },
+      { type: 'audio.playMusic', assetId: 'music:town' },
     ]);
     expect(closed.state.messageLog.entries.at(-1)).toMatchObject({
       kind: 'progress',

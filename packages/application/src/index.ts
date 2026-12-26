@@ -496,7 +496,9 @@ export {
 } from './selectors/dialogue';
 export {
   selectBikeDashUnlocked,
+  selectAmbienceId,
   selectFieldMusicId,
+  selectWorldMusicId,
   selectWorldPresentation,
   selectZoneLabel,
   type WorldPresentation,
@@ -509,6 +511,10 @@ export {
   locationKey,
   type WorldCatalog,
 } from './world/catalog';
+export {
+  installWorldAudioDirector,
+  type WorldAudioDirectorOptions,
+} from './world/audio-director';
 export {
   findFieldTaskStepAt,
   findShopAt,

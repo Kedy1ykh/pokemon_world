@@ -20,9 +20,9 @@ wild entries, the configured 27-species starter subset, 41 slice items, and
 231 slice-reachable handlers (122 move / 68 ability / 41 item), all declared
 `M1` and implemented.
 
-The slice art pack (#85) and first-build audio pack (#86) files are delivered
-into the manifest; the game still consumes only part of the new pack. The
-manifest has 855 final entries and four placeholders: the `overworld:trumbeak`
+The first-build audio pack (#86) is complete and wired into the runtime. The
+slice art pack (#85) files are delivered, but the game still consumes only part
+of them. The manifest has 855 final entries and four placeholders: the `overworld:trumbeak`
 PMD gap (no PMD sheet exists) and the three `placeholder:` terminals.
 The final pack includes AI-generated T0 art, music, stingers, signature SFX and
 86 synthesized cry fallbacks; T1 battle sprites with animated/back/shiny
@@ -30,12 +30,11 @@ variants; TPC cries; two CC0 ambience beds; and the OFL font. AI authorship is
 disclosed in the manifest and generated credits (see
 [`content/assets/licenses/README.md`](content/assets/licenses/README.md)).
 The code/content gate and the production Chromium smoke are green. Code review
-found that the runtime still uses only the battle/dex sprites, backdrop, ball
-and badge art; the T0 UI/environment, T2 overworld and T1 animated/back/shiny
-assets are manifest-only, and the town cue and ambience beds have no gameplay
-trigger. #85/#86 remain open for that runtime integration. The
-authoring-velocity checkpoint (#87) is also still outstanding, so M1 is not
-closed until both land.
+found that the runtime still uses only the battle/dex and back sprites,
+backdrop, ball and badge art; the T0 UI/environment, T2 overworld and T1
+animated/shiny assets are manifest-only. #85 remains open for that art runtime
+integration. The authoring-velocity checkpoint (#87) is also still outstanding,
+so M1 is not closed until both land.
 
 ## The slice at a glance
 
@@ -186,5 +185,5 @@ fetching and the browser download are the only network steps. See
 [.github/workflows/ci.yml](.github/workflows/ci.yml).
 
 The accepted M1 exit criteria and their current assessment are recorded in
-[docs/m1-gate.md](docs/m1-gate.md); the runtime integration of the art/audio
-pack (#85/#86) and the authoring-velocity log (#87) remain open.
+[docs/m1-gate.md](docs/m1-gate.md); the runtime integration of the art
+pack (#85) and the authoring-velocity log (#87) remain open.

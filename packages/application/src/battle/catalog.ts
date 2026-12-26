@@ -15,6 +15,8 @@ export interface BattleCatalog {
   readonly contentVersion: string;
   /** `battle:<formKey>` with the documented dex/placeholder fallback. */
   readonly sprites: Readonly<Record<string, string>>;
+  /** `battle-back:<formKey>` with the static-front/placeholder fallback. */
+  readonly backSprites: Readonly<Record<string, string>>;
   /** Ball item id to its `ui:ball-*` sprite URL. */
   readonly ballSprites: Readonly<Record<string, string>>;
   readonly backdropUrl: string | null;
@@ -46,6 +48,7 @@ export async function loadBattleCatalog(
     return null;
   };
   const sprites: Record<string, string> = {};
+  const backSprites: Record<string, string> = {};
   for (const form of forms) {
     const url = await resolve([
       form.assetKeys.battle,
@@ -55,6 +58,15 @@ export async function loadBattleCatalog(
       'placeholder:art',
     ]);
     if (url !== null) sprites[form.key] = url;
+    const backUrl = await resolve([
+      `battle-back:${form.key}`,
+      form.assetKeys.battle,
+      `battle:${form.key}`,
+      form.assetKeys.dex,
+      `dex:${form.key}`,
+      'placeholder:art',
+    ]);
+    if (backUrl !== null) backSprites[form.key] = backUrl;
   }
   const ballSprites: Record<string, string> = {};
   const balls: readonly ItemRecord[] = items.filter(
@@ -78,6 +90,7 @@ export async function loadBattleCatalog(
   return {
     contentVersion: session.contentVersion,
     sprites,
+    backSprites,
     ballSprites,
     backdropUrl,
     typeBadges,
