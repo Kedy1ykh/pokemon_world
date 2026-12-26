@@ -227,8 +227,6 @@ export interface BattleFieldState {
   trickRoomTurns: number;
   /** Remaining turns of Gravity; 0 when inactive. */
   gravityTurns: number;
-  /** Remaining turns of Fairy Lock; 0 when inactive. Traps non-Ghost actives. */
-  fairyLockTurns: number;
 }
 
 export type BattleChoice =

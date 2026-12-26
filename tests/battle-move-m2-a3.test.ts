@@ -1096,7 +1096,11 @@ describe('batch move-a3 — protection, self-KO, trapping, and field effects', (
       [combatant('opponent-1', 'test-normal', ['test-tackle'])],
     );
     const cast = takeTurn(state, 'fairy-lock', pass, constantRng(1));
-    expect(cast.state.field.fairyLockTurns).toBe(1);
+    expect(
+      cast.state.field.fieldEffects.some(
+        (effect) => effect.id === 'fairy-lock',
+      ),
+    ).toBe(true);
     const rejected = takeTurn(
       cast.state,
       { type: 'switch', partyIndex: 1 },
@@ -1110,7 +1114,11 @@ describe('batch move-a3 — protection, self-KO, trapping, and field effects', (
     ).toBe(true);
 
     const expiredTurn = takeTurn(cast.state, pass, pass, constantRng(1));
-    expect(expiredTurn.state.field.fairyLockTurns).toBe(0);
+    expect(
+      expiredTurn.state.field.fieldEffects.some(
+        (effect) => effect.id === 'fairy-lock',
+      ),
+    ).toBe(false);
     const allowed = takeTurn(
       expiredTurn.state,
       { type: 'switch', partyIndex: 1 },

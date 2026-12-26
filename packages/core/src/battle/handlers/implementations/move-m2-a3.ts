@@ -1,5 +1,4 @@
 import { formFactsForGender } from '../../forms';
-import { emptyStatStages } from '../../stages';
 import type { BattleSideId } from '../../types';
 import type { BattleHandlerContext } from '../context';
 import type { BattleHandlerImplementation } from '../registry';
@@ -192,7 +191,9 @@ export const BATTLE_MOVE_HANDLERS_M2_A3: readonly BattleHandlerImplementation[] 
       kind: 'move',
       handlerId: 'dream-eater',
       hooks: {
-        'move-effect': (ctx, event) => {
+        'move-immunity': (ctx, event) => {
+          if (event.move.id !== 'dream-eater') return;
+          if (event.miss === true || event.immune) return;
           const target = ctx.active(event.targetSide);
           // Comatose counts as asleep unless its ability is suppressed.
           const comatose =
@@ -204,22 +205,10 @@ export const BATTLE_MOVE_HANDLERS_M2_A3: readonly BattleHandlerImplementation[] 
               ctx.currentMove?.flags.suppressTargetAbility === true &&
               target.heldItemId !== 'ability-shield'
             );
-          if (
-            target.status !== 'slp' &&
-            !comatose
-          ) {
-            const moveId = ctx.currentMove?.move.id;
-            if (moveId !== undefined) {
-              ctx.emit({
-                kind: 'move-immune',
-                side: ctx.side,
-                targetSide: event.targetSide,
-                moveId,
-                message: `It doesn't affect ${ctx.name(target)}...`,
-              });
-            }
-            return;
-          }
+          if (target.status === 'slp' || comatose) return;
+          event.immune = true;
+        },
+        'move-effect': (ctx) => {
           const result = ctx.dealMoveDamage();
           if (result.damage > 0 && isUsable(ctx, ctx.side)) {
             ctx.applyHeal(
@@ -461,30 +450,11 @@ export const BATTLE_MOVE_HANDLERS_M2_A3: readonly BattleHandlerImplementation[] 
       kind: 'move',
       handlerId: 'explosion',
       hooks: {
-        'move-effect': (ctx) => {
-          const user = ctx.active(ctx.side);
-          const status = user.status;
-          const statStages = { ...user.statStages };
-          if (isUsable(ctx, ctx.side)) {
-            ctx.applyDamage(ctx.side, user.hp, { source: 'other' });
-          }
-          // handleFaint clears status and stat stages immediately; Showdown
-          // queues the faint, so this move still computes damage with the
-          // user's original burn and stat stages.
-          user.status = status;
-          user.statStages = statStages;
-          try {
-            ctx.dealMoveDamage();
-          } finally {
-            user.status = null;
-            user.statStages = emptyStatStages();
-          }
+        'move-start': (_ctx, event) => {
+          event.flags.selfDestruct = true;
         },
-        'move-end': (ctx) => {
-          if (!isUsable(ctx, ctx.side)) return;
-          ctx.applyDamage(ctx.side, ctx.active(ctx.side).hp, {
-            source: 'other',
-          });
+        'move-effect': (ctx) => {
+          ctx.dealMoveDamage();
         },
       },
     },
@@ -515,11 +485,20 @@ export const BATTLE_MOVE_HANDLERS_M2_A3: readonly BattleHandlerImplementation[] 
       handlerId: 'fairy-lock',
       hooks: {
         'move-effect': (ctx) => {
-          if (ctx.state.field.fairyLockTurns > 0) {
+          if (
+            ctx.state.field.fieldEffects.some(
+              (effect) => effect.id === 'fairy-lock',
+            )
+          ) {
             failMove(ctx);
             return;
           }
-          ctx.state.field.fairyLockTurns = 2;
+          ctx.state.field.fieldEffects.push({
+            id: 'fairy-lock',
+            handlerId: 'fairy-lock',
+            turnsRemaining: 2,
+            sourceSide: ctx.side,
+          });
           ctx.message(
             'All Pokémon are prevented from switching out or fleeing!',
           );
@@ -624,12 +603,9 @@ export const BATTLE_MOVE_HANDLERS_M2_A3: readonly BattleHandlerImplementation[] 
       handlerId: 'final-gambit',
       hooks: {
         'move-effect': (ctx, event) => {
-          const user = ctx.active(ctx.side);
-          const damage = user.hp;
+          const damage = ctx.active(ctx.side).hp;
           // Showdown's damageCallback faints the user before applying damage.
-          if (isUsable(ctx, ctx.side)) {
-            ctx.applyDamage(ctx.side, damage, { source: 'other' });
-          }
+          ctx.faint(ctx.side);
           ctx.applyDamage(event.targetSide, damage, {
             source: 'move',
             sourceSide: ctx.side,
