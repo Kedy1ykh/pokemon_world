@@ -459,13 +459,9 @@ export const BATTLE_MOVE_HANDLERS_M2_C3: readonly BattleHandlerImplementation[] 
     hooks: {
       'move-start': (ctx, event) => {
         event.flags.hasSecondary = true;
-        const target = ctx.active(event.targetSide);
         // Showdown checks the target's effective weather: Utility Umbrella
         // shields its holder from rain, so the accuracy boost does not apply.
-        if (
-          ctx.effectiveWeather() === 'rain' &&
-          target.heldItemId !== 'utility-umbrella'
-        ) {
+        if (ctx.effectiveWeatherForSide(event.targetSide) === 'rain') {
           event.modifiers.ignoreAccuracy = true;
         }
       },

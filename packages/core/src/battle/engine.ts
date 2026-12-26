@@ -52,6 +52,7 @@ import type {
   AfterStatStageHookEvent,
   AfterStatStageObservedHookEvent,
   AfterStatusHookEvent,
+  AfterStatusObservedHookEvent,
   BeforeDamageHookEvent,
   BlockSecondaryHookEvent,
   CheckAbilityChangeHookEvent,
@@ -67,8 +68,10 @@ import type {
   CheckRunHookEvent,
   CheckStatusHookEvent,
   CheckStatusImmunityHookEvent,
+  CheckTypeImmunityHookEvent,
   CheckTrapHookEvent,
   CheckVolatileHookEvent,
+  CheckWeatherHookEvent,
   FaintHookEvent,
   FieldSetHookEvent,
   FlinchHookEvent,
@@ -82,6 +85,7 @@ import type {
   ModifyTrapDamageHookEvent,
   MoveEffectHookEvent,
   MoveImmunityHookEvent,
+  SideEffectStartHookEvent,
   StatStageHookEvent,
   UseItemHookEvent,
   VolatileExpiryHookEvent,
@@ -979,6 +983,7 @@ class BattleEngine {
       activateAbility: (target, message) =>
         this.activateAbilityFor(target, message),
       activateItem: (target, message) => this.activateItemFor(target, message),
+      refreshAbility: (target) => this.refreshAbilityFor(target),
       grounded: (target) => this.grounded(target),
       rollAccuracy: () => {
         const current = this.currentMove;
@@ -989,7 +994,9 @@ class BattleEngine {
           current,
         );
       },
-      effectiveWeather: () => this.effectiveWeatherKind(),
+      effectiveWeather: () => this.effectiveWeatherForSide(side),
+      effectiveWeatherForSide: (weatherSide) =>
+        this.effectiveWeatherForSide(weatherSide),
       typeEffectiveness: (moveType, targetSide) =>
         typeEffectiveness(
           this.content.typeChart,
@@ -1249,24 +1256,19 @@ class BattleEngine {
       if (!isCombatantUsable(sideState.party[choice.partyIndex]!)) {
         return 'invalid-switch';
       }
-      if (active.volatiles.some((volatile) => volatile.traps === true)) {
-        return 'trapped';
-      }
-      if (
-        this.state.field.fieldEffects.some(
+      const trappedByEffect =
+        active.volatiles.some((volatile) => volatile.traps === true) ||
+        (this.state.field.fieldEffects.some(
           (effect) => effect.id === 'fairy-lock',
         ) &&
-        !active.types.includes('ghost')
-      ) {
-        return 'trapped';
-      }
+          !active.types.includes('ghost'));
       if (isCombatantUsable(active)) {
         const trapEvent: CheckTrapHookEvent = {
           hook: 'check-trap',
           side,
           combatant: active,
           fleeing: false,
-          trapped: false,
+          trapped: trappedByEffect,
         };
         this.dispatchCombatantHooks(
           otherSide(side),
@@ -1274,7 +1276,15 @@ class BattleEngine {
           trapEvent,
           { item: false, volatile: false, sideEffects: false },
         );
+        // The trapped side's own item can negate trapping (Shed Shell).
+        this.dispatchCombatantHooks(side, 'check-trap', trapEvent, {
+          ability: false,
+          volatile: false,
+          sideEffects: false,
+        });
         if (trapEvent.trapped) return 'trapped';
+      } else if (trappedByEffect) {
+        return 'trapped';
       }
       return null;
     }
@@ -2535,6 +2545,7 @@ class BattleEngine {
       ignoreAttackerStages: false,
       ignoreDefenderStages: false,
       ignoreDefenderEvasion: false,
+      ignoreProtect: false,
       tracksTarget: false,
       ppCost: 1,
       fail: false,
@@ -2963,12 +2974,23 @@ class BattleEngine {
   }
 
   private checkMoveImmunity(current: ActiveMoveContext): MoveImmunityHookEvent {
+    // Unseen Fist behaves like Showdown deleting the move's `protect` flag:
+    // every Protect-style handler gates on that flag, so a filtered view of
+    // the move is enough to bypass protection without mutating content.
+    const immunityMove: MoveRecord =
+      current.modifiers.ignoreProtect &&
+      current.move.flags.includes('protect')
+        ? {
+            ...current.move,
+            flags: current.move.flags.filter((flag) => flag !== 'protect'),
+          }
+        : current.move;
     if (!moveTargetsOpponentActive(current.move)) {
       return {
         hook: 'move-immunity',
         side: current.side,
         targetSide: current.targetSide,
-        move: current.move,
+        move: immunityMove,
         current,
         flags: current.flags,
         immune: false,
@@ -2979,25 +3001,48 @@ class BattleEngine {
     const statusIgnoresImmunity =
       current.move.category === 'status' &&
       current.modifiers.respectTypeImmunity !== true;
-    const initial =
+    const immunityBypassed =
       current.modifiers.ignoreTypeImmunity ||
       statusIgnoresImmunity ||
-      current.move.id === STRUGGLE_MOVE_ID
-        ? false
-        : typeEffectiveness(
-            this.content.typeChart,
+      current.move.id === STRUGGLE_MOVE_ID;
+    let initial = false;
+    if (!immunityBypassed) {
+      const rawTypeImmune =
+        typeEffectiveness(
+          this.content.typeChart,
+          current.modifiers.type,
+          this.defenderTypesForMove(
             current.modifiers.type,
-            this.defenderTypesForMove(
-              current.modifiers.type,
-              current.targetSide,
-              defender.types,
-            ),
-          ) === 0;
+            current.targetSide,
+            defender.types,
+          ),
+        ) === 0;
+      const typeEvent: CheckTypeImmunityHookEvent = {
+        hook: 'check-type-immunity',
+        side: current.targetSide,
+        sourceSide: current.side,
+        move: current.move,
+        target: defender,
+        immune: rawTypeImmune,
+      };
+      this.dispatchCombatantHooks(
+        current.targetSide,
+        'check-type-immunity',
+        typeEvent,
+        { sideEffects: true },
+      );
+      if (rawTypeImmune && !typeEvent.immune) {
+        // Ring Target negates the holder's type immunity; the damage formula
+        // then ignores only the zero entries of the type chart.
+        current.modifiers.ignoreTypeImmunity = true;
+      }
+      initial = typeEvent.immune;
+    }
     const attackerEvent: MoveImmunityHookEvent = {
       hook: 'move-immunity',
       side: current.side,
       targetSide: current.targetSide,
-      move: current.move,
+      move: immunityMove,
       current,
       flags: current.flags,
       immune: initial,
@@ -3012,7 +3057,7 @@ class BattleEngine {
       hook: 'move-immunity',
       side: current.targetSide,
       targetSide: current.side,
-      move: current.move,
+      move: immunityMove,
       current,
       flags: current.flags,
       immune: attackerEvent.immune,
@@ -3040,7 +3085,7 @@ class BattleEngine {
       hook: 'move-immunity',
       side: current.side,
       targetSide: current.targetSide,
-      move: current.move,
+      move: immunityMove,
       current,
       flags: current.flags,
       immune: defenderEvent.immune,
@@ -3150,7 +3195,9 @@ class BattleEngine {
     const attack = Math.floor(
       attacker.stats[attackStat] * statStageMultiplier(attackStage),
     );
-    const weather = this.effectiveWeatherKind();
+    // Showdown's sun/rain damage modifier reads the defender's effective
+    // weather, which Utility Umbrella can override for its holder.
+    const weather = this.effectiveWeatherForSide(current.targetSide);
     const terrain = this.state.field.terrain?.kind ?? null;
     // Wonder Room swaps the stored defensive stat, but the stat stage used
     // stays the one named by the move's defensive stat.
@@ -3191,13 +3238,9 @@ class BattleEngine {
           this.content.typeChart,
           moveType,
           this.defenderTypesForMove(moveType, current.targetSide, defender.types),
+          { ignoreImmunity: modifiers.ignoreTypeImmunity },
         );
-    const effectiveness =
-      !isStruggle &&
-      rawEffectiveness === 0 &&
-      modifiers.ignoreTypeImmunity
-        ? 1
-        : rawEffectiveness;
+    const effectiveness = rawEffectiveness;
     const weatherMultiplier = isStruggle
       ? 1
       : weatherDamageMultiplier(weather, moveType);
@@ -3269,6 +3312,7 @@ class BattleEngine {
     );
     this.runCurrentMoveHandler('modify-damage', attackerDamage);
     this.runFieldEffectHooks('modify-damage', attackerDamage, current.side);
+    current.effectiveness = damageState.typeEffectiveness;
 
     if (damageState.typeEffectiveness <= 0) {
       return {
@@ -3392,6 +3436,7 @@ class BattleEngine {
       ignoreAttackerStages: false,
       ignoreDefenderStages: false,
       ignoreDefenderEvasion: false,
+      ignoreProtect: false,
       tracksTarget: false,
       ppCost: 1,
       fail: false,
@@ -3813,6 +3858,13 @@ class BattleEngine {
       this.state.outcome === null;
     this.currentMove = null;
     if (!canSwitch) return;
+    // A target-side reaction (Red Card) forces the move's user out. It wins
+    // over the user's own self-switch (U-turn and similar) so the attacker is
+    // only replaced once.
+    if (flags.forceUserSwitch) {
+      this.triggerForcedSwitch(current.side);
+      return;
+    }
     if (flags.selfSwitchRequested) {
       this.triggerSelfSwitch(
         current.side,
@@ -4080,7 +4132,9 @@ class BattleEngine {
         amount,
       };
       this.dispatchCombatantHooks(side, 'modify-heal', event, {
-        ability: false,
+        // The healed combatant's Ability can modify its own recovery (Ripen);
+        // Liquid Ooze still runs on the source side below.
+        ability: !this.shouldSuppressAbility(side),
         volatile: false,
         sideEffects: false,
       });
@@ -4186,8 +4240,12 @@ class BattleEngine {
       }
       if (!ignored) return false;
     }
-    const weather = this.effectiveWeatherKind();
-    if (status === 'frz' && weatherPreventsFreeze(weather)) return false;
+    if (
+      status === 'frz' &&
+      weatherPreventsFreeze(this.effectiveWeatherForSide(side))
+    ) {
+      return false;
+    }
     const isActive = partyIndex === sideState.activeIndex;
     const grounded = isActive
       ? this.grounded(side)
@@ -4246,6 +4304,36 @@ class BattleEngine {
       this.dispatchCombatantHooks(side, 'after-status', event, {
         ability: !this.shouldSuppressAbility(side),
       });
+      if (options.sourceSide !== undefined && options.sourceSide !== side) {
+        const movingSource =
+          this.currentMove !== null &&
+          this.currentMove.side === options.sourceSide &&
+          this.currentMove.targetSide === side;
+        const sourceMoveId =
+          options.sourceMoveId ??
+          (movingSource ? this.currentMove?.move.id : undefined);
+        if (movingSource || options.sourceMoveId !== undefined) {
+          const observed: AfterStatusObservedHookEvent = {
+            hook: 'after-status-observed',
+            side: options.sourceSide,
+            targetSide: side,
+            status,
+            target,
+            ...(sourceMoveId === undefined ? {} : { sourceMoveId }),
+          };
+          this.dispatchCombatantHooks(
+            options.sourceSide,
+            'after-status-observed',
+            observed,
+            {
+              ability: !this.shouldSuppressAbility(options.sourceSide),
+              item: false,
+              volatile: false,
+              sideEffects: false,
+            },
+          );
+        }
+      }
     }
     return true;
   }
@@ -4748,6 +4836,16 @@ class BattleEngine {
 
   private changeTrickRoom(turns: number = 5): void {
     this.state.field.trickRoomTurns = Math.max(0, Math.floor(turns));
+    if (this.state.field.trickRoomTurns <= 0) return;
+    for (const observerSide of ['player', 'opponent'] as const) {
+      const event: FieldSetHookEvent = {
+        hook: 'field-set',
+        side: observerSide,
+        field: 'trick-room',
+        id: 'trick-room',
+      };
+      this.dispatchCombatantHooks(observerSide, 'field-set', event);
+    }
   }
 
   private addSideEffectToSide(
@@ -4775,6 +4873,24 @@ class BattleEngine {
       side,
       effectId: copy.id,
       turnsRemaining: copy.turnsRemaining,
+    });
+    const startEvent: SideEffectStartHookEvent = {
+      hook: 'side-effect-start',
+      side,
+      effectId: copy.id,
+      handlerId: copy.handlerId,
+      ...(copy.sourceSide === undefined
+        ? {}
+        : { sourceSide: copy.sourceSide }),
+      ...(copy.sourceInstanceId === undefined
+        ? {}
+        : { sourceInstanceId: copy.sourceInstanceId }),
+      ...(copy.data === undefined ? {} : { data: copy.data }),
+    };
+    this.dispatchCombatantHooks(side, 'side-effect-start', startEvent, {
+      item: false,
+      volatile: false,
+      sideEffects: false,
     });
   }
 
@@ -4903,6 +5019,27 @@ class BattleEngine {
   }
 
   /**
+   * Field weather as it applies to one side's active combatant. Handlers on
+   * that side may ignore it (`check-weather`); Utility Umbrella ignores sun
+   * and rain for its holder while the field weather itself stays in place.
+   */
+  private effectiveWeatherForSide(side: BattleSideId): BattleWeather | null {
+    const weather = this.effectiveWeatherKind();
+    if (weather === null) return null;
+    const event: CheckWeatherHookEvent = {
+      hook: 'check-weather',
+      side,
+      weather,
+      ignored: false,
+    };
+    this.dispatchCombatantHooks(side, 'check-weather', event, {
+      volatile: false,
+      sideEffects: false,
+    });
+    return event.ignored ? null : weather;
+  }
+
+  /**
    * Ground moves ignore the Flying type's immunity while the target is
    * grounded (Smack Down, a grounded ability, ...). The type chart still
    * supplies the multiplier for the target's remaining types.
@@ -4921,29 +5058,28 @@ class BattleEngine {
 
   private attemptRun(): void {
     if (this.state.kind === 'trainer') return;
-    if (this.active('player').volatiles.some((volatile) => volatile.traps === true)) {
-      this.emit({ kind: 'run-failed', message: "Can't escape!" });
-      return;
-    }
-    if (
-      this.state.field.fieldEffects.some(
+    const active = this.active('player');
+    const trappedByEffect =
+      active.volatiles.some((volatile) => volatile.traps === true) ||
+      (this.state.field.fieldEffects.some(
         (effect) => effect.id === 'fairy-lock',
       ) &&
-      !this.active('player').types.includes('ghost')
-    ) {
-      this.emit({ kind: 'run-failed', message: "Can't escape!" });
-      return;
-    }
-    if (isCombatantUsable(this.active('player'))) {
+        !active.types.includes('ghost'));
+    if (isCombatantUsable(active)) {
       const trapEvent: CheckTrapHookEvent = {
         hook: 'check-trap',
         side: 'player',
-        combatant: this.active('player'),
+        combatant: active,
         fleeing: true,
-        trapped: false,
+        trapped: trappedByEffect,
       };
       this.dispatchCombatantHooks('opponent', 'check-trap', trapEvent, {
         item: false,
+        volatile: false,
+        sideEffects: false,
+      });
+      this.dispatchCombatantHooks('player', 'check-trap', trapEvent, {
+        ability: false,
         volatile: false,
         sideEffects: false,
       });
@@ -4951,6 +5087,9 @@ class BattleEngine {
         this.emit({ kind: 'run-failed', message: "Can't escape!" });
         return;
       }
+    } else if (trappedByEffect) {
+      this.emit({ kind: 'run-failed', message: "Can't escape!" });
+      return;
     }
     this.state.runAttempts += 1;
     const runEvent: CheckRunHookEvent = {
@@ -5289,6 +5428,24 @@ class BattleEngine {
       side,
       abilityId: active.abilityId,
       message,
+    });
+  }
+
+  /**
+   * Re-runs a side's current ability switch-in behavior. Trace and Wandering
+   * Spirit copy or swap an ability mid-switch-in/AfterDamage, and Showdown's
+   * setAbility/skillSwap immediately starts the newly acquired ability.
+   */
+  private refreshAbilityFor(side: BattleSideId): void {
+    const event: BattleHookEvent = {
+      hook: 'switch-in',
+      side,
+      combatant: this.active(side),
+    };
+    this.dispatchCombatantHooks(side, 'switch-in', event, {
+      item: false,
+      volatile: false,
+      sideEffects: false,
     });
   }
 
