@@ -71,10 +71,11 @@ export async function loadSaveContentFacts(
   const evolutionRoutes: SaveUniqueEvolutionRouteFact[] = [];
   for (const species of uniqueSpecies) {
     for (const route of species.evolutionRoutes) {
+      const source = formsByKey.get(route.sourceFormKey);
       const target = formsByKey.get(route.targetFormKey);
-      if (target !== undefined) {
+      if (source !== undefined && target !== undefined) {
         evolutionRoutes.push({
-          sourceSpeciesId: species.id,
+          sourceSpeciesId: source.speciesId,
           targetSpeciesId: target.speciesId,
         });
       }

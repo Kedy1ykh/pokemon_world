@@ -136,6 +136,24 @@ const TEST_ITEMS = [
     holdable: true,
     consumable: true,
   }),
+  makeItem({
+    id: 'wiki-berry',
+    name: 'Wiki Berry',
+    holdable: true,
+    consumable: true,
+  }),
+  makeItem({
+    id: 'mago-berry',
+    name: 'Mago Berry',
+    holdable: true,
+    consumable: true,
+  }),
+  makeItem({
+    id: 'iapapa-berry',
+    name: 'Iapapa Berry',
+    holdable: true,
+    consumable: true,
+  }),
 ];
 
 const CUSTOM_MOVES = [
@@ -976,6 +994,46 @@ describe('part B status, volatile, and field handlers', () => {
     expect(active(plucked.state, 'player').hp).toBe(110);
     expect(active(plucked.state, 'opponent').heldItemId).toBeNull();
     expect(active(plucked.state, 'opponent').hp).toBe(151);
+  });
+
+  it('Pluck confuses its eater when the Berry flavor stat matches the nature', () => {
+    const cases = [
+      { berry: 'wiki-berry', confusedNature: 'adamant', safeNature: 'lonely' },
+      { berry: 'mago-berry', confusedNature: 'brave', safeNature: 'adamant' },
+      {
+        berry: 'iapapa-berry',
+        confusedNature: 'lonely',
+        safeNature: 'brave',
+      },
+    ] as const;
+    for (const entry of cases) {
+      const pluckWithNature = (natureId: string) =>
+        attack(
+          start(
+            singleBattle({
+              playerMoves: ['pluck'],
+              opponentSpecies: 'test-water',
+              opponentExtra: { heldItemId: entry.berry },
+              playerExtra: { natureId },
+            }),
+          ),
+          'pluck',
+        );
+      const confused = pluckWithNature(entry.confusedNature);
+      expect(
+        active(confused.state, 'player').volatiles.some(
+          (volatile) => volatile.id === 'confusion',
+        ),
+        entry.berry,
+      ).toBe(true);
+      const safe = pluckWithNature(entry.safeNature);
+      expect(
+        active(safe.state, 'player').volatiles.some(
+          (volatile) => volatile.id === 'confusion',
+        ),
+        entry.berry,
+      ).toBe(false);
+    }
   });
 
   it('pays Shed Tail HP, transfers only the Substitute, and switches', () => {

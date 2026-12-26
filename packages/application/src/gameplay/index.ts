@@ -26,6 +26,10 @@ export {
   type CaptureMutationResult,
 } from './capture';
 export { loadGameplayContent } from './content';
+export {
+  currentEvolutionContext,
+  evolutionBattleFacts,
+} from './evolution-context';
 export type { GameplaySaveHost } from './host';
 export { acquireUniqueInSnapshot } from './unique-acquire';
 export { resolveActiveUniqueSpawns } from './unique-spawns';

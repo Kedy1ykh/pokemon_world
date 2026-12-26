@@ -316,6 +316,24 @@ describe('Party screen', () => {
       ).toBe(movesBefore - 1),
     );
   });
+
+  it('shows the level-100 Evolve action and opens the evolution confirmation', async () => {
+    const facts = menuFacts();
+    const game = menuGame(facts);
+    await renderMenuApp({
+      party: [
+        gameInstance(game, {
+          id: 'mon-1',
+          speciesId: 'species-a',
+          level: 100,
+        }),
+      ],
+    });
+    const dialog = await openScreen('Party', 'Party');
+    const mon = dialog.querySelector('[data-instance-id="mon-1"]') as HTMLElement;
+    fireEvent.click(within(mon).getByRole('button', { name: 'Evolve' }));
+    await screen.findByRole('dialog', { name: /is ready to evolve/ });
+  });
 });
 
 describe('Bag screen', () => {

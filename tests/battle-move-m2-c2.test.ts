@@ -11,6 +11,7 @@ import {
   type BattleChoice,
   type BattleContent,
   type BattleEvent,
+  type BattleRng,
   type BattleState,
   type FormRuntimeRecord,
   type ItemRecord,
@@ -81,6 +82,12 @@ const TEST_ITEMS: readonly ItemRecord[] = [
   makeItem({
     id: 'leftovers',
     name: 'Leftovers',
+    holdable: true,
+    consumable: false,
+  }),
+  makeItem({
+    id: 'loaded-dice',
+    name: 'Loaded Dice',
     holdable: true,
     consumable: false,
   }),
@@ -266,6 +273,47 @@ describe('M2 move batch c2 — protections, stat effects and tricky moves', () =
       1,
     );
     expect(eventOf(stopped.events, 'multi-hit')).toBeUndefined();
+  });
+
+  it('Loaded Dice shortens Population Bomb and removes later accuracy checks', () => {
+    for (const [hitCountRoll, expectedHits] of [
+      [0, 10],
+      [3, 7],
+      [6, 4],
+    ] as const) {
+      let accuracyRolls = 0;
+      const rng: BattleRng = {
+        nextInt: (maxExclusive) => {
+          if (maxExclusive === 100) {
+            accuracyRolls += 1;
+            if (accuracyRolls > 1) {
+              throw new Error('Population Bomb rolled accuracy after hit one');
+            }
+            return 0;
+          }
+          if (maxExclusive === 7) return hitCountRoll;
+          return 1;
+        },
+      };
+      const result = attack(
+        start(
+          singleBattle({
+            playerSpecies: 'test-fast',
+            opponentSpecies: 'test-m2c2-tank',
+            playerMoves: ['population-bomb'],
+            playerExtra: { heldItemId: 'loaded-dice' },
+          }),
+        ),
+        'population-bomb',
+        pass,
+        rng,
+      );
+      expect(accuracyRolls).toBe(1);
+      expect(
+        damageEvents(result, { moveId: 'population-bomb' }),
+      ).toHaveLength(expectedHits);
+      expect(eventOf(result.events, 'multi-hit')?.hits).toBe(expectedHits);
+    }
   });
 
   it('Power Split averages both combatants’ Attack and Sp. Atk', () => {

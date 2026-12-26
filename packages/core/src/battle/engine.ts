@@ -46,6 +46,7 @@ import {
 } from './handlers';
 import type {
   AfterDamageHookEvent,
+  AfterAnyFaintHookEvent,
   AfterFaintHookEvent,
   AfterBattleHookEvent,
   AfterItemConsumedHookEvent,
@@ -313,6 +314,9 @@ function buildCombatant(
     critStage: init.critStage ?? 0,
     lastMoveId: null,
     hurtThisTurn: false,
+    recoilDamageTaken: 0,
+    maxHitTaken: 0,
+    criticalHitsLanded: 0,
     statsRaisedThisTurn: false,
     statsLoweredThisTurn: false,
     newlySwitched: false,
@@ -635,7 +639,6 @@ class BattleEngine {
       blocked: false,
     };
     this.dispatchCombatantHooks(holderSide, 'check-take-item', event, {
-      ability: false,
       volatile: false,
       sideEffects: false,
     });
@@ -745,7 +748,13 @@ class BattleEngine {
     if (options.volatile !== false) {
       for (const volatile of [...combatant.volatiles]) {
         if (volatile.handlerId === undefined) continue;
-        this.runHandler(side, 'move', volatile.handlerId, hook, event);
+        this.runHandler(
+          side,
+          volatile.handlerKind ?? 'move',
+          volatile.handlerId,
+          hook,
+          event,
+        );
       }
     }
     if (options.sideEffects === true) {
@@ -1003,7 +1012,8 @@ class BattleEngine {
       clearMoveLock: () => {
         this.active(side).lockedMove = null;
       },
-      trySecondary: (chance) => this.trySecondaryRoll(side, chance),
+      trySecondary: (chance, options) =>
+        this.trySecondaryRoll(side, chance, options?.selfTargeted === true),
       movePriority: (targetSide, moveId) => {
         const move =
           moveId === STRUGGLE_MOVE_ID
@@ -2526,6 +2536,7 @@ class BattleEngine {
       ignoreAttackerStages: false,
       ignoreDefenderStages: false,
       ignoreDefenderEvasion: false,
+      tracksTarget: false,
       ppCost: 1,
       fail: false,
     };
@@ -3295,6 +3306,7 @@ class BattleEngine {
       };
     }
     if (critical) {
+      attacker.criticalHitsLanded = (attacker.criticalHitsLanded ?? 0) + 1;
       this.emit({
         kind: 'critical-hit',
         side: current.side,
@@ -3384,6 +3396,7 @@ class BattleEngine {
       ignoreAttackerStages: false,
       ignoreDefenderStages: false,
       ignoreDefenderEvasion: false,
+      tracksTarget: false,
       ppCost: 1,
       fail: false,
     };
@@ -3670,7 +3683,15 @@ class BattleEngine {
     if (current.flags.suppressSecondary) return;
     const target = this.active(current.targetSide);
     if (!isCombatantUsable(target)) return;
-    if (!this.trySecondaryRoll(current.side, secondary.chance)) return;
+    if (
+      !this.trySecondaryRoll(
+        current.side,
+        secondary.chance,
+        secondary.selfBoosts !== undefined,
+      )
+    ) {
+      return;
+    }
     if (secondary.status !== undefined) {
       this.applyStatusTo(current.targetSide, secondary.status, {
         sourceSide: current.side,
@@ -3696,7 +3717,11 @@ class BattleEngine {
    * blockers) and rolls the final percentage. Applicability of the effect is
    * left to the caller.
    */
-  private trySecondaryRoll(side: BattleSideId, chance: number): boolean {
+  private trySecondaryRoll(
+    side: BattleSideId,
+    chance: number,
+    selfTargeted = false,
+  ): boolean {
     const current = this.currentMove;
     if (current === null) return false;
     if (current.flags.suppressSecondary) return false;
@@ -3718,6 +3743,7 @@ class BattleEngine {
       move: current.move,
       current,
       flags: current.flags,
+      selfTargeted,
       blocked: false,
     };
     this.dispatchCombatantHooks(targetSide, 'block-secondary', blockEvent, {
@@ -3826,10 +3852,14 @@ class BattleEngine {
         continue;
       }
       if (volatile.handlerId === undefined) continue;
-      const implementation = this.handlers.get('move', volatile.handlerId);
+      const volatileKind = volatile.handlerKind ?? 'move';
+      const implementation = this.handlers.get(
+        volatileKind,
+        volatile.handlerId,
+      );
       if (implementation === undefined) {
         this.reportMissingHandler(
-          'move',
+          volatileKind,
           volatile.handlerId,
           'volatile-turn-end',
           side,
@@ -3943,6 +3973,18 @@ class BattleEngine {
     if (actual <= 0) return 0;
     target.hp -= actual;
     target.hurtThisTurn = true;
+    if (source === 'recoil') {
+      target.recoilDamageTaken = (target.recoilDamageTaken ?? 0) + actual;
+    }
+    if (
+      options.source === 'move' &&
+      options.sourceSide !== undefined &&
+      options.sourceSide !== side &&
+      move !== undefined &&
+      move.category !== 'status'
+    ) {
+      target.maxHitTaken = Math.max(target.maxHitTaken ?? 0, actual);
+    }
     if (
       options.source === 'move' &&
       options.sourceSide !== undefined &&
@@ -4531,6 +4573,30 @@ class BattleEngine {
         baseExperience:
           this.content.species[target.speciesId]?.baseExperience ?? 0,
       });
+    }
+    for (const observerSide of ['player', 'opponent'] as const) {
+      if (!isCombatantUsable(this.active(observerSide))) continue;
+      const afterAnyFaint: AfterAnyFaintHookEvent = {
+        hook: 'after-any-faint',
+        side,
+        target,
+        source: cause.source,
+        ...(cause.sourceSide === undefined
+          ? {}
+          : { sourceSide: cause.sourceSide }),
+        ...(cause.move === undefined ? {} : { move: cause.move }),
+        amount: cause.amount,
+      };
+      this.dispatchCombatantHooks(
+        observerSide,
+        'after-any-faint',
+        afterAnyFaint,
+        {
+          item: false,
+          volatile: false,
+          sideEffects: false,
+        },
+      );
     }
   }
 
