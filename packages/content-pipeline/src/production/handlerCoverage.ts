@@ -10,6 +10,19 @@ import {
   type ValidationIssue,
 } from '@pokeworld/core';
 import type { FamilyRecords } from './familyRecords';
+import {
+  abilityHandlerEntries,
+  ballHandlerEntries,
+  battleUseHandlerEntries,
+  heldItemHandlerEntries,
+  isRecord,
+  moveHandlerEntries,
+  recordsOf,
+  sortedIds,
+  summarizeHandlerEntries,
+  type HandlerEntry,
+  type RawRecord,
+} from './handlerCoverageShared';
 
 /**
  * Full in-scope handler coverage.
@@ -35,10 +48,7 @@ export const HANDLER_COVERAGE_SCOPES = [
 ] as const;
 export type HandlerCoverageScope = (typeof HANDLER_COVERAGE_SCOPES)[number];
 
-export interface HandlerCoverageEntry {
-  readonly entryId: string;
-  readonly handlerId: string;
-}
+export type HandlerCoverageEntry = HandlerEntry;
 
 /** One in-scope handler category with its declared/implemented gap lists. */
 export interface HandlerScopeCoverage {
@@ -98,8 +108,6 @@ export interface HandlerCoverageResult {
   issues: ValidationIssue[];
 }
 
-type RawRecord = Record<string, unknown>;
-
 const SCOPE_KINDS: Readonly<Record<HandlerCoverageScope, HandlerKind>> = {
   move: 'move',
   ability: 'ability',
@@ -108,98 +116,6 @@ const SCOPE_KINDS: Readonly<Record<HandlerCoverageScope, HandlerKind>> = {
   'battle-use-item': 'item',
 };
 
-function compareIds(left: string, right: string): number {
-  return left < right ? -1 : left > right ? 1 : 0;
-}
-
-function sortedIds(values: Iterable<string>): string[] {
-  return [...values].sort(compareIds);
-}
-
-function isRecord(value: unknown): value is RawRecord {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-
-function recordsOf(
-  families: ReadonlyMap<string, FamilyRecords>,
-  familyId: string,
-): Record<string, RawRecord> {
-  return families.get(familyId)?.records ?? {};
-}
-
-function dedupeEntries(
-  entries: readonly HandlerCoverageEntry[],
-): HandlerCoverageEntry[] {
-  const byKey = new Map<string, HandlerCoverageEntry>();
-  for (const entry of entries) {
-    byKey.set(`${entry.entryId}\u0000${entry.handlerId}`, entry);
-  }
-  return [...byKey.values()].sort(
-    (left, right) =>
-      compareIds(left.entryId, right.entryId) || compareIds(left.handlerId, right.handlerId),
-  );
-}
-
-function moveEntries(moves: Record<string, RawRecord>): HandlerCoverageEntry[] {
-  const entries: HandlerCoverageEntry[] = [];
-  for (const moveId of sortedIds(Object.keys(moves))) {
-    const effect = moves[moveId]?.['effect'];
-    if (!isRecord(effect) || effect['kind'] !== 'bespoke') continue;
-    const handlerId = effect['handlerId'];
-    if (typeof handlerId === 'string') entries.push({ entryId: moveId, handlerId });
-  }
-  return dedupeEntries(entries);
-}
-
-function abilityEntries(
-  abilities: Record<string, RawRecord>,
-): HandlerCoverageEntry[] {
-  const entries: HandlerCoverageEntry[] = [];
-  for (const abilityId of sortedIds(Object.keys(abilities))) {
-    const handlerId = abilities[abilityId]?.['handlerId'];
-    if (typeof handlerId === 'string') entries.push({ entryId: abilityId, handlerId });
-  }
-  return dedupeEntries(entries);
-}
-
-function heldItemEntries(
-  items: Record<string, RawRecord>,
-): HandlerCoverageEntry[] {
-  const entries: HandlerCoverageEntry[] = [];
-  for (const itemId of sortedIds(Object.keys(items))) {
-    const record = items[itemId];
-    if (record?.['holdable'] !== true) continue;
-    const behavior = record['behavior'];
-    if (isRecord(behavior) && behavior['kind'] === 'handler') {
-      const handlerId = behavior['handlerId'];
-      if (typeof handlerId === 'string') entries.push({ entryId: itemId, handlerId });
-    }
-  }
-  return dedupeEntries(entries);
-}
-
-function ballEntries(items: Record<string, RawRecord>): HandlerCoverageEntry[] {
-  const entries: HandlerCoverageEntry[] = [];
-  for (const itemId of sortedIds(Object.keys(items))) {
-    const ball = items[itemId]?.['ball'];
-    if (!isRecord(ball)) continue;
-    const handlerId = ball['handlerId'];
-    if (typeof handlerId === 'string') entries.push({ entryId: itemId, handlerId });
-  }
-  return dedupeEntries(entries);
-}
-
-function battleUseEntries(
-  battleUseItemIds: ReadonlySet<string>,
-): HandlerCoverageEntry[] {
-  return dedupeEntries(
-    sortedIds(battleUseItemIds).map((itemId) => ({
-      entryId: itemId,
-      handlerId: itemId,
-    })),
-  );
-}
-
 function summarizeScope(
   scope: HandlerCoverageScope,
   entries: readonly HandlerCoverageEntry[],
@@ -207,26 +123,21 @@ function summarizeScope(
   handlerImplementationRegistry: HandlerImplementationRegistry,
 ): HandlerScopeCoverage {
   const kind = SCOPE_KINDS[scope];
-  const handlerIds = sortedIds(new Set(entries.map((entry) => entry.handlerId)));
-  const declared: string[] = [];
-  const implemented: string[] = [];
-  const undeclared: string[] = [];
-  const unimplemented: string[] = [];
-  for (const handlerId of handlerIds) {
-    if (handlerRegistry.has(kind, handlerId)) declared.push(handlerId);
-    else undeclared.push(handlerId);
-    if (handlerImplementationRegistry.has(kind, handlerId)) implemented.push(handlerId);
-    else unimplemented.push(handlerId);
-  }
+  const status = summarizeHandlerEntries(
+    entries,
+    kind,
+    handlerRegistry,
+    handlerImplementationRegistry,
+  );
   return {
     scope,
     kind,
     entries: [...entries],
-    handlerIds,
-    declared,
-    implemented,
-    undeclared,
-    unimplemented,
+    handlerIds: status.handlerIds,
+    declared: status.declared,
+    implemented: status.implemented,
+    undeclared: status.undeclared,
+    unimplemented: status.unimplemented,
   };
 }
 
@@ -263,31 +174,31 @@ export function deriveHandlerCoverage(
 
   const moveCoverage = summarizeScope(
     'move',
-    moveEntries(moves),
+    moveHandlerEntries(sortedIds(Object.keys(moves)), moves),
     handlerRegistry,
     handlerImplementationRegistry,
   );
   const abilityCoverage = summarizeScope(
     'ability',
-    abilityEntries(abilities),
+    abilityHandlerEntries(sortedIds(Object.keys(abilities)), abilities),
     handlerRegistry,
     handlerImplementationRegistry,
   );
   const heldItemCoverage = summarizeScope(
     'held-item',
-    heldItemEntries(items),
+    heldItemHandlerEntries(sortedIds(Object.keys(items)), items, true),
     handlerRegistry,
     handlerImplementationRegistry,
   );
   const ballCoverage = summarizeScope(
     'ball',
-    ballEntries(items),
+    ballHandlerEntries(sortedIds(Object.keys(items)), items),
     handlerRegistry,
     handlerImplementationRegistry,
   );
   const battleUseCoverage = summarizeScope(
     'battle-use-item',
-    battleUseEntries(battleUseItemIds),
+    battleUseHandlerEntries(battleUseItemIds),
     handlerRegistry,
     handlerImplementationRegistry,
   );

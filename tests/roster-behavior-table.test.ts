@@ -13,6 +13,7 @@ import {
   type BattleEvent,
   type BattleState,
   type Combatant,
+  type MoveEffect,
   type MoveRecord,
 } from '@pokeworld/core';
 import {
@@ -39,31 +40,34 @@ const TARGET_DARK = 'roster-target-dark';
 const OPPONENT_BENCH = 'roster-opponent-bench';
 const NEUTRAL_ABILITY = 'battery';
 
-const DECLARATIVE_EFFECT_KINDS = [
-  'damage',
-  'status',
-  'stat-stage',
-  'secondary',
-  'heal',
-  'drain',
-  'recoil',
-  'multi-hit',
-  'weather',
-  'terrain',
-  'hazard',
-  'screen',
-  'forced-switch',
-  'self-switch',
-] as const;
-
 interface BehaviorRow {
   id: string;
-  effectKind: (typeof DECLARATIVE_EFFECT_KINDS)[number];
+  effectKind: Exclude<MoveEffect['kind'], 'bespoke'>;
 }
+
+const moveRecords: Record<string, MoveRecord> = Object.fromEntries(
+  Object.entries(
+    readJson(
+      path.join(productionContentPath, 'canonical/moves.json'),
+    ).records as Record<string, unknown>,
+  ).map(([id, raw]) => [id, moveRecordSchema.parse(raw)]),
+);
+
+// Derive the declarative effect kinds from the loaded move records so the
+// table cannot drift from core's moveEffectSchema kind union.
+const DECLARATIVE_EFFECT_KINDS = [
+  ...new Set(
+    Object.values(moveRecords)
+      .map((move) => move.effect.kind)
+      .filter(
+        (kind): kind is Exclude<MoveEffect['kind'], 'bespoke'> =>
+          kind !== 'bespoke',
+      ),
+  ),
+].sort();
 
 let declarativeMoves: readonly BehaviorRow[];
 let inertAbilityIds: readonly string[];
-let moveRecords: Record<string, MoveRecord>;
 let abilityRecords: Record<string, AbilityRecord>;
 let content: BattleContent;
 
@@ -313,15 +317,6 @@ beforeAll(() => {
   declarativeMoves = report.coverage.declarativeMoves;
   inertAbilityIds = report.coverage.inertAbilities;
 
-  const rawMoves = readJson(
-    path.join(productionContentPath, 'canonical/moves.json'),
-  ).records as Record<string, unknown>;
-  moveRecords = Object.fromEntries(
-    Object.entries(rawMoves).map(([id, raw]) => [
-      id,
-      moveRecordSchema.parse(raw),
-    ]),
-  );
   const rawAbilities = readJson(
     path.join(productionContentPath, 'canonical/abilities.json'),
   ).records as Record<string, unknown>;
