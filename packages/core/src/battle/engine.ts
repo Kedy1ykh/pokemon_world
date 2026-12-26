@@ -312,6 +312,9 @@ function buildCombatant(
     critStage: init.critStage ?? 0,
     lastMoveId: null,
     hurtThisTurn: false,
+    recoilDamageTaken: 0,
+    maxHitTaken: 0,
+    criticalHitsLanded: 0,
     statsRaisedThisTurn: false,
     statsLoweredThisTurn: false,
     newlySwitched: false,
@@ -3298,6 +3301,7 @@ class BattleEngine {
       };
     }
     if (critical) {
+      attacker.criticalHitsLanded = (attacker.criticalHitsLanded ?? 0) + 1;
       this.emit({
         kind: 'critical-hit',
         side: current.side,
@@ -3963,6 +3967,18 @@ class BattleEngine {
     if (actual <= 0) return 0;
     target.hp -= actual;
     target.hurtThisTurn = true;
+    if (source === 'recoil') {
+      target.recoilDamageTaken = (target.recoilDamageTaken ?? 0) + actual;
+    }
+    if (
+      options.source === 'move' &&
+      options.sourceSide !== undefined &&
+      options.sourceSide !== side &&
+      move !== undefined &&
+      move.category !== 'status'
+    ) {
+      target.maxHitTaken = Math.max(target.maxHitTaken ?? 0, actual);
+    }
     if (
       options.source === 'move' &&
       options.sourceSide !== undefined &&

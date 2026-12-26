@@ -174,6 +174,12 @@ export interface Combatant {
   lastMoveId: string | null;
   /** True once this combatant took damage during the current turn. */
   hurtThisTurn: boolean;
+  /** Recoil damage this combatant took during the battle. */
+  recoilDamageTaken?: number;
+  /** Largest single move hit this combatant took during the battle. */
+  maxHitTaken?: number;
+  /** Critical hits this combatant landed during the battle. */
+  criticalHitsLanded?: number;
   /** True once this combatant's stat stages increased during the current turn. */
   statsRaisedThisTurn: boolean;
   /** True once this combatant's stat stages decreased during the current turn. */

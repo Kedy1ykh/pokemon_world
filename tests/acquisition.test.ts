@@ -862,4 +862,178 @@ describe('evolution acquisition', () => {
       ),
     ).toMatchObject({ ok: false, reason: 'outcome-source-mismatch' });
   });
+
+  it('consumes the evolution item only when a use-item evolution commits', () => {
+    const baseContent = testGameContent();
+    const content: GameContent = {
+      save: {
+        ...baseContent.save,
+        itemIds: [...baseContent.save.itemIds, 'fire-stone'],
+      },
+      progression: {
+        ...baseContent.progression,
+        evolutionOutcomes: [
+          {
+            id: 'evo-item-a-b',
+            sourceFormKey: 'species-a',
+            targetFormKey: 'species-b',
+            method: 'use-item',
+            conditions: [],
+            itemUse: { itemId: 'fire-stone', consumed: true },
+            cancellable: true,
+            designText: 'use a Fire Stone',
+          },
+        ],
+      },
+    };
+    const member = gameInstance(content, {
+      id: 'member',
+      speciesId: 'species-a',
+      level: 6,
+    });
+    const base = gameSnapshot({
+      party: [member],
+      bag: bag([{ itemId: 'fire-stone', quantity: 2 }]),
+    });
+    const evolved = acquire(
+      base,
+      { kind: 'evolution', instanceId: 'member', outcomeId: 'evo-item-a-b' },
+      content,
+    );
+    expect(evolved.ok).toBe(true);
+    if (!evolved.ok) return;
+    expect(evolved.snapshot.party.instances[0]!.speciesId).toBe('species-b');
+    expect(evolved.snapshot.bag.items).toEqual([
+      { itemId: 'fire-stone', quantity: 1 },
+    ]);
+    assertValid(content, evolved.snapshot);
+
+    const missing = acquire(
+      gameSnapshot({ party: [member] }),
+      { kind: 'evolution', instanceId: 'member', outcomeId: 'evo-item-a-b' },
+      content,
+    );
+    expect(missing).toMatchObject({ ok: false, reason: 'item-not-found' });
+  });
+
+  it('spends the full 999-coin cost of the Gholdengo evolution', () => {
+    const baseContent = testGameContent();
+    const content: GameContent = {
+      save: {
+        ...baseContent.save,
+        itemIds: [...baseContent.save.itemIds, 'gimmighoul-coin'],
+      },
+      progression: {
+        ...baseContent.progression,
+        evolutionOutcomes: [
+          {
+            id: 'evo-coin-a-b',
+            sourceFormKey: 'species-a',
+            targetFormKey: 'species-b',
+            method: 'use-item',
+            conditions: [
+              { kind: 'coins', itemId: 'gimmighoul-coin', minimum: 999 },
+            ],
+            itemUse: { itemId: 'gimmighoul-coin', consumed: true },
+            cancellable: true,
+            designText: 'use 999 coins',
+          },
+        ],
+      },
+    };
+    const member = gameInstance(content, {
+      id: 'member',
+      speciesId: 'species-a',
+      level: 6,
+    });
+    const base = gameSnapshot({
+      party: [member],
+      bag: bag([{ itemId: 'gimmighoul-coin', quantity: 999 }]),
+    });
+    const result = acquire(
+      base,
+      { kind: 'evolution', instanceId: 'member', outcomeId: 'evo-coin-a-b' },
+      content,
+    );
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.snapshot.bag.items).toEqual([]);
+    expect(result.snapshot.party.instances[0]!.speciesId).toBe('species-b');
+  });
+
+  it('adds Shedinja beside the Ninjask evolution when a slot and a Poké Ball are free', () => {
+    const baseContent = testGameContent();
+    const content: GameContent = {
+      save: {
+        ...baseContent.save,
+        itemIds: [...baseContent.save.itemIds, 'poke-ball'],
+      },
+      progression: {
+        ...baseContent.progression,
+        evolutionOutcomes: [
+          ...baseContent.progression.evolutionOutcomes,
+          {
+            id: 'evo-addon',
+            sourceFormKey: 'species-a',
+            targetFormKey: 'species-g',
+            method: 'special',
+            conditions: [
+              { kind: 'level', level: 6 },
+              { kind: 'party', requirement: { kind: 'free-slot' } },
+            ],
+            itemUse: { itemId: 'poke-ball', consumed: true },
+            cancellable: true,
+            designText: 'an add-on joins when the main evolution happens',
+          },
+        ],
+      },
+    };
+    const member = gameInstance(content, {
+      id: 'member',
+      speciesId: 'species-a',
+      level: 6,
+    });
+    const base = gameSnapshot({
+      party: [member],
+      bag: bag([{ itemId: 'poke-ball', quantity: 2 }]),
+    });
+    const result = acquire(
+      base,
+      {
+        kind: 'evolution',
+        instanceId: 'member',
+        outcomeId: 'evo-species-a-species-b',
+      },
+      content,
+    );
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.snapshot.party.instances.map((entry) => entry.speciesId)).toEqual(
+      ['species-b', 'species-g'],
+    );
+    expect(result.snapshot.party.instances[0]!.id).toBe('member');
+    expect(result.snapshot.party.instances[1]!.id).not.toBe('member');
+    expect(result.snapshot.bag.items).toEqual([
+      { itemId: 'poke-ball', quantity: 1 },
+    ]);
+    expect(
+      result.snapshot.dexRecords.find(
+        (record) => record.speciesId === 'species-g',
+      ),
+    ).toMatchObject({ seen: true, caught: true });
+    assertValid(content, result.snapshot);
+
+    const withoutBall = acquire(
+      gameSnapshot({ party: [member] }),
+      {
+        kind: 'evolution',
+        instanceId: 'member',
+        outcomeId: 'evo-species-a-species-b',
+      },
+      content,
+    );
+    expect(withoutBall.ok).toBe(true);
+    if (!withoutBall.ok) return;
+    expect(withoutBall.snapshot.party.instances).toHaveLength(1);
+  });
 });

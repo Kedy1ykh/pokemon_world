@@ -24,7 +24,13 @@ import {
   moveReminderMoveIds,
   resolveMoveLearn,
 } from './moves';
-import type { ProgressionContent } from './types';
+import { acquire } from '../save/acquisition';
+import { computeItemEvolutionOffers } from './evolution';
+import type {
+  EvolutionContext,
+  GameContent,
+  ProgressionContent,
+} from './types';
 
 /**
  * Field item effects are code-owned rules keyed by the canonical item id, the
@@ -50,6 +56,7 @@ export type FieldItemEffect =
       readonly amount: number | 'max';
       readonly scope: 'one' | 'all';
     }
+  | { readonly kind: 'evolution' }
   | { readonly kind: 'teach-move'; readonly moveId: string }
   | { readonly kind: 'change-nature'; readonly nature: string }
   | { readonly kind: 'ability-capsule' }
@@ -65,7 +72,7 @@ const ALL_STATUSES: readonly PokemonStatus[] = [
   'frz',
 ];
 
-const FIELD_ITEM_EFFECTS: Readonly<Record<string, FieldItemEffect>> = {
+const FIELD_ITEM_EFFECTS: Record<string, FieldItemEffect> = {
   potion: { kind: 'heal-hp', amount: 20 },
   'super-potion': { kind: 'heal-hp', amount: 60 },
   'hyper-potion': { kind: 'heal-hp', amount: 120 },
@@ -91,6 +98,63 @@ const FIELD_ITEM_EFFECTS: Readonly<Record<string, FieldItemEffect>> = {
   'ability-patch': { kind: 'ability-patch' },
   'rare-candy': { kind: 'rare-candy' },
 };
+
+/**
+ * The 45 consumable evolution items a player uses on a party Pokémon. The
+ * Everstone is an evolution-control item, not a use-item, and is handled by
+ * the suppression rule instead.
+ */
+const EVOLUTION_USE_ITEM_IDS = [
+  'auspicious-armor',
+  'black-augurite',
+  'cracked-pot',
+  'dawn-stone',
+  'deep-sea-scale',
+  'deep-sea-tooth',
+  'dragon-scale',
+  'dubious-disc',
+  'dusk-stone',
+  'electirizer',
+  'fire-stone',
+  'galarica-cuff',
+  'galarica-wreath',
+  'gimmighoul-coin',
+  'ice-stone',
+  'kings-rock',
+  'leaf-stone',
+  'linking-cord',
+  'magmarizer',
+  'malicious-armor',
+  'meltan-candy',
+  'metal-alloy',
+  'metal-coat',
+  'moon-stone',
+  'oval-stone',
+  'peat-block',
+  'prism-scale',
+  'protector',
+  'razor-claw',
+  'razor-fang',
+  'reaper-cloth',
+  'sachet',
+  'scroll-of-darkness',
+  'scroll-of-waters',
+  'shiny-stone',
+  'strawberry-sweet',
+  'sun-stone',
+  'sweet-apple',
+  'syrupy-apple',
+  'tart-apple',
+  'thunder-stone',
+  'unremarkable-teacup',
+  'up-grade',
+  'water-stone',
+  'whipped-dream',
+] as const;
+
+for (const itemId of EVOLUTION_USE_ITEM_IDS) {
+  FIELD_ITEM_EFFECTS[itemId] = { kind: 'evolution' };
+}
 
 /** The field effect for an item, or null when it has none outside battle. */
 export function fieldItemEffect(itemId: string): FieldItemEffect | null {
@@ -341,6 +405,8 @@ function applyEffect(
       );
       return { ok: true, instance: { ...instance, moves } };
     }
+    case 'evolution':
+      return { ok: false, reason: 'item-not-usable' };
     case 'teach-move': {
       if (content.moves[effect.moveId] === undefined) {
         return { ok: false, reason: 'move-unknown' };
@@ -451,9 +517,16 @@ export function useItemOnParty(
   snapshot: SaveSnapshot,
   itemId: string,
   target: ItemUseTarget,
-  content: ProgressionContent,
+  content: ProgressionContent | GameContent,
+  options: {
+    readonly game?: GameContent;
+    readonly context?: EvolutionContext;
+  } = {},
 ): ItemUseResult {
-  if (isFormChangeItem(content, itemId)) {
+  const progression = 'progression' in content ? content.progression : content;
+  const game =
+    options.game ?? ('save' in content ? content : undefined);
+  if (isFormChangeItem(progression, itemId)) {
     const location = findInstanceLocation(snapshot, target.instanceId);
     if (location === null) return { ok: false, reason: 'target-not-found' };
     if (location.area !== 'party') {
@@ -464,7 +537,7 @@ export function useItemOnParty(
       target.instanceId,
       itemId,
       target.formKey,
-      content,
+      progression,
     );
     if (!changed.ok) {
       switch (changed.reason) {
@@ -495,7 +568,34 @@ export function useItemOnParty(
   }
   const instance = findInstance(snapshot, target.instanceId);
   if (instance === null) return { ok: false, reason: 'target-not-found' };
-  const applied = applyEffect(instance, effect, target, content);
+  if (effect.kind === 'evolution') {
+    if (game === undefined) return { ok: false, reason: 'item-not-usable' };
+    const offers = computeItemEvolutionOffers({
+      snapshot,
+      itemId,
+      instanceId: target.instanceId,
+      content: game,
+      ...(options.context === undefined
+        ? {}
+        : { context: options.context }),
+    });
+    const option = offers
+      .flatMap((offer) => offer.options)
+      .find((candidate) => !candidate.disabled);
+    if (option === undefined) return { ok: false, reason: 'no-effect' };
+    const acquired = acquire(
+      snapshot,
+      {
+        kind: 'evolution',
+        instanceId: target.instanceId,
+        outcomeId: option.outcomeId,
+      },
+      game,
+    );
+    if (!acquired.ok) return { ok: false, reason: 'no-effect' };
+    return { ok: true, snapshot: acquired.snapshot };
+  }
+  const applied = applyEffect(instance, effect, target, progression);
   if (!applied.ok) return applied;
   const replaced = replaceOwnedInstance(snapshot, applied.instance);
   if (effect.kind === 'teach-move') {
