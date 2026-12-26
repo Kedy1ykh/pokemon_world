@@ -1,4 +1,31 @@
 /**
  * Handler ids with a working implementation for batch move-b1.
  */
-export const MOVE_M2_B1_IMPLEMENTATIONS: readonly string[] = [];
+export const MOVE_M2_B1_IMPLEMENTATIONS: readonly string[] = [
+  'first-impression',
+  'fishious-rend',
+  'fissure',
+  'flame-burst',
+  'fleur-cannon',
+  'fling',
+  'flower-shield',
+  'flying-press',
+  'focus-punch',
+  'follow-me',
+  'forests-curse',
+  'foul-play',
+  'freeze-dry',
+  'frenzy-plant',
+  'frost-breath',
+  'fury-cutter',
+  'fusion-bolt',
+  'fusion-flare',
+  'gastro-acid',
+  'gear-up',
+  'geomancy',
+  'glaive-rush',
+  'grass-pledge',
+  'grassy-glide',
+  'grav-apple',
+  'gravity',
+];
