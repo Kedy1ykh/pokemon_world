@@ -4,6 +4,13 @@ import type { BattleHandlerContext } from '../context';
 import type { BattleHandlerImplementation } from '../registry';
 import { confuseTarget, failMove } from './move-helpers';
 
+/** Volatiles copied by Transform, matching the shared Imposter model. */
+const TRANSFORM_CRIT_VOLATILES: readonly string[] = [
+  'focus-energy',
+  'dragon-cheer',
+  'laser-focus',
+];
+
 function isUsable(ctx: BattleHandlerContext, side: BattleSideId): boolean {
   const combatant = ctx.active(side);
   return !combatant.fainted && combatant.hp > 0;
@@ -92,23 +99,6 @@ function beginWideGuard(ctx: BattleHandlerContext): void {
   );
 }
 
-function restoreTransform(ctx: BattleHandlerContext): void {
-  const active = ctx.active(ctx.side);
-  const origin = active.transformOrigin;
-  if (origin === undefined || origin === null) return;
-  active.speciesId = origin.speciesId;
-  active.formKey = origin.formKey;
-  active.abilityId = origin.abilityId;
-  active.types = [...origin.types];
-  active.baseStats = { ...origin.baseStats };
-  active.stats = { ...origin.stats };
-  active.maxHp = origin.maxHp;
-  active.hp = Math.min(active.hp, active.maxHp);
-  active.weightKg = origin.weightKg;
-  active.moves = origin.moves.map((slot) => ({ ...slot }));
-  active.transformOrigin = null;
-}
-
 function multiHitCount(ctx: BattleHandlerContext): number {
   const user = ctx.active(ctx.side);
   if (user.abilityId === 'skill-link') return 5;
@@ -148,61 +138,60 @@ export const BATTLE_MOVE_HANDLERS_M2_D3: readonly BattleHandlerImplementation[] 
           const user = ctx.active(ctx.side);
           const target = ctx.active(event.targetSide);
           if (
-            user.transformOrigin != null ||
-            ctx.getVolatile(ctx.side, 'transformed') !== undefined ||
-            target.transformOrigin != null ||
-            ctx.getVolatile(event.targetSide, 'transformed') !== undefined ||
+            user.transform !== undefined ||
+            target.transform !== undefined ||
             ctx.getVolatile(event.targetSide, 'substitute') !== undefined
           ) {
             failMove(ctx);
             return;
           }
-          user.transformOrigin = {
-            speciesId: user.speciesId,
-            formKey: user.formKey,
+          const userAbility = ctx.content.abilities[user.abilityId];
+          const targetAbility = ctx.content.abilities[target.abilityId];
+          if (
+            (userAbility?.handlerId === 'illusion' &&
+              user.display !== null) ||
+            (targetAbility?.handlerId === 'illusion' &&
+              target.display !== null)
+          ) {
+            failMove(ctx);
+            return;
+          }
+          user.transform = {
             abilityId: user.abilityId,
             types: [...user.types],
-            baseStats: { ...user.baseStats },
             stats: { ...user.stats },
-            maxHp: user.maxHp,
-            weightKg: user.weightKg,
+            statStages: { ...user.statStages },
             moves: user.moves.map((slot) => ({ ...slot })),
+            weightKg: user.weightKg,
           };
-          user.speciesId = target.speciesId;
-          user.formKey = target.formKey;
+          user.abilityId = target.abilityId;
           user.types = [...target.types];
-          user.baseStats = { ...target.baseStats };
           user.stats = { ...target.stats };
-          user.maxHp = target.maxHp;
-          user.hp = Math.min(user.hp, user.maxHp);
-          user.weightKg = target.weightKg;
-          user.moves = target.moves.map((slot) => {
-            const record = ctx.content.moves[slot.moveId];
-            const maxPp = Math.min(5, record?.pp ?? slot.maxPp);
-            return { moveId: slot.moveId, pp: maxPp, maxPp };
-          });
           user.statStages = { ...target.statStages };
-          user.critStage = target.critStage;
-          if (ctx.canChangeAbility(ctx.side, target.abilityId)) {
-            user.abilityId = target.abilityId;
-          }
-          ctx.setVolatile(ctx.side, {
-            id: 'transformed',
-            handlerId: 'transform',
-            sourceSide: ctx.side,
-            sourceMoveId: 'transform',
+          user.moves = target.moves.map((slot) => {
+            const basePp = ctx.content.moves[slot.moveId]?.pp ?? slot.maxPp;
+            const pp = Math.min(5, basePp);
+            return { moveId: slot.moveId, pp, maxPp: pp };
           });
+          user.weightKg = target.weightKg;
+          user.critStage = target.critStage;
+          user.volatiles = user.volatiles.filter(
+            (volatile) => !TRANSFORM_CRIT_VOLATILES.includes(volatile.id),
+          );
+          for (const volatile of target.volatiles) {
+            if (!TRANSFORM_CRIT_VOLATILES.includes(volatile.id)) continue;
+            user.volatiles.push({ ...volatile });
+          }
+          user.display = {
+            speciesId: target.speciesId,
+            formKey: target.formKey,
+            ...(target.nickname === undefined
+              ? {}
+              : { nickname: target.nickname }),
+          };
           ctx.message(
             `${ctx.name(user)} transformed into ${ctx.name(target)}!`,
           );
-        },
-        'switch-out': (ctx) => {
-          if (ctx.getVolatile(ctx.side, 'transformed') === undefined) return;
-          restoreTransform(ctx);
-        },
-        faint: (ctx) => {
-          if (ctx.getVolatile(ctx.side, 'transformed') === undefined) return;
-          restoreTransform(ctx);
         },
       },
     },

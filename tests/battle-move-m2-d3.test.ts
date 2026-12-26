@@ -816,7 +816,11 @@ describe('M2 move handlers batch D3 — transform and room effects', () => {
     );
     const user = activeOf(result.state, 'player');
     const target = activeOf(result.state, 'opponent');
-    expect(user.speciesId).toBe('test-copy');
+    expect(user.speciesId).toBe('test-normal');
+    expect(user.display).toEqual({
+      speciesId: 'test-copy',
+      formKey: 'test-copy',
+    });
     expect(user.types).toEqual(target.types);
     expect(user.stats).toEqual(target.stats);
     expect(user.abilityId).toBe(target.abilityId);
@@ -839,7 +843,10 @@ describe('M2 move handlers batch D3 — transform and room effects', () => {
       [combatant('o1', 'test-copy', ['flamethrower', 'tackle'])],
     );
     const transformed = takeTurn(state, content, 'transform');
-    expect(activeOf(transformed.state, 'player').speciesId).toBe('test-copy');
+    expect(activeOf(transformed.state, 'player').display).toEqual({
+      speciesId: 'test-copy',
+      formKey: 'test-copy',
+    });
     const switched = takeTurn(
       transformed.state,
       content,
@@ -848,6 +855,8 @@ describe('M2 move handlers batch D3 — transform and room effects', () => {
     );
     const original = switched.state.player.party[0]!;
     expect(original.speciesId).toBe('test-normal');
+    expect(original.display).toBeNull();
+    expect(original.transform).toBeUndefined();
     expect(original.types).toEqual(['normal']);
     expect(original.moves.map((slot) => slot.moveId)).toEqual([
       'transform',
@@ -873,6 +882,7 @@ describe('M2 move handlers batch D3 — transform and room effects', () => {
     );
     expect(hasMoveFailed(result, 'transform')).toBe(true);
     expect(activeOf(result.state, 'player').speciesId).toBe('test-normal');
+    expect(activeOf(result.state, 'player').display).toBeNull();
   });
 
   it('wonder-room swaps which defensive stat special damage reads', () => {
