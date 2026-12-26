@@ -894,6 +894,7 @@ function acquireEvolutionAddOn(
   instance: PokemonInstance,
   outcome: EvolutionOutcome,
   content: GameContent,
+  metadata: AcquisitionMetadata,
 ): AcquisitionResult {
   if (
     !evolutionConditionsMet({
@@ -910,14 +911,14 @@ function acquireEvolutionAddOn(
   }
   const applied = applyAddOnOutcome(snapshot, instance, outcome, content);
   if (!applied.ok) return applied;
-  const metadata = mergeMetadata(
+  const merged = mergeMetadata(
     applied.applied.snapshot,
-    {},
+    metadata,
     applied.applied.snapshot.dexRecords,
   );
   const final = finishSnapshot(
     applied.applied.snapshot,
-    metadata,
+    merged,
     content.save,
   );
   if (!final.ok) return final;
@@ -989,7 +990,7 @@ function acquireEvolution(
     );
   }
   if (isAddOnEvolutionOutcome(outcome)) {
-    return acquireEvolutionAddOn(snapshot, instance, outcome, content);
+    return acquireEvolutionAddOn(snapshot, instance, outcome, content, request);
   }
   const otherBranch = alternativeBranch(targetForm.key, content.save);
   if (
