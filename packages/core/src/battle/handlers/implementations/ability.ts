@@ -659,6 +659,7 @@ export const BATTLE_ABILITY_HANDLERS: readonly BattleHandlerImplementation[] = [
     hooks: {
       'check-item': (context, event) => {
         if (event.holderSide !== context.side) return;
+        if (event.ignoreKlutz) return;
         event.suppressed = true;
       },
     },

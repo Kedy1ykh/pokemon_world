@@ -27,6 +27,11 @@ export interface HandlerDamageOptions {
 export interface HandlerHealOptions {
   partyIndex?: number;
   source?: HealSource;
+  /**
+   * Stable id of the healing effect when it is not the current move (drain,
+   * leechseed, aquaring, ...). Big Root keys its boost off this id.
+   */
+  effectId?: string;
 }
 
 export interface HandlerStatusOptions {
@@ -120,6 +125,12 @@ export interface BattleHandlerContext {
   ): VolatileCondition | undefined;
   consumeHeldItem(side: BattleSideId): boolean;
   changeForm(side: BattleSideId, formKey: string): boolean;
+  /** False when a held item (Ability Shield) blocks an ability change. */
+  canChangeAbility(side: BattleSideId, abilityId: string): boolean;
+  /** False when the holder's item cannot be taken by `sourceSide`. */
+  canTakeItem(holderSide: BattleSideId, sourceSide: BattleSideId): boolean;
+  /** Residual damage from a partial-trapping volatile, before Binding Band. */
+  partialTrapDamage(targetSide: BattleSideId, sourceSide: BattleSideId): number;
 
   addHazard(
     side: BattleSideId,

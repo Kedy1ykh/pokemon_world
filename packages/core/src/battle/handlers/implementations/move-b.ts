@@ -413,6 +413,7 @@ function changeAbility(
 ): boolean {
   const target = ctx.active(side);
   if (target.abilityId === abilityId) return false;
+  if (!ctx.canChangeAbility(side, abilityId)) return false;
   target.abilityId = abilityId;
   return true;
 }
@@ -444,6 +445,12 @@ function swapHeldItems(
   const userItem = user.heldItemId;
   const targetItem = target.heldItemId;
   if (userItem === null && targetItem === null) return false;
+  if (userItem !== null && !ctx.canTakeItem(ctx.side, targetSide)) {
+    return false;
+  }
+  if (targetItem !== null && !ctx.canTakeItem(targetSide, ctx.side)) {
+    return false;
+  }
   user.heldItemId = targetItem;
   target.heldItemId = userItem;
   return true;
@@ -457,6 +464,8 @@ function swapAbility(
   const target = ctx.active(targetSide);
   const userAbility = user.abilityId;
   const targetAbility = target.abilityId;
+  if (!ctx.canChangeAbility(targetSide, userAbility)) return false;
+  if (!ctx.canChangeAbility(ctx.side, targetAbility)) return false;
   user.abilityId = targetAbility;
   target.abilityId = userAbility;
   return true;
@@ -519,7 +528,10 @@ const MOVE_HANDLERS_B: readonly BattleHandlerImplementation[] = [
           moveId: 'leech-seed',
         });
         if (dealt > 0 && source.hp > 0) {
-          ctx.applyHeal(sourceSide, dealt, { source: 'drain' });
+          ctx.applyHeal(sourceSide, dealt, {
+            source: 'drain',
+            effectId: 'leechseed',
+          });
         }
       },
     },
@@ -1178,7 +1190,10 @@ const MOVE_HANDLERS_B: readonly BattleHandlerImplementation[] = [
       'move-effect': (ctx, event) => {
         const user = ctx.active(ctx.side);
         const target = ctx.active(event.targetSide);
-        swapAbility(ctx, event.targetSide);
+        if (!swapAbility(ctx, event.targetSide)) {
+          failMove(ctx);
+          return;
+        }
         ctx.message(
           `${ctx.name(user)} swapped Abilities with ${ctx.name(target)}!`,
         );
@@ -1830,7 +1845,7 @@ const MOVE_HANDLERS_B: readonly BattleHandlerImplementation[] = [
         if (target.fainted || target.hp <= 0) return;
         ctx.applyDamage(
           event.side,
-          Math.max(1, Math.floor(target.maxHp / 8)),
+          ctx.partialTrapDamage(event.side, volatile.sourceSide),
           {
             source: 'move',
             sourceSide: volatile.sourceSide,

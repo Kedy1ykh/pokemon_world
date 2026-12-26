@@ -50,19 +50,24 @@ import type {
   AfterStatusHookEvent,
   BeforeDamageHookEvent,
   BlockSecondaryHookEvent,
+  CheckAbilityChangeHookEvent,
   CheckGroundedHookEvent,
   CheckItemUseHookEvent,
   CheckItemHookEvent,
+  CheckMoveChoiceHookEvent,
+  CheckTakeItemHookEvent,
   CheckRunHookEvent,
   CheckStatusHookEvent,
   CheckVolatileHookEvent,
   FaintHookEvent,
   FlinchHookEvent,
+  ModifyHealHookEvent,
   ModifyFieldDurationHookEvent,
   ModifyMultiHitHookEvent,
   ModifyPriorityHookEvent,
   ModifySecondaryChanceHookEvent,
   ModifySpeedHookEvent,
+  ModifyTrapDamageHookEvent,
   MoveEffectHookEvent,
   MoveImmunityHookEvent,
   StatStageHookEvent,
@@ -468,11 +473,68 @@ class BattleEngine {
   }
 
   private shouldSuppressAbility(targetSide: BattleSideId): boolean {
-    return (
-      this.currentMove !== null &&
-      this.currentMove.flags.suppressTargetAbility &&
-      this.currentMove.targetSide === targetSide
-    );
+    if (
+      this.currentMove === null ||
+      !this.currentMove.flags.suppressTargetAbility ||
+      this.currentMove.targetSide !== targetSide
+    ) {
+      return false;
+    }
+    const event: CheckAbilityChangeHookEvent = {
+      hook: 'check-ability-change',
+      side: targetSide,
+      abilityId: this.active(targetSide).abilityId,
+      mode: 'suppress',
+      blocked: false,
+    };
+    this.dispatchCombatantHooks(targetSide, 'check-ability-change', event, {
+      ability: false,
+      volatile: false,
+      sideEffects: false,
+    });
+    return !event.blocked;
+  }
+
+  private canChangeAbility(
+    side: BattleSideId,
+    abilityId: string,
+  ): boolean {
+    if (!isCombatantUsable(this.active(side))) return false;
+    const event: CheckAbilityChangeHookEvent = {
+      hook: 'check-ability-change',
+      side,
+      abilityId,
+      mode: 'change',
+      blocked: false,
+    };
+    this.dispatchCombatantHooks(side, 'check-ability-change', event, {
+      ability: false,
+      volatile: false,
+      sideEffects: false,
+    });
+    return !event.blocked;
+  }
+
+  private canTakeItem(
+    holderSide: BattleSideId,
+    sourceSide: BattleSideId,
+  ): boolean {
+    const holder = this.active(holderSide);
+    if (holder.heldItemId === null) return true;
+    const event: CheckTakeItemHookEvent = {
+      hook: 'check-take-item',
+      side: holderSide,
+      holderSide,
+      sourceSide,
+      itemId: holder.heldItemId,
+      blocked: false,
+    };
+    this.dispatchCombatantHooks(holderSide, 'check-take-item', event, {
+      ability: false,
+      volatile: false,
+      sideEffects: false,
+    });
+    return !event.blocked;
   }
 
   private bothSidesUsable(): boolean {
@@ -602,6 +664,13 @@ class BattleEngine {
     holderSide: BattleSideId,
     itemId: string,
   ): boolean {
+    const item = this.content.items[itemId];
+    const itemHandlerId =
+      item?.behavior.kind === 'handler' ? item.behavior.handlerId : undefined;
+    const ignoreKlutz =
+      itemHandlerId === undefined
+        ? false
+        : this.handlers.get('item', itemHandlerId)?.ignoreKlutz === true;
     for (const abilitySide of ['player', 'opponent'] as const) {
       const combatant = this.active(abilitySide);
       if (!isCombatantUsable(combatant)) continue;
@@ -615,6 +684,7 @@ class BattleEngine {
         holderSide,
         itemId,
         suppressed: false,
+        ignoreKlutz,
       };
       runHandlerHook(
         implementation,
@@ -731,6 +801,12 @@ class BattleEngine {
         this.targetEffectsBlocked(target)
           ? false
           : this.changeCombatantForm(target, formKey),
+      canChangeAbility: (target, abilityId) =>
+        this.canChangeAbility(target, abilityId),
+      canTakeItem: (holderSide, sourceSide) =>
+        this.canTakeItem(holderSide, sourceSide),
+      partialTrapDamage: (targetSide, sourceSide) =>
+        this.trapDamage(targetSide, sourceSide),
       addHazard: (target, hazard) => this.addHazardToSide(target, hazard),
       removeHazard: (target, hazard) =>
         this.removeHazardFromSide(target, hazard),
@@ -1013,6 +1089,21 @@ class BattleEngine {
       if (choice.moveId === STRUGGLE_MOVE_ID) return 'struggle-not-needed';
       const slot = active.moves.find((entry) => entry.moveId === choice.moveId);
       if (slot === undefined || slot.pp <= 0) return 'move-unavailable';
+      const move = this.content.moves[choice.moveId];
+      if (move === undefined) return 'move-unavailable';
+      const choiceEvent: CheckMoveChoiceHookEvent = {
+        hook: 'check-move-choice',
+        side,
+        moveId: choice.moveId,
+        move,
+        blocked: false,
+      };
+      this.dispatchCombatantHooks(side, 'check-move-choice', choiceEvent, {
+        ability: false,
+        volatile: false,
+        sideEffects: false,
+      });
+      if (choiceEvent.blocked) return 'move-not-allowed';
       return null;
     }
     if (choice.type === 'item') {
@@ -2203,6 +2294,7 @@ class BattleEngine {
       }
 
       if (!this.rollMoveAccuracy(active, target, current)) {
+        flags.missed = true;
         this.emit({
           kind: 'move-missed',
           side,
@@ -2911,7 +3003,10 @@ class BattleEngine {
             ),
           );
           if (isCombatantUsable(attacker)) {
-            this.healCombatant(side, healed, { source: 'drain' });
+            this.healCombatant(side, healed, {
+              source: 'drain',
+              effectId: 'drain',
+            });
           }
         } else if (effect.kind === 'recoil') {
           this.applyRecoil(
@@ -3406,6 +3501,27 @@ class BattleEngine {
     const partyIndex = options.partyIndex ?? sideState.activeIndex;
     const target = sideState.party[partyIndex];
     if (target === undefined || amount <= 0) return 0;
+    if (partyIndex === sideState.activeIndex) {
+      const effectId =
+        options.effectId ??
+        this.currentMove?.move.id ??
+        options.source ??
+        'other';
+      const event: ModifyHealHookEvent = {
+        hook: 'modify-heal',
+        side,
+        target,
+        source: options.source ?? 'other',
+        effectId,
+        amount,
+      };
+      this.dispatchCombatantHooks(side, 'modify-heal', event, {
+        ability: false,
+        volatile: false,
+        sideEffects: false,
+      });
+      amount = event.amount;
+    }
     const actual = Math.min(
       Math.floor(amount),
       target.maxHp - target.hp,
@@ -3422,6 +3538,27 @@ class BattleEngine {
       source: options.source ?? 'other',
     });
     return actual;
+  }
+
+  private trapDamage(
+    targetSide: BattleSideId,
+    sourceSide: BattleSideId,
+  ): number {
+    const target = this.active(targetSide);
+    let amount = Math.max(1, Math.floor(target.maxHp / 8));
+    const event: ModifyTrapDamageHookEvent = {
+      hook: 'modify-trap-damage',
+      side: sourceSide,
+      targetSide,
+      target,
+      amount,
+    };
+    this.dispatchCombatantHooks(sourceSide, 'modify-trap-damage', event, {
+      ability: false,
+      volatile: false,
+      sideEffects: false,
+    });
+    return Math.max(1, Math.floor(event.amount));
   }
 
   private applyStatusTo(
