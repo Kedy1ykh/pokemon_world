@@ -43,7 +43,10 @@ export type LearnsetEntry = z.infer<typeof learnsetEntrySchema>;
 
 export const learnsetRecordSchema = z.strictObject({
   id: learnsetIdSchema,
-  /** The latest Showdown generation this learnset was resolved from. */
+  /**
+   * The latest Showdown generation contributing admitted substantive rows.
+   * Later virtual-console-only rows may also be attached to the record.
+   */
   generation: z.number().int().min(1).max(9),
   entries: z.array(learnsetEntrySchema),
 });

@@ -1,0 +1,556 @@
+import type {
+  ItemRecord,
+  MoveCategory,
+  MoveRecord,
+  SpeciesRecord,
+  TypeId,
+} from '../../content';
+import type {
+  BattleCatchContext,
+  BattleSideId,
+  BattleStatKey,
+  BattleStatusId,
+  Combatant,
+  DamageSource,
+  VolatileCondition,
+} from '../types';
+import type {
+  BallCatchResolution,
+  CatchPlayerFacts,
+  CatchTargetFacts,
+} from '../catch';
+
+export const BATTLE_HOOK_NAMES = [
+  'switch-in',
+  'switch-out',
+  'turn-start',
+  'turn-end',
+  'volatile-turn-end',
+  'move-start',
+  'move-effect',
+  'move-end',
+  'move-observed',
+  'modify-damage',
+  'modify-accuracy',
+  'modify-crit',
+  'modify-speed',
+  'modify-priority',
+  'move-immunity',
+  'before-damage',
+  'after-damage',
+  'check-status',
+  'after-status',
+  'check-volatile',
+  'stat-stage',
+  'after-stat-stage',
+  'modify-multi-hit',
+  'modify-secondary-chance',
+  'block-secondary',
+  'modify-field-duration',
+  'check-grounded',
+  'faint',
+  'ball-throw',
+  'ball-catch',
+  'ball-fail',
+  'check-item-use',
+  'use-item',
+  'side-effect-end',
+  'check-run',
+  'after-item-consumed',
+  'check-item',
+  'flinch',
+] as const;
+export type BattleHookName = (typeof BATTLE_HOOK_NAMES)[number];
+
+export interface MoveModifiers {
+  power: number | null;
+  accuracy: number | null;
+  type: TypeId;
+  category: MoveCategory;
+  priority: number;
+  critStage: number;
+  ignoreAccuracy: boolean;
+  ignoreTypeImmunity: boolean;
+  /** Status moves ignore type immunity by default; set to respect it. */
+  respectTypeImmunity: boolean;
+  /** Override which defensive stat the damage formula reads. */
+  defensiveStat: 'def' | 'spd' | null;
+  ignoreScreens: boolean;
+  /** Ignore the attacker's stat stages (including accuracy) for this move. */
+  ignoreAttackerStages: boolean;
+  /** Ignore the defender's stat stages (including evasion) for this move. */
+  ignoreDefenderStages: boolean;
+  /** Ignore only the defender's evasion stages for this move. */
+  ignoreDefenderEvasion: boolean;
+  /** PP the move costs; Pressure raises this from 1 to 2. */
+  ppCost: number;
+  fail: boolean;
+  failMessage?: string;
+}
+
+export interface MoveExecutionFlags {
+  /** Mold Breaker and similar effects suppress the target's ability. */
+  suppressTargetAbility: boolean;
+  /** Handler asked for a self-switch after this move (Baton Pass, ...). */
+  selfSwitchRequested: boolean;
+  /** Self-switch carries stat stages and volatiles to the replacement. */
+  selfSwitchTransfer: boolean;
+  /** When set, a self-switch transfer copies only these volatiles. */
+  selfSwitchVolatileIds: readonly string[] | null;
+  /** Handler asked to force the target out after this move. */
+  forceTargetSwitch: boolean;
+  /** True when the engine is continuing a locked multi-turn move. */
+  continued: boolean;
+  /** A move-start hook blocked the move before PP was spent. */
+  preventMove: boolean;
+  /** Skip the accuracy/immunity gate (two-turn charge setup). */
+  skipImmunity: boolean;
+  /** Suppress secondary effects (Sheer Force and similar). */
+  suppressSecondary: boolean;
+  /** True when the move has a secondary effect (set by the engine/move). */
+  hasSecondary: boolean;
+  /** The move called another move, which owns the battle's last-move fact. */
+  calledOtherMove: boolean;
+}
+
+export function createMoveExecutionFlags(): MoveExecutionFlags {
+  return {
+    suppressTargetAbility: false,
+    selfSwitchRequested: false,
+    selfSwitchTransfer: false,
+    selfSwitchVolatileIds: null,
+    forceTargetSwitch: false,
+    continued: false,
+    preventMove: false,
+    skipImmunity: false,
+    suppressSecondary: false,
+    hasSecondary: false,
+    calledOtherMove: false,
+  };
+}
+
+export interface ActiveMoveContext {
+  side: BattleSideId;
+  targetSide: BattleSideId;
+  move: MoveRecord;
+  modifiers: MoveModifiers;
+  flags: MoveExecutionFlags;
+  hitIndex: number;
+  hitsPlanned: number;
+  /** True once accuracy and immunity checks pass. */
+  hit: boolean;
+  /** True when the opposing active Substitute absorbed this move. */
+  hitSubstitute: boolean;
+  /** True when this execution intercepted the target's switch. */
+  interceptSwitch: boolean;
+  /** Total HP actually lost to this move so far. */
+  damageDealt: number;
+}
+
+export interface MoveHookBase {
+  readonly side: BattleSideId;
+  readonly targetSide: BattleSideId;
+  readonly move: MoveRecord;
+  readonly current: ActiveMoveContext;
+}
+
+export interface SwitchInHookEvent {
+  readonly hook: 'switch-in';
+  readonly side: BattleSideId;
+  readonly combatant: Combatant;
+}
+
+export interface SwitchOutHookEvent {
+  readonly hook: 'switch-out';
+  readonly side: BattleSideId;
+  readonly combatant: Combatant;
+}
+
+export interface TurnStartHookEvent {
+  readonly hook: 'turn-start';
+  readonly turn: number;
+}
+
+export interface TurnEndHookEvent {
+  readonly hook: 'turn-end';
+  readonly turn: number;
+}
+
+export interface MoveStartHookEvent extends MoveHookBase {
+  readonly hook: 'move-start';
+  readonly modifiers: MoveModifiers;
+  readonly flags: MoveExecutionFlags;
+}
+
+export interface MoveEffectHookEvent extends MoveHookBase {
+  readonly hook: 'move-effect';
+  readonly modifiers: MoveModifiers;
+  readonly flags: MoveExecutionFlags;
+}
+
+export interface MoveEndHookEvent extends MoveHookBase {
+  readonly hook: 'move-end';
+  readonly modifiers: MoveModifiers;
+  readonly flags: MoveExecutionFlags;
+}
+
+export interface MoveObservedHookEvent {
+  readonly hook: 'move-observed';
+  readonly side: BattleSideId;
+  readonly targetSide: BattleSideId;
+  readonly move: MoveRecord;
+  readonly current: ActiveMoveContext;
+  readonly flags: MoveExecutionFlags;
+}
+
+/**
+ * Mutable damage inputs after the engine's base computation and before the
+ * 85-100% roll. Handlers adjust power/attack/defense or any multiplier.
+ * `randomPercent` is deliberately not exposed; AI and handlers cannot read or
+ * steer the roll.
+ */
+export interface DamageModifierState {
+  power: number;
+  attack: number;
+  defense: number;
+  stab: number;
+  typeEffectiveness: number;
+  weather: number;
+  terrain: number;
+  burnApplies: boolean;
+  screen: number;
+  finalMultiplier: number;
+  critical: boolean;
+}
+
+export interface ModifyDamageHookEvent extends MoveHookBase {
+  readonly hook: 'modify-damage';
+  readonly flags: MoveExecutionFlags;
+  readonly critical: boolean;
+  readonly attacker: Combatant;
+  readonly defender: Combatant;
+  readonly damage: DamageModifierState;
+}
+
+export interface ModifyAccuracyHookEvent extends MoveHookBase {
+  readonly hook: 'modify-accuracy';
+  readonly flags: MoveExecutionFlags;
+  accuracy: number;
+  readonly attacker: Combatant;
+  readonly defender: Combatant;
+}
+
+export interface ModifyCritHookEvent extends MoveHookBase {
+  readonly hook: 'modify-crit';
+  readonly flags: MoveExecutionFlags;
+  critStage: number;
+  readonly attacker: Combatant;
+  readonly defender: Combatant;
+  blocked: boolean;
+}
+
+export interface ModifySpeedHookEvent {
+  readonly hook: 'modify-speed';
+  readonly side: BattleSideId;
+  readonly combatant: Combatant;
+  readonly inTrickRoom: boolean;
+  speed: number;
+}
+
+export interface ModifyPriorityHookEvent {
+  readonly hook: 'modify-priority';
+  readonly side: BattleSideId;
+  readonly move: MoveRecord;
+  readonly attacker: Combatant;
+  priority: number;
+}
+
+export interface MoveImmunityHookEvent extends MoveHookBase {
+  readonly hook: 'move-immunity';
+  readonly flags: MoveExecutionFlags;
+  immune: boolean;
+  silent: boolean;
+  message?: string;
+  /** Repair the outcome into a missed attack with `message`. */
+  miss?: boolean;
+}
+
+export interface BeforeDamageHookEvent {
+  readonly hook: 'before-damage';
+  readonly side: BattleSideId;
+  readonly sourceSide?: BattleSideId;
+  readonly move?: MoveRecord;
+  readonly source: DamageSource;
+  readonly current?: ActiveMoveContext;
+  readonly target: Combatant;
+  amount: number;
+  readonly remainingHp: number;
+  readonly maxHp: number;
+  preventFaint: boolean;
+}
+
+export interface AfterDamageHookEvent {
+  readonly hook: 'after-damage';
+  readonly side: BattleSideId;
+  readonly sourceSide?: BattleSideId;
+  readonly move?: MoveRecord;
+  readonly source: DamageSource;
+  readonly current?: ActiveMoveContext;
+  readonly target: Combatant;
+  readonly amount: number;
+  readonly remainingHp: number;
+  readonly maxHp: number;
+}
+
+export interface CheckStatusHookEvent {
+  readonly hook: 'check-status';
+  readonly side: BattleSideId;
+  readonly sourceSide?: BattleSideId;
+  readonly sourceMoveId?: string;
+  readonly status: BattleStatusId;
+  readonly target: Combatant;
+  blocked: boolean;
+  message?: string;
+}
+
+export interface AfterStatusHookEvent {
+  readonly hook: 'after-status';
+  readonly side: BattleSideId;
+  readonly sourceSide?: BattleSideId;
+  readonly status: BattleStatusId;
+  readonly target: Combatant;
+}
+
+export interface CheckVolatileHookEvent {
+  readonly hook: 'check-volatile';
+  readonly side: BattleSideId;
+  readonly target: Combatant;
+  readonly volatile: VolatileCondition;
+  blocked: boolean;
+}
+
+export interface StatStageHookEvent {
+  readonly hook: 'stat-stage';
+  readonly side: BattleSideId;
+  readonly sourceSide?: BattleSideId;
+  /** Stable id of the causing effect, e.g. `intimidate`. */
+  readonly effectId?: string;
+  readonly target: Combatant;
+  readonly boosts: Partial<Record<BattleStatKey, number>>;
+  blocked: boolean;
+}
+
+export interface AfterStatStageHookEvent {
+  readonly hook: 'after-stat-stage';
+  readonly side: BattleSideId;
+  readonly sourceSide?: BattleSideId;
+  readonly target: Combatant;
+  readonly stat: BattleStatKey;
+  readonly delta: number;
+  readonly stage: number;
+}
+
+export interface ModifyMultiHitHookEvent extends MoveHookBase {
+  readonly hook: 'modify-multi-hit';
+  readonly flags: MoveExecutionFlags;
+  hits: number;
+}
+
+export interface ModifySecondaryChanceHookEvent extends MoveHookBase {
+  readonly hook: 'modify-secondary-chance';
+  readonly flags: MoveExecutionFlags;
+  chance: number;
+}
+
+export interface BlockSecondaryHookEvent extends MoveHookBase {
+  readonly hook: 'block-secondary';
+  readonly flags: MoveExecutionFlags;
+  blocked: boolean;
+}
+
+export interface ModifyFieldDurationHookEvent {
+  readonly hook: 'modify-field-duration';
+  readonly side: BattleSideId;
+  readonly field: 'weather' | 'terrain' | 'screen';
+  readonly id: string;
+  turns: number;
+}
+
+export interface CheckGroundedHookEvent {
+  readonly hook: 'check-grounded';
+  readonly side: BattleSideId;
+  readonly combatant: Combatant;
+  grounded: boolean;
+}
+
+export interface FaintHookEvent {
+  readonly hook: 'faint';
+  readonly side: BattleSideId;
+  readonly combatant: Combatant;
+}
+
+export interface BallThrowHookEvent {
+  readonly hook: 'ball-throw';
+  readonly side: BattleSideId;
+  readonly targetSide: BattleSideId;
+  readonly ballId: string;
+  readonly ballName: string;
+  readonly target: Combatant;
+}
+
+export interface BallCatchHookEvent {
+  readonly hook: 'ball-catch';
+  readonly side: BattleSideId;
+  readonly targetSide: BattleSideId;
+  readonly ballId: string;
+  readonly ballName: string;
+  readonly target: Combatant;
+  readonly caught: boolean;
+  readonly critical: boolean;
+  readonly shakes: number;
+}
+
+export interface BallFailHookEvent {
+  readonly hook: 'ball-fail';
+  readonly side: BattleSideId;
+  readonly targetSide: BattleSideId;
+  readonly ballId: string;
+  readonly ballName: string;
+  readonly target: Combatant;
+  readonly caught: boolean;
+  readonly critical: boolean;
+  readonly shakes: number;
+}
+
+/**
+ * Ball catch-modifier hook. Unlike the engine's trigger-point hooks, this
+ * runs during catch resolution before any shake roll, with the attempt facts
+ * instead of a mutable battle context or RNG. A ball handler declares it as
+ * `ballModifier` on the implementation and writes the resolution; a missing
+ * hook leaves the neutral 1× resolution, so it can never invent a bonus.
+ */
+export interface BallModifierHookEvent {
+  readonly hook: 'ball-modifier';
+  readonly ball: ItemRecord;
+  readonly species: SpeciesRecord;
+  readonly target: CatchTargetFacts;
+  readonly player: CatchPlayerFacts;
+  readonly turnsPassed: number;
+  readonly context: BattleCatchContext;
+  readonly targetEvolvesByMoonStone: boolean;
+  readonly resolution: BallCatchResolution;
+}
+
+export interface UseItemHookEvent {
+  readonly hook: 'use-item';
+  readonly side: BattleSideId;
+  readonly itemId: string;
+  readonly itemName: string;
+  readonly targetPartyIndex?: number;
+}
+
+/**
+ * Pre-turn check for a Battle Bag item. The engine rejects the action before
+ * a turn starts when the handler reports no effect, so the item and turn are
+ * not consumed (full-HP Potion, wrong-status heal, maxed X item, active Guard
+ * Spec, already-pumped Dire Hit).
+ */
+export interface CheckItemUseHookEvent {
+  readonly hook: 'check-item-use';
+  readonly side: BattleSideId;
+  readonly itemId: string;
+  readonly itemName: string;
+  readonly targetPartyIndex?: number;
+  usable: boolean;
+}
+
+export interface SideEffectEndHookEvent {
+  readonly hook: 'side-effect-end';
+  readonly side: BattleSideId;
+  readonly effectId: string;
+  readonly handlerId: string;
+  readonly sourceSide?: BattleSideId;
+  readonly sourceInstanceId?: string;
+  readonly data?: number;
+}
+
+export interface CheckRunHookEvent {
+  readonly hook: 'check-run';
+  readonly side: BattleSideId;
+  readonly combatant: Combatant;
+  success: boolean;
+}
+
+export interface AfterItemConsumedHookEvent {
+  readonly hook: 'after-item-consumed';
+  readonly side: BattleSideId;
+  readonly itemId: string;
+  readonly target: Combatant;
+}
+
+export interface CheckItemHookEvent {
+  readonly hook: 'check-item';
+  /** Side whose ability is being asked (the holder or its opponent). */
+  readonly side: BattleSideId;
+  /** Side that holds the item whose effect would run. */
+  readonly holderSide: BattleSideId;
+  readonly itemId: string;
+  suppressed: boolean;
+}
+
+export interface FlinchHookEvent {
+  readonly hook: 'flinch';
+  readonly side: BattleSideId;
+  readonly combatant: Combatant;
+}
+
+export interface VolatileExpiryHookEvent {
+  readonly hook: 'volatile-turn-end';
+  readonly side: BattleSideId;
+  readonly volatile: VolatileCondition;
+}
+
+export type BattleHookEvent =
+  | SwitchInHookEvent
+  | SwitchOutHookEvent
+  | TurnStartHookEvent
+  | TurnEndHookEvent
+  | VolatileExpiryHookEvent
+  | MoveStartHookEvent
+  | MoveEffectHookEvent
+  | MoveEndHookEvent
+  | MoveObservedHookEvent
+  | ModifyDamageHookEvent
+  | ModifyAccuracyHookEvent
+  | ModifyCritHookEvent
+  | ModifySpeedHookEvent
+  | ModifyPriorityHookEvent
+  | MoveImmunityHookEvent
+  | BeforeDamageHookEvent
+  | AfterDamageHookEvent
+  | CheckStatusHookEvent
+  | AfterStatusHookEvent
+  | CheckVolatileHookEvent
+  | StatStageHookEvent
+  | AfterStatStageHookEvent
+  | ModifyMultiHitHookEvent
+  | ModifySecondaryChanceHookEvent
+  | BlockSecondaryHookEvent
+  | ModifyFieldDurationHookEvent
+  | CheckGroundedHookEvent
+  | FaintHookEvent
+  | BallThrowHookEvent
+  | BallCatchHookEvent
+  | BallFailHookEvent
+  | CheckItemUseHookEvent
+  | UseItemHookEvent
+  | SideEffectEndHookEvent
+  | CheckRunHookEvent
+  | AfterItemConsumedHookEvent
+  | CheckItemHookEvent
+  | FlinchHookEvent;
+
+export type HookEventFor<K extends BattleHookName> = Extract<
+  BattleHookEvent,
+  { hook: K }
+>;

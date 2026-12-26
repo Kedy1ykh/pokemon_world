@@ -7,10 +7,35 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./src/index.ts"
+    },
+    "./node": {
+      "types": "./dist/node.d.ts",
+      "import": "./src/node.ts"
+    },
+    "./browser": {
+      "types": "./dist/browser.d.ts",
+      "import": "./src/browser.ts"
+    },
+    "./audio": {
+      "types": "./dist/audio/index.d.ts",
+      "import": "./src/audio/index.ts"
+    },
+    "./scenes": {
+      "types": "./dist/scenes/index.d.ts",
+      "import": "./src/scenes/index.ts"
     }
   },
   "types": "./dist/index.d.ts",
   "dependencies": {
-    "@pokeworld/core": "workspace:*"
+    "@pokeworld/application": "workspace:*",
+    "@pokeworld/core": "workspace:*",
+    "idb": "8.0.4",
+    "phaser": "4.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0"
   }
 }

@@ -1,0 +1,176 @@
+import { useEffect, useRef, type ReactElement } from 'react';
+import {
+  selectPauseAvailability,
+  selectBikeDashUnlocked,
+  selectWorldPresentation,
+  selectZoneLabel,
+  type AppCommand,
+  type AppState,
+  type WorldCatalog,
+  type WorldPresentation,
+} from '@pokeworld/application';
+import type { OverworldSceneState } from '../scenes/overworld-scene';
+import { bindOverworldKeyboard } from '../input/keyboard';
+import { onPhaserScene, type PhaserSceneHost } from './phaser-scene';
+import { SaveStatusLine } from './parts';
+import { UI_STRINGS } from './strings';
+
+export interface OverworldViewProps {
+  readonly state: AppState;
+  readonly dispatch: (command: AppCommand) => void;
+  readonly world: WorldCatalog;
+}
+
+interface OverworldSceneLike {
+  applyState(state: OverworldSceneState): void;
+}
+
+interface PhaserGameLike extends PhaserSceneHost {
+  destroy(removeCanvas: boolean, noReturn?: boolean): void;
+}
+
+function sceneStateFor(
+  state: AppState,
+  presentation: WorldPresentation | null,
+  world: WorldCatalog,
+): OverworldSceneState | null {
+  if (presentation === null || state.world === null) return null;
+  return {
+    map: state.world.map,
+    player: presentation.player,
+    timePhase: presentation.timePhase,
+    weather: presentation.weather,
+    zoneName: presentation.zoneName,
+    prompt: presentation.prompt,
+    spawns: state.world.spawns.spawns,
+    uniqueSpawns: state.world.spawns.uniqueSpawns ?? [],
+    flags: state.save?.flags ?? [],
+    assetColors: world.assetColors,
+    ...(world.art === undefined ? {} : { art: world.art }),
+  };
+}
+
+/**
+ * The overworld surface: one Phaser canvas behind a thin DOM HUD. React and
+ * Phaser are both readers/commanders only; the Phaser scene is loaded lazily
+ * so the title/save shell does not carry the engine until the world starts.
+ */
+export function OverworldView({
+  state,
+  dispatch,
+  world,
+}: OverworldViewProps): ReactElement {
+  const hostRef = useRef<HTMLDivElement>(null);
+  const sceneRef = useRef<OverworldSceneLike | null>(null);
+  const sceneStateRef = useRef<OverworldSceneState | null>(null);
+  const enabledRef = useRef(false);
+  const bikeDashRef = useRef(false);
+  const active = state.phase === 'overworld';
+  const presentation = selectWorldPresentation(state, world);
+  const nextState = sceneStateFor(state, presentation, world);
+  sceneStateRef.current = nextState;
+  bikeDashRef.current =
+    selectBikeDashUnlocked(state);
+  enabledRef.current =
+    active &&
+    state.screen === 'overworld' &&
+    !state.busy &&
+    state.world !== null &&
+    !state.world.transitioning &&
+    state.dialogue === null &&
+    state.battle === null &&
+    state.evolution === null &&
+    state.progressBox === null &&
+    state.blockers.length === 0 &&
+    !state.messageLog.open;
+
+  useEffect(() => {
+    if (!active) return undefined;
+    let cancelled = false;
+    let game: PhaserGameLike | null = null;
+    let stopWaiting: (() => void) | null = null;
+    let unbind: (() => void) | null = null;
+    void (async () => {
+      const module = await import('../scenes/overworld-scene');
+      if (cancelled || hostRef.current === null) return;
+      game = module.createOverworldGame({
+        parent: hostRef.current,
+      }) as unknown as PhaserGameLike;
+      stopWaiting = onPhaserScene<OverworldSceneLike>(
+        game,
+        module.OVERWORLD_SCENE_KEY,
+        (scene) => {
+          if (cancelled) return;
+          sceneRef.current = scene;
+          const initial = sceneStateRef.current;
+          if (initial !== null) scene.applyState(initial);
+          unbind = bindOverworldKeyboard({
+            dispatch,
+            isEnabled: () => enabledRef.current,
+            hasBikeDash: () => bikeDashRef.current,
+          });
+        },
+      );
+    })();
+    return () => {
+      cancelled = true;
+      stopWaiting?.();
+      unbind?.();
+      sceneRef.current = null;
+      game?.destroy(true);
+      game = null;
+    };
+  }, [active, dispatch]);
+
+  useEffect(() => {
+    if (nextState !== null) sceneRef.current?.applyState(nextState);
+  });
+
+  return (
+    <section
+      className="pw-overworld"
+      data-screen="overworld"
+      aria-label={UI_STRINGS.world.mapLabel(presentation?.mapName ?? '')}
+    >
+      <div className="pw-world-canvas" ref={hostRef} />
+      {presentation === null ? (
+        <p className="pw-world-loading" role="status">
+          {UI_STRINGS.world.loading}
+        </p>
+      ) : (
+        <>
+          <header className="pw-world-hud">
+            <div className="pw-world-zone">
+              <strong>{selectZoneLabel(presentation)}</strong>
+              <span>{UI_STRINGS.world.mapLabel(presentation.mapName)}</span>
+            </div>
+            <div className="pw-world-status">
+              <span>{UI_STRINGS.world.timePhases[presentation.timePhase]}</span>
+              <span>{UI_STRINGS.world.weatherLabel(presentation.weather)}</span>
+              <SaveStatusLine state={state} />
+            </div>
+          </header>
+          <div className="pw-world-actions">
+            <button
+              type="button"
+              disabled={!selectPauseAvailability(state).available}
+              aria-keyshortcuts="M Escape"
+              onClick={() => dispatch({ type: 'menu.open' })}
+            >
+              {UI_STRINGS.world.menu}
+              <span className="pw-hint">
+                {' '}
+                ({UI_STRINGS.world.menuHint})
+              </span>
+            </button>
+          </div>
+          {presentation.prompt !== null && (
+            <p className="pw-world-prompt" role="status">
+              {UI_STRINGS.world.interactPrompt(presentation.prompt)}
+            </p>
+          )}
+        </>
+      )}
+    </section>
+  );
+}

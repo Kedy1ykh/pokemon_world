@@ -4,6 +4,7 @@ import { parseArgs } from 'node:util';
 import { canonicalJson, validationIssue } from '@pokeworld/core';
 import { runFixturePipeline } from './pipeline';
 import {
+  runProductionCoverage,
   runProductionContentBuild,
   runProductionValidation,
 } from './production/content';
@@ -14,8 +15,9 @@ import type { ProductionReport } from './production/report';
 const USAGE = `Usage:
   tsx packages/content-pipeline/src/cli.ts fetch [--content-dir <dir>] [--cache-dir <dir>]
   tsx packages/content-pipeline/src/cli.ts import [--content-dir <dir>] [--cache-dir <dir>]
-  tsx packages/content-pipeline/src/cli.ts validate [--content-dir <dir>] [--quests-dir <dir>]
-  tsx packages/content-pipeline/src/cli.ts build-content [--content-dir <dir>] [--quests-dir <dir>] [--out <dir>]
+  tsx packages/content-pipeline/src/cli.ts validate [--content-dir <dir>] [--quests-dir <dir>] [--assets-dir <dir>] [--maps-dir <dir>]
+  tsx packages/content-pipeline/src/cli.ts coverage-slice [--content-dir <dir>] [--quests-dir <dir>] [--assets-dir <dir>] [--maps-dir <dir>]
+  tsx packages/content-pipeline/src/cli.ts build-content [--content-dir <dir>] [--quests-dir <dir>] [--assets-dir <dir>] [--maps-dir <dir>] [--out <dir>]
   tsx packages/content-pipeline/src/cli.ts build-fixture [--fixture-dir <dir>] [--out <dir>]
   tsx packages/content-pipeline/src/cli.ts validate-fixture [--fixture-dir <dir>]
 
@@ -25,6 +27,7 @@ Commands:
   import           Offline. Verify the snapshot cache against the lock and write canonical data,
                    the upstream crosswalk, and the rejection report.
   validate         Offline. Merge canonical, overrides, and design, then validate the result.
+  coverage-slice   Offline. Report the slice-reachable content, handlers, and staging status.
   build-content    Offline. Validate and write manifest.json plus content-addressed chunks.
   build-fixture    Validate the test-only fixture family and write its bundle.
   validate-fixture Validate the test-only fixture family without writing output.
@@ -32,9 +35,16 @@ Commands:
 Defaults:
   --content-dir  content/pokemon
   --quests-dir   content/quests (sibling of --content-dir by default)
+  --assets-dir   content/assets (sibling of --content-dir by default)
+  --maps-dir     content/maps (sibling of --content-dir by default)
   --cache-dir    .cache/upstream
   --fixture-dir  packages/content-pipeline/fixtures/fixture-family
   --out          .generated/content (build-content) or .generated/fixture-content (build-fixture)
+
+Gate mode:
+  --m1-gate      Validate (or report) the M1 gate: every configured slice root must be
+                 authored, and every slice-reachable handler must be declared M1 and
+                 implemented.
 
 The fixture family is test-only and is not admitted game content.
 `;
@@ -59,7 +69,10 @@ function productionErrorReport(message: string): ProductionReport {
 
 async function clearGeneratedOutput(outDir: string): Promise<void> {
   await rm(path.join(outDir, 'chunks'), { recursive: true, force: true });
+  await rm(path.join(outDir, 'assets'), { recursive: true, force: true });
   await rm(path.join(outDir, 'manifest.json'), { force: true });
+  await rm(path.join(outDir, 'ASSETS.md'), { force: true });
+  await rm(path.join(outDir, 'OFL-NOTICES.md'), { force: true });
 }
 
 async function main(): Promise<number> {
@@ -70,7 +83,10 @@ async function main(): Promise<number> {
       'fixture-dir': { type: 'string' },
       'content-dir': { type: 'string' },
       'quests-dir': { type: 'string' },
+      'assets-dir': { type: 'string' },
+      'maps-dir': { type: 'string' },
       'cache-dir': { type: 'string' },
+      'm1-gate': { type: 'boolean' },
       out: { type: 'string' },
       help: { type: 'boolean', short: 'h' },
     },
@@ -84,6 +100,7 @@ async function main(): Promise<number> {
     command !== 'fetch' &&
     command !== 'import' &&
     command !== 'validate' &&
+    command !== 'coverage-slice' &&
     command !== 'build-content' &&
     command !== 'build-fixture' &&
     command !== 'validate-fixture'
@@ -106,6 +123,14 @@ async function main(): Promise<number> {
     process.cwd(),
     parsed.values['quests-dir'] ?? path.join(path.dirname(contentDir), 'quests'),
   );
+  const assetsDir = path.resolve(
+    process.cwd(),
+    parsed.values['assets-dir'] ?? path.join(path.dirname(contentDir), 'assets'),
+  );
+  const mapsDir = path.resolve(
+    process.cwd(),
+    parsed.values['maps-dir'] ?? path.join(path.dirname(contentDir), 'maps'),
+  );
 
   if (command === 'fetch') {
     const report = await runProductionFetch(contentDir, cacheDir);
@@ -125,7 +150,22 @@ async function main(): Promise<number> {
     return result.report.ok ? 0 : 1;
   }
   if (command === 'validate') {
-    const report = await runProductionValidation(contentDir, { questsDir });
+    const report = await runProductionValidation(contentDir, {
+      questsDir,
+      assetsDir,
+      mapsDir,
+      m1Gate: parsed.values['m1-gate'] === true,
+    });
+    process.stdout.write(`${canonicalJson(report)}\n`);
+    return report.ok ? 0 : 1;
+  }
+  if (command === 'coverage-slice') {
+    const report = await runProductionCoverage(contentDir, {
+      questsDir,
+      assetsDir,
+      mapsDir,
+      m1Gate: parsed.values['m1-gate'] === true,
+    });
     process.stdout.write(`${canonicalJson(report)}\n`);
     return report.ok ? 0 : 1;
   }
@@ -143,7 +183,12 @@ async function main(): Promise<number> {
       return 1;
     }
     await clearGeneratedOutput(outDir);
-    const report = await runProductionContentBuild(contentDir, outDir, { questsDir });
+    const report = await runProductionContentBuild(contentDir, outDir, {
+      questsDir,
+      assetsDir,
+      mapsDir,
+      m1Gate: parsed.values['m1-gate'] === true,
+    });
     process.stdout.write(`${canonicalJson(report)}\n`);
     return report.ok ? 0 : 1;
   }

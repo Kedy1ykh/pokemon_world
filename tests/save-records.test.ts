@@ -90,6 +90,7 @@ function makeInstance(
 ): PokemonInstance {
   return {
     id: 'instance-1',
+    nickname: null,
     speciesId: 'bulbasaur',
     formKey: 'bulbasaur',
     level: 5,

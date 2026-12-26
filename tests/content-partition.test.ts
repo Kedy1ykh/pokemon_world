@@ -9,10 +9,15 @@ import {
   type ContentChunkDescriptor,
   type ContentManifest,
 } from '@pokeworld/core';
-import { BOOT_BUDGET_GZIP_BYTES, runSizeCheck } from '../tools/size-check';
+import {
+  AUDIO_BUDGET_BYTES,
+  BOOT_BUDGET_GZIP_BYTES,
+  runSizeCheck,
+} from '../tools/size-check';
 import {
   chunkFile,
   cleanupTempDirs,
+  copyProductionContentWithoutServices,
   makeTempDir,
   productionContentPath as productionContent,
   readJson,
@@ -141,15 +146,20 @@ describe('accepted boot and lazy partition', () => {
     ]) {
       expectFamilyBooted(familyId);
     }
-    for (const familyId of [
-      'quests',
-      'cast',
-      'flags',
-      'dialogue',
-      'discoveries',
-      'interactions',
-    ]) {
-      expect(familyRecords(familyId), familyId).toEqual({});
+    expect(familyRecords('discoveries')).toEqual({});
+    expect(Object.keys(familyRecords('quests'))).toEqual([
+      'mythical.diancie',
+      'side.orchard-second-harvest',
+    ]);
+    for (const chunkId of Object.values(familyRecords('quests'))) {
+      expect(boot.has(chunkId), chunkId).toBe(false);
+    }
+    for (const familyId of ['cast', 'flags', 'dialogue', 'interactions']) {
+      const records = familyRecords(familyId);
+      expect(Object.keys(records).length, familyId).toBeGreaterThan(0);
+      for (const [recordId, chunkId] of Object.entries(records)) {
+        expect(boot.has(chunkId), `${familyId}.${recordId}`).toBe(false);
+      }
     }
 
     const speciesFamily = familyRecords('species');
@@ -439,17 +449,30 @@ describe('accepted boot and lazy partition', () => {
     expect(boot!.budgetGzipBytes).toBe(BOOT_BUDGET_GZIP_BYTES);
     expect(boot!.actualGzipBytes).toBeLessThanOrEqual(BOOT_BUDGET_GZIP_BYTES);
     expect(boot!.files).toBe(manifest.bootChunks.length);
+    const audio = checked.checks.find(
+      (check) => check.id === 'first-build-audio',
+    );
+    expect(audio).toBeDefined();
+    expect(audio!.budgetBytes).toBe(AUDIO_BUDGET_BYTES);
+    expect(audio!.actualBytes).toBeLessThanOrEqual(AUDIO_BUDGET_BYTES);
+    const mapsFamily = manifest.families.find((family) => family.id === 'maps');
+    const mapChunkIds = [
+      ...new Set(Object.values(mapsFamily?.records ?? {})),
+    ].map((chunkId) => `runtime-map:${chunkId}`);
+    expect(mapChunkIds.length).toBeGreaterThan(0);
     expect(checked.checks.map((check) => check.id).sort()).toEqual([
       'app-shell',
       'boot-content',
-    ]);
+      'first-build-audio',
+      ...mapChunkIds,
+    ].sort());
   });
 
   it('indexes quest content lazily with no quest text in any boot chunk', () => {
     const questOutDir = makeTempDir();
     const built = runCli('build-content', [
       '--content-dir',
-      productionContent,
+      copyProductionContentWithoutServices(),
       '--quests-dir',
       questCorpus,
       '--out',

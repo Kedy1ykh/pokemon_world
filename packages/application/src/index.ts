@@ -1,5 +1,6 @@
 import {
   ABILITY_FAMILY_ID,
+  ASSETS_FAMILY_ID,
   BASE_TABLE_FAMILY_IDS,
   BATTLE_RULES_ID,
   EVOLUTION_FAMILY_ID,
@@ -7,6 +8,7 @@ import {
   FORM_INDEX_FAMILY_ID,
   FORM_FAMILY_ID,
   GLASSHOUSE_EXHIBIT_FAMILY_ID,
+  GYMS_FAMILY_ID,
   HABITAT_FAMILY_ID,
   ContentLoader,
   ContentLoaderError,
@@ -14,6 +16,8 @@ import {
   ITEM_FAMILY_ID,
   LEARNSET_FAMILY_ID,
   LIMITS_FAMILY_ID,
+  MAPS_FAMILY_ID,
+  MAP_INDEX_FAMILY_ID,
   MOVE_FAMILY_ID,
   SPECIES_INDEX_FAMILY_ID,
   SPECIES_FAMILY_ID,
@@ -26,17 +30,20 @@ import {
   ZONE_APPEARANCE_FAMILY_ID,
   ZONE_FAMILY_ID,
   abilityRecordSchema,
+  assetEntrySchema,
   battleRulesSchema,
   canonicalEvolutionGraphRecordSchema,
   evolutionOutcomeSchema,
   formIndexRecordSchema,
   formRuntimeRecordSchema,
   glasshouseExhibitRecordSchema,
+  gymRecordSchema,
   habitatRecordSchema,
   itemEconomyRecordSchema,
   itemRecordSchema,
   learnsetRecordSchema,
   moveRecordSchema,
+  mapIndexRecordSchema,
   natureSchema,
   saveLimitRecordSchema,
   selectStarterPool,
@@ -44,6 +51,7 @@ import {
   speciesRecordSchema,
   starterPoolEntrySchema,
   starterSelectionRecordSchema,
+  runtimeMapSchema,
   typeChartRowSchema,
   typeRecordSchema,
   uniqueSpeciesFactSchema,
@@ -55,19 +63,23 @@ import {
   type ChunkSource,
   type ContentRecordCodec,
   type AbilityRecord,
+  type AssetEntryRecord,
   type CanonicalEvolutionGraphRecord,
   type EvolutionOutcome,
   type FormRuntimeRecord,
   type FormIndexRecord,
   type GlasshouseExhibitRecord,
+  type GymRecord,
   type HabitatRecord,
   type ItemEconomyRecord,
   type ItemRecord,
   type LearnsetRecord,
+  type MapIndexRecord,
   type MoveRecord,
   type Nature,
   type SaveLimitRecord,
   type SpeciesRecord,
+  type RuntimeMapRecord,
   type SpeciesIndexRecord,
   type StarterPoolEntry,
   type StarterSelectionConfig,
@@ -86,6 +98,13 @@ export interface ContentSession {
   readonly contentVersion: string;
   getRecord<T>(familyId: string, recordId: string, codec: ContentRecordCodec<T>): Promise<T>;
   listRecordIds(familyId: string): readonly string[];
+  /** Manifest ids of the lazy map records (loading one map loads one chunk). */
+  listMapIds(): readonly string[];
+  getMap(id: string): Promise<RuntimeMapRecord>;
+  getMapIndex(id: string): Promise<MapIndexRecord>;
+  listMapIndexes(): Promise<readonly MapIndexRecord[]>;
+  getAsset(assetId: string): Promise<AssetEntryRecord>;
+  listAssets(): Promise<readonly AssetEntryRecord[]>;
   getType(id: string): Promise<TypeRecord>;
   listTypes(): Promise<readonly TypeRecord[]>;
   getTypeChart(): Promise<TypeChart>;
@@ -142,6 +161,8 @@ export interface ContentSession {
   listUniqueSpecies(): Promise<readonly UniqueSpeciesFact[]>;
   getVariantForm(id: string): Promise<VariantFormFact>;
   listVariantForms(): Promise<readonly VariantFormFact[]>;
+  getGym(id: string): Promise<GymRecord>;
+  listGyms(): Promise<readonly GymRecord[]>;
 }
 
 function toTypeChart(rows: readonly TypeChartRow[]): TypeChart {
@@ -205,6 +226,14 @@ export async function openContent(
     contentVersion: loader.contentVersion,
     getRecord: (familyId, recordId, codec) => loader.getRecord(familyId, recordId, codec),
     listRecordIds: (familyId) => loader.listRecordIds(familyId),
+    listMapIds: () => loader.listRecordIds(MAPS_FAMILY_ID),
+    getMap: (id) => loader.getRecord(MAPS_FAMILY_ID, id, runtimeMapSchema),
+    getMapIndex: (id) =>
+      loader.getRecord(MAP_INDEX_FAMILY_ID, id, mapIndexRecordSchema),
+    listMapIndexes: () => listFamily(MAP_INDEX_FAMILY_ID, mapIndexRecordSchema),
+    getAsset: (assetId) =>
+      loader.getRecord(ASSETS_FAMILY_ID, assetId, assetEntrySchema),
+    listAssets: () => listFamily(ASSETS_FAMILY_ID, assetEntrySchema),
     getType: (id) => loader.getRecord(BASE_TABLE_FAMILY_IDS.types, id, typeRecordSchema),
     listTypes: () => listFamily(BASE_TABLE_FAMILY_IDS.types, typeRecordSchema),
     getTypeChart: async () =>
@@ -336,5 +365,238 @@ export async function openContent(
       loader.getRecord(VARIANT_FORMS_FAMILY_ID, id, variantFormFactSchema),
     listVariantForms: () =>
       listFamily(VARIANT_FORMS_FAMILY_ID, variantFormFactSchema),
+    getGym: (id) => loader.getRecord(GYMS_FAMILY_ID, id, gymRecordSchema),
+    listGyms: () => listFamily(GYMS_FAMILY_ID, gymRecordSchema),
   };
 }
+
+export * from './audio';
+export * from './autosave';
+export * from './gameplay';
+export * from './battle';
+export {
+  APP_MESSAGE_CODES,
+  appMessage,
+  type AppMessage,
+  type AppMessageCode,
+} from './state/messages';
+export {
+  APP_PHASES,
+  APP_SCREENS,
+  MENU_BLOCKERS,
+  MENU_SCREENS,
+  createDefaultMenuFeatures,
+  createInitialAppState,
+  emptySlotStatuses,
+  isMenuScreen,
+  type AppPhase,
+  type AppScreen,
+  type AppState,
+  type ImportState,
+  type MenuBlocker,
+  type MenuFeatures,
+  type MenuScreen,
+  type PendingWrite,
+  type SaveStatus,
+  type BattleRuntimeState,
+  type BattleRewardRuntimeState,
+  type EvolutionBeat,
+  type EvolutionRefusalState,
+  type EvolutionRuntimeState,
+  type EvolutionSceneState,
+  type PendingEvolutionState,
+  type ProgressBoxState,
+  type WorldInteractionState,
+  type WorldRuntimeState,
+  type WritePurpose,
+} from './state/app-state';
+export {
+  HANDOFF_STAGES,
+  emptyMessageLogRuntime,
+  type DialogueRuntimeState,
+  type HandoffStage,
+  type MessageLogRuntimeState,
+} from './state/dialogue';
+export {
+  dialogueFactsFromSave,
+  loadDialogueCatalog,
+  type DialogueCatalog,
+  type DialogueFactOverrides,
+  type DialogueInteractionQuery,
+} from './dialogue/catalog';
+export {
+  loadQuestCatalog,
+  uniqueEncounterLevel,
+  type QuestCatalog,
+} from './quests/catalog';
+export {
+  scriptSpeakerIds,
+  startDialogueScript,
+  statementSpeakerIds,
+  type StartedDialogue,
+} from './dialogue/runtime';
+export type { AppCommand, AppEffect } from './commands/commands';
+export {
+  handleAppCommand,
+  type AppCommandContext,
+  type CommandOutcome,
+} from './handlers/app-handlers';
+export {
+  createDefaultDeviceSettings,
+  normalizeDeviceSettings,
+  DIALOGUE_AUTO_ADVANCE,
+  DIALOGUE_TEXT_SPEEDS,
+  updateDeviceAudio,
+  DEVICE_SETTINGS_SCHEMA_VERSION,
+  type DialogueAutoAdvance,
+  type DialogueSettings,
+  type DialogueTextSpeed,
+  type DeviceSettings,
+} from './device-settings';
+export type {
+  Clock,
+  IdGenerator,
+  SaveImportInspection,
+  SaveImportInspectionFailure,
+  SaveImportInspectionSuccess,
+  SaveReadOutcome,
+  SaveReadResult,
+  SaveService,
+  SaveWriteFailure,
+  SaveWriteFailureReason,
+  SaveWriteResult,
+  SaveWriteSuccess,
+} from './ports';
+export {
+  createAppController,
+  type AppController,
+  type AutosaveOptions,
+  type CreateAppControllerOptions,
+  type StarterHandoffConfig,
+} from './orchestration/controller';
+export { createCommandStore, createStore, type CommandOutcome as StoreCommandOutcome, type CommandStore, type Store } from './store';
+export {
+  selectCanRetrySave,
+  selectChosenStarterName,
+  selectImportTarget,
+  selectIsStarterPending,
+  selectSlot,
+  selectSlots,
+  selectStarterCandidates,
+} from './selectors/title';
+export {
+  selectDialogueClock,
+  selectDialogueSettings,
+  selectDialogueView,
+  selectMessageLog,
+  selectMessageLogState,
+  type DialoguePromptView,
+  type DialogueView,
+  type MessageLogView,
+} from './selectors/dialogue';
+export {
+  selectBikeDashUnlocked,
+  selectAmbienceId,
+  selectFieldMusicId,
+  selectWorldMusicId,
+  selectWorldPresentation,
+  selectZoneLabel,
+  type WorldPresentation,
+} from './selectors/world';
+export {
+  findMapIndex,
+  findNpcMapIndex,
+  findStartMapIndex,
+  loadWorldCatalog,
+  locationKey,
+  type LoadWorldCatalogOptions,
+  type WorldArt,
+  type WorldCatalog,
+  type WorldOverworldSprite,
+} from './world/catalog';
+export {
+  installWorldAudioDirector,
+  type WorldAudioDirectorOptions,
+} from './world/audio-director';
+export {
+  findFieldTaskStepAt,
+  findShopAt,
+  loadServiceCatalog,
+  serviceTargetFor,
+  type ServiceCatalog,
+  type ServiceTarget,
+} from './world/services';
+export {
+  findGymAt,
+  loadGymCatalog,
+  type GymCatalog,
+} from './world/gyms';
+export { loadSaveContentFacts } from './save/content-facts';
+export {
+  buildStarterCandidateViews,
+  loadStarterCatalog,
+  starterPoolFacts,
+  type LoadStarterCatalogOptions,
+  type StarterCandidateView,
+  type StarterCatalog,
+  type StarterEvolutionNode,
+  type StarterLocationView,
+  type StarterMoveView,
+  type StarterSpeciesView,
+} from './starter/catalog';
+
+
+export {
+  loadMenuCatalog,
+  type LoadMenuCatalogOptions,
+  type MenuAbilityInfo,
+  type MenuCatalog,
+  type MenuItemInfo,
+  type MenuSkin,
+  type MenuShopStockView,
+  type MenuShopView,
+} from './menu/catalog';
+export {
+  selectHealingScreenView,
+  selectMapScreenView,
+  selectShopScreenView,
+  type FastTravelBlockCode,
+  type HealingPartyView,
+  type HealingScreenView,
+  type MapFogView,
+  type MapScreenView,
+  type MapSiteView,
+  type MapWaypointView,
+  type ShopBuyRowView,
+  type ShopScreenView,
+  type ShopSellRowView,
+} from './selectors/services';
+export {
+  selectJournalView,
+} from './selectors/journal';
+export {
+  PAUSE_ENTRY_IDS,
+  menuScreenFeature,
+  selectBagView,
+  selectPauseAvailability,
+  selectPauseEntries,
+  selectPartyView,
+  selectSaveAvailability,
+  selectSaveScreen,
+  selectStorageView,
+  type BagCategoryId,
+  type BagCategoryView,
+  type BagItemDisabledReason,
+  type BagItemView,
+  type BagView,
+  type MenuAvailability,
+  type MenuBlockReason,
+  type MenuMonView,
+  type MenuMoveView,
+  type PartyView,
+  type PauseEntry,
+  type PauseEntryId,
+  type SaveScreenView,
+  type StorageBoxView,
+  type StorageView,
+} from './selectors/menus';

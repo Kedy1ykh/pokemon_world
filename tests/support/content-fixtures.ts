@@ -1,6 +1,7 @@
 import { spawnSync } from 'node:child_process';
 import {
   cpSync,
+  existsSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
@@ -89,9 +90,56 @@ export function chunkFile(outDir: string, contentHash: string): string {
 }
 
 export function copyProductionContent(): string {
-  const dir = makeTempDir('gate-content');
+  const parent = makeTempDir('gate-content');
+  const dir = path.join(parent, 'pokemon');
   cpSync(productionContentPath, dir, { recursive: true });
+  const assetsSource = path.join(repoRoot, 'content/assets');
+  if (existsSync(assetsSource)) {
+    cpSync(assetsSource, path.join(parent, 'assets'), { recursive: true });
+  }
+  const mapsSource = path.join(repoRoot, 'content/maps');
+  if (existsSync(mapsSource)) {
+    cpSync(mapsSource, path.join(parent, 'maps'), { recursive: true });
+  }
+  const questsSource = path.join(repoRoot, 'content/quests');
+  if (existsSync(questsSource)) {
+    cpSync(questsSource, path.join(parent, 'quests'), { recursive: true });
+  }
   return dir;
+}
+
+/**
+ * The production content without its world-service design files (shops, field
+ * tasks, and gyms). Tests that swap in the small quest fixture corpus use this
+ * shape so the production services (which bind to the production
+ * flag/interaction corpus) do not shadow the corpus under test.
+ */
+export function copyProductionContentWithoutServices(): string {
+  const dir = copyProductionContent();
+  rmSync(path.join(dir, 'design/shops.json'), { force: true });
+  rmSync(path.join(dir, 'design/field-tasks.json'), { force: true });
+  rmSync(path.join(dir, 'design/gyms.json'), { force: true });
+  return dir;
+}
+
+/**
+ * The M0 empty-quest-corpus shape: no sibling quests directory and no world
+ * services that depend on it.
+ */
+export function copyProductionContentWithoutQuests(): string {
+  const dir = copyProductionContentWithoutServices();
+  rmSync(path.join(path.dirname(dir), 'quests'), { recursive: true, force: true });
+  return dir;
+}
+
+/** The asset directory that sits beside a production content directory. */
+export function assetsDirForContent(contentDir: string): string {
+  return path.join(path.dirname(contentDir), 'assets');
+}
+
+/** The map directory that sits beside a production content directory. */
+export function mapsDirForContent(contentDir: string): string {
+  return path.join(path.dirname(contentDir), 'maps');
 }
 
 /** Asserts the report is a structured, blocking failure for the intended rule. */

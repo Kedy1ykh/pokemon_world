@@ -1,0 +1,298 @@
+import {
+  useSyncExternalStore,
+  type CSSProperties,
+  type ReactElement,
+} from 'react';
+import {
+  isMenuScreen,
+  type AudioService,
+  type AppCommand,
+  type AppState,
+  type BattleCatalog,
+  type MenuScreen,
+  type StarterCatalog,
+  type Store,
+  type WorldCatalog,
+  type MenuCatalog,
+  type QuestCatalog,
+} from '@pokeworld/application';
+import type { GameContent } from '@pokeworld/core';
+import { BagScreen } from './bag';
+import { BattleView } from './battle';
+import { HealingScreen } from './healing';
+import { HandoffScreen } from './handoff';
+import { JournalScreen } from './journal';
+import { MapScreen } from './map';
+import { ShopScreen } from './shop';
+import { DialogueBox } from './dialogue';
+import { EvolutionView } from './evolution';
+import { MessageLogOverlay, MessageLogScreen } from './message-log';
+import { NameEntryScreen } from './name-entry';
+import {
+  ConfirmDeleteScreen,
+  ConfirmOverwriteScreen,
+  ImportScreen,
+  RecoveryScreen,
+} from './overlays';
+import { PauseScreen } from './pause';
+import { PartyScreen } from './party';
+import { ProgressBox } from './progress-box';
+import { StatusMessages } from './parts';
+import { SaveListScreen } from './save-list';
+import { ExitToTitleScreen, SaveScreen } from './save-menu';
+import { SettingsScreen } from './settings';
+import { cssAssetUrl } from './skin';
+import { StarterSelectScreen } from './starter-select';
+import { StorageScreen } from './storage';
+import { TitleScreen } from './title';
+import { OverworldView } from './world-view';
+
+export interface AppProps {
+  /** The application store; overlays subscribe and dispatch semantic commands. */
+  readonly store: Store<AppState>;
+  readonly dispatch: (command: AppCommand) => void;
+  readonly catalog: StarterCatalog;
+  readonly world?: WorldCatalog;
+  /** Content rules for the pause menus (item use, summaries). */
+  readonly game?: GameContent;
+  /** Display facts for the pause menus (item/ability names, sprites). */
+  readonly menu?: MenuCatalog;
+  /** Battle display assets from the #70 manifest (backdrop, sprites, balls). */
+  readonly battle?: BattleCatalog;
+  /** The device audio port for battle cues, cries, and SFX. */
+  readonly audio?: AudioService;
+  /** Authored quest family for the Journal projection. */
+  readonly quests?: QuestCatalog;
+}
+
+type BaseScreen =
+  | 'title'
+  | 'save-list'
+  | 'starter-select'
+  | 'handoff'
+  | 'overworld';
+type OverlayScreen =
+  | 'name-entry'
+  | 'confirm-overwrite'
+  | 'confirm-delete'
+  | 'import'
+  | 'recovery';
+
+function overlayFor(screen: AppState['screen']): OverlayScreen | null {
+  switch (screen) {
+    case 'name-entry':
+    case 'confirm-overwrite':
+    case 'confirm-delete':
+    case 'import':
+    case 'recovery':
+      return screen;
+    default:
+      return null;
+  }
+}
+
+function baseFor(state: AppState): BaseScreen {
+  switch (state.screen) {
+    case 'title':
+      return 'title';
+    case 'starter-select':
+      return 'starter-select';
+    case 'handoff':
+      return 'handoff';
+    case 'overworld':
+      return 'overworld';
+    case 'save-list':
+      return 'save-list';
+    default:
+      // Menu screens are overlays above whichever base opened them: the
+      // overworld for the pause hub, the title for its Settings entry.
+      if (isMenuScreen(state.screen)) {
+        return state.phase === 'overworld' ? 'overworld' : 'title';
+      }
+      return 'save-list';
+  }
+}
+
+function menuOverlayFor(
+  state: AppState,
+): MenuScreen | null {
+  return isMenuScreen(state.screen) ? state.screen : null;
+}
+
+function t0SkinStyle(menu: MenuCatalog | undefined): CSSProperties | undefined {
+  const skin = menu?.skin;
+  if (
+    skin === undefined ||
+    skin.panelUrl === null ||
+    skin.buttonUrl === null ||
+    skin.buttonPrimaryUrl === null ||
+    skin.buttonDangerUrl === null
+  ) {
+    return undefined;
+  }
+  return {
+    '--pw-panel-url': cssAssetUrl(skin.panelUrl),
+    '--pw-button-url': cssAssetUrl(skin.buttonUrl),
+    '--pw-button-primary-url': cssAssetUrl(skin.buttonPrimaryUrl),
+    '--pw-button-danger-url': cssAssetUrl(skin.buttonDangerUrl),
+  } as CSSProperties;
+}
+
+/**
+ * Root DOM overlay tree. The world (or title/save list) stays mounted under
+ * the pause hub so Escape can unwind one level and focus returns to where it
+ * was; the underlying surface is hidden from assistive tech while a dialog
+ * owns the screen.
+ */
+export function App({
+  store,
+  dispatch,
+  catalog,
+  world,
+  game,
+  menu,
+  battle,
+  audio,
+  quests,
+}: AppProps): ReactElement {
+  const state = useSyncExternalStore(
+    store.subscribe,
+    store.getState,
+    store.getState,
+  );
+  const overlay = overlayFor(state.screen);
+  const menuScreen = menuOverlayFor(state);
+  const base = baseFor(state);
+  const skinStyle = t0SkinStyle(menu);
+  const modalOpen = overlay !== null || menuScreen !== null;
+  const modalSurface =
+    modalOpen ||
+    state.dialogue !== null ||
+    state.battle !== null ||
+    state.evolution !== null ||
+    state.progressBox !== null ||
+    state.messageLog.open;
+  const menuProps = {
+    state,
+    dispatch,
+    catalog,
+    ...(game === undefined ? {} : { game }),
+    ...(menu === undefined ? {} : { menu }),
+    ...(world === undefined ? {} : { world }),
+  };
+  return (
+    <main
+      className={`pw-app pw-app--${base}`}
+      data-skin={skinStyle === undefined ? undefined : 't0'}
+      style={skinStyle}
+      data-screen={state.screen}
+      data-phase={state.phase}
+      data-menu-open={menuScreen !== null ? 'true' : undefined}
+    >
+      <div
+        className="pw-base"
+        aria-hidden={modalSurface ? true : undefined}
+      >
+        {base === 'title' && (
+          <TitleScreen
+            state={state}
+            dispatch={dispatch}
+            active={!modalOpen}
+          />
+        )}
+        {base === 'save-list' && (
+          <SaveListScreen
+            state={state}
+            dispatch={dispatch}
+            catalog={catalog}
+            active={!modalOpen}
+          />
+        )}
+        {base === 'starter-select' && (
+          <StarterSelectScreen
+            state={state}
+            dispatch={dispatch}
+            catalog={catalog}
+          />
+        )}
+        {base === 'handoff' && (
+          <HandoffScreen
+            state={state}
+            dispatch={dispatch}
+            catalog={catalog}
+          />
+        )}
+        {base === 'overworld' && world !== undefined && (
+          <OverworldView state={state} dispatch={dispatch} world={world} />
+        )}
+      </div>
+      <DialogueBox state={state} dispatch={dispatch} />
+      {state.battle !== null && (
+        <BattleView
+          state={state}
+          dispatch={dispatch}
+          {...(game === undefined ? {} : { game })}
+          {...(menu === undefined ? {} : { menu })}
+          {...(battle === undefined ? {} : { battleAssets: battle })}
+          {...(audio === undefined ? {} : { audio })}
+        />
+      )}
+      <EvolutionView
+        state={state}
+        dispatch={dispatch}
+        {...(battle === undefined ? {} : { battleAssets: battle })}
+      />
+      <ProgressBox state={state} dispatch={dispatch} />
+      {overlay === 'name-entry' && (
+        <NameEntryScreen state={state} dispatch={dispatch} />
+      )}
+      {overlay === 'confirm-overwrite' && (
+        <ConfirmOverwriteScreen
+          state={state}
+          dispatch={dispatch}
+          catalog={catalog}
+        />
+      )}
+      {overlay === 'confirm-delete' && (
+        <ConfirmDeleteScreen
+          state={state}
+          dispatch={dispatch}
+          catalog={catalog}
+        />
+      )}
+      {overlay === 'import' && (
+        <ImportScreen
+          state={state}
+          dispatch={dispatch}
+          catalog={catalog}
+        />
+      )}
+      {overlay === 'recovery' && (
+        <RecoveryScreen state={state} dispatch={dispatch} />
+      )}
+      {menuScreen === 'pause' && <PauseScreen {...menuProps} />}
+      {menuScreen === 'party' && <PartyScreen {...menuProps} />}
+      {menuScreen === 'bag' && <BagScreen {...menuProps} />}
+      {menuScreen === 'storage' && <StorageScreen {...menuProps} />}
+      {menuScreen === 'save-menu' && <SaveScreen {...menuProps} />}
+      {menuScreen === 'exit-to-title' && <ExitToTitleScreen {...menuProps} />}
+      {menuScreen === 'settings' && <SettingsScreen {...menuProps} />}
+      {menuScreen === 'message-log' && (
+        <MessageLogScreen state={state} dispatch={dispatch} />
+      )}
+      {menuScreen === 'map' && <MapScreen {...menuProps} />}
+      {menuScreen === 'shop' && <ShopScreen {...menuProps} />}
+      {menuScreen === 'healing' && <HealingScreen {...menuProps} />}
+      {menuScreen === 'journal' && (
+        <JournalScreen
+          state={state}
+          dispatch={dispatch}
+          catalog={catalog}
+          quests={quests}
+        />
+      )}
+      <MessageLogOverlay state={state} dispatch={dispatch} />
+      <StatusMessages state={state} />
+    </main>
+  );
+}

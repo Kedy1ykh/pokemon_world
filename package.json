@@ -11,7 +11,9 @@
   "scripts": {
     "typecheck": "tsc -b --pretty false",
     "arch:check": "tsx tools/arch-check.ts",
-    "validate": "tsx packages/content-pipeline/src/cli.ts validate",
+    "validate": "tsx packages/content-pipeline/src/cli.ts validate --m1-gate",
+    "validate:m1-gate": "tsx packages/content-pipeline/src/cli.ts validate --m1-gate",
+    "slice:coverage": "tsx packages/content-pipeline/src/cli.ts coverage-slice",
     "test": "vitest run",
     "data:fetch": "tsx packages/content-pipeline/src/cli.ts fetch",
     "data:import": "tsx packages/content-pipeline/src/cli.ts import",
@@ -20,16 +22,24 @@
     "content:fixture:validate": "tsx packages/content-pipeline/src/cli.ts validate-fixture",
     "build:web": "pnpm --filter @pokeworld/web build",
     "build": "pnpm run build:web && pnpm run content:build && pnpm run size:check",
-    "size:check": "tsx tools/size-check.ts --dist apps/web/dist --content .generated/content"
+    "size:check": "tsx tools/size-check.ts --dist apps/web/dist --content .generated/content",
+    "smoke:slice": "pnpm --filter @pokeworld/web smoke:slice"
   },
   "devDependencies": {
     "@pokeworld/adapters": "workspace:*",
     "@pokeworld/application": "workspace:*",
     "@pokeworld/content-pipeline": "workspace:*",
     "@pokeworld/core": "workspace:*",
+    "@testing-library/react": "16.3.3",
     "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
     "fast-check": "5.0.1",
+    "fake-indexeddb": "6.2.9",
+    "idb": "8.0.4",
     "jsdom": "31.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "tsx": "4.23.16",
     "typescript": "7.1.2",
     "vitest": "5.1.2"

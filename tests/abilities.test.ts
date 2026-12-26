@@ -429,25 +429,31 @@ describe('production abilities bundle and loader', () => {
     const manifest = readJson<ContentManifest>(path.join(outDir, 'manifest.json'));
     expect(manifest.families.map((family) => family.id)).toEqual([
       'abilities',
+      'assets',
       'battle-rules',
       'cast',
       'dialogue',
       'discoveries',
       'evolution-graph',
       'evolutions',
+      'field-tasks',
       'flags',
       'form-index',
       'forms',
       'glasshouse-exhibits',
+      'gyms',
       'habitats',
       'interactions',
       'item-economy',
       'items',
       'learnsets',
       'limits',
+      'map-index',
+      'maps',
       'moves',
       'natures',
       'quests',
+      'shops',
       'species',
       'species-index',
       'starter-selection',
@@ -457,6 +463,7 @@ describe('production abilities bundle and loader', () => {
       'unique-species',
       'variant-forms',
       'wild-entries',
+      'world-index',
       'zone-appearances',
       'zones',
     ]);
@@ -476,15 +483,20 @@ describe('production abilities bundle and loader', () => {
     }
     expect(bootChunks.has(recordChunk('species', 'caterpie'))).toBe(true);
     expect(bootChunks.has(recordChunk('species', 'mew'))).toBe(false);
-    for (const familyId of [
-      'quests',
-      'cast',
-      'flags',
-      'dialogue',
-      'discoveries',
-      'interactions',
-    ]) {
-      expect(family(familyId), familyId).toEqual({});
+    expect(family('discoveries')).toEqual({});
+    expect(Object.keys(family('quests'))).toEqual([
+      'mythical.diancie',
+      'side.orchard-second-harvest',
+    ]);
+    for (const chunkId of Object.values(family('quests'))) {
+      expect(bootChunks.has(chunkId), chunkId).toBe(false);
+    }
+    for (const familyId of ['cast', 'flags', 'dialogue', 'interactions']) {
+      const records = family(familyId);
+      expect(Object.keys(records).length, familyId).toBeGreaterThan(0);
+      for (const [recordId, chunkId] of Object.entries(records)) {
+        expect(bootChunks.has(chunkId), `${familyId}.${recordId}`).toBe(false);
+      }
     }
     const referenced = new Set(manifest.bootChunks);
     for (const entry of manifest.families) {
@@ -544,8 +556,28 @@ describe('production abilities bundle and loader', () => {
     const secondReport = JSON.parse(second.stdout);
     expect(secondReport.contentVersion).toBe(firstReport.contentVersion);
     expect(snapshotTree(secondOut)).toEqual(snapshotTree(firstOut));
-    expect(Object.values(snapshotTree(firstOut)).join('\n')).not.toMatch(
-      /pokeapi|showdown|"num"/,
+    // Asset provenance URLs are required to name their upstream source. The
+    // guard is about generated gameplay/import data, not the assets family's
+    // source metadata.
+    const manifest = readJson<ContentManifest>(
+      path.join(firstOut, 'manifest.json'),
     );
+    const assetsChunk = manifest.chunks.find(
+      (chunk) => chunk.id === 'assets-boot',
+    );
+    const assetMetadataFiles = new Set([
+      'ASSETS.md',
+      'OFL-NOTICES.md',
+      ...(assetsChunk === undefined
+        ? []
+        : [
+            `chunks/${assetsChunk.contentHash.slice('sha256-'.length)}.json`,
+          ]),
+    ]);
+    const gameplayText = Object.entries(snapshotTree(firstOut))
+      .filter(([file]) => !assetMetadataFiles.has(file))
+      .map(([, text]) => text)
+      .join('\n');
+    expect(gameplayText).not.toMatch(/pokeapi|showdown|"num"/);
   });
 });

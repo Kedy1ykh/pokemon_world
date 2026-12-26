@@ -1,0 +1,14 @@
+{
+  "id": "diancie-crack-line-2",
+  "target": {
+    "kind": "object",
+    "objectId": "diancie-crack-line-2",
+    "site": { "zoneId": "hearthplain", "subAreaId": "quarry-stair" }
+  },
+  "event": "interact",
+  "scriptId": "diancie-crack-line-script",
+  "effects": [
+    { "discoverQuest": "mythical.diancie" },
+    { "setFlag": "world.diancie.crack-line.2" }
+  ]
+}

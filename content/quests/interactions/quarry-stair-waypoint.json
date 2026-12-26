@@ -1,0 +1,18 @@
+{
+  "id": "quarry-stair-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "quarry-stair-waypoint",
+    "site": {
+      "zoneId": "hearthplain",
+      "subAreaId": "quarry-stair"
+    }
+  },
+  "event": "enter",
+  "scriptId": "quarry-stair-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "quarry-stair-waypoint"
+    }
+  ]
+}

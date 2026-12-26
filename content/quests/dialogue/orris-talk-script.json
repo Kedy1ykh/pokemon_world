@@ -1,0 +1,107 @@
+{
+  "id": "orris-talk-script",
+  "variants": [
+    {
+      "id": "request",
+      "condition": {
+        "all": [
+          {
+            "questStatus": "side.orchard-second-harvest",
+            "status": "active",
+            "beatId": "recover-crates"
+          },
+          {
+            "not": {
+              "flag": "side.orchard-second-harvest.crates-recovered"
+            }
+          }
+        ]
+      },
+      "budgetFor": [
+        {
+          "questId": "side.orchard-second-harvest"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "orris",
+          "text": "The storm scattered the new orchard's seed crates along the Millrace."
+        },
+        {
+          "kind": "line",
+          "speakerId": "orris",
+          "text": "Three crates, all the way out on the riverside. Bring them home and we can still plant the second harvest."
+        }
+      ]
+    },
+    {
+      "id": "return",
+      "condition": {
+        "questStatus": "side.orchard-second-harvest",
+        "status": "active",
+        "beatId": "return-crates"
+      },
+      "budgetFor": [
+        {
+          "questId": "side.orchard-second-harvest"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "orris",
+          "text": "You found all three! Not a seed spilled?"
+        },
+        {
+          "kind": "prompt",
+          "prompt": "Hand over the seed crates?",
+          "options": [
+            {
+              "label": "Hand over the crates",
+              "effects": [
+                {
+                  "setFlag": "world.orchard.crates-returned"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "speakerId": "orris",
+          "text": "Then the orchard rows go back in today. Take this for your trouble — the next harvest is yours too."
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "condition": {
+        "questStatus": "side.orchard-second-harvest",
+        "status": "complete"
+      },
+      "budgetFor": [
+        {
+          "questId": "side.orchard-second-harvest"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "orris",
+          "text": "Look at them — new orchard rows, right where the old ones stood. The second harvest is on its way."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "orris",
+          "text": "The orchard rows are quiet today.\nA good keeper learns to read the weather in the blossom."
+        }
+      ]
+    }
+  ]
+}

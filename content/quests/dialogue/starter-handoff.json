@@ -1,0 +1,60 @@
+{
+  "id": "starter-handoff",
+  "variants": [
+    {
+      "id": "complete",
+      "condition": { "flag": "world.handoff-complete" },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "archivist",
+          "text": "The Hearthplain is yours to walk now.\nThe archive door stands open onto Starter Town."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "archivist",
+          "text": "Six companions answered the roll, and one of them chose you.\nThe Hearthplain has been waiting for a keeper."
+        },
+        {
+          "kind": "line",
+          "speakerId": "wren",
+          "text": "I had my own roll. My partner and I will be right behind you."
+        },
+        {
+          "kind": "line",
+          "speakerId": "archivist",
+          "text": "Your Pokédex is already bound to you. Every species you meet will be recorded there.\nThe archive door leads straight into Starter Town."
+        },
+        {
+          "kind": "line",
+          "speakerId": "cobb",
+          "text": "I polished these while you were choosing. Ten Poké Balls and five Potions, packed for the road."
+        },
+        {
+          "kind": "prompt",
+          "prompt": "Take the starter kit?",
+          "options": [
+            {
+              "label": "Take the kit",
+              "effects": [
+                { "grantItem": { "itemId": "poke-ball", "quantity": 10 } },
+                { "grantItem": { "itemId": "potion", "quantity": 5 } },
+                { "setFlag": "world.starter-kit-given" },
+                { "setFlag": "world.handoff-complete" }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "speakerId": "archivist",
+          "text": "Then the Hearthplain is yours to walk. Go and see who answers the grass."
+        }
+      ]
+    }
+  ]
+}

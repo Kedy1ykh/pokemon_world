@@ -465,25 +465,31 @@ describe('production items bundle and loader', () => {
     expect(manifest.contentVersion).toBe(report.contentVersion);
     expect(manifest.families.map((family) => family.id)).toEqual([
       'abilities',
+      'assets',
       'battle-rules',
       'cast',
       'dialogue',
       'discoveries',
       'evolution-graph',
       'evolutions',
+      'field-tasks',
       'flags',
       'form-index',
       'forms',
       'glasshouse-exhibits',
+      'gyms',
       'habitats',
       'interactions',
       'item-economy',
       'items',
       'learnsets',
       'limits',
+      'map-index',
+      'maps',
       'moves',
       'natures',
       'quests',
+      'shops',
       'species',
       'species-index',
       'starter-selection',
@@ -493,6 +499,7 @@ describe('production items bundle and loader', () => {
       'unique-species',
       'variant-forms',
       'wild-entries',
+      'world-index',
       'zone-appearances',
       'zones',
     ]);
@@ -512,15 +519,20 @@ describe('production items bundle and loader', () => {
     }
     expect(bootChunks.has(recordChunk('species', 'caterpie'))).toBe(true);
     expect(bootChunks.has(recordChunk('species', 'mew'))).toBe(false);
-    for (const familyId of [
-      'quests',
-      'cast',
-      'flags',
-      'dialogue',
-      'discoveries',
-      'interactions',
-    ]) {
-      expect(family(familyId), familyId).toEqual({});
+    expect(family('discoveries')).toEqual({});
+    expect(Object.keys(family('quests'))).toEqual([
+      'mythical.diancie',
+      'side.orchard-second-harvest',
+    ]);
+    for (const chunkId of Object.values(family('quests'))) {
+      expect(bootChunks.has(chunkId), chunkId).toBe(false);
+    }
+    for (const familyId of ['cast', 'flags', 'dialogue', 'interactions']) {
+      const records = family(familyId);
+      expect(Object.keys(records).length, familyId).toBeGreaterThan(0);
+      for (const [recordId, chunkId] of Object.entries(records)) {
+        expect(bootChunks.has(chunkId), `${familyId}.${recordId}`).toBe(false);
+      }
     }
     const referenced = new Set(manifest.bootChunks);
     for (const entry of manifest.families) {

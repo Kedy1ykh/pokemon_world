@@ -72,6 +72,22 @@ function buildContent(): { outDir: string; manifest: ContentManifest } {
   return { outDir, manifest };
 }
 
+function canonicalRecords(
+  contentDir: string,
+  family: string,
+): Record<string, any> {
+  const directory = path.join(contentDir, 'canonical', family);
+  const records: Record<string, any> = {};
+  for (const name of readdirSync(directory).sort()) {
+    if (!name.endsWith('.json')) continue;
+    Object.assign(
+      records,
+      readJson<{ records: Record<string, any> }>(path.join(directory, name)).records,
+    );
+  }
+  return records;
+}
+
 function learnsetFile(contentDir: string, generation: number): string {
   return path.join(
     contentDir,
@@ -92,6 +108,90 @@ describe('production learnset content', () => {
       issues: [],
       counts: { forms: 1143, learnsets: 1105 },
     });
+  });
+
+  it('keeps level-up moves when a later generation only carries virtual-console rows', () => {
+    const learnsets = canonicalRecords(productionContent, 'learnsets');
+    for (const [learnsetId, expectedLevels] of [
+      ['pidgey', { tackle: 1, 'sand-attack': 5, gust: 9 }],
+      ['rattata', { tackle: 1, 'tail-whip': 1, 'quick-attack': 4, 'focus-energy': 7 }],
+    ] as const) {
+      const learnset = learnsets[learnsetId];
+      expect(learnset.generation).toBe(7);
+      const methodsByMove = new Map<string, Record<string, unknown>>(
+        learnset.entries.map((entry: any) => [entry.moveId, entry.methods]),
+      );
+      for (const [moveId, level] of Object.entries(expectedLevels)) {
+        expect(methodsByMove.get(moveId)?.['level-up']).toBe(level);
+      }
+    }
+  });
+
+  it('preserves accepted virtual-console rows from the later virtual-console generation', () => {
+    const learnsets = canonicalRecords(productionContent, 'learnsets');
+    const pidgey = new Map<string, Record<string, unknown>>(
+      learnsets.pidgey.entries.map((entry: any) => [entry.moveId, entry.methods]),
+    );
+    expect(pidgey.get('tackle')).toMatchObject({
+      'level-up': 1,
+      'virtual-console': true,
+    });
+    expect(pidgey.get('headbutt')).toEqual({ 'virtual-console': true });
+  });
+
+  it('resolves every configured starter-subset species with a level <= 5 move', () => {
+    const starterSelection = readJson<{ selection: { speciesIds: string[] } }>(
+      path.join(productionContent, 'design/starters.json'),
+    ).selection;
+    expect(starterSelection.speciesIds).toHaveLength(27);
+    const species = canonicalRecords(productionContent, 'species');
+    const forms = canonicalRecords(productionContent, 'forms');
+    const learnsets = canonicalRecords(productionContent, 'learnsets');
+    for (const speciesId of starterSelection.speciesIds) {
+      const speciesRecord = species[speciesId];
+      expect(speciesRecord, speciesId).toBeDefined();
+      const form = forms[speciesRecord.defaultFormKey];
+      expect(form, speciesId).toBeDefined();
+      const learnset = learnsets[form.learnsetId];
+      expect(learnset, speciesId).toBeDefined();
+      const hasStartingMove = learnset.entries.some((entry: any) => {
+        const level = entry.methods['level-up'];
+        return typeof level === 'number' && level <= 5;
+      });
+      expect(hasStartingMove, speciesId).toBe(true);
+    }
+  });
+
+  it('does not regress generation wins for substantive rows or event-only fallbacks', () => {
+    const learnsets = canonicalRecords(productionContent, 'learnsets');
+    expect(learnsets.bulbasaur.generation).toBe(9);
+    expect(learnsets.wooloo.generation).toBe(8);
+    expect(learnsets.meltan.generation).toBe(8);
+    expect(
+      learnsets.meltan.entries.some(
+        (entry: any) => entry.methods['level-up'] !== undefined,
+      ),
+    ).toBe(true);
+  });
+
+  it('admits machine rows only for the accepted TM catalogue', () => {
+    const learnsets = canonicalRecords(productionContent, 'learnsets');
+    const items = readJson<{ records: Record<string, any> }>(
+      path.join(productionContent, 'canonical/items.json'),
+    ).records;
+    const tmMoves = new Set(
+      Object.values(items)
+        .filter((item: any) => item.tm !== undefined)
+        .map((item: any) => item.tm.moveId as string),
+    );
+    const machineMoves = new Set<string>();
+    for (const learnset of Object.values(learnsets)) {
+      for (const entry of learnset.entries) {
+        if (entry.methods.machine !== undefined) machineMoves.add(entry.moveId);
+      }
+    }
+    expect(machineMoves).toEqual(tmMoves);
+    expect(machineMoves.has('quash')).toBe(false);
   });
 });
 
@@ -119,7 +219,7 @@ describe('learnset loader', () => {
       const byForm = await session.getFormLearnset(form.key);
       expect(byForm.id).toBe(learnset.id);
     }
-    expect(generationCounts).toEqual({ 7: 41, 8: 282, 9: 820 });
+    expect(generationCounts).toEqual({ 7: 55, 8: 269, 9: 819 });
 
     await expect(session.getLearnset('bulbasaur')).resolves.toMatchObject({
       id: 'bulbasaur',
@@ -369,7 +469,7 @@ describe('learnset import', () => {
     cpSync(path.join(movesFixture, 'cache'), cacheDir, { recursive: true });
     const learnsetsText = `export const Learnsets: import('../sim/dex-species').LearnsetDataTable = {
 	bulbasaur: { learnset: { tackle: ["9L1"], growl: ["9L0", "9L1"], protect: ["9M", "9S1"], hiddenpower: ["9L1"], celebrate: ["9S1"] } },
-	darmanitan: { learnset: { tackle: ["9L1"], protect: ["9M"] } },
+	darmanitan: { learnset: { tackle: ["8V", "7L1"], protect: ["8V", "7M"], quash: ["7M"] } },
 	koraidon: { learnset: { tackle: ["9L1"], protect: ["9M"] } },
 	meowstic: { learnset: { tackle: ["9L1"], protect: ["9M"] } },
 	meowsticf: { learnset: { tackle: ["9L1"], psychic: ["9M"] } },
@@ -503,6 +603,18 @@ describe('learnset import', () => {
       path.join(contentDir, 'canonical/learnsets/gen-05.json'),
     );
     expect(Object.keys(learnsetsGen05.records).sort()).toEqual(['darmanitan']);
+    expect(learnsetsGen05.records.darmanitan.generation).toBe(7);
+    expect(learnsetsGen05.records.darmanitan.entries).toEqual([
+      {
+        moveId: 'protect',
+        methods: { machine: true, 'virtual-console': true },
+      },
+      {
+        moveId: 'tackle',
+        methods: { 'level-up': 1, 'virtual-console': true },
+      },
+    ]);
+    expect(allLearnsetText).not.toContain('quash');
     const formsGen06 = readJson(path.join(contentDir, 'canonical/forms/gen-06.json'));
     expect(formsGen06.records.meowstic.genderOverrides.female.learnsetId).toBe(
       'meowstic-female',

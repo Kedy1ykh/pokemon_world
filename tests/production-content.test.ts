@@ -730,25 +730,31 @@ describe('production bundle and loader', () => {
     expect(manifest.contentVersion).toBe(report.contentVersion);
     expect(manifest.families.map((family) => family.id)).toEqual([
       'abilities',
+      'assets',
       'battle-rules',
       'cast',
       'dialogue',
       'discoveries',
       'evolution-graph',
       'evolutions',
+      'field-tasks',
       'flags',
       'form-index',
       'forms',
       'glasshouse-exhibits',
+      'gyms',
       'habitats',
       'interactions',
       'item-economy',
       'items',
       'learnsets',
       'limits',
+      'map-index',
+      'maps',
       'moves',
       'natures',
       'quests',
+      'shops',
       'species',
       'species-index',
       'starter-selection',
@@ -758,6 +764,7 @@ describe('production bundle and loader', () => {
       'unique-species',
       'variant-forms',
       'wild-entries',
+      'world-index',
       'zone-appearances',
       'zones',
     ]);
@@ -828,15 +835,20 @@ describe('production bundle and loader', () => {
     );
     expectBoot('glasshouse-exhibits', 'rhyhorn', false);
 
-    for (const familyId of [
-      'quests',
-      'cast',
-      'flags',
-      'dialogue',
-      'discoveries',
-      'interactions',
-    ]) {
-      expect(familyRecords(familyId), familyId).toEqual({});
+    expect(familyRecords('discoveries')).toEqual({});
+    expect(Object.keys(familyRecords('quests'))).toEqual([
+      'mythical.diancie',
+      'side.orchard-second-harvest',
+    ]);
+    for (const chunkId of Object.values(familyRecords('quests'))) {
+      expect(bootChunks.has(chunkId), chunkId).toBe(false);
+    }
+    for (const familyId of ['cast', 'flags', 'dialogue', 'interactions']) {
+      const records = familyRecords(familyId);
+      expect(Object.keys(records).length, familyId).toBeGreaterThan(0);
+      for (const [recordId, chunkId] of Object.entries(records)) {
+        expect(bootChunks.has(chunkId), `${familyId}.${recordId}`).toBe(false);
+      }
     }
     const referencedChunks = new Set(manifest.bootChunks);
     for (const family of manifest.families) {

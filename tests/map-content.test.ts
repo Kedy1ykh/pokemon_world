@@ -1,0 +1,412 @@
+import { gzipSync } from 'node:zlib';
+import { existsSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+import { afterEach, describe, expect, it } from 'vitest';
+import {
+  MAPS_FAMILY_ID,
+  MAP_INDEX_FAMILY_ID,
+  MAP_MAX_GZIP_BYTES,
+  mapIndexRecordSchema,
+  runtimeMapSchema,
+  type ContentManifest,
+  type MapIndexRecord,
+  type RuntimeMapRecord,
+} from '@pokeworld/core';
+import { DirectoryChunkSource } from '@pokeworld/adapters';
+import { openContent } from '@pokeworld/application';
+import {
+  cleanupTempDirs,
+  chunkFile,
+  copyProductionContent,
+  editJson,
+  expectIssue,
+  makeTempDir,
+  mapsDirForContent,
+  readJson,
+  runCli,
+  snapshotTree,
+} from './support/content-fixtures';
+
+afterEach(cleanupTempDirs);
+
+function buildContent(outDir: string): ContentManifest {
+  const result = runCli('build-content', ['--out', outDir]);
+  expect(result.status, result.stderr).toBe(0);
+  return readJson<ContentManifest>(path.join(outDir, 'manifest.json'));
+}
+
+function validateCopy(contentDir: string) {
+  const result = runCli('validate', ['--content-dir', contentDir]);
+  return { result, report: JSON.parse(result.stdout) };
+}
+
+function editMap(
+  contentDir: string,
+  mapId: string,
+  edit: (map: any) => void,
+): void {
+  editJson(path.join(mapsDirForContent(contentDir), `${mapId}.tmj`), edit);
+}
+
+function layer(map: any, name: string): any {
+  const found = map.layers.find((entry: any) => entry.name === name);
+  if (found === undefined) throw new Error(`Missing layer ${name}.`);
+  return found;
+}
+
+function object(map: any, name: string): any {
+  const found = layer(map, 'objects').objects.find(
+    (entry: any) => entry.name === name,
+  );
+  if (found === undefined) throw new Error(`Missing object ${name}.`);
+  return found;
+}
+
+describe('authored Hearthplain map sources compile to runtime scene data', () => {
+  it('builds all Hearthplain maps, boots only the index, and emits one lazy chunk per map', async () => {
+    const mapIds = [
+      'marlow-gym',
+      'millrace-run',
+      'old-barrow',
+      'quarry-stair',
+      'quarry-stair-heart-cut',
+      'starter-archive',
+      'starter-town',
+      'starter-town-healing',
+      'starter-town-shop',
+    ];
+    const outDir = makeTempDir('map-build');
+    const manifest = buildContent(outDir);
+    expect(manifest.bootChunks).toContain('map-index-boot');
+    expect(manifest.bootChunks).not.toContain('map-starter-town');
+    expect(manifest.bootChunks).not.toContain('map-starter-archive');
+    const mapsFamily = manifest.families.find((family) => family.id === MAPS_FAMILY_ID);
+    expect(mapsFamily?.records).toEqual(
+      Object.fromEntries(mapIds.map((id) => [id, `map-${id}`])),
+    );
+    const indexFamily = manifest.families.find(
+      (family) => family.id === MAP_INDEX_FAMILY_ID,
+    );
+    expect(Object.keys(indexFamily?.records ?? {}).sort()).toEqual(mapIds);
+    const mapChunks = manifest.chunks.filter((chunk) => chunk.id.startsWith('map-'));
+    for (const chunk of mapChunks) {
+      const text = readFileSync(chunkFile(outDir, chunk.contentHash), 'utf8');
+      expect(gzipSync(Buffer.from(text, 'utf8'), { level: 9 }).length).toBeLessThanOrEqual(
+        MAP_MAX_GZIP_BYTES,
+      );
+    }
+
+    const base = new DirectoryChunkSource(path.join(outDir, 'chunks'));
+    const loaded: string[] = [];
+    const session = await openContent(manifest, {
+      loadChunk: async (descriptor) => {
+        loaded.push(descriptor.id);
+        return base.loadChunk(descriptor);
+      },
+    });
+    for (const id of mapIds) {
+      expect(loaded).not.toContain(`map-${id}`);
+    }
+    expect([...session.listMapIds()].sort()).toEqual(mapIds);
+    const town = await session.getRecord(
+      MAPS_FAMILY_ID,
+      'starter-town',
+      runtimeMapSchema,
+    );
+    expect(loaded).toContain('map-starter-town');
+    expect(loaded).not.toContain('map-starter-archive');
+    expect(town).toMatchObject({
+      id: 'starter-town',
+      name: 'Starter Town',
+      zoneId: 'hearthplain',
+      subAreaId: 'starter-town',
+      environment: 'town',
+      width: 30,
+      height: 20,
+    });
+    const siteKinds = new Set(
+      town.objects.flatMap((entry) => (entry.kind === 'site' ? [entry.siteKind] : [])),
+    );
+    for (const required of [
+      'hearthmark',
+      'healing-service',
+      'shop',
+      'gym',
+      'archive-lab',
+      'waypoint',
+      'poi',
+      'field-healing-point',
+    ]) {
+      expect(siteKinds.has(required), required).toBe(true);
+    }
+    expect(town.objects.filter((entry) => entry.kind === 'light').length).toBeLessThanOrEqual(10);
+    for (const anchor of [
+      'starter-town-archive-door',
+      'starter-town-start',
+      'starter-town-from-millrace',
+      'starter-town-healing-door',
+      'starter-town-shop-door',
+      'starter-town-gym-door',
+    ]) {
+      expect(town.spawns.map((spawn) => spawn.anchorId)).toContain(anchor);
+    }
+    expect(town.spawns.filter((spawn) => spawn.role === 'wild')).toHaveLength(28);
+    const door = town.objects.find(
+      (entry) => entry.kind === 'transition' && entry.id === 'archive-door',
+    );
+    expect(door).toMatchObject({
+      kind: 'transition',
+      trigger: 'enter',
+      target: {
+        zoneId: 'hearthplain',
+        subAreaId: 'starter-archive',
+        anchorId: 'archives-entry',
+      },
+    });
+    const index = await session.getRecord(
+      MAP_INDEX_FAMILY_ID,
+      'starter-town',
+      mapIndexRecordSchema,
+    );
+    expect(index).toMatchObject({
+      startMap: true,
+      startAnchorId: 'starter-town-start',
+      subAreaId: 'starter-town',
+    });
+
+    const archive: RuntimeMapRecord = await session.getRecord(
+      MAPS_FAMILY_ID,
+      'starter-archive',
+      runtimeMapSchema,
+    );
+    expect(archive).toMatchObject({
+      id: 'starter-archive',
+      zoneId: 'hearthplain',
+      subAreaId: 'starter-archive',
+      environment: 'interior',
+      width: 20,
+      height: 14,
+    });
+    const archiveSites = new Set(
+      archive.objects.flatMap((entry) =>
+        entry.kind === 'site' ? [entry.siteKind] : [],
+      ),
+    );
+    expect(archiveSites.has('archive-lab')).toBe(true);
+    expect(archiveSites.has('starter-lab')).toBe(true);
+    expect(
+      archive.objects.some((entry) => entry.kind === 'npc' && entry.id === 'archivist'),
+    ).toBe(true);
+    const exit = archive.objects.find(
+      (entry) => entry.kind === 'transition' && entry.id === 'archive-exit',
+    );
+    expect(exit).toMatchObject({
+      target: {
+        zoneId: 'hearthplain',
+        subAreaId: 'starter-town',
+        anchorId: 'starter-town-archive-door',
+      },
+    });
+    const archiveIndex: MapIndexRecord = await session.getRecord(
+      MAP_INDEX_FAMILY_ID,
+      'starter-archive',
+      mapIndexRecordSchema,
+    );
+    expect(archiveIndex.startMap).toBe(false);
+    expect((await session.getMap('starter-town')).id).toBe('starter-town');
+    expect((await session.getMapIndex('starter-town')).startMap).toBe(true);
+    expect((await session.listMapIndexes()).map((entry) => entry.id).sort()).toEqual(
+      mapIds,
+    );
+  }, 180000);
+
+  it('is byte-for-byte deterministic across repeated builds', () => {
+    const first = makeTempDir('map-determinism-a');
+    const second = makeTempDir('map-determinism-b');
+    buildContent(first);
+    buildContent(second);
+    expect(snapshotTree(first)).toEqual(snapshotTree(second));
+  }, 180000);
+});
+
+describe('map compiler negative cases', () => {
+  it('accepts uncompressed Base64 layers and rejects compression', () => {
+    const baseline = validateCopy(copyProductionContent()).report;
+    expect(baseline.ok).toBe(true);
+
+    const contentDir = copyProductionContent();
+    editMap(contentDir, 'starter-town', (map) => {
+      const detail = layer(map, 'detail');
+      const bytes = Buffer.alloc(detail.data.length * 4);
+      detail.data.forEach((value: number, index: number) => {
+        bytes.writeUInt32LE(value, index * 4);
+      });
+      detail.encoding = 'base64';
+      detail.data = bytes.toString('base64');
+    });
+    const base64 = validateCopy(contentDir).report;
+    expect(base64.ok).toBe(true);
+    expect(base64.contentVersion).toBe(baseline.contentVersion);
+
+    const compressedDir = copyProductionContent();
+    editMap(compressedDir, 'starter-town', (map) => {
+      layer(map, 'detail').compression = 'zlib';
+    });
+    const report = validateCopy(compressedDir).report;
+    expectIssue(
+      report,
+      'MAP-LAYER-ENCODING',
+      'maps.starter-town.layers.detail.compression',
+    );
+  }, 120000);
+
+  it('rejects a missing layer, a wrong layer kind, and an out-of-bounds tile gid', () => {
+    let contentDir = copyProductionContent();
+    editMap(contentDir, 'starter-town', (map) => {
+      const detail = layer(map, 'detail');
+      detail.name = 'decor';
+    });
+    let report = validateCopy(contentDir).report;
+    expectIssue(report, 'MAP-LAYER-MISSING', 'maps.starter-town.layers.detail');
+    expectIssue(report, 'MAP-LAYER-KIND', 'maps.starter-town.layers.decor');
+
+    contentDir = copyProductionContent();
+    editMap(contentDir, 'starter-town', (map) => {
+      map.layers.push({
+        id: 99,
+        name: 'lighting',
+        type: 'tilelayer',
+        width: map.width,
+        height: map.height,
+        data: new Array(map.width * map.height).fill(0),
+        opacity: 1,
+        visible: true,
+        x: 0,
+        y: 0,
+      });
+    });
+    report = validateCopy(contentDir).report;
+    expectIssue(report, 'MAP-LAYER-KIND', 'maps.starter-town.layers.lighting');
+
+    contentDir = copyProductionContent();
+    editMap(contentDir, 'starter-town', (map) => {
+      layer(map, 'ground').data[0] = 999;
+    });
+    report = validateCopy(contentDir).report;
+    expectIssue(report, 'MAP-TILE-BOUNDS', 'maps.starter-town.layers.ground.data[0]');
+  }, 120000);
+
+  it('rejects unknown object types and out-of-bounds object coordinates', () => {
+    let contentDir = copyProductionContent();
+    editMap(contentDir, 'starter-town', (map) => {
+      object(map, 'orris').type = 'portal';
+    });
+    let report = validateCopy(contentDir).report;
+    expectIssue(report, 'MAP-OBJECT-TYPE', 'maps.starter-town.objects.orris.type');
+
+    contentDir = copyProductionContent();
+    editMap(contentDir, 'starter-town', (map) => {
+      object(map, 'orris').x = -16;
+    });
+    report = validateCopy(contentDir).report;
+    expectIssue(report, 'MAP-OBJECT-BOUNDS', 'maps.starter-town.objects.orris.x');
+
+    contentDir = copyProductionContent();
+    editMap(contentDir, 'starter-town', (map) => {
+      object(map, 'orris').name = 'gym-building';
+    });
+    report = validateCopy(contentDir).report;
+    expectIssue(
+      report,
+      'MAP-OBJECT-ID',
+      'maps.starter-town.objects.gym-building',
+    );
+  }, 120000);
+
+  it('rejects a missing required site and a missing player start', () => {
+    let contentDir = copyProductionContent();
+    editMap(contentDir, 'starter-town', (map) => {
+      const site = object(map, 'cracked-hearthmark');
+      site.properties = site.properties.map((entry: any) =>
+        entry.name === 'siteKind' ? { ...entry, value: 'poi' } : entry,
+      );
+    });
+    let report = validateCopy(contentDir).report;
+    expectIssue(report, 'MAP-SITE-REQUIRED', 'maps.starter-town.objects');
+
+    contentDir = copyProductionContent();
+    editMap(contentDir, 'starter-town', (map) => {
+      const spawn = object(map, 'starter-town-start');
+      spawn.properties = spawn.properties.map((entry: any) =>
+        entry.name === 'role' ? { ...entry, value: 'entry' } : entry,
+      );
+    });
+    report = validateCopy(contentDir).report;
+    expectIssue(report, 'MAP-PLAYER-START', 'maps.starter-town.objects');
+  }, 120000);
+
+  it('rejects a transition whose target map or anchor does not exist', () => {
+    let contentDir = copyProductionContent();
+    editMap(contentDir, 'starter-town', (map) => {
+      const transition = object(map, 'archive-door');
+      transition.properties = transition.properties.map((entry: any) =>
+        entry.name === 'targetSubArea' ? { ...entry, value: 'nowhere' } : entry,
+      );
+    });
+    let report = validateCopy(contentDir).report;
+    expectIssue(
+      report,
+      'MAP-TRANSITION-TARGET',
+      'maps.starter-town.objects.archive-door',
+    );
+
+    contentDir = copyProductionContent();
+    editMap(contentDir, 'starter-town', (map) => {
+      const transition = object(map, 'archive-door');
+      transition.properties = transition.properties.map((entry: any) =>
+        entry.name === 'targetAnchor' ? { ...entry, value: 'missing-anchor' } : entry,
+      );
+    });
+    report = validateCopy(contentDir).report;
+    expectIssue(
+      report,
+      'MAP-TRANSITION-ANCHOR',
+      'maps.starter-town.objects.archive-door',
+    );
+  }, 120000);
+
+  it('rejects a map over the 128-tile limit', () => {
+    const contentDir = copyProductionContent();
+    editMap(contentDir, 'starter-town', (map) => {
+      map.width = 129;
+    });
+    const report = validateCopy(contentDir).report;
+    expect(report.ok).toBe(false);
+    expect(
+      report.issues.some((entry: any) => entry.code === 'MAP-SIZE' && entry.location === 'maps.starter-town'),
+    ).toBe(true);
+  }, 120000);
+
+  it('derives collision from non-walkable tiles, blocking props, and NPCs', () => {
+    const outDir = makeTempDir('map-collision');
+    buildContent(outDir);
+    const manifest = readJson<ContentManifest>(path.join(outDir, 'manifest.json'));
+    return openContent(
+      manifest,
+      new DirectoryChunkSource(path.join(outDir, 'chunks')),
+    ).then(async (session) => {
+      const town = await session.getRecord(
+        MAPS_FAMILY_ID,
+        'starter-town',
+        runtimeMapSchema,
+      );
+      // Water at (23, 2); archive building footprint at (4, 3); Orris at (9, 12).
+      expect(town.collision[2 * town.width + 23]).toBe(true);
+      expect(town.collision[3 * town.width + 4]).toBe(true);
+      expect(town.collision[12 * town.width + 9]).toBe(true);
+      // The player start at (14, 12) stays walkable.
+      expect(town.collision[12 * town.width + 14]).toBe(false);
+      expect(existsSync(chunkFile(outDir, manifest.chunks[0]!.contentHash))).toBe(true);
+    });
+  }, 180000);
+});

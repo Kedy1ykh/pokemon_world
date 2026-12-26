@@ -197,15 +197,36 @@ importers:
       '@pokeworld/core':
         specifier: workspace:*
         version: link:packages/core
+      '@testing-library/react':
+        specifier: 16.3.3
+        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@types/node':
         specifier: 22.20.8
         version: 22.20.8
+      '@types/react':
+        specifier: 19.3.4
+        version: 19.3.4
+      '@types/react-dom':
+        specifier: 19.3.0
+        version: 19.3.0(@types/react@19.3.4)
+      fake-indexeddb:
+        specifier: 6.2.9
+        version: 6.2.9
       fast-check:
         specifier: 5.0.1
         version: 5.0.1
+      idb:
+        specifier: 8.0.4
+        version: 8.0.4
       jsdom:
         specifier: 31.3.0
         version: 31.3.0
+      react:
+        specifier: 19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: 19.3.1
+        version: 19.3.1(react@19.3.1)
       tsx:
         specifier: 4.23.16
         version: 4.23.16
@@ -267,9 +288,31 @@ importers:
 
   packages/adapters:
     dependencies:
+      '@pokeworld/application':
+        specifier: workspace:*
+        version: link:../application
       '@pokeworld/core':
         specifier: workspace:*
         version: link:../core
+      idb:
+        specifier: 8.0.4
+        version: 8.0.4
+      phaser:
+        specifier: 4.3.0
+        version: 4.3.0
+      react:
+        specifier: 19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: 19.3.1
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@types/react':
+        specifier: 19.3.4
+        version: 19.3.4
+      '@types/react-dom':
+        specifier: 19.3.0
+        version: 19.3.0(@types/react@19.3.4)
 
   packages/application:
     dependencies:

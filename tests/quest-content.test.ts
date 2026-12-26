@@ -14,8 +14,11 @@ import {
 } from '@pokeworld/core';
 import {
   cleanupTempDirs,
+  copyProductionContentWithoutQuests,
+  copyProductionContentWithoutServices,
   editJson,
   expectIssue,
+  expectIssuePrefix,
   makeTempDir,
   productionContentPath as productionContent,
   readJson,
@@ -36,15 +39,19 @@ function copyQuestCorpus(): string {
 function validateCorpus(dir: string) {
   return runCli('validate', [
     '--content-dir',
-    productionContent,
+    copyProductionContentWithoutServices(),
     '--quests-dir',
     dir,
   ]);
 }
 
 describe('quest content family registration', () => {
-  it('validates M0 production with no quest corpus and adds no quest boot chunk', () => {
-    const validated = runCli('validate', ['--content-dir', productionContent]);
+  it('validates an empty quest corpus and adds no quest boot chunk', () => {
+    // A production copy without its sibling content/quests directory (and
+    // without field services that bind to that corpus) is the valid
+    // empty-corpus shape; M0's no-corpus contract still holds.
+    const emptyCorpusContent = copyProductionContentWithoutQuests();
+    const validated = runCli('validate', ['--content-dir', emptyCorpusContent]);
     expect(validated.status).toBe(0);
     const report = JSON.parse(validated.stdout);
     expect(report).toMatchObject({ ok: true, scope: 'production', issues: [] });
@@ -60,7 +67,7 @@ describe('quest content family registration', () => {
     const outDir = makeTempDir();
     const built = runCli('build-content', [
       '--content-dir',
-      productionContent,
+      emptyCorpusContent,
       '--out',
       outDir,
     ]);
@@ -68,6 +75,7 @@ describe('quest content family registration', () => {
     const manifest = readJson<ContentManifest>(path.join(outDir, 'manifest.json'));
     expect(manifest.families.map((family) => family.id)).toEqual([
       'abilities',
+      'assets',
       'battle-rules',
       'cast',
       'dialogue',
@@ -84,6 +92,8 @@ describe('quest content family registration', () => {
       'items',
       'learnsets',
       'limits',
+      'map-index',
+      'maps',
       'moves',
       'natures',
       'quests',
@@ -96,6 +106,7 @@ describe('quest content family registration', () => {
       'unique-species',
       'variant-forms',
       'wild-entries',
+      'world-index',
       'zone-appearances',
       'zones',
     ]);
@@ -127,10 +138,161 @@ describe('quest content family registration', () => {
     }
   });
 
-  it('validates the small quest fixture corpus against the merged content', () => {
+  it('validates the production slice cast, flags, dialogue, and interactions', () => {
+    const result = runCli('validate', ['--content-dir', productionContent]);
+    expect(result.status).toBe(0);
+    const report = JSON.parse(result.stdout);
+    expect(report).toMatchObject({
+      ok: true,
+      scope: 'production',
+      counts: {
+        quests: 2,
+        cast: 9,
+        flags: 33,
+        dialogue: 29,
+        discoveries: 0,
+        interactions: 35,
+      },
+    });
+  });
+
+  it('blocks a badge gate in the real Orris quest with QST-GATE', () => {
+    const target = path.join(makeTempDir('quests-orris'), 'quests');
+    cpSync(path.join(repoRoot, 'content/quests'), target, { recursive: true });
+    editJson(
+      path.join(target, 'quests/side.orchard-second-harvest.json'),
+      (value) => {
+        value.beats[0].objectives[0].doneWhen = {
+          all: [value.beats[0].objectives[0].doneWhen, { badgeAtLeast: 1 }],
+        };
+      },
+    );
     const result = runCli('validate', [
       '--content-dir',
       productionContent,
+      '--quests-dir',
+      target,
+    ]);
+    expect(result.status).toBe(1);
+    const report = JSON.parse(result.stdout);
+    expectIssuePrefix(report, 'QST-GATE', 'quests/side.orchard-second-harvest.json');
+  });
+
+  it('applies the real dialogue rules to the production corpus', () => {
+    const copyProductionQuests = (): string => {
+      const target = path.join(makeTempDir('quests-copy'), 'quests');
+      cpSync(path.join(repoRoot, 'content/quests'), target, { recursive: true });
+      return target;
+    };
+    const validateQuests = (questsDir: string) => {
+      const result = runCli('validate', [
+        '--content-dir',
+        productionContent,
+        '--quests-dir',
+        questsDir,
+      ]);
+      return { status: result.status, report: JSON.parse(result.stdout) };
+    };
+
+    const duplicateDefault = copyProductionQuests();
+    editJson(
+      path.join(duplicateDefault, 'dialogue/cobb-talk-script.json'),
+      (value) => {
+        delete value.variants[0].condition;
+      },
+    );
+    const duplicateResult = validateQuests(duplicateDefault);
+    expect(duplicateResult.status).toBe(1);
+    expectIssue(
+      duplicateResult.report,
+      'QST-DIALOGUE',
+      'dialogue/cobb-talk-script.json.variants',
+    );
+
+    const fourLineBox = copyProductionQuests();
+    editJson(
+      path.join(fourLineBox, 'dialogue/starter-handoff.json'),
+      (value) => {
+        value.variants[1].statements[0].text = 'one\ntwo\nthree\nfour';
+      },
+    );
+    const fourLineResult = validateQuests(fourLineBox);
+    expect(fourLineResult.status).toBe(1);
+    expectIssue(
+      fourLineResult.report,
+      'QST-DIALOGUE',
+      'dialogue/starter-handoff.json.variants[1].statements[0].text',
+    );
+
+    const unknownItem = copyProductionQuests();
+    editJson(
+      path.join(unknownItem, 'dialogue/starter-handoff.json'),
+      (value) => {
+        value.variants[1].statements[4].options[0].effects[0].grantItem.itemId =
+          'not-an-item';
+      },
+    );
+    const unknownItemResult = validateQuests(unknownItem);
+    expect(unknownItemResult.status).toBe(1);
+    expect(unknownItemResult.report.issues).toContainEqual(
+      expect.objectContaining({
+        code: 'QST-ID',
+        location: expect.stringContaining(
+          'dialogue/starter-handoff.json.variants[1].statements[4].options[0].effects[0].grantItem.itemId',
+        ),
+      }),
+    );
+
+    const missingProducer = copyProductionQuests();
+    editJson(
+      path.join(missingProducer, 'dialogue/starter-handoff.json'),
+      (value) => {
+        value.variants[1].statements[4].options[0].effects =
+          value.variants[1].statements[4].options[0].effects.slice(0, 2);
+      },
+    );
+    const missingProducerResult = validateQuests(missingProducer);
+    expect(missingProducerResult.status).toBe(1);
+    expect(missingProducerResult.report.issues).toContainEqual(
+      expect.objectContaining({
+        code: 'QST-FLAG',
+        location: expect.stringContaining('flags.json'),
+      }),
+    );
+
+    const validateGatedQuests = (questsDir: string) => {
+      const result = runCli('validate', [
+        '--content-dir',
+        productionContent,
+        '--quests-dir',
+        questsDir,
+        '--m1-gate',
+      ]);
+      return { status: result.status, report: JSON.parse(result.stdout) };
+    };
+    const noHandoff = copyProductionQuests();
+    editJson(path.join(noHandoff, 'cast.json'), (value) => {
+      const archivist = value.cast.find((entry: any) => entry.id === 'archivist');
+      delete archivist.handoff;
+    });
+    const noHandoffResult = validateGatedQuests(noHandoff);
+    expect(noHandoffResult.status).toBe(1);
+    expectIssue(noHandoffResult.report, 'QST-ID', 'cast.json');
+
+    const duplicateHandoff = copyProductionQuests();
+    editJson(path.join(duplicateHandoff, 'cast.json'), (value) => {
+      const wren = value.cast.find((entry: any) => entry.id === 'wren');
+      wren.handoff = true;
+    });
+    const duplicateHandoffResult = validateQuests(duplicateHandoff);
+    expect(duplicateHandoffResult.status).toBe(1);
+    expectIssue(duplicateHandoffResult.report, 'QST-ID', 'cast.json');
+  });
+
+  it('validates the small quest fixture corpus against the merged content', () => {
+    const result = runCli('validate', [
+      '--content-dir',
+      copyProductionContentWithoutServices(),
       '--quests-dir',
       questCorpus,
     ]);
@@ -155,7 +317,7 @@ describe('quest content family registration', () => {
     const outDir = makeTempDir();
     const built = runCli('build-content', [
       '--content-dir',
-      productionContent,
+      copyProductionContentWithoutServices(),
       '--quests-dir',
       questCorpus,
       '--out',
@@ -169,6 +331,7 @@ describe('quest content family registration', () => {
     expect(manifest.contentVersion).toBe(report.contentVersion);
     expect(manifest.families.map((family) => family.id)).toEqual([
       'abilities',
+      'assets',
       'battle-rules',
       'cast',
       'dialogue',
@@ -185,6 +348,8 @@ describe('quest content family registration', () => {
       'items',
       'learnsets',
       'limits',
+      'map-index',
+      'maps',
       'moves',
       'natures',
       'quests',
@@ -197,6 +362,7 @@ describe('quest content family registration', () => {
       'unique-species',
       'variant-forms',
       'wild-entries',
+      'world-index',
       'zone-appearances',
       'zones',
     ]);
@@ -246,7 +412,7 @@ describe('quest content family registration', () => {
     const secondOut = makeTempDir();
     const args = [
       '--content-dir',
-      productionContent,
+      copyProductionContentWithoutServices(),
       '--quests-dir',
       questCorpus,
     ];
@@ -514,8 +680,27 @@ describe('quest blocking codes', () => {
 });
 
 describe('quest handler registration and corpus-scale scaffolding', () => {
-  it('keeps the production handler registry empty and resolves test-only handlers', () => {
-    expect(PRODUCTION_QUEST_HANDLER_REGISTRY).toEqual([]);
+  it('registers the world field-service handlers and resolves test-only handlers', () => {
+    expect(
+      PRODUCTION_QUEST_HANDLER_REGISTRY.map((declaration) => declaration.id),
+    ).toEqual([
+      'world.shop',
+      'world.heal',
+      'world.field-heal',
+      'world.field-task',
+      'world.gym',
+      'mythical.diancie.carbink-dance',
+      'mythical.diancie.diamond-storm',
+    ]);
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY) {
+      expect(declaration.milestone).toBe('M1');
+    }
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 5)) {
+      expect(declaration.scope).toBe('world');
+    }
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(5)) {
+      expect(declaration.scope).toBe('mythical.diancie');
+    }
 
     const dir = copyQuestCorpus();
     editJson(path.join(dir, 'quests/side.fixture-lost-lamp.json'), (value) => {

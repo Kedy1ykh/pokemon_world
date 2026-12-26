@@ -1,0 +1,746 @@
+{
+  "damage-and-crit": [
+    {
+      "formKey": "test-bulky",
+      "kind": "wild-appeared",
+      "message": "A wild Test Bulky appeared!",
+      "speciesId": "test-bulky",
+      "speciesName": "Test Bulky"
+    },
+    {
+      "formKey": "test-strong",
+      "instanceId": "player-1",
+      "kind": "sent-out",
+      "message": "Go! Test Strong!",
+      "name": "Test Strong",
+      "side": "player",
+      "speciesId": "test-strong"
+    },
+    {
+      "kind": "move-used",
+      "message": "Test Strong used Test Crit!",
+      "moveId": "test-crit",
+      "moveName": "Test Crit",
+      "side": "player"
+    },
+    {
+      "kind": "pp-spent",
+      "maxPp": 20,
+      "moveId": "test-crit",
+      "pp": 19,
+      "side": "player"
+    },
+    {
+      "kind": "critical-hit",
+      "message": "A critical hit!",
+      "moveId": "test-crit",
+      "side": "player",
+      "targetSide": "opponent"
+    },
+    {
+      "amount": 34,
+      "kind": "damage",
+      "maxHp": 175,
+      "moveId": "test-crit",
+      "remainingHp": 141,
+      "side": "opponent",
+      "source": "move"
+    }
+  ],
+  "priority-and-trick-room": [
+    {
+      "formKey": "test-fast",
+      "kind": "wild-appeared",
+      "message": "A wild Test Fast appeared!",
+      "speciesId": "test-fast",
+      "speciesName": "Test Fast"
+    },
+    {
+      "formKey": "test-slow",
+      "instanceId": "player-1",
+      "kind": "sent-out",
+      "message": "Go! Test Slow!",
+      "name": "Test Slow",
+      "side": "player",
+      "speciesId": "test-slow"
+    },
+    {
+      "kind": "move-used",
+      "message": "Test Slow used Test Trick Room!",
+      "moveId": "test-trick-room",
+      "moveName": "Test Trick Room",
+      "side": "player"
+    },
+    {
+      "kind": "pp-spent",
+      "maxPp": 20,
+      "moveId": "test-trick-room",
+      "pp": 19,
+      "side": "player"
+    },
+    {
+      "kind": "message",
+      "message": "The dimensions were twisted!"
+    },
+    {
+      "kind": "move-used",
+      "message": "Test Slow used Test Tackle!",
+      "moveId": "test-tackle",
+      "moveName": "Test Tackle",
+      "side": "player"
+    },
+    {
+      "kind": "pp-spent",
+      "maxPp": 20,
+      "moveId": "test-tackle",
+      "pp": 19,
+      "side": "player"
+    },
+    {
+      "amount": 25,
+      "kind": "damage",
+      "maxHp": 175,
+      "moveId": "test-tackle",
+      "remainingHp": 150,
+      "side": "opponent",
+      "source": "move"
+    },
+    {
+      "kind": "move-used",
+      "message": "Test Fast used Test Tackle!",
+      "moveId": "test-tackle",
+      "moveName": "Test Tackle",
+      "side": "opponent"
+    },
+    {
+      "kind": "pp-spent",
+      "maxPp": 20,
+      "moveId": "test-tackle",
+      "pp": 19,
+      "side": "opponent"
+    },
+    {
+      "amount": 25,
+      "kind": "damage",
+      "maxHp": 175,
+      "moveId": "test-tackle",
+      "remainingHp": 150,
+      "side": "player",
+      "source": "move"
+    },
+    {
+      "kind": "move-used",
+      "message": "Test Fast used Test Quick!",
+      "moveId": "test-quick",
+      "moveName": "Test Quick",
+      "side": "opponent"
+    },
+    {
+      "kind": "pp-spent",
+      "maxPp": 20,
+      "moveId": "test-quick",
+      "pp": 19,
+      "side": "opponent"
+    },
+    {
+      "amount": 25,
+      "kind": "damage",
+      "maxHp": 175,
+      "moveId": "test-quick",
+      "remainingHp": 125,
+      "side": "player",
+      "source": "move"
+    },
+    {
+      "kind": "move-used",
+      "message": "Test Slow used Test Tackle!",
+      "moveId": "test-tackle",
+      "moveName": "Test Tackle",
+      "side": "player"
+    },
+    {
+      "kind": "pp-spent",
+      "maxPp": 20,
+      "moveId": "test-tackle",
+      "pp": 18,
+      "side": "player"
+    },
+    {
+      "amount": 25,
+      "kind": "damage",
+      "maxHp": 175,
+      "moveId": "test-tackle",
+      "remainingHp": 125,
+      "side": "opponent",
+      "source": "move"
+    }
+  ],
+  "status-and-weather": [
+    {
+      "formKey": "test-normal",
+      "kind": "wild-appeared",
+      "message": "A wild Test Normal appeared!",
+      "speciesId": "test-normal",
+      "speciesName": "Test Normal"
+    },
+    {
+      "formKey": "test-normal",
+      "instanceId": "player-1",
+      "kind": "sent-out",
+      "message": "Go! Test Normal!",
+      "name": "Test Normal",
+      "side": "player",
+      "speciesId": "test-normal"
+    },
+    {
+      "kind": "move-used",
+      "message": "Test Normal used Test Sandstorm!",
+      "moveId": "test-sandstorm",
+      "moveName": "Test Sandstorm",
+      "side": "opponent"
+    },
+    {
+      "kind": "pp-spent",
+      "maxPp": 20,
+      "moveId": "test-sandstorm",
+      "pp": 19,
+      "side": "opponent"
+    },
+    {
+      "kind": "weather-set",
+      "message": "A sandstorm kicked up!",
+      "turnsRemaining": 5,
+      "weather": "sandstorm"
+    },
+    {
+      "kind": "move-used",
+      "message": "Test Normal used Test Toxic!",
+      "moveId": "test-toxic",
+      "moveName": "Test Toxic",
+      "side": "player"
+    },
+    {
+      "kind": "pp-spent",
+      "maxPp": 20,
+      "moveId": "test-toxic",
+      "pp": 19,
+      "side": "player"
+    },
+    {
+      "kind": "status-applied",
+      "message": "Test Normal was badly poisoned!",
+      "side": "opponent",
+      "status": "tox"
+    },
+    {
+      "amount": 10,
+      "kind": "damage",
+      "maxHp": 175,
+      "remainingHp": 165,
+      "side": "player",
+      "source": "weather"
+    },
+    {
+      "amount": 10,
+      "kind": "damage",
+      "maxHp": 175,
+      "remainingHp": 165,
+      "side": "opponent",
+      "source": "weather"
+    },
+    {
+      "amount": 10,
+      "kind": "damage",
+      "maxHp": 175,
+      "remainingHp": 155,
+      "side": "opponent",
+      "source": "status"
+    },
+    {
+      "amount": 10,
+      "kind": "damage",
+      "maxHp": 175,
+      "remainingHp": 155,
+      "side": "player",
+      "source": "weather"
+    },
+    {
+      "amount": 10,
+      "kind": "damage",
+      "maxHp": 175,
+      "remainingHp": 145,
+      "side": "opponent",
+      "source": "weather"
+    },
+    {
+      "amount": 21,
+      "kind": "damage",
+      "maxHp": 175,
+      "remainingHp": 124,
+      "side": "opponent",
+      "source": "status"
+    }
+  ],
+  "hazards-and-screens": [
+    {
+      "kind": "trainer-intro",
+      "message": "Trainer Test wants to battle!",
+      "trainerName": "Trainer Test"
+    },
+    {
+      "formKey": "test-normal",
+      "instanceId": "opponent-1",
+      "kind": "sent-out",
+      "message": "Trainer Test sent out Test Normal!",
+      "name": "Test Normal",
+      "side": "opponent",
+      "speciesId": "test-normal"
+    },
+    {
+      "formKey": "test-normal",
+      "instanceId": "player-1",
+      "kind": "sent-out",
+      "message": "Go! Test Normal!",
+      "name": "Test Normal",
+      "side": "player",
+      "speciesId": "test-normal"
+    },
+    {
+      "kind": "move-used",
+      "message": "Test Normal used Test Reflect!",
+      "moveId": "test-reflect",
+      "moveName": "Test Reflect",
+      "side": "player"
+    },
+    {
+      "kind": "pp-spent",
+      "maxPp": 20,
+      "moveId": "test-reflect",
+      "pp": 19,
+      "side": "player"
+    },
+    {
+      "kind": "screen-set",
+      "message": "Reflect raised your team's Defense!",
+      "screen": "reflect",
+      "side": "player",
+      "turnsRemaining": 5
+    },
+    {
+      "kind": "move-used",
+      "message": "Test Normal used Test Stealth Rock!",
+      "moveId": "test-stealth-rock",
+      "moveName": "Test Stealth Rock",
+      "side": "player"
+    },
+    {
+      "kind": "pp-spent",
+      "maxPp": 20,
+      "moveId": "test-stealth-rock",
+      "pp": 19,
+      "side": "player"
+    },
+    {
+      "hazard": "stealth-rock",
+      "kind": "hazard-set",
+      "layers": 1,
+      "message": "Pointed stones float in the air around the opposing team!",
+      "side": "opponent"
+    },
+    {
+      "kind": "move-used",
+      "message": "Test Normal used Test Tackle!",
+      "moveId": "test-tackle",
+      "moveName": "Test Tackle",
+      "side": "opponent"
+    },
+    {
+      "kind": "pp-spent",
+      "maxPp": 20,
+      "moveId": "test-tackle",
+      "pp": 19,
+      "side": "opponent"
+    },
+    {
+      "amount": 13,
+      "kind": "damage",
+      "maxHp": 175,
+      "moveId": "test-tackle",
+      "remainingHp": 162,
+      "side": "player",
+      "source": "move"
+    },
+    {
+      "formKey": "test-fire",
+      "instanceId": "opponent-2",
+      "kind": "sent-out",
+      "message": "Trainer Test sent out Test Fire!",
+      "name": "Test Fire",
+      "side": "opponent",
+      "speciesId": "test-fire"
+    },
+    {
+      "amount": 43,
+      "kind": "damage",
+      "maxHp": 175,
+      "remainingHp": 132,
+      "side": "opponent",
+      "source": "hazard"
+    }
+  ],
+  "abilities-and-items": [
+    {
+      "formKey": "test-normal",
+      "kind": "wild-appeared",
+      "message": "A wild Test Normal appeared!",
+      "speciesId": "test-normal",
+      "speciesName": "Test Normal"
+    },
+    {
+      "formKey": "test-ability-mon",
+      "instanceId": "player-1",
+      "kind": "sent-out",
+      "message": "Go! Test Ability Mon!",
+      "name": "Test Ability Mon",
+      "side": "player",
+      "speciesId": "test-ability-mon"
+    },
+    {
+      "abilityId": "test-ability",
+      "kind": "ability-activated",
+      "message": "Test Ability activated!",
+      "side": "player"
+    },
+    {
+      "kind": "move-used",
+      "message": "Test Ability Mon used Test Tackle!",
+      "moveId": "test-tackle",
+      "moveName": "Test Tackle",
+      "side": "player"
+    },
+    {
+      "kind": "pp-spent",
+      "maxPp": 20,
+      "moveId": "test-tackle",
+      "pp": 19,
+      "side": "player"
+    },
+    {
+      "amount": 50,
+      "kind": "damage",
+      "maxHp": 175,
+      "moveId": "test-tackle",
+      "remainingHp": 125,
+      "side": "opponent",
+      "source": "move"
+    },
+    {
+      "itemId": "leftovers",
+      "kind": "item-activated",
+      "message": "Test Ability Mon restored a little HP!",
+      "side": "player"
+    },
+    {
+      "amount": 10,
+      "kind": "heal",
+      "maxHp": 175,
+      "remainingHp": 110,
+      "side": "player",
+      "source": "item"
+    }
+  ],
+  "ai-choice": [
+    {
+      "formKey": "test-normal",
+      "kind": "wild-appeared",
+      "message": "A wild Test Normal appeared!",
+      "speciesId": "test-normal",
+      "speciesName": "Test Normal"
+    },
+    {
+      "formKey": "test-normal",
+      "instanceId": "player-1",
+      "kind": "sent-out",
+      "message": "Go! Test Normal!",
+      "name": "Test Normal",
+      "side": "player",
+      "speciesId": "test-normal"
+    },
+    {
+      "kind": "move-used",
+      "message": "Test Normal used Test Tackle!",
+      "moveId": "test-tackle",
+      "moveName": "Test Tackle",
+      "side": "opponent"
+    },
+    {
+      "kind": "pp-spent",
+      "maxPp": 20,
+      "moveId": "test-tackle",
+      "pp": 19,
+      "side": "opponent"
+    },
+    {
+      "amount": 24,
+      "kind": "damage",
+      "maxHp": 175,
+      "moveId": "test-tackle",
+      "remainingHp": 151,
+      "side": "player",
+      "source": "move"
+    },
+    {
+      "kind": "move-used",
+      "message": "Test Normal used Test Tackle!",
+      "moveId": "test-tackle",
+      "moveName": "Test Tackle",
+      "side": "player"
+    },
+    {
+      "kind": "pp-spent",
+      "maxPp": 20,
+      "moveId": "test-tackle",
+      "pp": 19,
+      "side": "player"
+    },
+    {
+      "amount": 24,
+      "kind": "damage",
+      "maxHp": 175,
+      "moveId": "test-tackle",
+      "remainingHp": 151,
+      "side": "opponent",
+      "source": "move"
+    },
+    {
+      "kind": "move-used",
+      "message": "Test Normal used Test Tackle!",
+      "moveId": "test-tackle",
+      "moveName": "Test Tackle",
+      "side": "opponent"
+    },
+    {
+      "kind": "pp-spent",
+      "maxPp": 20,
+      "moveId": "test-tackle",
+      "pp": 18,
+      "side": "opponent"
+    },
+    {
+      "amount": 28,
+      "kind": "damage",
+      "maxHp": 175,
+      "moveId": "test-tackle",
+      "remainingHp": 123,
+      "side": "player",
+      "source": "move"
+    },
+    {
+      "kind": "move-used",
+      "message": "Test Normal used Test Tackle!",
+      "moveId": "test-tackle",
+      "moveName": "Test Tackle",
+      "side": "player"
+    },
+    {
+      "kind": "pp-spent",
+      "maxPp": 20,
+      "moveId": "test-tackle",
+      "pp": 18,
+      "side": "player"
+    },
+    {
+      "amount": 28,
+      "kind": "damage",
+      "maxHp": 175,
+      "moveId": "test-tackle",
+      "remainingHp": 123,
+      "side": "opponent",
+      "source": "move"
+    }
+  ],
+  "catch-shakes": [
+    {
+      "formKey": "test-normal",
+      "kind": "wild-appeared",
+      "message": "A wild Test Normal appeared!",
+      "speciesId": "test-normal",
+      "speciesName": "Test Normal"
+    },
+    {
+      "formKey": "test-normal",
+      "instanceId": "player-1",
+      "kind": "sent-out",
+      "message": "Go! Test Normal!",
+      "name": "Test Normal",
+      "side": "player",
+      "speciesId": "test-normal"
+    },
+    {
+      "ballId": "poke-ball",
+      "ballName": "Poké Ball",
+      "consumed": true,
+      "kind": "ball-thrown",
+      "side": "player"
+    },
+    {
+      "checks": [
+        true,
+        true,
+        false
+      ],
+      "kind": "catch-shakes",
+      "shakes": 2
+    },
+    {
+      "ballId": "poke-ball",
+      "kind": "catch-failed",
+      "message": "Oh no! Test Normal broke free!",
+      "targetName": "Test Normal"
+    }
+  ],
+  "catch-critical-capture": [
+    {
+      "formKey": "test-easy-catch",
+      "kind": "wild-appeared",
+      "message": "A wild Test Easy Catch appeared!",
+      "speciesId": "test-easy-catch",
+      "speciesName": "Test Easy Catch"
+    },
+    {
+      "formKey": "test-normal",
+      "instanceId": "player-1",
+      "kind": "sent-out",
+      "message": "Go! Test Normal!",
+      "name": "Test Normal",
+      "side": "player",
+      "speciesId": "test-normal"
+    },
+    {
+      "ballId": "poke-ball",
+      "ballName": "Poké Ball",
+      "consumed": true,
+      "kind": "ball-thrown",
+      "side": "player"
+    },
+    {
+      "kind": "catch-critical",
+      "message": "A critical capture!"
+    },
+    {
+      "checks": [
+        true
+      ],
+      "kind": "catch-shakes",
+      "shakes": 1
+    },
+    {
+      "ballId": "poke-ball",
+      "kind": "catch-succeeded",
+      "message": "Gotcha! Test Easy Catch was caught!",
+      "side": "player",
+      "speciesId": "test-easy-catch",
+      "targetName": "Test Easy Catch"
+    }
+  ],
+  "unique-retreat": [
+    {
+      "formKey": "test-frail",
+      "kind": "wild-appeared",
+      "message": "A wild Test Frail appeared!",
+      "speciesId": "test-frail",
+      "speciesName": "Test Frail"
+    },
+    {
+      "formKey": "test-strong",
+      "instanceId": "player-1",
+      "kind": "sent-out",
+      "message": "Go! Test Strong!",
+      "name": "Test Strong",
+      "side": "player",
+      "speciesId": "test-strong"
+    },
+    {
+      "kind": "move-used",
+      "message": "Test Strong used Test Tackle!",
+      "moveId": "test-tackle",
+      "moveName": "Test Tackle",
+      "side": "player"
+    },
+    {
+      "kind": "pp-spent",
+      "maxPp": 20,
+      "moveId": "test-tackle",
+      "pp": 19,
+      "side": "player"
+    },
+    {
+      "amount": 1,
+      "kind": "damage",
+      "maxHp": 115,
+      "moveId": "test-tackle",
+      "remainingHp": 0,
+      "side": "opponent",
+      "source": "move"
+    },
+    {
+      "kind": "faint",
+      "message": "Test Frail fainted!",
+      "name": "Test Frail",
+      "side": "opponent"
+    },
+    {
+      "kind": "unique-retreat",
+      "message": "Test Frail's presence fades... it will be there when you return.",
+      "name": "Test Frail"
+    }
+  ],
+  "unique-capture": [
+    {
+      "formKey": "test-normal",
+      "kind": "wild-appeared",
+      "message": "A wild Test Normal appeared!",
+      "speciesId": "test-normal",
+      "speciesName": "Test Normal"
+    },
+    {
+      "formKey": "test-normal",
+      "instanceId": "player-1",
+      "kind": "sent-out",
+      "message": "Go! Test Normal!",
+      "name": "Test Normal",
+      "side": "player",
+      "speciesId": "test-normal"
+    },
+    {
+      "ballId": "master-ball",
+      "ballName": "Master Ball",
+      "consumed": true,
+      "kind": "ball-thrown",
+      "side": "player"
+    },
+    {
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "kind": "catch-shakes",
+      "shakes": 3
+    },
+    {
+      "ballId": "master-ball",
+      "kind": "catch-succeeded",
+      "message": "Gotcha! Test Normal was caught!",
+      "side": "player",
+      "speciesId": "test-normal",
+      "targetName": "Test Normal"
+    },
+    {
+      "kind": "pokedex-registered",
+      "message": "Test Normal was added to the Pokédex.",
+      "speciesId": "test-normal",
+      "speciesName": "Test Normal"
+    }
+  ]
+}

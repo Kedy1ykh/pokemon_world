@@ -360,6 +360,14 @@ export const castEntrySchema = z.strictObject({
   supportingRole: z.enum(SUPPORTING_CAST_ROLES).optional(),
   scriptId: scriptIdSchema.optional(),
   rosterRef: rosterRefSchema.optional(),
+  /**
+   * Marks the one cast entry that opens the new-game handoff. The script and
+   * map placement stay content references resolved from this entry, so the
+   * composition root never names a slice cast id.
+   */
+  handoff: z.literal(true).optional(),
+  /** Row in the T0 overworld NPC sheet; the player uses the separate sheet. */
+  overworldSpriteRow: z.number().int().nonnegative().optional(),
 });
 export type CastEntry = z.infer<typeof castEntrySchema>;
 
@@ -368,6 +376,12 @@ export const flagDeclarationSchema = z.strictObject({
   owner: z.union([z.literal('world'), questIdSchema]),
   initial: z.boolean(),
   group: groupIdSchema.optional(),
+  /**
+   * True for rest-refreshed rematch facts (ordinary trainers and similar).
+   * Resting at a healing point clears these world flags; every other flag is
+   * monotonic. Trainers (#83) opt in here instead of hardcoding their ids.
+   */
+  refreshOnRest: z.boolean().optional(),
 });
 export type FlagDeclaration = z.infer<typeof flagDeclarationSchema>;
 
@@ -481,5 +495,78 @@ export type QuestHandlerDeclaration = z.infer<typeof questHandlerDeclarationSche
 export const questHandlerRegistrySchema = z.array(questHandlerDeclarationSchema);
 export type QuestHandlerRegistry = z.infer<typeof questHandlerRegistrySchema>;
 
-/** Code-owned production quest handler registry. M0 registers no handlers. */
-export const PRODUCTION_QUEST_HANDLER_REGISTRY: readonly QuestHandlerDeclaration[] = [];
+/**
+ * Code-owned production handler registry.
+ *
+ * The world-scoped handlers below are the slice's field-service seams: their
+ * ids are stable, their behaviour is generic, and content supplies every
+ * concrete binding (which shop, which heal point, which field task). A handler
+ * never writes a save section directly: it returns effects through the shared
+ * effect path or opens a service screen. Quest-scoped handlers (Orris,
+ * Diancie, Marlow) are added by their owning tickets.
+ */
+export const PRODUCTION_QUEST_HANDLER_REGISTRY: readonly QuestHandlerDeclaration[] = [
+  {
+    id: 'world.shop',
+    scope: 'world',
+    milestone: 'M1',
+    allowedFlagWrites: [],
+    allowedEffectKinds: [],
+  },
+  {
+    id: 'world.heal',
+    scope: 'world',
+    milestone: 'M1',
+    allowedFlagWrites: [],
+    allowedEffectKinds: [],
+  },
+  {
+    id: 'world.field-heal',
+    scope: 'world',
+    milestone: 'M1',
+    allowedFlagWrites: [],
+    allowedEffectKinds: [],
+  },
+  {
+    id: 'world.field-task',
+    scope: 'world',
+    milestone: 'M1',
+    allowedFlagWrites: [],
+    allowedEffectKinds: ['setFlag', 'grantFieldAbility'],
+  },
+  {
+    id: 'world.gym',
+    scope: 'world',
+    milestone: 'M1',
+    allowedFlagWrites: [],
+    allowedEffectKinds: [],
+  },
+  {
+    id: 'mythical.diancie.carbink-dance',
+    scope: 'mythical.diancie',
+    milestone: 'M1',
+    allowedFlagWrites: [
+      'mythical.diancie.peg-bow-held',
+      'mythical.diancie.peg-bow-unheld',
+      'mythical.diancie.peg-brace-held',
+      'mythical.diancie.peg-brace-unheld',
+      'mythical.diancie.peg-bloom-held',
+      'mythical.diancie.peg-bloom-unheld',
+    ],
+    allowedEffectKinds: ['choose'],
+  },
+  {
+    id: 'mythical.diancie.diamond-storm',
+    scope: 'mythical.diancie',
+    milestone: 'M1',
+    allowedFlagWrites: [
+      'mythical.diancie.strut-bow-held',
+      'mythical.diancie.strut-bow-unheld',
+      'mythical.diancie.strut-brace-held',
+      'mythical.diancie.strut-brace-unheld',
+      'mythical.diancie.strut-bloom-held',
+      'mythical.diancie.strut-bloom-unheld',
+    ],
+    allowedEffectKinds: ['choose'],
+  },
+];

@@ -1,0 +1,96 @@
+export {
+  experienceForLevel,
+  expShareGain,
+  experienceGainForDefeat,
+  type ExperienceGainInput,
+} from './exp';
+export {
+  applyMaxHpChange,
+  calculateInstanceStats,
+  maxHpForInstance,
+  type InstanceStats,
+} from './stats';
+export {
+  defaultMoveSlotsForLevel,
+  forgetMove,
+  instanceDisplayName,
+  learnsetForInstance,
+  moveDisplayName,
+  moveReminderMoveIds,
+  movesAtLevel,
+  resolveMoveLearn,
+  type MoveLearnAction,
+  type MoveLearnFailure,
+  type MoveLearnResolution,
+} from './moves';
+export {
+  applyBattleRewards,
+} from './level-up';
+export {
+  computePostBattleEvolutionOffers,
+  evolveInstance,
+  type EvolutionOfferInput,
+} from './evolution';
+export {
+  createCapturedInstanceDraft,
+  type CapturedInstanceInput,
+} from './capture';
+export { syncBattlePartyToSnapshot } from './battle-sync';
+export {
+  addBagItem,
+  fieldItemEffect,
+  giveHeldItem,
+  hasFieldItemEffect,
+  takeHeldItem,
+  tossBagItem,
+  useItemOnParty,
+  type BagPocketId,
+  type FieldItemEffect,
+  type HeldItemFailure,
+  type HeldItemResult,
+  type ItemUseFailure,
+  type ItemUseResult,
+  type ItemUseTarget,
+  type TossFailure,
+  type TossResult,
+} from './items';
+export {
+  DEFAULT_STORAGE_BOX_ID,
+  allOwnedInstances,
+  createStorageBox,
+  depositInstance,
+  findInstance,
+  findInstanceLocation,
+  moveBetweenBoxes,
+  moveWithinParty,
+  moveWithinStorage,
+  placeNewInstance,
+  releaseInstance,
+  replaceInstance,
+  withdrawInstance,
+  type InstanceLocation,
+  type PlacementResult,
+  type StorageFailure,
+  type StorageResult,
+} from './storage';
+export type {
+  BattleRewardInput,
+  BattleRewardResult,
+  EvolutionBattleFacts,
+  EvolutionContext,
+  EvolutionDisabledReason,
+  EvolutionInstanceResult,
+  EvolutionOffer,
+  EvolutionOption,
+  ExperienceAward,
+  GameContent,
+  MoveLearnDecision,
+  MoveLearnOffer,
+  NewPokemonInstance,
+  ProgressionContent,
+  ProgressionFormFacts,
+  ProgressionLine,
+  ProgressionLineKind,
+  ProgressionMoveFacts,
+  ProgressionSpeciesFacts,
+} from './types';

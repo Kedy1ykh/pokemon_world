@@ -1,0 +1,9 @@
+{
+  "id": "starter-town-shop",
+  "target": {
+    "kind": "npc",
+    "castId": "shopkeeper"
+  },
+  "event": "interact",
+  "handlerId": "world.shop"
+}

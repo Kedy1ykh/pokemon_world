@@ -1,0 +1,9 @@
+{
+  "id": "starter-town-healing",
+  "target": {
+    "kind": "npc",
+    "castId": "healer"
+  },
+  "event": "interact",
+  "handlerId": "world.heal"
+}

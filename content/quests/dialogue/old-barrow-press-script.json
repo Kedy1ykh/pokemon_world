@@ -1,0 +1,13 @@
+{
+  "id": "old-barrow-press-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The old press is cold and quiet. A thin film of olive dust coats the screw."
+        }
+      ]
+    }
+  ]
+}

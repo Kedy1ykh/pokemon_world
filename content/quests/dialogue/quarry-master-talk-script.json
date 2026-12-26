@@ -1,0 +1,80 @@
+{
+  "id": "quarry-master-talk-script",
+  "variants": [
+    {
+      "id": "diancie-lead",
+      "condition": {
+        "questStatus": "mythical.diancie",
+        "status": "active",
+        "beatId": "singing-seam"
+      },
+      "budgetFor": [{ "questId": "mythical.diancie" }],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "quarry-master",
+          "text": "The Carbink stopped singing the day we cut the new seam. Now three cracks have opened along the cutting face."
+        },
+        {
+          "kind": "line",
+          "speakerId": "quarry-master",
+          "text": "The dance-marks on the gallery wall read in three steps: bow, brace, bloom. Mind the stone."
+        }
+      ]
+    },
+    {
+      "id": "diancie-trial",
+      "condition": {
+        "any": [
+          {
+            "questStatus": "mythical.diancie",
+            "status": "active",
+            "beatId": "carbink-dance"
+          },
+          {
+            "questStatus": "mythical.diancie",
+            "status": "active",
+            "beatId": "diamond-storm"
+          }
+        ]
+      },
+      "budgetFor": [{ "questId": "mythical.diancie" }],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "quarry-master",
+          "text": "Watch the Carbink at the gallery ledges. They still know the old order, even if we have forgotten it."
+        },
+        {
+          "kind": "line",
+          "speakerId": "quarry-master",
+          "text": "And if a strut slips, let it fall. The seam resets; the gallery can wait."
+        }
+      ]
+    },
+    {
+      "id": "diancie-world",
+      "condition": {
+        "questStatus": "mythical.diancie",
+        "status": "complete"
+      },
+      "budgetFor": [{ "questId": "mythical.diancie" }],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "quarry-master",
+          "text": "Listen. The Carbink are singing again. The seam is safe."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "quarry-master",
+          "text": "Mind the cutting face. The stone here sings when it wants to."
+        }
+      ]
+    }
+  ]
+}

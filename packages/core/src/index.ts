@@ -1,19 +1,52 @@
 export { canonicalJson } from './canonical-json';
+export * from './assets';
+export * from './battle';
 export {
   HANDLER_KINDS,
   HANDLER_MILESTONES,
   HANDLER_REGISTRY,
+  ABILITY_HANDLER_IMPLEMENTATIONS,
+  HANDLER_IMPLEMENTATIONS,
+  HANDLER_IMPLEMENTATION_REGISTRY,
+  ITEM_HANDLER_IMPLEMENTATIONS,
+  MOVE_HANDLER_IMPLEMENTATIONS,
   ABILITY_HANDLER_DECLARATIONS,
   ITEM_HANDLER_DECLARATIONS,
   MOVE_HANDLER_DECLARATIONS,
+  createHandlerImplementationRegistry,
   createHandlerRegistry,
   defineHandlers,
+  hasHandlerImplementation,
   type HandlerDeclaration,
+  type HandlerImplementation,
+  type HandlerImplementationRegistry,
   type HandlerKind,
   type HandlerMilestone,
   type HandlerRegistry,
 } from './content';
+export {
+  SLICE_COVERAGE_SCHEMA_VERSION,
+  SLICE_DESIGN_FAMILY,
+  SLICE_DESIGN_SCHEMA_VERSION,
+  SLICE_ROOT_KINDS,
+  sliceDesignSchema,
+  type SliceCoverage,
+  type SliceCoverageCounts,
+  type SliceDesign,
+  type SliceHandlerCoverage,
+  type SliceHandlerEntry,
+  type SlicePendingRoot,
+  type SliceRootKind,
+} from './content';
 export * from './save';
+export * from './world';
+export * from './quests';
+export * from './content/records/maps';
+export * from './content/records/shops';
+export * from './content/records/field-tasks';
+export * from './content/records/gyms';
+export * from './content/records/world-index';
+export * from './progression';
 export {
   ABILITY_FAMILY_ID,
   abilityRecordSchema,

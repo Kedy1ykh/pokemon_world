@@ -1,0 +1,13 @@
+{
+  "id": "starter-town-waypoint-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Hearthplain waypoint settles onto your map."
+        }
+      ]
+    }
+  ]
+}

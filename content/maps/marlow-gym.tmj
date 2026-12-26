@@ -1,0 +1,1184 @@
+{
+ "compressionlevel": -1,
+ "height": 12,
+ "infinite": false,
+ "layers": [
+  {
+   "data": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    8,
+    8,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    8,
+    8,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    8,
+    8,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    8,
+    8,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    8,
+    8,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    8,
+    8,
+    6,
+    6,
+    6,
+    6,
+    6,
+    7,
+    7,
+    7,
+    7,
+    6,
+    6,
+    6,
+    6,
+    6,
+    8,
+    8,
+    6,
+    6,
+    6,
+    6,
+    6,
+    7,
+    7,
+    7,
+    7,
+    6,
+    6,
+    6,
+    6,
+    6,
+    8,
+    8,
+    6,
+    6,
+    6,
+    6,
+    6,
+    7,
+    7,
+    7,
+    7,
+    6,
+    6,
+    6,
+    6,
+    6,
+    8,
+    8,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    9,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "height": 12,
+   "id": 1,
+   "name": "ground",
+   "opacity": 1,
+   "type": "tilelayer",
+   "visible": true,
+   "width": 16,
+   "x": 0,
+   "y": 0
+  },
+  {
+   "data": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "height": 12,
+   "id": 2,
+   "name": "detail",
+   "opacity": 1,
+   "type": "tilelayer",
+   "visible": true,
+   "width": 16,
+   "x": 0,
+   "y": 0
+  },
+  {
+   "data": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "height": 12,
+   "id": 3,
+   "name": "overhead",
+   "opacity": 1,
+   "type": "tilelayer",
+   "visible": true,
+   "width": 16,
+   "x": 0,
+   "y": 0
+  },
+  {
+   "draworder": "topdown",
+   "id": 4,
+   "name": "objects",
+   "objects": [
+    {
+     "height": 16,
+     "id": 1,
+     "name": "gym-bench-west",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Gym bench"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "bench"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 32,
+     "x": 48,
+     "y": 80
+    },
+    {
+     "height": 16,
+     "id": 2,
+     "name": "gym-bench-east",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Gym bench"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "bench"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 32,
+     "x": 176,
+     "y": 80
+    },
+    {
+     "height": 16,
+     "id": 3,
+     "name": "gym-mat",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Gym mat"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 64,
+     "x": 96,
+     "y": 112
+    },
+    {
+     "height": 16,
+     "id": 4,
+     "name": "marlow",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "sprite:npc-set"
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Marlow"
+      },
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "down"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "marlow-talk"
+      }
+     ],
+     "rotation": 0,
+     "type": "npc",
+     "visible": true,
+     "width": 16,
+     "x": 128,
+     "y": 64
+    },
+    {
+     "height": 16,
+     "id": 5,
+     "name": "gym-arena-site",
+     "properties": [
+      {
+       "name": "siteKind",
+       "type": "string",
+       "value": "gym"
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Marlow's Gym arena"
+      }
+     ],
+     "rotation": 0,
+     "type": "site",
+     "visible": true,
+     "width": 16,
+     "x": 176,
+     "y": 96
+    },
+    {
+     "height": 16,
+     "id": 6,
+     "name": "gym-exit",
+     "properties": [
+      {
+       "name": "trigger",
+       "type": "string",
+       "value": "enter"
+      },
+      {
+       "name": "targetZone",
+       "type": "string",
+       "value": "hearthplain"
+      },
+      {
+       "name": "targetSubArea",
+       "type": "string",
+       "value": "starter-town"
+      },
+      {
+       "name": "targetAnchor",
+       "type": "string",
+       "value": "starter-town-gym-door"
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Starter Town"
+      }
+     ],
+     "rotation": 0,
+     "type": "transition",
+     "visible": true,
+     "width": 16,
+     "x": 128,
+     "y": 176
+    },
+    {
+     "height": 16,
+     "id": 7,
+     "name": "gym-start",
+     "properties": [
+      {
+       "name": "role",
+       "type": "string",
+       "value": "player-start"
+      },
+      {
+       "name": "anchorId",
+       "type": "string",
+       "value": "gym-start"
+      },
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "up"
+      }
+     ],
+     "rotation": 0,
+     "type": "spawn",
+     "visible": true,
+     "width": 16,
+     "x": 128,
+     "y": 160
+    },
+    {
+     "height": 16,
+     "id": 8,
+     "name": "gym-entry",
+     "properties": [
+      {
+       "name": "role",
+       "type": "string",
+       "value": "entry"
+      },
+      {
+       "name": "anchorId",
+       "type": "string",
+       "value": "gym-entry"
+      },
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "up"
+      }
+     ],
+     "rotation": 0,
+     "type": "spawn",
+     "visible": true,
+     "width": 16,
+     "x": 128,
+     "y": 160
+    },
+    {
+     "height": 0,
+     "id": 9,
+     "name": "gym-light-north",
+     "properties": [
+      {
+       "name": "radius",
+       "type": "float",
+       "value": 96
+      },
+      {
+       "name": "color",
+       "type": "string",
+       "value": "#ffe2a8"
+      },
+      {
+       "name": "intensity",
+       "type": "float",
+       "value": 0.5
+      }
+     ],
+     "rotation": 0,
+     "type": "light",
+     "visible": true,
+     "width": 0,
+     "x": 136,
+     "y": 40
+    },
+    {
+     "height": 0,
+     "id": 10,
+     "name": "gym-light-south",
+     "properties": [
+      {
+       "name": "radius",
+       "type": "float",
+       "value": 72
+      },
+      {
+       "name": "color",
+       "type": "string",
+       "value": "#ffe2a8"
+      },
+      {
+       "name": "intensity",
+       "type": "float",
+       "value": 0.45
+      }
+     ],
+     "rotation": 0,
+     "type": "light",
+     "visible": true,
+     "width": 0,
+     "x": 200,
+     "y": 136
+    }
+   ],
+   "opacity": 1,
+   "type": "objectgroup",
+   "visible": true,
+   "x": 0,
+   "y": 0
+  }
+ ],
+ "nextlayerid": 5,
+ "nextobjectid": 11,
+ "orientation": "orthogonal",
+ "properties": [
+  {
+   "name": "id",
+   "type": "string",
+   "value": "marlow-gym"
+  },
+  {
+   "name": "name",
+   "type": "string",
+   "value": "Marlow's Gym"
+  },
+  {
+   "name": "zoneId",
+   "type": "string",
+   "value": "hearthplain"
+  },
+  {
+   "name": "subAreaId",
+   "type": "string",
+   "value": "marlow-gym"
+  },
+  {
+   "name": "environment",
+   "type": "string",
+   "value": "interior"
+  },
+  {
+   "name": "requiredSites",
+   "type": "string",
+   "value": "gym"
+  }
+ ],
+ "renderorder": "right-down",
+ "tiledversion": "1.12.2",
+ "tileheight": 16,
+ "tilesets": [
+  {
+   "columns": 4,
+   "firstgid": 1,
+   "image": "hearthplain-tileset.png",
+   "imageheight": 64,
+   "imagewidth": 64,
+   "margin": 0,
+   "name": "marlow-gym-tiles",
+   "properties": [
+    {
+     "name": "assetId",
+     "type": "string",
+     "value": "env:hearthplain-tileset"
+    },
+    {
+     "name": "placeholder",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "spacing": 0,
+   "tilecount": 16,
+   "tiledversion": "1.12.2",
+   "tileheight": 16,
+   "tiles": [
+    {
+     "id": 0,
+     "properties": [
+      {
+       "name": "walkable",
+       "type": "bool",
+       "value": true
+      }
+     ],
+     "type": "grass"
+    },
+    {
+     "id": 1,
+     "properties": [
+      {
+       "name": "walkable",
+       "type": "bool",
+       "value": true
+      }
+     ],
+     "type": "path"
+    },
+    {
+     "id": 2,
+     "properties": [
+      {
+       "name": "walkable",
+       "type": "bool",
+       "value": true
+      }
+     ],
+     "type": "plaza"
+    },
+    {
+     "id": 3,
+     "properties": [
+      {
+       "name": "walkable",
+       "type": "bool",
+       "value": false
+      }
+     ],
+     "type": "water"
+    },
+    {
+     "id": 4,
+     "properties": [
+      {
+       "name": "walkable",
+       "type": "bool",
+       "value": true
+      }
+     ],
+     "type": "bridge"
+    },
+    {
+     "id": 5,
+     "properties": [
+      {
+       "name": "walkable",
+       "type": "bool",
+       "value": true
+      }
+     ],
+     "type": "floor"
+    },
+    {
+     "id": 6,
+     "properties": [
+      {
+       "name": "walkable",
+       "type": "bool",
+       "value": true
+      }
+     ],
+     "type": "rug"
+    },
+    {
+     "id": 7,
+     "properties": [
+      {
+       "name": "walkable",
+       "type": "bool",
+       "value": false
+      }
+     ],
+     "type": "wall"
+    },
+    {
+     "id": 8,
+     "properties": [
+      {
+       "name": "walkable",
+       "type": "bool",
+       "value": true
+      }
+     ],
+     "type": "door"
+    },
+    {
+     "id": 9,
+     "properties": [
+      {
+       "name": "walkable",
+       "type": "bool",
+       "value": true
+      }
+     ],
+     "type": "lane"
+    },
+    {
+     "id": 10,
+     "properties": [
+      {
+       "name": "walkable",
+       "type": "bool",
+       "value": true
+      }
+     ],
+     "type": "flowers"
+    },
+    {
+     "id": 11,
+     "properties": [
+      {
+       "name": "walkable",
+       "type": "bool",
+       "value": true
+      }
+     ],
+     "type": "stone"
+    },
+    {
+     "id": 12,
+     "properties": [
+      {
+       "name": "walkable",
+       "type": "bool",
+       "value": false
+      }
+     ],
+     "type": "counter"
+    },
+    {
+     "id": 13,
+     "properties": [
+      {
+       "name": "walkable",
+       "type": "bool",
+       "value": false
+      }
+     ],
+     "type": "shelf"
+    },
+    {
+     "id": 14,
+     "properties": [
+      {
+       "name": "walkable",
+       "type": "bool",
+       "value": true
+      }
+     ],
+     "type": "leaf"
+    },
+    {
+     "id": 15,
+     "properties": [
+      {
+       "name": "walkable",
+       "type": "bool",
+       "value": false
+      }
+     ],
+     "type": "rail"
+    }
+   ],
+   "tilewidth": 16,
+   "type": "tileset",
+   "version": "1.10"
+  }
+ ],
+ "tilewidth": 16,
+ "type": "map",
+ "version": "1.10",
+ "width": 16
+}

@@ -75,20 +75,48 @@ export {
   type ZoneWeatherCycle,
 } from './records/encounters';
 export * from './records/quests';
+export * from './records/maps';
+export * from './records/shops';
+export * from './records/field-tasks';
+export * from './records/gyms';
+export * from './records/world-index';
 export {
   HANDLER_KINDS,
   HANDLER_MILESTONES,
   HANDLER_REGISTRY,
+  ABILITY_HANDLER_IMPLEMENTATIONS,
+  HANDLER_IMPLEMENTATIONS,
+  HANDLER_IMPLEMENTATION_REGISTRY,
+  ITEM_HANDLER_IMPLEMENTATIONS,
+  MOVE_HANDLER_IMPLEMENTATIONS,
   ABILITY_HANDLER_DECLARATIONS,
   ITEM_HANDLER_DECLARATIONS,
   MOVE_HANDLER_DECLARATIONS,
+  createHandlerImplementationRegistry,
   createHandlerRegistry,
   defineHandlers,
+  hasHandlerImplementation,
   type HandlerDeclaration,
+  type HandlerImplementation,
+  type HandlerImplementationRegistry,
   type HandlerKind,
   type HandlerMilestone,
   type HandlerRegistry,
 } from './handlers';
+export {
+  SLICE_COVERAGE_SCHEMA_VERSION,
+  SLICE_DESIGN_FAMILY,
+  SLICE_DESIGN_SCHEMA_VERSION,
+  SLICE_ROOT_KINDS,
+  sliceDesignSchema,
+  type SliceCoverage,
+  type SliceCoverageCounts,
+  type SliceDesign,
+  type SliceHandlerCoverage,
+  type SliceHandlerEntry,
+  type SlicePendingRoot,
+  type SliceRootKind,
+} from './slice-coverage';
 export {
   ABILITY_FAMILY_ID,
   abilityRecordSchema,

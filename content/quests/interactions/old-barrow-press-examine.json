@@ -1,0 +1,23 @@
+{
+  "id": "old-barrow-press-examine",
+  "target": {
+    "kind": "object",
+    "objectId": "old-press",
+    "site": {
+      "zoneId": "hearthplain",
+      "subAreaId": "old-barrow"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "not": {
+      "flag": "world.old-barrow-press-examined"
+    }
+  },
+  "scriptId": "old-barrow-press-script",
+  "effects": [
+    {
+      "setFlag": "world.old-barrow-press-examined"
+    }
+  ]
+}

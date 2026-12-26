@@ -1,0 +1,13 @@
+{
+  "id": "hearthmark-field-heal",
+  "target": {
+    "kind": "object",
+    "objectId": "hearthmark-field-heal",
+    "site": {
+      "zoneId": "hearthplain",
+      "subAreaId": "starter-town"
+    }
+  },
+  "event": "enter",
+  "handlerId": "world.field-heal"
+}

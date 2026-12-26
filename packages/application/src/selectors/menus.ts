@@ -1,0 +1,450 @@
+import {
+  PARTY_LIMIT,
+  calculateInstanceStats,
+  fieldItemEffect,
+  hasFieldItemEffect,
+  type GameContent,
+  type InstanceStats,
+  type PokemonInstance,
+  type PokemonStatus,
+} from '@pokeworld/core';
+import type { MenuCatalog } from '../menu/catalog';
+import type { MenuScreen } from '../state/app-state';
+import type { AppState } from '../state/app-state';
+
+/** Why a pause/save/menu action is unavailable, as a code the UI localizes. */
+export type MenuBlockReason =
+  | 'busy'
+  | 'not-in-world'
+  | 'battle'
+  | 'cutscene'
+  | 'scripted'
+  | 'no-save'
+  | 'pending-write'
+  | 'feature-unavailable';
+
+export interface MenuAvailability {
+  readonly available: boolean;
+  readonly reason: MenuBlockReason | null;
+}
+
+function blocked(state: AppState): MenuBlockReason | null {
+  if (state.busy) return 'busy';
+  // Dialogue is a scripted beat: it pauses the overworld and refuses the hub.
+  if (state.dialogue !== null) return 'scripted';
+  return state.blockers[0] ?? null;
+}
+
+/** The pause hub may open only in the overworld with no active blocker. */
+export function selectPauseAvailability(state: AppState): MenuAvailability {
+  const reason = blocked(state);
+  if (reason !== null) return { available: false, reason };
+  if (
+    state.phase !== 'overworld' ||
+    state.world === null ||
+    state.save === null
+  ) {
+    return { available: false, reason: 'not-in-world' };
+  }
+  const pauseOpen = state.menuStack[0] === 'pause';
+  if (state.screen !== 'overworld' && !pauseOpen) {
+    return { available: false, reason: 'not-in-world' };
+  }
+  if (state.world.transitioning) return { available: false, reason: 'busy' };
+  return { available: true, reason: null };
+}
+
+/** Manual save shares the pause gate and also refuses a non-save pending write. */
+export function selectSaveAvailability(state: AppState): MenuAvailability {
+  const reason = blocked(state);
+  if (reason !== null) return { available: false, reason };
+  if (state.save === null || state.activeSlotId === null) {
+    return { available: false, reason: 'no-save' };
+  }
+  if (state.phase !== 'overworld' && state.phase !== 'handoff') {
+    return { available: false, reason: 'not-in-world' };
+  }
+  if (
+    state.pendingWrite !== null &&
+    state.pendingWrite.purpose !== 'save'
+  ) {
+    return { available: false, reason: 'pending-write' };
+  }
+  return { available: true, reason: null };
+}
+
+export const PAUSE_ENTRY_IDS = [
+  'party',
+  'bag',
+  'storage',
+  'map',
+  'journal',
+  'save',
+  'settings',
+  'exit',
+] as const;
+export type PauseEntryId = (typeof PAUSE_ENTRY_IDS)[number];
+
+export interface PauseEntry {
+  readonly id: PauseEntryId | 'message-log';
+  readonly available: boolean;
+  readonly reason: MenuBlockReason | null;
+}
+
+const featureFor = (
+  state: AppState,
+  id: PauseEntryId | 'message-log',
+): boolean => {
+  switch (id) {
+    case 'map':
+      return state.menuFeatures.map;
+    case 'journal':
+      return state.menuFeatures.journal;
+    case 'message-log':
+      return state.menuFeatures.messageLog;
+    default:
+      return true;
+  }
+};
+
+/**
+ * The pause hub entries. Map, Journal, and the Message Log stay visible but
+ * disabled until their owning tickets flip the feature flag.
+ */
+export function selectPauseEntries(state: AppState): readonly PauseEntry[] {
+  const basic = selectPauseAvailability(state);
+  const save = selectSaveAvailability(state);
+  const unavailable: MenuBlockReason | null = basic.available
+    ? null
+    : basic.reason;
+  const entries: PauseEntry[] = [];
+  for (const id of PAUSE_ENTRY_IDS) {
+    if (id === 'save') {
+      entries.push({ id, available: save.available, reason: save.reason });
+      continue;
+    }
+    if (!featureFor(state, id)) {
+      entries.push({ id, available: false, reason: 'feature-unavailable' });
+      continue;
+    }
+    entries.push({ id, available: unavailable === null, reason: unavailable });
+  }
+  entries.push({
+    id: 'message-log',
+    available:
+      unavailable === null && featureFor(state, 'message-log'),
+    reason:
+      unavailable ?? (featureFor(state, 'message-log') ? null : 'feature-unavailable'),
+  });
+  return entries;
+}
+
+export interface MenuMoveView {
+  readonly moveId: string;
+  readonly name: string;
+  readonly type: string;
+  readonly pp: number;
+  readonly currentPp: number;
+}
+
+export interface MenuMonView {
+  readonly instanceId: string;
+  readonly name: string;
+  readonly speciesName: string;
+  readonly level: number;
+  readonly types: readonly string[];
+  readonly abilityName: string;
+  readonly natureName: string;
+  readonly gender: PokemonInstance['gender'];
+  readonly heldItemId: string | null;
+  readonly heldItemName: string | null;
+  readonly currentHp: number;
+  readonly maxHp: number | null;
+  readonly status: PokemonStatus;
+  readonly friendship: number;
+  readonly experience: number;
+  readonly moves: readonly MenuMoveView[];
+  readonly stats: InstanceStats['stats'] | null;
+  readonly spriteUrl: string | null;
+}
+
+export interface PartyView {
+  readonly slots: readonly MenuMonView[];
+  readonly emptySlots: number;
+}
+
+function monView(
+  instance: PokemonInstance,
+  game: GameContent,
+  menu: MenuCatalog | undefined,
+): MenuMonView {
+  const content = game.progression;
+  const form = content.forms[instance.formKey];
+  const species = content.species[instance.speciesId];
+  let stats: InstanceStats['stats'] | null = null;
+  let maxHp: number | null = null;
+  if (form !== undefined) {
+    try {
+      const calculated = calculateInstanceStats(instance, content);
+      stats = calculated.stats;
+      maxHp = calculated.maxHp;
+    } catch {
+      stats = null;
+      maxHp = null;
+    }
+  }
+  return {
+    instanceId: instance.id,
+    name:
+      instance.nickname !== null && instance.nickname.length > 0
+        ? instance.nickname
+        : species?.name ?? form?.label ?? instance.speciesId,
+    speciesName: species?.name ?? form?.label ?? instance.speciesId,
+    level: instance.level,
+    types: form?.types ?? [],
+    abilityName:
+      menu?.abilities[instance.abilityId]?.name ?? instance.abilityId,
+    natureName: content.natures[instance.nature]?.name ?? instance.nature,
+    gender: instance.gender,
+    heldItemId: instance.heldItemId,
+    heldItemName:
+      instance.heldItemId === null
+        ? null
+        : menu?.items[instance.heldItemId]?.name ?? instance.heldItemId,
+    currentHp: instance.currentHp,
+    maxHp,
+    status: instance.status,
+    friendship: instance.friendship,
+    experience: instance.experience,
+    moves: instance.moves.map((slot) => {
+      const move = content.moves[slot.moveId];
+      return {
+        moveId: slot.moveId,
+        name: move?.name ?? slot.moveId,
+        type: move?.type ?? '',
+        pp: move?.pp ?? 0,
+        currentPp: slot.currentPp,
+      };
+    }),
+    stats,
+    spriteUrl: menu?.sprites[instance.formKey] ?? null,
+  };
+}
+
+export function selectPartyView(
+  state: AppState,
+  game: GameContent | undefined,
+  menu?: MenuCatalog,
+): PartyView | null {
+  if (state.save === null || game === undefined) return null;
+  const instances = state.save.party.instances;
+  return {
+    slots: instances.map((instance) => monView(instance, game, menu)),
+    emptySlots: Math.max(0, PARTY_LIMIT - instances.length),
+  };
+}
+
+export type BagCategoryId = 'medicine' | 'balls' | 'items' | 'key-items';
+
+/** Why an item action is unavailable; the UI maps it to catalog text. */
+export type BagItemDisabledReason =
+  | 'not-holdable'
+  | 'give-instead'
+  | 'use-in-battle'
+  | 'no-field-use'
+  | 'use-from-party'
+  | 'key-item';
+
+export interface BagItemView {
+  readonly itemId: string;
+  readonly name: string;
+  readonly quantity: number;
+  readonly category: BagCategoryId;
+  readonly canUse: boolean;
+  readonly useReason: BagItemDisabledReason | null;
+  readonly canGive: boolean;
+  readonly giveReason: BagItemDisabledReason | null;
+  readonly canToss: boolean;
+  readonly tossReason: BagItemDisabledReason | null;
+  /** Ether/Max Ether pick a move target and are used from the Party screen. */
+  readonly requiresMoveTarget: boolean;
+}
+
+export interface BagCategoryView {
+  readonly id: BagCategoryId;
+  readonly items: readonly BagItemView[];
+}
+
+export interface BagView {
+  readonly categories: readonly BagCategoryView[];
+  readonly tmsHidden: boolean;
+}
+
+function classifyItem(
+  itemId: string,
+  menu: MenuCatalog | undefined,
+): BagCategoryId {
+  const info = menu?.items[itemId];
+  if (info?.ball === true) return 'balls';
+  if (info?.holdable === true) return 'items';
+  if (hasFieldItemEffect(itemId)) return 'medicine';
+  return 'items';
+}
+
+/**
+ * The Bag's M1 pockets: medicine, balls, items, and key items. TMs are not
+ * offered in the slice and evolution/form/mint/ability use stays M2, so those
+ * items land in `items` with every action explaining why it is unavailable.
+ */
+export function selectBagView(
+  state: AppState,
+  menu?: MenuCatalog,
+): BagView | null {
+  if (state.save === null) return null;
+  const make = (
+    itemId: string,
+    quantity: number,
+    category: BagCategoryId,
+    keyItem: boolean,
+  ): BagItemView => {
+    const info = menu?.items[itemId];
+    const hasEffect = hasFieldItemEffect(itemId);
+    const effect = fieldItemEffect(itemId);
+    const requiresMoveTarget =
+      effect !== null &&
+      effect.kind === 'restore-pp' &&
+      effect.scope === 'one';
+    const holdable = info?.holdable === true;
+    const isBall = info?.ball === true;
+    const canUse = !keyItem && hasEffect && !requiresMoveTarget;
+    const useReason: BagItemDisabledReason | null = canUse
+      ? null
+      : keyItem
+        ? 'key-item'
+        : requiresMoveTarget
+          ? 'use-from-party'
+          : isBall
+            ? 'use-in-battle'
+            : holdable
+              ? 'give-instead'
+              : 'no-field-use';
+    const canGive = !keyItem && holdable;
+    const giveReason: BagItemDisabledReason | null = canGive
+      ? null
+      : keyItem
+        ? 'key-item'
+        : 'not-holdable';
+    return {
+      itemId,
+      name: info?.name ?? itemId,
+      quantity,
+      category,
+      canUse,
+      useReason,
+      canGive,
+      giveReason,
+      canToss: !keyItem,
+      tossReason: keyItem ? 'key-item' : null,
+      requiresMoveTarget,
+    };
+  };
+  const byCategory: Record<BagCategoryId, BagItemView[]> = {
+    medicine: [],
+    balls: [],
+    items: [],
+    'key-items': [],
+  };
+  for (const stack of state.save.bag.items) {
+    const category = classifyItem(stack.itemId, menu);
+    byCategory[category].push(
+      make(stack.itemId, stack.quantity, category, false),
+    );
+  }
+  for (const stack of state.save.bag.keyItems) {
+    byCategory['key-items'].push(
+      make(stack.itemId, stack.quantity, 'key-items', true),
+    );
+  }
+  return {
+    categories: [
+      { id: 'medicine', items: byCategory.medicine },
+      { id: 'balls', items: byCategory.balls },
+      { id: 'items', items: byCategory.items },
+      { id: 'key-items', items: byCategory['key-items'] },
+    ],
+    tmsHidden: state.save.bag.tms.length > 0,
+  };
+}
+
+export interface StorageBoxView {
+  readonly id: string;
+  readonly name: string;
+  readonly instances: readonly MenuMonView[];
+}
+
+export interface StorageView {
+  readonly party: readonly MenuMonView[];
+  readonly boxes: readonly StorageBoxView[];
+  readonly partyFull: boolean;
+}
+
+export function selectStorageView(
+  state: AppState,
+  game: GameContent | undefined,
+  menu?: MenuCatalog,
+): StorageView | null {
+  if (state.save === null || game === undefined) return null;
+  return {
+    party: state.save.party.instances.map((instance) =>
+      monView(instance, game, menu),
+    ),
+    boxes: state.save.boxes.boxes.map((box) => ({
+      id: box.id,
+      name: box.name,
+      instances: box.instances.map((instance) => monView(instance, game, menu)),
+    })),
+    partyFull: state.save.party.instances.length >= PARTY_LIMIT,
+  };
+}
+
+export interface SaveScreenView {
+  readonly available: boolean;
+  readonly reason: MenuBlockReason | null;
+  readonly canRetry: boolean;
+  readonly canExport: boolean;
+  readonly canExit: boolean;
+}
+
+export function selectSaveScreen(state: AppState): SaveScreenView {
+  const availability = selectSaveAvailability(state);
+  return {
+    available: availability.available,
+    reason: availability.reason,
+    canRetry:
+      !state.busy &&
+      state.pendingWrite !== null &&
+      state.pendingWrite.purpose === 'save',
+    canExport: !state.busy && state.activeSlotId !== null,
+    canExit:
+      !state.busy &&
+      state.activeSlotId !== null &&
+      state.blockers.length === 0,
+  };
+}
+
+/** The feature flag for a future pause-hub screen, for the owning ticket. */
+export function menuScreenFeature(
+  state: AppState,
+  screen: MenuScreen,
+): boolean {
+  switch (screen) {
+    case 'map':
+      return state.menuFeatures.map;
+    case 'journal':
+      return state.menuFeatures.journal;
+    case 'message-log':
+      return state.menuFeatures.messageLog;
+    default:
+      return true;
+  }
+}

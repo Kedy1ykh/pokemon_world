@@ -1,0 +1,10 @@
+{
+  "id": "quarry-master-talk",
+  "target": { "kind": "npc", "castId": "quarry-master" },
+  "event": "interact",
+  "scriptId": "quarry-master-talk-script",
+  "effects": [
+    { "discoverQuest": "mythical.diancie" },
+    { "setFlag": "world.diancie.quarry-master-heard" }
+  ]
+}

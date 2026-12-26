@@ -1,0 +1,26 @@
+{
+  "id": "cobb-talk-script",
+  "variants": [
+    {
+      "id": "changed",
+      "condition": { "flag": "world.starter-kit-given" },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "cobb",
+          "text": "The kit is packed and the Poké Balls are polished.\nMind the tall grass — the Hearthplain is full of company."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "cobb",
+          "text": "The starter lab is ready. The Archivist is waiting by the counter."
+        }
+      ]
+    }
+  ]
+}

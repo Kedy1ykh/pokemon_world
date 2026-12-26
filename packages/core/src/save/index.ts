@@ -17,9 +17,13 @@ export {
   type PokemonMoveSlot,
   type PokemonStatus,
   type SaveContentFacts,
+  type SaveFlagFact,
   type SaveFormAlternativeFact,
   type SaveFormFact,
+  type SaveItemLimitFact,
+  type SaveQuestFact,
   type SaveSpeciesFact,
+  type SaveUniqueEvolutionRouteFact,
   type SaveValidationState,
   type UniqueSlot,
 } from './records';
@@ -31,3 +35,115 @@ export {
   validateSaveState,
   validateUniqueSlot,
 } from './validate';
+export {
+  DEFAULT_PLAYER_NAME,
+  DISPLAY_NAME_MAX_LENGTH,
+  displayNameSchema,
+  validatePlayerName,
+  validateStarterNickname,
+  type DisplayNameIssue,
+  type DisplayNameValidation,
+} from './naming';
+export * from './sections';
+export {
+  SAVE_CHECKSUM_PREFIX,
+  computeSaveChecksum,
+  saveChecksumSchema,
+  stripSaveChecksum,
+  verifySaveChecksum,
+  type SaveChecksum,
+} from './checksum';
+export {
+  SAVE_SCHEMA_VERSION,
+  isStarterPendingSave,
+  saveSnapshotBodyV1Schema,
+  saveSnapshotV1Schema,
+  setSaveLocation,
+  touchSaveSnapshot,
+  type SaveSchemaVersion,
+  type SaveSnapshot,
+  type SaveSnapshotV1,
+  type SaveSnapshotV1Body,
+} from './snapshot';
+export {
+  STARTER_BATTLE_INPUTS,
+  UINT32_RANGE,
+  commitStarterChoice,
+  createStarterInstance,
+  createStarterPendingSnapshot,
+  maxHpAtLevel,
+  randomInt,
+  rollRivalStarter,
+  rollStarterCandidates,
+  startingMoveIds,
+  startingMoveSlots,
+  type CommitStarterInit,
+  type StarterBattleRules,
+  type StarterInstanceInit,
+  type StarterPendingInit,
+  type StarterRandomSource,
+  type StarterSpeciesFacts,
+} from './starter';
+export {
+  SAVE_AUTOSAVE_TRIGGERS,
+  isSaveAutosaveTrigger,
+  type SaveAutosaveTrigger,
+} from './autosave-triggers';
+export { addUniqueValue, replaceSaveBody } from './mutate';
+export { validateSaveSnapshot } from './invariants';
+export {
+  SAVE_SLOT_COUNT,
+  SAVE_SLOT_IDS,
+  SAVE_SLOT_STATES,
+  isSaveSlotId,
+  saveSlotIdSchema,
+  summarizeSaveSnapshot,
+  type SaveSlotId,
+  type SaveSlotState,
+  type SaveSlotStatus,
+  type SaveSlotSummary,
+} from './slots';
+export {
+  SAVE_MIGRATIONS,
+  migrateSaveSnapshot,
+  runSaveMigrationChain,
+  type SaveMigrationFailureCode,
+  type SaveMigrationChainResult,
+  type SaveMigrationResult,
+  type SaveMigrationStep,
+} from './migrations';
+export {
+  SAVE_EXPORT_FORMAT,
+  SAVE_EXPORT_FORMAT_VERSION,
+  SAVE_RAW_EXPORT_FORMAT,
+  createSaveExportEnvelope,
+  createSaveRawExport,
+  isSaveSlotIdValue,
+  parseSaveExport,
+  saveExportEnvelopeSchema,
+  saveRawExportSchema,
+  serializeSaveFile,
+  type CreateSaveRawExport,
+  type SaveExportEnvelope,
+  type SaveExportParseFailureCode,
+  type SaveExportParseResult,
+  type SaveRawExport,
+} from './export';
+export {
+  acquire,
+  markSpeciesSeen,
+  type AcquiredSummary,
+  type AcquisitionFailure,
+  type AcquisitionFailureResult,
+  type AcquisitionMetadata,
+  type AcquisitionSource,
+  type AcquisitionRequest,
+  type AcquisitionResult,
+  type AcquisitionSuccess,
+} from './acquisition';
+export {
+  consumeBagItem,
+  consumeBall,
+  type BagConsumeFailure,
+  type BagConsumeResult,
+} from './bag-ops';

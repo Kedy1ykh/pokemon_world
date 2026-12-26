@@ -2996,39 +2996,175 @@
       "entries": [
         {
           "methods": {
+            "machine": true
+          },
+          "moveId": "acrobatics"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "aerial-ace"
+        },
+        {
+          "methods": {
+            "level-up": 38,
             "virtual-console": true
           },
           "moveId": "agility"
         },
         {
           "methods": {
+            "level-up": 26
+          },
+          "moveId": "assurance"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "attract"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "bide"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "brick-break"
         },
         {
           "methods": {
+            "machine": true
+          },
+          "moveId": "brutal-swing"
+        },
+        {
+          "methods": {
+            "tutor": true
+          },
+          "moveId": "bug-bite"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "confide"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "curse"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "cut"
+        },
+        {
+          "methods": {
+            "tutor": true
+          },
+          "moveId": "defog"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "double-edge"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "double-team"
+        },
+        {
+          "methods": {
+            "tutor": true,
             "virtual-console": true
           },
           "moveId": "drill-run"
         },
         {
           "methods": {
+            "tutor": true
+          },
+          "moveId": "electroweb"
+        },
+        {
+          "methods": {
+            "level-up": 41,
+            "tutor": true
+          },
+          "moveId": "endeavor"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "endure"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "facade"
         },
         {
           "methods": {
+            "machine": true
+          },
+          "moveId": "false-swipe"
+        },
+        {
+          "methods": {
+            "level-up": 44
+          },
+          "moveId": "fell-stinger"
+        },
+        {
+          "methods": {
+            "level-up": 20,
             "virtual-console": true
           },
           "moveId": "focus-energy"
         },
         {
           "methods": {
+            "level-up": 1,
             "virtual-console": true
           },
           "moveId": "fury-attack"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "fury-cutter"
+        },
+        {
+          "methods": {
+            "tutor": true,
+            "virtual-console": true
+          },
+          "moveId": "giga-drain"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "giga-impact"
         },
         {
           "methods": {
@@ -3038,9 +3174,28 @@
         },
         {
           "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "hyper-beam"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "infestation"
+        },
+        {
+          "methods": {
+            "tutor": true
+          },
+          "moveId": "knock-off"
+        },
+        {
+          "methods": {
+            "tutor": true
+          },
+          "moveId": "laser-focus"
         },
         {
           "methods": {
@@ -3052,7 +3207,19 @@
           "methods": {
             "virtual-console": true
           },
+          "moveId": "mimic"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
           "moveId": "outrage"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "payback"
         },
         {
           "methods": {
@@ -3062,24 +3229,36 @@
         },
         {
           "methods": {
+            "level-up": 32,
             "virtual-console": true
           },
           "moveId": "pin-missile"
         },
         {
           "methods": {
+            "level-up": 35,
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "poison-jab"
         },
         {
           "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "protect"
         },
         {
           "methods": {
+            "level-up": 17,
+            "virtual-console": true
+          },
+          "moveId": "pursuit"
+        },
+        {
+          "methods": {
+            "level-up": 14,
             "virtual-console": true
           },
           "moveId": "rage"
@@ -3092,60 +3271,165 @@
         },
         {
           "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "rest"
         },
         {
           "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "roost"
         },
         {
           "methods": {
+            "machine": true
+          },
+          "moveId": "round"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "skull-bash"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "sleep-talk"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "sludge-bomb"
         },
         {
           "methods": {
+            "tutor": true,
+            "virtual-console": true
+          },
+          "moveId": "snore"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "solar-beam"
         },
         {
           "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "substitute"
         },
         {
           "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "sunny-day"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "swagger"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "sweet-scent"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "swift"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "swords-dance"
+        },
+        {
+          "methods": {
+            "tutor": true
+          },
+          "moveId": "tailwind"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "take-down"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "thief"
+        },
+        {
+          "methods": {
+            "tutor": true
+          },
+          "moveId": "throat-chop"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "toxic"
         },
         {
           "methods": {
+            "level-up": 29
+          },
+          "moveId": "toxic-spikes"
+        },
+        {
+          "methods": {
+            "level-up": 1,
             "virtual-console": true
           },
           "moveId": "twineedle"
         },
         {
           "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "u-turn"
         },
         {
           "methods": {
+            "level-up": 23,
+            "machine": true
+          },
+          "moveId": "venoshock"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "x-scissor"
         }
       ],
-      "generation": 8,
+      "generation": 7,
       "id": "beedrill"
     },
     "bellsprout": {
@@ -14903,48 +15187,144 @@
       "entries": [
         {
           "methods": {
+            "level-up": 15,
+            "machine": true
+          },
+          "moveId": "aerial-ace"
+        },
+        {
+          "methods": {
+            "level-up": 27,
             "virtual-console": true
           },
           "moveId": "agility"
         },
         {
           "methods": {
+            "level-up": 23
+          },
+          "moveId": "assurance"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "attract"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "bide"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "confide"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "curse"
+        },
+        {
+          "methods": {
+            "tutor": true
+          },
+          "moveId": "defog"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "detect"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "double-edge"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "double-team"
+        },
+        {
+          "methods": {
+            "level-up": 41,
             "virtual-console": true
           },
           "moveId": "drill-peck"
         },
         {
           "methods": {
+            "level-up": 1,
+            "tutor": true,
             "virtual-console": true
           },
           "moveId": "drill-run"
         },
         {
           "methods": {
+            "machine": true
+          },
+          "moveId": "echoed-voice"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "endure"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "facade"
         },
         {
           "methods": {
+            "machine": true
+          },
+          "moveId": "false-swipe"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "fly"
         },
         {
           "methods": {
+            "level-up": 32,
             "virtual-console": true
           },
           "moveId": "focus-energy"
         },
         {
           "methods": {
+            "level-up": 11,
             "virtual-console": true
           },
           "moveId": "fury-attack"
         },
         {
           "methods": {
+            "machine": true
+          },
+          "moveId": "giga-impact"
+        },
+        {
+          "methods": {
+            "level-up": 1,
             "virtual-console": true
           },
           "moveId": "growl"
@@ -14957,12 +15337,26 @@
         },
         {
           "methods": {
+            "tutor": true
+          },
+          "moveId": "heat-wave"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "hyper-beam"
         },
         {
           "methods": {
+            "tutor": true
+          },
+          "moveId": "laser-focus"
+        },
+        {
+          "methods": {
+            "level-up": 1,
             "virtual-console": true
           },
           "moveId": "leer"
@@ -14971,19 +15365,47 @@
           "methods": {
             "virtual-console": true
           },
+          "moveId": "mimic"
+        },
+        {
+          "methods": {
+            "level-up": 18,
+            "virtual-console": true
+          },
           "moveId": "mirror-move"
         },
         {
           "methods": {
             "virtual-console": true
           },
+          "moveId": "mud-slap"
+        },
+        {
+          "methods": {
+            "level-up": 1,
+            "virtual-console": true
+          },
           "moveId": "peck"
         },
         {
           "methods": {
+            "level-up": 1
+          },
+          "moveId": "pluck"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "protect"
+        },
+        {
+          "methods": {
+            "level-up": 1,
+            "virtual-console": true
+          },
+          "moveId": "pursuit"
         },
         {
           "methods": {
@@ -14995,28 +15417,124 @@
           "methods": {
             "virtual-console": true
           },
+          "moveId": "rage"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "rain-dance"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "razor-wind"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
           "moveId": "rest"
         },
         {
           "methods": {
+            "level-up": 36,
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "roost"
         },
         {
           "methods": {
+            "machine": true
+          },
+          "moveId": "round"
+        },
+        {
+          "methods": {
+            "tutor": true,
             "virtual-console": true
           },
           "moveId": "sky-attack"
         },
         {
           "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "sleep-talk"
+        },
+        {
+          "methods": {
+            "tutor": true,
+            "virtual-console": true
+          },
+          "moveId": "snore"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "steel-wing"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "substitute"
         },
         {
           "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "sunny-day"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "swagger"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "swift"
+        },
+        {
+          "methods": {
+            "tutor": true
+          },
+          "moveId": "tailwind"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "take-down"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "thief"
+        },
+        {
+          "methods": {
+            "tutor": true
+          },
+          "moveId": "throat-chop"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "toxic"
@@ -15029,12 +15547,31 @@
         },
         {
           "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "u-turn"
+        },
+        {
+          "methods": {
+            "tutor": true
+          },
+          "moveId": "uproar"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "whirlwind"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "work-up"
         }
       ],
-      "generation": 8,
+      "generation": 7,
       "id": "fearow"
     },
     "flareon": {
@@ -26137,12 +26674,31 @@
       "entries": [
         {
           "methods": {
+            "tutor": true
+          },
+          "moveId": "bug-bite"
+        },
+        {
+          "methods": {
+            "tutor": true
+          },
+          "moveId": "electroweb"
+        },
+        {
+          "methods": {
+            "level-up": 1,
             "virtual-console": true
           },
           "moveId": "harden"
+        },
+        {
+          "methods": {
+            "tutor": true
+          },
+          "moveId": "iron-defense"
         }
       ],
-      "generation": 8,
+      "generation": 7,
       "id": "kakuna"
     },
     "kangaskhan": {
@@ -42397,15 +42953,98 @@
       "entries": [
         {
           "methods": {
+            "level-up": 11,
             "virtual-console": true
           },
           "moveId": "absorb"
         },
         {
           "methods": {
+            "machine": true
+          },
+          "moveId": "aerial-ace"
+        },
+        {
+          "methods": {
+            "tutor": true
+          },
+          "moveId": "after-you"
+        },
+        {
+          "methods": {
+            "egg": true
+          },
+          "moveId": "agility"
+        },
+        {
+          "methods": {
+            "level-up": 43
+          },
+          "moveId": "aromatherapy"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "attract"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "bide"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "body-slam"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "brick-break"
+        },
+        {
+          "methods": {
+            "egg": true,
+            "tutor": true
+          },
+          "moveId": "bug-bite"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "confide"
+        },
+        {
+          "methods": {
+            "egg": true,
+            "virtual-console": true
+          },
+          "moveId": "counter"
+        },
+        {
+          "methods": {
+            "egg": true
+          },
+          "moveId": "cross-poison"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "curse"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "cut"
         },
         {
           "methods": {
@@ -42417,7 +43056,67 @@
           "methods": {
             "virtual-console": true
           },
+          "moveId": "double-edge"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "double-team"
+        },
+        {
+          "methods": {
+            "egg": true,
+            "virtual-console": true
+          },
+          "moveId": "endure"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "energy-ball"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
           "moveId": "facade"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "false-swipe"
+        },
+        {
+          "methods": {
+            "egg": true
+          },
+          "moveId": "fell-stinger"
+        },
+        {
+          "methods": {
+            "egg": true,
+            "virtual-console": true
+          },
+          "moveId": "flail"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "flash"
+        },
+        {
+          "methods": {
+            "level-up": 17,
+            "virtual-console": true
+          },
+          "moveId": "fury-cutter"
         },
         {
           "methods": {
@@ -42427,6 +43126,27 @@
         },
         {
           "methods": {
+            "level-up": 38,
+            "tutor": true,
+            "virtual-console": true
+          },
+          "moveId": "giga-drain"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "grass-knot"
+        },
+        {
+          "methods": {
+            "egg": true
+          },
+          "moveId": "grassy-terrain"
+        },
+        {
+          "methods": {
+            "level-up": 33,
             "virtual-console": true
           },
           "moveId": "growth"
@@ -42439,12 +43159,26 @@
         },
         {
           "methods": {
+            "tutor": true
+          },
+          "moveId": "knock-off"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "leech-life"
         },
         {
           "methods": {
+            "egg": true
+          },
+          "moveId": "leech-seed"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "light-screen"
@@ -42457,15 +43191,67 @@
         },
         {
           "methods": {
+            "egg": true
+          },
+          "moveId": "metal-claw"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "mimic"
+        },
+        {
+          "methods": {
+            "egg": true
+          },
+          "moveId": "natural-gift"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "nature-power"
+        },
+        {
+          "methods": {
+            "level-up": 6,
             "virtual-console": true
           },
           "moveId": "poison-powder"
         },
         {
           "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "protect"
+        },
+        {
+          "methods": {
+            "egg": true,
+            "virtual-console": true
+          },
+          "moveId": "psybeam"
+        },
+        {
+          "methods": {
+            "egg": true,
+            "virtual-console": true
+          },
+          "moveId": "pursuit"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "rage"
+        },
+        {
+          "methods": {
+            "level-up": 49
+          },
+          "moveId": "rage-powder"
         },
         {
           "methods": {
@@ -42475,6 +43261,7 @@
         },
         {
           "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "rest"
@@ -42483,10 +43270,49 @@
           "methods": {
             "virtual-console": true
           },
+          "moveId": "rock-smash"
+        },
+        {
+          "methods": {
+            "egg": true
+          },
+          "moveId": "rototiller"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "round"
+        },
+        {
+          "methods": {
+            "level-up": 1,
+            "virtual-console": true
+          },
           "moveId": "scratch"
         },
         {
           "methods": {
+            "egg": true,
+            "virtual-console": true
+          },
+          "moveId": "screech"
+        },
+        {
+          "methods": {
+            "tutor": true
+          },
+          "moveId": "seed-bomb"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "skull-bash"
+        },
+        {
+          "methods": {
+            "level-up": 27,
             "virtual-console": true
           },
           "moveId": "slash"
@@ -42499,63 +43325,219 @@
         },
         {
           "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "sleep-talk"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "sludge-bomb"
         },
         {
           "methods": {
+            "tutor": true,
+            "virtual-console": true
+          },
+          "moveId": "snore"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "solar-beam"
         },
         {
           "methods": {
+            "level-up": 22,
             "virtual-console": true
           },
           "moveId": "spore"
         },
         {
           "methods": {
+            "level-up": 6,
             "virtual-console": true
           },
           "moveId": "stun-spore"
         },
         {
           "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "substitute"
         },
         {
           "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "sunny-day"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "swagger"
+        },
+        {
+          "methods": {
+            "egg": true,
+            "virtual-console": true
+          },
+          "moveId": "sweet-scent"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "swords-dance"
+        },
+        {
+          "methods": {
+            "tutor": true
+          },
+          "moveId": "synthesis"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "take-down"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "thief"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "toxic"
         },
         {
           "methods": {
+            "machine": true
+          },
+          "moveId": "venoshock"
+        },
+        {
+          "methods": {
+            "egg": true
+          },
+          "moveId": "wide-guard"
+        },
+        {
+          "methods": {
+            "tutor": true
+          },
+          "moveId": "worry-seed"
+        },
+        {
+          "methods": {
+            "level-up": 54,
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "x-scissor"
         }
       ],
-      "generation": 8,
+      "generation": 7,
       "id": "paras"
     },
     "parasect": {
       "entries": [
         {
           "methods": {
+            "level-up": 1,
             "virtual-console": true
           },
           "moveId": "absorb"
         },
         {
           "methods": {
+            "machine": true
+          },
+          "moveId": "aerial-ace"
+        },
+        {
+          "methods": {
+            "tutor": true
+          },
+          "moveId": "after-you"
+        },
+        {
+          "methods": {
+            "level-up": 51
+          },
+          "moveId": "aromatherapy"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "attract"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "bide"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "body-slam"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "brick-break"
+        },
+        {
+          "methods": {
+            "tutor": true
+          },
+          "moveId": "bug-bite"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "confide"
+        },
+        {
+          "methods": {
+            "level-up": 1
+          },
+          "moveId": "cross-poison"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "curse"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "cut"
         },
         {
           "methods": {
@@ -42567,7 +43549,52 @@
           "methods": {
             "virtual-console": true
           },
+          "moveId": "double-edge"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "double-team"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "endure"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "energy-ball"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
           "moveId": "facade"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "false-swipe"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "flash"
+        },
+        {
+          "methods": {
+            "level-up": 17,
+            "virtual-console": true
+          },
+          "moveId": "fury-cutter"
         },
         {
           "methods": {
@@ -42577,6 +43604,27 @@
         },
         {
           "methods": {
+            "level-up": 44,
+            "tutor": true,
+            "virtual-console": true
+          },
+          "moveId": "giga-drain"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "giga-impact"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "grass-knot"
+        },
+        {
+          "methods": {
+            "level-up": 37,
             "virtual-console": true
           },
           "moveId": "growth"
@@ -42589,12 +43637,20 @@
         },
         {
           "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "hyper-beam"
         },
         {
           "methods": {
+            "tutor": true
+          },
+          "moveId": "knock-off"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "leech-life"
@@ -42607,6 +43663,7 @@
         },
         {
           "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "light-screen"
@@ -42621,13 +43678,39 @@
           "methods": {
             "virtual-console": true
           },
+          "moveId": "mimic"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "nature-power"
+        },
+        {
+          "methods": {
+            "level-up": 1,
+            "virtual-console": true
+          },
           "moveId": "poison-powder"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "protect"
         },
         {
           "methods": {
             "virtual-console": true
           },
-          "moveId": "protect"
+          "moveId": "rage"
+        },
+        {
+          "methods": {
+            "level-up": 59
+          },
+          "moveId": "rage-powder"
         },
         {
           "methods": {
@@ -42637,12 +43720,26 @@
         },
         {
           "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "rest"
         },
         {
           "methods": {
+            "virtual-console": true
+          },
+          "moveId": "rock-smash"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "round"
+        },
+        {
+          "methods": {
+            "level-up": 1,
             "virtual-console": true
           },
           "moveId": "scratch"
@@ -42655,6 +43752,19 @@
         },
         {
           "methods": {
+            "tutor": true
+          },
+          "moveId": "seed-bomb"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "skull-bash"
+        },
+        {
+          "methods": {
+            "level-up": 29,
             "virtual-console": true
           },
           "moveId": "slash"
@@ -42667,48 +43777,134 @@
         },
         {
           "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "sleep-talk"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "sludge-bomb"
         },
         {
           "methods": {
+            "tutor": true,
+            "virtual-console": true
+          },
+          "moveId": "snore"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "solar-beam"
         },
         {
           "methods": {
+            "level-up": 22,
             "virtual-console": true
           },
           "moveId": "spore"
         },
         {
           "methods": {
+            "level-up": 1,
             "virtual-console": true
           },
           "moveId": "stun-spore"
         },
         {
           "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "substitute"
         },
         {
           "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "sunny-day"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "swagger"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "sweet-scent"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "swords-dance"
+        },
+        {
+          "methods": {
+            "tutor": true
+          },
+          "moveId": "synthesis"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "take-down"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "thief"
+        },
+        {
+          "methods": {
+            "tutor": true
+          },
+          "moveId": "throat-chop"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "toxic"
         },
         {
           "methods": {
+            "machine": true
+          },
+          "moveId": "venoshock"
+        },
+        {
+          "methods": {
+            "tutor": true
+          },
+          "moveId": "worry-seed"
+        },
+        {
+          "methods": {
+            "level-up": 66,
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "x-scissor"
         }
       ],
-      "generation": 8,
+      "generation": 7,
       "id": "parasect"
     },
     "persian": {
@@ -43497,30 +44693,109 @@
       "entries": [
         {
           "methods": {
+            "machine": true
+          },
+          "moveId": "aerial-ace"
+        },
+        {
+          "methods": {
+            "level-up": 32,
             "virtual-console": true
           },
           "moveId": "agility"
         },
         {
           "methods": {
+            "level-up": 62,
             "virtual-console": true
           },
           "moveId": "air-slash"
         },
         {
           "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "attract"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "bide"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "confide"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "curse"
+        },
+        {
+          "methods": {
+            "tutor": true
+          },
+          "moveId": "defog"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "detect"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "double-edge"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "double-team"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "endure"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "facade"
         },
         {
           "methods": {
+            "level-up": 27
+          },
+          "moveId": "feather-dance"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "fly"
         },
         {
           "methods": {
+            "machine": true
+          },
+          "moveId": "giga-impact"
+        },
+        {
+          "methods": {
+            "level-up": 1,
             "virtual-console": true
           },
           "moveId": "gust"
@@ -43533,18 +44808,39 @@
         },
         {
           "methods": {
+            "tutor": true,
             "virtual-console": true
           },
           "moveId": "heat-wave"
         },
         {
           "methods": {
+            "level-up": 1
+          },
+          "moveId": "hurricane"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "hyper-beam"
         },
         {
           "methods": {
+            "tutor": true
+          },
+          "moveId": "laser-focus"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "mimic"
+        },
+        {
+          "methods": {
+            "level-up": 56,
             "virtual-console": true
           },
           "moveId": "mirror-move"
@@ -43553,13 +44849,33 @@
           "methods": {
             "virtual-console": true
           },
+          "moveId": "mud-slap"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
           "moveId": "protect"
+        },
+        {
+          "methods": {
+            "level-up": 1,
+            "virtual-console": true
+          },
+          "moveId": "quick-attack"
         },
         {
           "methods": {
             "virtual-console": true
           },
-          "moveId": "quick-attack"
+          "moveId": "rage"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "rain-dance"
         },
         {
           "methods": {
@@ -43575,96 +44891,265 @@
         },
         {
           "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "rest"
         },
         {
           "methods": {
+            "level-up": 44,
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "roost"
         },
         {
           "methods": {
+            "machine": true
+          },
+          "moveId": "round"
+        },
+        {
+          "methods": {
+            "level-up": 1,
             "virtual-console": true
           },
           "moveId": "sand-attack"
         },
         {
           "methods": {
+            "tutor": true,
             "virtual-console": true
           },
           "moveId": "sky-attack"
         },
         {
           "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "sleep-talk"
+        },
+        {
+          "methods": {
+            "tutor": true,
+            "virtual-console": true
+          },
+          "moveId": "snore"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "steel-wing"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "substitute"
         },
         {
           "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "sunny-day"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "swagger"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "swift"
+        },
+        {
+          "methods": {
+            "level-up": 1,
             "virtual-console": true
           },
           "moveId": "tackle"
         },
         {
           "methods": {
+            "level-up": 50,
+            "tutor": true
+          },
+          "moveId": "tailwind"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "take-down"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "thief"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "toxic"
         },
         {
           "methods": {
+            "level-up": 22
+          },
+          "moveId": "twister"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "u-turn"
         },
         {
           "methods": {
+            "tutor": true
+          },
+          "moveId": "uproar"
+        },
+        {
+          "methods": {
+            "level-up": 17,
             "virtual-console": true
           },
           "moveId": "whirlwind"
         },
         {
           "methods": {
+            "level-up": 38,
             "virtual-console": true
           },
           "moveId": "wing-attack"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "work-up"
         }
       ],
-      "generation": 8,
+      "generation": 7,
       "id": "pidgeot"
     },
     "pidgeotto": {
       "entries": [
         {
           "methods": {
+            "machine": true
+          },
+          "moveId": "aerial-ace"
+        },
+        {
+          "methods": {
+            "level-up": 32,
             "virtual-console": true
           },
           "moveId": "agility"
         },
         {
           "methods": {
+            "level-up": 57,
             "virtual-console": true
           },
           "moveId": "air-slash"
         },
         {
           "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "attract"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "bide"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "confide"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "curse"
+        },
+        {
+          "methods": {
+            "tutor": true
+          },
+          "moveId": "defog"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "detect"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "double-edge"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "double-team"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "endure"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "facade"
         },
         {
           "methods": {
+            "level-up": 27
+          },
+          "moveId": "feather-dance"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "fly"
         },
         {
           "methods": {
+            "level-up": 1,
             "virtual-console": true
           },
           "moveId": "gust"
@@ -43677,6 +45162,25 @@
         },
         {
           "methods": {
+            "tutor": true
+          },
+          "moveId": "heat-wave"
+        },
+        {
+          "methods": {
+            "level-up": 62
+          },
+          "moveId": "hurricane"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "mimic"
+        },
+        {
+          "methods": {
+            "level-up": 52,
             "virtual-console": true
           },
           "moveId": "mirror-move"
@@ -43685,13 +45189,33 @@
           "methods": {
             "virtual-console": true
           },
+          "moveId": "mud-slap"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
           "moveId": "protect"
+        },
+        {
+          "methods": {
+            "level-up": 13,
+            "virtual-console": true
+          },
+          "moveId": "quick-attack"
         },
         {
           "methods": {
             "virtual-console": true
           },
-          "moveId": "quick-attack"
+          "moveId": "rage"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "rain-dance"
         },
         {
           "methods": {
@@ -43707,90 +45231,293 @@
         },
         {
           "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "rest"
         },
         {
           "methods": {
+            "level-up": 42,
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "roost"
         },
         {
           "methods": {
+            "machine": true
+          },
+          "moveId": "round"
+        },
+        {
+          "methods": {
+            "level-up": 1,
             "virtual-console": true
           },
           "moveId": "sand-attack"
         },
         {
           "methods": {
+            "tutor": true,
+            "virtual-console": true
+          },
+          "moveId": "sky-attack"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "sleep-talk"
+        },
+        {
+          "methods": {
+            "tutor": true,
+            "virtual-console": true
+          },
+          "moveId": "snore"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "steel-wing"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "substitute"
         },
         {
           "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "sunny-day"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "swagger"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "swift"
+        },
+        {
+          "methods": {
+            "level-up": 1,
             "virtual-console": true
           },
           "moveId": "tackle"
         },
         {
           "methods": {
+            "level-up": 47,
+            "tutor": true
+          },
+          "moveId": "tailwind"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "take-down"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "thief"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "toxic"
         },
         {
           "methods": {
+            "level-up": 22
+          },
+          "moveId": "twister"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "u-turn"
         },
         {
           "methods": {
+            "tutor": true
+          },
+          "moveId": "uproar"
+        },
+        {
+          "methods": {
+            "level-up": 17,
             "virtual-console": true
           },
           "moveId": "whirlwind"
         },
         {
           "methods": {
+            "level-up": 37,
             "virtual-console": true
           },
           "moveId": "wing-attack"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "work-up"
         }
       ],
-      "generation": 8,
+      "generation": 7,
       "id": "pidgeotto"
     },
     "pidgey": {
       "entries": [
         {
           "methods": {
+            "machine": true
+          },
+          "moveId": "aerial-ace"
+        },
+        {
+          "methods": {
+            "level-up": 29,
             "virtual-console": true
           },
           "moveId": "agility"
         },
         {
           "methods": {
+            "egg": true
+          },
+          "moveId": "air-cutter"
+        },
+        {
+          "methods": {
+            "egg": true,
+            "level-up": 49,
             "virtual-console": true
           },
           "moveId": "air-slash"
         },
         {
           "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "attract"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "bide"
+        },
+        {
+          "methods": {
+            "egg": true
+          },
+          "moveId": "brave-bird"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "confide"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "curse"
+        },
+        {
+          "methods": {
+            "egg": true,
+            "tutor": true
+          },
+          "moveId": "defog"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "detect"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "double-edge"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "double-team"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "endure"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "facade"
         },
         {
           "methods": {
+            "level-up": 25
+          },
+          "moveId": "feather-dance"
+        },
+        {
+          "methods": {
+            "egg": true,
+            "virtual-console": true
+          },
+          "moveId": "feint-attack"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "fly"
         },
         {
           "methods": {
+            "egg": true,
+            "virtual-console": true
+          },
+          "moveId": "foresight"
+        },
+        {
+          "methods": {
+            "level-up": 9,
             "virtual-console": true
           },
           "moveId": "gust"
@@ -43803,6 +45530,25 @@
         },
         {
           "methods": {
+            "tutor": true
+          },
+          "moveId": "heat-wave"
+        },
+        {
+          "methods": {
+            "level-up": 53
+          },
+          "moveId": "hurricane"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "mimic"
+        },
+        {
+          "methods": {
+            "level-up": 45,
             "virtual-console": true
           },
           "moveId": "mirror-move"
@@ -43811,13 +45557,40 @@
           "methods": {
             "virtual-console": true
           },
+          "moveId": "mud-slap"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
           "moveId": "protect"
+        },
+        {
+          "methods": {
+            "egg": true,
+            "virtual-console": true
+          },
+          "moveId": "pursuit"
+        },
+        {
+          "methods": {
+            "level-up": 13,
+            "virtual-console": true
+          },
+          "moveId": "quick-attack"
         },
         {
           "methods": {
             "virtual-console": true
           },
-          "moveId": "quick-attack"
+          "moveId": "rage"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "rain-dance"
         },
         {
           "methods": {
@@ -43833,60 +45606,164 @@
         },
         {
           "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "rest"
         },
         {
           "methods": {
+            "level-up": 37,
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "roost"
         },
         {
           "methods": {
+            "machine": true
+          },
+          "moveId": "round"
+        },
+        {
+          "methods": {
+            "level-up": 5,
             "virtual-console": true
           },
           "moveId": "sand-attack"
         },
         {
           "methods": {
+            "tutor": true,
+            "virtual-console": true
+          },
+          "moveId": "sky-attack"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "sleep-talk"
+        },
+        {
+          "methods": {
+            "tutor": true,
+            "virtual-console": true
+          },
+          "moveId": "snore"
+        },
+        {
+          "methods": {
+            "egg": true,
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "steel-wing"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "substitute"
         },
         {
           "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "sunny-day"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "swagger"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "swift"
+        },
+        {
+          "methods": {
+            "level-up": 1,
             "virtual-console": true
           },
           "moveId": "tackle"
         },
         {
           "methods": {
+            "level-up": 41,
+            "tutor": true
+          },
+          "moveId": "tailwind"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "take-down"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "thief"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "toxic"
         },
         {
           "methods": {
+            "level-up": 21
+          },
+          "moveId": "twister"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "u-turn"
         },
         {
           "methods": {
+            "egg": true,
+            "tutor": true
+          },
+          "moveId": "uproar"
+        },
+        {
+          "methods": {
+            "level-up": 17,
             "virtual-console": true
           },
           "moveId": "whirlwind"
         },
         {
           "methods": {
+            "level-up": 33,
             "virtual-console": true
           },
           "moveId": "wing-attack"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "work-up"
         }
       ],
-      "generation": 8,
+      "generation": 7,
       "id": "pidgey"
     },
     "pikachu": {
@@ -48883,15 +50760,60 @@
       "entries": [
         {
           "methods": {
+            "level-up": 19
+          },
+          "moveId": "assurance"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "attract"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "bide"
+        },
+        {
+          "methods": {
+            "level-up": 10,
             "virtual-console": true
           },
           "moveId": "bite"
         },
         {
           "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "blizzard"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "body-slam"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "bubble-beam"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "charge-beam"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "confide"
         },
         {
           "methods": {
@@ -48901,9 +50823,34 @@
         },
         {
           "methods": {
+            "tutor": true
+          },
+          "moveId": "covet"
+        },
+        {
+          "methods": {
+            "level-up": 24,
             "virtual-console": true
           },
           "moveId": "crunch"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "curse"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "cut"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "defense-curl"
         },
         {
           "methods": {
@@ -48913,18 +50860,41 @@
         },
         {
           "methods": {
+            "level-up": 39,
             "virtual-console": true
           },
           "moveId": "double-edge"
         },
         {
           "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "double-team"
+        },
+        {
+          "methods": {
+            "level-up": 44,
+            "tutor": true
+          },
+          "moveId": "endeavor"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "endure"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "facade"
         },
         {
           "methods": {
+            "level-up": 1,
             "virtual-console": true
           },
           "moveId": "focus-energy"
@@ -48937,42 +50907,92 @@
         },
         {
           "methods": {
+            "machine": true
+          },
+          "moveId": "giga-impact"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "grass-knot"
+        },
+        {
+          "methods": {
             "virtual-console": true
           },
           "moveId": "headbutt"
         },
         {
           "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "hyper-beam"
         },
         {
           "methods": {
+            "level-up": 16,
             "virtual-console": true
           },
           "moveId": "hyper-fang"
         },
         {
           "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "ice-beam"
         },
         {
           "methods": {
+            "tutor": true,
+            "virtual-console": true
+          },
+          "moveId": "icy-wind"
+        },
+        {
+          "methods": {
+            "tutor": true,
             "virtual-console": true
           },
           "moveId": "iron-tail"
         },
         {
           "methods": {
+            "tutor": true
+          },
+          "moveId": "last-resort"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "mimic"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "mud-slap"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "protect"
         },
         {
           "methods": {
+            "level-up": 13,
+            "virtual-console": true
+          },
+          "moveId": "pursuit"
+        },
+        {
+          "methods": {
+            "level-up": 1,
             "virtual-console": true
           },
           "moveId": "quick-attack"
@@ -48981,46 +51001,152 @@
           "methods": {
             "virtual-console": true
           },
+          "moveId": "rage"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "rain-dance"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
           "moveId": "rest"
         },
         {
           "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "roar"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "rock-smash"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "round"
+        },
+        {
+          "methods": {
+            "level-up": 1,
+            "virtual-console": true
+          },
+          "moveId": "scary-face"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "shadow-ball"
         },
         {
           "methods": {
+            "tutor": true
+          },
+          "moveId": "shock-wave"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "skull-bash"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "sleep-talk"
+        },
+        {
+          "methods": {
+            "tutor": true,
+            "virtual-console": true
+          },
+          "moveId": "snore"
+        },
+        {
+          "methods": {
+            "tutor": true
+          },
+          "moveId": "stomping-tantrum"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "strength"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "substitute"
         },
         {
           "methods": {
+            "level-up": 29,
             "virtual-console": true
           },
           "moveId": "sucker-punch"
         },
         {
           "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "sunny-day"
+        },
+        {
+          "methods": {
+            "level-up": 34,
+            "tutor": true,
             "virtual-console": true
           },
           "moveId": "super-fang"
         },
         {
           "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "swagger"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "swift"
+        },
+        {
+          "methods": {
+            "level-up": 1,
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "swords-dance"
         },
         {
           "methods": {
+            "level-up": 1,
             "virtual-console": true
           },
           "moveId": "tackle"
         },
         {
           "methods": {
+            "level-up": 1,
             "virtual-console": true
           },
           "moveId": "tail-whip"
@@ -49029,61 +51155,137 @@
           "methods": {
             "virtual-console": true
           },
+          "moveId": "take-down"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
           "moveId": "taunt"
         },
         {
           "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "thief"
+        },
+        {
+          "methods": {
+            "tutor": true
+          },
+          "moveId": "throat-chop"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "thunder"
         },
         {
           "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "thunder-wave"
         },
         {
           "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "thunderbolt"
         },
         {
           "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "toxic"
         },
         {
           "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "u-turn"
+        },
+        {
+          "methods": {
+            "tutor": true
+          },
+          "moveId": "uproar"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "water-gun"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "wild-charge"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "work-up"
+        },
+        {
+          "methods": {
+            "tutor": true
+          },
+          "moveId": "zen-headbutt"
         }
       ],
-      "generation": 8,
+      "generation": 7,
       "id": "raticate"
     },
     "raticate-alola": {
       "entries": [
         {
           "methods": {
+            "level-up": 19
+          },
+          "moveId": "assurance"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "attract"
+        },
+        {
+          "methods": {
+            "level-up": 10,
             "virtual-console": true
           },
           "moveId": "bite"
         },
         {
           "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "blizzard"
         },
         {
           "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "bulk-up"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "confide"
         },
         {
           "methods": {
@@ -49093,12 +51295,20 @@
         },
         {
           "methods": {
+            "tutor": true
+          },
+          "moveId": "covet"
+        },
+        {
+          "methods": {
+            "level-up": 24,
             "virtual-console": true
           },
           "moveId": "crunch"
         },
         {
           "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "dark-pulse"
@@ -49111,18 +51321,34 @@
         },
         {
           "methods": {
+            "level-up": 39,
             "virtual-console": true
           },
           "moveId": "double-edge"
         },
         {
           "methods": {
+            "machine": true
+          },
+          "moveId": "double-team"
+        },
+        {
+          "methods": {
+            "level-up": 44,
+            "tutor": true
+          },
+          "moveId": "endeavor"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "facade"
         },
         {
           "methods": {
+            "level-up": 1,
             "virtual-console": true
           },
           "moveId": "focus-energy"
@@ -49135,132 +51361,330 @@
         },
         {
           "methods": {
+            "machine": true
+          },
+          "moveId": "giga-impact"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "grass-knot"
+        },
+        {
+          "methods": {
             "virtual-console": true
           },
           "moveId": "headbutt"
         },
         {
           "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "hyper-beam"
         },
         {
           "methods": {
+            "level-up": 16,
             "virtual-console": true
           },
           "moveId": "hyper-fang"
         },
         {
           "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "ice-beam"
         },
         {
           "methods": {
+            "tutor": true
+          },
+          "moveId": "icy-wind"
+        },
+        {
+          "methods": {
+            "tutor": true,
             "virtual-console": true
           },
           "moveId": "iron-tail"
         },
         {
           "methods": {
+            "tutor": true
+          },
+          "moveId": "knock-off"
+        },
+        {
+          "methods": {
+            "tutor": true
+          },
+          "moveId": "last-resort"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "protect"
         },
         {
           "methods": {
+            "level-up": 13
+          },
+          "moveId": "pursuit"
+        },
+        {
+          "methods": {
+            "level-up": 1,
             "virtual-console": true
           },
           "moveId": "quick-attack"
         },
         {
           "methods": {
+            "machine": true
+          },
+          "moveId": "rain-dance"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "rest"
         },
         {
           "methods": {
+            "machine": true
+          },
+          "moveId": "roar"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "round"
+        },
+        {
+          "methods": {
+            "level-up": 1
+          },
+          "moveId": "scary-face"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "shadow-ball"
         },
         {
           "methods": {
+            "machine": true
+          },
+          "moveId": "shadow-claw"
+        },
+        {
+          "methods": {
+            "tutor": true
+          },
+          "moveId": "shock-wave"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "sleep-talk"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "sludge-bomb"
         },
         {
           "methods": {
+            "machine": true
+          },
+          "moveId": "sludge-wave"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "snarl"
+        },
+        {
+          "methods": {
+            "tutor": true
+          },
+          "moveId": "snatch"
+        },
+        {
+          "methods": {
+            "tutor": true
+          },
+          "moveId": "snore"
+        },
+        {
+          "methods": {
+            "tutor": true
+          },
+          "moveId": "stomping-tantrum"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "substitute"
         },
         {
           "methods": {
+            "level-up": 29,
             "virtual-console": true
           },
           "moveId": "sucker-punch"
         },
         {
           "methods": {
+            "machine": true
+          },
+          "moveId": "sunny-day"
+        },
+        {
+          "methods": {
+            "level-up": 34,
+            "tutor": true,
             "virtual-console": true
           },
           "moveId": "super-fang"
         },
         {
           "methods": {
+            "machine": true
+          },
+          "moveId": "swagger"
+        },
+        {
+          "methods": {
+            "level-up": 1,
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "swords-dance"
         },
         {
           "methods": {
+            "level-up": 1,
             "virtual-console": true
           },
           "moveId": "tackle"
         },
         {
           "methods": {
+            "level-up": 1,
             "virtual-console": true
           },
           "moveId": "tail-whip"
         },
         {
           "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "taunt"
         },
         {
           "methods": {
+            "machine": true
+          },
+          "moveId": "thief"
+        },
+        {
+          "methods": {
+            "tutor": true
+          },
+          "moveId": "throat-chop"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "torment"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "toxic"
         },
         {
           "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "u-turn"
+        },
+        {
+          "methods": {
+            "tutor": true
+          },
+          "moveId": "uproar"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "venoshock"
+        },
+        {
+          "methods": {
+            "tutor": true
+          },
+          "moveId": "zen-headbutt"
         }
       ],
-      "generation": 8,
+      "generation": 7,
       "id": "raticate-alola"
     },
     "rattata": {
       "entries": [
         {
           "methods": {
+            "level-up": 19
+          },
+          "moveId": "assurance"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "attract"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "bide"
+        },
+        {
+          "methods": {
+            "egg": true,
+            "level-up": 10,
             "virtual-console": true
           },
           "moveId": "bite"
         },
         {
           "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "blizzard"
@@ -49269,7 +51693,57 @@
           "methods": {
             "virtual-console": true
           },
+          "moveId": "body-slam"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "bubble-beam"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "charge-beam"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "confide"
+        },
+        {
+          "methods": {
+            "egg": true,
+            "virtual-console": true
+          },
+          "moveId": "counter"
+        },
+        {
+          "methods": {
+            "tutor": true
+          },
+          "moveId": "covet"
+        },
+        {
+          "methods": {
+            "level-up": 22,
+            "virtual-console": true
+          },
           "moveId": "crunch"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "curse"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "defense-curl"
         },
         {
           "methods": {
@@ -49279,21 +51753,70 @@
         },
         {
           "methods": {
+            "level-up": 31,
             "virtual-console": true
           },
           "moveId": "double-edge"
         },
         {
           "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "double-team"
+        },
+        {
+          "methods": {
+            "level-up": 34,
+            "tutor": true
+          },
+          "moveId": "endeavor"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "endure"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "facade"
         },
         {
           "methods": {
+            "egg": true
+          },
+          "moveId": "final-gambit"
+        },
+        {
+          "methods": {
+            "egg": true,
+            "virtual-console": true
+          },
+          "moveId": "flame-wheel"
+        },
+        {
+          "methods": {
+            "level-up": 7,
             "virtual-console": true
           },
           "moveId": "focus-energy"
+        },
+        {
+          "methods": {
+            "egg": true,
+            "virtual-console": true
+          },
+          "moveId": "fury-swipes"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "grass-knot"
         },
         {
           "methods": {
@@ -49303,30 +51826,68 @@
         },
         {
           "methods": {
+            "level-up": 16,
             "virtual-console": true
           },
           "moveId": "hyper-fang"
         },
         {
           "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "ice-beam"
         },
         {
           "methods": {
+            "tutor": true,
+            "virtual-console": true
+          },
+          "moveId": "icy-wind"
+        },
+        {
+          "methods": {
+            "tutor": true,
             "virtual-console": true
           },
           "moveId": "iron-tail"
         },
         {
           "methods": {
+            "egg": true,
+            "tutor": true
+          },
+          "moveId": "last-resort"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "mimic"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "mud-slap"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "protect"
         },
         {
           "methods": {
+            "level-up": 13,
+            "virtual-console": true
+          },
+          "moveId": "pursuit"
+        },
+        {
+          "methods": {
+            "level-up": 4,
             "virtual-console": true
           },
           "moveId": "quick-attack"
@@ -49335,40 +51896,138 @@
           "methods": {
             "virtual-console": true
           },
+          "moveId": "rage"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "rain-dance"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
           "moveId": "rest"
         },
         {
           "methods": {
+            "egg": true
+          },
+          "moveId": "revenge"
+        },
+        {
+          "methods": {
+            "egg": true,
+            "virtual-console": true
+          },
+          "moveId": "reversal"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "rock-smash"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "round"
+        },
+        {
+          "methods": {
+            "egg": true,
+            "virtual-console": true
+          },
+          "moveId": "screech"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "shadow-ball"
         },
         {
           "methods": {
+            "tutor": true
+          },
+          "moveId": "shock-wave"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "skull-bash"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "sleep-talk"
+        },
+        {
+          "methods": {
+            "tutor": true,
+            "virtual-console": true
+          },
+          "moveId": "snore"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "substitute"
         },
         {
           "methods": {
+            "level-up": 25,
             "virtual-console": true
           },
           "moveId": "sucker-punch"
         },
         {
           "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "sunny-day"
+        },
+        {
+          "methods": {
+            "level-up": 28,
+            "tutor": true,
             "virtual-console": true
           },
           "moveId": "super-fang"
         },
         {
           "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "swagger"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "swift"
+        },
+        {
+          "methods": {
+            "level-up": 1,
             "virtual-console": true
           },
           "moveId": "tackle"
         },
         {
           "methods": {
+            "level-up": 1,
             "virtual-console": true
           },
           "moveId": "tail-whip"
@@ -49377,64 +52036,148 @@
           "methods": {
             "virtual-console": true
           },
+          "moveId": "take-down"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
           "moveId": "taunt"
         },
         {
           "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "thief"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "thunder"
         },
         {
           "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "thunder-wave"
         },
         {
           "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "thunderbolt"
         },
         {
           "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "toxic"
         },
         {
           "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "u-turn"
+        },
+        {
+          "methods": {
+            "egg": true,
+            "tutor": true
+          },
+          "moveId": "uproar"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "water-gun"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "wild-charge"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "work-up"
+        },
+        {
+          "methods": {
+            "tutor": true
+          },
+          "moveId": "zen-headbutt"
         }
       ],
-      "generation": 8,
+      "generation": 7,
       "id": "rattata"
     },
     "rattata-alola": {
       "entries": [
         {
           "methods": {
+            "level-up": 19
+          },
+          "moveId": "assurance"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "attract"
+        },
+        {
+          "methods": {
+            "level-up": 10,
             "virtual-console": true
           },
           "moveId": "bite"
         },
         {
           "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "blizzard"
         },
         {
           "methods": {
+            "machine": true
+          },
+          "moveId": "confide"
+        },
+        {
+          "methods": {
+            "egg": true
+          },
+          "moveId": "counter"
+        },
+        {
+          "methods": {
+            "tutor": true
+          },
+          "moveId": "covet"
+        },
+        {
+          "methods": {
+            "level-up": 22,
             "virtual-console": true
           },
           "moveId": "crunch"
         },
         {
           "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "dark-pulse"
@@ -49447,21 +52190,55 @@
         },
         {
           "methods": {
+            "level-up": 31,
             "virtual-console": true
           },
           "moveId": "double-edge"
         },
         {
           "methods": {
+            "machine": true
+          },
+          "moveId": "double-team"
+        },
+        {
+          "methods": {
+            "level-up": 34,
+            "tutor": true
+          },
+          "moveId": "endeavor"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "facade"
         },
         {
           "methods": {
+            "egg": true
+          },
+          "moveId": "final-gambit"
+        },
+        {
+          "methods": {
+            "level-up": 7,
             "virtual-console": true
           },
           "moveId": "focus-energy"
+        },
+        {
+          "methods": {
+            "egg": true
+          },
+          "moveId": "fury-swipes"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "grass-knot"
         },
         {
           "methods": {
@@ -49471,102 +52248,253 @@
         },
         {
           "methods": {
+            "level-up": 16,
             "virtual-console": true
           },
           "moveId": "hyper-fang"
         },
         {
           "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "ice-beam"
         },
         {
           "methods": {
+            "tutor": true
+          },
+          "moveId": "icy-wind"
+        },
+        {
+          "methods": {
+            "tutor": true,
             "virtual-console": true
           },
           "moveId": "iron-tail"
         },
         {
           "methods": {
+            "tutor": true
+          },
+          "moveId": "last-resort"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "protect"
         },
         {
           "methods": {
+            "level-up": 13
+          },
+          "moveId": "pursuit"
+        },
+        {
+          "methods": {
+            "level-up": 4,
             "virtual-console": true
           },
           "moveId": "quick-attack"
         },
         {
           "methods": {
+            "machine": true
+          },
+          "moveId": "rain-dance"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "rest"
         },
         {
           "methods": {
+            "egg": true
+          },
+          "moveId": "revenge"
+        },
+        {
+          "methods": {
+            "egg": true
+          },
+          "moveId": "reversal"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "round"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "shadow-ball"
         },
         {
           "methods": {
+            "machine": true
+          },
+          "moveId": "shadow-claw"
+        },
+        {
+          "methods": {
+            "tutor": true
+          },
+          "moveId": "shock-wave"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "sleep-talk"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "sludge-bomb"
         },
         {
           "methods": {
+            "machine": true
+          },
+          "moveId": "snarl"
+        },
+        {
+          "methods": {
+            "egg": true,
+            "tutor": true
+          },
+          "moveId": "snatch"
+        },
+        {
+          "methods": {
+            "tutor": true
+          },
+          "moveId": "snore"
+        },
+        {
+          "methods": {
+            "egg": true
+          },
+          "moveId": "stockpile"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "substitute"
         },
         {
           "methods": {
+            "level-up": 25,
             "virtual-console": true
           },
           "moveId": "sucker-punch"
         },
         {
           "methods": {
+            "machine": true
+          },
+          "moveId": "sunny-day"
+        },
+        {
+          "methods": {
+            "level-up": 28,
+            "tutor": true,
             "virtual-console": true
           },
           "moveId": "super-fang"
         },
         {
           "methods": {
+            "machine": true
+          },
+          "moveId": "swagger"
+        },
+        {
+          "methods": {
+            "egg": true
+          },
+          "moveId": "swallow"
+        },
+        {
+          "methods": {
+            "egg": true
+          },
+          "moveId": "switcheroo"
+        },
+        {
+          "methods": {
+            "level-up": 1,
             "virtual-console": true
           },
           "moveId": "tackle"
         },
         {
           "methods": {
+            "level-up": 1,
             "virtual-console": true
           },
           "moveId": "tail-whip"
         },
         {
           "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "taunt"
         },
         {
           "methods": {
+            "machine": true
+          },
+          "moveId": "thief"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "torment"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "toxic"
         },
         {
           "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "u-turn"
+        },
+        {
+          "methods": {
+            "egg": true,
+            "tutor": true
+          },
+          "moveId": "uproar"
+        },
+        {
+          "methods": {
+            "tutor": true
+          },
+          "moveId": "zen-headbutt"
         }
       ],
-      "generation": 8,
+      "generation": 7,
       "id": "rattata-alola"
     },
     "rhydon": {
@@ -55817,48 +58745,157 @@
       "entries": [
         {
           "methods": {
+            "level-up": 15,
+            "machine": true
+          },
+          "moveId": "aerial-ace"
+        },
+        {
+          "methods": {
+            "level-up": 25,
             "virtual-console": true
           },
           "moveId": "agility"
         },
         {
           "methods": {
+            "level-up": 22
+          },
+          "moveId": "assurance"
+        },
+        {
+          "methods": {
+            "egg": true
+          },
+          "moveId": "astonish"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "attract"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "bide"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "confide"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "curse"
+        },
+        {
+          "methods": {
+            "tutor": true
+          },
+          "moveId": "defog"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "detect"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "double-edge"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "double-team"
+        },
+        {
+          "methods": {
+            "level-up": 36,
             "virtual-console": true
           },
           "moveId": "drill-peck"
         },
         {
           "methods": {
+            "tutor": true,
             "virtual-console": true
           },
           "moveId": "drill-run"
         },
         {
           "methods": {
+            "machine": true
+          },
+          "moveId": "echoed-voice"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "endure"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "facade"
         },
         {
           "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "false-swipe"
+        },
+        {
+          "methods": {
+            "egg": true
+          },
+          "moveId": "feather-dance"
+        },
+        {
+          "methods": {
+            "egg": true,
+            "virtual-console": true
+          },
+          "moveId": "feint-attack"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "fly"
         },
         {
           "methods": {
+            "level-up": 29,
             "virtual-console": true
           },
           "moveId": "focus-energy"
         },
         {
           "methods": {
+            "level-up": 11,
             "virtual-console": true
           },
           "moveId": "fury-attack"
         },
         {
           "methods": {
+            "level-up": 1,
             "virtual-console": true
           },
           "moveId": "growl"
@@ -55871,6 +58908,13 @@
         },
         {
           "methods": {
+            "tutor": true
+          },
+          "moveId": "heat-wave"
+        },
+        {
+          "methods": {
+            "level-up": 4,
             "virtual-console": true
           },
           "moveId": "leer"
@@ -55879,58 +58923,215 @@
           "methods": {
             "virtual-console": true
           },
+          "moveId": "mimic"
+        },
+        {
+          "methods": {
+            "level-up": 18,
+            "virtual-console": true
+          },
           "moveId": "mirror-move"
         },
         {
           "methods": {
             "virtual-console": true
           },
+          "moveId": "mud-slap"
+        },
+        {
+          "methods": {
+            "level-up": 1,
+            "virtual-console": true
+          },
           "moveId": "peck"
         },
         {
           "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "protect"
         },
         {
           "methods": {
+            "level-up": 8,
+            "virtual-console": true
+          },
+          "moveId": "pursuit"
+        },
+        {
+          "methods": {
+            "egg": true,
+            "virtual-console": true
+          },
+          "moveId": "quick-attack"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "rage"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "rain-dance"
+        },
+        {
+          "methods": {
+            "egg": true,
+            "virtual-console": true
+          },
+          "moveId": "razor-wind"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "rest"
         },
         {
           "methods": {
+            "level-up": 32,
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "roost"
         },
         {
           "methods": {
+            "machine": true
+          },
+          "moveId": "round"
+        },
+        {
+          "methods": {
+            "egg": true,
+            "virtual-console": true
+          },
+          "moveId": "scary-face"
+        },
+        {
+          "methods": {
+            "egg": true,
+            "tutor": true,
+            "virtual-console": true
+          },
+          "moveId": "sky-attack"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "sleep-talk"
+        },
+        {
+          "methods": {
+            "tutor": true,
+            "virtual-console": true
+          },
+          "moveId": "snore"
+        },
+        {
+          "methods": {
+            "egg": true,
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "steel-wing"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "substitute"
         },
         {
           "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "sunny-day"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "swagger"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "swift"
+        },
+        {
+          "methods": {
+            "tutor": true
+          },
+          "moveId": "tailwind"
+        },
+        {
+          "methods": {
+            "virtual-console": true
+          },
+          "moveId": "take-down"
+        },
+        {
+          "methods": {
+            "machine": true,
+            "virtual-console": true
+          },
+          "moveId": "thief"
+        },
+        {
+          "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "toxic"
         },
         {
           "methods": {
+            "egg": true,
             "virtual-console": true
           },
           "moveId": "tri-attack"
         },
         {
           "methods": {
+            "machine": true,
             "virtual-console": true
           },
           "moveId": "u-turn"
+        },
+        {
+          "methods": {
+            "egg": true,
+            "tutor": true
+          },
+          "moveId": "uproar"
+        },
+        {
+          "methods": {
+            "egg": true,
+            "virtual-console": true
+          },
+          "moveId": "whirlwind"
+        },
+        {
+          "methods": {
+            "machine": true
+          },
+          "moveId": "work-up"
         }
       ],
-      "generation": 8,
+      "generation": 7,
       "id": "spearow"
     },
     "squirtle": {
@@ -62661,18 +65862,33 @@
       "entries": [
         {
           "methods": {
+            "level-up": 9,
+            "tutor": true
+          },
+          "moveId": "bug-bite"
+        },
+        {
+          "methods": {
+            "tutor": true
+          },
+          "moveId": "electroweb"
+        },
+        {
+          "methods": {
+            "level-up": 1,
             "virtual-console": true
           },
           "moveId": "poison-sting"
         },
         {
           "methods": {
+            "level-up": 1,
             "virtual-console": true
           },
           "moveId": "string-shot"
         }
       ],
-      "generation": 8,
+      "generation": 7,
       "id": "weedle"
     },
     "weepinbell": {

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "category": "art",
+  "requiredSlots": [
+    "font:body"
+  ],
+  "entries": [
+    {
+      "id": "font:body",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "Google Fonts - Silkscreen",
+      "author": "Jason Kottke / The Silkscreen Project Authors",
+      "license": "OFL-1.1",
+      "licenseUrl": "https://openfontlicense.org/",
+      "copyright": "Copyright 2001 The Silkscreen Project Authors (https://github.com/googlefonts/silkscreen)",
+      "url": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/silkscreen/Silkscreen-Regular.ttf",
+      "modifications": [
+        "renamed Silkscreen-Regular.ttf to silkscreen-regular.ttf; font bytes unchanged"
+      ],
+      "format": "ttf",
+      "file": "fonts/silkscreen/silkscreen-regular.ttf",
+      "fallback": [
+        "placeholder:art"
+      ]
+    }
+  ]
+}

@@ -18,6 +18,7 @@ import {
   saveLimitRecordSchema,
   speciesIdSchema,
   speciesRecordSchema,
+  sliceDesignSchema,
   starterPoolEntrySchema,
   starterSelectionConfigSchema,
   typeChartRowSchema,
@@ -276,6 +277,8 @@ export const startersDesignFileSchema = z.object({
   selection: starterSelectionConfigSchema,
 });
 
+export const sliceDesignFileSchema = sliceDesignSchema;
+
 export const limitsDesignFileSchema = z.object({
   schemaVersion: z.literal(DESIGN_SCHEMA_VERSION),
   family: z.literal('limits'),
@@ -365,6 +368,13 @@ export const itemDesignEntrySchema = z.strictObject({
   group: z.enum(ITEM_GROUP_IDS),
   holdable: z.boolean(),
   consumable: z.boolean(),
+  /**
+   * True when the item can be used from the Battle Bag. The runtime use-item
+   * rules are code-owned handlers keyed by the item id; this marker makes
+   * slice coverage include those handlers without changing the item's held
+   * behavior.
+   */
+  battleUse: z.literal(true).optional(),
   name: z.string().min(1).optional(),
   ball: itemBallModifiersSchema.optional(),
 });
@@ -481,6 +491,7 @@ export type RosterDesignFile = z.infer<typeof rosterDesignFileSchema>;
 export type FormsDesignFile = z.infer<typeof formsDesignFileSchema>;
 export type BattleRulesDesignFile = z.infer<typeof battleRulesDesignFileSchema>;
 export type StartersDesignFile = z.infer<typeof startersDesignFileSchema>;
+export type SliceDesignFile = z.infer<typeof sliceDesignFileSchema>;
 export type LimitsDesignFile = z.infer<typeof limitsDesignFileSchema>;
 export type EvolutionsDesignFile = z.infer<typeof evolutionsDesignFileSchema>;
 export type CanonicalEvolutionFactsFile = z.infer<typeof canonicalEvolutionFactsFileSchema>;

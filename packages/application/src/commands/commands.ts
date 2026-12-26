@@ -1,0 +1,387 @@
+import type {
+  AcquiredSummary,
+  BattleKind,
+  BattleState,
+  Effect,
+  EvolutionOffer,
+  LocationState,
+  MapDirection,
+  MapPlayerPosition,
+  MapTransitionTarget,
+  MessageLogKind,
+  MoveLearnDecision,
+  MoveLearnOffer,
+  ProgressionLine,
+  RuntimeMapRecord,
+  RuntimeMapObject,
+  SaveSlotId,
+  SaveSlotStatus,
+  SaveSnapshotV1,
+  SpawnRuntimeState,
+  StageAction,
+  Statement,
+} from '@pokeworld/core';
+import type { AudioMixPatch } from '../audio';
+import type { AutosaveTrigger } from '../autosave';
+import type { DeviceSettings } from '../device-settings';
+import type {
+  SaveImportInspection,
+  SaveReadResult,
+  SaveWriteFailureReason,
+} from '../ports';
+import type {
+  HealingPointState,
+  MenuBlocker,
+  MenuFeatures,
+  MenuScreen,
+  PendingWrite,
+  WritePurpose,
+} from '../state/app-state';
+
+/**
+ * Semantic commands. User commands come from overlays; internal result
+ * commands are dispatched by the orchestration after a port operation
+ * settles. Every state transition goes through a pure handler.
+ */
+export type AppCommand =
+  | { readonly type: 'title.open' }
+  | { readonly type: 'title.openSaveList' }
+  | { readonly type: 'newGame.request'; readonly slotId: SaveSlotId }
+  | { readonly type: 'newGame.confirmOverwrite' }
+  | { readonly type: 'newGame.submitName'; readonly name: string }
+  | { readonly type: 'newGame.cancel' }
+  | { readonly type: 'save.retryPending' }
+  | { readonly type: 'save.now' }
+  | {
+      readonly type: 'starter.confirm';
+      readonly speciesId: string;
+      readonly nickname: string;
+    }
+  | { readonly type: 'starter.back' }
+  | { readonly type: 'handoff.begin' }
+  | { readonly type: 'dialogue.advance' }
+  | { readonly type: 'dialogue.choose'; readonly optionIndex: number }
+  | { readonly type: 'messageLog.open' }
+  | { readonly type: 'messageLog.close' }
+  | {
+      readonly type: 'messageLog.append';
+      readonly kind: MessageLogKind;
+      readonly speaker?: string | null;
+      readonly text: string;
+    }
+  | { readonly type: 'slot.continue'; readonly slotId: SaveSlotId }
+  | { readonly type: 'slot.deleteRequest'; readonly slotId: SaveSlotId }
+  | { readonly type: 'slot.deleteConfirm' }
+  | { readonly type: 'slot.cancelDialog' }
+  | { readonly type: 'slot.exportRequest'; readonly slotId: SaveSlotId }
+  | { readonly type: 'slot.exportRawRequest'; readonly slotId: SaveSlotId }
+  | { readonly type: 'import.inspect'; readonly input: unknown }
+  | { readonly type: 'import.chooseTarget'; readonly slotId: SaveSlotId }
+  | { readonly type: 'import.confirm' }
+  | { readonly type: 'import.cancel' }
+  | { readonly type: 'recovery.back' }
+  | { readonly type: 'ui.clearMessages' }
+  | { readonly type: 'world.enter' }
+  | { readonly type: 'world.step'; readonly direction: MapDirection }
+  | { readonly type: 'world.interact' }
+  | { readonly type: 'world.clearInteraction' }
+  /** Fast travel to a discovered waypoint (Map screen only). */
+  | { readonly type: 'world.fastTravel'; readonly waypointId: string }
+  /** Remove one visible spawn for this visit (defeated or caught). */
+  | { readonly type: 'world.spawnDefeated'; readonly spawnId: string }
+  /** Open the pause hub. Refused while a battle/cutscene/script blocks it. */
+  | { readonly type: 'menu.open' }
+  /** Push one menu screen; `settings` is also reachable from the title. */
+  | { readonly type: 'menu.openScreen'; readonly screen: MenuScreen }
+  /** Unwind exactly one overlay level. */
+  | { readonly type: 'menu.back' }
+  /** Use a field medicine on one party Pokémon. */
+  | {
+      readonly type: 'item.use';
+      readonly itemId: string;
+      readonly instanceId: string;
+      readonly moveId?: string;
+    }
+  /** Give one Bag item to an owned Pokémon. */
+  | {
+      readonly type: 'item.give';
+      readonly itemId: string;
+      readonly instanceId: string;
+    }
+  /** Take the held item off an owned Pokémon. */
+  | { readonly type: 'item.take'; readonly instanceId: string }
+  /** Toss items from the items pocket (key items are refused). */
+  | {
+      readonly type: 'item.toss';
+      readonly itemId: string;
+      readonly quantity: number;
+    }
+  /** Direct forget move from the Party summary. */
+  | {
+      readonly type: 'move.forget';
+      readonly instanceId: string;
+      readonly moveId: string;
+    }
+  | {
+      readonly type: 'storage.deposit';
+      readonly instanceId: string;
+      readonly boxId?: string;
+    }
+  | { readonly type: 'storage.withdraw'; readonly instanceId: string }
+  | {
+      readonly type: 'storage.move';
+      readonly instanceId: string;
+      readonly toBoxId: string;
+      readonly toIndex?: number;
+    }
+  | { readonly type: 'storage.createBox' }
+  /** Change the device-level audio mix and persist it outside the save. */
+  | { readonly type: 'settings.setAudio'; readonly patch: AudioMixPatch }
+  /** Leave the pause hub for the title, optionally saving first. */
+  | { readonly type: 'title.exit'; readonly save: boolean }
+  /** Shop Buy/Sell confirmation; the pure handler keeps money and Bag atomic. */
+  | {
+      readonly type: 'shop.buy';
+      readonly shopId: string;
+      readonly itemId: string;
+      readonly quantity: number;
+    }
+  | { readonly type: 'shop.sell'; readonly itemId: string; readonly quantity: number }
+  /** Heal Party at the open healing point: free, no time advance. */
+  | { readonly type: 'heal.healParty' }
+  /** Rest at the open healing point: heal, advance one phase, autosave. */
+  | { readonly type: 'heal.rest' }
+  /**
+   * Whiteout after a lost battle: return to the last healing point, restore
+   * the party for free, lose nothing, and do not write a save (#25).
+   */
+  | { readonly type: 'world.whiteout' }
+  /**
+   * Battle commands. They never carry an engine rule: the orchestration
+   * validates and drives the headless engine, then reports a new snapshot.
+   */
+  | { readonly type: 'battle.useMove'; readonly moveId: string }
+  | { readonly type: 'battle.throwBall'; readonly ballId: string }
+  | {
+      readonly type: 'battle.useItem';
+      readonly itemId: string;
+      readonly targetPartyIndex?: number;
+    }
+  | { readonly type: 'battle.switch'; readonly partyIndex: number }
+  | { readonly type: 'battle.run' }
+  | { readonly type: 'battle.shift'; readonly accept: boolean }
+  | {
+      readonly type: 'battle.resolveMoveLearn';
+      readonly action: 'learn' | 'decline';
+      readonly moveId?: string;
+    }
+  /** Close a settled battle after all results were presented. */
+  | { readonly type: 'battle.end' }
+  /** Advance the post-battle GBA system line box. */
+  | { readonly type: 'progress.advance' }
+  /** Confirm the selected evolution target and start the evolution scene. */
+  | { readonly type: 'evolution.confirm' }
+  /** Cancel the current evolution offer; nothing changes and nothing saves. */
+  | { readonly type: 'evolution.cancel' }
+  /** Select one eligible evolution branch in the confirmation modal. */
+  | { readonly type: 'evolution.select'; readonly outcomeId: string }
+  /** Confirm/click/auto-advance the current evolution scene beat. */
+  | { readonly type: 'evolution.advance' }
+  /** Esc/Back: skip the evolution scene to the end (still reveals + commits). */
+  | { readonly type: 'evolution.skip' }
+  | { readonly type: 'internal.openShop'; readonly shopId: string }
+  | { readonly type: 'internal.openHealing'; readonly point: HealingPointState }
+  | { readonly type: 'internal.worldSpawns'; readonly spawns: SpawnRuntimeState }
+  | { readonly type: 'internal.menuFeatures'; readonly features: MenuFeatures }
+  | { readonly type: 'internal.menuBlockers'; readonly blockers: readonly MenuBlocker[] }
+  | { readonly type: 'internal.deviceSettingsLoaded'; readonly settings: DeviceSettings }
+  | { readonly type: 'internal.deviceWriteFailed' }
+  | {
+      /**
+       * Gameplay orchestration replaces the in-memory journey snapshot. It is
+       * internal: no UI dispatches it and it never writes a save by itself.
+       */
+      readonly type: 'internal.gameplaySnapshot';
+      readonly snapshot: SaveSnapshotV1;
+    }
+  | {
+      readonly type: 'internal.slotsLoaded';
+      readonly slots: readonly SaveSlotStatus[];
+    }
+  | { readonly type: 'internal.slotsLoadFailed' }
+  | { readonly type: 'internal.saveStarted' }
+  | {
+      readonly type: 'internal.slotLoaded';
+      readonly slotId: SaveSlotId;
+      readonly result: SaveReadResult;
+    }
+  | { readonly type: 'internal.slotLoadFailed' }
+  | {
+      readonly type: 'internal.writeSucceeded';
+      readonly slotId: SaveSlotId;
+      readonly snapshot: SaveSnapshotV1;
+      readonly purpose: WritePurpose;
+      readonly snapshotId: string;
+    }
+  | {
+      readonly type: 'internal.writeFailed';
+      readonly slotId: SaveSlotId;
+      readonly snapshot: SaveSnapshotV1 | null;
+      readonly purpose: WritePurpose;
+      readonly reason: SaveWriteFailureReason;
+    }
+  | {
+      readonly type: 'internal.importInspected';
+      readonly inspection: SaveImportInspection;
+    }
+  | { readonly type: 'internal.deleted'; readonly slotId: SaveSlotId }
+  | { readonly type: 'internal.deleteFailed' }
+  | { readonly type: 'internal.exportSucceeded'; readonly raw: boolean }
+  | { readonly type: 'internal.exportFailed' }
+  | { readonly type: 'internal.importFailed' }
+  | {
+      readonly type: 'internal.worldResolved';
+      readonly mapId: string;
+      readonly map: RuntimeMapRecord;
+      readonly player: MapPlayerPosition;
+      readonly location: LocationState;
+      readonly spawns: SpawnRuntimeState;
+      /** Set when this map disables fast travel, with the content reason. */
+      readonly fastTravelDisabledReason: string | null;
+      /** `save` commits the handoff entry write; `autosave` is a transition; `none` is a reload. */
+      readonly persist: 'save' | 'autosave' | 'none';
+    }
+  | { readonly type: 'internal.worldResolveFailed' }
+  | {
+      readonly type: 'internal.dialogueStarted';
+      readonly scriptId: string;
+      readonly variantIndex: number;
+      readonly variantId: string | null;
+      readonly statements: readonly Statement[];
+      readonly castNames: Readonly<Record<string, string>>;
+      readonly handoffLocation: LocationState | null;
+      /** Commit an accepted autosave when this script finishes (if any). */
+      readonly autosaveTrigger?: AutosaveTrigger;
+      /** Start this gym battle when the pre-battle script finishes. */
+      readonly battleGymId?: string;
+    }
+  | {
+      readonly type: 'internal.interactionEffects';
+      readonly effects: readonly Effect[];
+    }
+  | { readonly type: 'internal.interactionUnavailable' }
+  | { readonly type: 'internal.handoffStarted' }
+  | { readonly type: 'internal.handoffReady' }
+  | { readonly type: 'internal.handoffDialogueFailed' }
+  | {
+      readonly type: 'internal.battleStarted';
+      readonly battleId: string;
+      readonly kind: BattleKind;
+      readonly spawnId: string | null;
+      readonly opponentSpeciesId: string;
+      readonly opponentFormKey: string;
+      readonly state: BattleState;
+      readonly beats: readonly import('../battle/presentation').BattlePresentationBeat[];
+    }
+  | {
+      readonly type: 'internal.battleUpdated';
+      readonly state: BattleState;
+      readonly beats: readonly import('../battle/presentation').BattlePresentationBeat[];
+    }
+  | {
+      readonly type: 'internal.battleMoveLearn';
+      readonly offer: MoveLearnOffer;
+    }
+  | {
+      readonly type: 'internal.battleFinished';
+      readonly lines: readonly ProgressionLine[];
+      readonly acquisition: AcquiredSummary | null;
+      readonly deferredEvolutionCheck: boolean;
+      readonly leveledInstanceIds: readonly string[];
+      readonly evolutionOffers: readonly EvolutionOffer[];
+    }
+  | {
+      /** Whiteout restore finished; the queued check runs on the final state. */
+      readonly type: 'internal.evolutionChecked';
+      readonly offers: readonly EvolutionOffer[];
+    }
+  | {
+      /** The reveal commit ran through #78's shared acquisition operation. */
+      readonly type: 'internal.evolutionCommitted';
+      readonly ok: boolean;
+      readonly instanceId: string;
+      readonly outcomeId: string;
+      readonly uniqueSlotFilled: boolean;
+      readonly reason?: string;
+    }
+  | { readonly type: 'internal.battleFailed' };
+
+/** Data-only side effects; the orchestration interprets them against ports. */
+export type AppEffect =
+  | { readonly type: 'save.listSlots' }
+  | { readonly type: 'save.readSlot'; readonly slotId: SaveSlotId }
+  | {
+      readonly type: 'save.createStarterPending';
+      readonly slotId: SaveSlotId;
+      readonly playerName: string;
+    }
+  | {
+      readonly type: 'save.commitStarter';
+      readonly slotId: SaveSlotId;
+      readonly speciesId: string;
+      readonly nickname: string | null;
+    }
+  | { readonly type: 'save.writePending'; readonly pending: PendingWrite }
+  | { readonly type: 'save.writeCurrent' }
+  | { readonly type: 'save.deleteSlot'; readonly slotId: SaveSlotId }
+  | {
+      readonly type: 'save.exportSlot';
+      readonly slotId: SaveSlotId;
+      readonly raw: boolean;
+    }
+  | { readonly type: 'save.inspectImport'; readonly input: unknown }
+  | {
+      readonly type: 'save.importSnapshot';
+      readonly slotId: SaveSlotId;
+      readonly snapshot: SaveSnapshotV1;
+    }
+  | { readonly type: 'world.resolveStart' }
+  | { readonly type: 'world.loadLocation'; readonly location: LocationState }
+  | { readonly type: 'world.transition'; readonly target: MapTransitionTarget }
+  | {
+      readonly type: 'world.interaction';
+      readonly object: RuntimeMapObject;
+      readonly zoneId: string;
+      readonly subAreaId: string;
+      readonly event: 'interact' | 'enter';
+    }
+  | { readonly type: 'dialogue.startHandoff' }
+  | {
+      readonly type: 'dialogue.stage';
+      readonly scriptId: string;
+      readonly actions: readonly StageAction[];
+    }
+  | { readonly type: 'save.autosave'; readonly trigger: AutosaveTrigger }
+  | { readonly type: 'world.fastTravel'; readonly waypointId: string }
+  | { readonly type: 'world.refreshSpawns' }
+  | { readonly type: 'device.writeSettings'; readonly settings: DeviceSettings }
+  | { readonly type: 'audio.setMix'; readonly patch: AudioMixPatch }
+  | { readonly type: 'battle.start'; readonly spawnId: string }
+  | { readonly type: 'battle.startGym'; readonly gymId: string }
+  | {
+      readonly type: 'battle.act';
+      readonly action: import('@pokeworld/core').BattleAction;
+    }
+  | {
+      readonly type: 'battle.resolveMoveLearn';
+      readonly decision: MoveLearnDecision;
+    }
+  | {
+      readonly type: 'evolution.commit';
+      readonly instanceId: string;
+      readonly outcomeId: string;
+    }
+  | { readonly type: 'audio.playMusic'; readonly assetId: string }
+  | { readonly type: 'audio.playStinger'; readonly assetId: string }
+  | { readonly type: 'audio.playSfx'; readonly assetId: string }
+  | { readonly type: 'audio.playCry'; readonly formKey: string };

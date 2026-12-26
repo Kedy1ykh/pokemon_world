@@ -1,6 +1,138 @@
-import { defineConfig } from 'vite';
+import { createReadStream, existsSync, statSync } from 'node:fs';
+import type { IncomingMessage, ServerResponse } from 'node:http';
+import { createRequire } from 'node:module';
+import path from 'node:path';
+import { defineConfig, type Plugin } from 'vite';
+
+/**
+ * The generated content bundle lives outside `apps/web` so it is not counted
+ * in the app-shell size budget. Dev and preview serve it at `/content/`.
+ * A production host must map the built `.generated/content` directory there.
+ * The path is derived from the Vite root, never from the bundled config file's
+ * temporary location.
+ */
+function contentDirectory(root: string): string {
+  return path.basename(path.dirname(root)) === 'apps'
+    ? path.resolve(root, '../../.generated/content')
+    : path.resolve(root, '.generated/content');
+}
+
+const CONTENT_TYPES: Readonly<Record<string, string>> = {
+  '.json': 'application/json; charset=utf-8',
+  '.md': 'text/markdown; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.gif': 'image/gif',
+  '.woff2': 'font/woff2',
+  '.ogg': 'audio/ogg',
+  '.mp3': 'audio/mpeg',
+  '.wav': 'audio/wav',
+};
+
+type Middleware = (
+  request: IncomingMessage,
+  response: ServerResponse,
+  next: (error?: unknown) => void,
+) => void;
+
+function contentMiddleware(rootDirectory: string): Middleware {
+  const root = path.resolve(rootDirectory);
+  return (request, response, next) => {
+    const rawUrl = request.url;
+    if (rawUrl === undefined || !rawUrl.startsWith('/content/')) {
+      next();
+      return;
+    }
+    let relative: string;
+    try {
+      relative = decodeURIComponent(
+        rawUrl.slice('/content/'.length).split('?')[0] ?? '',
+      );
+    } catch {
+      next();
+      return;
+    }
+    const filePath = path.resolve(root, relative);
+    if (filePath !== root && !filePath.startsWith(`${root}${path.sep}`)) {
+      next();
+      return;
+    }
+    if (!existsSync(filePath) || !statSync(filePath).isFile()) {
+      next();
+      return;
+    }
+    response.statusCode = 200;
+    response.setHeader(
+      'Content-Type',
+      CONTENT_TYPES[path.extname(filePath).toLowerCase()] ??
+        'application/octet-stream',
+    );
+    response.setHeader('Cache-Control', 'no-cache');
+    createReadStream(filePath).pipe(response);
+  };
+}
+
+function pokeworldContent(): Plugin {
+  return {
+    name: 'pokeworld-content',
+    configureServer(server) {
+      server.middlewares.use(
+        contentMiddleware(contentDirectory(server.config.root)),
+      );
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use(
+        contentMiddleware(contentDirectory(server.config.root)),
+      );
+    },
+  };
+}
+
+/**
+ * Vite-only module aliases for the app bundle; TypeScript still resolves
+ * Phaser's normal declarations from the package entry, so scene code keeps the
+ * full types.
+ *
+ * The default `phaser` entry includes Arcade and Matter physics, which the
+ * slice does not use, so bare `phaser` imports resolve to the package's
+ * supported no-physics entry (ADR-0002). `phaser3spectorjs` is Phaser's
+ * optional DEBUG-only dependency: the WebGL renderer requires it only under
+ * `typeof WEBGL_DEBUG`, which production never defines, but the bundler still
+ * resolves the require, so it points at a local stub.
+ *
+ * Paths are resolved from the package that owns this config, never from the
+ * temporary location Vite may bundle the config into.
+ */
+function phaserAliases(): Record<string, string> {
+  const webRequire = createRequire(
+    path.join(import.meta.dirname, 'package.json'),
+  );
+  const phaserDirectory = path.dirname(
+    webRequire.resolve('phaser/package.json'),
+  );
+  return {
+    phaser: path.join(phaserDirectory, 'src', 'phaser-no-physics.js'),
+    phaser3spectorjs: path.join(
+      import.meta.dirname,
+      'src',
+      'phaser-specter-stub.ts',
+    ),
+  };
+}
 
 export default defineConfig({
+  plugins: [pokeworldContent()],
+  resolve: {
+    alias: phaserAliases(),
+  },
+  // Phaser's source entries, including the no-physics entry, finish with
+  // `global.Phaser = Phaser` for browser consumers. The browser build has no
+  // Node `global`, so map the unbound identifier to `globalThis`. This is
+  // scope-aware: local variables named `global` inside Phaser (for example
+  // text measurement offsets) are left untouched.
+  define: {
+    global: 'globalThis',
+  },
   build: {
     target: 'es2022',
     sourcemap: false,

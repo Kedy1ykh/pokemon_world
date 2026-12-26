@@ -1,0 +1,702 @@
+{
+  "schemaVersion": 1,
+  "category": "audio",
+  "requiredSlots": [
+    "music:title",
+    "music:field-hearthplain",
+    "music:town",
+    "music:battle-wild",
+    "music:battle-trainer",
+    "stinger:victory",
+    "stinger:acquisition",
+    "sfx:menu-move",
+    "sfx:confirm",
+    "sfx:cancel",
+    "sfx:error",
+    "sfx:text-tick",
+    "sfx:encounter-whoosh",
+    "sfx:ball-throw",
+    "sfx:ball-shake",
+    "sfx:ball-catch",
+    "sfx:ball-break",
+    "sfx:hit",
+    "sfx:faint",
+    "sfx:level-up",
+    "sfx:evolution",
+    "sfx:heal",
+    "sfx:item-get",
+    "ambience:field-outdoor",
+    "ambience:town"
+  ],
+  "entries": [
+    {
+      "id": "ambience:field-outdoor",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "OpenGameArt - Ambient Bird Sounds",
+      "author": "isaiah658",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://opengameart.org/content/ambient-bird-sounds",
+      "modifications": [
+        "downloaded 2026-12-25 from OpenGameArt; renamed birds-isaiah658_0.ogg to field-outdoor.ogg; no content edits"
+      ],
+      "format": "ogg",
+      "file": "audio/ambience/field-outdoor.ogg",
+      "fallback": [
+        "placeholder:audio-loop"
+      ],
+      "audio": {
+        "durationSeconds": 30.688,
+        "loop": true,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 30.688
+      }
+    },
+    {
+      "id": "ambience:town",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "human",
+      "source": "Freesound - Town Square Ambience.aif (sound 119934)",
+      "author": "ftpalad",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/ftpalad/sounds/119934/",
+      "modifications": [
+        "downloaded the public HQ preview https://cdn.freesound.org/previews/119/119934_1990698-hq.mp3 on 2026-12-25; transcoded to OGG Vorbis at 48 kHz; renamed to town.ogg"
+      ],
+      "format": "ogg",
+      "file": "audio/ambience/town.ogg",
+      "fallback": [
+        "placeholder:audio-loop"
+      ],
+      "audio": {
+        "durationSeconds": 57.357,
+        "loop": true,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 57.357
+      }
+    },
+    {
+      "id": "music:battle-trainer",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original music for the #86 first-build audio pack",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/music/battle-trainer.ogg",
+      "fallback": [
+        "placeholder:audio-loop"
+      ],
+      "audio": {
+        "durationSeconds": 70.4,
+        "loop": true,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 70.4
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "music:battle-wild",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original music for the #86 first-build audio pack",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/music/battle-wild.ogg",
+      "fallback": [
+        "placeholder:audio-loop"
+      ],
+      "audio": {
+        "durationSeconds": 66.0,
+        "loop": true,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 66.0
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "music:field-hearthplain",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original music for the #86 first-build audio pack",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/music/field-hearthplain.ogg",
+      "fallback": [
+        "placeholder:audio-loop"
+      ],
+      "audio": {
+        "durationSeconds": 96.0,
+        "loop": true,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 96.0
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "music:title",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original music for the #86 first-build audio pack",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/music/title.ogg",
+      "fallback": [
+        "placeholder:audio-loop"
+      ],
+      "audio": {
+        "durationSeconds": 72.0,
+        "loop": true,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 72.0
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "music:town",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original music for the #86 first-build audio pack",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/music/town.ogg",
+      "fallback": [
+        "placeholder:audio-loop"
+      ],
+      "audio": {
+        "durationSeconds": 86.4,
+        "loop": true,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 86.4
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "placeholder:audio-loop",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
+      "modifications": [
+        "generated placeholder tone"
+      ],
+      "format": "wav",
+      "file": "placeholders/placeholder-audio.wav",
+      "fallback": [],
+      "audio": {
+        "durationSeconds": 0.25,
+        "loop": true,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.25
+      }
+    },
+    {
+      "id": "placeholder:audio-one-shot",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-audio.wav",
+      "modifications": [
+        "generated placeholder tone"
+      ],
+      "format": "wav",
+      "file": "placeholders/placeholder-audio.wav",
+      "fallback": [],
+      "audio": {
+        "durationSeconds": 0.25,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.25
+      }
+    },
+    {
+      "id": "sfx:ball-break",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original SFX for the #86 first-build audio pack",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/sfx/ball-break.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.515,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.515
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sfx:ball-catch",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original SFX for the #86 first-build audio pack",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/sfx/ball-catch.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.915,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.915
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sfx:ball-shake",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original SFX for the #86 first-build audio pack",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/sfx/ball-shake.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.465,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.465
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sfx:ball-throw",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original SFX for the #86 first-build audio pack",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/sfx/ball-throw.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.515,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.515
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sfx:cancel",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original SFX for the #86 first-build audio pack",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/sfx/cancel.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.215,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.215
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sfx:confirm",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original SFX for the #86 first-build audio pack",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/sfx/confirm.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.235,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.235
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sfx:encounter-whoosh",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original SFX for the #86 first-build audio pack",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/sfx/encounter-whoosh.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.915,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.915
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sfx:error",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original SFX for the #86 first-build audio pack",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/sfx/error.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.365,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.365
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sfx:evolution",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original SFX for the #86 first-build audio pack",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/sfx/evolution.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 1.415,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 1.415
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sfx:faint",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original SFX for the #86 first-build audio pack",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/sfx/faint.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 1.015,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 1.015
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sfx:heal",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original SFX for the #86 first-build audio pack",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/sfx/heal.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.915,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.915
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sfx:hit",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original SFX for the #86 first-build audio pack",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/sfx/hit.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.315,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.315
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sfx:item-get",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original SFX for the #86 first-build audio pack",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/sfx/item-get.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 1.115,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 1.115
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sfx:level-up",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original SFX for the #86 first-build audio pack",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/sfx/level-up.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.915,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.915
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sfx:menu-move",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original SFX for the #86 first-build audio pack",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/sfx/menu-move.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.095,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.095
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sfx:text-tick",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original SFX for the #86 first-build audio pack",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/sfx/text-tick.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.095,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.095
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "stinger:acquisition",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original stinger for the #86 first-build audio pack",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/stingers/acquisition.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 4.8,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 4.8
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "stinger:victory",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original stinger for the #86 first-build audio pack",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/stingers/victory.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 3.2,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 3.2
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  ]
+}

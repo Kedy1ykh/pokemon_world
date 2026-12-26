@@ -1,0 +1,18 @@
+{
+  "id": "starter-town-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "starter-town-waypoint",
+    "site": {
+      "zoneId": "hearthplain",
+      "subAreaId": "starter-town"
+    }
+  },
+  "event": "enter",
+  "scriptId": "starter-town-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "starter-town-waypoint"
+    }
+  ]
+}

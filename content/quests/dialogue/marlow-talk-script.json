@@ -1,0 +1,35 @@
+{
+  "id": "marlow-talk-script",
+  "variants": [
+    {
+      "id": "after-badge",
+      "condition": { "badgeAtLeast": 1 },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "marlow",
+          "text": "A good yield. The Hearthplain badge is yours."
+        },
+        {
+          "kind": "line",
+          "speakerId": "marlow",
+          "text": "The mill's door will stay open to you."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "marlow",
+          "text": "Welcome to Marlow's Gym. Let's see if your team can keep pace with the harvest."
+        },
+        {
+          "kind": "line",
+          "speakerId": "marlow",
+          "text": "Best my three Pokémon, and the Hearthplain badge is yours."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "category": "art",
+  "requiredSlots": [
+    "sprite:player",
+    "sprite:npc-set"
+  ],
+  "entries": [
+    {
+      "id": "placeholder:art",
+      "tier": "T0",
+      "placeholder": true,
+      "authorship": "placeholder",
+      "source": "placeholder",
+      "author": "pokemon_world project",
+      "license": "CC0-1.0",
+      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "modifications": [
+        "generated placeholder"
+      ],
+      "format": "svg",
+      "file": "placeholders/placeholder-art.svg",
+      "fallback": []
+    },
+    {
+      "id": "sprite:npc-set",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/sprite/npc-set.png",
+      "fallback": [
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:player",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/sprite/player.png",
+      "fallback": [
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  ]
+}

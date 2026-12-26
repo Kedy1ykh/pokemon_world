@@ -1,0 +1,13 @@
+{
+  "id": "quarry-stair-site-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The quarry stair climbs in narrow cut steps.\nBeyond the rail, the gallery goes dark."
+        }
+      ]
+    }
+  ]
+}

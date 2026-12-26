@@ -1,0 +1,23 @@
+import type {
+  AppCommand,
+  AppState,
+  MenuCatalog,
+  StarterCatalog,
+} from '@pokeworld/application';
+import type { GameContent } from '@pokeworld/core';
+
+export interface ScreenProps {
+  readonly state: AppState;
+  readonly dispatch: (command: AppCommand) => void;
+}
+
+export interface CatalogScreenProps extends ScreenProps {
+  readonly catalog: StarterCatalog;
+}
+
+export interface MenuScreenProps extends CatalogScreenProps {
+  /** Content rules for item use and summaries. */
+  readonly game?: GameContent;
+  /** Display facts for item/ability names and sprites. */
+  readonly menu?: MenuCatalog;
+}

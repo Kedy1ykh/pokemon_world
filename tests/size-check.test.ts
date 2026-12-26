@@ -1,5 +1,5 @@
 import { randomBytes } from 'node:crypto';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import {
@@ -10,7 +10,9 @@ import {
 } from '@pokeworld/core';
 import {
   APP_SHELL_BUDGET_GZIP_BYTES,
+  AUDIO_BUDGET_BYTES,
   BOOT_BUDGET_GZIP_BYTES,
+  MAP_CHUNK_BUDGET_GZIP_BYTES,
   runSizeCheck,
 } from '../tools/size-check';
 import {
@@ -24,6 +26,7 @@ afterEach(cleanupTempDirs);
 function writeContentBundle(
   contentDir: string,
   chunks: { id: string; dependencies: string[]; records: Record<string, unknown> }[],
+  familyId = 'fixture-records',
 ): void {
   mkdirSync(path.join(contentDir, 'chunks'), { recursive: true });
   const manifestChunks = chunks
@@ -55,7 +58,7 @@ function writeContentBundle(
     chunks: manifestChunks,
     families: [
       {
-        id: 'fixture-records',
+        id: familyId,
         schemaVersion: 1,
         records: Object.fromEntries(
           Object.entries(recordIndex).sort(([left], [right]) =>
@@ -113,6 +116,24 @@ describe('deterministic size checks', () => {
     );
   });
 
+  it('fails with a stable code when the shell ships Phaser physics', () => {
+    const distDir = makeTempDir();
+    writeFileSync(
+      path.join(distDir, 'shell.js'),
+      'const plugin = "ArcadePhysics";',
+      'utf8',
+    );
+    const report = runSizeCheck({ distDir });
+    expect(report.ok).toBe(false);
+    expect(report.issues).toContainEqual(
+      expect.objectContaining({
+        code: 'SIZE-PHASER-PHYSICS',
+        severity: 'error',
+        location: 'shell.js',
+      }),
+    );
+  });
+
   it('counts transitive boot dependencies toward the boot budget', () => {
     const contentDir = makeTempDir();
     writeContentBundle(contentDir, [
@@ -159,5 +180,143 @@ describe('deterministic size checks', () => {
       'SIZE-CONTENT-MISSING',
       'SIZE-DIST-MISSING',
     ]);
+  });
+
+  function writeAudioBundle(audioBytes: number): {
+    contentDir: string;
+    distDir: string;
+  } {
+    const contentDir = makeTempDir();
+    const distDir = makeTempDir();
+    writeFileSync(path.join(distDir, 'index.html'), '<!doctype html>', 'utf8');
+    mkdirSync(path.join(contentDir, 'assets', 'audio'), { recursive: true });
+    mkdirSync(path.join(contentDir, 'assets', 'art'), { recursive: true });
+    writeFileSync(
+      path.join(contentDir, 'assets', 'audio', 'field.ogg'),
+      randomBytes(audioBytes),
+    );
+    // Art files are not part of the first-build audio package.
+    writeFileSync(
+      path.join(contentDir, 'assets', 'art', 'background.png'),
+      randomBytes(1024 * 1024),
+    );
+    const audioRecord = (id: string, file: string) => ({
+      id,
+      file,
+      audio: {
+        durationSeconds: 60,
+        loop: true,
+        loopStartSeconds: 0,
+        loopEndSeconds: 59,
+      },
+    });
+    writeContentBundle(
+      contentDir,
+      [
+        {
+          id: 'boot',
+          dependencies: [],
+          records: {
+            // Two fallback-format logical entries share one vendored file; the
+            // package size must count the file once, not once per entry.
+            'music:field-hearthplain': audioRecord(
+              'music:field-hearthplain',
+              'audio/field.ogg',
+            ),
+            'music:field-hearthplain-mp3': audioRecord(
+              'music:field-hearthplain-mp3',
+              'audio/field.ogg',
+            ),
+            'env:hearthplain-backdrop': {
+              id: 'env:hearthplain-backdrop',
+              file: 'art/background.png',
+            },
+          },
+        },
+      ],
+      'assets',
+    );
+    return { contentDir, distDir };
+  }
+
+  it('enforces the first-build audio budget over unique audio files', () => {
+    const { contentDir, distDir } = writeAudioBundle(4096);
+    const report = runSizeCheck({ distDir, contentDir });
+    expect(report.ok).toBe(true);
+    expect(report.checks).toContainEqual({
+      id: 'first-build-audio',
+      budgetBytes: AUDIO_BUDGET_BYTES,
+      actualBytes: 4096,
+      files: 1,
+    });
+  });
+
+  it('fails with a stable code when the first-build audio exceeds its budget', () => {
+    const { contentDir, distDir } = writeAudioBundle(AUDIO_BUDGET_BYTES + 1);
+    const report = runSizeCheck({ distDir, contentDir });
+    expect(report.ok).toBe(false);
+    expect(report.issues).toContainEqual(
+      expect.objectContaining({
+        code: 'SIZE-AUDIO-BUDGET',
+        severity: 'error',
+        expected: AUDIO_BUDGET_BYTES,
+        actual: AUDIO_BUDGET_BYTES + 1,
+      }),
+    );
+    expect(report.checks).toContainEqual({
+      id: 'first-build-audio',
+      budgetBytes: AUDIO_BUDGET_BYTES,
+      actualBytes: AUDIO_BUDGET_BYTES + 1,
+      files: 1,
+    });
+  });
+
+  it('fails when a manifest audio file is missing from the build output', () => {
+    const { contentDir, distDir } = writeAudioBundle(4096);
+    const missing = path.join(contentDir, 'assets', 'audio', 'field.ogg');
+    rmSync(missing);
+    const report = runSizeCheck({ distDir, contentDir });
+    expect(report.ok).toBe(false);
+    expect(report.issues).toContainEqual(
+      expect.objectContaining({
+        code: 'SIZE-AUDIO-FILE-MISSING',
+        severity: 'error',
+        location: 'assets/audio/field.ogg',
+      }),
+    );
+  });
+
+  it('gives each runtime map chunk its own gzip budget', () => {
+    const contentDir = makeTempDir();
+    writeContentBundle(
+      contentDir,
+      [
+        { id: 'boot', dependencies: [], records: {} },
+        {
+          id: 'map-over',
+          dependencies: [],
+          records: { huge: { payload: randomBytes(2 * 1024 * 1024).toString('base64') } },
+        },
+      ],
+      'maps',
+    );
+    const distDir = makeTempDir();
+    writeFileSync(path.join(distDir, 'index.html'), '<!doctype html>', 'utf8');
+    const report = runSizeCheck({ distDir, contentDir });
+    expect(report.ok).toBe(false);
+    expect(report.issues).toContainEqual(
+      expect.objectContaining({
+        code: 'SIZE-MAP-BUDGET',
+        severity: 'error',
+        expected: MAP_CHUNK_BUDGET_GZIP_BYTES,
+      }),
+    );
+    expect(
+      report.checks.find((check) => check.id === 'runtime-map:map-over'),
+    ).toMatchObject({
+      budgetGzipBytes: MAP_CHUNK_BUDGET_GZIP_BYTES,
+      files: 1,
+    });
+    expect(report.checks.some((check) => check.id === 'runtime-map:boot')).toBe(false);
   });
 });

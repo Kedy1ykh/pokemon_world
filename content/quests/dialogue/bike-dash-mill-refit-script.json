@@ -1,0 +1,13 @@
+{
+  "id": "bike-dash-mill-refit-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The delivery bike takes the crank-pin cleanly.\nThe chain runs true."
+        }
+      ]
+    }
+  ]
+}

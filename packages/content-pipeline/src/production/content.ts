@@ -1,9 +1,11 @@
 import { existsSync, readdirSync } from 'node:fs';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { gzipSync } from 'node:zlib';
 import { z } from 'zod';
 import {
   ABILITY_FAMILY_ID,
+  ASSETS_FAMILY_ID,
   BASE_TABLE_FAMILY_IDS,
   BATTLE_RULES_ID,
   CONTENT_FORMAT_VERSION,
@@ -14,12 +16,16 @@ import {
   FORM_FAMILY_ID,
   GLASSHOUSE_EXHIBIT_FAMILY_ID,
   HABITAT_FAMILY_ID,
+  HANDLER_IMPLEMENTATION_REGISTRY,
   HANDLER_REGISTRY,
   ITEM_ECONOMY_FAMILY_ID,
   ITEM_FAMILY_ID,
   LEARNSET_FAMILY_ID,
   LEARNSET_METHOD_IDS,
   LIMITS_FAMILY_ID,
+  MAPS_FAMILY_ID,
+  MAP_INDEX_FAMILY_ID,
+  MAP_MAX_GZIP_BYTES,
   MOVE_FAMILY_ID,
   PRODUCTION_QUEST_HANDLER_REGISTRY,
   QUEST_FAMILY_IDS,
@@ -32,10 +38,14 @@ import {
   UNIQUE_SPECIES_FAMILY_ID,
   VARIANT_FORMS_FAMILY_ID,
   WILD_ENTRY_FAMILY_ID,
+  WORLD_INDEX_FAMILY_ID,
   ZONE_APPEARANCE_FAMILY_ID,
   ZONE_FAMILY_ID,
   abilityRecordSchema,
+  assetEntrySchema,
+  assetPartitionOf,
   battleRulesSchema,
+  buildValidationReport,
   canonicalEvolutionGraphRecordSchema,
   canonicalJson,
   computeContentVersion,
@@ -66,11 +76,13 @@ import {
   type ContentManifestBody,
   type FormDesignRule,
   type FormRecord,
+  type HandlerImplementationRegistry,
   type ItemEconomyRecord,
   type ItemRecord,
   type LearnsetRecord,
   type MoveRecord,
   type QuestHandlerDeclaration,
+  type SliceCoverage,
   type SpeciesRecord,
   type ValidationIssue,
 } from '@pokeworld/core';
@@ -87,7 +99,12 @@ import {
 } from './encounters';
 import { validateEvolutionFacts } from './evolutions';
 import { compareRejections, rejectionCounts } from './rejections';
-import { productionReport, type ProductionCounts, type ProductionReport } from './report';
+import {
+  productionReport,
+  type ProductionCounts,
+  type ProductionReport,
+  type SliceCoverageReport,
+} from './report';
 import { validateScopeAllowlist } from './scope';
 import {
   abilitiesDesignFileSchema,
@@ -120,6 +137,7 @@ import {
   overridesFileSchema,
   rejectionReportSchema,
   rosterDesignFileSchema,
+  sliceDesignFileSchema,
   startersDesignFileSchema,
   typesDesignFileSchema,
   type AbilitiesDesignFile,
@@ -133,6 +151,7 @@ import {
   type Override,
   type RejectionReport,
   type RosterDesignFile,
+  type SliceDesignFile,
   type StartersDesignFile,
   type TypesDesignFile,
 } from './schemas';
@@ -146,7 +165,19 @@ import {
   type QuestReferenceCatalog,
 } from './quests';
 import { validateLimitFacts } from './limits';
+import {
+  loadAssetContent,
+  renderAssetCredits,
+  renderOflNotices,
+} from './assets';
+import { loadMapContent } from './maps';
+import {
+  loadServicesContent,
+  validateServiceBindings,
+} from './services';
+import { loadGymsContent, validateGymBindings } from './gyms';
 import { validateStarterFacts } from './starters';
+import { deriveSliceCoverage } from './sliceCoverage';
 import {
   buildUniquenessFamilies,
   validateUniquenessFacts,
@@ -186,9 +217,9 @@ const EXPECTED_LEARNSET_TM_COUNT = 277;
 const EXPECTED_LEARNSET_REMINDER_COUNT = 766;
 const EXPECTED_LEARNSET_MACHINE_ONLY_COUNT = 12;
 const EXPECTED_LEARNSET_FORM_GENERATION_COUNTS: Readonly<Record<number, number>> = {
-  7: 41,
-  8: 282,
-  9: 820,
+  7: 55,
+  8: 269,
+  9: 819,
 };
 const EXPECTED_ABILITY_COUNT = 295;
 const EXPECTED_SPECIES_COUNT = 1025;
@@ -370,6 +401,8 @@ interface LoadedProductionContent {
   designEvolutions: EvolutionsDesignFile | null;
   designStarters: StartersDesignFile | null;
   designLimits: LimitsDesignFile | null;
+  designSlice: SliceDesignFile | null;
+  sliceCoverage: SliceCoverage | null;
 }
 
 interface BundlePlan {
@@ -756,6 +789,7 @@ function loadDesign(
   designEvolutions: EvolutionsDesignFile | null;
   designStarters: StartersDesignFile | null;
   designLimits: LimitsDesignFile | null;
+  designSlice: SliceDesignFile | null;
   battleRulesFamily: FamilyRecords | null;
   itemEconomyFamily: FamilyRecords | null;
   startersFamily: FamilyRecords | null;
@@ -880,6 +914,25 @@ function loadDesign(
       ),
     );
   }
+  let designSlice: SliceDesignFile | null = null;
+  const designSlicePath = path.join(contentDir, 'design/slice.json');
+  if (existsSync(designSlicePath)) {
+    designSlice = loadJsonFile({
+      filePath: designSlicePath,
+      location: 'design/slice.json',
+      schema: sliceDesignFileSchema,
+      schemaCode: 'CONTENT-SCHEMA',
+      issues,
+    });
+  } else {
+    issues.push(
+      validationIssue(
+        'SLICE-DESIGN-MISSING',
+        'design/slice.json',
+        'The design slice configuration is required; it names the zone, gym, quest, field-task, shop, starter-kit, and reward roots.',
+      ),
+    );
+  }
   const battleRulesFile = loadJsonFile({
     filePath: path.join(contentDir, 'design/battle-rules.json'),
     location: 'design/battle-rules.json',
@@ -1000,6 +1053,7 @@ function loadDesign(
     designEvolutions,
     designStarters,
     designLimits,
+    designSlice,
     battleRulesFamily,
     itemEconomyFamily,
     startersFamily,
@@ -3632,9 +3686,64 @@ function validateMergedRecordShapes(
 
 export interface ProductionContentOptions {
   questsDir?: string;
+  assetsDir?: string;
+  mapsDir?: string;
   handlerRegistry?: readonly QuestHandlerDeclaration[];
   references?: QuestReferenceCatalog;
   expectations?: QuestCorpusExpectations;
+  m1Gate?: boolean;
+  handlerImplementationRegistry?: HandlerImplementationRegistry;
+}
+
+/**
+ * Zone field music is authored on the zone record and must resolve to a
+ * declared music asset. Every zone the slice config owns names one; a zone
+ * without a cue would leave the battle-end music effect with nothing to play.
+ */
+function validateZoneFieldMusic(
+  families: ReadonlyMap<string, FamilyRecords>,
+  designSlice: SliceDesignFile | null,
+  issues: ValidationIssue[],
+): void {
+  const zones = families.get(ZONE_FAMILY_ID)?.records ?? {};
+  const assets = families.get(ASSETS_FAMILY_ID)?.records ?? {};
+  const location = (zoneId: string): string =>
+    `design/encounters/${zoneId}.json.records[0].fieldMusicId`;
+  for (const [zoneId, record] of Object.entries(zones)) {
+    const fieldMusicId = (record as { fieldMusicId?: unknown }).fieldMusicId;
+    if (fieldMusicId === undefined) continue;
+    if (
+      typeof fieldMusicId !== 'string' ||
+      assetPartitionOf(fieldMusicId) !== 'music' ||
+      assets[fieldMusicId] === undefined
+    ) {
+      issues.push(
+        validationIssue(
+          'ZONE-FIELD-MUSIC',
+          location(zoneId),
+          `Zone "${zoneId}" field music must reference a declared music asset.`,
+          'a music asset id',
+          fieldMusicId,
+        ),
+      );
+    }
+  }
+  if (designSlice === null) return;
+  for (const zoneId of designSlice.zoneIds) {
+    const record = zones[zoneId] as { fieldMusicId?: unknown } | undefined;
+    if (record === undefined) continue;
+    if (typeof record.fieldMusicId !== 'string') {
+      issues.push(
+        validationIssue(
+          'ZONE-FIELD-MUSIC',
+          location(zoneId),
+          `Slice zone "${zoneId}" must author its field music cue.`,
+          'a music asset id',
+          undefined,
+        ),
+      );
+    }
+  }
 }
 
 function loadProductionContent(
@@ -3683,6 +3792,7 @@ function loadProductionContent(
     designEvolutions,
     designStarters,
     designLimits,
+    designSlice,
     battleRulesFamily,
     itemEconomyFamily,
     startersFamily,
@@ -3942,13 +4052,40 @@ function loadProductionContent(
     (record) => (record as { hasEvolutionRoute?: boolean }).hasEvolutionRoute === true,
   ).length;
 
+  // Assets and maps compile before quests so the quest reference catalog sees
+  // the authored lairs, waypoints, POIs, and zone bands (#82/#84). Lairs live
+  // in compiled map metadata, not in a standalone content family.
+  const assetsDir =
+    options.assetsDir ?? path.join(path.dirname(contentDir), 'assets');
+  const assets = loadAssetContent(assetsDir, families, issues);
+  counts.assets = assets.count;
+  if (assets.family !== null) {
+    families.set(ASSETS_FAMILY_ID, assets.family);
+  }
+  validateZoneFieldMusic(families, designSlice, issues);
+
+  const mapsDir =
+    options.mapsDir ?? path.join(path.dirname(contentDir), 'maps');
+  const maps = loadMapContent(mapsDir, families, issues);
+  counts.maps = maps.count;
+  for (const [familyId, family] of maps.families) {
+    families.set(familyId, family);
+  }
+  counts.worldIndexMaps = Object.keys(
+    families.get(WORLD_INDEX_FAMILY_ID)?.records ?? {},
+  ).length;
+
   const questsDir =
     options.questsDir ?? path.join(path.dirname(contentDir), 'quests');
+  const questReferences =
+    options.references ?? referenceCatalogFromFamilies(families);
   const quests = loadQuestContent(questsDir, {
     handlerRegistry:
       options.handlerRegistry ?? PRODUCTION_QUEST_HANDLER_REGISTRY,
     references:
-      options.references ?? referenceCatalogFromFamilies(families),
+      options.m1Gate === true
+        ? { ...questReferences, requireHandoff: true }
+        : questReferences,
     expectations: options.expectations,
   });
   issues.push(...quests.issues);
@@ -3961,6 +4098,66 @@ function loadProductionContent(
   for (const [familyId, family] of quests.families) {
     families.set(familyId, family);
   }
+
+  // The slice's service families (shop stock and field tasks) are ordinary
+  // content: authored before slice coverage so their roots resolve, and
+  // cross-checked against the compiled maps.
+  const services = loadServicesContent(contentDir, families, issues);
+  counts.shops = services.counts.shops;
+  counts.fieldTasks = services.counts.fieldTasks;
+  for (const [familyId, family] of services.families) {
+    families.set(familyId, family);
+  }
+
+  // Gyms are ordinary content families too: the roster, Boss plan, and badge
+  // are authored records resolved through the generic slice-root lookup.
+  const gyms = loadGymsContent(contentDir, families, issues);
+  counts.gyms = gyms.counts.gyms;
+  for (const [familyId, family] of gyms.families) {
+    families.set(familyId, family);
+  }
+
+  let sliceCoverage: SliceCoverage | null = null;
+  if (designSlice !== null) {
+    const battleUseItemIds = new Set(
+      (designItems?.records ?? [])
+        .filter((entry) => entry.battleUse === true)
+        .map((entry) => entry.id),
+    );
+    const result = deriveSliceCoverage({
+      families,
+      sliceDesign: designSlice,
+      starterSelection: designStarters?.selection ?? null,
+      formDesignRules: designForms?.records ?? null,
+      handlerRegistry: HANDLER_REGISTRY,
+      handlerImplementationRegistry:
+        options.handlerImplementationRegistry ?? HANDLER_IMPLEMENTATION_REGISTRY,
+      battleUseItemIds,
+      gate: options.m1Gate === true,
+    });
+    issues.push(...result.issues);
+    sliceCoverage = result.coverage;
+    const sliceCounts = result.coverage.counts;
+    counts.sliceWildEntries = sliceCounts.wildEntries;
+    counts.sliceStarterSpecies = sliceCounts.starterSpecies;
+    counts.sliceSpecies = sliceCounts.species;
+    counts.sliceForms = sliceCounts.forms;
+    counts.sliceMoves = sliceCounts.moves;
+    counts.sliceAbilities = sliceCounts.abilities;
+    counts.sliceItems = sliceCounts.items;
+    counts.sliceBalls = sliceCounts.balls;
+    counts.sliceEvolutionOutcomes = sliceCounts.evolutionOutcomes;
+    counts.sliceMoveHandlers = sliceCounts.moveHandlers;
+    counts.sliceAbilityHandlers = sliceCounts.abilityHandlers;
+    counts.sliceItemHandlers = sliceCounts.itemHandlers;
+    counts.sliceHandlersDeclaredM2 = sliceCounts.handlersDeclaredM2;
+    counts.sliceHandlersUndeclared = sliceCounts.handlersUndeclared;
+    counts.sliceHandlersUnimplemented = sliceCounts.handlersUnimplemented;
+    counts.slicePendingRoots = sliceCounts.pendingRoots;
+  }
+
+  validateServiceBindings(families, issues);
+  validateGymBindings(families, issues);
 
   return {
     issues,
@@ -3976,6 +4173,8 @@ function loadProductionContent(
     designEvolutions,
     designStarters,
     designLimits,
+    designSlice,
+    sliceCoverage,
   };
 }
 
@@ -4468,6 +4667,29 @@ function planContentBundle(
       }
       continue;
     }
+    if (familyId === MAPS_FAMILY_ID) {
+      // One lazy chunk per map so entering a map loads exactly its scene data.
+      for (const id of Object.keys(family.records).sort(compareRecordIds)) {
+        addChunk(
+          familyId,
+          family.schemaVersion,
+          `map-${id}`,
+          { [id]: family.records[id]! },
+          false,
+        );
+      }
+      continue;
+    }
+    if (familyId === MAP_INDEX_FAMILY_ID) {
+      addChunk(
+        familyId,
+        family.schemaVersion,
+        'map-index-boot',
+        family.records,
+        true,
+      );
+      continue;
+    }
     const lazy = questFamilyIds.has(familyId);
     if (lazy && Object.keys(family.records).length === 0) {
       // An empty quest family is manifest-registered without a chunk, so no
@@ -4500,6 +4722,21 @@ function planContentBundle(
     };
     const text = canonicalJson(payload);
     const contentHash = `sha256-${sha256Hex(text)}`;
+    if (planned.familyId === MAPS_FAMILY_ID) {
+      const gzipBytes = gzipSync(Buffer.from(text, 'utf8'), { level: 9 }).length;
+      if (gzipBytes > MAP_MAX_GZIP_BYTES) {
+        const firstRecordId = Object.keys(planned.records)[0] ?? chunkId;
+        issues.push(
+          validationIssue(
+            'MAP-BUDGET',
+            `maps.${firstRecordId}`,
+            `Runtime map chunk "${chunkId}" is ${gzipBytes} gzip bytes, over the ${MAP_MAX_GZIP_BYTES}-byte budget.`,
+            MAP_MAX_GZIP_BYTES,
+            gzipBytes,
+          ),
+        );
+      }
+    }
     chunkFiles.set(`chunks/${contentHashDigest(contentHash)}.json`, text);
     manifestChunks.push({
       id: chunkId,
@@ -4544,6 +4781,14 @@ function planContentBundle(
   const files = new Map<string, string>();
   files.set('manifest.json', canonicalJson(manifest));
   for (const [name, content] of chunkFiles) files.set(name, content);
+  const assetsFamily = runtimeFamilies.get(ASSETS_FAMILY_ID);
+  if (assetsFamily !== undefined) {
+    const entries = Object.values(assetsFamily.records).map((record) =>
+      assetEntrySchema.parse(record),
+    );
+    files.set('ASSETS.md', renderAssetCredits(entries));
+    files.set('OFL-NOTICES.md', renderOflNotices(entries));
+  }
   return { plan: { manifest, files, contentVersion }, issues };
 }
 
@@ -4561,6 +4806,21 @@ export async function runProductionValidation(
     loaded.counts,
     planned.plan?.contentVersion,
   );
+}
+
+export async function runProductionCoverage(
+  contentDirInput: string,
+  options: ProductionContentOptions = {},
+): Promise<SliceCoverageReport> {
+  const loaded = loadProductionContent(contentDirInput, options);
+  const base = buildValidationReport(loaded.issues);
+  return {
+    ok: base.ok,
+    scope: 'slice-coverage',
+    issues: base.issues,
+    coverage: loaded.sliceCoverage,
+    counts: loaded.counts,
+  };
 }
 
 export async function runProductionContentBuild(
@@ -4581,6 +4841,21 @@ export async function runProductionContentBuild(
     const absolutePath = path.join(outDir, relativePath);
     await mkdir(path.dirname(absolutePath), { recursive: true });
     await writeFile(absolutePath, content, 'utf8');
+  }
+  const assetFamily = loaded.families.get(ASSETS_FAMILY_ID);
+  if (assetFamily !== undefined) {
+    const assetsDir = path.resolve(
+      options.assetsDir ?? path.join(path.dirname(contentDirInput), 'assets'),
+    );
+    const assetFiles = new Set<string>();
+    for (const record of Object.values(assetFamily.records)) {
+      assetFiles.add(assetEntrySchema.parse(record).file);
+    }
+    for (const assetFile of [...assetFiles].sort(compareRecordIds)) {
+      const destination = path.join(outDir, 'assets', assetFile);
+      await mkdir(path.dirname(destination), { recursive: true });
+      await copyFile(path.join(assetsDir, 'files', assetFile), destination);
+    }
   }
   return productionReport([], loaded.counts, planned.plan.contentVersion);
 }

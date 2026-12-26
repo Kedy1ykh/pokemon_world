@@ -1,0 +1,34 @@
+{
+  "id": "bike-dash-test-ride",
+  "target": {
+    "kind": "object",
+    "objectId": "millrace-crossing",
+    "site": {
+      "zoneId": "hearthplain",
+      "subAreaId": "millrace-run"
+    }
+  },
+  "event": "enter",
+  "condition": {
+    "all": [
+      {
+        "flag": "world.bike-dash.refit"
+      },
+      {
+        "not": {
+          "flag": "world.bike-dash.complete"
+        }
+      }
+    ]
+  },
+  "handlerId": "world.field-task",
+  "scriptId": "bike-dash-test-ride-script",
+  "effects": [
+    {
+      "setFlag": "world.bike-dash.complete"
+    },
+    {
+      "grantFieldAbility": "bike-dash"
+    }
+  ]
+}
