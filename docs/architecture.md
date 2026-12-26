@@ -79,6 +79,9 @@ and item handler. `pnpm validate` runs the same derivation in **M1 gate mode**
 
 The rule is: every handler the slice can reach is declared `M1` and has a
 registered implementation; every handler the slice cannot reach stays `M2`.
+Slice coverage reads the checked-in **M1 pin** (`design/m1-gate.json`) for the
+starter selection, so the 27-species contract is independent of the mutable
+`design/starters.json` selection.
 Declarations live with the canonical handler contract
 (`packages/core/src/content/handlers/`); implementations live in the same
 registry and are listed in the per-family `*-implementations.ts` existence
@@ -97,6 +100,18 @@ resolution dispatches that hook and holds no per-ball condition or formula
 switch; the handler tests require every counted handler to supply at least
 one runtime behavior (a hook or the ball-modifier hook), so a hollow stub
 cannot pass the gate.
+
+The cumulative M2 gate (`--m2-gate`) derives the full in-scope handler set
+from content — bespoke move handlers, handler-bearing abilities, held-item
+handlers, ball handlers, and design-declared `battleUse` items — and requires
+every id to be declared and implemented (`M2-HANDLER-UNDECLARED`,
+`M2-HANDLER-UNIMPLEMENTED`). It replaces milestone-label staging with
+completeness, requires the full-pool starter selection
+(`M2-STARTER-SELECTION`), and keeps the slice-root checks. Declarative-effect
+moves and inert-in-singles abilities are explicit non-handler rows in the
+derived behavior table. `pnpm coverage:handlers` reports the same scope,
+declarations, implementations, gaps, and behavior table without blocking;
+`pnpm validate` stays on the M1 gate until M2-29.
 
 ## Save schema and recovery model
 

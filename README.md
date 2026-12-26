@@ -107,7 +107,9 @@ requires the matching Playwright Chromium browser before the smoke runs.
 | `pnpm arch:check` | Automated inward-dependency and headless-environment check. |
 | `pnpm validate` | Offline blocking gate: validates the full production content and the complete **M1 slice contract**. It enables the M1 gate mode (`--m1-gate`). |
 | `pnpm validate:m1-gate` | The explicit strict-gate alias for the same contract. |
-| `pnpm slice:coverage` | Offline deterministic report of the derived slice coverage, pending roots, and handler staging/implementation status. This is a report, not the blocking gate. |
+| `pnpm validate:m2-gate` | Offline cumulative **M2** gate report: retained slice-root checks, full-pool starter selection, and every in-scope handler declared and implemented. It is runnable now and currently reports the known unimplemented handler gaps; it is not the default gate until M2-29. |
+| `pnpm slice:coverage` | Offline deterministic report of the derived slice coverage, pending roots, and handler staging/implementation status. The M1 starter selection comes from the checked-in `design/m1-gate.json` pin. This is a report, not the blocking gate. |
+| `pnpm coverage:handlers` | Offline deterministic report of the full in-scope handler set (moves, abilities, held items, balls, battle-use items), declarations, implementations, gaps, and the 350-move / 14-ability declarative/inert behavior table. This is a report, not the blocking gate. |
 | `pnpm validate --content-dir <dir>` | Validates a copied or mutated content tree (with the strict gate), used by negative fixtures. |
 | `pnpm test` | Vitest suite at the pipeline, headless-rule, save-service, adapter, and UI seams. |
 | `pnpm build` | Builds the production web shell, builds the production content bundle, and runs the deterministic size checks. |
