@@ -312,6 +312,8 @@ function buildCombatant(
     consumedItemIds: [],
     oncePerBattleAbilityIds: [],
     moveActions: 0,
+    moveFailedThisTurn: false,
+    lastMoveFailed: false,
     lockedMove: null,
     fainted,
     weightKg: facts.weightKg,
@@ -434,6 +436,8 @@ class BattleEngine {
   private currentMove: ActiveMoveContext | null = null;
   private actionOptions: BattleActionOptions = {};
   private calledMoveDepth = 0;
+  /** A move currently executing because a volatile (Snatch) stole it. */
+  private moveCalledBySnatch = false;
 
   constructor(state: BattleState, content: BattleContent, rng: BattleRng) {
     this.state = state;
@@ -1286,6 +1290,8 @@ class BattleEngine {
         combatant.statsRaisedThisTurn = false;
         combatant.newlySwitched = false;
         combatant.damageTakenThisTurn = null;
+        combatant.lastMoveFailed = combatant.moveFailedThisTurn;
+        combatant.moveFailedThisTurn = false;
       }
     }
     const entries: TurnOrderEntry[] = [];
@@ -1975,6 +1981,8 @@ class BattleEngine {
     old.lastMoveId = null;
     old.usedMoveIds = [];
     old.moveActions = 0;
+    old.moveFailedThisTurn = false;
+    old.lastMoveFailed = false;
     old.hurtThisTurn = false;
     old.statsRaisedThisTurn = false;
     old.newlySwitched = false;
@@ -1987,6 +1995,8 @@ class BattleEngine {
     incoming.lastMoveId = null;
     incoming.usedMoveIds = [];
     incoming.moveActions = 0;
+    incoming.moveFailedThisTurn = false;
+    incoming.lastMoveFailed = false;
     incoming.hurtThisTurn = false;
     incoming.statsRaisedThisTurn = false;
     incoming.newlySwitched = true;
@@ -2136,6 +2146,50 @@ class BattleEngine {
     }
   }
 
+  /**
+   * Resolves a move-intercepting volatile such as Snatch. The intercepted
+   * move's PP has already been spent; the volatile's owner uses the move
+   * instead and the original action is cancelled.
+   */
+  private tryInterceptMove(current: ActiveMoveContext): boolean {
+    if (this.moveCalledBySnatch) return false;
+    const interceptorSide = otherSide(current.side);
+    const interceptor = this.active(interceptorSide);
+    if (!isCombatantUsable(interceptor)) return false;
+    const index = interceptor.volatiles.findIndex(
+      (volatile) => volatile.interceptMoveFlag !== undefined,
+    );
+    if (index < 0) return false;
+    const volatile = interceptor.volatiles[index]!;
+    const flag = volatile.interceptMoveFlag;
+    if (
+      flag === undefined ||
+      !current.move.flags.some((entry) => entry === flag)
+    ) {
+      return false;
+    }
+    interceptor.volatiles.splice(index, 1);
+    this.emit({
+      kind: 'move-blocked',
+      side: current.side,
+      reason: 'snatch',
+      moveId: current.move.id,
+      message: `${this.nameOf(interceptor)} snatched ${this.nameOf(this.active(current.side))}'s ${current.move.name}!`,
+    });
+    if (this.calledMoveDepth === 0) {
+      this.active(current.side).moveFailedThisTurn = true;
+    }
+    this.currentMove = null;
+    this.moveCalledBySnatch = true;
+    try {
+      this.executeCalledMove(interceptorSide, current.move.id);
+    } finally {
+      this.moveCalledBySnatch = false;
+    }
+    this.currentMove = null;
+    return true;
+  }
+
   private substituteOn(side: BattleSideId): VolatileCondition | undefined {
     return this.active(side).volatiles.find(
       (volatile) => volatile.id === 'substitute',
@@ -2272,10 +2326,14 @@ class BattleEngine {
     this.runCurrentMoveHandler('move-start', moveStartEvent);
 
     if (flags.preventMove) {
+      if (options.called !== true) active.moveFailedThisTurn = true;
       this.currentMove = null;
       return;
     }
-    if (!this.checkCanAct(active, side, move)) {
+    // Called moves (Sleep Talk, Snatch, ...) do not re-run the BeforeMove
+    // checks; Showdown's useMove path is already inside the outer move.
+    if (options.called !== true && !this.checkCanAct(active, side, move)) {
+      active.moveFailedThisTurn = true;
       this.currentMove = null;
       return;
     }
@@ -2283,6 +2341,7 @@ class BattleEngine {
       this.state.field.gravityTurns > 0 &&
       move.flags.includes('gravity')
     ) {
+      if (options.called !== true) active.moveFailedThisTurn = true;
       this.emit({
         kind: 'move-blocked',
         side,
@@ -2307,7 +2366,11 @@ class BattleEngine {
         maxPp: moveSlot.maxPp,
       });
     }
+    // Snatch intercepts moves flagged "snatch" after the attempted move's PP
+    // is spent, then the snatcher uses the move itself.
+    if (this.tryInterceptMove(current)) return;
     if (modifiers.fail) {
+      current.flags.failed = true;
       this.emit({
         kind: 'move-failed',
         side,
@@ -2382,6 +2445,7 @@ class BattleEngine {
     current.hit = true;
     if (this.moveBlockedBySubstitute(move, targetSide)) {
       if (move.category === 'status') {
+        current.flags.failed = true;
         this.emit({
           kind: 'move-failed',
           side,
@@ -2404,6 +2468,7 @@ class BattleEngine {
           side,
           move.id,
         );
+        current.flags.failed = true;
         this.emit({
           kind: 'move-failed',
           side,
@@ -2421,6 +2486,7 @@ class BattleEngine {
           side,
           move.id,
         );
+        current.flags.failed = true;
         this.emit({
           kind: 'move-failed',
           side,
@@ -2497,7 +2563,7 @@ class BattleEngine {
           moveId: move.id,
           message: `${name} is fast asleep.`,
         });
-        return false;
+        if (this.currentMove?.flags.sleepUsable !== true) return false;
       }
     } else if (attacker.status === 'par') {
       if (this.rng.nextInt(100) < PARALYSIS_SKIP_CHANCE) {
@@ -3126,6 +3192,7 @@ class BattleEngine {
           sourceSide: side,
         });
         if (!applied) {
+          current.flags.failed = true;
           this.emit({
             kind: 'move-failed',
             side,
@@ -3150,6 +3217,7 @@ class BattleEngine {
           ),
         );
         if (this.healCombatant(side, healed, { source: 'move' }) === 0) {
+          current.flags.failed = true;
           this.emit({
             kind: 'move-failed',
             side,
@@ -3161,6 +3229,7 @@ class BattleEngine {
       }
       case 'weather': {
         if (this.state.field.weather?.kind === effect.weather) {
+          current.flags.failed = true;
           this.emit({
             kind: 'move-failed',
             side,
@@ -3174,6 +3243,7 @@ class BattleEngine {
       }
       case 'terrain': {
         if (this.state.field.terrain?.kind === effect.terrain) {
+          current.flags.failed = true;
           this.emit({
             kind: 'move-failed',
             side,
@@ -3187,6 +3257,7 @@ class BattleEngine {
       }
       case 'hazard': {
         if (!this.addHazardToSide(otherSide(side), effect.hazard)) {
+          current.flags.failed = true;
           this.emit({
             kind: 'move-failed',
             side,
@@ -3198,6 +3269,7 @@ class BattleEngine {
       }
       case 'screen': {
         if (!this.addScreenToSide(side, effect.screen, DEFAULT_SCREEN_TURNS)) {
+          current.flags.failed = true;
           this.emit({
             kind: 'move-failed',
             side,
@@ -3218,6 +3290,7 @@ class BattleEngine {
         ) {
           current.flags.forceTargetSwitch = true;
         } else {
+          current.flags.failed = true;
           this.emit({
             kind: 'move-failed',
             side,
@@ -3228,6 +3301,7 @@ class BattleEngine {
         return;
       }
       default: {
+        current.flags.failed = true;
         this.emit({
           kind: 'move-failed',
           side,
@@ -3331,6 +3405,10 @@ class BattleEngine {
   }
 
   private finishMove(current: ActiveMoveContext): void {
+    if (this.calledMoveDepth === 0) {
+      this.active(current.side).moveFailedThisTurn =
+        current.flags.failed || !current.hit || current.modifiers.fail;
+    }
     const endEvent: BattleHookEvent = {
       hook: 'move-end',
       side: current.side,
