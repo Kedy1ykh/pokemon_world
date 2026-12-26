@@ -165,6 +165,10 @@ export interface Combatant {
   oncePerBattleAbilityIds: string[];
   /** Move actions taken since this combatant last switched in. */
   moveActions: number;
+  /** True when the move this combatant used during this turn failed. */
+  moveFailedThisTurn: boolean;
+  /** True when this combatant's move on the previous turn failed. */
+  lastMoveFailed: boolean;
   /** Multi-turn move this combatant is locked into, if any. */
   lockedMove: { moveId: string; turnsRemaining: number } | null;
   fainted: boolean;

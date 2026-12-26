@@ -312,6 +312,8 @@ function buildCombatant(
     consumedItemIds: [],
     oncePerBattleAbilityIds: [],
     moveActions: 0,
+    moveFailedThisTurn: false,
+    lastMoveFailed: false,
     lockedMove: null,
     fainted,
     weightKg: facts.weightKg,
@@ -1280,6 +1282,8 @@ class BattleEngine {
         combatant.statsRaisedThisTurn = false;
         combatant.newlySwitched = false;
         combatant.damageTakenThisTurn = null;
+        combatant.lastMoveFailed = combatant.moveFailedThisTurn;
+        combatant.moveFailedThisTurn = false;
       }
     }
     const entries: TurnOrderEntry[] = [];
@@ -1969,6 +1973,8 @@ class BattleEngine {
     old.lastMoveId = null;
     old.usedMoveIds = [];
     old.moveActions = 0;
+    old.moveFailedThisTurn = false;
+    old.lastMoveFailed = false;
     old.hurtThisTurn = false;
     old.statsRaisedThisTurn = false;
     old.newlySwitched = false;
@@ -1981,6 +1987,8 @@ class BattleEngine {
     incoming.lastMoveId = null;
     incoming.usedMoveIds = [];
     incoming.moveActions = 0;
+    incoming.moveFailedThisTurn = false;
+    incoming.lastMoveFailed = false;
     incoming.hurtThisTurn = false;
     incoming.statsRaisedThisTurn = false;
     incoming.newlySwitched = true;
@@ -2266,10 +2274,12 @@ class BattleEngine {
     this.runCurrentMoveHandler('move-start', moveStartEvent);
 
     if (flags.preventMove) {
+      if (options.called !== true) active.moveFailedThisTurn = true;
       this.currentMove = null;
       return;
     }
     if (!this.checkCanAct(active, side, move)) {
+      if (options.called !== true) active.moveFailedThisTurn = true;
       this.currentMove = null;
       return;
     }
@@ -2277,6 +2287,7 @@ class BattleEngine {
       this.state.field.gravityTurns > 0 &&
       move.flags.includes('gravity')
     ) {
+      if (options.called !== true) active.moveFailedThisTurn = true;
       this.emit({
         kind: 'move-blocked',
         side,
@@ -2302,6 +2313,7 @@ class BattleEngine {
       });
     }
     if (modifiers.fail) {
+      current.flags.failed = true;
       this.emit({
         kind: 'move-failed',
         side,
@@ -2376,6 +2388,7 @@ class BattleEngine {
     current.hit = true;
     if (this.moveBlockedBySubstitute(move, targetSide)) {
       if (move.category === 'status') {
+        current.flags.failed = true;
         this.emit({
           kind: 'move-failed',
           side,
@@ -2398,6 +2411,7 @@ class BattleEngine {
           side,
           move.id,
         );
+        current.flags.failed = true;
         this.emit({
           kind: 'move-failed',
           side,
@@ -2415,6 +2429,7 @@ class BattleEngine {
           side,
           move.id,
         );
+        current.flags.failed = true;
         this.emit({
           kind: 'move-failed',
           side,
@@ -2674,6 +2689,34 @@ class BattleEngine {
       defenderEvent,
       { ability: !this.shouldSuppressAbility(current.targetSide) },
     );
+    // A bespoke move may need to override the target's ability/item immunity
+    // itself (Thousand Arrows ignores Levitate and Air Balloon). The move's
+    // own hook runs after the target's so it can clear that immunity.
+    const moveHandlerEvent: MoveImmunityHookEvent = {
+      hook: 'move-immunity',
+      side: current.side,
+      targetSide: current.targetSide,
+      move: current.move,
+      current,
+      flags: current.flags,
+      immune: defenderEvent.immune,
+      silent: defenderEvent.silent,
+      ...(defenderEvent.miss === undefined
+        ? {}
+        : { miss: defenderEvent.miss }),
+      ...(defenderEvent.message === undefined
+        ? {}
+        : { message: defenderEvent.message }),
+    };
+    this.runCurrentMoveHandler('move-immunity', moveHandlerEvent);
+    defenderEvent.immune = moveHandlerEvent.immune;
+    defenderEvent.silent = moveHandlerEvent.silent;
+    if (moveHandlerEvent.miss !== undefined) {
+      defenderEvent.miss = moveHandlerEvent.miss;
+    }
+    if (moveHandlerEvent.message !== undefined) {
+      defenderEvent.message = moveHandlerEvent.message;
+    }
     return defenderEvent;
   }
 
@@ -3117,6 +3160,7 @@ class BattleEngine {
           sourceSide: side,
         });
         if (!applied) {
+          current.flags.failed = true;
           this.emit({
             kind: 'move-failed',
             side,
@@ -3128,9 +3172,17 @@ class BattleEngine {
       }
       case 'stat-stage': {
         const targetForStage = moveTargetsSelf(move) ? side : targetSide;
+        const target = this.active(targetForStage);
+        const before = { ...target.statStages };
         this.changeStagesOn(targetForStage, effect.boosts, {
           sourceSide: side,
         });
+        const changed = BATTLE_STAT_KEYS.some(
+          (stat) =>
+            effect.boosts[stat] !== undefined &&
+            target.statStages[stat] !== before[stat],
+        );
+        if (!changed) current.flags.failed = true;
         return;
       }
       case 'heal': {
@@ -3141,6 +3193,7 @@ class BattleEngine {
           ),
         );
         if (this.healCombatant(side, healed, { source: 'move' }) === 0) {
+          current.flags.failed = true;
           this.emit({
             kind: 'move-failed',
             side,
@@ -3152,6 +3205,7 @@ class BattleEngine {
       }
       case 'weather': {
         if (this.state.field.weather?.kind === effect.weather) {
+          current.flags.failed = true;
           this.emit({
             kind: 'move-failed',
             side,
@@ -3165,6 +3219,7 @@ class BattleEngine {
       }
       case 'terrain': {
         if (this.state.field.terrain?.kind === effect.terrain) {
+          current.flags.failed = true;
           this.emit({
             kind: 'move-failed',
             side,
@@ -3178,6 +3233,7 @@ class BattleEngine {
       }
       case 'hazard': {
         if (!this.addHazardToSide(otherSide(side), effect.hazard)) {
+          current.flags.failed = true;
           this.emit({
             kind: 'move-failed',
             side,
@@ -3189,6 +3245,7 @@ class BattleEngine {
       }
       case 'screen': {
         if (!this.addScreenToSide(side, effect.screen, DEFAULT_SCREEN_TURNS)) {
+          current.flags.failed = true;
           this.emit({
             kind: 'move-failed',
             side,
@@ -3209,6 +3266,7 @@ class BattleEngine {
         ) {
           current.flags.forceTargetSwitch = true;
         } else {
+          current.flags.failed = true;
           this.emit({
             kind: 'move-failed',
             side,
@@ -3219,6 +3277,7 @@ class BattleEngine {
         return;
       }
       default: {
+        current.flags.failed = true;
         this.emit({
           kind: 'move-failed',
           side,
@@ -3322,6 +3381,10 @@ class BattleEngine {
   }
 
   private finishMove(current: ActiveMoveContext): void {
+    if (this.calledMoveDepth === 0) {
+      this.active(current.side).moveFailedThisTurn =
+        current.flags.failed || !current.hit || current.modifiers.fail;
+    }
     const endEvent: BattleHookEvent = {
       hook: 'move-end',
       side: current.side,

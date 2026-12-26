@@ -442,9 +442,16 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
         const active = ctx.active(ctx.side);
         active.volatiles = active.volatiles.filter(
           (volatile) =>
-            !['attract', 'disable', 'encore', 'foresight', 'trapped'].includes(
-              volatile.id,
-            ),
+            ![
+              'attract',
+              'disable',
+              'encore',
+              'foresight',
+              'smack-down',
+              'syrup-bomb',
+              'torment',
+              'trapped',
+            ].includes(volatile.id),
         );
         ctx.requestSelfSwitch(ctx.side, { transfer: true });
       },
