@@ -142,7 +142,7 @@ function hasTailwind(context: BattleHandlerContext): boolean {
 }
 
 function isTraceableAbility(abilityId: string): boolean {
-  if (abilityId === 'no-ability') return false;
+  if (abilityId === 'no-ability' || abilityId === 'noability') return false;
   if (UNTRACEABLE_ABILITY_IDS.has(abilityId)) return false;
   if (CANNOT_BE_SUPPRESSED_ABILITY_IDS.has(abilityId)) return false;
   return true;
