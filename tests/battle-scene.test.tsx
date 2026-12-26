@@ -127,5 +127,12 @@ describe('Phaser HEADLESS battle scene', () => {
       ballVisible: false,
       reducedMotion: false,
     });
+
+    activeScene.applyState(sceneState({ opponentSpriteInDom: true }));
+    expect(activeScene.getSnapshot()).toMatchObject({
+      playerFormKey: 'species-a',
+      opponentFormKey: 'species-b',
+      renderedSprites: 1,
+    });
   });
 });

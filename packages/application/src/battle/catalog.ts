@@ -17,6 +17,8 @@ export interface BattleCatalog {
   readonly sprites: Readonly<Record<string, string>>;
   /** `battle-back:<formKey>` with the static-front/placeholder fallback. */
   readonly backSprites: Readonly<Record<string, string>>;
+  /** `battle-animated:<formKey>` only where an animated front exists. */
+  readonly animatedSprites: Readonly<Record<string, string>>;
   /** Ball item id to its `ui:ball-*` sprite URL. */
   readonly ballSprites: Readonly<Record<string, string>>;
   readonly backdropUrl: string | null;
@@ -32,9 +34,10 @@ export async function loadBattleCatalog(
   session: ContentSession,
   options: LoadBattleCatalogOptions,
 ): Promise<BattleCatalog> {
-  const [forms, items] = await Promise.all([
+  const [forms, items, assets] = await Promise.all([
     session.listForms(),
     session.listItems(),
+    session.listAssets(),
   ]);
   const resolve = async (ids: readonly string[]): Promise<string | null> => {
     for (const id of ids) {
@@ -68,6 +71,13 @@ export async function loadBattleCatalog(
     ]);
     if (backUrl !== null) backSprites[form.key] = backUrl;
   }
+  const animatedSprites: Record<string, string> = {};
+  for (const asset of assets) {
+    if (asset.placeholder || !asset.id.startsWith('battle-animated:')) continue;
+    const formKey = asset.id.slice('battle-animated:'.length);
+    if (formKey.length === 0) continue;
+    animatedSprites[formKey] = options.resolveAssetUrl(asset.file);
+  }
   const ballSprites: Record<string, string> = {};
   const balls: readonly ItemRecord[] = items.filter(
     (item) => item.ball !== undefined,
@@ -91,6 +101,7 @@ export async function loadBattleCatalog(
     contentVersion: session.contentVersion,
     sprites,
     backSprites,
+    animatedSprites,
     ballSprites,
     backdropUrl,
     typeBadges,

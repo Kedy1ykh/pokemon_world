@@ -93,6 +93,7 @@ describe('move archetype coverage', () => {
       expect(catalog.backSprites[form.key]).toBeDefined();
     }
     expect(catalog.backSprites.pidgey).not.toBe(catalog.sprites.pidgey);
+    expect(catalog.animatedSprites.pidgey).toMatch(/\.gif$/);
   });
 
   it('resolves every canonical move to exactly one of the 16 shared archetypes', async () => {

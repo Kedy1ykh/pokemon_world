@@ -25,6 +25,8 @@ export interface BattleSceneState {
     readonly visible: boolean;
   } | null;
   readonly reducedMotion: boolean;
+  /** The UI renders the opponent front (animated/static); skip its Phaser copy. */
+  readonly opponentSpriteInDom?: boolean;
 }
 
 export interface BattleSceneSnapshot {
@@ -85,7 +87,9 @@ export class BattleScene extends Scene {
     );
     this.ensureTexture(
       textureKey('battle', state.opponent?.formKey ?? ''),
-      state.opponent?.spriteUrl ?? null,
+      state.opponentSpriteInDom === true
+        ? null
+        : (state.opponent?.spriteUrl ?? null),
       () => this.redraw(),
     );
     this.ensureTexture(
@@ -180,7 +184,9 @@ export class BattleScene extends Scene {
       this.drawn.push(token);
       this.renderedSprites += 1;
     };
-    drawCombatant(state.opponent, 0.72, 0.35, PLACEHOLDER_OPPONENT, 'battle');
+    if (state.opponentSpriteInDom !== true) {
+      drawCombatant(state.opponent, 0.72, 0.35, PLACEHOLDER_OPPONENT, 'battle');
+    }
     drawCombatant(state.player, 0.28, 0.62, PLACEHOLDER_PLAYER, 'battle-back');
 
     if (state.ball?.visible === true) {

@@ -169,9 +169,9 @@ hold private gameplay state or expose a hidden acceptance action.
   86 shiny-front and 86 shiny-back), 85 T2 PMD SpriteCollab overworld Idle
   sheets with Trumbeak on the documented placeholder, and the OFL Silkscreen
   font are recorded in the manifest. AI authorship is disclosed on the generated
-  entries. The game currently consumes battle/dex and back sprites, the shared
-  backdrop, ball sprites and type/status badges; the T0 UI/environment, T2
-  overworld and T1 animated/shiny slots remain manifest-only.
+  entries. The game currently consumes battle/dex, back and animated front
+  sprites, the shared backdrop, ball sprites and type/status badges; the T0
+  UI/environment, T2 overworld and T1 shiny slots remain manifest-only.
 - **#86 (M1-H2) first-build audio pack — complete:** the 86 TPC cry primaries,
   both CC0 ambience beds, the AI-generated 5 loops, 2 stingers and 16 signature
   SFX, and the 86 synthesized cry fallbacks are final and vendored. The

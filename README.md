@@ -29,12 +29,13 @@ The final pack includes AI-generated T0 art, music, stingers, signature SFX and
 variants; TPC cries; two CC0 ambience beds; and the OFL font. AI authorship is
 disclosed in the manifest and generated credits (see
 [`content/assets/licenses/README.md`](content/assets/licenses/README.md)).
-The code/content gate and the production Chromium smoke are green. Code review
-found that the runtime still uses only the battle/dex and back sprites,
-backdrop, ball and badge art; the T0 UI/environment, T2 overworld and T1
-animated/shiny assets are manifest-only. #85 remains open for that art runtime
-integration. The authoring-velocity checkpoint (#87) is also still outstanding,
-so M1 is not closed until both land.
+The code/content gate and the production Chromium smoke are green. The runtime
+uses battle/dex, back and animated front sprites, the backdrop, ball and badge
+art; the opponent front uses the animated T1 slot with a static/reduced-motion
+fallback. The review's remaining runtime gap is the T0 UI/environment, T2
+overworld and T1 shiny assets, which are still manifest-only. #85 remains open
+for that art runtime integration. The authoring-velocity checkpoint (#87) is
+also still outstanding, so M1 is not closed until both land.
 
 ## The slice at a glance
 

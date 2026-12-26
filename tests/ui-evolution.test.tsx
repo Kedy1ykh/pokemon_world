@@ -34,6 +34,11 @@ const assets: BattleCatalog = {
     'species-b': 'b-back.png',
     'species-c': 'c-back.png',
   },
+  animatedSprites: {
+    'species-a': 'a-animated.gif',
+    'species-b': 'b-animated.gif',
+    'species-c': 'c-animated.gif',
+  },
   ballSprites: {},
   backdropUrl: null,
   typeBadges: {},

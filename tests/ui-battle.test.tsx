@@ -61,8 +61,13 @@ const snapshot = gameSnapshot({
 });
 const assets: BattleCatalog = {
   contentVersion: 'test',
-  sprites: { 'species-a': 'a.png', 'species-g': 'g.png' },
-  backSprites: { 'species-a': 'a-back.png', 'species-g': 'g-back.png' },
+  sprites: { 'species-a': 'a.png', 'species-b': 'b.png', 'species-g': 'g.png' },
+  backSprites: {
+    'species-a': 'a-back.png',
+    'species-b': 'b-back.png',
+    'species-g': 'g-back.png',
+  },
+  animatedSprites: { 'species-b': 'b-animated.gif' },
   ballSprites: { 'poke-ball': 'ball.png' },
   backdropUrl: 'backdrop.png',
   typeBadges: { normal: 'type.png' },
@@ -200,6 +205,46 @@ afterEach(() => {
 });
 
 describe('battle command UI', () => {
+  it('renders the opponent front from the animated slot with a static fallback', () => {
+    const { container } = renderBattle(runtimeFor(battleState()));
+    expect(
+      container
+        .querySelector('[data-battle-opponent-art-animated="true"]')
+        ?.getAttribute('src'),
+    ).toBe('b-animated.gif');
+    expect(
+      container
+        .querySelector('[data-battle-opponent-art-fallback="true"]')
+        ?.getAttribute('src'),
+    ).toBe('b.png');
+    expect(
+      container.querySelector('.pw-battle-token--opponent'),
+    ).toBeNull();
+  });
+
+  it('keeps the static opponent front under the reduced-motion setting', () => {
+    const base = appState(runtimeFor(battleState()));
+    const { container } = renderBattle(runtimeFor(battleState()), {
+      overrides: {
+        deviceSettings: {
+          ...base.deviceSettings,
+          dialogue: {
+            ...base.deviceSettings.dialogue,
+            reducedMotion: true,
+          },
+        },
+      },
+    });
+    expect(
+      container.querySelector('[data-battle-opponent-art-animated="true"]'),
+    ).toBeNull();
+    expect(
+      container
+        .querySelector('[data-battle-opponent-art-fallback="true"]')
+        ?.getAttribute('src'),
+    ).toBe('b.png');
+  });
+
   it('renders the 2x2 command panel, focuses Fight, and navigates with the keyboard', () => {
     const { dispatch } = renderBattle(runtimeFor(battleState()));
     const fight = screen.getByRole('button', {

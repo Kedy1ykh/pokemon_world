@@ -45,6 +45,63 @@ export interface BattleViewProps {
   readonly audio?: AudioService;
 }
 
+interface BattleOpponentArtProps {
+  readonly staticUrl: string | null;
+  readonly animatedUrl: string | null;
+  readonly fainted: boolean;
+  readonly reducedMotion: boolean;
+}
+
+/**
+ * The opponent front is animated (T1 Gen 5) when the manifest carries it and
+ * the player asked for motion. A static front sits underneath until the GIF
+ * loads, and remains the fallback if the animated file cannot load.
+ */
+function BattleOpponentArt({
+  staticUrl,
+  animatedUrl,
+  fainted,
+  reducedMotion,
+}: BattleOpponentArtProps): ReactElement | null {
+  const [animatedLoaded, setAnimatedLoaded] = useState(false);
+  const [animatedFailed, setAnimatedFailed] = useState(false);
+  const showAnimated =
+    !reducedMotion && animatedUrl !== null && !animatedFailed;
+  if (staticUrl === null && !showAnimated) return null;
+  return (
+    <div
+      className="pw-battle-opponent-art"
+      data-battle-opponent-art="true"
+      data-fainted={fainted ? 'true' : 'false'}
+      aria-hidden="true"
+    >
+      {staticUrl !== null && (!showAnimated || !animatedLoaded) && (
+        <img
+          className="pw-battle-opponent-art-image"
+          data-battle-opponent-art-fallback="true"
+          src={staticUrl}
+          alt=""
+          aria-hidden="true"
+        />
+      )}
+      {showAnimated && (
+        <img
+          className="pw-battle-opponent-art-image pw-battle-opponent-art-image--animated"
+          data-battle-opponent-art-animated="true"
+          src={animatedUrl}
+          alt=""
+          aria-hidden="true"
+          onLoad={() => setAnimatedLoaded(true)}
+          onError={() => {
+            setAnimatedFailed(true);
+            setAnimatedLoaded(false);
+          }}
+        />
+      )}
+    </div>
+  );
+}
+
 type BattleMode = 'commands' | 'moves' | 'bag' | 'bag-target' | 'party';
 
 const TEXT_SPEED_MS: Readonly<Record<DialogueTextSpeed, number>> = {
@@ -422,6 +479,15 @@ function BattleSession({
   }, [beats, index]);
   const player = activeOf(battle.state, 'player');
   const opponent = activeOf(battle.state, 'opponent');
+  const opponentStaticUrl =
+    opponent === null ? null : (assets?.sprites[opponent.formKey] ?? null);
+  const opponentAnimatedUrl =
+    opponent === null || settings.reducedMotion
+      ? null
+      : (assets?.animatedSprites[opponent.formKey] ?? null);
+  const opponentArtInDom =
+    opponent !== null &&
+    (opponentStaticUrl !== null || opponentAnimatedUrl !== null);
   const done = index >= beats.length;
   const pendingMoveLearn = battle.reward?.pendingMoveLearn ?? null;
   const presentationComplete = done && !paused;
@@ -698,8 +764,18 @@ function BattleSession({
               visible: ballVisible,
             },
       reducedMotion: settings.reducedMotion,
+      opponentSpriteInDom: opponentArtInDom,
     };
-  }, [battle.state, assets, game, beat, beats, index, settings.reducedMotion]);
+  }, [
+    battle.state,
+    assets,
+    game,
+    beat,
+    beats,
+    index,
+    settings.reducedMotion,
+    opponentArtInDom,
+  ]);
   sceneStateRef.current = sceneState;
 
   useEffect(() => {
@@ -850,12 +926,14 @@ function BattleSession({
                 />
               )}
             {opponent !== null && (
-              <div
-                className="pw-battle-token pw-battle-token--opponent"
-                aria-hidden="true"
-              >
-                {opponent.formKey}
-              </div>
+              opponentArtInDom ? null : (
+                <div
+                  className="pw-battle-token pw-battle-token--opponent"
+                  aria-hidden="true"
+                >
+                  {opponent.formKey}
+                </div>
+              )
             )}
             {player !== null && (
               <div
@@ -877,6 +955,15 @@ function BattleSession({
                 />
               )}
           </div>
+        )}
+        {opponent !== null && opponentArtInDom && (
+          <BattleOpponentArt
+            key={`${opponent.formKey}:${opponentAnimatedUrl ?? opponentStaticUrl ?? ''}`}
+            staticUrl={opponentStaticUrl}
+            animatedUrl={opponentAnimatedUrl}
+            fainted={opponent.fainted}
+            reducedMotion={settings.reducedMotion}
+          />
         )}
         <div
           className="pw-battle-fx"
