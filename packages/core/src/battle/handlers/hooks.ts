@@ -12,6 +12,7 @@ import type {
   BattleStatusId,
   Combatant,
   DamageSource,
+  HealSource,
   VolatileCondition,
 } from '../types';
 import type {
@@ -39,6 +40,7 @@ export const BATTLE_HOOK_NAMES = [
   'before-damage',
   'after-damage',
   'check-status',
+  'check-heal',
   'after-status',
   'check-volatile',
   'stat-stage',
@@ -71,6 +73,8 @@ export interface MoveModifiers {
   critStage: number;
   ignoreAccuracy: boolean;
   ignoreTypeImmunity: boolean;
+  /** Bypass Substitute and the target-side blocking that comes with it. */
+  ignoreSubstitute: boolean;
   /** Status moves ignore type immunity by default; set to respect it. */
   respectTypeImmunity: boolean;
   /** Override which defensive stat the damage formula reads. */
@@ -321,6 +325,19 @@ export interface AfterStatusHookEvent {
   readonly target: Combatant;
 }
 
+/**
+ * Target-side gate on HP recovery. Heal Block and similar effects block all
+ * healing for the active combatant while they last.
+ */
+export interface CheckHealHookEvent {
+  readonly hook: 'check-heal';
+  readonly side: BattleSideId;
+  readonly target: Combatant;
+  readonly amount: number;
+  readonly source: HealSource;
+  blocked: boolean;
+}
+
 export interface CheckVolatileHookEvent {
   readonly hook: 'check-volatile';
   readonly side: BattleSideId;
@@ -529,6 +546,7 @@ export type BattleHookEvent =
   | BeforeDamageHookEvent
   | AfterDamageHookEvent
   | CheckStatusHookEvent
+  | CheckHealHookEvent
   | AfterStatusHookEvent
   | CheckVolatileHookEvent
   | StatStageHookEvent

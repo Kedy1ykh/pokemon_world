@@ -156,6 +156,8 @@ export interface Combatant {
   consumedItemIds: string[];
   /** Move actions taken since this combatant last switched in. */
   moveActions: number;
+  /** Times this combatant has been damaged by an opposing damaging move. */
+  timesAttacked: number;
   /** Multi-turn move this combatant is locked into, if any. */
   lockedMove: { moveId: string; turnsRemaining: number } | null;
   fainted: boolean;

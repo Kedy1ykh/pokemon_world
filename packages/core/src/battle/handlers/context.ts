@@ -190,6 +190,12 @@ export interface BattleHandlerContext {
   activateAbility(side: BattleSideId, message: string): void;
   activateItem(side: BattleSideId, message: string): void;
   grounded(side: BattleSideId): boolean;
+  /**
+   * Rolls the current move's accuracy again through the engine's normal
+   * accuracy pipeline. Multi-accuracy moves (Population Bomb) use it for
+   * every hit after the first.
+   */
+  rollAccuracy(): boolean;
   typeEffectiveness(moveType: TypeId, targetSide: BattleSideId): number;
   effectiveSpeed(side: BattleSideId): number;
 }
