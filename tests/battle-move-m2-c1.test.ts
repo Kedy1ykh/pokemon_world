@@ -348,6 +348,22 @@ describe('batch move-c1: self stat changes, fixed damage, and protection', () =>
     expect(damageEvents(low, 'opponent', 'natures-madness')[0]!.amount).toBe(1);
   });
 
+  it('pain split averages both combatants HP', () => {
+    const state = start({
+      playerMoves: ['pain-split'],
+      opponentSpecies: 'test-water',
+      playerExtra: { currentHp: 10 },
+    });
+    const targetStart = activeOf(state, 'opponent').hp;
+    const average = Math.floor((10 + targetStart) / 2);
+    const result = takeTurn(state, 'pain-split');
+    expect(activeOf(result.state, 'player').hp).toBe(average);
+    expect(activeOf(result.state, 'opponent').hp).toBe(average);
+    expect(damageEvents(result, 'opponent', 'pain-split')[0]!.amount).toBe(
+      targetStart - average,
+    );
+  });
+
   it('mist blocks opposing stat drops but not the user side own self drops', () => {
     const state = start({
       playerMoves: ['mist', 'overheat'],
