@@ -383,6 +383,7 @@ function createInitialState(
     field: {
       weather: null,
       terrain: null,
+      fieldEffects: [],
       trickRoomTurns: 0,
     },
     turn: 0,
@@ -653,6 +654,27 @@ class BattleEngine {
     );
   }
 
+  /**
+   * Runs a field-wide pseudo-weather handler (Mud Sport, Ion Deluge, ...).
+   * The handler receives the attacking side so its context matches the move
+   * whose modifiers or damage it is adjusting.
+   */
+  private runFieldEffectHooks(
+    hook: BattleHookName,
+    event: BattleHookEvent,
+    side: BattleSideId,
+  ): void {
+    for (const effect of [...this.state.field.fieldEffects]) {
+      this.runHandler(
+        side,
+        effect.handlerKind ?? 'move',
+        effect.handlerId,
+        hook,
+        event,
+      );
+    }
+  }
+
   private runBallHandler(
     ballHandlerId: string,
     hook: BattleHookName,
@@ -700,6 +722,10 @@ class BattleEngine {
       useMove: (moveId) => this.executeCalledMove(side, moveId),
       applyDamage: (target, amount, options) =>
         this.damageCombatant(target, amount, options),
+      faint: (target) => {
+        const combatant = this.active(target);
+        if (isCombatantUsable(combatant)) this.handleFaint(target, combatant);
+      },
       applyHeal: (target, amount, options) =>
         this.targetEffectsBlocked(target)
           ? 0
@@ -1528,6 +1554,32 @@ class BattleEngine {
         this.emitMessage('The twisted dimensions returned to normal!');
       }
     }
+    for (const effect of [...this.state.field.fieldEffects]) {
+      effect.turnsRemaining -= 1;
+      if (effect.turnsRemaining > 0) continue;
+      const index = this.state.field.fieldEffects.indexOf(effect);
+      if (index >= 0) this.state.field.fieldEffects.splice(index, 1);
+      const side = effect.sourceSide ?? 'player';
+      const event: BattleHookEvent = {
+        hook: 'side-effect-end',
+        side,
+        effectId: effect.id,
+        handlerId: effect.handlerId,
+        ...(effect.sourceSide === undefined
+          ? {}
+          : { sourceSide: effect.sourceSide }),
+        ...(effect.sourceInstanceId === undefined
+          ? {}
+          : { sourceInstanceId: effect.sourceInstanceId }),
+      };
+      this.runHandler(
+        side,
+        effect.handlerKind ?? 'move',
+        effect.handlerId,
+        'side-effect-end',
+        event,
+      );
+    }
     for (const side of ['player', 'opponent'] as const) {
       const sideState = this.side(side);
       for (const effect of [...sideState.effects]) {
@@ -2119,6 +2171,7 @@ class BattleEngine {
       sideEffects: false,
     });
     this.runCurrentMoveHandler('move-start', moveStartEvent);
+    this.runFieldEffectHooks('move-start', moveStartEvent, side);
 
     if (flags.preventMove) {
       this.currentMove = null;
@@ -2149,6 +2202,7 @@ class BattleEngine {
         moveId: move.id,
         message: modifiers.failMessage ?? FAIL_MESSAGE,
       });
+      flags.selfDestruct = false;
       this.finishMove(current);
       return;
     }
@@ -2704,6 +2758,7 @@ class BattleEngine {
       { ability: !this.shouldSuppressAbility(current.targetSide) },
     );
     this.runCurrentMoveHandler('modify-damage', attackerDamage);
+    this.runFieldEffectHooks('modify-damage', attackerDamage, current.side);
 
     if (damageState.typeEffectiveness <= 0) {
       return {
@@ -3190,6 +3245,13 @@ class BattleEngine {
       }
     }
     const flags = current.flags;
+    if (flags.selfDestruct) {
+      // Self-destructing moves faint the user once the move has resolved.
+      // Deferring until here keeps the user's stat stages and crit stage
+      // during damage, while a miss, immunity, or protection still costs HP.
+      const user = this.active(current.side);
+      if (isCombatantUsable(user)) this.handleFaint(current.side, user);
+    }
     const canSwitch =
       this.bothSidesUsable() &&
       this.state.phase === 'active' &&

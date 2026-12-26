@@ -103,6 +103,8 @@ export interface MoveExecutionFlags {
   continued: boolean;
   /** A move-start hook blocked the move before PP was spent. */
   preventMove: boolean;
+  /** The move faints its user once it has resolved, even on a miss/immunity. */
+  selfDestruct: boolean;
   /** Skip the accuracy/immunity gate (two-turn charge setup). */
   skipImmunity: boolean;
   /** Suppress secondary effects (Sheer Force and similar). */
@@ -122,6 +124,7 @@ export function createMoveExecutionFlags(): MoveExecutionFlags {
     forceTargetSwitch: false,
     continued: false,
     preventMove: false,
+    selfDestruct: false,
     skipImmunity: false,
     suppressSecondary: false,
     hasSecondary: false,
