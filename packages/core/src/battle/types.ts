@@ -99,6 +99,17 @@ export interface SideFieldEffect {
   sourceInstanceId?: string;
 }
 
+/** A field-wide pseudo-weather such as Mud Sport or Ion Deluge. */
+export interface BattleFieldEffect {
+  id: string;
+  handlerId: string;
+  /** Handler family that owns the effect; move handlers when omitted. */
+  handlerKind?: HandlerKind;
+  turnsRemaining: number;
+  sourceSide?: BattleSideId;
+  sourceInstanceId?: string;
+}
+
 export interface CombatantDisplay {
   speciesId?: string;
   formKey?: string;
@@ -208,6 +219,8 @@ export interface BattleTerrainState {
 export interface BattleFieldState {
   weather: BattleWeatherState | null;
   terrain: BattleTerrainState | null;
+  /** Active field-wide effects such as Mud Sport and Ion Deluge. */
+  fieldEffects: BattleFieldEffect[];
   /** Remaining turns of Trick Room; 0 when inactive. */
   trickRoomTurns: number;
   /** Remaining turns of Gravity; 0 when inactive. */

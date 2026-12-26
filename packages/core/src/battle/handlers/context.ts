@@ -101,6 +101,8 @@ export interface BattleHandlerContext {
     amount: number,
     options?: HandlerDamageOptions,
   ): number;
+  /** Directly faints the active combatant on a side (Perish Song, ...). */
+  faint(side: BattleSideId): void;
   applyHeal(
     side: BattleSideId,
     amount: number,
