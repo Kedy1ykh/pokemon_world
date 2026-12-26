@@ -1,5 +1,5 @@
 import type { Effect } from '../content/records/quests';
-import type { SaveSnapshotV1 } from '../save/snapshot';
+import type { SaveSnapshot } from '../save/snapshot';
 import type {
   QuestHandlerImplementation,
   QuestHandlerImplementationRegistry,
@@ -61,7 +61,7 @@ const DIAMOND_STORM_STEPS: readonly TrialStep[] = [
   },
 ];
 
-function hasFlag(snapshot: SaveSnapshotV1, flagId: string): boolean {
+function hasFlag(snapshot: SaveSnapshot, flagId: string): boolean {
   return snapshot.flags.includes(flagId);
 }
 

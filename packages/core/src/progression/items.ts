@@ -5,8 +5,8 @@ import type {
   PokemonStatus,
 } from '../save/records';
 import {
-  saveSnapshotBodyV1Schema,
-  type SaveSnapshotV1,
+  saveSnapshotBodyV2Schema,
+  type SaveSnapshot,
 } from '../save/snapshot';
 import {
   findInstance,
@@ -97,7 +97,7 @@ export type ItemUseFailure =
   | 'move-not-found';
 
 export type ItemUseResult =
-  | { readonly ok: true; readonly snapshot: SaveSnapshotV1 }
+  | { readonly ok: true; readonly snapshot: SaveSnapshot }
   | { readonly ok: false; readonly reason: ItemUseFailure };
 
 export interface ItemUseTarget {
@@ -106,15 +106,15 @@ export interface ItemUseTarget {
 }
 
 function withSnapshot(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   changes: {
-    readonly bag?: SaveSnapshotV1['bag'];
-    readonly party?: SaveSnapshotV1['party'];
-    readonly boxes?: SaveSnapshotV1['boxes'];
+    readonly bag?: SaveSnapshot['bag'];
+    readonly party?: SaveSnapshot['party'];
+    readonly boxes?: SaveSnapshot['boxes'];
   },
-): SaveSnapshotV1 {
+): SaveSnapshot {
   const { checksum: _checksum, ...rest } = snapshot;
-  const body = saveSnapshotBodyV1Schema.parse({ ...rest, ...changes });
+  const body = saveSnapshotBodyV2Schema.parse({ ...rest, ...changes });
   return { ...body, checksum: computeSaveChecksum(body) };
 }
 
@@ -164,9 +164,9 @@ function addToPocket(
 }
 
 function consumeFromBag(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   itemId: string,
-): SaveSnapshotV1 | null {
+): SaveSnapshot | null {
   if (totalInPocket(snapshot.bag.items, itemId) < 1) return null;
   return withSnapshot(snapshot, {
     bag: {
@@ -177,9 +177,9 @@ function consumeFromBag(
 }
 
 function replaceOwnedInstance(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   updated: PokemonInstance,
-): SaveSnapshotV1 {
+): SaveSnapshot {
   const replaced = replaceInstance(snapshot, updated);
   if (!replaced.ok) return snapshot;
   return replaced.snapshot;
@@ -290,7 +290,7 @@ function applyEffect(
  * required only for the single-move PP restore items (Ether/Max Ether).
  */
 export function useItemOnParty(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   itemId: string,
   target: ItemUseTarget,
   content: ProgressionContent,
@@ -323,12 +323,12 @@ export type HeldItemFailure =
   | 'item-not-holdable';
 
 export type HeldItemResult =
-  | { readonly ok: true; readonly snapshot: SaveSnapshotV1 }
+  | { readonly ok: true; readonly snapshot: SaveSnapshot }
   | { readonly ok: false; readonly reason: HeldItemFailure };
 
 /** Give one Bag item to an owned Pokémon that is not already holding one. */
 export function giveHeldItem(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   itemId: string,
   instanceId: string,
 ): HeldItemResult {
@@ -355,7 +355,7 @@ export function giveHeldItem(
 
 /** Take a held item off an owned Pokémon and put it back in the Bag. */
 export function takeHeldItem(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   instanceId: string,
 ): HeldItemResult {
   const instance = findInstance(snapshot, instanceId);
@@ -385,7 +385,7 @@ export type TossFailure =
   | 'invalid-quantity';
 
 export type TossResult =
-  | { readonly ok: true; readonly snapshot: SaveSnapshotV1 }
+  | { readonly ok: true; readonly snapshot: SaveSnapshot }
   | { readonly ok: false; readonly reason: TossFailure };
 
 /**
@@ -393,7 +393,7 @@ export type TossResult =
  * supplies the pocket so the key-item rule is enforced here, not in the UI.
  */
 export function tossBagItem(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   pocket: BagPocketId,
   itemId: string,
   quantity = 1,
@@ -420,11 +420,11 @@ export function tossBagItem(
 
 /** Add a stack to a Bag pocket; used by held-item return and rewards. */
 export function addBagItem(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   pocket: BagPocketId,
   itemId: string,
   quantity = 1,
-): SaveSnapshotV1 {
+): SaveSnapshot {
   if (!Number.isInteger(quantity) || quantity <= 0) return snapshot;
   return withSnapshot(snapshot, {
     bag: {

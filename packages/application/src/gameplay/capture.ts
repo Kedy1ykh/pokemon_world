@@ -1,7 +1,7 @@
 import {
   consumeBall,
   markSpeciesSeen,
-  type SaveSnapshotV1,
+  type SaveSnapshot,
 } from '@pokeworld/core';
 import type { GameplaySaveHost } from './host';
 
@@ -11,7 +11,7 @@ export type CaptureMutationFailure =
   | 'invalid-quantity';
 
 export type CaptureMutationResult =
-  | { readonly ok: true; readonly snapshot: SaveSnapshotV1 }
+  | { readonly ok: true; readonly snapshot: SaveSnapshot }
   | { readonly ok: false; readonly reason: CaptureMutationFailure };
 
 /**

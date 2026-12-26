@@ -65,7 +65,7 @@ describe('save schema version and migrations', () => {
   });
 
   it('refuses a save from a newer schema version', () => {
-    const snapshot = { ...buildSnapshot(), schemaVersion: 2 };
+    const snapshot = { ...buildSnapshot(), schemaVersion: 3 };
     expect(migrateSaveSnapshot(snapshot)).toMatchObject({
       ok: false,
       code: 'SAVE-SCHEMA-NEWER',
@@ -160,7 +160,7 @@ describe('one JSON file per slot', () => {
     expect(envelope).toMatchObject({
       format: SAVE_EXPORT_FORMAT,
       formatVersion: 1,
-      schemaVersion: 1,
+      schemaVersion: 2,
       contentVersion: CONTENT_VERSION,
       exportedAt: EXPORTED_AT,
     });
@@ -178,7 +178,7 @@ describe('one JSON file per slot', () => {
     if (result.ok) {
       expect(result.snapshot).toEqual(snapshot);
       expect(result.migratedFrom).toBeNull();
-      expect(result.originalSchemaVersion).toBe(1);
+      expect(result.originalSchemaVersion).toBe(2);
     }
   });
 
@@ -200,7 +200,7 @@ describe('one JSON file per slot', () => {
   it('rejects an export whose envelope disagrees with its payload', () => {
     const envelope = createSaveExportEnvelope(buildSnapshot(), EXPORTED_AT);
     expect(
-      parseSaveExport({ ...envelope, schemaVersion: 2 }),
+      parseSaveExport({ ...envelope, schemaVersion: 3 }),
     ).toMatchObject({ ok: false, code: 'SAVE-EXPORT-MISMATCH' });
   });
 

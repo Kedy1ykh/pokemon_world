@@ -19,7 +19,7 @@ import {
   validateSaveSnapshot,
   type GameContent,
   type SaveContentFacts,
-  type SaveSnapshotV1,
+  type SaveSnapshot,
 } from '@pokeworld/core';
 import type { MenuCatalog } from '@pokeworld/application';
 import { renderUiApp, type UiHarness } from './support/ui-harness';
@@ -82,7 +82,7 @@ function menuGame(facts: SaveContentFacts): GameContent {
 function baseSnapshot(
   party: readonly ReturnType<typeof gameInstance>[],
   boxed: readonly (readonly ReturnType<typeof gameInstance>[])[],
-): SaveSnapshotV1 {
+): SaveSnapshot {
   const bag = {
     items: [
       { itemId: 'potion', quantity: 3 },

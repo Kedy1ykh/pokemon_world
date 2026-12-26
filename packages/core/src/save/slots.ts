@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { countCaughtSpecies } from './validate';
 import type { LocationState } from './sections';
-import type { SaveSnapshotV1 } from './snapshot';
+import type { SaveSnapshot } from './snapshot';
 
 export const SAVE_SLOT_IDS = ['slot-1', 'slot-2', 'slot-3'] as const;
 export type SaveSlotId = (typeof SAVE_SLOT_IDS)[number];
@@ -32,7 +32,7 @@ export interface SaveSlotSummary {
 }
 
 export function summarizeSaveSnapshot(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
 ): SaveSlotSummary {
   return {
     playerName: snapshot.player.name,

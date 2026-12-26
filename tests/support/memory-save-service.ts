@@ -16,7 +16,7 @@ import {
   summarizeSaveSnapshot,
   type SaveSlotId,
   type SaveSlotStatus,
-  type SaveSnapshotV1,
+  type SaveSnapshot,
   type ValidationIssue,
 } from '@pokeworld/core';
 
@@ -31,11 +31,11 @@ export interface MemorySaveFaults {
 
 export interface StoredSnapshot {
   readonly id: string;
-  readonly snapshot: SaveSnapshotV1;
+  readonly snapshot: SaveSnapshot;
 }
 
 export interface MemorySaveServiceOptions {
-  readonly validate?: (snapshot: SaveSnapshotV1) => readonly ValidationIssue[];
+  readonly validate?: (snapshot: SaveSnapshot) => readonly ValidationIssue[];
   readonly now?: () => string;
 }
 
@@ -65,7 +65,7 @@ export function createMemorySaveService(
   let sequence = 0;
   let settings: DeviceSettings = createDefaultDeviceSettings();
   const now = options.now ?? (() => '2026-01-02T00:00:00.000Z');
-  const check = (snapshot: SaveSnapshotV1): readonly ValidationIssue[] =>
+  const check = (snapshot: SaveSnapshot): readonly ValidationIssue[] =>
     options.validate?.(snapshot) ?? [];
 
   const entries = (slotId: SaveSlotId): StoredSnapshot[] =>

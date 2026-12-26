@@ -17,6 +17,7 @@ import {
 } from '@pokeworld/core';
 
 const facts: SaveContentFacts = {
+  mapSiteIds: [],
   species: [
     {
       id: 'bulbasaur',

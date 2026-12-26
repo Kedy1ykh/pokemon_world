@@ -5,7 +5,7 @@ import { validationIssue, type ValidationIssue } from '../content/report';
 import { saveChecksumSchema } from './checksum';
 import { migrateSaveSnapshot, type SaveMigrationFailureCode } from './migrations';
 import { SAVE_SLOT_IDS, saveSlotIdSchema, type SaveSlotId } from './slots';
-import type { SaveSnapshotV1 } from './snapshot';
+import type { SaveSnapshot } from './snapshot';
 
 export const SAVE_EXPORT_FORMAT = 'pokeworld-save' as const;
 export const SAVE_EXPORT_FORMAT_VERSION = 1 as const;
@@ -31,7 +31,7 @@ export const saveExportEnvelopeSchema = z.strictObject({
 export type SaveExportEnvelope = z.infer<typeof saveExportEnvelopeSchema>;
 
 export function createSaveExportEnvelope(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   exportedAt: string,
 ): SaveExportEnvelope {
   return {
@@ -54,7 +54,7 @@ export type SaveExportParseFailureCode =
 export type SaveExportParseResult =
   | {
       readonly ok: true;
-      readonly snapshot: SaveSnapshotV1;
+      readonly snapshot: SaveSnapshot;
       readonly migratedFrom: number | null;
       readonly originalSchemaVersion: number;
     }

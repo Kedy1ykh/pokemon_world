@@ -564,6 +564,7 @@ export {
   type HealingPartyView,
   type HealingScreenView,
   type MapFogView,
+  type MapPinView,
   type MapScreenView,
   type MapSiteView,
   type MapWaypointView,

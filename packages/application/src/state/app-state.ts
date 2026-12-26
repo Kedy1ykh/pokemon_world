@@ -5,7 +5,7 @@ import {
   type RuntimeMapRecord,
   type SaveSlotId,
   type SaveSlotStatus,
-  type SaveSnapshotV1,
+  type SaveSnapshot,
   type SpawnRuntimeState,
 } from '@pokeworld/core';
 import {
@@ -128,7 +128,7 @@ export type WritePurpose = 'create' | 'commit' | 'import' | 'save';
  */
 export interface PendingWrite {
   readonly slotId: SaveSlotId;
-  readonly snapshot: SaveSnapshotV1;
+  readonly snapshot: SaveSnapshot;
   readonly replace: boolean;
   readonly purpose: WritePurpose;
 }
@@ -198,7 +198,7 @@ export interface AppState {
   readonly slotsLoaded: boolean;
   readonly slots: readonly SaveSlotStatus[];
   readonly activeSlotId: SaveSlotId | null;
-  readonly save: SaveSnapshotV1 | null;
+  readonly save: SaveSnapshot | null;
   readonly phase: AppPhase;
   readonly screen: AppScreen;
   readonly pendingSlotId: SaveSlotId | null;

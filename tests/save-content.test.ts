@@ -5,10 +5,11 @@ import {
   rollRivalStarter,
   rollStarterCandidates,
   validateSaveSnapshot,
-  type SaveSnapshotV1,
+  type SaveSnapshot,
 } from '@pokeworld/core';
 import {
   buildStarterCandidateViews,
+  loadWorldCatalog,
   starterPoolFacts,
 } from '@pokeworld/application';
 import {
@@ -74,6 +75,19 @@ describe('save content facts from production content', () => {
       'fidough',
       'smoliv',
     ]);
+  });
+
+  it('exposes every authored map site as a pin location', async () => {
+    const world = await loadWorldCatalog(content.session);
+    const expected = [
+      ...new Set(
+        Object.values(world.worldIndexByMapId).flatMap((record) =>
+          record.sites.map((site) => site.id),
+        ),
+      ),
+    ].sort();
+    expect(expected.length).toBeGreaterThan(0);
+    expect(content.facts.mapSiteIds).toEqual(expected);
   });
 
   it('loads display data for every configured candidate', () => {
@@ -149,7 +163,7 @@ describe('save content facts from production content', () => {
       zeroRandom(),
     );
     expect(rival.speciesId).not.toBe(candidate.speciesId);
-    const committed: SaveSnapshotV1 = commitStarterChoice(pending, {
+    const committed: SaveSnapshot = commitStarterChoice(pending, {
       candidate,
       speciesFacts: content.catalog.factsById[candidate.speciesId]!,
       nickname: null,

@@ -383,8 +383,9 @@ prerequisites.
 For M2, flip `design/starters.json` `selection` from the 27-species subset to
 `{ "kind": "all" }`, implement the remaining rules/handlers and mark every
 newly reachable handler `M1` with a real implementation, and add content
-through the same families. Keep `SAVE_SCHEMA_VERSION = 1` and the canonical
-IDs; no slice save migration is needed.
+through the same families. Keep the canonical content IDs; the accepted M2
+save change is the schema-version-2 pins section with its pure v1→v2
+migration (#102).
 
 ## Asset manifest pipeline
 
@@ -667,15 +668,16 @@ content records, budgets, references, and the derived journal, not taste.
 ## M1 to M2 handoff
 
 1. Flip `design/starters.json` `selection` from the 27-species subset to `all`;
-   keep the 312 pool records, save schema version, and IDs unchanged.
+   keep the 312 pool records and IDs unchanged.
 2. Implement the remaining rules and handlers; mark every newly slice-reachable
    handler `M1` with a real implementation and leave non-reachable handlers
    `M2`. Coverage derives the required set from content.
 3. Add content through the same canonical → override → design families, map
    compiler, quest corpus, and asset/audio manifests. Add new slice roots to
    `design/slice.json` only when they are part of the configured scope.
-4. Keep `SAVE_SCHEMA_VERSION = 1` and the canonical save shape; later
-   milestones add content, not a migration, unless an ID is removed or renamed.
+4. Keep the canonical save shape; the M2 per-save pins section is the accepted
+   schema change (version 2, pure v1→v2 migration, #102). Later milestones add
+   content, not a migration, unless an ID is removed or renamed.
 5. M2 adds the remaining interface/accessibility work and acceptance matrices
    on the same command-driven state tree. See [architecture.md](architecture.md).
 

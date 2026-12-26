@@ -16,7 +16,7 @@ import type {
   RuntimeMapObject,
   SaveSlotId,
   SaveSlotStatus,
-  SaveSnapshotV1,
+  SaveSnapshot,
   SpawnRuntimeState,
   StageAction,
   Statement,
@@ -87,6 +87,10 @@ export type AppCommand =
   | { readonly type: 'world.clearInteraction' }
   /** Fast travel to a discovered waypoint (Map screen only). */
   | { readonly type: 'world.fastTravel'; readonly waypointId: string }
+  /** Place a player pin on one discovered map location (Map screen only). */
+  | { readonly type: 'map.placePin'; readonly locationId: string }
+  /** Remove one player pin from its discovered map location. */
+  | { readonly type: 'map.removePin'; readonly locationId: string }
   /** Remove one visible spawn for this visit (defeated or caught). */
   | { readonly type: 'world.spawnDefeated'; readonly spawnId: string }
   /** Open the pause hub. Refused while a battle/cutscene/script blocks it. */
@@ -202,7 +206,7 @@ export type AppCommand =
        * internal: no UI dispatches it and it never writes a save by itself.
        */
       readonly type: 'internal.gameplaySnapshot';
-      readonly snapshot: SaveSnapshotV1;
+      readonly snapshot: SaveSnapshot;
     }
   | {
       readonly type: 'internal.slotsLoaded';
@@ -219,14 +223,14 @@ export type AppCommand =
   | {
       readonly type: 'internal.writeSucceeded';
       readonly slotId: SaveSlotId;
-      readonly snapshot: SaveSnapshotV1;
+      readonly snapshot: SaveSnapshot;
       readonly purpose: WritePurpose;
       readonly snapshotId: string;
     }
   | {
       readonly type: 'internal.writeFailed';
       readonly slotId: SaveSlotId;
-      readonly snapshot: SaveSnapshotV1 | null;
+      readonly snapshot: SaveSnapshot | null;
       readonly purpose: WritePurpose;
       readonly reason: SaveWriteFailureReason;
     }
@@ -343,7 +347,7 @@ export type AppEffect =
   | {
       readonly type: 'save.importSnapshot';
       readonly slotId: SaveSlotId;
-      readonly snapshot: SaveSnapshotV1;
+      readonly snapshot: SaveSnapshot;
     }
   | { readonly type: 'world.resolveStart' }
   | { readonly type: 'world.loadLocation'; readonly location: LocationState }

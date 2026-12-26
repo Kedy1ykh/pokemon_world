@@ -10,7 +10,7 @@ import {
   type AppState,
   type MenuCatalog,
 } from '@pokeworld/application';
-import type { SaveSnapshotV1 } from '@pokeworld/core';
+import type { SaveSnapshot } from '@pokeworld/core';
 import {
   gameInstance,
   gameSnapshot,
@@ -24,7 +24,7 @@ const facts = testGameSaveFacts({ itemIds: menuTestItemIds() });
 const game = testGameContent({}, { itemIds: facts.itemIds });
 const menu: MenuCatalog = testMenuCatalog();
 
-function snapshot(overrides: Parameters<typeof gameSnapshot>[0] = {}): SaveSnapshotV1 {
+function snapshot(overrides: Parameters<typeof gameSnapshot>[0] = {}): SaveSnapshot {
   return gameSnapshot({
     ...overrides,
     bag: overrides.bag ?? {
@@ -42,7 +42,7 @@ function snapshot(overrides: Parameters<typeof gameSnapshot>[0] = {}): SaveSnaps
 
 function overworldState(
   overrides: Partial<AppState> = {},
-  save: SaveSnapshotV1 = snapshot(),
+  save: SaveSnapshot = snapshot(),
 ): AppState {
   const base = createInitialAppState();
   return {

@@ -7,12 +7,16 @@ import {
 } from '@pokeworld/adapters/browser';
 import {
   commitStarterChoice,
+  computeSaveChecksum,
   createSaveExportEnvelope,
   createStarterPendingSnapshot,
+  placeSavePin,
+  replaceSaveBody,
   rollRivalStarter,
   rollStarterCandidates,
+  validateSaveSnapshot,
   validationIssue,
-  type SaveSnapshotV1,
+  type SaveSnapshot,
 } from '@pokeworld/core';
 import {
   TEST_CONTENT_VERSION,
@@ -32,7 +36,7 @@ function uniqueDbName(): string {
   return `pokeworld-idb-test-${Date.now()}-${dbCounter}`;
 }
 
-function makePending(name: string): SaveSnapshotV1 {
+function makePending(name: string): SaveSnapshot {
   return createStarterPendingSnapshot({
     facts: testSaveFacts(),
     contentVersion: TEST_CONTENT_VERSION,
@@ -46,7 +50,7 @@ function makePending(name: string): SaveSnapshotV1 {
   });
 }
 
-function makeCommitted(name: string): SaveSnapshotV1 {
+function makeCommitted(name: string): SaveSnapshot {
   const pending = makePending(name);
   const candidate = pending.starterRoll.candidates[0]!;
   return commitStarterChoice(pending, {
@@ -100,6 +104,58 @@ function createFixture(): ServiceFixture {
     rejected,
     openWith,
   };
+}
+
+/**
+ * Put raw snapshot rows straight into IndexedDB, as a previous app version
+ * would have left them. Reads never rewrite these rows.
+ */
+async function seedRawSlot(
+  dbName: string,
+  snapshots: readonly unknown[],
+): Promise<void> {
+  const initializer = createIdbSaveService({
+    dbName,
+    now: () => EXPORTED_AT,
+    validate: () => [],
+  });
+  await initializer.listSlots();
+  const db = await openDB(dbName);
+  for (const [index, snapshot] of snapshots.entries()) {
+    const revision = index + 1;
+    await db.put('snapshots', {
+      id: `slot-1:${revision}`,
+      slotId: 'slot-1',
+      revision,
+      writtenAt: EXPORTED_AT,
+      snapshot,
+    });
+  }
+  const activeRevision = snapshots.length;
+  await db.put('slots', {
+    slotId: 'slot-1',
+    activeSnapshotId: `slot-1:${activeRevision}`,
+    recoverySnapshotIds: snapshots
+      .slice(0, -1)
+      .map((_, index) => `slot-1:${activeRevision - 1 - index}`),
+    nextRevision: activeRevision + 1,
+  });
+  db.close();
+}
+
+function asV1Snapshot(snapshot: SaveSnapshot): Record<string, unknown> {
+  const { checksum: _checksum, pins: _pins, ...body } = snapshot;
+  const v1Body = { ...body, schemaVersion: 1 };
+  return { ...v1Body, checksum: computeSaveChecksum(v1Body) };
+}
+
+function withRawPins(
+  snapshot: SaveSnapshot,
+  pins: readonly string[],
+): Record<string, unknown> {
+  const { checksum: _checksum, ...body } = snapshot;
+  const nextBody = { ...body, pins };
+  return { ...nextBody, checksum: computeSaveChecksum(nextBody) };
 }
 
 afterEach(() => {
@@ -182,7 +238,7 @@ describe('IDB SaveService slots and atomic writes', () => {
     const raw = await service.exportRawSlot('slot-1');
     expect(raw).not.toBeNull();
     const names = Object.values(raw!.snapshots)
-      .map((snapshot) => (snapshot as SaveSnapshotV1).player.name)
+      .map((snapshot) => (snapshot as SaveSnapshot).player.name)
       .sort();
     expect(names).toEqual(['P2', 'P3', 'P4', 'P5']);
     expect(raw!.activeSnapshotId).toBe('slot-1:5');
@@ -224,7 +280,7 @@ describe('IDB SaveService slots and atomic writes', () => {
     expect(
       Object.values(raw!.snapshots).some(
         (snapshot) =>
-          (snapshot as SaveSnapshotV1).player.name === read.snapshot?.player.name,
+          (snapshot as SaveSnapshot).player.name === read.snapshot?.player.name,
       ),
     ).toBe(true);
   });
@@ -344,8 +400,131 @@ describe('IDB SaveService recovery', () => {
     const envelope = await service.exportSlot('slot-1');
     expect(envelope).not.toBeNull();
     expect(
-      (envelope!.snapshot as SaveSnapshotV1).player.name,
+      (envelope!.snapshot as SaveSnapshot).player.name,
     ).toBe('P1');
+  });
+});
+
+describe('IDB SaveService save schema v2 migration and pins', () => {
+  it('loads a stored v1 snapshot and keeps it as the recovery copy after the next write', async () => {
+    const { service, dbName } = createFixture();
+    const current = makePending('Legacy');
+    const v1 = asV1Snapshot(current);
+    await seedRawSlot(dbName, [v1]);
+
+    const migrated = await service.readSlot('slot-1');
+    expect(migrated.outcome).toBe('loaded');
+    expect(migrated.snapshot).toEqual(current);
+    expect(migrated.snapshot?.schemaVersion).toBe(2);
+    expect(migrated.snapshot?.pins).toEqual([]);
+
+    // Reading migrates in memory only; the stored v1 row is untouched.
+    const rawAfterRead = await service.exportRawSlot('slot-1');
+    expect(rawAfterRead?.snapshots['slot-1:1']).toEqual(v1);
+    expect(Object.keys(rawAfterRead?.snapshots ?? {})).toEqual(['slot-1:1']);
+
+    // The next successful write rotates the unchanged v1 snapshot into the
+    // recovery window as the pre-migration copy.
+    const write = await service.writeSnapshot(
+      'slot-1',
+      makeCommitted('After'),
+    );
+    expect(write).toMatchObject({ ok: true, snapshotId: 'slot-1:2' });
+    const rawAfterWrite = await service.exportRawSlot('slot-1');
+    expect(rawAfterWrite?.activeSnapshotId).toBe('slot-1:2');
+    expect(rawAfterWrite?.snapshots['slot-1:1']).toEqual(v1);
+    expect(
+      (rawAfterWrite?.snapshots['slot-1:2'] as SaveSnapshot).schemaVersion,
+    ).toBe(2);
+  });
+
+  it('routes unknown, undiscovered, duplicate, and over-limit pins into recovery', async () => {
+    const cases: readonly {
+      readonly label: string;
+      readonly pins: readonly string[];
+      readonly code: string;
+    }[] = [
+      { label: 'unknown', pins: ['site-missing'], code: 'SAVE-PIN-UNKNOWN' },
+      {
+        label: 'undiscovered',
+        pins: ['site-c'],
+        code: 'SAVE-PIN-UNDISCOVERED',
+      },
+      {
+        label: 'duplicate',
+        pins: ['site-a', 'site-a'],
+        code: 'SAVE-SNAPSHOT-SCHEMA',
+      },
+      {
+        label: 'over-limit',
+        pins: Array.from({ length: 11 }, (_, index) => `site-${index}`),
+        code: 'SAVE-SNAPSHOT-SCHEMA',
+      },
+    ];
+    const facts = testSaveFacts({
+      mapSiteIds: ['site-a', 'site-b', 'site-c'],
+    });
+    const base = makePending('Good');
+    const valid = replaceSaveBody(base, {
+      world: {
+        ...base.world,
+        discoveredWaypoints: ['site-a'],
+        discoveredPois: ['site-b'],
+      },
+    });
+    for (const testCase of cases) {
+      const dbName = uniqueDbName();
+      const invalid = withRawPins(valid, testCase.pins);
+      await seedRawSlot(dbName, [valid, invalid]);
+      const service = createIdbSaveService({
+        dbName,
+        now: () => EXPORTED_AT,
+        validate: (snapshot) => validateSaveSnapshot(snapshot, facts),
+      });
+      const read = await service.readSlot('slot-1');
+      expect(read.outcome, testCase.label).toBe('recovered');
+      expect(read.snapshot, testCase.label).toEqual(valid);
+      expect(
+        read.issues?.map((issue) => issue.code),
+        testCase.label,
+      ).toContain(testCase.code);
+      const raw = await service.exportRawSlot('slot-1');
+      expect(raw?.snapshots['slot-1:2'], testCase.label).toEqual(invalid);
+    }
+  });
+
+  it('round-trips pins through export, import inspection, and import', async () => {
+    const dbName = uniqueDbName();
+    const facts = testSaveFacts({ mapSiteIds: ['site-a'] });
+    const base = makePending('Pinner');
+    const discovered = replaceSaveBody(base, {
+      world: { ...base.world, discoveredWaypoints: ['site-a'] },
+    });
+    const placed = placeSavePin(discovered, 'site-a', facts);
+    expect(placed.ok).toBe(true);
+    if (!placed.ok) return;
+    const service = createIdbSaveService({
+      dbName,
+      now: () => EXPORTED_AT,
+      validate: (snapshot) => validateSaveSnapshot(snapshot, facts),
+    });
+    await service.writeSnapshot('slot-1', placed.snapshot);
+    const envelope = await service.exportSlot('slot-1');
+    expect((envelope?.snapshot as SaveSnapshot).pins).toEqual(['site-a']);
+    const inspection = await service.inspectImport(
+      JSON.parse(JSON.stringify(envelope)),
+    );
+    expect(inspection.ok).toBe(true);
+    if (!inspection.ok) return;
+    expect(inspection.snapshot.pins).toEqual(['site-a']);
+    const imported = await service.importSnapshot(
+      'slot-2',
+      inspection.snapshot,
+    );
+    expect(imported.ok).toBe(true);
+    expect((await service.readSlot('slot-2')).snapshot?.pins).toEqual([
+      'site-a',
+    ]);
   });
 });
 

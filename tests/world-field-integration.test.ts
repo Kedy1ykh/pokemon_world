@@ -36,7 +36,7 @@ import {
   type RuntimeMapObject,
   type RuntimeMapRecord,
   type SaveContentFacts,
-  type SaveSnapshotV1,
+  type SaveSnapshot,
   type ZoneAppearanceRecord,
   type WildEntryRecord,
 } from '@pokeworld/core';
@@ -148,7 +148,7 @@ async function startNewGame(controller: AppController): Promise<void> {
 
 async function startIn(
   controller: AppController,
-  location: SaveSnapshotV1['location'],
+  location: SaveSnapshot['location'],
 ): Promise<void> {
   await startNewGame(controller);
   await commitStarter(controller);
@@ -337,7 +337,7 @@ async function triggerInteract(
   await waitForInteraction(controller);
 }
 
-function newestStored(memory: MemorySaveServiceHandle): SaveSnapshotV1 {
+function newestStored(memory: MemorySaveServiceHandle): SaveSnapshot {
   const stored = memory.stored.get('slot-1')?.[0]?.snapshot;
   if (stored === undefined) throw new Error('No stored snapshot.');
   return stored;

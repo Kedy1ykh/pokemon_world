@@ -1,7 +1,7 @@
 import { computeSaveChecksum } from './checksum';
 import {
-  saveSnapshotBodyV1Schema,
-  type SaveSnapshotV1,
+  saveSnapshotBodyV2Schema,
+  type SaveSnapshot,
 } from './snapshot';
 
 /**
@@ -10,11 +10,11 @@ import {
  * Domain modules (effects, healing, shops, fog) share this one helper.
  */
 export function replaceSaveBody(
-  snapshot: SaveSnapshotV1,
-  changes: Partial<Omit<SaveSnapshotV1, 'checksum'>>,
-): SaveSnapshotV1 {
+  snapshot: SaveSnapshot,
+  changes: Partial<Omit<SaveSnapshot, 'checksum'>>,
+): SaveSnapshot {
   const { checksum: _checksum, ...body } = snapshot;
-  const parsed = saveSnapshotBodyV1Schema.parse({ ...body, ...changes });
+  const parsed = saveSnapshotBodyV2Schema.parse({ ...body, ...changes });
   return { ...parsed, checksum: computeSaveChecksum(parsed) };
 }
 

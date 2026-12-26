@@ -11,7 +11,7 @@ import {
   type GameContent,
   type GymRecord,
   type PokemonGender,
-  type SaveSnapshotV1,
+  type SaveSnapshot,
 } from '@pokeworld/core';
 
 /** Facts the application knows about the wild target that the engine cannot read. */
@@ -26,7 +26,7 @@ export interface WildEncounterFacts {
 
 export interface BuildWildBattleInitOptions {
   readonly battleId: string;
-  readonly save: SaveSnapshotV1;
+  readonly save: SaveSnapshot;
   readonly encounter: WildEncounterFacts;
   readonly game: GameContent;
   readonly content: BattleContent;
@@ -71,7 +71,7 @@ function pickGender(
 }
 
 function playerCombatants(
-  save: SaveSnapshotV1,
+  save: SaveSnapshot,
 ): readonly BattleCombatantInit[] {
   return save.party.instances.map((instance) => ({
     instanceId: instance.id,
@@ -151,7 +151,7 @@ export function buildWildBattleInit(
 
 export interface BuildTrainerBattleInitOptions {
   readonly battleId: string;
-  readonly save: SaveSnapshotV1;
+  readonly save: SaveSnapshot;
   readonly gym: GymRecord;
   readonly game: GameContent;
   readonly content: BattleContent;
@@ -220,7 +220,7 @@ export function buildTrainerBattleInit(
  * without letting the engine import the save layer.
  */
 export function battleActionOptions(
-  save: SaveSnapshotV1,
+  save: SaveSnapshot,
   targetSpeciesId: string,
 ): BattleActionOptions {
   const caught = new Set(

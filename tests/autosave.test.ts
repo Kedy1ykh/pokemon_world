@@ -17,7 +17,7 @@ const OK: SaveWriteResult = {
     lastSavedAt: '2026-01-02T03:04:05.000Z',
     completionMarks: [],
     starterPending: false,
-    schemaVersion: 1,
+    schemaVersion: 2,
     contentVersion: `sha256-${'a'.repeat(64)}`,
   },
 };

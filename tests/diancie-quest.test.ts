@@ -10,7 +10,7 @@ import {
   questSchema,
   replaceSaveBody,
   runQuestHandler,
-  type SaveSnapshotV1,
+  type SaveSnapshot,
 } from '@pokeworld/core';
 import {
   cleanupTempDirs,
@@ -61,18 +61,18 @@ function trialResult(
 }
 
 function withFlags(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   added: readonly string[],
-): SaveSnapshotV1 {
+): SaveSnapshot {
   return replaceSaveBody(snapshot, {
     flags: [...new Set([...snapshot.flags, ...added])],
   });
 }
 
 function withDiancieSlot(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   state: 'acquired' | 'unacquired',
-): SaveSnapshotV1 {
+): SaveSnapshot {
   return replaceSaveBody(snapshot, {
     uniqueSlots: snapshot.uniqueSlots.map((slot) =>
       slot.speciesId === 'diancie'
@@ -301,7 +301,7 @@ describe('Diancie trial handlers', () => {
 describe('mythical.diancie runtime beats', () => {
   const definitions = { [QUEST_ID]: quest };
 
-  function seed(beatId: string, flags: readonly string[]): SaveSnapshotV1 {
+  function seed(beatId: string, flags: readonly string[]): SaveSnapshot {
     const base = replaceSaveBody(gameSnapshot(), {
       uniqueSlots: [
         ...gameSnapshot().uniqueSlots,

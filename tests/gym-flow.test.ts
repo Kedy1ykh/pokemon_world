@@ -36,7 +36,7 @@ import {
   type MapDirection,
   type PokemonInstance,
   type RuntimeMapRecord,
-  type SaveSnapshotV1,
+  type SaveSnapshot,
 } from '@pokeworld/core';
 import { buildTrainerBattleInit } from '@pokeworld/application';
 import { cleanupTempDirs } from './support/content-fixtures';
@@ -152,7 +152,7 @@ function createController(
   });
 }
 
-function baseCommittedSnapshot(): SaveSnapshotV1 {
+function baseCommittedSnapshot(): SaveSnapshot {
   const pool = starterPoolFacts(content.catalog);
   const roll = rollStarterCandidates(
     pool,
@@ -240,7 +240,7 @@ function fighterEevee(): PokemonInstance {
   };
 }
 
-function victorySnapshot(): SaveSnapshotV1 {
+function victorySnapshot(): SaveSnapshot {
   const base = baseCommittedSnapshot();
   const facts = content.catalog.factsById['pidgey']!;
   const starter = {
@@ -262,7 +262,7 @@ function victorySnapshot(): SaveSnapshotV1 {
   });
 }
 
-function defeatSnapshot(): SaveSnapshotV1 {
+function defeatSnapshot(): SaveSnapshot {
   const base = baseCommittedSnapshot();
   const facts = content.catalog.factsById['pidgey']!;
   return replaceSaveBody(base, {
@@ -277,7 +277,7 @@ function defeatSnapshot(): SaveSnapshotV1 {
 }
 
 function seedMemory(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
 ): MemorySaveServiceHandle {
   const memory = createMemorySaveService({
     validate: (candidate) =>
@@ -535,7 +535,7 @@ async function fightToEnd(
   throw new Error('The gym battle did not finish.');
 }
 
-function newestStored(memory: MemorySaveServiceHandle): SaveSnapshotV1 {
+function newestStored(memory: MemorySaveServiceHandle): SaveSnapshot {
   const stored = memory.stored.get('slot-1')?.[0]?.snapshot;
   if (stored === undefined) throw new Error('No stored snapshot.');
   return stored;

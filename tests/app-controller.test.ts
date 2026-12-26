@@ -162,7 +162,7 @@ describe('new game and starter-pending save', () => {
     await startNewGame(h.controller, '  Ash  ');
     const state = h.controller.store.getState();
     const save = state.save!;
-    expect(save.schemaVersion).toBe(1);
+    expect(save.schemaVersion).toBe(2);
     expect(save.player).toEqual({ name: 'Ash', money: 3000 });
     expect(save.chosenStarter).toBeNull();
     expect(save.rivalStarter).toBeNull();

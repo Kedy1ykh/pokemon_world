@@ -12,7 +12,7 @@ import {
   type Interaction,
   type Quest,
   type RuntimeMapObject,
-  type SaveSnapshotV1,
+  type SaveSnapshot,
 } from '@pokeworld/core';
 import type { ContentSession } from '../index';
 
@@ -50,12 +50,12 @@ export interface DialogueCatalog {
    */
   findInteractions(query: DialogueInteractionQuery): Promise<readonly Interaction[]>;
   factsFor(
-    snapshot: SaveSnapshotV1,
+    snapshot: SaveSnapshot,
     overrides?: DialogueFactOverrides,
   ): ConditionFacts;
   conditionHolds(
     condition: Condition,
-    snapshot: SaveSnapshotV1,
+    snapshot: SaveSnapshot,
     overrides?: DialogueFactOverrides,
   ): boolean;
 }
@@ -117,7 +117,7 @@ function explicitInteractionId(object: RuntimeMapObject): string | null {
  * quest runtime (#82) extends the same projection.
  */
 export function dialogueFactsFromSave(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   overrides: DialogueFactOverrides = {},
 ): ConditionFacts {
   return conditionFactsFromSave(snapshot, {

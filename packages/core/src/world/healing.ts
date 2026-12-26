@@ -1,6 +1,6 @@
 import type { LocationState } from '../save/sections/world';
 import { replaceSaveBody } from '../save/mutate';
-import type { SaveSnapshotV1 } from '../save/snapshot';
+import type { SaveSnapshot } from '../save/snapshot';
 import { calculateInstanceStats } from '../progression/stats';
 import type { ProgressionContent } from '../progression/types';
 import { advanceTimePhase } from './time';
@@ -10,9 +10,9 @@ import { advanceTimePhase } from './time';
  * every known move. Boxes, money, items and experience are untouched.
  */
 export function healPartySnapshot(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   content: ProgressionContent,
-): SaveSnapshotV1 {
+): SaveSnapshot {
   const instances = snapshot.party.instances.map((instance) => {
     const maxHp = calculateInstanceStats(instance, content).maxHp;
     return {
@@ -32,10 +32,10 @@ export function healPartySnapshot(
 
 /** Heal Party at a healing point: heals, records the point, keeps the phase. */
 export function healPartyAtPoint(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   content: ProgressionContent,
   location: LocationState,
-): SaveSnapshotV1 {
+): SaveSnapshot {
   return replaceSaveBody(healPartySnapshot(snapshot, content), {
     lastHealingPoint: location,
   });
@@ -54,11 +54,11 @@ export interface RestOptions {
 }
 
 export function restAtHealingPoint(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   content: ProgressionContent,
   location: LocationState,
   options: RestOptions = {},
-): { readonly snapshot: SaveSnapshotV1; readonly previousPhase: string } {
+): { readonly snapshot: SaveSnapshot; readonly previousPhase: string } {
   const previousPhase = snapshot.time.phase;
   const healed = healPartyAtPoint(snapshot, content, location);
   const refresh = new Set(options.refreshFlags ?? []);
@@ -76,7 +76,7 @@ export function restAtHealingPoint(
 }
 
 export type WhiteoutResult =
-  | { readonly ok: true; readonly snapshot: SaveSnapshotV1 }
+  | { readonly ok: true; readonly snapshot: SaveSnapshot }
   | { readonly ok: false; readonly reason: 'no-healing-point' };
 
 /**
@@ -84,7 +84,7 @@ export type WhiteoutResult =
  * free, and loses no money or items (#25/#48). A whiteout is not a save point.
  */
 export function whiteoutAtLastHealingPoint(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   content: ProgressionContent,
 ): WhiteoutResult {
   if (snapshot.lastHealingPoint === null) {

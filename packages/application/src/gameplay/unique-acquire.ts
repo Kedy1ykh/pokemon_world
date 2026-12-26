@@ -2,7 +2,7 @@ import {
   acquire,
   type GameContent,
   type NewPokemonInstance,
-  type SaveSnapshotV1,
+  type SaveSnapshot,
 } from '@pokeworld/core';
 import {
   uniqueEncounterLevel,
@@ -20,11 +20,11 @@ import {
  * whatever the caller decided: with no level there is nothing to fabricate.
  */
 export function acquireUniqueInSnapshot(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   speciesId: string,
   game: GameContent,
   catalog: QuestCatalog,
-): SaveSnapshotV1 {
+): SaveSnapshot {
   const slot = snapshot.uniqueSlots.find(
     (candidate) => candidate.speciesId === speciesId,
   );
