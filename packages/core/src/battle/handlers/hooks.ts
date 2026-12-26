@@ -2,7 +2,6 @@ import type {
   ItemRecord,
   MoveCategory,
   MoveRecord,
-  MoveSecondary,
   SpeciesRecord,
   TypeId,
 } from '../../content';
@@ -550,9 +549,9 @@ export interface ModifySecondaryChanceHookEvent extends MoveHookBase {
 export interface BlockSecondaryHookEvent extends MoveHookBase {
   readonly hook: 'block-secondary';
   readonly flags: MoveExecutionFlags;
+  /** The secondary effect targets the move's user, not the opponent. */
+  readonly selfTargeted: boolean;
   blocked: boolean;
-  /** The secondary being resolved when the engine is applying one. */
-  readonly secondary?: MoveSecondary;
 }
 
 export interface ModifyFieldDurationHookEvent {

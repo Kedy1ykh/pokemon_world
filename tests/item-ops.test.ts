@@ -39,6 +39,8 @@ describe('field item effects (slice medicine)', () => {
     });
     expect(fieldItemEffect('x-attack')).toBeNull();
     expect(fieldItemEffect('miracle-seed')).toBeNull();
+    expect(fieldItemEffect('fire-stone')).toEqual({ kind: 'evolution' });
+    expect(fieldItemEffect('everstone')).toBeNull();
   });
 
   it('uses a Potion, heals HP, and consumes exactly one item', () => {
@@ -170,6 +172,65 @@ describe('field item effects (slice medicine)', () => {
     expect(
       useItemOnParty(base, 'x-attack', { instanceId: 'mon-1' }, content),
     ).toEqual({ ok: false, reason: 'item-not-usable' });
+  });
+
+  it('uses a consumable evolution item only when the target can evolve', () => {
+    const baseContent = testGameContent();
+    const gameContent = {
+      save: {
+        ...baseContent.save,
+        itemIds: [...baseContent.save.itemIds, 'fire-stone'],
+      },
+      progression: {
+        ...baseContent.progression,
+        evolutionOutcomes: [
+          {
+            id: 'evo-item-a-b',
+            sourceFormKey: 'species-a',
+            targetFormKey: 'species-b',
+            method: 'use-item' as const,
+            conditions: [],
+            itemUse: { itemId: 'fire-stone', consumed: true as const },
+            cancellable: true as const,
+            designText: 'use a Fire Stone',
+          },
+        ],
+      },
+    };
+    const member = gameInstance(gameContent, {
+      id: 'mon-1',
+      speciesId: 'species-a',
+      level: 6,
+    });
+    const base = snapshotWith(
+      member,
+      bag({ items: [{ itemId: 'fire-stone', quantity: 2 }] }),
+    );
+    const evolved = useItemOnParty(
+      base,
+      'fire-stone',
+      { instanceId: 'mon-1' },
+      gameContent,
+    );
+    expect(evolved.ok).toBe(true);
+    if (!evolved.ok) return;
+    expect(evolved.snapshot.party.instances[0]!.speciesId).toBe('species-b');
+    expect(evolved.snapshot.bag.items).toEqual([
+      { itemId: 'fire-stone', quantity: 1 },
+    ]);
+
+    const ineligible = gameInstance(gameContent, {
+      id: 'mon-2',
+      speciesId: 'species-c',
+      level: 6,
+    });
+    const refused = useItemOnParty(
+      snapshotWith(ineligible, bag({ items: [{ itemId: 'fire-stone', quantity: 1 }] })),
+      'fire-stone',
+      { instanceId: 'mon-2' },
+      gameContent,
+    );
+    expect(refused).toEqual({ ok: false, reason: 'no-effect' });
   });
 });
 

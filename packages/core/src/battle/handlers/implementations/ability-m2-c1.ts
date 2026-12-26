@@ -151,7 +151,7 @@ export const BATTLE_ABILITY_HANDLERS_M2_C1: readonly BattleHandlerImplementation
       'block-secondary': (context, event) => {
         if (event.side !== context.side) return;
         // Showdown keeps only `self` secondaries (selfBoosts) past Shield Dust.
-        if (event.secondary?.selfBoosts !== undefined) return;
+        if (event.selfTargeted) return;
         event.blocked = true;
       },
     },

@@ -313,7 +313,11 @@ function buildCombatant(
     critStage: init.critStage ?? 0,
     lastMoveId: null,
     hurtThisTurn: false,
+    recoilDamageTaken: 0,
+    maxHitTaken: 0,
+    criticalHitsLanded: 0,
     statsRaisedThisTurn: false,
+    statsLoweredThisTurn: false,
     newlySwitched: false,
     damageTakenThisTurn: null,
     usedMoveIds: [],
@@ -410,6 +414,7 @@ function createInitialState(
       terrain: null,
       fieldEffects: [],
       trickRoomTurns: 0,
+      wonderRoomTurns: 0,
       gravityTurns: 0,
     },
     turn: 0,
@@ -730,6 +735,7 @@ class BattleEngine {
       const heldItemId = combatant.heldItemId;
       if (
         heldItemId !== null &&
+        !this.itemsSuppressed() &&
         !this.abilitySuppressesItem(side, heldItemId)
       ) {
         const item = this.content.items[heldItemId];
@@ -741,7 +747,13 @@ class BattleEngine {
     if (options.volatile !== false) {
       for (const volatile of [...combatant.volatiles]) {
         if (volatile.handlerId === undefined) continue;
-        this.runHandler(side, 'move', volatile.handlerId, hook, event);
+        this.runHandler(
+          side,
+          volatile.handlerKind ?? 'move',
+          volatile.handlerId,
+          hook,
+          event,
+        );
       }
     }
     if (options.sideEffects === true) {
@@ -766,6 +778,7 @@ class BattleEngine {
     holderSide: BattleSideId,
     itemId: string,
   ): boolean {
+    if (this.itemsSuppressed()) return true;
     const item = this.content.items[itemId];
     const itemHandlerId =
       item?.behavior.kind === 'handler' ? item.behavior.handlerId : undefined;
@@ -998,7 +1011,16 @@ class BattleEngine {
       clearMoveLock: () => {
         this.active(side).lockedMove = null;
       },
-      trySecondary: (chance) => this.trySecondaryRoll(side, chance),
+      trySecondary: (chance, options) =>
+        this.trySecondaryRoll(side, chance, options?.selfTargeted === true),
+      movePriority: (targetSide, moveId) => {
+        const move =
+          moveId === STRUGGLE_MOVE_ID
+            ? STRUGGLE_MOVE
+            : this.content.moves[moveId];
+        if (move === undefined) return 0;
+        return this.effectiveMovePriority(targetSide, move);
+      },
       resolveDelayedMoveDamage: (
         sourceSide,
         sourceInstanceId,
@@ -1230,6 +1252,14 @@ class BattleEngine {
       if (active.volatiles.some((volatile) => volatile.traps === true)) {
         return 'trapped';
       }
+      if (
+        this.state.field.fieldEffects.some(
+          (effect) => effect.id === 'fairy-lock',
+        ) &&
+        !active.types.includes('ghost')
+      ) {
+        return 'trapped';
+      }
       if (isCombatantUsable(active)) {
         const trapEvent: CheckTrapHookEvent = {
           hook: 'check-trap',
@@ -1425,6 +1455,7 @@ class BattleEngine {
       for (const combatant of sideState.party) {
         combatant.hurtThisTurn = false;
         combatant.statsRaisedThisTurn = false;
+        combatant.statsLoweredThisTurn = false;
         combatant.newlySwitched = false;
         combatant.damageTakenThisTurn = null;
         combatant.lastMoveFailed = combatant.moveFailedThisTurn;
@@ -1800,6 +1831,13 @@ class BattleEngine {
       if (this.state.field.trickRoomTurns <= 0) {
         this.state.field.trickRoomTurns = 0;
         this.emitMessage('The twisted dimensions returned to normal!');
+      }
+    }
+    if (this.state.field.wonderRoomTurns > 0) {
+      this.state.field.wonderRoomTurns -= 1;
+      if (this.state.field.wonderRoomTurns <= 0) {
+        this.state.field.wonderRoomTurns = 0;
+        this.emitMessage('The dimensions of the room returned to normal!');
       }
     }
     for (const effect of [...this.state.field.fieldEffects]) {
@@ -2178,6 +2216,7 @@ class BattleEngine {
     old.lastMoveFailed = false;
     old.hurtThisTurn = false;
     old.statsRaisedThisTurn = false;
+    old.statsLoweredThisTurn = false;
     old.newlySwitched = false;
     old.damageTakenThisTurn = null;
     old.lockedMove = null;
@@ -2192,6 +2231,7 @@ class BattleEngine {
     incoming.lastMoveFailed = false;
     incoming.hurtThisTurn = false;
     incoming.statsRaisedThisTurn = false;
+    incoming.statsLoweredThisTurn = false;
     incoming.newlySwitched = true;
     incoming.damageTakenThisTurn = null;
     incoming.lockedMove = null;
@@ -3079,7 +3119,10 @@ class BattleEngine {
       current.targetSide,
       'modify-crit',
       defenderCrit,
-      { ability: !this.shouldSuppressAbility(current.targetSide) },
+      {
+        ability: !this.shouldSuppressAbility(current.targetSide),
+        sideEffects: true,
+      },
     );
     const threshold = criticalHitThreshold(defenderCrit.critStage);
     let critical = false;
@@ -3109,8 +3152,16 @@ class BattleEngine {
     );
     const weather = this.effectiveWeatherKind();
     const terrain = this.state.field.terrain?.kind ?? null;
+    // Wonder Room swaps the stored defensive stat, but the stat stage used
+    // stays the one named by the move's defensive stat.
+    const wonderRoom = this.state.field.wonderRoomTurns > 0;
+    const defenseValueStat = wonderRoom
+      ? defenseStat === 'def'
+        ? 'spd'
+        : 'def'
+      : defenseStat;
     let defense = Math.floor(
-      defender.stats[defenseStat] * statStageMultiplier(defenseStage),
+      defender.stats[defenseValueStat] * statStageMultiplier(defenseStage),
     );
     defense = Math.floor(
       defense *
@@ -3251,6 +3302,7 @@ class BattleEngine {
       };
     }
     if (critical) {
+      attacker.criticalHitsLanded = (attacker.criticalHitsLanded ?? 0) + 1;
       this.emit({
         kind: 'critical-hit',
         side: current.side,
@@ -3628,7 +3680,11 @@ class BattleEngine {
     const target = this.active(current.targetSide);
     if (!isCombatantUsable(target)) return;
     if (
-      !this.trySecondaryRoll(current.side, secondary.chance, secondary)
+      !this.trySecondaryRoll(
+        current.side,
+        secondary.chance,
+        secondary.selfBoosts !== undefined,
+      )
     ) {
       return;
     }
@@ -3660,7 +3716,7 @@ class BattleEngine {
   private trySecondaryRoll(
     side: BattleSideId,
     chance: number,
-    secondary?: MoveSecondary,
+    selfTargeted = false,
   ): boolean {
     const current = this.currentMove;
     if (current === null) return false;
@@ -3683,8 +3739,8 @@ class BattleEngine {
       move: current.move,
       current,
       flags: current.flags,
+      selfTargeted,
       blocked: false,
-      ...(secondary === undefined ? {} : { secondary }),
     };
     this.dispatchCombatantHooks(targetSide, 'block-secondary', blockEvent, {
       ability: !this.shouldSuppressAbility(targetSide),
@@ -3792,10 +3848,14 @@ class BattleEngine {
         continue;
       }
       if (volatile.handlerId === undefined) continue;
-      const implementation = this.handlers.get('move', volatile.handlerId);
+      const volatileKind = volatile.handlerKind ?? 'move';
+      const implementation = this.handlers.get(
+        volatileKind,
+        volatile.handlerId,
+      );
       if (implementation === undefined) {
         this.reportMissingHandler(
-          'move',
+          volatileKind,
           volatile.handlerId,
           'volatile-turn-end',
           side,
@@ -3909,6 +3969,18 @@ class BattleEngine {
     if (actual <= 0) return 0;
     target.hp -= actual;
     target.hurtThisTurn = true;
+    if (source === 'recoil') {
+      target.recoilDamageTaken = (target.recoilDamageTaken ?? 0) + actual;
+    }
+    if (
+      options.source === 'move' &&
+      options.sourceSide !== undefined &&
+      options.sourceSide !== side &&
+      move !== undefined &&
+      move.category !== 'status'
+    ) {
+      target.maxHitTaken = Math.max(target.maxHitTaken ?? 0, actual);
+    }
     if (
       options.source === 'move' &&
       options.sourceSide !== undefined &&
@@ -4242,6 +4314,7 @@ class BattleEngine {
       const actualDelta = nextStage - current;
       target.statStages[stat] = nextStage;
       if (actualDelta > 0) target.statsRaisedThisTurn = true;
+      if (actualDelta < 0) target.statsLoweredThisTurn = true;
       const message = statStageMessage(
         this.nameOf(target),
         stat,
@@ -4812,6 +4885,18 @@ class BattleEngine {
     return false;
   }
 
+  /** Magic Room and similar field effects suppress every held item effect. */
+  private itemsSuppressed(): boolean {
+    for (const effect of this.state.field.fieldEffects) {
+      const implementation = this.handlers.get(
+        effect.handlerKind ?? 'move',
+        effect.handlerId,
+      );
+      if (implementation?.suppressesItems === true) return true;
+    }
+    return false;
+  }
+
   private effectiveWeatherKind(): BattleWeather | null {
     if (this.weatherSuppressed()) return null;
     return this.state.field.weather?.kind ?? null;
@@ -4837,6 +4922,15 @@ class BattleEngine {
   private attemptRun(): void {
     if (this.state.kind === 'trainer') return;
     if (this.active('player').volatiles.some((volatile) => volatile.traps === true)) {
+      this.emit({ kind: 'run-failed', message: "Can't escape!" });
+      return;
+    }
+    if (
+      this.state.field.fieldEffects.some(
+        (effect) => effect.id === 'fairy-lock',
+      ) &&
+      !this.active('player').types.includes('ghost')
+    ) {
       this.emit({ kind: 'run-failed', message: "Can't escape!" });
       return;
     }
