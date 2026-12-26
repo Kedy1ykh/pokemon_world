@@ -131,6 +131,7 @@ const TEST_ITEMS: readonly ItemRecord[] = [
     name: 'Utility Umbrella',
     holdable: true,
     consumable: false,
+    behavior: { kind: 'handler', handlerId: 'utility-umbrella' },
   }),
 ];
 

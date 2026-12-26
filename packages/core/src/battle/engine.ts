@@ -995,6 +995,8 @@ class BattleEngine {
         );
       },
       effectiveWeather: () => this.effectiveWeatherForSide(side),
+      effectiveWeatherForSide: (weatherSide) =>
+        this.effectiveWeatherForSide(weatherSide),
       typeEffectiveness: (moveType, targetSide) =>
         typeEffectiveness(
           this.content.typeChart,

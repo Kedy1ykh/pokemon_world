@@ -236,6 +236,12 @@ export interface BattleHandlerContext {
    * Nine suppress it without clearing the weather or stopping its duration.
    */
   effectiveWeather(): BattleWeather | null;
+  /**
+   * Field weather as it applies to one side's active combatant. Accuracy
+   * modifiers such as Thunder read the target's side, where Utility Umbrella
+   * can ignore sun and rain.
+   */
+  effectiveWeatherForSide(side: BattleSideId): BattleWeather | null;
   typeEffectiveness(moveType: TypeId, targetSide: BattleSideId): number;
   effectiveSpeed(side: BattleSideId): number;
   /** Weight after ability and item modifiers such as Heavy Metal. */
