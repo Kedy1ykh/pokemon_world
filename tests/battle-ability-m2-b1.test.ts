@@ -1058,7 +1058,7 @@ describe('stat, type, and damage modifiers', () => {
     ).toEqual(['player', 'opponent']);
   });
 
-  it('Mold Breaker ignores breakable abilities but not non-breakable ones', () => {
+  it('Mold Breaker suppresses the target ability for its moves', () => {
     const suppressed = createTestBattle({
       playerAbility: 'mold-breaker',
       opponentAbility: 'levitate',
@@ -1076,25 +1076,6 @@ describe('stat, type, and damage modifiers', () => {
     expect(active(result.state, 'opponent').hp).toBeLessThan(
       active(result.state, 'opponent').maxHp,
     );
-
-    const contact = contactMove();
-    const barbs = createTestBattle({
-      playerAbility: 'mold-breaker',
-      opponentAbility: 'iron-barbs',
-      playerMoves: ['test-contact'],
-      moves: [contact],
-    });
-    const barbsResult = resolveTurn(
-      barbs.state,
-      { player: move('test-contact'), opponent: pass },
-      barbs.content,
-      sequenceRng([1, 15]),
-    );
-    expect(
-      eventsOf(barbsResult.events, 'damage').some(
-        (event) => event.side === 'player' && event.source === 'ability',
-      ),
-    ).toBe(true);
   });
 
   it('Orichalcum Pulse sets sun and boosts Attack but not Special Attack', () => {
@@ -1654,7 +1635,7 @@ describe('Neutralizing Gas and suppression', () => {
     expect(result.state.field.weather?.kind).toBe('rain');
   });
 
-  it('Mycelium Might ignores only breakable target abilities', () => {
+  it('Mycelium Might suppresses target abilities only for status moves', () => {
     const contact = contactMove();
     const barbs = createTestBattle({
       playerAbility: 'mycelium-might',

@@ -7,10 +7,7 @@ import {
   type TypeId,
 } from '../content';
 import { moveAccuracyChance } from './accuracy';
-import {
-  BREAKABLE_ABILITY_IDS,
-  CANNOT_BE_SUPPRESSED_ABILITY_IDS,
-} from './ability-suppression';
+import { CANNOT_BE_SUPPRESSED_ABILITY_IDS } from './ability-suppression';
 import { chooseOpponentChoice } from './ai';
 import {
   resolveCatchAttempt,
@@ -508,8 +505,7 @@ class BattleEngine {
       this.currentMove !== null &&
       this.currentMove.flags.suppressTargetAbility &&
       this.currentMove.targetSide === targetSide &&
-      this.currentMove.side !== targetSide &&
-      BREAKABLE_ABILITY_IDS.has(this.active(targetSide).abilityId);
+      this.currentMove.side !== targetSide;
     const suppressedByGas = this.neutralizingGasSuppresses(targetSide);
     if (!suppressedByVolatile && !suppressedByMove && !suppressedByGas) {
       return false;
@@ -4776,7 +4772,7 @@ class BattleEngine {
         status: target.status,
         gender: target.gender,
         types: target.types,
-        weightKg: target.weightKg,
+        weightKg: this.effectiveWeight('opponent'),
         baseSpeed:
           this.content.forms[target.formKey]?.baseStats.spe ??
           target.stats.spe,
