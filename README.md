@@ -29,6 +29,8 @@ The final pack includes AI-generated T0 art, music, stingers, signature SFX and
 variants; TPC cries; two CC0 ambience beds; and the OFL font. AI authorship is
 disclosed in the manifest and generated credits (see
 [`content/assets/licenses/README.md`](content/assets/licenses/README.md)).
+The first-build audio technical verification record is
+[`docs/audio-verification.md`](docs/audio-verification.md).
 The code/content gate and the production Chromium smoke are green. The runtime
 uses battle/dex, back and animated front sprites, the backdrop, ball and badge
 art, and the T0 environment tileset for overworld ground; the opponent front

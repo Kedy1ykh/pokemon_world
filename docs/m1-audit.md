@@ -179,7 +179,10 @@ hold private gameplay state or expose a hidden acceptance action.
   SFX, and the 86 synthesized cry fallbacks are final and vendored. The
   first-build audio budget reports 8,876,805 raw bytes across 198 files against
   the 20 MB limit. Title, field/town and battle music, stingers, SFX, cries, and
-  the environment-driven ambience beds are wired into the runtime.
+  the environment-driven ambience beds are wired into the runtime. The
+  technical verification record is committed at
+  [audio-verification.md](audio-verification.md); audio was not auditioned by
+  ear.
 - **#87 (M1-H3) authoring-velocity log:** no checked-in log or first
   calibration checkpoint exists; no hours were invented, and the M3 estimate
   has not been re-baselined.
