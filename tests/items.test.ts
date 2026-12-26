@@ -3,7 +3,13 @@ import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { DirectoryChunkSource } from '@pokeworld/adapters';
 import { openContent } from '@pokeworld/application';
-import type { ContentManifest } from '@pokeworld/core';
+import {
+  BATTLE_HANDLER_REGISTRY,
+  ITEM_HANDLER_DECLARATIONS,
+  ITEM_HANDLER_IMPLEMENTATIONS,
+  fieldItemEffect,
+  type ContentManifest,
+} from '@pokeworld/core';
 import {
   cleanupTempDirs,
   copyProductionContent,
@@ -442,6 +448,193 @@ describe('production items validation', () => {
     expect(report.issues).toContainEqual(
       expect.objectContaining({ code: 'ITEM-BALL-PRICE', location: expect.stringContaining('fast-ball') }),
     );
+  });
+});
+
+describe('production item behavior resolution', () => {
+  interface CanonicalItem {
+    readonly holdable: boolean;
+    readonly behavior: {
+      readonly kind: string;
+      readonly handlerId?: string;
+    };
+    readonly ball?: { readonly handlerId: string };
+    readonly tm?: { readonly moveId: string };
+  }
+  interface DesignItem {
+    readonly id: string;
+    readonly roles: readonly string[];
+    readonly battleUse?: boolean;
+  }
+  interface FormDesign {
+    readonly switchRule?: {
+      readonly kind: string;
+      readonly itemIds?: readonly string[];
+    };
+  }
+  interface EvolutionDesign {
+    readonly itemUse?: { readonly itemId: string };
+  }
+
+  it('assigns every one of the 600 item rows to a tested behavior family', () => {
+    const canonical = readJson(
+      path.join(productionContent, 'canonical/items.json'),
+    ).records as Record<string, CanonicalItem>;
+    const design = readJson(
+      path.join(productionContent, 'design/items.json'),
+    ).records as DesignItem[];
+    const forms = readJson(
+      path.join(productionContent, 'design/forms.json'),
+    ).records as FormDesign[];
+    const evolutions = readJson(
+      path.join(productionContent, 'design/evolutions.json'),
+    ).records as EvolutionDesign[];
+
+    const formChangeItemIds = new Set(
+      forms.flatMap((form) =>
+        form.switchRule?.kind === 'item' ? (form.switchRule.itemIds ?? []) : [],
+      ),
+    );
+    const evolutionUseItemIds = new Set(
+      evolutions.flatMap((outcome) =>
+        outcome.itemUse === undefined ? [] : [outcome.itemUse.itemId],
+      ),
+    );
+    const designById = new Map(
+      design.map((entry) => [entry.id, entry] as const),
+    );
+    const declared = new Set(
+      ITEM_HANDLER_DECLARATIONS.map((declaration) => declaration.handlerId),
+    );
+    const implemented = new Set(ITEM_HANDLER_IMPLEMENTATIONS);
+
+    const counts = {
+      held: 0,
+      ball: 0,
+      tm: 0,
+      battleUse: 0,
+      formChange: 0,
+      evolutionUse: 0,
+      evolutionControl: 0,
+      mint: 0,
+      ability: 0,
+      medicine: 0,
+    };
+    const unresolved: string[] = [];
+
+    expect(Object.keys(canonical)).toHaveLength(600);
+    for (const [id, item] of Object.entries(canonical)) {
+      const entry = designById.get(id);
+      expect(entry, id).toBeDefined();
+      const roles = entry?.roles ?? [];
+      let resolved = false;
+
+      if (item.holdable) {
+        counts.held += 1;
+        resolved = true;
+        expect(item.behavior, id).toEqual({ kind: 'handler', handlerId: id });
+        expect(declared.has(id), `${id}: declared held handler`).toBe(true);
+        expect(implemented.has(id), `${id}: implemented held handler`).toBe(true);
+        expect(
+          BATTLE_HANDLER_REGISTRY.has('item', id),
+          `${id}: runtime held handler`,
+        ).toBe(true);
+      }
+      if (item.ball !== undefined) {
+        counts.ball += 1;
+        resolved = true;
+        expect(
+          declared.has(item.ball.handlerId),
+          `${id}: declared ball handler`,
+        ).toBe(true);
+        expect(
+          implemented.has(item.ball.handlerId),
+          `${id}: implemented ball handler`,
+        ).toBe(true);
+        expect(
+          BATTLE_HANDLER_REGISTRY.get('item', item.ball.handlerId)?.ballModifier,
+          `${id}: ball catch modifier`,
+        ).toBeTypeOf('function');
+      }
+      if (item.tm !== undefined) {
+        counts.tm += 1;
+        resolved = true;
+        expect(fieldItemEffect(id), id).toEqual({
+          kind: 'teach-move',
+          moveId: item.tm.moveId,
+        });
+      }
+      if (entry?.battleUse === true) {
+        counts.battleUse += 1;
+        resolved = true;
+        expect(declared.has(id), `${id}: declared Battle Bag handler`).toBe(true);
+        expect(
+          implemented.has(id),
+          `${id}: implemented Battle Bag handler`,
+        ).toBe(true);
+        const runtime = BATTLE_HANDLER_REGISTRY.get('item', id);
+        expect(
+          runtime?.hooks['use-item'],
+          `${id}: Battle Bag use hook`,
+        ).toBeTypeOf('function');
+        expect(
+          runtime?.hooks['check-item-use'],
+          `${id}: Battle Bag check hook`,
+        ).toBeTypeOf('function');
+      }
+      if (formChangeItemIds.has(id)) {
+        counts.formChange += 1;
+        resolved = true;
+        expect(roles, `${id}: form-change role`).toContain('form_change');
+      }
+      if (roles.includes('evolution')) {
+        if (evolutionUseItemIds.has(id)) {
+          counts.evolutionUse += 1;
+          expect(fieldItemEffect(id), id).toEqual({ kind: 'evolution' });
+        } else {
+          // The accepted evolution-control row (Everstone) is held through
+          // the evolution rule rather than used as a field item.
+          counts.evolutionControl += 1;
+          expect(
+            fieldItemEffect(id),
+            `${id}: evolution-control effect`,
+          ).toBeNull();
+        }
+        resolved = true;
+      }
+      if (roles.includes('nature')) {
+        counts.mint += 1;
+        resolved = true;
+        expect(fieldItemEffect(id), id).toMatchObject({ kind: 'change-nature' });
+      }
+      if (roles.includes('ability')) {
+        counts.ability += 1;
+        resolved = true;
+        expect(['ability-capsule', 'ability-patch']).toContain(
+          fieldItemEffect(id)?.kind,
+        );
+      }
+      if (roles.includes('medicine')) {
+        counts.medicine += 1;
+        resolved = true;
+        expect(fieldItemEffect(id), id).not.toBeNull();
+      }
+      if (!resolved) unresolved.push(id);
+    }
+
+    expect(unresolved).toEqual([]);
+    expect(counts).toEqual({
+      held: 204,
+      ball: 23,
+      tm: 277,
+      battleUse: 25,
+      formChange: 13,
+      evolutionUse: 45,
+      evolutionControl: 1,
+      mint: 21,
+      ability: 2,
+      medicine: 18,
+    });
   });
 });
 

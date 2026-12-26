@@ -1,4 +1,5 @@
 import path from 'node:path';
+import * as fc from 'fast-check';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { DirectoryChunkSource } from '@pokeworld/adapters';
 import {
@@ -10,6 +11,7 @@ import {
   type ContentSession,
 } from '@pokeworld/application';
 import {
+  chooseOpponentChoice,
   createBattle,
   createBattleHandlerRegistry,
   resolveTurn,
@@ -32,11 +34,14 @@ import {
 import {
   makeBattleInit,
   makeCombatant,
+  makeMon,
   makeSide,
 } from './support/battle-fixtures';
+import { assertBattleStateInvariants } from './support/battle-invariants';
 
 let outDir = '';
 let session: ContentSession;
+let battleContent: BattleContent;
 
 beforeAll(async () => {
   outDir = makeTempDir('battle-content');
@@ -54,11 +59,12 @@ beforeAll(async () => {
     manifest,
     new DirectoryChunkSource(path.join(outDir, 'chunks')),
   );
+  battleContent = await loadBattleContentFromSession(session);
 });
 
 describe('move archetype coverage', () => {
   it('assembles every record family into the injected battle content', async () => {
-    const content = await loadBattleContentFromSession(session);
+    const content = battleContent;
     expect(Object.keys(content.moves).sort()).toEqual(
       (await session.listMoves()).map((move) => move.id).sort(),
     );
@@ -127,6 +133,164 @@ describe('move archetype coverage', () => {
     for (const [moveId, archetype] of Object.entries(expected)) {
       expect(moveArchetype(await session.getMove(moveId))).toBe(archetype);
     }
+  });
+});
+
+describe('full-roster AI choices', () => {
+  it('chooses only legal deterministic moves for wild, trainer, and boss across the production roster', () => {
+    const moveIds = Object.keys(battleContent.moves).sort();
+    const playerAbility =
+      battleContent.forms['charjabug']!.abilitySlots[0]!.abilityId;
+    const opponentAbility =
+      battleContent.forms['stonjourner']!.abilitySlots[0]!.abilityId;
+
+    fc.assert(
+      fc.property(
+        fc.constantFrom('wild' as const, 'trainer' as const, 'boss' as const),
+        fc.integer({ min: 0, max: 0x7fffffff }),
+        fc.subarray(moveIds, { minLength: 1, maxLength: 4 }),
+        (tier, seed, moves) => {
+          const init = makeBattleInit({
+            kind: tier === 'wild' ? 'wild' : 'trainer',
+            player: makeSide([
+              makeCombatant({
+                instanceId: 'player-1',
+                speciesId: 'charjabug',
+                abilityId: playerAbility,
+                moves: [{ moveId: 'tackle' }],
+              }),
+            ]),
+            opponent: makeSide(
+              [
+                makeCombatant({
+                  instanceId: 'opponent-1',
+                  speciesId: 'stonjourner',
+                  abilityId: opponentAbility,
+                  moves: moves.map((moveId) => ({ moveId })),
+                }),
+              ],
+              tier === 'wild' ? {} : { trainerName: 'Trainer Test' },
+            ),
+            ai: {
+              tier,
+              ...(tier === 'boss' ? { plan: {} } : {}),
+            },
+          });
+          const created = createBattle(
+            init,
+            battleContent,
+            seededPrng(seed),
+          );
+          expect(created.diagnostics).toEqual([]);
+          const first = chooseOpponentChoice(
+            created.state,
+            battleContent,
+            seededPrng(seed),
+          );
+          const second = chooseOpponentChoice(
+            created.state,
+            battleContent,
+            seededPrng(seed),
+          );
+          expect(second).toEqual(first);
+          expect(first.type).toBe('move');
+          if (first.type !== 'move') return;
+          expect(moves).toContain(first.moveId);
+        },
+      ),
+      { seed: 20261227, numRuns: 30 },
+    );
+  });
+});
+
+describe('full-roster ability and item invariants', () => {
+  it('keeps generated production battles in bounds for every sampled ability, held item, and damaging move', () => {
+    const abilityIds = Object.keys(battleContent.abilities)
+      .filter((id) => battleContent.abilities[id]!.handlerId !== undefined)
+      .sort();
+    const heldItemIds = Object.keys(battleContent.items)
+      .filter((id) => battleContent.items[id]!.holdable)
+      .sort();
+    const damagingMoveIds = Object.keys(battleContent.moves)
+      .filter((id) => {
+        const move = battleContent.moves[id]!;
+        return move.category !== 'status' && move.basePower !== null;
+      })
+      .sort();
+
+    fc.assert(
+      fc.property(
+        fc.constantFrom(...abilityIds),
+        fc.constantFrom(...heldItemIds),
+        fc.constantFrom(...damagingMoveIds),
+        fc.integer({ min: 0, max: 0x7fffffff }),
+        (abilityId, heldItemId, moveId, seed) => {
+          const attacker = makeMon({
+            id: 'property-attacker',
+            types: ['normal'],
+            abilityId,
+          });
+          const defender = makeMon({
+            id: 'property-defender',
+            types: ['normal'],
+            abilityId,
+          });
+          const content: BattleContent = {
+            ...battleContent,
+            species: {
+              ...battleContent.species,
+              [attacker.species.id]: attacker.species,
+              [defender.species.id]: defender.species,
+            },
+            forms: {
+              ...battleContent.forms,
+              ...Object.fromEntries(
+                [...attacker.forms, ...defender.forms].map((form) => [
+                  form.key,
+                  form,
+                ]),
+              ),
+            },
+          };
+          const init = makeBattleInit({
+            player: makeSide([
+              makeCombatant({
+                instanceId: 'player-1',
+                speciesId: attacker.species.id,
+                abilityId,
+                heldItemId,
+                moves: [{ moveId }],
+              }),
+            ]),
+            opponent: makeSide([
+              makeCombatant({
+                instanceId: 'opponent-1',
+                speciesId: defender.species.id,
+                abilityId,
+                heldItemId,
+                moves: [{ moveId }],
+              }),
+            ]),
+          });
+          const rng = seededPrng(seed);
+          const created = createBattle(init, content, rng);
+          expect(created.diagnostics).toEqual([]);
+          assertBattleStateInvariants(created.state);
+          const result = resolveTurn(
+            created.state,
+            {
+              player: { type: 'move', moveId },
+              opponent: { type: 'none' },
+            },
+            content,
+            rng,
+          );
+          expect(result.diagnostics).toEqual([]);
+          assertBattleStateInvariants(result.state);
+        },
+      ),
+      { seed: 20261227, numRuns: 25 },
+    );
   });
 });
 

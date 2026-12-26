@@ -438,6 +438,16 @@ unimplemented. The 10 undeclared ids are the battle-use items `elixir`,
 `ether`, `full-heal`, `full-restore`, `hyper-potion`, `max-elixir`,
 `max-ether`, `max-potion`, `max-revive`, and `revive`.
 
+At the rules-complete checkpoint (#127) the same derived report is green:
+961 in-scope handlers, all 961 declared and implemented, with no undeclared or
+unimplemented ids; 350 declarative-effect moves and 14 inert-in-singles
+abilities; and all 600 item rows resolving to a tested behavior family
+(`tests/items.test.ts`). `tests/battle-properties.test.ts` adds seeded
+fast-check invariants for damage, status, priority, hazards, abilities/items,
+AI choices, catch shakes, and unique retreat/capture.
+`tests/battle-content-integration.test.ts` samples the full production roster
+for AI choice legality and ability/item battle-state invariants.
+
 `pnpm validate:m2-gate` (CLI `validate --m2-gate`) is the cumulative gate. It
 keeps the slice-root checks but replaces the M1 handler-staging rule with
 full in-scope handler completeness (`M2-HANDLER-UNDECLARED` and

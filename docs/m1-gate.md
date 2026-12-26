@@ -17,7 +17,7 @@ current branch status; the gate is authoritative, not this note.
 | `pnpm arch:check` | Package boundaries and headless-environment check. |
 | `pnpm validate` | **Blocking** offline M1 gate. Runs `validate --m1-gate`: full M0 content contract plus the M1 slice roots, 35 Hearthplain entries, 4 sub-areas, pinned 27-species starter subset, Orris, Diancie, Marlow, bike/dash, maps/waypoints/healing/POIs, handler staging/implementation, and asset/audio manifest coverage/fallback. |
 | `pnpm validate:m1-gate` | Explicit alias of the strict gate. |
-| `pnpm validate:m2-gate` | Cumulative M2 gate: retained slice-root checks, full-pool starter selection, and full in-scope handler completeness. Runnable now; currently reports the known unimplemented handler gaps and is not the default gate. |
+| `pnpm validate:m2-gate` | Cumulative M2 gate: retained slice-root checks, full-pool starter selection, and the complete 961-handler in-scope contract. Its rules portion reports green at the rules-complete checkpoint (#127); it is not the default gate until M2-29. |
 | `pnpm slice:coverage` | Deterministic report of derived slice coverage and pending roots, read from the checked-in M1 starter pin; not the blocking gate. |
 | `pnpm coverage:handlers` | Deterministic report of full in-scope handler coverage and the declarative/inert behavior table; not the blocking gate. |
 | `pnpm test` | Full Vitest suite at the content, rules, save-service, adapter, and UI seams. |
@@ -77,14 +77,18 @@ A missing pin fails the gate with
 
 The cumulative M2 gate is available as `pnpm validate:m2-gate`. It keeps the
 slice-root checks, requires the full-pool starter selection, and enforces
-declaration and implementation of the full in-scope handler set (961 at this
-snapshot: 428 move, 281 ability, 252 item). It currently reports the known
-gaps: 10 undeclared battle-use items (`elixir`, `ether`, `full-heal`,
-`full-restore`, `hyper-potion`, `max-elixir`, `max-ether`, `max-potion`,
-`max-revive`, `revive`) and 720 declared-but-unimplemented handlers; the
-full-pool starter selection and the 312-starter asset scope are already
-satisfied (#126). `pnpm coverage:handlers` reports the same derivation without
-failing. `pnpm validate` remains on the M1 gate.
+declaration and implementation of the full in-scope handler set (961: 428
+move, 281 ability, 252 item = 204 held + 23 ball + 25 battle-use). At #100 the
+report exposed the staging gaps: 10 undeclared battle-use items (`elixir`,
+`ether`, `full-heal`, `full-restore`, `hyper-potion`, `max-elixir`,
+`max-ether`, `max-potion`, `max-revive`, `revive`) and 720
+declared-but-unimplemented handlers. The rules-complete checkpoint (#127)
+closes them: the same content-derived report shows all 961 declared and
+implemented with zero undeclared or unimplemented handlers, and the 350
+declarative-effect moves, 14 inert-in-singles abilities, and all 600 item rows
+resolve to their accepted behaviors. `pnpm coverage:handlers` reports the same
+derivation without failing. `pnpm validate` remains on the M1 gate until
+M2-29.
 
 The 350 declarative-effect moves and 14 inert-in-singles abilities have a
 derived behavior table in the handler coverage report and a deterministic
