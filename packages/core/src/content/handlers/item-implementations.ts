@@ -4,7 +4,18 @@
  * slice-reachable handler here after its behavior and tests land; non-slice
  * items stay M2.
  */
-export const ITEM_HANDLER_IMPLEMENTATIONS: readonly string[] = [
+import { ITEM_M2_A1_IMPLEMENTATIONS } from './m2/item-m2-a1';
+import { ITEM_M2_A2_IMPLEMENTATIONS } from './m2/item-m2-a2';
+import { ITEM_M2_B1_IMPLEMENTATIONS } from './m2/item-m2-b1';
+import { ITEM_M2_B2_IMPLEMENTATIONS } from './m2/item-m2-b2';
+import { ITEM_M2_C1_IMPLEMENTATIONS } from './m2/item-m2-c1';
+import { ITEM_M2_C2_IMPLEMENTATIONS } from './m2/item-m2-c2';
+import { ITEM_M2_BATTLE_USE_IMPLEMENTATIONS } from './m2/item-m2-battle-use';
+import {
+  FORM_TRIGGER_ITEM_IMPLEMENTATIONS
+} from './m2/form-triggers-m2';
+
+const SLICE_ITEM_HANDLER_IMPLEMENTATIONS: readonly string[] = [
   'antidote',
   'awakening',
   'beast-ball',
@@ -47,3 +58,16 @@ export const ITEM_HANDLER_IMPLEMENTATIONS: readonly string[] = [
   'x-sp-def',
   'x-speed',
 ];
+
+/** Every implemented id, sorted; the M2 batches append their ids above. */
+export const ITEM_HANDLER_IMPLEMENTATIONS: readonly string[] = [
+  ...SLICE_ITEM_HANDLER_IMPLEMENTATIONS,
+  ...ITEM_M2_A1_IMPLEMENTATIONS,
+  ...ITEM_M2_A2_IMPLEMENTATIONS,
+  ...ITEM_M2_B1_IMPLEMENTATIONS,
+  ...ITEM_M2_B2_IMPLEMENTATIONS,
+  ...ITEM_M2_C1_IMPLEMENTATIONS,
+  ...ITEM_M2_C2_IMPLEMENTATIONS,
+  ...ITEM_M2_BATTLE_USE_IMPLEMENTATIONS,
+  ...FORM_TRIGGER_ITEM_IMPLEMENTATIONS,
+].sort();
