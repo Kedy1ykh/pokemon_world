@@ -2,20 +2,22 @@ import {
   hasUsableBench,
   hasVolatile,
   isUsable,
+  MAGIC_BOUNCE_MARKER,
+  semiInvulnerableCharge,
+  semiInvulnerableDoubleDamage,
+  semiInvulnerableImmunity,
   typeDisplay,
 } from './shared';
 import { CANNOT_BE_SUPPRESSED_ABILITY_IDS } from '../../ability-suppression';
 import { TYPE_IDS } from '../../../content';
 import { BATTLE_STAT_KEYS } from '../../stages';
 import { TERRAIN_END_MESSAGES } from '../../terrain';
-import type { BattleSideId, Combatant } from '../../types';
+import type { Combatant } from '../../types';
 import type { BattleHandlerContext } from '../context';
 import type { BattleHandlerImplementation } from '../registry';
 import { confuseTarget, failMove } from './move-helpers';
 
 /** M2-05/06/07 remaining move handlers for batch move-a2 (issue #103). */
-
-const MAGIC_BOUNCE_MARKER = 'magic-bounce-reflecting';
 
 const CANNOT_ROLEPLAY = new Set([
   ...CANNOT_BE_SUPPRESSED_ABILITY_IDS,
@@ -52,59 +54,6 @@ function isBounced(ctx: BattleHandlerContext): boolean {
     if (hasVolatile(ctx, side, MAGIC_BOUNCE_MARKER)) return true;
   }
   return false;
-}
-
-function semiInvulnerableCharge(
-  ctx: BattleHandlerContext,
-  moveId: string,
-  prepareMessage: string,
-): void {
-  if (ctx.flags?.continued === true) {
-    ctx.removeVolatile(ctx.side, 'semi-invulnerable');
-    return;
-  }
-  ctx.setVolatile(ctx.side, {
-    id: 'semi-invulnerable',
-    handlerId: moveId,
-    sourceSide: ctx.side,
-    sourceMoveId: moveId,
-  });
-  ctx.setMoveLock(moveId, 1);
-  ctx.message(`${ctx.name(ctx.active(ctx.side))} ${prepareMessage}`);
-}
-
-function semiInvulnerableImmunity(
-  ctx: BattleHandlerContext,
-  event: {
-    side: BattleSideId;
-    miss?: boolean;
-    immune: boolean;
-    message?: string;
-  },
-  allowedMoves: ReadonlySet<string>,
-): void {
-  if (ctx.currentMove === null || ctx.currentMove.targetSide !== ctx.side) {
-    return;
-  }
-  if (!hasVolatile(ctx, ctx.side, 'semi-invulnerable')) return;
-  if (event.miss === true || event.immune) return;
-  const move = ctx.currentMove.move;
-  if (allowedMoves.has(move.id)) return;
-  event.miss = true;
-  event.message = `${ctx.name(ctx.active(ctx.side))} avoided the attack!`;
-}
-
-function semiInvulnerableDoubleDamage(
-  ctx: BattleHandlerContext,
-  event: { damage: { power: number } },
-  moves: ReadonlySet<string>,
-): void {
-  if (ctx.currentMove === null || ctx.currentMove.targetSide !== ctx.side) {
-    return;
-  }
-  if (!hasVolatile(ctx, ctx.side, 'semi-invulnerable')) return;
-  if (!moves.has(ctx.currentMove.move.id)) return;
-  event.damage.power *= 2;
 }
 
 function swapSideConditions(ctx: BattleHandlerContext): boolean {
@@ -700,6 +649,7 @@ export const BATTLE_MOVE_HANDLERS_M2_A2: readonly BattleHandlerImplementation[] 
             ctx,
             event,
             new Set(['surf', 'whirlpool']),
+            true,
           );
         },
         'before-damage': (ctx, event) => {

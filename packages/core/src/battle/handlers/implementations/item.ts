@@ -1,11 +1,12 @@
 import {
+  bagItemTarget,
   byHandlerId,
+  healingItemHandler,
+  TYPE_BOOST_MULTIPLIER,
 } from './shared';
 import type { BattleHandlerImplementation } from '../registry';
-import type { BattleHandlerContext } from '../context';
-import type { CheckItemUseHookEvent, UseItemHookEvent } from '../hooks';
 import { BATTLE_STAT_KEYS } from '../../stages';
-import type { BattleStatKey, BattleStatusId, Combatant } from '../../types';
+import type { BattleStatKey, BattleStatusId } from '../../types';
 import { BATTLE_BALL_HANDLERS } from './ball';
 
 /**
@@ -17,13 +18,6 @@ import { BATTLE_BALL_HANDLERS } from './ball';
  * (`A critical capture!`, `Gotcha! ...`, `Oh no! ...`) stay engine events.
  */
 
-/**
- * Miracle Seed's Showdown oracle modifier is chainModify([4915, 4096]),
- * which raises the power of Grass-type moves to ~1.2x. Only the attacker's
- * held item modifies the attack; a seed held by the defender does nothing.
- */
-const MIRACLE_SEED_MULTIPLIER = 4915 / 4096;
-
 const MIRACLE_SEED: BattleHandlerImplementation = {
   kind: 'item',
   handlerId: 'miracle-seed',
@@ -31,7 +25,7 @@ const MIRACLE_SEED: BattleHandlerImplementation = {
     'modify-damage': (context, event) => {
       if (event.side !== event.current.side) return;
       if (event.move.type !== 'grass') return;
-      event.damage.finalMultiplier *= MIRACLE_SEED_MULTIPLIER;
+      event.damage.finalMultiplier *= TYPE_BOOST_MULTIPLIER;
       context.activateItem(
         context.side,
         'The Miracle Seed boosted the power of Grass-type moves!',
@@ -40,12 +34,6 @@ const MIRACLE_SEED: BattleHandlerImplementation = {
   },
 };
 
-/**
- * Silk Scarf's Showdown oracle modifier is chainModify([4915, 4096]), which
- * raises the power of Normal-type moves to ~1.2x for the holder's attacks.
- */
-const SILK_SCARF_MULTIPLIER = 4915 / 4096;
-
 const SILK_SCARF: BattleHandlerImplementation = {
   kind: 'item',
   handlerId: 'silk-scarf',
@@ -53,7 +41,7 @@ const SILK_SCARF: BattleHandlerImplementation = {
     'modify-damage': (context, event) => {
       if (event.side !== event.current.side) return;
       if (event.move.type !== 'normal') return;
-      event.damage.finalMultiplier *= SILK_SCARF_MULTIPLIER;
+      event.damage.finalMultiplier *= TYPE_BOOST_MULTIPLIER;
       context.activateItem(
         context.side,
         'The Silk Scarf boosted the power of Normal-type moves!',
@@ -86,15 +74,6 @@ const ORAN_BERRY: BattleHandlerImplementation = {
   },
 };
 
-type BagItemHookEvent = CheckItemUseHookEvent | UseItemHookEvent;
-
-function bagItemTarget(
-  context: BattleHandlerContext,
-  event: BagItemHookEvent,
-): Combatant {
-  return context.combatant(context.side, event.targetPartyIndex);
-}
-
 /**
  * Gen IX medicine amounts. Potion restores 20 HP; Super Potion restores 60
  * HP from Generation VII onward (the pre-Gen-VII value was 50).
@@ -103,32 +82,6 @@ const HEALING_ITEM_AMOUNTS: readonly (readonly [string, number])[] = [
   ['potion', 20],
   ['super-potion', 60],
 ];
-
-function healingItemHandler(
-  handlerId: string,
-  amount: number,
-): BattleHandlerImplementation {
-  return {
-    kind: 'item',
-    handlerId,
-    hooks: {
-      'check-item-use': (context, event) => {
-        const target = bagItemTarget(context, event);
-        event.usable = target.hp > 0 && target.hp < target.maxHp;
-      },
-      'use-item': (context, event) => {
-        const target = bagItemTarget(context, event);
-        const healed = context.applyHeal(context.side, amount, {
-          partyIndex: event.targetPartyIndex,
-          source: 'item',
-        });
-        context.message(
-          `${context.name(target)}'s HP was restored by ${healed} point${healed === 1 ? '' : 's'}.`,
-        );
-      },
-    },
-  };
-}
 
 interface StatusCureItem {
   readonly handlerId: string;

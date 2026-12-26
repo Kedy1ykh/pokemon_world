@@ -1,5 +1,7 @@
 import {
   byHandlerId,
+  OHKO_MOVE_IDS,
+  TYPE_BOOST_MULTIPLIER,
   typeLabel,
   withTakeProtectionByDex as withTakeProtection,
 } from './shared';
@@ -18,20 +20,12 @@ import { confuseTarget } from './move-helpers';
  * battle through the handler context.
  */
 
-/** Showdown `chainModify([4915, 4096])`: ~1.2x type-boosting items. */
-const TYPE_BOOST_MULTIPLIER = 4915 / 4096;
 /** Showdown `chainModify([5324, 4096])`: Big Root's ~1.3x healing boost. */
 const BIG_ROOT_MULTIPLIER = 5324 / 4096;
 /** Showdown `chainModify([3686, 4096])`: Bright Powder's accuracy modifier. */
 const BRIGHT_POWDER_MULTIPLIER = 3686 / 4096;
 
 const DIALGA_DEX_NUMBER = 483;
-const OHKO_MOVE_IDS: ReadonlySet<string> = new Set([
-  'fissure',
-  'guillotine',
-  'horn-drill',
-  'sheer-cold',
-]);
 
 function itemDisplayName(
   context: BattleHandlerContext,

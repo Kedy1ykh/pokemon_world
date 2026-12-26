@@ -2,9 +2,11 @@ import {
   matchesSpecies,
   byHandlerId,
   itemName,
-  typeBoostItem,
   memoryItem,
   resistanceBerry,
+  targetWillMove,
+  TYPE_BOOST_MULTIPLIER,
+  typeBoostItem,
   withTakeProtectionBySpecies as withTakeProtection,
 } from './shared';
 import { BATTLE_STAT_KEYS, statLabel } from '../../stages';
@@ -21,8 +23,6 @@ import { confuseTarget, moveMakesContact } from './move-helpers';
  * Club/Stick signature items, reaction items, and the remaining utility items.
  */
 
-/** Showdown `chainModify([4915, 4096])`: ~1.2x type-boosting items. */
-const TYPE_BOOST_MULTIPLIER = 4915 / 4096;
 /** Showdown `chainModify([4505, 4096])`: Wide Lens and Wise Glasses. */
 const FINE_MULTIPLIER = 4505 / 4096;
 /** Showdown Zoom Lens `chainModify([4915, 4096])`. */
@@ -172,31 +172,19 @@ const WIDE_LENS: BattleHandlerImplementation = {
  * again this turn (Showdown's `!this.queue.willMove(target)`): it already
  * acted, is fainted, or has no move queued.
  */
-function targetWillMove(
-  context: BattleHandlerContext,
-  targetSide: 'player' | 'opponent',
-): boolean {
-  const target = context.active(targetSide);
-  if (target.fainted) return false;
-  const pending = context.state.pendingTurn;
-  if (pending === null) return false;
-  return pending.actions.some(
-    (action) =>
-      action.side === targetSide &&
-      action.choice.type === 'move' &&
-      (action.actorInstanceId === null ||
-        action.actorInstanceId === target.instanceId),
-  );
-}
-
 const ZOOM_LENS: BattleHandlerImplementation = {
   kind: 'item',
   handlerId: 'zoom-lens',
   hooks: {
-    'modify-accuracy': (context, event) => {
-      if (context.side !== event.current.side) return;
-      if (targetWillMove(context, event.current.targetSide)) return;
-      event.accuracy *= ZOOM_LENS_MULTIPLIER;
+      'modify-accuracy': (context, event) => {
+        if (context.side !== event.current.side) return;
+        if (
+          context.active(event.current.targetSide).fainted ||
+          targetWillMove(context, event.current.targetSide)
+        ) {
+          return;
+        }
+        event.accuracy *= ZOOM_LENS_MULTIPLIER;
       context.activateItem(
         context.side,
         `The ${itemName(context, 'zoom-lens')} improved the move's accuracy!`,

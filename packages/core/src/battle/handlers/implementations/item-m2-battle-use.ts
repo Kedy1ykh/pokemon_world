@@ -1,5 +1,7 @@
 import {
+  bagItemTarget,
   byHandlerId,
+  healingItemHandler,
 } from './shared';
 import type { BattleStatusId } from '../../types';
 import type { BattleHandlerContext } from '../context';
@@ -16,13 +18,6 @@ import type { BattleHandlerImplementation } from '../registry';
 
 type BagItemHookEvent = CheckItemUseHookEvent | UseItemHookEvent;
 
-function bagItemTarget(
-  context: BattleHandlerContext,
-  event: BagItemHookEvent,
-) {
-  return context.combatant(context.side, event.targetPartyIndex);
-}
-
 function healMessage(name: string, healed: number): string {
   return `${name}'s HP was restored by ${healed} point${healed === 1 ? '' : 's'}.`;
 }
@@ -32,34 +27,6 @@ function healMessage(name: string, healed: number): string {
  * the M2 medicine set adds Hyper Potion (120), Max Potion (full HP), Full
  * Restore (full HP plus any status) and Full Heal (any status).
  */
-function healingItemHandler(
-  handlerId: string,
-  amount: number | 'max',
-): BattleHandlerImplementation {
-  return {
-    kind: 'item',
-    handlerId,
-    hooks: {
-      'check-item-use': (context, event) => {
-        const target = bagItemTarget(context, event);
-        event.usable = target.hp > 0 && target.hp < target.maxHp;
-      },
-      'use-item': (context, event) => {
-        const target = bagItemTarget(context, event);
-        const healed = context.applyHeal(
-          context.side,
-          amount === 'max' ? target.maxHp : amount,
-          {
-            partyIndex: event.targetPartyIndex,
-            source: 'item',
-          },
-        );
-        context.message(healMessage(context.name(target), healed));
-      },
-    },
-  };
-}
-
 function statusCureMessage(name: string, status: BattleStatusId): string {
   if (status === 'slp') return `${name} woke up!`;
   if (status === 'frz') return `${name} thawed out!`;

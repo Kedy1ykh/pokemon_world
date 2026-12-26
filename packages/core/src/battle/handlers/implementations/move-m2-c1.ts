@@ -1,6 +1,9 @@
 import {
+  dealFixedDamage,
   immuneMove,
   isUsable,
+  MEMORY_TYPES,
+  PROTECT_VOLATILE_IDS,
 } from './shared';
 import type { TypeId } from '../../../content';
 import { BATTLE_STAT_KEYS, statStageMultiplier } from '../../stages';
@@ -67,27 +70,6 @@ const BERRY_NATURAL_GIFT: Readonly<
   'yache-berry': { power: 80, type: 'ice' },
 };
 
-/** Held memories and the type they give Multi-Attack. */
-const MEMORY_TYPES: Readonly<Record<string, TypeId>> = {
-  'bug-memory': 'bug',
-  'dark-memory': 'dark',
-  'dragon-memory': 'dragon',
-  'electric-memory': 'electric',
-  'fairy-memory': 'fairy',
-  'fighting-memory': 'fighting',
-  'fire-memory': 'fire',
-  'flying-memory': 'flying',
-  'ghost-memory': 'ghost',
-  'grass-memory': 'grass',
-  'ground-memory': 'ground',
-  'ice-memory': 'ice',
-  'poison-memory': 'poison',
-  'psychic-memory': 'psychic',
-  'rock-memory': 'rock',
-  'steel-memory': 'steel',
-  'water-memory': 'water',
-};
-
 function itemIgnoredByAbility(
   ctx: BattleHandlerContext,
   side: BattleSideId,
@@ -142,30 +124,6 @@ function endLockedMove(
     }
     ctx.clearMoveLock();
   }
-}
-
-/** Showdown's protect-like volatiles that a protect-breaking move removes. */
-const PROTECT_VOLATILE_IDS = [
-  'baneful-bunker',
-  'burning-bulwark',
-  'kings-shield',
-  'obstruct',
-  'protect',
-  'silktrap',
-  'spikyshield',
-] as const;
-
-function dealFixedDamage(
-  ctx: BattleHandlerContext,
-  targetSide: BattleSideId,
-  amount: number,
-): void {
-  const moveId = ctx.currentMove?.move.id;
-  ctx.applyDamage(targetSide, amount, {
-    source: 'move',
-    sourceSide: ctx.side,
-    ...(moveId === undefined ? {} : { moveId }),
-  });
 }
 
 const MOVE_HANDLERS_M2_C1: readonly BattleHandlerImplementation[] = [

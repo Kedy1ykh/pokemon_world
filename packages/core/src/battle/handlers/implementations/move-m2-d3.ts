@@ -2,18 +2,12 @@ import {
   flinchTarget,
   isUsable,
   restoreFormTypes,
+  TRANSFORM_CRIT_VOLATILES,
 } from './shared';
 import type { BattleSideId } from '../../types';
 import type { BattleHandlerContext } from '../context';
 import type { BattleHandlerImplementation } from '../registry';
 import { confuseTarget, failMove } from './move-helpers';
-
-/** Volatiles copied by Transform, matching the shared Imposter model. */
-const TRANSFORM_CRIT_VOLATILES: readonly string[] = [
-  'focus-energy',
-  'dragon-cheer',
-  'laser-focus',
-];
 
 /** Pending move action a side still has queued later this turn. */
 function pendingMoveId(

@@ -3,18 +3,12 @@ import {
   isAttacker,
   isDefender,
   isUsable,
+  OHKO_MOVE_IDS,
 } from './shared';
 import type { BattleHandlerContext } from '../context';
 import type { BattleHandlerImplementation } from '../registry';
 
 /** M2-05/06/07 remaining ability handlers for batch ability-c1 (issue #109). */
-
-const OHKO_MOVE_IDS: ReadonlySet<string> = new Set([
-  'fissure',
-  'guillotine',
-  'horn-drill',
-  'sheer-cold',
-]);
 
 const SLOW_START_VOLATILE = 'slow-start';
 const SPEED_BOOST_VOLATILE = 'speed-boost';

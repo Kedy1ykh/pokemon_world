@@ -1,11 +1,11 @@
 import {
   abilityTitle,
   announce,
+  changeAbility,
   isUsable,
   typeDisplay,
 } from './shared';
 import type { MoveRecord, TypeId } from '../../../content';
-import { CANNOT_BE_SUPPRESSED_ABILITY_IDS } from '../../ability-suppression';
 import { formBaseKey, formFactsForGender } from '../../forms';
 import type { BattleSideId, BattleStatKey, Combatant } from '../../types';
 import type { BattleHandlerContext } from '../context';
@@ -35,24 +35,6 @@ function baseTypes(
   return formFactsForGender(form, combatant.gender).types;
 }
 
-/**
- * Writes a persistent Ability change (Mummy, Lingering Aroma). Respects
- * `cantsuppress` abilities and Ability Shield through `canChangeAbility`.
- */
-function changeAbility(
-  context: BattleHandlerContext,
-  side: BattleSideId,
-  abilityId: string,
-): boolean {
-  const target = context.active(side);
-  if (!isUsable(target)) return false;
-  if (target.abilityId === abilityId) return false;
-  if (CANNOT_BE_SUPPRESSED_ABILITY_IDS.has(target.abilityId)) return false;
-  if (!context.canChangeAbility(side, abilityId)) return false;
-  target.abilityId = abilityId;
-  return true;
-}
-
 function changeContactAbility(
   context: BattleHandlerContext,
   sourceSide: BattleSideId,
@@ -63,7 +45,7 @@ function changeContactAbility(
   const source = context.active(sourceSide);
   if (!isUsable(source)) return;
   if (!moveMakesContact(source, move, modifiers)) return;
-  if (!changeAbility(context, sourceSide, abilityId)) return;
+  if (!changeAbility(context, sourceSide, abilityId, true)) return;
   const abilityName = context.content.abilities[abilityId]?.name ?? abilityId;
   context.message(
     `${context.name(source)}'s ability was changed to ${abilityName}!`,

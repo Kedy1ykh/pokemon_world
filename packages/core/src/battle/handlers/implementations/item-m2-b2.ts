@@ -1,9 +1,12 @@
 import {
   byHandlerId,
+  critStageItem,
   itemName,
   matchesSpecies,
   memoryItem,
+  OHKO_MOVE_IDS,
   resistanceBerry,
+  TYPE_BOOST_MULTIPLIER,
   typeBoostItem,
   typeLabel,
   withTakeProtectionBySpecies as withTakeProtection,
@@ -21,8 +24,6 @@ import { confuseTarget } from './move-helpers';
  * items, pinch and reaction Berries, and the generic held-item utility effects.
  */
 
-/** Showdown `chainModify([4915, 4096])`: ~1.2x type-boosting items. */
-const TYPE_BOOST_MULTIPLIER = 4915 / 4096;
 /** Showdown `chainModify([4505, 4096])`: Muscle Band's ~1.1x physical boost. */
 const MUSCLE_BAND_MULTIPLIER = 4505 / 4096;
 /** Showdown `chainModify([5325, 4096])`: a Gem's ~1.3x one-shot power boost. */
@@ -34,13 +35,6 @@ const MICLE_ACCURACY_MULTIPLIER = 4915 / 4096;
 const METRONOME_MULTIPLIERS = [
   4096, 4915, 5734, 6553, 7372, 8192,
 ] as const;
-
-const OHKO_MOVE_IDS: ReadonlySet<string> = new Set([
-  'fissure',
-  'guillotine',
-  'horn-drill',
-  'sheer-cold',
-]);
 
 const MIRROR_HERB_SNAPSHOT = 'mirror-herb-snapshot';
 const MIRROR_STAT_KEYS: readonly BattleStatKey[] = [
@@ -90,30 +84,6 @@ function palkiaBoostItem(handlerId: string): BattleHandlerImplementation {
           context.side,
           `The ${itemName(context, handlerId)} boosted Palkia's ${typeLabel(type)}-type moves!`,
         );
-      },
-    },
-  };
-}
-
-/**
- * Lucky Punch (Chansey) and Old Stick (Farfetch'd) add two critical-hit stages,
- * matching Showdown's `onModifyCritRatio`.
- */
-function critStageItem(
-  handlerId: string,
-  speciesId: string,
-  dexNumber: number,
-): BattleHandlerImplementation {
-  return {
-    kind: 'item',
-    handlerId,
-    hooks: {
-      'modify-crit': (context, event) => {
-        if (event.side !== event.current.side) return;
-        if (!matchesSpecies(context, event.attacker, speciesId, dexNumber)) {
-          return;
-        }
-        event.critStage += 2;
       },
     },
   };
@@ -763,7 +733,7 @@ const MUSCLE_BAND: BattleHandlerImplementation = {
 const ITEM_HANDLERS: readonly BattleHandlerImplementation[] = [
   LIGHT_CLAY,
   LOADED_DICE,
-  critStageItem('lucky-punch', 'chansey', 113),
+  critStageItem('lucky-punch', 2, { id: 'chansey', dexNumber: 113 }),
   LUM_BERRY,
   LUMINOUS_MOSS,
   withTakeProtection(palkiaBoostItem('lustrous-globe'), 'palkia', 484),
@@ -785,7 +755,7 @@ const ITEM_HANDLERS: readonly BattleHandlerImplementation[] = [
   typeBoostItem('never-melt-ice', 'ice'),
   NORMAL_GEM,
   resistanceBerry('occa-berry', 'fire'),
-  critStageItem('old-stick', 'farfetchd', 83),
+  critStageItem('old-stick', 2, { id: 'farfetchd', dexNumber: 83 }),
   resistanceBerry('passho-berry', 'water'),
   resistanceBerry('payapa-berry', 'psychic'),
   PECHA_BERRY,

@@ -1,11 +1,12 @@
 import {
   byHandlerId,
+  critStageItem,
   itemName,
+  moveTypeOverrideItem,
   resistanceBerry,
   typeBoostItem,
   withTakeProtectionByDex as withTakeProtection,
 } from './shared';
-import type { TypeId } from '../../../content';
 import { isCombatantUsable, usableBenchIndexes } from '../../state';
 import type { BattleHandlerContext } from '../context';
 import type { BattleHandlerImplementation } from '../registry';
@@ -33,46 +34,6 @@ function powerItem(handlerId: string): BattleHandlerImplementation {
     hooks: {
       'modify-speed': (_context, event) => {
         event.speed *= 0.5;
-      },
-    },
-  };
-}
-
-/**
- * Razor Claw and Scope Lens raise the holder's critical-hit stage by one
- * (`onModifyCritRatio` returns `critRatio + 1`).
- */
-function critStageItem(handlerId: string): BattleHandlerImplementation {
-  return {
-    kind: 'item',
-    handlerId,
-    hooks: {
-      'modify-crit': (context, event) => {
-        if (context.side !== event.current.side) return;
-        event.critStage += 1;
-      },
-    },
-  };
-}
-
-/**
- * Memory and Drive items change the type of the matching signature move
- * (Multi-Attack / Techno Blast). Their species restriction is the same
- * `onTakeItem` check as the other signature items.
- */
-function moveTypeOverrideItem(
-  handlerId: string,
-  moveId: string,
-  moveType: TypeId,
-): BattleHandlerImplementation {
-  return {
-    kind: 'item',
-    handlerId,
-    hooks: {
-      'move-start': (context, event) => {
-        if (context.side !== event.current.side) return;
-        if (event.move.id !== moveId) return;
-        event.modifiers.type = moveType;
       },
     },
   };
@@ -600,8 +561,8 @@ const ITEM_HANDLERS: readonly BattleHandlerImplementation[] = [
   powerItem('power-weight'),
   typeBoostItem('sharp-beak', 'flying'),
   typeBoostItem('silver-powder', 'bug'),
-  critStageItem('razor-claw'),
-  critStageItem('scope-lens'),
+  critStageItem('razor-claw', 1),
+  critStageItem('scope-lens', 1),
   withTakeProtection(
     moveTypeOverrideItem('psychic-memory', 'multi-attack', 'psychic'),
     773,

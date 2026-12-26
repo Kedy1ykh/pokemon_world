@@ -1,6 +1,7 @@
 import {
   hasUsableBench,
   isUsable,
+  MAGIC_BOUNCE_MARKER,
   restoreFormTypes,
 } from './shared';
 import type { TypeId } from '../../../content';
@@ -13,7 +14,6 @@ import { failMove, moveMakesContact } from './move-helpers';
 /** M2-05/06/07 remaining move handlers for batch move-b3 (issue #104). */
 
 const LOCK_ON_VOLATILE = 'lockon';
-const MAGIC_BOUNCE_MARKER = 'magic-bounce-reflecting';
 /** Slot conditions consumed on the next switch-in never expire on their own. */
 const LUNAR_DANCE_TURNS = 9999;
 

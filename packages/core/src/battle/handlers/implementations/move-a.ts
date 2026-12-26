@@ -2,14 +2,13 @@ import {
   flinchTarget,
   isUsable,
   moveName,
+  semiInvulnerableCharge,
+  semiInvulnerableDoubleDamage,
+  semiInvulnerableImmunity,
 } from './shared';
 import { moveAccuracyChance } from '../../accuracy';
 import { BATTLE_STAT_KEYS } from '../../stages';
 import type { BattleHandlerContext } from '../context';
-import type {
-  ModifyDamageHookEvent,
-  MoveImmunityHookEvent,
-} from '../hooks';
 import type { BattleHandlerImplementation } from '../registry';
 import { confuseTarget, failMove } from './move-helpers';
 
@@ -30,55 +29,6 @@ const FLY_HIT_BY = new Set([
 ]);
 
 const DIG_HIT_BY = new Set(['earthquake', 'magnitude']);
-
-function semiInvulnerableDoubleDamage(
-  ctx: BattleHandlerContext,
-  event: ModifyDamageHookEvent,
-  moves: ReadonlySet<string>,
-): void {
-  if (ctx.currentMove === null || ctx.currentMove.targetSide !== ctx.side) {
-    return;
-  }
-  if (!moves.has(ctx.currentMove.move.id)) return;
-  event.damage.power *= 2;
-}
-
-function semiInvulnerableCharge(
-  ctx: BattleHandlerContext,
-  moveId: string,
-  prepareMessage: string,
-): void {
-  if (ctx.flags?.continued === true) {
-    ctx.removeVolatile(ctx.side, 'semi-invulnerable');
-    return;
-  }
-  ctx.setVolatile(ctx.side, {
-    id: 'semi-invulnerable',
-    handlerId: moveId,
-    sourceSide: ctx.side,
-    sourceMoveId: moveId,
-  });
-  ctx.setMoveLock(moveId, 1);
-  ctx.message(
-    `${ctx.name(ctx.active(ctx.side))} ${prepareMessage}`,
-  );
-}
-
-function semiInvulnerableImmunity(
-  ctx: BattleHandlerContext,
-  event: MoveImmunityHookEvent,
-  allowedMoves: ReadonlySet<string>,
-): void {
-  if (ctx.currentMove === null || ctx.currentMove.targetSide !== ctx.side) {
-    return;
-  }
-  if (ctx.getVolatile(ctx.side, 'semi-invulnerable') === undefined) return;
-  if (event.miss === true || event.immune) return;
-  const move = ctx.currentMove.move;
-  if (allowedMoves.has(move.id)) return;
-  event.miss = true;
-  event.message = `${ctx.name(ctx.active(ctx.side))} avoided the attack!`;
-}
 
 export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
   // -------------------------------------------------------------------------

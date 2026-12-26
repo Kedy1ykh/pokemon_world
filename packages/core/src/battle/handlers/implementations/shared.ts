@@ -1,10 +1,18 @@
 import type { TypeId } from '../../../content';
 import { formFactsForGender } from '../../forms';
 import { moveTargetsOpponentActive } from '../../move-utils';
-import type { BattleSideId } from '../../types';
+import { CANNOT_BE_SUPPRESSED_ABILITY_IDS } from '../../ability-suppression';
+import type { BattleSideId, Combatant } from '../../types';
 import type { BattleHandlerContext } from '../context';
-import type { ModifyDamageHookEvent, MoveStartHookEvent } from '../hooks';
+import type {
+  CheckItemUseHookEvent,
+  ModifyDamageHookEvent,
+  MoveStartHookEvent,
+  MoveImmunityHookEvent,
+  UseItemHookEvent,
+} from '../hooks';
 import type { BattleHandlerImplementation } from '../registry';
+import { failMove } from './move-helpers';
 
 /**
  * Helpers shared by the code-owned battle handler batches. These were copied
@@ -45,6 +53,60 @@ export function byHandlerId(
       : 0;
 }
 
+/** Internal marker used to stop a reflected move from bouncing twice. */
+export const MAGIC_BOUNCE_MARKER = 'magic-bounce-reflecting';
+
+/** Moves that can KO in one hit; OHKO immunity applies to their damage. */
+export const OHKO_MOVE_IDS: ReadonlySet<string> = new Set([
+  'fissure',
+  'guillotine',
+  'horn-drill',
+  'sheer-cold',
+]);
+
+/** Attack-stage/volatile snapshots copied by Transform. */
+export const TRANSFORM_CRIT_VOLATILES: readonly string[] = [
+  'focus-energy',
+  'dragon-cheer',
+  'laser-focus',
+];
+
+/** Showdown's protect-like volatiles that a protect-breaking move removes. */
+export const PROTECT_VOLATILE_IDS = [
+  'baneful-bunker',
+  'burning-bulwark',
+  'kings-shield',
+  'obstruct',
+  'protect',
+  'silk-trap',
+  'spiky-shield',
+] as const;
+
+/** Held Memories and the type they grant (RKS System and Multi-Attack). */
+export const MEMORY_TYPES: Readonly<Record<string, TypeId>> = {
+  'bug-memory': 'bug',
+  'dark-memory': 'dark',
+  'dragon-memory': 'dragon',
+  'electric-memory': 'electric',
+  'fairy-memory': 'fairy',
+  'fighting-memory': 'fighting',
+  'fire-memory': 'fire',
+  'flying-memory': 'flying',
+  'ghost-memory': 'ghost',
+  'grass-memory': 'grass',
+  'ground-memory': 'ground',
+  'ice-memory': 'ice',
+  'normal-memory': 'normal',
+  'poison-memory': 'poison',
+  'psychic-memory': 'psychic',
+  'rock-memory': 'rock',
+  'steel-memory': 'steel',
+  'water-memory': 'water',
+};
+
+/** Showdown `chainModify([4915, 4096])`: ~1.2x damage-type boosts. */
+export const TYPE_BOOST_MULTIPLIER = 4915 / 4096;
+
 export function abilityTitle(
   context: BattleHandlerContext,
   side: BattleSideId,
@@ -55,12 +117,13 @@ export function abilityTitle(
 
 export function announce(
   context: BattleHandlerContext,
+  message?: string,
   side: BattleSideId = context.side,
 ): void {
   const active = context.active(side);
   context.activateAbility(
     side,
-    `${context.name(active)}'s ${abilityTitle(context, side)}!`,
+    message ?? `${context.name(active)}'s ${abilityTitle(context, side)}!`,
   );
 }
 
@@ -163,6 +226,112 @@ export function hasUsableBench(
     (member, index) =>
       index !== sideState.activeIndex && !member.fainted && member.hp > 0,
   );
+}
+
+/** Half-trigger predicate: was above half before this damage, at/below after. */
+export function crossesHalf(
+  amount: number,
+  remainingHp: number,
+  maxHp: number,
+): boolean {
+  if (remainingHp <= 0) return false;
+  if (remainingHp * 2 > maxHp) return false;
+  return (remainingHp + amount) * 2 > maxHp;
+}
+
+export function changeAbility(
+  context: BattleHandlerContext,
+  side: BattleSideId,
+  abilityId: string,
+  refuseUnsuppressible = false,
+): boolean {
+  const target = context.active(side);
+  if (!isUsable(target)) return false;
+  if (target.abilityId === abilityId) return false;
+  if (
+    refuseUnsuppressible &&
+    CANNOT_BE_SUPPRESSED_ABILITY_IDS.has(target.abilityId)
+  ) {
+    return false;
+  }
+  if (!context.canChangeAbility(side, abilityId)) return false;
+  target.abilityId = abilityId;
+  return true;
+}
+
+export function dealFixedDamage(
+  context: BattleHandlerContext,
+  targetSide: BattleSideId,
+  amount: number,
+  moveId: string | undefined = context.currentMove?.move.id,
+): void {
+  context.applyDamage(targetSide, amount, {
+    source: 'move',
+    sourceSide: context.side,
+    ...(moveId === undefined ? {} : { moveId }),
+  });
+}
+
+export function semiInvulnerableCharge(
+  context: BattleHandlerContext,
+  moveId: string,
+  prepareMessage: string,
+  failOnSetFailure = false,
+): void {
+  if (context.flags?.continued === true) {
+    context.removeVolatile(context.side, 'semi-invulnerable');
+    return;
+  }
+  const applied = context.setVolatile(context.side, {
+    id: 'semi-invulnerable',
+    handlerId: moveId,
+    sourceSide: context.side,
+    sourceMoveId: moveId,
+  });
+  if (!applied && failOnSetFailure) {
+    failMove(context);
+    return;
+  }
+  context.setMoveLock(moveId, 1);
+  context.message(
+    `${context.name(context.active(context.side))} ${prepareMessage}`,
+  );
+}
+
+export function semiInvulnerableImmunity(
+  context: BattleHandlerContext,
+  event: MoveImmunityHookEvent,
+  allowedMoves?: ReadonlySet<string>,
+): void {
+  if (context.currentMove === null || context.currentMove.targetSide !== context.side) {
+    return;
+  }
+  if (context.getVolatile(context.side, 'semi-invulnerable') === undefined) {
+    return;
+  }
+  if (event.miss === true || event.immune) return;
+  if (allowedMoves?.has(context.currentMove.move.id)) return;
+  event.miss = true;
+  event.message = `${context.name(context.active(context.side))} avoided the attack!`;
+}
+
+export function semiInvulnerableDoubleDamage(
+  context: BattleHandlerContext,
+  event: { damage: { power: number } },
+  moves: ReadonlySet<string>,
+  requiresVolatile = false,
+): void {
+  if (context.currentMove === null || context.currentMove.targetSide !== context.side) {
+    return;
+  }
+  if (
+    requiresVolatile &&
+    !hasVolatile(context, context.side, 'semi-invulnerable')
+  ) {
+    return;
+  }
+  if (!moves.has(context.currentMove.move.id)) return;
+  event.damage.power *= 2;
 }
 
 export function immuneMove(
@@ -275,6 +444,29 @@ export function matchesSpecies(
   );
 }
 
+export function critStageItem(
+  handlerId: string,
+  critStage: number,
+  species?: { readonly id: string; readonly dexNumber: number },
+): BattleHandlerImplementation {
+  return {
+    kind: 'item',
+    handlerId,
+    hooks: {
+      'modify-crit': (context, event) => {
+        if (context.side !== event.current.side) return;
+        if (
+          species !== undefined &&
+          !matchesSpecies(context, event.attacker, species.id, species.dexNumber)
+        ) {
+          return;
+        }
+        event.critStage += critStage;
+      },
+    },
+  };
+}
+
 /**
  * Showdown's `onTakeItem` protection: an item with a species restriction
  * cannot be taken when either the holder or the taking Pokémon is that
@@ -342,7 +534,7 @@ export function typeBoostItem(
       'modify-damage': (context, event) => {
         if (event.side !== event.current.side) return;
         if (event.current.modifiers.type !== moveType) return;
-        event.damage.finalMultiplier *= 4915 / 4096;
+        event.damage.finalMultiplier *= TYPE_BOOST_MULTIPLIER;
         context.activateItem(
           context.side,
           `The ${itemName(context, handlerId)} boosted the power of ${typeLabel(moveType)}-type moves!`,
@@ -352,8 +544,9 @@ export function typeBoostItem(
   };
 }
 
-export function memoryItem(
+export function moveTypeOverrideItem(
   handlerId: string,
+  moveId: string,
   moveType: TypeId,
 ): BattleHandlerImplementation {
   return {
@@ -362,8 +555,54 @@ export function memoryItem(
     hooks: {
       'move-start': (context, event) => {
         if (context.side !== event.current.side) return;
-        if (event.move.id !== 'multi-attack') return;
+        if (event.move.id !== moveId) return;
         event.modifiers.type = moveType;
+      },
+    },
+  };
+}
+
+export function memoryItem(
+  handlerId: string,
+  moveType: TypeId,
+): BattleHandlerImplementation {
+  return moveTypeOverrideItem(handlerId, 'multi-attack', moveType);
+}
+
+type BagItemHookEvent = CheckItemUseHookEvent | UseItemHookEvent;
+
+export function bagItemTarget(
+  context: BattleHandlerContext,
+  event: BagItemHookEvent,
+): Combatant {
+  return context.combatant(context.side, event.targetPartyIndex);
+}
+
+export function healingItemHandler(
+  handlerId: string,
+  amount: number | 'max',
+): BattleHandlerImplementation {
+  return {
+    kind: 'item',
+    handlerId,
+    hooks: {
+      'check-item-use': (context, event) => {
+        const target = bagItemTarget(context, event);
+        event.usable = target.hp > 0 && target.hp < target.maxHp;
+      },
+      'use-item': (context, event) => {
+        const target = bagItemTarget(context, event);
+        const healed = context.applyHeal(
+          context.side,
+          amount === 'max' ? target.maxHp : amount,
+          {
+            partyIndex: event.targetPartyIndex,
+            source: 'item',
+          },
+        );
+        context.message(
+          `${context.name(target)}'s HP was restored by ${healed} point${healed === 1 ? '' : 's'}.`,
+        );
       },
     },
   };
