@@ -108,6 +108,7 @@ requires the matching Playwright Chromium browser before the smoke runs.
 | `pnpm validate` | Offline blocking gate: validates the full production content and the complete **M1 slice contract**. It enables the M1 gate mode (`--m1-gate`). |
 | `pnpm validate:m1-gate` | The explicit strict-gate alias for the same contract. |
 | `pnpm slice:coverage` | Offline deterministic report of the derived slice coverage, pending roots, and handler staging/implementation status. This is a report, not the blocking gate. |
+| `pnpm assets:coverage` | Offline deterministic whole-corpus asset coverage report: M2-required vs M3-pending classification for every form, starter and audio slot, plus missing, placeholder and fallback findings. This is a report, not the blocking gate. |
 | `pnpm validate --content-dir <dir>` | Validates a copied or mutated content tree (with the strict gate), used by negative fixtures. |
 | `pnpm test` | Vitest suite at the pipeline, headless-rule, save-service, adapter, and UI seams. |
 | `pnpm build` | Builds the production web shell, builds the production content bundle, and runs the deterministic size checks. |

@@ -166,9 +166,11 @@ import {
 } from './quests';
 import { validateLimitFacts } from './limits';
 import {
+  emptyAssetCoverageReport,
   loadAssetContent,
   renderAssetCredits,
   renderOflNotices,
+  type AssetCoverageReport,
 } from './assets';
 import { loadMapContent } from './maps';
 import {
@@ -403,6 +405,7 @@ interface LoadedProductionContent {
   designLimits: LimitsDesignFile | null;
   designSlice: SliceDesignFile | null;
   sliceCoverage: SliceCoverage | null;
+  assetCoverage: AssetCoverageReport | null;
 }
 
 interface BundlePlan {
@@ -4059,6 +4062,7 @@ function loadProductionContent(
     options.assetsDir ?? path.join(path.dirname(contentDir), 'assets');
   const assets = loadAssetContent(assetsDir, families, issues);
   counts.assets = assets.count;
+  const assetCoverage = assets.coverage;
   if (assets.family !== null) {
     families.set(ASSETS_FAMILY_ID, assets.family);
   }
@@ -4175,6 +4179,7 @@ function loadProductionContent(
     designLimits,
     designSlice,
     sliceCoverage,
+    assetCoverage,
   };
 }
 
@@ -4805,6 +4810,23 @@ export async function runProductionValidation(
     planned.issues,
     loaded.counts,
     planned.plan?.contentVersion,
+  );
+}
+
+/**
+ * Deterministic whole-corpus asset coverage report derived from content. The
+ * report accounts for every form, starter and audio slot, classifies the
+ * M2-required set against the M3-pending corpus, and only fails when an
+ * M2-required slot or a manifest provenance/fallback rule fails.
+ */
+export async function runProductionAssetCoverage(
+  contentDirInput: string,
+  options: ProductionContentOptions = {},
+): Promise<AssetCoverageReport> {
+  const loaded = loadProductionContent(contentDirInput, options);
+  if (loaded.assetCoverage !== null) return loaded.assetCoverage;
+  return emptyAssetCoverageReport(
+    loaded.issues.filter((issue) => issue.code.startsWith('ASSET-')),
   );
 }
 
