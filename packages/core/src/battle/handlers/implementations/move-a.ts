@@ -1277,7 +1277,8 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
         const targetSide = ctx.opponent(ctx.side);
         if (
           ctx.state[targetSide].effects.some(
-            (effect) => effect.id === 'future-sight',
+            (effect) =>
+              effect.id === 'future-sight' || effect.id === 'doom-desire',
           )
         ) {
           failMove(ctx);
