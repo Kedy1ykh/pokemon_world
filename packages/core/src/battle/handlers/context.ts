@@ -195,11 +195,6 @@ export interface BattleHandlerContext {
   clearMoveLock(): void;
   /** Runs the secondary-effect gates and rolls `chance` percent. */
   trySecondary(chance: number): boolean;
-  /**
-   * Re-rolls the current move's accuracy. Used by multiaccuracy moves such
-   * as Triple Kick and Triple Axel for each hit after the first.
-   */
-  rollAccuracy(): boolean;
   /** Effective priority for a side's move, including all modifiers. */
   movePriority(side: BattleSideId, moveId: string): number;
   /**
@@ -218,8 +213,8 @@ export interface BattleHandlerContext {
   grounded(side: BattleSideId): boolean;
   /**
    * Rolls the current move's accuracy again through the engine's normal
-   * accuracy pipeline. Multi-accuracy moves (Population Bomb) use it for
-   * every hit after the first.
+   * accuracy pipeline. Multi-accuracy moves (Triple Kick, Triple Axel,
+   * Population Bomb) use it for every hit after the first.
    */
   rollAccuracy(): boolean;
   /**

@@ -998,15 +998,6 @@ class BattleEngine {
         this.active(side).lockedMove = null;
       },
       trySecondary: (chance) => this.trySecondaryRoll(side, chance),
-      rollAccuracy: () => {
-        const current = this.currentMove;
-        if (current === null) return false;
-        return this.rollMoveAccuracy(
-          this.active(current.side),
-          this.active(current.targetSide),
-          current,
-        );
-      },
       movePriority: (targetSide, moveId) => {
         const move =
           moveId === STRUGGLE_MOVE_ID
