@@ -305,6 +305,8 @@ function buildCombatant(
     critStage: init.critStage ?? 0,
     lastMoveId: null,
     hurtThisTurn: false,
+    statsRaisedThisTurn: false,
+    newlySwitched: false,
     damageTakenThisTurn: null,
     usedMoveIds: [],
     consumedItemIds: [],
@@ -1275,6 +1277,8 @@ class BattleEngine {
       sideState.faintedThisTurn = false;
       for (const combatant of sideState.party) {
         combatant.hurtThisTurn = false;
+        combatant.statsRaisedThisTurn = false;
+        combatant.newlySwitched = false;
         combatant.damageTakenThisTurn = null;
       }
     }
@@ -1966,6 +1970,8 @@ class BattleEngine {
     old.usedMoveIds = [];
     old.moveActions = 0;
     old.hurtThisTurn = false;
+    old.statsRaisedThisTurn = false;
+    old.newlySwitched = false;
     old.damageTakenThisTurn = null;
     old.lockedMove = null;
     sideState.activeIndex = partyIndex;
@@ -1976,6 +1982,8 @@ class BattleEngine {
     incoming.usedMoveIds = [];
     incoming.moveActions = 0;
     incoming.hurtThisTurn = false;
+    incoming.statsRaisedThisTurn = false;
+    incoming.newlySwitched = true;
     incoming.damageTakenThisTurn = null;
     incoming.lockedMove = null;
     incoming.display = null;
@@ -3811,6 +3819,7 @@ class BattleEngine {
       const nextStage = applyStageDelta(current, requested);
       const actualDelta = nextStage - current;
       target.statStages[stat] = nextStage;
+      if (actualDelta > 0) target.statsRaisedThisTurn = true;
       const message = statStageMessage(
         this.nameOf(target),
         stat,

@@ -224,7 +224,7 @@ export function applyBerryEatEffect(
   }
 }
 
-function takeAndEatBerry(
+export function takeAndEatBerry(
   ctx: BattleHandlerContext,
   holderSide: BattleSideId,
   consumerSide: BattleSideId,

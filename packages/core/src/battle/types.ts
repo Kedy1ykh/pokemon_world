@@ -144,6 +144,10 @@ export interface Combatant {
   lastMoveId: string | null;
   /** True once this combatant took damage during the current turn. */
   hurtThisTurn: boolean;
+  /** True once this combatant's stat stages increased during the current turn. */
+  statsRaisedThisTurn: boolean;
+  /** True during the turn this combatant switched in. */
+  newlySwitched: boolean;
   /** Last opposing damaging move that hit this combatant this turn. */
   damageTakenThisTurn: {
     amount: number;
