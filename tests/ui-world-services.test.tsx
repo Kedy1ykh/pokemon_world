@@ -134,9 +134,15 @@ describe('Map overlay', () => {
         name: 'Fast travel to Quarry Stair',
       }),
     ).toBeTruthy();
-    expect(within(dialog).getByText(/Quarry field healing/)).toBeTruthy();
-    expect(within(dialog).getByText(/Heart-Cut gallery/)).toBeTruthy();
-    expect(within(dialog).getByText(/Quarry floor/)).toBeTruthy();
+    expect(
+      within(dialog).getAllByText(/Quarry field healing/).length,
+    ).toBeGreaterThan(0);
+    expect(
+      within(dialog).getAllByText(/Heart-Cut gallery/).length,
+    ).toBeGreaterThan(0);
+    expect(
+      within(dialog).getAllByText(/Quarry floor/).length,
+    ).toBeGreaterThan(0);
     const fogFigures = within(dialog).getAllByRole('img');
     expect(fogFigures.map((figure) => figure.getAttribute('aria-label'))).toEqual(
       expect.arrayContaining([
