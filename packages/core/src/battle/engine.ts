@@ -83,6 +83,7 @@ import type {
   ModifyTrapDamageHookEvent,
   MoveEffectHookEvent,
   MoveImmunityHookEvent,
+  SideEffectStartHookEvent,
   StatStageHookEvent,
   UseItemHookEvent,
   VolatileExpiryHookEvent,
@@ -979,6 +980,7 @@ class BattleEngine {
       activateAbility: (target, message) =>
         this.activateAbilityFor(target, message),
       activateItem: (target, message) => this.activateItemFor(target, message),
+      refreshAbility: (target) => this.refreshAbilityFor(target),
       grounded: (target) => this.grounded(target),
       rollAccuracy: () => {
         const current = this.currentMove;
@@ -2535,6 +2537,7 @@ class BattleEngine {
       ignoreAttackerStages: false,
       ignoreDefenderStages: false,
       ignoreDefenderEvasion: false,
+      ignoreProtect: false,
       tracksTarget: false,
       ppCost: 1,
       fail: false,
@@ -2963,12 +2966,23 @@ class BattleEngine {
   }
 
   private checkMoveImmunity(current: ActiveMoveContext): MoveImmunityHookEvent {
+    // Unseen Fist behaves like Showdown deleting the move's `protect` flag:
+    // every Protect-style handler gates on that flag, so a filtered view of
+    // the move is enough to bypass protection without mutating content.
+    const immunityMove: MoveRecord =
+      current.modifiers.ignoreProtect &&
+      current.move.flags.includes('protect')
+        ? {
+            ...current.move,
+            flags: current.move.flags.filter((flag) => flag !== 'protect'),
+          }
+        : current.move;
     if (!moveTargetsOpponentActive(current.move)) {
       return {
         hook: 'move-immunity',
         side: current.side,
         targetSide: current.targetSide,
-        move: current.move,
+        move: immunityMove,
         current,
         flags: current.flags,
         immune: false,
@@ -2997,7 +3011,7 @@ class BattleEngine {
       hook: 'move-immunity',
       side: current.side,
       targetSide: current.targetSide,
-      move: current.move,
+      move: immunityMove,
       current,
       flags: current.flags,
       immune: initial,
@@ -3012,7 +3026,7 @@ class BattleEngine {
       hook: 'move-immunity',
       side: current.targetSide,
       targetSide: current.side,
-      move: current.move,
+      move: immunityMove,
       current,
       flags: current.flags,
       immune: attackerEvent.immune,
@@ -3040,7 +3054,7 @@ class BattleEngine {
       hook: 'move-immunity',
       side: current.side,
       targetSide: current.targetSide,
-      move: current.move,
+      move: immunityMove,
       current,
       flags: current.flags,
       immune: defenderEvent.immune,
@@ -3392,6 +3406,7 @@ class BattleEngine {
       ignoreAttackerStages: false,
       ignoreDefenderStages: false,
       ignoreDefenderEvasion: false,
+      ignoreProtect: false,
       tracksTarget: false,
       ppCost: 1,
       fail: false,
@@ -4776,6 +4791,24 @@ class BattleEngine {
       effectId: copy.id,
       turnsRemaining: copy.turnsRemaining,
     });
+    const startEvent: SideEffectStartHookEvent = {
+      hook: 'side-effect-start',
+      side,
+      effectId: copy.id,
+      handlerId: copy.handlerId,
+      ...(copy.sourceSide === undefined
+        ? {}
+        : { sourceSide: copy.sourceSide }),
+      ...(copy.sourceInstanceId === undefined
+        ? {}
+        : { sourceInstanceId: copy.sourceInstanceId }),
+      ...(copy.data === undefined ? {} : { data: copy.data }),
+    };
+    this.dispatchCombatantHooks(side, 'side-effect-start', startEvent, {
+      item: false,
+      volatile: false,
+      sideEffects: false,
+    });
   }
 
   private removeSideEffectFromSide(
@@ -5289,6 +5322,24 @@ class BattleEngine {
       side,
       abilityId: active.abilityId,
       message,
+    });
+  }
+
+  /**
+   * Re-runs a side's current ability switch-in behavior. Trace and Wandering
+   * Spirit copy or swap an ability mid-switch-in/AfterDamage, and Showdown's
+   * setAbility/skillSwap immediately starts the newly acquired ability.
+   */
+  private refreshAbilityFor(side: BattleSideId): void {
+    const event: BattleHookEvent = {
+      hook: 'switch-in',
+      side,
+      combatant: this.active(side),
+    };
+    this.dispatchCombatantHooks(side, 'switch-in', event, {
+      item: false,
+      volatile: false,
+      sideEffects: false,
     });
   }
 

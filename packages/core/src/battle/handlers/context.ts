@@ -219,6 +219,11 @@ export interface BattleHandlerContext {
 
   activateAbility(side: BattleSideId, message: string): void;
   activateItem(side: BattleSideId, message: string): void;
+  /**
+   * Re-runs the side's current ability switch-in behavior after that ability
+   * was copied or swapped (Trace, Wandering Spirit).
+   */
+  refreshAbility(side: BattleSideId): void;
   grounded(side: BattleSideId): boolean;
   /**
    * Rolls the current move's accuracy again through the engine's normal
