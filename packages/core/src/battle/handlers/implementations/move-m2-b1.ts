@@ -278,10 +278,10 @@ const CANNOT_SUPPRESS_ABILITIES: ReadonlySet<string> = new Set([
 
 const BERRY_FLAVOR_STAT: Readonly<Record<string, BattleStatKey>> = {
   'figy-berry': 'atk',
-  'wiki-berry': 'def',
-  'mago-berry': 'spa',
+  'wiki-berry': 'spa',
+  'mago-berry': 'spe',
   'aguav-berry': 'spd',
-  'iapapa-berry': 'spe',
+  'iapapa-berry': 'def',
 };
 
 const HEAL_BERRY_FRACTION: Readonly<Record<string, readonly [number, number]>> =

@@ -11,6 +11,7 @@ import {
   type BattleCombatantInit,
   type BattleContent,
   type BattleEvent,
+  type BattleRng,
   type BattleState,
   type Combatant,
   type MoveRecord,
@@ -24,6 +25,7 @@ import {
   makeAbility,
   makeBattleInit,
   makeCombatant,
+  makeItem,
   makeMon,
   makeSide,
   sequenceRng,
@@ -584,28 +586,75 @@ describe('M2 move handlers batch D3 — status, stat and power handlers', () => 
     }
   });
 
-  it('triple-kick checks accuracy for each hit and stops on a miss', () => {
+  it('triple-axel and triple-kick check accuracy for each hit and stop on a miss', () => {
     const content = buildContent();
-    const result = takeTurn(
-      startBattle(
+    for (const moveId of ['triple-axel', 'triple-kick'] as const) {
+      const result = takeTurn(
+        startBattle(
+          content,
+          [combatant('p1', 'test-normal', [moveId])],
+          [combatant('o1', 'test-bulky', ['tackle'])],
+        ),
         content,
-        [combatant('p1', 'test-normal', ['triple-kick'])],
-        [combatant('o1', 'test-bulky', ['tackle'])],
-      ),
-      content,
-      'triple-kick',
-      pass,
-      sequenceRng([0, 1, 1, 95]),
-    );
-    expect(
-      damageEvents(result, 'opponent', { moveId: 'triple-kick' }).length,
-    ).toBe(1);
-    expect(
-      result.events.some(
-        (event) =>
-          event.kind === 'move-missed' && event.moveId === 'triple-kick',
-      ),
-    ).toBe(true);
+        moveId,
+        pass,
+        sequenceRng([0, 1, 1, 95]),
+      );
+      expect(damageEvents(result, 'opponent', { moveId }).length).toBe(1);
+      expect(
+        result.events.some(
+          (event) => event.kind === 'move-missed' && event.moveId === moveId,
+        ),
+      ).toBe(true);
+    }
+  });
+
+  it('Loaded Dice removes later accuracy checks from triple-axel and triple-kick', () => {
+    const content = buildContent({
+      items: [
+        makeItem({
+          id: 'loaded-dice',
+          name: 'Loaded Dice',
+          holdable: true,
+          consumable: false,
+        }),
+      ],
+    });
+    for (const moveId of ['triple-axel', 'triple-kick'] as const) {
+      let accuracyRolls = 0;
+      const rng: BattleRng = {
+        nextInt: (maxExclusive) => {
+          if (maxExclusive === 100) {
+            accuracyRolls += 1;
+            if (accuracyRolls > 1) {
+              throw new Error(`${moveId} rolled accuracy after hit one`);
+            }
+            return 0;
+          }
+          return 1;
+        },
+      };
+      const result = takeTurn(
+        startBattle(
+          content,
+          [
+            combatant('p1', 'test-normal', [moveId], {
+              heldItemId: 'loaded-dice',
+            }),
+          ],
+          [combatant('o1', 'test-bulky', ['tackle'])],
+        ),
+        content,
+        moveId,
+        pass,
+        rng,
+      );
+      expect(accuracyRolls).toBe(1);
+      expect(damageEvents(result, 'opponent', { moveId })).toHaveLength(3);
+      expect(result.events.some((event) => event.kind === 'move-missed')).toBe(
+        false,
+      );
+    }
   });
 
   it('upper-hand fails against a non-priority move but flinches a priority move', () => {

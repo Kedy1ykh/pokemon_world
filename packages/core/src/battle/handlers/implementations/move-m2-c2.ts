@@ -76,11 +76,16 @@ export const BATTLE_MOVE_HANDLERS_M2_C2: readonly BattleHandlerImplementation[] 
     handlerId: 'population-bomb',
     hooks: {
       'move-effect': (ctx) => {
+        // Loaded Dice deletes Showdown's multiaccuracy flag, so only the first
+        // hit checks accuracy, and shortens the ten-hit sequence to 4..10.
+        const loadedDice =
+          ctx.active(ctx.side).heldItemId === 'loaded-dice';
+        const maxHits = loadedDice ? 10 - ctx.rng.nextInt(7) : 10;
         let hits = 0;
-        for (let index = 0; index < 10; index += 1) {
+        for (let index = 0; index < maxHits; index += 1) {
           const target = ctx.active(ctx.opponent(ctx.side));
           if (target.fainted || target.hp <= 0) break;
-          if (index > 0 && !ctx.rollAccuracy()) break;
+          if (index > 0 && !loadedDice && !ctx.rollAccuracy()) break;
           const result = ctx.dealMoveDamage();
           if (result.damage > 0) hits += 1;
         }
