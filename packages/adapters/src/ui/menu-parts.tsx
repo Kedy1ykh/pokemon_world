@@ -95,3 +95,85 @@ export function MonSummary({ view }: { view: MenuMonView }): ReactElement {
     </>
   );
 }
+
+/**
+ * The shared move-learning confirmation used by TMs and the Move Reminder.
+ * With room it confirms the teach; with four known moves it offers each known
+ * move to replace, mirroring the battle move-learning prompt. Every action is
+ * a plain button so keyboard and screen-reader use is complete.
+ */
+export function MoveLearnPrompt({
+  moveName,
+  knownMoves,
+  onLearn,
+  onDecline,
+}: {
+  readonly moveName: string;
+  readonly knownMoves: readonly {
+    readonly moveId: string;
+    readonly name: string;
+  }[];
+  readonly onLearn: (forgetMoveId?: string) => void;
+  readonly onDecline: () => void;
+}): ReactElement {
+  const strings = UI_STRINGS.menus.fieldUse;
+  const full = knownMoves.length >= 4;
+  const heading = full
+    ? strings.forgetHeading(moveName)
+    : strings.teachHeading(moveName);
+  const hint = full ? strings.forgetHint : strings.teachHint;
+  return (
+    <div className="pw-tray pw-move-learn" role="group" aria-label={heading}>
+      <h3>{heading}</h3>
+      <p className="pw-hint">{hint}</p>
+      {full ? (
+        <ul>
+          {knownMoves.map((move) => (
+            <li key={move.moveId}>
+              <button
+                type="button"
+                onClick={() => onLearn(move.moveId)}
+              >
+                {strings.forgetMove(move.name)}
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <button type="button" className="pw-primary" onClick={() => onLearn()}>
+          {strings.teach(moveName)}
+        </button>
+      )}
+      <button type="button" onClick={onDecline}>
+        {strings.dontTeach}
+      </button>
+    </div>
+  );
+}
+
+/** Confirmation for a field item that changes the target immediately. */
+export function ConfirmItemUse({
+  itemName,
+  targetName,
+  onConfirm,
+  onCancel,
+}: {
+  readonly itemName: string;
+  readonly targetName: string;
+  readonly onConfirm: () => void;
+  readonly onCancel: () => void;
+}): ReactElement {
+  const strings = UI_STRINGS.menus.fieldUse;
+  const heading = strings.confirmHeading(itemName, targetName);
+  return (
+    <div className="pw-tray" role="alertdialog" aria-label={heading}>
+      <h3>{heading}</h3>
+      <button type="button" className="pw-primary" onClick={onConfirm}>
+        {strings.confirm}
+      </button>
+      <button type="button" onClick={onCancel}>
+        {strings.cancel}
+      </button>
+    </div>
+  );
+}

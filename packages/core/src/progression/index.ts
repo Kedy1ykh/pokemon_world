@@ -11,6 +11,9 @@ export {
   type InstanceStats,
 } from './stats';
 export {
+  canLearnMoveByMachine,
+} from './moves';
+export {
   changeInstanceForm,
   formChangeItemIds,
   formChangeOptions,
@@ -26,6 +29,7 @@ export {
   formLearnsetAllowsMove,
   instanceDisplayName,
   learnsetForInstance,
+  machineMoveIds,
   moveDisplayName,
   moveReminderMoveIds,
   movesAtLevel,
@@ -55,6 +59,7 @@ export {
   takeHeldItem,
   tossBagItem,
   useItemOnParty,
+  useMoveReminder,
   type BagPocketId,
   type FieldItemEffect,
   type HeldItemFailure,
