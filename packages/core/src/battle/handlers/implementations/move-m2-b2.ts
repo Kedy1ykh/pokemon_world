@@ -271,6 +271,7 @@ export const BATTLE_MOVE_HANDLERS_M2_B2: readonly BattleHandlerImplementation[] 
         const target = ctx.active(targetSide);
         const itemId = target.heldItemId;
         if (itemId === null || !isBerryOrGem(ctx, itemId)) return;
+        if (!ctx.canTakeItem(targetSide, ctx.side)) return;
         const itemName = ctx.content.items[itemId]?.name ?? itemId;
         if (!ctx.consumeHeldItem(targetSide)) return;
         ctx.message(`${ctx.name(target)}'s ${itemName} was burned up!`);
@@ -335,7 +336,7 @@ export const BATTLE_MOVE_HANDLERS_M2_B2: readonly BattleHandlerImplementation[] 
         // Showdown's Sun switches Hydro Steam from the usual 0.5x Water
         // penalty to a 1.5x boost. The engine already applied the 0.5x, so
         // undo it and apply the boost (0.5 * 3 = 1.5).
-        if (ctx.state.field.weather?.kind !== 'sun') return;
+        if (ctx.effectiveWeather() !== 'sun') return;
         event.damage.weather *= 3;
       },
     },
@@ -504,7 +505,14 @@ export const BATTLE_MOVE_HANDLERS_M2_B2: readonly BattleHandlerImplementation[] 
     kind: 'move',
     handlerId: 'healing-wish',
     hooks: {
-      'move-effect': (ctx) => {
+      'move-start': (_ctx, event) => {
+        // Showdown's selfdestruct: 'ifHit' faints the user after the move
+        // resolves. Healing Wish targets the user with null accuracy, so the
+        // engine's post-resolution faint matches; checks below clear it when
+        // the move fails.
+        event.flags.selfDestruct = true;
+      },
+      'move-effect': (ctx, event) => {
         const user = ctx.active(ctx.side);
         const sideState = ctx.state[ctx.side];
         const hasBench = sideState.party.some(
@@ -515,6 +523,7 @@ export const BATTLE_MOVE_HANDLERS_M2_B2: readonly BattleHandlerImplementation[] 
           !hasBench ||
           sideState.effects.some((effect) => effect.id === 'healing-wish')
         ) {
+          event.flags.selfDestruct = false;
           failMove(ctx);
           return;
         }
@@ -526,12 +535,6 @@ export const BATTLE_MOVE_HANDLERS_M2_B2: readonly BattleHandlerImplementation[] 
           turnsRemaining: 99_999,
           sourceSide: ctx.side,
           sourceInstanceId: user.instanceId,
-        });
-        // Showdown's selfdestruct: 'ifHit' KOs the user after the wish is set.
-        ctx.applyDamage(ctx.side, user.hp, {
-          source: 'move',
-          sourceSide: ctx.side,
-          moveId: 'healing-wish',
         });
       },
       'switch-in': (ctx, event) => {
@@ -592,10 +595,12 @@ export const BATTLE_MOVE_HANDLERS_M2_B2: readonly BattleHandlerImplementation[] 
         if (event.volatile.id !== 'partially-trapped') return;
         if (event.volatile.handlerId !== 'infestation') return;
         const sourceSide = event.volatile.sourceSide;
-        const source =
-          sourceSide === undefined ? undefined : ctx.active(sourceSide);
+        if (sourceSide === undefined) {
+          ctx.removeVolatile(ctx.side, 'partially-trapped');
+          return;
+        }
+        const source = ctx.active(sourceSide);
         if (
-          source === undefined ||
           source.fainted ||
           source.hp <= 0 ||
           (event.volatile.sourceInstanceId !== undefined &&
@@ -606,10 +611,9 @@ export const BATTLE_MOVE_HANDLERS_M2_B2: readonly BattleHandlerImplementation[] 
         }
         const target = ctx.active(ctx.side);
         if (target.fainted || target.hp <= 0) return;
-        const divisor = source.heldItemId === 'binding-band' ? 6 : 8;
         const dealt = ctx.applyDamage(
           ctx.side,
-          Math.max(1, Math.floor(target.maxHp / divisor)),
+          ctx.partialTrapDamage(ctx.side, sourceSide),
           { source: 'other', sourceSide },
         );
         if (dealt > 0) {
@@ -649,7 +653,7 @@ export const BATTLE_MOVE_HANDLERS_M2_B2: readonly BattleHandlerImplementation[] 
         const healed = ctx.applyHeal(
           ctx.side,
           Math.max(1, Math.floor(user.maxHp / 16)),
-          { source: 'move' },
+          { source: 'move', effectId: 'ingrain' },
         );
         if (healed > 0) {
           ctx.message(

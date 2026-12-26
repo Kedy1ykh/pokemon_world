@@ -245,7 +245,7 @@ export const BATTLE_ABILITY_HANDLERS: readonly BattleHandlerImplementation[] = [
     handlerId: 'chlorophyll',
     hooks: {
       'modify-speed': (context, event) => {
-        if (context.state.field.weather?.kind === 'sun') {
+        if (context.effectiveWeather() === 'sun') {
           event.speed *= 2;
         }
       },
@@ -518,7 +518,7 @@ export const BATTLE_ABILITY_HANDLERS: readonly BattleHandlerImplementation[] = [
         if (last === null || !isBerryItem(last)) return;
         const item = context.content.items[last];
         if (item === undefined) return;
-        const sun = context.state.field.weather?.kind === 'sun';
+        const sun = context.effectiveWeather() === 'sun';
         if (!sun && context.rng.nextInt(2) !== 0) return;
         active.heldItemId = last;
         active.lastConsumedItemId = null;
@@ -659,6 +659,7 @@ export const BATTLE_ABILITY_HANDLERS: readonly BattleHandlerImplementation[] = [
     hooks: {
       'check-item': (context, event) => {
         if (event.holderSide !== context.side) return;
+        if (event.ignoreKlutz) return;
         event.suppressed = true;
       },
     },
@@ -951,13 +952,13 @@ export const BATTLE_ABILITY_HANDLERS: readonly BattleHandlerImplementation[] = [
     handlerId: 'sand-rush',
     hooks: {
       'modify-speed': (context, event) => {
-        if (context.state.field.weather?.kind === 'sandstorm') {
+        if (context.effectiveWeather() === 'sandstorm') {
           event.speed *= 2;
         }
       },
       'before-damage': (context, event) => {
         if (event.source !== 'weather') return;
-        if (context.state.field.weather?.kind !== 'sandstorm') return;
+        if (context.effectiveWeather() !== 'sandstorm') return;
         event.amount = 0;
       },
     },

@@ -80,6 +80,8 @@ export interface VolatileCondition {
   sourceMoveId?: string;
   /** Move this volatile intercepts an opposing voluntary switch with. */
   interceptSwitchMoveId?: string;
+  /** Move flag this volatile intercepts from the opposing move (Snatch). */
+  interceptMoveFlag?: string;
   /** Prevents the holder from switching out or fleeing while present. */
   traps?: boolean;
   /** Prevents forced switches (Roar, Dragon Tail, ...) while present. */
@@ -96,6 +98,17 @@ export interface SideFieldEffect {
   data?: number;
   sourceSide?: BattleSideId;
   /** Instance that created the effect, for delayed attacks resolved by its owner. */
+  sourceInstanceId?: string;
+}
+
+/** A field-wide pseudo-weather such as Mud Sport or Ion Deluge. */
+export interface BattleFieldEffect {
+  id: string;
+  handlerId: string;
+  /** Handler family that owns the effect; move handlers when omitted. */
+  handlerKind?: HandlerKind;
+  turnsRemaining: number;
+  sourceSide?: BattleSideId;
   sourceInstanceId?: string;
 }
 
@@ -146,6 +159,10 @@ export interface Combatant {
   lastMoveId: string | null;
   /** True once this combatant took damage during the current turn. */
   hurtThisTurn: boolean;
+  /** True once this combatant's stat stages increased during the current turn. */
+  statsRaisedThisTurn: boolean;
+  /** True during the turn this combatant switched in. */
+  newlySwitched: boolean;
   /** Last opposing damaging move that hit this combatant this turn. */
   damageTakenThisTurn: {
     amount: number;
@@ -156,8 +173,17 @@ export interface Combatant {
   usedMoveIds: string[];
   /** Held items consumed or eaten during this battle, in order. */
   consumedItemIds: string[];
+  /**
+   * Abilities whose once-per-battle effects have already activated. Unlike
+   * volatiles this survives switching out and back in.
+   */
+  oncePerBattleAbilityIds: string[];
   /** Move actions taken since this combatant last switched in. */
   moveActions: number;
+  /** True when the move this combatant used during this turn failed. */
+  moveFailedThisTurn: boolean;
+  /** True when this combatant's move on the previous turn failed. */
+  lastMoveFailed: boolean;
   /** Multi-turn move this combatant is locked into, if any. */
   lockedMove: { moveId: string; turnsRemaining: number } | null;
   fainted: boolean;
@@ -195,6 +221,8 @@ export interface BattleTerrainState {
 export interface BattleFieldState {
   weather: BattleWeatherState | null;
   terrain: BattleTerrainState | null;
+  /** Active field-wide effects such as Mud Sport and Ion Deluge. */
+  fieldEffects: BattleFieldEffect[];
   /** Remaining turns of Trick Room; 0 when inactive. */
   trickRoomTurns: number;
   /** Remaining turns of Gravity; 0 when inactive. */

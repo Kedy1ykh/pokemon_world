@@ -12,6 +12,7 @@ import type {
   BattleStatusId,
   Combatant,
   DamageSource,
+  HealSource,
   VolatileCondition,
 } from '../types';
 import type {
@@ -31,7 +32,12 @@ export const BATTLE_HOOK_NAMES = [
   'move-effect',
   'move-end',
   'move-observed',
+  'check-move-choice',
+  'check-ability-change',
+  'check-take-item',
   'modify-damage',
+  'modify-heal',
+  'modify-trap-damage',
   'modify-accuracy',
   'modify-crit',
   'modify-speed',
@@ -40,6 +46,7 @@ export const BATTLE_HOOK_NAMES = [
   'before-damage',
   'after-damage',
   'check-status',
+  'check-status-immunity',
   'after-status',
   'check-volatile',
   'stat-stage',
@@ -48,7 +55,9 @@ export const BATTLE_HOOK_NAMES = [
   'modify-secondary-chance',
   'block-secondary',
   'modify-field-duration',
+  'field-set',
   'check-grounded',
+  'check-entry-hazard',
   'faint',
   'ball-throw',
   'ball-catch',
@@ -57,9 +66,11 @@ export const BATTLE_HOOK_NAMES = [
   'use-item',
   'side-effect-end',
   'check-run',
+  'check-trap',
   'after-item-consumed',
   'check-item',
   'flinch',
+  'after-faint',
 ] as const;
 export type BattleHookName = (typeof BATTLE_HOOK_NAMES)[number];
 
@@ -104,14 +115,24 @@ export interface MoveExecutionFlags {
   continued: boolean;
   /** A move-start hook blocked the move before PP was spent. */
   preventMove: boolean;
+  /** The move faints its user once it has resolved, even on a miss/immunity. */
+  selfDestruct: boolean;
+  /** The move can be used while the user is asleep (Snore, Sleep Talk). */
+  sleepUsable: boolean;
+  /** The move resolved as a failure; feeds Stomping Tantrum/Temper Flare. */
+  failed: boolean;
   /** Skip the accuracy/immunity gate (two-turn charge setup). */
   skipImmunity: boolean;
   /** Suppress secondary effects (Sheer Force and similar). */
   suppressSecondary: boolean;
   /** True when the move has a secondary effect (set by the engine/move). */
   hasSecondary: boolean;
+  /** True when the move failed its accuracy/evasion check. */
+  missed: boolean;
   /** The move called another move, which owns the battle's last-move fact. */
   calledOtherMove: boolean;
+  /** Aura Break reverses any aura bonus for this move. */
+  auraBroken: boolean;
 }
 
 export function createMoveExecutionFlags(): MoveExecutionFlags {
@@ -123,10 +144,15 @@ export function createMoveExecutionFlags(): MoveExecutionFlags {
     forceTargetSwitch: false,
     continued: false,
     preventMove: false,
+    selfDestruct: false,
+    sleepUsable: false,
+    failed: false,
     skipImmunity: false,
     suppressSecondary: false,
     hasSecondary: false,
+    missed: false,
     calledOtherMove: false,
+    auraBroken: false,
   };
 }
 
@@ -146,6 +172,8 @@ export interface ActiveMoveContext {
   interceptSwitch: boolean;
   /** Total HP actually lost to this move so far. */
   damageDealt: number;
+  /** True when the critical-hit roll succeeded for the current hit. */
+  critical: boolean;
 }
 
 export interface MoveHookBase {
@@ -234,6 +262,8 @@ export interface DamageModifierState {
   screen: number;
   finalMultiplier: number;
   critical: boolean;
+  /** An aura ability has already applied its power modifier to this damage. */
+  auraApplied: boolean;
 }
 
 export interface ModifyDamageHookEvent extends MoveHookBase {
@@ -243,6 +273,72 @@ export interface ModifyDamageHookEvent extends MoveHookBase {
   readonly attacker: Combatant;
   readonly defender: Combatant;
   readonly damage: DamageModifierState;
+}
+
+/**
+ * Selection-time veto for a move the active combatant is trying to use.
+ * Item handlers (Choice items, Assault Vest) block illegal selections before
+ * the turn starts, so no PP is spent and the action is rejected.
+ */
+export interface CheckMoveChoiceHookEvent {
+  readonly hook: 'check-move-choice';
+  readonly side: BattleSideId;
+  readonly moveId: string;
+  readonly move: MoveRecord;
+  blocked: boolean;
+}
+
+/**
+ * An ability change or suppression of the holder's ability. Ability Shield
+ * sets `blocked`; a change is blocked before the ability is rewritten, and
+ * suppression (Mold Breaker and similar) is blocked before the ability stops
+ * resolving.
+ */
+export interface CheckAbilityChangeHookEvent {
+  readonly hook: 'check-ability-change';
+  readonly side: BattleSideId;
+  readonly abilityId: string;
+  readonly mode: 'change' | 'suppress';
+  blocked: boolean;
+}
+
+/**
+ * Another combatant is about to take the holder's item. Items with an
+ * `onTakeItem` restriction (Adamant Crystal, Memories, Drives) set `blocked`.
+ */
+export interface CheckTakeItemHookEvent {
+  readonly hook: 'check-take-item';
+  readonly side: BattleSideId;
+  readonly holderSide: BattleSideId;
+  readonly sourceSide: BattleSideId;
+  readonly itemId: string;
+  blocked: boolean;
+}
+
+/**
+ * A heal about to be applied. `effectId` names the healing effect (`drain`,
+ * `leechseed`, `aquaring`, `strengthsap`, ...) so Big Root can modify only
+ * the heals its Showdown oracle lists.
+ */
+export interface ModifyHealHookEvent {
+  readonly hook: 'modify-heal';
+  readonly side: BattleSideId;
+  readonly target: Combatant;
+  readonly source: HealSource;
+  readonly effectId: string;
+  amount: number;
+}
+
+/**
+ * A partial-trapping residual tick. The event runs on the side of the move's
+ * user (the side that can hold Binding Band).
+ */
+export interface ModifyTrapDamageHookEvent {
+  readonly hook: 'modify-trap-damage';
+  readonly side: BattleSideId;
+  readonly targetSide: BattleSideId;
+  readonly target: Combatant;
+  amount: number;
 }
 
 export interface ModifyAccuracyHookEvent extends MoveHookBase {
@@ -326,6 +422,21 @@ export interface CheckStatusHookEvent {
   message?: string;
 }
 
+/**
+ * Source-side check that may bypass the target's type immunity to a status.
+ * Corrosion uses it to poison Steel and Poison types.
+ */
+export interface CheckStatusImmunityHookEvent {
+  readonly hook: 'check-status-immunity';
+  /** Side of the target whose type would block the status. */
+  readonly side: BattleSideId;
+  /** Side applying the status. */
+  readonly sourceSide: BattleSideId;
+  readonly status: BattleStatusId;
+  readonly target: Combatant;
+  ignored: boolean;
+}
+
 export interface AfterStatusHookEvent {
   readonly hook: 'after-status';
   readonly side: BattleSideId;
@@ -396,10 +507,49 @@ export interface CheckGroundedHookEvent {
   grounded: boolean;
 }
 
+/**
+ * Entry-hazard immunity check before any entry hazard applies on switch-in.
+ * Heavy-Duty Boots is the canonical item; an ability or volatile may also
+ * claim immunity through this hook.
+ */
+export interface CheckEntryHazardHookEvent {
+  readonly hook: 'check-entry-hazard';
+  readonly side: BattleSideId;
+  readonly combatant: Combatant;
+  immune: boolean;
+}
+
+/**
+ * Notification that weather or terrain was set. Both sides receive it after
+ * the field state changes, so setters and non-setters alike can react (Grassy
+ * Seed and the other seeds use the terrain notification).
+ */
+export interface FieldSetHookEvent {
+  readonly hook: 'field-set';
+  readonly side: BattleSideId;
+  readonly field: 'weather' | 'terrain';
+  readonly id: string;
+}
+
 export interface FaintHookEvent {
   readonly hook: 'faint';
   readonly side: BattleSideId;
   readonly combatant: Combatant;
+}
+
+/**
+ * Runs on the defeating side's active handlers after a foe faints to damage
+ * from that side. Beast Boost, Chilling Neigh, and Moxie-style abilities read
+ * it; `source` distinguishes a move KO from recoil or self-effects.
+ */
+export interface AfterFaintHookEvent {
+  readonly hook: 'after-faint';
+  /** Side whose combatant fainted. */
+  readonly side: BattleSideId;
+  readonly sourceSide: BattleSideId;
+  readonly target: Combatant;
+  readonly source: DamageSource;
+  readonly move?: MoveRecord;
 }
 
 export interface BallThrowHookEvent {
@@ -494,6 +644,19 @@ export interface CheckRunHookEvent {
   success: boolean;
 }
 
+/**
+ * Asks the opposing active ability whether the switching or fleeing side is
+ * trapped. Arena Trap, Shadow Tag, and Magnet Pull use it.
+ */
+export interface CheckTrapHookEvent {
+  readonly hook: 'check-trap';
+  /** Side attempting to switch out or flee. */
+  readonly side: BattleSideId;
+  readonly combatant: Combatant;
+  readonly fleeing: boolean;
+  trapped: boolean;
+}
+
 export interface AfterItemConsumedHookEvent {
   readonly hook: 'after-item-consumed';
   readonly side: BattleSideId;
@@ -509,6 +672,8 @@ export interface CheckItemHookEvent {
   readonly holderSide: BattleSideId;
   readonly itemId: string;
   suppressed: boolean;
+  /** True when the item ignores Klutz (Ability Shield). */
+  readonly ignoreKlutz: boolean;
 }
 
 export interface FlinchHookEvent {
@@ -534,7 +699,12 @@ export type BattleHookEvent =
   | MoveEffectHookEvent
   | MoveEndHookEvent
   | MoveObservedHookEvent
+  | CheckMoveChoiceHookEvent
+  | CheckAbilityChangeHookEvent
+  | CheckTakeItemHookEvent
   | ModifyDamageHookEvent
+  | ModifyHealHookEvent
+  | ModifyTrapDamageHookEvent
   | ModifyAccuracyHookEvent
   | ModifyCritHookEvent
   | ModifySpeedHookEvent
@@ -543,6 +713,7 @@ export type BattleHookEvent =
   | BeforeDamageHookEvent
   | AfterDamageHookEvent
   | CheckStatusHookEvent
+  | CheckStatusImmunityHookEvent
   | AfterStatusHookEvent
   | CheckVolatileHookEvent
   | StatStageHookEvent
@@ -551,7 +722,9 @@ export type BattleHookEvent =
   | ModifySecondaryChanceHookEvent
   | BlockSecondaryHookEvent
   | ModifyFieldDurationHookEvent
+  | FieldSetHookEvent
   | CheckGroundedHookEvent
+  | CheckEntryHazardHookEvent
   | FaintHookEvent
   | BallThrowHookEvent
   | BallCatchHookEvent
@@ -560,9 +733,11 @@ export type BattleHookEvent =
   | UseItemHookEvent
   | SideEffectEndHookEvent
   | CheckRunHookEvent
+  | CheckTrapHookEvent
   | AfterItemConsumedHookEvent
   | CheckItemHookEvent
-  | FlinchHookEvent;
+  | FlinchHookEvent
+  | AfterFaintHookEvent;
 
 export type HookEventFor<K extends BattleHookName> = Extract<
   BattleHookEvent,
