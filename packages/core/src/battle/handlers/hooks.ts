@@ -89,12 +89,6 @@ export interface MoveModifiers {
   category: MoveCategory;
   /** True when the move makes contact after ability/item modifications. */
   contact: boolean;
-  /**
-   * The move keeps its chosen target through redirection (Showdown's
-   * `tracksTarget`). Propeller Tail and Stalwart set it; the headless singles
-   * engine has no redirection, so it currently only records the fact.
-   */
-  tracksTarget: boolean;
   priority: number;
   critStage: number;
   ignoreAccuracy: boolean;

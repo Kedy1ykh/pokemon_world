@@ -861,6 +861,7 @@ export const BATTLE_ABILITY_HANDLERS_M2_B2: readonly BattleHandlerImplementation
     hooks: {
       'move-start': (context, event) => {
         if (context.side !== event.current.side) return;
+        if (event.move.target === 'scripted') return;
         event.modifiers.tracksTarget = true;
       },
     },
