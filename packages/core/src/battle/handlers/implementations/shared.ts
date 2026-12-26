@@ -1,8 +1,9 @@
 import type { TypeId } from '../../../content';
 import { formFactsForGender } from '../../forms';
+import { moveTargetsOpponentActive } from '../../move-utils';
 import type { BattleSideId } from '../../types';
 import type { BattleHandlerContext } from '../context';
-import type { ModifyDamageHookEvent } from '../hooks';
+import type { ModifyDamageHookEvent, MoveStartHookEvent } from '../hooks';
 import type { BattleHandlerImplementation } from '../registry';
 
 /**
@@ -232,6 +233,137 @@ export function resistanceBerry(
         );
         event.damage.finalMultiplier *= 0.5;
         context.consumeHeldItem(context.side);
+      },
+    },
+  };
+}
+
+/** Gen IX `onFoeTryMove` exceptions for moves whose target is `all`. */
+export const PRIORITY_BLOCK_ALL_TARGET_EXCEPTIONS: ReadonlySet<string> = new Set([
+  'flower-shield',
+  'perish-song',
+  'rototiller',
+]);
+
+export function blocksPriorityMove(
+  context: BattleHandlerContext,
+  event: MoveStartHookEvent,
+): boolean {
+  if (context.side !== event.current.targetSide) return false;
+  if (event.current.side === context.side) return false;
+  const move = event.move;
+  if (move.target === 'foe-side') return false;
+  if (
+    move.target === 'all' &&
+    !PRIORITY_BLOCK_ALL_TARGET_EXCEPTIONS.has(move.id)
+  ) {
+    return false;
+  }
+  if (move.target !== 'all' && !moveTargetsOpponentActive(move)) return false;
+  return Math.floor(event.modifiers.priority) > 0;
+}
+
+export function matchesSpecies(
+  context: BattleHandlerContext,
+  combatant: { readonly speciesId: string },
+  speciesId: string,
+  dexNumber: number,
+): boolean {
+  return (
+    combatant.speciesId === speciesId ||
+    context.content.species[combatant.speciesId]?.dexNumber === dexNumber
+  );
+}
+
+/**
+ * Showdown's `onTakeItem` protection: an item with a species restriction
+ * cannot be taken when either the holder or the taking Pokémon is that
+ * species (Adamant Crystal / Dialga; Memories / Silvally; Drives / Genesect).
+ */
+export function withTakeProtectionByDex(
+  handler: BattleHandlerImplementation,
+  dexNumber: number,
+): BattleHandlerImplementation {
+  return {
+    ...handler,
+    hooks: {
+      ...handler.hooks,
+      'check-take-item': (context, event) => {
+        const holder = context.active(event.holderSide);
+        const source = context.active(event.sourceSide);
+        const holderDex =
+          context.content.species[holder.speciesId]?.dexNumber;
+        const sourceDex =
+          context.content.species[source.speciesId]?.dexNumber;
+        if (holderDex === dexNumber || sourceDex === dexNumber) {
+          event.blocked = true;
+        }
+      },
+    },
+  };
+}
+
+/**
+ * Showdown's `onTakeItem` protection: an item cannot be taken when either the
+ * holder or the taking Pokémon is the protected species (Arceus Plates,
+ * Silvally Memories).
+ */
+export function withTakeProtectionBySpecies(
+  handler: BattleHandlerImplementation,
+  speciesId: string,
+  dexNumber: number,
+): BattleHandlerImplementation {
+  return {
+    ...handler,
+    hooks: {
+      ...handler.hooks,
+      'check-take-item': (context, event) => {
+        const holder = context.active(event.holderSide);
+        const source = context.active(event.sourceSide);
+        if (
+          matchesSpecies(context, holder, speciesId, dexNumber) ||
+          matchesSpecies(context, source, speciesId, dexNumber)
+        ) {
+          event.blocked = true;
+        }
+      },
+    },
+  };
+}
+
+export function typeBoostItem(
+  handlerId: string,
+  moveType: TypeId,
+): BattleHandlerImplementation {
+  return {
+    kind: 'item',
+    handlerId,
+    hooks: {
+      'modify-damage': (context, event) => {
+        if (event.side !== event.current.side) return;
+        if (event.current.modifiers.type !== moveType) return;
+        event.damage.finalMultiplier *= 4915 / 4096;
+        context.activateItem(
+          context.side,
+          `The ${itemName(context, handlerId)} boosted the power of ${typeLabel(moveType)}-type moves!`,
+        );
+      },
+    },
+  };
+}
+
+export function memoryItem(
+  handlerId: string,
+  moveType: TypeId,
+): BattleHandlerImplementation {
+  return {
+    kind: 'item',
+    handlerId,
+    hooks: {
+      'move-start': (context, event) => {
+        if (context.side !== event.current.side) return;
+        if (event.move.id !== 'multi-attack') return;
+        event.modifiers.type = moveType;
       },
     },
   };

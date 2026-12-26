@@ -2,6 +2,7 @@ import {
   abilityTitle,
   announce,
   applyAuraBoost,
+  blocksPriorityMove,
   isUsable,
   typeDisplay,
 } from './shared';
@@ -12,10 +13,7 @@ import {
 } from '../../stages';
 import type { BattleSideId } from '../../types';
 import type { BattleHandlerContext } from '../context';
-import type {
-  AfterDamageHookEvent,
-  MoveStartHookEvent,
-} from '../hooks';
+import type { AfterDamageHookEvent } from '../hooks';
 import type { BattleHandlerImplementation } from '../registry';
 import { applyBerryEatEffect } from './move-b';
 import { moveMakesContact } from './move-helpers';
@@ -27,13 +25,6 @@ const SELF_DESTRUCT_MOVE_IDS: ReadonlySet<string> = new Set([
   'mind-blown',
   'misty-explosion',
   'self-destruct',
-]);
-
-/** Gen IX `onFoeTryMove` exceptions for moves whose target is `all`. */
-const PRIORITY_BLOCK_ALL_TARGET_EXCEPTIONS: ReadonlySet<string> = new Set([
-  'flower-shield',
-  'perish-song',
-  'rototiller',
 ]);
 
 const BEST_STAT_ORDER = ['atk', 'def', 'spa', 'spd', 'spe'] as const;
@@ -86,24 +77,6 @@ function crossedHalf(event: AfterDamageHookEvent): boolean {
  * Armor Tail, Dazzling, and Queenly Majesty block positive-priority moves
  * aimed at the holder (plus the oracle's `all`-target exceptions).
  */
-function blocksPriorityMove(
-  context: BattleHandlerContext,
-  event: MoveStartHookEvent,
-): boolean {
-  if (context.side !== event.current.targetSide) return false;
-  if (event.current.side === context.side) return false;
-  const move = event.move;
-  if (move.target === 'foe-side') return false;
-  if (
-    move.target === 'all' &&
-    !PRIORITY_BLOCK_ALL_TARGET_EXCEPTIONS.has(move.id)
-  ) {
-    return false;
-  }
-  if (move.target !== 'all' && !moveTargetsOpponentActive(move)) return false;
-  return Math.floor(event.modifiers.priority) > 0;
-}
-
 /** Applies an aura's power modifier once per damage calculation. */
 export const BATTLE_ABILITY_HANDLERS_M2_A1: readonly BattleHandlerImplementation[] = [
   {

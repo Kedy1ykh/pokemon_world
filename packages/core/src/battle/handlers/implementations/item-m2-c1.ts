@@ -1,3 +1,10 @@
+import {
+  byHandlerId,
+  itemName,
+  typeLabel,
+  resistanceBerry,
+  withTakeProtectionByDex as withTakeProtection,
+} from './shared';
 import type { TypeId } from '../../../content';
 import { isCombatantUsable, usableBenchIndexes } from '../../state';
 import type { BattleHandlerContext } from '../context';
@@ -11,53 +18,11 @@ const TYPE_BOOST_MULTIPLIER = 4915 / 4096;
 /** Showdown Punching Glove `chainModify([4506, 4096])`: ~1.1x. */
 const PUNCHING_GLOVE_MULTIPLIER = 4506 / 4096;
 
-function byHandlerId(
-  left: BattleHandlerImplementation,
-  right: BattleHandlerImplementation,
-): number {
-  return left.handlerId < right.handlerId
-    ? -1
-    : left.handlerId > right.handlerId
-      ? 1
-      : 0;
-}
-
-function itemName(context: BattleHandlerContext, handlerId: string): string {
-  return context.content.items[handlerId]?.name ?? handlerId;
-}
-
-function typeLabel(type: TypeId): string {
-  return type.charAt(0).toUpperCase() + type.slice(1);
-}
-
 /**
  * Showdown's `onTakeItem` protection: an item with a species restriction
  * cannot be taken when either the holder or the taking Pokémon is that
  * species (Memories / Silvally; Drives / Genesect).
  */
-function withTakeProtection(
-  handler: BattleHandlerImplementation,
-  dexNumber: number,
-): BattleHandlerImplementation {
-  return {
-    ...handler,
-    hooks: {
-      ...handler.hooks,
-      'check-take-item': (context, event) => {
-        const holder = context.active(event.holderSide);
-        const source = context.active(event.sourceSide);
-        const holderDex =
-          context.content.species[holder.speciesId]?.dexNumber;
-        const sourceDex =
-          context.content.species[source.speciesId]?.dexNumber;
-        if (holderDex === dexNumber || sourceDex === dexNumber) {
-          event.blocked = true;
-        }
-      },
-    },
-  };
-}
-
 /**
  * Power items halve the holder's Speed and keep working while its holder has
  * Klutz (Showdown `ignoreKlutz: true`).
@@ -262,31 +227,6 @@ function eatSalacBerry(context: BattleHandlerContext): void {
  * Type-resist Berries halve damage from a matching super-effective move and
  * are consumed. A Substitute absorbs the hit without exposing the holder.
  */
-function resistanceBerry(
-  handlerId: string,
-  moveType: TypeId,
-): BattleHandlerImplementation {
-  return {
-    kind: 'item',
-    handlerId,
-    hooks: {
-      'modify-damage': (context, event) => {
-        if (context.side !== event.current.targetSide) return;
-        if (event.current.hitSubstitute) return;
-        if (event.current.modifiers.type !== moveType) return;
-        if (event.damage.typeEffectiveness <= 1) return;
-        const active = context.active(context.side);
-        context.activateItem(
-          context.side,
-          `${context.name(active)}'s ${itemName(context, handlerId)} weakened the damage!`,
-        );
-        event.damage.finalMultiplier *= 0.5;
-        context.consumeHeldItem(context.side);
-      },
-    },
-  };
-}
-
 function activatePsychicSeed(context: BattleHandlerContext): void {
   const active = context.active(context.side);
   if (active.hp <= 0 || active.fainted) return;
