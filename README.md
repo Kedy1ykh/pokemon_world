@@ -4,8 +4,8 @@ PokéWorld is a fan-made, offline-capable Pokémon game project. The repository
 contains the blueprint/research notes and the completed **M0 Foundation** data
 spine (1,025 species, 1,143 forms, 778 moves, 295 abilities, 600 items,
 522 evolution outcomes, the 15-zone encounter data, the 312-species starter
-pool, and the offline content pipeline) plus the **M1 Hearthplain vertical
-slice**: the first production-playable game on that spine.
+pool, and the offline content pipeline) plus the completed **M1 Hearthplain
+vertical slice**: the first production-playable game on that spine.
 
 The slice uses the same canonical → override → design content layers, the same
 stable IDs, the same code-owned handler contract, and the same full save schema
@@ -38,7 +38,9 @@ art, the T0 item-icon sheet and the OFL font, and five clean T0 runtime
 components derived from the chrome/battle-UI design (the original labelled
 atlases remain reference art). T1 shiny slots ship as validated fallback
 assets, but M1 has no shiny source and does not select them. The
-authoring-velocity checkpoint (#87) is outstanding, so M1 is not closed yet.
+authoring-velocity checkpoint (#87) is recorded in
+[docs/m1-authoring-velocity.md](docs/m1-authoring-velocity.md), and the M1 gate
+is complete.
 
 ## The slice at a glance
 
@@ -173,7 +175,10 @@ headless layers.
   layout, maps, the quest corpus, asset/audio manifests, derived slice coverage,
   and stable validation codes.
 - [docs/m1-gate.md](docs/m1-gate.md) — the M1 gate commands, CI steps, the #45
-  §2 exit-criteria assessment, and the outstanding prerequisites.
+  §2 exit-criteria assessment, and the prerequisite status.
+- [docs/m1-authoring-velocity.md](docs/m1-authoring-velocity.md) — the M1
+  content-authoring hours, measurement method, first calibration checkpoint,
+  and M3 re-baseline.
 - [docs/m1-audit.md](docs/m1-audit.md) — the no-slice-shortcut audit.
 - [docs/adr/](docs/adr/) — accepted architecture decisions (learnset
   resolution, the Phaser no-physics entry, and the Phaser scene-ready guard).
@@ -189,5 +194,6 @@ fetching and the browser download are the only network steps. See
 [.github/workflows/ci.yml](.github/workflows/ci.yml).
 
 The accepted M1 exit criteria and their current assessment are recorded in
-[docs/m1-gate.md](docs/m1-gate.md); the authoring-velocity log (#87) remains
-open.
+[docs/m1-gate.md](docs/m1-gate.md); the authoring-velocity checkpoint (#87) is
+recorded in [docs/m1-authoring-velocity.md](docs/m1-authoring-velocity.md), and
+the M1 gate is complete.

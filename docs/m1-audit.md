@@ -1,11 +1,13 @@
 # M1 no-slice-shortcut audit
 
-- **Audit date:** 2026-12-25 (pack-status update 2026-12-26)
+- **Audit date:** 2026-12-25 (pack-status and #87 checkpoint update 2026-12-26)
 - **Base:** `m1-integration` at `fb44b09` (Marlow's gym #83, Diancie #84, the
   production Chromium smoke #95, the battle Bag-item handlers #97, and the #95
   late-autosave race fix merged), with the #96 CI/docs/audit work and the #98
   review fixes applied; the AI-generated #85/#86 art and audio pack was added
-  2026-12-26
+  2026-12-26; the #87 authoring-velocity checkpoint was recorded 2026-12-26
+  (owner-reported retrospective estimate; see
+  [m1-authoring-velocity.md](m1-authoring-velocity.md))
 - **Scope:** save shape, content IDs, starter configuration, handler staging and
   pipeline, and the absence of slice-only save formats, content shortcuts,
   test seams, or UI bypasses.
@@ -18,8 +20,8 @@ Diancie), the #95 production Chromium smoke (including its late-autosave race
 fix), #97's battle Bag-item handlers, and #98's handler-contract and
 content-driven presentation fixes. No slice content or journey ticket is
 pending at this snapshot; the art and audio packs and their runtime wiring are
-complete, while the authoring-velocity checkpoint (#87) remains outstanding as
-recorded in [m1-gate.md](m1-gate.md).
+complete, and the authoring-velocity checkpoint (#87) is recorded. The M1 gate
+is complete as recorded in [m1-gate.md](m1-gate.md).
 
 ## 1. Full save shape — pass
 
@@ -161,7 +163,7 @@ not mutate gameplay state or write saves directly. `OverworldView` /
 saves share the controller/save-service path. The slice-minimum screens do not
 hold private gameplay state or expose a hidden acceptance action.
 
-## 8. Art runtime integration and authoring velocity — art pass, velocity NOT MET
+## 8. Art runtime integration and authoring velocity — pass
 
 - **#85 (M1-H1) slice art pack — complete:** the 61 AI-generated T0 art slots
   (55 UI, 4 environment, 2 player/NPC), 86 T1 `battle:` and 86 T1 `dex:`
@@ -193,13 +195,19 @@ hold private gameplay state or expose a hidden acceptance action.
   technical verification record is committed at
   [audio-verification.md](audio-verification.md); audio was not auditioned by
   ear.
-- **#87 (M1-H3) authoring-velocity log:** no checked-in log or first
-  calibration checkpoint exists; no hours were invented, and the M3 estimate
-  has not been re-baselined.
+- **#87 (M1-H3) authoring-velocity checkpoint — recorded:**
+  [m1-authoring-velocity.md](m1-authoring-velocity.md) records the
+  owner-reported retrospective estimate of 2 focused hours per required bucket
+  (10 h total; measurement date 2026-12-26; method and limits disclosed).
+  Against the planned 4 pw (160 h) M1 content estimate, the 10 h is 0.0625× and
+  below the 3 pw low band. The first calibration checkpoint re-baselined the
+  M3 content-authoring row from 40/63/92 to 2.5/3.9/5.8 pw and updated the
+  dependent totals. Art, audio and QA hours were not recorded; the AI-affected
+  art/audio rows are explicitly deferred. The method is not an instrumented
+  time study.
 
-The remaining open prerequisite is the authoring-velocity checkpoint. It does
-not create a slice-only format or shortcut, but it blocks closing the M1
-milestone and #88 until delivered.
+The authoring-velocity checkpoint is recorded and does not create a slice-only
+format or shortcut. No open M1 prerequisite remains; the M1 gate is complete.
 
 ## 9. Presentation content — pass
 
@@ -232,6 +240,6 @@ zones, field cues, and asset colours through the same content families.
 The save shape, canonical IDs, starter pool configuration, handler
 milestones/implementations, content pipeline, test seams, and UI path pass the
 no-slice-shortcut audit. The #95 production Chromium smoke is present and
-wired into the gate. The audit does **not** close M1: the authoring-velocity
-checkpoint (#87) remains outstanding, and #88 must not be closed until it lands
-(see [m1-gate.md](m1-gate.md)).
+wired into the gate. The authoring-velocity checkpoint (#87) is recorded and
+all M1 exit criteria pass; the M1 gate is complete (see
+[m1-gate.md](m1-gate.md)).

@@ -1,6 +1,6 @@
 # 22 — Build plan: sequencing, milestones, content budget, and effort
 
-**Ticket:** [Build sequencing, milestones, content budget, and effort estimate](https://github.com/Kedy1ykh/pokemon_world/issues/45) · **Status:** resolved 2026-12-23
+**Ticket:** [Build sequencing, milestones, content budget, and effort estimate](https://github.com/Kedy1ykh/pokemon_world/issues/45) · **Status:** resolved 2026-12-23; first calibration checkpoint recorded 2026-12-26
 
 This note records the planning decisions accepted in #45: the path from the resolved blueprint to an implementable build. It is a planning artifact, not implementation — it writes no code, no game content, no implementation tickets, and no release date. The design decisions it builds on all live in their own tickets; this note only fixes sequence, gates, budget, and effort.
 
@@ -82,7 +82,7 @@ The single content build-out, in four waves plus close-out:
 
 **Gate:** every content quantity in §4 present; all three acceptance layers green (single-save acquisition plan, headless pilot, Chromium + Firefox offline browser pilot); all PR/nightly/release gates pass; no content placeholders beyond the documented fallbacks; authoring velocity re-baselined after wave 1.
 
-**What it proves:** the complete game. **Expected 158 pw (102–224)** — the single largest milestone.
+**What it proves:** the complete game. **Expected 98.9 pw (64.5–137.8)** — the single largest milestone.
 
 ### M4 — Release candidate
 
@@ -99,9 +99,9 @@ No new content. Set the **measured full offline-media ceiling** from the content
 | M0 Foundation | Data spine validates and loads deterministically | none (data/validators only) | 12 (9–17) |
 | M1 Hearthplain slice | The full risky spine on one save | Hearthplain slice | 37 (26–52) |
 | M2 Systems complete | No missing mechanic | none (world content) | 46 (35–62) |
-| M3 Content complete | The complete game | all remaining content | 158 (102–224) |
+| M3 Content complete | The complete game | all remaining content | 98.9 (64.5–137.8) |
 | M4 Release candidate | Shippable | none | 15 (10–23) |
-| **Total** | | | **268 (182–378)** |
+| **Total** | | | **208.9 (144.5–291.8)** |
 
 ## 4. Content budget by milestone
 
@@ -139,47 +139,47 @@ Person-weeks (1 pw = 40 focused hours), low / expected / high.
 | Workstream | M0 | M1 | M2 | M3 | M4 | Total |
 |---|---|---|---|---|---|---:|
 | Engineering | 6 / 8 / 11 | 11 / 15 / 20 | 24 / 30 / 39 | 18 / 27 / 37 | 3 / 5 / 7 | 62 / 85 / 114 |
-| Content authoring | 2 / 3 / 4 | 3 / 4 / 6 | 0 | 40 / 63 / 92 | 2 / 3 / 5 | 47 / 73 / 107 |
+| Content authoring | 2 / 3 / 4 | 3 / 4 / 6 | 0 | 2.5 / 3.9 / 5.8 | 2 / 3 / 5 | 9.5 / 13.9 / 20.8 |
 | Art (T0 + manifest) | 0 | 7 / 11 / 15 | 4 / 6 / 9 | 26 / 41 / 56 | 1 / 2 / 3 | 38 / 60 / 83 |
 | Audio (commissioned) | 0 | 3 / 4 / 6 | 3 / 4 / 6 | 12 / 18 / 26 | 1 / 1 / 2 | 19 / 27 / 40 |
 | QA / acceptance | 1 / 1 / 2 | 2 / 3 / 5 | 4 / 6 / 8 | 6 / 9 / 13 | 3 / 4 / 6 | 16 / 23 / 34 |
-| **Total** | **9 / 12 / 17** | **26 / 37 / 52** | **35 / 46 / 62** | **102 / 158 / 224** | **10 / 15 / 23** | **182 / 268 / 378** |
+| **Total** | **9 / 12 / 17** | **26 / 37 / 52** | **35 / 46 / 62** | **64.5 / 98.9 / 137.8** | **10 / 15 / 23** | **144.5 / 208.9 / 291.8** |
 
 ### Drivers of the expected column
 
 - **Engineering (85 pw).** M0 8: toolchain/CI, import, schemas, validators, skeleton. M1 15: slice systems. M2 30: all rules, moves, abilities, items, forms and handlers (~13); interface and accessibility (~6); save/offline (~4); forms/quest engine/validators (~4); harnesses and CI (~3). M3 27: 93 quest handlers (~11), content integration (~8), acceptance fixes (~8). M4 5: release engineering, budgets, browser matrix.
-- **Content authoring (73 pw).** M0 3: overrides and data curation. M1 4: slice. M3 63: 93 Legendary/Mythical quest scripts and data (~28), 30 side quests (~5), main quest (~4), supporting cast + battle lines (~4), map assembly including 93 lair rooms (~11), encounters/trainers/items/shops placement (~4), curation (~3), balance (~4). M4 3: final content polish.
+- **Content authoring (13.9 pw).** M0 3: overrides and data curation. M1 4: slice. M3 3.9: the original 63 pw driver mix — 93 Legendary/Mythical quest scripts and data, 30 side quests, main quest, supporting cast + battle lines, map assembly including 93 lair rooms, encounters/trainers/items/shops placement, curation, balance — scaled by the first M1 checkpoint's 0.0625 ratio. M4 3: final content polish.
 - **Art (60 pw).** M1 11: Hearthplain T0 art, slice T1/T2 manifest, battle UI. M2 6: 7 backdrops, full UI art. M3 41: 13 zones' environment art (~17), ~80 human sprites (~14), icons (~3), manifest/coverage (~3), rooms and polish (~4). M4 2.
 - **Audio (27 pw, commissioned).** M1 4: first-build package. M2 4: batches in flight. M3 18: remaining 19 loops, 2 stingers, 24–44 SFX, full 1,025 fallback cry bank. M4 1. Cash cost is separate and unestimated.
 - **QA / acceptance (23 pw).** M0 1: test design. M1 3: slice regression. M2 6: U/S matrices and the three acceptance layers. M3 9: full content QA and acceptance runs. M4 4: release validation.
 
 ### Assumptions and limits
 
-- These are **planning estimates**, not measured rates: no time, benchmark, or pricing data exists in the blueprint. The M1 and first-hour-belt checkpoints re-baseline them.
+- These were **planning estimates**, not measured rates: no time, benchmark, or pricing data existed in the blueprint. The first M1 checkpoint (2026-12-26) re-baselined the M3 content-authoring row from an owner-reported retrospective estimate; the other rows remain planning estimates, and the first-hour-belt checkpoint retests them.
 - **1 pw = 40 focused hours**; the grid is delivery effort, not elapsed time.
-- **Engineering assumes AI coding tooling.** These estimates were built when writing and art were human-authored under [Fan-project asset stance and distribution](https://github.com/Kedy1ykh/pokemon_world/issues/10) and audio was commissioned under [Audio direction and sourcing](https://github.com/Kedy1ykh/pokemon_world/issues/21). #10 and #21 now permit AI-generated or AI-assisted art, music, and writing (amended 2026-12-25). The content and audio estimates here have not been re-baselined on that basis; the #87 checkpoint owns that revision.
+- **Engineering assumes AI coding tooling.** These estimates were built when writing and art were human-authored under [Fan-project asset stance and distribution](https://github.com/Kedy1ykh/pokemon_world/issues/10) and audio was commissioned under [Audio direction and sourcing](https://github.com/Kedy1ykh/pokemon_world/issues/21). #10 and #21 now permit AI-generated or AI-assisted art, music, and writing (amended 2026-12-25). #87 has now re-baselined only the M3 content-authoring row, from owner-reported retrospective M1 hours; the AI-affected art and audio rows were not re-baselined and are explicitly deferred (see §7).
 - **The high column is the envelope.** No separate contingency buffer is added.
 - The build starts from zero implementation (the repository holds the blueprint and research only).
 - Commissioned audio's 27 pw is external production effort, not owner hours; the owner's commissioning/review time is small and absorbed in the milestones.
 
 ### Capacity conversion (accepted baseline)
 
-At the accepted baseline (one owner-developer, ~15 focused h/week ≈ 0.375 FTE), the expected 268 pw is ~13.7 years; the low–high range is ~9.3–19.4 years. M1 (37 pw) is ~1.9 years at that baseline; content-complete (M0–M3 = 253 pw) is ~13.0 years. Commissioned audio runs in parallel and does not consume owner hours.
+At the accepted baseline (one owner-developer, ~15 focused h/week ≈ 0.375 FTE), the re-baselined expected 208.9 pw is ~10.7 years; the low–high range is ~7.4–15.0 years. M1 (37 pw) is ~1.9 years at that baseline; content-complete (M0–M3 = 193.9 pw) is ~9.9 years. Commissioned audio runs in parallel and does not consume owner hours.
 
 | Capacity | Expected | Low–high |
 |---|---:|---:|
-| 0.375 FTE (~15 h/week, accepted baseline) | ~13.7 years | ~9–19 years |
-| 0.5 FTE (~20 h/week) | ~10.3 years | ~7–15 years |
-| 1 FTE (~40 h/week) | ~5.2 years | ~3.5–7.3 years |
-| 2 FTE | ~2.6 years | ~1.8–3.6 years |
-| 3 FTE | ~1.7 years | ~1.2–2.4 years |
-| 4 FTE | ~1.3 years | ~0.9–1.8 years |
+| 0.375 FTE (~15 h/week, accepted baseline) | ~10.7 years | ~7.4–15.0 years |
+| 0.5 FTE (~20 h/week) | ~8.0 years | ~5.6–11.2 years |
+| 1 FTE (~40 h/week) | ~4.0 years | ~2.8–5.6 years |
+| 2 FTE | ~2.0 years | ~1.4–2.8 years |
+| 3 FTE | ~1.3 years | ~0.9–1.9 years |
+| 4 FTE | ~1.0 years | ~0.7–1.4 years |
 
 These are conversions of the same effort grid, not schedule commitments; no release date or target horizon is set. Capacity is the lever: scope is locked by the map's decisions, so shortening the calendar means adding capacity, not removing scope.
 
 ### Calibration checkpoints
 
-- **End of M1:** count actual hours spent authoring the slice's sub-areas, wild entries, side quest, gym, and Diancie quest; re-baseline the M3 content row before wave 1 scale-up.
+- **End of M1 (recorded 2026-12-26):** the owner reported 2 focused hours for each of the five required buckets (10 h total) on a retrospective basis. Against the planned 4 pw (160 h) expected, the 0.0625 ratio re-baselined the M3 content-authoring row from 40/63/92 to 2.5/3.9/5.8 pw. The method, limits and full arithmetic are in [docs/m1-authoring-velocity.md](../docs/m1-authoring-velocity.md).
 - **After M3 wave 1 (first-hour belt):** count actual hours for the belt's content; re-baseline the remainder of waves 2–4.
 - Both checkpoints update this note or its successor rather than hiding the revision in a status report.
 
@@ -187,7 +187,7 @@ These are conversions of the same effort grid, not schedule commitments; no rele
 
 - **Audio commission price and lead time.** #5 says obtain quotes; #21 fixes the package but not the price. The 27 pw production effort is estimated; the cash cost is not.
 - **Art commission cost**, if T0 art is ever commissioned instead of owner-made: not estimated.
-- **Content-authoring velocity.** The estimate is a judgment until M1 and the first-hour belt measure it; 22 of 31 target side quests are not yet authored beyond the 9 first-hour quests, and the main quest exists only as one chapter fixture. Final dialogue volume is unknown until drafting.
+- **Content-authoring velocity.** The first M1 checkpoint is an owner-reported retrospective estimate, 10 h for the slice, which re-baselined the M3 content row to 3.9 pw expected; the method is in [m1-authoring-velocity.md](../docs/m1-authoring-velocity.md). The first-hour-belt checkpoint must still measure velocity at scale; 22 of 31 target side quests are not yet authored beyond the 9 first-hour quests, and the main quest exists only as one chapter fixture. Final dialogue volume is unknown until drafting.
 - **Full offline-media ceiling.** The map's sole remaining "Not yet specified" item: set once the first content-complete asset manifest is measured, before public release (M4).
 - **Runtime performance.** No hands-on benchmarks exist (FPS, load, memory, map-size validation); measured at the M4 release gate.
 - **Asset manifest total payload.** Per-set coverage and average sizes are measured; the shipping total is not.
@@ -198,9 +198,9 @@ These are conversions of the same effort grid, not schedule commitments; no rele
 
 ## 7. Risks and levers
 
-- **Calendar is the headline risk.** The accepted solo part-time baseline implies a ~13-year expected build (range ~9–19). The plan records that plainly rather than treating it as a schedule commitment; the FTE table shows the lever.
-- **The art, audio, and writing estimates assumed human authorship or commission.** Art and writing together are 133 of the 268 expected person-weeks, and audio is a separate 27 pw commission row. #10 and #21 now permit AI-generated or AI-assisted art, music, and writing (amended 2026-12-25), so these rows may be far off; do not treat them as current until the #87 checkpoint re-baselines M3.
-- **The first-hour belt is the calibration gate.** If measured authoring velocity is worse than the expected 63 pw M3 content row implies, the correction happens before the zone and quest waves, not after them.
+- **Calendar is the headline risk.** The accepted solo part-time baseline implies a ~10.7-year expected build (range ~7.4–15.0). The plan records that plainly rather than treating it as a schedule commitment; the FTE table shows the lever.
+- **The art, audio, and writing estimates assumed human authorship or commission.** The M3 content-authoring row was re-baselined at the M1 checkpoint from owner-reported retrospective hours; the art and audio rows were not rescaled and remain provisional. Art and content authoring together are 73.9 of the 208.9 expected person-weeks, and audio is a separate 27 pw commission row. #10 and #21 now permit AI-generated or AI-assisted art, music, and writing (amended 2026-12-25), so the art/audio rows may still be far off; they must be re-baselined separately before the plan is treated as current.
+- **The first-hour belt is the calibration gate.** If measured authoring velocity is worse than the re-baselined 3.9 pw M3 content row implies, the correction happens before the zone and quest waves, not after them.
 - **Audio lead time and price are unverified.** Obtaining quotes early in M1 de-risks the only planned cash outlay and the commissioned lead time.
 - **Known asset gaps are handled by the manifest/fallback chain** settled in #10/#18/#27: 60 missing PMD overworld entries, the Xerneas animated-sprite gap, the 14 Gen-9 static fallbacks, and the 99-form art coverage are placeholders/fallbacks, not scope changes.
 - **One-owner continuity.** The baseline has no redundancy; the milestone notes are the handoff, and the M0/M1 artifacts (schemas, manifest, velocity log) are the contracts a second contributor would pick up.
@@ -208,4 +208,4 @@ These are conversions of the same effort grid, not schedule commitments; no rele
 
 ## 8. Handoff
 
-This plan ends at decisions. Implementation is a separate effort and is out of scope for the map; the first implementation step implied is M0 Foundation. The map's only remaining "Not yet specified" item is the release-stage full offline-media ceiling, to be measured in M4. The plan's estimates are re-baselined at the end of M1 and after the first-hour belt wave.
+This plan ends at decisions. Implementation is a separate effort and is out of scope for the map; the first implementation step implied is M0 Foundation. The map's only remaining "Not yet specified" item is the release-stage full offline-media ceiling, to be measured in M4. The first M1 checkpoint re-baselined the M3 content-authoring row; the second checkpoint re-baselines the remainder after the first-hour belt wave.
