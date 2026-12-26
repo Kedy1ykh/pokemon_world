@@ -1,4 +1,5 @@
 import type { AppMessageCode } from '@pokeworld/application';
+import { SAVE_PIN_LIMIT } from '@pokeworld/core';
 
 /**
  * The one English UI string catalog. Dialogue, quest, and journal prose stay
@@ -374,7 +375,7 @@ export const UI_STRINGS = {
       pins: 'Pins',
       pinListLabel: 'Pin list',
       pinHint:
-        'Place a pin on any discovered location. Up to 10 pins are kept with this save.',
+        `Place a pin on any discovered location. Up to ${SAVE_PIN_LIMIT} pins are kept with this save.`,
       pinCount: (count: number, limit: number) =>
         `${count} of ${limit} pins placed`,
       noPins: 'No discovered locations to pin yet.',
@@ -606,7 +607,7 @@ export const UI_STRINGS = {
     'error.heal-failed': 'The party could not be healed right now.',
     'error.fast-travel-unavailable':
       'Fast travel is not available to that waypoint right now.',
-    'error.pin-limit': 'You can place at most 10 pins per save.',
+    'error.pin-limit': `You can place at most ${SAVE_PIN_LIMIT} pins per save.`,
     'error.pin-unavailable':
       'Pins can only be placed on discovered locations.',
     'error.no-healing-point':

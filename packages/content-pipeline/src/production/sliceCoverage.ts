@@ -29,6 +29,17 @@ import {
   type ValidationIssue,
 } from '@pokeworld/core';
 import type { FamilyRecords } from './familyRecords';
+import {
+  abilityHandlerEntries,
+  isRecord,
+  itemHandlerEntries,
+  moveHandlerEntries,
+  recordsOf,
+  sortedIds,
+  summarizeHandlerEntries,
+  type RawRecord,
+} from './handlerCoverageShared';
+import { compareRecordIds } from './json';
 
 /**
  * Slice coverage derivation.
@@ -87,8 +98,6 @@ export interface SliceCoverageResult {
   issues: ValidationIssue[];
 }
 
-type RawRecord = Record<string, unknown>;
-
 interface KnownRecords {
   species: Record<string, RawRecord>;
   forms: Record<string, RawRecord>;
@@ -107,29 +116,10 @@ interface ReferenceSets {
   items: Set<string>;
 }
 
-function compareIds(left: string, right: string): number {
-  return left < right ? -1 : left > right ? 1 : 0;
-}
-
-function sortedIds(values: Iterable<string>): string[] {
-  return [...values].sort(compareIds);
-}
-
-function isRecord(value: unknown): value is RawRecord {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-
 function stringValues(value: unknown): string[] {
   if (typeof value === 'string') return [value];
   if (!Array.isArray(value)) return [];
   return value.filter((entry): entry is string => typeof entry === 'string');
-}
-
-function recordsOf(
-  families: ReadonlyMap<string, FamilyRecords>,
-  familyId: string,
-): Record<string, RawRecord> {
-  return families.get(familyId)?.records ?? {};
 }
 
 function addKnownId(
@@ -315,73 +305,8 @@ function sortedPendingRoots(pending: ReadonlyMap<string, SlicePendingRoot>): Sli
   return [...pending.values()].sort(
     (left, right) =>
       (kindOrder.get(left.kind) ?? 0) - (kindOrder.get(right.kind) ?? 0) ||
-      compareIds(left.id, right.id),
+      compareRecordIds(left.id, right.id),
   );
-}
-
-function dedupeHandlerEntries(
-  entries: readonly SliceHandlerEntry[],
-): SliceHandlerEntry[] {
-  const byKey = new Map<string, SliceHandlerEntry>();
-  for (const entry of entries) {
-    byKey.set(`${entry.entryId}\u0000${entry.handlerId}`, entry);
-  }
-  return [...byKey.values()].sort(
-    (left, right) =>
-      compareIds(left.entryId, right.entryId) || compareIds(left.handlerId, right.handlerId),
-  );
-}
-
-function moveHandlerEntries(
-  moveIds: readonly string[],
-  moves: Record<string, RawRecord>,
-): SliceHandlerEntry[] {
-  const entries: SliceHandlerEntry[] = [];
-  for (const moveId of moveIds) {
-    const effect = moves[moveId]?.['effect'];
-    if (!isRecord(effect) || effect['kind'] !== 'bespoke') continue;
-    const handlerId = effect['handlerId'];
-    if (typeof handlerId === 'string') entries.push({ entryId: moveId, handlerId });
-  }
-  return dedupeHandlerEntries(entries);
-}
-
-function abilityHandlerEntries(
-  abilityIds: readonly string[],
-  abilities: Record<string, RawRecord>,
-): SliceHandlerEntry[] {
-  const entries: SliceHandlerEntry[] = [];
-  for (const abilityId of abilityIds) {
-    const handlerId = abilities[abilityId]?.['handlerId'];
-    if (typeof handlerId === 'string') entries.push({ entryId: abilityId, handlerId });
-  }
-  return dedupeHandlerEntries(entries);
-}
-
-function itemHandlerEntries(
-  itemIds: readonly string[],
-  items: Record<string, RawRecord>,
-  battleUseItemIds: ReadonlySet<string>,
-): SliceHandlerEntry[] {
-  const entries: SliceHandlerEntry[] = [];
-  for (const itemId of itemIds) {
-    const record = items[itemId];
-    if (record === undefined) continue;
-    const behavior = record['behavior'];
-    if (isRecord(behavior) && behavior['kind'] === 'handler') {
-      const handlerId = behavior['handlerId'];
-      if (typeof handlerId === 'string') entries.push({ entryId: itemId, handlerId });
-    }
-    const ball = record['ball'];
-    if (isRecord(ball)) {
-      const handlerId = ball['handlerId'];
-      if (typeof handlerId === 'string') entries.push({ entryId: itemId, handlerId });
-    }
-    if (battleUseItemIds.has(itemId)) {
-      entries.push({ entryId: itemId, handlerId: itemId });
-    }
-  }
-  return dedupeHandlerEntries(entries);
 }
 
 function summarizeHandlerFamily(
@@ -390,21 +315,13 @@ function summarizeHandlerFamily(
   handlerRegistry: HandlerRegistry,
   handlerImplementationRegistry: HandlerImplementationRegistry,
 ): SliceHandlerCoverage {
-  const handlerIds = sortedIds(new Set(entries.map((entry) => entry.handlerId)));
-  const declaredM1: string[] = [];
-  const declaredM2: string[] = [];
-  const undeclared: string[] = [];
-  const implemented: string[] = [];
-  const unimplemented: string[] = [];
-  for (const handlerId of handlerIds) {
-    const declaration = handlerRegistry.get(kind, handlerId);
-    if (declaration === undefined) undeclared.push(handlerId);
-    else if (declaration.milestone === 'M1') declaredM1.push(handlerId);
-    else declaredM2.push(handlerId);
-    if (handlerImplementationRegistry.has(kind, handlerId)) implemented.push(handlerId);
-    else unimplemented.push(handlerId);
-  }
-  const reachable = new Set(handlerIds);
+  const status = summarizeHandlerEntries(
+    entries,
+    kind,
+    handlerRegistry,
+    handlerImplementationRegistry,
+  );
+  const reachable = new Set(status.handlerIds);
   const nonSliceDeclaredM1 = sortedIds(
     handlerRegistry
       .list(kind)
@@ -417,11 +334,11 @@ function summarizeHandlerFamily(
   return {
     kind,
     entries: [...entries],
-    declaredM1,
-    declaredM2,
-    undeclared,
-    implemented,
-    unimplemented,
+    declaredM1: status.declaredByMilestone.M1,
+    declaredM2: status.declaredByMilestone.M2,
+    undeclared: status.undeclared,
+    implemented: status.implemented,
+    unimplemented: status.unimplemented,
     nonSliceDeclaredM1,
   };
 }

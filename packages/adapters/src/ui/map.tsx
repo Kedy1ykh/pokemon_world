@@ -10,35 +10,61 @@ import { MenuFrame } from './menu-frame';
 import { UI_STRINGS } from './strings';
 import type { MenuScreenProps } from './types';
 
-function PinSiteButton({
-  site,
+interface PinToggleCopy {
+  readonly pin: string;
+  readonly unpin: string;
+  readonly pinLabel: (label: string) => string;
+  readonly unpinLabel: (label: string) => string;
+}
+
+const SITE_PIN_COPY: PinToggleCopy = {
+  pin: UI_STRINGS.menus.map.pin,
+  unpin: UI_STRINGS.menus.map.unpin,
+  pinLabel: UI_STRINGS.menus.map.pinNamed,
+  unpinLabel: UI_STRINGS.menus.map.unpinNamed,
+};
+
+const PIN_LIST_COPY: PinToggleCopy = {
+  pin: UI_STRINGS.menus.map.placePin,
+  unpin: UI_STRINGS.menus.map.removePin,
+  pinLabel: UI_STRINGS.menus.map.placePinAt,
+  unpinLabel: UI_STRINGS.menus.map.removePinFrom,
+};
+
+function PinToggle({
+  locationId,
+  label,
+  pinned,
   atLimit,
   dispatch,
+  copy,
+  className,
 }: {
-  readonly site: MapSiteView;
+  readonly locationId: string;
+  readonly label: string;
+  readonly pinned: boolean;
   readonly atLimit: boolean;
   readonly dispatch: MenuScreenProps['dispatch'];
+  readonly copy: PinToggleCopy;
+  readonly className?: string;
 }): ReactElement {
-  const copy = UI_STRINGS.menus.map;
-  const disabled = !site.pinned && atLimit;
+  const disabled = !pinned && atLimit;
   return (
     <button
       type="button"
-      className="pw-pin-toggle"
+      className={className}
       disabled={disabled}
-      aria-label={
-        site.pinned ? copy.unpinNamed(site.label) : copy.pinNamed(site.label)
-      }
+      aria-label={pinned ? copy.unpinLabel(label) : copy.pinLabel(label)}
       aria-describedby={disabled ? 'pw-map-pin-limit' : undefined}
       onClick={() =>
         dispatch(
-          site.pinned
-            ? { type: 'map.removePin', locationId: site.id }
-            : { type: 'map.placePin', locationId: site.id },
+          pinned
+            ? { type: 'map.removePin', locationId }
+            : { type: 'map.placePin', locationId },
         )
       }
     >
-      {site.pinned ? copy.unpin : copy.pin}
+      {pinned ? copy.unpin : copy.pin}
     </button>
   );
 }
@@ -57,7 +83,15 @@ function SiteList({
       {sites.map((site) => (
         <li key={site.id}>
           {site.label} <span className="pw-hint">— {site.subAreaName}</span>{' '}
-          <PinSiteButton site={site} atLimit={atLimit} dispatch={dispatch} />
+          <PinToggle
+            locationId={site.id}
+            label={site.label}
+            pinned={site.pinned}
+            atLimit={atLimit}
+            dispatch={dispatch}
+            copy={SITE_PIN_COPY}
+            className="pw-pin-toggle"
+          />
         </li>
       ))}
     </ul>
@@ -92,10 +126,14 @@ function WaypointList({
           >
             {copy.fastTravel(waypoint.label)}
           </button>{' '}
-          <PinSiteButton
-            site={waypoint}
+          <PinToggle
+            locationId={waypoint.id}
+            label={waypoint.label}
+            pinned={waypoint.pinned}
             atLimit={atLimit}
             dispatch={dispatch}
+            copy={SITE_PIN_COPY}
+            className="pw-pin-toggle"
           />
           {waypoint.reason !== null && (
             <span id={`pw-map-waypoint-${waypoint.id}-reason`} className="pw-hint">
@@ -135,7 +173,6 @@ function PinList({
       ) : (
         <ul className="pw-map-pin-list" aria-label={copy.pinListLabel}>
           {view.pinLocations.map((location) => {
-            const disabled = !location.pinned && atLimit;
             return (
               <li key={location.id}>
                 <span>{location.label}</span>
@@ -147,27 +184,14 @@ function PinList({
                     location.subAreaName,
                   )}
                 </span>{' '}
-                <button
-                  type="button"
-                  disabled={disabled}
-                  aria-label={
-                    location.pinned
-                      ? copy.removePinFrom(location.label)
-                      : copy.placePinAt(location.label)
-                  }
-                  aria-describedby={
-                    disabled ? 'pw-map-pin-limit' : undefined
-                  }
-                  onClick={() =>
-                    dispatch(
-                      location.pinned
-                        ? { type: 'map.removePin', locationId: location.id }
-                        : { type: 'map.placePin', locationId: location.id },
-                    )
-                  }
-                >
-                  {location.pinned ? copy.removePin : copy.placePin}
-                </button>
+                <PinToggle
+                  locationId={location.id}
+                  label={location.label}
+                  pinned={location.pinned}
+                  atLimit={atLimit}
+                  dispatch={dispatch}
+                  copy={PIN_LIST_COPY}
+                />
               </li>
             );
           })}
@@ -183,7 +207,7 @@ function PinList({
  * Fast travel is enabled only for discovered waypoints of this zone and is
  * blocked with the content reason when the current map disallows it. Player
  * pins are placed and removed from the discovered-location rows and from the
- * keyboard-accessible pin list; at most ten pins are kept per save.
+ * keyboard-accessible pin list; the save pin limit caps how many are kept.
  */
 export function MapScreen({
   state,
