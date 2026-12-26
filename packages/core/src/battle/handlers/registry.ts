@@ -56,6 +56,11 @@ export interface BattleHandlerImplementation {
    * ties just like the engine's entry order.
    */
   readonly switchInPriority?: number;
+  /**
+   * Magic Room: while the owning field effect is active, held item effects
+   * do not run for either side (the items are still held and can be removed).
+   */
+  readonly suppressesItems?: boolean;
 }
 
 export interface BattleHandlerRegistry {

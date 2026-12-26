@@ -447,6 +447,8 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
               'disable',
               'encore',
               'foresight',
+              'lockon',
+              'magic-powder',
               'smack-down',
               'syrup-bomb',
               'torment',
@@ -1702,7 +1704,7 @@ export const BATTLE_MOVE_HANDLERS_A: readonly BattleHandlerImplementation[] = [
       },
       'move-effect': (ctx) => {
         ctx.dealMoveDamage();
-        if (!ctx.trySecondary(50)) return;
+        if (!ctx.trySecondary(50, { selfTargeted: true })) return;
         ctx.changeStages(ctx.side, { def: 2 }, { sourceSide: ctx.side });
       },
     },

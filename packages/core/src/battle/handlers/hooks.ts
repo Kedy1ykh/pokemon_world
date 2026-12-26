@@ -76,6 +76,7 @@ export const BATTLE_HOOK_NAMES = [
   'check-item',
   'flinch',
   'after-faint',
+  'after-any-faint',
   'check-drag-out',
   'after-battle',
 ] as const;
@@ -105,6 +106,8 @@ export interface MoveModifiers {
   ignoreDefenderStages: boolean;
   /** Ignore only the defender's evasion stages for this move. */
   ignoreDefenderEvasion: boolean;
+  /** True when the move keeps its original target despite redirection. */
+  tracksTarget: boolean;
   /** PP the move costs; Pressure raises this from 1 to 2. */
   ppCost: number;
   fail: boolean;
@@ -570,6 +573,8 @@ export interface ModifySecondaryChanceHookEvent extends MoveHookBase {
 export interface BlockSecondaryHookEvent extends MoveHookBase {
   readonly hook: 'block-secondary';
   readonly flags: MoveExecutionFlags;
+  /** The secondary effect targets the move's user, not the opponent. */
+  readonly selfTargeted: boolean;
   blocked: boolean;
 }
 
@@ -637,6 +642,23 @@ export interface AfterFaintHookEvent {
   readonly target: Combatant;
   readonly source: DamageSource;
   readonly move?: MoveRecord;
+}
+
+/**
+ * Runs on every surviving side after any active combatant faints, whatever
+ * the cause. Soul-Heart reads it; `after-faint` remains the source-side
+ * trigger used by Moxie-style abilities.
+ */
+export interface AfterAnyFaintHookEvent {
+  readonly hook: 'after-any-faint';
+  /** Side whose combatant fainted. */
+  readonly side: BattleSideId;
+  readonly target: Combatant;
+  readonly source: DamageSource;
+  readonly sourceSide?: BattleSideId;
+  readonly move?: MoveRecord;
+  /** Actual HP lost to the fatal damage instance. */
+  readonly amount: number;
 }
 
 /**
@@ -852,6 +874,7 @@ export type BattleHookEvent =
   | CheckItemHookEvent
   | FlinchHookEvent
   | AfterFaintHookEvent
+  | AfterAnyFaintHookEvent
   | CheckDragOutHookEvent
   | AfterBattleHookEvent;
 

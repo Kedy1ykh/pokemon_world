@@ -168,6 +168,7 @@ export function makeSpecies(args: {
   isUltraBeast?: boolean;
   isLegendary?: boolean;
   isMythical?: boolean;
+  isNfe?: boolean;
   formKeys?: readonly string[];
 }): SpeciesRecord {
   const formKeys = args.formKeys ?? [args.id];
@@ -181,6 +182,7 @@ export function makeSpecies(args: {
     isUltraBeast: args.isUltraBeast ?? false,
     isParadox: false,
     isBaby: false,
+    ...(args.isNfe === undefined ? {} : { isNfe: args.isNfe }),
     growthRate: args.growthRate ?? 'medium-fast',
     baseExperience: args.baseExperience ?? 100,
     catchRate: args.catchRate ?? 45,
@@ -199,6 +201,7 @@ export interface MonSpec {
   abilitySlots?: readonly FormAbilitySlot[];
   catchRate?: number;
   isUltraBeast?: boolean;
+  isNfe?: boolean;
   formKeys?: readonly string[];
   battleForms?: readonly {
     key: string;
@@ -217,6 +220,7 @@ export function makeMon(spec: MonSpec): {
     id: spec.id,
     catchRate: spec.catchRate,
     isUltraBeast: spec.isUltraBeast,
+    isNfe: spec.isNfe,
     formKeys: [spec.id, ...battleFormKeys],
   });
   const forms: FormRuntimeRecord[] = [

@@ -47,6 +47,12 @@ export const speciesRecordSchema = z
     isUltraBeast: z.boolean(),
     isParadox: z.boolean(),
     isBaby: z.boolean(),
+    /**
+     * True when the species can still evolve. Battle content adds this from
+     * the evolution graph so Eviolite can read it; canonical species records
+     * may omit it.
+     */
+    isNfe: z.boolean().optional(),
     growthRate: growthRateSchema,
     baseExperience: z.number().int().nonnegative(),
     catchRate: z.number().int().positive(),
