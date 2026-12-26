@@ -2327,6 +2327,7 @@ class BattleEngine {
       this.state.field.gravityTurns > 0 &&
       move.flags.includes('gravity')
     ) {
+      if (options.called !== true) active.moveFailedThisTurn = true;
       this.emit({
         kind: 'move-blocked',
         side,

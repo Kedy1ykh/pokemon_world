@@ -314,6 +314,7 @@ export const BATTLE_MOVE_HANDLERS_M2_D1: readonly BattleHandlerImplementation[] 
           const source =
             sourceSide === undefined ? undefined : ctx.active(sourceSide);
           if (
+            sourceSide === undefined ||
             source === undefined ||
             source.instanceId !== sourceInstanceId ||
             source.fainted ||
@@ -324,7 +325,7 @@ export const BATTLE_MOVE_HANDLERS_M2_D1: readonly BattleHandlerImplementation[] 
           }
           const damaged = ctx.applyDamage(
             ctx.side,
-            Math.max(1, Math.floor(active.maxHp / 8)),
+            ctx.partialTrapDamage(ctx.side, sourceSide),
             { source: 'other', sourceSide, moveId: 'snap-trap' },
           );
           if (damaged > 0) {
@@ -428,7 +429,7 @@ export const BATTLE_MOVE_HANDLERS_M2_D1: readonly BattleHandlerImplementation[] 
           const alreadyCharged =
             user.lockedMove?.moveId === 'solar-blade' ||
             event.flags.continued === true;
-          const sun = ctx.state.field.weather?.kind === 'sun';
+          const sun = ctx.effectiveWeather() === 'sun';
           if (!alreadyCharged && !sun) {
             event.flags.skipImmunity = true;
           }
@@ -436,13 +437,13 @@ export const BATTLE_MOVE_HANDLERS_M2_D1: readonly BattleHandlerImplementation[] 
         'move-effect': (ctx, event) => {
           const user = ctx.active(ctx.side);
           const continued = ctx.flags?.continued === true;
-          const sun = ctx.state.field.weather?.kind === 'sun';
+          const sun = ctx.effectiveWeather() === 'sun';
           if (!continued && !sun) {
             ctx.setMoveLock('solar-blade', 1);
             ctx.message(`${ctx.name(user)} absorbed light!`);
             return;
           }
-          const weather = ctx.state.field.weather?.kind ?? null;
+          const weather = ctx.effectiveWeather();
           if (
             weather === 'rain' ||
             weather === 'sandstorm' ||
