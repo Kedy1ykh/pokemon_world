@@ -74,6 +74,7 @@ export const BATTLE_HOOK_NAMES = [
   'check-item',
   'flinch',
   'after-faint',
+  'after-status-observed',
 ] as const;
 export type BattleHookName = (typeof BATTLE_HOOK_NAMES)[number];
 
@@ -84,6 +85,12 @@ export interface MoveModifiers {
   category: MoveCategory;
   /** True when the move makes contact after ability/item modifications. */
   contact: boolean;
+  /**
+   * The move keeps its chosen target through redirection (Showdown's
+   * `tracksTarget`). Propeller Tail and Stalwart set it; the headless singles
+   * engine has no redirection, so it currently only records the fact.
+   */
+  tracksTarget: boolean;
   priority: number;
   critStage: number;
   ignoreAccuracy: boolean;
@@ -465,6 +472,24 @@ export interface AfterStatusHookEvent {
 }
 
 /**
+ * The inflicting side's view of a status condition just applied to the
+ * opposing combatant. Poison Puppeteer reads it to confuse a target poisoned
+ * by one of its moves; it is separate from `after-status`, which stays on the
+ * combatant that received the status.
+ */
+export interface AfterStatusObservedHookEvent {
+  readonly hook: 'after-status-observed';
+  /** Side whose ability is observing (the status's source). */
+  readonly side: BattleSideId;
+  /** Side whose combatant received the status. */
+  readonly targetSide: BattleSideId;
+  readonly status: BattleStatusId;
+  readonly target: Combatant;
+  /** Move that applied the status, when a move is resolving. */
+  readonly sourceMoveId?: string;
+}
+
+/**
  * Target-side gate on HP recovery. Heal Block and similar effects block all
  * healing for the active combatant while they last.
  */
@@ -791,7 +816,8 @@ export type BattleHookEvent =
   | AfterItemConsumedHookEvent
   | CheckItemHookEvent
   | FlinchHookEvent
-  | AfterFaintHookEvent;
+  | AfterFaintHookEvent
+  | AfterStatusObservedHookEvent;
 
 export type HookEventFor<K extends BattleHookName> = Extract<
   BattleHookEvent,

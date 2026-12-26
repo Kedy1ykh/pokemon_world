@@ -51,6 +51,7 @@ import type {
   AfterStatStageHookEvent,
   AfterStatStageObservedHookEvent,
   AfterStatusHookEvent,
+  AfterStatusObservedHookEvent,
   BeforeDamageHookEvent,
   BlockSecondaryHookEvent,
   CheckAbilityChangeHookEvent,
@@ -2443,6 +2444,7 @@ class BattleEngine {
       type: move.type,
       category: move.category,
       contact: move.flags.includes('contact'),
+      tracksTarget: false,
       priority: this.effectiveMovePriority(side, move),
       critStage: move.critStage + active.critStage,
       ignoreAccuracy: false,
@@ -3287,6 +3289,7 @@ class BattleEngine {
       type: move.type,
       category: move.category,
       contact: move.flags.includes('contact'),
+      tracksTarget: false,
       priority: move.priority,
       critStage: move.critStage + source.critStage,
       ignoreAccuracy: true,
@@ -3949,7 +3952,9 @@ class BattleEngine {
         amount,
       };
       this.dispatchCombatantHooks(side, 'modify-heal', event, {
-        ability: false,
+        // The healed combatant's Ability can modify its own recovery (Ripen);
+        // Liquid Ooze still runs on the source side below.
+        ability: !this.shouldSuppressAbility(side),
         volatile: false,
         sideEffects: false,
       });
@@ -4115,6 +4120,36 @@ class BattleEngine {
       this.dispatchCombatantHooks(side, 'after-status', event, {
         ability: !this.shouldSuppressAbility(side),
       });
+      if (options.sourceSide !== undefined && options.sourceSide !== side) {
+        const movingSource =
+          this.currentMove !== null &&
+          this.currentMove.side === options.sourceSide &&
+          this.currentMove.targetSide === side;
+        const sourceMoveId =
+          options.sourceMoveId ??
+          (movingSource ? this.currentMove?.move.id : undefined);
+        if (movingSource || options.sourceMoveId !== undefined) {
+          const observed: AfterStatusObservedHookEvent = {
+            hook: 'after-status-observed',
+            side: options.sourceSide,
+            targetSide: side,
+            status,
+            target,
+            ...(sourceMoveId === undefined ? {} : { sourceMoveId }),
+          };
+          this.dispatchCombatantHooks(
+            options.sourceSide,
+            'after-status-observed',
+            observed,
+            {
+              ability: !this.shouldSuppressAbility(options.sourceSide),
+              item: false,
+              volatile: false,
+              sideEffects: false,
+            },
+          );
+        }
+      }
     }
     return true;
   }
