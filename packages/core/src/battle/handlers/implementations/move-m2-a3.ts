@@ -196,15 +196,7 @@ export const BATTLE_MOVE_HANDLERS_M2_A3: readonly BattleHandlerImplementation[] 
           if (event.miss === true || event.immune) return;
           const target = ctx.active(event.targetSide);
           // Comatose counts as asleep unless its ability is suppressed.
-          const comatose =
-            target.abilityId === 'comatose' &&
-            !target.volatiles.some(
-              (volatile) => volatile.id === 'gastro-acid',
-            ) &&
-            !(
-              ctx.currentMove?.flags.suppressTargetAbility === true &&
-              target.heldItemId !== 'ability-shield'
-            );
+          const comatose = ctx.hasAbility(event.targetSide, 'comatose');
           if (target.status === 'slp' || comatose) return;
           event.immune = true;
         },
