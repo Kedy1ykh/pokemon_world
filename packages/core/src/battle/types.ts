@@ -180,6 +180,8 @@ export interface Combatant {
   oncePerBattleAbilityIds: string[];
   /** Move actions taken since this combatant last switched in. */
   moveActions: number;
+  /** Times this combatant has been damaged by an opposing damaging move. */
+  timesAttacked: number;
   /** True when the move this combatant used during this turn failed. */
   moveFailedThisTurn: boolean;
   /** True when this combatant's move on the previous turn failed. */

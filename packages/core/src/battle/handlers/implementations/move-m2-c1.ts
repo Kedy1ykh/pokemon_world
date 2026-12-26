@@ -513,7 +513,7 @@ const MOVE_HANDLERS_M2_C1: readonly BattleHandlerImplementation[] = [
         if (event.move.flags.includes('protect') === false) return;
         event.miss = true;
         event.message = `${ctx.name(ctx.active(ctx.side))} protected itself!`;
-        if (event.move.flags.includes('contact')) {
+        if (event.current?.modifiers.contact === true) {
           ctx.changeStages(
             ctx.currentMove.side,
             { def: -2 },
