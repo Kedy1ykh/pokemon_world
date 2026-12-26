@@ -96,6 +96,11 @@ export interface BattleHandlerContext {
   dealMoveDamage(): MoveDamageResult;
   /** Uses another move for this side without consuming PP (Dancer, ...). */
   useMove(moveId: string): void;
+  /**
+   * Makes another side use a move without consuming PP (Instruct). The move
+   * resolves as a called move, so it does not replace the side's last move.
+   */
+  useMoveForSide(side: BattleSideId, moveId: string): void;
   applyDamage(
     side: BattleSideId,
     amount: number,
