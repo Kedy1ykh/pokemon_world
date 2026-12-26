@@ -330,7 +330,7 @@ The cast entry marked `handoff: true` owns the new-game handoff script, and
 gate mode requires exactly one such core cast entry (`QST-ID`).
 
 `pnpm slice:coverage` is the deterministic report. It derives reachability from
-authored content — the zone's wild appearances, the configured starter
+authored content — the zone's wild appearances, the pinned M1 starter
 selection, learnsets, abilities, forms, evolution outcomes gated by
 obtainable items and conditions, slice item roots, and the 23-ball catch
 family — and reports:
@@ -350,12 +350,18 @@ the report-only command.
 The M1 starter configuration is pinned in `design/m1-gate.json` (the
 27-species subset). Slice coverage reads that pin rather than the mutable
 `design/starters.json` `selection`, so the M1 gate and slice coverage stay on
-the M1 contract after M2 flips the design selection to the full pool. A gate
+the M1 contract after M2 flips the design selection to the full pool. The
+same pinned selection is supplied to asset loading as the starter-selection
+family input, so the required starter art/audio slots, the slice asset forms,
+and the asset-coverage classification all follow the pin for M1/slice runs.
+The cumulative M2 gate and the whole-corpus `pnpm assets:coverage` report use
+the live design selection, so M2 still sees the full 312-starter asset scope.
+A gate
 run fails with `M1-GATE-PIN-MISSING` when the pin is absent and
 `M1-GATE-PIN-UNKNOWN-SPECIES` when the pin names a species outside the fixed
 starter pool; `SLICE-STARTER-SELECTION` reports at the pin location when it
 drifts from the slice wild starter set. The strict contract enforces
-the slice roots, the 35 Hearthplain entries, the 4 sub-areas, the configured
+the slice roots, the 35 Hearthplain entries, the 4 sub-areas, the pinned
 27-species starter subset, the Orris/Diancie/Marlow/bike-dash content, maps,
 waypoints, healing, POIs, and all slice-reachable handlers. Gate-mode failure
 codes are:
@@ -460,6 +466,24 @@ reachable evolution targets; each requires its three form asset keys plus a
 `cry-fallback:<formKey>` slot. Type badges (18), status badges (6) and ball
 sprites (23) are derived from content. Each category file declares its own
 fixed required slots.
+
+`pnpm assets:coverage` (`coverage-assets`) is the deterministic whole-corpus
+report. It enumerates every canonical form with its three form asset keys, four
+battle variants and primary/fallback cry slots; every starter in the fixed
+starter pool with its selection-derived classification; and every audio slot
+(the fixed authored required slots plus the derived per-form cries). Slots
+derived from the current coverage scope, the current starter selection and the
+fixed authored required slots are `m2-required`; the remaining canonical form
+slots and starter records are `m3-pending`. The full 312-species starter pool
+therefore becomes M2-required when the starter selection flips to `all`,
+without a code change or a hand-maintained slot list. Missing M2-required slots
+fail `pnpm validate` with `ASSET-MISSING`; M3-pending gaps are listed in the
+report's `gaps` and never fail the gate. The report also lists placeholder
+entries and fallback-chain problems (missing chains, dangling targets and every
+entry on a cycle). It reads only local content, emits no timestamps, and
+repeats byte-identically. `pnpm validate` remains the blocking authority: a
+missing M2-required slot is reported there as an `ASSET-MISSING` issue and in
+the coverage report's `gaps.missingM2Required`.
 
 The runtime `assets` family holds the validated entries and is booted as
 `assets-boot`; the loader returns entries through `ContentSession.getAsset` and
@@ -700,7 +724,7 @@ content records, budgets, references, and the derived journal, not taste.
 
 - `@pokeworld/core` may import only `zod`; `@pokeworld/application` may import only the core. Neither may use DOM, IndexedDB, Node built-ins, or network globals. `pnpm arch:check` enforces this, together with the inward package dependency matrix.
 - Adapters and the content pipeline are the only layers that touch environment I/O. The web shell is the only Vite entry.
-- `pnpm validate`, `pnpm slice:coverage`, `pnpm test`, `pnpm typecheck`, `pnpm build`, and `pnpm size:check` never fetch upstream content.
+- `pnpm validate`, `pnpm slice:coverage`, `pnpm assets:coverage`, `pnpm test`, `pnpm typecheck`, `pnpm build`, and `pnpm size:check` never fetch upstream content.
 - PR CI performs the frozen install and Playwright Chromium download in setup only. Gate steps run with package fetching disabled: typecheck, architecture check, the strict M1 validation, slice coverage, tests, production build, deterministic size checks, and the production Chromium slice smoke (#95) against the built app with real IndexedDB and content. The smoke self-serves `vite preview` on 127.0.0.1:4173, requires the prior build, and has no separate CI server step; CI uses bundled Chromium, while a local machine without it falls back to system Chrome (documented in `apps/web/e2e/README.md`).
 - Accepted deterministic budgets: production app shell ≤ 600 KB gzip (614,400 bytes), boot content ≤ 1 MB gzip, each runtime map chunk ≤ 1 MB gzip, and the first-build audio package ≤ 20 MB raw; the Phaser no-physics guard must also pass. `pnpm size:check` reports all checks against `.generated/content` in one stable JSON report.
 

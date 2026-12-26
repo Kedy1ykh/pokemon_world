@@ -4,6 +4,7 @@ import { parseArgs } from 'node:util';
 import { canonicalJson, validationIssue } from '@pokeworld/core';
 import { runFixturePipeline } from './pipeline';
 import {
+  runProductionAssetCoverage,
   runProductionCoverage,
   runProductionHandlerCoverage,
   runProductionContentBuild,
@@ -19,6 +20,7 @@ const USAGE = `Usage:
   tsx packages/content-pipeline/src/cli.ts validate [--content-dir <dir>] [--quests-dir <dir>] [--assets-dir <dir>] [--maps-dir <dir>]
   tsx packages/content-pipeline/src/cli.ts coverage-slice [--content-dir <dir>] [--quests-dir <dir>] [--assets-dir <dir>] [--maps-dir <dir>]
   tsx packages/content-pipeline/src/cli.ts coverage-handlers [--content-dir <dir>] [--quests-dir <dir>] [--assets-dir <dir>] [--maps-dir <dir>]
+  tsx packages/content-pipeline/src/cli.ts coverage-assets [--content-dir <dir>] [--quests-dir <dir>] [--assets-dir <dir>] [--maps-dir <dir>]
   tsx packages/content-pipeline/src/cli.ts build-content [--content-dir <dir>] [--quests-dir <dir>] [--assets-dir <dir>] [--maps-dir <dir>] [--out <dir>]
   tsx packages/content-pipeline/src/cli.ts build-fixture [--fixture-dir <dir>] [--out <dir>]
   tsx packages/content-pipeline/src/cli.ts validate-fixture [--fixture-dir <dir>]
@@ -32,6 +34,8 @@ Commands:
   coverage-slice   Offline. Report the slice-reachable content, handlers, and staging status.
   coverage-handlers Offline. Report the full in-scope handler set, declarations,
                    implementations, gaps, and the declarative/inert behavior table.
+  coverage-assets  Offline. Report whole-corpus asset coverage with M2-required and
+                   M3-pending classification, placeholder and fallback findings.
   build-content    Offline. Validate and write manifest.json plus content-addressed chunks.
   build-fixture    Validate the test-only fixture family and write its bundle.
   validate-fixture Validate the test-only fixture family without writing output.
@@ -112,6 +116,7 @@ async function main(): Promise<number> {
     command !== 'validate' &&
     command !== 'coverage-slice' &&
     command !== 'coverage-handlers' &&
+    command !== 'coverage-assets' &&
     command !== 'build-content' &&
     command !== 'build-fixture' &&
     command !== 'validate-fixture'
@@ -186,6 +191,16 @@ async function main(): Promise<number> {
       questsDir,
       assetsDir,
       mapsDir,
+    });
+    process.stdout.write(`${canonicalJson(report)}\n`);
+    return report.ok ? 0 : 1;
+  }
+  if (command === 'coverage-assets') {
+    const report = await runProductionAssetCoverage(contentDir, {
+      questsDir,
+      assetsDir,
+      mapsDir,
+      m1Gate: parsed.values['m1-gate'] === true,
     });
     process.stdout.write(`${canonicalJson(report)}\n`);
     return report.ok ? 0 : 1;

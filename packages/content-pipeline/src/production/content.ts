@@ -169,9 +169,11 @@ import {
 } from './quests';
 import { validateLimitFacts } from './limits';
 import {
+  emptyAssetCoverageReport,
   loadAssetContent,
   renderAssetCredits,
   renderOflNotices,
+  type AssetCoverageReport,
 } from './assets';
 import { loadMapContent } from './maps';
 import {
@@ -409,6 +411,7 @@ interface LoadedProductionContent {
   designSlice: SliceDesignFile | null;
   sliceCoverage: SliceCoverage | null;
   handlerCoverage: HandlerCoverage | null;
+  assetCoverage: AssetCoverageReport | null;
 }
 
 interface BundlePlan {
@@ -3712,6 +3715,13 @@ export interface ProductionContentOptions {
   expectations?: QuestCorpusExpectations;
   m1Gate?: boolean;
   m2Gate?: boolean;
+  /**
+   * Starter selection source for the asset required-slot derivation. M1/slice
+   * runs default to the checked-in M1 pin so the slice contract stays
+   * independent of the mutable design selection; the cumulative M2 gate and
+   * the whole-corpus asset report use the live design selection.
+   */
+  assetStarterSelection?: 'pinned' | 'live';
   handlerImplementationRegistry?: HandlerImplementationRegistry;
 }
 
@@ -4109,8 +4119,24 @@ function loadProductionContent(
   // in compiled map metadata, not in a standalone content family.
   const assetsDir =
     options.assetsDir ?? path.join(path.dirname(contentDir), 'assets');
-  const assets = loadAssetContent(assetsDir, families, issues);
+  const assetStarterSelection =
+    options.assetStarterSelection ?? (m2Gate ? 'live' : 'pinned');
+  let assetFamilies = families;
+  if (assetStarterSelection === 'pinned' && designM1Gate !== null) {
+    assetFamilies = new Map(families);
+    assetFamilies.set(STARTER_SELECTION_FAMILY_ID, {
+      schemaVersion: designStarters?.schemaVersion ?? 1,
+      records: {
+        [STARTER_SELECTION_RECORD_ID]: {
+          id: STARTER_SELECTION_RECORD_ID,
+          selection: designM1Gate.starterSelection,
+        },
+      },
+    });
+  }
+  const assets = loadAssetContent(assetsDir, assetFamilies, issues);
   counts.assets = assets.count;
+  const assetCoverage = assets.coverage;
   if (assets.family !== null) {
     families.set(ASSETS_FAMILY_ID, assets.family);
   }
@@ -4281,6 +4307,7 @@ function loadProductionContent(
     designSlice,
     sliceCoverage,
     handlerCoverage,
+    assetCoverage,
   };
 }
 
@@ -4919,6 +4946,28 @@ export async function runProductionValidation(
     loaded.counts,
     planned.plan?.contentVersion,
     handlerCoverage,
+  );
+}
+
+/**
+ * Deterministic whole-corpus asset coverage report derived from content. The
+ * report accounts for every form, starter and audio slot, classifies the
+ * M2-required set against the M3-pending corpus, and only fails when an
+ * M2-required slot or a manifest provenance/fallback rule fails.
+ */
+export async function runProductionAssetCoverage(
+  contentDirInput: string,
+  options: ProductionContentOptions = {},
+): Promise<AssetCoverageReport> {
+  const loaded = loadProductionContent(contentDirInput, {
+    ...options,
+    // The report describes the live whole-corpus scope unless it is explicitly
+    // run as the pinned M1 gate.
+    assetStarterSelection: options.m1Gate === true ? 'pinned' : 'live',
+  });
+  if (loaded.assetCoverage !== null) return loaded.assetCoverage;
+  return emptyAssetCoverageReport(
+    loaded.issues.filter((issue) => issue.code.startsWith('ASSET-')),
   );
 }
 

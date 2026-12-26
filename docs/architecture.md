@@ -81,7 +81,10 @@ The rule is: every handler the slice can reach is declared `M1` and has a
 registered implementation; every handler the slice cannot reach stays `M2`.
 Slice coverage reads the checked-in **M1 pin** (`design/m1-gate.json`) for the
 starter selection, so the 27-species contract is independent of the mutable
-`design/starters.json` selection.
+`design/starters.json` selection. Asset loading consumes the same pinned
+starter-selection family input for M1/slice runs, so required starter
+art/audio slots follow the pin; the cumulative M2 gate reads the live
+selection.
 Declarations live with the canonical handler contract
 (`packages/core/src/content/handlers/`); implementations live in the same
 registry and are listed in the per-family `*-implementations.ts` existence

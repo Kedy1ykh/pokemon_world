@@ -65,8 +65,12 @@ fixtures and the M0 report test are unchanged; the new M1 checks are additive.
 The M1 starter configuration is pinned in `content/pokemon/design/m1-gate.json`
 (the 27-species subset). The M1 gate and slice coverage read that pin instead
 of the mutable `design/starters.json` selection, so #126 can flip the design
-selection to `{ "kind": "all" }` without moving the M1 contract. A missing pin
-fails the gate with `M1-GATE-PIN-MISSING`.
+selection to `{ "kind": "all" }` without moving the M1 contract. Asset
+loading receives the same pinned starter selection, so required starter
+art/audio slots and the derived slice asset forms stay on the 27-species M1
+configuration; the cumulative M2 gate and `pnpm assets:coverage` report still
+read the live selection. A missing pin fails the gate with
+`M1-GATE-PIN-MISSING`.
 
 The cumulative M2 gate is available as `pnpm validate:m2-gate`. It keeps the
 slice-root checks, requires the full-pool starter selection, and enforces
