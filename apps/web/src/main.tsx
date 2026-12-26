@@ -99,6 +99,16 @@ void (async () => {
   const save = createIdbSaveService({
     validate: (snapshot) => validateSaveSnapshot(snapshot, facts),
   });
+  if (menu.fontUrl !== null && typeof FontFace !== 'undefined') {
+    const face = new FontFace(
+      'PokeSilkscreen',
+      `url("${menu.fontUrl}")`,
+    );
+    void face
+      .load()
+      .then((loaded) => document.fonts.add(loaded))
+      .catch(() => undefined);
+  }
   const controller = createAppController({
     save,
     catalog,

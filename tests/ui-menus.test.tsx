@@ -304,6 +304,12 @@ describe('Bag screen', () => {
   it('lists the slice pockets and supports use, give, and toss with disabled reasons', async () => {
     const harness = await renderMenuApp();
     const dialog = await openScreen('Bag', 'Bag');
+    expect(dialog.querySelectorAll('.pw-item-icon').length).toBeGreaterThan(0);
+    expect(
+      (dialog.querySelector(
+        '[data-item-id="potion"] .pw-item-icon',
+      ) as HTMLElement).style.backgroundPosition,
+    ).toBe('0px 0px');
     for (const heading of ['Medicine', 'Balls', 'Items', 'Key items']) {
       expect(within(dialog).getByRole('heading', { name: heading })).toBeTruthy();
     }

@@ -184,6 +184,9 @@ The full contract is covered by `tests/save-*.test.ts`, `tests/autosave.test.ts`
   ambience, AI-generated first-build music/stingers/SFX, and the slice's
   synthesized cry fallback. World music and the matching ambience are selected
   from the authored map environment; see [m1-gate.md](m1-gate.md).
+- **Interface art.** Pause menus resolve the T0 item-icon sheet for item rows
+  and the web shell loads the OFL Silkscreen body font for titles, menu
+  headings, bag names and shop actions.
 - **Budgets.** `pnpm size:check` enforces the app shell ≤ 600 KB gzip, boot
   content ≤ 1 MB gzip, each runtime map chunk ≤ 1 MB gzip, the first-build
   audio package ≤ 20 MB raw, and the Phaser no-physics guard from ADR-0002.

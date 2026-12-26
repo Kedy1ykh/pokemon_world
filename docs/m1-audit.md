@@ -171,8 +171,9 @@ hold private gameplay state or expose a hidden acceptance action.
   font are recorded in the manifest. AI authorship is disclosed on the generated
   entries. The game currently consumes battle/dex, back and animated front
   sprites, the shared backdrop, ball sprites and type/status badges, the T0
-  environment tileset/props/buildings, the T0 player/NPC sheets and the T2 PMD
-  overworld sprites; the T0 UI and T1 shiny slots remain manifest-only.
+  environment tileset/props/buildings, the T0 player/NPC sheets, the T2 PMD
+  overworld sprites, the T0 item-icon sheet and the OFL font; the T0
+  chrome/battle-UI sheets and T1 shiny slots remain manifest-only.
 - **#86 (M1-H2) first-build audio pack — complete:** the 86 TPC cry primaries,
   both CC0 ambience beds, the AI-generated 5 loops, 2 stingers and 16 signature
   SFX, and the 86 synthesized cry fallbacks are final and vendored. The

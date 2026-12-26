@@ -1,5 +1,6 @@
 :root {
   color-scheme: dark;
+  --pw-pixel-font: 'PokeSilkscreen', system-ui, sans-serif;
   font-family:
     system-ui,
     -apple-system,
@@ -46,6 +47,15 @@ body {
 .pw-title h1 {
   font-size: clamp(2.5rem, 8vw, 5rem);
   margin: 0;
+}
+
+.pw-title h1,
+.pw-menu h1,
+.pw-menu h2,
+.pw-bag-item-head strong,
+.pw-shop-list button {
+  font-family: var(--pw-pixel-font);
+  letter-spacing: 0.02em;
 }
 
 .pw-tagline {
@@ -831,6 +841,31 @@ input[type='text'] {
 
 .pw-mon-summary dd {
   margin: 0 0 0.25rem;
+}
+
+.pw-bag-item-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.pw-item-icon {
+  display: inline-block;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 auto;
+  border-radius: 6px;
+  background-repeat: no-repeat;
+  background-size: 256px 128px;
+  image-rendering: pixelated;
+  vertical-align: middle;
+}
+
+.pw-shop-list button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
 }
 
 .pw-tray {

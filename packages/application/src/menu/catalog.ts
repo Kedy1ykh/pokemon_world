@@ -36,6 +36,12 @@ export interface MenuCatalog {
   readonly abilities: Readonly<Record<string, MenuAbilityInfo>>;
   /** Resolved sprite URL per form key (dex/battle fallback chain). */
   readonly sprites: Readonly<Record<string, string>>;
+  /** Resolved T0 item-icon sheet, or null when the pack slot is absent. */
+  readonly itemIconUrl: string | null;
+  /** Row-major cell index in the T0 8x4 item-icon sheet, by item id. */
+  readonly itemIconCells: Readonly<Record<string, number>>;
+  /** Resolved OFL body font URL, or null when the pack slot is absent. */
+  readonly fontUrl: string | null;
   readonly shops: Readonly<Record<string, MenuShopView>>;
   /** The item economy's 50% sell price for every sellable item. */
   readonly sellPrices: Readonly<Record<string, number>>;
@@ -44,6 +50,45 @@ export interface MenuCatalog {
 export interface LoadMenuCatalogOptions {
   resolveAssetUrl(file: string): string;
 }
+
+const ITEM_ICON_IDS = [
+  'potion',
+  'super-potion',
+  'hyper-potion',
+  'max-potion',
+  'antidote',
+  'awakening',
+  'burn-heal',
+  'ice-heal',
+  'paralyze-heal',
+  'full-heal',
+  'revive',
+  'max-revive',
+  'ether',
+  'max-ether',
+  'elixir',
+  'full-restore',
+  'poke-ball',
+  'great-ball',
+  'ultra-ball',
+  'master-ball',
+  'x-attack',
+  'x-defense',
+  'x-speed',
+  'dire-hit',
+  'tm-toxic',
+  'archive-key',
+  'sitrus-berry',
+  'miracle-seed',
+  'map-scroll',
+  'x-accuracy',
+  'sweet-apple',
+  'rare-candy',
+] as const;
+
+const ITEM_ICON_CELLS: Readonly<Record<string, number>> = Object.fromEntries(
+  ITEM_ICON_IDS.map((id, index) => [id, index]),
+);
 
 /**
  * Build the menu display catalog from the content session. Item names and
@@ -54,12 +99,22 @@ export async function loadMenuCatalog(
   session: ContentSession,
   options: LoadMenuCatalogOptions,
 ): Promise<MenuCatalog> {
-  const [items, abilities, forms, economy, shopIds] = await Promise.all([
+  const [
+    items,
+    abilities,
+    forms,
+    economy,
+    shopIds,
+    itemIconEntry,
+    fontEntry,
+  ] = await Promise.all([
     session.listItems(),
     session.listAbilities(),
     session.listForms(),
     session.listItemEconomy(),
     Promise.resolve([...session.listRecordIds(SHOPS_FAMILY_ID)].sort()),
+    session.getAsset('ui:item-icons').catch(() => null),
+    session.getAsset('font:body').catch(() => null),
   ]);
   const shops = await Promise.all(
     shopIds.map((id) =>
@@ -106,6 +161,13 @@ export async function loadMenuCatalog(
     items: itemById,
     abilities: abilityById,
     sprites,
+    itemIconUrl:
+      itemIconEntry === null
+        ? null
+        : options.resolveAssetUrl(itemIconEntry.file),
+    itemIconCells: ITEM_ICON_CELLS,
+    fontUrl:
+      fontEntry === null ? null : options.resolveAssetUrl(fontEntry.file),
     shops: Object.fromEntries(
       shops.map((shop) => [
         shop.id,

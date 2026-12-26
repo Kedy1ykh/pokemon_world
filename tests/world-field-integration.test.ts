@@ -818,6 +818,9 @@ describe('world catalog presentation content', () => {
       rows: 8,
     });
     expect(withArt.art?.environmentUrls['sprite:player']).toBeUndefined();
+    expect(menu.itemIconUrl).toBe('art/t0/ui/item-icons.png');
+    expect(menu.itemIconCells['potion']).toBe(0);
+    expect(menu.fontUrl).toBe('fonts/silkscreen/silkscreen-regular.ttf');
     const town = await withArt.loadMap('starter-town');
     expect(
       town.objects.find((object) => object.id === 'archive-building'),

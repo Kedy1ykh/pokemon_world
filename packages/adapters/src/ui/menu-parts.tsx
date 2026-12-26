@@ -1,9 +1,34 @@
 import type { ReactElement } from 'react';
-import type { MenuMonView } from '@pokeworld/application';
+import type { MenuCatalog, MenuMonView } from '@pokeworld/application';
 import { UI_STRINGS } from './strings';
 
 function statusLabel(view: MenuMonView): string {
   return UI_STRINGS.menus.party.statusLabels[view.status] ?? view.status;
+}
+
+/** Decorative T0 item icon from the shared 8x4 sheet. */
+export function ItemIcon({
+  itemId,
+  menu,
+}: {
+  readonly itemId: string;
+  readonly menu?: MenuCatalog;
+}): ReactElement | null {
+  const url = menu?.itemIconUrl ?? null;
+  const cell = menu?.itemIconCells[itemId];
+  if (url === null || cell === undefined) return null;
+  const column = cell % 8;
+  const row = Math.floor(cell / 8);
+  return (
+    <span
+      className="pw-item-icon"
+      aria-hidden="true"
+      style={{
+        backgroundImage: `url("${url}")`,
+        backgroundPosition: `${-column * 32}px ${-row * 32}px`,
+      }}
+    />
+  );
 }
 
 /** The shared Party/Storage Pokémon summary: stats, types, item, status, EXP. */

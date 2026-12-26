@@ -6,6 +6,7 @@ import {
   type BagCategoryId,
 } from '@pokeworld/application';
 import { MenuFrame } from './menu-frame';
+import { ItemIcon } from './menu-parts';
 import { UI_STRINGS, menuReasonText } from './strings';
 import type { MenuScreenProps } from './types';
 
@@ -42,6 +43,7 @@ function BagRow({
   return (
     <li className="pw-bag-item" data-item-id={item.itemId}>
       <div className="pw-bag-item-head">
+        <ItemIcon itemId={item.itemId} menu={menu} />
         <strong>{item.name}</strong>{' '}
         <span>{strings.quantity(item.quantity)}</span>
       </div>

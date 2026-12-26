@@ -1,6 +1,7 @@
 import { useState, type ReactElement } from 'react';
 import { selectShopScreenView } from '@pokeworld/application';
 import { MenuFrame } from './menu-frame';
+import { ItemIcon } from './menu-parts';
 import { UI_STRINGS } from './strings';
 import type { MenuScreenProps } from './types';
 
@@ -168,6 +169,7 @@ export function ShopScreen({
                   setPending({ mode: 'buy', itemId: row.itemId, quantity: 1 })
                 }
               >
+                <ItemIcon itemId={row.itemId} menu={menu} />
                 {row.name} — {copy.money(row.buyPrice)}
               </button>
               <span className="pw-hint"> · {copy.owned(row.owned)}</span>
@@ -187,6 +189,7 @@ export function ShopScreen({
                   setPending({ mode: 'sell', itemId: row.itemId, quantity: 1 })
                 }
               >
+                <ItemIcon itemId={row.itemId} menu={menu} />
                 {row.name} — {copy.money(row.sellPrice)}
               </button>
               <span className="pw-hint"> · {copy.owned(row.quantity)}</span>
