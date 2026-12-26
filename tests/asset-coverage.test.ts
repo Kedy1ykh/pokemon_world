@@ -1,3 +1,4 @@
+import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import {
   assetsDirForContent,
@@ -6,6 +7,7 @@ import {
   editJson,
   expectIssue,
   productionContentPath,
+  readJson,
   runCli,
 } from './support/content-fixtures';
 
@@ -36,11 +38,25 @@ describe('asset coverage report', () => {
       scope: 'asset-coverage',
       issues: [],
       counts: {
-        forms: { total: 1143, m2Required: 86, m3Pending: 1057 },
-        starters: { total: 312, m2Required: 27, m3Pending: 285 },
-        artSlots: { total: 8063, m2Required: 664, m3Pending: 7399 },
-        audioSlots: { total: 2311, m2Required: 197, m3Pending: 2114 },
-        entries: { total: 864, final: 860, placeholder: 4 },
+        forms: { total: 1143, m2Required: 371, m3Pending: 772 },
+        starters: { total: 312, m2Required: 312, m3Pending: 0 },
+        artSlots: {
+          total: 8063,
+          m2Required: 2659,
+          m3Pending: 5404,
+          present: 663,
+          placeholder: 1996,
+          missing: 5404,
+        },
+        audioSlots: {
+          total: 2311,
+          m2Required: 767,
+          m3Pending: 1544,
+          present: 197,
+          placeholder: 570,
+          missing: 1544,
+        },
+        entries: { total: 3429, final: 860, placeholder: 2569 },
       },
     });
     expect(Object.keys(report.forms)).toHaveLength(1143);
@@ -66,7 +82,7 @@ describe('asset coverage report', () => {
       'present',
     ]);
     expect(report.forms.bulbasaur).toMatchObject({
-      classification: 'm3-pending',
+      classification: 'm2-required',
     });
 
     expect(report.starters.pidgey).toMatchObject({
@@ -75,40 +91,50 @@ describe('asset coverage report', () => {
     });
     expect(report.starters.bulbasaur).toMatchObject({
       formKey: 'bulbasaur',
-      classification: 'm3-pending',
+      classification: 'm2-required',
     });
 
     expect(report.audioSlots['music:title']).toEqual(['m2-required', 'present']);
     expect(report.audioSlots['cry:pidgey']).toEqual(['m2-required', 'present']);
     expect(report.audioSlots['cry:bulbasaur']).toEqual([
-      'm3-pending',
-      'missing',
+      'm2-required',
+      'placeholder',
     ]);
     expect(report.audioSlots['cry-fallback:bulbasaur']).toEqual([
-      'm3-pending',
-      'missing',
+      'm2-required',
+      'placeholder',
     ]);
     expect(report.artSlots['overworld:trumbeak']).toEqual([
       'm2-required',
       'placeholder',
     ]);
     expect(report.artSlots['battle:bulbasaur']).toEqual([
-      'm3-pending',
-      'missing',
+      'm2-required',
+      'placeholder',
     ]);
 
-    expect(report.gaps).toMatchObject({
-      missingM2Required: [],
-      fallbackProblems: [],
-      placeholders: [
+    expect(report.gaps.missingM2Required).toEqual([]);
+    expect(report.gaps.fallbackProblems).toEqual([]);
+    expect(report.gaps.placeholders).toHaveLength(2569);
+    expect(report.gaps.placeholders).toEqual(
+      expect.arrayContaining([
+        'battle:bulbasaur',
+        'cry:bulbasaur',
+        'cry-fallback:bulbasaur',
         'overworld:trumbeak',
         'placeholder:art',
         'placeholder:audio-loop',
         'placeholder:audio-one-shot',
-      ],
-    });
-    expect(report.gaps.missingM3Pending).toContain('battle:bulbasaur');
-    expect(report.gaps.missingM3Pending).toContain('cry-fallback:bulbasaur');
+      ]),
+    );
+    // Final slice slots are never replaced by derived placeholders.
+    expect(report.gaps.placeholders).not.toContain('battle:pidgey');
+    expect(report.gaps.placeholders).not.toContain('cry-fallback:pidgey');
+    expect(report.gaps.missingM3Pending).toHaveLength(6948);
+    expect(report.gaps.missingM3Pending).not.toContain('battle:bulbasaur');
+    expect(report.gaps.missingM3Pending).not.toContain('cry-fallback:bulbasaur');
+    expect(report.gaps.missingM3Pending).toContain('battle:venusaur');
+    expect(report.gaps.missingM3Pending).toContain('cry-fallback:venusaur');
   });
 });
 
@@ -141,22 +167,46 @@ describe('asset coverage validation', () => {
     const coverage = runCoverage();
     expect(coverage.result.status).toBe(0);
     expect(coverage.report.gaps.missingM3Pending.length).toBeGreaterThan(0);
-    expect(coverage.report.gaps.missingM3Pending).toContain('battle:bulbasaur');
+    expect(coverage.report.gaps.missingM3Pending).toContain('battle:venusaur');
   });
 
-  it('classifies starter slots from the starter selection configuration', () => {
-    const contentDir = copyProductionContent();
-    editJson(`${contentDir}/design/starters.json`, (value: any) => {
-      value.selection = { kind: 'all' };
-    });
-    const coverage = runCoverage(contentDir);
-    expect(coverage.result.status).toBe(1);
-    expect(coverage.report.counts.starters).toEqual({
+  it('classifies starter slots from the live selection while the M1 pin stays at 27', () => {
+    const live = runCoverage();
+    expect(live.result.status).toBe(0);
+    expect(live.report.counts.starters).toEqual({
       total: 312,
       m2Required: 312,
       m3Pending: 0,
     });
-    expect(coverage.report.gaps.missingM2Required).toContain('battle:bulbasaur');
+    expect(live.report.gaps.missingM2Required).toEqual([]);
+    expect(live.report.artSlots['battle:bulbasaur']).toEqual([
+      'm2-required',
+      'placeholder',
+    ]);
+
+    const pin = readJson(
+      path.join(productionContentPath, 'design/m1-gate.json'),
+    );
+    const contentDir = copyProductionContent();
+    editJson(`${contentDir}/design/starters.json`, (value: any) => {
+      value.selection = { kind: 'subset', speciesIds: pin.starterSelection.speciesIds };
+    });
+    const coverage = runCoverage(contentDir);
+    expect(coverage.result.status).toBe(0);
+    expect(coverage.report.counts.starters).toEqual({
+      total: 312,
+      m2Required: 27,
+      m3Pending: 285,
+    });
+    expect(coverage.report.counts.forms).toMatchObject({
+      m2Required: 86,
+      m3Pending: 1057,
+    });
+    expect(coverage.report.artSlots['battle:bulbasaur']).toEqual([
+      'm3-pending',
+      'placeholder',
+    ]);
+    expect(coverage.report.gaps.missingM2Required).toEqual([]);
 
     const validation = validate(contentDir);
     expect(validation.result.status).toBe(0);
@@ -176,11 +226,38 @@ describe('asset coverage validation', () => {
       '--m2-gate',
     ]);
     expect(cumulative.status).toBe(1);
+    const cumulativeReport = JSON.parse(cumulative.stdout);
     expectIssue(
-      JSON.parse(cumulative.stdout),
-      'ASSET-MISSING',
-      'assets.battle:bulbasaur',
+      cumulativeReport,
+      'M2-STARTER-SELECTION',
+      'design/starters.json.selection',
     );
+    expect(
+      cumulativeReport.issues.some(
+        (issue: any) => issue.code === 'ASSET-MISSING',
+      ),
+    ).toBe(false);
+  });
+
+  it('does not mask missing final slots on a slice form', () => {
+    const contentDir = copyProductionContent();
+    editJson(`${contentDir}/design/starters.json`, (value: any) => {
+      value.selection = { kind: 'all' };
+    });
+    editJson(
+      `${assetsDirForContent(contentDir)}/manifest/forms.json`,
+      (value: any) => {
+        const index = value.entries.findIndex(
+          (entry: any) => entry.id === 'battle:pidgey',
+        );
+        expect(index).toBeGreaterThanOrEqual(0);
+        value.entries.splice(index, 1);
+      },
+    );
+    const coverage = runCoverage(contentDir);
+    expect(coverage.result.status).toBe(1);
+    expect(coverage.report.gaps.missingM2Required).toContain('battle:pidgey');
+    expect(coverage.report.gaps.placeholders).not.toContain('battle:pidgey');
   });
 
   it('reports dangling and cyclic fallback chains', () => {

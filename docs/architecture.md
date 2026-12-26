@@ -61,10 +61,11 @@ core `FIELD_ABILITY_IDS` domain rule applied in an application selector, not
 slice content, so scenes and UI carry no slice literal.
 
 `pnpm slice:coverage` derives reachability from authored content: the zone's
-wild appearances, the configured starter selection, learnsets, abilities,
-forms, evolution outcomes gated by obtainable items/conditions, slice item
-roots, and the 23-ball catch family. It reports every reachable move, ability,
-and item handler. `pnpm validate` runs the same derivation in **M1 gate mode**
+wild appearances, the effective starter selection (slice coverage reads the
+checked-in M1 pin), learnsets, abilities, forms, evolution outcomes gated by
+obtainable items/conditions, slice item roots, and the 23-ball catch family.
+It reports every reachable move, ability, and item handler. `pnpm validate`
+runs the same derivation in **M1 gate mode**
 (`--m1-gate`) and fails on:
 
 - `SLICE-ROOT-PENDING` — a configured root has no authored record;
@@ -73,7 +74,7 @@ and item handler. `pnpm validate` runs the same derivation in **M1 gate mode**
 - `SLICE-HANDLER-UNIMPLEMENTED` — a slice-reachable handler has no runtime
   implementation;
 - `SLICE-HANDLER-NONSLICE-M1` — a non-slice handler is declared `M1`;
-- `SLICE-STARTER-SELECTION` — the configured 27-species subset is not the
+- `SLICE-STARTER-SELECTION` — the pinned 27-species subset is not the
   starter-eligible primary wild set;
 - `SLICE-DESIGN-MISSING` — the slice configuration is absent.
 
@@ -251,9 +252,10 @@ without a slice migration or rewrite:
    migration, unless an ID is removed or renamed. The full save shape, all 94
    unique slots, quests/flags, starter roll/rival starter, badges/league
    facts, and completion marks are already present.
-2. **Starter pool.** Flip `design/starters.json` `selection` from the 27-species
-   `subset` to `{ "kind": "all" }` when M2 enables the full 312-species pool.
-   The pool records and save shape do not change.
+2. **Starter pool.** `design/starters.json` `selection` is `{ "kind": "all" }`
+   (M2, #126); the pool records and save shape did not change. The checked-in
+   M1 pin still keeps the 27-species contract for the M1 gate and slice
+   coverage.
 3. **Handlers.** Implement the remaining rules/moves/abilities/items/forms and
    mark every newly slice-reachable handler `M1` with a real implementation;
    keep non-reachable handlers `M2`. Do not replace the handler registry with

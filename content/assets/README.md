@@ -32,28 +32,46 @@ content/assets/
   licenses/      # pack-level license texts and source record
 ```
 
-At this snapshot the manifest has 860 final entries and four placeholders: the
+The authored pack has 860 final entries and four placeholders: the
 `overworld:trumbeak` gap (PMD SpriteCollab has no sheet for it) and the three
 `placeholder:` terminals. The final pack includes the AI-generated T0 art,
 music, stingers, signature SFX and 86 synthesized cry fallbacks; T1
 battle/dex sprites and battle variants; 85 T2 PMD overworld sheets; TPC cries;
-two CC0 ambience beds; and the OFL font. The T1/T2/CC0/OFL files are vendored
-from the pinned web sources recorded in
+two CC0 ambience beds; and the OFL font. At load time the pipeline additionally
+derives labeled placeholders for the 285 starter forms outside the slice asset
+scope, filling all nine per-form slots from the fixed 312-species starter pool
+wherever the authored manifest has no entry (2,565 derived entries; 3,429
+runtime entries in total). The T1/T2/CC0/OFL files are vendored from the pinned
+web sources recorded in
 [`licenses/README.md`](licenses/README.md); they are accepted under the #10
 tiers, not legal clearance. The AI-generated originals are disclosed there
 and recorded with `authorship: "ai-generated"`.
 
-The pack is slice-scoped, not corpus-scoped. The `m1-integration` content
-derives the slice forms from `scope.json`:
+The authored pack is slice-scoped, not corpus-scoped. The `m1-integration`
+content derives the slice forms from `scope.json`:
 
-- every wild entry appearance in the coverage zones (Hearthplain);
-- every starter selection form when `design/starters.json` configures a
-  `subset` (the accepted 27-species pool; today the M0 `all` selection adds
-  nothing, and the Hearthplain entries already include the slice starters);
+- every wild entry appearance in the coverage zones (Hearthplain, whose entries
+  already include the 27 slice starters);
+- every starter selection form when the effective selection is a `subset` (M1
+  runs use the pinned 27-species subset; the committed live `all` selection
+  adds nothing beyond the Hearthplain wild set);
 - the explicit `coverage.formKeys` roots (Diancie and Carbink for the mythical
   quest);
 - every form reachable through the design evolution outcomes when
   `followEvolutions` is true.
+
+Starter forms outside that slice asset scope receive derived placeholder
+entries at load time. The derivation reads the fixed 312-species starter pool,
+not the effective validation selection, so the entries exist in every build
+including `pnpm content:build` and M1 runs. Each missing slot gets the
+corresponding placeholder for its partition: the seven art slots fall back to
+`placeholder:art`; a `cry:<formKey>` placeholder falls back to
+`cry-fallback:<formKey>` and `placeholder:audio-one-shot`, and a
+`cry-fallback:<formKey>` placeholder falls back to
+`placeholder:audio-one-shot`. Slice forms are excluded, so a missing final slot
+on one of the 86 slice forms still fails `ASSET-MISSING`. Authored entries
+always win: adding a real or authored placeholder entry for a slot replaces
+that derived placeholder while the form's other missing slots stay covered.
 
 For each derived form the pipeline requires the three existing form
 `assetKeys` (`battle:<formKey>`, `dex:<formKey>`, `overworld:<formKey>`), the
@@ -104,8 +122,9 @@ An error location is either a source-file path or `assets.<logical-id>`.
 
 ## Replacing placeholders
 
-The only non-terminal placeholder is `overworld:trumbeak`. A future asset can
-replace it, or any terminal placeholder, without a code change:
+The authored non-terminal placeholder is `overworld:trumbeak`. A future asset
+can replace it, any derived starter placeholder, or any terminal placeholder,
+without a code change:
 
 1. Put the delivered file under `files/` and keep the entry's `id` (and the
    form `assetKey`/cry slot) unchanged.
@@ -121,6 +140,12 @@ replace it, or any terminal placeholder, without a code change:
    chain, for example `music:title` -> `music:title-mp3` ->
    `placeholder:audio-loop`.
 5. Run `pnpm validate` and `pnpm content:build`.
+
+For a derived starter placeholder, steps 1–3 mean adding the entry to the
+appropriate category source (`forms.json` for art slots, `cries.json` for cry
+slots) with `placeholder: false` and the real authored provenance, plus the
+same fallback chain. The loader keeps that entry and derives placeholders only
+for the slots that still have none.
 
 Audio cue ids in the first-build package are:
 

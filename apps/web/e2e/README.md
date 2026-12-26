@@ -49,8 +49,8 @@ browser launches; no app code or save path changes.
 
 The journey uses one save in slot 1 and never writes gameplay state directly.
 It uses the real title/save/new-game UI, the six-starter roll (re-rolling a
-pending save by delete + new game only when no candidate can evolve in time),
-starter selection, the Archivist handoff, real keyboard movement on the
+pending save by delete + new game only when none of the six offered starters
+is suitable), starter selection, the Archivist handoff, real keyboard movement on the
 compiled maps, visible wild encounters, catch/level/evolution flows, save,
 page reload and Continue, export, healing, shop, the Orris quest, Marlow's gym,
 the bike/dash task, Diancie's lead/trials/Heart-Cut confrontation, the journal
@@ -58,11 +58,18 @@ and the message log. Battle messages are advanced with the same Confirm key
 the game accepts, in a tight loop inside the page, to stay in the ten-minute
 budget.
 
-The journey selects Mareep specifically: it learns Thunder Wave for the Diancie
-confrontation and evolves at level 15. It fights Audino in Starter Town until
-one is captured and the starter evolves, healing at the Hearthmark field point
-before every battle. Healing is deliberately free field/service healing rather
-than battle items; battle-use Potions are covered separately by #97's tests.
+The starter roll now draws from the full 312-species pool, so the journey
+accepts a nondeterministic legal starter. From the six offered it picks a
+suitable candidate whose default form has a level-up or friendship evolution
+reachable in the slice within a small Audino-grind budget, whose starting
+moves can hit a Normal Audino and need no bespoke damaging move that may still
+lack a handler; among those it prefers one with a guaranteed starting
+status-condition move. If none of the six is suitable it legally re-rolls the
+pending save. It fights Audino in Starter Town until one is captured and the
+starter evolves, then keeps fighting until the starter has enough EXP to reach
+Lv 15 for Marlow's gym, healing at the Hearthmark field point before every
+battle. Healing is deliberately free field/service healing rather than battle
+items; battle-use Potions are covered separately by #97's tests.
 
 The later steps assert persistence as they go:
 
@@ -78,7 +85,9 @@ The later steps assert persistence as they go:
   ledges in bow/brace/bloom order and the three seams in the same order open
   the Heart-Cut. A pre-Diancie export is validated before the confrontation.
 - Heart-Cut: the first engagement is retreated from with Run and the retreat
-  line (no capture) is asserted. The next engagement uses Thunder Wave,
+  line (no capture) is asserted. The next engagement uses any status-condition
+  move the starter's moves guarantee (preferring a non-damaging one, and
+  falling back to weakening and Great Balls when the starter has none),
   weakening and Great Balls. If the low catch rate exhausts the balls, the test
   reloads, fills the other two save slots with pending saves, imports the
   pre-Diancie export over slot 1, Continues and re-enters the Heart-Cut, up to

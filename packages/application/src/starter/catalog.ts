@@ -79,8 +79,9 @@ export interface LoadStarterCatalogOptions {
 
 /**
  * Build the starter catalog from the content session: the configured pool
- * (27 in M1, 312 after the M2 flip), each candidate's default-form data,
- * standard abilities, canonical starting moves, and full evolution preview.
+ * (the full 312-species pool in M2; M1 runs use the pinned 27-species
+ * subset), each candidate's default-form data, standard abilities, canonical
+ * starting moves, and full evolution preview.
  */
 export async function loadStarterCatalog(
   session: ContentSession,

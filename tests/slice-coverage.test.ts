@@ -632,7 +632,7 @@ function runCoverage(extra: string[] = []) {
 }
 
 describe('production slice configuration and coverage', () => {
-  it('authors the slice roots and the starter subset as content configuration', () => {
+  it('authors the slice roots, the live all-selection, and the M1 pin as content configuration', () => {
     const slice = readJson(path.join(productionContentPath, 'design/slice.json'));
     expect(slice).toEqual({
       schemaVersion: 1,
@@ -668,7 +668,12 @@ describe('production slice configuration and coverage', () => {
         (speciesId: unknown): speciesId is string =>
           typeof speciesId === 'string' && pool.has(speciesId),
       );
-    expect(starters.selection).toEqual({ kind: 'subset', speciesIds: expected });
+    expect(starters.selection).toEqual({ kind: 'all' });
+    const pin = readJson(path.join(productionContentPath, 'design/m1-gate.json'));
+    expect(pin.starterSelection).toEqual({
+      kind: 'subset',
+      speciesIds: expected,
+    });
     expect(expected).toHaveLength(27);
     expect(starters.records).toHaveLength(312);
   });

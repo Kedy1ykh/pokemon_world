@@ -37,7 +37,7 @@ One merge order, applied in this sequence:
   - `design/forms.json` — one design rule for every admitted form, including defaults: kind, variant flag, acquisition and switch rules, battle-form base and trigger, and per-save alternative status.
   - `design/items.json` and `design/item-economy.json` — the 600-item allowlist/role table and the 600-row item economy.
   - `design/evolutions.json` — the 522 offline evolution outcomes with typed conditions, item consumption, cancellability, and player-choice groups. The canonical PokeAPI rows and evolution graph stay for provenance and cross-checking.
-  - `design/starters.json` — the fixed 312-species starter pool plus the selection configuration (`all` or a `subset` of pool species). The committed M1 selection is the 27-species slice subset; the 312 records are never rewritten to isolate the slice.
+  - `design/starters.json` — the fixed 312-species starter pool plus the selection configuration (`all` or a `subset` of pool species). The committed live selection is `all` (the full pool, #126); the M1 pin in `design/m1-gate.json` retains the 27-species slice subset, and the 312 records are never rewritten to isolate the slice.
    - `design/limits.json` — the named per-save limits: one Master Ball, one Kubfu Scroll shared by Scroll of Darkness and Scroll of Waters, 999 Gimmighoul Coins, and the four per-save form alternatives. Item limits must agree with the item economy’s `perSaveLimit`.
    - `design/battle-rules.json` — the accepted battle-rules input facts. Design-only families are merged after overrides and revalidated.
    - `design/encounters/<zone-slug>.json` — one file per encounter zone, carrying that zone's definition and appearances. `design/encounters/habitats.json`, `wild-entries.json`, and `glasshouse.json` carry the habitat table, two-level wild entries, and Glasshouse exhibits. `crosswalk/zone-appearances.json` maps game appearance ids to the exact research appearance ids.
@@ -185,7 +185,7 @@ Raw snapshots live at `.cache/upstream/<sourceId>/<repo-relative-path>` and are 
 
 ### Starter pool, per-save limits, uniqueness, and save-facing records (M0-11)
 
-- **Starter pool.** `design/starters.json` holds the fixed 312-species pool plus `selection` (`{ "kind": "all" }` or a validated `subset` of pool species). Core's `selectStarterPool` applies the selection, so M1 can isolate the slice from configuration without rewriting the pool. Validation derives eligibility from the roster, design form rules, and design evolution outcomes (Basic, evolving, not Legendary/Mythical/Baby/Ultra Beast, with no pre-evolution and no regional-only route) and compares that derived set with the pool; no species is special-cased in code. Species such as Basculin fall out because their default form has no evolution outcome. Validation then checks the count, duplicates, admitted-species resolution, and the selection subset.
+- **Starter pool.** `design/starters.json` holds the fixed 312-species pool plus `selection` (`{ "kind": "all" }` or a validated `subset` of pool species). The committed live selection is `all`, so new games roll from the full pool; the checked-in M1 pin remains the 27-species subset. Core's `selectStarterPool` applies either selection without rewriting the pool. Validation derives eligibility from the roster, design form rules, and design evolution outcomes (Basic, evolving, not Legendary/Mythical/Baby/Ultra Beast, with no pre-evolution and no regional-only route) and compares that derived set with the pool; no species is special-cased in code. Species such as Basculin fall out because their default form has no evolution outcome. Validation then checks the count, duplicates, admitted-species resolution, and any selection subset.
 - **Per-save limits.** `design/limits.json` has exactly seven records: one `master-ball`, one `kubfu-scroll` shared by Scroll of Darkness and Scroll of Waters, 999 `gimmighoul-coin`, and four form-alternative records. Item limits must agree with the item economy's `perSaveLimit`; `LIMIT-*` covers counts, duplicate ids, unknown items/forms, double-spending, split Kubfu counters, economy mismatch and uncovered economy limits, missing expected limits, and both branches of an alternative.
 - **Unique and variant facts.** The generated `unique-species` family has one fact for each of the 94 Legendary/Mythical species, each listing every form key that shares its species-level slot, its route flag, and its evolution routes. The generated `variant-forms` family lists the 99 admitted persistent forms (58 regional + 41 persistent non-regional). Six unique species have an evolution route; four forms are per-save alternatives. `UNIQUE-*` rejects wrong counts, mismatched forms, dangling routes, invalid variant facts, and a completion rule that would count variant flags.
 - **Save-facing records.** `@pokeworld/core` defines `pokemonInstanceSchema`, `dexRecordSchema`, and `uniqueSlotSchema` and the pure validators `validatePokemonInstance`, `validateDexRecord`, `validateUniqueSlot`, and `validateSaveState`. They resolve every reference against merged content facts and enforce: no battle form persisted; form belongs to the instance species; one species-level unique slot per unique species shared by all its forms; exactly one owned instance for an acquired slot; no owned instance for an unacquired slot; no save holding both branches of a per-save alternative; variant flags only for admitted persistent forms and only on their own species; and a Pokédex completion count of 1,025 species, never variant flags. M0 adds no save storage, slots, autosave, migrations, or recovery; M1 adds the canonical full save schema version 1, the IndexedDB save service, three slots with active-plus-three recovery, export/import, migrations, and autosave. See [architecture.md](architecture.md).
@@ -306,7 +306,7 @@ Stable code families:
 - `CONTENT-COUNT-ITEMS`, `ITEM-*` — the 600-item and 600-economy count contract, item-group counts, canonical handler resolution, ball modifiers and prices, TM overlays, item-handler and economy-row consistency, and excluded items.
 - `CONTENT-COUNT-SPECIES`, `CONTENT-COUNT-FORMS`, `SPECIES-*`, `FORM-*`, `CANONICAL-GENERATION-MISMATCH` — the 1,025-species and 1,143-form counts, classification counts, default-form linkage, form reference resolution, asset-key uniqueness and ownership, generation-file placement, form design rules (`FORM-DESIGN-*`, `FORM-COUNT-*`, `FORM-VARIANT-FLAG`, `FORM-ACQUISITION-RULE`, `FORM-SWITCH-RULE`, `FORM-ALTERNATIVE-*`, `FORM-BATTLE-*`, `FORM-CHANGE-ITEM-*`), and the ordered species `formKeys`.
 - `EVOLUTION-*` — the 522-outcome contract, canonical graph cross-check, typed conditions and external-condition rejection, item/move/zone/ability/nature/party references, choice groups, unique-slot rules, acyclicity, and the offline route proof.
-- `STARTER-*`, `LIMIT-*`, `UNIQUE-*` — the 312-species starter pool (count, eligibility, exclusions, selection subset), the named per-save limits (item/form references, item-economy agreement, double-spend, Kubfu Scroll grouping, both alternative branches), and the 94 unique species / 99 variant flags / four per-save alternatives / six dual-route unique species facts.
+- `STARTER-*`, `LIMIT-*`, `UNIQUE-*` — the 312-species starter pool (count, eligibility, exclusions, selection and subset validity), the named per-save limits (item/form references, item-economy agreement, double-spend, Kubfu Scroll grouping, both alternative branches), and the 94 unique species / 99 variant flags / four per-save alternatives / six dual-route unique species facts.
 - `ENCOUNTER-*` — the encounter-zone, habitat, wild-entry, appearance, Glasshouse, and crosswalk families: counts, zone facts and first-hour belt markers, habitat table and natural coverage, zone quotas, four rarity tiers and share bands, level bands with the Bloodmoon exception, condition gates against zone weather cycles, tier/spawn weight sums, primary/secondary placement, the Seam Ultra Beast/Paradox partition, the Rockruff ability guarantee, the Glasshouse roster and non-wild venue, and the research appearance crosswalk. Zone `fieldMusicId` references are checked as `ZONE-FIELD-MUSIC`.
 - `SIZE-*` — the deterministic app-shell (≤ 600 KB gzip), boot-content (≤ 1 MB gzip), runtime map chunk (≤ 1 MB gzip), and first-build audio (≤ 20 MB raw) budgets, plus the Phaser no-physics guard, reported separately by `pnpm size:check`.
 - `SAVE-*` — the pure save-facing record validators in `@pokeworld/core` (instance, dex record, unique slot, cross-record invariants). They are not part of the `pnpm validate` content report.
@@ -350,12 +350,15 @@ the report-only command.
 The M1 starter configuration is pinned in `design/m1-gate.json` (the
 27-species subset). Slice coverage reads that pin rather than the mutable
 `design/starters.json` `selection`, so the M1 gate and slice coverage stay on
-the M1 contract after M2 flips the design selection to the full pool. The
+the M1 contract after #126 flipped the live selection to the full pool. The
 same pinned selection is supplied to asset loading as the starter-selection
 family input, so the required starter art/audio slots, the slice asset forms,
 and the asset-coverage classification all follow the pin for M1/slice runs.
 The cumulative M2 gate and the whole-corpus `pnpm assets:coverage` report use
 the live design selection, so M2 still sees the full 312-starter asset scope.
+Starter placeholders for the rest of the pool are derived from the fixed
+312-species starter pool rather than the effective selection, so they exist in
+every build even when M1 runs use the pinned input.
 A gate
 run fails with `M1-GATE-PIN-MISSING` when the pin is absent and
 `M1-GATE-PIN-UNKNOWN-SPECIES` when the pin names a species outside the fixed
@@ -392,14 +395,14 @@ positive derivations and negative fixtures for each gate-mode code
 
 At the final M1 content snapshot the gate is fully green with `pendingRoots:
 []`: the authored slice has 2 quests, 9 map sources, 35 wild entries, 41 slice
-items, and the 27-species starter subset. All 231 reachable handlers (122
+items, and the pinned 27-species starter subset. All 231 reachable handlers (122
 move / 68 ability / 41 item) are declared `M1` and implemented. See
 [m1-gate.md](m1-gate.md) for the current gate status and the open
 prerequisites.
 
-For M2, flip `design/starters.json` `selection` from the 27-species subset to
-`{ "kind": "all" }` (#126); the checked-in `design/m1-gate.json` pin keeps the
-M1 contract unchanged. Implement the remaining rules/handlers and keep
+M2 (#126) flipped `design/starters.json` `selection` from the 27-species subset
+to `{ "kind": "all" }`; the checked-in `design/m1-gate.json` pin keeps the M1
+contract unchanged. Implement the remaining rules/handlers and keep
 milestone declarations as staging metadata: the cumulative M2 gate enforces
 declaration and implementation completeness, not labels. Keep the canonical
 content IDs; the accepted M2 save change is the schema-version-2 pins section
@@ -461,13 +464,26 @@ then validate stable logical ids, provenance fields, local vendored files,
 non-empty fallback chains, placeholder and authorship policy, audio duration and loop
 points, environment `fallbackColor` fills, partition ownership, form/type/status/ball references and required-slot
 coverage. The derived slice forms come from the coverage zones' zone
-appearances, a configured starter subset, explicit scope form roots and
+appearances (Hearthplain's wild set already includes the 27 slice starters), a
+configured subset selection when one is used, explicit scope form roots and
 reachable evolution targets; each requires its three form asset keys plus a
 `cry:<formKey>` slot, the four T1 battle variants (`battle-animated`,
 `battle-back`, `battle-shiny`, `battle-back-shiny`), and the synthesized
 `cry-fallback:<formKey>` slot. Type badges (18), status badges (6) and ball
 sprites (23) are derived from content. Each category file declares its own
 fixed required slots.
+
+Every starter default form in the fixed 312-species pool that falls outside the
+slice asset scope receives labeled placeholder entries for whichever of its
+nine per-form slots has no authored entry: the art slots reuse
+`placeholder:art` and the `cry`/`cry-fallback` slots reuse the placeholder
+audio terminal. The derivation reads the fixed starter pool, not the effective
+validation selection, so `pnpm content:build` and every gate contain the same
+entries. Slice forms are excluded from this derivation, so a missing final slot
+on one of the 86 slice forms still fails `ASSET-MISSING`; authored entries
+always win on the remaining starter forms, so M3 can replace placeholders one
+slot at a time. The derived entries are ordinary manifest records in the
+runtime `assets` family, generated credits, and the coverage report.
 
 `pnpm assets:coverage` (`coverage-assets`) is the deterministic whole-corpus
 report. It enumerates every canonical form with its three form asset keys, four
@@ -477,8 +493,8 @@ starter pool with its selection-derived classification; and every audio slot
 derived from the current coverage scope, the current starter selection and the
 fixed authored required slots are `m2-required`; the remaining canonical form
 slots and starter records are `m3-pending`. The full 312-species starter pool
-therefore becomes M2-required when the starter selection flips to `all`,
-without a code change or a hand-maintained slot list. Missing M2-required slots
+is M2-required under the committed `all` selection, without a code change or a
+hand-maintained slot list. Missing M2-required slots
 fail `pnpm validate` with `ASSET-MISSING`; M3-pending gaps are listed in the
 report's `gaps` and never fail the gate. The report also lists placeholder
 entries and fallback-chain problems (missing chains, dangling targets and every
@@ -497,12 +513,14 @@ entry `url` is provenance metadata, while runtime playback uses the local
 accepted when their authorship is recorded and disclosed; the generated
 credits carry an Authorship column.
 
-The committed M1 pack has 860 final entries and four placeholders. The final
+The authored pack has 860 final entries and four placeholders. The final
 entries cover the AI-generated T0 art and first-build audio, T1 battle/dex and
 animated/back/shiny battle variants, T2 PMD Idle overworld sheets, TPC cries
 with synthesized fallbacks, two CC0 ambience beds, and the OFL font. The
-remaining non-terminal placeholder is Trumbeak's PMD overworld gap; the other
-three are the `placeholder:` terminals. `pnpm size:check` measures the first-build audio
+authored non-terminal placeholder is Trumbeak's PMD overworld gap; the other
+three are the `placeholder:` terminals. At load time the pipeline adds 2,565
+derived starter placeholders (285 starter forms x 9 slots), for 3,429 runtime
+entries: 860 final and 2,569 placeholders. `pnpm size:check` measures the first-build audio
 package as the unique local files named by the `assets` family's audio entries:
 at most 20 MB raw (`first-build-audio`, `SIZE-AUDIO-BUDGET`; a missing file
 fails with `SIZE-AUDIO-FILE-MISSING`). Art files are excluded from that budget.
@@ -732,8 +750,9 @@ content records, budgets, references, and the derived journal, not taste.
 
 ## M1 to M2 handoff
 
-1. Flip `design/starters.json` `selection` from the 27-species subset to `all`;
-   keep the 312 pool records and IDs unchanged.
+1. **Done (#126):** `design/starters.json` `selection` is `all`; the 312 pool
+   records and IDs are unchanged and `design/m1-gate.json` keeps the M1
+   27-species pin.
 2. Implement the remaining rules and handlers; mark every newly slice-reachable
    handler `M1` with a real implementation and leave non-reachable handlers
    `M2`. Coverage derives the required set from content.

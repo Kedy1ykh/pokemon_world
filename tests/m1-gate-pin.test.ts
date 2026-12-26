@@ -19,7 +19,7 @@ function gate(contentDir: string) {
 }
 
 describe('pinned M1 content configuration', () => {
-  it('checks in the M1 27-species starter selection independently of design/starters.json', () => {
+  it('checks in the M1 27-species pin independently of the live all-selection', () => {
     const pin = readJson(path.join(productionContentPath, 'design/m1-gate.json'));
     expect(pin).toMatchObject({
       schemaVersion: 1,
@@ -31,13 +31,28 @@ describe('pinned M1 content configuration', () => {
     const selection = readJson(
       path.join(productionContentPath, 'design/starters.json'),
     ).selection;
-    expect(pin.starterSelection.speciesIds).toEqual(selection.speciesIds);
+    expect(selection).toEqual({ kind: 'all' });
   });
 
-  it('keeps the M1 gate green when the mutable design selection flips to all', () => {
+  it('keeps the M1 gate green for the live all-selection and a different mutable subset', () => {
+    const live = gate(productionContentPath);
+    expect(live.result.status).toBe(0);
+    expect(live.report).toMatchObject({
+      ok: true,
+      counts: {
+        sliceStarterSpecies: 27,
+        sliceMoveHandlers: 122,
+        sliceAbilityHandlers: 68,
+        sliceItemHandlers: 41,
+      },
+    });
+
     const contentDir = copyProductionContent();
     editJson(path.join(contentDir, 'design/starters.json'), (value) => {
-      value.selection = { kind: 'all' };
+      value.selection = {
+        kind: 'subset',
+        speciesIds: ['bulbasaur', 'charmander', 'squirtle'],
+      };
     });
 
     const { result, report } = gate(contentDir);
@@ -54,9 +69,18 @@ describe('pinned M1 content configuration', () => {
   });
 
   it('derives slice coverage from the pin rather than the mutable selection', () => {
+    const live = runCli('coverage-slice', [
+      '--content-dir',
+      productionContentPath,
+    ]);
+    expect(live.status).toBe(0);
+    const liveReport = JSON.parse(live.stdout);
+    expect(liveReport.coverage.counts.starterSpecies).toBe(27);
+    expect(liveReport.coverage.starterSpeciesIds).toHaveLength(27);
+
     const contentDir = copyProductionContent();
     editJson(path.join(contentDir, 'design/starters.json'), (value) => {
-      value.selection = { kind: 'all' };
+      value.selection = { kind: 'subset', speciesIds: ['bulbasaur'] };
     });
 
     const result = runCli('coverage-slice', ['--content-dir', contentDir]);

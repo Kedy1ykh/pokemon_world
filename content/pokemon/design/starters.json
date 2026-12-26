@@ -940,35 +940,6 @@
   ],
   "schemaVersion": 1,
   "selection": {
-    "kind": "subset",
-    "speciesIds": [
-      "pidgey",
-      "rattata",
-      "doduo",
-      "drowzee",
-      "eevee",
-      "mareep",
-      "skitty",
-      "electrike",
-      "bidoof",
-      "patrat",
-      "lillipup",
-      "minccino",
-      "deerling",
-      "bunnelby",
-      "fletchling",
-      "flabebe",
-      "spritzee",
-      "swirlix",
-      "pikipek",
-      "skwovet",
-      "rookidee",
-      "gossifleur",
-      "wooloo",
-      "milcery",
-      "sprigatito",
-      "fidough",
-      "smoliv"
-    ]
+    "kind": "all"
   }
 }

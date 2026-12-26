@@ -52,9 +52,8 @@ describe('starter pool and per-save limits validation', () => {
     expect(starters).toMatchObject({
       schemaVersion: 1,
       family: 'starters',
-      selection: { kind: 'subset' },
+      selection: { kind: 'all' },
     });
-    expect(starters.selection.speciesIds).toHaveLength(27);
     expect(starters.records).toHaveLength(312);
     expect(starters.records.map((record: any) => record.id)).toContain('nidoran-f');
     expect(starters.records.map((record: any) => record.id)).toContain('nidoran-m');
@@ -257,15 +256,13 @@ describe('starter, limit, and uniqueness loader surface', () => {
     const directStarters = await loader.listStarters();
     expect(directStarters).toHaveLength(312);
     const selection = await loader.getStarterSelection();
-    expect(selection.kind).toBe('subset');
-    if (selection.kind === 'subset') {
-      expect(selection.speciesIds).toHaveLength(27);
-    }
+    expect(selection).toEqual({ kind: 'all' });
 
     const session = await openContent(
       manifest,
       new DirectoryChunkSource(path.join(outDir, 'chunks')),
     );
+    expect(await session.selectStarters()).toHaveLength(312);
     expect(session.listRecordIds('starters')).toHaveLength(312);
     expect(session.listRecordIds('limits')).toHaveLength(7);
     expect(session.listRecordIds('unique-species')).toHaveLength(94);
