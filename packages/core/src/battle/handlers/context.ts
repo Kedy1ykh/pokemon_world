@@ -200,7 +200,10 @@ export interface BattleHandlerContext {
   /** Ends a multi-turn move lock early. */
   clearMoveLock(): void;
   /** Runs the secondary-effect gates and rolls `chance` percent. */
-  trySecondary(chance: number): boolean;
+  trySecondary(
+    chance: number,
+    options?: { selfTargeted?: boolean },
+  ): boolean;
   /** Effective priority for a side's move, including all modifiers. */
   movePriority(side: BattleSideId, moveId: string): number;
   /**

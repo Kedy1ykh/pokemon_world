@@ -204,6 +204,8 @@ export type AppCommand =
   | { readonly type: 'evolution.cancel' }
   /** Select one eligible evolution branch in the confirmation modal. */
   | { readonly type: 'evolution.select'; readonly outcomeId: string }
+  /** Start the level-100 Party/summary Evolve action for one member. */
+  | { readonly type: 'evolution.request'; readonly instanceId: string }
   /** Confirm/click/auto-advance the current evolution scene beat. */
   | { readonly type: 'evolution.advance' }
   /** Esc/Back: skip the evolution scene to the end (still reveals + commits). */

@@ -43,8 +43,12 @@ function markSecondary(ctx: BattleHandlerContext): void {
   if (ctx.flags !== null) ctx.flags.hasSecondary = true;
 }
 
-function rollSecondary(ctx: BattleHandlerContext, chance: number): boolean {
-  return ctx.trySecondary(chance);
+function rollSecondary(
+  ctx: BattleHandlerContext,
+  chance: number,
+  options?: { selfTargeted?: boolean },
+): boolean {
+  return ctx.trySecondary(chance, options);
 }
 
 function applyMoveStatus(
@@ -857,7 +861,7 @@ const MOVE_HANDLERS_B: readonly BattleHandlerImplementation[] = [
           ctx.message(`${ctx.name(user)} was freed from the bind!`);
         }
         ctx.clearHazards(ctx.side);
-        if (rollSecondary(ctx, 100)) {
+        if (rollSecondary(ctx, 100, { selfTargeted: true })) {
           ctx.changeStages(ctx.side, { spe: 1 }, { sourceSide: ctx.side });
         }
       },

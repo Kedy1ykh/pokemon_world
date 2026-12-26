@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   computePostBattleEvolutionOffers,
+  computeItemEvolutionOffers,
+  computeSummaryEvolutionOffers,
   evolveInstance,
   type BattleOutcome,
   type EvolutionOutcome,
@@ -194,6 +196,148 @@ describe('post-battle evolution eligibility', () => {
         context: { leveledInstanceIds: ['member'] },
       }),
     ).toHaveLength(1);
+  });
+
+  it('maps day to dawn and day, and night to dusk and night', () => {
+    const dayContent = testGameContent({
+      evolutionOutcomes: [
+        {
+          id: 'evo-a-b-day',
+          sourceFormKey: 'species-a',
+          targetFormKey: 'species-b',
+          method: 'level-up',
+          conditions: [
+            { kind: 'level', level: 6 },
+            { kind: 'time', phases: ['day'] },
+          ],
+          cancellable: true,
+          designText: 'level up during the day',
+        },
+      ],
+    });
+    const nightContent = testGameContent({
+      evolutionOutcomes: [
+        {
+          id: 'evo-a-b-night',
+          sourceFormKey: 'species-a',
+          targetFormKey: 'species-b',
+          method: 'level-up',
+          conditions: [
+            { kind: 'level', level: 6 },
+            { kind: 'time', phases: ['night'] },
+          ],
+          cancellable: true,
+          designText: 'level up during the night',
+        },
+      ],
+    });
+    const member = gameInstance(dayContent, {
+      id: 'member',
+      speciesId: 'species-a',
+      level: 6,
+    });
+    const snapshot = gameSnapshot({ party: [member] });
+    const offersAt = (content: GameContent, timePhase: 'dawn' | 'day' | 'dusk' | 'night') =>
+      computePostBattleEvolutionOffers({
+        snapshot,
+        outcome: settled('victory', ['member']),
+        content,
+        context: { timePhase },
+      });
+    expect(offersAt(dayContent, 'dawn')).toHaveLength(1);
+    expect(offersAt(dayContent, 'day')).toHaveLength(1);
+    expect(offersAt(dayContent, 'dusk')).toEqual([]);
+    expect(offersAt(dayContent, 'night')).toEqual([]);
+    expect(offersAt(nightContent, 'dusk')).toHaveLength(1);
+    expect(offersAt(nightContent, 'night')).toHaveLength(1);
+    expect(offersAt(nightContent, 'dawn')).toEqual([]);
+    expect(offersAt(nightContent, 'day')).toEqual([]);
+  });
+
+  it('suppresses evolution while an Everstone is held or carried', () => {
+    const content = testGameContent();
+    const holding = gameInstance(content, {
+      id: 'member',
+      speciesId: 'species-a',
+      level: 6,
+      heldItemId: 'everstone',
+    });
+    expect(
+      computePostBattleEvolutionOffers({
+        snapshot: gameSnapshot({ party: [holding] }),
+        outcome: settled('victory', ['member']),
+        content,
+      }),
+    ).toEqual([]);
+    const carrying = gameInstance(content, {
+      id: 'member',
+      speciesId: 'species-a',
+      level: 6,
+    });
+    expect(
+      computePostBattleEvolutionOffers({
+        snapshot: gameSnapshot({
+          party: [carrying],
+          bag: {
+            items: [{ itemId: 'everstone', quantity: 1 }],
+            keyItems: [],
+            tms: [],
+          },
+        }),
+        outcome: settled('victory', ['member']),
+        content,
+      }),
+    ).toEqual([]);
+  });
+
+  it('never offers an add-on outcome as its own target', () => {
+    const content = testGameContent({
+      evolutionOutcomes: [
+        ...GAME_EVOLUTION_OUTCOMES,
+        {
+          id: 'evo-addon',
+          sourceFormKey: 'species-a',
+          targetFormKey: 'species-g',
+          method: 'special',
+          conditions: [
+            { kind: 'level', level: 6 },
+            { kind: 'party', requirement: { kind: 'free-slot' } },
+          ],
+          itemUse: { itemId: 'poke-ball', consumed: true },
+          cancellable: true,
+          designText: 'an add-on joins when the main evolution happens',
+        },
+      ],
+    });
+    const member = gameInstance(content, {
+      id: 'member',
+      speciesId: 'species-a',
+      level: 6,
+    });
+    const snapshot = gameSnapshot({
+      party: [member],
+      bag: {
+        items: [{ itemId: 'poke-ball', quantity: 1 }],
+        keyItems: [],
+        tms: [],
+      },
+    });
+    const offers = computePostBattleEvolutionOffers({
+      snapshot,
+      outcome: settled('victory', ['member']),
+      content,
+    });
+    expect(offers[0]!.options.map((option) => option.targetFormKey)).toEqual([
+      'species-b',
+    ]);
+    expect(
+      computeItemEvolutionOffers({
+        snapshot,
+        itemId: 'poke-ball',
+        instanceId: 'member',
+        content,
+      }),
+    ).toEqual([]);
   });
 
   it('disables a filled unique target and stays silent when every target is filled', () => {
@@ -449,6 +593,184 @@ describe('post-battle evolution eligibility', () => {
   });
 });
 
+describe('evolution item and summary checks', () => {
+  const itemOutcome: EvolutionOutcome = {
+    id: 'evo-item-a-b',
+    sourceFormKey: 'species-a',
+    targetFormKey: 'species-b',
+    method: 'use-item',
+    conditions: [],
+    itemUse: { itemId: 'fire-stone', consumed: true },
+    cancellable: true,
+    designText: 'use a Fire Stone',
+  };
+
+  it('offers a use-item evolution only for its own item and a party target', () => {
+    const content = testGameContent({ evolutionOutcomes: [itemOutcome] });
+    const member = gameInstance(content, {
+      id: 'member',
+      speciesId: 'species-a',
+      level: 6,
+    });
+    const boxed = gameInstance(content, {
+      id: 'boxed',
+      speciesId: 'species-a',
+      level: 6,
+    });
+    const snapshot = gameSnapshot({
+      party: [member],
+      boxes: [[boxed]],
+      bag: {
+        items: [{ itemId: 'fire-stone', quantity: 1 }],
+        keyItems: [],
+        tms: [],
+      },
+    });
+    const offers = computeItemEvolutionOffers({
+      snapshot,
+      itemId: 'fire-stone',
+      instanceId: 'member',
+      content,
+    });
+    expect(offers).toHaveLength(1);
+    expect(offers[0]!.options.map((option) => option.targetFormKey)).toEqual([
+      'species-b',
+    ]);
+    expect(
+      computeItemEvolutionOffers({
+        snapshot,
+        itemId: 'water-stone',
+        instanceId: 'member',
+        content,
+      }),
+    ).toEqual([]);
+    expect(
+      computeItemEvolutionOffers({
+        snapshot,
+        itemId: 'fire-stone',
+        instanceId: 'boxed',
+        content,
+      }),
+    ).toEqual([]);
+  });
+
+  it('applies Troth-zone precedence to item evolutions', () => {
+    const base = testGameContent();
+    const defaultForm = base.progression.forms['species-b']!;
+    const regionalForm: ProgressionFormFacts = {
+      ...defaultForm,
+      key: 'species-b-alt',
+      label: 'Species B Alt',
+      kind: 'regional',
+      variantFlag: true,
+    };
+    const content = withFormsAndOutcomes(
+      base,
+      [regionalForm],
+      [
+        itemOutcome,
+        {
+          id: 'evo-item-a-b-alt',
+          sourceFormKey: 'species-a',
+          targetFormKey: 'species-b-alt',
+          method: 'use-item',
+          conditions: [{ kind: 'zone', zoneId: 'test-zone' }],
+          itemUse: { itemId: 'fire-stone', consumed: true },
+          cancellable: true,
+          designText: 'use a Fire Stone in Test Zone',
+        },
+      ],
+      { 'species-b': ['species-b', 'species-b-alt'] },
+    );
+    const member = gameInstance(content, {
+      id: 'member',
+      speciesId: 'species-a',
+      level: 6,
+    });
+    const snapshot = gameSnapshot({
+      party: [member],
+      bag: {
+        items: [{ itemId: 'fire-stone', quantity: 1 }],
+        keyItems: [],
+        tms: [],
+      },
+    });
+    const inside = computeItemEvolutionOffers({
+      snapshot,
+      itemId: 'fire-stone',
+      instanceId: 'member',
+      content,
+      context: { zoneId: 'test-zone' },
+    });
+    expect(inside[0]!.options.map((option) => option.targetFormKey)).toEqual([
+      'species-b-alt',
+    ]);
+    const outside = computeItemEvolutionOffers({
+      snapshot,
+      itemId: 'fire-stone',
+      instanceId: 'member',
+      content,
+      context: { zoneId: 'other-zone' },
+    });
+    expect(outside[0]!.options.map((option) => option.targetFormKey)).toEqual([
+      'species-b',
+    ]);
+  });
+
+  it('offers level-100 summary evolutions without needing a level gain', () => {
+    const content = testGameContent({
+      evolutionOutcomes: [
+        {
+          id: 'evo-level-up',
+          sourceFormKey: 'species-a',
+          targetFormKey: 'species-b',
+          method: 'level-up',
+          conditions: [{ kind: 'level', level: 6 }],
+          cancellable: true,
+          designText: 'level up at level 6',
+        },
+        {
+          id: 'evo-move',
+          sourceFormKey: 'species-a',
+          targetFormKey: 'species-c',
+          method: 'level-up-move',
+          conditions: [{ kind: 'known-move', moveId: 'move-a' }],
+          cancellable: true,
+          designText: 'level up knowing Move A',
+        },
+        itemOutcome,
+      ],
+    });
+    const member = gameInstance(content, {
+      id: 'member',
+      speciesId: 'species-a',
+      level: 100,
+      moves: [{ moveId: 'move-a' }],
+    });
+    const offers = computeSummaryEvolutionOffers({
+      snapshot: gameSnapshot({ party: [member] }),
+      content,
+    });
+    expect(offers).toHaveLength(1);
+    expect(offers[0]!.options.map((option) => option.targetFormKey)).toEqual([
+      'species-b',
+      'species-c',
+    ]);
+    const belowCap = gameInstance(content, {
+      id: 'member',
+      speciesId: 'species-a',
+      level: 99,
+      moves: [{ moveId: 'move-a' }],
+    });
+    expect(
+      computeSummaryEvolutionOffers({
+        snapshot: gameSnapshot({ party: [belowCap] }),
+        content,
+      }),
+    ).toEqual([]);
+  });
+});
+
 describe('evolveInstance', () => {
   const outcome = GAME_EVOLUTION_OUTCOMES.find(
     (entry) => entry.id === 'evo-species-a-species-b',
@@ -542,4 +864,3 @@ describe('evolveInstance', () => {
     expect(evolved.instance.abilityId).toBe('ability-a');
   });
 });
-

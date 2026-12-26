@@ -1,10 +1,14 @@
 import type { CompletionMarkId } from '../content/records/quests';
+import type { EvolutionOutcome } from '../content/records/evolutions';
 import {
   completionMarkIdSchema,
   flagIdSchema,
   questIdSchema,
 } from '../content/records/quests';
-import { evolveInstance } from '../progression/evolution';
+import {
+  evolutionConditionsMet,
+  evolveInstance,
+} from '../progression/evolution';
 import { defaultMoveSlotsForLevel } from '../progression/moves';
 import { calculateInstanceStats } from '../progression/stats';
 import {
@@ -17,6 +21,7 @@ import type {
   GameContent,
   NewPokemonInstance,
   ProgressionFormFacts,
+  ProgressionSpeciesFacts,
 } from '../progression/types';
 import { computeSaveChecksum } from './checksum';
 import {
@@ -27,6 +32,7 @@ import {
   type SaveContentFacts,
   type UniqueSlot,
 } from './records';
+import type { ItemStack } from './sections/bag';
 import {
   questSaveEntrySchema,
   type QuestSaveEntry,
@@ -71,6 +77,7 @@ export type AcquisitionFailure =
   | 'unknown-nature'
   | 'unknown-move'
   | 'unknown-item'
+  | 'item-not-found'
   | 'invalid-instance'
   | 'instance-id-exists'
   | 'unique-slot-missing'
@@ -562,6 +569,382 @@ function acquireNew(
   };
 }
 
+function updateSnapshotFields(
+  snapshot: SaveSnapshot,
+  changes: Partial<
+    Pick<
+      SaveSnapshot,
+      'party' | 'boxes' | 'bag' | 'dexRecords' | 'uniqueSlots'
+    >
+  >,
+): SaveSnapshot {
+  const { checksum: _checksum, ...rest } = snapshot;
+  const body = saveSnapshotBodyV2Schema.parse({ ...rest, ...changes });
+  return { ...body, checksum: computeSaveChecksum(body) };
+}
+
+function evolutionItemQuantity(outcome: EvolutionOutcome): number {
+  if (outcome.itemUse === undefined) return 0;
+  const coins = outcome.conditions.find(
+    (condition) =>
+      condition.kind === 'coins' &&
+      condition.itemId === outcome.itemUse!.itemId,
+  );
+  if (coins !== undefined && coins.kind === 'coins') return coins.minimum;
+  return 1;
+}
+
+function itemCountInStacks(
+  stacks: readonly ItemStack[],
+  itemId: string,
+): number {
+  return stacks
+    .filter((stack) => stack.itemId === itemId)
+    .reduce((sum, stack) => sum + stack.quantity, 0);
+}
+
+function removeItemsFromStacks(
+  stacks: readonly ItemStack[],
+  itemId: string,
+  quantity: number,
+): ItemStack[] | null {
+  if (itemCountInStacks(stacks, itemId) < quantity) return null;
+  let remaining = quantity;
+  const next: ItemStack[] = [];
+  for (const stack of stacks) {
+    if (stack.itemId !== itemId || remaining <= 0) {
+      next.push({ ...stack });
+      continue;
+    }
+    const taken = Math.min(stack.quantity, remaining);
+    remaining -= taken;
+    if (stack.quantity - taken > 0) {
+      next.push({ ...stack, quantity: stack.quantity - taken });
+    }
+  }
+  return next;
+}
+
+function consumeEvolutionItem(
+  snapshot: SaveSnapshot,
+  outcome: EvolutionOutcome,
+): { readonly ok: true; readonly snapshot: SaveSnapshot } | AcquisitionFailureResult {
+  if (outcome.itemUse === undefined) return { ok: true, snapshot };
+  const quantity = evolutionItemQuantity(outcome);
+  const items = removeItemsFromStacks(
+    snapshot.bag.items,
+    outcome.itemUse.itemId,
+    quantity,
+  );
+  if (items === null) {
+    return failure(
+      'item-not-found',
+      `The Bag does not hold ${quantity} × "${outcome.itemUse.itemId}".`,
+    );
+  }
+  return {
+    ok: true,
+    snapshot: updateSnapshotFields(snapshot, {
+      bag: { ...snapshot.bag, items },
+    }),
+  };
+}
+
+function isAddOnEvolutionOutcome(outcome: EvolutionOutcome): boolean {
+  return outcome.method !== 'use-item' && outcome.itemUse !== undefined;
+}
+
+function addOnGender(
+  sourceInstance: PokemonInstance,
+  genderRatio:
+    | { readonly male: number; readonly female: number }
+    | null
+    | undefined,
+): PokemonInstance['gender'] {
+  if (genderRatio === null) return 'genderless';
+  if (genderRatio === undefined) return sourceInstance.gender;
+  if (genderRatio.male === 0) return 'female';
+  if (genderRatio.female === 0) return 'male';
+  return sourceInstance.gender === 'genderless'
+    ? 'male'
+    : sourceInstance.gender;
+}
+
+function addOnInstanceId(
+  snapshot: SaveSnapshot,
+  sourceInstance: PokemonInstance,
+  targetFormKey: string,
+): string {
+  const base = `${sourceInstance.id}-${targetFormKey}`;
+  let candidate = base;
+  let suffix = 2;
+  while (findInstance(snapshot, candidate) !== null) {
+    candidate = `${base}-${suffix}`;
+    suffix += 1;
+  }
+  return candidate;
+}
+
+function createAddOnInstance(
+  sourceInstance: PokemonInstance,
+  targetForm: ProgressionFormFacts,
+  targetSpecies: ProgressionSpeciesFacts,
+  snapshot: SaveSnapshot,
+  content: GameContent,
+): { readonly ok: true; readonly instance: PokemonInstance } | AcquisitionFailureResult {
+  const level = sourceInstance.level;
+  const gender = addOnGender(sourceInstance, targetSpecies.genderRatio);
+  const abilityId =
+    targetForm.abilitySlots.find((slot) => !slot.hidden)?.abilityId ??
+    targetForm.abilitySlots[0]?.abilityId;
+  if (abilityId === undefined) {
+    return failure(
+      'unknown-ability',
+      `Form "${targetForm.key}" has no ability slots.`,
+    );
+  }
+  let moves: PokemonInstance['moves'];
+  let experience: number;
+  try {
+    moves = defaultMoveSlotsForLevel(
+      content.progression,
+      targetForm,
+      gender,
+      level,
+    );
+    experience = experienceForLevel(targetSpecies.growthRate, level);
+  } catch (error) {
+    return failure(
+      'invalid-instance',
+      error instanceof Error ? error.message : 'The add-on instance is invalid.',
+    );
+  }
+  let base: PokemonInstance = {
+    id: addOnInstanceId(snapshot, sourceInstance, targetForm.key),
+    nickname: null,
+    speciesId: targetForm.speciesId,
+    formKey: targetForm.key,
+    level,
+    experience,
+    abilityId,
+    nature: sourceInstance.nature,
+    gender,
+    friendship: content.progression.rules.friendship.starting,
+    currentHp: 1,
+    status: 'none',
+    moves,
+    heldItemId: null,
+    evolutionCounters: { recoilDamage: 0, partySteps: 0 },
+  };
+  try {
+    const maxHp = calculateInstanceStats(base, content.progression).maxHp;
+    base = { ...base, currentHp: maxHp };
+    return { ok: true, instance: pokemonInstanceSchema.parse(base) };
+  } catch (error) {
+    return failure(
+      'invalid-instance',
+      error instanceof Error ? error.message : 'The add-on instance is invalid.',
+    );
+  }
+}
+
+interface AppliedAddOn {
+  readonly snapshot: SaveSnapshot;
+  readonly instance: PokemonInstance;
+  readonly targetForm: ProgressionFormFacts;
+  readonly caught: ReturnType<typeof catchRecord>;
+  readonly uniqueSlotFilled: boolean;
+  readonly uniqueSpeciesId: string | null;
+  readonly placement: 'party' | 'storage';
+  readonly boxId?: string;
+}
+
+function applyAddOnOutcome(
+  snapshot: SaveSnapshot,
+  sourceInstance: PokemonInstance,
+  outcome: EvolutionOutcome,
+  content: GameContent,
+): { readonly ok: true; readonly applied: AppliedAddOn } | AcquisitionFailureResult {
+  const targetForm = content.progression.forms[outcome.targetFormKey];
+  if (targetForm === undefined) {
+    return failure(
+      'unknown-form',
+      `Unknown evolution target form "${outcome.targetFormKey}".`,
+    );
+  }
+  if (targetForm.kind === 'battle') {
+    return failure('battle-form-refused', 'A battle form cannot be stored.');
+  }
+  if (
+    !content.save.species.some(
+      (species) => species.id === targetForm.speciesId,
+    )
+  ) {
+    return failure(
+      'unknown-species',
+      `Unknown target species "${targetForm.speciesId}".`,
+    );
+  }
+  const targetSpecies = content.progression.species[targetForm.speciesId];
+  if (targetSpecies === undefined) {
+    return failure(
+      'unknown-species',
+      `Unknown target species "${targetForm.speciesId}".`,
+    );
+  }
+  const otherBranch = alternativeBranch(targetForm.key, content.save);
+  if (
+    otherBranch !== null &&
+    allOwnedInstances(snapshot).some((owned) => owned.formKey === otherBranch)
+  ) {
+    return failure(
+      'form-alternative-taken',
+      `The other branch "${otherBranch}" is already owned.`,
+    );
+  }
+  const targetUnique = content.save.uniqueSpeciesIds.includes(
+    targetForm.speciesId,
+  );
+  let fillsUniqueSlot = false;
+  if (targetUnique) {
+    const slot = snapshot.uniqueSlots.find(
+      (entry) => entry.speciesId === targetForm.speciesId,
+    );
+    if (slot === undefined) {
+      return failure(
+        'unique-slot-missing',
+        `No unique slot for "${targetForm.speciesId}".`,
+      );
+    }
+    if (slot.state === 'acquired') {
+      return failure(
+        'unique-slot-filled',
+        `Unique species "${targetForm.speciesId}" is already owned.`,
+      );
+    }
+    fillsUniqueSlot = true;
+  }
+  const consumed = consumeEvolutionItem(snapshot, outcome);
+  if (!consumed.ok) return consumed;
+  const created = createAddOnInstance(
+    sourceInstance,
+    targetForm,
+    targetSpecies,
+    consumed.snapshot,
+    content,
+  );
+  if (!created.ok) return created;
+  const placed = placeNewInstance(consumed.snapshot, created.instance);
+  if (!placed.ok) {
+    return failure(
+      placed.reason === 'instance-id-exists'
+        ? 'instance-id-exists'
+        : 'storage-failed',
+      placed.reason,
+    );
+  }
+  const originalRecord = placed.snapshot.dexRecords.find(
+    (record) => record.speciesId === targetForm.speciesId,
+  );
+  if (originalRecord === undefined) {
+    return failure(
+      'snapshot-invalid',
+      `Missing DexRecord for "${targetForm.speciesId}".`,
+    );
+  }
+  const caught = catchRecord(
+    originalRecord,
+    variantFlagFor(targetForm, content.save),
+  );
+  const dexRecords = placed.snapshot.dexRecords.map((record) =>
+    record.speciesId === targetForm.speciesId ? caught.record : record,
+  );
+  const uniqueSlots: UniqueSlot[] = fillsUniqueSlot
+    ? placed.snapshot.uniqueSlots.map((slot) =>
+        slot.speciesId === targetForm.speciesId
+          ? {
+              speciesId: targetForm.speciesId,
+              state: 'acquired' as const,
+              ownerInstanceId: created.instance.id,
+            }
+          : slot,
+      )
+    : placed.snapshot.uniqueSlots;
+  const next = updateSnapshotFields(placed.snapshot, {
+    dexRecords,
+    uniqueSlots,
+  });
+  return {
+    ok: true,
+    applied: {
+      snapshot: next,
+      instance: created.instance,
+      targetForm,
+      caught,
+      uniqueSlotFilled: fillsUniqueSlot,
+      uniqueSpeciesId: targetUnique ? targetForm.speciesId : null,
+      placement: placed.placement,
+      ...(placed.boxId === undefined ? {} : { boxId: placed.boxId }),
+    },
+  };
+}
+
+function acquireEvolutionAddOn(
+  snapshot: SaveSnapshot,
+  instance: PokemonInstance,
+  outcome: EvolutionOutcome,
+  content: GameContent,
+  metadata: AcquisitionMetadata,
+): AcquisitionResult {
+  if (
+    !evolutionConditionsMet({
+      outcome,
+      instance,
+      snapshot,
+      content,
+    })
+  ) {
+    return failure(
+      'invalid-instance',
+      `Evolution outcome "${outcome.id}" conditions are not met.`,
+    );
+  }
+  const applied = applyAddOnOutcome(snapshot, instance, outcome, content);
+  if (!applied.ok) return applied;
+  const merged = mergeMetadata(
+    applied.applied.snapshot,
+    metadata,
+    applied.applied.snapshot.dexRecords,
+  );
+  const final = finishSnapshot(
+    applied.applied.snapshot,
+    merged,
+    content.save,
+  );
+  if (!final.ok) return final;
+  return {
+    ok: true,
+    snapshot: final.snapshot,
+    acquired: {
+      method: 'evolution',
+      instanceId: applied.applied.instance.id,
+      speciesId: applied.applied.targetForm.speciesId,
+      formKey: applied.applied.targetForm.key,
+      previousSpeciesId: instance.speciesId,
+      previousFormKey: instance.formKey,
+      pokedexSeenAdded: applied.applied.caught.seenAdded,
+      pokedexCaughtAdded: applied.applied.caught.caughtAdded,
+      variantFlagsAdded: applied.applied.caught.variantFlagsAdded,
+      uniqueSlotFilled: applied.applied.uniqueSlotFilled,
+      uniqueSpeciesId: applied.applied.uniqueSpeciesId,
+      placed: applied.applied.placement,
+      ...(applied.applied.boxId === undefined
+        ? {}
+        : { storageBoxId: applied.applied.boxId }),
+    },
+  };
+}
+
 function acquireEvolution(
   snapshot: SaveSnapshot,
   request: Extract<AcquisitionRequest, { kind: 'evolution' }>,
@@ -606,6 +989,9 @@ function acquireEvolution(
       `Unknown target species "${targetForm.speciesId}".`,
     );
   }
+  if (isAddOnEvolutionOutcome(outcome)) {
+    return acquireEvolutionAddOn(snapshot, instance, outcome, content, request);
+  }
   const otherBranch = alternativeBranch(targetForm.key, content.save);
   if (
     otherBranch !== null &&
@@ -648,6 +1034,12 @@ function acquireEvolution(
       fillsUniqueSlot = true;
     }
   }
+  let working = snapshot;
+  if (outcome.itemUse !== undefined) {
+    const consumed = consumeEvolutionItem(working, outcome);
+    if (!consumed.ok) return consumed;
+    working = consumed.snapshot;
+  }
   let evolved;
   try {
     evolved = evolveInstance(instance, outcome, content.progression);
@@ -657,11 +1049,12 @@ function acquireEvolution(
       error instanceof Error ? error.message : 'The evolution is invalid.',
     );
   }
-  const replaced = replaceInstance(snapshot, evolved.instance);
+  const replaced = replaceInstance(working, evolved.instance);
   if (!replaced.ok) {
     return failure('unknown-instance', replaced.reason);
   }
-  const originalRecord = snapshot.dexRecords.find(
+  working = replaced.snapshot;
+  const originalRecord = working.dexRecords.find(
     (record) => record.speciesId === targetForm.speciesId,
   );
   if (originalRecord === undefined) {
@@ -674,11 +1067,11 @@ function acquireEvolution(
     originalRecord,
     variantFlagFor(targetForm, content.save),
   );
-  const dexRecords = snapshot.dexRecords.map((record) =>
+  const dexRecords = working.dexRecords.map((record) =>
     record.speciesId === targetForm.speciesId ? caught.record : record,
   );
   const uniqueSlots: UniqueSlot[] = fillsUniqueSlot
-    ? snapshot.uniqueSlots.map((slot) =>
+    ? working.uniqueSlots.map((slot) =>
         slot.speciesId === targetForm.speciesId
           ? {
               speciesId: targetForm.speciesId,
@@ -687,19 +1080,35 @@ function acquireEvolution(
             }
           : slot,
       )
-    : snapshot.uniqueSlots;
-  const metadata = mergeMetadata(snapshot, request, dexRecords);
-  const final = finishSnapshot(
-    snapshot,
-    {
-      party: replaced.snapshot.party,
-      boxes: replaced.snapshot.boxes,
-      dexRecords,
-      uniqueSlots,
-      ...metadata,
-    },
-    content.save,
+    : working.uniqueSlots;
+  working = updateSnapshotFields(working, { dexRecords, uniqueSlots });
+  const addOnOutcomes = content.progression.evolutionOutcomes.filter(
+    (entry) =>
+      entry.id !== outcome.id &&
+      isAddOnEvolutionOutcome(entry) &&
+      entry.sourceFormKey === instance.formKey &&
+      entry.targetFormKey !== outcome.targetFormKey &&
+      evolutionConditionsMet({
+        outcome: entry,
+        instance,
+        snapshot: working,
+        content,
+      }),
   );
+  for (const addOn of addOnOutcomes) {
+    if (
+      addOn.itemUse !== undefined &&
+      itemCountInStacks(working.bag.items, addOn.itemUse.itemId) <
+        evolutionItemQuantity(addOn)
+    ) {
+      continue;
+    }
+    const applied = applyAddOnOutcome(working, instance, addOn, content);
+    if (!applied.ok) continue;
+    working = applied.applied.snapshot;
+  }
+  const metadata = mergeMetadata(working, request, working.dexRecords);
+  const final = finishSnapshot(working, metadata, content.save);
   if (!final.ok) return final;
   return {
     ok: true,
