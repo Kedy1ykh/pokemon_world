@@ -1,16 +1,28 @@
 import { useState, type ReactElement } from 'react';
 import {
   selectBagView,
+  selectMoveLearnTargets,
   selectPartyView,
   type MenuMonView,
 } from '@pokeworld/application';
 import { MenuFrame } from './menu-frame';
-import { MonSummary } from './menu-parts';
+import { ConfirmItemUse, MonSummary, MoveLearnPrompt } from './menu-parts';
 import { UI_STRINGS } from './strings';
 import type { MenuScreenProps } from './types';
 
 type Tray =
   | { readonly kind: 'use'; readonly instanceId: string }
+  | {
+      readonly kind: 'confirm';
+      readonly instanceId: string;
+      readonly itemId: string;
+    }
+  | {
+      readonly kind: 'learn';
+      readonly instanceId: string;
+      readonly itemId: string;
+      readonly moveId: string;
+    }
   | { readonly kind: 'give'; readonly instanceId: string }
   | { readonly kind: 'form'; readonly instanceId: string }
   | {
@@ -27,6 +39,7 @@ function PartyMon({
   dispatch,
   state,
   menu,
+  game,
 }: {
   readonly view: MenuMonView;
   readonly tray: Tray;
@@ -34,10 +47,16 @@ function PartyMon({
   readonly dispatch: MenuScreenProps['dispatch'];
   readonly state: MenuScreenProps['state'];
   readonly menu: MenuScreenProps['menu'];
+  readonly game: MenuScreenProps['game'];
 }): ReactElement {
   const strings = UI_STRINGS.menus.party;
   const mine = tray !== null && tray.instanceId === view.instanceId ? tray : null;
+  const fieldStrings = UI_STRINGS.menus.fieldUse;
   const bagView = selectBagView(state, menu);
+  const allBagItems =
+    bagView === null
+      ? []
+      : bagView.categories.flatMap((category) => category.items);
   const trayItems =
     bagView === null
       ? []
@@ -54,6 +73,20 @@ function PartyMon({
     mine !== null && mine.kind === 'forget'
       ? view.moves.find((move) => move.moveId === mine.moveId) ?? null
       : null;
+  const pendingItem =
+    mine !== null && (mine.kind === 'confirm' || mine.kind === 'learn')
+      ? allBagItems.find((item) => item.itemId === mine.itemId)
+      : undefined;
+  const learnTarget =
+    mine !== null && mine.kind === 'learn'
+      ? selectMoveLearnTargets(state, game, menu, mine.moveId, 'tm').find(
+          (target) => target.instanceId === view.instanceId,
+        )
+      : undefined;
+  const learnMoveName =
+    mine !== null && mine.kind === 'learn'
+      ? game?.progression.moves[mine.moveId]?.name ?? mine.moveId
+      : '';
   return (
     <li className="pw-mon" data-instance-id={view.instanceId}>
       <h2>
@@ -174,6 +207,62 @@ function PartyMon({
                         ))}
                       </ul>
                     </>
+                  ) : item.confirmUse ? (
+                    item.tmMoveId !== null ? (
+                      (() => {
+                        const target = selectMoveLearnTargets(
+                          state,
+                          game,
+                          menu,
+                          item.tmMoveId,
+                          'tm',
+                        ).find(
+                          (candidate) =>
+                            candidate.instanceId === view.instanceId,
+                        );
+                        const blocked = target?.canLearn === false;
+                        const reasonId = `pw-party-tm-${view.instanceId}-${item.itemId}-reason`;
+                        return (
+                          <>
+                            <button
+                              type="button"
+                              disabled={blocked}
+                              aria-describedby={blocked ? reasonId : undefined}
+                              onClick={() =>
+                                setTray({
+                                  kind: 'learn',
+                                  instanceId: view.instanceId,
+                                  itemId: item.itemId,
+                                  moveId: item.tmMoveId!,
+                                })
+                              }
+                            >
+                              {strings.useItemNamed(item.name)}
+                            </button>
+                            {blocked && target?.reason != null && (
+                              <p id={reasonId} className="pw-hint">
+                                {target.reason === 'cannot-learn'
+                                  ? fieldStrings.cannotLearn
+                                  : fieldStrings.alreadyKnown}
+                              </p>
+                            )}
+                          </>
+                        );
+                      })()
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setTray({
+                            kind: 'confirm',
+                            instanceId: view.instanceId,
+                            itemId: item.itemId,
+                          })
+                        }
+                      >
+                        {strings.useItemNamed(item.name)}
+                      </button>
+                    )
                   ) : (
                     <button
                       type="button"
@@ -197,6 +286,45 @@ function PartyMon({
           </button>
         </div>
       )}
+      {mine !== null &&
+        mine.kind === 'confirm' &&
+        pendingItem !== undefined && (
+          <ConfirmItemUse
+            itemName={pendingItem.name}
+            targetName={view.name}
+            onConfirm={() => {
+              dispatch({
+                type: 'item.use',
+                itemId: mine.itemId,
+                instanceId: view.instanceId,
+              });
+              setTray(null);
+            }}
+            onCancel={() =>
+              setTray({ kind: 'use', instanceId: view.instanceId })
+            }
+          />
+        )}
+      {mine !== null &&
+        mine.kind === 'learn' &&
+        pendingItem !== undefined && (
+          <MoveLearnPrompt
+            moveName={learnMoveName}
+            knownMoves={learnTarget?.knownMoves ?? view.moves}
+            onLearn={(forgetMoveId) => {
+              dispatch({
+                type: 'item.use',
+                itemId: mine.itemId,
+                instanceId: view.instanceId,
+                ...(forgetMoveId === undefined ? {} : { forgetMoveId }),
+              });
+              setTray(null);
+            }}
+            onDecline={() =>
+              setTray({ kind: 'use', instanceId: view.instanceId })
+            }
+          />
+        )}
       {mine !== null && mine.kind === 'give' && (
         <div className="pw-tray" aria-label={strings.giveTrayHeading(view.name)}>
           <h3>{strings.giveTrayHeading(view.name)}</h3>
@@ -311,6 +439,7 @@ export function PartyScreen({
               dispatch={dispatch}
               state={state}
               menu={menu}
+              game={game}
             />
           ))}
           {Array.from({ length: view.emptySlots }, (_, index) => (
