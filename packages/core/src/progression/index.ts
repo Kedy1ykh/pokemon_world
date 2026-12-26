@@ -11,10 +11,12 @@ export {
   type InstanceStats,
 } from './stats';
 export {
+  canLearnMoveByMachine,
   defaultMoveSlotsForLevel,
   forgetMove,
   instanceDisplayName,
   learnsetForInstance,
+  machineMoveIds,
   moveDisplayName,
   moveReminderMoveIds,
   movesAtLevel,
@@ -44,6 +46,7 @@ export {
   takeHeldItem,
   tossBagItem,
   useItemOnParty,
+  useMoveReminder,
   type BagPocketId,
   type FieldItemEffect,
   type HeldItemFailure,

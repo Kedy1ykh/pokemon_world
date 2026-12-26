@@ -16,6 +16,7 @@ import {
   discoverQuestInSnapshot,
   findInstance,
   findInstanceLocation,
+  fieldItemEffect,
   forgetMove,
   giveHeldItem,
   interactionLabel,
@@ -37,6 +38,7 @@ import {
   touchSaveSnapshot,
   tossBagItem,
   useItemOnParty,
+  useMoveReminder,
   validatePlayerName,
   visibleSpawnAtTile,
   visibleUniqueSpawnAtTile,
@@ -1547,10 +1549,13 @@ export function handleAppCommand(
       if (context.game === undefined) {
         return menuFailure(state, 'error.menu-unavailable');
       }
-      const target =
-        command.moveId === undefined
-          ? { instanceId: command.instanceId }
-          : { instanceId: command.instanceId, moveId: command.moveId };
+      const target = {
+        instanceId: command.instanceId,
+        ...(command.moveId === undefined ? {} : { moveId: command.moveId }),
+        ...(command.forgetMoveId === undefined
+          ? {}
+          : { forgetMoveId: command.forgetMoveId }),
+      };
       let result: ReturnType<typeof useItemOnParty>;
       try {
         result = useItemOnParty(
@@ -1563,8 +1568,15 @@ export function handleAppCommand(
         return menuFailure(state, 'error.item-use-failed');
       }
       if (!result.ok) return menuFailure(state, 'error.item-use-failed');
+      const effect = fieldItemEffect(command.itemId);
       return {
-        state: withMenuSnapshot(state, result.snapshot, 'notice.item-used'),
+        state: withMenuSnapshot(
+          state,
+          result.snapshot,
+          effect?.kind === 'teach-move'
+            ? 'notice.move-learned'
+            : 'notice.item-used',
+        ),
         effects: [],
       };
     }
@@ -1590,7 +1602,7 @@ export function handleAppCommand(
       if (!menuActionGuard(state)) return IDLE(state);
       const result = tossBagItem(
         state.save!,
-        'items',
+        command.pocket ?? 'items',
         command.itemId,
         command.quantity,
       );
@@ -1614,6 +1626,32 @@ export function handleAppCommand(
       if (!replaced.ok) return menuFailure(state, 'error.move-forget-failed');
       return {
         state: withMenuSnapshot(state, replaced.snapshot, 'notice.move-forgotten'),
+        effects: [],
+      };
+    }
+    case 'move.reminder': {
+      if (
+        !menuActionGuard(state) ||
+        state.service?.kind !== 'healing' ||
+        context.game === undefined
+      ) {
+        return IDLE(state);
+      }
+      const target = {
+        instanceId: command.instanceId,
+        moveId: command.moveId,
+        ...(command.forgetMoveId === undefined
+          ? {}
+          : { forgetMoveId: command.forgetMoveId }),
+      };
+      const result = useMoveReminder(
+        state.save!,
+        target,
+        context.game.progression,
+      );
+      if (!result.ok) return menuFailure(state, 'error.move-learn-failed');
+      return {
+        state: withMenuSnapshot(state, result.snapshot, 'notice.move-learned'),
         effects: [],
       };
     }

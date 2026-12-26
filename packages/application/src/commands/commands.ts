@@ -1,5 +1,6 @@
 import type {
   AcquiredSummary,
+  BagPocketId,
   BattleKind,
   BattleState,
   Effect,
@@ -105,6 +106,8 @@ export type AppCommand =
       readonly itemId: string;
       readonly instanceId: string;
       readonly moveId?: string;
+      /** The known move replaced when a TM target already has four moves. */
+      readonly forgetMoveId?: string;
     }
   /** Give one Bag item to an owned Pokémon. */
   | {
@@ -119,6 +122,16 @@ export type AppCommand =
       readonly type: 'item.toss';
       readonly itemId: string;
       readonly quantity: number;
+      /** The Bag pocket to toss from; defaults to the items pocket. */
+      readonly pocket?: BagPocketId;
+    }
+  /** Teach one non-machine current-form move at an open healing point. */
+  | {
+      readonly type: 'move.reminder';
+      readonly instanceId: string;
+      readonly moveId: string;
+      /** The known move replaced when the target already has four moves. */
+      readonly forgetMoveId?: string;
     }
   /** Direct forget move from the Party summary. */
   | {

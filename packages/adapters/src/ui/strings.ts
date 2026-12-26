@@ -288,12 +288,28 @@ export const UI_STRINGS = {
       cancel: 'Cancel',
       closeTray: 'Close',
     },
+    fieldUse: {
+      confirmHeading: (item: string, target: string) =>
+        `Use ${item} on ${target}?`,
+      confirm: 'Use item',
+      cancel: 'Cancel',
+      cannotLearn: 'This Pokémon cannot learn this move in its current form.',
+      alreadyKnown: 'This Pokémon already knows this move.',
+      teachHeading: (move: string) => `Teach ${move}?`,
+      teachHint: 'Teach this move to the Pokémon?',
+      teach: (move: string) => `Teach ${move}`,
+      forgetHeading: (move: string) => `Learn ${move}?`,
+      forgetHint: 'Choose a move to forget, or do not teach it.',
+      forgetMove: (move: string) => `Forget ${move}`,
+      dontTeach: 'Don’t teach',
+    },
     bag: {
       heading: 'Bag',
       categories: {
         medicine: 'Medicine',
         balls: 'Balls',
         items: 'Items',
+        tms: 'TMs',
         'key-items': 'Key items',
       },
       empty: 'No items.',
@@ -310,7 +326,6 @@ export const UI_STRINGS = {
       tossQuantityFor: (item: string) => `Toss quantity for ${item}`,
       tossConfirm: 'Confirm toss',
       cancel: 'Cancel',
-      tmsHiddenNote: 'TMs are not used in this slice.',
     },
     storage: {
       heading: 'Storage',
@@ -443,6 +458,17 @@ export const UI_STRINGS = {
       healParty: 'Heal Party',
       rest: 'Rest',
       cancel: 'Cancel',
+      moveReminder: 'Move Reminder',
+      moveReminderBody:
+        'The Move Reminder is free and unlimited. It teaches every non-machine move in the current form’s learnset.',
+      reminderHeading: 'Move Reminder',
+      reminderTargets: 'Choose a Pokémon to teach',
+      reminderMoves: (name: string) => `Choose a move for ${name}`,
+      reminderKnown: 'Known',
+      reminderEmpty: 'This Pokémon has no moves the Move Reminder can teach.',
+      reminderBack: 'Back',
+      reminderClose: 'Close',
+      reminderNoParty: 'There is no Pokémon to teach.',
     },
     journal: {
       heading: 'Journal',
@@ -600,6 +626,7 @@ export const UI_STRINGS = {
     'error.item-take-failed': 'The held item could not be taken.',
     'error.item-toss-failed': 'That item could not be tossed.',
     'error.move-forget-failed': 'That move could not be forgotten.',
+    'error.move-learn-failed': 'That move could not be taught.',
     'error.storage-failed': 'That Storage change could not be made.',
     'error.settings-save-failed':
       'Settings changed for this session but could not be stored on this device.',
@@ -629,6 +656,7 @@ export const UI_STRINGS = {
     'notice.item-taken': 'Held item taken.',
     'notice.item-tossed': 'Item tossed.',
     'notice.move-forgotten': 'Move forgotten.',
+    'notice.move-learned': 'Move learned.',
     'notice.storage-updated': 'Storage updated.',
   } satisfies Record<AppMessageCode, string>,
   menuReasons: {
