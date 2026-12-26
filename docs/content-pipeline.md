@@ -397,9 +397,11 @@ points, environment `fallbackColor` fills, partition ownership, form/type/status
 coverage. The derived slice forms come from the coverage zones' zone
 appearances, a configured starter subset, explicit scope form roots and
 reachable evolution targets; each requires its three form asset keys plus a
-`cry:<formKey>` slot. Type badges (18), status badges (6) and ball sprites (23)
-are derived from content. Each category file declares its own fixed required
-slots.
+`cry:<formKey>` slot, the four T1 battle variants (`battle-animated`,
+`battle-back`, `battle-shiny`, `battle-back-shiny`), and the synthesized
+`cry-fallback:<formKey>` slot. Type badges (18), status badges (6) and ball
+sprites (23) are derived from content. Each category file declares its own
+fixed required slots.
 
 The runtime `assets` family holds the validated entries and is booted as
 `assets-boot`; the loader returns entries through `ContentSession.getAsset` and
@@ -411,14 +413,12 @@ entry `url` is provenance metadata, while runtime playback uses the local
 accepted when their authorship is recorded and disclosed; the generated
 credits carry an Authorship column.
 
-The committed M1 pack has 346 final entries and 83 placeholders. The final
-entries cover the web-vendored T1 battle/dex sprites, T2 PMD Idle overworld
-sheets, TPC cries, two CC0 ambience beds, and the OFL font; their pinned
-provenance and upstream license texts are recorded in `content/assets/`.
-The remaining placeholders are the original T0 art, the Trumbeak overworld
-gap, the music/stingers/SFX, and the three terminal entries.
-The same validation, fallback, credit, and coverage checks apply when the
-final files and provenance replace them. `pnpm size:check` measures the first-build audio
+The committed M1 pack has 855 final entries and four placeholders. The final
+entries cover the AI-generated T0 art and first-build audio, T1 battle/dex and
+animated/back/shiny battle variants, T2 PMD Idle overworld sheets, TPC cries
+with synthesized fallbacks, two CC0 ambience beds, and the OFL font. The
+remaining non-terminal placeholder is Trumbeak's PMD overworld gap; the other
+three are the `placeholder:` terminals. `pnpm size:check` measures the first-build audio
 package as the unique local files named by the `assets` family's audio entries:
 at most 20 MB raw (`first-build-audio`, `SIZE-AUDIO-BUDGET`; a missing file
 fails with `SIZE-AUDIO-FILE-MISSING`). Art files are excluded from that budget.

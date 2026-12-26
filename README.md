@@ -20,16 +20,17 @@ wild entries, the configured 27-species starter subset, 41 slice items, and
 231 slice-reachable handlers (122 move / 68 ability / 41 item), all declared
 `M1` and implemented.
 
-The slice art pack (#85), first-build audio pack (#86), and
-authoring-velocity checkpoint (#87) are still outstanding prerequisites. The
-manifest has 346 final entries — pinned T1 battle/dex sprites, 85 T2 PMD
-overworld sprites, TPC cries, two CC0 ambience beds, and an OFL font — with
-83 clearly marked placeholders remaining for original T0 art, music/SFX, and
-the terminal entries. No provenance is fabricated. The 2026-12-25 amendments
-to #10 and #21 permit AI-generated art, music, and writing with disclosure;
-none has been added to the pack yet. The code/content gate and the production
-Chromium smoke are green; the M1 milestone is not closed until those
-prerequisites land.
+The slice art pack (#85) and first-build audio pack (#86) are complete. The
+manifest has 855 final entries and four placeholders: the `overworld:trumbeak`
+PMD gap (no PMD sheet exists) and the three `placeholder:` terminals.
+The final pack includes AI-generated T0 art, music, stingers, signature SFX and
+86 synthesized cry fallbacks; T1 battle sprites with animated/back/shiny
+variants; TPC cries; two CC0 ambience beds; and the OFL font. AI authorship is
+disclosed in the manifest and generated credits (see
+[`content/assets/licenses/README.md`](content/assets/licenses/README.md)).
+The authoring-velocity checkpoint (#87) is still outstanding; the M1 milestone
+is not closed until that checkpoint lands. The code/content gate and the
+production Chromium smoke are green.
 
 ## The slice at a glance
 
@@ -180,6 +181,5 @@ fetching and the browser download are the only network steps. See
 [.github/workflows/ci.yml](.github/workflows/ci.yml).
 
 The accepted M1 exit criteria and their current assessment are recorded in
-[docs/m1-gate.md](docs/m1-gate.md); the art pack (#85), audio pack (#86),
-and authoring-velocity log (#87) are still open (the art and audio packs are
-partially web-supplied) and must not be reported as delivered until they land.
+[docs/m1-gate.md](docs/m1-gate.md); the authoring-velocity log (#87) is the
+remaining open human prerequisite.

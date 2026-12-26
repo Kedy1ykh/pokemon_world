@@ -10,17 +10,21 @@ file under `files/`.
 content/assets/
   manifest/
     scope.json   # slice coverage roots (zones, extra form keys, evolutions)
-    forms.json   # battle:/dex:/overworld: form slots
-    art.json     # original sprite slots + its placeholder terminal
-    ui.json      # UI chrome, type/status badges, ball sprites, item icons
-    env.json     # environment, props, buildings and the shared backdrop
+    forms.json   # battle/dex/overworld + T1 battle variant slots
+    art.json     # T0 player/NPC sprite slots + the placeholder terminal
+    ui.json      # T0 UI chrome, type/status badges, ball sprites, item icons
+    env.json     # T0 environment, props, buildings and the shared backdrop
     font.json    # the one OFL font slot
     audio.json   # first-build music, stingers, SFX, ambience + placeholders
-    cries.json   # cry slots for the slice forms
+    cries.json   # TPC cries and synthesized fallback slots
   files/         # vendored local files, paths referenced by entries
-    art/pokeapi/ # T1 battle/dex sprites (86 files, shared by both slots)
+    art/pokeapi/ # T1 battle/dex default sprites (86 files, shared)
+    art/pokeapi/animated|back|shiny|back-shiny/ # T1 battle variants
+    art/t0/      # AI-generated T0 UI, environment and sprite art
     art/pmd/     # T2 PMD SpriteCollab Idle overworld sheets (85 files)
     audio/cries/ # T1 TPC cries (86 files)
+    audio/cry-fallback/ # synthesized fallback cries (86 files)
+    audio/music|stingers|sfx/ # AI-generated first-build audio
     audio/ambience/ # two CC0 ambience beds
     fonts/silkscreen/ # one OFL font
     placeholders/placeholder-art.svg
@@ -28,15 +32,16 @@ content/assets/
   licenses/      # pack-level license texts and source record
 ```
 
-At this snapshot the manifest has 346 final entries and 83 placeholders
-(including the three `placeholder:` terminals). The final T1/T2/CC0/OFL
-entries are vendored from the pinned web sources recorded in
+At this snapshot the manifest has 855 final entries and four placeholders: the
+`overworld:trumbeak` gap (PMD SpriteCollab has no sheet for it) and the three
+`placeholder:` terminals. The final pack includes the AI-generated T0 art,
+music, stingers, signature SFX and 86 synthesized cry fallbacks; T1
+battle/dex sprites and battle variants; 85 T2 PMD overworld sheets; TPC cries;
+two CC0 ambience beds; and the OFL font. The T1/T2/CC0/OFL files are vendored
+from the pinned web sources recorded in
 [`licenses/README.md`](licenses/README.md); they are accepted under the #10
-tiers, not legal clearance. The remaining placeholders are the 56 original
-T0 art slots, one PMD overworld gap, the 23 music/stinger/SFX
-slots, and the three terminals. The synthesized cry fallback
-bank and separate animated/back/shiny T1 slots are additional work, not
-existing manifest entries.
+tiers, not legal clearance. The AI-generated originals are disclosed there
+and recorded with `authorship: "ai-generated"`.
 
 The pack is slice-scoped, not corpus-scoped. The `m1-integration` content
 derives the slice forms from `scope.json`:
@@ -51,17 +56,21 @@ derives the slice forms from `scope.json`:
   `followEvolutions` is true.
 
 For each derived form the pipeline requires the three existing form
-`assetKeys` (`battle:<formKey>`, `dex:<formKey>`, `overworld:<formKey>`) and a
-`cry:<formKey>` slot. It also derives the 18 type badges, 6 status badges,
+`assetKeys` (`battle:<formKey>`, `dex:<formKey>`, `overworld:<formKey>`), the
+four T1 battle variant slots (`battle-animated:<formKey>`,
+`battle-back:<formKey>`, `battle-shiny:<formKey>`,
+`battle-back-shiny:<formKey>`), both `cry:<formKey>` and
+`cry-fallback:<formKey>`. It also derives the 18 type badges, 6 status badges,
 23 ball sprites and the fixed `requiredSlots` declared by each category file.
 
 ## Manifest entry fields
 
 Every entry carries stable provenance and fallback facts:
 
-- `id` — a stable logical id whose prefix is its partition: `battle:`, `dex:`,
-  `overworld:`, `ui:`, `env:`, `sprite:`, `font:`, `music:`, `stinger:`, `sfx:`,
-  `ambience:`, `cry:` or `placeholder:`;
+- `id` — a stable logical id whose prefix is its partition: `battle:`,
+  `battle-animated:`, `battle-back:`, `battle-shiny:`, `battle-back-shiny:`,
+  `dex:`, `overworld:`, `ui:`, `env:`, `sprite:`, `font:`, `music:`, `stinger:`,
+  `sfx:`, `ambience:`, `cry:`, `cry-fallback:` or `placeholder:`;
 - `tier` — `T0`, `T1` or `T2`; T3 never ships and is rejected;
 - `placeholder` + `authorship` — `true`/`placeholder` for stand-ins, or
   `false`/`human` or `false`/`ai-generated` for final assets; AI-generated
@@ -84,11 +93,10 @@ Art and audio source files may only declare ids from their own category;
 license (`OFL-*`) and a copyright notice so `OFL-NOTICES.md` can be generated.
 An error location is either a source-file path or `assets.<logical-id>`.
 
-## Replacing the remaining placeholders (T0 art #85 / audio #86)
+## Replacing placeholders
 
-The 346 final web-vendored entries cover the accepted T1/T2 primary slots,
-the two CC0 ambience beds, and the OFL font. Final art and audio replace the
-remaining 83 placeholder entries without a code change:
+The only non-terminal placeholder is `overworld:trumbeak`. A future asset can
+replace it, or any terminal placeholder, without a code change:
 
 1. Put the delivered file under `files/` and keep the entry's `id` (and the
    form `assetKey`/cry slot) unchanged.
@@ -115,6 +123,8 @@ Audio cue ids in the first-build package are:
   `sfx:ball-shake`, `sfx:ball-catch`, `sfx:ball-break`, `sfx:hit`,
   `sfx:faint`, `sfx:level-up`, `sfx:evolution`, `sfx:heal`, `sfx:item-get`;
 - ambience: `ambience:field-outdoor`, `ambience:town`.
+- cry fallbacks: `cry-fallback:<formKey>` for every slice form; each primary
+  `cry:<formKey>` falls back to it, then to `placeholder:audio-one-shot`.
 
 `sfx:ball-catch` is the accepted "ball click/catch" one-shot and
 `sfx:item-get` is the accepted item-get spelling.

@@ -172,9 +172,9 @@ The full contract is covered by `tests/save-*.test.ts`, `tests/autosave.test.ts`
   gesture unlock, no audio before a gesture, three-channel mix with master
   mute and accepted defaults, suspend/resume, 0.3–0.5 s crossfades, one-shot
   stingers, lazy music, preloaded SFX, on-demand cries, ambience, and fallback
-  to placeholders. The current audio pack carries vendored TPC cries and CC0
-  ambience while the commissioned cues remain placeholders; see
-  [m1-gate.md](m1-gate.md).
+  to placeholders. The current pack carries vendored TPC cries and CC0
+  ambience, AI-generated first-build music/stingers/SFX, and the slice's
+  synthesized cry fallback; see [m1-gate.md](m1-gate.md).
 - **Budgets.** `pnpm size:check` enforces the app shell ≤ 600 KB gzip, boot
   content ≤ 1 MB gzip, each runtime map chunk ≤ 1 MB gzip, the first-build
   audio package ≤ 20 MB raw, and the Phaser no-physics guard from ADR-0002.

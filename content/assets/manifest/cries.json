@@ -18,6 +18,7 @@
       "format": "ogg",
       "file": "audio/cries/869.ogg",
       "fallback": [
+        "cry-fallback:alcremie",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -42,6 +43,7 @@
       "format": "ogg",
       "file": "audio/cries/181.ogg",
       "fallback": [
+        "cry-fallback:ampharos",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -66,6 +68,7 @@
       "format": "ogg",
       "file": "audio/cries/930.ogg",
       "fallback": [
+        "cry-fallback:arboliva",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -90,6 +93,7 @@
       "format": "ogg",
       "file": "audio/cries/683.ogg",
       "fallback": [
+        "cry-fallback:aromatisse",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -114,6 +118,7 @@
       "format": "ogg",
       "file": "audio/cries/531.ogg",
       "fallback": [
+        "cry-fallback:audino",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -138,6 +143,7 @@
       "format": "ogg",
       "file": "audio/cries/184.ogg",
       "fallback": [
+        "cry-fallback:azumarill",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -162,6 +168,7 @@
       "format": "ogg",
       "file": "audio/cries/298.ogg",
       "fallback": [
+        "cry-fallback:azurill",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -186,6 +193,7 @@
       "format": "ogg",
       "file": "audio/cries/400.ogg",
       "fallback": [
+        "cry-fallback:bibarel",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -210,6 +218,7 @@
       "format": "ogg",
       "file": "audio/cries/399.ogg",
       "fallback": [
+        "cry-fallback:bidoof",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -234,6 +243,7 @@
       "format": "ogg",
       "file": "audio/cries/242.ogg",
       "fallback": [
+        "cry-fallback:blissey",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -258,6 +268,7 @@
       "format": "ogg",
       "file": "audio/cries/659.ogg",
       "fallback": [
+        "cry-fallback:bunnelby",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -282,6 +293,7 @@
       "format": "ogg",
       "file": "audio/cries/703.ogg",
       "fallback": [
+        "cry-fallback:carbink",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -306,6 +318,7 @@
       "format": "ogg",
       "file": "audio/cries/113.ogg",
       "fallback": [
+        "cry-fallback:chansey",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -330,6 +343,7 @@
       "format": "ogg",
       "file": "audio/cries/441.ogg",
       "fallback": [
+        "cry-fallback:chatot",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -354,6 +368,7 @@
       "format": "ogg",
       "file": "audio/cries/573.ogg",
       "fallback": [
+        "cry-fallback:cinccino",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -378,6 +393,7 @@
       "format": "ogg",
       "file": "audio/cries/764.ogg",
       "fallback": [
+        "cry-fallback:comfey",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -402,6 +418,7 @@
       "format": "ogg",
       "file": "audio/cries/823.ogg",
       "fallback": [
+        "cry-fallback:corviknight",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -426,6 +443,7 @@
       "format": "ogg",
       "file": "audio/cries/822.ogg",
       "fallback": [
+        "cry-fallback:corvisquire",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -450,6 +468,7 @@
       "format": "ogg",
       "file": "audio/cries/967.ogg",
       "fallback": [
+        "cry-fallback:cyclizar",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -474,6 +493,7 @@
       "format": "ogg",
       "file": "audio/cries/927.ogg",
       "fallback": [
+        "cry-fallback:dachsbun",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -498,6 +518,7 @@
       "format": "ogg",
       "file": "audio/cries/585.ogg",
       "fallback": [
+        "cry-fallback:deerling",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -522,6 +543,7 @@
       "format": "ogg",
       "file": "audio/cries/301.ogg",
       "fallback": [
+        "cry-fallback:delcatty",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -546,6 +568,7 @@
       "format": "ogg",
       "file": "audio/cries/719.ogg",
       "fallback": [
+        "cry-fallback:diancie",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -570,6 +593,7 @@
       "format": "ogg",
       "file": "audio/cries/660.ogg",
       "fallback": [
+        "cry-fallback:diggersby",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -594,6 +618,7 @@
       "format": "ogg",
       "file": "audio/cries/85.ogg",
       "fallback": [
+        "cry-fallback:dodrio",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -618,6 +643,7 @@
       "format": "ogg",
       "file": "audio/cries/84.ogg",
       "fallback": [
+        "cry-fallback:doduo",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -642,6 +668,7 @@
       "format": "ogg",
       "file": "audio/cries/929.ogg",
       "fallback": [
+        "cry-fallback:dolliv",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -666,6 +693,7 @@
       "format": "ogg",
       "file": "audio/cries/96.ogg",
       "fallback": [
+        "cry-fallback:drowzee",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -690,6 +718,7 @@
       "format": "ogg",
       "file": "audio/cries/832.ogg",
       "fallback": [
+        "cry-fallback:dubwool",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -714,6 +743,7 @@
       "format": "ogg",
       "file": "audio/cries/133.ogg",
       "fallback": [
+        "cry-fallback:eevee",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -738,6 +768,7 @@
       "format": "ogg",
       "file": "audio/cries/830.ogg",
       "fallback": [
+        "cry-fallback:eldegoss",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -762,6 +793,7 @@
       "format": "ogg",
       "file": "audio/cries/309.ogg",
       "fallback": [
+        "cry-fallback:electrike",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -786,6 +818,7 @@
       "format": "ogg",
       "file": "audio/cries/196.ogg",
       "fallback": [
+        "cry-fallback:espeon",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -810,6 +843,7 @@
       "format": "ogg",
       "file": "audio/cries/926.ogg",
       "fallback": [
+        "cry-fallback:fidough",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -834,6 +868,7 @@
       "format": "ogg",
       "file": "audio/cries/180.ogg",
       "fallback": [
+        "cry-fallback:flaaffy",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -858,6 +893,7 @@
       "format": "ogg",
       "file": "audio/cries/669.ogg",
       "fallback": [
+        "cry-fallback:flabebe",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -882,6 +918,7 @@
       "format": "ogg",
       "file": "audio/cries/136.ogg",
       "fallback": [
+        "cry-fallback:flareon",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -906,6 +943,7 @@
       "format": "ogg",
       "file": "audio/cries/662.ogg",
       "fallback": [
+        "cry-fallback:fletchinder",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -930,6 +968,7 @@
       "format": "ogg",
       "file": "audio/cries/661.ogg",
       "fallback": [
+        "cry-fallback:fletchling",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -954,6 +993,7 @@
       "format": "ogg",
       "file": "audio/cries/670.ogg",
       "fallback": [
+        "cry-fallback:floette",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -978,6 +1018,7 @@
       "format": "ogg",
       "file": "audio/cries/907.ogg",
       "fallback": [
+        "cry-fallback:floragato",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -1002,6 +1043,7 @@
       "format": "ogg",
       "file": "audio/cries/671.ogg",
       "fallback": [
+        "cry-fallback:florges",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -1026,6 +1068,7 @@
       "format": "ogg",
       "file": "audio/cries/471.ogg",
       "fallback": [
+        "cry-fallback:glaceon",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -1050,6 +1093,7 @@
       "format": "ogg",
       "file": "audio/cries/829.ogg",
       "fallback": [
+        "cry-fallback:gossifleur",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -1074,6 +1118,7 @@
       "format": "ogg",
       "file": "audio/cries/820.ogg",
       "fallback": [
+        "cry-fallback:greedent",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -1098,6 +1143,7 @@
       "format": "ogg",
       "file": "audio/cries/440.ogg",
       "fallback": [
+        "cry-fallback:happiny",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -1122,6 +1168,7 @@
       "format": "ogg",
       "file": "audio/cries/507.ogg",
       "fallback": [
+        "cry-fallback:herdier",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -1146,6 +1193,7 @@
       "format": "ogg",
       "file": "audio/cries/97.ogg",
       "fallback": [
+        "cry-fallback:hypno",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -1170,6 +1218,7 @@
       "format": "ogg",
       "file": "audio/cries/174.ogg",
       "fallback": [
+        "cry-fallback:igglybuff",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -1194,6 +1243,7 @@
       "format": "ogg",
       "file": "audio/cries/39.ogg",
       "fallback": [
+        "cry-fallback:jigglypuff",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -1218,6 +1268,7 @@
       "format": "ogg",
       "file": "audio/cries/135.ogg",
       "fallback": [
+        "cry-fallback:jolteon",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -1242,6 +1293,7 @@
       "format": "ogg",
       "file": "audio/cries/470.ogg",
       "fallback": [
+        "cry-fallback:leafeon",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -1266,6 +1318,7 @@
       "format": "ogg",
       "file": "audio/cries/506.ogg",
       "fallback": [
+        "cry-fallback:lillipup",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -1290,6 +1343,7 @@
       "format": "ogg",
       "file": "audio/cries/310.ogg",
       "fallback": [
+        "cry-fallback:manectric",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -1314,6 +1368,7 @@
       "format": "ogg",
       "file": "audio/cries/179.ogg",
       "fallback": [
+        "cry-fallback:mareep",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -1338,6 +1393,7 @@
       "format": "ogg",
       "file": "audio/cries/183.ogg",
       "fallback": [
+        "cry-fallback:marill",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -1362,6 +1418,7 @@
       "format": "ogg",
       "file": "audio/cries/908.ogg",
       "fallback": [
+        "cry-fallback:meowscarada",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -1386,6 +1443,7 @@
       "format": "ogg",
       "file": "audio/cries/868.ogg",
       "fallback": [
+        "cry-fallback:milcery",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -1410,6 +1468,7 @@
       "format": "ogg",
       "file": "audio/cries/572.ogg",
       "fallback": [
+        "cry-fallback:minccino",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -1434,6 +1493,7 @@
       "format": "ogg",
       "file": "audio/cries/741.ogg",
       "fallback": [
+        "cry-fallback:oricorio",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -1458,6 +1518,7 @@
       "format": "ogg",
       "file": "audio/cries/504.ogg",
       "fallback": [
+        "cry-fallback:patrat",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -1482,6 +1543,7 @@
       "format": "ogg",
       "file": "audio/cries/18.ogg",
       "fallback": [
+        "cry-fallback:pidgeot",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -1506,6 +1568,7 @@
       "format": "ogg",
       "file": "audio/cries/17.ogg",
       "fallback": [
+        "cry-fallback:pidgeotto",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -1530,6 +1593,7 @@
       "format": "ogg",
       "file": "audio/cries/16.ogg",
       "fallback": [
+        "cry-fallback:pidgey",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -1554,6 +1618,7 @@
       "format": "ogg",
       "file": "audio/cries/731.ogg",
       "fallback": [
+        "cry-fallback:pikipek",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -1578,6 +1643,7 @@
       "format": "ogg",
       "file": "audio/cries/20.ogg",
       "fallback": [
+        "cry-fallback:raticate",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -1602,6 +1668,7 @@
       "format": "ogg",
       "file": "audio/cries/19.ogg",
       "fallback": [
+        "cry-fallback:rattata",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -1626,6 +1693,7 @@
       "format": "ogg",
       "file": "audio/cries/821.ogg",
       "fallback": [
+        "cry-fallback:rookidee",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -1650,6 +1718,7 @@
       "format": "ogg",
       "file": "audio/cries/586.ogg",
       "fallback": [
+        "cry-fallback:sawsbuck",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -1674,6 +1743,7 @@
       "format": "ogg",
       "file": "audio/cries/300.ogg",
       "fallback": [
+        "cry-fallback:skitty",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -1698,6 +1768,7 @@
       "format": "ogg",
       "file": "audio/cries/819.ogg",
       "fallback": [
+        "cry-fallback:skwovet",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -1722,6 +1793,7 @@
       "format": "ogg",
       "file": "audio/cries/685.ogg",
       "fallback": [
+        "cry-fallback:slurpuff",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -1746,6 +1818,7 @@
       "format": "ogg",
       "file": "audio/cries/928.ogg",
       "fallback": [
+        "cry-fallback:smoliv",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -1770,6 +1843,7 @@
       "format": "ogg",
       "file": "audio/cries/906.ogg",
       "fallback": [
+        "cry-fallback:sprigatito",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -1794,6 +1868,7 @@
       "format": "ogg",
       "file": "audio/cries/682.ogg",
       "fallback": [
+        "cry-fallback:spritzee",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -1818,6 +1893,7 @@
       "format": "ogg",
       "file": "audio/cries/508.ogg",
       "fallback": [
+        "cry-fallback:stoutland",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -1842,6 +1918,7 @@
       "format": "ogg",
       "file": "audio/cries/684.ogg",
       "fallback": [
+        "cry-fallback:swirlix",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -1866,6 +1943,7 @@
       "format": "ogg",
       "file": "audio/cries/700.ogg",
       "fallback": [
+        "cry-fallback:sylveon",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -1890,6 +1968,7 @@
       "format": "ogg",
       "file": "audio/cries/663.ogg",
       "fallback": [
+        "cry-fallback:talonflame",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -1914,6 +1993,7 @@
       "format": "ogg",
       "file": "audio/cries/733.ogg",
       "fallback": [
+        "cry-fallback:toucannon",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -1938,6 +2018,7 @@
       "format": "ogg",
       "file": "audio/cries/732.ogg",
       "fallback": [
+        "cry-fallback:trumbeak",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -1962,6 +2043,7 @@
       "format": "ogg",
       "file": "audio/cries/197.ogg",
       "fallback": [
+        "cry-fallback:umbreon",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -1986,6 +2068,7 @@
       "format": "ogg",
       "file": "audio/cries/134.ogg",
       "fallback": [
+        "cry-fallback:vaporeon",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -2010,6 +2093,7 @@
       "format": "ogg",
       "file": "audio/cries/505.ogg",
       "fallback": [
+        "cry-fallback:watchog",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -2034,6 +2118,7 @@
       "format": "ogg",
       "file": "audio/cries/40.ogg",
       "fallback": [
+        "cry-fallback:wigglytuff",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -2058,6 +2143,7 @@
       "format": "ogg",
       "file": "audio/cries/831.ogg",
       "fallback": [
+        "cry-fallback:wooloo",
         "placeholder:audio-one-shot"
       ],
       "audio": {
@@ -2065,6 +2151,2156 @@
         "loop": false,
         "loopStartSeconds": 0,
         "loopEndSeconds": 1.137
+      }
+    },
+    {
+      "id": "cry-fallback:alcremie",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/alcremie.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.507,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.507
+      }
+    },
+    {
+      "id": "cry-fallback:ampharos",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/ampharos.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.728,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.728
+      }
+    },
+    {
+      "id": "cry-fallback:arboliva",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/arboliva.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.823,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.823
+      }
+    },
+    {
+      "id": "cry-fallback:aromatisse",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/aromatisse.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.771,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.771
+      }
+    },
+    {
+      "id": "cry-fallback:audino",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/audino.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.617,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.617
+      }
+    },
+    {
+      "id": "cry-fallback:azumarill",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/azumarill.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.74,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.74
+      }
+    },
+    {
+      "id": "cry-fallback:azurill",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/azurill.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.59,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.59
+      }
+    },
+    {
+      "id": "cry-fallback:bibarel",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/bibarel.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.827,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.827
+      }
+    },
+    {
+      "id": "cry-fallback:bidoof",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/bidoof.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.56,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.56
+      }
+    },
+    {
+      "id": "cry-fallback:blissey",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/blissey.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.822,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.822
+      }
+    },
+    {
+      "id": "cry-fallback:bunnelby",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/bunnelby.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.552,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.552
+      }
+    },
+    {
+      "id": "cry-fallback:carbink",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/carbink.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.509,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.509
+      }
+    },
+    {
+      "id": "cry-fallback:chansey",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/chansey.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.696,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.696
+      }
+    },
+    {
+      "id": "cry-fallback:chatot",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/chatot.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.579,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.579
+      }
+    },
+    {
+      "id": "cry-fallback:cinccino",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/cinccino.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.552,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.552
+      }
+    },
+    {
+      "id": "cry-fallback:comfey",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/comfey.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.595,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.595
+      }
+    },
+    {
+      "id": "cry-fallback:corviknight",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/corviknight.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.841,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.841
+      }
+    },
+    {
+      "id": "cry-fallback:corvisquire",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/corvisquire.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.538,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.538
+      }
+    },
+    {
+      "id": "cry-fallback:cyclizar",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/cyclizar.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.584,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.584
+      }
+    },
+    {
+      "id": "cry-fallback:dachsbun",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/dachsbun.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.735,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.735
+      }
+    },
+    {
+      "id": "cry-fallback:deerling",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/deerling.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.815,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.815
+      }
+    },
+    {
+      "id": "cry-fallback:delcatty",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/delcatty.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.817,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.817
+      }
+    },
+    {
+      "id": "cry-fallback:diancie",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/diancie.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.568,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.568
+      }
+    },
+    {
+      "id": "cry-fallback:diggersby",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/diggersby.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.55,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.55
+      }
+    },
+    {
+      "id": "cry-fallback:dodrio",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/dodrio.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.701,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.701
+      }
+    },
+    {
+      "id": "cry-fallback:doduo",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/doduo.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.524,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.524
+      }
+    },
+    {
+      "id": "cry-fallback:dolliv",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/dolliv.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.529,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.529
+      }
+    },
+    {
+      "id": "cry-fallback:drowzee",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/drowzee.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.662,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.662
+      }
+    },
+    {
+      "id": "cry-fallback:dubwool",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/dubwool.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.741,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.741
+      }
+    },
+    {
+      "id": "cry-fallback:eevee",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/eevee.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.596,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.596
+      }
+    },
+    {
+      "id": "cry-fallback:eldegoss",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/eldegoss.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.806,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.806
+      }
+    },
+    {
+      "id": "cry-fallback:electrike",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/electrike.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.697,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.697
+      }
+    },
+    {
+      "id": "cry-fallback:espeon",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/espeon.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.488,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.488
+      }
+    },
+    {
+      "id": "cry-fallback:fidough",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/fidough.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.582,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.582
+      }
+    },
+    {
+      "id": "cry-fallback:flaaffy",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/flaaffy.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.562,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.562
+      }
+    },
+    {
+      "id": "cry-fallback:flabebe",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/flabebe.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.749,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.749
+      }
+    },
+    {
+      "id": "cry-fallback:flareon",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/flareon.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.806,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.806
+      }
+    },
+    {
+      "id": "cry-fallback:fletchinder",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/fletchinder.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.658,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.658
+      }
+    },
+    {
+      "id": "cry-fallback:fletchling",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/fletchling.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.585,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.585
+      }
+    },
+    {
+      "id": "cry-fallback:floette",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/floette.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.752,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.752
+      }
+    },
+    {
+      "id": "cry-fallback:floragato",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/floragato.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.581,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.581
+      }
+    },
+    {
+      "id": "cry-fallback:florges",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/florges.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.689,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.689
+      }
+    },
+    {
+      "id": "cry-fallback:glaceon",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/glaceon.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.491,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.491
+      }
+    },
+    {
+      "id": "cry-fallback:gossifleur",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/gossifleur.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.797,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.797
+      }
+    },
+    {
+      "id": "cry-fallback:greedent",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/greedent.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.576,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.576
+      }
+    },
+    {
+      "id": "cry-fallback:happiny",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/happiny.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.808,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.808
+      }
+    },
+    {
+      "id": "cry-fallback:herdier",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/herdier.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.556,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.556
+      }
+    },
+    {
+      "id": "cry-fallback:hypno",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/hypno.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.611,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.611
+      }
+    },
+    {
+      "id": "cry-fallback:igglybuff",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/igglybuff.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.751,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.751
+      }
+    },
+    {
+      "id": "cry-fallback:jigglypuff",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/jigglypuff.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.634,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.634
+      }
+    },
+    {
+      "id": "cry-fallback:jolteon",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/jolteon.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.557,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.557
+      }
+    },
+    {
+      "id": "cry-fallback:leafeon",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/leafeon.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.818,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.818
+      }
+    },
+    {
+      "id": "cry-fallback:lillipup",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/lillipup.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.754,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.754
+      }
+    },
+    {
+      "id": "cry-fallback:manectric",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/manectric.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.487,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.487
+      }
+    },
+    {
+      "id": "cry-fallback:mareep",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/mareep.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.709,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.709
+      }
+    },
+    {
+      "id": "cry-fallback:marill",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/marill.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.791,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.791
+      }
+    },
+    {
+      "id": "cry-fallback:meowscarada",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/meowscarada.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.534,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.534
+      }
+    },
+    {
+      "id": "cry-fallback:milcery",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/milcery.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.549,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.549
+      }
+    },
+    {
+      "id": "cry-fallback:minccino",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/minccino.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.595,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.595
+      }
+    },
+    {
+      "id": "cry-fallback:oricorio",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/oricorio.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.663,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.663
+      }
+    },
+    {
+      "id": "cry-fallback:patrat",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/patrat.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.58,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.58
+      }
+    },
+    {
+      "id": "cry-fallback:pidgeot",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/pidgeot.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.527,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.527
+      }
+    },
+    {
+      "id": "cry-fallback:pidgeotto",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/pidgeotto.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.681,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.681
+      }
+    },
+    {
+      "id": "cry-fallback:pidgey",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/pidgey.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.678,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.678
+      }
+    },
+    {
+      "id": "cry-fallback:pikipek",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/pikipek.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.65,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.65
+      }
+    },
+    {
+      "id": "cry-fallback:raticate",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/raticate.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.572,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.572
+      }
+    },
+    {
+      "id": "cry-fallback:rattata",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/rattata.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.811,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.811
+      }
+    },
+    {
+      "id": "cry-fallback:rookidee",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/rookidee.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.59,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.59
+      }
+    },
+    {
+      "id": "cry-fallback:sawsbuck",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/sawsbuck.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.629,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.629
+      }
+    },
+    {
+      "id": "cry-fallback:skitty",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/skitty.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.774,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.774
+      }
+    },
+    {
+      "id": "cry-fallback:skwovet",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/skwovet.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.647,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.647
+      }
+    },
+    {
+      "id": "cry-fallback:slurpuff",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/slurpuff.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.69,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.69
+      }
+    },
+    {
+      "id": "cry-fallback:smoliv",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/smoliv.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.728,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.728
+      }
+    },
+    {
+      "id": "cry-fallback:sprigatito",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/sprigatito.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.632,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.632
+      }
+    },
+    {
+      "id": "cry-fallback:spritzee",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/spritzee.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.726,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.726
+      }
+    },
+    {
+      "id": "cry-fallback:stoutland",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/stoutland.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.777,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.777
+      }
+    },
+    {
+      "id": "cry-fallback:swirlix",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/swirlix.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.509,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.509
+      }
+    },
+    {
+      "id": "cry-fallback:sylveon",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/sylveon.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.536,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.536
+      }
+    },
+    {
+      "id": "cry-fallback:talonflame",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/talonflame.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.711,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.711
+      }
+    },
+    {
+      "id": "cry-fallback:toucannon",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/toucannon.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.555,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.555
+      }
+    },
+    {
+      "id": "cry-fallback:trumbeak",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/trumbeak.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.706,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.706
+      }
+    },
+    {
+      "id": "cry-fallback:umbreon",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/umbreon.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.821,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.821
+      }
+    },
+    {
+      "id": "cry-fallback:vaporeon",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/vaporeon.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.713,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.713
+      }
+    },
+    {
+      "id": "cry-fallback:watchog",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/watchog.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.811,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.811
+      }
+    },
+    {
+      "id": "cry-fallback:wigglytuff",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/wigglytuff.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.634,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.634
+      }
+    },
+    {
+      "id": "cry-fallback:wooloo",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated synthesized cry fallback for #86",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/86",
+      "modifications": [
+        "AI-generated original synthesis; no third-party samples"
+      ],
+      "format": "ogg",
+      "file": "audio/cry-fallback/wooloo.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.765,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.765
       }
     }
   ]

@@ -21,6 +21,10 @@ export const assetTierSchema = z.enum(SHIPPABLE_ASSET_TIERS);
  */
 export const ART_ASSET_PARTITIONS = [
   'battle',
+  'battle-animated',
+  'battle-back',
+  'battle-shiny',
+  'battle-back-shiny',
   'dex',
   'overworld',
   'ui',
@@ -34,6 +38,7 @@ export const AUDIO_ASSET_PARTITIONS = [
   'sfx',
   'ambience',
   'cry',
+  'cry-fallback',
 ] as const;
 export const PLACEHOLDER_ASSET_PARTITION = 'placeholder' as const;
 export const ASSET_PARTITIONS = [

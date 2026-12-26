@@ -37,6 +37,12 @@ import { appendPath, compareRecordIds, loadJsonFile } from './json';
 export const ASSET_MANIFEST_DIRECTORY = 'assets/manifest';
 const ASSET_SCOPE_FILE = 'scope.json';
 const ASSET_SOURCE_SCHEMA_VERSION = 1;
+const BATTLE_VARIANT_PARTITIONS = [
+  'battle-animated',
+  'battle-back',
+  'battle-shiny',
+  'battle-back-shiny',
+] as const;
 
 const assetCategoryFileSchema = z.strictObject({
   schemaVersion: z.literal(ASSET_SOURCE_SCHEMA_VERSION),
@@ -462,10 +468,25 @@ function validateEntrySemantics(
         );
       }
     }
+  } else if (
+    (BATTLE_VARIANT_PARTITIONS as readonly string[]).includes(partition)
+  ) {
+    const formKey = entry.id.slice(partition.length + 1);
+    if (forms[formKey] === undefined) {
+      issues.push(
+        validationIssue(
+          'ASSET-DANGLING',
+          location,
+          `Asset "${entry.id}" references unknown form "${formKey}".`,
+          'an existing form key',
+          entry.id,
+        ),
+      );
+    }
   }
 
-  if (partition === 'cry') {
-    const formKey = entry.id.slice('cry:'.length);
+  if (partition === 'cry' || partition === 'cry-fallback') {
+    const formKey = entry.id.slice(partition.length + 1);
     if (forms[formKey] === undefined) {
       issues.push(
         validationIssue(
@@ -818,7 +839,11 @@ export function loadAssetContent(
       requiredArt.add(form.assetKeys.battle);
       requiredArt.add(form.assetKeys.dex);
       requiredArt.add(form.assetKeys.overworld);
+      for (const variant of BATTLE_VARIANT_PARTITIONS) {
+        requiredArt.add(`${variant}:${form.key}`);
+      }
       requiredAudio.add(`cry:${form.key}`);
+      requiredAudio.add(`cry-fallback:${form.key}`);
     }
   }
 

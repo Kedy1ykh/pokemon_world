@@ -10,902 +10,952 @@
     {
       "id": "ui:ball-beast-ball",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/ball-beast-ball.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ui:ball-dive-ball",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/ball-dive-ball.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ui:ball-dream-ball",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/ball-dream-ball.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ui:ball-dusk-ball",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/ball-dusk-ball.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ui:ball-fast-ball",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/ball-fast-ball.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ui:ball-friend-ball",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/ball-friend-ball.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ui:ball-great-ball",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/ball-great-ball.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ui:ball-heal-ball",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/ball-heal-ball.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ui:ball-heavy-ball",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/ball-heavy-ball.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ui:ball-level-ball",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/ball-level-ball.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ui:ball-love-ball",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/ball-love-ball.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ui:ball-lure-ball",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/ball-lure-ball.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ui:ball-luxury-ball",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/ball-luxury-ball.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ui:ball-master-ball",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/ball-master-ball.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ui:ball-moon-ball",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/ball-moon-ball.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ui:ball-nest-ball",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/ball-nest-ball.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ui:ball-net-ball",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/ball-net-ball.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ui:ball-poke-ball",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/ball-poke-ball.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ui:ball-premier-ball",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/ball-premier-ball.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ui:ball-quick-ball",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/ball-quick-ball.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ui:ball-repeat-ball",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/ball-repeat-ball.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ui:ball-timer-ball",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/ball-timer-ball.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ui:ball-ultra-ball",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/ball-ultra-ball.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ui:battle-ui",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/battle-ui.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ui:chrome",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/chrome.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ui:item-icons",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/item-icons.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ui:status-badge-brn",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/status-badge-brn.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ui:status-badge-frz",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/status-badge-frz.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ui:status-badge-par",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/status-badge-par.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ui:status-badge-psn",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/status-badge-psn.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ui:status-badge-slp",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/status-badge-slp.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ui:status-badge-tox",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/status-badge-tox.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ui:type-badge-bug",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/type-badge-bug.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ui:type-badge-dark",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/type-badge-dark.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ui:type-badge-dragon",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/type-badge-dragon.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ui:type-badge-electric",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/type-badge-electric.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ui:type-badge-fairy",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/type-badge-fairy.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ui:type-badge-fighting",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/type-badge-fighting.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ui:type-badge-fire",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/type-badge-fire.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ui:type-badge-flying",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/type-badge-flying.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ui:type-badge-ghost",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/type-badge-ghost.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ui:type-badge-grass",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/type-badge-grass.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ui:type-badge-ground",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/type-badge-ground.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ui:type-badge-ice",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/type-badge-ice.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ui:type-badge-normal",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/type-badge-normal.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ui:type-badge-poison",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/type-badge-poison.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ui:type-badge-psychic",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/type-badge-psychic.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ui:type-badge-rock",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/type-badge-rock.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ui:type-badge-steel",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/type-badge-steel.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ui:type-badge-water",
       "tier": "T0",
-      "placeholder": true,
-      "authorship": "placeholder",
-      "source": "placeholder",
-      "author": "pokemon_world project",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 art for M1 Hearthplain (#85)",
+      "author": "DeepSeek Harness (deepseek-flash)",
       "license": "CC0-1.0",
-      "url": "local:content/assets/files/placeholders/placeholder-art.svg",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/85",
       "modifications": [
-        "generated placeholder"
+        "AI-generated original; no third-party art"
       ],
-      "format": "svg",
-      "file": "placeholders/placeholder-art.svg",
+      "format": "png",
+      "file": "art/t0/ui/type-badge-water.png",
       "fallback": [
         "placeholder:art"
-      ]
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     }
   ]
 }

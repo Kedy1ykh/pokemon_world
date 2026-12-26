@@ -1,10 +1,11 @@
 # M1 no-slice-shortcut audit
 
-- **Audit date:** 2026-12-25
+- **Audit date:** 2026-12-25 (pack-status update 2026-12-26)
 - **Base:** `m1-integration` at `fb44b09` (Marlow's gym #83, Diancie #84, the
   production Chromium smoke #95, the battle Bag-item handlers #97, and the #95
   late-autosave race fix merged), with the #96 CI/docs/audit work and the #98
-  review fixes applied
+  review fixes applied; the AI-generated #85/#86 art and audio pack was added
+  2026-12-26
 - **Scope:** save shape, content IDs, starter configuration, handler staging and
   pipeline, and the absence of slice-only save formats, content shortcuts,
   test seams, or UI bypasses.
@@ -16,8 +17,9 @@ The audit snapshot includes the final slice content (#83 Marlow gym, #84
 Diancie), the #95 production Chromium smoke (including its late-autosave race
 fix), #97's battle Bag-item handlers, and #98's handler-contract and
 content-driven presentation fixes. No slice content or journey ticket is
-pending at this snapshot; the remaining artifacts remain outstanding as recorded
-in [m1-gate.md](m1-gate.md).
+pending at this snapshot; the art and audio packs are complete and the
+authoring-velocity checkpoint (#87) remains outstanding as recorded in
+[m1-gate.md](m1-gate.md).
 
 ## 1. Full save shape — pass
 
@@ -159,26 +161,27 @@ not mutate gameplay state or write saves directly. `OverworldView` /
 saves share the controller/save-service path. The slice-minimum screens do not
 hold private gameplay state or expose a hidden acceptance action.
 
-## 8. Remaining artifacts — NOT MET (outstanding)
+## 8. Authoring velocity — NOT MET (outstanding)
 
-- **#85 (M1-H1) slice art pack:** 346 manifest entries are now final: all 86
-  T1 `battle:` and 86 T1 `dex:` PokeAPI sprites, 85 T2 PMD SpriteCollab
-  overworld Idle sheets (Trumbeak remains on placeholder), and the OFL
-  Silkscreen font. The 56 original T0 art slots (50 UI, 4 environment, 2
-  player/NPC sprites) remain placeholders. No separate animated/back/shiny
-  T1 manifest entries exist. No original T0 provenance is claimed.
-- **#86 (M1-H2) first-build audio pack:** the 86 TPC cry primaries and both
-  CC0 ambience beds are final and vendored. The 5 loops, 2 stingers, and 16
-  signature SFX remain placeholders; the synthesized cry
-  fallback bank is absent. The first-build audio budget reports 2,371,907 raw
-  bytes across 89 files against the 20 MB limit.
+- **#85 (M1-H1) slice art pack — complete:** the 56 AI-generated T0 art slots
+  (50 UI, 4 environment, 2 player/NPC), 86 T1 `battle:` and 86 T1 `dex:`
+  PokeAPI default sprites, the four T1 battle variants (86 animated, 86 back,
+  86 shiny-front and 86 shiny-back), 85 T2 PMD SpriteCollab overworld Idle
+  sheets with Trumbeak on the documented placeholder, and the OFL Silkscreen
+  font are recorded in the manifest. AI authorship is disclosed on the generated
+  entries.
+- **#86 (M1-H2) first-build audio pack — complete:** the 86 TPC cry primaries,
+  both CC0 ambience beds, the AI-generated 5 loops, 2 stingers and 16 signature
+  SFX, and the 86 synthesized cry fallbacks are final and vendored. The
+  first-build audio budget reports 8,876,805 raw bytes across 198 files against
+  the 20 MB limit.
 - **#87 (M1-H3) authoring-velocity log:** no checked-in log or first
   calibration checkpoint exists; no hours were invented, and the M3 estimate
   has not been re-baselined.
 
-These remaining artifacts are open prerequisites. They do not create a
-slice-only format or shortcut, but they do block closing the M1 milestone and
-#88 until delivered.
+The authoring-velocity checkpoint is the remaining open prerequisite. It does
+not create a slice-only format or shortcut, but it does block closing the M1
+milestone and #88 until delivered.
 
 ## 9. Presentation content — pass
 
@@ -211,6 +214,6 @@ zones, field cues, and asset colours through the same content families.
 The save shape, canonical IDs, starter pool configuration, handler
 milestones/implementations, content pipeline, test seams, and UI path pass the
 no-slice-shortcut audit. The #95 production Chromium smoke is present and
-wired into the gate. The audit does **not** close M1: the remaining artifacts
-#85/#86/#87 remain outstanding, and #88 must not be closed until they land
+wired into the gate. The audit does **not** close M1: the authoring-velocity
+checkpoint (#87) remains outstanding, and #88 must not be closed until it lands
 (see [m1-gate.md](m1-gate.md)).

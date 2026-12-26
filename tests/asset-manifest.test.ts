@@ -116,12 +116,21 @@ describe('slice asset manifest', () => {
     expect(title).toMatchObject({
       id: 'music:title',
       tier: 'T0',
+      placeholder: false,
+      authorship: 'ai-generated',
+      format: 'ogg',
+    });
+    expect(title.fallback).toEqual(['placeholder:audio-loop']);
+    expect(title.audio).toMatchObject({ loop: true });
+    expect(title.audio?.durationSeconds).toBeGreaterThanOrEqual(60);
+    expect(title.audio?.durationSeconds).toBeLessThanOrEqual(90);
+    const placeholderLoop = await session.getAsset('placeholder:audio-loop');
+    expect(placeholderLoop).toMatchObject({
+      id: 'placeholder:audio-loop',
       placeholder: true,
       authorship: 'placeholder',
       format: 'wav',
     });
-    expect(title.fallback).toEqual(['placeholder:audio-loop']);
-    expect(title.audio).toMatchObject({ loop: true, durationSeconds: 0.25 });
     await expect(
       session.getAsset('env:hearthplain-props'),
     ).resolves.toMatchObject({ fallbackColor: '#6b8f4b' });
@@ -338,13 +347,105 @@ describe('slice asset manifest', () => {
   it('keeps AI-generated authorship off placeholder entries', () => {
     const contentDir = copyProductionContent();
     editSource(assetsDirForContent(contentDir), 'audio.json', (value) => {
-      const entry = value.entries.find((candidate: any) => candidate.id === 'music:title');
+      const entry = value.entries.find(
+        (candidate: any) => candidate.id === 'placeholder:audio-loop',
+      );
       entry.authorship = 'ai-generated';
     });
     const { result, report } = validate(contentDir);
     expect(result.status).toBe(1);
-    expectIssuePrefix(report, 'ASSET-PLACEHOLDER', 'assets.music:title.authorship');
+    expectIssuePrefix(
+      report,
+      'ASSET-PLACEHOLDER',
+      'assets.placeholder:audio-loop.authorship',
+    );
     expectStructuredIssues(report);
+  });
+
+  it('ships the complete AI-generated T0 art and first-build audio packs', () => {
+    const assetsDir = assetsDirForContent(productionContentPath);
+    const forms = readSource(assetsDir, 'forms.json').entries;
+    const cries = readSource(assetsDir, 'cries.json').entries;
+    const audio = readSource(assetsDir, 'audio.json').entries;
+    const all = sourceEntries(assetsDir);
+    const byId = new Map(all.map((entry) => [entry.id, entry]));
+
+    const ui = readSource(assetsDir, 'ui.json').entries;
+    const env = readSource(assetsDir, 'env.json').entries;
+    const sprites = readSource(assetsDir, 'art.json').entries.filter(
+      (entry: any) => entry.id.startsWith('sprite:'),
+    );
+    expect(ui).toHaveLength(50);
+    expect(env).toHaveLength(4);
+    expect(sprites).toHaveLength(2);
+    for (const entry of [...ui, ...env, ...sprites]) {
+      expect(entry.placeholder, entry.id).toBe(false);
+      expect(entry.authorship, entry.id).toBe('ai-generated');
+    }
+
+    const firstBuildCues = audio.filter((entry: any) =>
+      /^(music|stinger|sfx):/.test(entry.id),
+    );
+    expect(firstBuildCues).toHaveLength(23);
+    for (const entry of firstBuildCues) {
+      expect(entry.placeholder, entry.id).toBe(false);
+      expect(entry.authorship, entry.id).toBe('ai-generated');
+    }
+    expect(
+      audio.filter((entry: any) => entry.id.startsWith('ambience:')),
+    ).toHaveLength(2);
+
+    const battleForms = forms.filter((entry: any) => entry.id.startsWith('battle:'));
+    expect(battleForms).toHaveLength(86);
+    const variantPrefixes = [
+      'battle-animated:',
+      'battle-back:',
+      'battle-shiny:',
+      'battle-back-shiny:',
+    ];
+    for (const prefix of variantPrefixes) {
+      expect(forms.filter((entry: any) => entry.id.startsWith(prefix))).toHaveLength(86);
+      for (const entry of forms.filter((candidate: any) =>
+        candidate.id.startsWith(prefix),
+      )) {
+        expect(entry.placeholder, entry.id).toBe(false);
+        expect(entry.authorship, entry.id).toBe('human');
+      }
+    }
+
+    const fallbackCries = cries.filter((entry: any) =>
+      entry.id.startsWith('cry-fallback:'),
+    );
+    expect(fallbackCries).toHaveLength(86);
+    for (const battle of battleForms) {
+      const formKey = battle.id.slice('battle:'.length);
+      const primary = byId.get(`cry:${formKey}`);
+      expect(primary, formKey).toBeDefined();
+      expect(primary!.fallback, formKey).toContain(`cry-fallback:${formKey}`);
+      const fallback = byId.get(`cry-fallback:${formKey}`);
+      expect(fallback, formKey).toBeDefined();
+      expect(fallback!.placeholder, formKey).toBe(false);
+      expect(fallback!.authorship, formKey).toBe('ai-generated');
+      expect(fallback!.fallback, formKey).toContain('placeholder:audio-one-shot');
+    }
+
+    const remaining = all.filter(
+      (entry) => entry.placeholder && !entry.id.startsWith('placeholder:'),
+    );
+    expect(remaining.map((entry) => entry.id)).toEqual(['overworld:trumbeak']);
+    expect(
+      all
+        .filter((entry) => entry.id.startsWith('placeholder:'))
+        .map((entry) => entry.id)
+        .sort(),
+    ).toEqual([
+      'placeholder:art',
+      'placeholder:audio-loop',
+      'placeholder:audio-one-shot',
+    ]);
+    expect(all).toHaveLength(859);
+    expect(all.filter((entry) => entry.placeholder)).toHaveLength(4);
+    expect(all.filter((entry) => !entry.placeholder)).toHaveLength(855);
   });
 
   it('rejects audio loop semantics that disagree with the partition', () => {
@@ -425,6 +526,90 @@ describe('slice asset manifest', () => {
     expect(result.status).toBe(1);
     expectIssue(report, 'ASSET-DANGLING', 'assets.battle:missingno');
     expectIssue(report, 'ASSET-DANGLING', 'assets.cry:missingno');
+    expectStructuredIssues(report);
+  });
+
+  it('rejects battle-variant and cry-fallback slots for unknown forms', () => {
+    const contentDir = copyProductionContent();
+    const assetsDir = assetsDirForContent(contentDir);
+    editSource(assetsDir, 'forms.json', (value) => {
+      const entry = value.entries.find(
+        (candidate: any) => candidate.id === 'battle:pidgey',
+      );
+      value.entries.push({ ...entry, id: 'battle-back:missingno' });
+    });
+    editSource(assetsDir, 'cries.json', (value) => {
+      const entry = value.entries.find(
+        (candidate: any) => candidate.id === 'cry:pidgey',
+      );
+      value.entries.push({ ...entry, id: 'cry-fallback:missingno' });
+    });
+    const { result, report } = validate(contentDir);
+    expect(result.status).toBe(1);
+    expectIssue(report, 'ASSET-DANGLING', 'assets.battle-back:missingno');
+    expectIssue(report, 'ASSET-DANGLING', 'assets.cry-fallback:missingno');
+    expectStructuredIssues(report);
+  });
+
+  it('requires the T1 animated, back, shiny, and shiny-back battle slots for each slice form', () => {
+    for (const variant of [
+      'battle-animated',
+      'battle-back',
+      'battle-shiny',
+      'battle-back-shiny',
+    ]) {
+      const contentDir = copyProductionContent();
+      editSource(assetsDirForContent(contentDir), 'forms.json', (value) => {
+        const entryId = `${variant}:pidgey`;
+        const index = value.entries.findIndex((entry: any) => entry.id === entryId);
+        expect(index, entryId).toBeGreaterThanOrEqual(0);
+        value.entries.splice(index, 1);
+      });
+      const { result, report } = validate(contentDir);
+      expect(result.status).toBe(1);
+      expectIssue(report, 'ASSET-MISSING', `assets.${variant}:pidgey`);
+      expectStructuredIssues(report);
+    }
+  });
+
+  it('falls T1 battle variants back to the static battle sprite', () => {
+    const forms = readSource(assetsDirForContent(productionContentPath), 'forms.json').entries;
+    const byId = new Map<string, any>(forms.map((entry: any) => [entry.id, entry]));
+    expect(byId.get('battle-animated:pidgey')?.fallback).toEqual([
+      'battle:pidgey',
+      'placeholder:art',
+    ]);
+    expect(byId.get('battle-back:pidgey')?.fallback).toEqual([
+      'battle:pidgey',
+      'placeholder:art',
+    ]);
+    expect(byId.get('battle-shiny:pidgey')?.fallback).toEqual([
+      'battle:pidgey',
+      'placeholder:art',
+    ]);
+    expect(byId.get('battle-back-shiny:pidgey')?.fallback).toEqual([
+      'battle-back:pidgey',
+      'battle:pidgey',
+      'placeholder:art',
+    ]);
+    for (const entry of forms.filter((candidate: any) =>
+      candidate.id.startsWith('battle-animated:'),
+    )) {
+      expect(entry.format, entry.id).toBe('gif');
+    }
+  });
+
+  it('requires a synthesized cry fallback for each slice form', () => {
+    const contentDir = copyProductionContent();
+    editSource(assetsDirForContent(contentDir), 'cries.json', (value) => {
+      const entryId = 'cry-fallback:pidgey';
+      const index = value.entries.findIndex((entry: any) => entry.id === entryId);
+      expect(index, entryId).toBeGreaterThanOrEqual(0);
+      value.entries.splice(index, 1);
+    });
+    const { result, report } = validate(contentDir);
+    expect(result.status).toBe(1);
+    expectIssue(report, 'ASSET-MISSING', 'assets.cry-fallback:pidgey');
     expectStructuredIssues(report);
   });
 
