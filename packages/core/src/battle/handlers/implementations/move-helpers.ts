@@ -1,7 +1,34 @@
+import type { MoveRecord } from '../../../content';
 import type { BattleHandlerContext } from '../context';
 import type { BattleSideId } from '../../types';
 
 export const FAIL_MESSAGE = 'But it failed!';
+
+/**
+ * Whether the active move makes contact with its target. `modifiers.contact`
+ * carries ability and item changes (Long Reach, Protective Pads are also read
+ * from the combatant so callers that predate modifiers keep working).
+ */
+export function moveMakesContact(
+  source: { readonly heldItemId: string | null },
+  move: MoveRecord | undefined,
+  modifiers?: { readonly contact: boolean },
+): boolean {
+  if (move === undefined) return false;
+  if (modifiers === undefined) {
+    if (!move.flags.includes('contact')) return false;
+  } else if (!modifiers.contact) {
+    return false;
+  }
+  if (source.heldItemId === 'protective-pads') return false;
+  if (
+    source.heldItemId === 'punching-glove' &&
+    move.flags.includes('punch')
+  ) {
+    return false;
+  }
+  return true;
+}
 
 /** Emits the canonical failed-move event for the current move. */
 export function failMove(
