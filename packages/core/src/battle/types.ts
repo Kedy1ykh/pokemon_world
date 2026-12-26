@@ -174,6 +174,8 @@ export interface Combatant {
   hurtThisTurn: boolean;
   /** True once this combatant's stat stages increased during the current turn. */
   statsRaisedThisTurn: boolean;
+  /** True once this combatant's stat stages decreased during the current turn. */
+  statsLoweredThisTurn: boolean;
   /** True during the turn this combatant switched in. */
   newlySwitched: boolean;
   /** Last opposing damaging move that hit this combatant this turn. */
