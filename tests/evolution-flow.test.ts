@@ -86,6 +86,17 @@ function run(state: AppState, command: AppCommand): CommandOutcome {
   });
 }
 
+function runWith(
+  state: AppState,
+  command: AppCommand,
+  game: GameContent,
+): CommandOutcome {
+  return handleAppCommand(state, command, {
+    game,
+    world: world.catalog,
+  });
+}
+
 describe('evolution confirmation and queue', () => {
   it('confirms the target, plays the three beats, and commits only at the reveal', () => {
     let state = evolving();
@@ -294,6 +305,196 @@ describe('evolution confirmation and queue', () => {
     expect(state.evolution?.scene).toBeNull();
     state = run(state, { type: 'evolution.cancel' }).state;
     expect(state.evolution).toBeNull();
+  });
+});
+
+describe('field evolution actions', () => {
+  function itemGame(): GameContent {
+    const base = testGameContent({
+      evolutionOutcomes: [
+        {
+          id: 'evo-item-a-b',
+          sourceFormKey: 'species-a',
+          targetFormKey: 'species-b',
+          method: 'use-item',
+          conditions: [],
+          itemUse: { itemId: 'fire-stone', consumed: true },
+          cancellable: true,
+          designText: 'use a Fire Stone',
+        },
+      ],
+    });
+    return {
+      save: {
+        ...base.save,
+        itemIds: [...base.save.itemIds, 'fire-stone'],
+      },
+      progression: base.progression,
+    };
+  }
+
+  function openParty(state: AppState): AppState {
+    return {
+      ...state,
+      menuStack: ['party'],
+      screen: 'party',
+    };
+  }
+
+  it('starts a cancelable item evolution offer without consuming the item yet', () => {
+    const game = itemGame();
+    const member = gameInstance(game, {
+      id: 'member',
+      speciesId: 'species-a',
+      level: 6,
+    });
+    const snapshot = gameSnapshot({
+      party: [member],
+      bag: {
+        items: [{ itemId: 'fire-stone', quantity: 1 }],
+        keyItems: [],
+        tms: [],
+      },
+    });
+    const before = openParty(overworld({ save: snapshot }));
+    const started = runWith(
+      before,
+      { type: 'item.use', itemId: 'fire-stone', instanceId: 'member' },
+      game,
+    );
+    expect(started.state.evolution?.offers[0]?.options[0]).toMatchObject({
+      outcomeId: 'evo-item-a-b',
+      targetFormKey: 'species-b',
+    });
+    expect(started.state.save).toBe(before.save);
+    expect(started.state.save?.bag.items).toEqual([
+      { itemId: 'fire-stone', quantity: 1 },
+    ]);
+
+    const cancelled = runWith(
+      started.state,
+      { type: 'evolution.cancel' },
+      game,
+    );
+    expect(cancelled.state.evolution).toBeNull();
+    expect(cancelled.state.save).toBe(before.save);
+  });
+
+  it('refuses an evolution item use when the target cannot evolve with it', () => {
+    const game = itemGame();
+    const member = gameInstance(game, {
+      id: 'member',
+      speciesId: 'species-c',
+      level: 6,
+    });
+    const snapshot = gameSnapshot({
+      party: [member],
+      bag: {
+        items: [{ itemId: 'fire-stone', quantity: 1 }],
+        keyItems: [],
+        tms: [],
+      },
+    });
+    const before = openParty(overworld({ save: snapshot }));
+    const refused = runWith(
+      before,
+      { type: 'item.use', itemId: 'fire-stone', instanceId: 'member' },
+      game,
+    );
+    expect(refused.state.evolution).toBeNull();
+    expect(refused.state.save).toBe(before.save);
+  });
+
+  it('offers the level-100 summary Evolve action and refuses it below the cap', () => {
+    const ready = gameInstance(content, {
+      id: 'member',
+      speciesId: 'species-a',
+      level: 100,
+    });
+    const readyState = openParty(
+      overworld({ save: gameSnapshot({ party: [ready] }) }),
+    );
+    const offered = run(readyState, {
+      type: 'evolution.request',
+      instanceId: 'member',
+    });
+    expect(offered.state.evolution?.offers[0]?.instanceId).toBe('member');
+    expect(offered.state.evolution?.offers[0]?.options.length).toBeGreaterThan(0);
+
+    const below = gameInstance(content, {
+      id: 'member',
+      speciesId: 'species-a',
+      level: 99,
+    });
+    const belowState = openParty(
+      overworld({ save: gameSnapshot({ party: [below] }) }),
+    );
+    expect(
+      run(belowState, { type: 'evolution.request', instanceId: 'member' }).state
+        .evolution,
+    ).toBeNull();
+  });
+
+  it('does not start field evolutions while a battle blocks the menus', () => {
+    const member = gameInstance(content, {
+      id: 'member',
+      speciesId: 'species-a',
+      level: 100,
+    });
+    const snapshot = gameSnapshot({
+      party: [member],
+      bag: {
+        items: [{ itemId: 'fire-stone', quantity: 1 }],
+        keyItems: [],
+        tms: [],
+      },
+    });
+    const blocked = openParty(
+      overworld({ save: snapshot, blockers: ['battle'] }),
+    );
+    expect(
+      run(blocked, { type: 'evolution.request', instanceId: 'member' }).state
+        .evolution,
+    ).toBeNull();
+    expect(
+      run(blocked, {
+        type: 'item.use',
+        itemId: 'fire-stone',
+        instanceId: 'member',
+      }).state.evolution,
+    ).toBeNull();
+  });
+
+  it('counts overworld steps for a member with a steps-gated evolution', () => {
+    const game = testGameContent({
+      evolutionOutcomes: [
+        {
+          id: 'evo-steps-a-b',
+          sourceFormKey: 'species-a',
+          targetFormKey: 'species-b',
+          method: 'level-up',
+          conditions: [{ kind: 'steps', minimum: 2, inParty: true }],
+          cancellable: true,
+          designText: 'level up after two steps in the party',
+        },
+      ],
+    });
+    const member = gameInstance(game, {
+      id: 'member',
+      speciesId: 'species-a',
+      level: 6,
+    });
+    const before = overworld({
+      save: gameSnapshot({ party: [member] }),
+    });
+    const stepped = runWith(
+      before,
+      { type: 'world.step', direction: 'down' },
+      game,
+    );
+    expect(
+      stepped.state.save?.party.instances[0]?.evolutionCounters.partySteps,
+    ).toBe(1);
   });
 });
 

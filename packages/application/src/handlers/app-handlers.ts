@@ -6,6 +6,8 @@ import {
   appendMessageLog,
   applyQuestEffects,
   buyShopItem,
+  computeItemEvolutionOffers,
+  computeSummaryEvolutionOffers,
   defeatVisibleSpawn,
   enteredInteractionObject,
   exploreAroundTile,
@@ -16,6 +18,7 @@ import {
   discoverQuestInSnapshot,
   findInstance,
   findInstanceLocation,
+  fieldItemEffect,
   forgetMove,
   giveHeldItem,
   interactionLabel,
@@ -37,6 +40,7 @@ import {
   touchSaveSnapshot,
   tossBagItem,
   useItemOnParty,
+  useMoveReminder,
   validatePlayerName,
   visibleSpawnAtTile,
   visibleUniqueSpawnAtTile,
@@ -63,6 +67,7 @@ import { buildProgressBeats } from '../battle/presentation';
 import type { SaveWriteFailureReason } from '../ports';
 import { updateDeviceAudio } from '../device-settings';
 import { acquireUniqueInSnapshot } from '../gameplay/unique-acquire';
+import { currentEvolutionContext } from '../gameplay/evolution-context';
 import type { QuestCatalog } from '../quests/catalog';
 import {
   appMessage,
@@ -243,6 +248,57 @@ function startEvolution(
     },
     blockers: withScriptedBlocker(state),
   };
+}
+
+/** Start an evolution from a field action: the full-screen flow owns the screen. */
+function startEvolutionFromMenu(
+  state: AppState,
+  offers: readonly EvolutionOffer[],
+): AppState {
+  return startEvolution(
+    {
+      ...state,
+      menuStack: [],
+      screen: state.phase === 'overworld' ? 'overworld' : state.screen,
+      menuReturnFocus: null,
+      service: null,
+      error: null,
+      notice: null,
+    },
+    offers,
+  );
+}
+
+/**
+ * Count one overworld step for party members that have a steps-gated
+ * evolution outcome. Other members keep the untouched snapshot identity.
+ */
+function withPartyStep(
+  save: SaveSnapshot,
+  game: GameContent | undefined,
+): SaveSnapshot {
+  if (game === undefined) return save;
+  const trackedForms = new Set(
+    game.progression.evolutionOutcomes
+      .filter((outcome) =>
+        outcome.conditions.some((condition) => condition.kind === 'steps'),
+      )
+      .map((outcome) => outcome.sourceFormKey),
+  );
+  if (trackedForms.size === 0) return save;
+  let changed = false;
+  const instances = save.party.instances.map((instance) => {
+    if (!trackedForms.has(instance.formKey)) return instance;
+    changed = true;
+    return {
+      ...instance,
+      evolutionCounters: {
+        ...instance.evolutionCounters,
+        partySteps: instance.evolutionCounters.partySteps + 1,
+      },
+    };
+  });
+  return changed ? replaceSaveBody(save, { party: { instances } }) : save;
 }
 
 /**
@@ -1247,9 +1303,11 @@ export function handleAppCommand(
         };
       }
       if (step.transition !== null) {
+        const transitionSave = withPartyStep(state.save, context.game);
         return {
           state: {
             ...state,
+            save: transitionSave,
             world: {
               ...state.world,
               player: step.player,
@@ -1264,7 +1322,7 @@ export function handleAppCommand(
       }
       const anchorId = positionAnchorId(step.player.tileX, step.player.tileY);
       const location = worldLocation(state.world, anchorId);
-      const save = replaceSaveBody(state.save, {
+      const moved = replaceSaveBody(state.save, {
         location,
         world: exploreAroundTile(
           state.save.world,
@@ -1273,6 +1331,7 @@ export function handleAppCommand(
           step.player.tileY,
         ),
       });
+      const save = withPartyStep(moved, context.game);
       const entered = enteredInteractionObject(
         state.world.map,
         step.player.tileX,
@@ -1547,9 +1606,28 @@ export function handleAppCommand(
       if (context.game === undefined) {
         return menuFailure(state, 'error.menu-unavailable');
       }
+      if (fieldItemEffect(command.itemId)?.kind === 'evolution') {
+        const offers = computeItemEvolutionOffers({
+          snapshot: state.save!,
+          itemId: command.itemId,
+          instanceId: command.instanceId,
+          content: context.game,
+          context: currentEvolutionContext(state, context.world),
+        });
+        if (offers.length === 0) {
+          return menuFailure(state, 'error.item-use-failed');
+        }
+        return {
+          state: startEvolutionFromMenu(state, offers),
+          effects: [],
+        };
+      }
       const target = {
         instanceId: command.instanceId,
         ...(command.moveId === undefined ? {} : { moveId: command.moveId }),
+        ...(command.forgetMoveId === undefined
+          ? {}
+          : { forgetMoveId: command.forgetMoveId }),
         ...(command.formKey === undefined ? {} : { formKey: command.formKey }),
       };
       let result: ReturnType<typeof useItemOnParty>;
@@ -1564,6 +1642,7 @@ export function handleAppCommand(
         return menuFailure(state, 'error.item-use-failed');
       }
       if (!result.ok) return menuFailure(state, 'error.item-use-failed');
+      const effect = fieldItemEffect(command.itemId);
       const before = findInstance(state.save!, command.instanceId);
       const after = findInstance(result.snapshot, command.instanceId);
       const notice =
@@ -1571,7 +1650,9 @@ export function handleAppCommand(
         after !== null &&
         before.formKey !== after.formKey
           ? 'notice.form-changed'
-          : 'notice.item-used';
+          : effect?.kind === 'teach-move'
+            ? 'notice.move-learned'
+            : 'notice.item-used';
       return {
         state: withMenuSnapshot(state, result.snapshot, notice),
         effects: [],
@@ -1599,7 +1680,7 @@ export function handleAppCommand(
       if (!menuActionGuard(state)) return IDLE(state);
       const result = tossBagItem(
         state.save!,
-        'items',
+        command.pocket ?? 'items',
         command.itemId,
         command.quantity,
       );
@@ -1623,6 +1704,32 @@ export function handleAppCommand(
       if (!replaced.ok) return menuFailure(state, 'error.move-forget-failed');
       return {
         state: withMenuSnapshot(state, replaced.snapshot, 'notice.move-forgotten'),
+        effects: [],
+      };
+    }
+    case 'move.reminder': {
+      if (
+        !menuActionGuard(state) ||
+        state.service?.kind !== 'healing' ||
+        context.game === undefined
+      ) {
+        return IDLE(state);
+      }
+      const target = {
+        instanceId: command.instanceId,
+        moveId: command.moveId,
+        ...(command.forgetMoveId === undefined
+          ? {}
+          : { forgetMoveId: command.forgetMoveId }),
+      };
+      const result = useMoveReminder(
+        state.save!,
+        target,
+        context.game.progression,
+      );
+      if (!result.ok) return menuFailure(state, 'error.move-learn-failed');
+      return {
+        state: withMenuSnapshot(state, result.snapshot, 'notice.move-learned'),
         effects: [],
       };
     }
@@ -2779,6 +2886,25 @@ export function handleAppCommand(
       }
       return {
         state: maybeStartEvolution({ ...state, progressBox: null }),
+        effects: [],
+      };
+    }
+    case 'evolution.request': {
+      if (
+        !menuActionGuard(state) ||
+        state.evolution !== null ||
+        context.game === undefined
+      ) {
+        return IDLE(state);
+      }
+      const offer = computeSummaryEvolutionOffers({
+        snapshot: state.save!,
+        content: context.game,
+        context: currentEvolutionContext(state, context.world),
+      }).find((candidate) => candidate.instanceId === command.instanceId);
+      if (offer === undefined) return IDLE(state);
+      return {
+        state: startEvolutionFromMenu(state, [offer]),
         effects: [],
       };
     }

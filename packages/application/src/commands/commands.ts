@@ -1,5 +1,6 @@
 import type {
   AcquiredSummary,
+  BagPocketId,
   BattleKind,
   BattleState,
   Effect,
@@ -105,6 +106,8 @@ export type AppCommand =
       readonly itemId: string;
       readonly instanceId: string;
       readonly moveId?: string;
+      /** The known move replaced when a TM target already has four moves. */
+      readonly forgetMoveId?: string;
       /** Target form for a reusable form-change item. */
       readonly formKey?: string;
     }
@@ -121,6 +124,16 @@ export type AppCommand =
       readonly type: 'item.toss';
       readonly itemId: string;
       readonly quantity: number;
+      /** The Bag pocket to toss from; defaults to the items pocket. */
+      readonly pocket?: BagPocketId;
+    }
+  /** Teach one non-machine current-form move at an open healing point. */
+  | {
+      readonly type: 'move.reminder';
+      readonly instanceId: string;
+      readonly moveId: string;
+      /** The known move replaced when the target already has four moves. */
+      readonly forgetMoveId?: string;
     }
   /** Direct forget move from the Party summary. */
   | {
@@ -191,6 +204,8 @@ export type AppCommand =
   | { readonly type: 'evolution.cancel' }
   /** Select one eligible evolution branch in the confirmation modal. */
   | { readonly type: 'evolution.select'; readonly outcomeId: string }
+  /** Start the level-100 Party/summary Evolve action for one member. */
+  | { readonly type: 'evolution.request'; readonly instanceId: string }
   /** Confirm/click/auto-advance the current evolution scene beat. */
   | { readonly type: 'evolution.advance' }
   /** Esc/Back: skip the evolution scene to the end (still reveals + commits). */

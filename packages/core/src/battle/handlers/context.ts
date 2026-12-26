@@ -200,7 +200,12 @@ export interface BattleHandlerContext {
   /** Ends a multi-turn move lock early. */
   clearMoveLock(): void;
   /** Runs the secondary-effect gates and rolls `chance` percent. */
-  trySecondary(chance: number): boolean;
+  trySecondary(
+    chance: number,
+    options?: { selfTargeted?: boolean },
+  ): boolean;
+  /** Effective priority for a side's move, including all modifiers. */
+  movePriority(side: BattleSideId, moveId: string): number;
   /**
    * Resolves a delayed move hit as if sourced by a specific combatant,
    * without PP, move-use narration, accuracy, or immunity checks.
@@ -222,8 +227,8 @@ export interface BattleHandlerContext {
   grounded(side: BattleSideId): boolean;
   /**
    * Rolls the current move's accuracy again through the engine's normal
-   * accuracy pipeline. Multi-accuracy moves (Population Bomb) use it for
-   * every hit after the first.
+   * accuracy pipeline. Multi-accuracy moves (Triple Kick, Triple Axel,
+   * Population Bomb) use it for every hit after the first.
    */
   rollAccuracy(): boolean;
   /**

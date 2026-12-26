@@ -70,6 +70,8 @@ export interface VolatileCondition {
   id: string;
   /** Move handler that owns persistent hook behavior for this condition. */
   handlerId?: string;
+  /** Handler family that owns the condition; defaults to a move handler. */
+  handlerKind?: HandlerKind;
   turnsRemaining?: number;
   /** Small numeric payload (substitute HP, toxic counter, ...). */
   data?: number;
@@ -172,6 +174,12 @@ export interface Combatant {
   lastMoveId: string | null;
   /** True once this combatant took damage during the current turn. */
   hurtThisTurn: boolean;
+  /** Recoil damage this combatant took during the battle. */
+  recoilDamageTaken?: number;
+  /** Largest single move hit this combatant took during the battle. */
+  maxHitTaken?: number;
+  /** Critical hits this combatant landed during the battle. */
+  criticalHitsLanded?: number;
   /** True once this combatant's stat stages increased during the current turn. */
   statsRaisedThisTurn: boolean;
   /** True once this combatant's stat stages decreased during the current turn. */
@@ -249,6 +257,8 @@ export interface BattleFieldState {
   fieldEffects: BattleFieldEffect[];
   /** Remaining turns of Trick Room; 0 when inactive. */
   trickRoomTurns: number;
+  /** Remaining turns of Wonder Room; 0 when inactive. */
+  wonderRoomTurns: number;
   /** Remaining turns of Gravity; 0 when inactive. */
   gravityTurns: number;
 }

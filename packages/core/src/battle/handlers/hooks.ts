@@ -549,6 +549,8 @@ export interface ModifySecondaryChanceHookEvent extends MoveHookBase {
 export interface BlockSecondaryHookEvent extends MoveHookBase {
   readonly hook: 'block-secondary';
   readonly flags: MoveExecutionFlags;
+  /** The secondary effect targets the move's user, not the opponent. */
+  readonly selfTargeted: boolean;
   blocked: boolean;
 }
 

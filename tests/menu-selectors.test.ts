@@ -4,6 +4,7 @@ import {
   selectBagView,
   selectPauseAvailability,
   selectPauseEntries,
+  selectPartyView,
   selectSaveAvailability,
   selectSaveScreen,
   selectStorageView,
@@ -164,13 +165,13 @@ describe('pause and save availability', () => {
 });
 
 describe('Bag view model', () => {
-  it('splits the items pocket into content-driven medicine, balls, and items and hides TMs', () => {
+  it('splits the Bag into content-driven medicine, balls, items, TMs, and key items', () => {
     const view = selectBagView(overworldState(), menu)!;
-    expect(view.tmsHidden).toBe(true);
     expect(view.categories.map((category) => category.id)).toEqual([
       'medicine',
       'balls',
       'items',
+      'tms',
       'key-items',
     ]);
     const categoryOf = (itemId: string) =>
@@ -182,6 +183,7 @@ describe('Bag view model', () => {
     expect(categoryOf('x-attack')).toBe('items');
     expect(categoryOf('leftovers')).toBe('items');
     expect(categoryOf('pokedex')).toBe('key-items');
+    expect(categoryOf('tm-test')).toBe('tms');
     const key = view.categories
       .flatMap((category) => category.items)
       .find((item) => item.itemId === 'pokedex')!;
@@ -195,6 +197,58 @@ describe('Bag view model', () => {
     expect(attack.canUse).toBe(false);
     expect(attack.useReason).toBe('no-field-use');
     expect(attack.canToss).toBe(true);
+  });
+
+  it('routes evolution items to the items pocket as usable and keeps Everstone inert', () => {
+    const view = selectBagView(
+      overworldState(
+        {},
+        snapshot({
+          bag: {
+            items: [
+              { itemId: 'fire-stone', quantity: 1 },
+              { itemId: 'everstone', quantity: 1 },
+            ],
+            keyItems: [],
+            tms: [],
+          },
+        }),
+      ),
+      menu,
+    )!;
+    const items = view.categories.find((category) => category.id === 'items')!;
+    const fire = items.items.find((item) => item.itemId === 'fire-stone')!;
+    expect(fire.canUse).toBe(true);
+    expect(fire.useReason).toBeNull();
+    expect(fire.canGive).toBe(false);
+    const everstone = items.items.find((item) => item.itemId === 'everstone')!;
+    expect(everstone.canUse).toBe(false);
+    expect(everstone.useReason).toBe('no-field-use');
+  });
+});
+
+describe('Party view model', () => {
+  it('exposes the summary Evolve action only for a level-100 eligible member', () => {
+    const ready = gameInstance(game, {
+      id: 'ready',
+      speciesId: 'species-a',
+      level: 100,
+    });
+    const below = gameInstance(game, {
+      id: 'below',
+      speciesId: 'species-a',
+      level: 99,
+    });
+    const view = selectPartyView(
+      overworldState(
+        {},
+        snapshot({ party: [ready, below], boxes: [] }),
+      ),
+      game,
+      menu,
+    )!;
+    expect(view.slots[0]!.canEvolve).toBe(true);
+    expect(view.slots[1]!.canEvolve).toBe(false);
   });
 });
 
