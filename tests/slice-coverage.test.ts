@@ -898,7 +898,7 @@ describe('production slice configuration and coverage', () => {
     );
   });
 
-  it('blocks a slice-reachable battle-use item with no handler or implementation', () => {
+  it('blocks a slice-reachable battle-use item declared M2 despite its implementation', () => {
     const contentDir = copyProductionContent();
     editJson(path.join(contentDir, 'design/slice.json'), (value) => {
       value.starterKitItemIds.push('hyper-potion');
@@ -915,10 +915,16 @@ describe('production slice configuration and coverage', () => {
       entryId: 'hyper-potion',
       handlerId: 'hyper-potion',
     });
-    expect(coverage.coverage.handlers.item.undeclared).toContain(
+    expect(coverage.coverage.handlers.item.undeclared).not.toContain(
       'hyper-potion',
     );
-    expect(coverage.coverage.handlers.item.unimplemented).toContain(
+    expect(coverage.coverage.handlers.item.unimplemented).not.toContain(
+      'hyper-potion',
+    );
+    expect(coverage.coverage.handlers.item.declaredM2).toContain(
+      'hyper-potion',
+    );
+    expect(coverage.coverage.handlers.item.implemented).toContain(
       'hyper-potion',
     );
 
@@ -931,10 +937,19 @@ describe('production slice configuration and coverage', () => {
       '--m1-gate',
     ]);
     expect(gate.status).toBe(1);
+    const gateReport = JSON.parse(gate.stdout);
     expectIssue(
-      JSON.parse(gate.stdout),
-      'SLICE-HANDLER-UNDECLARED',
+      gateReport,
+      'SLICE-HANDLER-MILESTONE',
       'slice.handler.item.hyper-potion',
     );
+    expect(
+      gateReport.issues
+        .filter(
+          (issue: any) =>
+            issue.location === 'slice.handler.item.hyper-potion',
+        )
+        .map((issue: any) => issue.code),
+    ).toEqual(['SLICE-HANDLER-MILESTONE']);
   });
 });

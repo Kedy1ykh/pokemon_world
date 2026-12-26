@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
+  ABILITY_HANDLER_IMPLEMENTATIONS,
   BATTLE_ABILITY_HANDLERS,
+  BATTLE_HANDLER_REGISTRY,
   createBattle,
   resolveTurn,
   transcriptMessages,
@@ -36,8 +38,11 @@ import {
   throwingRng,
 } from './support/battle-fixtures';
 
+const RUNTIME_ABILITY_HANDLERS = BATTLE_HANDLER_REGISTRY.list().filter(
+  (handler) => handler.kind === 'ability',
+);
 const ABILITY_HANDLER_IDS: ReadonlySet<string> = new Set(
-  BATTLE_ABILITY_HANDLERS.map((handler) => handler.handlerId),
+  ABILITY_HANDLER_IMPLEMENTATIONS,
 );
 
 interface SetupArgs {
@@ -104,7 +109,7 @@ function setup(args: SetupArgs): { content: BattleContent; init: BattleInit } {
     ],
     forms: [...STANDARD_FORMS, ...player.forms, ...opponent.forms],
     handlers: [
-      ...BATTLE_ABILITY_HANDLERS,
+      ...RUNTIME_ABILITY_HANDLERS,
       ...(args.handlers ?? []),
     ],
   });
@@ -188,12 +193,24 @@ function hasStatus(
 }
 
 describe('ability handler registration', () => {
-  it('registers an implementation for every slice ability handler id', () => {
+  it('registers the completed 281 ability handler ids in both registries', () => {
+    expect(ABILITY_HANDLER_IDS.size).toBe(281);
+    expect(
+      new Set(RUNTIME_ABILITY_HANDLERS.map((handler) => handler.handlerId)),
+    ).toEqual(ABILITY_HANDLER_IDS);
     for (const handlerId of ABILITY_HANDLER_IDS) {
       expect(handlerId).toMatch(/^[a-z][a-z0-9-]*$/);
+      expect(
+        BATTLE_HANDLER_REGISTRY.has('ability', handlerId),
+        handlerId,
+      ).toBe(true);
+    }
+    for (const handler of BATTLE_ABILITY_HANDLERS) {
+      expect(ABILITY_HANDLER_IDS.has(handler.handlerId), handler.handlerId).toBe(
+        true,
+      );
     }
     expect(ABILITY_HANDLER_IDS.has('attract')).toBe(false);
-    expect(ABILITY_HANDLER_IDS.size).toBe(68);
   });
 });
 

@@ -470,24 +470,27 @@ describe('full-roster declarative behavior table', () => {
 
 describe('negative handler behavior for the declarative table', () => {
   it('reports an undeclared handler as missing and a declared handler as unimplemented', () => {
-    const unimplementedHandlerId = HANDLER_REGISTRY.handlerIds('move').find(
-      (handlerId) => !HANDLER_IMPLEMENTATION_REGISTRY.has('move', handlerId),
-    );
-    if (unimplementedHandlerId === undefined) {
-      throw new Error(
-        'Expected at least one declared but unimplemented move handler.',
-      );
+    const declaredHandlerId = HANDLER_REGISTRY.handlerIds('move')[0];
+    if (declaredHandlerId === undefined) {
+      throw new Error('Expected at least one declared move handler.');
     }
+    expect(
+      HANDLER_IMPLEMENTATION_REGISTRY.has('move', declaredHandlerId),
+    ).toBe(true);
     const missing = makeMove({
       id: 'roster-missing-handler',
       effect: { kind: 'bespoke', handlerId: 'roster-undeclared-handler' },
     });
     const unimplemented = makeMove({
       id: 'roster-unimplemented-handler',
-      effect: { kind: 'bespoke', handlerId: unimplementedHandlerId },
+      effect: { kind: 'bespoke', handlerId: declaredHandlerId },
     });
     const negativeContent = buildBattleContent({
       moves: [...STANDARD_MOVES, missing, unimplemented],
+      // An empty runtime registry makes a globally declared and implemented
+      // handler unimplemented for this fixture, without depending on a
+      // globally unimplemented production handler.
+      handlers: [],
     });
 
     const missingCreated = createBattle(
@@ -545,7 +548,7 @@ describe('negative handler behavior for the declarative table', () => {
       expect.objectContaining({
         code: 'BATTLE-HANDLER-UNIMPLEMENTED',
         handlerKind: 'move',
-        handlerId: unimplementedHandlerId,
+        handlerId: declaredHandlerId,
       }),
     );
     expect(

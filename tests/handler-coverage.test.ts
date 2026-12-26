@@ -308,21 +308,8 @@ function coverageReport(contentDir = productionContentPath) {
   return { result, report: JSON.parse(result.stdout) };
 }
 
-const UNDECLARED_BATTLE_USE_ITEMS = [
-  'elixir',
-  'ether',
-  'full-heal',
-  'full-restore',
-  'hyper-potion',
-  'max-elixir',
-  'max-ether',
-  'max-potion',
-  'max-revive',
-  'revive',
-];
-
 describe('production full-roster handler coverage report', () => {
-  it('reports the full in-scope handler set and exposes the 10 undeclared battle-use items', () => {
+  it('reports the completed in-scope handler set with no gaps', () => {
     const { result, report } = coverageReport();
     expect(result.status).toBe(0);
     expect(report).toMatchObject({
@@ -344,38 +331,35 @@ describe('production full-roster handler coverage report', () => {
           ballHandlers: 23,
           battleUseItems: 25,
           handlersInScope: 961,
-          handlersDeclared: 951,
-          handlersImplemented: 231,
-          handlersUndeclared: 10,
-          handlersUnimplemented: 730,
-          declaredUnimplemented: 720,
+          handlersDeclared: 961,
+          handlersImplemented: 961,
+          handlersUndeclared: 0,
+          handlersUnimplemented: 0,
+          declaredUnimplemented: 0,
         },
       },
     });
     const coverage = report.coverage;
-    expect(coverage.scopes['battle-use-item'].undeclared).toEqual(
-      UNDECLARED_BATTLE_USE_ITEMS,
-    );
-    expect(coverage.scopes['battle-use-item'].declared).toHaveLength(15);
-    expect(coverage.scopes['battle-use-item'].implemented).toHaveLength(15);
-    expect(coverage.scopes['battle-use-item'].unimplemented).toEqual(
-      UNDECLARED_BATTLE_USE_ITEMS,
-    );
+    expect(coverage.scopes['battle-use-item'].declared).toHaveLength(25);
+    expect(coverage.scopes['battle-use-item'].implemented).toHaveLength(25);
+    expect(coverage.scopes['battle-use-item'].undeclared).toEqual([]);
+    expect(coverage.scopes['battle-use-item'].unimplemented).toEqual([]);
     expect(coverage.scopes.move).toMatchObject({
       undeclared: [],
-      unimplemented: expect.any(Array),
+      unimplemented: [],
       implemented: expect.any(Array),
       declared: expect.any(Array),
     });
     expect(coverage.scopes.move.declared).toHaveLength(428);
-    expect(coverage.scopes.move.implemented).toHaveLength(122);
-    expect(coverage.scopes.move.unimplemented).toHaveLength(306);
+    expect(coverage.scopes.move.implemented).toHaveLength(428);
+    expect(coverage.scopes.move.unimplemented).toEqual([]);
     expect(coverage.scopes.ability.declared).toHaveLength(281);
-    expect(coverage.scopes.ability.implemented).toHaveLength(68);
-    expect(coverage.scopes.ability.unimplemented).toHaveLength(213);
+    expect(coverage.scopes.ability.implemented).toHaveLength(281);
+    expect(coverage.scopes.ability.unimplemented).toEqual([]);
     expect(coverage.scopes['held-item'].declared).toHaveLength(204);
-    expect(coverage.scopes['held-item'].implemented).toHaveLength(3);
-    expect(coverage.scopes['held-item'].unimplemented).toHaveLength(201);
+    expect(coverage.scopes['held-item'].implemented).toHaveLength(204);
+    expect(coverage.scopes['held-item'].unimplemented).toEqual([]);
+    expect(coverage.scopes.ball.declared).toHaveLength(23);
     expect(coverage.scopes.ball.implemented).toHaveLength(23);
     expect(coverage.scopes.ball.unimplemented).toEqual([]);
     expect(coverage.scopes.move.undeclared).toEqual([]);
@@ -447,9 +431,12 @@ describe('production full-roster handler coverage report', () => {
     expect(report.coverage.scopes.move.unimplemented).toContain('future-handler');
     expect(report.coverage.counts).toMatchObject({
       moveHandlers: 428,
-      handlersUndeclared: 11,
-      handlersDeclared: 950,
-      handlersUnimplemented: 730,
+      handlersInScope: 961,
+      handlersUndeclared: 1,
+      handlersDeclared: 960,
+      handlersImplemented: 960,
+      handlersUnimplemented: 1,
+      declaredUnimplemented: 0,
     });
   });
 });
@@ -471,15 +458,16 @@ describe('cumulative M2 gate mode', () => {
     );
   });
 
-  it('reports only the handler gaps without stage-label checks', () => {
+  it('passes the M2 gate with the completed handler contract and no stage-label checks', () => {
     const result = runCli('validate', [
       '--content-dir',
       productionContentPath,
       '--m2-gate',
     ]);
-    expect(result.status).toBe(1);
+    expect(result.status).toBe(0);
     const report = JSON.parse(result.stdout);
     expect(report.scope).toBe('production');
+    expect(report.issues).toEqual([]);
     expect(report.counts).toMatchObject({
       moves: 778,
       moveHandlers: 428,
@@ -490,62 +478,38 @@ describe('cumulative M2 gate mode', () => {
       ballHandlers: 23,
       battleUseItems: 25,
       handlersInScope: 961,
-      handlersDeclared: 951,
-      handlersImplemented: 231,
-      handlersUndeclared: 10,
-      handlersUnimplemented: 730,
-      declaredUnimplemented: 720,
+      handlersDeclared: 961,
+      handlersImplemented: 961,
+      handlersUndeclared: 0,
+      handlersUnimplemented: 0,
+      declaredUnimplemented: 0,
     });
     expect(report.handlerCoverage).toMatchObject({
       schemaVersion: 1,
       counts: {
         handlersInScope: 961,
-        handlersDeclared: 951,
-        handlersImplemented: 231,
-        handlersUndeclared: 10,
-        handlersUnimplemented: 730,
+        handlersDeclared: 961,
+        handlersImplemented: 961,
+        handlersUndeclared: 0,
+        handlersUnimplemented: 0,
+        declaredUnimplemented: 0,
       },
     });
-    expect(report.handlerCoverage.scopes['battle-use-item'].undeclared).toEqual(
-      UNDECLARED_BATTLE_USE_ITEMS,
-    );
+    expect(report.handlerCoverage.scopes['battle-use-item']).toMatchObject({
+      undeclared: [],
+      unimplemented: [],
+    });
     expect(report.handlerCoverage.declarativeMoves).toHaveLength(350);
     expect(
-      report.issues.filter((issue: any) => issue.code === 'M2-HANDLER-UNDECLARED'),
-    ).toHaveLength(10);
-    expect(
-      report.issues
-        .filter((issue: any) => issue.code === 'M2-HANDLER-UNDECLARED')
-        .map((issue: any) => issue.location)
-        .sort(),
-    ).toEqual(
-      UNDECLARED_BATTLE_USE_ITEMS.map((itemId) => `m2.handler.item.${itemId}`),
-    );
-    expect(
-      report.issues.filter(
-        (issue: any) => issue.code === 'M2-HANDLER-UNIMPLEMENTED',
+      report.issues.some((issue: any) =>
+        String(issue.code).startsWith('M2-HANDLER-'),
       ),
-    ).toHaveLength(730);
-    expect(report.issues).toContainEqual(
-      expect.objectContaining({
-        code: 'M2-HANDLER-UNIMPLEMENTED',
-        location: 'm2.handler.ability.aftermath',
-      }),
-    );
-    expect(report.issues).toContainEqual(
-      expect.objectContaining({
-        code: 'M2-HANDLER-UNIMPLEMENTED',
-        location: 'm2.handler.move.fire-spin',
-      }),
-    );
-    expect(report.issues).toHaveLength(740);
+    ).toBe(false);
     expect(
-      report.issues.every(
-        (issue: any) =>
-          issue.code === 'M2-HANDLER-UNIMPLEMENTED' ||
-          issue.code === 'M2-HANDLER-UNDECLARED',
+      report.issues.some((issue: any) =>
+        String(issue.code).startsWith('SLICE-HANDLER-'),
       ),
-    ).toBe(true);
+    ).toBe(false);
     expect(
       report.issues.some(
         (issue: any) => issue.code === 'M2-STARTER-SELECTION',
@@ -553,11 +517,6 @@ describe('cumulative M2 gate mode', () => {
     ).toBe(false);
     expect(
       report.issues.some((issue: any) => issue.code === 'ASSET-MISSING'),
-    ).toBe(false);
-    expect(
-      report.issues.some((issue: any) =>
-        String(issue.code).startsWith('SLICE-HANDLER-'),
-      ),
     ).toBe(false);
   });
 
