@@ -106,6 +106,8 @@ export interface ProductionReport extends ValidationReport {
   scope: 'production';
   counts: ProductionCounts;
   contentVersion?: string;
+  /** Present on a cumulative M2 gate report: the full derived handler scope. */
+  handlerCoverage?: HandlerCoverage;
 }
 
 export interface SliceCoverageReport extends ValidationReport {
@@ -124,6 +126,7 @@ export function productionReport(
   issues: readonly ValidationIssue[],
   counts: ProductionCounts,
   contentVersion?: string,
+  handlerCoverage?: HandlerCoverage,
 ): ProductionReport {
   const base = buildValidationReport(issues);
   const report: ProductionReport = {
@@ -133,6 +136,7 @@ export function productionReport(
     counts,
   };
   if (contentVersion !== undefined) report.contentVersion = contentVersion;
+  if (handlerCoverage !== undefined) report.handlerCoverage = handlerCoverage;
   return report;
 }
 

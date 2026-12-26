@@ -496,6 +496,20 @@ describe('cumulative M2 gate mode', () => {
       handlersUnimplemented: 730,
       declaredUnimplemented: 720,
     });
+    expect(report.handlerCoverage).toMatchObject({
+      schemaVersion: 1,
+      counts: {
+        handlersInScope: 961,
+        handlersDeclared: 951,
+        handlersImplemented: 231,
+        handlersUndeclared: 10,
+        handlersUnimplemented: 730,
+      },
+    });
+    expect(report.handlerCoverage.scopes['battle-use-item'].undeclared).toEqual(
+      UNDECLARED_BATTLE_USE_ITEMS,
+    );
+    expect(report.handlerCoverage.declarativeMoves).toHaveLength(350);
     expect(
       report.issues.filter((issue: any) => issue.code === 'M2-HANDLER-UNDECLARED'),
     ).toHaveLength(10);

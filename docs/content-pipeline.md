@@ -430,7 +430,8 @@ keeps the slice-root checks but replaces the M1 handler-staging rule with
 full in-scope handler completeness (`M2-HANDLER-UNDECLARED` and
 `M2-HANDLER-UNIMPLEMENTED`), replaces the 27-subset assertion with the
 full-pool selection requirement (`M2-STARTER-SELECTION`), and reports the same
-full-roster counts in its production report. `--m1-gate` and `--m2-gate` are
+full-roster counts in its production report, including the same
+`handlerCoverage` object shown by `pnpm coverage:handlers`. `--m1-gate` and `--m2-gate` are
 mutually exclusive (`GATE-MODE-CONFLICT`). The default `pnpm validate` remains
 on the M1 gate until M2-29.
 

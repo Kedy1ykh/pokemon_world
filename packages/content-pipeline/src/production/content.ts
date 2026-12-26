@@ -4903,14 +4903,22 @@ export async function runProductionValidation(
   options: ProductionContentOptions = {},
 ): Promise<ProductionReport> {
   const loaded = loadProductionContent(contentDirInput, options);
+  const handlerCoverage =
+    options.m2Gate === true ? (loaded.handlerCoverage ?? undefined) : undefined;
   if (loaded.issues.length > 0) {
-    return productionReport(loaded.issues, loaded.counts);
+    return productionReport(
+      loaded.issues,
+      loaded.counts,
+      undefined,
+      handlerCoverage,
+    );
   }
   const planned = planContentBundle(loaded.families, loaded.designForms);
   return productionReport(
     planned.issues,
     loaded.counts,
     planned.plan?.contentVersion,
+    handlerCoverage,
   );
 }
 
@@ -4959,12 +4967,24 @@ export async function runProductionContentBuild(
   options: ProductionContentOptions = {},
 ): Promise<ProductionReport> {
   const loaded = loadProductionContent(contentDirInput, options);
+  const handlerCoverage =
+    options.m2Gate === true ? (loaded.handlerCoverage ?? undefined) : undefined;
   if (loaded.issues.length > 0) {
-    return productionReport(loaded.issues, loaded.counts);
+    return productionReport(
+      loaded.issues,
+      loaded.counts,
+      undefined,
+      handlerCoverage,
+    );
   }
   const planned = planContentBundle(loaded.families, loaded.designForms);
   if (planned.issues.length > 0 || !planned.plan) {
-    return productionReport(planned.issues, loaded.counts);
+    return productionReport(
+      planned.issues,
+      loaded.counts,
+      undefined,
+      handlerCoverage,
+    );
   }
   const outDir = path.resolve(outDirInput);
   for (const [relativePath, content] of planned.plan.files) {
@@ -4987,5 +5007,10 @@ export async function runProductionContentBuild(
       await copyFile(path.join(assetsDir, 'files', assetFile), destination);
     }
   }
-  return productionReport([], loaded.counts, planned.plan.contentVersion);
+  return productionReport(
+    [],
+    loaded.counts,
+    planned.plan.contentVersion,
+    handlerCoverage,
+  );
 }
