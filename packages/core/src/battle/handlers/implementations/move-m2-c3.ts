@@ -391,7 +391,7 @@ export const BATTLE_MOVE_HANDLERS_M2_C3: readonly BattleHandlerImplementation[] 
         const dealt = ctx.applyDamage(
           event.side,
           Math.max(1, Math.floor(target.maxHp / divisor)),
-          { source: 'other', moveId: 'salt-cure' },
+          { source: 'other' },
         );
         if (dealt > 0) {
           ctx.message(`${ctx.name(target)} is hurt by Salt Cure!`);
@@ -447,11 +447,7 @@ export const BATTLE_MOVE_HANDLERS_M2_C3: readonly BattleHandlerImplementation[] 
         const dealt = ctx.applyDamage(
           event.side,
           ctx.partialTrapDamage(event.side, sourceSide),
-          {
-            source: 'move',
-            sourceSide,
-            moveId: 'sand-tomb',
-          },
+          { source: 'other', sourceSide },
         );
         if (dealt > 0) {
           ctx.message(`${ctx.name(target)} is hurt by Sand Tomb!`);
@@ -686,7 +682,7 @@ export const BATTLE_MOVE_HANDLERS_M2_C3: readonly BattleHandlerImplementation[] 
       'move-effect': (ctx) => {
         const targetSide = ctx.opponent(ctx.side);
         const target = ctx.active(targetSide);
-        ctx.applyDamage(targetSide, target.hp, {
+        ctx.applyDamage(targetSide, target.maxHp, {
           source: 'move',
           sourceSide: ctx.side,
           moveId: 'sheer-cold',
@@ -698,10 +694,8 @@ export const BATTLE_MOVE_HANDLERS_M2_C3: readonly BattleHandlerImplementation[] 
     kind: 'move',
     handlerId: 'shell-side-arm',
     hooks: {
-      'move-start': (_ctx, event) => {
+      'move-start': (ctx, event) => {
         event.flags.hasSecondary = true;
-      },
-      'move-effect': (ctx, event) => {
         const user = ctx.active(ctx.side);
         const target = ctx.active(event.targetSide);
         const atk = stageAdjustedStat(user, 'atk');
@@ -715,11 +709,15 @@ export const BATTLE_MOVE_HANDLERS_M2_C3: readonly BattleHandlerImplementation[] 
         const special = Math.floor(
           Math.floor(Math.floor((levelFactor * 90 * spa) / spd)) / 50,
         );
-        const choosePhysical =
+        if (
           physical > special ||
-          (physical === special && ctx.rng.nextInt(2) === 0);
-        if (choosePhysical) {
+          (physical === special && ctx.rng.nextInt(2) === 0)
+        ) {
           event.modifiers.category = 'physical';
+        }
+      },
+      'move-effect': (ctx, event) => {
+        if (event.modifiers.category === 'physical') {
           // The physical category makes Shell Side Arm a contact move. The
           // engine exposes contact only through the move record, so swap the
           // record's flags for the synchronous damage resolution and restore

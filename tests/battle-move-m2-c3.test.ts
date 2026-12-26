@@ -57,6 +57,7 @@ const ABILITY_RECORDS: readonly AbilityRecord[] = [
   makeAbility('sheer-force', 'Sheer Force', 'sheer-force'),
   makeAbility('skill-link', 'Skill Link', 'skill-link'),
   makeAbility('static', 'Static', 'static'),
+  makeAbility('damp', 'Damp', 'damp'),
 ];
 
 const CUSTOM_MONS: readonly {
@@ -69,6 +70,7 @@ const CUSTOM_MONS: readonly {
   makeMon({ id: 'test-sheer-force', types: ['normal'], abilityId: 'sheer-force' }),
   makeMon({ id: 'test-skill-link', types: ['normal'], abilityId: 'skill-link' }),
   makeMon({ id: 'test-static', types: ['normal'], abilityId: 'static' }),
+  makeMon({ id: 'test-damp', types: ['normal'], abilityId: 'damp' }),
   makeMon({
     id: 'test-physical-attacker',
     types: ['normal'],
@@ -1039,8 +1041,7 @@ describe('M2 move batch c3 — secondary status and residual effects', () => {
     expect(
       damageEvents(result, {
         side: 'opponent',
-        moveId: 'sand-tomb',
-        source: 'move',
+        source: 'other',
       }).some((event) => event.amount === Math.floor(targetMaxHp / 8)),
     ).toBe(true);
   });
@@ -1059,8 +1060,7 @@ describe('M2 move batch c3 — secondary status and residual effects', () => {
     expect(
       damageEvents(bandedResult, {
         side: 'opponent',
-        moveId: 'sand-tomb',
-        source: 'move',
+        source: 'other',
       }).some((event) => event.amount === Math.floor(targetMaxHp / 6)),
     ).toBe(true);
 
@@ -1102,7 +1102,6 @@ describe('M2 move batch c3 — secondary status and residual effects', () => {
       expect(
         damageEvents(result, {
           side: 'opponent',
-          moveId: 'salt-cure',
           source: 'other',
         }).some((event) => event.amount === Math.floor(maxHp / divisor)),
       ).toBe(true);
@@ -1245,6 +1244,21 @@ describe('M2 move batch c3 — recharge, two-turn, and self-KO moves', () => {
     expect(eventOf(missed.events, 'move-missed')).toBeDefined();
     expect(active(missed.state, 'player').fainted).toBe(true);
     expect(damageEvents(missed, { side: 'opponent' })).toHaveLength(0);
+  });
+
+  it('Damp prevents Self-Destruct and its user does not faint', () => {
+    const state = start(
+      singleBattle({
+        playerMoves: ['self-destruct'],
+        opponentSpecies: 'test-damp',
+        opponentMoves: ['test-swords-dance'],
+        opponentExtra: { abilityId: 'damp' },
+      }),
+    );
+    const result = attack(state, 'self-destruct', 'test-swords-dance');
+    expect(eventOf(result.events, 'move-failed')).toBeDefined();
+    expect(active(result.state, 'player').fainted).toBe(false);
+    expect(damageEvents(result, { side: 'opponent' })).toHaveLength(0);
   });
 
   it('Self-Destruct does not faint when sleep prevents the move', () => {
