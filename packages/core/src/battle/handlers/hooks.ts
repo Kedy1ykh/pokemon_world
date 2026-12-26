@@ -47,7 +47,9 @@ export const BATTLE_HOOK_NAMES = [
   'modify-secondary-chance',
   'block-secondary',
   'modify-field-duration',
+  'field-set',
   'check-grounded',
+  'check-entry-hazard',
   'faint',
   'ball-throw',
   'ball-catch',
@@ -383,6 +385,30 @@ export interface CheckGroundedHookEvent {
   grounded: boolean;
 }
 
+/**
+ * Entry-hazard immunity check before any entry hazard applies on switch-in.
+ * Heavy-Duty Boots is the canonical item; an ability or volatile may also
+ * claim immunity through this hook.
+ */
+export interface CheckEntryHazardHookEvent {
+  readonly hook: 'check-entry-hazard';
+  readonly side: BattleSideId;
+  readonly combatant: Combatant;
+  immune: boolean;
+}
+
+/**
+ * Notification that weather or terrain was set. Both sides receive it after
+ * the field state changes, so setters and non-setters alike can react (Grassy
+ * Seed and the other seeds use the terrain notification).
+ */
+export interface FieldSetHookEvent {
+  readonly hook: 'field-set';
+  readonly side: BattleSideId;
+  readonly field: 'weather' | 'terrain';
+  readonly id: string;
+}
+
 export interface FaintHookEvent {
   readonly hook: 'faint';
   readonly side: BattleSideId;
@@ -537,7 +563,9 @@ export type BattleHookEvent =
   | ModifySecondaryChanceHookEvent
   | BlockSecondaryHookEvent
   | ModifyFieldDurationHookEvent
+  | FieldSetHookEvent
   | CheckGroundedHookEvent
+  | CheckEntryHazardHookEvent
   | FaintHookEvent
   | BallThrowHookEvent
   | BallCatchHookEvent

@@ -50,6 +50,7 @@ import type {
   AfterStatusHookEvent,
   BeforeDamageHookEvent,
   BlockSecondaryHookEvent,
+  CheckEntryHazardHookEvent,
   CheckGroundedHookEvent,
   CheckItemUseHookEvent,
   CheckItemHookEvent,
@@ -57,6 +58,7 @@ import type {
   CheckStatusHookEvent,
   CheckVolatileHookEvent,
   FaintHookEvent,
+  FieldSetHookEvent,
   FlinchHookEvent,
   ModifyFieldDurationHookEvent,
   ModifyMultiHitHookEvent,
@@ -1881,6 +1883,14 @@ class BattleEngine {
     const sideState = this.side(side);
     const combatant = this.active(side);
     if (!isCombatantUsable(combatant)) return;
+    const hazardEvent: CheckEntryHazardHookEvent = {
+      hook: 'check-entry-hazard',
+      side,
+      combatant,
+      immune: false,
+    };
+    this.dispatchCombatantHooks(side, 'check-entry-hazard', hazardEvent);
+    if (hazardEvent.immune) return;
     const hazards = sideState.hazards;
     const rockDamage = stealthRockDamage(
       hazards,
@@ -3859,6 +3869,15 @@ class BattleEngine {
       turnsRemaining: turns,
       message: WEATHER_SET_MESSAGES[weather],
     });
+    for (const observerSide of ['player', 'opponent'] as const) {
+      const event: FieldSetHookEvent = {
+        hook: 'field-set',
+        side: observerSide,
+        field: 'weather',
+        id: weather,
+      };
+      this.dispatchCombatantHooks(observerSide, 'field-set', event);
+    }
   }
 
   private changeTerrain(
@@ -3884,6 +3903,15 @@ class BattleEngine {
       turnsRemaining: turns,
       message: TERRAIN_SET_MESSAGES[terrain],
     });
+    for (const observerSide of ['player', 'opponent'] as const) {
+      const event: FieldSetHookEvent = {
+        hook: 'field-set',
+        side: observerSide,
+        field: 'terrain',
+        id: terrain,
+      };
+      this.dispatchCombatantHooks(observerSide, 'field-set', event);
+    }
   }
 
   private changeTrickRoom(turns: number = 5): void {
@@ -3967,7 +3995,7 @@ class BattleEngine {
       priority: move.priority,
     };
     this.dispatchCombatantHooks(side, 'modify-priority', event);
-    return Math.floor(event.priority);
+    return event.priority;
   }
 
   private grounded(side: BattleSideId): boolean {
