@@ -1,4 +1,31 @@
 /**
  * Handler ids with a working implementation for batch move-d1.
  */
-export const MOVE_M2_D1_IMPLEMENTATIONS: readonly string[] = [];
+export const MOVE_M2_D1_IMPLEMENTATIONS: readonly string[] = [
+  'silk-trap',
+  'sketch',
+  'skull-bash',
+  'sky-attack',
+  'sleep-talk',
+  'smelling-salts',
+  'snap-trap',
+  'snatch',
+  'snipe-shot',
+  'snore',
+  'soak',
+  'solar-blade',
+  'sparkling-aria',
+  'spectral-thief',
+  'speed-swap',
+  'spiky-shield',
+  'spin-out',
+  'spirit-shackle',
+  'spite',
+  'spotlight',
+  'steam-eruption',
+  'steel-beam',
+  'steel-roller',
+  'stomping-tantrum',
+  'stone-axe',
+  'stored-power',
+];

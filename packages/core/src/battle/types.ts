@@ -80,8 +80,12 @@ export interface VolatileCondition {
   sourceMoveId?: string;
   /** Move this volatile intercepts an opposing voluntary switch with. */
   interceptSwitchMoveId?: string;
+  /** Move flag this volatile intercepts from the opposing move (Snatch). */
+  interceptMoveFlag?: string;
   /** Prevents the holder from switching out or fleeing while present. */
   traps?: boolean;
+  /** Prevents forced switches (Roar, Dragon Tail, ...) while present. */
+  blocksForcedSwitch?: boolean;
 }
 
 /** A delayed side-level effect that expires after a number of turns. */
@@ -94,6 +98,17 @@ export interface SideFieldEffect {
   data?: number;
   sourceSide?: BattleSideId;
   /** Instance that created the effect, for delayed attacks resolved by its owner. */
+  sourceInstanceId?: string;
+}
+
+/** A field-wide pseudo-weather such as Mud Sport or Ion Deluge. */
+export interface BattleFieldEffect {
+  id: string;
+  handlerId: string;
+  /** Handler family that owns the effect; move handlers when omitted. */
+  handlerKind?: HandlerKind;
+  turnsRemaining: number;
+  sourceSide?: BattleSideId;
   sourceInstanceId?: string;
 }
 
@@ -206,6 +221,8 @@ export interface BattleTerrainState {
 export interface BattleFieldState {
   weather: BattleWeatherState | null;
   terrain: BattleTerrainState | null;
+  /** Active field-wide effects such as Mud Sport and Ion Deluge. */
+  fieldEffects: BattleFieldEffect[];
   /** Remaining turns of Trick Room; 0 when inactive. */
   trickRoomTurns: number;
   /** Remaining turns of Gravity; 0 when inactive. */
