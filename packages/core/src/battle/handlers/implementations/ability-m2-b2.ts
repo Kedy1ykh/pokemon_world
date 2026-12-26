@@ -231,6 +231,7 @@ function paradoxAbility(args: {
   return {
     kind: 'ability',
     handlerId,
+    switchInPriority: -2,
     hooks: {
       'switch-in': (context) => sync(context),
       'field-set': (context, event) => {
@@ -532,6 +533,7 @@ export const BATTLE_ABILITY_HANDLERS_M2_B2: readonly BattleHandlerImplementation
     hooks: {
       'move-observed': (context, event) => {
         if (event.side !== context.side) return;
+        if (event.flags.suppressSecondary && event.flags.hasSecondary) return;
         const current = event.current;
         if (!current.hit || current.damageDealt <= 0) return;
         const attackerSide = current.side;

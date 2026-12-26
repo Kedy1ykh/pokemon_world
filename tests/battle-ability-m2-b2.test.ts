@@ -1952,3 +1952,47 @@ describe('Rock Head', () => {
     ).toBe(true);
   });
 });
+
+describe('ability-b2 Showdown edge cases', () => {
+  it('Pickpocket is suppressed by Sheer Force when a secondary exists', () => {
+    const contactSecondary = makeMove({
+      id: 'test-contact-burn',
+      basePower: 40,
+      flags: ['contact'],
+      effect: { kind: 'secondary', secondary: { chance: 100, status: 'brn' } },
+    });
+    const orb = makeItem({ id: 'test-orb', holdable: true, consumable: false });
+    const sheer = createTestBattle({
+      playerAbility: 'sheer-force',
+      opponentAbility: 'pickpocket',
+      playerMoves: ['test-contact-burn'],
+      playerExtra: { heldItemId: 'test-orb' },
+      moves: [contactSecondary],
+      items: [orb],
+    });
+    const sheerResult = resolveTurn(
+      sheer.state,
+      { player: move('test-contact-burn'), opponent: pass },
+      sheer.content,
+      sequenceRng([1, 15]),
+    );
+    expect(active(sheerResult.state, 'opponent').heldItemId).toBeNull();
+    expect(active(sheerResult.state, 'player').heldItemId).toBe('test-orb');
+
+    const plain = createTestBattle({
+      playerAbility: 'battery',
+      opponentAbility: 'pickpocket',
+      playerMoves: ['test-contact-burn'],
+      playerExtra: { heldItemId: 'test-orb' },
+      moves: [contactSecondary],
+      items: [orb],
+    });
+    const plainResult = resolveTurn(
+      plain.state,
+      { player: move('test-contact-burn'), opponent: pass },
+      plain.content,
+      sequenceRng([1, 15, 0]),
+    );
+    expect(active(plainResult.state, 'opponent').heldItemId).toBe('test-orb');
+  });
+});
