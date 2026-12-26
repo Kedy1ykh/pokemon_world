@@ -1,4 +1,4 @@
-import { consumeBagItem, type SaveSnapshotV1 } from '@pokeworld/core';
+import { consumeBagItem, type SaveSnapshot } from '@pokeworld/core';
 import type { GameplaySaveHost } from './host';
 
 export type BattleItemConsumeFailure =
@@ -7,7 +7,7 @@ export type BattleItemConsumeFailure =
   | 'invalid-quantity';
 
 export type BattleItemConsumeResult =
-  | { readonly ok: true; readonly snapshot: SaveSnapshotV1 }
+  | { readonly ok: true; readonly snapshot: SaveSnapshot }
   | { readonly ok: false; readonly reason: BattleItemConsumeFailure };
 
 /**

@@ -4,14 +4,14 @@ import {
   createSaveRawExport,
   migrateSaveSnapshot,
   parseSaveExport,
-  saveSnapshotV1Schema,
+  saveSnapshotV2Schema,
   summarizeSaveSnapshot,
   validationIssue,
   verifySaveChecksum,
   type SaveSlotId,
   type SaveSlotStatus,
   type SaveSlotSummary,
-  type SaveSnapshotV1,
+  type SaveSnapshot,
   type ValidationIssue,
 } from '@pokeworld/core';
 import {
@@ -67,13 +67,13 @@ export interface IdbSaveServiceOptions {
    * Content-dependent load invariants. The storage layer also verifies the
    * checksum, schema version, and migration chain before calling this.
    */
-  readonly validate: (snapshot: SaveSnapshotV1) => readonly ValidationIssue[];
+  readonly validate: (snapshot: SaveSnapshot) => readonly ValidationIssue[];
   /** Injectable clock for exportedAt/raw export; defaults to wall time. */
   readonly now?: () => string;
 }
 
 interface ValidationOutcome {
-  readonly snapshot: SaveSnapshotV1 | null;
+  readonly snapshot: SaveSnapshot | null;
   readonly issues: readonly ValidationIssue[];
   readonly migratedFrom: number | null;
 }
@@ -89,7 +89,7 @@ interface SlotInspection {
   readonly outcome: 'empty' | 'loaded' | 'recovered' | 'unrecoverable';
   readonly activeSnapshotId: string | null;
   readonly recoveryCount: number;
-  readonly snapshot?: SaveSnapshotV1;
+  readonly snapshot?: SaveSnapshot;
   readonly summary?: SaveSlotSummary;
   readonly recoveredSnapshotId?: string;
   readonly issues: readonly ValidationIssue[];
@@ -212,8 +212,8 @@ export function createIdbSaveService(
     };
   }
 
-  function writeIssues(snapshot: SaveSnapshotV1): readonly ValidationIssue[] {
-    const parsed = saveSnapshotV1Schema.safeParse(snapshot);
+  function writeIssues(snapshot: SaveSnapshot): readonly ValidationIssue[] {
+    const parsed = saveSnapshotV2Schema.safeParse(snapshot);
     if (!parsed.success) {
       return parsed.error.issues.map((issue) =>
         validationIssue(

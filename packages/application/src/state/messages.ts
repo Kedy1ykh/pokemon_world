@@ -36,6 +36,8 @@ export const APP_MESSAGE_CODES = [
   'error.shop-failed',
   'error.heal-failed',
   'error.fast-travel-unavailable',
+  'error.pin-limit',
+  'error.pin-unavailable',
   'error.no-healing-point',
   'notice.item-used',
   'notice.item-given',

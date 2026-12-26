@@ -1,5 +1,5 @@
 import type { Quest } from '../content/records/quests';
-import type { SaveSnapshotV1 } from '../save/snapshot';
+import type { SaveSnapshot } from '../save/snapshot';
 import { evaluateQuestCondition, type ConditionFacts } from './condition';
 
 /**
@@ -24,7 +24,7 @@ export interface QuestFactOptions {
  * asks about; quest conditions that count objectives read this same set.
  */
 function derivedObjectiveIds(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   questDefinitions: Readonly<Record<string, Quest>>,
   base: ConditionFacts,
 ): Set<string> {
@@ -68,7 +68,7 @@ function completedBeatIdsFor(
  * snapshot. Missing facts stay absent rather than permissive.
  */
 export function conditionFactsFromSave(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   options: QuestFactOptions = {},
 ): ConditionFacts {
   const items: Record<string, number> = {};

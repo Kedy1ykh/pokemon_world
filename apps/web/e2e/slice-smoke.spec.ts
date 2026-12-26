@@ -6,12 +6,15 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
+  experienceForLevel,
   parseSaveExport,
+  startingMoveIds,
   validateSaveSnapshot,
   type EvolutionOutcome,
   type FormRuntimeRecord,
+  type LearnsetRecord,
   type MoveRecord,
-  type SaveSnapshotV1,
+  type SaveSnapshot,
   type SpeciesRecord,
 } from '@pokeworld/core';
 import { DirectoryChunkSource } from '@pokeworld/adapters';
@@ -31,6 +34,7 @@ const evolutions = content.family<EvolutionOutcome>('evolutions');
 const species = content.family<SpeciesRecord>('species');
 const moves = content.family<MoveRecord>('moves');
 const forms = content.family<FormRuntimeRecord>('forms');
+const learnsets = content.family<LearnsetRecord>('learnsets');
 const speciesByDisplayName = new Map(
   Object.values(species).map((entry) => [entry.name, entry] as const),
 );
@@ -59,22 +63,101 @@ async function tryClick(
   }
 }
 
-function experienceForLevel(growthRate: string, level: number): number {
-  const n = level;
-  if (n === 1) return 0;
-  const n3 = n * n * n;
-  switch (growthRate) {
-    case 'fast':
-      return Math.floor((4 * n3) / 5);
-    case 'medium-fast':
-      return n3;
-    case 'medium-slow':
-      return Math.max(0, Math.floor((6 * n3) / 5 - 15 * n * n + 100 * n - 140));
-    case 'slow':
-      return Math.floor((5 * n3) / 4);
+/** How many Lv 5 Audino battles the full-pool starter grind may spend. */
+const MAX_STARTER_EFFORT = 10;
+/** The starter is ground to this level before Marlow's gym battle. */
+const GYM_STARTER_LEVEL = 15;
+/** How many times the capture loop tries to land a status move. */
+const MAX_STATUS_ATTEMPTS = 4;
+
+/** The starter default form's canonical level-5 moves. */
+function starterMoves(speciesId: string): string[] {
+  const record = species[speciesId];
+  if (record === undefined) return [];
+  const form = forms[record.defaultFormKey];
+  if (form?.learnsetId === undefined) return [];
+  const learnset = learnsets[form.learnsetId];
+  return learnset === undefined ? [] : startingMoveIds(learnset.entries);
+}
+
+/** Whether a move can deal damage, including bespoke damaging handlers. */
+function isDamagingMove(move: MoveRecord): boolean {
+  if (move.category === 'status') return false;
+  switch (move.effect.kind) {
+    case 'damage':
+    case 'secondary':
+    case 'drain':
+    case 'recoil':
+    case 'multi-hit':
+    case 'bespoke':
+      return true;
     default:
-      return 0;
+      return false;
   }
+}
+
+/**
+ * A starter can grind Audino only when it has a damaging starting move and
+ * every damaging starting move is declarative and can hit a Normal target. A
+ * bespoke move may have no implemented handler at this milestone, and a Ghost
+ * move is immune against Audino, so either choice could stall the level-up
+ * loop.
+ */
+function starterCanGrindAudino(speciesId: string): boolean {
+  let hasDamagingMove = false;
+  for (const moveId of starterMoves(speciesId)) {
+    const move = moves[moveId];
+    if (move === undefined) return false;
+    if (!isDamagingMove(move)) continue;
+    if (move.effect.kind === 'bespoke') return false;
+    if (move.type === 'ghost') return false;
+    hasDamagingMove = true;
+  }
+  return hasDamagingMove;
+}
+
+/** The status condition a move guarantees, or null when it guarantees none. */
+function statusConditionForMove(moveId: string): string | null {
+  const move = moves[moveId];
+  if (move === undefined) return null;
+  if (move.effect.kind === 'status') return move.effect.condition;
+  if (
+    move.effect.kind === 'bespoke' &&
+    move.effect.handlerId === 'thunder-wave'
+  ) {
+    return 'par';
+  }
+  if (
+    move.effect.kind === 'secondary' &&
+    move.effect.secondary.status !== undefined &&
+    move.effect.secondary.chance === 100
+  ) {
+    return move.effect.secondary.status;
+  }
+  return null;
+}
+
+function startingStatusMove(speciesId: string): string | null {
+  return (
+    starterMoves(speciesId).find(
+      (moveId) => statusConditionForMove(moveId) !== null,
+    ) ?? null
+  );
+}
+
+/** Prefer a non-damaging status move so the status attempt cannot knock out. */
+function statusMoveId(available: readonly string[]): string | null {
+  let best: string | null = null;
+  let bestPower = Number.POSITIVE_INFINITY;
+  for (const moveId of available) {
+    if (statusConditionForMove(moveId) === null) continue;
+    const power = moves[moveId]?.basePower ?? 0;
+    if (power < bestPower) {
+      bestPower = power;
+      best = moveId;
+    }
+  }
+  return best;
 }
 
 /** How many Lv 5 Audino battles this starter needs to reach an evolution. */
@@ -83,25 +166,47 @@ function evolutionEffort(speciesId: string): number {
   if (sp === undefined) return Number.POSITIVE_INFINITY;
   let effort = Number.POSITIVE_INFINITY;
   for (const evolution of Object.values(evolutions)) {
-    if (evolution.sourceFormKey !== speciesId) continue;
+    if (evolution.sourceFormKey !== sp.defaultFormKey) continue;
+    const conditions = evolution.conditions;
     if (evolution.method === 'friendship') {
-      // Friendship evolves around five Audino battles (level-ups + battles).
-      effort = Math.min(effort, 5);
+      // Friendship evolves around five Audino battles (level-ups + battles),
+      // but only when the outcome has no extra time/move condition.
+      if (
+        conditions.length > 0 &&
+        conditions.every((condition) => condition.kind === 'friendship')
+      ) {
+        effort = Math.min(effort, 5);
+      }
       continue;
     }
     if (evolution.method !== 'level-up') continue;
-    const levelCondition = evolution.conditions.find(
-      (condition) => condition.kind === 'level',
-    );
-    if (levelCondition === undefined || levelCondition.kind !== 'level') {
+    if (
+      conditions.length === 0 ||
+      !conditions.every((condition) => condition.kind === 'level')
+    ) {
       continue;
     }
+    const level = Math.max(
+      ...conditions.map((condition) =>
+        condition.kind === 'level' ? condition.level : 0,
+      ),
+    );
     const needed =
-      experienceForLevel(sp.growthRate, levelCondition.level) -
+      experienceForLevel(sp.growthRate, level) -
       experienceForLevel(sp.growthRate, 5);
-    effort = Math.min(effort, Math.ceil(needed / 390));
+    effort = Math.min(effort, Math.ceil(Math.max(0, needed) / 390));
   }
   return effort;
+}
+
+/** How many Lv 5 Audino battles this starter needs to reach a level. */
+function battlesToLevel(speciesId: string, level: number): number {
+  const sp = species[speciesId];
+  if (sp === undefined) return Number.POSITIVE_INFINITY;
+  const needed =
+    experienceForLevel(sp.growthRate, level) -
+    experienceForLevel(sp.growthRate, 5);
+  return Math.ceil(Math.max(0, needed) / 390);
 }
 
 type MessageEntry = { kind: string; text: string };
@@ -164,7 +269,13 @@ async function waitForOverworld(
 async function chooseStarter(
   page: import('playwright').Page,
   testInfo: import('playwright/test').TestInfo,
-): Promise<{ speciesId: string; effort: number; rolls: number }> {
+): Promise<{
+  speciesId: string;
+  effort: number;
+  targetBattles: number;
+  statusMove: string | null;
+  rolls: number;
+}> {
   let rolls = 0;
   for (;;) {
     rolls += 1;
@@ -176,25 +287,56 @@ async function chooseStarter(
     );
     expect(cards).toHaveLength(6);
     const ranked = cards
-      .map((card) => ({ ...card, effort: evolutionEffort(card.speciesId) }))
+      .map((card) => {
+        const effort = evolutionEffort(card.speciesId);
+        return {
+          ...card,
+          effort,
+          targetBattles: Math.max(
+            effort,
+            battlesToLevel(card.speciesId, GYM_STARTER_LEVEL),
+          ),
+          statusMove: startingStatusMove(card.speciesId),
+        };
+      })
       .sort((left, right) => left.effort - right.effort);
     await testInfo.attach(`starter-roll-${rolls}.json`, {
       body: JSON.stringify(ranked, null, 2),
       contentType: 'application/json',
     });
-    // Mareep evolves early (Lv 15) and starts with Thunder Wave, the status
-    // move the Diancie confrontation needs. Re-roll the six legally when it is
-    // not offered; the pending save is deleted between rolls.
-    const chosen = ranked.find((card) => card.speciesId === 'mareep');
+    // The full 312-species pool offers six legal starters per roll. A starter
+    // is suitable when it can evolve within the slice's Audino grind, can hit
+    // a Normal target with its starting moves, and needs no bespoke damaging
+    // move that may still lack a handler. A guaranteed starting status move is
+    // preferred for the Diancie capture, whose loop generalizes to any status
+    // condition; the no-status fallback remains reliable.
+    const suitable = ranked.filter(
+      (card) =>
+        Number.isFinite(card.effort) &&
+        card.effort <= MAX_STARTER_EFFORT &&
+        starterCanGrindAudino(card.speciesId),
+    );
+    const chosen =
+      suitable.find((card) => card.statusMove !== null) ?? suitable[0];
     if (chosen !== undefined) {
       await page
         .locator(`.pw-starter-card[data-species="${chosen.speciesId}"] input[type="radio"]`)
         .check();
       await page.getByRole('button', { name: 'Confirm starter' }).click();
       await page.waitForSelector('.pw-handoff', { timeout: 30_000 });
-      return { speciesId: chosen.speciesId, effort: chosen.effort, rolls };
+      return {
+        speciesId: chosen.speciesId,
+        effort: chosen.effort,
+        targetBattles: chosen.targetBattles,
+        statusMove: chosen.statusMove,
+        rolls,
+      };
     }
-    if (rolls >= 40) throw new Error('Mareep was not offered in 40 legal starter rolls');
+    if (rolls >= 40) {
+      throw new Error(
+        `No offered starter could evolve within ${MAX_STARTER_EFFORT} Lv 5 Audino battles and win Audino battles in 40 legal starter rolls`,
+      );
+    }
     // Legal reroll: abandon the pending save, delete it, start a new game.
     await page.getByRole('button', { name: 'Back to saves' }).click();
     await page.waitForSelector('.pw-save-list');
@@ -631,9 +773,11 @@ async function finishPostBattle(
 
 /**
  * The Heart-Cut confrontation. The unique target is a Lv 10 Mythical with a
- * base catch rate of 3, so the journey paralyses it with Thunder Wave,
+ * base catch rate of 3, so the journey inflicts any major status its starter's
+ * moves guarantee (Mareep's Thunder Wave or another status-condition move),
  * weakens it carefully with HUD readouts, then throws T1 balls until caught or
- * out. Balls are ordinary Bag items; every throw is a real catch attempt.
+ * out. A starter without a status move falls back to weakening and balls.
+ * Balls are ordinary Bag items; every throw is a real catch attempt.
  */
 async function playDiancieCapture(
   page: import('playwright').Page,
@@ -643,6 +787,7 @@ async function playDiancieCapture(
   let pendingHeal = false;
   let healUnavailable = false;
   let statusUnavailable = false;
+  let statusAttempts = 0;
   let outOfBalls = false;
   let stallAttempts = 0;
   // The slice currently has no battle-use handler for Potions; this journey
@@ -711,11 +856,12 @@ async function playDiancieCapture(
         .getAttribute('data-name')
         .catch(() => null);
       const stabTypes = stabTypesForName(playerName);
-      if (pendingMove === 'status' && ids.includes('thunder-wave')) {
-        moveId = 'thunder-wave';
-      } else if (pendingMove === 'status') {
+      const statusMove = pendingMove === 'status' ? statusMoveId(ids) : null;
+      if (pendingMove === 'status' && statusMove === null) {
         statusUnavailable = true;
-        moveId = ratio > 0.6 ? bestMoveId(ids, stabTypes) : weakestAttackId(ids);
+      }
+      if (statusMove !== null) {
+        moveId = statusMove;
       } else {
         moveId = ratio > 0.6 ? bestMoveId(ids, stabTypes) : weakestAttackId(ids);
       }
@@ -753,11 +899,16 @@ async function playDiancieCapture(
       const hp = Number((await opponent.getAttribute('data-hp')) ?? '0');
       const maxHp = Number((await opponent.getAttribute('data-max-hp')) ?? '1');
       const ratio = maxHp > 0 ? hp / maxHp : 1;
-      if (!statusUnavailable && status !== 'par') {
-        await tryClick(page.locator('[data-battle-command="fight"]'));
-        pendingMove = 'status';
-        await page.waitForTimeout(40);
-        continue;
+      if (!statusUnavailable && status === null) {
+        if (statusAttempts >= MAX_STATUS_ATTEMPTS) {
+          statusUnavailable = true;
+        } else {
+          await tryClick(page.locator('[data-battle-command="fight"]'));
+          pendingMove = 'status';
+          statusAttempts += 1;
+          await page.waitForTimeout(40);
+          continue;
+        }
       }
       if (ratio > 0.45) {
         await tryClick(page.locator('[data-battle-command="fight"]'));
@@ -1011,7 +1162,7 @@ function validateExport(
   text: string,
   facts: import('@pokeworld/core').SaveContentFacts,
   label: string,
-): SaveSnapshotV1 {
+): SaveSnapshot {
   const parsed = parseSaveExport(JSON.parse(text));
   if (!parsed.ok) {
     throw new Error(`Export ${label} is invalid: ${parsed.code} ${parsed.message}`);
@@ -1128,7 +1279,9 @@ test('production slice journey on one save', async ({ page }, testInfo) => {
   await page.locator('#pw-player-name').fill('Smoke');
   await page.getByRole('button', { name: 'Create save' }).click();
   const starter = await chooseStarter(page, testInfo);
-  await step(`starter chosen ${starter.speciesId} (effort ${starter.effort}, rolls ${starter.rolls})`);
+  await step(
+    `starter chosen ${starter.speciesId} (effort ${starter.effort}, target battles ${starter.targetBattles}, status ${starter.statusMove ?? 'none'}, rolls ${starter.rolls})`,
+  );
 
   // Handoff: the Archivist dialogue, kit prompt, then entering the archive.
   await advanceDialogue(page);
@@ -1151,16 +1304,17 @@ test('production slice journey on one save', async ({ page }, testInfo) => {
   await step(`starter town at ${nav.describe()}`);
 
   // Wild encounter: weaken and catch an Audino (town habitat, high EXP
-  // yield), then repeat Audino battles until a level-up evolution is offered.
+  // yield), then repeat Audino battles until a level-up evolution is offered
+  // and the starter is ground to the level needed for Marlow's gym.
   let captured = false;
   let evolved = false;
   let evolvedName = '';
   let battlesFought = 0;
-  while (!captured || !evolved) {
-    if (battlesFought > starter.effort + 10) {
+  while (!captured || !evolved || battlesFought < starter.targetBattles) {
+    if (battlesFought > starter.targetBattles + 10) {
       throw new Error(
-        `No capture+evolution after ${battlesFought} Audino battles ` +
-          `(captured=${captured}, evolved=${evolved})`,
+        `No capture, evolution, and level ${GYM_STARTER_LEVEL} after ${battlesFought} Audino battles ` +
+          `(captured=${captured}, evolved=${evolved}, target=${starter.targetBattles})`,
       );
     }
     // Battle Potions are not usable in the current slice handler set; the
@@ -1204,7 +1358,7 @@ test('production slice journey on one save', async ({ page }, testInfo) => {
   expect(collected.some((entry) => /grew to Lv\./.test(entry.text))).toBe(true);
   expect(collected.some((entry) => /evolved into/.test(entry.text))).toBe(true);
   await step(
-    `captured and evolved into ${evolvedName} after ${battlesFought} Audino battles`,
+    `captured, evolved into ${evolvedName}, and reached Lv${GYM_STARTER_LEVEL}+ after ${battlesFought} Audino battles`,
   );
 
   // Save, reload the page, Continue from IndexedDB, then export and validate.

@@ -3,8 +3,8 @@ import { computeSaveChecksum } from '../save/checksum';
 import { replaceSaveBody } from '../save/mutate';
 import type { PokemonInstance } from '../save/records';
 import {
-  saveSnapshotBodyV1Schema,
-  type SaveSnapshotV1,
+  saveSnapshotBodyV2Schema,
+  type SaveSnapshot,
 } from '../save/snapshot';
 import { expShareGain, experienceGainForDefeat } from './exp';
 import {
@@ -31,11 +31,11 @@ function cloneParty(instances: readonly PokemonInstance[]): PokemonInstance[] {
 }
 
 function withParty(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   instances: readonly PokemonInstance[],
-): SaveSnapshotV1 {
+): SaveSnapshot {
   const { checksum: _checksum, ...rest } = snapshot;
-  const body = saveSnapshotBodyV1Schema.parse({
+  const body = saveSnapshotBodyV2Schema.parse({
     ...rest,
     party: { instances: [...instances] },
   });

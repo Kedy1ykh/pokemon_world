@@ -32,9 +32,9 @@ import {
   type QuestSaveEntry,
 } from './sections/quests';
 import {
-  saveSnapshotBodyV1Schema,
-  type SaveSnapshotV1,
-  type SaveSnapshotV1Body,
+  saveSnapshotBodyV2Schema,
+  type SaveSnapshot,
+  type SaveSnapshotV2Body,
 } from './snapshot';
 import { validateSaveSnapshot } from './invariants';
 import { experienceForLevel } from '../progression/exp';
@@ -103,7 +103,7 @@ export interface AcquiredSummary {
 
 export interface AcquisitionSuccess {
   readonly ok: true;
-  readonly snapshot: SaveSnapshotV1;
+  readonly snapshot: SaveSnapshot;
   readonly acquired: AcquiredSummary;
 }
 
@@ -211,13 +211,13 @@ function catchRecord(
 }
 
 interface MetadataSections {
-  readonly quests: SaveSnapshotV1['quests'];
-  readonly flags: SaveSnapshotV1['flags'];
-  readonly completion: SaveSnapshotV1['completion'];
+  readonly quests: SaveSnapshot['quests'];
+  readonly flags: SaveSnapshot['flags'];
+  readonly completion: SaveSnapshot['completion'];
 }
 
 function mergeMetadata(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   metadata: AcquisitionMetadata,
   dexRecords: readonly DexRecord[],
 ): MetadataSections {
@@ -244,35 +244,35 @@ function mergeMetadata(
 }
 
 interface SnapshotChanges {
-  readonly party?: SaveSnapshotV1['party'];
-  readonly boxes?: SaveSnapshotV1['boxes'];
-  readonly dexRecords?: SaveSnapshotV1['dexRecords'];
-  readonly uniqueSlots?: SaveSnapshotV1['uniqueSlots'];
-  readonly quests?: SaveSnapshotV1['quests'];
-  readonly flags?: SaveSnapshotV1['flags'];
-  readonly completion?: SaveSnapshotV1['completion'];
+  readonly party?: SaveSnapshot['party'];
+  readonly boxes?: SaveSnapshot['boxes'];
+  readonly dexRecords?: SaveSnapshot['dexRecords'];
+  readonly uniqueSlots?: SaveSnapshot['uniqueSlots'];
+  readonly quests?: SaveSnapshot['quests'];
+  readonly flags?: SaveSnapshot['flags'];
+  readonly completion?: SaveSnapshot['completion'];
 }
 
 type SnapshotFinishResult =
-  | { readonly ok: true; readonly snapshot: SaveSnapshotV1 }
+  | { readonly ok: true; readonly snapshot: SaveSnapshot }
   | AcquisitionFailureResult;
 
 function finishSnapshot(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   changes: SnapshotChanges,
   facts: SaveContentFacts,
 ): SnapshotFinishResult {
   const { checksum: _checksum, ...rest } = snapshot;
-  let body: SaveSnapshotV1Body;
+  let body: SaveSnapshotV2Body;
   try {
-    body = saveSnapshotBodyV1Schema.parse({ ...rest, ...changes });
+    body = saveSnapshotBodyV2Schema.parse({ ...rest, ...changes });
   } catch (error) {
     return failure(
       'snapshot-invalid',
       error instanceof Error ? error.message : 'The save snapshot is invalid.',
     );
   }
-  const candidate: SaveSnapshotV1 = {
+  const candidate: SaveSnapshot = {
     ...body,
     checksum: computeSaveChecksum(body),
   };
@@ -343,7 +343,7 @@ function resolvedMoves(
 }
 
 function acquireNew(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   request: Extract<AcquisitionRequest, { kind: 'capture' | 'gift' }>,
   content: GameContent,
 ): AcquisitionResult {
@@ -563,7 +563,7 @@ function acquireNew(
 }
 
 function acquireEvolution(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   request: Extract<AcquisitionRequest, { kind: 'evolution' }>,
   content: GameContent,
 ): AcquisitionResult {
@@ -729,7 +729,7 @@ function acquireEvolution(
  * snapshot once; the operation itself never writes a save.
  */
 export function acquire(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   request: AcquisitionRequest,
   content: GameContent,
 ): AcquisitionResult {
@@ -743,9 +743,9 @@ export function acquire(
 
 /** Mark a species seen on its existing DexRecord; no record is ever created. */
 export function markSpeciesSeen(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   speciesId: string,
-): SaveSnapshotV1 {
+): SaveSnapshot {
   const record = snapshot.dexRecords.find(
     (entry) => entry.speciesId === speciesId,
   );
@@ -754,6 +754,6 @@ export function markSpeciesSeen(
     entry.speciesId === speciesId ? { ...entry, seen: true } : entry,
   );
   const { checksum: _checksum, ...rest } = snapshot;
-  const body = saveSnapshotBodyV1Schema.parse({ ...rest, dexRecords });
+  const body = saveSnapshotBodyV2Schema.parse({ ...rest, dexRecords });
   return { ...body, checksum: computeSaveChecksum(body) };
 }

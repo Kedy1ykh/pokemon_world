@@ -23,7 +23,9 @@ import {
   moveBetweenBoxes,
   moveWithinStorage,
   ownedItemCount,
+  placeSavePin,
   positionAnchorId,
+  removeSavePin,
   replaceInstance,
   replaceSaveBody,
   restAtHealingPoint,
@@ -52,7 +54,8 @@ import {
   type QuestEffectContext,
   type SaveSlotId,
   type SaveSlotStatus,
-  type SaveSnapshotV1,
+  type SaveContentFacts,
+  type SaveSnapshot,
   type StageAction,
 } from '@pokeworld/core';
 import type { AppCommand, AppEffect } from '../commands/commands';
@@ -95,6 +98,8 @@ export interface AppCommandContext {
   readonly services?: ServiceCatalog;
   /** Authored quest family: definitions, flags, and exclusive groups. */
   readonly quests?: QuestCatalog;
+  /** Content facts the pure pin rules validate against. */
+  readonly facts?: SaveContentFacts;
   /** World catalog: authored zone facts such as the field-music cue. */
   readonly world?: Pick<WorldCatalog, 'zonesById'>;
 }
@@ -138,7 +143,7 @@ function toTitle(state: AppState): AppState {
  */
 function withMenuSnapshot(
   state: AppState,
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   notice: AppMessageCode | null,
 ): AppState {
   const pendingWrite =
@@ -167,6 +172,32 @@ function menuActionGuard(state: AppState): boolean {
     state.menuStack.length > 0 &&
     state.blockers.length === 0
   );
+}
+
+/**
+ * Pin edits are playable-state actions: only from the open Map overlay in a
+ * safe overworld state. Battle, cutscene, scripted beats, dialogue, the
+ * message log, and transitions all refuse them.
+ */
+function pinSafeState(state: AppState): boolean {
+  return (
+    !state.busy &&
+    state.phase === 'overworld' &&
+    state.screen === 'map' &&
+    state.save !== null &&
+    state.world !== null &&
+    !state.world.transitioning &&
+    state.dialogue === null &&
+    !state.messageLog.open &&
+    state.blockers.length === 0 &&
+    state.battle === null
+  );
+}
+
+function pinFailureMessage(
+  code: 'limit' | 'duplicate' | 'unknown-location' | 'undiscovered-location',
+): AppMessageCode {
+  return code === 'limit' ? 'error.pin-limit' : 'error.pin-unavailable';
 }
 
 const IDLE = (state: AppState): CommandOutcome => ({ state, effects: [] });
@@ -423,7 +454,7 @@ function questEffectContext(
   const acquireUnique =
     game === undefined
       ? undefined
-      : (snapshot: SaveSnapshotV1, speciesId: string): SaveSnapshotV1 =>
+      : (snapshot: SaveSnapshot, speciesId: string): SaveSnapshot =>
           acquireUniqueInSnapshot(snapshot, speciesId, game, catalog);
   return {
     ...(game === undefined ? {} : { facts: game.save }),
@@ -1900,6 +1931,27 @@ export function handleAppCommand(
         },
         effects: [{ type: 'world.fastTravel', waypointId: command.waypointId }],
       };
+    }
+    case 'map.placePin': {
+      if (!pinSafeState(state) || state.save === null) return IDLE(state);
+      if (context.facts === undefined) {
+        return menuFailure(state, 'error.pin-unavailable');
+      }
+      const result = placeSavePin(state.save, command.locationId, context.facts);
+      if (!result.ok) {
+        if (result.code === 'duplicate') return IDLE(state);
+        return menuFailure(state, pinFailureMessage(result.code));
+      }
+      return {
+        state: withMenuSnapshot(state, result.snapshot, null),
+        effects: [],
+      };
+    }
+    case 'map.removePin': {
+      if (!pinSafeState(state) || state.save === null) return IDLE(state);
+      const snapshot = removeSavePin(state.save, command.locationId);
+      if (snapshot === state.save) return IDLE(state);
+      return { state: withMenuSnapshot(state, snapshot, null), effects: [] };
     }
     case 'world.spawnDefeated': {
       if (state.world === null) return IDLE(state);

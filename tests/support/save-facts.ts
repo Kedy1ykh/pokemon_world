@@ -85,6 +85,7 @@ export function testSaveFacts(
     perSaveAlternatives: [],
     uniqueEvolutionRoutes: [],
     itemLimits: [{ itemIds: ['master-ball'], limit: 1 }],
+    mapSiteIds: [],
     starterPoolSpeciesIds: [...TEST_SPECIES_IDS],
     ...overrides,
   };

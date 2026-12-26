@@ -10,6 +10,7 @@ import { compareRecordIds } from './json';
 import type {
   EvolutionsDesignFile,
   FormsDesignFile,
+  M1GateConfigFile,
   StartersDesignFile,
 } from './schemas';
 
@@ -199,4 +200,31 @@ export function validateStarterFacts(
       }
     });
   }
+}
+
+/**
+ * The M1 gate pin is checked-in M1 configuration, separate from the mutable
+ * design selection. Every pinned species must still resolve to the fixed
+ * starter pool; the slice coverage derivation proves the pin is exactly the
+ * slice's starter-eligible primary wild set.
+ */
+export function validateM1GatePin(
+  pin: M1GateConfigFile | null,
+  designStarters: StartersDesignFile | null,
+  issues: ValidationIssue[],
+): void {
+  if (pin === null || designStarters === null) return;
+  const pool = new Set(designStarters.records.map((entry) => entry.id));
+  pin.starterSelection.speciesIds.forEach((speciesId, index) => {
+    if (pool.has(speciesId)) return;
+    issues.push(
+      validationIssue(
+        'M1-GATE-PIN-UNKNOWN-SPECIES',
+        `design/m1-gate.json.starterSelection.speciesIds[${index}]`,
+        `M1 gate pin names species "${speciesId}" which is not in the starter pool.`,
+        'a species id in the starter pool',
+        speciesId,
+      ),
+    );
+  });
 }

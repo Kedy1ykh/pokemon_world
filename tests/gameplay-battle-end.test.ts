@@ -6,7 +6,7 @@ import {
   type BattleEvent,
   type BattleOutcome,
   type GameContent,
-  type SaveSnapshotV1,
+  type SaveSnapshot,
 } from '@pokeworld/core';
 import {
   acquisitionTrigger,
@@ -96,12 +96,12 @@ interface Harness {
   readonly host: GameplaySaveHost;
   readonly triggers: AutosaveTrigger[];
   readonly service: SaveService;
-  activeSnapshot(): SaveSnapshotV1;
+  activeSnapshot(): SaveSnapshot;
   storedCount(): number;
 }
 
 async function setup(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   content: GameContent = testGameContent(),
 ): Promise<Harness> {
   const memory = createMemorySaveService({

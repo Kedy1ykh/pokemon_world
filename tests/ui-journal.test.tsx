@@ -7,7 +7,7 @@ import {
   questSchema,
   setSaveLocation,
   type Quest,
-  type SaveSnapshotV1,
+  type SaveSnapshot,
 } from '@pokeworld/core';
 import type { QuestCatalog } from '@pokeworld/application';
 import { repoRoot } from './support/content-fixtures';
@@ -54,7 +54,7 @@ function snapshot(
     readonly flags?: readonly string[];
     readonly includeQuest?: boolean;
   } = {},
-): SaveSnapshotV1 {
+): SaveSnapshot {
   const quests: Record<
     string,
     { status: 'active' | 'complete'; beatId: string }
@@ -81,7 +81,7 @@ function snapshot(
   );
 }
 
-async function openJournal(seeded: SaveSnapshotV1): Promise<UiHarness> {
+async function openJournal(seeded: SaveSnapshot): Promise<UiHarness> {
   const harness = await renderUiApp({
     facts: testGameSaveFacts(),
     world: testWorld().catalog,

@@ -4,32 +4,44 @@ import {
   createStarterPendingSnapshot,
   rollRivalStarter,
   rollStarterCandidates,
-  type SaveSnapshotV1,
+  type SaveSnapshot,
 } from '@pokeworld/core';
 import { starterPoolFacts } from '@pokeworld/application';
 import type { ProductionSaveContent } from './save-content';
-import { zeroRandom } from './save-facts';
+import { sequenceRandom, zeroRandom } from './save-facts';
 
-export const SAVE_FIXTURE_PATH = fileURLToPath(
+export const SAVE_FIXTURE_V1_PATH = fileURLToPath(
   new URL('../fixtures/save/v1.json', import.meta.url),
 );
+export const SAVE_FIXTURE_V2_PATH = fileURLToPath(
+  new URL('../fixtures/save/v2.json', import.meta.url),
+);
+/** The current-schema fixture. */
+export const SAVE_FIXTURE_PATH = SAVE_FIXTURE_V2_PATH;
 
 export const SAVE_FIXTURE_SAVED_AT = '2026-01-01T00:00:00.000Z';
 
 /**
- * Deterministic fixture builder for the checked-in schema-version-1 save:
- * a real new game whose starter choice (Eevee, nicknamed Mochi) is committed.
- * The checked-in JSON is generated from this once; tests validate the file
- * itself rather than regenerating it.
+ * Deterministic current-schema fixture builder: a real new game whose starter
+ * choice (Eevee, nicknamed Mochi) is committed. The checked-in v2 fixture is
+ * the pure migration of the immutable v1 fixture; tests validate both files
+ * themselves rather than regenerating them.
  */
-export function buildSaveFixtureV1(
+export function buildSaveFixture(
   content: ProductionSaveContent,
-): SaveSnapshotV1 {
+): SaveSnapshot {
   const pool = starterPoolFacts(content.catalog);
+  // The full-pool all-selection no longer offers Eevee in the zero roll, so
+  // seed the first draw with Eevee's pool index while the rest of the draw
+  // stays deterministic. Any legal six-species roll is a valid new game.
+  const eeveeIndex = pool.findIndex((entry) => entry.speciesId === 'eevee');
+  if (eeveeIndex < 0) {
+    throw new Error('Eevee is not in the configured starter pool.');
+  }
   const roll = rollStarterCandidates(
     pool,
     content.catalog.natureIds,
-    zeroRandom(),
+    sequenceRandom([eeveeIndex, 0]),
   );
   const pending = createStarterPendingSnapshot({
     facts: content.facts,
@@ -40,7 +52,10 @@ export function buildSaveFixtureV1(
   });
   const candidate = roll.candidates.find(
     (entry) => entry.speciesId === 'eevee',
-  )!;
+  );
+  if (candidate === undefined) {
+    throw new Error('The seeded draw did not offer Eevee.');
+  }
   return commitStarterChoice(pending, {
     candidate,
     speciesFacts: content.catalog.factsById['eevee']!,

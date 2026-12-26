@@ -33,7 +33,7 @@ import {
   type EvolutionContext,
   type SaveContentFacts,
   type SaveSlotId,
-  type SaveSnapshotV1,
+  type SaveSnapshot,
   type StarterRandomSource,
   type GameContent,
   type Effect,
@@ -176,9 +176,9 @@ export interface AppController {
   readonly ready: Promise<void>;
   dispatch(command: AppCommand): void;
   /** The current in-memory journey snapshot, or null outside a journey. */
-  currentSnapshot(): SaveSnapshotV1 | null;
+  currentSnapshot(): SaveSnapshot | null;
   /** Replace the in-memory snapshot; gameplay commits it through autosave. */
-  applySnapshot(snapshot: SaveSnapshotV1): void;
+  applySnapshot(snapshot: SaveSnapshot): void;
   /** Gameplay code calls this after each accepted #25 trigger. */
   triggerAutosave(trigger: AutosaveTrigger): void;
   /**
@@ -226,6 +226,7 @@ export function createAppController(
     createInitialAppState(),
     (state, command) =>
       handleAppCommand(state, command, {
+        facts,
         ...(game === undefined ? {} : { game }),
         ...(services === undefined ? {} : { services }),
         ...(quests === undefined ? {} : { quests }),
@@ -719,7 +720,7 @@ export function createAppController(
 
   async function writeAndReport(
     slotId: SaveSlotId,
-    snapshot: SaveSnapshotV1,
+    snapshot: SaveSnapshot,
     purpose: WritePurpose,
     replace: boolean,
     refreshAfter: boolean,
@@ -763,7 +764,7 @@ export function createAppController(
     slotId: SaveSlotId,
     playerName: string,
   ): Promise<void> {
-    let snapshot: SaveSnapshotV1;
+    let snapshot: SaveSnapshot;
     try {
       snapshot = createStarterPendingSnapshot({
         facts,
@@ -802,7 +803,7 @@ export function createAppController(
       });
       return;
     }
-    let snapshot: SaveSnapshotV1;
+    let snapshot: SaveSnapshot;
     try {
       const candidate = pending.starterRoll.candidates.find(
         (entry) => entry.speciesId === speciesId,
@@ -881,7 +882,7 @@ export function createAppController(
         'There is no active save to write.',
       );
     }
-    let snapshot: SaveSnapshotV1;
+    let snapshot: SaveSnapshot;
     try {
       snapshot = touchSaveSnapshot(
         state.save,
@@ -973,7 +974,7 @@ export function createAppController(
 
   async function importSnapshot(
     slotId: SaveSlotId,
-    snapshot: SaveSnapshotV1,
+    snapshot: SaveSnapshot,
   ): Promise<void> {
     await writeAndReport(slotId, snapshot, 'import', true, true);
   }
@@ -989,7 +990,7 @@ export function createAppController(
    */
   async function resolveMapSpawns(
     map: RuntimeMapRecord,
-    snapshot: SaveSnapshotV1,
+    snapshot: SaveSnapshot,
   ): Promise<SpawnRuntimeState> {
     const nodes = encounterNodesFromMap(map);
     const timePhase = snapshot.time.phase;
@@ -1051,7 +1052,7 @@ export function createAppController(
    * is never stored or rolled.
    */
   function conditionOverridesFor(
-    snapshot: SaveSnapshotV1,
+    snapshot: SaveSnapshot,
     zoneId: string | null,
   ): DialogueFactOverrides {
     const overrides: {
@@ -1162,7 +1163,7 @@ export function createAppController(
           interaction.condition === undefined ||
           dialogueCatalog.conditionHolds(
             interaction.condition,
-            snapshot as SaveSnapshotV1,
+            snapshot as SaveSnapshot,
             overrides,
           ),
       );
@@ -1309,7 +1310,7 @@ export function createAppController(
         const selected = startDialogueScript(script, (condition) =>
           dialogueCatalog.conditionHolds(
             condition,
-            snapshot as SaveSnapshotV1,
+            snapshot as SaveSnapshot,
             overrides,
           ),
         );

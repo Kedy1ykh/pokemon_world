@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { validationIssue as shapeIssue, type ValidationIssue } from '../content/report';
 import type { SaveContentFacts } from './records';
-import { saveSnapshotV1Schema, type SaveSnapshotV1 } from './snapshot';
+import { saveSnapshotV2Schema, type SaveSnapshot } from './snapshot';
 import { verifySaveChecksum } from './checksum';
 import { validateSaveState } from './validate';
 
@@ -147,11 +147,11 @@ export function validateSaveSnapshot(
   input: unknown,
   facts: SaveContentFacts,
 ): ValidationIssue[] {
-  const parsed = saveSnapshotV1Schema.safeParse(input);
+  const parsed = saveSnapshotV2Schema.safeParse(input);
   if (!parsed.success) {
     return schemaIssues('SAVE-SNAPSHOT', parsed.error, 'save');
   }
-  const snapshot: SaveSnapshotV1 = parsed.data;
+  const snapshot: SaveSnapshot = parsed.data;
   const index = buildIndex(facts);
   const issues: ValidationIssue[] = [];
 
@@ -475,6 +475,40 @@ export function validateSaveSnapshot(
         );
       }
     }
+  }
+
+  if (snapshot.pins.length > 0) {
+    const knownSites = new Set(facts.mapSiteIds);
+    const discoveredSites = new Set([
+      ...snapshot.world.discoveredWaypoints,
+      ...snapshot.world.discoveredPois,
+    ]);
+    snapshot.pins.forEach((pin, pinIndex) => {
+      const location = `pins[${pinIndex}]`;
+      if (!knownSites.has(pin)) {
+        issues.push(
+          shapeIssue(
+            'SAVE-PIN-UNKNOWN',
+            location,
+            `Player pin "${pin}" is not an authored map location.`,
+            'an authored map site id',
+            pin,
+          ),
+        );
+        return;
+      }
+      if (!discoveredSites.has(pin)) {
+        issues.push(
+          shapeIssue(
+            'SAVE-PIN-UNDISCOVERED',
+            location,
+            `Player pin "${pin}" names a location this save has not discovered.`,
+            'a discovered waypoint or point of interest',
+            pin,
+          ),
+        );
+      }
+    });
   }
 
   return issues;

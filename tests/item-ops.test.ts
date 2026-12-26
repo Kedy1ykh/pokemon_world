@@ -7,7 +7,7 @@ import {
   useItemOnParty,
   type BagState,
   type ProgressionContent,
-  type SaveSnapshotV1,
+  type SaveSnapshot,
 } from '@pokeworld/core';
 import {
   gameInstance,
@@ -24,7 +24,7 @@ function bag(overrides: Partial<BagState> = {}): BagState {
 function snapshotWith(
   instance: ReturnType<typeof gameInstance>,
   bagState: BagState,
-): SaveSnapshotV1 {
+): SaveSnapshot {
   return gameSnapshot({ party: [instance], bag: bagState });
 }
 

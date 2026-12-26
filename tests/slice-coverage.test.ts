@@ -632,7 +632,7 @@ function runCoverage(extra: string[] = []) {
 }
 
 describe('production slice configuration and coverage', () => {
-  it('authors the slice roots and the starter subset as content configuration', () => {
+  it('authors the slice roots, the live all-selection, and the M1 pin as content configuration', () => {
     const slice = readJson(path.join(productionContentPath, 'design/slice.json'));
     expect(slice).toEqual({
       schemaVersion: 1,
@@ -668,7 +668,12 @@ describe('production slice configuration and coverage', () => {
         (speciesId: unknown): speciesId is string =>
           typeof speciesId === 'string' && pool.has(speciesId),
       );
-    expect(starters.selection).toEqual({ kind: 'subset', speciesIds: expected });
+    expect(starters.selection).toEqual({ kind: 'all' });
+    const pin = readJson(path.join(productionContentPath, 'design/m1-gate.json'));
+    expect(pin.starterSelection).toEqual({
+      kind: 'subset',
+      speciesIds: expected,
+    });
     expect(expected).toHaveLength(27);
     expect(starters.records).toHaveLength(312);
   });
@@ -797,17 +802,21 @@ describe('production slice configuration and coverage', () => {
     });
   });
 
-  it('rejects a starter selection that drifts from the slice wild entries', () => {
+  it('rejects a pinned starter selection that drifts from the slice wild entries', () => {
     const contentDir = copyProductionContent();
-    editJson(path.join(contentDir, 'design/starters.json'), (value) => {
-      value.selection.speciesIds = value.selection.speciesIds.filter(
+    editJson(path.join(contentDir, 'design/m1-gate.json'), (value) => {
+      value.starterSelection.speciesIds = value.starterSelection.speciesIds.filter(
         (speciesId: string) => speciesId !== 'pidgey',
       );
     });
     const result = runCli('validate', ['--content-dir', contentDir]);
     expect(result.status).toBe(1);
     const report = JSON.parse(result.stdout);
-    expectIssue(report, 'SLICE-STARTER-SELECTION', 'design/starters.json.selection');
+    expectIssue(
+      report,
+      'SLICE-STARTER-SELECTION',
+      'design/m1-gate.json.starterSelection',
+    );
   });
 
   it('fails when the slice configuration is missing', () => {

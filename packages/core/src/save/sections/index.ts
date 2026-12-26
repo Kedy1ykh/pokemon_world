@@ -46,6 +46,13 @@ export {
   type WorldState,
 } from './world';
 export {
+  EMPTY_PINS,
+  SAVE_PIN_LIMIT,
+  pinLocationIdSchema,
+  pinsStateSchema,
+  type PinsState,
+} from './pins';
+export {
   NEW_GAME_PROGRESS,
   badgeIdSchema,
   badgeStateSchema,

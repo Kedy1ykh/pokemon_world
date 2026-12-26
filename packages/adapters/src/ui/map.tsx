@@ -1,6 +1,7 @@
 import type { ReactElement } from 'react';
 import {
   selectMapScreenView,
+  type MapScreenView,
   type MapSiteView,
   type MapWaypointView,
   type WorldCatalog,
@@ -9,12 +10,88 @@ import { MenuFrame } from './menu-frame';
 import { UI_STRINGS } from './strings';
 import type { MenuScreenProps } from './types';
 
-function SiteList({ sites }: { readonly sites: readonly MapSiteView[] }): ReactElement {
+interface PinToggleCopy {
+  readonly pin: string;
+  readonly unpin: string;
+  readonly pinLabel: (label: string) => string;
+  readonly unpinLabel: (label: string) => string;
+}
+
+const SITE_PIN_COPY: PinToggleCopy = {
+  pin: UI_STRINGS.menus.map.pin,
+  unpin: UI_STRINGS.menus.map.unpin,
+  pinLabel: UI_STRINGS.menus.map.pinNamed,
+  unpinLabel: UI_STRINGS.menus.map.unpinNamed,
+};
+
+const PIN_LIST_COPY: PinToggleCopy = {
+  pin: UI_STRINGS.menus.map.placePin,
+  unpin: UI_STRINGS.menus.map.removePin,
+  pinLabel: UI_STRINGS.menus.map.placePinAt,
+  unpinLabel: UI_STRINGS.menus.map.removePinFrom,
+};
+
+function PinToggle({
+  locationId,
+  label,
+  pinned,
+  atLimit,
+  dispatch,
+  copy,
+  className,
+}: {
+  readonly locationId: string;
+  readonly label: string;
+  readonly pinned: boolean;
+  readonly atLimit: boolean;
+  readonly dispatch: MenuScreenProps['dispatch'];
+  readonly copy: PinToggleCopy;
+  readonly className?: string;
+}): ReactElement {
+  const disabled = !pinned && atLimit;
+  return (
+    <button
+      type="button"
+      className={className}
+      disabled={disabled}
+      aria-label={pinned ? copy.unpinLabel(label) : copy.pinLabel(label)}
+      aria-describedby={disabled ? 'pw-map-pin-limit' : undefined}
+      onClick={() =>
+        dispatch(
+          pinned
+            ? { type: 'map.removePin', locationId }
+            : { type: 'map.placePin', locationId },
+        )
+      }
+    >
+      {pinned ? copy.unpin : copy.pin}
+    </button>
+  );
+}
+
+function SiteList({
+  sites,
+  dispatch,
+  atLimit,
+}: {
+  readonly sites: readonly MapSiteView[];
+  readonly dispatch: MenuScreenProps['dispatch'];
+  readonly atLimit: boolean;
+}): ReactElement {
   return (
     <ul className="pw-map-list">
       {sites.map((site) => (
         <li key={site.id}>
-          {site.label} <span className="pw-hint">— {site.subAreaName}</span>
+          {site.label} <span className="pw-hint">— {site.subAreaName}</span>{' '}
+          <PinToggle
+            locationId={site.id}
+            label={site.label}
+            pinned={site.pinned}
+            atLimit={atLimit}
+            dispatch={dispatch}
+            copy={SITE_PIN_COPY}
+            className="pw-pin-toggle"
+          />
         </li>
       ))}
     </ul>
@@ -24,9 +101,11 @@ function SiteList({ sites }: { readonly sites: readonly MapSiteView[] }): ReactE
 function WaypointList({
   waypoints,
   dispatch,
+  atLimit,
 }: {
   readonly waypoints: readonly MapWaypointView[];
   readonly dispatch: MenuScreenProps['dispatch'];
+  readonly atLimit: boolean;
 }): ReactElement {
   const copy = UI_STRINGS.menus.map;
   return (
@@ -46,7 +125,16 @@ function WaypointList({
             }
           >
             {copy.fastTravel(waypoint.label)}
-          </button>
+          </button>{' '}
+          <PinToggle
+            locationId={waypoint.id}
+            label={waypoint.label}
+            pinned={waypoint.pinned}
+            atLimit={atLimit}
+            dispatch={dispatch}
+            copy={SITE_PIN_COPY}
+            className="pw-pin-toggle"
+          />
           {waypoint.reason !== null && (
             <span id={`pw-map-waypoint-${waypoint.id}-reason`} className="pw-hint">
               {' '}
@@ -59,11 +147,67 @@ function WaypointList({
   );
 }
 
+function PinList({
+  view,
+  dispatch,
+}: {
+  readonly view: MapScreenView;
+  readonly dispatch: MenuScreenProps['dispatch'];
+}): ReactElement {
+  const copy = UI_STRINGS.menus.map;
+  const atLimit = view.pins.length >= view.pinLimit;
+  return (
+    <section className="pw-map-pins" aria-labelledby="pw-map-pins-heading">
+      <h2 id="pw-map-pins-heading">{copy.pins}</h2>
+      <p className="pw-hint" role="status">
+        {copy.pinCount(view.pins.length, view.pinLimit)}
+      </p>
+      <p className="pw-hint">{copy.pinHint}</p>
+      {atLimit && (
+        <p id="pw-map-pin-limit" className="pw-warning">
+          {copy.pinLimitReached}
+        </p>
+      )}
+      {view.pinLocations.length === 0 ? (
+        <p className="pw-hint">{copy.noPins}</p>
+      ) : (
+        <ul className="pw-map-pin-list" aria-label={copy.pinListLabel}>
+          {view.pinLocations.map((location) => {
+            return (
+              <li key={location.id}>
+                <span>{location.label}</span>
+                <span className="pw-hint">
+                  {' '}
+                  —{' '}
+                  {copy.pinLocationMeta(
+                    location.zoneName,
+                    location.subAreaName,
+                  )}
+                </span>{' '}
+                <PinToggle
+                  locationId={location.id}
+                  label={location.label}
+                  pinned={location.pinned}
+                  atLimit={atLimit}
+                  dispatch={dispatch}
+                  copy={PIN_LIST_COPY}
+                />
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </section>
+  );
+}
+
 /**
  * The Hearthplain Map overlay: known zone name/band, discovered waypoints,
  * healing points and POIs, plus the revealed fog of every visited sub-area.
  * Fast travel is enabled only for discovered waypoints of this zone and is
- * blocked with the content reason when the current map disallows it.
+ * blocked with the content reason when the current map disallows it. Player
+ * pins are placed and removed from the discovered-location rows and from the
+ * keyboard-accessible pin list; the save pin limit caps how many are kept.
  */
 export function MapScreen({
   state,
@@ -76,6 +220,7 @@ export function MapScreen({
     view === null
       ? []
       : view.waypoints.filter((waypoint) => waypoint.discovered);
+  const atLimit = view !== null && view.pins.length >= view.pinLimit;
   return (
     <MenuFrame screen="map" heading={copy.heading} dispatch={dispatch}>
       {view === null ? (
@@ -95,19 +240,31 @@ export function MapScreen({
           {discoveredWaypoints.length === 0 ? (
             <p className="pw-hint">{copy.noWaypoints}</p>
           ) : (
-            <WaypointList waypoints={discoveredWaypoints} dispatch={dispatch} />
+            <WaypointList
+              waypoints={discoveredWaypoints}
+              dispatch={dispatch}
+              atLimit={atLimit}
+            />
           )}
           <h2>{copy.healingPoints}</h2>
           {view.healingPoints.length === 0 ? (
             <p className="pw-hint">{copy.noSites}</p>
           ) : (
-            <SiteList sites={view.healingPoints} />
+            <SiteList
+              sites={view.healingPoints}
+              dispatch={dispatch}
+              atLimit={atLimit}
+            />
           )}
           <h2>{copy.pois}</h2>
           {view.pois.length === 0 ? (
             <p className="pw-hint">{copy.noSites}</p>
           ) : (
-            <SiteList sites={view.pois} />
+            <SiteList
+              sites={view.pois}
+              dispatch={dispatch}
+              atLimit={atLimit}
+            />
           )}
           <h2>{copy.fog}</h2>
           {view.fog.length === 0 ? (
@@ -140,6 +297,7 @@ export function MapScreen({
               ))}
             </div>
           )}
+          <PinList view={view} dispatch={dispatch} />
         </>
       )}
     </MenuFrame>

@@ -61,10 +61,11 @@ core `FIELD_ABILITY_IDS` domain rule applied in an application selector, not
 slice content, so scenes and UI carry no slice literal.
 
 `pnpm slice:coverage` derives reachability from authored content: the zone's
-wild appearances, the configured starter selection, learnsets, abilities,
-forms, evolution outcomes gated by obtainable items/conditions, slice item
-roots, and the 23-ball catch family. It reports every reachable move, ability,
-and item handler. `pnpm validate` runs the same derivation in **M1 gate mode**
+wild appearances, the effective starter selection (slice coverage reads the
+checked-in M1 pin), learnsets, abilities, forms, evolution outcomes gated by
+obtainable items/conditions, slice item roots, and the 23-ball catch family.
+It reports every reachable move, ability, and item handler. `pnpm validate`
+runs the same derivation in **M1 gate mode**
 (`--m1-gate`) and fails on:
 
 - `SLICE-ROOT-PENDING` — a configured root has no authored record;
@@ -73,12 +74,18 @@ and item handler. `pnpm validate` runs the same derivation in **M1 gate mode**
 - `SLICE-HANDLER-UNIMPLEMENTED` — a slice-reachable handler has no runtime
   implementation;
 - `SLICE-HANDLER-NONSLICE-M1` — a non-slice handler is declared `M1`;
-- `SLICE-STARTER-SELECTION` — the configured 27-species subset is not the
+- `SLICE-STARTER-SELECTION` — the pinned 27-species subset is not the
   starter-eligible primary wild set;
 - `SLICE-DESIGN-MISSING` — the slice configuration is absent.
 
 The rule is: every handler the slice can reach is declared `M1` and has a
 registered implementation; every handler the slice cannot reach stays `M2`.
+Slice coverage reads the checked-in **M1 pin** (`design/m1-gate.json`) for the
+starter selection, so the 27-species contract is independent of the mutable
+`design/starters.json` selection. Asset loading consumes the same pinned
+starter-selection family input for M1/slice runs, so required starter
+art/audio slots follow the pin; the cumulative M2 gate reads the live
+selection.
 Declarations live with the canonical handler contract
 (`packages/core/src/content/handlers/`); implementations live in the same
 registry and are listed in the per-family `*-implementations.ts` existence
@@ -98,12 +105,28 @@ switch; the handler tests require every counted handler to supply at least
 one runtime behavior (a hook or the ball-modifier hook), so a hollow stub
 cannot pass the gate.
 
+The cumulative M2 gate (`--m2-gate`) derives the full in-scope handler set
+from content — bespoke move handlers, handler-bearing abilities, held-item
+handlers, ball handlers, and design-declared `battleUse` items — and requires
+every id to be declared and implemented (`M2-HANDLER-UNDECLARED`,
+`M2-HANDLER-UNIMPLEMENTED`). It replaces milestone-label staging with
+completeness, requires the full-pool starter selection
+(`M2-STARTER-SELECTION`), and keeps the slice-root checks. Declarative-effect
+moves and inert-in-singles abilities are explicit non-handler rows in the
+derived behavior table. `pnpm coverage:handlers` reports the same scope,
+declarations, implementations, gaps, and behavior table without blocking;
+`pnpm validate` stays on the M1 gate until M2-29.
+
 ## Save schema and recovery model
 
 The save is the canonical full #25/#42/#48 snapshot, not a slice-only shape.
-The first production schema version is `SAVE_SCHEMA_VERSION = 1`; a checked-in
-fixture and migration-chain tests cover it. The schema (`saveSnapshotBodyV1Schema`
-in `packages/core/src/save/snapshot.ts`) contains:
+The current production schema version is `SAVE_SCHEMA_VERSION = 2`; version 2
+adds the per-save player pins section. A pure v1→v2 migration defaults pins
+empty. Immutable checked-in v1 and v2 fixtures and migration-chain tests cover
+the chain, and a stored v1 snapshot is migrated in memory without rewriting
+the row: the next successful write keeps the unchanged v1 snapshot as the
+recovery copy. The schema (`saveSnapshotBodyV2Schema` in
+`packages/core/src/save/snapshot.ts`) contains:
 
 - `schemaVersion`, `contentVersion`, and a payload checksum;
 - player name/money, bag/key/held items and TMs, party and boxes as Pokémon
@@ -111,13 +134,22 @@ in `packages/core/src/save/snapshot.ts`) contains:
 - quests and flags, world flags/NPC/side-quest state, location, last healing
   point, time phase/progress, starter roll, chosen starter, and rival starter;
 - badges/league progress facts, completion marks, playtime, and last-saved
-  time.
+  time;
+- up to ten player pins (bare discovered map-site ids, at most one per
+  location, no custom labels).
 
 Derived state (weather, Dex counts, completion predicates, battle forms) and
 device settings are never stored in the save. A battle form is rejected by
 load validation. All 94 unique species require a slot even though only Diancie
 is reachable in M1; an acquired slot needs exactly one owned instance, an
 unacquired slot needs none, and per-save form alternatives share one ledger.
+Pins are validated against the authored map sites and the save's discovered
+waypoints/POIs: unknown, undiscovered, duplicate, or over-limit pins refuse
+the load into recovery. Pins are playable state, not device settings; they
+persist through the accepted autosave triggers, manual save, and the
+tab-hidden best-effort write, and add no autosave trigger. The Map overlay
+places and removes pins on discovered locations and the keyboard-accessible
+pin list lists every discovered location with the same ten-pin limit.
 
 Storage and lifecycle (`packages/adapters/src/save/idb-save-service.ts` and
 `packages/application/src/save/`):
@@ -214,14 +246,16 @@ browser (real app and IndexedDB in; the completed slice journey out).
 M1 leaves the following contracts in place so M2/M3 add content and rules
 without a slice migration or rewrite:
 
-1. **Save schema and IDs.** Keep `SAVE_SCHEMA_VERSION = 1` and the canonical
-   content IDs. Later milestones add content, not a migration, unless an ID is
-   removed or renamed. The full save shape, all 94 unique slots, quests/flags,
-   starter roll/rival starter, badges/league facts, and completion marks are
-   already present.
-2. **Starter pool.** Flip `design/starters.json` `selection` from the 27-species
-   `subset` to `{ "kind": "all" }` when M2 enables the full 312-species pool.
-   The pool records and save shape do not change.
+1. **Save schema and IDs.** Keep the canonical content IDs. The M1 save shape
+   is preserved; M2-03 adds the per-save pins section in schema version 2
+   with a pure v1→v2 migration. Later milestones add content, not a
+   migration, unless an ID is removed or renamed. The full save shape, all 94
+   unique slots, quests/flags, starter roll/rival starter, badges/league
+   facts, and completion marks are already present.
+2. **Starter pool.** `design/starters.json` `selection` is `{ "kind": "all" }`
+   (M2, #126); the pool records and save shape did not change. The checked-in
+   M1 pin still keeps the 27-species contract for the M1 gate and slice
+   coverage.
 3. **Handlers.** Implement the remaining rules/moves/abilities/items/forms and
    mark every newly slice-reachable handler `M1` with a real implementation;
    keep non-reachable handlers `M2`. Do not replace the handler registry with

@@ -4,7 +4,7 @@ import {
   type EffectKind,
   type QuestHandlerDeclaration,
 } from '../content/records/quests';
-import type { SaveSnapshotV1 } from '../save/snapshot';
+import type { SaveSnapshot } from '../save/snapshot';
 import type { ConditionFacts } from './condition';
 import { DIANCIE_QUEST_HANDLER_IMPLEMENTATIONS } from './diancie-handlers';
 
@@ -18,7 +18,7 @@ export interface QuestHandlerInvocation {
   readonly handlerId: string;
   /** The owning quest, or null for a world-scoped handler. */
   readonly ownerQuestId: string | null;
-  readonly snapshot: SaveSnapshotV1;
+  readonly snapshot: SaveSnapshot;
   readonly facts: ConditionFacts;
   /**
    * The interaction that triggered the handler, when it was an authored

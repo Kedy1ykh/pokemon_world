@@ -4,7 +4,7 @@ import type {
   SaveSlotId,
   SaveSlotStatus,
   SaveSlotSummary,
-  SaveSnapshotV1,
+  SaveSnapshot,
   ValidationIssue,
 } from '@pokeworld/core';
 import type { DeviceSettings } from './device-settings';
@@ -49,7 +49,7 @@ export interface SaveReadResult {
   readonly slotId: SaveSlotId;
   readonly outcome: SaveReadOutcome;
   /** Present for `loaded` and `recovered`. */
-  readonly snapshot?: SaveSnapshotV1;
+  readonly snapshot?: SaveSnapshot;
   readonly summary?: SaveSlotSummary;
   readonly activeSnapshotId?: string;
   /** The newest valid recovery snapshot used after the active one failed. */
@@ -60,7 +60,7 @@ export interface SaveReadResult {
 
 export interface SaveImportInspectionSuccess {
   readonly ok: true;
-  readonly snapshot: SaveSnapshotV1;
+  readonly snapshot: SaveSnapshot;
   readonly migratedFrom: number | null;
   readonly originalSchemaVersion: number;
 }
@@ -88,7 +88,7 @@ export interface SaveService {
    */
   writeSnapshot(
     slotId: SaveSlotId,
-    snapshot: SaveSnapshotV1,
+    snapshot: SaveSnapshot,
     options?: { readonly replace?: boolean },
   ): Promise<SaveWriteResult>;
 
@@ -109,7 +109,7 @@ export interface SaveService {
   /** Write a validated/migrated snapshot as a new slot (replaces that slot). */
   importSnapshot(
     slotId: SaveSlotId,
-    snapshot: SaveSnapshotV1,
+    snapshot: SaveSnapshot,
   ): Promise<SaveWriteResult>;
 
   /** Device settings live in IndexedDB and never inside a save. */

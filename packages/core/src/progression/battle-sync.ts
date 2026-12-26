@@ -1,7 +1,7 @@
 import { computeSaveChecksum } from '../save/checksum';
 import {
-  saveSnapshotBodyV1Schema,
-  type SaveSnapshotV1,
+  saveSnapshotBodyV2Schema,
+  type SaveSnapshot,
 } from '../save/snapshot';
 import type { BattleState } from '../battle/types';
 
@@ -12,9 +12,9 @@ import type { BattleState } from '../battle/types';
  * Battle-only forms are derived and never persisted.
  */
 export function syncBattlePartyToSnapshot(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   battleState: BattleState,
-): SaveSnapshotV1 {
+): SaveSnapshot {
   const combatants = new Map(
     battleState.player.party.map((combatant) => [
       combatant.instanceId,
@@ -43,7 +43,7 @@ export function syncBattlePartyToSnapshot(
     };
   });
   const { checksum: _checksum, ...rest } = snapshot;
-  const body = saveSnapshotBodyV1Schema.parse({
+  const body = saveSnapshotBodyV2Schema.parse({
     ...rest,
     party: { instances },
   });

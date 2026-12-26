@@ -8,8 +8,8 @@ import type {
   SaveContentFacts,
 } from '../save/records';
 import {
-  saveSnapshotBodyV1Schema,
-  type SaveSnapshotV1,
+  saveSnapshotBodyV2Schema,
+  type SaveSnapshot,
 } from '../save/snapshot';
 
 export const DEFAULT_STORAGE_BOX_ID = 'box-1' as const;
@@ -24,13 +24,13 @@ export type StorageFailure =
   | 'unique-cannot-release';
 
 export type StorageResult =
-  | { readonly ok: true; readonly snapshot: SaveSnapshotV1 }
+  | { readonly ok: true; readonly snapshot: SaveSnapshot }
   | { readonly ok: false; readonly reason: StorageFailure };
 
 export type PlacementResult =
   | {
       readonly ok: true;
-      readonly snapshot: SaveSnapshotV1;
+      readonly snapshot: SaveSnapshot;
       readonly placement: 'party' | 'storage';
       readonly boxId?: string;
     }
@@ -45,14 +45,14 @@ export type InstanceLocation =
     };
 
 function updateSnapshot(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   changes: {
-    readonly party?: SaveSnapshotV1['party'];
-    readonly boxes?: SaveSnapshotV1['boxes'];
+    readonly party?: SaveSnapshot['party'];
+    readonly boxes?: SaveSnapshot['boxes'];
   },
-): SaveSnapshotV1 {
+): SaveSnapshot {
   const { checksum: _checksum, ...rest } = snapshot;
-  const body = saveSnapshotBodyV1Schema.parse({ ...rest, ...changes });
+  const body = saveSnapshotBodyV2Schema.parse({ ...rest, ...changes });
   return { ...body, checksum: computeSaveChecksum(body) };
 }
 
@@ -64,7 +64,7 @@ function cloneBoxes(boxes: readonly StorageBox[]): StorageBox[] {
 }
 
 export function findInstanceLocation(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   instanceId: string,
 ): InstanceLocation | null {
   const partyIndex = snapshot.party.instances.findIndex(
@@ -83,7 +83,7 @@ export function findInstanceLocation(
 }
 
 export function findInstance(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   instanceId: string,
 ): PokemonInstance | null {
   const location = findInstanceLocation(snapshot, instanceId);
@@ -98,7 +98,7 @@ export function findInstance(
 }
 
 export function allOwnedInstances(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
 ): readonly PokemonInstance[] {
   return [
     ...snapshot.party.instances,
@@ -119,7 +119,7 @@ function nextBoxId(boxes: readonly StorageBox[]): string {
 }
 
 export function createStorageBox(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   options: { readonly id?: string; readonly name?: string } = {},
 ): StorageResult {
   const boxes = cloneBoxes(snapshot.boxes.boxes);
@@ -162,7 +162,7 @@ function ensureBoxFor(
 }
 
 export function depositInstance(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   instanceId: string,
   options: { readonly boxId?: string } = {},
 ): StorageResult {
@@ -188,7 +188,7 @@ export function depositInstance(
 }
 
 export function withdrawInstance(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   instanceId: string,
   options: { readonly partyIndex?: number } = {},
 ): StorageResult {
@@ -229,7 +229,7 @@ function validIndex(index: number, length: number): boolean {
 }
 
 export function moveWithinParty(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   fromIndex: number,
   toIndex: number,
 ): StorageResult {
@@ -254,7 +254,7 @@ export function moveWithinParty(
 }
 
 export function moveWithinStorage(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   boxId: string,
   fromIndex: number,
   toIndex: number,
@@ -278,7 +278,7 @@ export function moveWithinStorage(
 }
 
 export function moveBetweenBoxes(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   fromBoxId: string,
   fromIndex: number,
   toBoxId: string,
@@ -316,7 +316,7 @@ export function moveBetweenBoxes(
 }
 
 export function replaceInstance(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   updated: PokemonInstance,
 ): StorageResult {
   const location = findInstanceLocation(snapshot, updated.id);
@@ -346,7 +346,7 @@ export function replaceInstance(
  * ledger chain, can never be released.
  */
 export function releaseInstance(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   instanceId: string,
   facts: SaveContentFacts,
 ): StorageResult {
@@ -388,7 +388,7 @@ export function releaseInstance(
  * Storage. A full party sends the catch to Storage; Storage is unlimited.
  */
 export function placeNewInstance(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   instance: PokemonInstance,
   options: { readonly boxId?: string } = {},
 ): PlacementResult {

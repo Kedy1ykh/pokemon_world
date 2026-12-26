@@ -4,8 +4,10 @@ import {
   ITEM_FAMILY_ID,
   MOVE_FAMILY_ID,
   QUEST_FAMILY_IDS,
+  WORLD_INDEX_FAMILY_ID,
   flagDeclarationSchema,
   questSchema,
+  worldIndexRecordSchema,
   type SaveContentFacts,
   type SaveFlagFact,
   type SaveItemLimitFact,
@@ -31,6 +33,7 @@ export async function loadSaveContentFacts(
     starterPool,
     questIds,
     flagIds,
+    worldIndexIds,
   ] = await Promise.all([
     session.listSpeciesIndex(),
     session.listForms(),
@@ -40,8 +43,9 @@ export async function loadSaveContentFacts(
     session.selectStarters(),
     Promise.resolve([...session.listRecordIds(QUEST_FAMILY_IDS.quests)].sort()),
     Promise.resolve([...session.listRecordIds(QUEST_FAMILY_IDS.flags)].sort()),
+    Promise.resolve([...session.listRecordIds(WORLD_INDEX_FAMILY_ID)].sort()),
   ]);
-  const [questRecords, flagRecords] = await Promise.all([
+  const [questRecords, flagRecords, worldIndexRecords] = await Promise.all([
     Promise.all(
       questIds.map((id) =>
         session.getRecord(QUEST_FAMILY_IDS.quests, id, questSchema),
@@ -54,6 +58,11 @@ export async function loadSaveContentFacts(
           id,
           flagDeclarationSchema,
         ),
+      ),
+    ),
+    Promise.all(
+      worldIndexIds.map((id) =>
+        session.getRecord(WORLD_INDEX_FAMILY_ID, id, worldIndexRecordSchema),
       ),
     ),
   ]);
@@ -108,6 +117,13 @@ export async function loadSaveContentFacts(
       ...(flag.group === undefined ? {} : { group: flag.group }),
     }))
     .sort((left, right) => left.id.localeCompare(right.id));
+  const mapSiteIds = [
+    ...new Set(
+      worldIndexRecords.flatMap((record) =>
+        record.sites.map((site) => site.id),
+      ),
+    ),
+  ].sort();
 
   return {
     species: speciesIndex
@@ -137,6 +153,7 @@ export async function loadSaveContentFacts(
       .map((form) => form.id)
       .sort(),
     perSaveAlternatives,
+    mapSiteIds,
     uniqueEvolutionRoutes: evolutionRoutes,
     itemLimits,
     starterPoolSpeciesIds: starterPool.map((entry) => entry.id),

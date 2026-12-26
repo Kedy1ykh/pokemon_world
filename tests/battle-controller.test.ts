@@ -6,7 +6,7 @@ import {
   validateSaveSnapshot,
   type ActiveSpawn,
   type GameContent,
-  type SaveSnapshotV1,
+  type SaveSnapshot,
 } from '@pokeworld/core';
 import {
   createAppController,
@@ -87,10 +87,10 @@ async function createBattleHarness(
   options: {
     readonly wildLevel?: number;
     readonly wildSpeciesId?: string;
-    readonly bag?: SaveSnapshotV1['bag'];
+    readonly bag?: SaveSnapshot['bag'];
     readonly playerLevel?: number;
     readonly includeStarter?: boolean;
-    readonly lastHealingPoint?: SaveSnapshotV1['lastHealingPoint'];
+    readonly lastHealingPoint?: SaveSnapshot['lastHealingPoint'];
     readonly fighterMoves?: readonly { readonly moveId: string }[];
     readonly fighterExperience?: number;
     readonly fighterHp?: number;

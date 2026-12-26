@@ -3,7 +3,7 @@ import {
   createStarterPendingSnapshot,
   rollRivalStarter,
   rollStarterCandidates,
-  type SaveSnapshotV1,
+  type SaveSnapshot,
 } from '@pokeworld/core';
 import {
   TEST_CONTENT_VERSION,
@@ -16,7 +16,7 @@ import {
 
 export const TEST_SAVED_AT = '2026-01-01T00:00:00.000Z';
 
-export function testPendingSnapshot(name = 'Player'): SaveSnapshotV1 {
+export function testPendingSnapshot(name = 'Player'): SaveSnapshot {
   return createStarterPendingSnapshot({
     facts: testSaveFacts(),
     contentVersion: TEST_CONTENT_VERSION,
@@ -30,7 +30,7 @@ export function testPendingSnapshot(name = 'Player'): SaveSnapshotV1 {
   });
 }
 
-export function testCommittedSnapshot(name = 'Player'): SaveSnapshotV1 {
+export function testCommittedSnapshot(name = 'Player'): SaveSnapshot {
   const pending = testPendingSnapshot(name);
   const candidate = pending.starterRoll.candidates[0]!;
   return commitStarterChoice(pending, {

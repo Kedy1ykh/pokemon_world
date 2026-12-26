@@ -101,6 +101,7 @@ import { validateEvolutionFacts } from './evolutions';
 import { compareRejections, rejectionCounts } from './rejections';
 import {
   productionReport,
+  type HandlerCoverageReport,
   type ProductionCounts,
   type ProductionReport,
   type SliceCoverageReport,
@@ -133,6 +134,7 @@ import {
   itemEconomyDesignFileSchema,
   itemsDesignFileSchema,
   limitsDesignFileSchema,
+  m1GateConfigFileSchema,
   movesDesignFileSchema,
   overridesFileSchema,
   rejectionReportSchema,
@@ -147,6 +149,7 @@ import {
   type ItemEconomyDesignFile,
   type ItemsDesignFile,
   type LimitsDesignFile,
+  type M1GateConfigFile,
   type MovesDesignFile,
   type Override,
   type RejectionReport,
@@ -166,9 +169,11 @@ import {
 } from './quests';
 import { validateLimitFacts } from './limits';
 import {
+  emptyAssetCoverageReport,
   loadAssetContent,
   renderAssetCredits,
   renderOflNotices,
+  type AssetCoverageReport,
 } from './assets';
 import { loadMapContent } from './maps';
 import {
@@ -176,8 +181,9 @@ import {
   validateServiceBindings,
 } from './services';
 import { loadGymsContent, validateGymBindings } from './gyms';
-import { validateStarterFacts } from './starters';
+import { validateM1GatePin, validateStarterFacts } from './starters';
 import { deriveSliceCoverage } from './sliceCoverage';
+import { deriveHandlerCoverage, type HandlerCoverage } from './handlerCoverage';
 import {
   buildUniquenessFamilies,
   validateUniquenessFacts,
@@ -400,9 +406,12 @@ interface LoadedProductionContent {
   designItemEconomy: ItemEconomyDesignFile | null;
   designEvolutions: EvolutionsDesignFile | null;
   designStarters: StartersDesignFile | null;
+  designM1Gate: M1GateConfigFile | null;
   designLimits: LimitsDesignFile | null;
   designSlice: SliceDesignFile | null;
   sliceCoverage: SliceCoverage | null;
+  handlerCoverage: HandlerCoverage | null;
+  assetCoverage: AssetCoverageReport | null;
 }
 
 interface BundlePlan {
@@ -788,6 +797,7 @@ function loadDesign(
   designItemEconomy: ItemEconomyDesignFile | null;
   designEvolutions: EvolutionsDesignFile | null;
   designStarters: StartersDesignFile | null;
+  designM1Gate: M1GateConfigFile | null;
   designLimits: LimitsDesignFile | null;
   designSlice: SliceDesignFile | null;
   battleRulesFamily: FamilyRecords | null;
@@ -933,6 +943,17 @@ function loadDesign(
       ),
     );
   }
+  let designM1Gate: M1GateConfigFile | null = null;
+  const m1GatePinPath = path.join(contentDir, 'design/m1-gate.json');
+  if (existsSync(m1GatePinPath)) {
+    designM1Gate = loadJsonFile({
+      filePath: m1GatePinPath,
+      location: 'design/m1-gate.json',
+      schema: m1GateConfigFileSchema,
+      schemaCode: 'CONTENT-SCHEMA',
+      issues,
+    });
+  }
   const battleRulesFile = loadJsonFile({
     filePath: path.join(contentDir, 'design/battle-rules.json'),
     location: 'design/battle-rules.json',
@@ -1052,6 +1073,7 @@ function loadDesign(
     designItemEconomy,
     designEvolutions,
     designStarters,
+    designM1Gate,
     designLimits,
     designSlice,
     battleRulesFamily,
@@ -3692,6 +3714,14 @@ export interface ProductionContentOptions {
   references?: QuestReferenceCatalog;
   expectations?: QuestCorpusExpectations;
   m1Gate?: boolean;
+  m2Gate?: boolean;
+  /**
+   * Starter selection source for the asset required-slot derivation. M1/slice
+   * runs default to the checked-in M1 pin so the slice contract stays
+   * independent of the mutable design selection; the cumulative M2 gate and
+   * the whole-corpus asset report use the live design selection.
+   */
+  assetStarterSelection?: 'pinned' | 'live';
   handlerImplementationRegistry?: HandlerImplementationRegistry;
 }
 
@@ -3754,6 +3784,21 @@ function loadProductionContent(
   const issues: ValidationIssue[] = [];
   const counts: ProductionCounts = {};
   const families = new Map<string, FamilyRecords>();
+  const m1GateRequested = options.m1Gate === true;
+  const m2GateRequested = options.m2Gate === true;
+  if (m1GateRequested && m2GateRequested) {
+    issues.push(
+      validationIssue(
+        'GATE-MODE-CONFLICT',
+        'cli.gate',
+        'The M1 gate and the cumulative M2 gate cannot run in the same invocation.',
+        'one gate mode',
+        'm1 and m2',
+      ),
+    );
+  }
+  const m1Gate = m1GateRequested && !m2GateRequested;
+  const m2Gate = m2GateRequested && !m1GateRequested;
 
   const lock = loadJsonFile({
     filePath: path.join(contentDir, UPSTREAM_LOCK_FILE),
@@ -3791,6 +3836,7 @@ function loadProductionContent(
     designItemEconomy,
     designEvolutions,
     designStarters,
+    designM1Gate,
     designLimits,
     designSlice,
     battleRulesFamily,
@@ -3923,6 +3969,22 @@ function loadProductionContent(
     designEvolutions,
     issues,
   );
+  validateM1GatePin(designM1Gate, designStarters, issues);
+  if (
+    (m1Gate || m2Gate) &&
+    designM1Gate === null &&
+    !existsSync(path.join(contentDir, 'design/m1-gate.json'))
+  ) {
+    issues.push(
+      validationIssue(
+        'M1-GATE-PIN-MISSING',
+        'design/m1-gate.json',
+        'The checked-in M1 content configuration pin is required for a gate run.',
+        'a checked-in M1 gate pin',
+        undefined,
+      ),
+    );
+  }
   validateLimitFacts(families, designLimits, designForms, issues);
   validateUniquenessFacts(families, designForms, designEvolutions, issues);
 
@@ -4057,8 +4119,24 @@ function loadProductionContent(
   // in compiled map metadata, not in a standalone content family.
   const assetsDir =
     options.assetsDir ?? path.join(path.dirname(contentDir), 'assets');
-  const assets = loadAssetContent(assetsDir, families, issues);
+  const assetStarterSelection =
+    options.assetStarterSelection ?? (m2Gate ? 'live' : 'pinned');
+  let assetFamilies = families;
+  if (assetStarterSelection === 'pinned' && designM1Gate !== null) {
+    assetFamilies = new Map(families);
+    assetFamilies.set(STARTER_SELECTION_FAMILY_ID, {
+      schemaVersion: designStarters?.schemaVersion ?? 1,
+      records: {
+        [STARTER_SELECTION_RECORD_ID]: {
+          id: STARTER_SELECTION_RECORD_ID,
+          selection: designM1Gate.starterSelection,
+        },
+      },
+    });
+  }
+  const assets = loadAssetContent(assetsDir, assetFamilies, issues);
   counts.assets = assets.count;
+  const assetCoverage = assets.coverage;
   if (assets.family !== null) {
     families.set(ASSETS_FAMILY_ID, assets.family);
   }
@@ -4083,7 +4161,7 @@ function loadProductionContent(
     handlerRegistry:
       options.handlerRegistry ?? PRODUCTION_QUEST_HANDLER_REGISTRY,
     references:
-      options.m1Gate === true
+      m1Gate
         ? { ...questReferences, requireHandoff: true }
         : questReferences,
     expectations: options.expectations,
@@ -4117,23 +4195,35 @@ function loadProductionContent(
     families.set(familyId, family);
   }
 
+  const battleUseItemIds = new Set(
+    (designItems?.records ?? [])
+      .filter((entry) => entry.battleUse === true)
+      .map((entry) => entry.id),
+  );
+
   let sliceCoverage: SliceCoverage | null = null;
   if (designSlice !== null) {
-    const battleUseItemIds = new Set(
-      (designItems?.records ?? [])
-        .filter((entry) => entry.battleUse === true)
-        .map((entry) => entry.id),
-    );
     const result = deriveSliceCoverage({
       families,
       sliceDesign: designSlice,
-      starterSelection: designStarters?.selection ?? null,
+      // The slice is the M1 contract: its starter reachability comes from the
+      // checked-in M1 pin, never from the mutable design selection that M2
+      // flips to the full pool.
+      starterSelection:
+        designM1Gate?.starterSelection ?? designStarters?.selection ?? null,
+      starterSelectionLocation:
+        designM1Gate?.starterSelection === undefined
+          ? 'design/starters.json.selection'
+          : 'design/m1-gate.json.starterSelection',
       formDesignRules: designForms?.records ?? null,
       handlerRegistry: HANDLER_REGISTRY,
       handlerImplementationRegistry:
         options.handlerImplementationRegistry ?? HANDLER_IMPLEMENTATION_REGISTRY,
       battleUseItemIds,
-      gate: options.m1Gate === true,
+      // The cumulative M2 gate keeps the slice-root contract but replaces the
+      // M1 staging rule with full in-scope handler coverage below.
+      gate: m1Gate || m2Gate,
+      handlerGate: m1Gate,
     });
     issues.push(...result.issues);
     sliceCoverage = result.coverage;
@@ -4156,6 +4246,46 @@ function loadProductionContent(
     counts.slicePendingRoots = sliceCounts.pendingRoots;
   }
 
+  if (m2Gate) {
+    const selection = designStarters?.selection ?? null;
+    if (selection === null || selection.kind !== 'all') {
+      issues.push(
+        validationIssue(
+          'M2-STARTER-SELECTION',
+          'design/starters.json.selection',
+          'The cumulative M2 gate requires the full-pool starter selection.',
+          { kind: 'all' },
+          selection,
+        ),
+      );
+    }
+  }
+
+  const handlerCoverageResult = deriveHandlerCoverage({
+    families,
+    battleUseItemIds,
+    handlerRegistry: HANDLER_REGISTRY,
+    handlerImplementationRegistry:
+      options.handlerImplementationRegistry ?? HANDLER_IMPLEMENTATION_REGISTRY,
+    gate: m2Gate,
+  });
+  if (m2Gate) issues.push(...handlerCoverageResult.issues);
+  const handlerCoverage = handlerCoverageResult.coverage;
+  const handlerCounts = handlerCoverage.counts;
+  counts.moveHandlers = handlerCounts.moveHandlers;
+  counts.declarativeMoves = handlerCounts.declarativeMoves;
+  counts.abilityHandlers = handlerCounts.abilityHandlers;
+  counts.inertAbilities = handlerCounts.inertAbilities;
+  counts.heldItemHandlers = handlerCounts.heldItemHandlers;
+  counts.ballHandlers = handlerCounts.ballHandlers;
+  counts.battleUseItems = handlerCounts.battleUseItems;
+  counts.handlersInScope = handlerCounts.handlersInScope;
+  counts.handlersDeclared = handlerCounts.handlersDeclared;
+  counts.handlersImplemented = handlerCounts.handlersImplemented;
+  counts.handlersUndeclared = handlerCounts.handlersUndeclared;
+  counts.handlersUnimplemented = handlerCounts.handlersUnimplemented;
+  counts.declaredUnimplemented = handlerCounts.declaredUnimplemented;
+
   validateServiceBindings(families, issues);
   validateGymBindings(families, issues);
 
@@ -4172,9 +4302,12 @@ function loadProductionContent(
     designItemEconomy,
     designEvolutions,
     designStarters,
+    designM1Gate,
     designLimits,
     designSlice,
     sliceCoverage,
+    handlerCoverage,
+    assetCoverage,
   };
 }
 
@@ -4797,14 +4930,44 @@ export async function runProductionValidation(
   options: ProductionContentOptions = {},
 ): Promise<ProductionReport> {
   const loaded = loadProductionContent(contentDirInput, options);
+  const handlerCoverage =
+    options.m2Gate === true ? (loaded.handlerCoverage ?? undefined) : undefined;
   if (loaded.issues.length > 0) {
-    return productionReport(loaded.issues, loaded.counts);
+    return productionReport(
+      loaded.issues,
+      loaded.counts,
+      undefined,
+      handlerCoverage,
+    );
   }
   const planned = planContentBundle(loaded.families, loaded.designForms);
   return productionReport(
     planned.issues,
     loaded.counts,
     planned.plan?.contentVersion,
+    handlerCoverage,
+  );
+}
+
+/**
+ * Deterministic whole-corpus asset coverage report derived from content. The
+ * report accounts for every form, starter and audio slot, classifies the
+ * M2-required set against the M3-pending corpus, and only fails when an
+ * M2-required slot or a manifest provenance/fallback rule fails.
+ */
+export async function runProductionAssetCoverage(
+  contentDirInput: string,
+  options: ProductionContentOptions = {},
+): Promise<AssetCoverageReport> {
+  const loaded = loadProductionContent(contentDirInput, {
+    ...options,
+    // The report describes the live whole-corpus scope unless it is explicitly
+    // run as the pinned M1 gate.
+    assetStarterSelection: options.m1Gate === true ? 'pinned' : 'live',
+  });
+  if (loaded.assetCoverage !== null) return loaded.assetCoverage;
+  return emptyAssetCoverageReport(
+    loaded.issues.filter((issue) => issue.code.startsWith('ASSET-')),
   );
 }
 
@@ -4823,18 +4986,54 @@ export async function runProductionCoverage(
   };
 }
 
+/**
+ * Report-only full in-scope handler coverage. Gaps live in `coverage`, and
+ * `validate --m2-gate` is the blocking gate that turns the same gaps into
+ * issues.
+ */
+export async function runProductionHandlerCoverage(
+  contentDirInput: string,
+  options: ProductionContentOptions = {},
+): Promise<HandlerCoverageReport> {
+  const loaded = loadProductionContent(contentDirInput, {
+    ...options,
+    m1Gate: false,
+    m2Gate: false,
+  });
+  const base = buildValidationReport(loaded.issues);
+  return {
+    ok: base.ok,
+    scope: 'handler-coverage',
+    issues: base.issues,
+    coverage: loaded.handlerCoverage,
+    counts: loaded.counts,
+  };
+}
+
 export async function runProductionContentBuild(
   contentDirInput: string,
   outDirInput: string,
   options: ProductionContentOptions = {},
 ): Promise<ProductionReport> {
   const loaded = loadProductionContent(contentDirInput, options);
+  const handlerCoverage =
+    options.m2Gate === true ? (loaded.handlerCoverage ?? undefined) : undefined;
   if (loaded.issues.length > 0) {
-    return productionReport(loaded.issues, loaded.counts);
+    return productionReport(
+      loaded.issues,
+      loaded.counts,
+      undefined,
+      handlerCoverage,
+    );
   }
   const planned = planContentBundle(loaded.families, loaded.designForms);
   if (planned.issues.length > 0 || !planned.plan) {
-    return productionReport(planned.issues, loaded.counts);
+    return productionReport(
+      planned.issues,
+      loaded.counts,
+      undefined,
+      handlerCoverage,
+    );
   }
   const outDir = path.resolve(outDirInput);
   for (const [relativePath, content] of planned.plan.files) {
@@ -4857,5 +5056,10 @@ export async function runProductionContentBuild(
       await copyFile(path.join(assetsDir, 'files', assetFile), destination);
     }
   }
-  return productionReport([], loaded.counts, planned.plan.contentVersion);
+  return productionReport(
+    [],
+    loaded.counts,
+    planned.plan.contentVersion,
+    handlerCoverage,
+  );
 }

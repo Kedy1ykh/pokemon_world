@@ -11,6 +11,7 @@ import {
   MOVE_STATUS_CONDITIONS,
   PLACEHOLDER_ASSET_PARTITION,
   SPECIES_FAMILY_ID,
+  STARTERS_FAMILY_ID,
   STARTER_SELECTION_FAMILY_ID,
   STARTER_SELECTION_RECORD_ID,
   WILD_ENTRY_FAMILY_ID,
@@ -21,6 +22,7 @@ import {
   assetIdSchema,
   assetPartitionOf,
   isAudioAssetPartition,
+  sortIssues,
   validationIssue,
   type AssetEntryRecord,
   type EvolutionOutcome,
@@ -38,6 +40,7 @@ import { appendPath, compareRecordIds, loadJsonFile } from './json';
 export const ASSET_MANIFEST_DIRECTORY = 'assets/manifest';
 const ASSET_SCOPE_FILE = 'scope.json';
 const ASSET_SOURCE_SCHEMA_VERSION = 1;
+export const ASSET_COVERAGE_SCHEMA_VERSION = 1 as const;
 const FORM_ASSET_KEY_PARTITIONS = ['battle', 'dex', 'overworld'] as const;
 const FORM_REFERENCE_PARTITIONS = new Set<string>([
   ...FORM_ASSET_KEY_PARTITIONS,
@@ -67,6 +70,80 @@ type AssetScopeFile = z.infer<typeof assetScopeFileSchema>;
 export interface AssetContentResult {
   family: FamilyRecords | null;
   count: number;
+  coverage: AssetCoverageReport | null;
+}
+
+export type AssetCoverageClassification = 'm2-required' | 'm3-pending';
+export type AssetCoverageState = 'present' | 'placeholder' | 'missing';
+
+export interface AssetCoverageSlot {
+  id: string;
+  category: 'art' | 'audio';
+  classification: AssetCoverageClassification;
+  state: AssetCoverageState;
+}
+
+export interface AssetCoverageForm {
+  speciesId: string;
+  classification: AssetCoverageClassification;
+}
+
+export interface AssetCoverageStarter {
+  formKey: string;
+  classification: AssetCoverageClassification;
+}
+
+/** Compact per-slot pair: `[classification, state]`, keyed by logical asset id. */
+export type AssetCoverageSlotRecord = [
+  classification: AssetCoverageClassification,
+  state: AssetCoverageState,
+];
+
+export interface AssetCoverageSummary {
+  total: number;
+  m2Required: number;
+  m3Pending: number;
+}
+
+export interface AssetCoverageSlotSummary extends AssetCoverageSummary {
+  present: number;
+  placeholder: number;
+  missing: number;
+}
+
+export interface AssetCoverageCounts {
+  forms: AssetCoverageSummary;
+  starters: AssetCoverageSummary;
+  artSlots: AssetCoverageSlotSummary;
+  audioSlots: AssetCoverageSlotSummary;
+  entries: { total: number; final: number; placeholder: number };
+}
+
+export interface AssetCoverageGaps {
+  missingM2Required: string[];
+  missingM3Pending: string[];
+  placeholders: string[];
+  fallbackProblems: string[];
+}
+
+/**
+ * Deterministic coverage of the whole asset corpus derived from content:
+ * every canonical form and starter in the pool, and every audio slot the
+ * authored manifest requires. Slots required by the current M2 configuration
+ * and slots left for the M3 corpus are classified separately; M3 gaps are
+ * reported but never fail the M2 gate.
+ */
+export interface AssetCoverageReport {
+  schemaVersion: typeof ASSET_COVERAGE_SCHEMA_VERSION;
+  scope: 'asset-coverage';
+  ok: boolean;
+  counts: AssetCoverageCounts;
+  forms: Record<string, AssetCoverageForm>;
+  starters: Record<string, AssetCoverageStarter>;
+  artSlots: Record<string, AssetCoverageSlotRecord>;
+  audioSlots: Record<string, AssetCoverageSlotRecord>;
+  gaps: AssetCoverageGaps;
+  issues: ValidationIssue[];
 }
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
@@ -600,6 +677,420 @@ function validateEntrySemantics(
   }
 }
 
+function formArtSlotIds(form: FormRecord): string[] {
+  return [
+    form.assetKeys.battle,
+    form.assetKeys.dex,
+    form.assetKeys.overworld,
+    ...BATTLE_VARIANT_ASSET_PARTITIONS.map(
+      (partition) => `${partition}:${form.key}`,
+    ),
+  ];
+}
+
+function formAudioSlotIds(formKey: string): string[] {
+  return [`cry:${formKey}`, `cry-fallback:${formKey}`];
+}
+
+/**
+ * Labeled fallback entries for starter slots that have no authored asset.
+ * They are derived from the fixed 312-species starter pool, not from the
+ * validation pin or the mutable selection, so the full pool is covered in
+ * every build. Forms already inside the slice asset scope are excluded: a
+ * missing final slot on a slice form must stay blocking rather than be masked
+ * by a placeholder. On the remaining starter forms, an authored entry for a
+ * slot always wins, so M3 can replace placeholders one slot at a time.
+ */
+function deriveStarterPlaceholderEntries(
+  families: ReadonlyMap<string, FamilyRecords>,
+  entries: ReadonlyMap<string, AssetEntryRecord>,
+  sliceFormKeys: ReadonlySet<string>,
+): AssetEntryRecord[] {
+  const starterRecords = families.get(STARTERS_FAMILY_ID)?.records ?? {};
+  const speciesRecords = families.get(SPECIES_FAMILY_ID)?.records ?? {};
+  const formRecords = families.get(FORM_FAMILY_ID)?.records ?? {};
+  const placeholders: AssetEntryRecord[] = [];
+  for (const speciesId of Object.keys(starterRecords).sort(compareRecordIds)) {
+    const species = speciesRecords[speciesId] as SpeciesRecord | undefined;
+    if (species === undefined) continue;
+    const form = formRecords[species.defaultFormKey] as FormRecord | undefined;
+    if (form === undefined) continue;
+    if (sliceFormKeys.has(form.key)) continue;
+    for (const id of formArtSlotIds(form)) {
+      if (!entries.has(id)) placeholders.push(placeholderArtEntry(id));
+    }
+    for (const id of formAudioSlotIds(form.key)) {
+      if (!entries.has(id)) {
+        placeholders.push(placeholderAudioEntry(id, form.key));
+      }
+    }
+  }
+  return placeholders;
+}
+
+function placeholderArtEntry(id: string): AssetEntryRecord {
+  return {
+    id,
+    tier: 'T0',
+    placeholder: true,
+    authorship: 'placeholder',
+    source: 'placeholder',
+    author: 'pokemon_world project',
+    license: 'CC0-1.0',
+    url: 'local:content/assets/files/placeholders/placeholder-art.svg',
+    modifications: ['generated placeholder'],
+    format: 'svg',
+    file: 'placeholders/placeholder-art.svg',
+    fallback: ['placeholder:art'],
+  };
+}
+
+function placeholderAudioEntry(
+  id: string,
+  formKey: string,
+): AssetEntryRecord {
+  const isFallback = id === `cry-fallback:${formKey}`;
+  return {
+    id,
+    tier: 'T0',
+    placeholder: true,
+    authorship: 'placeholder',
+    source: 'placeholder',
+    author: 'pokemon_world project',
+    license: 'CC0-1.0',
+    url: 'local:content/assets/files/placeholders/placeholder-audio.wav',
+    modifications: ['generated placeholder tone'],
+    format: 'wav',
+    file: 'placeholders/placeholder-audio.wav',
+    fallback: isFallback
+      ? ['placeholder:audio-one-shot']
+      : [`cry-fallback:${formKey}`, 'placeholder:audio-one-shot'],
+    audio: {
+      durationSeconds: 0.25,
+      loop: false,
+      loopStartSeconds: 0,
+      loopEndSeconds: 0.25,
+    },
+  };
+}
+
+/** Starter-eligible species in the current starter-selection configuration. */
+function selectedStarterSpeciesIds(
+  families: ReadonlyMap<string, FamilyRecords>,
+): string[] {
+  const selection = families.get(STARTER_SELECTION_FAMILY_ID)?.records[
+    STARTER_SELECTION_RECORD_ID
+  ] as StarterSelectionRecord | undefined;
+  if (selection === undefined) return [];
+  if (selection.selection.kind === 'all') {
+    return Object.keys(families.get(STARTERS_FAMILY_ID)?.records ?? {}).sort(
+      compareRecordIds,
+    );
+  }
+  return [...selection.selection.speciesIds].sort(compareRecordIds);
+}
+
+function selectedStarterFormKeys(
+  families: ReadonlyMap<string, FamilyRecords>,
+): string[] {
+  const species = families.get(SPECIES_FAMILY_ID)?.records ?? {};
+  const formKeys = new Set<string>();
+  for (const speciesId of selectedStarterSpeciesIds(families)) {
+    const record = species[speciesId] as SpeciesRecord | undefined;
+    if (record !== undefined) formKeys.add(record.defaultFormKey);
+  }
+  return [...formKeys].sort(compareRecordIds);
+}
+
+/**
+ * Fallback-chain findings derived from the validated entries: a missing chain
+ * on a non-terminal entry, a dangling target, or every entry that sits on a
+ * cycle. Validation reports the same problems as blocking issues.
+ */
+function fallbackProblemIds(
+  entries: ReadonlyMap<string, AssetEntryRecord>,
+): string[] {
+  const ids = [...entries.keys()].sort(compareRecordIds);
+  const problems = new Set<string>();
+  for (const id of ids) {
+    const entry = entries.get(id)!;
+    const partition = assetPartitionOf(id);
+    if (
+      entry.fallback.length === 0 &&
+      partition !== PLACEHOLDER_ASSET_PARTITION
+    ) {
+      problems.add(id);
+    }
+    for (const fallbackId of entry.fallback) {
+      if (!entries.has(fallbackId)) problems.add(id);
+    }
+  }
+  const state = new Map<string, 'visiting' | 'done'>();
+  const stack: string[] = [];
+  const visit = (id: string): void => {
+    const current = state.get(id);
+    if (current === 'done') return;
+    if (current === 'visiting') {
+      const start = stack.indexOf(id);
+      for (const node of stack.slice(start)) problems.add(node);
+      return;
+    }
+    state.set(id, 'visiting');
+    stack.push(id);
+    for (const fallbackId of entries.get(id)?.fallback ?? []) {
+      if (entries.has(fallbackId)) visit(fallbackId);
+    }
+    stack.pop();
+    state.set(id, 'done');
+  };
+  for (const id of ids) visit(id);
+  return [...problems].sort(compareRecordIds);
+}
+
+function classificationSummary(
+  classifications: readonly AssetCoverageClassification[],
+): AssetCoverageSummary {
+  return {
+    total: classifications.length,
+    m2Required: classifications.filter(
+      (classification) => classification === 'm2-required',
+    ).length,
+    m3Pending: classifications.filter(
+      (classification) => classification === 'm3-pending',
+    ).length,
+  };
+}
+
+function slotSummary(slots: readonly AssetCoverageSlot[]): AssetCoverageSlotSummary {
+  return {
+    ...classificationSummary(slots.map((slot) => slot.classification)),
+    present: slots.filter((slot) => slot.state === 'present').length,
+    placeholder: slots.filter((slot) => slot.state === 'placeholder').length,
+    missing: slots.filter((slot) => slot.state === 'missing').length,
+  };
+}
+
+function zeroSummary(): AssetCoverageSummary {
+  return { total: 0, m2Required: 0, m3Pending: 0 };
+}
+
+function zeroSlotSummary(): AssetCoverageSlotSummary {
+  return {
+    ...zeroSummary(),
+    present: 0,
+    placeholder: 0,
+    missing: 0,
+  };
+}
+
+export function emptyAssetCoverageReport(
+  issues: readonly ValidationIssue[],
+): AssetCoverageReport {
+  const sorted = sortIssues(issues);
+  return {
+    schemaVersion: ASSET_COVERAGE_SCHEMA_VERSION,
+    scope: 'asset-coverage',
+    ok: !sorted.some((issue) => issue.severity === 'error'),
+    counts: {
+      forms: zeroSummary(),
+      starters: zeroSummary(),
+      artSlots: zeroSlotSummary(),
+      audioSlots: zeroSlotSummary(),
+      entries: { total: 0, final: 0, placeholder: 0 },
+    },
+    forms: {},
+    starters: {},
+    artSlots: {},
+    audioSlots: {},
+    gaps: {
+      missingM2Required: [],
+      missingM3Pending: [],
+      placeholders: [],
+      fallbackProblems: [],
+    },
+    issues: sorted,
+  };
+}
+
+interface AssetCoverageInput {
+  families: ReadonlyMap<string, FamilyRecords>;
+  entries: ReadonlyMap<string, AssetEntryRecord>;
+  m2FormKeys: ReadonlySet<string>;
+  fixedRequiredArt: ReadonlySet<string>;
+  fixedRequiredAudio: ReadonlySet<string>;
+  issues: readonly ValidationIssue[];
+}
+
+/**
+ * Build the whole-corpus coverage report from the validated manifest entries
+ * and the content-derived requirement sets.
+ *
+ * Every canonical form contributes its three form asset keys, four battle
+ * variants, and primary/fallback cry slots. Every starter in the fixed pool is
+ * listed with the selection-derived classification. Fixed authored cue slots
+ * keep their M2-required status; authored entries outside the current required
+ * sets are still accounted for as part of the M3 corpus.
+ */
+function buildAssetCoverageReport(input: AssetCoverageInput): AssetCoverageReport {
+  const formRecords = input.families.get(FORM_FAMILY_ID)?.records ?? {};
+  const artClassifications = new Map<string, AssetCoverageClassification>();
+  const audioClassifications = new Map<string, AssetCoverageClassification>();
+  const classify = (
+    target: Map<string, AssetCoverageClassification>,
+    id: string,
+    classification: AssetCoverageClassification,
+  ): void => {
+    const existing = target.get(id);
+    if (
+      existing === undefined ||
+      (existing === 'm3-pending' && classification === 'm2-required')
+    ) {
+      target.set(id, classification);
+    }
+  };
+
+  for (const id of input.fixedRequiredArt) {
+    classify(artClassifications, id, 'm2-required');
+  }
+  for (const id of input.fixedRequiredAudio) {
+    classify(audioClassifications, id, 'm2-required');
+  }
+
+  const forms: Record<string, AssetCoverageForm> = {};
+  for (const key of Object.keys(formRecords).sort(compareRecordIds)) {
+    const form = formRecords[key] as FormRecord | undefined;
+    if (form === undefined) continue;
+    const classification: AssetCoverageClassification = input.m2FormKeys.has(
+      form.key,
+    )
+      ? 'm2-required'
+      : 'm3-pending';
+    const artSlotIds = formArtSlotIds(form).sort(compareRecordIds);
+    const audioSlotIds = formAudioSlotIds(form.key).sort(compareRecordIds);
+    forms[form.key] = {
+      speciesId: form.speciesId,
+      classification,
+    };
+    for (const id of artSlotIds) classify(artClassifications, id, classification);
+    for (const id of audioSlotIds) {
+      classify(audioClassifications, id, classification);
+    }
+  }
+
+  const entriesSorted = sortedEntries(input.entries);
+  for (const entry of entriesSorted) {
+    const partition = assetPartitionOf(entry.id);
+    if (partition === null) continue;
+    const category = assetCategoryForPartition(partition);
+    if (category === 'art') classify(artClassifications, entry.id, 'm3-pending');
+    else if (category === 'audio') {
+      classify(audioClassifications, entry.id, 'm3-pending');
+    }
+  }
+
+  const stateFor = (id: string): AssetCoverageState => {
+    const entry = input.entries.get(id);
+    if (entry === undefined) return 'missing';
+    return entry.placeholder ? 'placeholder' : 'present';
+  };
+  const slotsFrom = (
+    classifications: ReadonlyMap<string, AssetCoverageClassification>,
+    category: 'art' | 'audio',
+  ): AssetCoverageSlot[] =>
+    [...classifications.entries()]
+      .sort(([left], [right]) => compareRecordIds(left, right))
+      .map(([id, classification]) => ({
+        id,
+        category,
+        classification,
+        state: stateFor(id),
+      }));
+
+  const artSlots = slotsFrom(artClassifications, 'art');
+  const audioSlots = slotsFrom(audioClassifications, 'audio');
+  const toSlotRecord = (
+    slots: readonly AssetCoverageSlot[],
+  ): Record<string, AssetCoverageSlotRecord> =>
+    Object.fromEntries(
+      slots.map((slot) => [
+        slot.id,
+        [slot.classification, slot.state] as AssetCoverageSlotRecord,
+      ]),
+    );
+
+  const selectedSpecies = new Set(selectedStarterSpeciesIds(input.families));
+  const starterRecords = input.families.get(STARTERS_FAMILY_ID)?.records ?? {};
+  const speciesRecords = input.families.get(SPECIES_FAMILY_ID)?.records ?? {};
+  const starters: Record<string, AssetCoverageStarter> = {};
+  for (const id of Object.keys(starterRecords).sort(compareRecordIds)) {
+    const species = speciesRecords[id] as SpeciesRecord | undefined;
+    starters[id] = {
+      formKey: species?.defaultFormKey ?? id,
+      classification: selectedSpecies.has(id) ? 'm2-required' : 'm3-pending',
+    };
+  }
+
+  const placeholderIds = entriesSorted
+    .filter((entry) => entry.placeholder)
+    .map((entry) => entry.id);
+  const fallbackProblems = fallbackProblemIds(input.entries);
+  const allSlots = [...artSlots, ...audioSlots];
+  const missingM2Required = allSlots
+    .filter(
+      (slot) =>
+        slot.classification === 'm2-required' && slot.state === 'missing',
+    )
+    .map((slot) => slot.id)
+    .sort(compareRecordIds);
+  const missingM3Pending = allSlots
+    .filter(
+      (slot) =>
+        slot.classification === 'm3-pending' && slot.state === 'missing',
+    )
+    .map((slot) => slot.id)
+    .sort(compareRecordIds);
+
+  // Missing required M2 slots are listed exhaustively in `gaps`; keeping the
+  // per-slot ASSET-MISSING issues out of the coverage payload avoids
+  // duplicating them while `validate` still reports every one.
+  const issues = sortIssues(
+    input.issues.filter((issue) => issue.code !== 'ASSET-MISSING'),
+  );
+  return {
+    schemaVersion: ASSET_COVERAGE_SCHEMA_VERSION,
+    scope: 'asset-coverage',
+    ok:
+      missingM2Required.length === 0 &&
+      !issues.some((issue) => issue.severity === 'error'),
+    counts: {
+      forms: classificationSummary(
+        Object.values(forms).map((form) => form.classification),
+      ),
+      starters: classificationSummary(
+        Object.values(starters).map((starter) => starter.classification),
+      ),
+      artSlots: slotSummary(artSlots),
+      audioSlots: slotSummary(audioSlots),
+      entries: {
+        total: input.entries.size,
+        final: input.entries.size - placeholderIds.length,
+        placeholder: placeholderIds.length,
+      },
+    },
+    forms,
+    starters,
+    artSlots: toSlotRecord(artSlots),
+    audioSlots: toSlotRecord(audioSlots),
+    gaps: {
+      missingM2Required,
+      missingM3Pending,
+      placeholders: placeholderIds,
+      fallbackProblems,
+    },
+    issues,
+  };
+}
+
 /**
  * Load and validate every authored asset manifest source under
  * `content/assets/manifest`, derive the slice asset coverage from content and
@@ -611,6 +1102,7 @@ export function loadAssetContent(
   families: ReadonlyMap<string, FamilyRecords>,
   issues: ValidationIssue[],
 ): AssetContentResult {
+  const issueStart = issues.length;
   const assetsDir = path.resolve(assetsDirInput);
   if (!existsSync(assetsDir) || !statSync(assetsDir).isDirectory()) {
     issues.push(
@@ -622,7 +1114,7 @@ export function loadAssetContent(
         assetsDirInput,
       ),
     );
-    return { family: null, count: 0 };
+    return { family: null, count: 0, coverage: null };
   }
   const manifestDir = path.join(assetsDir, 'manifest');
   if (!existsSync(manifestDir) || !statSync(manifestDir).isDirectory()) {
@@ -635,7 +1127,7 @@ export function loadAssetContent(
         ASSET_MANIFEST_DIRECTORY,
       ),
     );
-    return { family: null, count: 0 };
+    return { family: null, count: 0, coverage: null };
   }
 
   const sourceNames = readdirSync(manifestDir, { withFileTypes: true })
@@ -675,8 +1167,8 @@ export function loadAssetContent(
   }
 
   const entries = new Map<string, AssetEntryRecord>();
-  const requiredArt = new Set<string>();
-  const requiredAudio = new Set<string>();
+  const fixedRequiredArt = new Set<string>();
+  const fixedRequiredAudio = new Set<string>();
 
   for (const name of categoryFiles) {
     const location = `${ASSET_MANIFEST_DIRECTORY}/${name}`;
@@ -718,8 +1210,8 @@ export function loadAssetContent(
         );
         return;
       }
-      if (file.category === 'art') requiredArt.add(slot);
-      else requiredAudio.add(slot);
+      if (file.category === 'art') fixedRequiredArt.add(slot);
+      else fixedRequiredAudio.add(slot);
     });
 
     file.entries.forEach((raw, index) => {
@@ -787,6 +1279,17 @@ export function loadAssetContent(
     validateCategoryFileShape(file, location, issues);
   }
 
+  const formRecords = families.get(FORM_FAMILY_ID)?.records ?? {};
+  const scopeFormKeys =
+    scope === null ? [] : deriveSliceFormKeys(scope.coverage, families, issues);
+  for (const placeholder of deriveStarterPlaceholderEntries(
+    families,
+    entries,
+    new Set(scopeFormKeys),
+  )) {
+    entries.set(placeholder.id, placeholder);
+  }
+
   const filesRoot = path.join(assetsDir, 'files');
   for (const entry of sortedEntries(entries)) {
     validateEntrySemantics(entry, families, filesRoot, issues);
@@ -795,32 +1298,27 @@ export function loadAssetContent(
 
   const typeRecords = families.get(BASE_TABLE_FAMILY_IDS.types)?.records ?? {};
   for (const typeId of Object.keys(typeRecords)) {
-    requiredArt.add(`ui:type-badge-${typeId}`);
+    fixedRequiredArt.add(`ui:type-badge-${typeId}`);
   }
   for (const status of MOVE_STATUS_CONDITIONS) {
-    requiredArt.add(`ui:status-badge-${status}`);
+    fixedRequiredArt.add(`ui:status-badge-${status}`);
   }
   const itemRecords = families.get(ITEM_FAMILY_ID)?.records ?? {};
   for (const [itemId, record] of Object.entries(itemRecords)) {
     if ((record as ItemRecord).ball !== undefined) {
-      requiredArt.add(`ui:ball-${itemId}`);
+      fixedRequiredArt.add(`ui:ball-${itemId}`);
     }
   }
 
-  if (scope !== null) {
-    const formRecords = families.get(FORM_FAMILY_ID)?.records ?? {};
-    for (const formKey of deriveSliceFormKeys(scope.coverage, families, issues)) {
-      const form = formRecords[formKey] as FormRecord | undefined;
-      if (form === undefined) continue;
-      requiredArt.add(form.assetKeys.battle);
-      requiredArt.add(form.assetKeys.dex);
-      requiredArt.add(form.assetKeys.overworld);
-      for (const variant of BATTLE_VARIANT_ASSET_PARTITIONS) {
-        requiredArt.add(`${variant}:${form.key}`);
-      }
-      requiredAudio.add(`cry:${form.key}`);
-      requiredAudio.add(`cry-fallback:${form.key}`);
-    }
+  const starterFormKeys = selectedStarterFormKeys(families);
+  const m2FormKeys = new Set<string>([...scopeFormKeys, ...starterFormKeys]);
+  const requiredArt = new Set(fixedRequiredArt);
+  const requiredAudio = new Set(fixedRequiredAudio);
+  for (const formKey of [...m2FormKeys].sort(compareRecordIds)) {
+    const form = formRecords[formKey] as FormRecord | undefined;
+    if (form === undefined) continue;
+    for (const id of formArtSlotIds(form)) requiredArt.add(id);
+    for (const id of formAudioSlotIds(form.key)) requiredAudio.add(id);
   }
 
   for (const id of [...requiredArt].sort(compareRecordIds)) {
@@ -852,9 +1350,18 @@ export function loadAssetContent(
   for (const entry of sortedEntries(entries)) {
     records[entry.id] = entry as unknown as Record<string, unknown>;
   }
+  const coverage = buildAssetCoverageReport({
+    families,
+    entries,
+    m2FormKeys,
+    fixedRequiredArt,
+    fixedRequiredAudio,
+    issues: issues.slice(issueStart),
+  });
   return {
     family: { schemaVersion: ASSET_SCHEMA_VERSION, records },
     count: Object.keys(records).length,
+    coverage,
   };
 }
 

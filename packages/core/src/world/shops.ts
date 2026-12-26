@@ -1,6 +1,6 @@
 import type { ShopRecord } from '../content/records/shops';
 import { replaceSaveBody } from '../save/mutate';
-import type { SaveSnapshotV1 } from '../save/snapshot';
+import type { SaveSnapshot } from '../save/snapshot';
 
 export type ShopFailureReason =
   | 'unknown-item'
@@ -9,11 +9,11 @@ export type ShopFailureReason =
   | 'insufficient-items';
 
 export type ShopResult =
-  | { readonly ok: true; readonly snapshot: SaveSnapshotV1 }
+  | { readonly ok: true; readonly snapshot: SaveSnapshot }
   | { readonly ok: false; readonly reason: ShopFailureReason };
 
 /** How many of an item the Bag holds across every pocket. */
-export function ownedItemCount(snapshot: SaveSnapshotV1, itemId: string): number {
+export function ownedItemCount(snapshot: SaveSnapshot, itemId: string): number {
   return [
     ...snapshot.bag.items,
     ...snapshot.bag.keyItems,
@@ -24,10 +24,10 @@ export function ownedItemCount(snapshot: SaveSnapshotV1, itemId: string): number
 }
 
 function addToItemsPocket(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   itemId: string,
   quantity: number,
-): SaveSnapshotV1['bag'] {
+): SaveSnapshot['bag'] {
   const existing = snapshot.bag.items.find((stack) => stack.itemId === itemId);
   return {
     ...snapshot.bag,
@@ -48,7 +48,7 @@ function addToItemsPocket(
  * the authored stock (validated against the item economy).
  */
 export function buyShopItem(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   shop: Pick<ShopRecord, 'stock'>,
   itemId: string,
   quantity: number,
@@ -77,7 +77,7 @@ export function buyShopItem(
  * sold here.
  */
 export function sellShopItem(
-  snapshot: SaveSnapshotV1,
+  snapshot: SaveSnapshot,
   itemId: string,
   quantity: number,
   sellPrice: number,
@@ -110,7 +110,7 @@ export function sellShopItem(
 }
 
 /** The items pocket's sellable lines; key items and TMs are never listed. */
-export function sellableItems(snapshot: SaveSnapshotV1): readonly {
+export function sellableItems(snapshot: SaveSnapshot): readonly {
   readonly itemId: string;
   readonly quantity: number;
 }[] {

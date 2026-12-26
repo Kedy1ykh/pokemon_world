@@ -11,7 +11,7 @@ import {
   createSaveExportEnvelope,
   serializeSaveFile,
   validationIssue,
-  type SaveSnapshotV1,
+  type SaveSnapshot,
 } from '@pokeworld/core';
 import { renderUiApp, type UiHarness } from './support/ui-harness';
 import {
@@ -162,7 +162,7 @@ describe('recovery flows', () => {
   it('falls back to the newest valid recovery snapshot and tells the player', async () => {
     let rejectCommitted = false;
     const harness = await renderUiApp({
-      validate: (snapshot: SaveSnapshotV1) =>
+      validate: (snapshot: SaveSnapshot) =>
         rejectCommitted && snapshot.chosenStarter !== null
           ? [
               validationIssue(

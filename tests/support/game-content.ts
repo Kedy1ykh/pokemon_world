@@ -2,7 +2,7 @@ import {
   computeSaveChecksum,
   experienceForLevel,
   maxHpAtLevel,
-  saveSnapshotBodyV1Schema,
+  saveSnapshotBodyV2Schema,
   startingMoveSlots,
   type AbilityRecord,
   type BagState,
@@ -28,7 +28,7 @@ import {
   type ProgressionSpeciesFacts,
   type QuestStateMap,
   type SaveContentFacts,
-  type SaveSnapshotV1,
+  type SaveSnapshot,
   type SpeciesRecord,
   type UniqueSlot,
 } from '@pokeworld/core';
@@ -409,7 +409,7 @@ export interface GameSnapshotOptions {
  */
 export function gameSnapshot(
   options: GameSnapshotOptions = {},
-): SaveSnapshotV1 {
+): SaveSnapshot {
   const base = testCommittedSnapshot('Player');
   const party = options.party ?? base.party.instances;
   const boxes = (options.boxes ?? []).map((instances, index) => ({
@@ -436,7 +436,7 @@ export function gameSnapshot(
   }
 
   const { checksum: _checksum, ...baseBody } = base;
-  const body = saveSnapshotBodyV1Schema.parse({
+  const body = saveSnapshotBodyV2Schema.parse({
     ...baseBody,
     bag: options.bag ?? baseBody.bag,
     party: { instances: [...party] },

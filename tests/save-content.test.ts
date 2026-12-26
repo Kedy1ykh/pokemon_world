@@ -5,10 +5,11 @@ import {
   rollRivalStarter,
   rollStarterCandidates,
   validateSaveSnapshot,
-  type SaveSnapshotV1,
+  type SaveSnapshot,
 } from '@pokeworld/core';
 import {
   buildStarterCandidateViews,
+  loadWorldCatalog,
   starterPoolFacts,
 } from '@pokeworld/application';
 import {
@@ -16,7 +17,7 @@ import {
   loadProductionSaveContent,
   type ProductionSaveContent,
 } from './support/save-content';
-import { zeroRandom } from './support/save-facts';
+import { sequenceRandom, zeroRandom } from './support/save-facts';
 
 const SAVED_AT = '2026-01-01T00:00:00.000Z';
 
@@ -34,52 +35,51 @@ describe('save content facts from production content', () => {
     expect(content.facts.variantFlagFormKeys).toHaveLength(99);
     expect(content.facts.perSaveAlternatives).toHaveLength(4);
     expect(content.facts.forms.length).toBeGreaterThan(1100);
-    expect(content.catalog.poolSpeciesIds).toHaveLength(27);
+    expect(content.catalog.poolSpeciesIds).toHaveLength(312);
   });
 
-  it('keeps the 312-species pool and the 27-species selection separate', async () => {
+  it('selects the full 312-species pool for new games', async () => {
     const pool = await content.session.listStarters();
     const selection = await content.session.selectStarters();
     expect(pool).toHaveLength(312);
-    expect(selection).toHaveLength(27);
+    expect(selection).toHaveLength(312);
     expect(selection.map((entry) => entry.id)).toEqual(
       content.catalog.poolSpeciesIds,
     );
-    expect(content.catalog.poolSpeciesIds).toEqual([
-      'pidgey',
-      'rattata',
-      'doduo',
-      'drowzee',
-      'eevee',
-      'mareep',
-      'skitty',
-      'electrike',
-      'bidoof',
-      'patrat',
-      'lillipup',
-      'minccino',
-      'deerling',
-      'bunnelby',
-      'fletchling',
-      'flabebe',
-      'spritzee',
-      'swirlix',
-      'pikipek',
-      'skwovet',
-      'rookidee',
-      'gossifleur',
-      'wooloo',
-      'milcery',
-      'sprigatito',
-      'fidough',
-      'smoliv',
-    ]);
+    expect(selection.map((entry) => entry.id)).toEqual(
+      pool.map((entry) => entry.id),
+    );
+    expect(content.facts.starterPoolSpeciesIds).toEqual(
+      content.catalog.poolSpeciesIds,
+    );
+    expect(content.catalog.poolSpeciesIds).toEqual(
+      expect.arrayContaining(['bulbasaur', 'pidgey', 'mareep', 'sprigatito']),
+    );
+  });
+
+  it('exposes every authored map site as a pin location', async () => {
+    const world = await loadWorldCatalog(content.session);
+    const expected = [
+      ...new Set(
+        Object.values(world.worldIndexByMapId).flatMap((record) =>
+          record.sites.map((site) => site.id),
+        ),
+      ),
+    ].sort();
+    expect(expected.length).toBeGreaterThan(0);
+    expect(content.facts.mapSiteIds).toEqual(expected);
   });
 
   it('loads display data for every configured candidate', () => {
+    const speciesById = new Map(
+      content.facts.species.map((species) => [species.id, species] as const),
+    );
     for (const speciesId of content.catalog.poolSpeciesIds) {
       const view = content.catalog.speciesById[speciesId];
       expect(view, speciesId).toBeDefined();
+      expect(view!.formKey, speciesId).toBe(
+        speciesById.get(speciesId)!.defaultFormKey,
+      );
       expect(view!.name.length).toBeGreaterThan(0);
       expect(view!.types.length).toBeGreaterThan(0);
       expect(view!.startingMoves.length).toBeLessThanOrEqual(4);
@@ -89,8 +89,18 @@ describe('save content facts from production content', () => {
       const facts = content.catalog.factsById[speciesId];
       expect(facts, speciesId).toBeDefined();
       expect(facts!.standardAbilityIds.length).toBeGreaterThan(0);
+      expect(view!.evolution.evolutions.length, speciesId).toBeGreaterThan(0);
       for (const move of view!.startingMoves) {
         expect(facts!.movePpById[move.moveId]).toBe(move.pp);
+        expect(
+          facts!.learnsetEntries.some(
+            (entry) =>
+              entry.moveId === move.moveId &&
+              typeof entry.methods['level-up'] === 'number' &&
+              entry.methods['level-up'] <= 5,
+          ),
+          `${speciesId}: ${move.moveId}`,
+        ).toBe(true);
       }
     }
     const eevee = content.catalog.speciesById['eevee']!;
@@ -103,21 +113,42 @@ describe('save content facts from production content', () => {
     ).toBe('Pidgeotto');
   });
 
+  it('can offer each of the 312 starters with a legal ability and nature', () => {
+    const pool = starterPoolFacts(content.catalog);
+    expect(pool).toHaveLength(312);
+    for (const [index, fact] of pool.entries()) {
+      const roll = rollStarterCandidates(
+        pool,
+        content.catalog.natureIds,
+        sequenceRandom([index, 0]),
+      );
+      const candidate = roll.candidates[0]!;
+      expect(candidate.speciesId, fact.speciesId).toBe(fact.speciesId);
+      expect(candidate.formKey, fact.speciesId).toBe(fact.formKey);
+      expect(fact.standardAbilityIds).toContain(candidate.abilityId);
+      expect(content.catalog.natureIds).toContain(candidate.nature);
+      expect(new Set(roll.candidates.map((entry) => entry.speciesId)).size).toBe(
+        6,
+      );
+    }
+  });
+
   it('rolls, commits, and validates a real starter save against production facts', () => {
     const facts = content.facts;
     const pool = starterPoolFacts(content.catalog);
+    expect(pool).toHaveLength(312);
     const roll = rollStarterCandidates(
       pool,
       content.catalog.natureIds,
       zeroRandom(),
     );
     expect(roll.candidates.map((candidate) => candidate.speciesId)).toEqual([
-      'pidgey',
-      'rattata',
-      'doduo',
-      'drowzee',
-      'eevee',
-      'mareep',
+      'abra',
+      'aipom',
+      'amaura',
+      'anorith',
+      'applin',
+      'archen',
     ]);
     const candidates = buildStarterCandidateViews(content.catalog, roll);
     expect(candidates).toHaveLength(6);
@@ -139,9 +170,7 @@ describe('save content facts from production content', () => {
     expect(pending.uniqueSlots).toHaveLength(94);
     expect(validateSaveSnapshot(pending, facts)).toEqual([]);
 
-    const candidate = roll.candidates.find(
-      (entry) => entry.speciesId === 'eevee',
-    )!;
+    const candidate = roll.candidates[0]!;
     const rival = rollRivalStarter(
       pool,
       candidate.speciesId,
@@ -149,7 +178,8 @@ describe('save content facts from production content', () => {
       zeroRandom(),
     );
     expect(rival.speciesId).not.toBe(candidate.speciesId);
-    const committed: SaveSnapshotV1 = commitStarterChoice(pending, {
+    expect(content.catalog.poolSpeciesIds).toContain(rival.speciesId);
+    const committed: SaveSnapshot = commitStarterChoice(pending, {
       candidate,
       speciesFacts: content.catalog.factsById[candidate.speciesId]!,
       nickname: null,

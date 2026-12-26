@@ -6,7 +6,7 @@ import {
   consumeBall,
   createStarterPendingSnapshot,
   markSpeciesSeen,
-  saveSnapshotBodyV1Schema,
+  saveSnapshotBodyV2Schema,
   validateSaveSnapshot,
   type BagState,
   type GameContent,
@@ -337,6 +337,7 @@ describe('one acquisition operation for capture and gift', () => {
       perSaveAlternatives: [],
       uniqueEvolutionRoutes: [],
       itemLimits: [],
+      mapSiteIds: [],
       starterPoolSpeciesIds: speciesIds.slice(0, 6),
     };
     const roll: StarterRoll = {
@@ -379,7 +380,7 @@ describe('one acquisition operation for capture and gift', () => {
         : { ...record, seen: true, caught: true },
     );
     const { checksum: _checksum, ...rest } = committed;
-    const body = saveSnapshotBodyV1Schema.parse({ ...rest, dexRecords });
+    const body = saveSnapshotBodyV2Schema.parse({ ...rest, dexRecords });
     const snapshot = { ...body, checksum: computeSaveChecksum(body) };
     expect(validateSaveSnapshot(snapshot, facts)).toEqual([]);
     expect(snapshot.completion.marks).toEqual([]);

@@ -4,7 +4,9 @@ import { parseArgs } from 'node:util';
 import { canonicalJson, validationIssue } from '@pokeworld/core';
 import { runFixturePipeline } from './pipeline';
 import {
+  runProductionAssetCoverage,
   runProductionCoverage,
+  runProductionHandlerCoverage,
   runProductionContentBuild,
   runProductionValidation,
 } from './production/content';
@@ -17,6 +19,8 @@ const USAGE = `Usage:
   tsx packages/content-pipeline/src/cli.ts import [--content-dir <dir>] [--cache-dir <dir>]
   tsx packages/content-pipeline/src/cli.ts validate [--content-dir <dir>] [--quests-dir <dir>] [--assets-dir <dir>] [--maps-dir <dir>]
   tsx packages/content-pipeline/src/cli.ts coverage-slice [--content-dir <dir>] [--quests-dir <dir>] [--assets-dir <dir>] [--maps-dir <dir>]
+  tsx packages/content-pipeline/src/cli.ts coverage-handlers [--content-dir <dir>] [--quests-dir <dir>] [--assets-dir <dir>] [--maps-dir <dir>]
+  tsx packages/content-pipeline/src/cli.ts coverage-assets [--content-dir <dir>] [--quests-dir <dir>] [--assets-dir <dir>] [--maps-dir <dir>]
   tsx packages/content-pipeline/src/cli.ts build-content [--content-dir <dir>] [--quests-dir <dir>] [--assets-dir <dir>] [--maps-dir <dir>] [--out <dir>]
   tsx packages/content-pipeline/src/cli.ts build-fixture [--fixture-dir <dir>] [--out <dir>]
   tsx packages/content-pipeline/src/cli.ts validate-fixture [--fixture-dir <dir>]
@@ -28,6 +32,10 @@ Commands:
                    the upstream crosswalk, and the rejection report.
   validate         Offline. Merge canonical, overrides, and design, then validate the result.
   coverage-slice   Offline. Report the slice-reachable content, handlers, and staging status.
+  coverage-handlers Offline. Report the full in-scope handler set, declarations,
+                   implementations, gaps, and the declarative/inert behavior table.
+  coverage-assets  Offline. Report whole-corpus asset coverage with M2-required and
+                   M3-pending classification, placeholder and fallback findings.
   build-content    Offline. Validate and write manifest.json plus content-addressed chunks.
   build-fixture    Validate the test-only fixture family and write its bundle.
   validate-fixture Validate the test-only fixture family without writing output.
@@ -44,7 +52,12 @@ Defaults:
 Gate mode:
   --m1-gate      Validate (or report) the M1 gate: every configured slice root must be
                  authored, and every slice-reachable handler must be declared M1 and
-                 implemented.
+                 implemented. The slice starter selection comes from the checked-in
+                 design/m1-gate.json pin.
+  --m2-gate      Validate the cumulative M2 gate: the retained slice-root checks plus
+                 every in-scope handler declared and implemented, the full-pool starter
+                 selection, and the full-roster declarative/inert behavior coverage.
+                 --m1-gate and --m2-gate are mutually exclusive.
 
 The fixture family is test-only and is not admitted game content.
 `;
@@ -87,6 +100,7 @@ async function main(): Promise<number> {
       'maps-dir': { type: 'string' },
       'cache-dir': { type: 'string' },
       'm1-gate': { type: 'boolean' },
+      'm2-gate': { type: 'boolean' },
       out: { type: 'string' },
       help: { type: 'boolean', short: 'h' },
     },
@@ -101,6 +115,8 @@ async function main(): Promise<number> {
     command !== 'import' &&
     command !== 'validate' &&
     command !== 'coverage-slice' &&
+    command !== 'coverage-handlers' &&
+    command !== 'coverage-assets' &&
     command !== 'build-content' &&
     command !== 'build-fixture' &&
     command !== 'validate-fixture'
@@ -155,12 +171,32 @@ async function main(): Promise<number> {
       assetsDir,
       mapsDir,
       m1Gate: parsed.values['m1-gate'] === true,
+      m2Gate: parsed.values['m2-gate'] === true,
     });
     process.stdout.write(`${canonicalJson(report)}\n`);
     return report.ok ? 0 : 1;
   }
   if (command === 'coverage-slice') {
     const report = await runProductionCoverage(contentDir, {
+      questsDir,
+      assetsDir,
+      mapsDir,
+      m1Gate: parsed.values['m1-gate'] === true,
+    });
+    process.stdout.write(`${canonicalJson(report)}\n`);
+    return report.ok ? 0 : 1;
+  }
+  if (command === 'coverage-handlers') {
+    const report = await runProductionHandlerCoverage(contentDir, {
+      questsDir,
+      assetsDir,
+      mapsDir,
+    });
+    process.stdout.write(`${canonicalJson(report)}\n`);
+    return report.ok ? 0 : 1;
+  }
+  if (command === 'coverage-assets') {
+    const report = await runProductionAssetCoverage(contentDir, {
       questsDir,
       assetsDir,
       mapsDir,
@@ -188,6 +224,7 @@ async function main(): Promise<number> {
       assetsDir,
       mapsDir,
       m1Gate: parsed.values['m1-gate'] === true,
+      m2Gate: parsed.values['m2-gate'] === true,
     });
     process.stdout.write(`${canonicalJson(report)}\n`);
     return report.ok ? 0 : 1;

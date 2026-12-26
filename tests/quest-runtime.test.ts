@@ -9,7 +9,7 @@ import {
   replaceSaveBody,
   validateSaveSnapshot,
   type Quest,
-  type SaveSnapshotV1,
+  type SaveSnapshot,
 } from '@pokeworld/core';
 import { createMemorySaveService } from './support/memory-save-service';
 import { testCommittedSnapshot } from './support/snapshots';
@@ -81,11 +81,11 @@ const options = {
   facts: testSaveFacts(),
 };
 
-function withFlags(snapshot: SaveSnapshotV1, flags: readonly string[]): SaveSnapshotV1 {
+function withFlags(snapshot: SaveSnapshot, flags: readonly string[]): SaveSnapshot {
   return replaceSaveBody(snapshot, { flags: [...flags] });
 }
 
-function withEmptyBag(snapshot: SaveSnapshotV1): SaveSnapshotV1 {
+function withEmptyBag(snapshot: SaveSnapshot): SaveSnapshot {
   return replaceSaveBody(snapshot, {
     bag: { ...snapshot.bag, items: [] },
   });

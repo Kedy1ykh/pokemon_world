@@ -1,4 +1,5 @@
 import type { AppMessageCode } from '@pokeworld/application';
+import { SAVE_PIN_LIMIT } from '@pokeworld/core';
 
 /**
  * The one English UI string catalog. Dialogue, quest, and journal prose stay
@@ -371,6 +372,25 @@ export const UI_STRINGS = {
     },
     map: {
       heading: 'Map',
+      pins: 'Pins',
+      pinListLabel: 'Pin list',
+      pinHint:
+        `Place a pin on any discovered location. Up to ${SAVE_PIN_LIMIT} pins are kept with this save.`,
+      pinCount: (count: number, limit: number) =>
+        `${count} of ${limit} pins placed`,
+      noPins: 'No discovered locations to pin yet.',
+      pin: 'Pin',
+      unpin: 'Unpin',
+      pinNamed: (label: string) => `Pin ${label}`,
+      unpinNamed: (label: string) => `Unpin ${label}`,
+      placePin: 'Place pin',
+      removePin: 'Remove pin',
+      placePinAt: (label: string) => `Place pin at ${label}`,
+      removePinFrom: (label: string) => `Remove pin from ${label}`,
+      pinLimitReached:
+        'Pin limit reached. Remove a pin before placing another.',
+      pinLocationMeta: (zone: string, subArea: string) =>
+        `${zone} / ${subArea}`,
       waypoints: 'Waypoints',
       noWaypoints:
         'No waypoints discovered yet. Record a waypoint by interacting with its marker.',
@@ -587,6 +607,9 @@ export const UI_STRINGS = {
     'error.heal-failed': 'The party could not be healed right now.',
     'error.fast-travel-unavailable':
       'Fast travel is not available to that waypoint right now.',
+    'error.pin-limit': `You can place at most ${SAVE_PIN_LIMIT} pins per save.`,
+    'error.pin-unavailable':
+      'Pins can only be placed on discovered locations.',
     'error.no-healing-point':
       'There is no healing point to return to yet.',
     'notice.recovered':

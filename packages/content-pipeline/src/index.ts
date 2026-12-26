@@ -28,9 +28,25 @@ export {
 export {
   runProductionValidation,
   runProductionCoverage,
+  runProductionHandlerCoverage,
   runProductionContentBuild,
+  runProductionAssetCoverage,
   type ProductionContentOptions,
 } from './production/content';
+export {
+  ASSET_COVERAGE_SCHEMA_VERSION,
+  type AssetCoverageClassification,
+  type AssetCoverageCounts,
+  type AssetCoverageForm,
+  type AssetCoverageGaps,
+  type AssetCoverageReport,
+  type AssetCoverageSlot,
+  type AssetCoverageSlotRecord,
+  type AssetCoverageSlotSummary,
+  type AssetCoverageStarter,
+  type AssetCoverageState,
+  type AssetCoverageSummary,
+} from './production/assets';
 export { runProductionFetch } from './production/fetch';
 export {
   loadQuestContent,
@@ -46,6 +62,7 @@ export { runProductionImport, type ProductionImportResult } from './production/i
 export {
   productionReport,
   type FetchReport,
+  type HandlerCoverageReport,
   type ProductionCounts,
   type ProductionReport,
   type SliceCoverageReport,
@@ -55,4 +72,17 @@ export {
   type SliceCoverageInput,
   type SliceCoverageResult,
 } from './production/sliceCoverage';
+export {
+  deriveHandlerCoverage,
+  HANDLER_COVERAGE_SCHEMA_VERSION,
+  HANDLER_COVERAGE_SCOPES,
+  type DeclarativeMoveBehavior,
+  type HandlerCoverage,
+  type HandlerCoverageCounts,
+  type HandlerCoverageEntry,
+  type HandlerCoverageInput,
+  type HandlerCoverageResult,
+  type HandlerCoverageScope,
+  type HandlerScopeCoverage,
+} from './production/handlerCoverage';
 export type { FamilyRecords } from './production/familyRecords';

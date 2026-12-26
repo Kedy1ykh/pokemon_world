@@ -139,15 +139,20 @@ describe('production learnset content', () => {
     expect(pidgey.get('headbutt')).toEqual({ 'virtual-console': true });
   });
 
-  it('resolves every configured starter-subset species with a level <= 5 move', () => {
-    const starterSelection = readJson<{ selection: { speciesIds: string[] } }>(
+  it('resolves every starter in the full 312-species pool with a level <= 5 move', () => {
+    const starters = readJson<{
+      selection: { kind: string };
+      records: { id: string }[];
+    }>(
       path.join(productionContent, 'design/starters.json'),
-    ).selection;
-    expect(starterSelection.speciesIds).toHaveLength(27);
+    );
+    expect(starters.selection).toEqual({ kind: 'all' });
+    expect(starters.records).toHaveLength(312);
+    const speciesIds = starters.records.map((record) => record.id);
     const species = canonicalRecords(productionContent, 'species');
     const forms = canonicalRecords(productionContent, 'forms');
     const learnsets = canonicalRecords(productionContent, 'learnsets');
-    for (const speciesId of starterSelection.speciesIds) {
+    for (const speciesId of speciesIds) {
       const speciesRecord = species[speciesId];
       expect(speciesRecord, speciesId).toBeDefined();
       const form = forms[speciesRecord.defaultFormKey];
