@@ -1,3 +1,8 @@
+import {
+  byHandlerId,
+  typeLabel,
+  withTakeProtectionByDex as withTakeProtection,
+} from './shared';
 import type { TypeId } from '../../../content';
 import { BATTLE_STAT_KEYS } from '../../stages';
 import type { BattleHandlerContext } from '../context';
@@ -28,10 +33,6 @@ const OHKO_MOVE_IDS: ReadonlySet<string> = new Set([
   'sheer-cold',
 ]);
 
-function typeLabel(type: TypeId): string {
-  return type.charAt(0).toUpperCase() + type.slice(1);
-}
-
 function itemDisplayName(
   context: BattleHandlerContext,
   handlerId: string,
@@ -49,29 +50,6 @@ function itemDisplayName(
  * cannot be taken when either the holder or the taking Pokémon is that
  * species (Adamant Crystal / Dialga; Memories / Silvally; Drives / Genesect).
  */
-function withTakeProtection(
-  handler: BattleHandlerImplementation,
-  dexNumber: number,
-): BattleHandlerImplementation {
-  return {
-    ...handler,
-    hooks: {
-      ...handler.hooks,
-      'check-take-item': (context, event) => {
-        const holder = context.active(event.holderSide);
-        const source = context.active(event.sourceSide);
-        const holderDex =
-          context.content.species[holder.speciesId]?.dexNumber;
-        const sourceDex =
-          context.content.species[source.speciesId]?.dexNumber;
-        if (holderDex === dexNumber || sourceDex === dexNumber) {
-          event.blocked = true;
-        }
-      },
-    },
-  };
-}
-
 function typeBoostHandler(
   handlerId: string,
   moveType: TypeId,
@@ -752,17 +730,6 @@ const ITEM_HANDLERS: readonly BattleHandlerImplementation[] = [
   hitTypeBoostHandler('absorb-bulb', 'water', 'spa', 'Sp. Atk'),
   hitTypeBoostHandler('cell-battery', 'electric', 'atk', 'Attack'),
 ];
-
-function byHandlerId(
-  left: BattleHandlerImplementation,
-  right: BattleHandlerImplementation,
-): number {
-  return left.handlerId < right.handlerId
-    ? -1
-    : left.handlerId > right.handlerId
-      ? 1
-      : 0;
-}
 
 export const BATTLE_ITEM_HANDLERS_M2_A1: readonly BattleHandlerImplementation[] =
   [...ITEM_HANDLERS].sort(byHandlerId);

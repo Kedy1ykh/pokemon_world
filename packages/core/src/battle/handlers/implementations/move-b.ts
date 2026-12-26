@@ -1,3 +1,10 @@
+import {
+  byHandlerId,
+  hasTrappingVolatile,
+  hasVolatile,
+  immuneMove,
+  targetIsUsingDamagingMove,
+} from './shared';
 import { formFactsForGender } from '../../forms';
 import type { BattleSideId, BattleStatKey } from '../../types';
 import type { BattleHandlerContext } from '../context';
@@ -11,22 +18,6 @@ import { FAIL_MESSAGE, confuseTarget, failMove } from './move-helpers';
  * 71f3f3178ae50583272f9686a29c6c3a877f3e6f). Handlers are code-owned; no
  * Showdown callback bodies or move data are stored in content.
  */
-
-function immuneMove(
-  ctx: BattleHandlerContext,
-  targetSide: BattleSideId,
-  message: string,
-): void {
-  const moveId = ctx.currentMove?.move.id;
-  if (moveId === undefined) return;
-  ctx.emit({
-    kind: 'move-immune',
-    side: ctx.side,
-    targetSide,
-    moveId,
-    message,
-  });
-}
 
 function sideStateFor(
   ctx: BattleHandlerContext,
@@ -136,7 +127,7 @@ const STATUS_CURE_BERRIES: Readonly<
   'aspear-berry': ['frz'],
 };
 
-function isBerry(itemId: string | null): itemId is string {
+export function isBerry(itemId: string | null): itemId is string {
   return itemId !== null && itemId.endsWith('-berry');
 }
 
@@ -387,29 +378,6 @@ function canSwitchOut(ctx: BattleHandlerContext, side: BattleSideId): boolean {
   );
 }
 
-function targetIsUsingDamagingMove(
-  ctx: BattleHandlerContext,
-  side: BattleSideId,
-): boolean {
-  const actions = ctx.state.pendingTurn?.actions;
-  if (actions === undefined) return false;
-  const target = ctx.active(side);
-  if (
-    target.volatiles.some(
-      (volatile) =>
-        volatile.id === 'mustrecharge' || volatile.id === 'recharge',
-    )
-  ) {
-    return false;
-  }
-  const action = actions.find((entry) => entry.side === side);
-  if (action === undefined || action.choice.type !== 'move') return false;
-  if (action.choice.moveId === 'struggle') return true;
-  const move = ctx.content.moves[action.choice.moveId];
-  if (move === undefined) return false;
-  return move.category !== 'status' || move.id === 'me-first';
-}
-
 function changeAbility(
   ctx: BattleHandlerContext,
   side: BattleSideId,
@@ -420,21 +388,6 @@ function changeAbility(
   if (!ctx.canChangeAbility(side, abilityId)) return false;
   target.abilityId = abilityId;
   return true;
-}
-
-function hasVolatile(
-  ctx: BattleHandlerContext,
-  side: BattleSideId,
-  id: string,
-): boolean {
-  return ctx.active(side).volatiles.some((volatile) => volatile.id === id);
-}
-
-function hasTrappingVolatile(
-  ctx: BattleHandlerContext,
-  side: BattleSideId,
-): boolean {
-  return ctx.active(side).volatiles.some((volatile) => volatile.traps === true);
 }
 
 function swapHeldItems(
@@ -1952,17 +1905,6 @@ const MOVE_HANDLERS_B: readonly BattleHandlerImplementation[] = [
     },
   },
 ];
-
-function byHandlerId(
-  left: BattleHandlerImplementation,
-  right: BattleHandlerImplementation,
-): number {
-  return left.handlerId < right.handlerId
-    ? -1
-    : left.handlerId > right.handlerId
-      ? 1
-      : 0;
-}
 
 export const BATTLE_MOVE_HANDLERS_B: readonly BattleHandlerImplementation[] =
   [...MOVE_HANDLERS_B].sort(byHandlerId);

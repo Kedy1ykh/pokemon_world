@@ -1,5 +1,9 @@
+import {
+  hasUsableBench,
+  isUsable,
+  restoreFormTypes,
+} from './shared';
 import type { MoveRecord, TypeId } from '../../../content';
-import { formFactsForGender } from '../../forms';
 import type { BattleSideId, Combatant } from '../../types';
 import type { BattleHandlerContext } from '../context';
 import type { MoveImmunityHookEvent } from '../hooks';
@@ -34,22 +38,6 @@ const PLATE_TYPES: Readonly<Record<string, TypeId>> = {
   'zap-plate': 'electric',
 };
 
-function isUsable(ctx: BattleHandlerContext, side: BattleSideId): boolean {
-  const combatant = ctx.active(side);
-  return !combatant.fainted && combatant.hp > 0;
-}
-
-function hasUsableBench(
-  ctx: BattleHandlerContext,
-  side: BattleSideId,
-): boolean {
-  const sideState = ctx.state[side];
-  return sideState.party.some(
-    (member, index) =>
-      index !== sideState.activeIndex && !member.fainted && member.hp > 0,
-  );
-}
-
 /** Contact semantics shared by King's Shield's counter-attack. */
 function moveMakesContact(
   ctx: BattleHandlerContext,
@@ -66,13 +54,6 @@ function moveMakesContact(
     return false;
   }
   return attacker.abilityId !== 'long-reach';
-}
-
-function restoreFormTypes(ctx: BattleHandlerContext): void {
-  const active = ctx.active(ctx.side);
-  const form = ctx.content.forms[active.formKey];
-  if (form === undefined) return;
-  active.types = formFactsForGender(form, active.gender).types;
 }
 
 /** True when held items currently have no effect for the given side. */

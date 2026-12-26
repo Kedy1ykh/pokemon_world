@@ -1,3 +1,9 @@
+import {
+  byHandlerId,
+  hasUsableBench,
+  itemName,
+  typeLabel,
+} from './shared';
 import type { TypeId } from '../../../content';
 import type { BattleHandlerContext } from '../context';
 import type { BattleHandlerImplementation } from '../registry';
@@ -46,25 +52,6 @@ const CLAMPERL: SignatureSpecies = {
   dexNumber: CLAMPERL_DEX_NUMBER,
   ids: ['clamperl'],
 };
-
-function byHandlerId(
-  left: BattleHandlerImplementation,
-  right: BattleHandlerImplementation,
-): number {
-  return left.handlerId < right.handlerId
-    ? -1
-    : left.handlerId > right.handlerId
-      ? 1
-      : 0;
-}
-
-function itemName(context: BattleHandlerContext, handlerId: string): string {
-  return context.content.items[handlerId]?.name ?? handlerId;
-}
-
-function typeLabel(type: TypeId): string {
-  return type.charAt(0).toUpperCase() + type.slice(1);
-}
 
 function speciesMatches(
   context: BattleHandlerContext,
@@ -499,19 +486,6 @@ const DAMP_ROCK: BattleHandlerImplementation = {
     },
   },
 };
-
-function hasUsableBench(
-  context: BattleHandlerContext,
-  side: BattleSideId,
-): boolean {
-  const sideState = context.state[side];
-  return sideState.party.some(
-    (combatant, index) =>
-      index !== sideState.activeIndex &&
-      !combatant.fainted &&
-      combatant.hp > 0,
-  );
-}
 
 /**
  * Destiny Knot infatuates the source when its holder becomes infatuated by a

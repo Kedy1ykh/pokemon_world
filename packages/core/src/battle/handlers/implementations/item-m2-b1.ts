@@ -1,3 +1,9 @@
+import {
+  byHandlerId,
+  itemName,
+  resistanceBerry,
+  typeLabel,
+} from './shared';
 import type { TypeId } from '../../../content';
 import type { BattleHandlerContext } from '../context';
 import type { BattleHandlerImplementation } from '../registry';
@@ -13,28 +19,6 @@ import { confuseTarget } from './move-helpers';
 
 const MIRACLE_SEED_MULTIPLIER = 4915 / 4096;
 const LIFE_ORB_MULTIPLIER = 5324 / 4096;
-
-function byHandlerId(
-  left: BattleHandlerImplementation,
-  right: BattleHandlerImplementation,
-): number {
-  return left.handlerId < right.handlerId
-    ? -1
-    : left.handlerId > right.handlerId
-      ? 1
-      : 0;
-}
-
-function itemName(
-  context: BattleHandlerContext,
-  handlerId: string,
-): string {
-  return context.content.items[handlerId]?.name ?? handlerId;
-}
-
-function typeLabel(type: TypeId): string {
-  return type.charAt(0).toUpperCase() + type.slice(1);
-}
 
 function typesLabel(types: readonly TypeId[]): string {
   if (types.length === 1) return `${typeLabel(types[0]!)}-type`;
@@ -306,31 +290,6 @@ const IAPAPA_BERRY = pinchBerryHandler('iapapa-berry', (context) => {
   }
   context.consumeHeldItem(context.side);
 });
-
-function resistanceBerry(
-  handlerId: string,
-  moveType: TypeId,
-): BattleHandlerImplementation {
-  return {
-    kind: 'item',
-    handlerId,
-    hooks: {
-      'modify-damage': (context, event) => {
-        if (event.side === event.current.side) return;
-        if (event.current.hitSubstitute) return;
-        if (event.current.modifiers.type !== moveType) return;
-        if (event.damage.typeEffectiveness <= 1) return;
-        const active = context.active(context.side);
-        context.activateItem(
-          context.side,
-          `${context.name(active)}'s ${itemName(context, handlerId)} weakened the damage!`,
-        );
-        event.damage.finalMultiplier *= 0.5;
-        context.consumeHeldItem(context.side);
-      },
-    },
-  };
-}
 
 const HABAN_BERRY = resistanceBerry('haban-berry', 'dragon');
 const KASIB_BERRY = resistanceBerry('kasib-berry', 'ghost');

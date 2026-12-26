@@ -80,6 +80,12 @@ export * from './records/shops';
 export * from './records/field-tasks';
 export * from './records/gyms';
 export * from './records/world-index';
+/**
+ * Handler declaration and implementation metadata is code-owned build and
+ * validation data. It stays out of the runtime app graph because the battle
+ * engine no longer imports it; consumers that need it (tests, the content
+ * pipeline, the M2 gate) still get it from this barrel.
+ */
 export {
   HANDLER_KINDS,
   HANDLER_MILESTONES,

@@ -1,3 +1,7 @@
+import {
+  immuneMove,
+  isUsable,
+} from './shared';
 import type { TypeId } from '../../../content';
 import { BATTLE_STAT_KEYS, statStageMultiplier } from '../../stages';
 import type { BattleSideId, BattleStatKey, Combatant } from '../../types';
@@ -9,11 +13,6 @@ import { confuseTarget, failMove } from './move-helpers';
  * M2-05/06/07 remaining move handlers for batch move-c1 (issue #105).
  * Behavior follows the frozen Gen IX/Showdown oracle.
  */
-
-function isUsable(ctx: BattleHandlerContext, side: BattleSideId): boolean {
-  const combatant = ctx.active(side);
-  return !combatant.fainted && combatant.hp > 0;
-}
 
 /** Gen IX Natural Gift berry powers and types (Showdown item data). */
 const BERRY_NATURAL_GIFT: Readonly<
@@ -110,22 +109,6 @@ function findCombatantById(
     if (found !== undefined) return found;
   }
   return undefined;
-}
-
-function immuneMove(
-  ctx: BattleHandlerContext,
-  targetSide: BattleSideId,
-  message: string,
-): void {
-  const moveId = ctx.currentMove?.move.id;
-  if (moveId === undefined) return;
-  ctx.emit({
-    kind: 'move-immune',
-    side: ctx.side,
-    targetSide,
-    moveId,
-    message,
-  });
 }
 
 function setMoveLockIfFree(

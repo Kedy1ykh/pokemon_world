@@ -1,4 +1,12 @@
-import type { TypeId } from '../../../content';
+import {
+  matchesSpecies,
+  byHandlerId,
+  itemName,
+  typeBoostItem,
+  memoryItem,
+  resistanceBerry,
+  withTakeProtectionBySpecies as withTakeProtection,
+} from './shared';
 import { BATTLE_STAT_KEYS, statLabel } from '../../stages';
 import type { BattleHandlerContext } from '../context';
 import type { BattleHandlerImplementation } from '../registry';
@@ -19,9 +27,6 @@ const TYPE_BOOST_MULTIPLIER = 4915 / 4096;
 const FINE_MULTIPLIER = 4505 / 4096;
 /** Showdown Zoom Lens `chainModify([4915, 4096])`. */
 const ZOOM_LENS_MULTIPLIER = 4915 / 4096;
-/** Type-resist Berries halve the matching super-effective hit. */
-const RESIST_BERRY_MULTIPLIER = 0.5;
-
 /**
  * Showdown moves with a fixed `damage` value or `damageCallback`. Their hits
  * still have a type, but Weakness Policy ignores them ("!move.damage &&
@@ -45,65 +50,11 @@ const FIXED_DAMAGE_MOVE_IDS: ReadonlySet<string> = new Set([
   'super-fang',
 ]);
 
-function byHandlerId(
-  left: BattleHandlerImplementation,
-  right: BattleHandlerImplementation,
-): number {
-  return left.handlerId < right.handlerId
-    ? -1
-    : left.handlerId > right.handlerId
-      ? 1
-      : 0;
-}
-
-function itemName(context: BattleHandlerContext, handlerId: string): string {
-  return context.content.items[handlerId]?.name ?? handlerId;
-}
-
-function typeLabel(type: TypeId): string {
-  return type.charAt(0).toUpperCase() + type.slice(1);
-}
-
-function matchesSpecies(
-  context: BattleHandlerContext,
-  combatant: { readonly speciesId: string },
-  speciesId: string,
-  dexNumber: number,
-): boolean {
-  return (
-    combatant.speciesId === speciesId ||
-    context.content.species[combatant.speciesId]?.dexNumber === dexNumber
-  );
-}
-
 /**
  * Showdown's `onTakeItem` protection: the item cannot be taken when either the
  * holder or the taking Pokémon is the protected species (Arceus Plates,
  * Silvally Memories).
  */
-function withTakeProtection(
-  handler: BattleHandlerImplementation,
-  speciesId: string,
-  dexNumber: number,
-): BattleHandlerImplementation {
-  return {
-    ...handler,
-    hooks: {
-      ...handler.hooks,
-      'check-take-item': (context, event) => {
-        const holder = context.active(event.holderSide);
-        const source = context.active(event.sourceSide);
-        if (
-          matchesSpecies(context, holder, speciesId, dexNumber) ||
-          matchesSpecies(context, source, speciesId, dexNumber)
-        ) {
-          event.blocked = true;
-        }
-      },
-    },
-  };
-}
-
 /**
  * Ogerpon's Masks only protect themselves while held by Ogerpon (Showdown's
  * `onTakeItem(item, source)` reads the holder, not the taker).
@@ -122,27 +73,6 @@ function withHolderTakeProtection(
         if (matchesSpecies(context, holder, speciesId, dexNumber)) {
           event.blocked = true;
         }
-      },
-    },
-  };
-}
-
-function typeBoostItem(
-  handlerId: string,
-  moveType: TypeId,
-): BattleHandlerImplementation {
-  return {
-    kind: 'item',
-    handlerId,
-    hooks: {
-      'modify-damage': (context, event) => {
-        if (event.side !== event.current.side) return;
-        if (event.current.modifiers.type !== moveType) return;
-        event.damage.finalMultiplier *= TYPE_BOOST_MULTIPLIER;
-        context.activateItem(
-          context.side,
-          `The ${itemName(context, handlerId)} boosted the power of ${typeLabel(moveType)}-type moves!`,
-        );
       },
     },
   };
@@ -439,31 +369,6 @@ const STARF_BERRY: BattleHandlerImplementation = {
  * A substitute absorbing the hit or a non-super-effective hit leaves the
  * Berry untouched.
  */
-function resistanceBerry(
-  handlerId: string,
-  moveType: TypeId,
-): BattleHandlerImplementation {
-  return {
-    kind: 'item',
-    handlerId,
-    hooks: {
-      'modify-damage': (context, event) => {
-        if (event.side === event.current.side) return;
-        if (event.current.hitSubstitute) return;
-        if (event.current.modifiers.type !== moveType) return;
-        if (event.damage.typeEffectiveness <= 1) return;
-        const active = context.active(context.side);
-        context.activateItem(
-          context.side,
-          `${context.name(active)}'s ${itemName(context, handlerId)} weakened the damage!`,
-        );
-        event.damage.finalMultiplier *= RESIST_BERRY_MULTIPLIER;
-        context.consumeHeldItem(context.side);
-      },
-    },
-  };
-}
-
 /**
  * Snowball raises Attack by one stage and is consumed when a damaging Ice
  * move hits the holder (Showdown's `onDamagingHit` with `boosts: {atk: 1}`).
@@ -764,23 +669,6 @@ const STICK: BattleHandlerImplementation = {
 /**
  * The Memories change Multi-Attack's type (and would key Silvally's form).
  */
-function memoryItem(
-  handlerId: string,
-  moveType: TypeId,
-): BattleHandlerImplementation {
-  return {
-    kind: 'item',
-    handlerId,
-    hooks: {
-      'move-start': (context, event) => {
-        if (context.side !== event.current.side) return;
-        if (event.move.id !== 'multi-attack') return;
-        event.modifiers.type = moveType;
-      },
-    },
-  };
-}
-
 const ITEM_HANDLERS: readonly BattleHandlerImplementation[] = [
   SITRUS_BERRY,
   withTakeProtection(typeBoostItem('sky-plate', 'flying'), 'arceus', 493),

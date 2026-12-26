@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   BATTLE_HANDLER_REGISTRY,
+  HANDLER_REGISTRY,
   TYPE_IDS,
   createBattleHandlerRegistry,
   itemRecordSchema,
@@ -587,6 +588,9 @@ export function buildBattleContent(
       options.handlers === undefined
         ? BATTLE_HANDLER_REGISTRY
         : createBattleHandlerRegistry(options.handlers),
+    // Tests exercise the declaration/implementation diagnostics distinction;
+    // the production app intentionally omits this build/validation metadata.
+    handlerDeclarations: HANDLER_REGISTRY,
   };
 }
 

@@ -1,8 +1,13 @@
+import {
+  isUsable,
+  abilityTitle,
+  announce,
+} from './shared';
 import type { MoveRecord } from '../../../content';
 import { CANNOT_BE_SUPPRESSED_ABILITY_IDS } from '../../ability-suppression';
 import { BATTLE_STAT_KEYS } from '../../stages';
 import { usableBenchIndexes } from '../../state';
-import type { BattleSideId, Combatant } from '../../types';
+import type { BattleSideId } from '../../types';
 import type { BattleHandlerContext } from '../context';
 import type { BattleHandlerImplementation } from '../registry';
 import { moveMakesContact } from './move-helpers';
@@ -83,28 +88,6 @@ const FAIL_SKILL_SWAP_ABILITY_IDS: ReadonlySet<string> = new Set([
   'zen-mode',
   'zero-to-hero',
 ]);
-
-function isUsable(combatant: Combatant): boolean {
-  return !combatant.fainted && combatant.hp > 0;
-}
-
-function abilityTitle(
-  context: BattleHandlerContext,
-  side: BattleSideId,
-): string {
-  const active = context.active(side);
-  return context.content.abilities[active.abilityId]?.name ?? active.abilityId;
-}
-
-function announce(
-  context: BattleHandlerContext,
-  side: BattleSideId = context.side,
-): void {
-  context.activateAbility(
-    side,
-    `${context.name(context.active(side))}'s ${abilityTitle(context, side)}!`,
-  );
-}
 
 /** Half-trigger predicate: crossed from above half to at or below half. */
 function crossesHalf(amount: number, remainingHp: number, maxHp: number): boolean {

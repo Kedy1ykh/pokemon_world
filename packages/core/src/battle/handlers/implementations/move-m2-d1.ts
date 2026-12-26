@@ -1,5 +1,10 @@
+import {
+  flinchTarget,
+  isUsable,
+  moveName,
+  restoreFormTypes,
+} from './shared';
 import type { MoveRecord } from '../../../content';
-import { formFactsForGender } from '../../forms';
 import { BATTLE_STAT_KEYS } from '../../stages';
 import { TERRAIN_END_MESSAGES } from '../../terrain';
 import type { BattleSideId, BattleStatKey } from '../../types';
@@ -19,15 +24,6 @@ import {
  * failure), the engine tracks it explicitly and the handler only consumes it.
  */
 
-function isUsable(ctx: BattleHandlerContext, side: BattleSideId): boolean {
-  const combatant = ctx.active(side);
-  return !combatant.fainted && combatant.hp > 0;
-}
-
-function moveName(ctx: BattleHandlerContext, moveId: string): string {
-  return ctx.content.moves[moveId]?.name ?? moveId;
-}
-
 /** Snore and Sleep Talk are usable while asleep or by Comatose. */
 function isAsleepForMoves(
   ctx: BattleHandlerContext,
@@ -35,19 +31,6 @@ function isAsleepForMoves(
 ): boolean {
   const active = ctx.active(side);
   return active.status === 'slp' || active.abilityId === 'comatose';
-}
-
-function flinchTarget(
-  ctx: BattleHandlerContext,
-  targetSide: BattleSideId,
-  sourceMoveId: string,
-): void {
-  ctx.setVolatile(targetSide, {
-    id: 'flinch',
-    turnsRemaining: 1,
-    sourceSide: ctx.side,
-    sourceMoveId,
-  });
 }
 
 function moveMakesContact(
@@ -111,13 +94,6 @@ function protectBlocksMove(
   event.miss = true;
   event.message = `${ctx.name(ctx.active(ctx.side))} protected itself!`;
   return true;
-}
-
-function restoreFormTypes(ctx: BattleHandlerContext): void {
-  const active = ctx.active(ctx.side);
-  const form = ctx.content.forms[active.formKey];
-  if (form === undefined) return;
-  active.types = formFactsForGender(form, active.gender).types;
 }
 
 export const BATTLE_MOVE_HANDLERS_M2_D1: readonly BattleHandlerImplementation[] =

@@ -1,13 +1,10 @@
+import {
+  isUsable,
+} from './shared';
 import type { BattleHandlerImplementation } from '../registry';
-import type { BattleHandlerContext } from '../context';
 import { statStageMultiplier } from '../../stages';
-import type { BattleSideId, BattleStatKey } from '../../types';
-import { confuseTarget, failMove } from './move-helpers';
-
-function isUsable(ctx: BattleHandlerContext, side: BattleSideId): boolean {
-  const combatant = ctx.active(side);
-  return !combatant.fainted && combatant.hp > 0;
-}
+import { failMove } from './move-helpers';
+import { applyBerryEatEffect, isBerry } from './move-b';
 
 /**
  * Fling base power per canonical item id. Showdown's Dex fills defaults for
@@ -275,131 +272,6 @@ const CANNOT_SUPPRESS_ABILITIES: ReadonlySet<string> = new Set([
   'zen-mode',
   'zero-to-hero',
 ]);
-
-const BERRY_FLAVOR_STAT: Readonly<Record<string, BattleStatKey>> = {
-  'figy-berry': 'atk',
-  'wiki-berry': 'spa',
-  'mago-berry': 'spe',
-  'aguav-berry': 'spd',
-  'iapapa-berry': 'def',
-};
-
-const HEAL_BERRY_FRACTION: Readonly<Record<string, readonly [number, number]>> =
-  {
-    'oran-berry': [10, 1],
-  };
-
-const STAT_BOOST_BERRIES: Readonly<Record<string, BattleStatKey>> = {
-  'liechi-berry': 'atk',
-  'ganlon-berry': 'def',
-  'salac-berry': 'spe',
-  'petaya-berry': 'spa',
-  'apicot-berry': 'spd',
-  'kee-berry': 'def',
-  'maranga-berry': 'spd',
-};
-
-const STATUS_CURE_BERRIES: Readonly<
-  Record<string, readonly ('brn' | 'par' | 'psn' | 'tox' | 'slp' | 'frz')[]>
-> = {
-  'cheri-berry': ['par'],
-  'chesto-berry': ['slp'],
-  'pecha-berry': ['psn', 'tox'],
-  'rawst-berry': ['brn'],
-  'aspear-berry': ['frz'],
-};
-
-function isBerry(itemId: string | null): itemId is string {
-  return itemId !== null && itemId.endsWith('-berry');
-}
-
-/**
- * Fling lets the target eat a thrown Berry through the item's Eat event, which
- * the item milestone does not expose as a battle hook, so the accepted onEat
- * semantics live here for the thrown item.
- */
-function applyBerryEatEffect(
-  ctx: BattleHandlerContext,
-  consumerSide: BattleSideId,
-  itemId: string,
-): void {
-  const consumer = ctx.active(consumerSide);
-  if (consumer.fainted || consumer.hp <= 0) return;
-  const fraction = HEAL_BERRY_FRACTION[itemId];
-  if (fraction !== undefined) {
-    ctx.applyHeal(consumerSide, fraction[0], { source: 'item' });
-    return;
-  }
-  if (itemId === 'sitrus-berry') {
-    ctx.applyHeal(consumerSide, Math.max(1, Math.floor(consumer.maxHp / 4)), {
-      source: 'item',
-    });
-    return;
-  }
-  const flavorStat = BERRY_FLAVOR_STAT[itemId];
-  if (flavorStat !== undefined) {
-    ctx.applyHeal(consumerSide, Math.max(1, Math.floor(consumer.maxHp / 3)), {
-      source: 'item',
-    });
-    const nature = ctx.content.natures[consumer.natureId];
-    if (nature !== undefined && nature.decreasedStat === flavorStat) {
-      confuseTarget(ctx, consumerSide, {
-        sourceSide: consumerSide,
-        sourceMoveId: itemId,
-      });
-    }
-    return;
-  }
-  if (itemId === 'lum-berry') {
-    ctx.cureStatus(consumerSide);
-    ctx.removeVolatile(consumerSide, 'confusion');
-    return;
-  }
-  const cures = STATUS_CURE_BERRIES[itemId];
-  if (cures !== undefined) {
-    if (consumer.status !== null && cures.includes(consumer.status)) {
-      ctx.cureStatus(consumerSide);
-    }
-    return;
-  }
-  if (itemId === 'persim-berry') {
-    ctx.removeVolatile(consumerSide, 'confusion');
-    return;
-  }
-  if (itemId === 'leppa-berry') {
-    const slot =
-      consumer.moves.find((move) => move.pp === 0) ??
-      consumer.moves.find((move) => move.pp < move.maxPp);
-    if (slot !== undefined) {
-      slot.pp = Math.min(slot.maxPp, slot.pp + 10);
-      ctx.message(
-        `${ctx.name(consumer)} restored PP to its ${ctx.content.moves[slot.moveId]?.name ?? slot.moveId}!`,
-      );
-    }
-    return;
-  }
-  const stat = STAT_BOOST_BERRIES[itemId];
-  if (stat !== undefined) {
-    ctx.changeStages(consumerSide, { [stat]: 1 }, { sourceSide: consumerSide });
-    return;
-  }
-  if (itemId === 'lansat-berry') {
-    consumer.critStage += 2;
-    ctx.message(`${ctx.name(consumer)} is getting pumped!`);
-    return;
-  }
-  if (itemId === 'starf-berry') {
-    const candidates: BattleStatKey[] = (
-      ['atk', 'def', 'spa', 'spd', 'spe'] as const
-    ).filter((key) => consumer.statStages[key] < 6);
-    if (candidates.length > 0) {
-      const chosen = candidates[ctx.rng.nextInt(candidates.length)]!;
-      ctx.changeStages(consumerSide, { [chosen]: 2 }, {
-        sourceSide: consumerSide,
-      });
-    }
-  }
-}
 
 /** M2-05/06/07 remaining move handlers for batch move-b1 (issue #104). */
 export const BATTLE_MOVE_HANDLERS_M2_B1: readonly BattleHandlerImplementation[] = [

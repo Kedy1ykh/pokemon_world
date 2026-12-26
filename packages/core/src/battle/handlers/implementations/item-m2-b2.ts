@@ -1,4 +1,13 @@
-import type { TypeId } from '../../../content';
+import {
+  byHandlerId,
+  itemName,
+  matchesSpecies,
+  memoryItem,
+  resistanceBerry,
+  typeBoostItem,
+  typeLabel,
+  withTakeProtectionBySpecies as withTakeProtection,
+} from './shared';
 import type { BattleHandlerContext } from '../context';
 import type { BattleHandlerImplementation } from '../registry';
 import type { BattleStatKey } from '../../types';
@@ -58,85 +67,10 @@ const MICLE_VOLATILE = 'micle-berry';
 const METRONOME_VOLATILE = 'metronome';
 const METRONOME_TURN_VOLATILE = 'metronome-turn';
 
-function byHandlerId(
-  left: BattleHandlerImplementation,
-  right: BattleHandlerImplementation,
-): number {
-  return left.handlerId < right.handlerId
-    ? -1
-    : left.handlerId > right.handlerId
-      ? 1
-      : 0;
-}
-
-function itemName(context: BattleHandlerContext, handlerId: string): string {
-  return context.content.items[handlerId]?.name ?? handlerId;
-}
-
-function typeLabel(type: TypeId): string {
-  return type.charAt(0).toUpperCase() + type.slice(1);
-}
-
-function matchesSpecies(
-  context: BattleHandlerContext,
-  combatant: { speciesId: string },
-  speciesId: string,
-  dexNumber: number,
-): boolean {
-  return (
-    combatant.speciesId === speciesId ||
-    context.content.species[combatant.speciesId]?.dexNumber === dexNumber
-  );
-}
-
 /**
  * Showdown's `onTakeItem` protection: an item cannot be taken when either the
  * holder or the taking Pokémon is the protected species.
  */
-function withTakeProtection(
-  handler: BattleHandlerImplementation,
-  speciesId: string,
-  dexNumber: number,
-): BattleHandlerImplementation {
-  return {
-    ...handler,
-    hooks: {
-      ...handler.hooks,
-      'check-take-item': (context, event) => {
-        const holder = context.active(event.holderSide);
-        const source = context.active(event.sourceSide);
-        if (
-          matchesSpecies(context, holder, speciesId, dexNumber) ||
-          matchesSpecies(context, source, speciesId, dexNumber)
-        ) {
-          event.blocked = true;
-        }
-      },
-    },
-  };
-}
-
-function typeBoostItem(
-  handlerId: string,
-  moveType: TypeId,
-): BattleHandlerImplementation {
-  return {
-    kind: 'item',
-    handlerId,
-    hooks: {
-      'modify-damage': (context, event) => {
-        if (event.side !== event.current.side) return;
-        if (event.current.modifiers.type !== moveType) return;
-        event.damage.finalMultiplier *= TYPE_BOOST_MULTIPLIER;
-        context.activateItem(
-          context.side,
-          `The ${itemName(context, handlerId)} boosted the power of ${typeLabel(moveType)}-type moves!`,
-        );
-      },
-    },
-  };
-}
-
 /**
  * Lustrous Globe and Lustrous Orb boost only a Palkia's Water- and Dragon-type
  * moves (Showdown checks `user.baseSpecies.num === 484`).
@@ -256,31 +190,6 @@ const NORMAL_GEM: BattleHandlerImplementation = {
  * A substitute absorbing the hit or a non-super-effective hit leaves the
  * Berry untouched.
  */
-function resistanceBerry(
-  handlerId: string,
-  moveType: TypeId,
-): BattleHandlerImplementation {
-  return {
-    kind: 'item',
-    handlerId,
-    hooks: {
-      'modify-damage': (context, event) => {
-        if (event.side === event.current.side) return;
-        if (event.current.hitSubstitute) return;
-        if (event.current.modifiers.type !== moveType) return;
-        if (event.damage.typeEffectiveness <= 1) return;
-        const active = context.active(context.side);
-        context.activateItem(
-          context.side,
-          `${context.name(active)}'s ${itemName(context, handlerId)} weakened the damage!`,
-        );
-        event.damage.finalMultiplier *= 0.5;
-        context.consumeHeldItem(context.side);
-      },
-    },
-  };
-}
-
 /**
  * Luminous Moss raises Sp. Def by one stage when a damaging Water-type move
  * hits the holder, consuming itself.
@@ -851,23 +760,6 @@ const MUSCLE_BAND: BattleHandlerImplementation = {
  * The Memories change Multi-Attack's type. The engine exposes the same point as
  * the move-start type modifier.
  */
-function memoryItem(
-  handlerId: string,
-  moveType: TypeId,
-): BattleHandlerImplementation {
-  return {
-    kind: 'item',
-    handlerId,
-    hooks: {
-      'move-start': (context, event) => {
-        if (context.side !== event.current.side) return;
-        if (event.move.id !== 'multi-attack') return;
-        event.modifiers.type = moveType;
-      },
-    },
-  };
-}
-
 const ITEM_HANDLERS: readonly BattleHandlerImplementation[] = [
   LIGHT_CLAY,
   LOADED_DICE,

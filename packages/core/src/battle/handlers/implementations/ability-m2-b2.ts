@@ -1,9 +1,13 @@
+import {
+  isUsable,
+  abilityTitle,
+  announce,
+  blocksPriorityMove,
+} from './shared';
 import type { TypeId } from '../../../content';
-import type { BattleSideId, Combatant } from '../../types';
-import { moveTargetsOpponentActive } from '../../move-utils';
+import type { Combatant } from '../../types';
 import { statStageMultiplier } from '../../stages';
 import type { BattleHandlerContext } from '../context';
-import type { MoveStartHookEvent } from '../hooks';
 import type { BattleHandlerImplementation } from '../registry';
 import { confuseTarget, moveMakesContact } from './move-helpers';
 
@@ -26,13 +30,6 @@ const CRASH_DAMAGE_MOVE_IDS: ReadonlySet<string> = new Set([
   'high-jump-kick',
   'jump-kick',
   'supercell-slam',
-]);
-
-/** Gen IX `onFoeTryMove` exceptions for moves whose target is `all`. */
-const PRIORITY_BLOCK_ALL_TARGET_EXCEPTIONS: ReadonlySet<string> = new Set([
-  'flower-shield',
-  'perish-song',
-  'rototiller',
 ]);
 
 /** The three Paradox "best stat" boosts use this fixed tie-break order. */
@@ -91,28 +88,6 @@ const BERRY_EATING_MOVE_IDS: ReadonlySet<string> = new Set([
   'teatime',
 ]);
 
-function isUsable(combatant: Combatant): boolean {
-  return !combatant.fainted && combatant.hp > 0;
-}
-
-function abilityTitle(
-  context: BattleHandlerContext,
-  side: BattleSideId,
-): string {
-  const active = context.active(side);
-  return context.content.abilities[active.abilityId]?.name ?? active.abilityId;
-}
-
-function announce(
-  context: BattleHandlerContext,
-  side: BattleSideId = context.side,
-): void {
-  context.activateAbility(
-    side,
-    `${context.name(context.active(side))}'s ${abilityTitle(context, side)}!`,
-  );
-}
-
 /** Weather residual damage immunity shared by Overcoat and Sand Force. */
 function blocksWeatherDamage(
   context: BattleHandlerContext,
@@ -131,24 +106,6 @@ const WEATHER_IMMUNITY_HOOKS = {
 } as const;
 
 /** Queenly Majesty's `onFoeTryMove`: block positive-priority target moves. */
-function blocksPriorityMove(
-  context: BattleHandlerContext,
-  event: MoveStartHookEvent,
-): boolean {
-  if (context.side !== event.current.targetSide) return false;
-  if (event.current.side === context.side) return false;
-  const move = event.move;
-  if (move.target === 'foe-side') return false;
-  if (
-    move.target === 'all' &&
-    !PRIORITY_BLOCK_ALL_TARGET_EXCEPTIONS.has(move.id)
-  ) {
-    return false;
-  }
-  if (move.target !== 'all' && !moveTargetsOpponentActive(move)) return false;
-  return Math.floor(event.modifiers.priority) > 0;
-}
-
 function isBerryId(itemId: string | null): itemId is string {
   return itemId !== null && itemId.endsWith('-berry');
 }

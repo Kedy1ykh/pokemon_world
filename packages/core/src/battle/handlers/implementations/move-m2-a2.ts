@@ -1,3 +1,9 @@
+import {
+  hasUsableBench,
+  hasVolatile,
+  isUsable,
+  typeDisplay,
+} from './shared';
 import { TYPE_IDS } from '../../../content';
 import { BATTLE_STAT_KEYS } from '../../stages';
 import { TERRAIN_END_MESSAGES } from '../../terrain';
@@ -52,25 +58,6 @@ const CANNOT_ROLEPLAY = new Set([
   'trace',
   'wonder-guard',
 ]);
-
-function isUsable(ctx: BattleHandlerContext, side: BattleSideId): boolean {
-  const combatant = ctx.active(side);
-  return !combatant.fainted && combatant.hp > 0;
-}
-
-function hasVolatile(
-  ctx: BattleHandlerContext,
-  side: BattleSideId,
-  id: string,
-): boolean {
-  return ctx
-    .active(side)
-    .volatiles.some((volatile) => volatile.id === id);
-}
-
-function typeDisplay(type: string): string {
-  return type.charAt(0).toUpperCase() + type.slice(1);
-}
 
 function clearStatStages(combatant: Combatant): void {
   for (const stat of BATTLE_STAT_KEYS) {
@@ -186,17 +173,6 @@ function swapSideConditions(ctx: BattleHandlerContext): boolean {
     ...playerEffects,
   ];
   return success;
-}
-
-function hasUsableBench(
-  ctx: BattleHandlerContext,
-  side: BattleSideId,
-): boolean {
-  const sideState = ctx.state[side];
-  return sideState.party.some(
-    (member, index) =>
-      index !== sideState.activeIndex && !member.fainted && member.hp > 0,
-  );
 }
 
 export const BATTLE_MOVE_HANDLERS_M2_A2: readonly BattleHandlerImplementation[] =

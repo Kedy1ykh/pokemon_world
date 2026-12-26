@@ -1,20 +1,12 @@
+import {
+  abilityTitle,
+  isUsable,
+} from './shared';
 import type { BattleSideId } from '../../types';
 import type { BattleHandlerContext } from '../context';
 import type { BattleHandlerImplementation } from '../registry';
 
 /** M2-08 battle-form trigger handlers: disguise, flower-gift, forecast, gulp-missile, hunger-switch, ice-face, power-construct, schooling, shields-down, stance-change, zen-mode, zero-to-hero, relic-song, rusted-shield, rusted-sword. */
-
-function isUsable(combatant: { fainted: boolean; hp: number }): boolean {
-  return !combatant.fainted && combatant.hp > 0;
-}
-
-function abilityTitle(
-  context: BattleHandlerContext,
-  side: BattleSideId,
-): string {
-  const active = context.active(side);
-  return context.content.abilities[active.abilityId]?.name ?? active.abilityId;
-}
 
 function announceAbility(
   context: BattleHandlerContext,

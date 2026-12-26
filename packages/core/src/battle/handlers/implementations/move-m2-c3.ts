@@ -1,14 +1,12 @@
+import {
+  isUsable,
+} from './shared';
 import { statStageMultiplier } from '../../stages';
 import type { Combatant, BattleSideId } from '../../types';
 import type { BattleHandlerContext } from '../context';
 import type { MoveImmunityHookEvent } from '../hooks';
 import type { BattleHandlerImplementation } from '../registry';
 import { confuseTarget, failMove } from './move-helpers';
-
-function isUsable(ctx: BattleHandlerContext, side: BattleSideId): boolean {
-  const combatant = ctx.active(side);
-  return !combatant.fainted && combatant.hp > 0;
-}
 
 function dealFixedDamage(
   ctx: BattleHandlerContext,

@@ -1,4 +1,8 @@
-import { formFactsForGender } from '../../forms';
+import {
+  flinchTarget,
+  isUsable,
+  restoreFormTypes,
+} from './shared';
 import type { BattleSideId } from '../../types';
 import type { BattleHandlerContext } from '../context';
 import type { BattleHandlerImplementation } from '../registry';
@@ -10,31 +14,6 @@ const TRANSFORM_CRIT_VOLATILES: readonly string[] = [
   'dragon-cheer',
   'laser-focus',
 ];
-
-function isUsable(ctx: BattleHandlerContext, side: BattleSideId): boolean {
-  const combatant = ctx.active(side);
-  return !combatant.fainted && combatant.hp > 0;
-}
-
-function flinchTarget(
-  ctx: BattleHandlerContext,
-  targetSide: BattleSideId,
-  sourceMoveId: string,
-): void {
-  ctx.setVolatile(targetSide, {
-    id: 'flinch',
-    turnsRemaining: 1,
-    sourceSide: ctx.side,
-    sourceMoveId,
-  });
-}
-
-function restoreFormTypes(ctx: BattleHandlerContext): void {
-  const active = ctx.active(ctx.side);
-  const form = ctx.content.forms[active.formKey];
-  if (form === undefined) return;
-  active.types = formFactsForGender(form, active.gender).types;
-}
 
 /** Pending move action a side still has queued later this turn. */
 function pendingMoveId(

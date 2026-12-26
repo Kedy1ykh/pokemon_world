@@ -1,7 +1,11 @@
+import {
+  hasTrappingVolatile,
+  isUsable,
+  restoreFormTypes,
+  targetWillMove,
+} from './shared';
 import type { TypeId } from '../../../content';
-import { formFactsForGender } from '../../forms';
 import { statStageMultiplier } from '../../stages';
-import type { BattleSideId } from '../../types';
 import type { BattleHandlerContext } from '../context';
 import type { MoveImmunityHookEvent } from '../hooks';
 import type { BattleHandlerImplementation } from '../registry';
@@ -9,25 +13,6 @@ import { confuseTarget, failMove, moveMakesContact } from './move-helpers';
 import { takeAndEatBerry } from './move-b';
 
 /** M2-05/06/07 remaining move handlers for batch move-a1 (issue #103). */
-
-function isUsable(ctx: BattleHandlerContext, side: BattleSideId): boolean {
-  const combatant = ctx.active(side);
-  return !combatant.fainted && combatant.hp > 0;
-}
-
-function hasTrappingVolatile(
-  ctx: BattleHandlerContext,
-  side: BattleSideId,
-): boolean {
-  return ctx.active(side).volatiles.some((volatile) => volatile.traps === true);
-}
-
-function restoreFormTypes(ctx: BattleHandlerContext): void {
-  const user = ctx.active(ctx.side);
-  const form = ctx.content.forms[user.formKey];
-  if (form === undefined) return;
-  user.types = formFactsForGender(form, user.gender).types;
-}
 
 function setUpProtection(
   ctx: BattleHandlerContext,
@@ -89,21 +74,6 @@ function protectMoveImmunity(
 }
 
 /** True when the target still has a queued move later this turn. */
-function targetWillMove(
-  ctx: BattleHandlerContext,
-  targetSide: BattleSideId,
-): boolean {
-  const target = ctx.active(targetSide);
-  const pending = ctx.state.pendingTurn?.actions ?? [];
-  return pending.some(
-    (action) =>
-      action.side === targetSide &&
-      action.choice.type === 'move' &&
-      (action.actorInstanceId === null ||
-        action.actorInstanceId === target.instanceId),
-  );
-}
-
 export const BATTLE_MOVE_HANDLERS_M2_A1: readonly BattleHandlerImplementation[] = [
   {
     kind: 'move',

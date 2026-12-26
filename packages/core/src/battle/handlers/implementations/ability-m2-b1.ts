@@ -1,3 +1,9 @@
+import {
+  abilityTitle,
+  announce,
+  isUsable,
+  typeDisplay,
+} from './shared';
 import type { MoveRecord, TypeId } from '../../../content';
 import { CANNOT_BE_SUPPRESSED_ABILITY_IDS } from '../../ability-suppression';
 import { formBaseKey, formFactsForGender } from '../../forms';
@@ -8,32 +14,6 @@ import type { BattleHandlerImplementation } from '../registry';
 import { moveMakesContact } from './move-helpers';
 
 /** M2-05/06/07 remaining ability handlers for batch ability-b1 (issue #108). */
-
-function isUsable(combatant: Combatant): boolean {
-  return !combatant.fainted && combatant.hp > 0;
-}
-
-function abilityTitle(
-  context: BattleHandlerContext,
-  side: BattleSideId,
-): string {
-  const active = context.active(side);
-  return context.content.abilities[active.abilityId]?.name ?? active.abilityId;
-}
-
-function announce(
-  context: BattleHandlerContext,
-  side: BattleSideId = context.side,
-): void {
-  context.activateAbility(
-    side,
-    `${context.name(context.active(side))}'s ${abilityTitle(context, side)}!`,
-  );
-}
-
-function typeDisplay(type: string): string {
-  return type.charAt(0).toUpperCase() + type.slice(1);
-}
 
 function typesDisplay(types: readonly string[]): string {
   return types.map(typeDisplay).join('/');

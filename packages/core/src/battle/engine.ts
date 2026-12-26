@@ -1,5 +1,4 @@
 import {
-  HANDLER_REGISTRY,
   type FormRuntimeRecord,
   type HandlerKind,
   type MoveSecondary,
@@ -667,7 +666,8 @@ class BattleEngine {
     const key = `${kind}:${handlerId}`;
     if (this.reportedHandlers.has(key)) return;
     this.reportedHandlers.add(key);
-    const declared = HANDLER_REGISTRY.has(kind, handlerId);
+    const declared =
+      this.content.handlerDeclarations?.has(kind, handlerId) ?? true;
     this.diagnostics.push({
       code: declared ? 'BATTLE-HANDLER-UNIMPLEMENTED' : 'BATTLE-HANDLER-MISSING',
       message: declared
