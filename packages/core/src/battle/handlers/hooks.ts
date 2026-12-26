@@ -12,6 +12,7 @@ import type {
   BattleStatusId,
   Combatant,
   DamageSource,
+  HealSource,
   VolatileCondition,
 } from '../types';
 import type {
@@ -30,7 +31,12 @@ export const BATTLE_HOOK_NAMES = [
   'move-effect',
   'move-end',
   'move-observed',
+  'check-move-choice',
+  'check-ability-change',
+  'check-take-item',
   'modify-damage',
+  'modify-heal',
+  'modify-trap-damage',
   'modify-accuracy',
   'modify-crit',
   'modify-speed',
@@ -111,6 +117,8 @@ export interface MoveExecutionFlags {
   suppressSecondary: boolean;
   /** True when the move has a secondary effect (set by the engine/move). */
   hasSecondary: boolean;
+  /** True when the move failed its accuracy/evasion check. */
+  missed: boolean;
   /** The move called another move, which owns the battle's last-move fact. */
   calledOtherMove: boolean;
 }
@@ -127,6 +135,7 @@ export function createMoveExecutionFlags(): MoveExecutionFlags {
     skipImmunity: false,
     suppressSecondary: false,
     hasSecondary: false,
+    missed: false,
     calledOtherMove: false,
   };
 }
@@ -232,6 +241,72 @@ export interface ModifyDamageHookEvent extends MoveHookBase {
   readonly attacker: Combatant;
   readonly defender: Combatant;
   readonly damage: DamageModifierState;
+}
+
+/**
+ * Selection-time veto for a move the active combatant is trying to use.
+ * Item handlers (Choice items, Assault Vest) block illegal selections before
+ * the turn starts, so no PP is spent and the action is rejected.
+ */
+export interface CheckMoveChoiceHookEvent {
+  readonly hook: 'check-move-choice';
+  readonly side: BattleSideId;
+  readonly moveId: string;
+  readonly move: MoveRecord;
+  blocked: boolean;
+}
+
+/**
+ * An ability change or suppression of the holder's ability. Ability Shield
+ * sets `blocked`; a change is blocked before the ability is rewritten, and
+ * suppression (Mold Breaker and similar) is blocked before the ability stops
+ * resolving.
+ */
+export interface CheckAbilityChangeHookEvent {
+  readonly hook: 'check-ability-change';
+  readonly side: BattleSideId;
+  readonly abilityId: string;
+  readonly mode: 'change' | 'suppress';
+  blocked: boolean;
+}
+
+/**
+ * Another combatant is about to take the holder's item. Items with an
+ * `onTakeItem` restriction (Adamant Crystal, Memories, Drives) set `blocked`.
+ */
+export interface CheckTakeItemHookEvent {
+  readonly hook: 'check-take-item';
+  readonly side: BattleSideId;
+  readonly holderSide: BattleSideId;
+  readonly sourceSide: BattleSideId;
+  readonly itemId: string;
+  blocked: boolean;
+}
+
+/**
+ * A heal about to be applied. `effectId` names the healing effect (`drain`,
+ * `leechseed`, `aquaring`, `strengthsap`, ...) so Big Root can modify only
+ * the heals its Showdown oracle lists.
+ */
+export interface ModifyHealHookEvent {
+  readonly hook: 'modify-heal';
+  readonly side: BattleSideId;
+  readonly target: Combatant;
+  readonly source: HealSource;
+  readonly effectId: string;
+  amount: number;
+}
+
+/**
+ * A partial-trapping residual tick. The event runs on the side of the move's
+ * user (the side that can hold Binding Band).
+ */
+export interface ModifyTrapDamageHookEvent {
+  readonly hook: 'modify-trap-damage';
+  readonly side: BattleSideId;
+  readonly targetSide: BattleSideId;
+  readonly target: Combatant;
+  amount: number;
 }
 
 export interface ModifyAccuracyHookEvent extends MoveHookBase {
@@ -522,6 +597,8 @@ export interface CheckItemHookEvent {
   readonly holderSide: BattleSideId;
   readonly itemId: string;
   suppressed: boolean;
+  /** True when the item ignores Klutz (Ability Shield). */
+  readonly ignoreKlutz: boolean;
 }
 
 export interface FlinchHookEvent {
@@ -546,7 +623,12 @@ export type BattleHookEvent =
   | MoveEffectHookEvent
   | MoveEndHookEvent
   | MoveObservedHookEvent
+  | CheckMoveChoiceHookEvent
+  | CheckAbilityChangeHookEvent
+  | CheckTakeItemHookEvent
   | ModifyDamageHookEvent
+  | ModifyHealHookEvent
+  | ModifyTrapDamageHookEvent
   | ModifyAccuracyHookEvent
   | ModifyCritHookEvent
   | ModifySpeedHookEvent
