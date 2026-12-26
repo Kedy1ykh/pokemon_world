@@ -172,6 +172,13 @@ const BATCH_MOVES: readonly MoveRecord[] = [
     effect: { kind: 'bespoke', handlerId: 'torment' },
   }),
   makeMove({
+    id: 'swagger',
+    type: 'normal',
+    category: 'status',
+    target: 'normal',
+    effect: { kind: 'bespoke', handlerId: 'swagger' },
+  }),
+  makeMove({
     id: 'knock-off',
     type: 'dark',
     basePower: 65,
@@ -594,6 +601,16 @@ describe('item-b2 screen and multi-hit items', () => {
       });
       expect(eventOf(nonSetter.events, 'screen-set')?.turnsRemaining).toBe(5);
     }
+
+    const weather = playTurn({
+      player: {
+        moves: ['test-sunny-day'],
+        move: 'test-sunny-day',
+        item: 'light-clay',
+      },
+      opponent: { move: null },
+    });
+    expect(eventOf(weather.events, 'weather-set')?.turnsRemaining).toBe(5);
   });
 
   it('Loaded Dice rerolls 2-5 hit moves into four or five hits', () => {
@@ -1010,6 +1027,19 @@ describe('item-b2 mental and mirror items', () => {
       opponent: { move: 'test-tackle' },
     });
     expect(activeOf(result.state, 'player').heldItemId).toBe('mirror-herb');
+  });
+
+  it("Mirror Herb copies a boost the holder itself caused on the foe", () => {
+    const result = playTurn({
+      player: {
+        moves: ['swagger'],
+        move: 'swagger',
+        item: 'mirror-herb',
+      },
+      opponent: { move: null },
+    });
+    expect(activeOf(result.state, 'player').statStages.atk).toBe(2);
+    expect(activeOf(result.state, 'player').heldItemId).toBeNull();
   });
 });
 
