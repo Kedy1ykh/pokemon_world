@@ -789,8 +789,9 @@ describe('batch move-a2 — status and ability interactions', () => {
       [combatant('player-1', 'test-normal', ['dark-void'])],
       [combatant('opponent-1', 'test-normal', ['tackle'])],
     );
-    const failed = takeTurn(impostor, 'dark-void', pass, constantRng(1));
+    const failed = takeTurn(impostor, 'dark-void', pass, constantRng(99));
     expect(eventsOf(failed, 'move-failed')).toHaveLength(1);
+    expect(eventsOf(failed, 'move-missed')).toHaveLength(0);
     expect(activeOf(failed.state, 'opponent').status).toBeNull();
 
     const bounced = takeTurn(

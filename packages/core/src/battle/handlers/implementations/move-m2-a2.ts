@@ -18,10 +18,7 @@ const CANNOT_SUPPRESS = new Set([
   'disguise',
   'gulp-missile',
   'ice-face',
-  'lingering-aroma',
   'multitype',
-  'mummy',
-  'neutralizing-gas',
   'power-construct',
   'rks-system',
   'schooling',
@@ -35,18 +32,23 @@ const CANNOT_SUPPRESS = new Set([
 const CANNOT_ROLEPLAY = new Set([
   ...CANNOT_SUPPRESS,
   'commander',
+  'embody-aspect-cornerstone',
+  'embody-aspect-hearthflame',
+  'embody-aspect-teal',
+  'embody-aspect-wellspring',
   'flower-gift',
   'forecast',
   'hunger-switch',
   'illusion',
   'imposter',
+  'neutralizing-gas',
   'poison-puppeteer',
   'power-of-alchemy',
   'protosynthesis',
   'quark-drive',
   'receiver',
-  'tera-shell',
   'teraform-zero',
+  'tera-shell',
   'trace',
   'wonder-guard',
 ]);
@@ -481,6 +483,14 @@ export const BATTLE_MOVE_HANDLERS_M2_A2: readonly BattleHandlerImplementation[] 
       kind: 'move',
       handlerId: 'dark-void',
       hooks: {
+        'move-start': (ctx, event) => {
+          const user = ctx.active(ctx.side);
+          const species = ctx.content.species[user.speciesId];
+          const isDarkrai = species?.name === 'Darkrai';
+          if (!isDarkrai && !isBounced(ctx)) {
+            event.modifiers.fail = true;
+          }
+        },
         'move-effect': (ctx) => {
           const user = ctx.active(ctx.side);
           const species = ctx.content.species[user.speciesId];
