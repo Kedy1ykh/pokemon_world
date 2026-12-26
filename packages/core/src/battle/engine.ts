@@ -410,6 +410,7 @@ function createInitialState(
       terrain: null,
       fieldEffects: [],
       trickRoomTurns: 0,
+      wonderRoomTurns: 0,
       gravityTurns: 0,
     },
     turn: 0,
@@ -1002,6 +1003,14 @@ class BattleEngine {
         this.active(side).lockedMove = null;
       },
       trySecondary: (chance) => this.trySecondaryRoll(side, chance),
+      movePriority: (targetSide, moveId) => {
+        const move =
+          moveId === STRUGGLE_MOVE_ID
+            ? STRUGGLE_MOVE
+            : this.content.moves[moveId];
+        if (move === undefined) return 0;
+        return this.effectiveMovePriority(targetSide, move);
+      },
       resolveDelayedMoveDamage: (
         sourceSide,
         sourceInstanceId,
@@ -1812,6 +1821,13 @@ class BattleEngine {
       if (this.state.field.trickRoomTurns <= 0) {
         this.state.field.trickRoomTurns = 0;
         this.emitMessage('The twisted dimensions returned to normal!');
+      }
+    }
+    if (this.state.field.wonderRoomTurns > 0) {
+      this.state.field.wonderRoomTurns -= 1;
+      if (this.state.field.wonderRoomTurns <= 0) {
+        this.state.field.wonderRoomTurns = 0;
+        this.emitMessage('The dimensions of the room returned to normal!');
       }
     }
     for (const effect of [...this.state.field.fieldEffects]) {
@@ -3125,8 +3141,16 @@ class BattleEngine {
     );
     const weather = this.effectiveWeatherKind();
     const terrain = this.state.field.terrain?.kind ?? null;
+    // Wonder Room swaps the stored defensive stat, but the stat stage used
+    // stays the one named by the move's defensive stat.
+    const wonderRoom = this.state.field.wonderRoomTurns > 0;
+    const defenseValueStat = wonderRoom
+      ? defenseStat === 'def'
+        ? 'spd'
+        : 'def'
+      : defenseStat;
     let defense = Math.floor(
-      defender.stats[defenseStat] * statStageMultiplier(defenseStage),
+      defender.stats[defenseValueStat] * statStageMultiplier(defenseStage),
     );
     defense = Math.floor(
       defense *
