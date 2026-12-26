@@ -46,6 +46,7 @@ import {
 } from './handlers';
 import type {
   AfterDamageHookEvent,
+  AfterAnyFaintHookEvent,
   AfterFaintHookEvent,
   AfterBattleHookEvent,
   AfterItemConsumedHookEvent,
@@ -632,7 +633,6 @@ class BattleEngine {
       blocked: false,
     };
     this.dispatchCombatantHooks(holderSide, 'check-take-item', event, {
-      ability: false,
       volatile: false,
       sideEffects: false,
     });
@@ -2495,6 +2495,7 @@ class BattleEngine {
       ignoreAttackerStages: false,
       ignoreDefenderStages: false,
       ignoreDefenderEvasion: false,
+      tracksTarget: false,
       ppCost: 1,
       fail: false,
     };
@@ -3339,6 +3340,7 @@ class BattleEngine {
       ignoreAttackerStages: false,
       ignoreDefenderStages: false,
       ignoreDefenderEvasion: false,
+      tracksTarget: false,
       ppCost: 1,
       fail: false,
     };
@@ -3625,7 +3627,11 @@ class BattleEngine {
     if (current.flags.suppressSecondary) return;
     const target = this.active(current.targetSide);
     if (!isCombatantUsable(target)) return;
-    if (!this.trySecondaryRoll(current.side, secondary.chance)) return;
+    if (
+      !this.trySecondaryRoll(current.side, secondary.chance, secondary)
+    ) {
+      return;
+    }
     if (secondary.status !== undefined) {
       this.applyStatusTo(current.targetSide, secondary.status, {
         sourceSide: current.side,
@@ -3651,7 +3657,11 @@ class BattleEngine {
    * blockers) and rolls the final percentage. Applicability of the effect is
    * left to the caller.
    */
-  private trySecondaryRoll(side: BattleSideId, chance: number): boolean {
+  private trySecondaryRoll(
+    side: BattleSideId,
+    chance: number,
+    secondary?: MoveSecondary,
+  ): boolean {
     const current = this.currentMove;
     if (current === null) return false;
     if (current.flags.suppressSecondary) return false;
@@ -3674,6 +3684,7 @@ class BattleEngine {
       current,
       flags: current.flags,
       blocked: false,
+      ...(secondary === undefined ? {} : { secondary }),
     };
     this.dispatchCombatantHooks(targetSide, 'block-secondary', blockEvent, {
       ability: !this.shouldSuppressAbility(targetSide),
@@ -4481,6 +4492,30 @@ class BattleEngine {
         baseExperience:
           this.content.species[target.speciesId]?.baseExperience ?? 0,
       });
+    }
+    for (const observerSide of ['player', 'opponent'] as const) {
+      if (!isCombatantUsable(this.active(observerSide))) continue;
+      const afterAnyFaint: AfterAnyFaintHookEvent = {
+        hook: 'after-any-faint',
+        side,
+        target,
+        source: cause.source,
+        ...(cause.sourceSide === undefined
+          ? {}
+          : { sourceSide: cause.sourceSide }),
+        ...(cause.move === undefined ? {} : { move: cause.move }),
+        amount: cause.amount,
+      };
+      this.dispatchCombatantHooks(
+        observerSide,
+        'after-any-faint',
+        afterAnyFaint,
+        {
+          item: false,
+          volatile: false,
+          sideEffects: false,
+        },
+      );
     }
   }
 
