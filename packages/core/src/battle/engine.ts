@@ -487,10 +487,15 @@ class BattleEngine {
     this.emit({ kind: 'message', message });
   }
 
-  private shouldSuppressAbility(targetSide: BattleSideId): boolean {
-    const suppressedByVolatile = this.active(targetSide).volatiles.some(
+  /** True while the active combatant carries a persistent Gastro Acid. */
+  private abilitySuppressedByGastroAcid(side: BattleSideId): boolean {
+    return this.active(side).volatiles.some(
       (volatile) => volatile.id === 'gastro-acid',
     );
+  }
+
+  private shouldSuppressAbility(targetSide: BattleSideId): boolean {
+    const suppressedByVolatile = this.abilitySuppressedByGastroAcid(targetSide);
     const suppressedByMove =
       this.currentMove !== null &&
       this.currentMove.flags.suppressTargetAbility &&
@@ -690,6 +695,7 @@ class BattleEngine {
     for (const abilitySide of ['player', 'opponent'] as const) {
       const combatant = this.active(abilitySide);
       if (!isCombatantUsable(combatant)) continue;
+      if (this.abilitySuppressedByGastroAcid(abilitySide)) continue;
       const ability = this.content.abilities[combatant.abilityId];
       if (ability?.handlerId === undefined) continue;
       const implementation = this.handlers.get('ability', ability.handlerId);
@@ -2738,7 +2744,10 @@ class BattleEngine {
       current.targetSide,
       'move-immunity',
       defenderEvent,
-      { ability: !this.shouldSuppressAbility(current.targetSide) },
+      {
+        ability: !this.shouldSuppressAbility(current.targetSide),
+        sideEffects: true,
+      },
     );
     return defenderEvent;
   }
