@@ -50,6 +50,7 @@ export const BATTLE_HOOK_NAMES = [
   'after-damage',
   'check-status',
   'check-status-immunity',
+  'check-type-immunity',
   'check-heal',
   'after-status',
   'check-volatile',
@@ -130,6 +131,10 @@ export interface MoveExecutionFlags {
   selfSwitchVolatileIds: readonly string[] | null;
   /** Handler asked to force the target out after this move. */
   forceTargetSwitch: boolean;
+  /** A target-side effect forces this move's user out after the move (Red Card). */
+  forceUserSwitch: boolean;
+  /** Power Herb skipped this charge move's charge turn; consume it at move end. */
+  chargeSkipped: boolean;
   /** True when the engine is continuing a locked multi-turn move. */
   continued: boolean;
   /** A move-start hook blocked the move before PP was spent. */
@@ -163,6 +168,8 @@ export function createMoveExecutionFlags(): MoveExecutionFlags {
     selfSwitchTransfer: false,
     selfSwitchVolatileIds: null,
     forceTargetSwitch: false,
+    forceUserSwitch: false,
+    chargeSkipped: false,
     continued: false,
     preventMove: false,
     selfDestruct: false,
@@ -505,6 +512,23 @@ export interface AfterStatusObservedHookEvent {
 }
 
 /**
+ * Target-side check on whether the holder's type chart makes it immune to an
+ * incoming move. Ring Target clears the type-based immunity (`onNegateImmunity:
+ * false`); other immunities (abilities, items, volatiles) still resolve through
+ * the later `move-immunity` hooks.
+ */
+export interface CheckTypeImmunityHookEvent {
+  readonly hook: 'check-type-immunity';
+  /** Side of the target whose type immunity may be negated. */
+  readonly side: BattleSideId;
+  /** Side using the move. */
+  readonly sourceSide: BattleSideId;
+  readonly move: MoveRecord;
+  readonly target: Combatant;
+  immune: boolean;
+}
+
+/**
  * Target-side gate on HP recovery. Heal Block and similar effects block all
  * healing for the active combatant while they last.
  */
@@ -632,7 +656,7 @@ export interface CheckEntryHazardHookEvent {
 export interface FieldSetHookEvent {
   readonly hook: 'field-set';
   readonly side: BattleSideId;
-  readonly field: 'weather' | 'terrain';
+  readonly field: 'weather' | 'terrain' | 'trick-room';
   readonly id: string;
 }
 
@@ -881,6 +905,7 @@ export type BattleHookEvent =
   | AfterDamageHookEvent
   | CheckStatusHookEvent
   | CheckStatusImmunityHookEvent
+  | CheckTypeImmunityHookEvent
   | CheckHealHookEvent
   | AfterStatusHookEvent
   | CheckVolatileHookEvent
