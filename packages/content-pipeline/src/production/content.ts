@@ -133,6 +133,7 @@ import {
   itemEconomyDesignFileSchema,
   itemsDesignFileSchema,
   limitsDesignFileSchema,
+  m1GateConfigFileSchema,
   movesDesignFileSchema,
   overridesFileSchema,
   rejectionReportSchema,
@@ -147,6 +148,7 @@ import {
   type ItemEconomyDesignFile,
   type ItemsDesignFile,
   type LimitsDesignFile,
+  type M1GateConfigFile,
   type MovesDesignFile,
   type Override,
   type RejectionReport,
@@ -176,7 +178,7 @@ import {
   validateServiceBindings,
 } from './services';
 import { loadGymsContent, validateGymBindings } from './gyms';
-import { validateStarterFacts } from './starters';
+import { validateM1GatePin, validateStarterFacts } from './starters';
 import { deriveSliceCoverage } from './sliceCoverage';
 import {
   buildUniquenessFamilies,
@@ -400,6 +402,7 @@ interface LoadedProductionContent {
   designItemEconomy: ItemEconomyDesignFile | null;
   designEvolutions: EvolutionsDesignFile | null;
   designStarters: StartersDesignFile | null;
+  designM1Gate: M1GateConfigFile | null;
   designLimits: LimitsDesignFile | null;
   designSlice: SliceDesignFile | null;
   sliceCoverage: SliceCoverage | null;
@@ -788,6 +791,7 @@ function loadDesign(
   designItemEconomy: ItemEconomyDesignFile | null;
   designEvolutions: EvolutionsDesignFile | null;
   designStarters: StartersDesignFile | null;
+  designM1Gate: M1GateConfigFile | null;
   designLimits: LimitsDesignFile | null;
   designSlice: SliceDesignFile | null;
   battleRulesFamily: FamilyRecords | null;
@@ -933,6 +937,17 @@ function loadDesign(
       ),
     );
   }
+  let designM1Gate: M1GateConfigFile | null = null;
+  const m1GatePinPath = path.join(contentDir, 'design/m1-gate.json');
+  if (existsSync(m1GatePinPath)) {
+    designM1Gate = loadJsonFile({
+      filePath: m1GatePinPath,
+      location: 'design/m1-gate.json',
+      schema: m1GateConfigFileSchema,
+      schemaCode: 'CONTENT-SCHEMA',
+      issues,
+    });
+  }
   const battleRulesFile = loadJsonFile({
     filePath: path.join(contentDir, 'design/battle-rules.json'),
     location: 'design/battle-rules.json',
@@ -1052,6 +1067,7 @@ function loadDesign(
     designItemEconomy,
     designEvolutions,
     designStarters,
+    designM1Gate,
     designLimits,
     designSlice,
     battleRulesFamily,
@@ -3692,6 +3708,7 @@ export interface ProductionContentOptions {
   references?: QuestReferenceCatalog;
   expectations?: QuestCorpusExpectations;
   m1Gate?: boolean;
+  m2Gate?: boolean;
   handlerImplementationRegistry?: HandlerImplementationRegistry;
 }
 
@@ -3791,6 +3808,7 @@ function loadProductionContent(
     designItemEconomy,
     designEvolutions,
     designStarters,
+    designM1Gate,
     designLimits,
     designSlice,
     battleRulesFamily,
@@ -3923,6 +3941,22 @@ function loadProductionContent(
     designEvolutions,
     issues,
   );
+  validateM1GatePin(designM1Gate, designStarters, issues);
+  if (
+    (options.m1Gate === true || options.m2Gate === true) &&
+    designM1Gate === null &&
+    !existsSync(path.join(contentDir, 'design/m1-gate.json'))
+  ) {
+    issues.push(
+      validationIssue(
+        'M1-GATE-PIN-MISSING',
+        'design/m1-gate.json',
+        'The checked-in M1 content configuration pin is required for a gate run.',
+        'a checked-in M1 gate pin',
+        undefined,
+      ),
+    );
+  }
   validateLimitFacts(families, designLimits, designForms, issues);
   validateUniquenessFacts(families, designForms, designEvolutions, issues);
 
@@ -4127,7 +4161,15 @@ function loadProductionContent(
     const result = deriveSliceCoverage({
       families,
       sliceDesign: designSlice,
-      starterSelection: designStarters?.selection ?? null,
+      // The slice is the M1 contract: its starter reachability comes from the
+      // checked-in M1 pin, never from the mutable design selection that M2
+      // flips to the full pool.
+      starterSelection:
+        designM1Gate?.starterSelection ?? designStarters?.selection ?? null,
+      starterSelectionLocation:
+        designM1Gate?.starterSelection === undefined
+          ? 'design/starters.json.selection'
+          : 'design/m1-gate.json.starterSelection',
       formDesignRules: designForms?.records ?? null,
       handlerRegistry: HANDLER_REGISTRY,
       handlerImplementationRegistry:
@@ -4172,6 +4214,7 @@ function loadProductionContent(
     designItemEconomy,
     designEvolutions,
     designStarters,
+    designM1Gate,
     designLimits,
     designSlice,
     sliceCoverage,

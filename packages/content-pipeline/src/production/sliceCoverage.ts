@@ -66,6 +66,12 @@ export interface SliceCoverageInput {
    * item handler coverage even though their held-item behavior stays inert.
    */
   battleUseItemIds?: ReadonlySet<string>;
+  /**
+   * Content location reported when the active selection does not match the
+   * slice wild starter set. The M1 gate passes its pin location; other callers
+   * pass the design selection location.
+   */
+  starterSelectionLocation?: string;
   gate: boolean;
 }
 
@@ -422,6 +428,7 @@ export function deriveSliceCoverage(input: SliceCoverageInput): SliceCoverageRes
     handlerRegistry,
     handlerImplementationRegistry,
     battleUseItemIds = new Set<string>(),
+    starterSelectionLocation = 'design/starters.json.selection',
     gate,
   } = input;
 
@@ -760,7 +767,7 @@ export function deriveSliceCoverage(input: SliceCoverageInput): SliceCoverageRes
       issues.push(
         validationIssue(
           'SLICE-STARTER-SELECTION',
-          'design/starters.json.selection',
+          starterSelectionLocation,
           'The slice starter selection must be the set of starter-eligible primary wild species of the slice zones.',
           expectedStarterIds,
           starterSelection,
