@@ -1,4 +1,31 @@
 /**
  * Handler ids with a working implementation for batch move-a1.
  */
-export const MOVE_M2_A1_IMPLEMENTATIONS: readonly string[] = [];
+export const MOVE_M2_A1_IMPLEMENTATIONS: readonly string[] = [
+  'alluring-voice',
+  'ally-switch',
+  'anchor-shot',
+  'armor-cannon',
+  'aura-wheel',
+  'aurora-veil',
+  'autotomize',
+  'avalanche',
+  'axe-kick',
+  'baneful-bunker',
+  'barb-barrage',
+  'beat-up',
+  'belly-drum',
+  'blast-burn',
+  'bleakwind-storm',
+  'blizzard',
+  'block',
+  'body-press',
+  'bolt-beak',
+  'brick-break',
+  'brine',
+  'bug-bite',
+  'burn-up',
+  'burning-bulwark',
+  'burning-jealousy',
+  'camouflage',
+];

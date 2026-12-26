@@ -32,12 +32,19 @@ export interface BattleHandlerImplementation {
   readonly kind: HandlerKind;
   readonly handlerId: string;
   readonly hooks: BattleHandlerHooks;
+  /** True when the held item keeps working under Klutz (Ability Shield). */
+  readonly ignoreKlutz?: boolean;
   /**
    * The ball catch-modifier hook. Every ball handler counted as implemented
    * supplies its multiplier, guarantee, and catch-rate adjustment here; other
    * handlers omit it.
    */
   readonly ballModifier?: BallModifierHook;
+  /**
+   * Air Lock and Cloud Nine: while active, field weather has no effect on
+   * damage, status, or residuals (the weather still counts down).
+   */
+  readonly suppressesWeather?: boolean;
 }
 
 export interface BattleHandlerRegistry {
