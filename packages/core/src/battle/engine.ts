@@ -306,6 +306,7 @@ function buildCombatant(
     lastMoveId: null,
     hurtThisTurn: false,
     statsRaisedThisTurn: false,
+    statsLoweredThisTurn: false,
     newlySwitched: false,
     damageTakenThisTurn: null,
     usedMoveIds: [],
@@ -650,6 +651,7 @@ class BattleEngine {
       const heldItemId = combatant.heldItemId;
       if (
         heldItemId !== null &&
+        !this.itemsSuppressed() &&
         !this.abilitySuppressesItem(side, heldItemId)
       ) {
         const item = this.content.items[heldItemId];
@@ -686,6 +688,7 @@ class BattleEngine {
     holderSide: BattleSideId,
     itemId: string,
   ): boolean {
+    if (this.itemsSuppressed()) return true;
     const item = this.content.items[itemId];
     const itemHandlerId =
       item?.behavior.kind === 'handler' ? item.behavior.handlerId : undefined;
@@ -1314,6 +1317,7 @@ class BattleEngine {
       for (const combatant of sideState.party) {
         combatant.hurtThisTurn = false;
         combatant.statsRaisedThisTurn = false;
+        combatant.statsLoweredThisTurn = false;
         combatant.newlySwitched = false;
         combatant.damageTakenThisTurn = null;
         combatant.lastMoveFailed = combatant.moveFailedThisTurn;
@@ -2037,6 +2041,7 @@ class BattleEngine {
     old.lastMoveFailed = false;
     old.hurtThisTurn = false;
     old.statsRaisedThisTurn = false;
+    old.statsLoweredThisTurn = false;
     old.newlySwitched = false;
     old.damageTakenThisTurn = null;
     old.lockedMove = null;
@@ -2051,6 +2056,7 @@ class BattleEngine {
     incoming.lastMoveFailed = false;
     incoming.hurtThisTurn = false;
     incoming.statsRaisedThisTurn = false;
+    incoming.statsLoweredThisTurn = false;
     incoming.newlySwitched = true;
     incoming.damageTakenThisTurn = null;
     incoming.lockedMove = null;
@@ -2078,7 +2084,9 @@ class BattleEngine {
       side,
       combatant: incoming,
     };
-    this.dispatchCombatantHooks(side, 'switch-in', switchInEvent);
+    this.dispatchCombatantHooks(side, 'switch-in', switchInEvent, {
+      sideEffects: true,
+    });
   }
 
   private applyEntryHazards(side: BattleSideId): void {
@@ -2861,7 +2869,10 @@ class BattleEngine {
       current.targetSide,
       'modify-crit',
       defenderCrit,
-      { ability: !this.shouldSuppressAbility(current.targetSide) },
+      {
+        ability: !this.shouldSuppressAbility(current.targetSide),
+        sideEffects: true,
+      },
     );
     const threshold = criticalHitThreshold(defenderCrit.critStage);
     let critical = false;
@@ -3969,6 +3980,7 @@ class BattleEngine {
       const actualDelta = nextStage - current;
       target.statStages[stat] = nextStage;
       if (actualDelta > 0) target.statsRaisedThisTurn = true;
+      if (actualDelta < 0) target.statsLoweredThisTurn = true;
       const message = statStageMessage(
         this.nameOf(target),
         stat,
@@ -4431,6 +4443,18 @@ class BattleEngine {
       if (ability?.handlerId === undefined) continue;
       const implementation = this.handlers.get('ability', ability.handlerId);
       if (implementation?.suppressesWeather === true) return true;
+    }
+    return false;
+  }
+
+  /** Magic Room and similar field effects suppress every held item effect. */
+  private itemsSuppressed(): boolean {
+    for (const effect of this.state.field.fieldEffects) {
+      const implementation = this.handlers.get(
+        effect.handlerKind ?? 'move',
+        effect.handlerId,
+      );
+      if (implementation?.suppressesItems === true) return true;
     }
     return false;
   }
