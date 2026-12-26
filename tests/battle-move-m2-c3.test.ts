@@ -1167,6 +1167,31 @@ describe('M2 move batch c3 — secondary status and residual effects', () => {
     expect(active(immuneResult.state, 'player').statStages.def).toBe(0);
     expect(active(immuneResult.state, 'player').statStages.spe).toBe(0);
   });
+
+  it('Scale Shot keeps its two-hit roll without Loaded Dice and rolls four with it', () => {
+    const scaleShot = (heldItemId?: string) =>
+      attack(
+        start(
+          singleBattle({
+            opponentSpecies: 'test-bulky',
+            playerMoves: ['scale-shot'],
+            opponentMoves: ['test-swords-dance'],
+            ...(heldItemId === undefined
+              ? {}
+              : { playerExtra: { heldItemId } }),
+          }),
+        ),
+        'scale-shot',
+        'test-swords-dance',
+      );
+    const base = scaleShot();
+    expect(damageEvents(base, { side: 'opponent' })).toHaveLength(2);
+    expect(eventOf(base.events, 'multi-hit')?.hits).toBe(2);
+
+    const dice = scaleShot('loaded-dice');
+    expect(damageEvents(dice, { side: 'opponent' })).toHaveLength(4);
+    expect(eventOf(dice.events, 'multi-hit')?.hits).toBe(4);
+  });
 });
 
 describe('M2 move batch c3 — recharge, two-turn, and self-KO moves', () => {
