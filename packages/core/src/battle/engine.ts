@@ -1002,7 +1002,8 @@ class BattleEngine {
       clearMoveLock: () => {
         this.active(side).lockedMove = null;
       },
-      trySecondary: (chance) => this.trySecondaryRoll(side, chance),
+      trySecondary: (chance, options) =>
+        this.trySecondaryRoll(side, chance, options?.selfTargeted === true),
       movePriority: (targetSide, moveId) => {
         const move =
           moveId === STRUGGLE_MOVE_ID
@@ -3666,7 +3667,15 @@ class BattleEngine {
     if (current.flags.suppressSecondary) return;
     const target = this.active(current.targetSide);
     if (!isCombatantUsable(target)) return;
-    if (!this.trySecondaryRoll(current.side, secondary.chance)) return;
+    if (
+      !this.trySecondaryRoll(
+        current.side,
+        secondary.chance,
+        secondary.selfBoosts !== undefined,
+      )
+    ) {
+      return;
+    }
     if (secondary.status !== undefined) {
       this.applyStatusTo(current.targetSide, secondary.status, {
         sourceSide: current.side,
@@ -3692,7 +3701,11 @@ class BattleEngine {
    * blockers) and rolls the final percentage. Applicability of the effect is
    * left to the caller.
    */
-  private trySecondaryRoll(side: BattleSideId, chance: number): boolean {
+  private trySecondaryRoll(
+    side: BattleSideId,
+    chance: number,
+    selfTargeted = false,
+  ): boolean {
     const current = this.currentMove;
     if (current === null) return false;
     if (current.flags.suppressSecondary) return false;
@@ -3714,6 +3727,7 @@ class BattleEngine {
       move: current.move,
       current,
       flags: current.flags,
+      selfTargeted,
       blocked: false,
     };
     this.dispatchCombatantHooks(targetSide, 'block-secondary', blockEvent, {

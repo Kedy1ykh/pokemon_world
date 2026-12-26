@@ -21,21 +21,37 @@ export interface LoadedBattleContent {
 export async function loadBattleContent(
   session: ContentSession,
 ): Promise<BattleContent> {
-  const [rules, typeChart, natures, moves, abilities, items, species, forms] =
-    await Promise.all([
-      session.getBattleRules(),
-      session.getTypeChart(),
-      session.listNatures(),
-      session.listMoves(),
-      session.listAbilities(),
-      session.listItems(),
-      session.listSpecies(),
-      session.listForms(),
-    ]);
+  const [
+    rules,
+    typeChart,
+    natures,
+    moves,
+    abilities,
+    items,
+    species,
+    forms,
+    evolutionGraph,
+  ] = await Promise.all([
+    session.getBattleRules(),
+    session.getTypeChart(),
+    session.listNatures(),
+    session.listMoves(),
+    session.listAbilities(),
+    session.listItems(),
+    session.listSpecies(),
+    session.listForms(),
+    session.listEvolutionGraphRecords(),
+  ]);
   const toRecord = <T extends { readonly id: string }>(
     records: readonly T[],
   ): Record<string, T> =>
     Object.fromEntries(records.map((record) => [record.id, record] as const));
+  const formsByKey = new Map(forms.map((form) => [form.key, form] as const));
+  const nfeSpeciesIds = new Set<string>();
+  for (const edge of evolutionGraph) {
+    const sourceForm = formsByKey.get(edge.sourceFormKey);
+    if (sourceForm !== undefined) nfeSpeciesIds.add(sourceForm.speciesId);
+  }
   return {
     rules,
     typeChart,
@@ -43,7 +59,12 @@ export async function loadBattleContent(
     moves: toRecord(moves),
     abilities: toRecord(abilities),
     items: toRecord(items),
-    species: toRecord(species),
+    species: toRecord(
+      species.map((record) => ({
+        ...record,
+        isNfe: nfeSpeciesIds.has(record.id),
+      })),
+    ),
     forms: Object.fromEntries(
       forms.map((form) => [form.key, form] as const),
     ),
