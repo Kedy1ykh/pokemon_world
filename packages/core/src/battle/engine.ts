@@ -4360,6 +4360,31 @@ class BattleEngine {
     const form = this.content.forms[formKey];
     if (form === undefined || form.speciesId !== active.speciesId) return false;
     const facts = formFactsForGender(form, active.gender);
+    const previousForm = this.content.forms[active.formKey];
+    const previousFacts =
+      previousForm === undefined
+        ? undefined
+        : formFactsForGender(previousForm, active.gender);
+    let nextAbilityId = active.abilityId;
+    if (
+      !facts.abilitySlots.some(
+        (slot) => slot.abilityId === active.abilityId,
+      )
+    ) {
+      const previousSlot = previousFacts?.abilitySlots.find(
+        (slot) => slot.abilityId === active.abilityId,
+      );
+      const mappedSlot =
+        previousSlot === undefined
+          ? undefined
+          : facts.abilitySlots.find(
+              (slot) => slot.slot === previousSlot.slot,
+            );
+      nextAbilityId =
+        mappedSlot?.abilityId ??
+        facts.abilitySlots[0]?.abilityId ??
+        active.abilityId;
+    }
     const statForm: FormRuntimeRecord = { ...form, baseStats: facts.baseStats };
     const calculated = calculateCombatantStats({
       form: statForm,
@@ -4373,6 +4398,7 @@ class BattleEngine {
     active.formKey = formKey;
     active.types = facts.types;
     active.baseStats = facts.baseStats;
+    active.abilityId = nextAbilityId;
     active.weightKg = facts.weightKg;
     active.stats = calculated.stats;
     active.maxHp = calculated.maxHp;
