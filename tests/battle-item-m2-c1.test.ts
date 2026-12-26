@@ -155,6 +155,20 @@ const EXTRA_MOVES: readonly MoveRecord[] = [
     basePower: null,
     effect: { kind: 'bespoke', handlerId: 'test-trick-room' },
   }),
+  makeMove({
+    id: 'trick-room',
+    category: 'status',
+    target: 'all',
+    basePower: null,
+    effect: { kind: 'bespoke', handlerId: 'trick-room' },
+  }),
+  makeMove({
+    id: 'fairy-lock',
+    category: 'status',
+    target: 'all',
+    basePower: null,
+    effect: { kind: 'bespoke', handlerId: 'fairy-lock' },
+  }),
 ];
 
 const CUSTOM_MONS = [
@@ -1629,6 +1643,16 @@ describe('Room Service', () => {
     expect(activeOf(result.state, 'player').heldItemId).toBe('room-service');
   });
 
+  it('activates when the holder itself sets Trick Room', () => {
+    const result = playTurn({
+      player: { item: 'room-service', move: 'trick-room' },
+      opponent: { move: null },
+    });
+    expect(result.state.field.trickRoomTurns).toBeGreaterThan(0);
+    expect(activeOf(result.state, 'player').statStages.spe).toBe(-1);
+    expect(activeOf(result.state, 'player').heldItemId).toBeNull();
+  });
+
   it('activates on switch-in while Trick Room is active', () => {
     const init = makeBattleInit({
       player: makeSide(
@@ -1783,6 +1807,58 @@ describe('Shed Shell', () => {
       activeOf(state, 'player').volatiles.some(
         (volatile) => volatile.id === 'mean-look',
       ),
+    ).toBe(true);
+
+    const escaped = resolveTurn(
+      state,
+      {
+        player: { type: 'switch', partyIndex: 1 },
+        opponent: { type: 'none' },
+      },
+      CONTENT,
+      constantRng(1),
+    );
+    expect(escaped.state.player.activeIndex).toBe(1);
+  });
+
+  it('lets its holder switch out of Fairy Lock', () => {
+    const init = makeBattleInit({
+      player: makeSide(
+        [
+          makeCombatant({
+            instanceId: 'player-1',
+            speciesId: 'test-normal',
+            heldItemId: 'shed-shell',
+            moves: [{ moveId: 'test-tackle' }],
+          }),
+          makeCombatant({
+            instanceId: 'player-2',
+            speciesId: 'test-normal',
+            moves: [{ moveId: 'test-tackle' }],
+          }),
+        ],
+        { activeIndex: 0 },
+      ),
+      opponent: makeSide([
+        makeCombatant({
+          instanceId: 'opponent-1',
+          speciesId: 'test-normal',
+          moves: [{ moveId: 'fairy-lock' }],
+        }),
+      ]),
+    });
+    let state = createBattle(init, CONTENT, constantRng(1)).state;
+    state = resolveTurn(
+      state,
+      {
+        player: { type: 'none' },
+        opponent: { type: 'move', moveId: 'fairy-lock' },
+      },
+      CONTENT,
+      constantRng(1),
+    ).state;
+    expect(
+      state.field.fieldEffects.some((effect) => effect.id === 'fairy-lock'),
     ).toBe(true);
 
     const escaped = resolveTurn(
