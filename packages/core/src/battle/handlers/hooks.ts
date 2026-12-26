@@ -11,6 +11,7 @@ import type {
   BattleSideId,
   BattleStatKey,
   BattleStatusId,
+  BattleWeather,
   Combatant,
   DamageSource,
   HealSource,
@@ -61,6 +62,7 @@ export const BATTLE_HOOK_NAMES = [
   'modify-field-duration',
   'field-set',
   'check-grounded',
+  'check-weather',
   'check-entry-hazard',
   'faint',
   'ball-throw',
@@ -187,6 +189,13 @@ export interface ActiveMoveContext {
   damageDealt: number;
   /** True when the critical-hit roll succeeded for the current hit. */
   critical: boolean;
+  /**
+   * Effective type multiplier after move and item modifiers (0 for an
+   * immunity, above 1 for a super-effective hit). Recorded once the damage
+   * is computed, so after-damage handlers such as Weakness Policy can read
+   * the hit's final effectiveness.
+   */
+  effectiveness?: number;
 }
 
 export interface MoveHookBase {
@@ -565,6 +574,18 @@ export interface CheckGroundedHookEvent {
 }
 
 /**
+ * Whether the active combatant ignores the current field weather. Utility
+ * Umbrella uses it to make its holder ignore sun and rain (Showdown's
+ * `Pokemon.effectiveWeather`) without clearing or shortening the weather.
+ */
+export interface CheckWeatherHookEvent {
+  readonly hook: 'check-weather';
+  readonly side: BattleSideId;
+  readonly weather: BattleWeather;
+  ignored: boolean;
+}
+
+/**
  * Entry-hazard immunity check before any entry hazard applies on switch-in.
  * Heavy-Duty Boots is the canonical item; an ability or volatile may also
  * claim immunity through this hook.
@@ -813,6 +834,7 @@ export type BattleHookEvent =
   | ModifyFieldDurationHookEvent
   | FieldSetHookEvent
   | CheckGroundedHookEvent
+  | CheckWeatherHookEvent
   | CheckEntryHazardHookEvent
   | FaintHookEvent
   | BallThrowHookEvent

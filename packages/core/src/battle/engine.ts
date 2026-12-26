@@ -69,6 +69,7 @@ import type {
   CheckStatusImmunityHookEvent,
   CheckTrapHookEvent,
   CheckVolatileHookEvent,
+  CheckWeatherHookEvent,
   FaintHookEvent,
   FieldSetHookEvent,
   FlinchHookEvent,
@@ -980,7 +981,7 @@ class BattleEngine {
           current,
         );
       },
-      effectiveWeather: () => this.effectiveWeatherKind(),
+      effectiveWeather: () => this.effectiveWeatherForSide(side),
       typeEffectiveness: (moveType, targetSide) =>
         typeEffectiveness(
           this.content.typeChart,
@@ -3139,7 +3140,9 @@ class BattleEngine {
     const attack = Math.floor(
       attacker.stats[attackStat] * statStageMultiplier(attackStage),
     );
-    const weather = this.effectiveWeatherKind();
+    // Showdown's sun/rain damage modifier reads the defender's effective
+    // weather, which Utility Umbrella can override for its holder.
+    const weather = this.effectiveWeatherForSide(current.targetSide);
     const terrain = this.state.field.terrain?.kind ?? null;
     // Wonder Room swaps the stored defensive stat, but the stat stage used
     // stays the one named by the move's defensive stat.
@@ -3258,6 +3261,7 @@ class BattleEngine {
     );
     this.runCurrentMoveHandler('modify-damage', attackerDamage);
     this.runFieldEffectHooks('modify-damage', attackerDamage, current.side);
+    current.effectiveness = damageState.typeEffectiveness;
 
     if (damageState.typeEffectiveness <= 0) {
       return {
@@ -4144,8 +4148,12 @@ class BattleEngine {
       }
       if (!ignored) return false;
     }
-    const weather = this.effectiveWeatherKind();
-    if (status === 'frz' && weatherPreventsFreeze(weather)) return false;
+    if (
+      status === 'frz' &&
+      weatherPreventsFreeze(this.effectiveWeatherForSide(side))
+    ) {
+      return false;
+    }
     const isActive = partyIndex === sideState.activeIndex;
     const grounded = isActive
       ? this.grounded(side)
@@ -4834,6 +4842,27 @@ class BattleEngine {
   private effectiveWeatherKind(): BattleWeather | null {
     if (this.weatherSuppressed()) return null;
     return this.state.field.weather?.kind ?? null;
+  }
+
+  /**
+   * Field weather as it applies to one side's active combatant. Handlers on
+   * that side may ignore it (`check-weather`); Utility Umbrella ignores sun
+   * and rain for its holder while the field weather itself stays in place.
+   */
+  private effectiveWeatherForSide(side: BattleSideId): BattleWeather | null {
+    const weather = this.effectiveWeatherKind();
+    if (weather === null) return null;
+    const event: CheckWeatherHookEvent = {
+      hook: 'check-weather',
+      side,
+      weather,
+      ignored: false,
+    };
+    this.dispatchCombatantHooks(side, 'check-weather', event, {
+      volatile: false,
+      sideEffects: false,
+    });
+    return event.ignored ? null : weather;
   }
 
   /**
