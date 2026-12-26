@@ -93,6 +93,19 @@ function PartyMon({
         >
           {strings.useItem}
         </button>
+        {view.canEvolve && (
+          <button
+            type="button"
+            onClick={() =>
+              dispatch({
+                type: 'evolution.request',
+                instanceId: view.instanceId,
+              })
+            }
+          >
+            {strings.evolve}
+          </button>
+        )}
         <button
           type="button"
           disabled={view.heldItemId !== null}
@@ -247,9 +260,10 @@ export function PartyScreen({
   dispatch,
   game,
   menu,
+  world,
 }: MenuScreenProps): ReactElement {
   const [tray, setTray] = useState<Tray>(null);
-  const view = selectPartyView(state, game, menu);
+  const view = selectPartyView(state, game, menu, world);
   return (
     <MenuFrame
       screen="party"

@@ -1,6 +1,7 @@
 import {
   PARTY_LIMIT,
   calculateInstanceStats,
+  computeSummaryEvolutionOffers,
   fieldItemEffect,
   hasFieldItemEffect,
   type GameContent,
@@ -11,6 +12,8 @@ import {
 import type { MenuCatalog } from '../menu/catalog';
 import type { MenuScreen } from '../state/app-state';
 import type { AppState } from '../state/app-state';
+import { currentEvolutionContext } from '../gameplay/evolution-context';
+import type { WorldCatalog } from '../world/catalog';
 
 /** Why a pause/save/menu action is unavailable, as a code the UI localizes. */
 export type MenuBlockReason =
@@ -166,6 +169,8 @@ export interface MenuMonView {
   readonly moves: readonly MenuMoveView[];
   readonly stats: InstanceStats['stats'] | null;
   readonly spriteUrl: string | null;
+  /** True when the level-100 Party/summary Evolve action is available. */
+  readonly canEvolve?: boolean;
 }
 
 export interface PartyView {
@@ -177,6 +182,7 @@ function monView(
   instance: PokemonInstance,
   game: GameContent,
   menu: MenuCatalog | undefined,
+  canEvolve = false,
 ): MenuMonView {
   const content = game.progression;
   const form = content.forms[instance.formKey];
@@ -228,6 +234,7 @@ function monView(
     }),
     stats,
     spriteUrl: menu?.sprites[instance.formKey] ?? null,
+    canEvolve,
   };
 }
 
@@ -235,11 +242,21 @@ export function selectPartyView(
   state: AppState,
   game: GameContent | undefined,
   menu?: MenuCatalog,
+  world?: Pick<WorldCatalog, 'zonesById'>,
 ): PartyView | null {
   if (state.save === null || game === undefined) return null;
   const instances = state.save.party.instances;
+  const evolvable = new Set(
+    computeSummaryEvolutionOffers({
+      snapshot: state.save,
+      content: game,
+      context: currentEvolutionContext(state, world),
+    }).map((offer) => offer.instanceId),
+  );
   return {
-    slots: instances.map((instance) => monView(instance, game, menu)),
+    slots: instances.map((instance) =>
+      monView(instance, game, menu, evolvable.has(instance.id)),
+    ),
     emptySlots: Math.max(0, PARTY_LIMIT - instances.length),
   };
 }
@@ -287,6 +304,7 @@ function classifyItem(
   const info = menu?.items[itemId];
   if (info?.ball === true) return 'balls';
   if (info?.holdable === true) return 'items';
+  if (fieldItemEffect(itemId)?.kind === 'evolution') return 'items';
   if (hasFieldItemEffect(itemId)) return 'medicine';
   return 'items';
 }

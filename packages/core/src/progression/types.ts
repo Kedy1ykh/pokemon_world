@@ -5,7 +5,7 @@ import type {
   FormKind,
 } from '../content/records/forms';
 import type { LearnsetEntry } from '../content/records/learnsets';
-import type { GrowthRate } from '../content/records/species';
+import type { GenderRatio, GrowthRate } from '../content/records/species';
 import type { TypeId } from '../content/records/base-tables';
 import type { BattleRules, Nature } from '../content/records/base-tables';
 import type { EvolutionOutcome } from '../content/records/evolutions';
@@ -29,6 +29,7 @@ export interface ProgressionSpeciesFacts {
   readonly baseFriendship: number;
   readonly defaultFormKey: string;
   readonly formKeys: readonly string[];
+  readonly genderRatio?: GenderRatio | null;
 }
 
 /** One resolved form's stat, type, ability, and learnset facts. */

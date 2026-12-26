@@ -270,6 +270,7 @@ export const UI_STRINGS = {
       noMoves: 'No moves.',
       pp: (current: number, maximum: number) => `${current}/${maximum} PP`,
       useItem: 'Use item',
+      evolve: 'Evolve',
       giveItem: 'Give item',
       takeItem: 'Take item',
       useItemNamed: (item: string) => `Use ${item}`,

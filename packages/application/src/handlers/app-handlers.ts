@@ -6,6 +6,8 @@ import {
   appendMessageLog,
   applyQuestEffects,
   buyShopItem,
+  computeItemEvolutionOffers,
+  computeSummaryEvolutionOffers,
   defeatVisibleSpawn,
   enteredInteractionObject,
   exploreAroundTile,
@@ -16,6 +18,7 @@ import {
   discoverQuestInSnapshot,
   findInstance,
   findInstanceLocation,
+  fieldItemEffect,
   forgetMove,
   giveHeldItem,
   interactionLabel,
@@ -63,6 +66,7 @@ import { buildProgressBeats } from '../battle/presentation';
 import type { SaveWriteFailureReason } from '../ports';
 import { updateDeviceAudio } from '../device-settings';
 import { acquireUniqueInSnapshot } from '../gameplay/unique-acquire';
+import { currentEvolutionContext } from '../gameplay/evolution-context';
 import type { QuestCatalog } from '../quests/catalog';
 import {
   appMessage,
@@ -243,6 +247,25 @@ function startEvolution(
     },
     blockers: withScriptedBlocker(state),
   };
+}
+
+/** Start an evolution from a field action: the full-screen flow owns the screen. */
+function startEvolutionFromMenu(
+  state: AppState,
+  offers: readonly EvolutionOffer[],
+): AppState {
+  return startEvolution(
+    {
+      ...state,
+      menuStack: [],
+      screen: state.phase === 'overworld' ? 'overworld' : state.screen,
+      menuReturnFocus: null,
+      service: null,
+      error: null,
+      notice: null,
+    },
+    offers,
+  );
 }
 
 /**
@@ -1547,6 +1570,22 @@ export function handleAppCommand(
       if (context.game === undefined) {
         return menuFailure(state, 'error.menu-unavailable');
       }
+      if (fieldItemEffect(command.itemId)?.kind === 'evolution') {
+        const offers = computeItemEvolutionOffers({
+          snapshot: state.save!,
+          itemId: command.itemId,
+          instanceId: command.instanceId,
+          content: context.game,
+          context: currentEvolutionContext(state, context.world),
+        });
+        if (offers.length === 0) {
+          return menuFailure(state, 'error.item-use-failed');
+        }
+        return {
+          state: startEvolutionFromMenu(state, offers),
+          effects: [],
+        };
+      }
       const target =
         command.moveId === undefined
           ? { instanceId: command.instanceId }
@@ -2770,6 +2809,25 @@ export function handleAppCommand(
       }
       return {
         state: maybeStartEvolution({ ...state, progressBox: null }),
+        effects: [],
+      };
+    }
+    case 'evolution.request': {
+      if (
+        !menuActionGuard(state) ||
+        state.evolution !== null ||
+        context.game === undefined
+      ) {
+        return IDLE(state);
+      }
+      const offer = computeSummaryEvolutionOffers({
+        snapshot: state.save!,
+        content: context.game,
+        context: currentEvolutionContext(state, context.world),
+      }).find((candidate) => candidate.instanceId === command.instanceId);
+      if (offer === undefined) return IDLE(state);
+      return {
+        state: startEvolutionFromMenu(state, [offer]),
         effects: [],
       };
     }

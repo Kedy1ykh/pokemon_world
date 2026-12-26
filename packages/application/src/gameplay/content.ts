@@ -57,6 +57,7 @@ export async function loadGameplayContent(
       baseFriendship: record.baseFriendship,
       defaultFormKey: record.defaultFormKey,
       formKeys: [...record.formKeys],
+      genderRatio: record.genderRatio,
     };
   }
 
@@ -140,4 +141,3 @@ function progressionFormFacts(
         : null,
   };
 }
-

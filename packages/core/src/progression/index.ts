@@ -28,7 +28,13 @@ export {
 } from './level-up';
 export {
   computePostBattleEvolutionOffers,
+  computeItemEvolutionOffers,
+  computeSummaryEvolutionOffers,
+  evolutionConditionsMet,
   evolveInstance,
+  type EvolutionConditionCheckInput,
+  type EvolutionCheckInput,
+  type EvolutionItemOfferInput,
   type EvolutionOfferInput,
 } from './evolution';
 export {
