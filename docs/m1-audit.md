@@ -170,9 +170,9 @@ hold private gameplay state or expose a hidden acceptance action.
   sheets with Trumbeak on the documented placeholder, and the OFL Silkscreen
   font are recorded in the manifest. AI authorship is disclosed on the generated
   entries. The game currently consumes battle/dex, back and animated front
-  sprites, the shared backdrop, ball sprites and type/status badges, and the
-  T0 environment tileset for overworld ground; the T0 UI, environment
-  props/buildings and player/NPC sheets, T2 overworld and T1 shiny slots remain
+  sprites, the shared backdrop, ball sprites and type/status badges, the T0
+  environment tileset for overworld ground, and the T0 player/NPC sheets; the
+  T0 UI, environment props/buildings, T2 overworld and T1 shiny slots remain
   manifest-only.
 - **#86 (M1-H2) first-build audio pack — complete:** the 86 TPC cry primaries,
   both CC0 ambience beds, the AI-generated 5 loops, 2 stingers and 16 signature

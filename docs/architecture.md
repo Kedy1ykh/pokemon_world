@@ -165,8 +165,9 @@ The full contract is covered by `tests/save-*.test.ts`, `tests/autosave.test.ts`
   content and saved flags. No quest changes another quest's state.
 - **Overworld presentation.** Ground/detail/overhead layers, y-sorted actors
   and props, lighting and weather draw from runtime map data. The ground layer
-  can load the T0 environment tileset by tile type; unmapped types and the
-  light/prop/actor fallbacks keep their flat-colour rendering.
+  can load the T0 environment tileset by tile type, and the player/NPC sheets
+  load from T0 actor assets using each cast entry's `overworldSpriteRow`;
+  unmapped types and the light/prop fallbacks keep their flat-colour rendering.
 - **Assets.** `content/assets/manifest/*.json` carries stable logical IDs,
   provenance, license, local vendored files, fallback chains, audio metadata,
   and derived slice-form/UI/ball coverage. `content:build` copies local files

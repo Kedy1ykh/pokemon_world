@@ -1,9 +1,11 @@
 import {
   MAPS_FAMILY_ID,
   MAP_INDEX_FAMILY_ID,
+  QUEST_FAMILY_IDS,
   WORLD_INDEX_FAMILY_ID,
   WILD_ENTRY_FAMILY_ID,
   ZONE_APPEARANCE_FAMILY_ID,
+  castEntrySchema,
   mapIndexRecordSchema,
   runtimeMapSchema,
   wildEntryRecordSchema,
@@ -45,6 +47,10 @@ export interface WorldCatalog {
 export interface WorldArt {
   /** Environment sheet URLs keyed by manifest asset id (`env:*`). */
   readonly environmentUrls: Readonly<Record<string, string>>;
+  /** Actor sheet URLs keyed by manifest asset id (`sprite:*`). */
+  readonly actorUrls: Readonly<Record<string, string>>;
+  /** T0 NPC sheet row keyed by content cast id; the player has its own sheet. */
+  readonly npcSpriteRows: Readonly<Record<string, number>>;
 }
 
 export interface LoadWorldCatalogOptions {
@@ -131,6 +137,7 @@ export async function loadWorldCatalog(
   const assets = await session.listAssets();
   const assetColors: Record<string, string> = {};
   const environmentUrls: Record<string, string> = {};
+  const actorUrls: Record<string, string> = {};
   for (const asset of assets) {
     if (asset.fallbackColor !== undefined) {
       assetColors[asset.id] = asset.fallbackColor;
@@ -139,9 +146,27 @@ export async function loadWorldCatalog(
       options.resolveAssetUrl !== undefined &&
       asset.tier === 'T0' &&
       !asset.placeholder &&
-      asset.id.startsWith('env:')
+      (asset.id.startsWith('env:') || asset.id.startsWith('sprite:'))
     ) {
-      environmentUrls[asset.id] = options.resolveAssetUrl(asset.file);
+      if (asset.id.startsWith('env:')) {
+        environmentUrls[asset.id] = options.resolveAssetUrl(asset.file);
+      } else {
+        actorUrls[asset.id] = options.resolveAssetUrl(asset.file);
+      }
+    }
+  }
+  const npcSpriteRows: Record<string, number> = {};
+  if (options.resolveAssetUrl !== undefined) {
+    const castIds = [...session.listRecordIds(QUEST_FAMILY_IDS.cast)].sort();
+    const cast = await Promise.all(
+      castIds.map((id) =>
+        session.getRecord(QUEST_FAMILY_IDS.cast, id, castEntrySchema),
+      ),
+    );
+    for (const entry of cast) {
+      if (entry.overworldSpriteRow !== undefined) {
+        npcSpriteRows[entry.id] = entry.overworldSpriteRow;
+      }
     }
   }
   const worldIndexByMapId: Record<string, WorldIndexRecord> = {};
@@ -158,7 +183,7 @@ export async function loadWorldCatalog(
     assetColors,
     ...(options.resolveAssetUrl === undefined
       ? {}
-      : { art: { environmentUrls } }),
+      : { art: { environmentUrls, actorUrls, npcSpriteRows } }),
     worldIndexByMapId,
     loadAppearance: (appearanceId) =>
       session.getRecord(

@@ -129,6 +129,7 @@ describe('Phaser HEADLESS overworld scene', () => {
       weather: 'rain',
       renderedTiles: 35,
       renderedArtTiles: 0,
+      renderedActorSprites: 0,
       renderedObjects: 3,
       renderedLights: 1,
       ySorted: true,
@@ -283,6 +284,27 @@ describe('Phaser HEADLESS overworld scene', () => {
         32,
       );
     }
+    const addFrames = (key: string, width: number, height: number): void => {
+      const sheet = document.createElement('canvas');
+      sheet.width = width;
+      sheet.height = height;
+      const added = game.textures.addCanvas(key, sheet);
+      expect(added).not.toBeNull();
+      const columns = width / 32;
+      const rows = height / 32;
+      for (let index = 0; index < columns * rows; index += 1) {
+        added!.add(
+          index,
+          0,
+          (index % columns) * 32,
+          Math.floor(index / columns) * 32,
+          32,
+          32,
+        );
+      }
+    };
+    addFrames('actor:sprite:player', 128, 128);
+    addFrames('actor:sprite:npc-set', 128, 256);
     expect(game.textures.exists('tileset:env:hearthplain-tileset')).toBe(true);
     expect(
       game.textures.get('tileset:env:hearthplain-tileset').frameTotal,
@@ -295,6 +317,11 @@ describe('Phaser HEADLESS overworld scene', () => {
           environmentUrls: {
             'env:hearthplain-tileset': 'memory://overworld-art-test',
           },
+          actorUrls: {
+            'sprite:player': 'memory://player-art-test',
+            'sprite:npc-set': 'memory://npc-art-test',
+          },
+          npcSpriteRows: { townsfolk: 0 },
         },
       }),
     );
@@ -302,6 +329,7 @@ describe('Phaser HEADLESS overworld scene', () => {
     expect(activeScene.getSnapshot()).toMatchObject({
       renderedTiles: 35,
       renderedArtTiles: 35,
+      renderedActorSprites: 2,
     });
   });
 });

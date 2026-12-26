@@ -366,6 +366,8 @@ export const castEntrySchema = z.strictObject({
    * composition root never names a slice cast id.
    */
   handoff: z.literal(true).optional(),
+  /** Row in the T0 overworld NPC sheet; the player uses the separate sheet. */
+  overworldSpriteRow: z.number().int().nonnegative().optional(),
 });
 export type CastEntry = z.infer<typeof castEntrySchema>;
 

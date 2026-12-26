@@ -789,6 +789,22 @@ describe('world catalog presentation content', () => {
     expect(
       withArt.art?.environmentUrls['env:hearthplain-buildings'],
     ).toBe('art/t0/env/hearthplain-buildings.png');
+    expect(withArt.art?.actorUrls['sprite:player']).toBe(
+      'art/t0/sprite/player.png',
+    );
+    expect(withArt.art?.actorUrls['sprite:npc-set']).toBe(
+      'art/t0/sprite/npc-set.png',
+    );
+    expect(withArt.art?.npcSpriteRows).toMatchObject({
+      archivist: 0,
+      cobb: 1,
+      wren: 2,
+      orris: 3,
+      marlow: 4,
+      'quarry-master': 5,
+      shopkeeper: 6,
+      healer: 7,
+    });
     expect(withArt.art?.environmentUrls['sprite:player']).toBeUndefined();
   });
 });

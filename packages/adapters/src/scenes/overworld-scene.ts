@@ -5,6 +5,7 @@ import {
   objectVisibleWithFlags,
   type ActiveSpawn,
   type ActiveUniqueSpawn,
+  type MapDirection,
   type MapPlayerPosition,
   type RuntimeMapObject,
   type RuntimeMapRecord,
@@ -20,6 +21,10 @@ export const OVERWORLD_PIXEL_SCALE = 2;
 export interface OverworldSceneArt {
   /** Resolved T0 environment sheet URLs keyed by manifest asset id. */
   readonly environmentUrls: Readonly<Record<string, string>>;
+  /** Resolved T0 actor sheet URLs keyed by manifest asset id. */
+  readonly actorUrls: Readonly<Record<string, string>>;
+  /** T0 NPC sheet row keyed by content cast id. */
+  readonly npcSpriteRows: Readonly<Record<string, number>>;
 }
 
 export interface OverworldSceneState {
@@ -57,6 +62,7 @@ export interface OverworldSceneSnapshot {
   readonly prompt: string | null;
   readonly renderedTiles: number;
   readonly renderedArtTiles: number;
+  readonly renderedActorSprites: number;
   readonly renderedObjects: number;
   readonly renderedLights: number;
   readonly renderedSpawns: number;
@@ -86,6 +92,17 @@ const DEFAULT_TILE_COLOR = 0x777777;
 /** T0 environment tiles are authored as 32 px cells, like the scaled world. */
 const ART_TILESET_CELL = 32;
 const TILESET_TEXTURE_PREFIX = 'tileset:';
+const ACTOR_TEXTURE_PREFIX = 'actor:';
+const PLAYER_ART_ID = 'sprite:player';
+const NPC_ART_ID = 'sprite:npc-set';
+const ACTOR_SHEET_CELL = 32;
+const ACTOR_SHEET_COLUMNS = 4;
+const ACTOR_DIRECTION_COLUMN: Readonly<Record<MapDirection, number>> = {
+  down: 0,
+  left: 1,
+  right: 2,
+  up: 3,
+};
 const T0_TILESET_COLUMNS = 8;
 
 function tileFrame(row: number, column: number): number {
@@ -189,6 +206,18 @@ function tilesetTextureKey(assetId: string): string {
   return `${TILESET_TEXTURE_PREFIX}${assetId}`;
 }
 
+function actorTextureKey(assetId: string): string {
+  return `${ACTOR_TEXTURE_PREFIX}${assetId}`;
+}
+
+function playerFrame(facing: MapDirection): number {
+  return ACTOR_DIRECTION_COLUMN[facing] * ACTOR_SHEET_COLUMNS;
+}
+
+function npcFrame(row: number, facing: MapDirection): number {
+  return row * ACTOR_SHEET_COLUMNS + ACTOR_DIRECTION_COLUMN[facing];
+}
+
 const DEFAULT_PROP_COLOR = 0x808080;
 
 function propColor(
@@ -226,12 +255,14 @@ export class OverworldScene extends Scene {
   private renderedPhase: TimePhase | null = null;
   private renderedWeather: string | null = null;
   private playerNode: Phaser.GameObjects.Container | null = null;
+  private playerSprite: Phaser.GameObjects.Sprite | null = null;
   private worldDrawn: Array<{ destroy(): void }> = [];
   private atmosphereDrawn: Array<{ destroy(): void }> = [];
   private spawnDrawn: Array<{ destroy(): void }> = [];
   private renderedSpawnKey = '';
   private renderedTiles = 0;
   private renderedArtTiles = 0;
+  private renderedActorSprites = 0;
   private renderedObjects = 0;
   private renderedLights = 0;
   private renderedSpawns = 0;
@@ -287,6 +318,7 @@ export class OverworldScene extends Scene {
       prompt: state?.prompt ?? null,
       renderedTiles: this.renderedTiles,
       renderedArtTiles: this.renderedArtTiles,
+      renderedActorSprites: this.renderedActorSprites,
       renderedObjects: this.renderedObjects,
       renderedLights: this.renderedLights,
       renderedSpawns: this.renderedSpawns,
@@ -299,6 +331,7 @@ export class OverworldScene extends Scene {
     this.worldDrawn = [];
     this.clearSpawnNodes();
     this.playerNode = null;
+    this.playerSprite = null;
     this.clearAtmosphere();
     this.renderedMap = null;
     this.renderedFlagsKey = '';
@@ -306,6 +339,7 @@ export class OverworldScene extends Scene {
     this.renderedWeather = null;
     this.renderedTiles = 0;
     this.renderedArtTiles = 0;
+    this.renderedActorSprites = 0;
     this.renderedObjects = 0;
     this.renderedLights = 0;
     this.renderedSpawns = 0;
@@ -319,32 +353,52 @@ export class OverworldScene extends Scene {
     this.renderedSpawns = 0;
   }
 
+  private queueArtSheet(key: string, url: string, cell: number): boolean {
+    if (
+      this.textures.exists(key) ||
+      this.artLoadKeys.has(key) ||
+      this.artLoadAttempted.has(key)
+    ) {
+      return false;
+    }
+    this.artLoadAttempted.add(key);
+    this.artLoadKeys.add(key);
+    this.load.spritesheet(key, url, {
+      frameWidth: cell,
+      frameHeight: cell,
+    });
+    return true;
+  }
+
   /**
-   * Load the map tileset artwork once. The first draw may start with the
-   * colour fallback; when the sheet lands the world is rebuilt in place.
+   * Load the map tileset and actor artwork once. The first draw may start with
+   * the colour/token fallback; when a sheet lands the world is rebuilt in place.
    */
   private ensureArtTextures(state: OverworldSceneState): void {
-    const urls = state.art?.environmentUrls;
-    if (urls === undefined) return;
+    const art = state.art;
+    if (art === undefined) return;
     let queued = false;
     for (const tileset of state.map.tilesets) {
-      const url = urls[tileset.assetId];
+      const url = art.environmentUrls[tileset.assetId];
       if (url === undefined) continue;
-      const key = tilesetTextureKey(tileset.assetId);
       if (
-        this.textures.exists(key) ||
-        this.artLoadKeys.has(key) ||
-        this.artLoadAttempted.has(key)
+        this.queueArtSheet(
+          tilesetTextureKey(tileset.assetId),
+          url,
+          ART_TILESET_CELL,
+        )
       ) {
-        continue;
+        queued = true;
       }
-      this.artLoadAttempted.add(key);
-      this.artLoadKeys.add(key);
-      this.load.spritesheet(key, url, {
-        frameWidth: ART_TILESET_CELL,
-        frameHeight: ART_TILESET_CELL,
-      });
-      queued = true;
+    }
+    for (const assetId of [PLAYER_ART_ID, NPC_ART_ID]) {
+      const url = art.actorUrls[assetId];
+      if (url === undefined) continue;
+      if (
+        this.queueArtSheet(actorTextureKey(assetId), url, ACTOR_SHEET_CELL)
+      ) {
+        queued = true;
+      }
     }
     if (!queued) return;
     if (!this.artLoadStarted) {
@@ -508,11 +562,11 @@ export class OverworldScene extends Scene {
       if (!objectVisibleWithFlags(object, flags)) continue;
       const depth = depthOfObject(object);
       if (depth !== null) {
-        this.drawSortedObject(object, depth, state.assetColors);
+        this.drawSortedObject(object, depth, state.assetColors, state.art);
       }
     }
 
-    this.playerNode = this.makePlayerNode();
+    this.playerNode = this.makePlayerNode(state.player.facing);
     this.positionPlayer(state.player);
     this.cameras.main.startFollow(this.playerNode, true, 0.14, 0.14);
     this.cameras.main.centerOn(
@@ -537,6 +591,7 @@ export class OverworldScene extends Scene {
     object: RuntimeMapObject,
     depth: number,
     assetColors: Readonly<Record<string, string>> | undefined,
+    art: OverworldSceneArt | undefined,
   ): void {
     if (object.kind === 'light' || object.kind === 'transition') return;
     const x = object.x * OVERWORLD_PIXEL_SCALE;
@@ -567,6 +622,28 @@ export class OverworldScene extends Scene {
       return;
     }
     if (object.kind === 'npc') {
+      const npcRow = art?.npcSpriteRows[object.id];
+      const npcKey = actorTextureKey(NPC_ART_ID);
+      if (
+        npcRow !== undefined &&
+        art?.actorUrls[NPC_ART_ID] !== undefined &&
+        this.textures.exists(npcKey)
+      ) {
+        this.drawShadow(x + width / 2, depth - 2, width * 0.7);
+        const sprite = this.add
+          .sprite(
+            x + width / 2,
+            depth,
+            npcKey,
+            npcFrame(npcRow, object.facing),
+          )
+          .setOrigin(0.5, 1)
+          .setDepth(depth);
+        this.worldDrawn.push(sprite);
+        this.renderedActorSprites += 1;
+        this.renderedObjects += 1;
+        return;
+      }
       this.drawShadow(x + width / 2, depth - 2, width * 0.7);
       const body = this.add
         .rectangle(x + width / 2, y + height * 0.65, width * 0.65, height * 0.6, 0x4f7fbf)
@@ -598,9 +675,21 @@ export class OverworldScene extends Scene {
     this.renderedObjects += 1;
   }
 
-  private makePlayerNode(): Phaser.GameObjects.Container {
+  private makePlayerNode(facing: MapDirection): Phaser.GameObjects.Container {
     const container = this.add.container(0, 0);
     const shadow = this.add.ellipse(0, -2, 26, 9, 0x000000, 0.3);
+    const sheetKey = actorTextureKey(PLAYER_ART_ID);
+    if (this.textures.exists(sheetKey)) {
+      const sprite = this.add
+        .sprite(0, 0, sheetKey, playerFrame(facing))
+        .setOrigin(0.5, 1);
+      this.playerSprite = sprite;
+      this.renderedActorSprites += 1;
+      container.add([shadow, sprite]);
+      this.worldDrawn.push(container);
+      return container;
+    }
+    this.playerSprite = null;
     const body = this.add
       .rectangle(0, 0, 20, 30, 0xe8e2d0)
       .setOrigin(0.5, 1);
@@ -618,6 +707,7 @@ export class OverworldScene extends Scene {
     const tile = map.tileWidth * OVERWORLD_PIXEL_SCALE;
     node.setPosition((player.tileX + 0.5) * tile, (player.tileY + 1) * tile);
     node.setDepth((player.tileY + 1) * tile);
+    this.playerSprite?.setFrame(playerFrame(player.facing));
     this.ySorted = this.ySorted && node.depth === (player.tileY + 1) * tile;
   }
 
