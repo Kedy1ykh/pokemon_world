@@ -68,6 +68,7 @@ export const BATTLE_HOOK_NAMES = [
   'ball-fail',
   'check-item-use',
   'use-item',
+  'side-effect-start',
   'side-effect-end',
   'check-run',
   'check-trap',
@@ -104,6 +105,8 @@ export interface MoveModifiers {
   ignoreDefenderStages: boolean;
   /** Ignore only the defender's evasion stages for this move. */
   ignoreDefenderEvasion: boolean;
+  /** Unseen Fist: contact moves bypass Protect-style protection. */
+  ignoreProtect: boolean;
   /** PP the move costs; Pressure raises this from 1 to 2. */
   ppCost: number;
   fail: boolean;
@@ -723,6 +726,21 @@ export interface SideEffectEndHookEvent {
   readonly data?: number;
 }
 
+/**
+ * Notification that a side-condition effect (Tailwind, ...) just started on a
+ * side. Wind Power and Wind Rider read it; the side effect still belongs to
+ * its owner and expires through `side-effect-end`.
+ */
+export interface SideEffectStartHookEvent {
+  readonly hook: 'side-effect-start';
+  readonly side: BattleSideId;
+  readonly effectId: string;
+  readonly handlerId: string;
+  readonly sourceSide?: BattleSideId;
+  readonly sourceInstanceId?: string;
+  readonly data?: number;
+}
+
 export interface CheckRunHookEvent {
   readonly hook: 'check-run';
   readonly side: BattleSideId;
@@ -827,6 +845,7 @@ export type BattleHookEvent =
   | CheckItemHookEvent
   | FlinchHookEvent
   | AfterFaintHookEvent
+  | SideEffectStartHookEvent
   | CheckDragOutHookEvent
   | AfterBattleHookEvent;
 
