@@ -4,6 +4,7 @@ import {
   isUsable,
   typeDisplay,
 } from './shared';
+import { CANNOT_BE_SUPPRESSED_ABILITY_IDS } from '../../ability-suppression';
 import { TYPE_IDS } from '../../../content';
 import { BATTLE_STAT_KEYS } from '../../stages';
 import { TERRAIN_END_MESSAGES } from '../../terrain';
@@ -16,27 +17,8 @@ import { confuseTarget, failMove } from './move-helpers';
 
 const MAGIC_BOUNCE_MARKER = 'magic-bounce-reflecting';
 
-const CANNOT_SUPPRESS = new Set([
-  'as-one-glastrier',
-  'as-one-spectrier',
-  'battle-bond',
-  'comatose',
-  'disguise',
-  'gulp-missile',
-  'ice-face',
-  'multitype',
-  'power-construct',
-  'rks-system',
-  'schooling',
-  'shields-down',
-  'stance-change',
-  'tera-shift',
-  'zen-mode',
-  'zero-to-hero',
-]);
-
 const CANNOT_ROLEPLAY = new Set([
-  ...CANNOT_SUPPRESS,
+  ...CANNOT_BE_SUPPRESSED_ABILITY_IDS,
   'commander',
   'embody-aspect-cornerstone',
   'embody-aspect-hearthflame',
@@ -441,7 +423,7 @@ export const BATTLE_MOVE_HANDLERS_M2_A2: readonly BattleHandlerImplementation[] 
           if (
             CANNOT_ROLEPLAY.has(targetAbility) ||
             user.abilityId === targetAbility ||
-            CANNOT_SUPPRESS.has(user.abilityId)
+            CANNOT_BE_SUPPRESSED_ABILITY_IDS.has(user.abilityId)
           ) {
             failMove(ctx);
             return;
@@ -563,7 +545,7 @@ export const BATTLE_MOVE_HANDLERS_M2_A2: readonly BattleHandlerImplementation[] 
           const target = ctx.active(targetSide);
           ctx.dealMoveDamage();
           if (!isUsable(ctx, targetSide)) return;
-          if (CANNOT_SUPPRESS.has(target.abilityId)) return;
+          if (CANNOT_BE_SUPPRESSED_ABILITY_IDS.has(target.abilityId)) return;
           if (target.heldItemId === 'ability-shield') return;
           const pending = ctx.state.pendingTurn?.actions;
           if (
@@ -587,6 +569,7 @@ export const BATTLE_MOVE_HANDLERS_M2_A2: readonly BattleHandlerImplementation[] 
             handlerId: 'core-enforcer',
             sourceSide: ctx.side,
             sourceMoveId: 'core-enforcer',
+            suppressesAbility: true,
           };
           if (ctx.currentMove?.hitSubstitute === true) {
             target.volatiles.push({ ...gastroAcid });

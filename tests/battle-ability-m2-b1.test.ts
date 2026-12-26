@@ -20,6 +20,7 @@ import {
 } from '@pokeworld/core';
 import {
   REAL_BALLS,
+  REAL_ITEMS,
   STANDARD_ABILITIES,
   STANDARD_FORMS,
   STANDARD_MOVES,
@@ -1633,6 +1634,29 @@ describe('Neutralizing Gas and suppression', () => {
     );
     expect(active(result.state, 'opponent').hp).toBe(0);
     expect(result.state.field.weather?.kind).toBe('rain');
+  });
+
+  it('does not restart an ability protected by Ability Shield when the gas ends', () => {
+    const abilityShield = REAL_ITEMS.find(
+      (item) => item.id === 'ability-shield',
+    )!;
+    const battle = createTestBattle({
+      playerAbility: 'intimidate',
+      opponentAbility: 'neutralizing-gas',
+      opponentHp: 1,
+      playerExtra: { heldItemId: 'ability-shield' },
+      items: [abilityShield],
+    });
+    expect(active(battle.state, 'player').statStages.atk).toBe(0);
+    const result = resolveTurn(
+      battle.state,
+      { player: move('test-tackle'), opponent: pass },
+      battle.content,
+      sequenceRng([1, 15]),
+    );
+    expect(active(result.state, 'opponent').hp).toBe(0);
+    expect(active(result.state, 'player').statStages.atk).toBe(0);
+    expect(abilityActivated(result.events, 'intimidate')).toBe(false);
   });
 
   it('Mycelium Might suppresses target abilities only for status moves', () => {

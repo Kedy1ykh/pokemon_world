@@ -254,7 +254,7 @@ describe('post-battle evolution eligibility', () => {
     expect(offersAt(nightContent, 'day')).toEqual([]);
   });
 
-  it('suppresses evolution while an Everstone is held or carried', () => {
+  it('suppresses evolution only while the Pokémon holds an Everstone', () => {
     const content = testGameContent();
     const holding = gameInstance(content, {
       id: 'member',
@@ -274,20 +274,39 @@ describe('post-battle evolution eligibility', () => {
       speciesId: 'species-a',
       level: 6,
     });
-    expect(
-      computePostBattleEvolutionOffers({
-        snapshot: gameSnapshot({
-          party: [carrying],
-          bag: {
-            items: [{ itemId: 'everstone', quantity: 1 }],
-            keyItems: [],
-            tms: [],
-          },
-        }),
-        outcome: settled('victory', ['member']),
-        content,
+    const carryingBag = {
+      items: [{ itemId: 'everstone', quantity: 1 }],
+      keyItems: [],
+      tms: [],
+    };
+    const bagOffers = computePostBattleEvolutionOffers({
+      snapshot: gameSnapshot({ party: [carrying], bag: carryingBag }),
+      outcome: settled('victory', ['member']),
+      content,
+    });
+    expect(bagOffers).toHaveLength(1);
+    expect(bagOffers[0]!.instanceId).toBe('member');
+
+    const holder = gameInstance(content, {
+      id: 'holder',
+      speciesId: 'species-a',
+      level: 6,
+      heldItemId: 'everstone',
+    });
+    const free = gameInstance(content, {
+      id: 'free',
+      speciesId: 'species-a',
+      level: 6,
+    });
+    const partyOffers = computePostBattleEvolutionOffers({
+      snapshot: gameSnapshot({
+        party: [holder, free],
+        bag: carryingBag,
       }),
-    ).toEqual([]);
+      outcome: settled('victory', ['holder', 'free']),
+      content,
+    });
+    expect(partyOffers.map((offer) => offer.instanceId)).toEqual(['free']);
   });
 
   it('never offers an add-on outcome as its own target', () => {

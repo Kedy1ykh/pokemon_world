@@ -318,6 +318,13 @@ describe('admitted alternate form loader lookups', () => {
         switchRule: { kind: 'item', itemIds: ['rotom-catalog'] },
       },
     });
+    const zygarde = await session.getForm('zygarde');
+    expect(zygarde.abilitySlots).toEqual(
+      expect.arrayContaining([
+        { slot: 1, abilityId: 'aura-break', hidden: false },
+        { slot: 3, abilityId: 'power-construct', hidden: true },
+      ]),
+    );
     await expect(session.getForm('arcanine-hisui')).resolves.toMatchObject({
       design: {
         kind: 'regional',

@@ -24,6 +24,7 @@ import {
   STANDARD_SPECIES,
   buildBattleContent,
   constantRng,
+  makeAbility,
   makeBattleInit,
   makeCombatant,
   makeItem,
@@ -65,6 +66,7 @@ const CUSTOM_MONS: readonly {
   makeMon({ id: 'test-ogerpon-wellspring', types: ['grass'] }),
   makeMon({ id: 'test-ogerpon-hearthflame', types: ['grass'] }),
   makeMon({ id: 'test-ogerpon-cornerstone', types: ['grass'] }),
+  makeMon({ id: 'test-long-reach', types: ['normal'], abilityId: 'long-reach' }),
 ];
 
 const TEST_ITEMS: readonly ItemRecord[] = [
@@ -80,6 +82,8 @@ const TEST_ITEMS: readonly ItemRecord[] = [
     behavior: { kind: 'handler', handlerId: 'leftovers' },
   }),
 ];
+
+const LONG_REACH = makeAbility('long-reach', 'Long Reach', 'long-reach');
 
 const CUSTOM_MOVES: readonly MoveRecord[] = [
   makeMove({
@@ -120,7 +124,7 @@ const CUSTOM_MOVES: readonly MoveRecord[] = [
 
 const CONTENT: BattleContent = buildBattleContent({
   moves: [...STANDARD_MOVES, ...CANONICAL_MOVES, ...CUSTOM_MOVES],
-  abilities: STANDARD_ABILITIES,
+  abilities: [...STANDARD_ABILITIES, LONG_REACH],
   items: TEST_ITEMS,
   species: [...STANDARD_SPECIES, ...CUSTOM_MONS.map((mon) => mon.species)],
   forms: [...STANDARD_FORMS, ...CUSTOM_MONS.flatMap((mon) => mon.forms)],
@@ -463,6 +467,21 @@ describe('M2 move batch b3 — remaining move handlers', () => {
     );
     expect(damageEvents(nonContact, { side: 'player' })).toHaveLength(0);
     expect(active(nonContact.state, 'opponent').statStages.atk).toBe(0);
+
+    const longReach = attack(
+      start(
+        singleBattle({
+          playerMoves: ['kings-shield'],
+          opponentSpecies: 'test-long-reach',
+          opponentMoves: ['test-contact'],
+          opponentExtra: { abilityId: 'long-reach' },
+        }),
+      ),
+      'kings-shield',
+      'test-contact',
+    );
+    expect(damageEvents(longReach, { side: 'player' })).toHaveLength(0);
+    expect(active(longReach.state, 'opponent').statStages.atk).toBe(0);
   });
 
   it('King’s Shield fails when used in succession', () => {

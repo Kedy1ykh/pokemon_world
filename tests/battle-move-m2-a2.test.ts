@@ -954,6 +954,50 @@ describe('batch move-a2 — reactionary and ability-suppressing moves', () => {
     ).toBe(false);
   });
 
+  it('core enforcer suppression ends when the target switches out and back in', () => {
+    const state = startBattle(
+      [combatant('player-1', 'test-slow', ['core-enforcer', 'thunder-wave'])],
+      [
+        combatant('opponent-1', 'test-magic-bounce', ['tackle'], {
+          abilityId: 'magic-bounce',
+        }),
+        combatant('opponent-2', 'test-normal', ['tackle']),
+      ],
+    );
+    const suppressed = takeTurn(
+      state,
+      'core-enforcer',
+      'tackle',
+      constantRng(1),
+    );
+    expect(
+      activeOf(suppressed.state, 'opponent').volatiles.some(
+        (volatile) => volatile.id === 'gastro-acid',
+      ),
+    ).toBe(true);
+    const out = takeTurn(suppressed.state, pass, {
+      type: 'switch',
+      partyIndex: 1,
+    });
+    const back = takeTurn(out.state, pass, {
+      type: 'switch',
+      partyIndex: 0,
+    });
+    expect(
+      activeOf(back.state, 'opponent').volatiles.some(
+        (volatile) => volatile.id === 'gastro-acid',
+      ),
+    ).toBe(false);
+    const reflected = takeTurn(
+      back.state,
+      'thunder-wave',
+      pass,
+      constantRng(1),
+    );
+    expect(activeOf(reflected.state, 'player').status).toBe('par');
+    expect(activeOf(reflected.state, 'opponent').status).toBeNull();
+  });
+
   it('destiny bond drags a fainting attacker down, toggles, and expires', () => {
     const doomed = startBattle(
       [combatant('player-1', 'test-fast', ['destiny-bond'], { currentHp: 1 })],

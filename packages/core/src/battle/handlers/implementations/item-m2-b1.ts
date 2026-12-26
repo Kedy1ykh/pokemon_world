@@ -2,7 +2,7 @@ import {
   byHandlerId,
   itemName,
   resistanceBerry,
-  typeLabel,
+  typeBoostItem,
 } from './shared';
 import type { TypeId } from '../../../content';
 import type { BattleHandlerContext } from '../context';
@@ -19,33 +19,6 @@ import { confuseTarget } from './move-helpers';
 
 const MIRACLE_SEED_MULTIPLIER = 4915 / 4096;
 const LIFE_ORB_MULTIPLIER = 5324 / 4096;
-
-function typesLabel(types: readonly TypeId[]): string {
-  if (types.length === 1) return `${typeLabel(types[0]!)}-type`;
-  const labels = types.map(typeLabel);
-  return `${labels.slice(0, -1).join(', ')}- and ${labels[labels.length - 1]!}-type`;
-}
-
-function typeBoostItem(
-  handlerId: string,
-  types: readonly TypeId[],
-): BattleHandlerImplementation {
-  return {
-    kind: 'item',
-    handlerId,
-    hooks: {
-      'modify-damage': (context, event) => {
-        if (event.side !== event.current.side) return;
-        if (!types.includes(event.current.modifiers.type)) return;
-        event.damage.finalMultiplier *= MIRACLE_SEED_MULTIPLIER;
-        context.activateItem(
-          context.side,
-          `The ${itemName(context, handlerId)} boosted the power of ${typesLabel(types)} moves!`,
-        );
-      },
-    },
-  };
-}
 
 function giratinaBoostItem(handlerId: string): BattleHandlerImplementation {
   return {
@@ -568,10 +541,10 @@ const KINGS_ROCK: BattleHandlerImplementation = {
 
 export const BATTLE_ITEM_HANDLERS_M2_B1: readonly BattleHandlerImplementation[] =
   [
-    typeBoostItem('hard-stone', ['rock']),
-    typeBoostItem('icicle-plate', ['ice']),
-    typeBoostItem('insect-plate', ['bug']),
-    typeBoostItem('iron-plate', ['steel']),
+    typeBoostItem('hard-stone', 'rock'),
+    typeBoostItem('icicle-plate', 'ice'),
+    typeBoostItem('insect-plate', 'bug'),
+    typeBoostItem('iron-plate', 'steel'),
     giratinaBoostItem('griseous-core'),
     giratinaBoostItem('griseous-orb'),
     FOCUS_SASH,

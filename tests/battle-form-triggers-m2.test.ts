@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
@@ -92,6 +92,54 @@ const designFormById = new Map(
   designFormRules.map((rule) => [rule['id'] as string, rule]),
 );
 const canonicalForms = readGenerationFamilyRecords('forms');
+/**
+ * Apply the production hand-authored form overrides the same way the content
+ * build does, so these battle tests use production form/ability facts.
+ */
+function applyFormOverrides(
+  records: Record<string, Record<string, unknown>>,
+): void {
+  const overrideFile = path.join(
+    repoRoot,
+    'content/pokemon/overrides/forms.json',
+  );
+  if (!existsSync(overrideFile)) return;
+  const overrides =
+    readJson<{
+      overrides?: readonly {
+        readonly entity: string;
+        readonly path: string;
+        readonly operation: 'set' | 'remove';
+        readonly value?: unknown;
+      }[];
+    }>(overrideFile).overrides ?? [];
+  for (const override of overrides) {
+    const record = records[override.entity];
+    if (record === undefined) {
+      throw new Error(
+        `Form override targets unknown form "${override.entity}".`,
+      );
+    }
+    const segments = override.path.split('.');
+    let container: Record<string, unknown> = record;
+    for (const segment of segments.slice(0, -1)) {
+      const next = container[segment];
+      if (typeof next !== 'object' || next === null || Array.isArray(next)) {
+        throw new Error(
+          `Form override path "${override.path}" is not a field path.`,
+        );
+      }
+      container = next as Record<string, unknown>;
+    }
+    const leaf = segments[segments.length - 1]!;
+    if (override.operation === 'remove') {
+      delete container[leaf];
+    } else {
+      container[leaf] = override.value;
+    }
+  }
+}
+applyFormOverrides(canonicalForms);
 const canonicalSpecies = readGenerationFamilyRecords('species');
 const ALL_FORMS: readonly FormRuntimeRecord[] = Object.keys(canonicalForms)
   .sort()
@@ -706,23 +754,12 @@ describe('end-of-turn battle form triggers', () => {
   );
 
   it('Power Construct changes Zygarde to Complete at half HP or less and keeps it above half', () => {
-    const zygarde = CONTENT.forms['zygarde'];
-    if (zygarde === undefined) throw new Error('Missing Zygarde form.');
-    const powerConstructContent: BattleContent = {
-      ...CONTENT,
-      forms: {
-        ...CONTENT.forms,
-        zygarde: {
-          ...zygarde,
-          abilitySlots: [
-            ...zygarde.abilitySlots,
-            { slot: 3, abilityId: 'power-construct', hidden: true },
-          ],
-        },
-      },
-    };
+    expect(
+      CONTENT.forms['zygarde']?.abilitySlots.some(
+        (slot) => slot.abilityId === 'power-construct',
+      ),
+    ).toBe(true);
     const created = startBattle({
-      content: powerConstructContent,
       player: mon('player-1', 'zygarde', {
         abilityId: 'power-construct',
         currentHp: 95,
@@ -743,7 +780,6 @@ describe('end-of-turn battle form triggers', () => {
       created.state,
       pass,
       move('test-tackle'),
-      powerConstructContent,
     );
     const complete = active(damaged.state, 'player');
     const damageTaken = damaged.events
@@ -766,7 +802,6 @@ describe('end-of-turn battle form triggers', () => {
       damaged.state,
       move('test-recover'),
       pass,
-      powerConstructContent,
     );
     expect(active(healed.state, 'player').formKey).toBe('zygarde-complete');
   });
@@ -1031,6 +1066,20 @@ describe('battle form trigger registration and persistence', () => {
         BATTLE_HANDLER_REGISTRY.has(trigger.kind, trigger.id),
         `${form.key} -> ${trigger.id}`,
       ).toBe(true);
+      if (trigger.kind === 'ability') {
+        const baseFormKey = form.design.battleForm?.baseFormKey;
+        const base =
+          baseFormKey === undefined ? undefined : CONTENT.forms[baseFormKey];
+        expect(base, `${form.key} base form`).toBeDefined();
+        expect(
+          base?.abilitySlots.some((slot) => slot.abilityId === trigger.id),
+          `${form.key} -> base ${baseFormKey} must carry ${trigger.id}`,
+        ).toBe(true);
+      } else if (trigger.kind === 'move') {
+        expect(ALL_MOVES.some((entry) => entry.id === trigger.id)).toBe(true);
+      } else {
+        expect(REAL_ITEMS.some((entry) => entry.id === trigger.id)).toBe(true);
+      }
     }
     expect(triggerIds.size).toBe(15);
   });

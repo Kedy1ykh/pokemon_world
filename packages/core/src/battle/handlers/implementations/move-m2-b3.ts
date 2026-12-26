@@ -3,12 +3,12 @@ import {
   isUsable,
   restoreFormTypes,
 } from './shared';
-import type { MoveRecord, TypeId } from '../../../content';
+import type { TypeId } from '../../../content';
 import type { BattleSideId, Combatant } from '../../types';
 import type { BattleHandlerContext } from '../context';
 import type { MoveImmunityHookEvent } from '../hooks';
 import type { BattleHandlerImplementation } from '../registry';
-import { failMove } from './move-helpers';
+import { failMove, moveMakesContact } from './move-helpers';
 
 /** M2-05/06/07 remaining move handlers for batch move-b3 (issue #104). */
 
@@ -37,24 +37,6 @@ const PLATE_TYPES: Readonly<Record<string, TypeId>> = {
   'toxic-plate': 'poison',
   'zap-plate': 'electric',
 };
-
-/** Contact semantics shared by King's Shield's counter-attack. */
-function moveMakesContact(
-  ctx: BattleHandlerContext,
-  attackerSide: BattleSideId,
-  move: MoveRecord | undefined,
-): boolean {
-  if (move === undefined || !move.flags.includes('contact')) return false;
-  const attacker = ctx.active(attackerSide);
-  if (attacker.heldItemId === 'protective-pads') return false;
-  if (
-    attacker.heldItemId === 'punching-glove' &&
-    move.flags.includes('punch')
-  ) {
-    return false;
-  }
-  return attacker.abilityId !== 'long-reach';
-}
 
 /** True when held items currently have no effect for the given side. */
 function itemIsIgnored(ctx: BattleHandlerContext, side: BattleSideId): boolean {
@@ -309,7 +291,15 @@ export const BATTLE_MOVE_HANDLERS_M2_B3: readonly BattleHandlerImplementation[] 
           if (!protectImmunity(ctx, event)) return;
           const attackerSide = ctx.currentMove!.side;
           if (!isUsable(ctx, attackerSide)) return;
-          if (!moveMakesContact(ctx, attackerSide, event.move)) return;
+          if (
+            !moveMakesContact(
+              ctx.active(attackerSide),
+              event.move,
+              ctx.currentMove?.modifiers,
+            )
+          ) {
+            return;
+          }
           ctx.changeStages(
             attackerSide,
             { atk: -1 },

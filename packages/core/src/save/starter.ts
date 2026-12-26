@@ -28,6 +28,7 @@ import {
 } from './records';
 import { validateStarterNickname } from './naming';
 import { computeSaveChecksum } from './checksum';
+import { replaceSaveBody } from './mutate';
 import {
   SAVE_SCHEMA_VERSION,
   saveSnapshotBodyV2Schema,
@@ -407,9 +408,7 @@ export function commitStarterChoice(
     instanceId: instance.id,
     speciesId: instance.speciesId,
   };
-  const { checksum: _checksum, ...snapshotBody } = snapshot;
-  const body = saveSnapshotBodyV2Schema.parse({
-    ...snapshotBody,
+  return replaceSaveBody(snapshot, {
     party: { instances: [instance] },
     dexRecords: snapshot.dexRecords.map((record) =>
       record.speciesId === instance.speciesId
@@ -420,5 +419,4 @@ export function commitStarterChoice(
     rivalStarter: init.rivalStarter,
     lastSavedAt: init.savedAt,
   });
-  return { ...body, checksum: computeSaveChecksum(body) };
 }

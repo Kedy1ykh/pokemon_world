@@ -23,6 +23,7 @@ import {
 } from '@pokeworld/core';
 import {
   REAL_BALLS,
+  REAL_ITEMS,
   STANDARD_ABILITIES,
   STANDARD_FORMS,
   STANDARD_MOVES,
@@ -79,6 +80,11 @@ const CONTACT_MOVE = makeMove({
   id: 'test-contact',
   basePower: 40,
   flags: ['contact'],
+});
+const PUNCH_MOVE = makeMove({
+  id: 'test-punch',
+  basePower: 40,
+  flags: ['contact', 'punch'],
 });
 const ROAR_MOVE = makeMove({
   id: 'test-roar',
@@ -958,6 +964,40 @@ describe('contact and reactive abilities', () => {
       );
       expect(active(result.state, 'player').statStages.spe).toBe(0);
     }
+  });
+
+  it('Gooey skips contact negated by Long Reach or Punching Glove', () => {
+    const longReach = createTestBattle({
+      playerAbility: 'long-reach',
+      opponentAbility: 'gooey',
+      playerMoves: ['test-contact'],
+      moves: [CONTACT_MOVE],
+    });
+    const longReachResult = resolveTurn(
+      longReach.state,
+      { player: move('test-contact'), opponent: pass },
+      longReach.content,
+      constantRng(1),
+    );
+    expect(active(longReachResult.state, 'player').statStages.spe).toBe(0);
+    expect(abilityActivated(longReachResult.events, 'gooey')).toBe(false);
+
+    const glove = createTestBattle({
+      playerAbility: 'battery',
+      opponentAbility: 'gooey',
+      playerMoves: ['test-punch'],
+      moves: [PUNCH_MOVE],
+      playerExtra: { heldItemId: 'punching-glove' },
+      items: [REAL_ITEMS.find((item) => item.id === 'punching-glove')!],
+    });
+    const gloveResult = resolveTurn(
+      glove.state,
+      { player: move('test-punch'), opponent: pass },
+      glove.content,
+      constantRng(1),
+    );
+    expect(active(gloveResult.state, 'player').statStages.spe).toBe(0);
+    expect(abilityActivated(gloveResult.events, 'gooey')).toBe(false);
   });
 
   it('Gooey still lowers Speed when the contact hit KOs its holder', () => {

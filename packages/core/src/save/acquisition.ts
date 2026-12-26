@@ -23,7 +23,8 @@ import type {
   ProgressionFormFacts,
   ProgressionSpeciesFacts,
 } from '../progression/types';
-import { computeSaveChecksum } from './checksum';
+import { replaceSaveBody } from './mutate';
+import { consumeBagItem } from './bag-ops';
 import {
   POKEDEX_SPECIES_COUNT,
   pokemonInstanceSchema,
@@ -37,11 +38,7 @@ import {
   questSaveEntrySchema,
   type QuestSaveEntry,
 } from './sections/quests';
-import {
-  saveSnapshotBodyV2Schema,
-  type SaveSnapshot,
-  type SaveSnapshotV2Body,
-} from './snapshot';
+import type { SaveSnapshot } from './snapshot';
 import { validateSaveSnapshot } from './invariants';
 import { experienceForLevel } from '../progression/exp';
 
@@ -269,20 +266,15 @@ function finishSnapshot(
   changes: SnapshotChanges,
   facts: SaveContentFacts,
 ): SnapshotFinishResult {
-  const { checksum: _checksum, ...rest } = snapshot;
-  let body: SaveSnapshotV2Body;
+  let candidate: SaveSnapshot;
   try {
-    body = saveSnapshotBodyV2Schema.parse({ ...rest, ...changes });
+    candidate = replaceSaveBody(snapshot, changes);
   } catch (error) {
     return failure(
       'snapshot-invalid',
       error instanceof Error ? error.message : 'The save snapshot is invalid.',
     );
   }
-  const candidate: SaveSnapshot = {
-    ...body,
-    checksum: computeSaveChecksum(body),
-  };
   const issues = validateSaveSnapshot(candidate, facts);
   if (issues.length > 0) {
     const issue = issues[0]!;
@@ -578,9 +570,7 @@ function updateSnapshotFields(
     >
   >,
 ): SaveSnapshot {
-  const { checksum: _checksum, ...rest } = snapshot;
-  const body = saveSnapshotBodyV2Schema.parse({ ...rest, ...changes });
-  return { ...body, checksum: computeSaveChecksum(body) };
+  return replaceSaveBody(snapshot, changes);
 }
 
 function evolutionItemQuantity(outcome: EvolutionOutcome): number {
@@ -603,51 +593,20 @@ function itemCountInStacks(
     .reduce((sum, stack) => sum + stack.quantity, 0);
 }
 
-function removeItemsFromStacks(
-  stacks: readonly ItemStack[],
-  itemId: string,
-  quantity: number,
-): ItemStack[] | null {
-  if (itemCountInStacks(stacks, itemId) < quantity) return null;
-  let remaining = quantity;
-  const next: ItemStack[] = [];
-  for (const stack of stacks) {
-    if (stack.itemId !== itemId || remaining <= 0) {
-      next.push({ ...stack });
-      continue;
-    }
-    const taken = Math.min(stack.quantity, remaining);
-    remaining -= taken;
-    if (stack.quantity - taken > 0) {
-      next.push({ ...stack, quantity: stack.quantity - taken });
-    }
-  }
-  return next;
-}
-
 function consumeEvolutionItem(
   snapshot: SaveSnapshot,
   outcome: EvolutionOutcome,
 ): { readonly ok: true; readonly snapshot: SaveSnapshot } | AcquisitionFailureResult {
   if (outcome.itemUse === undefined) return { ok: true, snapshot };
   const quantity = evolutionItemQuantity(outcome);
-  const items = removeItemsFromStacks(
-    snapshot.bag.items,
-    outcome.itemUse.itemId,
-    quantity,
-  );
-  if (items === null) {
+  const consumed = consumeBagItem(snapshot, outcome.itemUse.itemId, quantity);
+  if (!consumed.ok) {
     return failure(
       'item-not-found',
       `The Bag does not hold ${quantity} × "${outcome.itemUse.itemId}".`,
     );
   }
-  return {
-    ok: true,
-    snapshot: updateSnapshotFields(snapshot, {
-      bag: { ...snapshot.bag, items },
-    }),
-  };
+  return { ok: true, snapshot: consumed.snapshot };
 }
 
 function isAddOnEvolutionOutcome(outcome: EvolutionOutcome): boolean {
@@ -1162,7 +1121,5 @@ export function markSpeciesSeen(
   const dexRecords = snapshot.dexRecords.map((entry) =>
     entry.speciesId === speciesId ? { ...entry, seen: true } : entry,
   );
-  const { checksum: _checksum, ...rest } = snapshot;
-  const body = saveSnapshotBodyV2Schema.parse({ ...rest, dexRecords });
-  return { ...body, checksum: computeSaveChecksum(body) };
+  return replaceSaveBody(snapshot, { dexRecords });
 }

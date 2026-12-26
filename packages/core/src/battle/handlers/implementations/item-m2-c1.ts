@@ -1,8 +1,8 @@
 import {
   byHandlerId,
   itemName,
-  typeLabel,
   resistanceBerry,
+  typeBoostItem,
   withTakeProtectionByDex as withTakeProtection,
 } from './shared';
 import type { TypeId } from '../../../content';
@@ -13,8 +13,6 @@ import { moveMakesContact } from './move-helpers';
 
 /** M2-05/06/07 remaining item handlers for batch item-c1 (issue #112). */
 
-/** Showdown `chainModify([4915, 4096])`: ~1.2x type-boosting items. */
-const TYPE_BOOST_MULTIPLIER = 4915 / 4096;
 /** Showdown Punching Glove `chainModify([4506, 4096])`: ~1.1x. */
 const PUNCHING_GLOVE_MULTIPLIER = 4506 / 4096;
 
@@ -35,27 +33,6 @@ function powerItem(handlerId: string): BattleHandlerImplementation {
     hooks: {
       'modify-speed': (_context, event) => {
         event.speed *= 0.5;
-      },
-    },
-  };
-}
-
-function typeBoostItem(
-  handlerId: string,
-  moveType: TypeId,
-): BattleHandlerImplementation {
-  return {
-    kind: 'item',
-    handlerId,
-    hooks: {
-      'modify-damage': (context, event) => {
-        if (context.side !== event.current.side) return;
-        if (event.current.modifiers.type !== moveType) return;
-        event.damage.finalMultiplier *= TYPE_BOOST_MULTIPLIER;
-        context.activateItem(
-          context.side,
-          `The ${itemName(context, handlerId)} boosted the power of ${typeLabel(moveType)}-type moves!`,
-        );
       },
     },
   };

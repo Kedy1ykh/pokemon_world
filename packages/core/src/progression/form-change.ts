@@ -1,6 +1,6 @@
-import { computeSaveChecksum } from '../save/checksum';
+import { replaceSaveBody } from '../save/mutate';
 import type { PokemonInstance } from '../save/records';
-import { saveSnapshotBodyV2Schema, type SaveSnapshot } from '../save/snapshot';
+import type { SaveSnapshot } from '../save/snapshot';
 import { selectFormAbility } from './evolution';
 import { applyMaxHpChange, calculateInstanceStats } from './stats';
 import { findInstance, replaceInstance } from './storage';
@@ -210,9 +210,7 @@ export function changeInstanceForm(
   if (!replaced.ok) return { ok: false, reason: 'instance-not-found' };
   let next = replaced.snapshot;
   if (variantFlagAdded !== null) {
-    const { checksum: _checksum, ...rest } = next;
-    const body = saveSnapshotBodyV2Schema.parse({ ...rest, dexRecords });
-    next = { ...body, checksum: computeSaveChecksum(body) };
+    next = replaceSaveBody(next, { dexRecords });
   }
   return {
     ok: true,

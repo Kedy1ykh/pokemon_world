@@ -505,15 +505,17 @@ class BattleEngine {
     this.emit({ kind: 'message', message });
   }
 
-  /** True while the active combatant carries a persistent Gastro Acid. */
-  private abilitySuppressedByGastroAcid(side: BattleSideId): boolean {
-    return this.active(side).volatiles.some(
-      (volatile) => volatile.id === 'gastro-acid',
+  /** True while a volatile on the combatant suppresses its Ability. */
+  private hasAbilitySuppressingVolatile(combatant: Combatant): boolean {
+    return combatant.volatiles.some(
+      (volatile) => volatile.suppressesAbility === true,
     );
   }
 
   private shouldSuppressAbility(targetSide: BattleSideId): boolean {
-    const suppressedByVolatile = this.abilitySuppressedByGastroAcid(targetSide);
+    const suppressedByVolatile = this.hasAbilitySuppressingVolatile(
+      this.active(targetSide),
+    );
     const suppressedByMove =
       this.currentMove !== null &&
       this.currentMove.flags.suppressTargetAbility &&
@@ -523,19 +525,38 @@ class BattleEngine {
     if (!suppressedByVolatile && !suppressedByMove && !suppressedByGas) {
       return false;
     }
+    return !this.abilityChangeBlocked(
+      targetSide,
+      this.active(targetSide).abilityId,
+      'suppress',
+      false,
+    );
+  }
+
+  /**
+   * Runs the generic check-ability-change seam. `includeAbility` mirrors the
+   * existing suppression/change call sites: suppression leaves the holder's
+   * own ability hook out, while a real connection change asks it too.
+   */
+  private abilityChangeBlocked(
+    side: BattleSideId,
+    abilityId: string,
+    mode: 'change' | 'suppress',
+    includeAbility: boolean,
+  ): boolean {
     const event: CheckAbilityChangeHookEvent = {
       hook: 'check-ability-change',
-      side: targetSide,
-      abilityId: this.active(targetSide).abilityId,
-      mode: 'suppress',
+      side,
+      abilityId,
+      mode,
       blocked: false,
     };
-    this.dispatchCombatantHooks(targetSide, 'check-ability-change', event, {
-      ability: false,
+    this.dispatchCombatantHooks(side, 'check-ability-change', event, {
+      ability: includeAbility,
       volatile: false,
       sideEffects: false,
     });
-    return !event.blocked;
+    return event.blocked;
   }
 
   /** True when the combatant's Ability suppresses other active Abilities. */
@@ -558,7 +579,7 @@ class BattleEngine {
       if (side === targetSide) continue;
       const gas = this.active(side);
       if (!isCombatantUsable(gas)) continue;
-      if (gas.volatiles.some((volatile) => volatile.id === 'gastro-acid')) {
+      if (this.hasAbilitySuppressingVolatile(gas)) {
         continue;
       }
       if (this.abilitySuppressesAbilities(gas)) return true;
@@ -570,9 +591,7 @@ class BattleEngine {
     for (const side of ['player', 'opponent'] as const) {
       const combatant = this.active(side);
       if (!isCombatantUsable(combatant)) continue;
-      if (
-        combatant.volatiles.some((volatile) => volatile.id === 'gastro-acid')
-      ) {
+      if (this.hasAbilitySuppressingVolatile(combatant)) {
         continue;
       }
       if (this.abilitySuppressesAbilities(combatant)) return true;
@@ -592,7 +611,11 @@ class BattleEngine {
       const active = this.active(side);
       if (!isCombatantUsable(active)) continue;
       if (CANNOT_BE_SUPPRESSED_ABILITY_IDS.has(active.abilityId)) continue;
-      if (active.heldItemId === 'ability-shield') continue;
+      if (
+        this.abilityChangeBlocked(side, active.abilityId, 'suppress', false)
+      ) {
+        continue;
+      }
       if (this.shouldSuppressAbility(side)) continue;
       const event: BattleHookEvent = {
         hook: 'switch-in',
@@ -612,18 +635,7 @@ class BattleEngine {
     abilityId: string,
   ): boolean {
     if (!isCombatantUsable(this.active(side))) return false;
-    const event: CheckAbilityChangeHookEvent = {
-      hook: 'check-ability-change',
-      side,
-      abilityId,
-      mode: 'change',
-      blocked: false,
-    };
-    this.dispatchCombatantHooks(side, 'check-ability-change', event, {
-      volatile: false,
-      sideEffects: false,
-    });
-    return !event.blocked;
+    return !this.abilityChangeBlocked(side, abilityId, 'change', true);
   }
 
   private canTakeItem(
@@ -793,7 +805,7 @@ class BattleEngine {
     for (const abilitySide of ['player', 'opponent'] as const) {
       const combatant = this.active(abilitySide);
       if (!isCombatantUsable(combatant)) continue;
-      if (this.abilitySuppressedByGastroAcid(abilitySide)) continue;
+      if (this.hasAbilitySuppressingVolatile(combatant)) continue;
       const ability = this.content.abilities[combatant.abilityId];
       if (ability?.handlerId === undefined) continue;
       const implementation = this.handlers.get('ability', ability.handlerId);
@@ -1256,20 +1268,17 @@ class BattleEngine {
       if (!isCombatantUsable(sideState.party[choice.partyIndex]!)) {
         return 'invalid-switch';
       }
-      const trappedByEffect =
-        active.volatiles.some((volatile) => volatile.traps === true) ||
-        (this.state.field.fieldEffects.some(
-          (effect) => effect.id === 'fairy-lock',
-        ) &&
-          !active.types.includes('ghost'));
+      const trapEvent: CheckTrapHookEvent = {
+        hook: 'check-trap',
+        side,
+        combatant: active,
+        fleeing: false,
+        trapped: active.volatiles.some((volatile) => volatile.traps === true),
+      };
+      // Field-wide effects (Fairy Lock) own their trapping and type
+      // exceptions through the same check-trap hook.
+      this.runFieldEffectHooks('check-trap', trapEvent, side);
       if (isCombatantUsable(active)) {
-        const trapEvent: CheckTrapHookEvent = {
-          hook: 'check-trap',
-          side,
-          combatant: active,
-          fleeing: false,
-          trapped: trappedByEffect,
-        };
         this.dispatchCombatantHooks(
           otherSide(side),
           'check-trap',
@@ -1282,10 +1291,8 @@ class BattleEngine {
           volatile: false,
           sideEffects: false,
         });
-        if (trapEvent.trapped) return 'trapped';
-      } else if (trappedByEffect) {
-        return 'trapped';
       }
+      if (trapEvent.trapped) return 'trapped';
       return null;
     }
     if (!isCombatantUsable(active)) return 'active-fainted';
@@ -2194,7 +2201,7 @@ class BattleEngine {
     const oldFainted = !isCombatantUsable(old);
     const gasWasActive =
       !oldFainted &&
-      !old.volatiles.some((volatile) => volatile.id === 'gastro-acid') &&
+      !this.hasAbilitySuppressingVolatile(old) &&
       this.abilitySuppressesAbilities(old);
     if (!oldFainted) {
       const switchOutEvent: BattleHookEvent = {
@@ -4601,7 +4608,7 @@ class BattleEngine {
   ): void {
     if (target.fainted) return;
     const gasWasActive =
-      !target.volatiles.some((volatile) => volatile.id === 'gastro-acid') &&
+      !this.hasAbilitySuppressingVolatile(target) &&
       this.abilitySuppressesAbilities(target);
     target.fainted = true;
     target.hp = 0;
@@ -5059,20 +5066,15 @@ class BattleEngine {
   private attemptRun(): void {
     if (this.state.kind === 'trainer') return;
     const active = this.active('player');
-    const trappedByEffect =
-      active.volatiles.some((volatile) => volatile.traps === true) ||
-      (this.state.field.fieldEffects.some(
-        (effect) => effect.id === 'fairy-lock',
-      ) &&
-        !active.types.includes('ghost'));
+    const trapEvent: CheckTrapHookEvent = {
+      hook: 'check-trap',
+      side: 'player',
+      combatant: active,
+      fleeing: true,
+      trapped: active.volatiles.some((volatile) => volatile.traps === true),
+    };
+    this.runFieldEffectHooks('check-trap', trapEvent, 'player');
     if (isCombatantUsable(active)) {
-      const trapEvent: CheckTrapHookEvent = {
-        hook: 'check-trap',
-        side: 'player',
-        combatant: active,
-        fleeing: true,
-        trapped: trappedByEffect,
-      };
       this.dispatchCombatantHooks('opponent', 'check-trap', trapEvent, {
         item: false,
         volatile: false,
@@ -5083,11 +5085,8 @@ class BattleEngine {
         volatile: false,
         sideEffects: false,
       });
-      if (trapEvent.trapped) {
-        this.emit({ kind: 'run-failed', message: "Can't escape!" });
-        return;
-      }
-    } else if (trappedByEffect) {
+    }
+    if (trapEvent.trapped) {
       this.emit({ kind: 'run-failed', message: "Can't escape!" });
       return;
     }

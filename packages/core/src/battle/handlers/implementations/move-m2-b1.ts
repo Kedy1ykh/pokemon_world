@@ -695,6 +695,7 @@ export const BATTLE_MOVE_HANDLERS_M2_B1: readonly BattleHandlerImplementation[] 
           handlerId: 'gastro-acid',
           sourceSide: ctx.side,
           sourceMoveId: 'gastro-acid',
+          suppressesAbility: true,
         });
         if (!applied) {
           failMove(ctx);

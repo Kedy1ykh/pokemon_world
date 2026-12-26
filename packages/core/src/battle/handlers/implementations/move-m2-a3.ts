@@ -441,6 +441,11 @@ export const BATTLE_MOVE_HANDLERS_M2_A3: readonly BattleHandlerImplementation[] 
       kind: 'move',
       handlerId: 'fairy-lock',
       hooks: {
+        'check-trap': (_ctx, event) => {
+          // Fairy Lock traps every active Pokémon except Ghost types.
+          if (event.combatant.types.includes('ghost')) return;
+          event.trapped = true;
+        },
         'move-effect': (ctx) => {
           if (
             ctx.state.field.fieldEffects.some(

@@ -3,14 +3,14 @@ import {
   applyAuraBoost,
   isUsable,
 } from './shared';
-import type { MoveRecord } from '../../../content';
 import { STRUGGLE_MOVE_ID, moveTargetsOpponentActive } from '../../move-utils';
 import { BATTLE_STAT_KEYS } from '../../stages';
 import { usableBenchIndexes } from '../../state';
-import type { BattleSideId, Combatant } from '../../types';
+import type { BattleSideId } from '../../types';
 import type { BattleHandlerContext } from '../context';
 import type { FaintHookEvent } from '../hooks';
 import type { BattleHandlerImplementation } from '../registry';
+import { moveMakesContact } from './move-helpers';
 
 /** M2-05/06/07 remaining ability handlers for batch ability-a2 (issue #107). */
 
@@ -31,16 +31,6 @@ const TRANSFORM_CRIT_VOLATILES: readonly string[] = [
   'dragon-cheer',
   'laser-focus',
 ];
-
-function moveMakesContact(
-  source: Combatant,
-  move: MoveRecord | undefined,
-): boolean {
-  if (move === undefined) return false;
-  if (!move.flags.includes('contact')) return false;
-  if (source.heldItemId === 'protective-pads') return false;
-  return true;
-}
 
 /** Half-trigger predicate: was above half before this damage, at/below after. */
 function crossesHalf(
@@ -287,8 +277,9 @@ export const BATTLE_ABILITY_HANDLERS_M2_A2: readonly BattleHandlerImplementation
         }
         const source = context.active(event.sourceSide);
         if (!isUsable(source)) return;
-        const move = event.move ?? event.current?.move;
-        if (!moveMakesContact(source, move)) return;
+        if (!moveMakesContact(source, event.move, event.current?.modifiers)) {
+          return;
+        }
         announce(context);
         context.changeStages(event.sourceSide, { spe: -1 }, {
           sourceSide: context.side,
@@ -301,7 +292,15 @@ export const BATTLE_ABILITY_HANDLERS_M2_A2: readonly BattleHandlerImplementation
         }
         const source = context.active(event.sourceSide);
         if (!isUsable(source)) return;
-        if (!moveMakesContact(source, event.move)) return;
+        if (
+          !moveMakesContact(
+            source,
+            event.move,
+            context.currentMove?.modifiers,
+          )
+        ) {
+          return;
+        }
         announce(context);
         context.changeStages(event.sourceSide, { spe: -1 }, {
           sourceSide: context.side,
