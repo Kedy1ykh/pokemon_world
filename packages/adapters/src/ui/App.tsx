@@ -1,4 +1,5 @@
 import {
+  useEffect,
   useSyncExternalStore,
   type CSSProperties,
   type ReactElement,
@@ -17,6 +18,7 @@ import {
   type PokedexCatalog,
   type QuestCatalog,
 } from '@pokeworld/application';
+import { selectAccessibilitySettings } from '@pokeworld/application';
 import type { GameContent } from '@pokeworld/core';
 import { BagScreen } from './bag';
 import { BattleView } from './battle';
@@ -167,6 +169,18 @@ export function App({
     store.getState,
     store.getState,
   );
+  const textScale = selectAccessibilitySettings(state).textScale;
+  // #26 text scaling: rem-based CSS across every DOM surface follows the root
+  // font-size, so the whole interface scales together without per-component
+  // font-size forks. The original root size is restored on unmount.
+  useEffect(() => {
+    const root = document.documentElement;
+    const previous = root.style.fontSize;
+    root.style.fontSize = `${textScale}%`;
+    return () => {
+      root.style.fontSize = previous;
+    };
+  }, [textScale]);
   const overlay = overlayFor(state.screen);
   const menuScreen = menuOverlayFor(state);
   const base = baseFor(state);
@@ -196,6 +210,7 @@ export function App({
       data-screen={state.screen}
       data-phase={state.phase}
       data-menu-open={menuScreen !== null ? 'true' : undefined}
+      data-text-scale={textScale}
     >
       <div
         className="pw-base"

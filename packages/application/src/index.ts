@@ -446,12 +446,22 @@ export {
   normalizeDeviceSettings,
   DIALOGUE_AUTO_ADVANCE,
   DIALOGUE_TEXT_SPEEDS,
+  TEXT_SCALES,
+  updateDeviceAccessibility,
   updateDeviceAudio,
+  updateDeviceBattle,
+  updateDeviceDialogue,
+  updateDeviceTutorials,
+  resetDeviceTutorials,
   DEVICE_SETTINGS_SCHEMA_VERSION,
+  type AccessibilitySettings,
+  type BattleSettings,
   type DialogueAutoAdvance,
   type DialogueSettings,
   type DialogueTextSpeed,
   type DeviceSettings,
+  type TextScale,
+  type TutorialSettings,
 } from './device-settings';
 export type {
   Clock,
@@ -490,10 +500,16 @@ export {
   selectDialogueView,
   selectMessageLog,
   selectMessageLogState,
+  type DialoguePresentationSettings,
   type DialoguePromptView,
   type DialogueView,
   type MessageLogView,
 } from './selectors/dialogue';
+export {
+  selectAccessibilitySettings,
+  selectBattleSettings,
+  selectTutorialSettings,
+} from './selectors/settings';
 export {
   selectBikeDashUnlocked,
   selectAmbienceId,

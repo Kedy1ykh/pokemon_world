@@ -71,7 +71,15 @@ import {
 import type { AppCommand, AppEffect } from '../commands/commands';
 import { buildProgressBeats } from '../battle/presentation';
 import type { SaveWriteFailureReason } from '../ports';
-import { updateDeviceAudio } from '../device-settings';
+import {
+  resetDeviceTutorials,
+  updateDeviceAccessibility,
+  updateDeviceAudio,
+  updateDeviceBattle,
+  updateDeviceDialogue,
+  updateDeviceTutorials,
+  type DeviceSettings,
+} from '../device-settings';
 import { acquireUniqueInSnapshot } from '../gameplay/unique-acquire';
 import { currentEvolutionContext } from '../gameplay/evolution-context';
 import type { QuestCatalog } from '../quests/catalog';
@@ -277,6 +285,21 @@ function menuActionGuard(state: AppState): boolean {
     state.menuStack.length > 0 &&
     state.blockers.length === 0
   );
+}
+
+/**
+ * Persist one device-settings change outside every save snapshot. The write
+ * effect is best-effort: the controller reports a truthful failure but the
+ * in-session value stays applied.
+ */
+function persistDeviceSettings(
+  state: AppState,
+  settings: DeviceSettings,
+): CommandOutcome {
+  return {
+    state: { ...state, deviceSettings: settings },
+    effects: [{ type: 'device.writeSettings', settings }],
+  };
 }
 
 /**
@@ -1680,7 +1703,14 @@ export function handleAppCommand(
       const target = command.screen;
       // Battle/cutscene/scripted beat blocks every menu screen, including
       // Settings; only the title's own Settings entry is blocker-free.
-      if (state.blockers.length > 0) {
+      const settingsCutsceneBlocked =
+        target === 'settings' &&
+        (state.dialogue !== null ||
+          state.battle !== null ||
+          state.evolution !== null ||
+          state.progressBox !== null ||
+          state.messageLog.open);
+      if (state.blockers.length > 0 || settingsCutsceneBlocked) {
         return menuFailure(state, 'error.menu-unavailable');
       }
       const fromTitle =
@@ -2031,6 +2061,31 @@ export function handleAppCommand(
         ],
       };
     }
+    case 'settings.setDialogue':
+      return persistDeviceSettings(
+        state,
+        updateDeviceDialogue(state.deviceSettings, command.patch),
+      );
+    case 'settings.setAccessibility':
+      return persistDeviceSettings(
+        state,
+        updateDeviceAccessibility(state.deviceSettings, command.patch),
+      );
+    case 'settings.setTutorials':
+      return persistDeviceSettings(
+        state,
+        updateDeviceTutorials(state.deviceSettings, command.patch),
+      );
+    case 'settings.resetTutorials':
+      return persistDeviceSettings(
+        state,
+        resetDeviceTutorials(state.deviceSettings),
+      );
+    case 'settings.setBattle':
+      return persistDeviceSettings(
+        state,
+        updateDeviceBattle(state.deviceSettings, command.patch),
+      );
     case 'title.exit': {
       if (state.busy || state.menuStack.length === 0) return IDLE(state);
       if (!command.save) {

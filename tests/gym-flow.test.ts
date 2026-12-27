@@ -547,6 +547,19 @@ function newestStored(memory: MemorySaveServiceHandle): SaveSnapshot {
 }
 
 describe('trainer battle construction', () => {
+  it('uses the device battle style in a trainer init', async () => {
+    const gym = await content.session.getGym('gym-hearthplain');
+    const init = buildTrainerBattleInit({
+      battleId: 'battle-1',
+      save: victorySnapshot(),
+      gym,
+      style: 'set',
+      game,
+      content: battleContent,
+    });
+    expect(init?.style).toBe('set');
+  });
+
   it('builds a trainer init from the authored roster, held items, and Boss plan', async () => {
     const gym = await content.session.getGym('gym-hearthplain');
     const init = buildTrainerBattleInit({

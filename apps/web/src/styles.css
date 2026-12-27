@@ -882,6 +882,25 @@ input[type='text'] {
   margin: 0.6rem 0;
 }
 
+.pw-settings-section {
+  margin: 1rem 0;
+}
+
+.pw-settings-section + .pw-settings-section {
+  padding-top: 0.75rem;
+  border-top: 1px solid #24343c;
+}
+
+.pw-setting-row select {
+  min-height: 2.25rem;
+  padding: 0.3rem 0.5rem;
+  border-radius: 6px;
+  border: 1px solid #3a4a52;
+  background: #1c282e;
+  color: inherit;
+  font: inherit;
+}
+
 .pw-setting-row input[type='range'] {
   flex: 1;
   min-width: 160px;

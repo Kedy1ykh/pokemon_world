@@ -238,8 +238,8 @@ describe('battle command UI', () => {
       overrides: {
         deviceSettings: {
           ...base.deviceSettings,
-          dialogue: {
-            ...base.deviceSettings.dialogue,
+          accessibility: {
+            ...base.deviceSettings.accessibility,
             reducedMotion: true,
           },
         },
@@ -564,6 +564,9 @@ describe('battle prompts and catch sequence', () => {
           dialogue: {
             textSpeed: 'instant',
             autoAdvance: 'fast',
+          },
+          accessibility: {
+            ...createInitialAppState().deviceSettings.accessibility,
             reducedMotion: true,
           },
         },
@@ -603,6 +606,9 @@ describe('battle prompts and catch sequence', () => {
           dialogue: {
             textSpeed: 'instant',
             autoAdvance: 'off',
+          },
+          accessibility: {
+            ...createInitialAppState().deviceSettings.accessibility,
             reducedMotion: true,
           },
         },

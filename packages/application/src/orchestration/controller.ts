@@ -78,6 +78,10 @@ import {
 } from '../device-settings';
 import { handleAppCommand } from '../handlers/app-handlers';
 import {
+  selectAccessibilitySettings,
+  selectBattleSettings,
+} from '../selectors/settings';
+import {
   startDialogueScript,
   statementSpeakerIds,
   type DialogueFactOverrides,
@@ -354,6 +358,7 @@ export function createAppController(
           ...(abilityGuarantee === undefined ? {} : { abilityGuarantee }),
         },
         ...(uniqueSpawn === undefined ? {} : { kind: 'unique' as const }),
+        style: selectBattleSettings(latest).style,
         game,
         content,
       });
@@ -387,7 +392,7 @@ export function createAppController(
           state: created.state,
           content,
           reducedMotion:
-            store.getState().deviceSettings.dialogue.reducedMotion,
+            selectAccessibilitySettings(store.getState()).reducedMotion,
         }),
       });
       try {
@@ -437,6 +442,7 @@ export function createAppController(
         battleId,
         save: latest.save,
         gym,
+        style: selectBattleSettings(latest).style,
         game,
         content,
       });
@@ -479,7 +485,7 @@ export function createAppController(
           state: created.state,
           content,
           reducedMotion:
-            store.getState().deviceSettings.dialogue.reducedMotion,
+            selectAccessibilitySettings(store.getState()).reducedMotion,
         }),
       });
       try {
@@ -528,7 +534,7 @@ export function createAppController(
           state: result.state,
           content: runtime.content,
           reducedMotion:
-            store.getState().deviceSettings.dialogue.reducedMotion,
+            selectAccessibilitySettings(store.getState()).reducedMotion,
         }),
       });
       if (

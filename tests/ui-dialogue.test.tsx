@@ -9,7 +9,7 @@ import {
 } from '@testing-library/react';
 import {
   createDefaultDeviceSettings,
-  type DialogueSettings,
+  type DialoguePresentationSettings,
 } from '@pokeworld/application';
 import { setSaveLocation, type DialogueScript } from '@pokeworld/core';
 import { renderUiApp, type UiHarness } from './support/ui-harness';
@@ -30,13 +30,36 @@ function mainScreen(harness: UiHarness): string | null {
 }
 
 function dialogueSettings(
-  overrides: Partial<DialogueSettings>,
-): DialogueSettings {
-  return { ...createDefaultDeviceSettings().dialogue, ...overrides };
+  overrides: Partial<DialoguePresentationSettings>,
+): DialoguePresentationSettings {
+  const defaults = createDefaultDeviceSettings();
+  return {
+    textSpeed: defaults.dialogue.textSpeed,
+    autoAdvance: defaults.dialogue.autoAdvance,
+    reducedMotion: defaults.accessibility.reducedMotion,
+    ...overrides,
+  };
+}
+
+function deviceSettingsFor(
+  settings: DialoguePresentationSettings,
+): ReturnType<typeof createDefaultDeviceSettings> {
+  const defaults = createDefaultDeviceSettings();
+  return {
+    ...defaults,
+    dialogue: {
+      textSpeed: settings.textSpeed,
+      autoAdvance: settings.autoAdvance,
+    },
+    accessibility: {
+      ...defaults.accessibility,
+      reducedMotion: settings.reducedMotion,
+    },
+  };
 }
 
 async function renderSeeded(
-  settings: DialogueSettings,
+  settings: DialoguePresentationSettings,
   dialogue = testDialogueCatalog(),
 ): Promise<UiHarness> {
   return renderUiApp({
@@ -47,10 +70,7 @@ async function renderSeeded(
       memory.stored.set('slot-1', [
         { id: 'seed', snapshot: testCommittedSnapshot('Ash') },
       ]);
-      await memory.service.writeDeviceSettings({
-        ...createDefaultDeviceSettings(),
-        dialogue: settings,
-      });
+      await memory.service.writeDeviceSettings(deviceSettingsFor(settings));
     },
   });
 }
@@ -88,10 +108,9 @@ describe('dialogue box', () => {
       handoff: TEST_HANDOFF_CONFIG,
       world: testWorld().catalog,
       beforeStart: async (memory) => {
-        await memory.service.writeDeviceSettings({
-          ...createDefaultDeviceSettings(),
-          dialogue: dialogueSettings({ textSpeed: 'instant' }),
-        });
+        await memory.service.writeDeviceSettings(
+          deviceSettingsFor(dialogueSettings({ textSpeed: 'instant' })),
+        );
       },
     });
     await reachHandoffFromNewGame(harness);

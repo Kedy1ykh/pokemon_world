@@ -125,4 +125,103 @@ describe('device audio settings lifecycle', () => {
     });
     second.dispose();
   });
+
+  it('persists dialogue, accessibility, tutorial, and battle settings and applies them after reload', async () => {
+    const dbName = uniqueDbName();
+    const facts = testSaveFacts();
+    const catalog = testStarterCatalog();
+    const validate = (snapshot: Parameters<typeof validateSaveSnapshot>[0]) =>
+      validateSaveSnapshot(snapshot, facts);
+    const first = createAppController({
+      save: createIdbSaveService({ dbName, validate }),
+      catalog,
+      facts,
+      clock: { now: () => new Date('2026-01-02T03:04:05.000Z') },
+      random: zeroRandom(),
+      ids: { next: (prefix) => `${prefix}-1` },
+      audio: fakeAudio(),
+    });
+    await first.ready;
+    expect(first.store.getState().deviceSettings).toMatchObject({
+      dialogue: { textSpeed: 'normal', autoAdvance: 'off' },
+      accessibility: {
+        textScale: 100,
+        reducedMotion: false,
+        strongerHints: false,
+      },
+      tutorials: { enabled: true, dismissed: [] },
+      battle: { style: 'shift' },
+    });
+
+    first.dispatch({
+      type: 'settings.setDialogue',
+      patch: { textSpeed: 'fast', autoAdvance: 'normal' },
+    });
+    first.dispatch({
+      type: 'settings.setAccessibility',
+      patch: { textScale: 150, reducedMotion: true, strongerHints: true },
+    });
+    first.dispatch({
+      type: 'settings.setTutorials',
+      patch: { enabled: false, dismissed: ['first-battle'] },
+    });
+    first.dispatch({
+      type: 'settings.setBattle',
+      patch: { style: 'set' },
+    });
+    const reader = createIdbSaveService({ dbName, validate });
+    let stored = await reader.readDeviceSettings();
+    for (
+      let attempt = 0;
+      attempt < 400 &&
+      (stored.accessibility.textScale !== 150 ||
+        stored.battle.style !== 'set' ||
+        stored.tutorials.enabled !== false);
+      attempt += 1
+    ) {
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      stored = await reader.readDeviceSettings();
+    }
+    expect(stored).toMatchObject({
+      dialogue: { textSpeed: 'fast', autoAdvance: 'normal' },
+      accessibility: {
+        textScale: 150,
+        reducedMotion: true,
+        strongerHints: true,
+      },
+      tutorials: { enabled: false, dismissed: ['first-battle'] },
+      battle: { style: 'set' },
+    });
+    expect(JSON.stringify(first.store.getState().save)).not.toContain(
+      'textScale',
+    );
+    first.dispose();
+
+    const second = createAppController({
+      save: createIdbSaveService({ dbName, validate }),
+      catalog,
+      facts,
+      clock: { now: () => new Date('2026-01-02T03:04:05.000Z') },
+      random: zeroRandom(),
+      ids: { next: (prefix) => `${prefix}-2` },
+      audio: fakeAudio(),
+    });
+    await second.ready;
+    expect(second.store.getState().deviceSettings).toMatchObject({
+      dialogue: { textSpeed: 'fast', autoAdvance: 'normal' },
+      accessibility: {
+        textScale: 150,
+        reducedMotion: true,
+        strongerHints: true,
+      },
+      tutorials: { enabled: false, dismissed: ['first-battle'] },
+      battle: { style: 'set' },
+    });
+    second.dispatch({ type: 'settings.resetTutorials' });
+    expect(second.store.getState().deviceSettings.tutorials).toEqual({
+      enabled: true,
+      dismissed: [],
+    });
+    second.dispose();
+  });
 });
