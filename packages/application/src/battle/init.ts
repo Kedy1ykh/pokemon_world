@@ -1,5 +1,6 @@
 import {
   PARTY_LIMIT,
+  activeLeadIndex,
   defaultMoveSlotsForLevel,
   spawnSeed,
   type ActiveSpawn,
@@ -102,9 +103,7 @@ export function buildWildBattleInit(
 ): BattleInit | null {
   const { battleId, save, encounter, game, content } = options;
   const player = playerCombatants(save);
-  const activeIndex = save.party.instances.findIndex(
-    (instance) => instance.currentHp > 0,
-  );
+  const activeIndex = activeLeadIndex(save.party.instances);
   if (activeIndex < 0) return null;
 
   const { spawn } = encounter;
@@ -167,9 +166,7 @@ export function buildTrainerBattleInit(
 ): BattleInit | null {
   const { battleId, save, gym, game, content } = options;
   const player = playerCombatants(save);
-  const activeIndex = save.party.instances.findIndex(
-    (instance) => instance.currentHp > 0,
-  );
+  const activeIndex = activeLeadIndex(save.party.instances);
   if (activeIndex < 0) return null;
 
   const seed = spawnSeed(`${battleId}|${gym.id}`);

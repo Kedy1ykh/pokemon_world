@@ -203,6 +203,13 @@ The full contract is covered by `tests/save-*.test.ts`, `tests/autosave.test.ts`
   sheets, with flat-colour fallbacks where no frame is authored. Visible wild
   spawns use T2 PMD Idle sheets, whose frame grid and columns come from the
   manifest; rows 0/2/4/6 face down/left/up/right.
+  The overworld follower is the saved party's active lead (the first
+  non-fainted member, shared with the battle's first send-out): a y-sorted T2
+  PMD actor trailing the player's recorded tile path by one tile, using the
+  current form's sheet with the base-species and marker fallbacks. It hides in
+  battle, full-screen menus, scripted beats, transitions, and field-ability
+  traversal, reappears beside the player when free walk resumes, and adds no
+  HUD, input, interaction, battle effect, or save field.
 - **Assets.** `content/assets/manifest/*.json` carries stable logical IDs,
   provenance, license, local vendored files, fallback chains, audio metadata,
   and derived slice-form/UI/ball coverage. `content:build` copies local files

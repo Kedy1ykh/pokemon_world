@@ -1,4 +1,5 @@
 import {
+  activeLeadInstance,
   interactionLabel,
   interactionTarget,
   type MapPlayerPosition,
@@ -23,6 +24,107 @@ export interface WorldPresentation {
   readonly player: MapPlayerPosition;
   /** The label of the object the player faces, when one is interactable. */
   readonly prompt: string | null;
+  /** The follower shown in free walk (derived from the saved party), or null. */
+  readonly follower: FollowerActor | null;
+}
+
+/** Why the presentational follower is hidden during an overworld state. */
+export type FollowerHideReason =
+  | 'battle'
+  | 'menu'
+  | 'cutscene'
+  | 'scripted'
+  | 'traversal'
+  | 'transition'
+  | 'not-in-world';
+
+/**
+ * The follower projection: the saved active lead plus whether free-walk
+ * control currently shows it. Nothing here is stored; it is recomputed from
+ * the party and the transient app state.
+ */
+export interface FollowerView {
+  readonly instanceId: string;
+  readonly speciesId: string;
+  readonly formKey: string;
+  readonly visible: boolean;
+  readonly hiddenReason: FollowerHideReason | null;
+}
+
+/** The follower actor the scene draws while free walk is active. */
+export interface FollowerActor {
+  readonly instanceId: string;
+  readonly speciesId: string;
+  readonly formKey: string;
+}
+
+function followerHideReason(state: AppState): FollowerHideReason | null {
+  const world = state.world;
+  if (state.phase !== 'overworld' || world === null) return 'not-in-world';
+  if (state.battle !== null || state.blockers.includes('battle')) {
+    return 'battle';
+  }
+  if (state.blockers.includes('cutscene')) return 'cutscene';
+  if (
+    state.blockers.includes('scripted') ||
+    state.evolution !== null ||
+    state.progressBox !== null
+  ) {
+    return 'scripted';
+  }
+  // Full-screen menus and the message log cover the overworld. An ordinary
+  // dialogue box does not: the follower stays standing while it is open.
+  if (
+    state.screen !== 'overworld' ||
+    state.menuStack.length > 0 ||
+    state.messageLog.open
+  ) {
+    return 'menu';
+  }
+  if (world.transitioning) return 'transition';
+  if (
+    world.traversal !== undefined &&
+    world.traversal !== null &&
+    world.traversal !== 'bike-dash'
+  ) {
+    return 'traversal';
+  }
+  return null;
+}
+
+/**
+ * The follower's full derivation: the saved active lead plus whether the
+ * current overworld state shows it. Null when there is no save or no healthy
+ * party member (including a starter-pending save).
+ */
+export function selectFollowerView(state: AppState): FollowerView | null {
+  const instances = state.save?.party.instances ?? [];
+  const lead = activeLeadInstance(instances);
+  if (lead === null) return null;
+  const hiddenReason = followerHideReason(state);
+  return {
+    instanceId: lead.id,
+    speciesId: lead.speciesId,
+    formKey: lead.formKey,
+    visible: hiddenReason === null,
+    hiddenReason,
+  };
+}
+
+/**
+ * The follower shown during free walk: the active lead of the saved party, or
+ * null when there is no healthy member or the follower is hidden by battle,
+ * full-screen menus, authored cutscenes/scripted beats, a transition, or
+ * field-ability traversal. Nothing is stored separately.
+ */
+export function selectFollower(state: AppState): FollowerActor | null {
+  const view = selectFollowerView(state);
+  if (view === null || !view.visible) return null;
+  return {
+    instanceId: view.instanceId,
+    speciesId: view.speciesId,
+    formKey: view.formKey,
+  };
 }
 
 export function selectWorldPresentation(
@@ -52,6 +154,7 @@ export function selectWorldPresentation(
     prompt:
       state.interaction?.label ??
       (faced === null ? null : interactionLabel(faced)),
+    follower: selectFollower(state),
   };
 }
 

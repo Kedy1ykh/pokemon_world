@@ -1,6 +1,8 @@
 import { AUTO, BlendModes, Game, HEADLESS, Scale, Scene } from 'phaser';
 import type Phaser from 'phaser';
+import type { FollowerActor } from '@pokeworld/application';
 import {
+  MAP_DIRECTION_OFFSETS,
   MAP_MAX_LIGHTS,
   objectVisibleWithFlags,
   type ActiveSpawn,
@@ -57,7 +59,26 @@ export interface OverworldSceneState {
   readonly assetColors?: Readonly<Record<string, string>>;
   /** Resolved environment art; absent keeps the colour-block fallback. */
   readonly art?: OverworldSceneArt;
+  /**
+   * The active-lead follower to draw, or null/absent when it is hidden or
+   * absent. The application derives it from the saved party; the scene only
+   * draws and trails it.
+   */
+  readonly follower?: OverworldFollower | null;
 }
+
+export type OverworldFollower = FollowerActor;
+
+export interface OverworldFollowerSnapshot extends OverworldFollower {
+  readonly tileX: number;
+  readonly tileY: number;
+  readonly facing: MapDirection;
+  /** True when the follower is drawn with a PMD sprite, false for the marker fallback. */
+  readonly art: boolean;
+}
+
+/** The follower trails the recorded player path by this many tiles. */
+export const FOLLOWER_TRAIL_LAG = 1;
 
 /**
  * A read-only summary of what the scene has rendered. Tests and later scene
@@ -78,6 +99,9 @@ export interface OverworldSceneSnapshot {
   readonly renderedObjects: number;
   readonly renderedLights: number;
   readonly renderedSpawns: number;
+  readonly renderedFollowers: number;
+  readonly renderedFollowerArt: number;
+  readonly follower: OverworldFollowerSnapshot | null;
   readonly ySorted: boolean;
 }
 
@@ -294,6 +318,32 @@ function overworldSpriteTextureKey(formKey: string): string {
   return `${OVERWORLD_SPRITE_TEXTURE_PREFIX}${formKey}`;
 }
 
+function followerKey(actor: OverworldFollower): string {
+  return `${actor.instanceId}|${actor.speciesId}|${actor.formKey}`;
+}
+
+/**
+ * Where a freshly shown follower appears: the tile behind the player's
+ * facing when that tile is on the map, so it reappears beside the player
+ * rather than on top of it. This is placement only, not pathfinding or
+ * collision: the player is free to walk back over it.
+ */
+function followerStartTrail(
+  map: RuntimeMapRecord,
+  player: MapPlayerPosition,
+): Array<{ readonly tileX: number; readonly tileY: number }> {
+  const offset = MAP_DIRECTION_OFFSETS[player.facing];
+  const tileX = player.tileX - offset.dx;
+  const tileY = player.tileY - offset.dy;
+  if (tileX < 0 || tileY < 0 || tileX >= map.width || tileY >= map.height) {
+    return [{ tileX: player.tileX, tileY: player.tileY }];
+  }
+  return [
+    { tileX, tileY },
+    { tileX: player.tileX, tileY: player.tileY },
+  ];
+}
+
 function propArtFrame(
   assetId: string,
   artFrame: string,
@@ -353,6 +403,19 @@ export class OverworldScene extends Scene {
   private renderedWeather: string | null = null;
   private playerNode: Phaser.GameObjects.Container | null = null;
   private playerSprite: Phaser.GameObjects.Sprite | null = null;
+  private followerNode: Phaser.GameObjects.Container | null = null;
+  private followerSprite: Phaser.GameObjects.Sprite | null = null;
+  private followerSpriteColumns = 0;
+  private followerKey = '';
+  private followerArt = false;
+  private followerTrail: Array<{ readonly tileX: number; readonly tileY: number }> = [];
+  private pendingFollowerTrail: {
+    readonly key: string;
+    readonly trail: Array<{ readonly tileX: number; readonly tileY: number }>;
+  } | null = null;
+  private renderedFollower: OverworldFollowerSnapshot | null = null;
+  private renderedFollowers = 0;
+  private renderedFollowerArt = 0;
   private worldDrawn: Array<{ destroy(): void }> = [];
   private atmosphereDrawn: Array<{ destroy(): void }> = [];
   private spawnDrawn: Array<{ destroy(): void }> = [];
@@ -390,12 +453,21 @@ export class OverworldScene extends Scene {
     if (!this.ready) return;
     this.ensureArtTextures(state);
     const flagsKey = [...(state.flags ?? [])].sort().join('|');
-    if (this.renderedMap !== state.map || this.renderedFlagsKey !== flagsKey) {
+    const sameMap = this.renderedMap?.id === state.map.id;
+    if (!sameMap || this.renderedFlagsKey !== flagsKey) {
+      // A same-map rebuild (authored prop visibility from a flag) must not
+      // lose the follower's recorded trail. Map changes, hiding, and art
+      // reloads still reset it.
+      this.pendingFollowerTrail =
+        sameMap && this.followerNode !== null
+          ? { key: this.followerKey, trail: this.followerTrail }
+          : null;
       this.clearWorld();
       this.buildWorld(state);
     }
     this.applySpawns(state);
     this.positionPlayer(state.player);
+    this.applyFollower(state);
     if (
       this.renderedPhase !== state.timePhase ||
       this.renderedWeather !== state.weather ||
@@ -423,6 +495,9 @@ export class OverworldScene extends Scene {
       renderedObjects: this.renderedObjects,
       renderedLights: this.renderedLights,
       renderedSpawns: this.renderedSpawns,
+      renderedFollowers: this.renderedFollowers,
+      renderedFollowerArt: this.renderedFollowerArt,
+      follower: this.renderedFollower === null ? null : { ...this.renderedFollower },
       ySorted: this.ySorted,
     };
   }
@@ -431,6 +506,7 @@ export class OverworldScene extends Scene {
     for (const object of this.worldDrawn) object.destroy();
     this.worldDrawn = [];
     this.clearSpawnNodes();
+    this.clearFollower();
     this.playerNode = null;
     this.playerSprite = null;
     this.clearAtmosphere();
@@ -445,7 +521,31 @@ export class OverworldScene extends Scene {
     this.renderedObjects = 0;
     this.renderedLights = 0;
     this.renderedSpawns = 0;
+    this.renderedFollowers = 0;
+    this.renderedFollowerArt = 0;
     this.ySorted = true;
+  }
+
+  private destroyFollowerNode(): void {
+    if (this.followerNode !== null) {
+      if (this.followerArt) {
+        this.renderedActorSprites = Math.max(0, this.renderedActorSprites - 1);
+      }
+      this.followerNode.destroy();
+    }
+    this.followerNode = null;
+    this.followerSprite = null;
+    this.followerSpriteColumns = 0;
+    this.followerArt = false;
+    this.renderedFollower = null;
+    this.renderedFollowers = 0;
+    this.renderedFollowerArt = 0;
+  }
+
+  private clearFollower(): void {
+    this.destroyFollowerNode();
+    this.followerKey = '';
+    this.followerTrail = [];
   }
 
   private clearSpawnNodes(): void {
@@ -531,6 +631,12 @@ export class OverworldScene extends Scene {
     const visibleForms = new Set<string>();
     for (const spawn of state.spawns ?? []) visibleForms.add(spawn.formKey);
     for (const spawn of state.uniqueSpawns ?? []) visibleForms.add(spawn.formKey);
+    if (state.follower !== undefined && state.follower !== null) {
+      // The current form's sheet is preferred; the base-species sheet is the
+      // accepted fallback for forms with no admitted overworld sprite.
+      visibleForms.add(state.follower.formKey);
+      visibleForms.add(state.follower.speciesId);
+    }
     for (const formKey of visibleForms) {
       const sheet = art.overworldSprites[formKey];
       if (sheet === undefined) continue;
@@ -949,6 +1055,147 @@ export class OverworldScene extends Scene {
     node.setDepth((player.tileY + 1) * tile);
     this.playerSprite?.setFrame(playerFrame(player.facing));
     this.ySorted = this.ySorted && node.depth === (player.tileY + 1) * tile;
+  }
+
+  private followerSheet(
+    actor: OverworldFollower,
+    state: OverworldSceneState,
+  ): { readonly key: string; readonly sheet: OverworldSpriteSheet } | null {
+    const art = state.art;
+    if (art === undefined) return null;
+    for (const key of new Set([actor.formKey, actor.speciesId])) {
+      const sheet = art.overworldSprites[key];
+      if (sheet !== undefined && this.textures.exists(overworldSpriteTextureKey(key))) {
+        return { key, sheet };
+      }
+    }
+    return null;
+  }
+
+  private makeFollowerNode(
+    actor: OverworldFollower,
+    state: OverworldSceneState,
+    facing: MapDirection,
+  ): void {
+    const node = this.add.container(0, 0);
+    const shadow = this.add.ellipse(0, -2, 19, 7, 0x000000, 0.26);
+    node.add(shadow);
+    const resolved = this.followerSheet(actor, state);
+    if (resolved !== null) {
+      const sprite = this.add
+        .sprite(
+          0,
+          0,
+          overworldSpriteTextureKey(resolved.key),
+          PMD_DIRECTION_ROW[facing] * resolved.sheet.columns,
+        )
+        .setOrigin(0.5, 1);
+      node.add(sprite);
+      this.followerSprite = sprite;
+      this.followerSpriteColumns = resolved.sheet.columns;
+      this.followerArt = true;
+      this.renderedActorSprites += 1;
+    } else {
+      // The accepted placeholder/marker fallback for a species with no PMD
+      // overworld sprite: the same generic actor token used for wild spawns.
+      const body = this.add.ellipse(0, -18, 18, 14, 0xbfd4e6, 0.95);
+      const eye = this.add.circle(4, -20, 2.4, 0x101418, 0.85);
+      node.add([body, eye]);
+      this.followerSprite = null;
+      this.followerSpriteColumns = 0;
+      this.followerArt = false;
+    }
+    this.followerNode = node;
+    this.followerKey = followerKey(actor);
+    this.renderedFollowers = 1;
+    this.renderedFollowerArt = this.followerArt ? 1 : 0;
+  }
+
+  private followerTrailFacing(
+    index: number,
+    fallback: MapDirection,
+  ): MapDirection {
+    const from = this.followerTrail[index];
+    const to = this.followerTrail[index + 1];
+    if (from === undefined || to === undefined) return fallback;
+    const dx = to.tileX - from.tileX;
+    const dy = to.tileY - from.tileY;
+    if (dx > 0) return 'right';
+    if (dx < 0) return 'left';
+    if (dy > 0) return 'down';
+    if (dy < 0) return 'up';
+    return fallback;
+  }
+
+  /**
+   * Position the follower on the player's recorded tile path, at a fixed
+   * short lag. There is no pathfinding or collision: it simply mirrors tiles
+   * the player already walked, stops when the player stops, and starts again
+   * from the player's tile after being hidden or changing maps.
+   */
+  private applyFollower(state: OverworldSceneState): void {
+    const map = this.renderedMap;
+    if (map === null) return;
+    const actor = state.follower ?? null;
+    if (actor === null) {
+      this.pendingFollowerTrail = null;
+      this.clearFollower();
+      return;
+    }
+    const key = followerKey(actor);
+    if (this.followerNode === null) {
+      const pending = this.pendingFollowerTrail;
+      this.pendingFollowerTrail = null;
+      this.followerTrail =
+        pending !== null && pending.key === key
+          ? [...pending.trail]
+          : followerStartTrail(map, state.player);
+      this.makeFollowerNode(actor, state, state.player.facing);
+    } else if (this.followerKey !== key) {
+      // Party/evolution/form sync: swap the actor without a morph animation
+      // and keep its place on the trail.
+      this.destroyFollowerNode();
+      this.makeFollowerNode(actor, state, state.player.facing);
+    }
+    const last = this.followerTrail[this.followerTrail.length - 1];
+    if (
+      last === undefined ||
+      last.tileX !== state.player.tileX ||
+      last.tileY !== state.player.tileY
+    ) {
+      this.followerTrail.push({
+        tileX: state.player.tileX,
+        tileY: state.player.tileY,
+      });
+      const keep = FOLLOWER_TRAIL_LAG + 2;
+      if (this.followerTrail.length > keep) {
+        this.followerTrail.splice(0, this.followerTrail.length - keep);
+      }
+    }
+    const index = Math.max(0, this.followerTrail.length - 1 - FOLLOWER_TRAIL_LAG);
+    const target = this.followerTrail[index];
+    if (target === undefined) return;
+    const facing = this.followerTrailFacing(index, state.player.facing);
+    const tile = map.tileWidth * OVERWORLD_PIXEL_SCALE;
+    const x = (target.tileX + 0.5) * tile;
+    const footY = (target.tileY + 1) * tile;
+    this.followerNode?.setPosition(x, footY);
+    this.followerNode?.setDepth(footY);
+    if (this.followerSprite !== null) {
+      this.followerSprite.setFrame(
+        PMD_DIRECTION_ROW[facing] * this.followerSpriteColumns,
+      );
+    }
+    this.renderedFollower = {
+      instanceId: actor.instanceId,
+      speciesId: actor.speciesId,
+      formKey: actor.formKey,
+      tileX: target.tileX,
+      tileY: target.tileY,
+      facing,
+      art: this.followerArt,
+    };
+    this.ySorted = this.ySorted && this.followerNode?.depth === footY;
   }
 
   private buildAtmosphere(state: OverworldSceneState): void {
