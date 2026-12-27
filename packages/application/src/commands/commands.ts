@@ -31,6 +31,7 @@ import type {
   DialogueSettings,
   TutorialSettings,
 } from '../device-settings';
+import type { ControlSlot, InputAction } from '../controls';
 import type {
   SaveImportInspection,
   SaveReadResult,
@@ -202,6 +203,15 @@ export type AppCommand =
   | { readonly type: 'tutorial.dismiss'; readonly promptId: string }
   /** Change the Shift/Set battle style; device-level. */
   | { readonly type: 'settings.setBattle'; readonly patch: Partial<BattleSettings> }
+  /** Assign or clear one remappable control binding; device-level. */
+  | {
+      readonly type: 'settings.setControlBinding';
+      readonly action: InputAction;
+      readonly slot: ControlSlot;
+      readonly code: string | null;
+    }
+  /** Restore every remappable control binding to the accepted defaults. */
+  | { readonly type: 'settings.resetControls' }
   /** Leave the pause hub for the title, optionally saving first. */
   | { readonly type: 'title.exit'; readonly save: boolean }
   /** Shop Buy/Sell confirmation; the pure handler keeps money and Bag atomic. */

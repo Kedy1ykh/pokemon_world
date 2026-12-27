@@ -5,7 +5,13 @@ import {
   type ReactElement,
 } from 'react';
 import type { EvolutionOffer } from '@pokeworld/core';
-import { selectDialogueSettings } from '@pokeworld/application';
+import {
+  actionsForEvent,
+  controlKeyLabel,
+  isFixedActivateEvent,
+  selectControlBindings,
+  selectDialogueSettings,
+} from '@pokeworld/application';
 import type {
   AppCommand,
   AppState,
@@ -232,6 +238,9 @@ function EvolutionScene({
   const dispatchRef = useRef(dispatch);
   dispatchRef.current = dispatch;
   const settings = selectDialogueSettings(state);
+  const controls = selectControlBindings(state);
+  const cancelKey =
+    controlKeyLabel(controls.cancel.primary) ?? UI_STRINGS.unboundKey;
   const reduced = settings.reducedMotion;
   const instant = reduced || settings.textSpeed === 'instant';
   const caption =
@@ -348,19 +357,20 @@ function EvolutionScene({
       ) {
         return;
       }
-      if (event.key === 'Escape' || event.key === 'Backspace') {
+      const actions = actionsForEvent(event, controls);
+      if (event.key === 'Escape' || actions.includes('cancel')) {
         event.preventDefault();
         event.stopPropagation();
         escapeRef.current();
         return;
       }
-      if (!['Enter', ' ', 'Spacebar'].includes(event.key)) return;
+      if (!actions.includes('confirm') && !isFixedActivateEvent(event)) return;
       event.preventDefault();
       confirmRef.current();
     };
     document.addEventListener('keydown', onKeyDown, true);
     return () => document.removeEventListener('keydown', onKeyDown, true);
-  }, []);
+  }, [controls]);
 
   const formKey = scene.beat === 3 ? scene.targetFormKey : scene.sourceFormKey;
   const sprite = battleAssets?.sprites[formKey];
@@ -414,7 +424,7 @@ function EvolutionScene({
         {caption ?? ''}
       </p>
       <p className="pw-evolution-hint">
-        {UI_STRINGS.evolution.skipHint}
+        {UI_STRINGS.evolution.skipHint(cancelKey)}
       </p>
     </section>
   );

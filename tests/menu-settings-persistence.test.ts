@@ -2,6 +2,7 @@ import 'fake-indexeddb/auto';
 import { describe, expect, it } from 'vitest';
 import {
   createAppController,
+  DEFAULT_CONTROL_BINDINGS,
   type AudioMix,
   type AudioService,
 } from '@pokeworld/application';
@@ -222,6 +223,92 @@ describe('device audio settings lifecycle', () => {
       enabled: true,
       dismissed: [],
     });
+    second.dispose();
+  });
+
+  it('persists remapped controls across controllers, rejects conflicts, resets defaults, and never writes them to a save', async () => {
+    const dbName = uniqueDbName();
+    const facts = testSaveFacts();
+    const catalog = testStarterCatalog();
+    const validate = (snapshot: Parameters<typeof validateSaveSnapshot>[0]) =>
+      validateSaveSnapshot(snapshot, facts);
+    const first = createAppController({
+      save: createIdbSaveService({ dbName, validate }),
+      catalog,
+      facts,
+      clock: { now: () => new Date('2026-01-02T03:04:05.000Z') },
+      random: zeroRandom(),
+      ids: { next: (prefix) => `${prefix}-1` },
+      audio: fakeAudio(),
+    });
+    await first.ready;
+    expect(first.store.getState().deviceSettings.controls).toEqual(
+      DEFAULT_CONTROL_BINDINGS,
+    );
+
+    first.dispatch({
+      type: 'settings.setControlBinding',
+      action: 'interact',
+      slot: 'primary',
+      code: 'KeyF',
+    });
+    first.dispatch({
+      type: 'settings.setControlBinding',
+      action: 'interact',
+      slot: 'alternate',
+      code: 'KeyR',
+    });
+    expect(first.store.getState().deviceSettings.controls.interact).toEqual({
+      primary: 'KeyF',
+      alternate: 'KeyR',
+    });
+    // KeyS is Move down's primary; the conflicting assignment is refused.
+    first.dispatch({
+      type: 'settings.setControlBinding',
+      action: 'interact',
+      slot: 'alternate',
+      code: 'KeyS',
+    });
+    expect(first.store.getState().deviceSettings.controls.interact).toEqual({
+      primary: 'KeyF',
+      alternate: 'KeyR',
+    });
+
+    const reader = createIdbSaveService({ dbName, validate });
+    let stored = await reader.readDeviceSettings();
+    for (
+      let attempt = 0;
+      attempt < 400 && stored.controls.interact.primary !== 'KeyF';
+      attempt += 1
+    ) {
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      stored = await reader.readDeviceSettings();
+    }
+    expect(stored.controls.interact).toEqual({
+      primary: 'KeyF',
+      alternate: 'KeyR',
+    });
+    expect(JSON.stringify(first.store.getState().save)).not.toContain('KeyF');
+    first.dispose();
+
+    const second = createAppController({
+      save: createIdbSaveService({ dbName, validate }),
+      catalog,
+      facts,
+      clock: { now: () => new Date('2026-01-02T03:04:05.000Z') },
+      random: zeroRandom(),
+      ids: { next: (prefix) => `${prefix}-2` },
+      audio: fakeAudio(),
+    });
+    await second.ready;
+    expect(second.store.getState().deviceSettings.controls.interact).toEqual({
+      primary: 'KeyF',
+      alternate: 'KeyR',
+    });
+    second.dispatch({ type: 'settings.resetControls' });
+    expect(second.store.getState().deviceSettings.controls).toEqual(
+      DEFAULT_CONTROL_BINDINGS,
+    );
     second.dispose();
   });
 });

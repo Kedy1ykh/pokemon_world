@@ -72,14 +72,17 @@ import type { AppCommand, AppEffect } from '../commands/commands';
 import { buildProgressBeats } from '../battle/presentation';
 import type { SaveWriteFailureReason } from '../ports';
 import {
+  resetDeviceControls,
   resetDeviceTutorials,
   updateDeviceAccessibility,
   updateDeviceAudio,
   updateDeviceBattle,
+  updateDeviceControls,
   updateDeviceDialogue,
   updateDeviceTutorials,
   type DeviceSettings,
 } from '../device-settings';
+import { setControlBinding } from '../controls';
 import type { TutorialTrigger } from '../tutorial/catalog';
 import { acquireUniqueInSnapshot } from '../gameplay/unique-acquire';
 import { currentEvolutionContext } from '../gameplay/evolution-context';
@@ -2179,6 +2182,26 @@ function handleAppCommandFrom(
       return persistDeviceSettings(
         state,
         updateDeviceBattle(state.deviceSettings, command.patch),
+      );
+    case 'settings.setControlBinding': {
+      const result = setControlBinding(
+        state.deviceSettings.controls,
+        command.action,
+        command.slot,
+        command.code,
+      );
+      if (!result.ok || result.bindings === state.deviceSettings.controls) {
+        return IDLE(state);
+      }
+      return persistDeviceSettings(
+        state,
+        updateDeviceControls(state.deviceSettings, result.bindings),
+      );
+    }
+    case 'settings.resetControls':
+      return persistDeviceSettings(
+        state,
+        resetDeviceControls(state.deviceSettings),
       );
     case 'title.exit': {
       if (state.busy || state.menuStack.length === 0) return IDLE(state);

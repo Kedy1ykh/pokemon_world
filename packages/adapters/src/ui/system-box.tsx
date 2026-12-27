@@ -9,6 +9,12 @@ import type {
   DialogueAutoAdvance,
   DialogueTextSpeed,
 } from '@pokeworld/application';
+import {
+  actionsForEvent,
+  controlKeyLabel,
+  isFixedActivateEvent,
+  selectControlBindings,
+} from '@pokeworld/application';
 import { useFocusTrap } from './focus';
 import { selectDialogueSettings } from '@pokeworld/application';
 import { UI_STRINGS } from './strings';
@@ -62,6 +68,7 @@ export function SystemBox({
   const escapeRef = useRef(onEscape);
   escapeRef.current = onEscape;
   const settings = selectDialogueSettings(state);
+  const controls = selectControlBindings(state);
   const instant = settings.reducedMotion || settings.textSpeed === 'instant';
   const text = lines[index] ?? '';
   const lineKey = `${kind}:${index}:${text}`;
@@ -96,13 +103,20 @@ export function SystemBox({
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent): void => {
-      if (event.key === 'Escape' || event.key === 'Backspace') {
+      const actions = actionsForEvent(event, controls);
+      if (event.key === 'Escape' || actions.includes('cancel')) {
         event.preventDefault();
         event.stopPropagation();
         escapeRef.current?.();
         return;
       }
-      if (!['Enter', ' ', 'Spacebar', 'e', 'E'].includes(event.key)) return;
+      if (
+        !actions.includes('confirm') &&
+        !actions.includes('interact') &&
+        !isFixedActivateEvent(event)
+      ) {
+        return;
+      }
       const target = event.target;
       if (
         target instanceof HTMLElement &&
@@ -119,7 +133,7 @@ export function SystemBox({
     };
     document.addEventListener('keydown', onKeyDown, true);
     return () => document.removeEventListener('keydown', onKeyDown, true);
-  }, [instant, revealed, text.length]);
+  }, [instant, revealed, text.length, controls]);
 
   const advance = (): void => {
     if (!instant && revealed < text.length) {
@@ -157,7 +171,12 @@ export function SystemBox({
         <p className="pw-dialogue-text" data-system-text="true">
           {instant ? text : text.slice(0, revealed)}
         </p>
-        <p className="pw-system-hint">{UI_STRINGS.systemBox.hint}</p>
+        <p className="pw-system-hint">
+          {UI_STRINGS.systemBox.hint(
+            controlKeyLabel(controls.confirm.primary) ??
+              UI_STRINGS.unboundKey,
+          )}
+        </p>
       </div>
     </section>
   );

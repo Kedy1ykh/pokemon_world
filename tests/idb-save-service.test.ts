@@ -5,6 +5,7 @@ import {
   createIdbSaveService,
   classifySaveError,
 } from '@pokeworld/adapters/browser';
+import { DEFAULT_CONTROL_BINDINGS } from '@pokeworld/application';
 import {
   commitStarterChoice,
   computeSaveChecksum,
@@ -636,7 +637,7 @@ describe('IDB SaveService export, import, and device settings', () => {
     const { service } = createFixture();
     const defaults = await service.readDeviceSettings();
     expect(defaults).toEqual({
-      schemaVersion: 2,
+      schemaVersion: 3,
       audio: { music: 0.7, sfx: 0.8, cries: 0.7, muted: false },
       dialogue: { textSpeed: 'normal', autoAdvance: 'off' },
       accessibility: {
@@ -646,9 +647,10 @@ describe('IDB SaveService export, import, and device settings', () => {
       },
       tutorials: { enabled: true, dismissed: [] },
       battle: { style: 'shift' },
+      controls: DEFAULT_CONTROL_BINDINGS,
     });
     await service.writeDeviceSettings({
-      schemaVersion: 2,
+      schemaVersion: 3,
       audio: { music: 0.25, sfx: 0.5, cries: 0.75, muted: true },
       dialogue: { textSpeed: 'fast', autoAdvance: 'slow' },
       accessibility: {
@@ -658,6 +660,7 @@ describe('IDB SaveService export, import, and device settings', () => {
       },
       tutorials: { enabled: false, dismissed: ['first-battle'] },
       battle: { style: 'set' },
+      controls: DEFAULT_CONTROL_BINDINGS,
     });
     const stored = await service.readDeviceSettings();
     expect(stored.audio).toEqual({
