@@ -155,6 +155,7 @@ async function startIn(
   const snapshot = controller.currentSnapshot();
   if (snapshot === null || location === null) throw new Error('No save.');
   controller.applySnapshot(replaceSaveBody(snapshot, { location }));
+  controller.dispatch({ type: 'intro.begin' });
   controller.dispatch({ type: 'world.enter' });
   await until(() => {
     const state = controller.store.getState();
@@ -714,6 +715,18 @@ describe('field services through the real content', () => {
     const flags = (): readonly string[] =>
       controller.store.getState().save?.flags ?? [];
     await triggerEnter(controller, 'bike-crank-pin');
+    // The task site announces its field-ability tutorial trigger even though
+    // no first-hour prompt content is authored in M2.
+    expect(controller.store.getState().tutorialTriggers).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          moment: 'field-ability',
+          fieldTaskStage: 'site',
+          fieldTaskId: 'bike-dash',
+          fieldTaskStepId: 'crank-pin',
+        }),
+      ]),
+    );
     await advanceDialogue(controller);
     expect(flags()).toContain('world.bike-dash.crank-pin');
     await controller.flushAutosave();

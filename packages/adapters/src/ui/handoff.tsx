@@ -42,7 +42,7 @@ export function HandoffScreen({
     state.error?.code === 'error.dialogue-failed' &&
     state.handoffStage === 'ready' &&
     !state.busy;
-  const canEnter =
+  const canContinue =
     state.handoffStage === 'ready' &&
     state.dialogue === null &&
     !state.busy &&
@@ -131,10 +131,10 @@ export function HandoffScreen({
         <button
           type="button"
           className="pw-primary"
-          disabled={!canEnter}
-          onClick={() => dispatch({ type: 'world.enter' })}
+          disabled={!canContinue}
+          onClick={() => dispatch({ type: 'intro.begin' })}
         >
-          {UI_STRINGS.handoff.enterWorld}
+          {UI_STRINGS.handoff.continue}
         </button>
         <button
           type="button"

@@ -511,11 +511,21 @@ export {
   selectTutorialSettings,
 } from './selectors/settings';
 export {
+  type TutorialFieldTaskStage,
+  type TutorialMoment,
+  type TutorialPrompt,
+  type TutorialPromptCatalog,
+  type TutorialSurface,
+  type TutorialTrigger,
+} from './tutorial/catalog';
+export { selectTutorialPrompt } from './tutorial/runtime';
+export {
   selectBikeDashUnlocked,
   selectAmbienceId,
   selectFieldMusicId,
   selectFollower,
   selectFollowerView,
+  selectOverworldFreeControl,
   selectWorldMusicId,
   selectWorldPresentation,
   selectZoneLabel,

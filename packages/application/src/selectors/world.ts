@@ -9,6 +9,27 @@ import type { AppState } from '../state/app-state';
 import type { WorldCatalog } from '../world/catalog';
 
 /**
+ * True while the player has unblocked free control of the overworld. Shared
+ * by the input/surface gate and the contextual tutorial runtime so both agree
+ * on when a prompt or key press may act.
+ */
+export function selectOverworldFreeControl(state: AppState): boolean {
+  return (
+    !state.busy &&
+    state.phase === 'overworld' &&
+    state.screen === 'overworld' &&
+    state.world !== null &&
+    !state.world.transitioning &&
+    state.dialogue === null &&
+    state.battle === null &&
+    state.evolution === null &&
+    state.progressBox === null &&
+    state.blockers.length === 0 &&
+    !state.messageLog.open
+  );
+}
+
+/**
  * What the overworld HUD and scene need: the active map, the player, and the
  * presentation facts derived from content and the saved time phase. Weather
  * is derived from the zone's deterministic cycle; it is never stored.

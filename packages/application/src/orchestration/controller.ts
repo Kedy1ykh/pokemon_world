@@ -1259,6 +1259,29 @@ export function createAppController(
           dispatch({ type: 'internal.interactionUnavailable' });
           return;
         }
+        // The field-ability tutorial triggers are announced by the task site
+        // (and its earned notice when the step grants the field ability); the
+        // prompt runtime decides which authored prompt, if any, matches.
+        dispatch({
+          type: 'internal.tutorialTrigger',
+          trigger: {
+            moment: 'field-ability',
+            fieldTaskStage: 'site',
+            fieldTaskId: found.task.id,
+            fieldTaskStepId: found.step.id,
+          },
+        });
+        if (found.step.grantsFieldAbility !== undefined) {
+          dispatch({
+            type: 'internal.tutorialTrigger',
+            trigger: {
+              moment: 'field-ability',
+              fieldTaskStage: 'earned',
+              fieldTaskId: found.task.id,
+              fieldTaskStepId: found.step.id,
+            },
+          });
+        }
         scriptId = found.step.scriptId ?? matched.scriptId;
         autosaveTrigger = found.step.autosaveTrigger;
       } else if (matched.handlerId !== undefined) {

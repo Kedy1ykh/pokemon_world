@@ -17,6 +17,7 @@ import {
   type MenuCatalog,
   type PokedexCatalog,
   type QuestCatalog,
+  type TutorialPromptCatalog,
 } from '@pokeworld/application';
 import { selectAccessibilitySettings } from '@pokeworld/application';
 import type { GameContent } from '@pokeworld/core';
@@ -26,6 +27,7 @@ import { CertificateScreen } from './certificate';
 import { CreditsScreen } from './credits';
 import { HealingScreen } from './healing';
 import { HandoffScreen } from './handoff';
+import { IntroScreen } from './intro';
 import { JournalScreen } from './journal';
 import { MapScreen } from './map';
 import { ShopScreen } from './shop';
@@ -71,6 +73,8 @@ export interface AppProps {
   readonly audio?: AudioService;
   /** Authored quest family for the Journal projection. */
   readonly quests?: QuestCatalog;
+  /** Contextual tutorial prompt definitions; empty in M2 production. */
+  readonly tutorial?: TutorialPromptCatalog;
 }
 
 type BaseScreen =
@@ -78,6 +82,7 @@ type BaseScreen =
   | 'save-list'
   | 'starter-select'
   | 'handoff'
+  | 'intro'
   | 'overworld';
 type OverlayScreen =
   | 'name-entry'
@@ -107,6 +112,8 @@ function baseFor(state: AppState): BaseScreen {
       return 'starter-select';
     case 'handoff':
       return 'handoff';
+    case 'intro':
+      return 'intro';
     case 'overworld':
       return 'overworld';
     case 'save-list':
@@ -163,6 +170,7 @@ export function App({
   battle,
   audio,
   quests,
+  tutorial,
 }: AppProps): ReactElement {
   const state = useSyncExternalStore(
     store.subscribe,
@@ -201,6 +209,7 @@ export function App({
     ...(menu === undefined ? {} : { menu }),
     ...(pokedex === undefined ? {} : { pokedex }),
     ...(world === undefined ? {} : { world }),
+    ...(tutorial === undefined ? {} : { tutorial }),
   };
   return (
     <main
@@ -245,8 +254,20 @@ export function App({
             catalog={catalog}
           />
         )}
+        {base === 'intro' && (
+          <IntroScreen
+            state={state}
+            dispatch={dispatch}
+            catalog={catalog}
+          />
+        )}
         {base === 'overworld' && world !== undefined && (
-          <OverworldView state={state} dispatch={dispatch} world={world} />
+          <OverworldView
+            state={state}
+            dispatch={dispatch}
+            world={world}
+            {...(tutorial === undefined ? {} : { tutorial })}
+          />
         )}
       </div>
       <DialogueBox state={state} dispatch={dispatch} />
@@ -258,12 +279,14 @@ export function App({
           {...(menu === undefined ? {} : { menu })}
           {...(battle === undefined ? {} : { battleAssets: battle })}
           {...(audio === undefined ? {} : { audio })}
+          {...(tutorial === undefined ? {} : { tutorial })}
         />
       )}
       <EvolutionView
         state={state}
         dispatch={dispatch}
         {...(battle === undefined ? {} : { battleAssets: battle })}
+        {...(tutorial === undefined ? {} : { tutorial })}
       />
       <ProgressBox state={state} dispatch={dispatch} />
       {overlay === 'name-entry' && (

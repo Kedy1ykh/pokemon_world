@@ -15,6 +15,7 @@ import {
   type DeviceSettings,
 } from '../device-settings';
 import type { SaveImportInspectionSuccess } from '../ports';
+import type { TutorialTrigger } from '../tutorial/catalog';
 import type { BattleRuntimeState, PendingEvolutionState } from './battle';
 export type {
   BattleRewardRuntimeState,
@@ -51,6 +52,7 @@ export const APP_SCREENS = [
   'name-entry',
   'starter-select',
   'handoff',
+  'intro',
   'recovery',
   'import',
   'confirm-overwrite',
@@ -238,6 +240,11 @@ export interface AppState {
   readonly menuFeatures: MenuFeatures;
   /** Device-level settings, loaded from SaveService and never saved in a slot. */
   readonly deviceSettings: DeviceSettings;
+  /**
+   * Transient gameplay tutorial triggers (the field-ability task sites and
+   * earned notices). They are never saved and clear on title/map changes.
+   */
+  readonly tutorialTriggers: readonly TutorialTrigger[];
   /** Queued evolution offers from the last settled battle (#81 owns them). */
   readonly pendingEvolution: PendingEvolutionState | null;
   /** The active #44 evolution queue (confirm, scene, refusal). */
@@ -291,6 +298,7 @@ export function createInitialAppState(): AppState {
     blockers: [],
     menuFeatures: createDefaultMenuFeatures(),
     deviceSettings: createDefaultDeviceSettings(),
+    tutorialTriggers: [],
     pendingEvolution: null,
     evolution: null,
     progressBox: null,

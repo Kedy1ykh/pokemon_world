@@ -80,6 +80,7 @@ import {
   updateDeviceTutorials,
   type DeviceSettings,
 } from '../device-settings';
+import type { TutorialTrigger } from '../tutorial/catalog';
 import { acquireUniqueInSnapshot } from '../gameplay/unique-acquire';
 import { currentEvolutionContext } from '../gameplay/evolution-context';
 import type { QuestCatalog } from '../quests/catalog';
@@ -154,6 +155,7 @@ function toTitle(state: AppState): AppState {
     blockers: [],
     pendingEvolution: null,
     evolution: null,
+    tutorialTriggers: [],
     progressBox: null,
     exitAfterSave: false,
     completionAck: null,
@@ -299,6 +301,28 @@ function persistDeviceSettings(
   return {
     state: { ...state, deviceSettings: settings },
     effects: [{ type: 'device.writeSettings', settings }],
+  };
+}
+
+/** Add one gameplay tutorial trigger once; repeated events are coalesced. */
+function withTutorialTrigger(
+  state: AppState,
+  trigger: TutorialTrigger,
+): AppState {
+  if (
+    state.tutorialTriggers.some(
+      (existing) =>
+        existing.moment === trigger.moment &&
+        existing.fieldTaskStage === trigger.fieldTaskStage &&
+        existing.fieldTaskId === trigger.fieldTaskId &&
+        existing.fieldTaskStepId === trigger.fieldTaskStepId,
+    )
+  ) {
+    return state;
+  }
+  return {
+    ...state,
+    tutorialTriggers: [...state.tutorialTriggers, trigger],
   };
 }
 
@@ -825,11 +849,42 @@ function advanceDialogue(
 }
 
 /**
+ * Gameplay tutorial triggers are scoped to the journey and current map;
+ * returning to the title/save list, starting or loading a save, and changing
+ * map retire any pending event callouts in one place.
+ */
+function clearsTutorialTriggers(command: AppCommand): boolean {
+  switch (command.type) {
+    case 'title.openSaveList':
+    case 'newGame.submitName':
+    case 'slot.continue':
+    case 'world.enter':
+    case 'world.fastTravel':
+    case 'internal.worldResolved':
+      return true;
+    default:
+      return false;
+  }
+}
+
+/**
  * Pure command handler for the title, save-list, and new-game flow. It never
  * touches storage, content, randomness, or the clock; anything with side
  * effects is returned as data in `effects`.
  */
 export function handleAppCommand(
+  state: AppState,
+  command: AppCommand,
+  context: AppCommandContext = {},
+): CommandOutcome {
+  const cleared =
+    state.tutorialTriggers.length > 0 && clearsTutorialTriggers(command)
+      ? { ...state, tutorialTriggers: [] }
+      : state;
+  return handleAppCommandFrom(cleared, command, context);
+}
+
+function handleAppCommandFrom(
   state: AppState,
   command: AppCommand,
   context: AppCommandContext = {},
@@ -1095,6 +1150,26 @@ export function handleAppCommand(
         effects: [{ type: 'dialogue.startHandoff' }],
       };
     }
+    case 'intro.begin': {
+      if (
+        state.busy ||
+        state.phase !== 'handoff' ||
+        state.screen !== 'handoff' ||
+        state.handoffStage !== 'ready' ||
+        state.dialogue !== null ||
+        state.messageLog.open ||
+        state.pendingWrite !== null ||
+        state.error?.code === 'error.dialogue-failed' ||
+        state.save === null ||
+        state.save.chosenStarter === null
+      ) {
+        return IDLE(state);
+      }
+      return {
+        state: { ...state, screen: 'intro', error: null, notice: null },
+        effects: [],
+      };
+    }
     case 'dialogue.advance': {
       if (state.messageLog.open || state.dialogue === null) return IDLE(state);
       const statement = activeDialogueStatement(state.dialogue.cursor);
@@ -1350,6 +1425,7 @@ export function handleAppCommand(
       if (
         state.busy ||
         state.phase !== 'handoff' ||
+        state.screen !== 'intro' ||
         state.handoffStage !== 'ready' ||
         state.dialogue !== null ||
         state.messageLog.open ||
@@ -2081,6 +2157,24 @@ export function handleAppCommand(
         state,
         resetDeviceTutorials(state.deviceSettings),
       );
+    case 'tutorial.dismiss': {
+      if (state.busy) return IDLE(state);
+      if (
+        command.promptId.length === 0 ||
+        state.deviceSettings.tutorials.dismissed.includes(command.promptId)
+      ) {
+        return IDLE(state);
+      }
+      return persistDeviceSettings(
+        state,
+        updateDeviceTutorials(state.deviceSettings, {
+          dismissed: [
+            ...state.deviceSettings.tutorials.dismissed,
+            command.promptId,
+          ],
+        }),
+      );
+    }
     case 'settings.setBattle':
       return persistDeviceSettings(
         state,
@@ -2384,6 +2478,19 @@ export function handleAppCommand(
         state: { ...state, deviceSettings: command.settings },
         effects: [],
       };
+    }
+    case 'internal.tutorialTrigger': {
+      if (command.trigger === null) {
+        if (state.tutorialTriggers.length === 0) return IDLE(state);
+        return {
+          state: { ...state, tutorialTriggers: [] },
+          effects: [],
+        };
+      }
+      const next = withTutorialTrigger(state, command.trigger);
+      return next === state
+        ? IDLE(state)
+        : { state: next, effects: [] };
     }
     case 'internal.deviceWriteFailed': {
       return {
@@ -2749,12 +2856,15 @@ export function handleAppCommand(
             };
           }
           return {
-            state: {
-              ...base,
-              save,
-              activeSlotId: command.slotId,
-              notice: appMessage('notice.saved'),
-            },
+            state: withTutorialTrigger(
+              {
+                ...base,
+                save,
+                activeSlotId: command.slotId,
+                notice: appMessage('notice.saved'),
+              },
+              { moment: 'pause-hub' },
+            ),
             effects: [],
           };
         }

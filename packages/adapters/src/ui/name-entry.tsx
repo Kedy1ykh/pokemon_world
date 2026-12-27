@@ -1,4 +1,5 @@
 import { useRef, useState, type FormEvent, type ReactElement } from 'react';
+import { selectTutorialSettings } from '@pokeworld/application';
 import { DEFAULT_PLAYER_NAME } from '@pokeworld/core';
 import { useFocusTrap } from './focus';
 import { slotNumber } from './format';
@@ -34,6 +35,7 @@ export function NameEntryScreen({
         : inputRef.current,
   });
   const disabled = state.busy || state.pendingWrite !== null;
+  const tutorialsEnabled = selectTutorialSettings(state).enabled;
 
   const onSubmit = (event: FormEvent<HTMLFormElement>): void => {
     event.preventDefault();
@@ -80,6 +82,27 @@ export function NameEntryScreen({
           />
           <p id="pw-player-name-hint" className="pw-hint">
             {UI_STRINGS.nameEntry.nameHint}
+          </p>
+          <div className="pw-setting-row">
+            <input
+              id="pw-new-game-tutorials"
+              type="checkbox"
+              checked={tutorialsEnabled}
+              disabled={disabled}
+              aria-describedby="pw-new-game-tutorials-hint"
+              onChange={(event) =>
+                dispatch({
+                  type: 'settings.setTutorials',
+                  patch: { enabled: event.currentTarget.checked },
+                })
+              }
+            />
+            <label htmlFor="pw-new-game-tutorials">
+              {UI_STRINGS.nameEntry.tutorialPrompts}
+            </label>
+          </div>
+          <p id="pw-new-game-tutorials-hint" className="pw-hint">
+            {UI_STRINGS.nameEntry.tutorialPromptsHint}
           </p>
           {pendingCreate && (
             <p className="pw-warning">{UI_STRINGS.nameEntry.notSaved}</p>

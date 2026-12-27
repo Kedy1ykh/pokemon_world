@@ -201,10 +201,16 @@ describe('dialogue box', () => {
       expect(state.handoffStage).toBe('ready');
       expect(state.save?.location).toEqual(TEST_HANDOFF_CONFIG.location);
     });
-    const enter = screen.getByRole('button', { name: 'Enter the Archive' }) as HTMLButtonElement;
-    expect(enter.disabled).toBe(false);
+    const proceed = screen.getByRole('button', { name: 'Continue' }) as HTMLButtonElement;
+    expect(proceed.disabled).toBe(false);
     expect(screen.getByText("Wren's partner:")).toBeTruthy();
     expect(harness.controller.store.getState().save?.chosenStarter).not.toBeNull();
+    fireEvent.click(proceed);
+    await screen.findByRole('heading', { name: 'The Hearthplain awaits' });
+    expect(
+      (screen.getByRole('button', { name: 'Begin' }) as HTMLButtonElement)
+        .disabled,
+    ).toBe(false);
   });
 
   it('reveals a slow line with the typewriter, then advances on the next confirm', async () => {
