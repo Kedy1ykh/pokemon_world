@@ -44,6 +44,7 @@ function sceneStateFor(
     prompt: presentation.prompt,
     spawns: state.world.spawns.spawns,
     uniqueSpawns: state.world.spawns.uniqueSpawns ?? [],
+    follower: presentation.follower,
     flags: state.save?.flags ?? [],
     assetColors: world.assetColors,
     ...(world.art === undefined ? {} : { art: world.art }),

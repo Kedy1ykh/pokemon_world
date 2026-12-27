@@ -98,6 +98,10 @@ export {
   type StorageFailure,
   type StorageResult,
 } from './storage';
+export {
+  activeLeadIndex,
+  activeLeadInstance,
+} from './party';
 export type {
   BattleRewardInput,
   BattleRewardResult,

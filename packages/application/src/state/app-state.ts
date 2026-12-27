@@ -1,5 +1,6 @@
 import {
   SAVE_SLOT_IDS,
+  type FieldAbilityId,
   type MapPlayerPosition,
   type RuntimeMapObject,
   type RuntimeMapRecord,
@@ -158,6 +159,12 @@ export interface WorldRuntimeState {
   readonly spawns: SpawnRuntimeState;
   /** Visible reason fast travel is disabled on this map, or null. */
   readonly fastTravelDisabledReason: string | null;
+  /**
+   * Field-ability traversal currently in use on this map, or null. This is
+   * transient view state (never saved); the follower hides while it is a
+   * Swim/Dive, Climb, or Glide traversal.
+   */
+  readonly traversal?: FieldAbilityId | null;
 }
 
 /** The location and flavour of one healing point the player is using. */

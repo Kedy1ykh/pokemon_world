@@ -498,9 +498,14 @@ export {
   selectBikeDashUnlocked,
   selectAmbienceId,
   selectFieldMusicId,
+  selectFollower,
+  selectFollowerView,
   selectWorldMusicId,
   selectWorldPresentation,
   selectZoneLabel,
+  type FollowerActor,
+  type FollowerHideReason,
+  type FollowerView,
   type WorldPresentation,
 } from './selectors/world';
 export {
