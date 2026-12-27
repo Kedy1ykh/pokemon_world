@@ -14,10 +14,12 @@ import type {
   DialogueTextSpeed,
   EvolutionRefusalState,
   EvolutionSceneState,
+  TutorialPromptCatalog,
 } from '@pokeworld/application';
 import { useFocusTrap } from './focus';
 import { UI_STRINGS } from './strings';
 import { SystemBox } from './system-box';
+import { TutorialCallout } from './tutorial';
 
 const TEXT_SPEED_MS: Readonly<Record<DialogueTextSpeed, number>> = {
   slow: 45,
@@ -37,6 +39,7 @@ export interface EvolutionViewProps {
   readonly state: AppState;
   readonly dispatch: (command: AppCommand) => void;
   readonly battleAssets?: BattleCatalog;
+  readonly tutorial?: TutorialPromptCatalog;
 }
 
 /**
@@ -48,6 +51,7 @@ export function EvolutionView({
   state,
   dispatch,
   battleAssets,
+  tutorial,
 }: EvolutionViewProps): ReactElement | null {
   const evolution = state.evolution;
   if (evolution === null) return null;
@@ -67,6 +71,7 @@ export function EvolutionView({
         dispatch={dispatch}
         scene={evolution.scene}
         battleAssets={battleAssets}
+        tutorial={tutorial}
       />
     );
   }
@@ -79,15 +84,18 @@ export function EvolutionView({
       offer={offer}
       selectedOutcomeId={evolution.selectedOutcomeId}
       battleAssets={battleAssets}
+      tutorial={tutorial}
     />
   );
 }
 
 function EvolutionConfirm({
+  state,
   dispatch,
   offer,
   selectedOutcomeId,
   battleAssets,
+  tutorial,
 }: EvolutionViewProps & {
   readonly offer: EvolutionOffer;
   readonly selectedOutcomeId: string | null;
@@ -133,6 +141,12 @@ function EvolutionConfirm({
         <h1 id="pw-evolution-heading">
           {UI_STRINGS.evolution.ready(offer.instanceName)}
         </h1>
+        <TutorialCallout
+          state={state}
+          dispatch={dispatch}
+          catalog={tutorial}
+          surface="evolution"
+        />
         <div className="pw-evolution-sprites">
           {sprite(currentSprite, offer.instanceName)}
           <span aria-hidden="true">→</span>
@@ -212,6 +226,7 @@ function EvolutionScene({
   dispatch,
   scene,
   battleAssets,
+  tutorial,
 }: EvolutionViewProps & { readonly scene: EvolutionSceneState }): ReactElement {
   const rootRef = useRef<HTMLElement>(null);
   const dispatchRef = useRef(dispatch);
@@ -365,6 +380,12 @@ function EvolutionScene({
       data-skip-requested={scene.skipRequested ? 'true' : 'false'}
       onClick={confirm}
     >
+      <TutorialCallout
+        state={state}
+        dispatch={dispatch}
+        catalog={tutorial}
+        surface="evolution"
+      />
       <div className="pw-evolution-stage-art">
         {sprite === undefined ? (
           <span

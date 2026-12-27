@@ -186,6 +186,7 @@ async function createBattleHarness(
       controller.store.getState().phase === 'handoff' &&
       controller.store.getState().saveStatus === 'saved',
   );
+  controller.dispatch({ type: 'intro.begin' });
   controller.dispatch({ type: 'world.enter' });
   await until(() => {
     const state = controller.store.getState();

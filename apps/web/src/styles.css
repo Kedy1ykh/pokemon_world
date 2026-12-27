@@ -1445,6 +1445,32 @@ input[type='text'] {
   color: #9fd3a8;
 }
 
+.pw-journal-assist-hint {
+  margin: 0.2rem 0 0;
+  color: #bfe6ff;
+  font-size: 0.9rem;
+}
+
+/* Contextual tutorial callouts (#121); non-modal and keyboard-dismissible. */
+.pw-tutorial {
+  margin: 0.75rem 0;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #2f5566;
+  border-left: 0.25rem solid #7dd3fc;
+  border-radius: 8px;
+  background: #0f1b21;
+  max-width: 65ch;
+}
+
+.pw-tutorial-title {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+}
+
+.pw-tutorial-body {
+  margin: 0 0 0.5rem;
+}
+
 /* Pokédex (#119): the full roster list beside one species detail. */
 .pw-pokedex-top {
   display: flex;

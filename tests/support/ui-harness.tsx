@@ -10,6 +10,7 @@ import {
   type QuestCatalog,
   type StarterHandoffConfig,
   type StarterCatalog,
+  type TutorialPromptCatalog,
   type WorldCatalog,
 } from '@pokeworld/application';
 import {
@@ -60,6 +61,8 @@ export interface RenderUiOptions {
   readonly renderWorld?: WorldCatalog;
   /** Authored quest family for journal projection and interaction effects. */
   readonly quests?: QuestCatalog;
+  /** Contextual tutorial prompt definitions (the test-only fixture). */
+  readonly tutorial?: TutorialPromptCatalog;
 }
 
 /** Render the real application controller and DOM tree against a memory save port. */
@@ -103,6 +106,7 @@ export async function renderUiApp(
       {...(options.pokedex === undefined ? {} : { pokedex: options.pokedex })}
       {...(options.renderWorld === undefined ? {} : { world: options.renderWorld })}
       {...(options.quests === undefined ? {} : { quests: options.quests })}
+      {...(options.tutorial === undefined ? {} : { tutorial: options.tutorial })}
     />,
   );
   return {

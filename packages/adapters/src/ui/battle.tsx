@@ -24,6 +24,7 @@ import type {
   BattleSoundCue,
   DialogueTextSpeed,
   MenuCatalog,
+  TutorialPromptCatalog,
 } from '@pokeworld/application';
 import type {
   BattleSceneState,
@@ -33,6 +34,7 @@ import { useFocusTrap } from './focus';
 import { onPhaserScene, type PhaserSceneHost } from './phaser-scene';
 import { cssAssetUrl } from './skin';
 import { UI_STRINGS } from './strings';
+import { TutorialCallout } from './tutorial';
 
 type BattleGameHandle = PhaserSceneHost & {
   destroy(removeCanvas: boolean): void;
@@ -45,6 +47,7 @@ export interface BattleViewProps {
   readonly menu?: MenuCatalog;
   readonly battleAssets?: BattleCatalog;
   readonly audio?: AudioService;
+  readonly tutorial?: TutorialPromptCatalog;
 }
 
 interface BattleOpponentArtProps {
@@ -435,6 +438,7 @@ function BattleSession({
   menu,
   battleAssets: assets,
   audio,
+  tutorial,
   battle,
 }: BattleViewProps & { readonly battle: BattleRuntimeState }): ReactElement {
   const rootRef = useRef<HTMLElement>(null);
@@ -843,6 +847,9 @@ function BattleSession({
       if (info === undefined) return isBallItemId(stack.itemId);
       return info.ball || info.consumable;
     });
+  const holdingBall = bagEntries.some(
+    ({ info, stack }) => info?.ball === true || isBallItemId(stack.itemId),
+  );
   const currentAnimation = beat?.animation;
   const shakes = shakePipsOf(beats, index);
   const showShake =
@@ -923,6 +930,13 @@ function BattleSession({
       data-text-speed={settings.textSpeed}
       data-auto-advance={settings.autoAdvance}
     >
+      <TutorialCallout
+        state={state}
+        dispatch={dispatch}
+        catalog={tutorial}
+        surface="battle"
+        holdingBall={holdingBall}
+      />
       <div className="pw-battle-stage">
         <div className="pw-battle-canvas" ref={stageHostRef} />
         {!hasWebGl && (

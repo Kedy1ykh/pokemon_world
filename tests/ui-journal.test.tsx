@@ -20,14 +20,21 @@ afterEach(cleanup);
 const QUEST_ID = 'side.orchard-second-harvest';
 
 function loadOrrisQuest(): Quest {
-  return questSchema.parse(
-    JSON.parse(
-      readFileSync(
-        path.join(repoRoot, 'content/quests/quests', `${QUEST_ID}.json`),
-        'utf8',
-      ),
+  const raw = JSON.parse(
+    readFileSync(
+      path.join(repoRoot, 'content/quests/quests', `${QUEST_ID}.json`),
+      'utf8',
     ),
-  );
+  ) as {
+    beats: Array<{ objectives: Array<{ assistHint?: string }> }>;
+  };
+  // The slice corpus carries no assist hints yet (M3 content); this fixture
+  // adds them so the Stronger hints presentation can be tested in M2.
+  raw.beats[0]!.objectives[0]!.assistHint =
+    'Look along the Millrace riverside.';
+  raw.beats[1]!.objectives[0]!.assistHint =
+    'Bring the crates to Orris in Starter Town.';
+  return questSchema.parse(raw);
 }
 
 function questCatalog(): QuestCatalog {
@@ -227,5 +234,57 @@ describe('journal screen', () => {
     expect(
       within(journal).queryByRole('button', { name: /accept/i }),
     ).toBeNull();
+  });
+
+  it('shows the optional assist hint line only when Stronger hints is enabled', async () => {
+    const harness = await openJournal(
+      snapshot({ flags: ['world.orchard.crate.1', 'world.orchard.crate.2'] }),
+    );
+    const journal = await screen.findByRole('dialog', { name: 'Journal' });
+    const hint = /Look along the Millrace riverside\./;
+    expect(within(journal).queryByText(hint)).toBeNull();
+
+    harness.controller.dispatch({
+      type: 'settings.setAccessibility',
+      patch: { strongerHints: true },
+    });
+    await waitFor(() =>
+      expect(within(journal).getByText(hint)).toBeTruthy(),
+    );
+    expect(
+      journal.querySelector('[data-journal-assist-hint="true"]')?.textContent,
+    ).toContain('Look along the Millrace riverside.');
+    expect(within(journal).getByText(/^Hint:/)).toBeTruthy();
+    expect(within(journal).queryByText(/tracker/i)).toBeNull();
+    expect(within(journal).queryByText(/waypoint/i)).toBeNull();
+
+    harness.controller.dispatch({
+      type: 'settings.setAccessibility',
+      patch: { strongerHints: false },
+    });
+    await waitFor(() => expect(within(journal).queryByText(hint)).toBeNull());
+    harness.unmount();
+  });
+
+  it('does not show an assist hint line on a completed entry', async () => {
+    const harness = await openJournal(
+      snapshot({
+        status: 'complete',
+        flags: ['world.orchard.crates-returned'],
+      }),
+    );
+    harness.controller.dispatch({
+      type: 'settings.setAccessibility',
+      patch: { strongerHints: true },
+    });
+    const journal = await screen.findByRole('dialog', { name: 'Journal' });
+    await waitFor(() => expect(within(journal).getByText('Done')).toBeTruthy());
+    expect(
+      within(journal).queryByText(/Bring the crates to Orris in Starter Town\./),
+    ).toBeNull();
+    expect(
+      journal.querySelector('[data-journal-assist-hint="true"]'),
+    ).toBeNull();
+    harness.unmount();
   });
 });

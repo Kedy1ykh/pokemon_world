@@ -2,10 +2,12 @@ import { useEffect, useRef, type ReactElement } from 'react';
 import {
   selectPauseAvailability,
   selectBikeDashUnlocked,
+  selectOverworldFreeControl,
   selectWorldPresentation,
   selectZoneLabel,
   type AppCommand,
   type AppState,
+  type TutorialPromptCatalog,
   type WorldCatalog,
   type WorldPresentation,
 } from '@pokeworld/application';
@@ -14,11 +16,13 @@ import { bindOverworldKeyboard } from '../input/keyboard';
 import { onPhaserScene, type PhaserSceneHost } from './phaser-scene';
 import { SaveStatusLine } from './parts';
 import { UI_STRINGS } from './strings';
+import { TutorialCallout } from './tutorial';
 
 export interface OverworldViewProps {
   readonly state: AppState;
   readonly dispatch: (command: AppCommand) => void;
   readonly world: WorldCatalog;
+  readonly tutorial?: TutorialPromptCatalog;
 }
 
 interface OverworldSceneLike {
@@ -60,6 +64,7 @@ export function OverworldView({
   state,
   dispatch,
   world,
+  tutorial,
 }: OverworldViewProps): ReactElement {
   const hostRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<OverworldSceneLike | null>(null);
@@ -72,18 +77,7 @@ export function OverworldView({
   sceneStateRef.current = nextState;
   bikeDashRef.current =
     selectBikeDashUnlocked(state);
-  enabledRef.current =
-    active &&
-    state.screen === 'overworld' &&
-    !state.busy &&
-    state.world !== null &&
-    !state.world.transitioning &&
-    state.dialogue === null &&
-    state.battle === null &&
-    state.evolution === null &&
-    state.progressBox === null &&
-    state.blockers.length === 0 &&
-    !state.messageLog.open;
+  enabledRef.current = selectOverworldFreeControl(state);
 
   useEffect(() => {
     if (!active) return undefined;
@@ -170,6 +164,12 @@ export function OverworldView({
               {UI_STRINGS.world.interactPrompt(presentation.prompt)}
             </p>
           )}
+          <TutorialCallout
+            state={state}
+            dispatch={dispatch}
+            catalog={tutorial}
+            surface="overworld"
+          />
         </>
       )}
     </section>

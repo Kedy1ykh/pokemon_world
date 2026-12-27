@@ -147,6 +147,7 @@ async function playHandoff(controller: AppController): Promise<void> {
 }
 
 async function enterWorld(controller: AppController): Promise<void> {
+  controller.dispatch({ type: 'intro.begin' });
   controller.dispatch({ type: 'world.enter' });
   await until(() => {
     const state = controller.store.getState();

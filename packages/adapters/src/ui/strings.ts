@@ -5,6 +5,8 @@ import type {
 } from '@pokeworld/application';
 import { SAVE_PIN_LIMIT, type BattleStyle } from '@pokeworld/core';
 
+const SHOW_TUTORIAL_PROMPTS = 'Show tutorial prompts';
+
 export function formatCount(value: number): string {
   return value.toLocaleString('en-US');
 }
@@ -23,6 +25,11 @@ export const UI_STRINGS = {
   retry: 'Retry',
   back: 'Back',
   cancel: 'Cancel',
+  tutorial: {
+    label: 'Tutorial',
+    dismiss: 'Dismiss',
+    dismissNamed: (title: string) => `Dismiss tutorial: ${title}`,
+  },
   journey: {
     heading: 'Journey',
     speciesSeen: 'Species seen',
@@ -89,6 +96,9 @@ export const UI_STRINGS = {
     nameLabel: 'Player name',
     nameHint:
       '1–12 characters: Latin letters, digits, spaces, and basic punctuation.',
+    tutorialPrompts: SHOW_TUTORIAL_PROMPTS,
+    tutorialPromptsHint:
+      'Contextual tutorial callouts appear as you play. You can change this later in Settings.',
     submit: 'Create save',
     notSaved: 'Not saved. Retry to save this new game.',
   },
@@ -143,9 +153,16 @@ export const UI_STRINGS = {
     rollLabel: (name: string) => name,
     summaryLabel: 'Starter handoff summary',
     backToTitle: 'Back to title',
-    enterWorld: 'Enter the Archive',
+    continue: 'Continue',
     notSaved: 'Your starter is not saved yet.',
     dialogueLoading: 'The handoff dialogue is loading…',
+  },
+  intro: {
+    heading: 'The Hearthplain awaits',
+    body: 'Your starter and Pokédex are ready. Beyond the archive door lies Starter Town, and the whole Hearthplain is yours to explore at your own pace.',
+    tutorialNote:
+      'Tutorial prompts appear as you play. You can turn them off or reset them in Settings.',
+    begin: 'Begin',
   },
   dialogue: {
     log: 'Message Log',
@@ -459,7 +476,7 @@ export const UI_STRINGS = {
       } as Readonly<Record<DialogueAutoAdvance, string>>,
       reducedMotion: 'Reduced motion',
       strongerHints: 'Stronger hints',
-      tutorialPrompts: 'Show tutorial prompts',
+      tutorialPrompts: SHOW_TUTORIAL_PROMPTS,
       resetTutorials: 'Reset tutorials',
       battleHeading: 'Battle',
       battleStyle: 'Battle style',
@@ -584,6 +601,7 @@ export const UI_STRINGS = {
       objectives: 'Objectives',
       open: 'Open',
       done: 'Done',
+      hintLabel: 'Hint:',
       progress: (current: number, target: number) => `(${current}/${target})`,
     },
     pokedex: {

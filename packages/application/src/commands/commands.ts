@@ -36,6 +36,7 @@ import type {
   SaveReadResult,
   SaveWriteFailureReason,
 } from '../ports';
+import type { TutorialTrigger } from '../tutorial/catalog';
 import type {
   HealingPointState,
   MenuBlocker,
@@ -66,6 +67,8 @@ export type AppCommand =
     }
   | { readonly type: 'starter.back' }
   | { readonly type: 'handoff.begin' }
+  /** Leave the starter handoff for the new-game intro screen. */
+  | { readonly type: 'intro.begin' }
   | { readonly type: 'dialogue.advance' }
   | { readonly type: 'dialogue.choose'; readonly optionIndex: number }
   | { readonly type: 'messageLog.open' }
@@ -195,6 +198,8 @@ export type AppCommand =
   | { readonly type: 'settings.setTutorials'; readonly patch: Partial<TutorialSettings> }
   /** Re-enable tutorial prompts and clear every individual dismissal. */
   | { readonly type: 'settings.resetTutorials' }
+  /** Dismiss one tutorial callout; the prompt id is stored device-level. */
+  | { readonly type: 'tutorial.dismiss'; readonly promptId: string }
   /** Change the Shift/Set battle style; device-level. */
   | { readonly type: 'settings.setBattle'; readonly patch: Partial<BattleSettings> }
   /** Leave the pause hub for the title, optionally saving first. */
@@ -257,6 +262,10 @@ export type AppCommand =
   | { readonly type: 'internal.menuFeatures'; readonly features: MenuFeatures }
   | { readonly type: 'internal.menuBlockers'; readonly blockers: readonly MenuBlocker[] }
   | { readonly type: 'internal.deviceSettingsLoaded'; readonly settings: DeviceSettings }
+  | {
+      readonly type: 'internal.tutorialTrigger';
+      readonly trigger: TutorialTrigger | null;
+    }
   | { readonly type: 'internal.deviceWriteFailed' }
   | {
       /**

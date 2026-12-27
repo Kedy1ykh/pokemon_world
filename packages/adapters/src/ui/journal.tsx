@@ -1,6 +1,7 @@
 import { useState, type ReactElement } from 'react';
 import { JOURNAL_CATEGORIES, type JournalCategory } from '@pokeworld/core';
 import {
+  selectAccessibilitySettings,
   selectJournalView,
   type QuestCatalog,
 } from '@pokeworld/application';
@@ -21,6 +22,7 @@ export function JournalScreen({
 }: MenuScreenProps & { readonly quests?: QuestCatalog }): ReactElement {
   const [filter, setFilter] = useState<JournalCategory | 'all'>('all');
   const copy = UI_STRINGS.menus.journal;
+  const strongerHints = selectAccessibilitySettings(state).strongerHints;
   const view = quests === undefined ? null : selectJournalView(state, quests);
   const entries = view?.entries ?? [];
   const countFor = (category: JournalCategory): number =>
@@ -87,25 +89,38 @@ export function JournalScreen({
                   )}
                   <h3>{copy.objectives}</h3>
                   <ul className="pw-journal-objectives">
-                    {entry.objectives.map((objective) => (
-                      <li
-                        key={objective.id}
-                        className={
-                          objective.done
-                            ? 'pw-journal-objective pw-journal-objective--done'
-                            : 'pw-journal-objective'
-                        }
-                      >
-                        {objective.done ? copy.done : copy.open} —{' '}
-                        {objective.text}
-                        {objective.target === undefined
-                          ? null
-                          : ` ${copy.progress(objective.current ?? 0, objective.target)}`}
-                        {objective.assistHint === undefined
-                          ? null
-                          : ` — ${objective.assistHint}`}
-                      </li>
-                    ))}
+                    {entry.objectives.map((objective) => {
+                      const hint =
+                        strongerHints &&
+                        entry.status === 'active' &&
+                        !objective.done
+                          ? objective.assistHint
+                          : undefined;
+                      return (
+                        <li
+                          key={objective.id}
+                          className={
+                            objective.done
+                              ? 'pw-journal-objective pw-journal-objective--done'
+                              : 'pw-journal-objective'
+                          }
+                        >
+                          {objective.done ? copy.done : copy.open} —{' '}
+                          {objective.text}
+                          {objective.target === undefined
+                            ? null
+                            : ` ${copy.progress(objective.current ?? 0, objective.target)}`}
+                          {hint === undefined ? null : (
+                            <p
+                              className="pw-journal-assist-hint"
+                              data-journal-assist-hint="true"
+                            >
+                              <strong>{copy.hintLabel}</strong> {hint}
+                            </p>
+                          )}
+                        </li>
+                      );
+                    })}
                   </ul>
                 </>
               ) : (

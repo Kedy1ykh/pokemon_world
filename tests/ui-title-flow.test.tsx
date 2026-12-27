@@ -200,6 +200,38 @@ describe('title and save list', () => {
   });
 });
 
+describe('new-game tutorial toggle', () => {
+  it('defaults Show tutorial prompts on and changes device-level tutorials from naming', async () => {
+    const harness = await render();
+    await openSaveList();
+    await openNewGame(harness);
+    const toggle = screen.getByLabelText(
+      'Show tutorial prompts',
+    ) as HTMLInputElement;
+    expect(toggle.checked).toBe(true);
+    expect(
+      harness.controller.store.getState().deviceSettings.tutorials.enabled,
+    ).toBe(true);
+
+    fireEvent.click(toggle);
+    expect(toggle.checked).toBe(false);
+    expect(
+      harness.controller.store.getState().deviceSettings.tutorials.enabled,
+    ).toBe(false);
+    await waitFor(async () => {
+      const stored = await harness.memory.service.readDeviceSettings();
+      expect(stored.tutorials).toEqual({ enabled: false, dismissed: [] });
+    });
+
+    fireEvent.click(toggle);
+    expect(toggle.checked).toBe(true);
+    await waitFor(async () => {
+      const stored = await harness.memory.service.readDeviceSettings();
+      expect(stored.tutorials.enabled).toBe(true);
+    });
+  });
+});
+
 describe('keyboard and focus behavior', () => {
   it('traps Tab, unwinds one level with Escape, and restores focus to the opener', async () => {
     const harness = await render();

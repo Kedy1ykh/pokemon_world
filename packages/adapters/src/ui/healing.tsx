@@ -7,6 +7,7 @@ import {
 import { MenuFrame } from './menu-frame';
 import { MoveLearnPrompt } from './menu-parts';
 import { UI_STRINGS } from './strings';
+import { TutorialCallout } from './tutorial';
 import type { MenuScreenProps } from './types';
 
 type ReminderFlow =
@@ -30,6 +31,7 @@ export function HealingScreen({
   dispatch,
   game,
   menu,
+  tutorial,
 }: MenuScreenProps): ReactElement {
   const [reminder, setReminder] = useState<ReminderFlow>(null);
   const view = selectHealingScreenView(state, game);
@@ -39,6 +41,12 @@ export function HealingScreen({
   if (view === null) {
     return (
       <MenuFrame screen="healing" heading={heading} dispatch={dispatch}>
+        <TutorialCallout
+          state={state}
+          dispatch={dispatch}
+          catalog={tutorial}
+          surface="healing"
+        />
         <p className="pw-intro">{copy.unavailable}</p>
       </MenuFrame>
     );
@@ -62,6 +70,12 @@ export function HealingScreen({
       : '';
   return (
     <MenuFrame screen="healing" heading={heading} dispatch={dispatch}>
+      <TutorialCallout
+        state={state}
+        dispatch={dispatch}
+        catalog={tutorial}
+        surface="healing"
+      />
       <p className="pw-intro">{copy.body}</p>
       <p className="pw-hint">
         {view.label} · {copy.phase(phases[view.timePhase] ?? view.timePhase)}

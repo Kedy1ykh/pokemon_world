@@ -1283,7 +1283,8 @@ test('production slice journey on one save', async ({ page }, testInfo) => {
     `starter chosen ${starter.speciesId} (effort ${starter.effort}, target battles ${starter.targetBattles}, status ${starter.statusMove ?? 'none'}, rolls ${starter.rolls})`,
   );
 
-  // Handoff: the Archivist dialogue, kit prompt, then entering the archive.
+  // Handoff: the Archivist dialogue, kit prompt, the intro screen, then
+  // entering the archive.
   await advanceDialogue(page);
   await page.waitForFunction(
     () =>
@@ -1292,7 +1293,8 @@ test('production slice journey on one save', async ({ page }, testInfo) => {
     null,
     { timeout: 30_000 },
   );
-  await page.getByRole('button', { name: 'Enter the Archive' }).click();
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await page.getByRole('button', { name: 'Begin' }).click();
   await waitForOverworld(page, "The Archivist's Archive");
   await page.waitForSelector('.pw-world-canvas canvas');
   await page.waitForTimeout(400);

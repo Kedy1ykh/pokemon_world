@@ -6,7 +6,8 @@ import {
 } from '@pokeworld/application';
 import { MenuFrame } from './menu-frame';
 import { UI_STRINGS, menuReasonText } from './strings';
-import type { CatalogScreenProps } from './types';
+import { TutorialCallout } from './tutorial';
+import type { MenuScreenProps } from './types';
 
 const ENTRY_TARGETS: Readonly<
   Record<PauseEntryId | 'message-log' | 'credits', MenuScreen>
@@ -27,7 +28,8 @@ const ENTRY_TARGETS: Readonly<
 export function PauseScreen({
   state,
   dispatch,
-}: CatalogScreenProps): ReactElement {
+  tutorial,
+}: MenuScreenProps): ReactElement {
   const entries = selectPauseEntries(state);
   const labels = UI_STRINGS.menus.pause.entries;
   const refs = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -44,6 +46,12 @@ export function PauseScreen({
       {state.blockers.length > 0 && (
         <p className="pw-warning">{UI_STRINGS.menus.pause.blockerNote}</p>
       )}
+      <TutorialCallout
+        state={state}
+        dispatch={dispatch}
+        catalog={tutorial}
+        surface="pause"
+      />
       <ul className="pw-menu-list">
         {entries.map((entry) => (
           <li key={entry.id}>

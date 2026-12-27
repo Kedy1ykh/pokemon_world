@@ -4,6 +4,7 @@ import type {
   MenuCatalog,
   PokedexCatalog,
   StarterCatalog,
+  TutorialPromptCatalog,
   WorldCatalog,
 } from '@pokeworld/application';
 import type { GameContent } from '@pokeworld/core';
@@ -26,4 +27,6 @@ export interface MenuScreenProps extends CatalogScreenProps {
   readonly pokedex?: PokedexCatalog;
   /** Authored zone facts for the summary's weather-gated evolutions. */
   readonly world?: Pick<WorldCatalog, 'zonesById'>;
+  /** Test-only/M2 prompt definitions for contextual tutorial callouts. */
+  readonly tutorial?: TutorialPromptCatalog;
 }
