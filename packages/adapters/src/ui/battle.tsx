@@ -13,6 +13,7 @@ import type {
   GameContent,
 } from '@pokeworld/core';
 import { experienceForLevel } from '@pokeworld/core';
+import { selectDialogueSettings } from '@pokeworld/application';
 import type {
   AppCommand,
   AppState,
@@ -454,7 +455,7 @@ function BattleSession({
   );
   const sceneStateRef = useRef<BattleSceneState | null>(null);
 
-  const settings = state.deviceSettings.dialogue;
+  const settings = selectDialogueSettings(state);
   const paused = state.messageLog.open;
   const instant = settings.reducedMotion || settings.textSpeed === 'instant';
   // Result lines are post-battle narration: the battle closes after its own

@@ -636,14 +636,28 @@ describe('IDB SaveService export, import, and device settings', () => {
     const { service } = createFixture();
     const defaults = await service.readDeviceSettings();
     expect(defaults).toEqual({
-      schemaVersion: 1,
+      schemaVersion: 2,
       audio: { music: 0.7, sfx: 0.8, cries: 0.7, muted: false },
-      dialogue: { textSpeed: 'normal', autoAdvance: 'off', reducedMotion: false },
+      dialogue: { textSpeed: 'normal', autoAdvance: 'off' },
+      accessibility: {
+        textScale: 100,
+        reducedMotion: false,
+        strongerHints: false,
+      },
+      tutorials: { enabled: true, dismissed: [] },
+      battle: { style: 'shift' },
     });
     await service.writeDeviceSettings({
-      schemaVersion: 1,
+      schemaVersion: 2,
       audio: { music: 0.25, sfx: 0.5, cries: 0.75, muted: true },
-      dialogue: { textSpeed: 'fast', autoAdvance: 'slow', reducedMotion: true },
+      dialogue: { textSpeed: 'fast', autoAdvance: 'slow' },
+      accessibility: {
+        textScale: 150,
+        reducedMotion: true,
+        strongerHints: true,
+      },
+      tutorials: { enabled: false, dismissed: ['first-battle'] },
+      battle: { style: 'set' },
     });
     const stored = await service.readDeviceSettings();
     expect(stored.audio).toEqual({
@@ -652,6 +666,16 @@ describe('IDB SaveService export, import, and device settings', () => {
       cries: 0.75,
       muted: true,
     });
+    expect(stored.accessibility).toEqual({
+      textScale: 150,
+      reducedMotion: true,
+      strongerHints: true,
+    });
+    expect(stored.tutorials).toEqual({
+      enabled: false,
+      dismissed: ['first-battle'],
+    });
+    expect(stored.battle).toEqual({ style: 'set' });
     await service.writeSnapshot('slot-1', makePending('Player'));
     await service.deleteSlot('slot-1');
     expect((await service.readDeviceSettings()).audio.muted).toBe(true);

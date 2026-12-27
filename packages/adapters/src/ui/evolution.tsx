@@ -5,6 +5,7 @@ import {
   type ReactElement,
 } from 'react';
 import type { EvolutionOffer } from '@pokeworld/core';
+import { selectDialogueSettings } from '@pokeworld/application';
 import type {
   AppCommand,
   AppState,
@@ -215,7 +216,7 @@ function EvolutionScene({
   const rootRef = useRef<HTMLElement>(null);
   const dispatchRef = useRef(dispatch);
   dispatchRef.current = dispatch;
-  const settings = state.deviceSettings.dialogue;
+  const settings = selectDialogueSettings(state);
   const reduced = settings.reducedMotion;
   const instant = reduced || settings.textSpeed === 'instant';
   const caption =

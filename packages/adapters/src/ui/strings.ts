@@ -1,5 +1,9 @@
-import type { AppMessageCode } from '@pokeworld/application';
-import { SAVE_PIN_LIMIT } from '@pokeworld/core';
+import type {
+  AppMessageCode,
+  DialogueAutoAdvance,
+  DialogueTextSpeed,
+} from '@pokeworld/application';
+import { SAVE_PIN_LIMIT, type BattleStyle } from '@pokeworld/core';
 
 export function formatCount(value: number): string {
   return value.toLocaleString('en-US');
@@ -428,14 +432,48 @@ export const UI_STRINGS = {
     },
     settings: {
       heading: 'Settings',
+      controlsHeading: 'Controls',
+      controlsNote:
+        'Custom key bindings are not available yet. The fixed keyboard and browser controls always work: WASD or the arrow keys to move, E to interact, Enter or Space to confirm, and Esc to go back.',
       audioHeading: 'Audio',
       music: 'Music',
       sfx: 'SFX',
       cries: 'Pokémon Cries',
       mute: 'Mute all audio',
+      accessibilityHeading: 'Accessibility',
+      textScale: 'Text scale',
+      textScaleNote: 'UI text size applied across the interface.',
+      textSpeed: 'Text speed',
+      textSpeeds: {
+        slow: 'Slow',
+        normal: 'Normal',
+        fast: 'Fast',
+        instant: 'Instant',
+      } as Readonly<Record<DialogueTextSpeed, string>>,
+      autoAdvance: 'Auto-advance',
+      autoAdvances: {
+        off: 'Off',
+        slow: 'Slow',
+        normal: 'Normal',
+        fast: 'Fast',
+      } as Readonly<Record<DialogueAutoAdvance, string>>,
+      reducedMotion: 'Reduced motion',
+      strongerHints: 'Stronger hints',
+      tutorialPrompts: 'Show tutorial prompts',
+      resetTutorials: 'Reset tutorials',
+      battleHeading: 'Battle',
+      battleStyle: 'Battle style',
+      battleStyles: {
+        shift: 'Shift',
+        set: 'Set',
+      } as Readonly<Record<BattleStyle, string>>,
+      battleStyleNote:
+        'Shift offers to switch after an opponent faints; Set never does.',
+      offlineHeading: 'Offline',
+      offlineNote:
+        'Offline download and cache controls will appear here once offline play is available.',
       value: (percent: number) => `${percent}%`,
-      note:
-        'Audio settings are stored on this device and apply to every save.',
+      note: 'Settings are stored on this device and apply to every save.',
     },
     future: {
       heading: 'Not available yet',

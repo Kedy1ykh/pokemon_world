@@ -9,6 +9,7 @@ import {
   type BattleContent,
   type BattleInit,
   type BattleKind,
+  type BattleStyle,
   type GameContent,
   type GymRecord,
   type PokemonGender,
@@ -33,6 +34,8 @@ export interface BuildWildBattleInitOptions {
   readonly content: BattleContent;
   /** `unique` battles keep Run available; trainer battles are not built here. */
   readonly kind?: BattleKind;
+  /** Device battle style; Shift is the accepted default. */
+  readonly style?: BattleStyle;
 }
 
 function pickAbility(
@@ -141,7 +144,7 @@ export function buildWildBattleInit(
   return {
     battleId,
     kind: options.kind ?? 'wild',
-    style: 'shift',
+    style: options.style ?? 'shift',
     player: { party: player, activeIndex },
     opponent: { party: [opponent], activeIndex: 0 },
     ai: { tier: 'wild' },
@@ -154,6 +157,8 @@ export interface BuildTrainerBattleInitOptions {
   readonly gym: GymRecord;
   readonly game: GameContent;
   readonly content: BattleContent;
+  /** Device battle style; Shift is the accepted default. */
+  readonly style?: BattleStyle;
 }
 
 /**
@@ -200,7 +205,7 @@ export function buildTrainerBattleInit(
   return {
     battleId,
     kind: 'trainer',
-    style: 'shift',
+    style: options.style ?? 'shift',
     player: { party: player, activeIndex },
     opponent: {
       trainerName: gym.leader.trainerName,

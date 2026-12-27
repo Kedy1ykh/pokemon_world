@@ -275,6 +275,20 @@ async function winBattle(controller: AppController): Promise<void> {
 }
 
 describe('wild encounter orchestration', () => {
+  it('starts the battle with the device Shift/Set battle style', async () => {
+    const h = await createBattleHarness();
+    expect(
+      h.controller.store.getState().deviceSettings.battle.style,
+    ).toBe('shift');
+    h.controller.dispatch({
+      type: 'settings.setBattle',
+      patch: { style: 'set' },
+    });
+    await startBattle(h.controller);
+    expect(h.controller.store.getState().battle!.state.style).toBe('set');
+    h.controller.dispose();
+  });
+
   it('starts from a visible spawn, blocks pause, wins, removes the spawn, and restores the same overworld position', async () => {
     const h = await createBattleHarness();
     const before = h.controller.store.getState();

@@ -10,6 +10,7 @@ import type {
   DialogueTextSpeed,
 } from '@pokeworld/application';
 import { useFocusTrap } from './focus';
+import { selectDialogueSettings } from '@pokeworld/application';
 import { UI_STRINGS } from './strings';
 
 const TEXT_SPEED_MS: Readonly<Record<DialogueTextSpeed, number>> = {
@@ -60,7 +61,7 @@ export function SystemBox({
   advanceRef.current = onAdvance;
   const escapeRef = useRef(onEscape);
   escapeRef.current = onEscape;
-  const settings = state.deviceSettings.dialogue;
+  const settings = selectDialogueSettings(state);
   const instant = settings.reducedMotion || settings.textSpeed === 'instant';
   const text = lines[index] ?? '';
   const lineKey = `${kind}:${index}:${text}`;

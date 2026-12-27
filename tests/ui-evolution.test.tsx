@@ -110,6 +110,9 @@ function appState(
       dialogue: {
         textSpeed: 'instant',
         autoAdvance: 'off',
+      },
+      accessibility: {
+        ...base.deviceSettings.accessibility,
         reducedMotion,
       },
     },
@@ -345,6 +348,9 @@ describe('post-battle GBA system box', () => {
         dialogue: {
           textSpeed: 'instant',
           autoAdvance: 'off',
+        },
+        accessibility: {
+          ...base.deviceSettings.accessibility,
           reducedMotion: false,
         },
       },

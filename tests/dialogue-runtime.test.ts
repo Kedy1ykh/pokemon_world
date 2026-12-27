@@ -186,8 +186,8 @@ describe('dialogue device settings', () => {
     expect(defaults.dialogue).toEqual({
       textSpeed: 'normal',
       autoAdvance: 'off',
-      reducedMotion: false,
     });
+    expect(defaults.accessibility.reducedMotion).toBe(false);
     expect(normalizeDeviceSettings(defaults)).toEqual(defaults);
 
     const legacy = normalizeDeviceSettings({
@@ -195,19 +195,17 @@ describe('dialogue device settings', () => {
       audio: { music: 0.7, sfx: 0.8, cries: 0.7, muted: false },
     });
     expect(legacy.dialogue).toEqual(defaults.dialogue);
+    expect(legacy.accessibility).toEqual(defaults.accessibility);
 
     const chosen = normalizeDeviceSettings({
       ...defaults,
-      dialogue: {
-        textSpeed: 'fast',
-        autoAdvance: 'normal',
-        reducedMotion: true,
-      },
+      dialogue: { textSpeed: 'fast', autoAdvance: 'normal' },
+      accessibility: { ...defaults.accessibility, reducedMotion: true },
     });
     expect(chosen.dialogue).toEqual({
       textSpeed: 'fast',
       autoAdvance: 'normal',
-      reducedMotion: true,
     });
+    expect(chosen.accessibility.reducedMotion).toBe(true);
   });
 });

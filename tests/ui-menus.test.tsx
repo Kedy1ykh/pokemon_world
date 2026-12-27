@@ -764,6 +764,186 @@ describe('Storage screen', () => {
 });
 
 describe('Settings screen', () => {
+  it('offers Controls, Audio, Accessibility, Battle, and Offline sections with the accepted defaults', async () => {
+    await renderMenuApp({ seed: false });
+    const settingsButton = screen.getByRole('button', { name: 'Settings' });
+    expect(settingsButton).toBeTruthy();
+    fireEvent.click(settingsButton);
+    const dialog = await screen.findByRole('dialog', { name: 'Settings' });
+    for (const heading of [
+      'Controls',
+      'Audio',
+      'Accessibility',
+      'Battle',
+      'Offline',
+    ]) {
+      expect(within(dialog).getByRole('heading', { name: heading })).toBeTruthy();
+    }
+    expect(
+      (within(dialog).getByLabelText('Text scale') as HTMLSelectElement).value,
+    ).toBe('100');
+    expect(
+      (within(dialog).getByLabelText('Text speed') as HTMLSelectElement).value,
+    ).toBe('normal');
+    expect(
+      (within(dialog).getByLabelText('Auto-advance') as HTMLSelectElement)
+        .value,
+    ).toBe('off');
+    expect(
+      (within(dialog).getByLabelText('Reduced motion') as HTMLInputElement)
+        .checked,
+    ).toBe(false);
+    expect(
+      (within(dialog).getByLabelText('Stronger hints') as HTMLInputElement)
+        .checked,
+    ).toBe(false);
+    expect(
+      (
+        within(dialog).getByLabelText(
+          'Show tutorial prompts',
+        ) as HTMLInputElement
+      ).checked,
+    ).toBe(true);
+    expect(
+      (within(dialog).getByLabelText('Battle style') as HTMLSelectElement)
+        .value,
+    ).toBe('shift');
+    expect(
+      Array.from(
+        (within(dialog).getByLabelText('Text scale') as HTMLSelectElement)
+          .options,
+      ).map((option) => option.textContent),
+    ).toEqual(['100%', '125%', '150%', '200%']);
+    expect(
+      Array.from(
+        (within(dialog).getByLabelText('Battle style') as HTMLSelectElement)
+          .options,
+      ).map((option) => option.textContent),
+    ).toEqual(['Shift', 'Set']);
+    expect(within(dialog).queryByText(/difficulty/i)).toBeNull();
+    expect(within(dialog).queryByText(/language/i)).toBeNull();
+    expect(
+      dialog.querySelector('[data-settings-section="controls"]'),
+    ).not.toBeNull();
+    expect(
+      dialog.querySelector('[data-settings-slot="offline"]'),
+    ).not.toBeNull();
+  });
+
+  it('keeps every essential Settings control present and operable at 200% text scale', async () => {
+    const harness = await renderMenuApp({ seed: false });
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Settings' });
+    fireEvent.change(within(dialog).getByLabelText('Text scale'), {
+      target: { value: '200' },
+    });
+    await waitFor(() =>
+      expect(document.documentElement.style.fontSize).toBe('200%'),
+    );
+    expect(
+      harness.container
+        .querySelector('.pw-app')
+        ?.getAttribute('data-text-scale'),
+    ).toBe('200');
+    for (const heading of [
+      'Controls',
+      'Audio',
+      'Accessibility',
+      'Battle',
+      'Offline',
+    ]) {
+      expect(within(dialog).getByRole('heading', { name: heading })).toBeTruthy();
+    }
+    const battleStyle = within(dialog).getByLabelText(
+      'Battle style',
+    ) as HTMLSelectElement;
+    fireEvent.change(battleStyle, { target: { value: 'set' } });
+    await waitFor(() =>
+      expect(
+        harness.controller.store.getState().deviceSettings.battle.style,
+      ).toBe('set'),
+    );
+    fireEvent.click(
+      within(dialog).getByRole('button', { name: 'Reset tutorials' }),
+    );
+    expect(
+      (within(dialog).getByLabelText('Text scale') as HTMLSelectElement).value,
+    ).toBe('200');
+  });
+
+  it('applies text scaling across the UI and persists accessibility, tutorial, and battle changes from the pause hub', async () => {
+    const harness = await renderMenuApp();
+    const saveBefore = JSON.stringify(harness.controller.store.getState().save);
+    const dialog = await openScreen('Settings', 'Settings');
+    const textScale = within(dialog).getByLabelText(
+      'Text scale',
+    ) as HTMLSelectElement;
+    fireEvent.change(textScale, { target: { value: '150' } });
+    await waitFor(() =>
+      expect(
+        harness.controller.store.getState().deviceSettings.accessibility
+          .textScale,
+      ).toBe(150),
+    );
+    const app = harness.container.querySelector('.pw-app');
+    expect(app?.getAttribute('data-text-scale')).toBe('150');
+    expect(document.documentElement.style.fontSize).toBe('150%');
+
+    fireEvent.change(within(dialog).getByLabelText('Text speed'), {
+      target: { value: 'fast' },
+    });
+    fireEvent.change(within(dialog).getByLabelText('Auto-advance'), {
+      target: { value: 'normal' },
+    });
+    fireEvent.click(within(dialog).getByLabelText('Reduced motion'));
+    fireEvent.click(within(dialog).getByLabelText('Stronger hints'));
+    fireEvent.change(within(dialog).getByLabelText('Battle style'), {
+      target: { value: 'set' },
+    });
+    harness.controller.dispatch({
+      type: 'settings.setTutorials',
+      patch: { dismissed: ['first-catch'] },
+    });
+    const tutorials = within(dialog).getByLabelText(
+      'Show tutorial prompts',
+    ) as HTMLInputElement;
+    fireEvent.click(tutorials);
+    expect(tutorials.checked).toBe(false);
+    fireEvent.click(
+      within(dialog).getByRole('button', { name: 'Reset tutorials' }),
+    );
+
+    await waitFor(() => {
+      const settings = harness.controller.store.getState().deviceSettings;
+      expect(settings).toMatchObject({
+        dialogue: { textSpeed: 'fast', autoAdvance: 'normal' },
+        accessibility: {
+          textScale: 150,
+          reducedMotion: true,
+          strongerHints: true,
+        },
+        tutorials: { enabled: true, dismissed: [] },
+        battle: { style: 'set' },
+      });
+    });
+    await waitFor(async () => {
+      const stored = await harness.memory.service.readDeviceSettings();
+      expect(stored).toMatchObject({
+        dialogue: { textSpeed: 'fast', autoAdvance: 'normal' },
+        accessibility: {
+          textScale: 150,
+          reducedMotion: true,
+          strongerHints: true,
+        },
+        tutorials: { enabled: true, dismissed: [] },
+        battle: { style: 'set' },
+      });
+    });
+    expect(JSON.stringify(harness.controller.store.getState().save)).toBe(
+      saveBefore,
+    );
+  });
+
   it('shows the accepted audio defaults, consumes the audio port, and persists device settings', async () => {
     const harness = await renderMenuApp({ seed: false });
     const settingsButton = screen.getByRole('button', { name: 'Settings' });

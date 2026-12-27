@@ -24,7 +24,13 @@ import type {
 } from '@pokeworld/core';
 import type { AudioMixPatch } from '../audio';
 import type { AutosaveTrigger } from '../autosave';
-import type { DeviceSettings } from '../device-settings';
+import type {
+  AccessibilitySettings,
+  BattleSettings,
+  DeviceSettings,
+  DialogueSettings,
+  TutorialSettings,
+} from '../device-settings';
 import type {
   SaveImportInspection,
   SaveReadResult,
@@ -178,6 +184,19 @@ export type AppCommand =
     }
   /** Change the device-level audio mix and persist it outside the save. */
   | { readonly type: 'settings.setAudio'; readonly patch: AudioMixPatch }
+  /** Change dialogue speed/auto-advance; device-level, never saved. */
+  | { readonly type: 'settings.setDialogue'; readonly patch: Partial<DialogueSettings> }
+  /** Change text scale, motion, or hint preferences; device-level. */
+  | {
+      readonly type: 'settings.setAccessibility';
+      readonly patch: Partial<AccessibilitySettings>;
+    }
+  /** Toggle tutorial prompts or record an individual dismissal. */
+  | { readonly type: 'settings.setTutorials'; readonly patch: Partial<TutorialSettings> }
+  /** Re-enable tutorial prompts and clear every individual dismissal. */
+  | { readonly type: 'settings.resetTutorials' }
+  /** Change the Shift/Set battle style; device-level. */
+  | { readonly type: 'settings.setBattle'; readonly patch: Partial<BattleSettings> }
   /** Leave the pause hub for the title, optionally saving first. */
   | { readonly type: 'title.exit'; readonly save: boolean }
   /** Shop Buy/Sell confirmation; the pure handler keeps money and Bag atomic. */

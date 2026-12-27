@@ -3,10 +3,9 @@ import {
   messageLogSpeakerLabel,
   type MessageLogEntry,
 } from '@pokeworld/core';
-import {
-  DIALOGUE_AUTO_ADVANCE,
-  DIALOGUE_TEXT_SPEEDS,
-  type DialogueSettings,
+import type {
+  DialogueAutoAdvance,
+  DialogueTextSpeed,
 } from '../device-settings';
 import type { AppState } from '../state/app-state';
 import type { MessageLogRuntimeState } from '../state/dialogue';
@@ -96,17 +95,26 @@ export function selectMessageLogState(
   return state.messageLog;
 }
 
-export function selectDialogueSettings(state: AppState): DialogueSettings {
-  return state.deviceSettings.dialogue;
+export interface DialoguePresentationSettings {
+  readonly textSpeed: DialogueTextSpeed;
+  readonly autoAdvance: DialogueAutoAdvance;
+  readonly reducedMotion: boolean;
+}
+
+/** The presentation values every dialogue-like surface reads. */
+export function selectDialogueSettings(
+  state: AppState,
+): DialoguePresentationSettings {
+  return {
+    textSpeed: state.deviceSettings.dialogue.textSpeed,
+    autoAdvance: state.deviceSettings.dialogue.autoAdvance,
+    reducedMotion: state.deviceSettings.accessibility.reducedMotion,
+  };
 }
 
 export function selectDialogueClock(
-  settings: DialogueSettings,
-): {
-  readonly textSpeed: (typeof DIALOGUE_TEXT_SPEEDS)[number];
-  readonly autoAdvance: (typeof DIALOGUE_AUTO_ADVANCE)[number];
-  readonly reducedMotion: boolean;
-} {
+  settings: DialoguePresentationSettings,
+): DialoguePresentationSettings {
   return {
     textSpeed: settings.textSpeed,
     autoAdvance: settings.autoAdvance,
