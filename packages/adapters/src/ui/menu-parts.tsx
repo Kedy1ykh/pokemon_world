@@ -1,5 +1,9 @@
-import type { ReactElement } from 'react';
-import type { MenuCatalog, MenuMonView } from '@pokeworld/application';
+import { useId, useState, type ReactElement } from 'react';
+import type {
+  AppCommand,
+  MenuCatalog,
+  MenuMonView,
+} from '@pokeworld/application';
 import { UI_STRINGS } from './strings';
 
 function statusLabel(view: MenuMonView): string {
@@ -175,5 +179,152 @@ export function ConfirmItemUse({
         {strings.cancel}
       </button>
     </div>
+  );
+}
+
+/**
+ * Shared rename form for Pokémon nicknames and Storage box names. Submission
+ * is a normal form so Enter and the Save button both work keyboard-only.
+ */
+export function RenameForm({
+  heading,
+  label,
+  initialName,
+  placeholder,
+  hint,
+  saveLabel,
+  onSave,
+  onCancel,
+}: {
+  readonly heading: string;
+  readonly label: string;
+  readonly initialName: string;
+  readonly placeholder?: string;
+  readonly hint: string;
+  readonly saveLabel: string;
+  readonly onSave: (name: string) => void;
+  readonly onCancel: () => void;
+}): ReactElement {
+  const inputId = useId();
+  const hintId = useId();
+  const [name, setName] = useState(initialName);
+  return (
+    <form
+      className="pw-tray pw-rename"
+      aria-label={heading}
+      onSubmit={(event) => {
+        event.preventDefault();
+        onSave(name);
+      }}
+    >
+      <h3>{heading}</h3>
+      <label htmlFor={inputId}>{label}</label>
+      <input
+        id={inputId}
+        type="text"
+        value={name}
+        autoFocus
+        placeholder={placeholder}
+        aria-describedby={hintId}
+        onChange={(event) => setName(event.currentTarget.value)}
+      />
+      <p id={hintId} className="pw-hint">
+        {hint}
+      </p>
+      <button type="submit" className="pw-primary">
+        {saveLabel}
+      </button>
+      <button type="button" onClick={onCancel}>
+        {UI_STRINGS.cancel}
+      </button>
+    </form>
+  );
+}
+
+/** Shared release confirmation: a plain alertdialog with keyboard actions. */
+export function ReleaseConfirm({
+  heading,
+  warning,
+  confirmLabel,
+  onConfirm,
+  onCancel,
+}: {
+  readonly heading: string;
+  readonly warning: string;
+  readonly confirmLabel: string;
+  readonly onConfirm: () => void;
+  readonly onCancel: () => void;
+}): ReactElement {
+  return (
+    <div className="pw-tray" role="alertdialog" aria-label={heading}>
+      <h3>{heading}</h3>
+      <p className="pw-hint">{warning}</p>
+      <button type="button" className="pw-danger" onClick={onConfirm}>
+        {confirmLabel}
+      </button>
+      <button type="button" autoFocus onClick={onCancel}>
+        {UI_STRINGS.cancel}
+      </button>
+    </div>
+  );
+}
+
+/** The Party/Storage rename tray, wired to the shared rename command. */
+export function MonRenameTray({
+  view,
+  dispatch,
+  onClose,
+}: {
+  readonly view: Pick<
+    MenuMonView,
+    'instanceId' | 'name' | 'nickname' | 'speciesName'
+  >;
+  readonly dispatch: (command: AppCommand) => void;
+  readonly onClose: () => void;
+}): ReactElement {
+  const strings = UI_STRINGS.menus.party;
+  return (
+    <RenameForm
+      heading={strings.renameHeading(view.name)}
+      label={strings.nicknameLabel(view.name)}
+      initialName={view.nickname ?? ''}
+      placeholder={view.speciesName}
+      hint={strings.nicknameHint}
+      saveLabel={strings.saveName}
+      onSave={(name) => {
+        dispatch({
+          type: 'pokemon.rename',
+          instanceId: view.instanceId,
+          name,
+        });
+        onClose();
+      }}
+      onCancel={onClose}
+    />
+  );
+}
+
+/** The Party/Storage release confirmation, wired to the shared release command. */
+export function MonReleaseTray({
+  view,
+  dispatch,
+  onClose,
+}: {
+  readonly view: Pick<MenuMonView, 'instanceId' | 'name'>;
+  readonly dispatch: (command: AppCommand) => void;
+  readonly onClose: () => void;
+}): ReactElement {
+  const strings = UI_STRINGS.menus.party;
+  return (
+    <ReleaseConfirm
+      heading={strings.releaseHeading(view.name)}
+      warning={strings.releaseWarning}
+      confirmLabel={strings.releaseConfirm}
+      onConfirm={() => {
+        dispatch({ type: 'pokemon.release', instanceId: view.instanceId });
+        onClose();
+      }}
+      onCancel={onClose}
+    />
   );
 }

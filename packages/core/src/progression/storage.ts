@@ -1,4 +1,5 @@
 import { replaceSaveBody } from '../save/mutate';
+import { validateNickname, validatePlayerName } from '../save/naming';
 import {
   PARTY_LIMIT,
   type StorageBox,
@@ -18,7 +19,8 @@ export type StorageFailure =
   | 'box-not-found'
   | 'box-id-exists'
   | 'invalid-index'
-  | 'unique-cannot-release';
+  | 'unique-cannot-release'
+  | 'invalid-name';
 
 export type StorageResult =
   | { readonly ok: true; readonly snapshot: SaveSnapshot }
@@ -336,6 +338,61 @@ export function replaceInstance(
 }
 
 /**
+ * A Legendary/Mythical instance, or the descendant survivor that owns its
+ * unique-slot ledger chain, is protected from release.
+ */
+export function isUniqueOwnedInstance(
+  snapshot: SaveSnapshot,
+  instance: PokemonInstance,
+  facts: SaveContentFacts,
+): boolean {
+  return (
+    facts.uniqueSpeciesIds.includes(instance.speciesId) ||
+    snapshot.uniqueSlots.some(
+      (slot) =>
+        slot.state === 'acquired' && slot.ownerInstanceId === instance.id,
+    )
+  );
+}
+
+/**
+ * Rename one owned instance from Party or Storage. A blank nickname clears it
+ * and restores the species name; the shared display-name rules apply.
+ */
+export function renameInstance(
+  snapshot: SaveSnapshot,
+  instanceId: string,
+  rawName: string,
+): StorageResult {
+  const instance = findInstance(snapshot, instanceId);
+  if (instance === null) return { ok: false, reason: 'instance-not-found' };
+  const validation = validateNickname(rawName);
+  if (!validation.ok) return { ok: false, reason: 'invalid-name' };
+  return replaceInstance(snapshot, {
+    ...instance,
+    nickname: validation.value,
+  });
+}
+
+/** Rename one Storage box; the shared display-name rules apply. */
+export function renameStorageBox(
+  snapshot: SaveSnapshot,
+  boxId: string,
+  rawName: string,
+): StorageResult {
+  const validation = validatePlayerName(rawName);
+  if (!validation.ok) return { ok: false, reason: 'invalid-name' };
+  const boxes = cloneBoxes(snapshot.boxes.boxes);
+  const box = boxes.find((entry) => entry.id === boxId);
+  if (box === undefined) return { ok: false, reason: 'box-not-found' };
+  box.name = validation.value;
+  return {
+    ok: true,
+    snapshot: updateSnapshot(snapshot, { boxes: { boxes } }),
+  };
+}
+
+/**
  * Release is allowed only for non-unique species that own no unique slot. A
  * Legendary/Mythical instance, or the descendant survivor that owns its
  * ledger chain, can never be released.
@@ -348,13 +405,7 @@ export function releaseInstance(
   const location = findInstanceLocation(snapshot, instanceId);
   if (location === null) return { ok: false, reason: 'instance-not-found' };
   const instance = findInstance(snapshot, instanceId)!;
-  if (
-    facts.uniqueSpeciesIds.includes(instance.speciesId) ||
-    snapshot.uniqueSlots.some(
-      (slot) =>
-        slot.state === 'acquired' && slot.ownerInstanceId === instanceId,
-    )
-  ) {
+  if (isUniqueOwnedInstance(snapshot, instance, facts)) {
     return { ok: false, reason: 'unique-cannot-release' };
   }
   if (location.area === 'party') {

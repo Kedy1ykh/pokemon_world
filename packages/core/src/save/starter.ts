@@ -26,7 +26,7 @@ import {
   type PokemonMoveSlot,
   type SaveContentFacts,
 } from './records';
-import { validateStarterNickname } from './naming';
+import { validateNickname } from './naming';
 import { computeSaveChecksum } from './checksum';
 import { replaceSaveBody } from './mutate';
 import {
@@ -275,7 +275,7 @@ export function createStarterInstance(
     );
   }
   if (init.nickname !== null) {
-    const validation = validateStarterNickname(init.nickname);
+    const validation = validateNickname(init.nickname);
     if (!validation.ok || validation.value === null) {
       throw new Error('The starter nickname is not valid.');
     }

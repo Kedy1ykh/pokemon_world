@@ -596,6 +596,7 @@ export {
   type MenuBlockReason,
   type MenuFormChangeView,
   type MenuMonView,
+  type MenuMonReleaseBlock,
   type MenuMoveView,
   type MoveLearnSource,
   type MoveLearnTargetBlock,
@@ -606,5 +607,7 @@ export {
   type PauseEntryId,
   type SaveScreenView,
   type StorageBoxView,
+  type StorageBoxTargetView,
+  type StorageMonView,
   type StorageView,
 } from './selectors/menus';

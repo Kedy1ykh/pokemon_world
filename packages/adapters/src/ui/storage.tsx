@@ -1,9 +1,20 @@
-import type { ReactElement } from 'react';
+import { useState, type ReactElement } from 'react';
 import { selectStorageView } from '@pokeworld/application';
 import { MenuFrame } from './menu-frame';
-import { MonSummary } from './menu-parts';
-import { UI_STRINGS } from './strings';
+import {
+  MonReleaseTray,
+  MonRenameTray,
+  MonSummary,
+  RenameForm,
+} from './menu-parts';
+import { UI_STRINGS, messageText } from './strings';
 import type { MenuScreenProps } from './types';
+
+type StorageTray =
+  | { readonly kind: 'renameMon'; readonly instanceId: string }
+  | { readonly kind: 'renameBox'; readonly boxId: string }
+  | { readonly kind: 'release'; readonly instanceId: string }
+  | null;
 
 export function StorageScreen({
   state,
@@ -12,7 +23,11 @@ export function StorageScreen({
   menu,
 }: MenuScreenProps): ReactElement {
   const strings = UI_STRINGS.menus.storage;
-  const view = selectStorageView(state, game, menu);
+  const monStrings = UI_STRINGS.menus.party;
+  const [query, setQuery] = useState('');
+  const [tray, setTray] = useState<StorageTray>(null);
+  const view = selectStorageView(state, game, menu, query);
+  const searching = view !== null && view.query.length > 0;
   return (
     <MenuFrame
       screen="storage"
@@ -55,6 +70,38 @@ export function StorageScreen({
           </section>
           <section className="pw-storage-boxes">
             <h2>{strings.boxes}</h2>
+            <div className="pw-storage-search">
+              <label htmlFor="pw-storage-search">{strings.searchLabel}</label>
+              <input
+                id="pw-storage-search"
+                type="search"
+                value={query}
+                placeholder={strings.searchPlaceholder}
+                onChange={(event) => {
+                  setQuery(event.currentTarget.value);
+                  setTray(null);
+                }}
+              />
+              {query.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setQuery('');
+                    setTray(null);
+                  }}
+                >
+                  {strings.searchClear}
+                </button>
+              )}
+            </div>
+            {searching && (
+              <p className="pw-hint" role="status">
+                {strings.searchResults(
+                  view.visibleInstances,
+                  view.totalInstances,
+                )}
+              </p>
+            )}
             <button
               type="button"
               onClick={() => dispatch({ type: 'storage.createBox' })}
@@ -62,7 +109,9 @@ export function StorageScreen({
               {strings.newBox}
             </button>
             {view.boxes.length === 0 ? (
-              <p className="pw-hint">{strings.noBoxes}</p>
+              <p className="pw-hint">
+                {searching ? strings.noMatches(view.query) : strings.noBoxes}
+              </p>
             ) : (
               view.boxes.map((box) => (
                 <section
@@ -71,11 +120,39 @@ export function StorageScreen({
                   data-box-id={box.id}
                 >
                   <h3>{box.name}</h3>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setTray({ kind: 'renameBox', boxId: box.id })
+                    }
+                  >
+                    {strings.renameBox}
+                  </button>
+                  {tray !== null &&
+                    tray.kind === 'renameBox' &&
+                    tray.boxId === box.id && (
+                      <RenameForm
+                        heading={strings.boxRenameHeading(box.name)}
+                        label={strings.boxNameLabel}
+                        initialName={box.name}
+                        hint={strings.boxNameHint}
+                        saveLabel={strings.saveName}
+                        onSave={(name) => {
+                          dispatch({
+                            type: 'storage.renameBox',
+                            boxId: box.id,
+                            name,
+                          });
+                          setTray(null);
+                        }}
+                        onCancel={() => setTray(null)}
+                      />
+                    )}
                   {box.instances.length === 0 ? (
                     <p className="pw-hint">{strings.emptyBox}</p>
                   ) : (
                     <ul>
-                      {box.instances.map((mon, index) => (
+                      {box.instances.map((mon) => (
                         <li
                           key={mon.instanceId}
                           data-instance-id={mon.instanceId}
@@ -116,7 +193,7 @@ export function StorageScreen({
                                 {strings.partyFull}
                               </p>
                             )}
-                            {index > 0 && (
+                            {mon.index > 0 && (
                               <button
                                 type="button"
                                 onClick={() =>
@@ -124,14 +201,14 @@ export function StorageScreen({
                                     type: 'storage.move',
                                     instanceId: mon.instanceId,
                                     toBoxId: box.id,
-                                    toIndex: index - 1,
+                                    toIndex: mon.index - 1,
                                   })
                                 }
                               >
                                 {strings.moveUp}
                               </button>
                             )}
-                            {index < box.instances.length - 1 && (
+                            {mon.index < box.size - 1 && (
                               <button
                                 type="button"
                                 onClick={() =>
@@ -139,14 +216,14 @@ export function StorageScreen({
                                     type: 'storage.move',
                                     instanceId: mon.instanceId,
                                     toBoxId: box.id,
-                                    toIndex: index + 1,
+                                    toIndex: mon.index + 1,
                                   })
                                 }
                               >
                                 {strings.moveDown}
                               </button>
                             )}
-                            {view.boxes
+                            {view.moveTargets
                               .filter((candidate) => candidate.id !== box.id)
                               .map((candidate) => (
                                 <button
@@ -163,7 +240,61 @@ export function StorageScreen({
                                   {strings.moveTo(candidate.name)}
                                 </button>
                               ))}
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setTray({
+                                  kind: 'renameMon',
+                                  instanceId: mon.instanceId,
+                                })
+                              }
+                            >
+                              {monStrings.rename}
+                            </button>
+                            <button
+                              type="button"
+                              disabled={!mon.canRelease}
+                              aria-describedby={
+                                mon.canRelease
+                                  ? undefined
+                                  : `pw-release-${mon.instanceId}-reason`
+                              }
+                              onClick={() =>
+                                setTray({
+                                  kind: 'release',
+                                  instanceId: mon.instanceId,
+                                })
+                              }
+                            >
+                              {monStrings.release}
+                            </button>
+                            {!mon.canRelease && (
+                              <p
+                                id={`pw-release-${mon.instanceId}-reason`}
+                                className="pw-hint"
+                              >
+                                {messageText('error.unique-release-refused')}
+                              </p>
+                            )}
                           </div>
+                          {tray !== null &&
+                            tray.kind === 'renameMon' &&
+                            tray.instanceId === mon.instanceId && (
+                              <MonRenameTray
+                                view={mon}
+                                dispatch={dispatch}
+                                onClose={() => setTray(null)}
+                              />
+                            )}
+                          {tray !== null &&
+                            tray.kind === 'release' &&
+                            tray.instanceId === mon.instanceId && (
+                              <MonReleaseTray
+                                view={mon}
+                                dispatch={dispatch}
+                                onClose={() => setTray(null)}
+                              />
+                            )}
                         </li>
                       ))}
                     </ul>

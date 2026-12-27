@@ -6,6 +6,7 @@ import {
   fieldItemEffect,
   formChangeOptions,
   hasFieldItemEffect,
+  isUniqueOwnedInstance,
   moveReminderMoveIds,
   type BagPocketId,
   type GameContent,
@@ -163,6 +164,8 @@ export interface MenuFormChangeView {
 export interface MenuMonView {
   readonly instanceId: string;
   readonly name: string;
+  /** The saved nickname, or null when the species name is shown. */
+  readonly nickname: string | null;
   readonly speciesName: string;
   readonly level: number;
   readonly types: readonly string[];
@@ -181,9 +184,14 @@ export interface MenuMonView {
   readonly spriteUrl: string | null;
   /** True when the level-100 Party/summary Evolve action is available. */
   readonly canEvolve?: boolean;
+  /** False for a Legendary/Mythical instance, which cannot be released. */
+  readonly canRelease: boolean;
+  readonly releaseBlockedReason: MenuMonReleaseBlock | null;
   /** Forms reachable from this mon with the owned form-change items. */
   readonly formChanges: readonly MenuFormChangeView[];
 }
+
+export type MenuMonReleaseBlock = 'unique';
 
 export interface PartyView {
   readonly slots: readonly MenuMonView[];
@@ -196,6 +204,7 @@ function monView(
   menu: MenuCatalog | undefined,
   ownedItemIds: readonly string[] = [],
   canEvolve = false,
+  releaseBlockedReason: MenuMonReleaseBlock | null = null,
 ): MenuMonView {
   const content = game.progression;
   const formChangeItems =
@@ -222,6 +231,7 @@ function monView(
       instance.nickname !== null && instance.nickname.length > 0
         ? instance.nickname
         : species?.name ?? form?.label ?? instance.speciesId,
+    nickname: instance.nickname,
     speciesName: species?.name ?? form?.label ?? instance.speciesId,
     level: instance.level,
     types: form?.types ?? [],
@@ -252,6 +262,8 @@ function monView(
     stats,
     spriteUrl: menu?.sprites[instance.formKey] ?? null,
     canEvolve,
+    canRelease: releaseBlockedReason === null,
+    releaseBlockedReason,
     formChanges: formChangeOptions(content, instance, formChangeItems).map(
       (option) => ({
         itemId: option.itemId,
@@ -286,6 +298,7 @@ export function selectPartyView(
     }).map((offer) => offer.instanceId),
   );
   const ownedItemIds = ownedBagItemIds(state.save);
+  const save = state.save;
   return {
     slots: instances.map((instance) =>
       monView(
@@ -294,6 +307,7 @@ export function selectPartyView(
         menu,
         ownedItemIds,
         evolvable.has(instance.id),
+        isUniqueOwnedInstance(save, instance, game.save) ? 'unique' : null,
       ),
     ),
     emptySlots: Math.max(0, PARTY_LIMIT - instances.length),
@@ -547,34 +561,95 @@ export function selectMoveReminderMoves(
 export interface StorageBoxView {
   readonly id: string;
   readonly name: string;
-  readonly instances: readonly MenuMonView[];
+  readonly instances: readonly StorageMonView[];
+  /** Total instance count in the saved box, before any search filter. */
+  readonly size: number;
+}
+
+/** One boxed Pokémon with its index in the saved box order. */
+export interface StorageMonView extends MenuMonView {
+  readonly index: number;
+}
+
+export interface StorageBoxTargetView {
+  readonly id: string;
+  readonly name: string;
 }
 
 export interface StorageView {
   readonly party: readonly MenuMonView[];
   readonly boxes: readonly StorageBoxView[];
+  /** Every box as a move destination, independent of the search filter. */
+  readonly moveTargets: readonly StorageBoxTargetView[];
   readonly partyFull: boolean;
+  readonly query: string;
+  readonly totalInstances: number;
+  readonly visibleInstances: number;
 }
 
 export function selectStorageView(
   state: AppState,
   game: GameContent | undefined,
   menu?: MenuCatalog,
+  rawQuery = '',
 ): StorageView | null {
   if (state.save === null || game === undefined) return null;
+  const save = state.save;
   const ownedItemIds = ownedBagItemIds(state.save);
-  return {
-    party: state.save.party.instances.map((instance) =>
-      monView(instance, game, menu, ownedItemIds),
-    ),
-    boxes: state.save.boxes.boxes.map((box) => ({
+  const query = rawQuery.trim().toLowerCase();
+  const boxes = state.save.boxes.boxes.map((box) => {
+    const instances = box.instances.map((instance, index) => ({
+      ...monView(
+        instance,
+        game,
+        menu,
+        ownedItemIds,
+        false,
+        isUniqueOwnedInstance(save, instance, game.save) ? 'unique' : null,
+      ),
+      index,
+    }));
+    return {
       id: box.id,
       name: box.name,
-      instances: box.instances.map((instance) =>
-        monView(instance, game, menu, ownedItemIds),
+      instances,
+      size: box.instances.length,
+    };
+  });
+  const allInstances = boxes.flatMap((box) => box.instances);
+  const matches =
+    query.length === 0
+      ? boxes
+      : boxes
+          .map((box) => ({
+            ...box,
+            instances: box.instances.filter(
+              (mon) =>
+                mon.name.toLowerCase().includes(query) ||
+                mon.speciesName.toLowerCase().includes(query),
+            ),
+          }))
+          .filter((box) => box.instances.length > 0);
+  return {
+    party: state.save.party.instances.map((instance) =>
+      monView(
+        instance,
+        game,
+        menu,
+        ownedItemIds,
+        false,
+        isUniqueOwnedInstance(save, instance, game.save) ? 'unique' : null,
       ),
-    })),
+    ),
+    boxes: matches,
+    moveTargets: boxes.map((box) => ({ id: box.id, name: box.name })),
     partyFull: state.save.party.instances.length >= PARTY_LIMIT,
+    query,
+    totalInstances: allInstances.length,
+    visibleInstances: matches.reduce(
+      (count, box) => count + box.instances.length,
+      0,
+    ),
   };
 }
 
