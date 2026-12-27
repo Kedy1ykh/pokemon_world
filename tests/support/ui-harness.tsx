@@ -6,6 +6,7 @@ import {
   type AppController,
   type DialogueCatalog,
   type MenuCatalog,
+  type PokedexCatalog,
   type QuestCatalog,
   type StarterHandoffConfig,
   type StarterCatalog,
@@ -50,6 +51,7 @@ export interface RenderUiOptions {
   /** Menu rules for the app state; tests that open pause menus pass this. */
   readonly game?: GameContent;
   readonly menu?: MenuCatalog;
+  readonly pokedex?: PokedexCatalog;
   /** The device audio port injected for Settings flows. */
   readonly audio?: AudioService;
   /** Controller world catalog; the App itself gets none unless requested. */
@@ -98,6 +100,7 @@ export async function renderUiApp(
       catalog={catalog}
       {...(options.game === undefined ? {} : { game: options.game })}
       {...(options.menu === undefined ? {} : { menu: options.menu })}
+      {...(options.pokedex === undefined ? {} : { pokedex: options.pokedex })}
       {...(options.renderWorld === undefined ? {} : { world: options.renderWorld })}
       {...(options.quests === undefined ? {} : { quests: options.quests })}
     />,

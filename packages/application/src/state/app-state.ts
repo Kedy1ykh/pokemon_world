@@ -1,5 +1,6 @@
 import {
   SAVE_SLOT_IDS,
+  type CompletionMarkId,
   type FieldAbilityId,
   type MapPlayerPosition,
   type RuntimeMapObject,
@@ -56,6 +57,7 @@ export const APP_SCREENS = [
   'confirm-delete',
   'overworld',
   'pause',
+  'pokedex',
   'party',
   'bag',
   'storage',
@@ -67,12 +69,15 @@ export const APP_SCREENS = [
   'message-log',
   'shop',
   'healing',
+  'credits',
+  'certificate',
 ] as const;
 export type AppScreen = (typeof APP_SCREENS)[number];
 
 /** Slice menu screens rendered as focus-trapped overlays above the world. */
 export const MENU_SCREENS = [
   'pause',
+  'pokedex',
   'party',
   'bag',
   'storage',
@@ -85,6 +90,8 @@ export const MENU_SCREENS = [
   'message-log',
   'shop',
   'healing',
+  'credits',
+  'certificate',
 ] as const;
 export type MenuScreen = (typeof MENU_SCREENS)[number];
 
@@ -239,6 +246,12 @@ export interface AppState {
   readonly progressBox: ProgressBoxState | null;
   /** True while an Exit-to-Title write is still awaited. */
   readonly exitAfterSave: boolean;
+  /**
+   * Completion marks added since the last presented acknowledgement. It is
+   * transient: an acknowledgement is presented once when the beat is safe,
+   * and loading a save never re-offers one.
+   */
+  readonly completionAck: readonly CompletionMarkId[] | null;
 }
 
 export function emptySlotStatuses(): readonly SaveSlotStatus[] {
@@ -282,5 +295,6 @@ export function createInitialAppState(): AppState {
     evolution: null,
     progressBox: null,
     exitAfterSave: false,
+    completionAck: null,
   };
 }

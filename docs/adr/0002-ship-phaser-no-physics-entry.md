@@ -22,7 +22,8 @@ carry physics. Vite also has to resolve the WebGL renderer's optional
 `apps/web/vite.config.ts` adds two Vite-only aliases:
 
 - `phaser` resolves to the package's supported no-physics source entry,
-  `<phaser package>/src/phaser-no-physics.js`.
+  `<phaser package>/src/phaser-no-physics.js`. (M2-15 later narrows this to
+  Phaser's core entry plus the used factories; see the update below.)
 - `phaser3spectorjs` resolves to `apps/web/src/phaser-specter-stub.ts`.
 
 The paths are resolved with `createRequire` anchored at
@@ -81,19 +82,39 @@ M2's app-shell size work adds two `define` entries to
 `audio: { noAudio: true }`, and the WebGL debug bridge is never enabled in
 production; stating Phaser's production build flags explicitly lets the
 bundler remove that dead code. The Spector stub above remains as the
-resolution fallback, the no-physics alias is unchanged, and the marker guard
-still runs. Deleting the defines or the stub would only re-introduce dead
+resolution fallback, the marker guard still runs, and M2-15 later narrows the
+entry further. Deleting the defines or the stub would only re-introduce dead
 weight or a module-resolution failure.
+
+### M2-15 core-entry update
+
+The M2-15 Pokédex, certificate, and credits screens pushed the shell to
+**620,558 / 614,400 gzip bytes** while the budget was unchanged, because the
+no-physics entry still carries feature families the two scenes never use.
+`apps/web/vite.config.ts` now resolves `phaser` through a generated virtual
+entry built from Phaser's supported `phaser-core.js` plus side-effect imports
+for the factories the scenes use (Container, TileSprite, Ellipse, Rectangle,
+Arc/circle). The entry keeps the named exports the scenes import (`AUTO`,
+`HEADLESS`, `Scale`, `BlendModes`, `Game`, `Scene`) and the default Phaser
+namespace, plus the `phaser3spectorjs` stub, the sound/debug defines, and the
+no-physics marker guard; no package file is patched and the budget is not
+changed. The built shell measures **527,130 / 614,400 gzip bytes**, and the
+production Chromium slice journey passes against that bundle. A future Phaser
+view that needs another game object adds its factory to this entry (or
+returns to a broader entry and re-baselines the budget); it must not weaken
+the guard.
 
 ## Consequences
 
-- The app shell measures **561,849 / 614,400 gzip bytes**: 76,702 bytes below
-  the previous 638,551 and 52,551 bytes of headroom. Boot content
+- The M1 no-physics entry measured **561,849 / 614,400 gzip bytes**; the
+  M2-15 core entry now measures **527,130 / 614,400 gzip bytes**. Boot content
   (169,780 gzip bytes) and every runtime map chunk (largest: 2,449 gzip bytes)
   are unchanged and still pass.
-- Phaser's public rendering/input/audio API is unchanged; only the omitted
-  physics engines differ. Overworld and battle scenes still bundle and boot,
-  and the existing HEADLESS/jsdom scene tests pass.
+- The app's used Phaser surface (rendering, loader, input, cameras, and the
+  shapes/containers/tileSprites the two scenes instantiate) is unchanged; the
+  build omits physics and unused feature families. Overworld and battle scenes
+  still bundle and boot, the existing HEADLESS/jsdom scene tests pass, and
+  the production Chromium slice journey passes.
 - If later work needs Phaser physics, restore the default entry, remove the
   alias and the marker guard, and re-baseline the app-shell budget.
 - Production browser boot is required verification for this decision; #88

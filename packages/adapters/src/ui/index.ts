@@ -1,6 +1,8 @@
 export { App, type AppProps } from './App';
 export { BagScreen } from './bag';
 export { BattleView, type BattleViewProps } from './battle';
+export { CertificateScreen } from './certificate';
+export { CreditsScreen } from './credits';
 export { onPhaserScene, type PhaserSceneHost } from './phaser-scene';
 export { DialogueBox, type DialogueBoxProps } from './dialogue';
 export { EvolutionView, type EvolutionViewProps } from './evolution';

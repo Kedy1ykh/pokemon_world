@@ -1,6 +1,10 @@
 import type { AppMessageCode } from '@pokeworld/application';
 import { SAVE_PIN_LIMIT } from '@pokeworld/core';
 
+export function formatCount(value: number): string {
+  return value.toLocaleString('en-US');
+}
+
 /**
  * The one English UI string catalog. Dialogue, quest, and journal prose stay
  * in content; every player-facing chrome label, button, and status message
@@ -15,10 +19,30 @@ export const UI_STRINGS = {
   retry: 'Retry',
   back: 'Back',
   cancel: 'Cancel',
+  journey: {
+    heading: 'Journey',
+    speciesSeen: 'Species seen',
+    speciesCaught: 'Species caught',
+    speciesPair: (caught: number, total: number) =>
+      `${formatCount(caught)} / ${formatCount(total)}`,
+    badges: 'Badges',
+    chapters: 'Chapters',
+    chapterPair: (completed: number, total: number) =>
+      `${formatCount(completed)} / ${formatCount(total)}`,
+    playtime: 'Play time',
+  },
+  completion: {
+    tracksHeading: 'Completion tracks',
+    achieved: 'Complete',
+    locked: 'Not yet complete',
+    achievedNote: 'This completion track is complete.',
+    lockedNote: 'This completion track is still open.',
+  },
   title: {
     tagline: 'The Hearthplain is waiting.',
     play: 'Play',
     settings: 'Settings',
+    credits: 'Credits',
     settingsPending: 'Audio settings arrive with the pause menus.',
     loadingSaves: 'Loading saves…',
   },
@@ -222,6 +246,7 @@ export const UI_STRINGS = {
       resume: 'Resume',
       entries: {
         party: 'Party',
+        pokedex: 'Pokédex',
         bag: 'Bag',
         storage: 'Storage',
         map: 'Map',
@@ -230,6 +255,7 @@ export const UI_STRINGS = {
         settings: 'Settings',
         exit: 'Exit to Title',
         'message-log': 'Message Log',
+        credits: 'Credits',
       },
       blockerNote: 'The game cannot be paused or saved right now.',
     },
@@ -521,6 +547,104 @@ export const UI_STRINGS = {
       open: 'Open',
       done: 'Done',
       progress: (current: number, target: number) => `(${current}/${target})`,
+    },
+    pokedex: {
+      heading: 'Pokédex',
+      unavailable: 'The Pokédex is not available right now.',
+      count: (caught: number, total: number, seen: number) =>
+        `Caught ${formatCount(caught)} / ${formatCount(total)} · Seen ${formatCount(seen)}`,
+      searchLabel: 'Search Pokédex',
+      searchPlaceholder: 'Name or number',
+      filtersLabel: 'Pokédex filters',
+      statusLabel: 'Status',
+      statuses: {
+        all: 'All',
+        seen: 'Seen',
+        caught: 'Caught',
+        unseen: 'Unseen',
+      } as Readonly<Record<string, string>>,
+      typeLabel: 'Type',
+      allTypes: 'All types',
+      generationLabel: 'Generation',
+      allGenerations: 'All generations',
+      generationName: (generation: number) => `Generation ${generation}`,
+      categoryLabel: 'Category',
+      allCategories: 'All categories',
+      categories: {
+        legendary: 'Legendary',
+        mythical: 'Mythical',
+        'ultra-beast': 'Ultra Beast',
+        paradox: 'Paradox',
+        baby: 'Baby',
+        ordinary: 'Ordinary',
+      } as Readonly<Record<string, string>>,
+      results: (shown: number, total: number) =>
+        `Showing ${formatCount(shown)} of ${formatCount(total)}`,
+      entriesHeading: 'Entries',
+      entriesLabel: 'Pokédex entries',
+      entryStatuses: {
+        seen: 'Seen',
+        caught: 'Caught',
+        unseen: 'Unseen',
+      } as Readonly<Record<string, string>>,
+      empty: 'No Pokémon match these filters.',
+      detailHeading: 'Detail',
+      selectPrompt: 'Select an entry to see its detail.',
+      spriteAlt: (name: string) => `${name} sprite`,
+      identityHeading: 'Identity',
+      numberLabel: 'Number',
+      nameLabel: 'Name',
+      generationLabelShort: 'Generation',
+      categoryLabelShort: 'Category',
+      statusLabelShort: 'Status',
+      typesLabel: 'Types',
+      statsHeading: 'Base stats',
+      abilitiesHeading: 'Abilities',
+      hiddenAbility: 'Hidden',
+      evolutionHeading: 'Evolution',
+      evolvesFrom: 'Evolves from',
+      evolvesInto: 'Evolves into',
+      noEvolution: 'No evolution in the canonical data.',
+      formsHeading: 'Forms',
+      formsNote: (total: number) =>
+        `Forms are not separate Pokédex entries; the count stays /${formatCount(total)}.`,
+      formKinds: {
+        default: 'Default',
+        regional: 'Regional',
+        persistent: 'Persistent',
+        battle: 'Battle',
+      } as Readonly<Record<string, string>>,
+      variantFlagTag: 'Variant flag',
+      battleFormTag: 'Battle form',
+      speciesVariantsHeading: 'Variant checklist',
+      variantObtained: 'Obtained',
+      variantMissing: 'Not obtained',
+      noVariantForms: 'No admitted variant forms.',
+      checklistHeading: (obtained: number, total: number) =>
+        `Variant flags (${formatCount(obtained)} / ${formatCount(total)})`,
+      checklistNote: (total: number) =>
+        `Optional flavor; variant flags never change the /${formatCount(total)} completion count.`,
+    },
+    certificate: {
+      heading: 'Completion certificate',
+      intro:
+        'Completion tracks are acknowledged here. Finishing one offers the optional shared credits; the save stays open.',
+      noMarks: 'No completion tracks are complete yet.',
+      playCredits: 'Play credits',
+      replayCredits: 'Replay credits',
+      skipCredits: 'Skip credits',
+      continue: 'Continue',
+      creditsOffer:
+        'The optional shared credits are offered once when a track is completed. They can be replayed later from the title or pause menu.',
+      noSave: 'There is no save to certify.',
+    },
+    credits: {
+      heading: 'Credits',
+      intro:
+        'The shared optional credits roll. It is skippable, replayable, and never closes the save.',
+      skip: 'Skip credits',
+      noSave:
+        'Credits are shown with the active save’s journey statistics. Replay them from a save to see its stats.',
     },
   },
   battle: {

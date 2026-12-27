@@ -83,6 +83,7 @@ export function selectSaveAvailability(state: AppState): MenuAvailability {
 
 export const PAUSE_ENTRY_IDS = [
   'party',
+  'pokedex',
   'bag',
   'storage',
   'map',
@@ -92,9 +93,14 @@ export const PAUSE_ENTRY_IDS = [
   'exit',
 ] as const;
 export type PauseEntryId = (typeof PAUSE_ENTRY_IDS)[number];
+export const PAUSE_FOOTER_ENTRY_IDS = [
+  'message-log',
+  'credits',
+] as const;
+export type PauseFooterEntryId = (typeof PAUSE_FOOTER_ENTRY_IDS)[number];
 
 export interface PauseEntry {
-  readonly id: PauseEntryId | 'message-log';
+  readonly id: PauseEntryId | PauseFooterEntryId;
   readonly available: boolean;
   readonly reason: MenuBlockReason | null;
 }
@@ -137,13 +143,15 @@ export function selectPauseEntries(state: AppState): readonly PauseEntry[] {
     }
     entries.push({ id, available: unavailable === null, reason: unavailable });
   }
-  entries.push({
-    id: 'message-log',
-    available:
-      unavailable === null && featureFor(state, 'message-log'),
-    reason:
-      unavailable ?? (featureFor(state, 'message-log') ? null : 'feature-unavailable'),
-  });
+  for (const id of PAUSE_FOOTER_ENTRY_IDS) {
+    const enabled = id === 'message-log' ? featureFor(state, id) : true;
+    entries.push({
+      id,
+      available: unavailable === null && enabled,
+      reason:
+        unavailable ?? (enabled ? null : 'feature-unavailable'),
+    });
+  }
   return entries;
 }
 

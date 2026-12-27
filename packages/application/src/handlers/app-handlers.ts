@@ -1,4 +1,5 @@
 import {
+  COMPLETION_MARK_IDS,
   MAP_DIRECTION_OFFSETS,
   activeDialogueStatement,
   advanceDialogueCursor,
@@ -52,6 +53,7 @@ import {
   validateNickname,
   withdrawInstance,
   type AppendMessage,
+  type CompletionMarkId,
   type DialogueCursor,
   type DisplayNameIssue,
   type Effect,
@@ -89,6 +91,10 @@ import type {
 } from '../state/app-state';
 import type { ServiceCatalog } from '../world/services';
 import type { WorldCatalog } from '../world/catalog';
+import {
+  creditsOfferPending,
+  creditsSeenPending,
+} from '../selectors/completion';
 import { selectWorldMusicId } from '../selectors/world';
 import {
   emptyMessageLogRuntime,
@@ -142,6 +148,96 @@ function toTitle(state: AppState): AppState {
     evolution: null,
     progressBox: null,
     exitAfterSave: false,
+    completionAck: null,
+  };
+}
+
+function addedCompletionMarks(
+  previous: SaveSnapshot | null,
+  next: SaveSnapshot,
+): readonly CompletionMarkId[] {
+  if (previous === null) return [];
+  const before = new Set(previous.completion.marks);
+  return next.completion.marks.filter((mark) => !before.has(mark));
+}
+
+/**
+ * Remember completion tracks that finished during this beat. The marks ride
+ * the existing save; only the pending acknowledgement is transient runtime
+ * state, so loading a save never re-offers an acknowledgement.
+ */
+interface CompletionAcknowledgement {
+  readonly state: AppState;
+  readonly added: readonly CompletionMarkId[];
+}
+
+function acknowledgeCompletionMarks(
+  state: AppState,
+  previous: SaveSnapshot | null,
+  next: SaveSnapshot,
+): CompletionAcknowledgement {
+  const added = addedCompletionMarks(previous, next);
+  if (added.length === 0) return { state, added };
+  const marks = new Set<CompletionMarkId>([
+    ...(state.completionAck ?? []),
+    ...added,
+  ]);
+  return {
+    state: {
+      ...state,
+      completionAck: COMPLETION_MARK_IDS.filter((mark) => marks.has(mark)),
+    },
+    added,
+  };
+}
+
+function canPresentCompletionAcknowledgement(state: AppState): boolean {
+  return (
+    state.completionAck !== null &&
+    state.save !== null &&
+    state.phase === 'overworld' &&
+    state.screen === 'overworld' &&
+    state.menuStack.length === 0 &&
+    state.dialogue === null &&
+    state.battle === null &&
+    state.progressBox === null &&
+    state.evolution === null &&
+    state.service === null &&
+    !state.messageLog.open &&
+    state.blockers.length === 0 &&
+    !state.busy &&
+    state.world !== null
+  );
+}
+
+function presentCompletionAcknowledgement(state: AppState): AppState {
+  if (!canPresentCompletionAcknowledgement(state)) return state;
+  return {
+    ...state,
+    completionAck: null,
+    screen: 'certificate',
+    menuStack: ['certificate'],
+    menuReturnFocus: null,
+    interaction: null,
+    error: null,
+    notice: null,
+  };
+}
+
+function unwindMenuScreen(state: AppState): AppState {
+  const stack = state.menuStack.slice(0, -1);
+  const top = stack[stack.length - 1];
+  const screen: AppScreen =
+    top ?? (state.phase === 'overworld' ? 'overworld' : 'title');
+  return {
+    ...state,
+    screen,
+    menuStack: stack,
+    service: null,
+    menuReturnFocus: state.screen,
+    exitAfterSave: false,
+    error: null,
+    notice: null,
   };
 }
 
@@ -324,13 +420,13 @@ function maybeStartEvolution(state: AppState): AppState {
     pending.afterWhiteout ||
     pending.offers.length === 0
   ) {
-    return {
+    return presentCompletionAcknowledgement({
       ...state,
       pendingEvolution: pending?.afterWhiteout === true ? pending : null,
       blockers: withoutScriptedBlocker(state),
-    };
+    });
   }
-  return startEvolution(state, pending.offers);
+  return presentCompletionAcknowledgement(startEvolution(state, pending.offers));
 }
 
 function afterEvolutionOffer(
@@ -357,12 +453,12 @@ function afterEvolutionOffer(
     };
   }
   return {
-    state: {
+    state: presentCompletionAcknowledgement({
       ...state,
       pendingEvolution: null,
       evolution: null,
       blockers: withoutScriptedBlocker(state),
-    },
+    }),
     effects,
   };
 }
@@ -502,6 +598,7 @@ interface AppliedEffects {
   readonly ok: boolean;
   readonly state: AppState;
   readonly questEvents: readonly QuestAdvanceEvent[];
+  readonly completionMarkAdded: boolean;
 }
 
 function questEffectContext(
@@ -531,7 +628,7 @@ function applyEffectsToState(
   context: AppCommandContext = {},
 ): AppliedEffects {
   if (state.save === null) {
-    return { ok: true, state, questEvents: [] };
+    return { ok: true, state, questEvents: [], completionMarkAdded: false };
   }
   const effectContext = questEffectContext(state, context);
   if (effectContext === null) {
@@ -547,12 +644,24 @@ function applyEffectsToState(
           notice: null,
         },
         questEvents: [],
+        completionMarkAdded: false,
       };
     }
+    const acknowledged = acknowledgeCompletionMarks(
+      state,
+      state.save,
+      result.snapshot,
+    );
     return {
       ok: true,
-      state: { ...state, save: result.snapshot, error: null, notice: null },
+      state: {
+        ...acknowledged.state,
+        save: result.snapshot,
+        error: null,
+        notice: null,
+      },
       questEvents: [],
+      completionMarkAdded: acknowledged.added.length > 0,
     };
   }
   const result = applyQuestEffects(state.save, effects, effectContext);
@@ -565,6 +674,7 @@ function applyEffectsToState(
         notice: null,
       },
       questEvents: [],
+      completionMarkAdded: false,
     };
   }
   const catalog = context.quests!;
@@ -587,17 +697,24 @@ function applyEffectsToState(
         notice: null,
       },
       questEvents: [],
+      completionMarkAdded: false,
     };
   }
+  const acknowledged = acknowledgeCompletionMarks(
+    state,
+    state.save,
+    advanced.snapshot,
+  );
   return {
     ok: true,
     state: {
-      ...state,
+      ...acknowledged.state,
       save: advanced.snapshot,
       error: null,
       notice: null,
     },
     questEvents: advanced.events,
+    completionMarkAdded: acknowledged.added.length > 0,
   };
 }
 
@@ -622,7 +739,7 @@ function finishDialogue(
     };
   }
   return {
-    state: { ...state, dialogue: null },
+    state: presentCompletionAcknowledgement({ ...state, dialogue: null }),
     effects: [
       ...(dialogue.battleGymId === undefined
         ? []
@@ -934,6 +1051,7 @@ export function handleAppCommand(
           dialogue: null,
           messageLog: emptyMessageLogRuntime(),
           handoffStage: 'ready',
+          completionAck: null,
         },
         effects: [{ type: 'save.listSlots' }],
       };
@@ -977,7 +1095,10 @@ export function handleAppCommand(
       if (!applied.ok) return { state: applied.state, effects: [] };
       let nextState = applied.state;
       if (
-        applied.questEvents.some((event) => event.type === 'beat-complete') &&
+        (applied.questEvents.some(
+          (event) => event.type === 'beat-complete',
+        ) ||
+          applied.completionMarkAdded) &&
         nextState.dialogue !== null &&
         nextState.dialogue.autosaveTrigger === undefined
       ) {
@@ -1472,9 +1593,10 @@ export function handleAppCommand(
       const applied = applyEffectsToState(state, command.effects, context);
       return {
         state: applied.state,
-        effects: applied.questEvents.some(
-          (event) => event.type === 'beat-complete',
-        )
+        effects:
+          applied.questEvents.some(
+            (event) => event.type === 'beat-complete',
+          ) || applied.completionMarkAdded
           ? [{ type: 'save.autosave', trigger: 'quest-beat' }]
           : [],
       };
@@ -1564,14 +1686,16 @@ export function handleAppCommand(
       const fromTitle =
         state.phase === 'title' &&
         state.screen === 'title' &&
-        target === 'settings';
+        (target === 'settings' || target === 'credits');
+      const fromCertificate =
+        state.screen === 'certificate' && target === 'credits';
       const pauseOpen =
         state.menuStack.length > 0 &&
         state.menuStack[0] === 'pause' &&
         state.menuStack[state.menuStack.length - 1] !== target;
-      if (!fromTitle && !pauseOpen) return IDLE(state);
+      if (!fromTitle && !fromCertificate && !pauseOpen) return IDLE(state);
       const stack: readonly MenuScreen[] = fromTitle
-        ? ['settings']
+        ? [target]
         : [...state.menuStack, target];
       return {
         state: {
@@ -1587,22 +1711,34 @@ export function handleAppCommand(
     }
     case 'menu.back': {
       if (state.busy || state.menuStack.length === 0) return IDLE(state);
-      const stack = state.menuStack.slice(0, -1);
-      const top = stack[stack.length - 1];
-      const screen: AppScreen =
-        top ?? (state.phase === 'overworld' ? 'overworld' : 'title');
       return {
-        state: {
-          ...state,
-          screen,
-          menuStack: stack,
-          service: null,
-          menuReturnFocus: state.screen,
-          exitAfterSave: false,
-          error: null,
-          notice: null,
-        },
+        state: unwindMenuScreen(state),
         effects: [],
+      };
+    }
+    case 'completion.leave': {
+      if (
+        state.busy ||
+        state.menuStack.length === 0 ||
+        (state.screen !== 'certificate' && state.screen !== 'credits')
+      ) {
+        return IDLE(state);
+      }
+      let nextSave = state.save;
+      const effects: AppEffect[] = [];
+      const leaving = state.screen;
+      const markCreditsSeen =
+        (leaving === 'credits' && creditsSeenPending(nextSave)) ||
+        (leaving === 'certificate' && creditsOfferPending(nextSave));
+      if (markCreditsSeen && nextSave !== null) {
+        nextSave = replaceSaveBody(nextSave, {
+          completion: { ...nextSave.completion, creditsSeen: true },
+        });
+        effects.push({ type: 'save.writeCurrent' });
+      }
+      return {
+        state: unwindMenuScreen({ ...state, save: nextSave }),
+        effects,
       };
     }
     case 'item.use': {
@@ -2290,12 +2426,23 @@ export function handleAppCommand(
         state.pendingWrite !== null && state.pendingWrite.purpose === 'save'
           ? { ...state.pendingWrite, snapshot: command.snapshot }
           : state.pendingWrite;
+      const acknowledged = acknowledgeCompletionMarks(
+        state,
+        state.save,
+        command.snapshot,
+      );
       return {
-        state: {
-          ...state,
+        state: presentCompletionAcknowledgement({
+          ...acknowledged.state,
           save: command.snapshot,
           pendingWrite,
-        },
+        }),
+        effects: [],
+      };
+    }
+    case 'internal.completionCheck': {
+      return {
+        state: presentCompletionAcknowledgement(state),
         effects: [],
       };
     }
@@ -2386,6 +2533,7 @@ export function handleAppCommand(
             menuStack: [],
             menuReturnFocus: null,
             exitAfterSave: false,
+            completionAck: null,
             notice:
               result.outcome === 'recovered'
                 ? appMessage('notice.recovered')
@@ -2478,6 +2626,7 @@ export function handleAppCommand(
               dialogue: null,
               messageLog: emptyMessageLogRuntime(),
               handoffStage: 'ready',
+              completionAck: null,
             },
             effects: [],
           };
@@ -2513,6 +2662,7 @@ export function handleAppCommand(
               dialogue: null,
               messageLog: emptyMessageLogRuntime(),
               handoffStage: 'ready',
+              completionAck: null,
               notice: appMessage('notice.imported'),
             },
             effects: [],

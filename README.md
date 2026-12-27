@@ -90,7 +90,7 @@ Pin the accepted stack from issue #23:
 | Vitest | 5.1.2 |
 | Playwright | 1.66.1 (production Chromium slice smoke) |
 | Zod | 4.6.7 |
-| Phaser | 4.3.0 (no-physics entry; ADR-0002) |
+| Phaser | 4.3.0 (no-physics core entry + used factories; ADR-0002) |
 | React / ReactDOM | 19.3.1 |
 | Tiled | 1.12.2 (authored map sources; compiled at build time) |
 
@@ -188,7 +188,7 @@ headless layers.
   and M3 re-baseline.
 - [docs/m1-audit.md](docs/m1-audit.md) — the no-slice-shortcut audit.
 - [docs/adr/](docs/adr/) — accepted architecture decisions (learnset
-  resolution, the Phaser no-physics entry, and the Phaser scene-ready guard).
+  resolution, the Phaser no-physics build, and the Phaser scene-ready guard).
 
 ## CI
 
