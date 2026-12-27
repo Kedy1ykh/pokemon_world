@@ -138,14 +138,7 @@ function pokeworldContent(): Plugin {
  * temporary location Vite may bundle the config into.
  */
 function phaserAliases(): Record<string, string> {
-  const webRequire = createRequire(
-    path.join(import.meta.dirname, 'package.json'),
-  );
-  const phaserDirectory = path.dirname(
-    webRequire.resolve('phaser/package.json'),
-  );
   return {
-    phaser: path.join(phaserDirectory, 'src', 'phaser-no-physics.js'),
     phaser3spectorjs: path.join(
       import.meta.dirname,
       'src',
@@ -154,8 +147,52 @@ function phaserAliases(): Record<string, string> {
   };
 }
 
+/**
+ * Phaser's supported core entry plus the game-object factories this app's
+ * scenes use. It has no physics and leaves out feature families the scenes
+ * never instantiate (tilemaps, video, particles, 3D). Keep this list to the
+ * modules the scenes actually use; the app-shell budget is unchanged.
+ */
+function phaserCoreEntry(): Plugin {
+  const webRequire = createRequire(
+    path.join(import.meta.dirname, 'package.json'),
+  );
+  const phaserSource = path.join(
+    path.dirname(webRequire.resolve('phaser/package.json')),
+    'src',
+  );
+  const source = (relative: string): string =>
+    JSON.stringify(path.join(phaserSource, relative));
+  const id = '\0pokeworld-phaser-core';
+  return {
+    name: 'pokeworld-phaser-core-entry',
+    enforce: 'pre',
+    resolveId(specifier) {
+      return specifier === 'phaser' ? id : null;
+    },
+    load(moduleId) {
+      if (moduleId !== id) return null;
+      return [
+        `import Phaser from ${source('phaser-core.js')};`,
+        `import ${source('gameobjects/container/ContainerFactory.js')};`,
+        `import ${source('gameobjects/tilesprite/TileSpriteFactory.js')};`,
+        `import ${source('gameobjects/shape/ellipse/EllipseFactory.js')};`,
+        `import ${source('gameobjects/shape/rectangle/RectangleFactory.js')};`,
+        `import ${source('gameobjects/shape/arc/ArcFactory.js')};`,
+        'export const AUTO = Phaser.AUTO;',
+        'export const HEADLESS = Phaser.HEADLESS;',
+        'export const Scale = Phaser.Scale;',
+        'export const BlendModes = Phaser.BlendModes;',
+        'export const Game = Phaser.Game;',
+        'export const Scene = Phaser.Scene;',
+        'export default Phaser;',
+      ].join('\n');
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [zodJsonSchemaStubs(), pokeworldContent()],
+  plugins: [zodJsonSchemaStubs(), pokeworldContent(), phaserCoreEntry()],
   resolve: {
     alias: phaserAliases(),
   },

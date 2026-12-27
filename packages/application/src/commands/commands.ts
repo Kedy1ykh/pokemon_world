@@ -100,6 +100,8 @@ export type AppCommand =
   | { readonly type: 'menu.openScreen'; readonly screen: MenuScreen }
   /** Unwind exactly one overlay level. */
   | { readonly type: 'menu.back' }
+  /** Leave the certificate or credits screen, resolving the credits offer. */
+  | { readonly type: 'completion.leave' }
   /** Use a field medicine on one party Pokémon. */
   | {
       readonly type: 'item.use';
@@ -355,7 +357,8 @@ export type AppCommand =
       readonly uniqueSlotFilled: boolean;
       readonly reason?: string;
     }
-  | { readonly type: 'internal.battleFailed' };
+  | { readonly type: 'internal.battleFailed' }
+  | { readonly type: 'internal.completionCheck' };
 
 /** Data-only side effects; the orchestration interprets them against ports. */
 export type AppEffect =

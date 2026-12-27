@@ -8,8 +8,11 @@ import { MenuFrame } from './menu-frame';
 import { UI_STRINGS, menuReasonText } from './strings';
 import type { CatalogScreenProps } from './types';
 
-const ENTRY_TARGETS: Readonly<Record<PauseEntryId | 'message-log', MenuScreen>> = {
+const ENTRY_TARGETS: Readonly<
+  Record<PauseEntryId | 'message-log' | 'credits', MenuScreen>
+> = {
   party: 'party',
+  pokedex: 'pokedex',
   bag: 'bag',
   storage: 'storage',
   map: 'map',
@@ -18,6 +21,7 @@ const ENTRY_TARGETS: Readonly<Record<PauseEntryId | 'message-log', MenuScreen>> 
   settings: 'settings',
   exit: 'exit-to-title',
   'message-log': 'message-log',
+  credits: 'credits',
 };
 
 export function PauseScreen({

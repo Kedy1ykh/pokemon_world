@@ -210,6 +210,24 @@ The full contract is covered by `tests/save-*.test.ts`, `tests/autosave.test.ts`
   battle, full-screen menus, scripted beats, transitions, and field-ability
   traversal, reappears beside the player when free walk resumes, and adds no
   HUD, input, interaction, battle effect, or save field.
+- **Pokédex, certificate, and credits (#119).** The Pokédex is the pause-hub
+  screen backed by a content-derived catalog (`loadPokedexCatalog`): the full
+  species roster with name/number search and seen/caught/type/generation/
+  category filters, a detail view (identity, types, base stats, abilities,
+  evolution, forms panel), and the 99-flag variant checklist. Forms are never
+  separate completion entries; the count is caught / total species (1,025 in
+  production), and missing M3 form art resolves through the shared menu
+  sprite chain (dex → battle → `placeholder:art`). A completion mark newly
+  added during play queues a transient acknowledgement; once the beat is safe
+  (no battle, dialogue, post-battle box, evolution scene, menu, or blocker),
+  the certificate opens reading the three marks and credits-seen. Dismissing
+  the certificate's credits offer, or closing the credits screen, sets the
+  existing credits-seen field and writes the current snapshot. Credits are
+  skippable and replayable from the title and pause hub, show the save's
+  species seen/caught, badges, main-quest chapters, and playtime, and never
+  close the save. No new save field or authored completion/credits content is
+  added; M3 fills the completion/credits content and M4 finalizes
+  credits/ASSETS.
 - **Assets.** `content/assets/manifest/*.json` carries stable logical IDs,
   provenance, license, local vendored files, fallback chains, audio metadata,
   and derived slice-form/UI/ball coverage. `content:build` copies local files
@@ -229,6 +247,8 @@ The full contract is covered by `tests/save-*.test.ts`, `tests/autosave.test.ts`
 - **Budgets.** `pnpm size:check` enforces the app shell ≤ 600 KB gzip, boot
   content ≤ 1 MB gzip, each runtime map chunk ≤ 1 MB gzip, the first-build
   audio package ≤ 20 MB raw, and the Phaser no-physics guard from ADR-0002.
+  The shell resolves Phaser's supported core entry plus the factories the
+  two scenes use, keeping the no-physics build and the same guard.
 
 ## Test seams and proofs
 

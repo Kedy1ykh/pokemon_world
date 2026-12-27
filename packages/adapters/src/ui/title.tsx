@@ -12,11 +12,15 @@ export function TitleScreen({
   const headingRef = useRef<HTMLHeadingElement>(null);
   const playRef = useRef<HTMLButtonElement>(null);
   const settingsRef = useRef<HTMLButtonElement>(null);
+  const creditsRef = useRef<HTMLButtonElement>(null);
   useFocusTrap(containerRef, {
     active,
     initialFocus: () => {
       if (state.menuReturnFocus === 'settings') {
         return settingsRef.current ?? headingRef.current;
+      }
+      if (state.menuReturnFocus === 'credits') {
+        return creditsRef.current ?? headingRef.current;
       }
       return playRef.current !== null && !playRef.current.disabled
         ? playRef.current
@@ -53,6 +57,16 @@ export function TitleScreen({
           }
         >
           {UI_STRINGS.title.settings}
+        </button>
+        <button
+          ref={creditsRef}
+          type="button"
+          disabled={state.busy}
+          onClick={() =>
+            dispatch({ type: 'menu.openScreen', screen: 'credits' })
+          }
+        >
+          {UI_STRINGS.title.credits}
         </button>
       </div>
       {!state.slotsLoaded && (

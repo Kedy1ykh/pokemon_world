@@ -7,6 +7,8 @@ export interface MenuFrameProps {
   readonly screen: string;
   readonly heading: string;
   readonly dispatch: (command: AppCommand) => void;
+  /** Override the default one-level menu.back action. */
+  readonly onBack?: () => void;
   /** Focus the control that opened this screen when Back returns to it. */
   readonly initialFocus?: () => HTMLElement | null;
   readonly children: ReactNode;
@@ -21,13 +23,18 @@ export function MenuFrame({
   screen,
   heading,
   dispatch,
+  onBack,
   initialFocus,
   children,
 }: MenuFrameProps): ReactElement {
   const containerRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const goBack = (): void => {
+    if (onBack === undefined) dispatch({ type: 'menu.back' });
+    else onBack();
+  };
   useFocusTrap(containerRef, {
-    onEscape: () => dispatch({ type: 'menu.back' }),
+    onEscape: goBack,
     initialFocus: () => initialFocus?.() ?? headingRef.current,
   });
   const headingId = `pw-menu-heading-${screen}`;
@@ -47,7 +54,7 @@ export function MenuFrame({
           <button
             type="button"
             className="pw-menu-back"
-            onClick={() => dispatch({ type: 'menu.back' })}
+            onClick={goBack}
           >
             {UI_STRINGS.back}
           </button>

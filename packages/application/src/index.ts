@@ -562,6 +562,18 @@ export {
   type MenuShopView,
 } from './menu/catalog';
 export {
+  POKEDEX_CATEGORIES,
+  loadPokedexCatalog,
+  pokedexCategoryOf,
+  pokedexCategoriesOf,
+  type PokedexAbilityFact,
+  type PokedexCatalog,
+  type PokedexCategory,
+  type PokedexEvolutionFact,
+  type PokedexFormFact,
+  type PokedexSpeciesFact,
+} from './pokedex/catalog';
+export {
   selectHealingScreenView,
   selectMapScreenView,
   selectShopScreenView,
@@ -581,7 +593,34 @@ export {
   selectJournalView,
 } from './selectors/journal';
 export {
+  creditsOfferPending,
+  creditsSeenPending,
+  selectCompletionView,
+  type CompletionStatsView,
+  type CompletionTrackView,
+  type CompletionView,
+  type CompletionViewOptions,
+} from './selectors/completion';
+export {
+  DEFAULT_POKEDEX_FILTERS,
+  POKEDEX_STATUS_FILTERS,
+  pokedexNumberLabel,
+  selectPokedexDetailView,
+  selectPokedexIndexView,
+  selectPokedexVariantChecklist,
+  type PokedexDetailView,
+  type PokedexEntryView,
+  type PokedexFilters,
+  type PokedexFormDetailView,
+  type PokedexIndexView,
+  type PokedexStatusFilter,
+  type PokedexVariantChecklistItem,
+  type PokedexVariantChecklistView,
+  type PokedexVariantFlagView,
+} from './selectors/pokedex';
+export {
   PAUSE_ENTRY_IDS,
+  PAUSE_FOOTER_ENTRY_IDS,
   menuScreenFeature,
   selectBagView,
   selectMoveLearnTargets,
@@ -610,6 +649,7 @@ export {
   type PartyView,
   type PauseEntry,
   type PauseEntryId,
+  type PauseFooterEntryId,
   type SaveScreenView,
   type StorageBoxView,
   type StorageBoxTargetView,

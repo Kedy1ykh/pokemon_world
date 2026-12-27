@@ -2,6 +2,7 @@ import type {
   AppCommand,
   AppState,
   MenuCatalog,
+  PokedexCatalog,
   StarterCatalog,
   WorldCatalog,
 } from '@pokeworld/application';
@@ -21,6 +22,8 @@ export interface MenuScreenProps extends CatalogScreenProps {
   readonly game?: GameContent;
   /** Display facts for item/ability names and sprites. */
   readonly menu?: MenuCatalog;
+  /** Pokédex content facts for the Pokédex screen. */
+  readonly pokedex?: PokedexCatalog;
   /** Authored zone facts for the summary's weather-gated evolutions. */
   readonly world?: Pick<WorldCatalog, 'zonesById'>;
 }

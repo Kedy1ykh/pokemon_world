@@ -1294,6 +1294,7 @@ export function createAppController(
       }
       const appliedEffects = [...(matched.effects ?? []), ...handlerEffects];
       const questsBefore = snapshot?.quests;
+      let completionPending = false;
       if (appliedEffects.length > 0) {
         dispatch({
           type: 'internal.interactionEffects',
@@ -1302,6 +1303,7 @@ export function createAppController(
         const afterEffects = store.getState();
         if (afterEffects.error?.code === 'error.effect-failed') return;
         snapshot = afterEffects.save;
+        completionPending = afterEffects.completionAck !== null;
       }
       // A handler or interaction effect can close a quest beat. When a script
       // follows, defer the accepted quest-beat autosave to the dialogue close
@@ -1310,8 +1312,9 @@ export function createAppController(
       if (
         autosaveTrigger === undefined &&
         snapshot !== null &&
-        questsBefore !== undefined &&
-        JSON.stringify(snapshot.quests) !== JSON.stringify(questsBefore)
+        ((questsBefore !== undefined &&
+          JSON.stringify(snapshot.quests) !== JSON.stringify(questsBefore)) ||
+          completionPending)
       ) {
         autosaveTrigger = 'quest-beat';
       }
@@ -1349,6 +1352,9 @@ export function createAppController(
         return;
       }
       if (autosaveTrigger !== undefined) autosave.trigger(autosaveTrigger);
+      if (store.getState().completionAck !== null) {
+        dispatch({ type: 'internal.completionCheck' });
+      }
     } catch {
       dispatch({ type: 'internal.interactionUnavailable' });
     }

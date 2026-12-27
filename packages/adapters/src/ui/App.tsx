@@ -14,11 +14,14 @@ import {
   type Store,
   type WorldCatalog,
   type MenuCatalog,
+  type PokedexCatalog,
   type QuestCatalog,
 } from '@pokeworld/application';
 import type { GameContent } from '@pokeworld/core';
 import { BagScreen } from './bag';
 import { BattleView } from './battle';
+import { CertificateScreen } from './certificate';
+import { CreditsScreen } from './credits';
 import { HealingScreen } from './healing';
 import { HandoffScreen } from './handoff';
 import { JournalScreen } from './journal';
@@ -36,6 +39,7 @@ import {
 } from './overlays';
 import { PauseScreen } from './pause';
 import { PartyScreen } from './party';
+import { PokedexScreen } from './pokedex';
 import { ProgressBox } from './progress-box';
 import { StatusMessages } from './parts';
 import { SaveListScreen } from './save-list';
@@ -57,6 +61,8 @@ export interface AppProps {
   readonly game?: GameContent;
   /** Display facts for the pause menus (item/ability names, sprites). */
   readonly menu?: MenuCatalog;
+  /** Pokédex content facts for the Pokédex screen. */
+  readonly pokedex?: PokedexCatalog;
   /** Battle display assets from the #70 manifest (backdrop, sprites, balls). */
   readonly battle?: BattleCatalog;
   /** The device audio port for battle cues, cries, and SFX. */
@@ -151,6 +157,7 @@ export function App({
   world,
   game,
   menu,
+  pokedex,
   battle,
   audio,
   quests,
@@ -178,6 +185,7 @@ export function App({
     catalog,
     ...(game === undefined ? {} : { game }),
     ...(menu === undefined ? {} : { menu }),
+    ...(pokedex === undefined ? {} : { pokedex }),
     ...(world === undefined ? {} : { world }),
   };
   return (
@@ -272,6 +280,7 @@ export function App({
       )}
       {menuScreen === 'pause' && <PauseScreen {...menuProps} />}
       {menuScreen === 'party' && <PartyScreen {...menuProps} />}
+      {menuScreen === 'pokedex' && <PokedexScreen {...menuProps} />}
       {menuScreen === 'bag' && <BagScreen {...menuProps} />}
       {menuScreen === 'storage' && <StorageScreen {...menuProps} />}
       {menuScreen === 'save-menu' && <SaveScreen {...menuProps} />}
@@ -290,6 +299,12 @@ export function App({
           catalog={catalog}
           quests={quests}
         />
+      )}
+      {menuScreen === 'certificate' && (
+        <CertificateScreen {...menuProps} quests={quests} />
+      )}
+      {menuScreen === 'credits' && (
+        <CreditsScreen {...menuProps} quests={quests} />
       )}
       <MessageLogOverlay state={state} dispatch={dispatch} />
       <StatusMessages state={state} />
