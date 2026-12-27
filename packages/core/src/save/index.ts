@@ -39,8 +39,8 @@ export {
   DEFAULT_PLAYER_NAME,
   DISPLAY_NAME_MAX_LENGTH,
   displayNameSchema,
+  validateNickname,
   validatePlayerName,
-  validateStarterNickname,
   type DisplayNameIssue,
   type DisplayNameValidation,
 } from './naming';

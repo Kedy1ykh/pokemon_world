@@ -43,8 +43,8 @@ export function validatePlayerName(raw: string): DisplayNameValidation {
   return checkDisplayName(raw.trim());
 }
 
-/** An optional starter nickname: blank means "use the species name" (null). */
-export function validateStarterNickname(
+/** An optional Pokémon nickname: blank means "use the species name" (null). */
+export function validateNickname(
   raw: string,
 ): DisplayNameValidation | { readonly ok: true; readonly value: null } {
   const trimmed = raw.trim();

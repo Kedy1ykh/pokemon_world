@@ -270,4 +270,97 @@ describe('Storage view model', () => {
     expect(view.boxes[0]!.instances[0]!.instanceId).toBe('boxed-1');
     expect(view.boxes[0]!.instances[0]!.name).toBe('Species A');
   });
+
+  it('exposes nickname and original box indexes for rename and move actions', () => {
+    const state = overworldState(
+      {},
+      snapshot({
+        party: [gameInstance(game, { id: 'mon-1', nickname: 'Mochi' })],
+        boxes: [
+          [
+            gameInstance(game, { id: 'boxed-1', speciesId: 'species-a' }),
+            gameInstance(game, {
+              id: 'boxed-2',
+              speciesId: 'species-b',
+              nickname: 'Nibbles',
+            }),
+          ],
+        ],
+      }),
+    );
+    const view = selectStorageView(state, game, menu)!;
+    expect(view.party[0]!.nickname).toBe('Mochi');
+    expect(view.party[0]!.name).toBe('Mochi');
+    expect(view.boxes[0]!.instances.map((mon) => mon.index)).toEqual([0, 1]);
+    expect(view.boxes[0]!.instances[1]!.nickname).toBe('Nibbles');
+    expect(view.totalInstances).toBe(2);
+    expect(view.visibleInstances).toBe(2);
+    expect(view.query).toBe('');
+    expect(view.boxes[0]!.instances[0]!.canRelease).toBe(true);
+    expect(view.boxes[0]!.instances[0]!.releaseBlockedReason).toBeNull();
+  });
+
+  it('filters Storage by name or species while keeping original indexes and counts', () => {
+    const state = overworldState(
+      {},
+      snapshot({
+        party: [gameInstance(game, { id: 'mon-1', nickname: 'Mochi' })],
+        boxes: [
+          [
+            gameInstance(game, { id: 'boxed-1', speciesId: 'species-a' }),
+            gameInstance(game, {
+              id: 'boxed-2',
+              speciesId: 'species-b',
+              nickname: 'Nibbles',
+            }),
+          ],
+          [gameInstance(game, { id: 'boxed-3', speciesId: 'species-c' })],
+        ],
+      }),
+    );
+    const byNickname = selectStorageView(state, game, menu, '  nib ')!;
+    expect(byNickname.query).toBe('nib');
+    expect(byNickname.visibleInstances).toBe(1);
+    expect(byNickname.totalInstances).toBe(3);
+    expect(byNickname.boxes.map((box) => box.id)).toEqual(['box-1']);
+    expect(byNickname.moveTargets.map((box) => box.id)).toEqual([
+      'box-1',
+      'box-2',
+    ]);
+    expect(byNickname.boxes[0]!.instances[0]).toMatchObject({
+      instanceId: 'boxed-2',
+      index: 1,
+    });
+
+    const bySpecies = selectStorageView(state, game, menu, 'species c')!;
+    expect(bySpecies.boxes.map((box) => box.id)).toEqual(['box-2']);
+    expect(bySpecies.boxes[0]!.instances[0]!.instanceId).toBe('boxed-3');
+
+    const none = selectStorageView(state, game, menu, 'zzz')!;
+    expect(none.boxes).toEqual([]);
+    expect(none.visibleInstances).toBe(0);
+    expect(none.totalInstances).toBe(3);
+  });
+
+  it('marks Legendary and Mythical instances as not releasable in Party and Storage', () => {
+    const state = overworldState(
+      {},
+      snapshot({
+        party: [gameInstance(game, { id: 'unique-party', speciesId: 'unique-a' })],
+        boxes: [
+          [
+            gameInstance(game, { id: 'unique-boxed', speciesId: 'unique-b' }),
+            gameInstance(game, { id: 'normal-boxed', speciesId: 'species-a' }),
+          ],
+        ],
+      }),
+    );
+    const party = selectPartyView(state, game, menu)!;
+    expect(party.slots[0]!.canRelease).toBe(false);
+    expect(party.slots[0]!.releaseBlockedReason).toBe('unique');
+    const storage = selectStorageView(state, game, menu)!;
+    expect(storage.boxes[0]!.instances[0]!.canRelease).toBe(false);
+    expect(storage.boxes[0]!.instances[0]!.releaseBlockedReason).toBe('unique');
+    expect(storage.boxes[0]!.instances[1]!.canRelease).toBe(true);
+  });
 });

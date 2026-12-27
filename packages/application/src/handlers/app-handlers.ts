@@ -24,11 +24,15 @@ import {
   interactionLabel,
   interactionTarget,
   moveBetweenBoxes,
+  moveWithinParty,
   moveWithinStorage,
   ownedItemCount,
   placeSavePin,
   positionAnchorId,
+  releaseInstance,
   removeSavePin,
+  renameInstance,
+  renameStorageBox,
   replaceInstance,
   replaceSaveBody,
   restAtHealingPoint,
@@ -45,7 +49,7 @@ import {
   visibleSpawnAtTile,
   visibleUniqueSpawnAtTile,
   whiteoutAtLastHealingPoint,
-  validateStarterNickname,
+  validateNickname,
   withdrawInstance,
   type AppendMessage,
   type DialogueCursor,
@@ -882,7 +886,7 @@ export function handleAppCommand(
           effects: [],
         };
       }
-      const nickname = validateStarterNickname(command.nickname);
+      const nickname = validateNickname(command.nickname);
       if (!nickname.ok) {
         return {
           state: {
@@ -1733,6 +1737,72 @@ export function handleAppCommand(
         effects: [],
       };
     }
+    case 'party.reorder': {
+      if (!menuActionGuard(state)) return IDLE(state);
+      const location = findInstanceLocation(state.save!, command.instanceId);
+      if (location === null || location.area !== 'party') {
+        return menuFailure(state, 'error.party-failed');
+      }
+      const result = moveWithinParty(
+        state.save!,
+        location.index,
+        command.toIndex,
+      );
+      if (!result.ok) return menuFailure(state, 'error.party-failed');
+      return {
+        state: withMenuSnapshot(
+          state,
+          result.snapshot,
+          'notice.party-reordered',
+        ),
+        effects: [],
+      };
+    }
+    case 'pokemon.rename': {
+      if (!menuActionGuard(state)) return IDLE(state);
+      const result = renameInstance(
+        state.save!,
+        command.instanceId,
+        command.name,
+      );
+      if (!result.ok) {
+        return menuFailure(
+          state,
+          result.reason === 'invalid-name'
+            ? 'error.nickname-invalid'
+            : 'error.pokemon-failed',
+        );
+      }
+      return {
+        state: withMenuSnapshot(
+          state,
+          result.snapshot,
+          'notice.pokemon-renamed',
+        ),
+        effects: [],
+      };
+    }
+    case 'pokemon.release': {
+      const facts = context.game?.save ?? context.facts;
+      if (!menuActionGuard(state) || facts === undefined) return IDLE(state);
+      const result = releaseInstance(state.save!, command.instanceId, facts);
+      if (!result.ok) {
+        return menuFailure(
+          state,
+          result.reason === 'unique-cannot-release'
+            ? 'error.unique-release-refused'
+            : 'error.pokemon-failed',
+        );
+      }
+      return {
+        state: withMenuSnapshot(
+          state,
+          result.snapshot,
+          'notice.pokemon-released',
+        ),
+        effects: [],
+      };
+    }
     case 'storage.deposit': {
       if (!menuActionGuard(state)) return IDLE(state);
       const result =
@@ -1792,6 +1862,26 @@ export function handleAppCommand(
       if (!result.ok) return menuFailure(state, 'error.storage-failed');
       return {
         state: withMenuSnapshot(state, result.snapshot, 'notice.storage-updated'),
+        effects: [],
+      };
+    }
+    case 'storage.renameBox': {
+      if (!menuActionGuard(state)) return IDLE(state);
+      const result = renameStorageBox(
+        state.save!,
+        command.boxId,
+        command.name,
+      );
+      if (!result.ok) {
+        return menuFailure(
+          state,
+          result.reason === 'invalid-name'
+            ? 'error.box-name-invalid'
+            : 'error.storage-failed',
+        );
+      }
+      return {
+        state: withMenuSnapshot(state, result.snapshot, 'notice.box-renamed'),
         effects: [],
       };
     }

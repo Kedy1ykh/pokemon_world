@@ -141,6 +141,20 @@ export type AppCommand =
       readonly instanceId: string;
       readonly moveId: string;
     }
+  /** Move one Party member to a new slot; the order is saved as shown. */
+  | {
+      readonly type: 'party.reorder';
+      readonly instanceId: string;
+      readonly toIndex: number;
+    }
+  /** Rename one owned Pokémon; a blank name restores the species name. */
+  | {
+      readonly type: 'pokemon.rename';
+      readonly instanceId: string;
+      readonly name: string;
+    }
+  /** Release one ordinary owned Pokémon; unique instances are refused. */
+  | { readonly type: 'pokemon.release'; readonly instanceId: string }
   | {
       readonly type: 'storage.deposit';
       readonly instanceId: string;
@@ -154,6 +168,12 @@ export type AppCommand =
       readonly toIndex?: number;
     }
   | { readonly type: 'storage.createBox' }
+  /** Rename one Storage box; the label is saved with the existing box. */
+  | {
+      readonly type: 'storage.renameBox';
+      readonly boxId: string;
+      readonly name: string;
+    }
   /** Change the device-level audio mix and persist it outside the save. */
   | { readonly type: 'settings.setAudio'; readonly patch: AudioMixPatch }
   /** Leave the pause hub for the title, optionally saving first. */

@@ -6,8 +6,14 @@ import {
   type MenuMonView,
 } from '@pokeworld/application';
 import { MenuFrame } from './menu-frame';
-import { ConfirmItemUse, MonSummary, MoveLearnPrompt } from './menu-parts';
-import { UI_STRINGS } from './strings';
+import {
+  ConfirmItemUse,
+  MonReleaseTray,
+  MonRenameTray,
+  MonSummary,
+  MoveLearnPrompt,
+} from './menu-parts';
+import { UI_STRINGS, messageText } from './strings';
 import type { MenuScreenProps } from './types';
 
 type Tray =
@@ -30,6 +36,8 @@ type Tray =
       readonly instanceId: string;
       readonly moveId: string;
     }
+  | { readonly kind: 'rename'; readonly instanceId: string }
+  | { readonly kind: 'release'; readonly instanceId: string }
   | null;
 
 function PartyMon({
@@ -40,6 +48,8 @@ function PartyMon({
   state,
   menu,
   game,
+  index,
+  count,
 }: {
   readonly view: MenuMonView;
   readonly tray: Tray;
@@ -48,6 +58,8 @@ function PartyMon({
   readonly state: MenuScreenProps['state'];
   readonly menu: MenuScreenProps['menu'];
   readonly game: MenuScreenProps['game'];
+  readonly index: number;
+  readonly count: number;
 }): ReactElement {
   const strings = UI_STRINGS.menus.party;
   const mine = tray !== null && tray.instanceId === view.instanceId ? tray : null;
@@ -121,6 +133,34 @@ function PartyMon({
         </ul>
       )}
       <div className="pw-mon-actions">
+        {index > 0 && (
+          <button
+            type="button"
+            onClick={() =>
+              dispatch({
+                type: 'party.reorder',
+                instanceId: view.instanceId,
+                toIndex: index - 1,
+              })
+            }
+          >
+            {strings.moveUp}
+          </button>
+        )}
+        {index < count - 1 && (
+          <button
+            type="button"
+            onClick={() =>
+              dispatch({
+                type: 'party.reorder',
+                instanceId: view.instanceId,
+                toIndex: index + 1,
+              })
+            }
+          >
+            {strings.moveDown}
+          </button>
+        )}
         <button
           type="button"
           onClick={() => setTray({ kind: 'use', instanceId: view.instanceId })}
@@ -184,6 +224,29 @@ function PartyMon({
         {view.heldItemId === null && (
           <p id={`pw-take-${view.instanceId}-reason`} className="pw-hint">
             {strings.noHeldItem}
+          </p>
+        )}
+        <button
+          type="button"
+          onClick={() => setTray({ kind: 'rename', instanceId: view.instanceId })}
+        >
+          {strings.rename}
+        </button>
+        <button
+          type="button"
+          disabled={!view.canRelease}
+          aria-describedby={
+            view.canRelease
+              ? undefined
+              : `pw-release-${view.instanceId}-reason`
+          }
+          onClick={() => setTray({ kind: 'release', instanceId: view.instanceId })}
+        >
+          {strings.release}
+        </button>
+        {!view.canRelease && (
+          <p id={`pw-release-${view.instanceId}-reason`} className="pw-hint">
+            {messageText('error.unique-release-refused')}
           </p>
         )}
       </div>
@@ -421,6 +484,20 @@ function PartyMon({
           </button>
         </div>
       )}
+      {mine !== null && mine.kind === 'rename' && (
+        <MonRenameTray
+          view={view}
+          dispatch={dispatch}
+          onClose={() => setTray(null)}
+        />
+      )}
+      {mine !== null && mine.kind === 'release' && (
+        <MonReleaseTray
+          view={view}
+          dispatch={dispatch}
+          onClose={() => setTray(null)}
+        />
+      )}
     </li>
   );
 }
@@ -444,7 +521,7 @@ export function PartyScreen({
         <p className="pw-hint">{UI_STRINGS.menus.future.body}</p>
       ) : (
         <ul className="pw-party-list">
-          {view.slots.map((slot) => (
+          {view.slots.map((slot, index) => (
             <PartyMon
               key={slot.instanceId}
               view={slot}
@@ -454,6 +531,8 @@ export function PartyScreen({
               state={state}
               menu={menu}
               game={game}
+              index={index}
+              count={view.slots.length}
             />
           ))}
           {Array.from({ length: view.emptySlots }, (_, index) => (

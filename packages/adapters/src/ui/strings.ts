@@ -289,6 +289,19 @@ export const UI_STRINGS = {
       forgetHeading: (name: string, move: string) =>
         `Forget ${move} from ${name}?`,
       forgetConfirm: 'Forget move',
+      moveUp: 'Move up',
+      moveDown: 'Move down',
+      rename: 'Rename',
+      renameHeading: (name: string) => `Rename ${name}`,
+      nicknameLabel: (name: string) => `Nickname for ${name}`,
+      nicknameHint:
+        '1–12 characters: letters, digits, spaces, and basic punctuation. Leave blank to use the species name.',
+      saveName: 'Save name',
+      release: 'Release',
+      releaseHeading: (name: string) => `Release ${name}?`,
+      releaseWarning:
+        'Releasing removes this Pokémon from the save. This cannot be undone.',
+      releaseConfirm: 'Release Pokémon',
       cancel: 'Cancel',
       closeTray: 'Close',
     },
@@ -351,6 +364,18 @@ export const UI_STRINGS = {
       partyFull: 'The party is full. Deposit a party Pokémon first.',
       summary: 'Summary',
       emptyParty: 'No Pokémon in the party.',
+      searchLabel: 'Search Storage',
+      searchPlaceholder: 'Name or species',
+      searchClear: 'Clear search',
+      searchResults: (visible: number, total: number) =>
+        `${visible} of ${total} Pokémon in boxes`,
+      noMatches: (query: string) => `No Pokémon in Storage match “${query}”.`,
+      renameBox: 'Rename box',
+      boxRenameHeading: (name: string) => `Rename box ${name}`,
+      boxNameLabel: 'Box name',
+      boxNameHint:
+        '1–12 characters: letters, digits, spaces, and basic punctuation.',
+      saveName: 'Save name',
     },
     save: {
       heading: 'Save',
@@ -633,6 +658,12 @@ export const UI_STRINGS = {
     'error.item-toss-failed': 'That item could not be tossed.',
     'error.move-forget-failed': 'That move could not be forgotten.',
     'error.move-learn-failed': 'That move could not be taught.',
+    'error.party-failed': 'That Party change could not be made.',
+    'error.pokemon-failed': 'That Pokémon change could not be made.',
+    'error.unique-release-refused':
+      'Legendary and Mythical Pokémon cannot be released.',
+    'error.box-name-invalid':
+      'That box name is not valid. Use 1–12 letters, digits, spaces, or basic punctuation.',
     'error.storage-failed': 'That Storage change could not be made.',
     'error.settings-save-failed':
       'Settings changed for this session but could not be stored on this device.',
@@ -664,6 +695,10 @@ export const UI_STRINGS = {
     'notice.item-tossed': 'Item tossed.',
     'notice.move-forgotten': 'Move forgotten.',
     'notice.move-learned': 'Move learned.',
+    'notice.party-reordered': 'Party order updated.',
+    'notice.pokemon-renamed': 'Pokémon renamed.',
+    'notice.pokemon-released': 'Pokémon released.',
+    'notice.box-renamed': 'Box renamed.',
     'notice.storage-updated': 'Storage updated.',
   } satisfies Record<AppMessageCode, string>,
   menuReasons: {

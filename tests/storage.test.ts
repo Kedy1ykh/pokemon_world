@@ -2,12 +2,15 @@ import { describe, expect, it } from 'vitest';
 import {
   createStorageBox,
   depositInstance,
+  findInstance,
   findInstanceLocation,
   moveBetweenBoxes,
   moveWithinParty,
   moveWithinStorage,
   placeNewInstance,
   releaseInstance,
+  renameInstance,
+  renameStorageBox,
   replaceInstance,
   withdrawInstance,
 } from '@pokeworld/core';
@@ -203,7 +206,7 @@ describe('party and Storage rules', () => {
     ).toEqual({ ok: false, reason: 'instance-not-found' });
   });
 
-  it('refuses releasing a Legendary or Mythical instance', () => {
+  it('refuses releasing a Legendary or Mythical instance in Party or Storage', () => {
     const content = testGameContent();
     const unique = gameInstance(content, {
       id: 'unique',
@@ -215,7 +218,18 @@ describe('party and Storage rules', () => {
       speciesId: 'species-a',
       level: 5,
     });
-    const snapshot = gameSnapshot({ party: [unique, normal] });
+    const storedUnique = gameInstance(content, {
+      id: 'stored-unique',
+      speciesId: 'unique-b',
+    });
+    const storedNormal = gameInstance(content, {
+      id: 'stored-normal',
+      speciesId: 'species-b',
+    });
+    const snapshot = gameSnapshot({
+      party: [unique, normal],
+      boxes: [[storedUnique, storedNormal]],
+    });
     expect(
       releaseInstance(snapshot, 'unique', testGameSaveFacts()),
     ).toEqual({ ok: false, reason: 'unique-cannot-release' });
@@ -229,6 +243,89 @@ describe('party and Storage rules', () => {
     expect(
       released.snapshot.party.instances.map((instance) => instance.id),
     ).toEqual(['unique']);
+
+    expect(
+      releaseInstance(snapshot, 'stored-unique', testGameSaveFacts()),
+    ).toEqual({ ok: false, reason: 'unique-cannot-release' });
+    expect(
+      snapshot.boxes.boxes[0]!.instances.map((instance) => instance.id),
+    ).toEqual(['stored-unique', 'stored-normal']);
+    const storedReleased = releaseInstance(
+      snapshot,
+      'stored-normal',
+      testGameSaveFacts(),
+    );
+    expect(storedReleased.ok).toBe(true);
+    if (!storedReleased.ok) return;
+    expect(
+      storedReleased.snapshot.boxes.boxes[0]!.instances.map(
+        (instance) => instance.id,
+      ),
+    ).toEqual(['stored-unique']);
+  });
+
+  it('renames a Party or Storage instance and clears the nickname when blank', () => {
+    const content = testGameContent();
+    const member = gameInstance(content, { id: 'member', speciesId: 'species-a' });
+    const stored = gameInstance(content, { id: 'stored', speciesId: 'species-b' });
+    const snapshot = gameSnapshot({ party: [member], boxes: [[stored]] });
+
+    const renamed = renameInstance(snapshot, 'stored', '  Mochi  ');
+    expect(renamed.ok).toBe(true);
+    if (!renamed.ok) return;
+    expect(findInstance(renamed.snapshot, 'stored')?.nickname).toBe('Mochi');
+    expect(findInstance(renamed.snapshot, 'member')?.nickname).toBeNull();
+    expect(findInstance(snapshot, 'stored')?.nickname).toBeNull();
+
+    const partyRenamed = renameInstance(snapshot, 'member', 'Nibbles');
+    expect(partyRenamed.ok).toBe(true);
+    if (!partyRenamed.ok) return;
+    expect(findInstance(partyRenamed.snapshot, 'member')?.nickname).toBe('Nibbles');
+
+    const cleared = renameInstance(renamed.snapshot, 'stored', '   ');
+    expect(cleared.ok).toBe(true);
+    if (!cleared.ok) return;
+    expect(findInstance(cleared.snapshot, 'stored')?.nickname).toBeNull();
+
+    expect(renameInstance(snapshot, 'stored', 'This name is too long')).toEqual({
+      ok: false,
+      reason: 'invalid-name',
+    });
+    expect(renameInstance(snapshot, 'stored', 'Bad€')).toEqual({
+      ok: false,
+      reason: 'invalid-name',
+    });
+    expect(renameInstance(snapshot, 'missing', 'Mochi')).toEqual({
+      ok: false,
+      reason: 'instance-not-found',
+    });
+  });
+
+  it('renames a Storage box and refuses unknown boxes or invalid names', () => {
+    const content = testGameContent();
+    const stored = gameInstance(content, { id: 'stored', speciesId: 'species-a' });
+    const snapshot = gameSnapshot({ boxes: [[stored]] });
+    const renamed = renameStorageBox(snapshot, 'box-1', '  Friends  ');
+    expect(renamed.ok).toBe(true);
+    if (!renamed.ok) return;
+    expect(renamed.snapshot.boxes.boxes[0]!.name).toBe('Friends');
+    expect(snapshot.boxes.boxes[0]!.name).toBe('Box 1');
+
+    expect(renameStorageBox(snapshot, 'box-9', 'Friends')).toEqual({
+      ok: false,
+      reason: 'box-not-found',
+    });
+    expect(renameStorageBox(snapshot, 'box-1', '   ')).toEqual({
+      ok: false,
+      reason: 'invalid-name',
+    });
+    expect(renameStorageBox(snapshot, 'box-1', 'A box name that is too long')).toEqual({
+      ok: false,
+      reason: 'invalid-name',
+    });
+    expect(renameStorageBox(snapshot, 'box-1', 'Bad€')).toEqual({
+      ok: false,
+      reason: 'invalid-name',
+    });
   });
 });
-

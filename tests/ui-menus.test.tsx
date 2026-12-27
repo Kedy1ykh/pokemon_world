@@ -278,7 +278,8 @@ describe('Party screen', () => {
     expect(within(mon).getByText('Ability A')).toBeTruthy();
     expect(within(mon).getByText('Adamant')).toBeTruthy();
     expect(within(mon).getAllByText(/PP$/).length).toBeGreaterThan(0);
-    expect(within(mon).queryByRole('button', { name: /Release/ })).toBeNull();
+    expect(within(mon).getByRole('button', { name: 'Release' })).toBeTruthy();
+    expect(within(mon).getByRole('button', { name: 'Rename' })).toBeTruthy();
 
     fireEvent.click(within(mon).getByRole('button', { name: 'Use item' }));
     fireEvent.click(within(mon).getByRole('button', { name: 'Use Potion' }));
@@ -333,6 +334,145 @@ describe('Party screen', () => {
     const mon = dialog.querySelector('[data-instance-id="mon-1"]') as HTMLElement;
     fireEvent.click(within(mon).getByRole('button', { name: 'Evolve' }));
     await screen.findByRole('dialog', { name: /is ready to evolve/ });
+  });
+
+  it('reorders Party members, renames with a form, and releases with confirmation', async () => {
+    const facts = menuFacts();
+    const game = menuGame(facts);
+    const harness = await renderMenuApp({
+      party: [
+        gameInstance(game, { id: 'mon-1', speciesId: 'species-a' }),
+        gameInstance(game, { id: 'mon-2', speciesId: 'species-b' }),
+        gameInstance(game, { id: 'mon-3', speciesId: 'species-c' }),
+      ],
+    });
+    const dialog = await openScreen('Party', 'Party');
+    const first = dialog.querySelector('[data-instance-id="mon-1"]') as HTMLElement;
+    const last = dialog.querySelector('[data-instance-id="mon-3"]') as HTMLElement;
+    expect(within(first).queryByRole('button', { name: 'Move up' })).toBeNull();
+    expect(within(first).getByRole('button', { name: 'Move down' })).toBeTruthy();
+    expect(within(last).queryByRole('button', { name: 'Move down' })).toBeNull();
+    fireEvent.click(within(first).getByRole('button', { name: 'Move down' }));
+    await waitFor(() =>
+      expect(
+        harness.controller.store
+          .getState()
+          .save!.party.instances.map((instance) => instance.id),
+      ).toEqual(['mon-2', 'mon-1', 'mon-3']),
+    );
+    expect(screen.getByText('Party order updated.')).toBeTruthy();
+
+    const renamedMon = dialog.querySelector(
+      '[data-instance-id="mon-1"]',
+    ) as HTMLElement;
+    fireEvent.click(within(renamedMon).getByRole('button', { name: 'Rename' }));
+    const renameForm = within(renamedMon).getByRole('form', {
+      name: 'Rename Species A',
+    });
+    const nickname = within(renameForm).getByLabelText(
+      'Nickname for Species A',
+    ) as HTMLInputElement;
+    expect(nickname.value).toBe('');
+    expect(document.activeElement).toBe(nickname);
+    fireEvent.change(nickname, { target: { value: 'Mochi' } });
+    fireEvent.submit(renameForm);
+    await waitFor(() =>
+      expect(
+        harness.controller.store
+          .getState()
+          .save!.party.instances.find((instance) => instance.id === 'mon-1')!
+          .nickname,
+      ).toBe('Mochi'),
+    );
+    expect(screen.getByText('Pokémon renamed.')).toBeTruthy();
+
+    const clearMon = dialog.querySelector(
+      '[data-instance-id="mon-1"]',
+    ) as HTMLElement;
+    fireEvent.click(within(clearMon).getByRole('button', { name: 'Rename' }));
+    const clearForm = within(clearMon).getByRole('form', {
+      name: 'Rename Mochi',
+    });
+    const clearInput = within(clearForm).getByLabelText(
+      'Nickname for Mochi',
+    ) as HTMLInputElement;
+    expect(clearInput.value).toBe('Mochi');
+    fireEvent.change(clearInput, { target: { value: '   ' } });
+    fireEvent.submit(clearForm);
+    await waitFor(() =>
+      expect(
+        harness.controller.store
+          .getState()
+          .save!.party.instances.find((instance) => instance.id === 'mon-1')!
+          .nickname,
+      ).toBeNull(),
+    );
+
+    const releaseMon = dialog.querySelector(
+      '[data-instance-id="mon-2"]',
+    ) as HTMLElement;
+    fireEvent.click(
+      within(releaseMon).getByRole('button', { name: 'Release' }),
+    );
+    const confirm = within(releaseMon).getByRole('alertdialog');
+    expect(
+      within(confirm).getByRole('heading', { name: 'Release Species B?' }),
+    ).toBeTruthy();
+    expect(document.activeElement).toBe(
+      within(confirm).getByRole('button', { name: 'Cancel' }),
+    );
+    fireEvent.click(within(confirm).getByRole('button', { name: 'Cancel' }));
+    expect(
+      harness.controller.store
+        .getState()
+        .save!.party.instances.some((instance) => instance.id === 'mon-2'),
+    ).toBe(true);
+
+    fireEvent.click(
+      within(releaseMon).getByRole('button', { name: 'Release' }),
+    );
+    fireEvent.click(
+      within(within(releaseMon).getByRole('alertdialog')).getByRole('button', {
+        name: 'Release Pokémon',
+      }),
+    );
+    await waitFor(() =>
+      expect(
+        harness.controller.store
+          .getState()
+          .save!.party.instances.map((instance) => instance.id),
+      ).toEqual(['mon-1', 'mon-3']),
+    );
+    expect(screen.getByText('Pokémon released.')).toBeTruthy();
+  });
+
+  it('disables release for a Legendary or Mythical Party member with a reason', async () => {
+    const facts = menuFacts();
+    const game = menuGame(facts);
+    const harness = await renderMenuApp({
+      party: [
+        gameInstance(game, { id: 'unique-1', speciesId: 'unique-a', level: 20 }),
+        gameInstance(game, { id: 'mon-2', speciesId: 'species-b' }),
+      ],
+    });
+    const dialog = await openScreen('Party', 'Party');
+    const unique = dialog.querySelector(
+      '[data-instance-id="unique-1"]',
+    ) as HTMLElement;
+    const release = within(unique).getByRole('button', { name: 'Release' });
+    expect(release.hasAttribute('disabled')).toBe(true);
+    const reasonId = release.getAttribute('aria-describedby');
+    expect(reasonId).not.toBeNull();
+    expect(document.getElementById(reasonId!)?.textContent).toBe(
+      'Legendary and Mythical Pokémon cannot be released.',
+    );
+    expect(within(unique).queryByRole('alertdialog')).toBeNull();
+    expect(
+      harness.controller.store
+        .getState()
+        .save!.party.instances.some((instance) => instance.id === 'unique-1'),
+    ).toBe(true);
+    expect(harness.controller.store.getState().error).toBeNull();
   });
 });
 
@@ -446,6 +586,180 @@ describe('Storage screen', () => {
     const withdraw = within(dialog).getByRole('button', { name: 'Withdraw Species C' });
     expect(withdraw.hasAttribute('disabled')).toBe(true);
     expect(within(dialog).getByText('The party is full. Deposit a party Pokémon first.')).toBeTruthy();
+  });
+
+  it('searches Storage by name and species while keeping saved indexes for moves', async () => {
+    const facts = menuFacts();
+    const game = menuGame(facts);
+    const harness = await renderMenuApp({
+      boxed: [
+        [
+          gameInstance(game, { id: 'boxed-1', speciesId: 'species-a' }),
+          gameInstance(game, {
+            id: 'boxed-2',
+            speciesId: 'species-b',
+            nickname: 'Nibbles',
+          }),
+        ],
+        [gameInstance(game, { id: 'boxed-3', speciesId: 'species-c' })],
+      ],
+    });
+    const dialog = await openScreen('Storage', 'Storage');
+    const search = within(dialog).getByLabelText(
+      'Search Storage',
+    ) as HTMLInputElement;
+    fireEvent.change(search, { target: { value: 'nib' } });
+    expect(within(dialog).getByText('1 of 3 Pokémon in boxes')).toBeTruthy();
+    expect(
+      dialog.querySelector('[data-instance-id="boxed-2"]'),
+    ).not.toBeNull();
+    expect(dialog.querySelector('[data-instance-id="boxed-1"]')).toBeNull();
+    expect(dialog.querySelector('[data-box-id="box-2"]')).toBeNull();
+
+    const matched = dialog.querySelector(
+      '[data-instance-id="boxed-2"]',
+    ) as HTMLElement;
+    fireEvent.click(within(matched).getByRole('button', { name: 'Move up' }));
+    await waitFor(() =>
+      expect(
+        harness.controller.store
+          .getState()
+          .save!.boxes.boxes[0]!.instances.map((instance) => instance.id),
+      ).toEqual(['boxed-2', 'boxed-1']),
+    );
+
+    fireEvent.change(search, { target: { value: 'zzz' } });
+    expect(within(dialog).getByText('0 of 3 Pokémon in boxes')).toBeTruthy();
+    expect(
+      within(dialog).getByText('No Pokémon in Storage match “zzz”.'),
+    ).toBeTruthy();
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Clear search' }));
+    expect(search.value).toBe('');
+    expect(
+      dialog.querySelector('[data-instance-id="boxed-1"]'),
+    ).not.toBeNull();
+    expect(
+      dialog.querySelector('[data-instance-id="boxed-3"]'),
+    ).not.toBeNull();
+  });
+
+  it('renames Storage boxes and Pokémon with confirmed forms', async () => {
+    const facts = menuFacts();
+    const game = menuGame(facts);
+    const harness = await renderMenuApp({
+      boxed: [[gameInstance(game, { id: 'boxed-1', speciesId: 'species-c' })]],
+    });
+    const dialog = await openScreen('Storage', 'Storage');
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Rename box' }));
+    expect(
+      within(dialog).getByRole('heading', { name: 'Rename box Box 1' }),
+    ).toBeTruthy();
+    const boxName = within(dialog).getByLabelText(
+      'Box name',
+    ) as HTMLInputElement;
+    expect(boxName.value).toBe('Box 1');
+    fireEvent.change(boxName, { target: { value: 'Friends' } });
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Save name' }));
+    await waitFor(() =>
+      expect(
+        harness.controller.store.getState().save!.boxes.boxes[0]!.name,
+      ).toBe('Friends'),
+    );
+    expect(screen.getByText('Box renamed.')).toBeTruthy();
+
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Rename box' }));
+    const badBoxName = within(dialog).getByLabelText(
+      'Box name',
+    ) as HTMLInputElement;
+    fireEvent.change(badBoxName, { target: { value: '   ' } });
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Save name' }));
+    await waitFor(() =>
+      expect(harness.controller.store.getState().error?.code).toBe(
+        'error.box-name-invalid',
+      ),
+    );
+    expect(
+      screen.getByText(
+        'That box name is not valid. Use 1–12 letters, digits, spaces, or basic punctuation.',
+      ),
+    ).toBeTruthy();
+    expect(
+      harness.controller.store.getState().save!.boxes.boxes[0]!.name,
+    ).toBe('Friends');
+
+    const mon = dialog.querySelector(
+      '[data-instance-id="boxed-1"]',
+    ) as HTMLElement;
+    fireEvent.click(within(mon).getByRole('button', { name: 'Rename' }));
+    const renameForm = within(mon).getByRole('form', {
+      name: 'Rename Species C',
+    });
+    const nickname = within(renameForm).getByLabelText(
+      'Nickname for Species C',
+    ) as HTMLInputElement;
+    expect(document.activeElement).toBe(nickname);
+    fireEvent.change(nickname, { target: { value: 'Mochi' } });
+    fireEvent.click(
+      within(renameForm).getByRole('button', { name: 'Save name' }),
+    );
+    await waitFor(() =>
+      expect(
+        harness.controller.store.getState().save!.boxes.boxes[0]!
+          .instances[0]!.nickname,
+      ).toBe('Mochi'),
+    );
+    expect(screen.getByText('Pokémon renamed.')).toBeTruthy();
+  });
+
+  it('releases an ordinary Storage Pokémon and disables unique release with a reason', async () => {
+    const facts = menuFacts();
+    const game = menuGame(facts);
+    const harness = await renderMenuApp({
+      boxed: [
+        [
+          gameInstance(game, { id: 'boxed-1', speciesId: 'species-b' }),
+          gameInstance(game, { id: 'unique-boxed', speciesId: 'unique-a' }),
+        ],
+      ],
+    });
+    const dialog = await openScreen('Storage', 'Storage');
+    const normal = dialog.querySelector(
+      '[data-instance-id="boxed-1"]',
+    ) as HTMLElement;
+    fireEvent.click(within(normal).getByRole('button', { name: 'Release' }));
+    fireEvent.click(
+      within(within(normal).getByRole('alertdialog')).getByRole('button', {
+        name: 'Release Pokémon',
+      }),
+    );
+    await waitFor(() =>
+      expect(
+        harness.controller.store
+          .getState()
+          .save!.boxes.boxes[0]!.instances.map((instance) => instance.id),
+      ).toEqual(['unique-boxed']),
+    );
+    expect(screen.getByText('Pokémon released.')).toBeTruthy();
+
+    const unique = dialog.querySelector(
+      '[data-instance-id="unique-boxed"]',
+    ) as HTMLElement;
+    const release = within(unique).getByRole('button', { name: 'Release' });
+    expect(release.hasAttribute('disabled')).toBe(true);
+    const reasonId = release.getAttribute('aria-describedby');
+    expect(reasonId).not.toBeNull();
+    expect(document.getElementById(reasonId!)?.textContent).toBe(
+      'Legendary and Mythical Pokémon cannot be released.',
+    );
+    expect(within(unique).queryByRole('alertdialog')).toBeNull();
+    expect(
+      harness.controller.store
+        .getState()
+        .save!.boxes.boxes[0]!.instances.some(
+          (instance) => instance.id === 'unique-boxed',
+        ),
+    ).toBe(true);
+    expect(harness.controller.store.getState().error).toBeNull();
   });
 });
 
