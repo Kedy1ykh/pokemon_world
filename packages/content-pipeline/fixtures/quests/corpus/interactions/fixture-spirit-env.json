@@ -3,7 +3,7 @@
   "target": {
     "kind": "object",
     "objectId": "fixture-spirit-object",
-    "site": { "zoneId": "frostveil", "subAreaId": "aurora-spire" }
+    "site": { "zoneId": "hearthplain", "subAreaId": "millrace-run" }
   },
   "event": "interact",
   "effects": [

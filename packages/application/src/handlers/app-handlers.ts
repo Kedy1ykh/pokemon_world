@@ -86,7 +86,7 @@ import { setControlBinding } from '../controls';
 import type { TutorialTrigger } from '../tutorial/catalog';
 import { acquireUniqueInSnapshot } from '../gameplay/unique-acquire';
 import { currentEvolutionContext } from '../gameplay/evolution-context';
-import type { QuestCatalog } from '../quests/catalog';
+import { initialFlagIds, type QuestCatalog } from '../quests/catalog';
 import {
   appMessage,
   type AppMessageCode,
@@ -102,7 +102,7 @@ import type {
   WorldRuntimeState,
 } from '../state/app-state';
 import type { ServiceCatalog } from '../world/services';
-import type { WorldCatalog } from '../world/catalog';
+import { weatherForLocation, type WorldCatalog } from '../world/catalog';
 import {
   creditsOfferPending,
   creditsSeenPending,
@@ -672,6 +672,28 @@ function questEffectContext(
   };
 }
 
+/**
+ * The weather quest conditions read: the current zone's deterministic
+ * weather for the save's time phase, falling back to the active map's
+ * already-derived spawn weather when no zone catalog is available. Weather is
+ * never stored in the save.
+ */
+function currentWeather(
+  state: AppState,
+  context: AppCommandContext,
+): string | undefined {
+  const save = state.save;
+  if (save !== null && context.world !== undefined) {
+    const weather = weatherForLocation(
+      save,
+      context.world,
+      state.world?.zoneId ?? null,
+    );
+    if (weather !== undefined) return weather;
+  }
+  return state.world?.spawns.weather;
+}
+
 function applyEffectsToState(
   state: AppState,
   effects: readonly Effect[],
@@ -728,9 +750,12 @@ function applyEffectsToState(
     };
   }
   const catalog = context.quests!;
+  const weather = currentWeather(state, context);
   const advanced = advanceQuests(result.snapshot, {
     questDefinitions: catalog.quests,
     flagGroups: catalog.flagGroups,
+    initialFlags: initialFlagIds(catalog.flags),
+    ...(weather === undefined ? {} : { weather }),
     ...(effectContext.facts === undefined
       ? {}
       : { facts: effectContext.facts }),

@@ -3,7 +3,7 @@
   "target": {
     "kind": "object",
     "objectId": "fixture-spirit-trial-object",
-    "site": { "zoneId": "frostveil", "subAreaId": "aurora-spire" }
+    "site": { "zoneId": "hearthplain", "subAreaId": "quarry-stair" }
   },
   "event": "interact",
   "condition": {

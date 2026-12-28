@@ -1,0 +1,46 @@
+{
+  "id": "fixture-vocabulary-enter",
+  "target": {
+    "kind": "site",
+    "site": { "zoneId": "hearthplain", "subAreaId": "starter-town" }
+  },
+  "event": "enter",
+  "condition": {
+    "all": [
+      { "flag": "world.fixture.initial-true" },
+      { "all": [] },
+      {
+        "any": [
+          { "flag": "world.fixture.note-read" },
+          { "not": { "flag": "world.fixture.main-start" } }
+        ]
+      },
+      {
+        "questStatus": "side.fixture-site-trial",
+        "status": "active",
+        "beatId": "trial"
+      },
+      { "itemAtLeast": { "itemId": "potion", "count": 1 } },
+      { "moneyAtLeast": 100 },
+      { "dex": { "speciesId": "pidgey", "state": "seen" } },
+      { "variantFlag": { "speciesId": "articuno", "formKey": "articuno-galar" } },
+      { "uniqueSlot": { "speciesId": "articuno", "state": "unacquired" } },
+      { "owned": { "speciesId": "pidgey" } },
+      { "fieldAbility": "bike-dash" },
+      { "badgeAtLeast": 1 },
+      { "completionMark": "champion" },
+      { "zone": "hearthplain" },
+      { "subArea": { "zoneId": "hearthplain", "subAreaId": "starter-town" } },
+      { "timePhase": "day" },
+      { "weather": "rain" },
+      {
+        "countAtLeast": {
+          "flags": ["world.fixture.note-read", "world.fixture.initial-true"],
+          "n": 1
+        }
+      },
+      { "countAtLeast": { "objectives": ["find-note"], "n": 1 } }
+    ]
+  },
+  "scriptId": "fixture-vocabulary-script"
+}

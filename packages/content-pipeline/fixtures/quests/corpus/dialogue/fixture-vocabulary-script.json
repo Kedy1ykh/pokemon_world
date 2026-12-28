@@ -1,0 +1,17 @@
+{
+  "id": "fixture-vocabulary-script",
+  "variants": [
+    {
+      "id": "badge",
+      "condition": { "badgeAtLeast": 1 },
+      "statements": [
+        { "kind": "line", "speakerId": "fixture-giver", "text": "Fixture badge line." }
+      ]
+    },
+    {
+      "statements": [
+        { "kind": "line", "speakerId": "fixture-giver", "text": "Fixture default line." }
+      ]
+    }
+  ]
+}

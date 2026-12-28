@@ -325,6 +325,10 @@ export function createStarterPendingSnapshot(
     .map((species) => species.id)
     .sort();
   const uniqueSpeciesIds = [...init.facts.uniqueSpeciesIds].sort();
+  const initialFlags = new Set<string>();
+  for (const flag of init.facts.flags ?? []) {
+    if (flag.initial) initialFlags.add(flag.id);
+  }
   const body = saveSnapshotBodyV2Schema.parse({
     schemaVersion: SAVE_SCHEMA_VERSION,
     contentVersion: init.contentVersion,
@@ -343,7 +347,7 @@ export function createStarterPendingSnapshot(
       state: 'unacquired' as const,
     })),
     quests: EMPTY_QUESTS,
-    flags: [],
+    flags: [...initialFlags].sort(),
     world: EMPTY_WORLD,
     location: init.location ?? null,
     lastHealingPoint: null,

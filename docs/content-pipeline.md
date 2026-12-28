@@ -696,6 +696,19 @@ synthetic production-layout corpus under
 lazy-manifest, loader, and negative tests. Both are test-only and are not read
 by production commands; no #42 fixture is admitted content.
 
+M2 completes the generic quest contract without adding production quest
+content. The fixture corpus carries a validated example of every closed
+condition and effect kind, every quest-kind reward allowlist, an exclusive
+flag group, an initial-true flag, both interaction events, all three
+interaction targets, and the supporting-cast dialogue state keys. Validation
+resolves form, sub-area, wild-species, zone-band, weather-state, and
+variant-flag references against the merged content; `weather` uses the
+(from content facts) and read as true on older saves that predate them.
+Runtime advancement and journal projection receive the current zone's derived
+weather without storing it in the save; `countAtLeast.objectives` is scoped to
+the owning quest so one quest can never count another's ready objectives. The
+save shape stays exactly the existing `quests` and `flags` fields.
+
 ### Slice quest content and world changes
 
 The M1 Request `side.orchard-second-harvest` has two beats. The social lead is

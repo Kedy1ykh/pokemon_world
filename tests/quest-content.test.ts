@@ -1,4 +1,4 @@
-import { cpSync, writeFileSync } from 'node:fs';
+import { cpSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { DirectoryChunkSource } from '@pokeworld/adapters';
@@ -8,6 +8,8 @@ import {
   validateQuestManifestPlacement,
 } from '@pokeworld/content-pipeline';
 import {
+  CONDITION_KINDS,
+  EFFECT_KINDS,
   PRODUCTION_QUEST_HANDLER_REGISTRY,
   questSchema,
   type ContentManifest,
@@ -34,6 +36,87 @@ function copyQuestCorpus(): string {
   const dir = makeTempDir();
   cpSync(questCorpus, dir, { recursive: true });
   return dir;
+}
+
+function collectConditionKinds(value: unknown, kinds: Set<string>): void {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) return;
+  const record = value as Record<string, unknown>;
+  for (const key of ['all', 'any'] as const) {
+    const entries = record[key];
+    if (!Array.isArray(entries)) continue;
+    kinds.add(key);
+    for (const entry of entries) collectConditionKinds(entry, kinds);
+    return;
+  }
+  if (record.not !== undefined) {
+    kinds.add('not');
+    collectConditionKinds(record.not, kinds);
+    return;
+  }
+  const key = Object.keys(record)[0];
+  if (key !== undefined) kinds.add(key);
+}
+
+function collectEffectKinds(
+  effects: readonly unknown[],
+  kinds: Set<string>,
+): void {
+  for (const effect of effects) {
+    if (typeof effect !== 'object' || effect === null || Array.isArray(effect)) {
+      continue;
+    }
+    const key = Object.keys(effect)[0];
+    if (key !== undefined) kinds.add(key);
+  }
+}
+
+function collectCorpusVocabulary(): {
+  conditions: Set<string>;
+  effects: Set<string>;
+} {
+  const conditions = new Set<string>();
+  const effects = new Set<string>();
+  const directory = (name: string): string => path.join(questCorpus, name);
+  for (const name of readdirSync(directory('quests'))) {
+    const quest = readJson(path.join(directory('quests'), name));
+    for (const lead of quest.leads ?? []) {
+      if (lead.condition !== undefined) {
+        collectConditionKinds(lead.condition, conditions);
+      }
+    }
+    for (const beat of quest.beats ?? []) {
+      for (const objective of beat.objectives ?? []) {
+        collectConditionKinds(objective.doneWhen, conditions);
+      }
+      if (beat.completeWhen !== undefined) {
+        collectConditionKinds(beat.completeWhen, conditions);
+      }
+      collectEffectKinds(beat.effects ?? [], effects);
+    }
+    collectEffectKinds(quest.rewards ?? [], effects);
+  }
+  for (const name of readdirSync(directory('interactions'))) {
+    const interaction = readJson(path.join(directory('interactions'), name));
+    if (interaction.condition !== undefined) {
+      collectConditionKinds(interaction.condition, conditions);
+    }
+    collectEffectKinds(interaction.effects ?? [], effects);
+  }
+  for (const name of readdirSync(directory('dialogue'))) {
+    const script = readJson(path.join(directory('dialogue'), name));
+    for (const variant of script.variants ?? []) {
+      if (variant.condition !== undefined) {
+        collectConditionKinds(variant.condition, conditions);
+      }
+      for (const statement of variant.statements ?? []) {
+        if (statement.kind !== 'prompt') continue;
+        for (const option of statement.options ?? []) {
+          collectEffectKinds(option.effects ?? [], effects);
+        }
+      }
+    }
+  }
+  return { conditions, effects };
 }
 
 function validateCorpus(dir: string) {
@@ -304,13 +387,19 @@ describe('quest content family registration', () => {
       scope: 'production',
       counts: {
         quests: 4,
-        cast: 4,
-        flags: 17,
-        dialogue: 2,
+        cast: 5,
+        flags: 21,
+        dialogue: 4,
         discoveries: 1,
-        interactions: 9,
+        interactions: 11,
       },
     });
+  });
+
+  it('exercises every closed condition and effect kind in the validated fixture corpus', () => {
+    const vocabulary = collectCorpusVocabulary();
+    expect([...vocabulary.conditions].sort()).toEqual([...CONDITION_KINDS].sort());
+    expect([...vocabulary.effects].sort()).toEqual([...EFFECT_KINDS].sort());
   });
 
   it('indexes every quest record into lazy chunks, keeps boot quest-free, and loads by ID', async () => {
@@ -456,6 +545,74 @@ describe('quest blocking codes', () => {
     );
   });
 
+  it('emits QST-ID for unknown weather, non-variant forms, and non-unique slots', () => {
+    const weatherDir = copyQuestCorpus();
+    editJson(
+      path.join(weatherDir, 'interactions/fixture-vocabulary-enter.json'),
+      (value) => {
+        value.condition.all[16].weather = 'weather_missing';
+      },
+    );
+    expectIssue(
+      JSON.parse(validateCorpus(weatherDir).stdout),
+      'QST-ID',
+      expect.stringContaining('condition.all[16].weather'),
+    );
+
+    const missingFormDir = copyQuestCorpus();
+    editJson(
+      path.join(missingFormDir, 'interactions/fixture-vocabulary-enter.json'),
+      (value) => {
+        value.condition.all[7].variantFlag.formKey = 'articuno-missing';
+      },
+    );
+    expectIssue(
+      JSON.parse(validateCorpus(missingFormDir).stdout),
+      'QST-ID',
+      expect.stringContaining('condition.all[7].variantFlag.formKey'),
+    );
+
+    const baseFormDir = copyQuestCorpus();
+    editJson(
+      path.join(baseFormDir, 'interactions/fixture-vocabulary-enter.json'),
+      (value) => {
+        value.condition.all[7].variantFlag.formKey = 'articuno';
+      },
+    );
+    expectIssue(
+      JSON.parse(validateCorpus(baseFormDir).stdout),
+      'QST-ID',
+      expect.stringContaining('condition.all[7].variantFlag.formKey'),
+    );
+
+    const uniqueDir = copyQuestCorpus();
+    editJson(
+      path.join(uniqueDir, 'interactions/fixture-vocabulary-enter.json'),
+      (value) => {
+        value.condition.all[8].uniqueSlot.speciesId = 'pidgey';
+      },
+    );
+    expectIssue(
+      JSON.parse(validateCorpus(uniqueDir).stdout),
+      'QST-ID',
+      expect.stringContaining('condition.all[8].uniqueSlot.speciesId'),
+    );
+  });
+
+  it('emits QST-ID when quest progression counts another quest objective', () => {
+    const dir = copyQuestCorpus();
+    editJson(path.join(dir, 'quests/side.fixture-lost-lamp.json'), (value) => {
+      value.beats[0].objectives[0].doneWhen = {
+        countAtLeast: { objectives: ['open-1'], n: 1 },
+      };
+    });
+    expectIssue(
+      JSON.parse(validateCorpus(dir).stdout),
+      'QST-ID',
+      'quests/side.fixture-lost-lamp.json.beats[0].objectives[0].doneWhen.countAtLeast.objectives[0]',
+    );
+  });
+
   it('emits QST-BEAT for a side beat with more than one objective', () => {
     const dir = copyQuestCorpus();
     editJson(path.join(dir, 'quests/side.fixture-lost-lamp.json'), (value) => {
@@ -586,6 +743,32 @@ describe('quest blocking codes', () => {
     );
   });
 
+  it('emits QST-FLAG for a grouped setFlag write and an ungrouped choose write', () => {
+    const groupedDir = copyQuestCorpus();
+    editJson(path.join(groupedDir, 'interactions/fixture-note.json'), (value) => {
+      value.effects.push({ setFlag: 'legendary.articuno.form.base' });
+    });
+    expectIssue(
+      JSON.parse(validateCorpus(groupedDir).stdout),
+      'QST-FLAG',
+      'interactions/fixture-note.json.effects[2].setFlag',
+    );
+
+    const ungroupedDir = copyQuestCorpus();
+    editJson(
+      path.join(ungroupedDir, 'dialogue/fixture-spirit-choice.json'),
+      (value) => {
+        value.variants[0].statements[0].options[0].effects[0].choose =
+          'world.fixture.note-read';
+      },
+    );
+    expectIssue(
+      JSON.parse(validateCorpus(ungroupedDir).stdout),
+      'QST-FLAG',
+      'dialogue/fixture-spirit-choice.json.variants[0].statements[0].options[0].effects[0].choose',
+    );
+  });
+
   it('emits QST-EFFECT when a quest beat uses discoverQuest', () => {
     const dir = copyQuestCorpus();
     editJson(path.join(dir, 'quests/side.fixture-lost-lamp.json'), (value) => {
@@ -597,6 +780,62 @@ describe('quest blocking codes', () => {
       JSON.parse(result.stdout),
       'QST-EFFECT',
       'quests/side.fixture-lost-lamp.json.beats[0].effects[1]',
+    );
+  });
+
+  it('emits QST-EFFECT for reward kinds outside each quest kind allowlist', () => {
+    const sideDir = copyQuestCorpus();
+    editJson(
+      path.join(sideDir, 'quests/side.fixture-lost-lamp.json'),
+      (value) => {
+        value.rewards[2] = { grantFieldAbility: 'climb' };
+      },
+    );
+    expectIssue(
+      JSON.parse(validateCorpus(sideDir).stdout),
+      'QST-EFFECT',
+      'quests/side.fixture-lost-lamp.json.rewards[2]',
+    );
+
+    const legendaryDir = copyQuestCorpus();
+    editJson(
+      path.join(legendaryDir, 'quests/legendary.articuno.json'),
+      (value) => {
+        value.rewards[3] = { grantMoney: 1 };
+      },
+    );
+    expectIssue(
+      JSON.parse(validateCorpus(legendaryDir).stdout),
+      'QST-EFFECT',
+      'quests/legendary.articuno.json.rewards[3]',
+    );
+
+    const mainDir = copyQuestCorpus();
+    editJson(
+      path.join(mainDir, 'quests/main.fixture-bargain.json'),
+      (value) => {
+        value.rewards[1] = { grantItem: { itemId: 'potion' } };
+      },
+    );
+    expectIssue(
+      JSON.parse(validateCorpus(mainDir).stdout),
+      'QST-EFFECT',
+      'quests/main.fixture-bargain.json.rewards[1]',
+    );
+
+    const mainWaypointDir = copyQuestCorpus();
+    editJson(
+      path.join(mainWaypointDir, 'quests/main.fixture-bargain.json'),
+      (value) => {
+        value.rewards.push({
+          discoverWaypoint: 'starter-town-waypoint',
+        });
+      },
+    );
+    expectIssue(
+      JSON.parse(validateCorpus(mainWaypointDir).stdout),
+      'QST-EFFECT',
+      'quests/main.fixture-bargain.json.rewards[2]',
     );
   });
 
@@ -752,7 +991,7 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
     const { issues } = loadQuestContent(dir, {
       references: {
         zones: new Set(['hearthplain', 'glimmerwood', 'frostveil']),
-        items: new Set(['fixture-seed']),
+        items: new Set(['fixture-seed', 'potion']),
       },
     });
     expect(issues).toContainEqual(
@@ -765,7 +1004,7 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       expect.objectContaining({
         code: 'QST-ID',
         location:
-          'quests/side.fixture-lost-lamp.json.rewards[2].grantItem.itemId',
+          'quests/side.fixture-lost-lamp.json.rewards[5].grantItem.itemId',
       }),
     );
   });

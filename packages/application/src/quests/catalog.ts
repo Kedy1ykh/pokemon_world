@@ -23,6 +23,16 @@ export interface QuestCatalog {
   readonly flagGroups: Readonly<Record<string, string>>;
 }
 
+/** Registry initial-true flags, visible even on saves that predate them. */
+export function initialFlagIds(
+  flags: readonly FlagDeclaration[],
+): readonly string[] {
+  return flags
+    .filter((flag) => flag.initial)
+    .map((flag) => flag.id)
+    .sort();
+}
+
 export async function loadQuestCatalog(
   session: ContentSession,
 ): Promise<QuestCatalog> {

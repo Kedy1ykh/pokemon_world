@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { speciesIdSchema as canonicalSpeciesIdSchema } from './species';
+import { weatherStateIdSchema } from './encounters';
 
 /**
  * Quest and dialogue content family.
@@ -53,7 +54,12 @@ export const abilityIdSchema = z.string().regex(kebabPattern, 'expected a kebab-
 export const trainerClassIdSchema = z
   .string()
   .regex(kebabPattern, 'expected a kebab-case trainer class id');
-export const weatherIdSchema = z.string().regex(kebabPattern, 'expected a kebab-case weather id');
+/**
+ * Weather ids are the authored zone weather-state ids (`clear`, `ashfall`,
+ * `cloud_sea`, ...), so they use the encounter weather-state grammar rather
+ * than the kebab-case id grammar.
+ */
+export const weatherIdSchema = weatherStateIdSchema;
 export const poiIdSchema = z.string().regex(kebabPattern, 'expected a kebab-case poi id');
 export const flagIdSchema = z
   .string()
@@ -143,6 +149,29 @@ export type Condition =
   | { timePhase: TimePhase }
   | { weather: string }
   | { countAtLeast: { flags?: string[]; objectives?: string[]; n: number } };
+
+export const CONDITION_KINDS = [
+  'all',
+  'any',
+  'not',
+  'flag',
+  'questStatus',
+  'itemAtLeast',
+  'moneyAtLeast',
+  'dex',
+  'variantFlag',
+  'uniqueSlot',
+  'owned',
+  'fieldAbility',
+  'badgeAtLeast',
+  'completionMark',
+  'zone',
+  'subArea',
+  'timePhase',
+  'weather',
+  'countAtLeast',
+] as const;
+export type ConditionKind = (typeof CONDITION_KINDS)[number];
 
 export const conditionSchema: z.ZodType<Condition> = z.lazy(() =>
   z.union([
