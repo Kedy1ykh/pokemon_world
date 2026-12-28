@@ -66,6 +66,7 @@ export const APP_SCREENS = [
   'save-menu',
   'exit-to-title',
   'settings',
+  'download-all-content',
   'map',
   'journal',
   'message-log',
@@ -86,6 +87,7 @@ export const MENU_SCREENS = [
   'save-menu',
   'exit-to-title',
   'settings',
+  'download-all-content',
   // #74 supplies the Map screen and #82 the discovered-entry Journal.
   'map',
   'journal',

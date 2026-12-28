@@ -6,6 +6,7 @@ import {
   type AppController,
   type DialogueCatalog,
   type MenuCatalog,
+  type OfflineContentService,
   type PokedexCatalog,
   type QuestCatalog,
   type StarterHandoffConfig,
@@ -63,6 +64,8 @@ export interface RenderUiOptions {
   readonly quests?: QuestCatalog;
   /** Contextual tutorial prompt definitions (the test-only fixture). */
   readonly tutorial?: TutorialPromptCatalog;
+  /** The offline-pack port injected for Settings/offline flows. */
+  readonly offline?: OfflineContentService;
 }
 
 /** Render the real application controller and DOM tree against a memory save port. */
@@ -107,6 +110,7 @@ export async function renderUiApp(
       {...(options.renderWorld === undefined ? {} : { world: options.renderWorld })}
       {...(options.quests === undefined ? {} : { quests: options.quests })}
       {...(options.tutorial === undefined ? {} : { tutorial: options.tutorial })}
+      {...(options.offline === undefined ? {} : { offline: options.offline })}
     />,
   );
   return {

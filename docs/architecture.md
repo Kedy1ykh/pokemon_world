@@ -250,6 +250,45 @@ The full contract is covered by `tests/save-*.test.ts`, `tests/autosave.test.ts`
   The shell resolves Phaser's supported core entry plus the factories the
   two scenes use, keeping the no-physics build and the same guard.
 
+## Offline, PWA, and delivery (M2-19)
+
+- **Installable PWA.** `apps/web/public/manifest.webmanifest` carries the app
+  identity, standalone display, and local 192/512 PNG icons; `apps/web/index.html`
+  links it. `vite-plugin-pwa` generates the service worker with a precache of the
+  production app shell (JS, CSS, HTML, icons, manifest, and registration script).
+- **Service worker caching.** The generated worker serves the app shell
+  precache offline and routes `/content/` through the shared
+  `pokeworld-content` Cache Storage pack: the content manifest and asset files
+  are network-first, content-addressed chunks are cache-first. A waiting worker
+  takes over on the next restart rather than replacing an open game mid-session.
+- **Offline pack plan.** `buildOfflineContentPlan` in headless core derives the
+  complete pack deterministically from the content manifest and asset family:
+  `manifest.json`, every unique chunk hash, and every unique local asset file.
+  `offlineContentState` classifies the pack as not downloaded, incomplete,
+  current, or an available update.
+- **Download All Content.** `createOfflineContentService` in the browser adapter
+  fetches the plan into a staging cache, verifying the manifest content version
+  and every chunk's content hash. Only after all files succeed does it replace
+  the pack the worker reads and remove obsolete entries; a failure or
+  cancellation leaves the previous pack intact. Updating or clearing the pack
+  only touches Cache Storage, never IndexedDB saves.
+- **Settings and screen.** The Settings Offline section and the
+  `download-all-content` screen (reachable from Settings) share one panel that
+  shows the current/update state with Download All Content and Remove Offline
+  Content actions.
+- **Static build.** `pnpm build:static` (part of `pnpm build`) assembles
+  `.generated/static` with the production shell and the content bundle under
+  `content/`, deterministically and without timestamps. `pnpm static:serve`
+  serves it with a plain Node static server, and the existing app-shell and
+  content budgets are unchanged.
+- **Coverage.** `tests/offline-content-plan.test.ts`,
+  `tests/offline-content-service.test.ts`, `tests/offline-content-version.test.ts`,
+  `tests/ui-offline.test.tsx`, `tests/pwa-manifest.test.ts`, and
+  `tests/static-build.test.ts` cover the plan, cache/update/failure/clear
+  behavior, save isolation, content-version/save-schema interaction, the
+  Settings and screen actions, the manifest, and the deterministic static build
+  and server.
+
 ## Test seams and proofs
 
 M1 tests at the seams named in #48: the content pipeline (authored inputs in;

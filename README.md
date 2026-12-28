@@ -117,7 +117,9 @@ requires the matching Playwright Chromium browser before the smoke runs.
 | `pnpm assets:coverage` | Offline deterministic whole-corpus asset coverage report: M2-required vs M3-pending classification for every form, starter and audio slot, plus missing, placeholder and fallback findings. This is a report, not the blocking gate. |
 | `pnpm validate --content-dir <dir>` | Validates a copied or mutated content tree (with the strict gate), used by negative fixtures. |
 | `pnpm test` | Vitest suite at the pipeline, headless-rule, save-service, adapter, and UI seams. |
-| `pnpm build` | Builds the production web shell, builds the production content bundle, and runs the deterministic size checks. |
+| `pnpm build` | Builds the production web shell (PWA manifest and service worker), builds the production content bundle, assembles the downloadable static site, and runs the deterministic size checks. |
+| `pnpm build:static` | Assembles the downloadable static build at `.generated/static`: the production shell plus `.generated/content` under `content/`. The output is deterministic and servable by any static file server without the dev or preview server. |
+| `pnpm static:serve` | Serves `.generated/static` on `http://127.0.0.1:4174/` with a plain Node static server, for manual offline verification. |
 | `pnpm size:check` | Deterministic budgets: app shell ≤ 600 KB gzip (614,400 bytes), boot content ≤ 1 MB gzip, each runtime map chunk ≤ 1 MB gzip, first-build audio ≤ 20 MB raw, and the Phaser no-physics guard (`SIZE-PHASER-PHYSICS`). |
 | `pnpm smoke:slice` | Production-build Chromium slice journey. It needs a prior production build and starts/cleans up its own local preview server, using the real app, IndexedDB, and content. CI installs bundled Chromium in setup; on a machine without it, the journey falls back to system Chrome (`PW_CHANNEL=chrome`). See [apps/web/e2e/README.md](apps/web/e2e/README.md). |
 | `pnpm data:fetch` | The **only** network command: downloads the locked PokeAPI/Showdown files into `.cache/upstream/` and verifies every SHA-256. |
@@ -131,6 +133,31 @@ tests, the production build, and the size checks do not need the snapshot
 cache. The smoke serves the built shell and `.generated/content` locally using
 real IndexedDB and content; it does not use a test-only save or acceptance
 bridge.
+
+## Offline play and the PWA
+
+The production shell is an installable PWA: it ships a Web App Manifest and a
+service worker that precaches the app shell and serves the shared
+`pokeworld-content` Cache Storage pack for `/content/`. The service worker
+updates on the next restart rather than taking over an open game.
+
+The **Offline** section in Settings and the **Download All Content** screen
+download the complete Offline pack for the current content scope: the manifest,
+every content-addressed chunk, and every local asset file. The download is
+staged and verified (manifest version and chunk hashes) before it replaces the
+current pack. The cached content version is shown in the same panel, so a
+content update reports that new content is available until Download All Content
+is run again. Updating or clearing the offline pack only touches Cache Storage;
+it never opens the save database.
+
+`pnpm build:static` (also part of `pnpm build`) assembles the downloadable
+static build at `.generated/static` with the shell and the content bundle under
+`content/`. `pnpm static:serve` serves that directory with a plain Node static
+server, proving the output needs neither the Vite dev server nor the preview
+server. The offline pack plan and update state are headless core logic, the
+cache writer is a browser adapter, and the static build is covered by
+deterministic build and static-server tests. The Chromium + Firefox offline
+acceptance pilot remains the separate M2-28 ticket.
 
 ## Package boundaries
 

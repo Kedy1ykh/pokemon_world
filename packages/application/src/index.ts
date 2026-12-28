@@ -33,6 +33,7 @@ import {
   assetEntrySchema,
   battleRulesSchema,
   canonicalEvolutionGraphRecordSchema,
+  contentManifestSchema,
   evolutionOutcomeSchema,
   formIndexRecordSchema,
   formRuntimeRecordSchema,
@@ -61,6 +62,7 @@ import {
   zoneRecordSchema,
   type BattleRules,
   type ChunkSource,
+  type ContentManifest,
   type ContentRecordCodec,
   type AbilityRecord,
   type AssetEntryRecord,
@@ -96,6 +98,7 @@ import {
 
 export interface ContentSession {
   readonly contentVersion: string;
+  readonly manifest: ContentManifest;
   getRecord<T>(familyId: string, recordId: string, codec: ContentRecordCodec<T>): Promise<T>;
   listRecordIds(familyId: string): readonly string[];
   /** Manifest ids of the lazy map records (loading one map loads one chunk). */
@@ -176,6 +179,7 @@ export async function openContent(
   source: ChunkSource,
 ): Promise<ContentSession> {
   const loader = ContentLoader.create(manifest, source);
+  const validatedManifest = contentManifestSchema.parse(manifest);
   await loader.loadBoot();
 
   const listFamily = async <T>(
@@ -224,6 +228,7 @@ export async function openContent(
 
   return {
     contentVersion: loader.contentVersion,
+    manifest: validatedManifest,
     getRecord: (familyId, recordId, codec) => loader.getRecord(familyId, recordId, codec),
     listRecordIds: (familyId) => loader.listRecordIds(familyId),
     listMapIds: () => loader.listRecordIds(MAPS_FAMILY_ID),
@@ -513,6 +518,17 @@ export type {
   SaveWriteResult,
   SaveWriteSuccess,
 } from './ports';
+export {
+  OfflineContentError,
+  type OfflineAbortSignal,
+  type OfflineContentErrorCode,
+  type OfflineContentService,
+  type OfflineContentSession,
+  type OfflineContentSource,
+  type OfflineContentStatus,
+  type OfflineDownloadOptions,
+  type OfflineDownloadProgress,
+} from './offline';
 export {
   createAppController,
   type AppController,

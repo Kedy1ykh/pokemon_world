@@ -280,6 +280,18 @@ export {
 } from './content';
 export { sha256Hex, utf8ByteLength } from './hash';
 export {
+  OFFLINE_CONTENT_CACHE_NAME,
+  OFFLINE_CONTENT_META_CACHE_NAME,
+  OFFLINE_CONTENT_STAGING_CACHE_PREFIX,
+  buildOfflineContentPlan,
+  offlineContentState,
+  type OfflineContentEntryKind,
+  type OfflineContentPlan,
+  type OfflineContentPlanEntry,
+  type OfflineContentState,
+  type OfflineContentVersionInput,
+} from './offline/content-plan';
+export {
   CONTENT_FORMAT_VERSION,
   chunkIdSchema,
   computeContentVersion,

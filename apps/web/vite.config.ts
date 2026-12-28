@@ -3,6 +3,7 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
+import { VitePWA } from 'vite-plugin-pwa';
 
 /**
  * The generated content bundle lives outside `apps/web` so it is not counted
@@ -123,6 +124,13 @@ function pokeworldContent(): Plugin {
 }
 
 /**
+ * Must match `OFFLINE_CONTENT_CACHE_NAME` in `@pokeworld/core`; the runtime
+ * offline-pack service writes the same Cache Storage bucket the generated
+ * service worker reads.
+ */
+const CONTENT_CACHE_NAME = 'pokeworld-content';
+
+/**
  * Vite-only module aliases for the app bundle; TypeScript still resolves
  * Phaser's normal declarations from the package entry, so scene code keeps the
  * full types.
@@ -192,7 +200,59 @@ function phaserCoreEntry(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [zodJsonSchemaStubs(), pokeworldContent(), phaserCoreEntry()],
+  plugins: [
+    zodJsonSchemaStubs(),
+    pokeworldContent(),
+    phaserCoreEntry(),
+    VitePWA({
+      // A waiting worker never takes over an open game mid-session; the new
+      // shell activates on the next restart. Saves and the offline pack stay
+      // untouched either way.
+      registerType: 'prompt',
+      injectRegister: 'script-defer',
+      strategies: 'generateSW',
+      manifest: false,
+      includeAssets: ['icons/*.png', 'manifest.webmanifest'],
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,png,svg,ico,webmanifest,woff2,json}'],
+        navigateFallback: 'index.html',
+        navigateFallbackDenylist: [/^\/content\//],
+        cleanupOutdatedCaches: true,
+        skipWaiting: false,
+        clientsClaim: false,
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) =>
+              url.pathname.endsWith('/content/manifest.json'),
+            handler: 'NetworkFirst',
+            options: {
+              cacheName: CONTENT_CACHE_NAME,
+              networkTimeoutSeconds: 3,
+              cacheableResponse: { statuses: [200] },
+            },
+          },
+          {
+            urlPattern: ({ url }) =>
+              url.pathname.includes('/content/assets/'),
+            handler: 'NetworkFirst',
+            options: {
+              cacheName: CONTENT_CACHE_NAME,
+              networkTimeoutSeconds: 3,
+              cacheableResponse: { statuses: [200] },
+            },
+          },
+          {
+            urlPattern: ({ url }) => url.pathname.includes('/content/chunks/'),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: CONTENT_CACHE_NAME,
+              cacheableResponse: { statuses: [200] },
+            },
+          },
+        ],
+      },
+    }),
+  ],
   resolve: {
     alias: phaserAliases(),
   },

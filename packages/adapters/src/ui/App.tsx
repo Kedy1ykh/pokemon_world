@@ -11,6 +11,7 @@ import {
   type AppState,
   type BattleCatalog,
   type MenuScreen,
+  type OfflineContentService,
   type StarterCatalog,
   type Store,
   type WorldCatalog,
@@ -25,6 +26,7 @@ import { BagScreen } from './bag';
 import { BattleView } from './battle';
 import { CertificateScreen } from './certificate';
 import { CreditsScreen } from './credits';
+import { DownloadAllContentScreen } from './offline-content';
 import { HealingScreen } from './healing';
 import { HandoffScreen } from './handoff';
 import { IntroScreen } from './intro';
@@ -75,6 +77,8 @@ export interface AppProps {
   readonly quests?: QuestCatalog;
   /** Contextual tutorial prompt definitions; empty in M2 production. */
   readonly tutorial?: TutorialPromptCatalog;
+  /** Offline pack controls for Settings and Download All Content. */
+  readonly offline?: OfflineContentService;
 }
 
 type BaseScreen =
@@ -171,6 +175,7 @@ export function App({
   audio,
   quests,
   tutorial,
+  offline,
 }: AppProps): ReactElement {
   const state = useSyncExternalStore(
     store.subscribe,
@@ -210,6 +215,7 @@ export function App({
     ...(pokedex === undefined ? {} : { pokedex }),
     ...(world === undefined ? {} : { world }),
     ...(tutorial === undefined ? {} : { tutorial }),
+    ...(offline === undefined ? {} : { offline }),
   };
   return (
     <main
@@ -324,6 +330,9 @@ export function App({
       {menuScreen === 'save-menu' && <SaveScreen {...menuProps} />}
       {menuScreen === 'exit-to-title' && <ExitToTitleScreen {...menuProps} />}
       {menuScreen === 'settings' && <SettingsScreen {...menuProps} />}
+      {menuScreen === 'download-all-content' && (
+        <DownloadAllContentScreen {...menuProps} />
+      )}
       {menuScreen === 'message-log' && (
         <MessageLogScreen state={state} dispatch={dispatch} />
       )}

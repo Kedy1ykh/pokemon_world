@@ -521,9 +521,36 @@ export const UI_STRINGS = {
         'Shift offers to switch after an opponent faints; Set never does.',
       offlineHeading: 'Offline',
       offlineNote:
-        'Offline download and cache controls will appear here once offline play is available.',
+        'Download all content to keep playing without a connection. Saves stay on this device and are not changed by offline content updates.',
+      offline: {
+        unavailable: 'Offline content is not available in this browser.',
+        notDownloaded: 'Content is not downloaded for offline play.',
+        incomplete:
+          'Offline content is incomplete. Download all content to finish.',
+        current: 'All content is available offline.',
+        updateAvailable:
+          'New content is available. Download all content again to update offline play.',
+        download: 'Download All Content',
+        downloading: (completed: number, total: number) =>
+          `Downloading offline content: ${completed} / ${total}`,
+        clear: 'Remove Offline Content',
+        openScreen: 'Open Download All Content',
+        failed:
+          'The offline download failed. Check the connection and try again.',
+        loadFailed: 'Offline status could not be read.',
+        clearFailed: 'Offline content could not be removed.',
+        progressLabel: 'Offline download progress',
+        statusLabel: 'Offline content status',
+      },
       value: (percent: number) => `${percent}%`,
       note: 'Settings are stored on this device and apply to every save.',
+    },
+    downloadAllContent: {
+      heading: 'Download All Content',
+      complete: 'Complete Offline pack',
+      intro:
+        'Download the app content, chunks, and assets so the full game can be played without a network connection.',
+      note: 'Saves stay in this browser and are never changed by an offline content update.',
     },
     future: {
       heading: 'Not available yet',

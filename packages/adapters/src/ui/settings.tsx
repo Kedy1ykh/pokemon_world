@@ -20,6 +20,7 @@ import {
   type TextScale,
 } from '@pokeworld/application';
 import { MenuFrame } from './menu-frame';
+import { OfflineContentPanel } from './offline-content';
 import { UI_STRINGS } from './strings';
 import type { MenuScreenProps } from './types';
 
@@ -28,33 +29,6 @@ const CHANNELS: readonly { readonly channel: AudioChannel; readonly label: strin
   { channel: 'sfx', label: UI_STRINGS.menus.settings.sfx },
   { channel: 'cries', label: UI_STRINGS.menus.settings.cries },
 ];
-
-/**
- * Shell for a Settings section owned by a later ticket: heading, note, and an
- * empty integration slot. M2-18 fills the Controls slot with the remapping
- * editor; M2-19 fills the Offline slot with download and cache actions.
- */
-function SettingsPlaceholderSection({
-  section,
-  heading,
-  note,
-}: {
-  readonly section: 'controls' | 'offline';
-  readonly heading: string;
-  readonly note: string;
-}): ReactElement {
-  return (
-    <section
-      className="pw-settings-section"
-      data-settings-section={section}
-      aria-labelledby={`pw-settings-${section}`}
-    >
-      <h2 id={`pw-settings-${section}`}>{heading}</h2>
-      <p className="pw-hint">{note}</p>
-      <div data-settings-slot={section} />
-    </section>
-  );
-}
 
 interface CaptureTarget {
   readonly action: InputAction;
@@ -231,6 +205,7 @@ function ControlsSection({
 export function SettingsScreen({
   state,
   dispatch,
+  offline,
 }: MenuScreenProps): ReactElement {
   const strings = UI_STRINGS.menus.settings;
   const { audio, dialogue } = state.deviceSettings;
@@ -452,11 +427,30 @@ export function SettingsScreen({
           {strings.battleStyleNote}
         </p>
       </section>
-      <SettingsPlaceholderSection
-        section="offline"
-        heading={strings.offlineHeading}
-        note={strings.offlineNote}
-      />
+      <section
+        className="pw-settings-section"
+        data-settings-section="offline"
+        aria-labelledby="pw-settings-offline"
+      >
+        <h2 id="pw-settings-offline">{strings.offlineHeading}</h2>
+        <p className="pw-hint">{strings.offlineNote}</p>
+        <div data-settings-slot="offline">
+          <OfflineContentPanel offline={offline} />
+        </div>
+        <div className="pw-setting-row">
+          <button
+            type="button"
+            onClick={() =>
+              dispatch({
+                type: 'menu.openScreen',
+                screen: 'download-all-content',
+              })
+            }
+          >
+            {strings.offline.openScreen}
+          </button>
+        </div>
+      </section>
       <p className="pw-hint">{strings.note}</p>
     </MenuFrame>
   );

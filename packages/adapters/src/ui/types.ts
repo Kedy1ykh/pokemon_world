@@ -2,6 +2,7 @@ import type {
   AppCommand,
   AppState,
   MenuCatalog,
+  OfflineContentService,
   PokedexCatalog,
   StarterCatalog,
   TutorialPromptCatalog,
@@ -29,4 +30,6 @@ export interface MenuScreenProps extends CatalogScreenProps {
   readonly world?: Pick<WorldCatalog, 'zonesById'>;
   /** Test-only/M2 prompt definitions for contextual tutorial callouts. */
   readonly tutorial?: TutorialPromptCatalog;
+  /** Offline pack controls shared by Settings and Download All Content. */
+  readonly offline?: OfflineContentService;
 }

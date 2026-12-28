@@ -19,6 +19,10 @@ export {
   type IdbSaveServiceOptions,
 } from './save/idb-save-service';
 export {
+  createOfflineContentService,
+  type CreateOfflineContentServiceOptions,
+} from './offline/offline-content-service';
+export {
   createBrowserClock,
   createBrowserIdGenerator,
   createBrowserRandomSource,
