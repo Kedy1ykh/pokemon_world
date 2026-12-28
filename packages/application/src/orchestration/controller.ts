@@ -87,7 +87,7 @@ import {
   type DialogueFactOverrides,
   type DialogueCatalog,
 } from '../dialogue';
-import type { QuestCatalog } from '../quests/catalog';
+import { initialFlagIds, type QuestCatalog } from '../quests/catalog';
 import type {
   Clock,
   IdGenerator,
@@ -109,6 +109,7 @@ import {
 import {
   findMapIndex,
   findStartMapIndex,
+  weatherForLocation,
   type WorldCatalog,
 } from '../world/catalog';
 import {
@@ -1075,16 +1076,16 @@ export function createAppController(
   ): DialogueFactOverrides {
     const overrides: {
       weather?: string;
+      initialFlags?: readonly string[];
       questDefinitions?: DialogueFactOverrides['questDefinitions'];
     } = {};
     if (zoneId !== null && worldCatalog !== undefined) {
-      const zone = worldCatalog.zonesById[zoneId];
-      if (zone !== undefined) {
-        overrides.weather = zoneWeatherForPhase(zone, snapshot.time.phase);
-      }
+      const weather = weatherForLocation(snapshot, worldCatalog, zoneId);
+      if (weather !== undefined) overrides.weather = weather;
     }
     if (quests !== undefined) {
       overrides.questDefinitions = quests.quests;
+      overrides.initialFlags = initialFlagIds(quests.flags);
     }
     return overrides;
   }
@@ -1306,6 +1307,9 @@ export function createAppController(
               ...(quests === undefined
                 ? {}
                 : { questDefinitions: quests.quests }),
+              ...(quests === undefined
+                ? {}
+                : { initialFlags: initialFlagIds(quests.flags) }),
               ...(overrides.weather === undefined
                 ? {}
                 : { weather: overrides.weather }),

@@ -10,10 +10,20 @@ export interface QuestFactOptions {
   /** The zone's deterministic weather, derived from the saved time phase. */
   readonly weather?: string;
   /**
+   * Declared flags whose registry `initial` value is true. They read as set
+   * even when an older save predates the content addition.
+   */
+  readonly initialFlags?: readonly string[];
+  /**
    * Quest definitions let the projection derive completed beat ids and
    * objective done ids. Without them only the raw saved facts are exposed.
    */
   readonly questDefinitions?: Readonly<Record<string, Quest>>;
+  /**
+   * Restrict derived objective ids to one quest so `countAtLeast.objectives`
+   * can never count another quest's ready objectives.
+   */
+  readonly objectiveQuestId?: string;
   /** An explicit derived-objective set, used by callers that already have one. */
   readonly objectives?: ReadonlySet<string>;
 }
@@ -27,6 +37,7 @@ function derivedObjectiveIds(
   snapshot: SaveSnapshot,
   questDefinitions: Readonly<Record<string, Quest>>,
   base: ConditionFacts,
+  objectiveQuestId: string | undefined,
 ): Set<string> {
   const done = new Set<string>();
   let changed = true;
@@ -35,17 +46,29 @@ function derivedObjectiveIds(
     changed = false;
     iterations += 1;
     const facts: ConditionFacts = { ...base, objectives: done };
-    for (const questId of Object.keys(snapshot.quests).sort()) {
+    const questIds =
+      objectiveQuestId === undefined
+        ? Object.keys(snapshot.quests).sort()
+        : [objectiveQuestId];
+    for (const questId of questIds) {
       const quest = questDefinitions[questId];
       const entry = snapshot.quests[questId];
       if (quest === undefined || entry === undefined) continue;
-      const beat = quest.beats.find((candidate) => candidate.id === entry.beatId);
-      if (beat === undefined) continue;
-      for (const objective of beat.objectives) {
-        if (done.has(objective.id)) continue;
-        if (evaluateQuestCondition(objective.doneWhen, facts)) {
-          done.add(objective.id);
-          changed = true;
+      const activeIndex = quest.beats.findIndex(
+        (candidate) => candidate.id === entry.beatId,
+      );
+      if (activeIndex < 0) continue;
+      const beats =
+        entry.status === 'complete'
+          ? quest.beats
+          : quest.beats.slice(0, activeIndex + 1);
+      for (const beat of beats) {
+        for (const objective of beat.objectives) {
+          if (done.has(objective.id)) continue;
+          if (evaluateQuestCondition(objective.doneWhen, facts)) {
+            done.add(objective.id);
+            changed = true;
+          }
         }
       }
     }
@@ -121,7 +144,7 @@ export function conditionFactsFromSave(
     };
   }
   const base: ConditionFacts = {
-    flags: new Set(snapshot.flags),
+    flags: new Set([...(options.initialFlags ?? []), ...snapshot.flags]),
     quests,
     items,
     money: snapshot.player.money,
@@ -148,6 +171,11 @@ export function conditionFactsFromSave(
     options.objectives ??
     (definitions === undefined
       ? undefined
-      : derivedObjectiveIds(snapshot, definitions, base));
+      : derivedObjectiveIds(
+          snapshot,
+          definitions,
+          base,
+          options.objectiveQuestId,
+        ));
   return objectives === undefined ? base : { ...base, objectives };
 }

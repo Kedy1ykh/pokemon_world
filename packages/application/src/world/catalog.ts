@@ -8,11 +8,13 @@ import {
   castEntrySchema,
   mapIndexRecordSchema,
   runtimeMapSchema,
+  zoneWeatherForPhase,
   wildEntryRecordSchema,
   worldIndexRecordSchema,
   zoneAppearanceRecordSchema,
   type MapIndexRecord,
   type RuntimeMapRecord,
+  type SaveSnapshot,
   type WildEntryRecord,
   type WorldIndexRecord,
   type ZoneAppearanceRecord,
@@ -70,6 +72,19 @@ export interface LoadWorldCatalogOptions {
 
 export function locationKey(zoneId: string, subAreaId: string): string {
   return `${zoneId}/${subAreaId}`;
+}
+
+/** The deterministic weather for a location at the save's current time phase. */
+export function weatherForLocation(
+  snapshot: Pick<SaveSnapshot, 'time' | 'location'>,
+  world: Pick<WorldCatalog, 'zonesById'>,
+  zoneId?: string | null,
+): string | undefined {
+  const resolvedZoneId = zoneId ?? snapshot.location?.zoneId;
+  if (resolvedZoneId === undefined || resolvedZoneId === null) return undefined;
+  const zone = world.zonesById[resolvedZoneId];
+  if (zone === undefined) return undefined;
+  return zoneWeatherForPhase(zone, snapshot.time.phase);
 }
 
 export function findMapIndex(

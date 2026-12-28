@@ -25,6 +25,8 @@ export interface DialogueInteractionQuery {
 
 export interface DialogueFactOverrides {
   readonly weather?: string;
+  /** Registry initial-true flags, visible even on saves that predate them. */
+  readonly initialFlags?: readonly string[];
   readonly objectives?: ReadonlySet<string>;
   /** Quest definitions let conditions read completed beats and objectives. */
   readonly questDefinitions?: Readonly<Record<string, Quest>>;
@@ -122,6 +124,9 @@ export function dialogueFactsFromSave(
 ): ConditionFacts {
   return conditionFactsFromSave(snapshot, {
     ...(overrides.weather === undefined ? {} : { weather: overrides.weather }),
+    ...(overrides.initialFlags === undefined
+      ? {}
+      : { initialFlags: overrides.initialFlags }),
     ...(overrides.objectives === undefined
       ? {}
       : { objectives: overrides.objectives }),

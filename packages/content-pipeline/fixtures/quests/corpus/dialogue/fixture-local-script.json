@@ -1,0 +1,32 @@
+{
+  "id": "fixture-local-script",
+  "variants": [
+    {
+      "id": "base",
+      "condition": { "flag": "world.fixture.initial-true" },
+      "statements": [
+        { "kind": "line", "speakerId": "fixture-local", "text": "Fixture base line." }
+      ]
+    },
+    {
+      "id": "request",
+      "condition": { "questStatus": "side.fixture-lost-lamp", "status": "active" },
+      "statements": [
+        { "kind": "line", "speakerId": "fixture-local", "text": "Fixture request line." }
+      ]
+    },
+    {
+      "id": "mystery",
+      "condition": { "flag": "world.fixture.note-read" },
+      "statements": [
+        { "kind": "line", "speakerId": "fixture-local", "text": "Fixture mystery line." }
+      ]
+    },
+    {
+      "id": "world",
+      "statements": [
+        { "kind": "line", "speakerId": "fixture-local", "text": "Fixture world line." }
+      ]
+    }
+  ]
+}

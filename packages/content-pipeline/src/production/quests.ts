@@ -3,9 +3,12 @@ import path from 'node:path';
 import { z } from 'zod';
 import {
   PRODUCTION_QUEST_HANDLER_REGISTRY,
+  FORM_FAMILY_ID,
   QUEST_FAMILY_IDS,
   QUEST_SCHEMA_VERSION,
   UNIQUE_SPECIES_FAMILY_ID,
+  VARIANT_FORMS_FAMILY_ID,
+  WILD_ENTRY_FAMILY_ID,
   WORLD_INDEX_FAMILY_ID,
   ZONE_FAMILY_ID,
   castFileSchema,
@@ -57,6 +60,9 @@ export interface QuestReferenceCatalog {
   rosterSpecies?: ReadonlyMap<string, readonly string[]>;
   wildSpecies?: ReadonlySet<string>;
   zoneBandTop?: ReadonlyMap<string, number>;
+  weatherStates?: ReadonlySet<string>;
+  /** Admitted variant-flag form key -> its owning species id. */
+  variantFlagForms?: ReadonlyMap<string, string>;
   legendaryMythicalSpecies?: ReadonlySet<string>;
   supportingCastStateKeys?: ReadonlyMap<string, readonly string[]>;
   supportingCastCount?: number;
@@ -392,15 +398,42 @@ export function referenceCatalogFromFamilies(
   // the same compiled world index instead of an empty lair catalog (#82).
   const worldIndex = families.get(WORLD_INDEX_FAMILY_ID)?.records;
   const zoneRecords = families.get(ZONE_FAMILY_ID)?.records;
+  const zoneBandTop = new Map<string, number>();
+  const weatherStates = new Set<string>();
+  if (zoneRecords !== undefined) {
+    for (const [zoneId, zone] of Object.entries(zoneRecords)) {
+      const record = zone as {
+        levelBand?: { max?: unknown };
+        weatherCycle?: Record<string, unknown>;
+      };
+      if (typeof record.levelBand?.max === 'number') {
+        zoneBandTop.set(zoneId, record.levelBand.max);
+      }
+      for (const state of Object.values(record.weatherCycle ?? {})) {
+        if (typeof state === 'string') weatherStates.add(state);
+      }
+    }
+    if (zoneBandTop.size > 0) catalog.zoneBandTop = zoneBandTop;
+    if (weatherStates.size > 0) catalog.weatherStates = weatherStates;
+  }
   if (worldIndex !== undefined) {
     const lairs = new Set<string>();
     const waypoints = new Set<string>();
     const pois = new Set<string>();
     const lairBandTop = new Map<string, number>();
-    for (const [zoneId, zone] of Object.entries(zoneRecords ?? {})) {
-      const levelBand = (zone as { levelBand?: { max?: unknown } }).levelBand;
-      const max = levelBand?.max;
-      if (typeof max !== 'number') continue;
+    const subAreasByZone = new Map<string, Set<string>>();
+    for (const record of Object.values(worldIndex)) {
+      const map = record as { zoneId?: unknown; subAreaId?: unknown };
+      if (typeof map.zoneId !== 'string' || typeof map.subAreaId !== 'string') {
+        continue;
+      }
+      const subAreas = subAreasByZone.get(map.zoneId) ?? new Set<string>();
+      subAreas.add(map.subAreaId);
+      subAreasByZone.set(map.zoneId, subAreas);
+    }
+    for (const zoneId of Object.keys(zoneRecords ?? {})) {
+      const max = zoneBandTop.get(zoneId);
+      if (max === undefined) continue;
       for (const record of Object.values(worldIndex)) {
         const map = record as {
           zoneId?: unknown;
@@ -427,6 +460,47 @@ export function referenceCatalogFromFamilies(
     if (lairBandTop.size > 0) catalog.lairBandTop = lairBandTop;
     if (waypoints.size > 0) catalog.waypoints = waypoints;
     if (pois.size > 0) catalog.pois = pois;
+    if (subAreasByZone.size > 0) catalog.subAreasByZone = subAreasByZone;
+  }
+  const formRecords = families.get(FORM_FAMILY_ID)?.records;
+  if (formRecords !== undefined) {
+    const formsBySpecies = new Map<string, Set<string>>();
+    for (const [key, rawForm] of Object.entries(formRecords)) {
+      const form = rawForm as { key?: unknown; speciesId?: unknown };
+      if (
+        typeof form.speciesId !== 'string' ||
+        typeof form.key !== 'string' ||
+        form.key !== key
+      ) {
+        continue;
+      }
+      const forms = formsBySpecies.get(form.speciesId) ?? new Set<string>();
+      forms.add(form.key);
+      formsBySpecies.set(form.speciesId, forms);
+    }
+    if (formsBySpecies.size > 0) catalog.formsBySpecies = formsBySpecies;
+  }
+  const wildEntryRecords = families.get(WILD_ENTRY_FAMILY_ID)?.records;
+  if (wildEntryRecords !== undefined) {
+    const wildSpecies = new Set<string>();
+    for (const rawEntry of Object.values(wildEntryRecords)) {
+      const speciesId = (rawEntry as { speciesId?: unknown }).speciesId;
+      if (typeof speciesId === 'string') wildSpecies.add(speciesId);
+    }
+    if (wildSpecies.size > 0) catalog.wildSpecies = wildSpecies;
+  }
+  const variantFormRecords = families.get(VARIANT_FORMS_FAMILY_ID)?.records;
+  if (variantFormRecords !== undefined) {
+    const variantFlagForms = new Map<string, string>();
+    for (const [formKey, rawFact] of Object.entries(variantFormRecords)) {
+      const speciesId = (rawFact as { speciesId?: unknown }).speciesId;
+      if (typeof speciesId === 'string') {
+        variantFlagForms.set(formKey, speciesId);
+      }
+    }
+    if (variantFlagForms.size > 0) {
+      catalog.variantFlagForms = variantFlagForms;
+    }
   }
   const uniqueSpecies = ids(UNIQUE_SPECIES_FAMILY_ID);
   if (uniqueSpecies) catalog.legendaryMythicalSpecies = uniqueSpecies;
@@ -961,8 +1035,14 @@ function validateQuestCorpusSemantics(
     }
   }
 
-  const objectiveExists = (objectiveId: string): boolean => {
-    for (const quest of corpus.quests.values()) {
+  const objectiveExists = (objectiveId: string, questId?: string): boolean => {
+    const quests =
+      questId === undefined
+        ? [...corpus.quests.values()]
+        : [corpus.quests.get(questId)].filter(
+            (quest): quest is Quest => quest !== undefined,
+          );
+    for (const quest of quests) {
       for (const beat of quest.beats) {
         if (beat.objectives.some((objective) => objective.id === objectiveId)) return true;
       }
@@ -1014,9 +1094,45 @@ function validateQuestCorpusSemantics(
           condition.variantFlag.formKey,
           `${leaf.location}.formKey`,
         );
+        if (references.variantFlagForms !== undefined) {
+          const owningSpeciesId = references.variantFlagForms.get(
+            condition.variantFlag.formKey,
+          );
+          if (owningSpeciesId === undefined) {
+            report(
+              'QST-ID',
+              `${leaf.location}.formKey`,
+              `Form "${condition.variantFlag.formKey}" is not an admitted variant-flag form.`,
+              'admitted variant-flag form key',
+              condition.variantFlag.formKey,
+            );
+          } else if (owningSpeciesId !== condition.variantFlag.speciesId) {
+            report(
+              'QST-ID',
+              `${leaf.location}.formKey`,
+              `Variant-flag form "${condition.variantFlag.formKey}" belongs to species "${owningSpeciesId}", not "${condition.variantFlag.speciesId}".`,
+              owningSpeciesId,
+              condition.variantFlag.speciesId,
+            );
+          }
+        }
       }
       if ('uniqueSlot' in condition) {
         checkSpecies(condition.uniqueSlot.speciesId, `${leaf.location}.speciesId`);
+        if (
+          references.legendaryMythicalSpecies !== undefined &&
+          !references.legendaryMythicalSpecies.has(
+            condition.uniqueSlot.speciesId,
+          )
+        ) {
+          report(
+            'QST-ID',
+            `${leaf.location}.speciesId`,
+            `Species "${condition.uniqueSlot.speciesId}" has no Legendary/Mythical unique slot.`,
+            'Legendary/Mythical species',
+            condition.uniqueSlot.speciesId,
+          );
+        }
       }
       if ('owned' in condition) {
         checkSpecies(condition.owned.speciesId, `${leaf.location}.speciesId`);
@@ -1034,17 +1150,35 @@ function validateQuestCorpusSemantics(
       if ('subArea' in condition) {
         checkSubAreaRef(condition.subArea, leaf.location);
       }
+      if ('weather' in condition) {
+        checkSet(
+          references.weatherStates,
+          condition.weather,
+          leaf.location,
+          'weather state',
+        );
+      }
       if ('countAtLeast' in condition) {
         condition.countAtLeast.objectives?.forEach((objectiveId, index) => {
-          if (!objectiveExists(objectiveId)) {
+          const ownerQuestId = site.progression ? site.ownerQuestId : undefined;
+          if (objectiveExists(objectiveId, ownerQuestId)) return;
+          if (ownerQuestId !== undefined && objectiveExists(objectiveId)) {
             report(
               'QST-ID',
               `${leaf.location}.objectives[${index}]`,
-              `Unknown objective "${objectiveId}" in countAtLeast condition.`,
-              'objective id',
+              `Objective "${objectiveId}" is not in quest "${ownerQuestId}".`,
+              `an objective of quest "${ownerQuestId}"`,
               objectiveId,
             );
+            return;
           }
+          report(
+            'QST-ID',
+            `${leaf.location}.objectives[${index}]`,
+            `Unknown objective "${objectiveId}" in countAtLeast condition.`,
+            'objective id',
+            objectiveId,
+          );
         });
       }
     }
@@ -2130,7 +2264,7 @@ function validateQuestCorpusSemantics(
       'discoverWaypoint',
       'recordDiscovery',
     ]),
-    main: new Set(['setFlag', 'discoverWaypoint', 'recordDiscovery']),
+    main: new Set(['setFlag', 'recordDiscovery']),
   };
   for (const site of effectSites) {
     const { effect, location, context } = site;

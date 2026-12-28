@@ -13,8 +13,8 @@
     "formChoice": {
       "groupId": "fixture-spirit-form",
       "options": [
-        { "formKey": "fixture-spirit", "flagId": "legendary.articuno.form.base" },
-        { "formKey": "fixture-spirit-other", "flagId": "legendary.articuno.form.other" }
+        { "formKey": "articuno", "flagId": "legendary.articuno.form.base" },
+        { "formKey": "articuno-galar", "flagId": "legendary.articuno.form.other" }
       ]
     },
     "acquisition": "capture"
@@ -91,5 +91,10 @@
       ]
     }
   ],
-  "rewards": []
+  "rewards": [
+    { "setFlag": "legendary.articuno.rewarded" },
+    { "grantItem": { "itemId": "reveal-glass", "quantity": 1 } },
+    { "discoverWaypoint": "millrace-cave-waypoint" },
+    { "recordDiscovery": "fixture-note" }
+  ]
 }

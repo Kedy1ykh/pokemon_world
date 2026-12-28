@@ -430,6 +430,7 @@ export {
   type DialogueInteractionQuery,
 } from './dialogue/catalog';
 export {
+  initialFlagIds,
   loadQuestCatalog,
   uniqueEncounterLevel,
   type QuestCatalog,

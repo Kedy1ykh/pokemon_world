@@ -115,5 +115,8 @@
       ]
     }
   ],
-  "rewards": []
+  "rewards": [
+    { "setFlag": "main.fixture-bargain.rewarded" },
+    { "recordDiscovery": "fixture-note" }
+  ]
 }

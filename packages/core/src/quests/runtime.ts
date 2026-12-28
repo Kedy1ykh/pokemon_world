@@ -24,6 +24,10 @@ export interface QuestRuntimeOptions {
   readonly flagGroups?: Readonly<Record<string, string>>;
   /** Save content facts for effect validation (admitted item ids). */
   readonly facts?: SaveContentFacts;
+  /** The current zone's derived weather, never stored in the save. */
+  readonly weather?: string;
+  /** Registry initial-true flags, visible even on saves that predate them. */
+  readonly initialFlags?: readonly string[];
   /** The one domain acquisition operation, injected by the application. */
   readonly acquireUnique?: QuestEffectContext['acquireUnique'];
 }
@@ -138,9 +142,6 @@ export function advanceQuests(
   const context = effectContext(options);
   const guard = Object.keys(snapshot.quests).length * 8 + 8;
   for (let pass = 0; pass < guard; pass += 1) {
-    const facts = conditionFactsFromSave(current, {
-      questDefinitions: options.questDefinitions,
-    });
     let advanced = false;
     for (const questId of Object.keys(current.quests).sort()) {
       const entry = current.quests[questId]!;
@@ -150,6 +151,14 @@ export function advanceQuests(
       const beatIndex = questBeatIndex(quest, entry);
       if (beatIndex < 0) continue;
       const beat = quest.beats[beatIndex]!;
+      const facts = conditionFactsFromSave(current, {
+        questDefinitions: options.questDefinitions,
+        ...(options.weather === undefined ? {} : { weather: options.weather }),
+        ...(options.initialFlags === undefined
+          ? {}
+          : { initialFlags: options.initialFlags }),
+        objectiveQuestId: questId,
+      });
       const done = objectivesDone(beat, facts);
       const objectivesComplete = beat.objectives.every((objective) =>
         done.has(objective.id),
@@ -272,6 +281,10 @@ export interface JournalView {
 export interface JournalProjectionOptions {
   readonly questDefinitions: Readonly<Record<string, Quest>>;
   readonly discoveries: readonly JournalDiscovery[];
+  /** The current zone's derived weather, never stored in the save. */
+  readonly weather?: string;
+  /** Registry initial-true flags, visible even on saves that predate them. */
+  readonly initialFlags?: readonly string[];
 }
 
 function categoryOrder(kind: QuestKind): number {
@@ -297,9 +310,14 @@ export function projectJournal(
   snapshot: SaveSnapshot,
   options: JournalProjectionOptions,
 ): JournalView {
-  const facts = conditionFactsFromSave(snapshot, {
+  const factOptions = {
     questDefinitions: options.questDefinitions,
-  });
+    ...(options.weather === undefined ? {} : { weather: options.weather }),
+    ...(options.initialFlags === undefined
+      ? {}
+      : { initialFlags: options.initialFlags }),
+  };
+  const baseFacts = conditionFactsFromSave(snapshot, factOptions);
   const questEntries: JournalQuestEntryView[] = [];
   for (const questId of Object.keys(snapshot.quests).sort()) {
     const entry = snapshot.quests[questId]!;
@@ -308,6 +326,10 @@ export function projectJournal(
     const beatIndex = questBeatIndex(quest, entry);
     if (beatIndex < 0) continue;
     const beat = quest.beats[beatIndex]!;
+    const facts = conditionFactsFromSave(snapshot, {
+      ...factOptions,
+      objectiveQuestId: questId,
+    });
     const objectives = beat.objectives.map((objective) => {
       const done = evaluateQuestCondition(objective.doneWhen, facts);
       return {
@@ -350,7 +372,7 @@ export function projectJournal(
   for (const discovery of [...options.discoveries].sort((left, right) =>
     left.id < right.id ? -1 : left.id > right.id ? 1 : 0,
   )) {
-    if (facts.flags?.has(`discovery.${discovery.id}`) !== true) continue;
+    if (baseFacts.flags?.has(`discovery.${discovery.id}`) !== true) continue;
     entries.push({
       kind: 'discovery',
       id: discovery.id,

@@ -52,7 +52,10 @@
     }
   ],
   "rewards": [
+    { "setFlag": "side.fixture-lost-lamp.rewarded" },
+    { "grantItem": { "itemId": "potion", "quantity": 1 } },
     { "grantMoney": 100 },
+    { "discoverWaypoint": "starter-town-waypoint" },
     { "recordDiscovery": "fixture-note" }
   ]
 }

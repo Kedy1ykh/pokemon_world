@@ -12,7 +12,12 @@ by the production `content:build` or `validate` commands unless a test points
 - `corpus/` is a small production-layout test corpus used by the pipeline
   validation, lazy-manifest, loader, and negative tests. It is synthetic test
   data (no narrative content) exercising cast, flags, quests, dialogue,
-  discoveries, and interactions.
+  discoveries, and interactions. It also carries at least one validated
+  example of every closed condition kind, every closed effect kind, every
+  quest-kind reward allowlist, an exclusive flag group, an initial-true flag,
+  both interaction events and all three interaction targets, and the
+  supporting-cast dialogue state keys. The production slice corpus stays the
+  slice's two quests; these fixtures are never admitted at runtime.
 
 M1 authors the Hearthplain slice quest family under `content/quests/`; these
 fixtures are not that corpus and stay test-only. Rules that need the full M1

@@ -1,0 +1,6 @@
+{
+  "id": "fixture-field-ability",
+  "target": { "kind": "npc", "castId": "fixture-sage" },
+  "event": "interact",
+  "effects": [{ "grantFieldAbility": "climb" }]
+}
