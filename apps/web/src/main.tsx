@@ -6,6 +6,7 @@ import {
   createBrowserIdGenerator,
   createBrowserRandomSource,
   createIdbSaveService,
+  createOfflineContentService,
   downloadTextFile,
 } from '@pokeworld/adapters/browser';
 import {
@@ -102,6 +103,10 @@ void (async () => {
   const save = createIdbSaveService({
     validate: (snapshot) => validateSaveSnapshot(snapshot, facts),
   });
+  const offline = createOfflineContentService({
+    source: session,
+    contentBaseUrl: contentBase,
+  });
   if (menu.fontUrl !== null && typeof FontFace !== 'undefined') {
     const face = new FontFace(
       'PokeSilkscreen',
@@ -154,6 +159,7 @@ void (async () => {
       quests={quests}
       battle={battle}
       audio={audio}
+      offline={offline}
     />,
   );
 })().catch((error: unknown) => {

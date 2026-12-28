@@ -3,6 +3,7 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
+import { VitePWA } from 'vite-plugin-pwa';
 
 /**
  * The generated content bundle lives outside `apps/web` so it is not counted
@@ -192,7 +193,27 @@ function phaserCoreEntry(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [zodJsonSchemaStubs(), pokeworldContent(), phaserCoreEntry()],
+  plugins: [
+    zodJsonSchemaStubs(),
+    pokeworldContent(),
+    phaserCoreEntry(),
+    VitePWA({
+      // A waiting worker never takes over an open game mid-session; the new
+      // shell activates on the next restart. Saves and the offline pack stay
+      // untouched either way.
+      registerType: 'prompt',
+      injectRegister: 'script-defer',
+      strategies: 'injectManifest',
+      srcDir: '.',
+      filename: 'sw.js',
+      manifest: false,
+      injectManifest: {
+        globPatterns: ['**/*.{js,css,html,png,svg,ico,webmanifest,woff2,json}'],
+        minify: false,
+        rollupFormat: 'iife',
+      },
+    }),
+  ],
   resolve: {
     alias: phaserAliases(),
   },

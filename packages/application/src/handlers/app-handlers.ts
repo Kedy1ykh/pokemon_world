@@ -1783,7 +1783,7 @@ function handleAppCommandFrom(
       // Battle/cutscene/scripted beat blocks every menu screen, including
       // Settings; only the title's own Settings entry is blocker-free.
       const settingsCutsceneBlocked =
-        target === 'settings' &&
+        (target === 'settings' || target === 'download-all-content') &&
         (state.dialogue !== null ||
           state.battle !== null ||
           state.evolution !== null ||
@@ -1795,14 +1795,20 @@ function handleAppCommandFrom(
       const fromTitle =
         state.phase === 'title' &&
         state.screen === 'title' &&
-        (target === 'settings' || target === 'credits');
+        (target === 'settings' ||
+          target === 'credits' ||
+          target === 'download-all-content');
+      const fromSettings =
+        state.screen === 'settings' && target === 'download-all-content';
       const fromCertificate =
         state.screen === 'certificate' && target === 'credits';
       const pauseOpen =
         state.menuStack.length > 0 &&
         state.menuStack[0] === 'pause' &&
         state.menuStack[state.menuStack.length - 1] !== target;
-      if (!fromTitle && !fromCertificate && !pauseOpen) return IDLE(state);
+      if (!fromTitle && !fromSettings && !fromCertificate && !pauseOpen) {
+        return IDLE(state);
+      }
       const stack: readonly MenuScreen[] = fromTitle
         ? [target]
         : [...state.menuStack, target];
