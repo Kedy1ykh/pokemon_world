@@ -11,6 +11,9 @@ import type {
   DialogueTextSpeed,
 } from '@pokeworld/application';
 import {
+  actionsForEvent,
+  isFixedActivateEvent,
+  selectControlBindings,
   selectDialogueSettings,
   selectDialogueView,
 } from '@pokeworld/application';
@@ -47,6 +50,7 @@ export function DialogueBox({
 }: DialogueBoxProps): ReactElement | null {
   const view = selectDialogueView(state);
   const settings = selectDialogueSettings(state);
+  const controls = selectControlBindings(state);
   const paused = state.messageLog.open;
   const kind = view?.kind ?? null;
   const statementKey =
@@ -146,14 +150,21 @@ export function DialogueBox({
     if (kind === null) return undefined;
     const onKeyDown = (event: KeyboardEvent): void => {
       if (paused) return;
-      if (event.key === 'Escape' || event.key === 'Backspace') {
+      const actions = actionsForEvent(event, controls);
+      if (event.key === 'Escape' || actions.includes('cancel')) {
         // Esc/Back never skips a scripted beat or closes the box.
         event.preventDefault();
         event.stopPropagation();
         return;
       }
       if (kind !== 'line') return;
-      if (!['Enter', ' ', 'Spacebar', 'e', 'E'].includes(event.key)) return;
+      if (
+        !actions.includes('confirm') &&
+        !actions.includes('interact') &&
+        !isFixedActivateEvent(event)
+      ) {
+        return;
+      }
       const target = event.target;
       if (
         target instanceof HTMLElement &&
@@ -170,7 +181,7 @@ export function DialogueBox({
     };
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, [kind, paused, instant, revealed, fullText.length, dispatch]);
+  }, [kind, paused, instant, revealed, fullText.length, dispatch, controls]);
 
   if (view === null) return null;
 

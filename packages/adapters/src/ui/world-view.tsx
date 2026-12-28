@@ -1,5 +1,7 @@
 import { useEffect, useRef, type ReactElement } from 'react';
 import {
+  ariaKeyShortcut,
+  controlKeyLabel,
   selectPauseAvailability,
   selectBikeDashUnlocked,
   selectOverworldFreeControl,
@@ -71,13 +73,28 @@ export function OverworldView({
   const sceneStateRef = useRef<OverworldSceneState | null>(null);
   const enabledRef = useRef(false);
   const bikeDashRef = useRef(false);
+  const bindingsRef = useRef(state.deviceSettings.controls);
   const active = state.phase === 'overworld';
   const presentation = selectWorldPresentation(state, world);
   const nextState = sceneStateFor(state, presentation, world);
   sceneStateRef.current = nextState;
   bikeDashRef.current =
     selectBikeDashUnlocked(state);
+  bindingsRef.current = state.deviceSettings.controls;
   enabledRef.current = selectOverworldFreeControl(state);
+  const controls = state.deviceSettings.controls;
+  const interactKey =
+    controlKeyLabel(controls.interact.primary) ?? UI_STRINGS.unboundKey;
+  const menuKey =
+    controlKeyLabel(controls.menu.primary) ?? UI_STRINGS.unboundKey;
+  const menuShortcuts = Array.from(
+    new Set(
+      [
+        ariaKeyShortcut(controls.menu.primary),
+        ariaKeyShortcut('Escape'),
+      ].filter((shortcut): shortcut is string => shortcut !== null),
+    ),
+  ).join(' ');
 
   useEffect(() => {
     if (!active) return undefined;
@@ -103,6 +120,7 @@ export function OverworldView({
             dispatch,
             isEnabled: () => enabledRef.current,
             hasBikeDash: () => bikeDashRef.current,
+            bindings: () => bindingsRef.current,
           });
         },
       );
@@ -149,19 +167,22 @@ export function OverworldView({
             <button
               type="button"
               disabled={!selectPauseAvailability(state).available}
-              aria-keyshortcuts="M Escape"
+              aria-keyshortcuts={menuShortcuts}
               onClick={() => dispatch({ type: 'menu.open' })}
             >
               {UI_STRINGS.world.menu}
               <span className="pw-hint">
                 {' '}
-                ({UI_STRINGS.world.menuHint})
+                ({UI_STRINGS.world.menuHint(menuKey)})
               </span>
             </button>
           </div>
           {presentation.prompt !== null && (
             <p className="pw-world-prompt" role="status">
-              {UI_STRINGS.world.interactPrompt(presentation.prompt)}
+              {UI_STRINGS.world.interactPrompt(
+                interactKey,
+                presentation.prompt,
+              )}
             </p>
           )}
           <TutorialCallout

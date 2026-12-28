@@ -882,6 +882,35 @@ input[type='text'] {
   margin: 0.6rem 0;
 }
 
+.pw-control-row {
+  flex-wrap: wrap;
+}
+
+.pw-control-action {
+  flex: 1 1 7rem;
+  min-width: 7rem;
+}
+
+.pw-control-binding {
+  min-height: 2.25rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid #3a4a52;
+  background: #1c282e;
+  color: inherit;
+  font: inherit;
+}
+
+.pw-control-binding[data-capturing='true'] {
+  border-color: #7dd3fc;
+  outline: 2px solid #7dd3fc;
+  outline-offset: 1px;
+}
+
+.pw-control-conflict {
+  color: #fca5a5;
+}
+
 .pw-settings-section {
   margin: 1rem 0;
 }

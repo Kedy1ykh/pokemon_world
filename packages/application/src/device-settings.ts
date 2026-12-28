@@ -4,13 +4,18 @@ import {
   type AudioMix,
   type AudioMixPatch,
 } from './audio';
+import {
+  DEFAULT_CONTROL_BINDINGS,
+  normalizeControlBindings,
+  type ControlBindings,
+} from './controls';
 
 /**
  * Device-level settings: audio, dialogue presentation, accessibility,
- * tutorials, and battle style. They live in IndexedDB beside the saves and are
- * never part of a save snapshot. Remapping (M2-18) extends this same schema.
+ * tutorials, battle style, and keyboard controls. They live in IndexedDB
+ * beside the saves and are never part of a save snapshot.
  */
-export const DEVICE_SETTINGS_SCHEMA_VERSION = 2 as const;
+export const DEVICE_SETTINGS_SCHEMA_VERSION = 3 as const;
 
 /** #26 text speeds; Normal is the default. */
 export const DIALOGUE_TEXT_SPEEDS = ['slow', 'normal', 'fast', 'instant'] as const;
@@ -54,6 +59,7 @@ export interface DeviceSettings {
   readonly accessibility: AccessibilitySettings;
   readonly tutorials: TutorialSettings;
   readonly battle: BattleSettings;
+  readonly controls: ControlBindings;
 }
 
 export function createDefaultDeviceSettings(): DeviceSettings {
@@ -68,6 +74,7 @@ export function createDefaultDeviceSettings(): DeviceSettings {
     },
     tutorials: { enabled: true, dismissed: [] },
     battle: { style: 'shift' },
+    controls: DEFAULT_CONTROL_BINDINGS,
   };
 }
 
@@ -127,7 +134,7 @@ export function normalizeDeviceSettings(input: unknown): DeviceSettings {
   const defaults = createDefaultDeviceSettings();
   if (!isRecord(input)) return defaults;
   const version = input['schemaVersion'];
-  if (version !== 1 && version !== DEVICE_SETTINGS_SCHEMA_VERSION) {
+  if (version !== 1 && version !== 2 && version !== DEVICE_SETTINGS_SCHEMA_VERSION) {
     return defaults;
   }
   const audio = isRecord(input['audio']) ? input['audio'] : {};
@@ -186,6 +193,8 @@ export function normalizeDeviceSettings(input: unknown): DeviceSettings {
         defaults.battle.style,
       ),
     },
+    // v1 and v2 records predate remapping; missing controls take defaults.
+    controls: normalizeControlBindings(input['controls']),
   };
 }
 
@@ -317,5 +326,24 @@ export function updateDeviceBattle(
           ? settings.battle.style
           : oneOf(patch.style, BATTLE_STYLES, settings.battle.style),
     },
+  };
+}
+
+/** Replace the keyboard control bindings after validation/normalization. */
+export function updateDeviceControls(
+  settings: DeviceSettings,
+  bindings: ControlBindings,
+): DeviceSettings {
+  return {
+    ...settings,
+    controls: normalizeControlBindings(bindings),
+  };
+}
+
+/** Restore every remappable gameplay action to the accepted #26 defaults. */
+export function resetDeviceControls(settings: DeviceSettings): DeviceSettings {
+  return {
+    ...settings,
+    controls: DEFAULT_CONTROL_BINDINGS,
   };
 }

@@ -1,7 +1,11 @@
 // @vitest-environment jsdom
 // @vitest-environment-options {"pretendToBeVisual": true}
 import { describe, expect, it } from 'vitest';
-import type { AppCommand } from '@pokeworld/application';
+import {
+  DEFAULT_CONTROL_BINDINGS,
+  normalizeControlBindings,
+  type AppCommand,
+} from '@pokeworld/application';
 import {
   BIKE_DASH_STEP_INTERVAL_MS,
   DEFAULT_KEY_BINDINGS,
@@ -196,6 +200,87 @@ describe('overworld keyboard to semantic commands', () => {
       new KeyboardEvent('keydown', { code: 'KeyE', bubbles: true, cancelable: true }),
     );
     expect(commands).toEqual([{ type: 'world.interact' }]);
+    unbind();
+  });
+
+  it('uses remapped primary and alternate bindings and keeps the fixed Esc menu alias', () => {
+    const bindings = normalizeControlBindings({
+      'move-up': { primary: 'KeyI', alternate: 'KeyJ' },
+      interact: { primary: 'KeyF', alternate: 'KeyR' },
+      menu: { primary: 'KeyP', alternate: null },
+    });
+    const commands: AppCommand[] = [];
+    let now = 0;
+    const unbind = bindOverworldKeyboard({
+      dispatch: (command) => commands.push(command),
+      target: window,
+      now: () => now,
+      bindings,
+    });
+    const press = (code: string) =>
+      window.dispatchEvent(
+        new KeyboardEvent('keydown', { code, bubbles: true, cancelable: true }),
+      );
+    const release = (code: string) =>
+      window.dispatchEvent(
+        new KeyboardEvent('keyup', { code, bubbles: true, cancelable: true }),
+      );
+
+    // The old interact key is no longer bound.
+    press('KeyE');
+    expect(commands).toEqual([]);
+    press('KeyF');
+    press('KeyR');
+    expect(commands).toEqual([
+      { type: 'world.interact' },
+      { type: 'world.interact' },
+    ]);
+
+    press('KeyW');
+    expect(commands).toHaveLength(2);
+    press('KeyI');
+    expect(commands.at(-1)).toEqual({ type: 'world.step', direction: 'up' });
+    release('KeyI');
+    now += WALK_STEP_INTERVAL_MS;
+    press('KeyJ');
+    expect(commands.at(-1)).toEqual({ type: 'world.step', direction: 'up' });
+    release('KeyJ');
+
+    press('KeyM');
+    expect(commands.filter((command) => command.type === 'menu.open')).toEqual(
+      [],
+    );
+    press('KeyP');
+    press('Escape');
+    expect(commands.filter((command) => command.type === 'menu.open')).toEqual(
+      [{ type: 'menu.open' }, { type: 'menu.open' }],
+    );
+    unbind();
+  });
+
+  it('follows a changing binding source without rebinding the listener', () => {
+    const commands: AppCommand[] = [];
+    let bindings = DEFAULT_CONTROL_BINDINGS;
+    const unbind = bindOverworldKeyboard({
+      dispatch: (command) => commands.push(command),
+      target: window,
+      bindings: () => bindings,
+    });
+    const press = (code: string) =>
+      window.dispatchEvent(
+        new KeyboardEvent('keydown', { code, bubbles: true, cancelable: true }),
+      );
+    press('KeyE');
+    bindings = normalizeControlBindings({
+      interact: { primary: 'KeyF', alternate: null },
+    });
+    press('KeyE');
+    expect(commands).toEqual([{ type: 'world.interact' }]);
+    press('KeyF');
+    expect(commands).toEqual([
+      { type: 'world.interact' },
+      { type: 'world.interact' },
+    ]);
     unbind();
   });
 });

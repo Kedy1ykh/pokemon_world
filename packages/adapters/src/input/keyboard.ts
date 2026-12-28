@@ -1,40 +1,45 @@
-import type { AppCommand } from '@pokeworld/application';
-import type { MapDirection } from '@pokeworld/core';
+import {
+  DEFAULT_CONTROL_BINDINGS,
+  actionsForCode,
+  directionForCode,
+  type AppCommand,
+  type ControlBindings,
+} from '@pokeworld/application';
 
-/**
- * The accepted #26 default keyboard bindings. Remapping is M2; this table is
- * the single source both the pure resolver and later remapping UI read.
- */
-export const INPUT_ACTIONS = [
-  'move-up',
-  'move-down',
-  'move-left',
-  'move-right',
-  'run',
-  'interact',
-  'confirm',
-  'cancel',
-  'menu',
-] as const;
-export type InputAction = (typeof INPUT_ACTIONS)[number];
-
-export interface KeyBinding {
-  readonly action: InputAction;
-  /** `KeyboardEvent.code` values (layout-independent). */
-  readonly codes: readonly string[];
-}
-
-export const DEFAULT_KEY_BINDINGS: readonly KeyBinding[] = [
-  { action: 'move-up', codes: ['KeyW', 'ArrowUp'] },
-  { action: 'move-down', codes: ['KeyS', 'ArrowDown'] },
-  { action: 'move-left', codes: ['KeyA', 'ArrowLeft'] },
-  { action: 'move-right', codes: ['KeyD', 'ArrowRight'] },
-  { action: 'run', codes: ['ShiftLeft', 'ShiftRight'] },
-  { action: 'interact', codes: ['KeyE'] },
-  { action: 'confirm', codes: ['Enter', 'Space'] },
-  { action: 'cancel', codes: ['Escape', 'Backspace'] },
-  { action: 'menu', codes: ['KeyM', 'Escape'] },
-];
+export {
+  DEFAULT_CONTROL_BINDINGS,
+  DEFAULT_KEY_BINDINGS,
+  FIXED_ARROW_DIRECTIONS,
+  FIXED_MENU_ALIAS,
+  INPUT_ACTIONS,
+  actionForCode,
+  actionsForCode,
+  actionsForEvent,
+  ariaKeyShortcut,
+  controlKeyLabel,
+  directionForCode,
+  findControlConflict,
+  fixedAliasAllowsAction,
+  fixedArrowDirectionForCode,
+  isFixedActivateCode,
+  isFixedActivateEvent,
+  isFixedAliasCode,
+  isInteractCode,
+  isKeyboardCode,
+  isRunCode,
+  keyboardCodeFromEvent,
+  normalizeControlBindings,
+  setControlBinding,
+  type ControlBinding,
+  type ControlBindingSource,
+  type ControlBindings,
+  type ControlConflict,
+  type ControlSlot,
+  type InputAction,
+  type KeyBinding,
+  type KeyboardLikeEvent,
+  type SetControlBindingResult,
+} from '@pokeworld/application';
 
 /** Walk/run repeat intervals while a direction key is held. */
 export const WALK_STEP_INTERVAL_MS = 180;
@@ -51,51 +56,6 @@ export function stepIntervalMs(running: boolean, hasBikeDash: boolean): number {
   return hasBikeDash ? BIKE_DASH_STEP_INTERVAL_MS : RUN_STEP_INTERVAL_MS;
 }
 
-const DIRECTION_BY_ACTION: Readonly<
-  Partial<Record<InputAction, MapDirection>>
-> = {
-  'move-up': 'up',
-  'move-down': 'down',
-  'move-left': 'left',
-  'move-right': 'right',
-};
-
-export function actionsForCode(
-  code: string,
-  bindings: readonly KeyBinding[] = DEFAULT_KEY_BINDINGS,
-): readonly InputAction[] {
-  return bindings
-    .filter((binding) => binding.codes.includes(code))
-    .map((binding) => binding.action);
-}
-
-export function actionForCode(
-  code: string,
-  bindings: readonly KeyBinding[] = DEFAULT_KEY_BINDINGS,
-): InputAction | null {
-  return actionsForCode(code, bindings)[0] ?? null;
-}
-
-/** The direction a physical key steps, or null when it is not a movement key. */
-export function directionForCode(
-  code: string,
-  bindings: readonly KeyBinding[] = DEFAULT_KEY_BINDINGS,
-): MapDirection | null {
-  for (const action of actionsForCode(code, bindings)) {
-    const direction = DIRECTION_BY_ACTION[action];
-    if (direction !== undefined) return direction;
-  }
-  return null;
-}
-
-export function isRunCode(code: string): boolean {
-  return actionsForCode(code).includes('run');
-}
-
-export function isInteractCode(code: string): boolean {
-  return actionsForCode(code).includes('interact');
-}
-
 export interface OverworldKeyboardOptions {
   readonly dispatch: (command: AppCommand) => void;
   /** False while the scene is not the active screen (menus, battle, saving). */
@@ -104,12 +64,18 @@ export interface OverworldKeyboardOptions {
   readonly now?: () => number;
   /** True when the save has the bike/dash field ability unlocked. */
   readonly hasBikeDash?: () => boolean;
+  /**
+   * The remappable bindings. Pass a function to read the live device
+   * settings without tearing down the listener when Settings changes.
+   */
+  readonly bindings?: ControlBindings | (() => ControlBindings);
 }
 
 /**
- * Bind the default keys to semantic commands. It only dispatches `world.step`
- * and `world.interact`; the pure application handlers own collision, facing,
- * and transitions, so the scene/input never mutates game state.
+ * Bind the current gameplay keys to semantic commands. It only dispatches
+ * `world.step`, `world.interact`, and `menu.open`; the pure application
+ * handlers own collision, facing, and transitions, so the scene/input never
+ * mutates game state.
  */
 export function bindOverworldKeyboard(
   options: OverworldKeyboardOptions,
@@ -117,6 +83,11 @@ export function bindOverworldKeyboard(
   const target = options.target ?? window;
   const now = options.now ?? (() => performance.now());
   const isEnabled = options.isEnabled ?? (() => true);
+  const source = options.bindings;
+  const readBindings = (): ControlBindings => {
+    if (typeof source === 'function') return source();
+    return source ?? DEFAULT_CONTROL_BINDINGS;
+  };
   const heldMovement = new Set<string>();
   let running = false;
   let lastStepAt = Number.NEGATIVE_INFINITY;
@@ -129,11 +100,13 @@ export function bindOverworldKeyboard(
 
   const onKeyDown = (event: KeyboardEvent): void => {
     if (!isEnabled()) return;
-    if (isRunCode(event.code)) {
+    const bindings = readBindings();
+    const actions = actionsForCode(event.code, bindings);
+    if (actions.includes('run')) {
       running = true;
       return;
     }
-    const direction = directionForCode(event.code);
+    const direction = directionForCode(event.code, bindings);
     if (direction !== null) {
       event.preventDefault();
       heldMovement.add(event.code);
@@ -147,12 +120,12 @@ export function bindOverworldKeyboard(
       options.dispatch({ type: 'world.step', direction });
       return;
     }
-    if (isInteractCode(event.code)) {
+    if (actions.includes('interact')) {
       event.preventDefault();
       if (!event.repeat) options.dispatch({ type: 'world.interact' });
       return;
     }
-    if (actionsForCode(event.code).includes('menu')) {
+    if (actions.includes('menu')) {
       // Esc and M open the pause hub from the overworld (#26); Escape inside
       // a menu is owned by the overlay focus trap, one level at a time.
       event.preventDefault();
@@ -161,7 +134,9 @@ export function bindOverworldKeyboard(
   };
 
   const onKeyUp = (event: KeyboardEvent): void => {
-    if (isRunCode(event.code)) running = false;
+    if (actionsForCode(event.code, readBindings()).includes('run')) {
+      running = false;
+    }
     if (heldMovement.delete(event.code) && heldMovement.size === 0) {
       lastStepAt = Number.NEGATIVE_INFINITY;
     }

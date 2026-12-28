@@ -11,9 +11,19 @@ import type {
   BattleStatusId,
   Combatant,
   GameContent,
+  MapDirection,
 } from '@pokeworld/core';
 import { experienceForLevel } from '@pokeworld/core';
-import { selectDialogueSettings } from '@pokeworld/application';
+import {
+  actionsForEvent,
+  directionForCode,
+  fixedArrowDirectionForCode,
+  isFixedActivateEvent,
+  keyboardCodeFromEvent,
+  selectControlBindings,
+  selectDialogueSettings,
+  type ControlBindings,
+} from '@pokeworld/application';
 import type {
   AppCommand,
   AppState,
@@ -244,23 +254,22 @@ function ballIdAt(
 function gridKeys(
   event: ReactKeyboardEvent<HTMLDivElement>,
   columns: number,
+  bindings: ControlBindings,
 ): void {
-  const keys: Readonly<Record<string, number>> = {
-    ArrowLeft: -1,
-    a: -1,
-    A: -1,
-    ArrowRight: 1,
-    d: 1,
-    D: 1,
-    ArrowUp: -columns,
-    w: -columns,
-    W: -columns,
-    ArrowDown: columns,
-    s: columns,
-    S: columns,
-  };
-  const offset = keys[event.key];
-  if (offset === undefined) return;
+  const code = keyboardCodeFromEvent(event);
+  // Arrow keys are fixed DOM aliases for moving within a focused grid; the
+  // other navigation keys follow the remappable movement bindings.
+  let direction: MapDirection | null = fixedArrowDirectionForCode(code);
+  if (direction === null) direction = directionForCode(code, bindings);
+  if (direction === null) return;
+  const offset =
+    direction === 'left'
+      ? -1
+      : direction === 'right'
+        ? 1
+        : direction === 'up'
+          ? -columns
+          : columns;
   const buttons = Array.from(
     event.currentTarget.querySelectorAll<HTMLButtonElement>(
       'button:not(:disabled)',
@@ -460,6 +469,7 @@ function BattleSession({
   const sceneStateRef = useRef<BattleSceneState | null>(null);
 
   const settings = selectDialogueSettings(state);
+  const controls = selectControlBindings(state);
   const paused = state.messageLog.open;
   const instant = settings.reducedMotion || settings.textSpeed === 'instant';
   // Result lines are post-battle narration: the battle closes after its own
@@ -655,21 +665,27 @@ function BattleSession({
       ) {
         return;
       }
-      if (
-        event.key === 'Enter' ||
-        event.key === ' ' ||
-        event.key === 'Spacebar'
-      ) {
+      const actions = actionsForEvent(event, controls);
+      if (actions.includes('confirm') || isFixedActivateEvent(event)) {
         event.preventDefault();
         skip();
-      } else if (event.key === 'Escape' || event.key === 'Backspace') {
+      } else if (event.key === 'Escape' || actions.includes('cancel')) {
         event.preventDefault();
         event.stopPropagation();
       }
     };
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, [beat, paused, instant, revealed, animationDone, beatMessage, beats.length]);
+  }, [
+    beat,
+    paused,
+    instant,
+    revealed,
+    animationDone,
+    beatMessage,
+    beats.length,
+    controls,
+  ]);
 
   useEffect(() => {
     if (
@@ -698,6 +714,29 @@ function BattleSession({
       setBagItemId(null);
     }
   };
+  const handleEscapeRef = useRef(handleEscape);
+  handleEscapeRef.current = handleEscape;
+
+  useEffect(() => {
+    if (paused) return undefined;
+    const onKeyDown = (event: KeyboardEvent): void => {
+      // Escape is the fixed DOM alias handled by the focus trap.
+      if (event.key === 'Escape') return;
+      if (!actionsForEvent(event, controls).includes('cancel')) return;
+      const target = event.target;
+      if (
+        target instanceof HTMLElement &&
+        ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)
+      ) {
+        return;
+      }
+      event.preventDefault();
+      event.stopPropagation();
+      handleEscapeRef.current();
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [paused, controls]);
 
   useFocusTrap(rootRef, {
     active: !paused,
@@ -1108,9 +1147,9 @@ function BattleSession({
                 mode === 'commands' ||
                 mode === 'moves'
               ) {
-                gridKeys(event, 2);
+                gridKeys(event, 2, controls);
               } else {
-                gridKeys(event, 1);
+                gridKeys(event, 1, controls);
               }
             }}
           >

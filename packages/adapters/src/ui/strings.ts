@@ -2,6 +2,7 @@ import type {
   AppMessageCode,
   DialogueAutoAdvance,
   DialogueTextSpeed,
+  InputAction,
 } from '@pokeworld/application';
 import { SAVE_PIN_LIMIT, type BattleStyle } from '@pokeworld/core';
 
@@ -25,6 +26,7 @@ export const UI_STRINGS = {
   retry: 'Retry',
   back: 'Back',
   cancel: 'Cancel',
+  unboundKey: 'Unbound',
   tutorial: {
     label: 'Tutorial',
     dismiss: 'Dismiss',
@@ -171,7 +173,7 @@ export const UI_STRINGS = {
     paused: 'Paused while the message log is open.',
   },
   systemBox: {
-    hint: 'Enter or Space to continue',
+    hint: (binding: string) => `${binding} to continue`,
   },
   evolution: {
     confirmLabel: 'Evolution confirmation',
@@ -183,7 +185,7 @@ export const UI_STRINGS = {
     spriteAlt: (name: string) => `${name} sprite`,
     stageLabel: 'Evolution',
     refusalLabel: 'Progress',
-    skipHint: 'Esc skips to the end',
+    skipHint: (binding: string) => `${binding} skips to the end`,
     disabledReasons: {
       'unique-slot-filled': 'Already owned',
       'unique-slot-missing': 'Unavailable',
@@ -202,9 +204,9 @@ export const UI_STRINGS = {
     save: 'Save',
     title: 'Title',
     menu: 'Menu',
-    menuHint: 'M or Esc',
+    menuHint: (binding: string) => binding,
     mapLabel: (name: string) => name,
-    interactPrompt: (label: string) => `E  ${label}`,
+    interactPrompt: (binding: string, label: string) => `${binding}  ${label}`,
     timePhases: {
       dawn: 'Dawn',
       day: 'Day',
@@ -451,7 +453,38 @@ export const UI_STRINGS = {
       heading: 'Settings',
       controlsHeading: 'Controls',
       controlsNote:
-        'Custom key bindings are not available yet. The fixed keyboard and browser controls always work: WASD or the arrow keys to move, E to interact, Enter or Space to confirm, and Esc to go back.',
+        'Each gameplay action has a primary binding and an optional alternate. Capture a key to change it, or reset to the accepted defaults. Tab/Shift+Tab, Enter/Space, Esc, and the arrow keys stay fixed as browser and menu aliases.',
+      controls: {
+        actionLabels: {
+          'move-up': 'Move up',
+          'move-down': 'Move down',
+          'move-left': 'Move left',
+          'move-right': 'Move right',
+          run: 'Run',
+          interact: 'Interact',
+          confirm: 'Confirm',
+          cancel: 'Cancel',
+          menu: 'Menu',
+        } as Readonly<Record<InputAction, string>>,
+        primary: 'Primary',
+        alternate: 'Alternate',
+        pressKey: 'Press a key…',
+        buttonLabel: (
+          action: string,
+          slot: string,
+          key: string,
+        ) => `${action} ${slot.toLowerCase()} binding: ${key}`,
+        capturePrompt: (action: string, slot: string) =>
+          `Press a key for ${action} ${slot.toLowerCase()} binding, or Esc to cancel.`,
+        conflict: (key: string, action: string) =>
+          `${key} is already assigned to ${action}. Choose another key.`,
+        reserved: (key: string) =>
+          `${key} is reserved for fixed browser and menu controls. Choose another key.`,
+        clearAlternate: (action: string) =>
+          `Clear ${action} alternate binding`,
+        clearAlternateLabel: 'Clear alternate',
+        reset: 'Reset controls to defaults',
+      },
       audioHeading: 'Audio',
       music: 'Music',
       sfx: 'SFX',

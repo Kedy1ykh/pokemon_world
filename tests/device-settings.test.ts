@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  DEFAULT_CONTROL_BINDINGS,
   DEVICE_SETTINGS_SCHEMA_VERSION,
   TEXT_SCALES,
   createDefaultDeviceSettings,
@@ -12,7 +13,7 @@ import {
 } from '@pokeworld/application';
 
 describe('device settings defaults', () => {
-  it('uses the accepted audio, dialogue, accessibility, tutorial, and battle defaults', () => {
+  it('uses the accepted audio, dialogue, accessibility, tutorial, battle, and control defaults', () => {
     expect(TEXT_SCALES).toEqual([100, 125, 150, 200]);
     expect(createDefaultDeviceSettings()).toEqual({
       schemaVersion: DEVICE_SETTINGS_SCHEMA_VERSION,
@@ -25,6 +26,7 @@ describe('device settings defaults', () => {
       },
       tutorials: { enabled: true, dismissed: [] },
       battle: { style: 'shift' },
+      controls: DEFAULT_CONTROL_BINDINGS,
     });
   });
 });
@@ -51,6 +53,7 @@ describe('device settings normalization', () => {
       },
       tutorials: { enabled: true, dismissed: [] },
       battle: { style: 'shift' },
+      controls: DEFAULT_CONTROL_BINDINGS,
     });
   });
 
@@ -87,6 +90,7 @@ describe('device settings normalization', () => {
       dismissed: ['intro'],
     });
     expect(normalized.battle).toEqual({ style: 'shift' });
+    expect(normalized.controls).toEqual(DEFAULT_CONTROL_BINDINGS);
   });
 
   it('refuses an unknown schema version and a non-record', () => {
