@@ -254,24 +254,33 @@ The full contract is covered by `tests/save-*.test.ts`, `tests/autosave.test.ts`
 
 - **Installable PWA.** `apps/web/public/manifest.webmanifest` carries the app
   identity, standalone display, and local 192/512 PNG icons; `apps/web/index.html`
-  links it. `vite-plugin-pwa` generates the service worker with a precache of the
-  production app shell (JS, CSS, HTML, icons, manifest, and registration script).
-- **Service worker caching.** The generated worker serves the app shell
-  precache offline and routes `/content/` through the shared
-  `pokeworld-content` Cache Storage pack: the content manifest and asset files
-  are network-first, content-addressed chunks are cache-first. A waiting worker
-  takes over on the next restart rather than replacing an open game mid-session.
+  links it. `vite-plugin-pwa` uses the `injectManifest` strategy to build the
+  custom `apps/web/sw.js` worker with a precache of the production app shell
+  (JS, CSS, HTML, icons, manifest, and registration script). The shell cache is
+  versioned by the precache manifest and old shell caches are removed on
+  activation.
+- **Service worker caching.** The worker serves the app shell precache offline.
+  For `/content/` requests it prefers the network and falls back to the active
+  versioned offline pack, selected by the small meta pointer. Runtime responses
+  are never written into the offline pack, so an online refresh cannot
+  partially overwrite a complete pack. A waiting worker takes over on the next
+  restart rather than replacing an open game mid-session.
 - **Offline pack plan.** `buildOfflineContentPlan` in headless core derives the
   complete pack deterministically from the content manifest and asset family:
   `manifest.json`, every unique chunk hash, and every unique local asset file.
   `offlineContentState` classifies the pack as not downloaded, incomplete,
-  current, or an available update.
+  current, or an available update. Cache Storage identities live with the
+  browser adapter (and are mirrored in `apps/web/sw.js`), not in headless core.
 - **Download All Content.** `createOfflineContentService` in the browser adapter
   fetches the plan into a staging cache, verifying the manifest content version
-  and every chunk's content hash. Only after all files succeed does it replace
-  the pack the worker reads and remove obsolete entries; a failure or
-  cancellation leaves the previous pack intact. Updating or clearing the pack
-  only touches Cache Storage, never IndexedDB saves.
+  and every chunk's content hash, copies the complete pack into a cache named
+  for its content version, and only then moves the meta pointer the worker
+  reads. A failure or cancellation during fetch, copy, or the pointer write
+  leaves the previous pack active; obsolete version caches are removed after
+  the switch. Updating or clearing the pack only touches Cache Storage, never
+  IndexedDB saves. The status also reports whether the active service worker
+  has the app shell ready, so Download All Content cannot claim offline boot is
+  ready before the worker is active.
 - **Settings and screen.** The Settings Offline section and the
   `download-all-content` screen (reachable from Settings) share one panel that
   shows the current/update state with Download All Content and Remove Offline

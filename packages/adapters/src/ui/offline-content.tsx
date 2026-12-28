@@ -21,7 +21,7 @@ function statusText(status: OfflineContentStatus): string {
     case 'incomplete':
       return strings.incomplete;
     case 'current':
-      return strings.current;
+      return status.appShellReady ? strings.current : strings.shellNotReady;
     case 'update-available':
       return strings.updateAvailable;
   }

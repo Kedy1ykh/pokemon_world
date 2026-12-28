@@ -137,18 +137,23 @@ bridge.
 ## Offline play and the PWA
 
 The production shell is an installable PWA: it ships a Web App Manifest and a
-service worker that precaches the app shell and serves the shared
-`pokeworld-content` Cache Storage pack for `/content/`. The service worker
-updates on the next restart rather than taking over an open game.
+service worker that precaches the app shell. On `/content/` requests the worker
+prefers the network and falls back to the active versioned offline pack, so an
+online refresh never overwrites a complete pack. The service worker updates on
+the next restart rather than taking over an open game.
 
 The **Offline** section in Settings and the **Download All Content** screen
 download the complete Offline pack for the current content scope: the manifest,
 every content-addressed chunk, and every local asset file. The download is
 staged and verified (manifest version and chunk hashes) before it replaces the
-current pack. The cached content version is shown in the same panel, so a
-content update reports that new content is available until Download All Content
-is run again. Updating or clearing the offline pack only touches Cache Storage;
-it never opens the save database.
+current pack. Each version has its own cache and a small meta pointer chooses
+the active one; the pointer moves only after the new pack is complete, so a
+failed update leaves the previous pack usable. The cached content version is
+shown in the same panel, so a content update reports that new content is
+available until Download All Content is run again. Updating or clearing the
+offline pack only touches Cache Storage; it never opens the save database. The
+Offline section also reports when the app shell is not yet ready for offline
+boot.
 
 `pnpm build:static` (also part of `pnpm build`) assembles the downloadable
 static build at `.generated/static` with the shell and the content bundle under

@@ -12,7 +12,11 @@ import { createServer, type Server } from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { validationIssue, type ValidationIssue } from '@pokeworld/core';
+import {
+  compareStrings,
+  validationIssue,
+  type ValidationIssue,
+} from '@pokeworld/core';
 
 export interface StaticBuildOptions {
   /** Production web shell output (`apps/web/dist`). */
@@ -51,10 +55,6 @@ const MIME_TYPES: Readonly<Record<string, string>> = {
   '.mp3': 'audio/mpeg',
   '.wav': 'audio/wav',
 };
-
-function compareStrings(left: string, right: string): number {
-  return left < right ? -1 : left > right ? 1 : 0;
-}
 
 function isInside(child: string, parent: string): boolean {
   const relative = path.relative(parent, child);

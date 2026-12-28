@@ -523,7 +523,6 @@ export {
   type OfflineAbortSignal,
   type OfflineContentErrorCode,
   type OfflineContentService,
-  type OfflineContentSession,
   type OfflineContentSource,
   type OfflineContentStatus,
   type OfflineDownloadOptions,

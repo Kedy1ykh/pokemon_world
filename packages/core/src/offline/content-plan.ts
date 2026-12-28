@@ -6,13 +6,6 @@ import {
   type ContentManifest,
 } from '../content/manifest';
 
-/** The Cache Storage bucket shared by the service worker and Download All. */
-export const OFFLINE_CONTENT_CACHE_NAME = 'pokeworld-content';
-/** Small metadata record that names the cached Offline pack's content version. */
-export const OFFLINE_CONTENT_META_CACHE_NAME = 'pokeworld-offline-meta';
-/** A Download All attempt stages here until every file is fetched. */
-export const OFFLINE_CONTENT_STAGING_CACHE_PREFIX = 'pokeworld-content-staging-';
-
 export type OfflineContentEntryKind = 'manifest' | 'chunk' | 'asset';
 
 export interface OfflineContentPlanEntry {

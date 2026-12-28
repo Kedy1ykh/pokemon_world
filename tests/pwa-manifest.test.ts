@@ -1,7 +1,11 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { OFFLINE_CONTENT_CACHE_NAME } from '@pokeworld/core';
+import {
+  OFFLINE_CONTENT_CACHE_PREFIX,
+  OFFLINE_CONTENT_META_CACHE_NAME,
+  OFFLINE_SHELL_CACHE_PREFIX,
+} from '@pokeworld/adapters/browser';
 import { repoRoot } from './support/content-fixtures';
 
 const webRoot = path.join(repoRoot, 'apps/web');
@@ -69,13 +73,19 @@ describe('installable PWA manifest', () => {
       'utf8',
     );
     expect(config).toContain('VitePWA(');
-    expect(config).toContain(
-      `const CONTENT_CACHE_NAME = '${OFFLINE_CONTENT_CACHE_NAME}'`,
+    expect(config).toContain("strategies: 'injectManifest'");
+    expect(config).toContain("filename: 'sw.js'");
+    const worker = readFileSync(path.join(webRoot, 'sw.js'), 'utf8');
+    expect(worker).toContain('self.__WB_MANIFEST');
+    expect(worker).toContain(
+      `const SHELL_CACHE_PREFIX = '${OFFLINE_SHELL_CACHE_PREFIX}'`,
     );
-    expect(config).toContain(
-      "url.pathname.endsWith('/content/manifest.json')",
+    expect(worker).toContain(
+      `const CONTENT_CACHE_PREFIX = '${OFFLINE_CONTENT_CACHE_PREFIX}'`,
     );
-    expect(config).toContain("url.pathname.includes('/content/chunks/')");
-    expect(config).toContain("url.pathname.includes('/content/assets/')");
+    expect(worker).toContain(
+      `const CONTENT_META_CACHE = '${OFFLINE_CONTENT_META_CACHE_NAME}'`,
+    );
+    expect(worker).toContain("'content/__offline-meta__'");
   });
 });

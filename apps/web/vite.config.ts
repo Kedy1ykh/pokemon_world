@@ -124,13 +124,6 @@ function pokeworldContent(): Plugin {
 }
 
 /**
- * Must match `OFFLINE_CONTENT_CACHE_NAME` in `@pokeworld/core`; the runtime
- * offline-pack service writes the same Cache Storage bucket the generated
- * service worker reads.
- */
-const CONTENT_CACHE_NAME = 'pokeworld-content';
-
-/**
  * Vite-only module aliases for the app bundle; TypeScript still resolves
  * Phaser's normal declarations from the package entry, so scene code keeps the
  * full types.
@@ -210,46 +203,14 @@ export default defineConfig({
       // untouched either way.
       registerType: 'prompt',
       injectRegister: 'script-defer',
-      strategies: 'generateSW',
+      strategies: 'injectManifest',
+      srcDir: '.',
+      filename: 'sw.js',
       manifest: false,
-      includeAssets: ['icons/*.png', 'manifest.webmanifest'],
-      workbox: {
+      injectManifest: {
         globPatterns: ['**/*.{js,css,html,png,svg,ico,webmanifest,woff2,json}'],
-        navigateFallback: 'index.html',
-        navigateFallbackDenylist: [/^\/content\//],
-        cleanupOutdatedCaches: true,
-        skipWaiting: false,
-        clientsClaim: false,
-        runtimeCaching: [
-          {
-            urlPattern: ({ url }) =>
-              url.pathname.endsWith('/content/manifest.json'),
-            handler: 'NetworkFirst',
-            options: {
-              cacheName: CONTENT_CACHE_NAME,
-              networkTimeoutSeconds: 3,
-              cacheableResponse: { statuses: [200] },
-            },
-          },
-          {
-            urlPattern: ({ url }) =>
-              url.pathname.includes('/content/assets/'),
-            handler: 'NetworkFirst',
-            options: {
-              cacheName: CONTENT_CACHE_NAME,
-              networkTimeoutSeconds: 3,
-              cacheableResponse: { statuses: [200] },
-            },
-          },
-          {
-            urlPattern: ({ url }) => url.pathname.includes('/content/chunks/'),
-            handler: 'CacheFirst',
-            options: {
-              cacheName: CONTENT_CACHE_NAME,
-              cacheableResponse: { statuses: [200] },
-            },
-          },
-        ],
+        minify: false,
+        rollupFormat: 'iife',
       },
     }),
   ],

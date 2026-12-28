@@ -29,6 +29,7 @@ function fakeOffline(
     currentVersion: VERSION,
     cachedVersion: null,
     complete: false,
+    appShellReady: true,
     state: 'not-downloaded',
     totalEntries: 3,
     cachedEntries: 0,
@@ -113,6 +114,7 @@ describe('Offline Settings section and Download All Content screen', () => {
       currentVersion: VERSION,
       cachedVersion: `sha256-${'b'.repeat(64)}`,
       complete: true,
+      appShellReady: true,
       state: 'update-available',
       totalEntries: 3,
       cachedEntries: 2,
@@ -174,6 +176,32 @@ describe('Offline Settings section and Download All Content screen', () => {
       name: 'Download All Content',
     }) as HTMLButtonElement;
     expect(download.disabled).toBe(true);
+  });
+
+  it('does not claim offline play until the app shell is ready', async () => {
+    const offline = fakeOffline({
+      supported: true,
+      currentVersion: VERSION,
+      cachedVersion: VERSION,
+      complete: true,
+      appShellReady: false,
+      state: 'current',
+      totalEntries: 3,
+      cachedEntries: 3,
+      chunkBytes: 120,
+    });
+    await renderUiApp({ offline });
+    const dialog = await openSettings();
+    const section = dialog.querySelector(
+      '[data-settings-section="offline"]',
+    ) as HTMLElement;
+    await waitFor(() =>
+      expect(
+        within(section).getByText(
+          'All content is downloaded. Reload to finish enabling offline play.',
+        ),
+      ).toBeTruthy(),
+    );
   });
 
   it('surfaces a failed download truthfully and leaves the previous status visible', async () => {

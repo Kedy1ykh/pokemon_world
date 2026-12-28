@@ -1,7 +1,4 @@
 import {
-  OFFLINE_CONTENT_CACHE_NAME,
-  OFFLINE_CONTENT_META_CACHE_NAME,
-  OFFLINE_CONTENT_STAGING_CACHE_PREFIX,
   buildOfflineContentPlan,
   contentManifestSchema,
   offlineContentState,
@@ -16,6 +13,12 @@ import {
   type OfflineContentStatus,
   type OfflineDownloadOptions,
 } from '@pokeworld/application';
+import {
+  OFFLINE_CONTENT_CACHE_PREFIX,
+  OFFLINE_CONTENT_META_CACHE_NAME,
+  OFFLINE_CONTENT_STAGING_CACHE_PREFIX,
+  offlineContentCacheName,
+} from './constants';
 
 interface OfflineCacheLike {
   keys(): Promise<readonly Request[]>;
@@ -39,6 +42,11 @@ export interface CreateOfflineContentServiceOptions {
   readonly cacheStorage?: OfflineCacheStorageLike | null;
   /** Injected for tests; `null` disables downloading. */
   readonly fetcher?: ((url: string) => Promise<Response>) | null;
+  /**
+   * Injected for tests; `null` means this browser has no service worker. The
+   * default reads the active service worker registration.
+   */
+  readonly serviceWorkerReady?: (() => Promise<boolean>) | null;
 }
 
 interface OfflinePackMeta {
@@ -65,6 +73,20 @@ function defaultFetcher(): ((url: string) => Promise<Response>) | null {
     : null;
 }
 
+function defaultServiceWorkerReady(): (() => Promise<boolean>) | null {
+  if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) {
+    return null;
+  }
+  return async () => {
+    try {
+      const registration = await navigator.serviceWorker.getRegistration();
+      return registration !== undefined && registration.active !== null;
+    } catch {
+      return false;
+    }
+  };
+}
+
 function isOfflinePackMeta(value: unknown): value is OfflinePackMeta {
   return (
     typeof value === 'object' &&
@@ -75,11 +97,16 @@ function isOfflinePackMeta(value: unknown): value is OfflinePackMeta {
 }
 
 /**
- * Cache Storage-backed offline-pack service. Download All Content fetches the
+ * Cache Storage-backed offline-pack service.
+ *
+ * Each content version owns its own cache. Download All Content fetches the
  * manifest, every content-addressed chunk, and every local asset into a
- * staging cache first; only after every file succeeds does it replace the
- * pack the service worker reads. Nothing here opens IndexedDB, so updating or
- * clearing the pack can never modify a save slot.
+ * staging cache, verifies the manifest version and chunk hashes, then copies
+ * the complete pack into the versioned cache and finally writes the small
+ * meta pointer the service worker reads. Until that pointer changes the
+ * previous complete pack stays active; a failed or cancelled update leaves it
+ * intact. Nothing here opens IndexedDB, so updating or clearing the pack can
+ * never modify a save slot.
  */
 export function createOfflineContentService(
   options: CreateOfflineContentServiceOptions,
@@ -98,6 +125,10 @@ export function createOfflineContentService(
       : options.cacheStorage;
   const fetcher =
     options.fetcher === undefined ? defaultFetcher() : options.fetcher;
+  const serviceWorkerCheck =
+    options.serviceWorkerReady === undefined
+      ? defaultServiceWorkerReady()
+      : options.serviceWorkerReady;
   let planPromise: Promise<OfflineContentPlan> | null = null;
   let running: Promise<OfflineContentStatus> | null = null;
 
@@ -128,12 +159,15 @@ export function createOfflineContentService(
 
   async function status(): Promise<OfflineContentStatus> {
     const plan = await loadPlan();
-    if (storage === null || fetcher === null) {
+    const supported =
+      storage !== null && fetcher !== null && serviceWorkerCheck !== null;
+    if (!supported) {
       return {
         supported: false,
         currentVersion: plan.contentVersion,
         cachedVersion: null,
         complete: false,
+        appShellReady: false,
         state: 'not-downloaded',
         totalEntries: plan.entries.length,
         cachedEntries: 0,
@@ -142,25 +176,35 @@ export function createOfflineContentService(
     }
     const meta = await readMeta();
     const cachedVersion = meta?.contentVersion ?? null;
+    const names = await storage!.keys();
     let cachedEntries = 0;
-    const names = await storage.keys();
-    if (names.includes(OFFLINE_CONTENT_CACHE_NAME)) {
-      const cache = await storage.open(OFFLINE_CONTENT_CACHE_NAME);
-      const planUrls = new Set(
-        plan.entries.map((entry) => contentUrl(entry.path)),
-      );
-      for (const request of await cache.keys()) {
-        if (planUrls.has(request.url)) cachedEntries += 1;
+    if (cachedVersion !== null) {
+      const cacheName = offlineContentCacheName(cachedVersion);
+      if (names.includes(cacheName)) {
+        const cache = await storage!.open(cacheName);
+        const planUrls = new Set(
+          plan.entries.map((entry) => contentUrl(entry.path)),
+        );
+        for (const request of await cache.keys()) {
+          if (planUrls.has(request.url)) cachedEntries += 1;
+        }
       }
     }
     const complete =
       cachedVersion === plan.contentVersion &&
       cachedEntries === plan.entries.length;
+    let appShellReady = false;
+    try {
+      appShellReady = await serviceWorkerCheck!();
+    } catch {
+      appShellReady = false;
+    }
     return {
       supported: true,
       currentVersion: plan.contentVersion,
       cachedVersion,
       complete,
+      appShellReady,
       state: offlineContentState({
         currentVersion: plan.contentVersion,
         cachedVersion,
@@ -217,25 +261,34 @@ export function createOfflineContentService(
     }
   }
 
-  async function download(options: OfflineDownloadOptions): Promise<OfflineContentStatus> {
-    if (storage === null || fetcher === null) {
+  async function safeDeleteCache(name: string): Promise<void> {
+    if (storage === null) return;
+    try {
+      await storage.delete(name);
+    } catch {
+      // Cleanup must not hide the original download result.
+    }
+  }
+
+  async function download(
+    options: OfflineDownloadOptions,
+  ): Promise<OfflineContentStatus> {
+    const current = await status();
+    if (!current.supported) {
       throw new OfflineContentError(
         'unavailable',
         'This browser cannot store the offline pack.',
       );
     }
+    if (current.complete) return current;
+    const store = storage!;
     const plan = await loadPlan();
+    const finalCacheName = offlineContentCacheName(plan.contentVersion);
     const stagingName = `${OFFLINE_CONTENT_STAGING_CACHE_PREFIX}${plan.contentVersion}`;
-    const removeStaging = async (): Promise<void> => {
-      try {
-        await storage.delete(stagingName);
-      } catch {
-        // A failed cleanup must not hide the original download result.
-      }
-    };
-    await removeStaging();
+    let committed = false;
+    await safeDeleteCache(stagingName);
     try {
-      const staging = await storage.open(stagingName);
+      const staging = await store.open(stagingName);
       for (const [index, entry] of plan.entries.entries()) {
         if (options.signal?.aborted === true) {
           throw new OfflineContentError(
@@ -247,7 +300,7 @@ export function createOfflineContentService(
         const url = contentUrl(entry.path);
         let response: Response;
         try {
-          response = await fetcher(url);
+          response = await fetcher!(url);
         } catch {
           throw new OfflineContentError(
             'fetch-failed',
@@ -271,11 +324,10 @@ export function createOfflineContentService(
         });
       }
 
-      // Every file is staged and verified; now and only now replace the pack.
-      const main = await storage.open(OFFLINE_CONTENT_CACHE_NAME);
-      const planUrls = new Set(
-        plan.entries.map((entry) => contentUrl(entry.path)),
-      );
+      // The complete verified pack is staged; build the versioned cache and
+      // switch the meta pointer only after every entry is present.
+      await safeDeleteCache(finalCacheName);
+      const finalCache = await store.open(finalCacheName);
       for (const entry of plan.entries) {
         const url = contentUrl(entry.path);
         const response = await staging.match(url);
@@ -286,13 +338,9 @@ export function createOfflineContentService(
             entry.path,
           );
         }
-        await main.put(url, response);
+        await finalCache.put(url, response);
       }
-      for (const request of await main.keys()) {
-        if (!planUrls.has(request.url)) await main.delete(request);
-      }
-      await removeStaging();
-      const metaCache = await storage.open(OFFLINE_CONTENT_META_CACHE_NAME);
+      const metaCache = await store.open(OFFLINE_CONTENT_META_CACHE_NAME);
       await metaCache.put(
         metaUrl,
         new Response(
@@ -307,12 +355,25 @@ export function createOfflineContentService(
           },
         ),
       );
+      committed = true;
+      await safeDeleteCache(stagingName);
+      for (const name of await store.keys()) {
+        if (
+          name.startsWith(OFFLINE_CONTENT_CACHE_PREFIX) &&
+          name !== finalCacheName
+        ) {
+          await safeDeleteCache(name);
+        }
+      }
       return status();
     } catch (error) {
-      await removeStaging();
+      if (!committed) {
+        await safeDeleteCache(stagingName);
+        await safeDeleteCache(finalCacheName);
+      }
       if (error instanceof OfflineContentError) throw error;
       throw new OfflineContentError(
-        'fetch-failed',
+        'cache-failed',
         error instanceof Error ? error.message : 'The offline download failed.',
       );
     }
@@ -323,9 +384,8 @@ export function createOfflineContentService(
       const names = await storage.keys();
       for (const name of names) {
         if (
-          name === OFFLINE_CONTENT_CACHE_NAME ||
-          name === OFFLINE_CONTENT_META_CACHE_NAME ||
-          name.startsWith(OFFLINE_CONTENT_STAGING_CACHE_PREFIX)
+          name.startsWith(OFFLINE_CONTENT_CACHE_PREFIX) ||
+          name === OFFLINE_CONTENT_META_CACHE_NAME
         ) {
           await storage.delete(name);
         }

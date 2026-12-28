@@ -3,7 +3,6 @@ import type {
   ContentManifest,
   OfflineContentState,
 } from '@pokeworld/core';
-import type { ContentSession } from './index';
 
 /** One file moving from the manifest plan into the offline pack. */
 export interface OfflineDownloadProgress {
@@ -30,6 +29,8 @@ export interface OfflineContentStatus {
   /** The version of the last complete offline pack, if any. */
   readonly cachedVersion: string | null;
   readonly complete: boolean;
+  /** True when an active service worker has the app shell precached. */
+  readonly appShellReady: boolean;
   readonly state: OfflineContentState;
   readonly totalEntries: number;
   readonly cachedEntries: number;
@@ -49,7 +50,6 @@ export interface OfflineContentService {
 
 /** The content facts the offline pack plan is derived from. */
 export interface OfflineContentSource {
-  readonly contentVersion: string;
   readonly manifest: ContentManifest;
   listAssets(): Promise<readonly AssetEntryRecord[]>;
 }
@@ -59,6 +59,7 @@ export type OfflineContentErrorCode =
   | 'content-changed'
   | 'fetch-failed'
   | 'integrity'
+  | 'cache-failed'
   | 'aborted';
 
 export class OfflineContentError extends Error {
@@ -76,6 +77,3 @@ export class OfflineContentError extends Error {
     this.path = path;
   }
 }
-
-/** A ContentSession is the natural offline-pack source in the browser shell. */
-export type OfflineContentSession = ContentSession & OfflineContentSource;

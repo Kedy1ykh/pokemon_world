@@ -528,6 +528,8 @@ export const UI_STRINGS = {
         incomplete:
           'Offline content is incomplete. Download all content to finish.',
         current: 'All content is available offline.',
+        shellNotReady:
+          'All content is downloaded. Reload to finish enabling offline play.',
         updateAvailable:
           'New content is available. Download all content again to update offline play.',
         download: 'Download All Content',

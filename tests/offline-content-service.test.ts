@@ -1,9 +1,6 @@
 import 'fake-indexeddb/auto';
 import { describe, expect, it } from 'vitest';
 import {
-  OFFLINE_CONTENT_CACHE_NAME,
-  OFFLINE_CONTENT_META_CACHE_NAME,
-  OFFLINE_CONTENT_STAGING_CACHE_PREFIX,
   createStarterPendingSnapshot,
   rollStarterCandidates,
   sha256Hex,
@@ -18,8 +15,11 @@ import {
   type OfflineContentSource,
 } from '@pokeworld/application';
 import {
+  OFFLINE_CONTENT_META_CACHE_NAME,
+  OFFLINE_CONTENT_STAGING_CACHE_PREFIX,
   createIdbSaveService,
   createOfflineContentService,
+  offlineContentCacheName,
 } from '@pokeworld/adapters/browser';
 import {
   TEST_NATURE_IDS,
@@ -98,7 +98,6 @@ function makeBundle(options: {
     [`${BASE}assets/${assetFile}`, assetBody],
   ]);
   const source: OfflineContentSource = {
-    contentVersion,
     manifest,
     listAssets: async () => assets,
   };
@@ -122,6 +121,11 @@ function cacheKey(input: Request | string): string {
 }
 
 class FakeCache {
+  constructor(
+    private readonly cacheName: string,
+    private readonly storage: FakeCacheStorage,
+  ) {}
+
   readonly entries = new Map<string, Response>();
 
   async keys(): Promise<readonly Request[]> {
@@ -134,7 +138,11 @@ class FakeCache {
   }
 
   async put(input: Request | string, response: Response): Promise<void> {
-    this.entries.set(cacheKey(input), response.clone());
+    const key = cacheKey(input);
+    if (this.storage.failPut?.(this.cacheName, key) === true) {
+      throw new Error('Cache Storage write failed.');
+    }
+    this.entries.set(key, response.clone());
   }
 
   async delete(input: Request | string): Promise<boolean> {
@@ -144,11 +152,12 @@ class FakeCache {
 
 class FakeCacheStorage {
   readonly caches = new Map<string, FakeCache>();
+  failPut: ((cacheName: string, url: string) => boolean) | null = null;
 
   async open(name: string): Promise<FakeCache> {
     let cache = this.caches.get(name);
     if (cache === undefined) {
-      cache = new FakeCache();
+      cache = new FakeCache(name, this);
       this.caches.set(name, cache);
     }
     return cache;
@@ -171,12 +180,14 @@ function createService(
   bundle: Bundle,
   storage: FakeCacheStorage | null,
   fetcher: (url: string) => Promise<Response> = bundle.fetcher,
+  serviceWorkerReady: (() => Promise<boolean>) | null = async () => true,
 ): OfflineContentService {
   return createOfflineContentService({
     source: bundle.source,
     contentBaseUrl: BASE,
     fetcher,
     cacheStorage: storage as unknown as CacheStorage,
+    serviceWorkerReady,
   });
 }
 
@@ -191,6 +202,7 @@ describe('offline content service', () => {
       currentVersion: bundle.manifest.contentVersion,
       cachedVersion: null,
       complete: false,
+      appShellReady: true,
       state: 'not-downloaded',
       totalEntries: 3,
       cachedEntries: 0,
@@ -216,15 +228,18 @@ describe('offline content service', () => {
       currentVersion: bundle.manifest.contentVersion,
       cachedVersion: bundle.manifest.contentVersion,
       complete: true,
+      appShellReady: true,
       state: 'current',
       totalEntries: 3,
       cachedEntries: 3,
     });
     expect(storage.names()).toEqual([
-      OFFLINE_CONTENT_CACHE_NAME,
+      offlineContentCacheName(bundle.manifest.contentVersion),
       OFFLINE_CONTENT_META_CACHE_NAME,
     ]);
-    const cache = storage.caches.get(OFFLINE_CONTENT_CACHE_NAME)!;
+    const cache = storage.caches.get(
+      offlineContentCacheName(bundle.manifest.contentVersion),
+    )!;
     expect([...cache.entries.keys()].sort()).toEqual([
       `${BASE}assets/art/alpha.png`,
       bundle.chunkUrl!,
@@ -274,11 +289,11 @@ describe('offline content service', () => {
       state: 'update-available',
     });
     expect(storage.names()).toEqual([
-      OFFLINE_CONTENT_CACHE_NAME,
+      offlineContentCacheName(first.manifest.contentVersion),
       OFFLINE_CONTENT_META_CACHE_NAME,
     ]);
     const manifestInCache = await storage.caches
-      .get(OFFLINE_CONTENT_CACHE_NAME)!
+      .get(offlineContentCacheName(first.manifest.contentVersion))!
       .match(`${BASE}manifest.json`);
     await expect(manifestInCache!.json()).resolves.toMatchObject({
       contentVersion: first.manifest.contentVersion,
@@ -292,11 +307,13 @@ describe('offline content service', () => {
       complete: true,
       state: 'current',
     });
-    const cache = storage.caches.get(OFFLINE_CONTENT_CACHE_NAME)!;
+    const cache = storage.caches.get(
+      offlineContentCacheName(second.manifest.contentVersion),
+    )!;
     expect(cache.entries.has(first.chunkUrl!)).toBe(false);
     expect(cache.entries.has(second.chunkUrl!)).toBe(true);
     expect(storage.names()).toEqual([
-      OFFLINE_CONTENT_CACHE_NAME,
+      offlineContentCacheName(second.manifest.contentVersion),
       OFFLINE_CONTENT_META_CACHE_NAME,
     ]);
   });
@@ -365,6 +382,68 @@ describe('offline content service', () => {
     );
     await expect(unavailable.downloadAll()).rejects.toMatchObject({
       code: 'unavailable',
+    });
+    await expect(
+      createService(bundle, storage, bundle.fetcher, null).status(),
+    ).resolves.toMatchObject({
+      supported: false,
+      appShellReady: false,
+      state: 'not-downloaded',
+    });
+  });
+
+  it('reports whether the active service worker has the app shell ready', async () => {
+    const bundle = makeBundle({ versionChar: 'a', chunkBody: '{"chunk":1}' });
+    const storage = new FakeCacheStorage();
+    await expect(
+      createService(bundle, storage, bundle.fetcher, async () => false).status(),
+    ).resolves.toMatchObject({
+      supported: true,
+      appShellReady: false,
+      state: 'not-downloaded',
+    });
+    await createService(bundle, storage).downloadAll();
+    await expect(
+      createService(bundle, storage, bundle.fetcher, async () => true).status(),
+    ).resolves.toMatchObject({
+      supported: true,
+      appShellReady: true,
+      state: 'current',
+    });
+  });
+
+  it('keeps the previous pack active when writing the versioned cache fails', async () => {
+    const first = makeBundle({ versionChar: 'a', chunkBody: '{"chunk":"one"}' });
+    const storage = new FakeCacheStorage();
+    await createService(first, storage).downloadAll();
+
+    const second = makeBundle({ versionChar: 'b', chunkBody: '{"chunk":"two"}' });
+    storage.failPut = (cacheName, url) =>
+      cacheName === offlineContentCacheName(second.manifest.contentVersion) &&
+      url.endsWith('/assets/art/alpha.png');
+    const updater = createService(second, storage);
+    await expect(updater.downloadAll()).rejects.toMatchObject({
+      code: 'cache-failed',
+    });
+    storage.failPut = null;
+    await expect(updater.status()).resolves.toMatchObject({
+      cachedVersion: first.manifest.contentVersion,
+      complete: false,
+      state: 'update-available',
+    });
+    expect(storage.names()).toEqual([
+      offlineContentCacheName(first.manifest.contentVersion),
+      OFFLINE_CONTENT_META_CACHE_NAME,
+    ]);
+    const oldCache = storage.caches.get(
+      offlineContentCacheName(first.manifest.contentVersion),
+    )!;
+    expect(
+      oldCache.entries.has(`${BASE}manifest.json`),
+    ).toBe(true);
+    const manifestInCache = await oldCache.match(`${BASE}manifest.json`);
+    await expect(manifestInCache!.json()).resolves.toMatchObject({
+      contentVersion: first.manifest.contentVersion,
     });
   });
 
