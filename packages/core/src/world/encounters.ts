@@ -41,6 +41,8 @@ export interface ActiveSpawn {
   readonly spawnId: string;
   readonly appearanceId: string;
   readonly entryId: string;
+  /** The authored habitat of the appearance; selects the #29 battle stage. */
+  readonly habitatId: string;
   readonly speciesId: string;
   readonly formKey: string;
   readonly level: number;
@@ -193,6 +195,7 @@ export function resolveVisibleSpawns(input: SpawnResolutionInput): SpawnRuntimeS
         spawnId: node.id,
         appearanceId: appearance.id,
         entryId: appearance.entryId,
+        habitatId: appearance.habitatId,
         speciesId: entry.speciesId,
         formKey: entry.formKey,
         level: appearance.level,

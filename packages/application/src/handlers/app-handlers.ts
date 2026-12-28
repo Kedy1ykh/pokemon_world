@@ -3534,6 +3534,7 @@ function handleAppCommandFrom(
             battleId: command.battleId,
             kind: command.kind,
             spawnId: command.spawnId,
+            backdrop: command.backdrop,
             opponentSpeciesId: command.opponentSpeciesId,
             opponentFormKey: command.opponentFormKey,
             state: command.state,

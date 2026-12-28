@@ -1,0 +1,242 @@
+{
+  "entries": [
+    {
+      "id": "env:backdrop-forest",
+      "file": "art/t0/env/backdrop-forest.png",
+      "format": "png",
+      "width": 960,
+      "height": 540
+    },
+    {
+      "id": "env:backdrop-cave",
+      "file": "art/t0/env/backdrop-cave.png",
+      "format": "png",
+      "width": 960,
+      "height": 540
+    },
+    {
+      "id": "env:backdrop-water",
+      "file": "art/t0/env/backdrop-water.png",
+      "format": "png",
+      "width": 960,
+      "height": 540
+    },
+    {
+      "id": "env:backdrop-snow",
+      "file": "art/t0/env/backdrop-snow.png",
+      "format": "png",
+      "width": 960,
+      "height": 540
+    },
+    {
+      "id": "env:backdrop-volcanic",
+      "file": "art/t0/env/backdrop-volcanic.png",
+      "format": "png",
+      "width": 960,
+      "height": 540
+    },
+    {
+      "id": "env:backdrop-ruins",
+      "file": "art/t0/env/backdrop-ruins.png",
+      "format": "png",
+      "width": 960,
+      "height": 540
+    },
+    {
+      "id": "env:backdrop-anomaly",
+      "file": "art/t0/env/backdrop-anomaly.png",
+      "format": "png",
+      "width": 960,
+      "height": 540
+    },
+    {
+      "id": "ui:screen-title",
+      "file": "art/t0/ui/screen-title.png",
+      "format": "png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "ui:screen-save-list",
+      "file": "art/t0/ui/screen-save-list.png",
+      "format": "png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "ui:screen-name-entry",
+      "file": "art/t0/ui/screen-name-entry.png",
+      "format": "png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "ui:screen-starter-select",
+      "file": "art/t0/ui/screen-starter-select.png",
+      "format": "png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "ui:screen-intro",
+      "file": "art/t0/ui/screen-intro.png",
+      "format": "png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "ui:screen-pause",
+      "file": "art/t0/ui/screen-pause.png",
+      "format": "png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "ui:screen-party",
+      "file": "art/t0/ui/screen-party.png",
+      "format": "png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "ui:screen-pokedex",
+      "file": "art/t0/ui/screen-pokedex.png",
+      "format": "png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "ui:screen-bag",
+      "file": "art/t0/ui/screen-bag.png",
+      "format": "png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "ui:screen-storage",
+      "file": "art/t0/ui/screen-storage.png",
+      "format": "png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "ui:screen-map",
+      "file": "art/t0/ui/screen-map.png",
+      "format": "png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "ui:screen-journal",
+      "file": "art/t0/ui/screen-journal.png",
+      "format": "png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "ui:screen-shop",
+      "file": "art/t0/ui/screen-shop.png",
+      "format": "png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "ui:screen-healing",
+      "file": "art/t0/ui/screen-healing.png",
+      "format": "png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "ui:screen-battle",
+      "file": "art/t0/ui/screen-battle.png",
+      "format": "png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "ui:screen-dialogue",
+      "file": "art/t0/ui/screen-dialogue.png",
+      "format": "png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "ui:screen-message-log",
+      "file": "art/t0/ui/screen-message-log.png",
+      "format": "png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "ui:screen-save-menu",
+      "file": "art/t0/ui/screen-save-menu.png",
+      "format": "png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "ui:screen-settings",
+      "file": "art/t0/ui/screen-settings.png",
+      "format": "png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "ui:screen-download-all-content",
+      "file": "art/t0/ui/screen-download-all-content.png",
+      "format": "png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "ui:screen-credits",
+      "file": "art/t0/ui/screen-credits.png",
+      "format": "png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "ui:screen-certificate",
+      "file": "art/t0/ui/screen-certificate.png",
+      "format": "png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "ui:screen-recovery",
+      "file": "art/t0/ui/screen-recovery.png",
+      "format": "png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "ui:screen-tutorial",
+      "file": "art/t0/ui/screen-tutorial.png",
+      "format": "png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "ui:screen-evolution-confirm",
+      "file": "art/t0/ui/screen-evolution-confirm.png",
+      "format": "png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "ui:screen-move-learning",
+      "file": "art/t0/ui/screen-move-learning.png",
+      "format": "png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "ui:screen-evolution",
+      "file": "art/t0/ui/screen-evolution.png",
+      "format": "png",
+      "width": 640,
+      "height": 360
+    }
+  ]
+}

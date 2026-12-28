@@ -641,6 +641,11 @@ export {
   type MenuShopView,
 } from './menu/catalog';
 export {
+  UI_SCREEN_ART_KEYS,
+  uiScreenArtAssetId,
+  type UiScreenArtKey,
+} from './menu/screen-art';
+export {
   POKEDEX_CATEGORIES,
   loadPokedexCatalog,
   pokedexCategoryOf,

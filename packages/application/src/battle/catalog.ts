@@ -1,6 +1,9 @@
 import {
+  BATTLE_BACKDROP_ARCHETYPES,
+  BATTLE_BACKDROP_ASSET_IDS,
   BATTLE_STATUS_IDS,
   TYPE_IDS,
+  type BattleBackdropArchetype,
   type ItemRecord,
 } from '@pokeworld/core';
 import type { ContentSession } from '../index';
@@ -22,6 +25,11 @@ export interface BattleCatalog {
   readonly animatedSprites: Readonly<Record<string, string>>;
   /** Ball item id to its `ui:ball-*` sprite URL. */
   readonly ballSprites: Readonly<Record<string, string>>;
+  /** The T0 backdrop URL for each accepted #29 environment archetype. */
+  readonly backdrops?: Readonly<
+    Partial<Record<BattleBackdropArchetype, string | null>>
+  >;
+  /** Shared M1 backdrop (the grassland archetype), kept as the default. */
   readonly backdropUrl: string | null;
   /** Clean T0 battle HUD/message frame URL. */
   readonly battlePanelUrl: string | null;
@@ -99,7 +107,15 @@ export async function loadBattleCatalog(
     const url = await resolve([`ui:status-badge-${status}`, 'placeholder:art']);
     if (url !== null) statusBadges[status] = url;
   }
-  const backdropUrl = await resolve(['env:backdrop-battle', 'placeholder:art']);
+  const backdrops: Partial<Record<BattleBackdropArchetype, string | null>> = {};
+  for (const archetype of BATTLE_BACKDROP_ARCHETYPES) {
+    backdrops[archetype] = await resolve([
+      BATTLE_BACKDROP_ASSET_IDS[archetype],
+      'env:backdrop-battle',
+      'placeholder:art',
+    ]);
+  }
+  const backdropUrl = backdrops.grassland ?? null;
   const battlePanelUrl = await resolve(['ui:battle-panel', 'placeholder:art']);
   return {
     contentVersion: session.contentVersion,
@@ -107,6 +123,7 @@ export async function loadBattleCatalog(
     backSprites,
     animatedSprites,
     ballSprites,
+    backdrops,
     backdropUrl,
     battlePanelUrl,
     typeBadges,

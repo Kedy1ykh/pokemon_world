@@ -1,6 +1,7 @@
 import type {
   AcquiredSummary,
   BagPocketId,
+  BattleBackdropArchetype,
   BattleKind,
   BattleState,
   Effect,
@@ -359,6 +360,7 @@ export type AppCommand =
       readonly battleId: string;
       readonly kind: BattleKind;
       readonly spawnId: string | null;
+      readonly backdrop: BattleBackdropArchetype;
       readonly opponentSpeciesId: string;
       readonly opponentFormKey: string;
       readonly state: BattleState;

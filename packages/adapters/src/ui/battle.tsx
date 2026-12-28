@@ -804,7 +804,8 @@ function BattleSession({
       currentAnimation?.kind === 'catch-break' ||
       currentAnimation?.kind === 'catch-critical';
     return {
-      backdropUrl: assets?.backdropUrl ?? null,
+      backdropUrl:
+        assets?.backdrops?.[battle.backdrop] ?? assets?.backdropUrl ?? null,
       player: toScene('player'),
       opponent: toScene('opponent'),
       ball:
@@ -820,6 +821,7 @@ function BattleSession({
     };
   }, [
     battle.state,
+    battle.backdrop,
     assets,
     game,
     beat,
@@ -980,11 +982,10 @@ function BattleSession({
         <div className="pw-battle-canvas" ref={stageHostRef} />
         {!hasWebGl && (
           <div className="pw-battle-stage-fallback">
-            {assets_?.backdropUrl !== undefined &&
-              assets_.backdropUrl !== null && (
+            {sceneState.backdropUrl !== null && (
                 <img
                   className="pw-battle-backdrop"
-                  src={assets_.backdropUrl}
+                  src={sceneState.backdropUrl}
                   alt=""
                   aria-hidden="true"
                 />

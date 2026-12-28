@@ -530,6 +530,7 @@ describe('post-battle result lines in the GBA system box', () => {
       battleId: 'battle-1',
       kind: 'wild',
       spawnId: 'wild-1',
+      backdrop: 'grassland',
       opponentSpeciesId: 'species-b',
       opponentFormKey: 'species-b',
       state: created.state,

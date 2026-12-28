@@ -1,5 +1,7 @@
 import {
   applyAction,
+  backdropArchetypeForHabitat,
+  backdropArchetypeForZone,
   conditionFactsFromSave,
   computePostBattleEvolutionOffers,
   createBattle,
@@ -346,6 +348,12 @@ export function createAppController(
         return;
       }
       const battleId = ids.next('battle');
+      // Wild battles use the spawn's authored habitat; unique confrontations
+      // use the current zone's stage.
+      const backdrop =
+        wildSpawn === undefined
+          ? backdropArchetypeForZone(latest.world.zoneId)
+          : backdropArchetypeForHabitat(wildSpawn.habitatId);
       const init = buildWildBattleInit({
         battleId,
         save: latest.save,
@@ -386,6 +394,7 @@ export function createAppController(
         battleId,
         kind: init.kind,
         spawnId: spawn.spawnId,
+        backdrop,
         opponentSpeciesId: spawn.speciesId,
         opponentFormKey: spawn.formKey,
         state: created.state,
@@ -439,6 +448,7 @@ export function createAppController(
       // A badge already earned means there is no rematch in the slice.
       if (hasBadge(latest.save, gym.badgeId)) return;
       const battleId = ids.next('battle');
+      const backdrop = backdropArchetypeForZone(latest.world.zoneId);
       const init = buildTrainerBattleInit({
         battleId,
         save: latest.save,
@@ -479,6 +489,7 @@ export function createAppController(
         battleId,
         kind: init.kind,
         spawnId: null,
+        backdrop,
         opponentSpeciesId: activeOpponent.speciesId,
         opponentFormKey: activeOpponent.formKey,
         state: created.state,
