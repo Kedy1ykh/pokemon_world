@@ -1973,12 +1973,14 @@ input[type='text'] {
   background-image: var(--pw-screen-battle-url, none);
   background-size: cover;
   background-position: center;
+  image-rendering: pixelated;
 }
 
 .pw-app[data-skin='t0'] .pw-dialogue {
   background-image: var(--pw-screen-dialogue-url, none);
   background-size: cover;
   background-position: center;
+  image-rendering: pixelated;
 }
 
 .pw-app[data-skin='t0'] .pw-dialogue[data-system-box='progress'],
@@ -1986,6 +1988,7 @@ input[type='text'] {
   background-image: var(--pw-screen-move-learning-url, none);
   background-size: cover;
   background-position: center;
+  image-rendering: pixelated;
 }
 
 .pw-tutorial {

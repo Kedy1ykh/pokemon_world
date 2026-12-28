@@ -1,5 +1,11 @@
 export { loadBattleContent } from './content';
 export {
+  BATTLE_BACKDROP_ASSET_IDS,
+  backdropArchetypeForHabitat,
+  backdropArchetypeForZone,
+  battleBackdropAssetId,
+} from './backdrops';
+export {
   battleActionOptions,
   buildTrainerBattleInit,
   buildWildBattleInit,

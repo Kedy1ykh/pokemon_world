@@ -135,6 +135,7 @@ describe('encounter and Glasshouse content', () => {
     await expect(session.getHabitat('forest')).resolves.toEqual({
       id: 'forest',
       natural: true,
+      battleBackdrop: 'forest',
     });
     for (const special of ['ultra_space_wormhole_alien_world', 'time_space_anomalies']) {
       await expect(session.getHabitat(special)).resolves.toMatchObject({

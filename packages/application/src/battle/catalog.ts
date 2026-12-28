@@ -1,17 +1,17 @@
 import {
   BATTLE_BACKDROP_ARCHETYPES,
-  BATTLE_BACKDROP_ASSET_IDS,
   BATTLE_STATUS_IDS,
   TYPE_IDS,
   type BattleBackdropArchetype,
   type ItemRecord,
 } from '@pokeworld/core';
 import type { ContentSession } from '../index';
+import { battleBackdropAssetId } from './backdrops';
 
 /**
  * Display assets the battle stage and HUD need: the clean T0 battle panel,
- * one shared backdrop, the battle sprite per form, all 23 ball sprites, and
- * the type/status badges. Every URL comes from the #70 manifest fallback
+ * the eight #29 backdrops, the battle sprite per form, all 23 ball sprites,
+ * and the type/status badges. Every URL comes from the #70 manifest fallback
  * chain; a missing slot falls back to the documented placeholder, never a
  * hardcoded path.
  */
@@ -110,7 +110,7 @@ export async function loadBattleCatalog(
   const backdrops: Partial<Record<BattleBackdropArchetype, string | null>> = {};
   for (const archetype of BATTLE_BACKDROP_ARCHETYPES) {
     backdrops[archetype] = await resolve([
-      BATTLE_BACKDROP_ASSET_IDS[archetype],
+      battleBackdropAssetId(archetype),
       'env:backdrop-battle',
       'placeholder:art',
     ]);

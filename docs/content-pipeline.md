@@ -40,7 +40,7 @@ One merge order, applied in this sequence:
   - `design/starters.json` — the fixed 312-species starter pool plus the selection configuration (`all` or a `subset` of pool species). The committed live selection is `all` (the full pool, #126); the M1 pin in `design/m1-gate.json` retains the 27-species slice subset, and the 312 records are never rewritten to isolate the slice.
    - `design/limits.json` — the named per-save limits: one Master Ball, one Kubfu Scroll shared by Scroll of Darkness and Scroll of Waters, 999 Gimmighoul Coins, and the four per-save form alternatives. Item limits must agree with the item economy’s `perSaveLimit`.
    - `design/battle-rules.json` — the accepted battle-rules input facts. Design-only families are merged after overrides and revalidated.
-   - `design/encounters/<zone-slug>.json` — one file per encounter zone, carrying that zone's definition and appearances. `design/encounters/habitats.json`, `wild-entries.json`, and `glasshouse.json` carry the habitat table, two-level wild entries, and Glasshouse exhibits. `crosswalk/zone-appearances.json` maps game appearance ids to the exact research appearance ids.
+  - `design/encounters/<zone-slug>.json` — one file per encounter zone, carrying that zone's definition and appearances (including its #29 `battleBackdrop` stage). `design/encounters/habitats.json`, `wild-entries.json`, and `glasshouse.json` carry the habitat table (each habitat also names its `battleBackdrop`), two-level wild entries, and Glasshouse exhibits. `crosswalk/zone-appearances.json` maps game appearance ids to the exact research appearance ids.
 
 The merged result is revalidated after the layers are applied. `pnpm validate` and `pnpm content:build` emit nothing when validation has any error.
 

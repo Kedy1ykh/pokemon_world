@@ -53,7 +53,8 @@ zones, gyms, quests, field tasks, shops, starter-kit items, and reward items.
 No slice root list or derived count lives in rules, scenes, or UI.
 
 Presentation facts are authored content as well: a zone record names its
-`fieldMusicId` (the battle-end cue), environment art entries author a
+`fieldMusicId` (the battle-end cue) and `battleBackdrop` (its #29 battle
+stage), a habitat record names its `battleBackdrop`, environment art entries author a
 `fallbackColor` used by the overworld's placeholder prop blocks, and the cast
 entry marked `handoff` identifies the new-game handoff cast whose `scriptId`
 and map placement are resolved from content. The bike/dash check is a fixed

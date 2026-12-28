@@ -1,9 +1,13 @@
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { DirectoryChunkSource } from '@pokeworld/adapters';
 import {
+  BATTLE_BACKDROP_ASSET_IDS,
   UI_SCREEN_ART_KEYS,
+  backdropArchetypeForHabitat,
+  backdropArchetypeForZone,
   loadBattleCatalog,
   loadMenuCatalog,
   openContent,
@@ -11,11 +15,6 @@ import {
 } from '@pokeworld/application';
 import {
   BATTLE_BACKDROP_ARCHETYPES,
-  BATTLE_BACKDROP_ASSET_IDS,
-  GLASSHOUSE_BIOME_BACKDROP_ARCHETYPES,
-  HABITAT_BACKDROP_ARCHETYPES,
-  ZONE_BACKDROP_ARCHETYPES,
-  backdropArchetypeForHabitat,
   type BattleBackdropArchetype,
 } from '@pokeworld/core';
 import {
@@ -108,6 +107,12 @@ describe('M2 art pack manifest (#125)', () => {
       const size = pngSize(path.join(assetsDir, 'files', entry.file));
       expect(size, entry.id).toEqual({ png: true, width: 640, height: 360 });
     }
+    const hashes = screens.map((entry: any) =>
+      createHash('sha256')
+        .update(readFileSync(path.join(assetsDir, 'files', entry.file)))
+        .digest('hex'),
+    );
+    expect(new Set(hashes).size, 'every screen art file is distinct').toBe(27);
   });
 });
 
@@ -134,7 +139,7 @@ describe('M2 art pack runtime wiring (#125)', () => {
 
   afterAll(cleanupTempDirs);
 
-  it('resolves all eight backdrop URLs and maps every habitat, zone and biome', async () => {
+  it('resolves all eight backdrop URLs and every authored habitat and zone stage', async () => {
     const catalog = await loadBattleCatalog(session, {
       resolveAssetUrl: (file) => file,
     });
@@ -153,21 +158,28 @@ describe('M2 art pack runtime wiring (#125)', () => {
     expect(new Set(Object.values(backdrops)).size).toBe(8);
     expect(catalog.backdropUrl).toBe(backdrops.grassland);
 
-    for (const habitat of await session.listHabitats()) {
-      expect(HABITAT_BACKDROP_ARCHETYPES[habitat.id], habitat.id).toBeDefined();
-      expect(BATTLE_BACKDROP_ARCHETYPES).toContain(
-        backdropArchetypeForHabitat(habitat.id),
-      );
+    const habitats = await session.listHabitats();
+    for (const habitat of habitats) {
+      expect(habitat.battleBackdrop, habitat.id).toBeDefined();
+      expect(backdropArchetypeForHabitat(habitat)).toBe(habitat.battleBackdrop);
     }
-    for (const zone of await session.listZones()) {
-      expect(ZONE_BACKDROP_ARCHETYPES[zone.id], zone.id).toBeDefined();
+    expect(new Set(habitats.map((habitat) => habitat.battleBackdrop))).toEqual(
+      new Set(BATTLE_BACKDROP_ARCHETYPES),
+    );
+    const zones = await session.listZones();
+    for (const zone of zones) {
+      expect(zone.battleBackdrop, zone.id).toBeDefined();
+      expect(backdropArchetypeForZone(zone)).toBe(zone.battleBackdrop);
     }
-    for (const exhibit of await session.listGlasshouseExhibits()) {
-      expect(
-        GLASSHOUSE_BIOME_BACKDROP_ARCHETYPES[exhibit.biome],
-        exhibit.id,
-      ).toBeDefined();
-    }
+    expect(new Set(zones.map((zone) => zone.battleBackdrop))).toEqual(
+      new Set(BATTLE_BACKDROP_ARCHETYPES),
+    );
+    await expect(session.getZone('hearthplain')).resolves.toMatchObject({
+      battleBackdrop: 'grassland',
+    });
+    await expect(session.getHabitat('forest')).resolves.toMatchObject({
+      battleBackdrop: 'forest',
+    });
   });
 
   it('resolves all 27 screen-art URLs and vendors the generated files and credits', async () => {

@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { battleBackdropArchetypeSchema } from '../../battle/backdrops';
 import { assetIdSchema } from '../../assets/manifest';
 import { speciesIdSchema } from './species';
 
@@ -73,12 +74,19 @@ export const zoneRecordSchema = z.strictObject({
    * not a slice literal in rules or scenes.
    */
   fieldMusicId: assetIdSchema.optional(),
+  /**
+   * The #29 battle-stage archetype this zone's trainer and unique battles
+   * use. Wild battles follow the spawn's authored habitat instead.
+   */
+  battleBackdrop: battleBackdropArchetypeSchema.optional(),
 });
 export type ZoneRecord = z.infer<typeof zoneRecordSchema>;
 
 export const habitatRecordSchema = z.strictObject({
   id: habitatIdSchema,
   natural: z.boolean(),
+  /** The #29 stage used by wild battles in this authored habitat. */
+  battleBackdrop: battleBackdropArchetypeSchema.optional(),
 });
 export type HabitatRecord = z.infer<typeof habitatRecordSchema>;
 

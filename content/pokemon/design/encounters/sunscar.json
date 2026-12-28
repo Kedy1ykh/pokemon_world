@@ -847,6 +847,7 @@
   "family": "zones",
   "records": [
     {
+      "battleBackdrop": "volcanic",
       "firstHourBelt": false,
       "habitats": [
         "cave_cavern_crystal_magnetic",

@@ -1118,7 +1118,7 @@ SCREEN_ART = [
     ("healing", "#f09aa2", "heart"),
     ("battle", "#e37a4d", "swords"),
     ("dialogue", "#a9dce8", "bubble"),
-    ("message-log", "#dbc79a", "scroll"),
+    ("message-log", "#dbc79a", "ledger"),
     ("save-menu", "#e8b84b", "disc"),
     ("settings", "#a4b6ca", "gear"),
     ("download-all-content", "#6ba6de", "cloud"),
@@ -1459,9 +1459,8 @@ def verify_outputs(plan, files_root: Path, mapping_path: Path) -> bool:
     ids = [item["id"] for item in plan]
     if len(ids) != len(set(ids)):
         errors.append("asset plan contains duplicate ids")
-    if id_count := len(ids):
-        if id_count != 34:
-            errors.append(f"asset plan has {id_count} entries, expected 34")
+    if len(ids) != 34:
+        errors.append(f"asset plan has {len(ids)} entries, expected 34")
     for item in plan:
         path = files_root / item["file"]
         if not path.exists():

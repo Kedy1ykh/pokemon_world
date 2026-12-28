@@ -101,10 +101,11 @@ The authored pack adds 34 final T0 entries for the M2-owned presentation art:
   `env:backdrop-volcanic`, `env:backdrop-ruins` and `env:backdrop-anomaly`.
   Each new backdrop falls back to the shared `env:backdrop-battle`, then
   `placeholder:art`, and carries a content-authored `fallbackColor`. The
-  battle catalog resolves all eight, and wild battles use the spawn's authored
-  habitat while trainer and unique battles use the current zone; the mappings
-  live in `@pokeworld/core` (`BATTLE_BACKDROP_ARCHETYPES`,
-  `HABITAT_BACKDROP_ARCHETYPES`, and `ZONE_BACKDROP_ARCHETYPES`).
+  battle catalog resolves all eight. The closed archetype vocabulary lives in
+  `@pokeworld/core`; each authored habitat record and zone record names its
+  stage in `battleBackdrop`. Wild battles use the spawn habitat's stage and
+  trainer or unique battles use the current zone's stage; an omitted field
+  defaults to the shared grassland backdrop.
 - **Screen art.** Twenty-seven 640×360 backdrops cover the 27-screen interface
   as `ui:screen-<key>` entries. The required keys are `title`, `save-list`,
   `name-entry`, `starter-select`, `intro`, `pause`, `party`, `pokedex`, `bag`,
@@ -122,7 +123,8 @@ gate rejects a missing M2 art slot with `ASSET-MISSING` and the deterministic
 `assets:coverage` report counts each one as `m2-required`. The generator is
 [`tools/art/generate_m2_art.py`](../../tools/art/generate_m2_art.py); it draws
 every pixel from code, writes `tools/art/m2-art-mapping.json`, and has no
-external image inputs.
+external image inputs. Regenerating needs Python 3.10+ and Pillow; the script
+is an offline authoring tool and is not part of the pnpm gate.
 
 ## Manifest entry fields
 

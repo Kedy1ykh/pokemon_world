@@ -1,7 +1,5 @@
 import {
   applyAction,
-  backdropArchetypeForHabitat,
-  backdropArchetypeForZone,
   conditionFactsFromSave,
   computePostBattleEvolutionOffers,
   createBattle,
@@ -70,6 +68,10 @@ import {
   buildTrainerBattleInit,
   buildWildBattleInit,
 } from '../battle/init';
+import {
+  backdropArchetypeForHabitat,
+  backdropArchetypeForZone,
+} from '../battle/backdrops';
 import { buildBattleBeats } from '../battle/presentation';
 import type { MoveLearnDecision } from '@pokeworld/core';
 import type { AppCommand, AppEffect } from '../commands/commands';
@@ -352,8 +354,12 @@ export function createAppController(
       // use the current zone's stage.
       const backdrop =
         wildSpawn === undefined
-          ? backdropArchetypeForZone(latest.world.zoneId)
-          : backdropArchetypeForHabitat(wildSpawn.habitatId);
+          ? backdropArchetypeForZone(
+              worldCatalog?.zonesById[latest.world.zoneId],
+            )
+          : backdropArchetypeForHabitat(
+              worldCatalog?.habitatsById[wildSpawn.habitatId],
+            );
       const init = buildWildBattleInit({
         battleId,
         save: latest.save,
@@ -448,7 +454,9 @@ export function createAppController(
       // A badge already earned means there is no rematch in the slice.
       if (hasBadge(latest.save, gym.badgeId)) return;
       const battleId = ids.next('battle');
-      const backdrop = backdropArchetypeForZone(latest.world.zoneId);
+      const backdrop = backdropArchetypeForZone(
+        worldCatalog?.zonesById[latest.world.zoneId],
+      );
       const init = buildTrainerBattleInit({
         battleId,
         save: latest.save,
