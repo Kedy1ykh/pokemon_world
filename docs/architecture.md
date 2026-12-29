@@ -321,7 +321,12 @@ browser (real app and IndexedDB in; the completed slice journey out).
   (`apps/web/dist-acceptance`) adds the bridge, deterministic session streams,
   bootstrap loadout, and fault-injecting save port behind the
   `@pokeworld/application/acceptance` subpath; the release scan enforces their
-  absence from production artifacts. See [acceptance.md](acceptance.md). The
+  absence from production artifacts. The content-derived slice acquisition
+  plan is derived by a pure planner in `@pokeworld/core`
+  (`acceptance/acquisition-plan.ts`) so the content pipeline and the acceptance
+  pilots share one implementation; the pipeline validates the plan and records
+  it with its hash in the acceptance manifest. See
+  [acceptance.md](acceptance.md). The
   #95 production Chromium journey is the browser smoke for the gate.
 
 ## M1 handoff to M2

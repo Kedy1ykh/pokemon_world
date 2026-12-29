@@ -5,6 +5,7 @@ import { canonicalJson, validationIssue } from '@pokeworld/core';
 import { runFixturePipeline } from './pipeline';
 import {
   runProductionAssetCoverage,
+  runProductionAcquisitionPlan,
   runProductionCoverage,
   runProductionHandlerCoverage,
   runProductionContentBuild,
@@ -18,6 +19,7 @@ const USAGE = `Usage:
   tsx packages/content-pipeline/src/cli.ts fetch [--content-dir <dir>] [--cache-dir <dir>]
   tsx packages/content-pipeline/src/cli.ts import [--content-dir <dir>] [--cache-dir <dir>]
   tsx packages/content-pipeline/src/cli.ts validate [--content-dir <dir>] [--quests-dir <dir>] [--assets-dir <dir>] [--maps-dir <dir>]
+  tsx packages/content-pipeline/src/cli.ts acquisition-plan [--content-dir <dir>] [--quests-dir <dir>] [--assets-dir <dir>] [--maps-dir <dir>]
   tsx packages/content-pipeline/src/cli.ts coverage-slice [--content-dir <dir>] [--quests-dir <dir>] [--assets-dir <dir>] [--maps-dir <dir>]
   tsx packages/content-pipeline/src/cli.ts coverage-handlers [--content-dir <dir>] [--quests-dir <dir>] [--assets-dir <dir>] [--maps-dir <dir>]
   tsx packages/content-pipeline/src/cli.ts coverage-assets [--content-dir <dir>] [--quests-dir <dir>] [--assets-dir <dir>] [--maps-dir <dir>]
@@ -31,6 +33,7 @@ Commands:
   import           Offline. Verify the snapshot cache against the lock and write canonical data,
                    the upstream crosswalk, and the rejection report.
   validate         Offline. Merge canonical, overrides, and design, then validate the result.
+  acquisition-plan Offline. Report the content-derived single-save acquisition plan and its hash.
   coverage-slice   Offline. Report the slice-reachable content, handlers, and staging status.
   coverage-handlers Offline. Report the full in-scope handler set, declarations,
                    implementations, gaps, and the declarative/inert behavior table.
@@ -101,6 +104,7 @@ async function main(): Promise<number> {
       'cache-dir': { type: 'string' },
       'm1-gate': { type: 'boolean' },
       'm2-gate': { type: 'boolean' },
+      'acceptance-manifest': { type: 'string' },
       out: { type: 'string' },
       help: { type: 'boolean', short: 'h' },
     },
@@ -114,6 +118,7 @@ async function main(): Promise<number> {
     command !== 'fetch' &&
     command !== 'import' &&
     command !== 'validate' &&
+    command !== 'acquisition-plan' &&
     command !== 'coverage-slice' &&
     command !== 'coverage-handlers' &&
     command !== 'coverage-assets' &&
@@ -172,6 +177,16 @@ async function main(): Promise<number> {
       mapsDir,
       m1Gate: parsed.values['m1-gate'] === true,
       m2Gate: parsed.values['m2-gate'] === true,
+      acceptanceManifestPath: parsed.values['acceptance-manifest'],
+    });
+    process.stdout.write(`${canonicalJson(report)}\n`);
+    return report.ok ? 0 : 1;
+  }
+  if (command === 'acquisition-plan') {
+    const report = await runProductionAcquisitionPlan(contentDir, {
+      questsDir,
+      assetsDir,
+      mapsDir,
     });
     process.stdout.write(`${canonicalJson(report)}\n`);
     return report.ok ? 0 : 1;

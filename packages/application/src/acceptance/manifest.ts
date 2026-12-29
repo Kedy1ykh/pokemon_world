@@ -1,8 +1,11 @@
 import {
+  acquisitionPlanSchema,
   canonicalJson,
+  computeAcquisitionPlanHash,
   sha256Hex,
   sortIssues,
   validationIssue,
+  type AcquisitionPlan,
   type ValidationIssue,
 } from '@pokeworld/core';
 import { isUint32Seed } from './seeds';
@@ -45,6 +48,11 @@ export interface AcceptanceManifest {
    * plan; an explicit null means no plan has been recorded yet.
    */
   readonly planHash: string | null;
+  /**
+   * The canonical slice acquisition plan shared by the headless and browser
+   * pilots. It is content-derived and deterministic for its content version.
+   */
+  readonly plan: AcquisitionPlan | null;
 }
 
 export interface AcceptanceManifestExpectations {
@@ -68,6 +76,7 @@ const MANIFEST_KEYS = new Set([
   'saveSchemaVersion',
   'seeds',
   'planHash',
+  'plan',
 ]);
 const SEED_KEYS = new Set<string>(ACCEPTANCE_LANES);
 
@@ -236,6 +245,26 @@ function validateManifestShape(input: unknown): {
       ),
     );
   }
+  if (!('plan' in input)) {
+    issues.push(
+      schemaIssue(
+        'acceptance.manifest.plan',
+        'The acceptance manifest is missing "plan".',
+      ),
+    );
+  } else if (input.plan !== null) {
+    const parsed = acquisitionPlanSchema.safeParse(input.plan);
+    if (!parsed.success) {
+      issues.push(
+        schemaIssue(
+          'acceptance.manifest.plan',
+          'The recorded acquisition plan is not schema-valid.',
+          'an acquisition plan or null',
+          parsed.error.issues.map((issue) => issue.message),
+        ),
+      );
+    }
+  }
   if (issues.length > 0) {
     return { manifest: null, issues };
   }
@@ -315,14 +344,57 @@ export function validateAcceptanceManifest(
       ),
     );
   }
-  if (expectations.requirePlanHash === true && manifest.planHash === null) {
+  if ((manifest.plan === null) !== (manifest.planHash === null)) {
+    issues.push(
+      validationIssue(
+        'ACCEPTANCE-MANIFEST-PLAN',
+        'acceptance.manifest.plan',
+        'The recorded acquisition plan and its hash must both be present or both be absent.',
+        'plan and planHash recorded together',
+        { plan: manifest.plan !== null, planHash: manifest.planHash !== null },
+      ),
+    );
+  }
+  if (
+    manifest.plan !== null &&
+    manifest.planHash !== null &&
+    computeAcceptancePlanHash(manifest.plan) !== manifest.planHash
+  ) {
     issues.push(
       validationIssue(
         'ACCEPTANCE-MANIFEST-PLAN',
         'acceptance.manifest.planHash',
-        'No acquisition-plan hash is recorded in the acceptance manifest.',
-        'a recorded sha256 plan hash',
-        null,
+        'The recorded plan hash does not match the recorded acquisition plan.',
+        computeAcceptancePlanHash(manifest.plan),
+        manifest.planHash,
+      ),
+    );
+  }
+  if (
+    manifest.plan !== null &&
+    manifest.plan.contentVersion !== manifest.contentVersion
+  ) {
+    issues.push(
+      validationIssue(
+        'ACCEPTANCE-MANIFEST-VERSION',
+        'acceptance.manifest.plan.contentVersion',
+        'The recorded acquisition plan names a different content version.',
+        manifest.contentVersion,
+        manifest.plan.contentVersion,
+      ),
+    );
+  }
+  if (
+    expectations.requirePlanHash === true &&
+    (manifest.planHash === null || manifest.plan === null)
+  ) {
+    issues.push(
+      validationIssue(
+        'ACCEPTANCE-MANIFEST-PLAN',
+        'acceptance.manifest.planHash',
+        'No acquisition plan and hash are recorded in the acceptance manifest.',
+        'a recorded plan and sha256 plan hash',
+        { plan: manifest.plan !== null, planHash: manifest.planHash },
       ),
     );
   }
@@ -331,7 +403,7 @@ export function validateAcceptanceManifest(
 
 /** Deterministic canonical hash of an acquisition plan. */
 export function computeAcceptancePlanHash(plan: unknown): string {
-  return `sha256-${sha256Hex(canonicalJson(plan))}`;
+  return computeAcquisitionPlanHash(plan);
 }
 
 /**

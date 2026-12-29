@@ -27,12 +27,22 @@ export {
 } from './pipeline';
 export {
   runProductionValidation,
+  runProductionAcquisitionPlan,
   runProductionCoverage,
   runProductionHandlerCoverage,
   runProductionContentBuild,
   runProductionAssetCoverage,
   type ProductionContentOptions,
 } from './production/content';
+export {
+  buildAcquisitionPlannerInput,
+  deriveBootstrapStarterChoice,
+  deriveProductionAcquisitionPlan,
+  readAcceptanceBootstrapSeed,
+  validateRecordedAcquisitionPlan,
+  type BootstrapStarterChoice,
+  type ProductionAcquisitionPlanInput,
+} from './production/acquisitionPlan';
 export {
   ASSET_COVERAGE_SCHEMA_VERSION,
   type AssetCoverageClassification,
@@ -61,6 +71,7 @@ export {
 export { runProductionImport, type ProductionImportResult } from './production/importBaseTables';
 export {
   productionReport,
+  type AcquisitionPlanReport,
   type FetchReport,
   type HandlerCoverageReport,
   type ProductionCounts,

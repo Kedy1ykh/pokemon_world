@@ -52,6 +52,11 @@ describe('acceptance manifest', () => {
       expect(manifest.seeds[lane]).toBeLessThanOrEqual(0xffff_ffff);
     }
     expect('planHash' in manifest).toBe(true);
+    expect('plan' in manifest).toBe(true);
+    expect(manifest.plan).not.toBeNull();
+    expect(manifest.planHash).not.toBeNull();
+    expect(manifest.plan!.contentVersion).toBe(manifest.contentVersion);
+    expect(computeAcceptancePlanHash(manifest.plan!)).toBe(manifest.planHash);
     expect(
       manifest.planHash === null ||
         /^sha256-[0-9a-f]{64}$/.test(manifest.planHash),
@@ -127,6 +132,21 @@ describe('acceptance manifest', () => {
     const badPlan = withManifest(manifest, { planHash: 'not-a-hash' });
     expect(validateAcceptanceManifest(badPlan).manifest).toBeNull();
 
+    const badPlanShape = validateAcceptanceManifest({
+      ...manifest,
+      plan: { schemaVersion: 1 },
+    });
+    expect(badPlanShape.manifest).toBeNull();
+    expect(badPlanShape.issues[0]?.code).toBe('ACCEPTANCE-MANIFEST-SCHEMA');
+
+    const missingPlan = validateAcceptanceManifest(
+      Object.fromEntries(
+        Object.entries(manifest).filter(([key]) => key !== 'plan'),
+      ),
+    );
+    expect(missingPlan.manifest).toBeNull();
+    expect(missingPlan.issues[0]?.code).toBe('ACCEPTANCE-MANIFEST-SCHEMA');
+
     const badContent = withManifest(manifest, { contentVersion: 'nope' });
     expect(validateAcceptanceManifest(badContent).manifest).toBeNull();
 
@@ -141,6 +161,47 @@ describe('acceptance manifest', () => {
     expect(unknownField.issues[0]?.code).toBe('ACCEPTANCE-MANIFEST-SCHEMA');
 
     expect(validateAcceptanceManifest(null).manifest).toBeNull();
+  });
+
+  it('rejects a recorded plan that disagrees with its hash or content version', () => {
+    const manifest = checkedInManifest();
+    const staleHash = validateAcceptanceManifest(
+      withManifest(manifest, {
+        planHash: `sha256-${'f'.repeat(64)}`,
+      }),
+    );
+    expect(staleHash.manifest).not.toBeNull();
+    expect(staleHash.issues).toContainEqual(
+      expect.objectContaining({
+        code: 'ACCEPTANCE-MANIFEST-PLAN',
+        location: 'acceptance.manifest.planHash',
+      }),
+    );
+
+    const halfRecorded = validateAcceptanceManifest(
+      withManifest(manifest, { plan: null }),
+    );
+    expect(halfRecorded.manifest).not.toBeNull();
+    expect(halfRecorded.issues.map((issue) => issue.code)).toEqual(
+      expect.arrayContaining(['ACCEPTANCE-MANIFEST-PLAN']),
+    );
+
+    const drift = {
+      ...manifest.plan!,
+      contentVersion: `sha256-${'e'.repeat(64)}`,
+    };
+    const driftedVersion = validateAcceptanceManifest(
+      withManifest(manifest, {
+        plan: drift,
+        planHash: computeAcceptancePlanHash(drift),
+      }),
+    );
+    expect(driftedVersion.issues).toContainEqual(
+      expect.objectContaining({
+        code: 'ACCEPTANCE-MANIFEST-VERSION',
+        location: 'acceptance.manifest.plan.contentVersion',
+      }),
+    );
   });
 });
 

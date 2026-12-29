@@ -14,6 +14,7 @@
     "validate": "tsx packages/content-pipeline/src/cli.ts validate --m1-gate",
     "validate:m1-gate": "tsx packages/content-pipeline/src/cli.ts validate --m1-gate",
     "validate:m2-gate": "tsx packages/content-pipeline/src/cli.ts validate --m2-gate",
+    "acquisition:plan": "tsx packages/content-pipeline/src/cli.ts acquisition-plan",
     "coverage:handlers": "tsx packages/content-pipeline/src/cli.ts coverage-handlers",
     "slice:coverage": "tsx packages/content-pipeline/src/cli.ts coverage-slice",
     "assets:coverage": "tsx packages/content-pipeline/src/cli.ts coverage-assets",

@@ -74,6 +74,7 @@ import {
   type ContentFamily,
   type ContentManifest,
   type ContentManifestBody,
+  type AcquisitionPlanResult,
   type FormDesignRule,
   type FormRecord,
   type HandlerImplementationRegistry,
@@ -101,6 +102,7 @@ import { validateEvolutionFacts } from './evolutions';
 import { compareRejections, rejectionCounts } from './rejections';
 import {
   productionReport,
+  type AcquisitionPlanReport,
   type HandlerCoverageReport,
   type ProductionCounts,
   type ProductionReport,
@@ -184,6 +186,12 @@ import { loadGymsContent, validateGymBindings } from './gyms';
 import { validateM1GatePin, validateStarterFacts } from './starters';
 import { deriveSliceCoverage } from './sliceCoverage';
 import { deriveHandlerCoverage, type HandlerCoverage } from './handlerCoverage';
+import {
+  deriveBootstrapStarterChoice,
+  deriveProductionAcquisitionPlan,
+  readAcceptanceBootstrapSeed,
+  validateRecordedAcquisitionPlan,
+} from './acquisitionPlan';
 import {
   buildUniquenessFamilies,
   validateUniquenessFacts,
@@ -3723,6 +3731,8 @@ export interface ProductionContentOptions {
    */
   assetStarterSelection?: 'pinned' | 'live';
   handlerImplementationRegistry?: HandlerImplementationRegistry;
+  /** Checked-in acceptance manifest carrying the recorded acquisition plan. */
+  acceptanceManifestPath?: string;
 }
 
 /**
@@ -4925,6 +4935,112 @@ function planContentBundle(
   return { plan: { manifest, files, contentVersion }, issues };
 }
 
+function applyAcquisitionPlanCounts(
+  counts: ProductionCounts,
+  planResult: AcquisitionPlanResult | null,
+): ProductionCounts {
+  if (planResult?.plan === null || planResult?.plan === undefined) return counts;
+  return {
+    ...counts,
+    acquisitionPlanSteps: planResult.plan.counts.steps,
+    acquisitionPlanSpecies: planResult.plan.counts.species,
+    acquisitionPlanVariantFlags: planResult.plan.counts.variantFlags,
+    acquisitionPlanQuests: planResult.plan.counts.quests,
+  };
+}
+
+function acquisitionPlanReport(
+  issues: readonly ValidationIssue[],
+  counts: ProductionCounts,
+  planResult: AcquisitionPlanResult | null = null,
+  contentVersion?: string,
+): AcquisitionPlanReport {
+  const base = buildValidationReport(issues);
+  return {
+    ok: base.ok,
+    scope: 'acquisition-plan',
+    issues: base.issues,
+    plan: planResult?.plan ?? null,
+    planHash: planResult?.planHash ?? null,
+    ...(contentVersion === undefined ? {} : { contentVersion }),
+    counts: applyAcquisitionPlanCounts(counts, planResult),
+  };
+}
+
+function deriveLoadedAcquisitionPlan(
+  loaded: Awaited<ReturnType<typeof loadProductionContent>>,
+  contentVersion: string,
+  options: ProductionContentOptions = {},
+): AcquisitionPlanResult {
+  const starterSelection =
+    options.m1Gate === true
+      ? (loaded.designM1Gate?.starterSelection ??
+        loaded.designStarters?.selection ??
+        null)
+      : (loaded.designStarters?.selection ??
+        loaded.designM1Gate?.starterSelection ??
+        null);
+  const manifestPath = path.resolve(
+    options.acceptanceManifestPath ?? 'acceptance/manifest.json',
+  );
+  const bootstrapSeed = readAcceptanceBootstrapSeed(manifestPath);
+  const starterChoice = deriveBootstrapStarterChoice({
+    families: loaded.families,
+    starterSelection,
+    seed: bootstrapSeed,
+  });
+  const questHandlerIds: Record<string, string[]> = {};
+  for (const declaration of options.handlerRegistry ??
+    PRODUCTION_QUEST_HANDLER_REGISTRY) {
+    if (declaration.scope === 'world') continue;
+    const bucket = questHandlerIds[declaration.scope] ?? [];
+    bucket.push(declaration.id);
+    questHandlerIds[declaration.scope] = bucket;
+  }
+  for (const bucket of Object.values(questHandlerIds)) bucket.sort();
+  let coverage = loaded.sliceCoverage;
+  if (starterChoice !== null && loaded.designSlice !== null) {
+    const battleUseItemIds = new Set(
+      (loaded.designItems?.records ?? [])
+        .filter((entry) => entry.battleUse === true)
+        .map((entry) => entry.id),
+    );
+    const expanded = deriveSliceCoverage({
+      families: loaded.families,
+      sliceDesign: loaded.designSlice,
+      starterSelection: {
+        kind: 'subset',
+        speciesIds: [starterChoice.chosenId],
+      },
+      formDesignRules: loaded.designForms?.records ?? null,
+      handlerRegistry: HANDLER_REGISTRY,
+      handlerImplementationRegistry:
+        options.handlerImplementationRegistry ??
+        HANDLER_IMPLEMENTATION_REGISTRY,
+      battleUseItemIds,
+      gate: false,
+      handlerGate: false,
+    });
+    coverage = expanded.coverage;
+  }
+  return deriveProductionAcquisitionPlan({
+    families: loaded.families,
+    designForms: loaded.designForms,
+    designEvolutions: loaded.designEvolutions,
+    sliceDesign: loaded.designSlice,
+    sliceCoverage: coverage,
+    starterSelection,
+    contentVersion,
+    questHandlerIds,
+    ...(starterChoice === null
+      ? {}
+      : {
+          chosenStarterId: starterChoice.chosenId,
+          starterCandidateIds: starterChoice.candidateIds,
+        }),
+  });
+}
+
 export async function runProductionValidation(
   contentDirInput: string,
   options: ProductionContentOptions = {},
@@ -4933,6 +5049,29 @@ export async function runProductionValidation(
   const handlerCoverage =
     options.m2Gate === true ? (loaded.handlerCoverage ?? undefined) : undefined;
   if (loaded.issues.length > 0) {
+    if (options.m2Gate === true) {
+      let planResult: AcquisitionPlanResult | null = null;
+      try {
+        planResult = deriveLoadedAcquisitionPlan(
+          loaded,
+          'sha256-diagnostic',
+          options,
+        );
+      } catch {
+        planResult = null;
+      }
+      if (planResult !== null) {
+        const planIssues = planResult.issues.filter(
+          (issue) => issue.code !== 'ACQUISITION-PLAN-MISSING',
+        );
+        return productionReport(
+          [...loaded.issues, ...planIssues],
+          applyAcquisitionPlanCounts(loaded.counts, planResult),
+          undefined,
+          handlerCoverage,
+        );
+      }
+    }
     return productionReport(
       loaded.issues,
       loaded.counts,
@@ -4941,11 +5080,70 @@ export async function runProductionValidation(
     );
   }
   const planned = planContentBundle(loaded.families, loaded.designForms);
+  let issues = [...planned.issues];
+  let planResult: AcquisitionPlanResult | null = null;
+  if (
+    (options.m1Gate === true || options.m2Gate === true) &&
+    planned.plan !== undefined
+  ) {
+    planResult = deriveLoadedAcquisitionPlan(
+      loaded,
+      planned.plan.contentVersion,
+      options,
+    );
+    issues = [...issues, ...planResult.issues];
+    if (options.m2Gate === true) {
+      issues = [
+        ...issues,
+        ...validateRecordedAcquisitionPlan(
+          planResult,
+          planned.plan.contentVersion,
+          path.resolve(
+            options.acceptanceManifestPath ?? 'acceptance/manifest.json',
+          ),
+        ),
+      ];
+    }
+  }
   return productionReport(
-    planned.issues,
-    loaded.counts,
+    issues,
+    applyAcquisitionPlanCounts(loaded.counts, planResult),
     planned.plan?.contentVersion,
     handlerCoverage,
+  );
+}
+
+/**
+ * Report the content-derived slice acquisition plan and its canonical hash.
+ * This is the report-only seam the checked-in acceptance manifest records and
+ * the pilots consume; the M1/M2 validation gates make the same plan blocking.
+ */
+export async function runProductionAcquisitionPlan(
+  contentDirInput: string,
+  options: ProductionContentOptions = {},
+): Promise<AcquisitionPlanReport> {
+  const loaded = loadProductionContent(contentDirInput, {
+    ...options,
+    m1Gate: false,
+    m2Gate: false,
+  });
+  if (loaded.issues.length > 0) {
+    return acquisitionPlanReport(loaded.issues, loaded.counts);
+  }
+  const planned = planContentBundle(loaded.families, loaded.designForms);
+  if (planned.issues.length > 0 || planned.plan === undefined) {
+    return acquisitionPlanReport(planned.issues, loaded.counts);
+  }
+  const planResult = deriveLoadedAcquisitionPlan(
+    loaded,
+    planned.plan.contentVersion,
+    { ...options, m1Gate: false, m2Gate: false },
+  );
+  return acquisitionPlanReport(
+    planResult.issues,
+    loaded.counts,
+    planResult,
+    planned.plan.contentVersion,
   );
 }
 

@@ -17,7 +17,8 @@ current branch status; the gate is authoritative, not this note.
 | `pnpm arch:check` | Package boundaries and headless-environment check. |
 | `pnpm validate` | **Blocking** offline M1 gate. Runs `validate --m1-gate`: full M0 content contract plus the M1 slice roots, 35 Hearthplain entries, 4 sub-areas, pinned 27-species starter subset, Orris, Diancie, Marlow, bike/dash, maps/waypoints/healing/POIs, handler staging/implementation, and asset/audio manifest coverage/fallback. |
 | `pnpm validate:m1-gate` | Explicit alias of the strict gate. |
-| `pnpm validate:m2-gate` | Cumulative M2 gate: retained slice-root checks, full-pool starter selection, and the complete 961-handler in-scope contract. Its rules portion reports green at the rules-complete checkpoint (#127); it is not the default gate until M2-29. |
+| `pnpm validate:m2-gate` | Cumulative M2 gate: retained slice-root checks, full-pool starter selection, the complete 961-handler in-scope contract, and the slice acquisition plan checked against the recorded plan in `acceptance/manifest.json`. It is not the default gate until M2-29. |
+| `pnpm acquisition:plan` | Deterministic report of the slice single-save acquisition plan and its canonical hash; the validation gates enforce the plan. |
 | `pnpm slice:coverage` | Deterministic report of derived slice coverage and pending roots, read from the checked-in M1 starter pin; not the blocking gate. |
 | `pnpm coverage:handlers` | Deterministic report of full in-scope handler coverage and the declarative/inert behavior table; not the blocking gate. |
 | `pnpm test` | Full Vitest suite at the content, rules, save-service, adapter, and UI seams. |
@@ -88,7 +89,10 @@ implemented with zero undeclared or unimplemented handlers, and the 350
 declarative-effect moves, 14 inert-in-singles abilities, and all 600 item rows
 resolve to their accepted behaviors. `pnpm coverage:handlers` reports the same
 derivation without failing. `pnpm validate` remains on the M1 gate until
-M2-29.
+M2-29. The M2 gate also derives the slice single-save acquisition plan and
+requires the matching plan and hash recorded in `acceptance/manifest.json`;
+the default `pnpm validate` reports plan failures but does not check the
+acceptance manifest.
 
 The 350 declarative-effect moves and 14 inert-in-singles abilities have a
 derived behavior table in the handler coverage report and a deterministic
