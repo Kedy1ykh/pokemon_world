@@ -24,6 +24,21 @@ export {
   type AcquisitionPlannerInput,
   type AcquisitionRouteKind,
 } from './acceptance/acquisition-plan';
+export {
+  UNIQUE_SLOT_MATRIX_ROW_IDS,
+  deriveUniqueSlotMatrix,
+  type UniqueSlotMatrixAlternative,
+  type UniqueSlotMatrixContent,
+  type UniqueSlotMatrixEvolutionRoute,
+  type UniqueSlotMatrixForm,
+  type UniqueSlotMatrixQuest,
+  type UniqueSlotMatrixReport,
+  type UniqueSlotMatrixRow,
+  type UniqueSlotMatrixRowId,
+  type UniqueSlotMatrixRowStatus,
+  type UniqueSlotMatrixScope,
+  type UniqueSlotMatrixSpecies,
+} from './acceptance/unique-slot-matrix';
 export * from './assets';
 export * from './battle';
 export {

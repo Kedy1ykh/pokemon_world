@@ -109,6 +109,30 @@ fail writes with a production failure reason (`quota`, `unavailable`,
 acceptance module and is absent from the release build, as checked by the
 release scan.
 
+## Unique-slot matrix
+
+`deriveUniqueSlotMatrix(content, scope)` in
+`packages/core/src/acceptance/unique-slot-matrix.ts` derives the U1–U21 matrix
+from the admitted unique species, forms, evolution routes, per-save
+alternatives, and unique quests, using the same content-derived slice scope as
+the acquisition plan. Each row reports its applicable `subjectIds` and, when
+the row cannot run inside the current scope, a `pendingContentIds` list naming
+the missing species, forms, quests, evolution-route nodes, or empty content
+family. The report also carries the sorted union of pending content ids and
+the pending row ids.
+
+On the M2 slice the initial ledger, save-row, capture, encounter, fast-travel,
+export/import, recovery, multi-slot, release, rollback, duplicate-rejection,
+and wild-spawn rows are green. U3/U4/U5/U10/U16/U17/U18/U19 are reported
+`pending-content` with their missing ids because the slice has no gift/choice
+unique quest, no unique evolution route, no multi-form unique species, no
+per-save form alternative, and only the Diancie unique quest. The full
+94-species/all-quest matrix stays at M3. `tests/unique-slot-matrix.test.ts`
+executes every slice-applicable row with a forced save/load boundary, covers
+every pending row's mechanics with content fixtures (including the production
+`pokemon.release` path, forms, evolution chains, and quests), and generates
+legal operation sequences with fast-check.
+
 ## Coverage
 
 `tests/acceptance-manifest.test.ts`, `tests/acceptance-seeds.test.ts`,
@@ -116,6 +140,8 @@ release scan.
 `tests/acceptance-bridge.test.ts`, and `tests/acceptance-scan.test.ts` cover
 the manifest contract, deterministic seeds, bootstrap constraints, the save
 port barrier/fault behavior, the semantic-command bridge, and the release
-scan's positive and negative cases. The real production/acceptance separation
-is proved by `pnpm build` (which runs `acceptance:scan`) and
+scan's positive and negative cases. `tests/unique-slot-matrix.test.ts` covers
+the U1–U21 matrix and pending-content derivation. The real
+production/acceptance separation is proved by `pnpm build` (which runs
+`acceptance:scan`) and
 `pnpm build:acceptance && pnpm acceptance:verify`, not by a unit fixture.
