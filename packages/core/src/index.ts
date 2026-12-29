@@ -1,4 +1,29 @@
 export { canonicalJson } from './canonical-json';
+export {
+  ACQUISITION_PLAN_SCHEMA_VERSION,
+  ACQUISITION_PLAN_STEP_KINDS,
+  ACQUISITION_PLAN_TARGET_KINDS,
+  acquisitionPlanSchema,
+  computeAcquisitionPlanHash,
+  deriveAcquisitionPlan,
+  type AcquisitionPlan,
+  type AcquisitionPlanAppearance,
+  type AcquisitionPlanEvolution,
+  type AcquisitionPlanForm,
+  type AcquisitionPlanItemUse,
+  type AcquisitionPlanQuest,
+  type AcquisitionPlanResult,
+  type AcquisitionPlanScope,
+  type AcquisitionPlanSpecies,
+  type AcquisitionPlanStep,
+  type AcquisitionPlanStepKind,
+  type AcquisitionPlanStepTarget,
+  type AcquisitionPlanTargetKind,
+  type AcquisitionPlanTargetRef,
+  type AcquisitionPlanWildEntry,
+  type AcquisitionPlannerInput,
+  type AcquisitionRouteKind,
+} from './acceptance/acquisition-plan';
 export * from './assets';
 export * from './battle';
 export {
@@ -39,6 +64,12 @@ export {
   type SliceRootKind,
 } from './content';
 export * from './save';
+export {
+  assertUint32Seed,
+  createSeededRandomSource,
+  isUint32Seed,
+  type SeededRandomSource,
+} from './acceptance/seeded-random';
 export * from './world';
 export * from './quests';
 export * from './content/records/maps';

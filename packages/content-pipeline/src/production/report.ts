@@ -1,5 +1,6 @@
 import {
   buildValidationReport,
+  type AcquisitionPlan,
   type SliceCoverage,
   type ValidationIssue,
   type ValidationReport,
@@ -81,6 +82,10 @@ export interface ProductionCounts {
   sliceHandlersUndeclared?: number;
   sliceHandlersUnimplemented?: number;
   slicePendingRoots?: number;
+  acquisitionPlanSteps?: number;
+  acquisitionPlanSpecies?: number;
+  acquisitionPlanVariantFlags?: number;
+  acquisitionPlanQuests?: number;
   moveHandlers?: number;
   declarativeMoves?: number;
   abilityHandlers?: number;
@@ -113,6 +118,14 @@ export interface ProductionReport extends ValidationReport {
 export interface SliceCoverageReport extends ValidationReport {
   scope: 'slice-coverage';
   coverage: SliceCoverage | null;
+  counts: ProductionCounts;
+}
+
+export interface AcquisitionPlanReport extends ValidationReport {
+  scope: 'acquisition-plan';
+  plan: AcquisitionPlan | null;
+  planHash: string | null;
+  contentVersion?: string;
   counts: ProductionCounts;
 }
 

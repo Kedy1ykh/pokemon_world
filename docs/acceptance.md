@@ -83,15 +83,21 @@ is written through the production save service. No save field is added.
   `save-integrity`);
 - `contentVersion`, `contentFormatVersion`, `saveSchemaVersion`, and
   `manifestVersion`;
-- `planHash`, the canonical acquisition-plan hash. It is `null` until M2-24
-  records the plan and its hash; `validateAcceptanceManifest` accepts
-  `requirePlanHash: true` for the planner's blocking gate.
+- `plan`, the content-derived canonical acquisition plan shared by the
+  headless and browser pilots. Its starter is the first of the six candidates
+  rolled from the manifest's `bootstrap` seed, so the pilot can execute it;
+- `planHash`, the canonical hash of that plan. Both are recorded together and
+  must match; `validateAcceptanceManifest` accepts `requirePlanHash: true`
+  for the planner's blocking gate.
 
 The manifest is not baked into the production build. Its content version is
 pinned; a content change that changes the plan updates the manifest as a
 reviewable change. `validateAcceptanceManifest` reports
 `ACCEPTANCE-MANIFEST-SCHEMA`, `ACCEPTANCE-MANIFEST-VERSION`, and
-`ACCEPTANCE-MANIFEST-PLAN` issues.
+`ACCEPTANCE-MANIFEST-PLAN` issues. `pnpm validate:m2-gate` derives the same
+plan from content and fails with `ACQUISITION-PLAN-*` when the plan is absent,
+unobtainable, or differs from the manifest. `pnpm acquisition:plan` prints the
+content-derived plan and hash.
 
 ## Save fault injection
 

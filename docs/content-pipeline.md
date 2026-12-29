@@ -468,6 +468,57 @@ unchanged. Its negative tests make an undeclared handler report
 `BATTLE-HANDLER-UNIMPLEMENTED`; `tests/handler-coverage.test.ts` drives the
 matching M2 gate codes and the content-derived gap lists.
 
+## Single-save acquisition plan (M2-24)
+
+`pnpm acquisition:plan` (CLI `acquisition-plan`) derives the deterministic
+single-save plan for the current content scope. The planner lives in
+`@pokeworld/core` (`deriveAcquisitionPlan`) so the content validator and the
+acceptance pilots share one implementation. Its inputs are content facts
+plus the manifest's pinned bootstrap seed: slice coverage supplies the zones,
+wild entries, items, balls, and satisfiable evolution outcomes; the design
+files supply forms, evolutions, quests, per-save limits, and starter
+selection. Nothing in the planner names a species, form, route, item, or
+zone.
+
+The content pipeline rolls the six offered starters exactly as the acceptance
+bootstrap does (same pool order, nature order, and shared seeded PRNG from
+core), and the plan records the first rolled candidate as the chosen starter.
+The target set is the slice-authored acquisition scope (wild entries and slice
+quest species) plus the chosen starter and its reachable forms/evolutions,
+closed over reachable evolutions and form-change forms. The plan:
+
+- records the first of the six rolled starters and includes its reachable
+  line even when it is outside the slice world content;
+- picks exactly one admitted route per target and never a form-change route
+  as a first acquisition;
+- keeps one branch of every per-save form alternative, choosing the declared
+  alternative and never the base form;
+- adds extra source instances for branching evolutions through a repeatable
+  wild route (for example Eevee's three evolutions need three Eevee);
+- adds a resolve-owned quest step when a unique species is acquired by a route
+  other than its quest, and never fills a unique slot twice;
+- orders evolutions, form changes, and quest resolution after their source
+  acquisition, with a deterministic topological order;
+- checks consumed item quantities against the named per-save item limits and
+  treats form-change items as reusable.
+
+The plan hash is `sha256` over the canonical plan. `pnpm validate:m2-gate`
+derives the plan, fails with `ACQUISITION-PLAN-*` when no valid plan exists,
+and checks that `acceptance/manifest.json` records the same plan and hash. The
+manifest carries the plan itself so the headless and browser pilots consume
+the validated plan directly. The default `pnpm validate` and the M1 gate also
+report plan failures, but only the M2 gate checks the checked-in acceptance
+manifest. The full 1,025-species / 99-flag / 94-quest plan remains the M3
+scope; M2 derives the slice plan.
+
+Plan issue codes are `ACQUISITION-PLAN-MISSING`,
+`ACQUISITION-PLAN-UNOBTAINABLE`, `ACQUISITION-PLAN-QUEST`,
+`ACQUISITION-PLAN-STARTER`, `ACQUISITION-PLAN-LIMIT`,
+`ACQUISITION-PLAN-ALTERNATIVE`, `ACQUISITION-PLAN-UNIQUE`,
+`ACQUISITION-PLAN-ORDER`, and `ACQUISITION-PLAN-HASH` /
+`ACQUISITION-PLAN-MISMATCH` for a recorded plan that disagrees with the
+content-derived plan.
+
 ## Asset manifest pipeline
 
 The slice asset manifest is authored under `content/assets/`; `content/assets/README.md`

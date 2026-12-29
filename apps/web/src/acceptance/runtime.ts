@@ -37,6 +37,7 @@ export function createAcceptanceRuntime(
     contentVersion,
     contentFormatVersion: CONTENT_FORMAT_VERSION,
     saveSchemaVersion: SAVE_SCHEMA_VERSION,
+    requirePlanHash: true,
   });
   if (validation.manifest === null || validation.issues.length > 0) {
     const details = validation.issues
