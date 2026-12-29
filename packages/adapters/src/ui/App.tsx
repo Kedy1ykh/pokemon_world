@@ -373,7 +373,9 @@ export function App({
       {menuScreen === 'credits' && (
         <CreditsScreen {...menuProps} quests={quests} />
       )}
-      <MessageLogOverlay state={state} dispatch={dispatch} />
+      {state.messageLog.open && (
+        <MessageLogOverlay state={state} dispatch={dispatch} />
+      )}
       <StatusMessages state={state} />
     </main>
   );

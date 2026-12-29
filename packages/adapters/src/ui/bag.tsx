@@ -1,4 +1,4 @@
-import { useState, type ReactElement } from 'react';
+import { useRef, useState, type ReactElement } from 'react';
 import {
   selectBagView,
   selectMoveLearnTargets,
@@ -7,7 +7,12 @@ import {
   type BagCategoryId,
 } from '@pokeworld/application';
 import { MenuFrame } from './menu-frame';
-import { ConfirmItemUse, ItemIcon, MoveLearnPrompt } from './menu-parts';
+import {
+  ConfirmItemUse,
+  ItemIcon,
+  MoveLearnPrompt,
+  TrayPanel,
+} from './menu-parts';
 import { UI_STRINGS, menuReasonText } from './strings';
 import type { MenuScreenProps } from './types';
 
@@ -50,6 +55,7 @@ function BagRow({
   readonly game: MenuScreenProps['game'];
 }): ReactElement {
   const strings = UI_STRINGS.menus.bag;
+  const tossCancelRef = useRef<HTMLButtonElement>(null);
   const fieldStrings = UI_STRINGS.menus.fieldUse;
   const party = selectPartyView(state, game, menu);
   const mine = tray !== null && tray.itemId === item.itemId ? tray : null;
@@ -128,7 +134,10 @@ function BagRow({
         )}
       </div>
       {mine !== null && mine.kind === 'use' && (
-        <div className="pw-tray" aria-label={strings.useTargetHeading(item.name)}>
+        <TrayPanel
+          label={strings.useTargetHeading(item.name)}
+          onClose={() => setTray(null)}
+        >
           <h3>{strings.useTargetHeading(item.name)}</h3>
           {tmTargets !== null ? (
             tmTargets.length === 0 ? (
@@ -204,7 +213,7 @@ function BagRow({
           <button type="button" onClick={() => setTray(null)}>
             {strings.cancel}
           </button>
-        </div>
+        </TrayPanel>
       )}
       {mine !== null && mine.kind === 'confirm' && targetMon !== undefined && (
         <ConfirmItemUse
@@ -240,7 +249,10 @@ function BagRow({
           />
         )}
       {mine !== null && mine.kind === 'give' && (
-        <div className="pw-tray" aria-label={strings.giveTargetHeading(item.name)}>
+        <TrayPanel
+          label={strings.giveTargetHeading(item.name)}
+          onClose={() => setTray(null)}
+        >
           <h3>{strings.giveTargetHeading(item.name)}</h3>
           {party === null || party.slots.length === 0 ? (
             <p className="pw-hint">{strings.noTargets}</p>
@@ -282,10 +294,15 @@ function BagRow({
           <button type="button" onClick={() => setTray(null)}>
             {strings.cancel}
           </button>
-        </div>
+        </TrayPanel>
       )}
       {mine !== null && mine.kind === 'toss' && (
-        <div className="pw-tray" role="alertdialog" aria-label={strings.tossHeading(item.name)}>
+        <TrayPanel
+          label={strings.tossHeading(item.name)}
+          role="alertdialog"
+          onClose={() => setTray(null)}
+          initialFocus={() => tossCancelRef.current}
+        >
           <h3>{strings.tossHeading(item.name)}</h3>
           <label>
             {strings.tossQuantityFor(item.name)}
@@ -320,10 +337,14 @@ function BagRow({
           >
             {strings.tossConfirm}
           </button>
-          <button type="button" onClick={() => setTray(null)}>
+          <button
+            ref={tossCancelRef}
+            type="button"
+            onClick={() => setTray(null)}
+          >
             {strings.cancel}
           </button>
-        </div>
+        </TrayPanel>
       )}
     </li>
   );
@@ -342,6 +363,7 @@ export function BagScreen({
     'balls',
     'items',
     'tms',
+    'berries',
     'key-items',
   ];
   return (

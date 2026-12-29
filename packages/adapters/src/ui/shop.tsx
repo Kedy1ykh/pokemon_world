@@ -1,7 +1,7 @@
 import { useState, type ReactElement } from 'react';
 import { selectShopScreenView } from '@pokeworld/application';
 import { MenuFrame } from './menu-frame';
-import { ItemIcon } from './menu-parts';
+import { ItemIcon, TrayPanel } from './menu-parts';
 import { UI_STRINGS } from './strings';
 import type { MenuScreenProps } from './types';
 
@@ -113,7 +113,11 @@ export function ShopScreen({
         </button>
       </div>
       {pending !== null && (
-        <section className="pw-shop-confirm" aria-label={copy.confirmHeading}>
+        <TrayPanel
+          label={copy.confirmHeading}
+          onClose={() => setPending(null)}
+          className="pw-shop-confirm"
+        >
           <h2>{copy.confirmHeading}</h2>
           <p>
             {pendingBuy?.name ?? pendingSell?.name ?? pending.itemId} ·{' '}
@@ -124,6 +128,9 @@ export function ShopScreen({
               type="button"
               aria-label={copy.decrease}
               disabled={quantity <= 1}
+              aria-describedby={
+                quantity <= 1 ? 'pw-shop-min-quantity' : undefined
+              }
               onClick={() => changeQuantity(-1)}
             >
               −
@@ -135,19 +142,39 @@ export function ShopScreen({
               type="button"
               aria-label={copy.increase}
               disabled={quantity >= maxQuantity}
+              aria-describedby={
+                quantity >= maxQuantity ? 'pw-shop-max-quantity' : undefined
+              }
               onClick={() => changeQuantity(1)}
             >
               +
             </button>
           </div>
+          {quantity <= 1 && (
+            <p id="pw-shop-min-quantity" className="pw-hint">
+              {copy.minQuantity}
+            </p>
+          )}
+          {quantity >= maxQuantity && (
+            <p id="pw-shop-max-quantity" className="pw-hint">
+              {copy.maxQuantity}
+            </p>
+          )}
           {pendingBuy !== null && total > view.money && (
-            <p className="pw-warning">{copy.cannotAfford}</p>
+            <p id="pw-shop-cannot-afford" className="pw-warning">
+              {copy.cannotAfford}
+            </p>
           )}
           <div className="pw-dialog-actions">
             <button
               type="button"
               className="pw-primary"
               disabled={confirmDisabled}
+              aria-describedby={
+                pendingBuy !== null && total > view.money
+                  ? 'pw-shop-cannot-afford'
+                  : undefined
+              }
               onClick={confirm}
             >
               {pendingBuy !== null ? copy.confirmBuy : copy.confirmSell}
@@ -156,7 +183,7 @@ export function ShopScreen({
               {copy.cancel}
             </button>
           </div>
-        </section>
+        </TrayPanel>
       )}
       {tab === 'buy' ? (
         <ul className="pw-shop-list">

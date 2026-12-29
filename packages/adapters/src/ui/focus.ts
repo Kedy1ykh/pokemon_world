@@ -27,6 +27,14 @@ function focusableElements(container: HTMLElement): HTMLElement[] {
   );
 }
 
+type FocusTrapLayer = object;
+
+const focusTrapLayers: FocusTrapLayer[] = [];
+
+function isTopLayer(layer: FocusTrapLayer): boolean {
+  return focusTrapLayers[focusTrapLayers.length - 1] === layer;
+}
+
 /**
  * Focus management for the DOM overlays:
  * - focus starts on the requested element (or the first focusable element);
@@ -36,6 +44,10 @@ function focusableElements(container: HTMLElement): HTMLElement[] {
  *
  * Inactive containers (a save list under an open dialog) stop trapping so the
  * dialog owns keyboard focus, and do not steal focus back when they reactivate.
+ *
+ * Active traps form a stack: an action tray or confirmation inside a menu is
+ * its own layer, so Tab and Escape belong to the innermost surface. Escape
+ * unwinds exactly that layer without closing the menu beneath it.
  */
 export function useFocusTrap(
   containerRef: RefObject<HTMLElement | null>,
@@ -65,6 +77,8 @@ export function useFocusTrap(
   useEffect(() => {
     const container = containerRef.current;
     if (container === null || !active) return;
+    const layer: FocusTrapLayer = {};
+    focusTrapLayers.push(layer);
     if (!hasFocused.current) {
       hasFocused.current = true;
       const requested = initialFocusRef.current?.();
@@ -91,12 +105,13 @@ export function useFocusTrap(
     }
     const onKeyDown = (event: KeyboardEvent): void => {
       if (event.key === 'Escape' && onEscapeRef.current !== undefined) {
+        if (!isTopLayer(layer)) return;
         event.preventDefault();
         event.stopPropagation();
         onEscapeRef.current();
         return;
       }
-      if (event.key !== 'Tab') return;
+      if (event.key !== 'Tab' || !isTopLayer(layer)) return;
       const items = focusableElements(container);
       if (items.length === 0) {
         event.preventDefault();
@@ -119,6 +134,8 @@ export function useFocusTrap(
     document.addEventListener('keydown', onKeyDown);
     return () => {
       document.removeEventListener('keydown', onKeyDown);
+      const index = focusTrapLayers.lastIndexOf(layer);
+      if (index >= 0) focusTrapLayers.splice(index, 1);
     };
   }, [active, containerRef]);
 

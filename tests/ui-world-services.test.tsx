@@ -115,6 +115,56 @@ function mapFixture() {
 }
 
 describe('Map overlay', () => {
+  it('keeps the fog overview keyboard zoomable and pannable', () => {
+    const { handle, state } = mapFixture();
+    render(
+      <MapScreen
+        state={state}
+        dispatch={vi.fn()}
+        catalog={testStarterCatalog()}
+        world={handle.catalog}
+      />,
+    );
+    const dialog = screen.getByRole('dialog', { name: 'Map' });
+    expect(within(dialog).getByText('Zoom 100%')).toBeTruthy();
+    fireEvent.click(
+      within(dialog).getByRole('button', { name: 'Zoom in' }),
+    );
+    expect(within(dialog).getByText('Zoom 125%')).toBeTruthy();
+    fireEvent.click(
+      within(dialog).getByRole('button', { name: 'Pan right' }),
+    );
+    fireEvent.click(
+      within(dialog).getByRole('button', { name: 'Pan down' }),
+    );
+    const overview = dialog.querySelector('[data-map-view]') as HTMLElement;
+    expect(overview.style.transform).toContain('translate(1rem, 1rem)');
+    expect(overview.style.transform).toContain('scale(1.25)');
+    fireEvent.click(
+      within(dialog).getByRole('button', { name: 'Reset map view' }),
+    );
+    expect(within(dialog).getByText('Zoom 100%')).toBeTruthy();
+  });
+
+  it('selects a discovered point of interest from the keyboard list', () => {
+    const { handle, state } = mapFixture();
+    render(
+      <MapScreen
+        state={state}
+        dispatch={vi.fn()}
+        catalog={testStarterCatalog()}
+        world={handle.catalog}
+      />,
+    );
+    const dialog = screen.getByRole('dialog', { name: 'Map' });
+    const poi = within(dialog).getByRole('button', { name: 'Quarry floor' });
+    fireEvent.click(poi);
+    expect(poi.getAttribute('aria-pressed')).toBe('true');
+    expect(
+      within(dialog).getByText('Selected Quarry floor — Quarry Stair.'),
+    ).toBeTruthy();
+  });
+
   it('shows the known zone band, discovered waypoints/POIs/healing points and fog', () => {
     const { handle, state } = mapFixture();
     const dispatch = vi.fn();

@@ -164,6 +164,9 @@ describe('gameplay content assembly', () => {
       id: 'move-a',
       name: 'Move A',
       type: 'normal',
+      category: 'physical',
+      basePower: 40,
+      accuracy: 100,
       pp: 35,
     });
     expect(content.progression.natures['adamant']).toBeDefined();

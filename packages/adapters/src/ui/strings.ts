@@ -4,7 +4,11 @@ import type {
   DialogueTextSpeed,
   InputAction,
 } from '@pokeworld/application';
-import { SAVE_PIN_LIMIT, type BattleStyle } from '@pokeworld/core';
+import {
+  SAVE_PIN_LIMIT,
+  type BattleStyle,
+  type MoveCategory,
+} from '@pokeworld/core';
 
 const SHOW_TUTORIAL_PROMPTS = 'Show tutorial prompts';
 
@@ -55,6 +59,7 @@ export const UI_STRINGS = {
     tagline: 'The Hearthplain is waiting.',
     play: 'Play',
     settings: 'Settings',
+    download: 'Download All Content',
     credits: 'Credits',
     settingsPending: 'Audio settings arrive with the pause menus.',
     loadingSaves: 'Loading saves…',
@@ -217,6 +222,7 @@ export const UI_STRINGS = {
       weather.length === 0
         ? weather
         : `${weather[0]!.toUpperCase()}${weather.slice(1).replace(/_/g, ' ')}`,
+    saveFailed: 'Save failed — open Save',
   },
   recovery: {
     heading: 'Recovery needed',
@@ -311,6 +317,7 @@ export const UI_STRINGS = {
       status: 'Status',
       friendship: 'Friendship',
       experience: 'EXP',
+      recoilDamage: 'Recoil damage',
       ability: 'Ability',
       nature: 'Nature',
       heldItem: 'Held item',
@@ -334,7 +341,10 @@ export const UI_STRINGS = {
       noUsableItems: 'No usable items in the Bag.',
       noHoldableItems: 'No holdable items in the Bag.',
       useOnMove: (move: string) => `Use on ${move}`,
+      movePpFull: 'That move already has full PP.',
       forget: (move: string) => `Forget ${move}`,
+      moveOrderUp: (move: string) => `${move}: move up`,
+      moveOrderDown: (move: string) => `${move}: move down`,
       forgetHeading: (name: string, move: string) =>
         `Forget ${move} from ${name}?`,
       forgetConfirm: 'Forget move',
@@ -376,6 +386,7 @@ export const UI_STRINGS = {
         balls: 'Balls',
         items: 'Items',
         tms: 'TMs',
+        berries: 'Berries',
         'key-items': 'Key items',
       },
       empty: 'No items.',
@@ -543,6 +554,8 @@ export const UI_STRINGS = {
         clearFailed: 'Offline content could not be removed.',
         progressLabel: 'Offline download progress',
         statusLabel: 'Offline content status',
+        packSummary: (files: number, size: string) =>
+          `Offline pack: ${files} files, ${size} of content chunks.`,
       },
       value: (percent: number) => `${percent}%`,
       note: 'Settings are stored on this device and apply to every save.',
@@ -590,6 +603,19 @@ export const UI_STRINGS = {
       noSites: 'Nothing discovered yet.',
       noFog: 'No map data has been revealed yet.',
       fogAlt: (name: string) => `${name} fog of war`,
+      fogSeen: (seen: number, total: number) =>
+        `Seen ${seen} of ${total} tiles.`,
+      viewControls: 'Map view',
+      zoomIn: 'Zoom in',
+      zoomOut: 'Zoom out',
+      zoomLevel: (zoom: number) => `Zoom ${Math.round(zoom * 100)}%`,
+      panUp: 'Pan up',
+      panDown: 'Pan down',
+      panLeft: 'Pan left',
+      panRight: 'Pan right',
+      resetView: 'Reset map view',
+      selectedSite: (label: string, subArea: string) =>
+        `Selected ${label} — ${subArea}.`,
       reasons: {
         'not-discovered': 'Not discovered yet.',
         'map-disabled': 'Fast travel is disabled here.',
@@ -611,6 +637,8 @@ export const UI_STRINGS = {
       quantity: 'Quantity',
       decrease: 'Decrease quantity',
       increase: 'Increase quantity',
+      minQuantity: 'The minimum quantity is 1.',
+      maxQuantity: 'The maximum available quantity is selected.',
       total: (amount: number) => `Total ₽${amount}`,
       cannotAfford: 'Not enough money.',
       nothingToSell: 'Nothing in the Bag can be sold here.',
@@ -639,6 +667,20 @@ export const UI_STRINGS = {
       reminderTargets: 'Choose a Pokémon to teach',
       reminderMoves: (name: string) => `Choose a move for ${name}`,
       reminderKnown: 'Known',
+      moveCategories: {
+        physical: 'Physical',
+        special: 'Special',
+        status: 'Status',
+      } as Readonly<Record<MoveCategory, string>>,
+      reminderMoveMeta: (
+        type: string,
+        category: string,
+        power: string,
+        accuracy: string,
+        pp: number,
+      ) =>
+        `${type} · ${category} · Power ${power} · Accuracy ${accuracy} · PP ${pp}`,
+      noValue: '—',
       reminderEmpty: 'This Pokémon has no moves the Move Reminder can teach.',
       reminderBack: 'Back',
       reminderClose: 'Close',
@@ -900,6 +942,7 @@ export const UI_STRINGS = {
     'error.item-toss-failed': 'That item could not be tossed.',
     'error.move-forget-failed': 'That move could not be forgotten.',
     'error.move-learn-failed': 'That move could not be taught.',
+    'error.move-reorder-failed': 'That move order could not be changed.',
     'error.party-failed': 'That Party change could not be made.',
     'error.pokemon-failed': 'That Pokémon change could not be made.',
     'error.unique-release-refused':
@@ -937,6 +980,7 @@ export const UI_STRINGS = {
     'notice.item-tossed': 'Item tossed.',
     'notice.move-forgotten': 'Move forgotten.',
     'notice.move-learned': 'Move learned.',
+    'notice.move-reordered': 'Move order updated.',
     'notice.party-reordered': 'Party order updated.',
     'notice.pokemon-renamed': 'Pokémon renamed.',
     'notice.pokemon-released': 'Pokémon released.',

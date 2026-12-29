@@ -1,4 +1,4 @@
-import type { ReactElement } from 'react';
+import { useState, type ReactElement } from 'react';
 import {
   selectMapScreenView,
   type MapScreenView,
@@ -73,16 +73,27 @@ function SiteList({
   sites,
   dispatch,
   atLimit,
+  selectedId,
+  onSelect,
 }: {
   readonly sites: readonly MapSiteView[];
   readonly dispatch: MenuScreenProps['dispatch'];
   readonly atLimit: boolean;
+  readonly selectedId: string | null;
+  readonly onSelect: (locationId: string) => void;
 }): ReactElement {
   return (
     <ul className="pw-map-list">
       {sites.map((site) => (
         <li key={site.id}>
-          {site.label} <span className="pw-hint">— {site.subAreaName}</span>{' '}
+          <button
+            type="button"
+            aria-pressed={selectedId === site.id}
+            onClick={() => onSelect(site.id)}
+          >
+            {site.label}
+          </button>{' '}
+          <span className="pw-hint">— {site.subAreaName}</span>{' '}
           <PinToggle
             locationId={site.id}
             label={site.label}
@@ -214,13 +225,28 @@ export function MapScreen({
   dispatch,
   world,
 }: MenuScreenProps & { readonly world?: WorldCatalog }): ReactElement {
+  const [zoom, setZoom] = useState(1);
+  const [pan, setPan] = useState({ x: 0, y: 0 });
+  const [selectedSiteId, setSelectedSiteId] = useState<string | null>(null);
   const view = world === undefined ? null : selectMapScreenView(state, world);
+  const changeZoom = (delta: number): void => {
+    setZoom((current) => Math.min(3, Math.max(1, current + delta)));
+  };
+  const panBy = (x: number, y: number): void => {
+    setPan((current) => ({ x: current.x + x, y: current.y + y }));
+  };
   const copy = UI_STRINGS.menus.map;
   const discoveredWaypoints =
     view === null
       ? []
       : view.waypoints.filter((waypoint) => waypoint.discovered);
   const atLimit = view !== null && view.pins.length >= view.pinLimit;
+  const selectedSite =
+    view === null
+      ? undefined
+      : [...view.healingPoints, ...view.pois].find(
+          (site) => site.id === selectedSiteId,
+        );
   return (
     <MenuFrame screen="map" heading={copy.heading} dispatch={dispatch}>
       {view === null ? (
@@ -236,6 +262,66 @@ export function MapScreen({
           {view.fastTravelBlockedReason !== null && (
             <p className="pw-warning">{view.fastTravelBlockedReason}</p>
           )}
+          <section aria-label={copy.viewControls} className="pw-map-view">
+            <button
+              type="button"
+              aria-label={copy.zoomOut}
+              disabled={zoom <= 1}
+              aria-describedby={zoom <= 1 ? 'pw-map-zoom-level' : undefined}
+              onClick={() => changeZoom(-0.25)}
+            >
+              −
+            </button>
+            <span id="pw-map-zoom-level" role="status">
+              {copy.zoomLevel(zoom)}
+            </span>
+            <button
+              type="button"
+              aria-label={copy.zoomIn}
+              disabled={zoom >= 3}
+              aria-describedby={zoom >= 3 ? 'pw-map-zoom-level' : undefined}
+              onClick={() => changeZoom(0.25)}
+            >
+              +
+            </button>
+            <button
+              type="button"
+              aria-label={copy.panUp}
+              onClick={() => panBy(0, -1)}
+            >
+              ↑
+            </button>
+            <button
+              type="button"
+              aria-label={copy.panDown}
+              onClick={() => panBy(0, 1)}
+            >
+              ↓
+            </button>
+            <button
+              type="button"
+              aria-label={copy.panLeft}
+              onClick={() => panBy(-1, 0)}
+            >
+              ←
+            </button>
+            <button
+              type="button"
+              aria-label={copy.panRight}
+              onClick={() => panBy(1, 0)}
+            >
+              →
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setZoom(1);
+                setPan({ x: 0, y: 0 });
+              }}
+            >
+              {copy.resetView}
+            </button>
+          </section>
           <h2>{copy.waypoints}</h2>
           {discoveredWaypoints.length === 0 ? (
             <p className="pw-hint">{copy.noWaypoints}</p>
@@ -254,6 +340,8 @@ export function MapScreen({
               sites={view.healingPoints}
               dispatch={dispatch}
               atLimit={atLimit}
+              selectedId={selectedSiteId}
+              onSelect={setSelectedSiteId}
             />
           )}
           <h2>{copy.pois}</h2>
@@ -264,13 +352,30 @@ export function MapScreen({
               sites={view.pois}
               dispatch={dispatch}
               atLimit={atLimit}
+              selectedId={selectedSiteId}
+              onSelect={setSelectedSiteId}
             />
+          )}
+          {selectedSite !== undefined && (
+            <p className="pw-hint" role="status">
+              {copy.selectedSite(
+                selectedSite.label,
+                selectedSite.subAreaName,
+              )}
+            </p>
           )}
           <h2>{copy.fog}</h2>
           {view.fog.length === 0 ? (
             <p className="pw-hint">{copy.noFog}</p>
           ) : (
-            <div className="pw-fog-maps">
+            <div
+              className="pw-fog-maps"
+              data-map-view
+              style={{
+                transform: `translate(${pan.x}rem, ${pan.y}rem) scale(${zoom})`,
+                transformOrigin: 'top left',
+              }}
+            >
               {view.fog.map((fog) => (
                 <figure key={fog.mapId} className="pw-fog-figure">
                   <figcaption>{fog.name}</figcaption>
@@ -293,6 +398,12 @@ export function MapScreen({
                       />
                     ))}
                   </div>
+                  <p className="pw-hint">
+                    {copy.fogSeen(
+                      fog.cells.filter((seen) => seen).length,
+                      fog.cells.length,
+                    )}
+                  </p>
                 </figure>
               ))}
             </div>

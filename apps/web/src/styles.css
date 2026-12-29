@@ -172,13 +172,14 @@ button.pw-danger {
   position: absolute;
   bottom: 1.25rem;
   left: 50%;
+  max-width: calc(100% - 2rem);
   transform: translateX(-50%);
   margin: 0;
   padding: 0.45rem 0.85rem;
   border-radius: 8px;
   border: 1px solid #3a4a52;
   background: rgba(10, 16, 20, 0.85);
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .pw-world-loading {
@@ -474,6 +475,8 @@ input[type='text'] {
   bottom: 1rem;
   z-index: 30;
   width: min(860px, calc(100% - 2rem));
+  max-height: calc(100vh - 2rem);
+  overflow: auto;
   transform: translateX(-50%);
   background: #101a1f;
   border: 3px solid #e8e1c4;
@@ -1030,7 +1033,9 @@ input[type='text'] {
   position: fixed;
   inset: 0;
   z-index: 20;
-  overflow: hidden;
+  /* 200% text and browser zoom keep every command reachable by scrolling. */
+  overflow-x: hidden;
+  overflow-y: auto;
   background: #0e1418;
   outline: none;
 }
@@ -1111,7 +1116,7 @@ input[type='text'] {
 .pw-battle-overlay {
   position: relative;
   z-index: 1;
-  height: 100%;
+  min-height: 100%;
   padding: 1rem;
   display: flex;
   flex-direction: column;
@@ -2003,4 +2008,47 @@ input[type='text'] {
   background-size: cover;
   background-position: center;
   image-rendering: pixelated;
+}
+
+/* #128 interface/accessibility audit: selected states carry a visible
+   shape/text marker as well as colour, and full-screen transient surfaces
+   stay scrollable and visibly focused at 200% zoom. */
+.pw-pokedex-entry[aria-pressed='true']::before,
+.pw-journal-filters button[aria-pressed='true']::before,
+.pw-shop-tabs button[aria-pressed='true']::before,
+.pw-evolution-branches button[data-selected='true']::before {
+  content: '✓ ';
+}
+
+.pw-evolution-stage {
+  overflow: auto;
+  justify-content: safe center;
+}
+
+.pw-battle:focus-visible,
+.pw-evolution-stage:focus-visible {
+  outline: 3px solid #ffd166;
+  outline-offset: -3px;
+}
+
+.pw-zone-banner {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  padding: 0.5rem 1rem;
+  border: 1px solid #ffd166;
+  border-radius: 8px;
+  background: rgba(10, 16, 20, 0.9);
+  text-align: center;
+  pointer-events: none;
+}
+
+.pw-map-view {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.5rem 0;
 }

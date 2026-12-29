@@ -451,7 +451,11 @@ describe('Healing Move Reminder', () => {
       ),
     ).toBe(true);
     expect(within(tray).getByText('Known')).toBeTruthy();
-    fireEvent.click(within(tray).getByRole('button', { name: 'Move C' }));
+    const moveC = within(tray).getByRole('button', { name: 'Move C' });
+    expect(moveC.closest('li')?.textContent).toContain(
+      'Normal · Physical · Power 40 · Accuracy 100 · PP 15',
+    );
+    fireEvent.click(moveC);
     const prompt = within(tray).getByRole('group', { name: 'Teach Move C?' });
     fireEvent.click(
       within(prompt).getByRole('button', { name: 'Teach Move C' }),

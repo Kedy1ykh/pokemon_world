@@ -94,6 +94,7 @@ describe('field item Bag view', () => {
       'balls',
       'items',
       'tms',
+      'berries',
       'key-items',
     ]);
     const tms = view.categories.find((category) => category.id === 'tms')!;

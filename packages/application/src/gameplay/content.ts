@@ -109,6 +109,9 @@ function moveFacts(move: MoveRecord): ProgressionMoveFacts {
     id: move.id,
     name: move.name,
     type: move.type,
+    category: move.category,
+    basePower: move.basePower,
+    accuracy: move.accuracy,
     pp: move.pp,
   };
 }

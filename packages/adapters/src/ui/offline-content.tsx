@@ -27,6 +27,18 @@ function statusText(status: OfflineContentStatus): string {
   }
 }
 
+function formatBytes(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  const units = ['KiB', 'MiB', 'GiB'] as const;
+  let value = bytes / 1024;
+  let unit = 0;
+  while (value >= 1024 && unit < units.length - 1) {
+    value /= 1024;
+    unit += 1;
+  }
+  return `${value.toFixed(1)} ${units[unit]}`;
+}
+
 /**
  * The Settings Offline actions and the Download All Content screen share this
  * panel. Download replaces the offline pack only after every file succeeds;
@@ -132,6 +144,14 @@ export function OfflineContentPanel({
           data-offline-status={status.state}
         >
           {statusText(status)}
+        </p>
+      )}
+      {status !== null && (
+        <p className="pw-hint" data-offline-size>
+          {strings.packSummary(
+            status.totalEntries,
+            formatBytes(status.chunkBytes),
+          )}
         </p>
       )}
       <div className="pw-setting-row">

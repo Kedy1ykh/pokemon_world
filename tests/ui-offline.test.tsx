@@ -74,6 +74,30 @@ async function openSettings(): Promise<HTMLElement> {
 }
 
 describe('Offline Settings section and Download All Content screen', () => {
+  it('opens Download All Content from the title and returns focus to the title action', async () => {
+    const offline = fakeOffline();
+    await renderUiApp({ offline });
+    const titleAction = screen.getByRole('button', {
+      name: 'Download All Content',
+    });
+    titleAction.focus();
+    fireEvent.click(titleAction);
+    const downloadScreen = await screen.findByRole('dialog', {
+      name: 'Download All Content',
+    });
+    expect(
+      within(downloadScreen).getByText('Complete Offline pack'),
+    ).toBeTruthy();
+    fireEvent.click(
+      within(downloadScreen).getByRole('button', { name: 'Back' }),
+    );
+    await waitFor(() =>
+      expect(document.activeElement).toBe(
+        screen.getByRole('button', { name: 'Download All Content' }),
+      ),
+    );
+  });
+
   it('downloads and clears the offline pack from Settings', async () => {
     const offline = fakeOffline();
     await renderUiApp({ offline });
@@ -86,6 +110,11 @@ describe('Offline Settings section and Download All Content screen', () => {
         within(section).getByText('Content is not downloaded for offline play.'),
       ).toBeTruthy(),
     );
+    expect(
+      within(section).getByText(
+        'Offline pack: 3 files, 120 B of content chunks.',
+      ),
+    ).toBeTruthy();
     const download = within(section).getByRole('button', {
       name: 'Download All Content',
     });
@@ -132,11 +161,11 @@ describe('Offline Settings section and Download All Content screen', () => {
         ),
       ).toBeTruthy(),
     );
-    fireEvent.click(
-      within(settings).getByRole('button', {
-        name: 'Open Download All Content',
-      }),
-    );
+    const opener = within(settings).getByRole('button', {
+      name: 'Open Download All Content',
+    });
+    opener.focus();
+    fireEvent.click(opener);
     const downloadScreen = await screen.findByRole('dialog', {
       name: 'Download All Content',
     });
@@ -156,7 +185,16 @@ describe('Offline Settings section and Download All Content screen', () => {
     fireEvent.click(
       within(downloadScreen).getByRole('button', { name: 'Back' }),
     );
-    await screen.findByRole('dialog', { name: 'Settings' });
+    const returnedSettings = await screen.findByRole('dialog', {
+      name: 'Settings',
+    });
+    await waitFor(() =>
+      expect(document.activeElement).toBe(
+        within(returnedSettings).getByRole('button', {
+          name: 'Open Download All Content',
+        }),
+      ),
+    );
   });
 
   it('reports unavailable offline storage without offering a broken download', async () => {

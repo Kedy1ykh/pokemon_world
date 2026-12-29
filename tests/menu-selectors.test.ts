@@ -13,6 +13,7 @@ import {
 } from '@pokeworld/application';
 import type { SaveSnapshot } from '@pokeworld/core';
 import {
+  extendGameContent,
   gameInstance,
   gameSnapshot,
   testGameContent,
@@ -165,13 +166,14 @@ describe('pause and save availability', () => {
 });
 
 describe('Bag view model', () => {
-  it('splits the Bag into content-driven medicine, balls, items, TMs, and key items', () => {
+  it('splits the Bag into content-driven medicine, balls, items, TMs, berries, and key items', () => {
     const view = selectBagView(overworldState(), menu)!;
     expect(view.categories.map((category) => category.id)).toEqual([
       'medicine',
       'balls',
       'items',
       'tms',
+      'berries',
       'key-items',
     ]);
     const categoryOf = (itemId: string) =>
@@ -184,6 +186,26 @@ describe('Bag view model', () => {
     expect(categoryOf('leftovers')).toBe('items');
     expect(categoryOf('pokedex')).toBe('key-items');
     expect(categoryOf('tm-test')).toBe('tms');
+
+    const withBerry = selectBagView(
+      overworldState(
+        {},
+        snapshot({
+          bag: {
+            items: [{ itemId: 'sitrus-berry', quantity: 2 }],
+            keyItems: [],
+            tms: [],
+          },
+        }),
+      ),
+      menu,
+    )!;
+    const berries = withBerry.categories.find(
+      (category) => category.id === 'berries',
+    )!;
+    expect(berries.items.map((berry) => berry.itemId)).toEqual([
+      'sitrus-berry',
+    ]);
     const key = view.categories
       .flatMap((category) => category.items)
       .find((item) => item.itemId === 'pokedex')!;
@@ -228,6 +250,42 @@ describe('Bag view model', () => {
 });
 
 describe('Party view model', () => {
+  it('shows the recoil-damage counter only for species with a recoil evolution condition', () => {
+    const recoilGame = extendGameContent(game, {
+      evolutionOutcomes: [
+        ...game.progression.evolutionOutcomes,
+        {
+          id: 'test-recoil-evolution',
+          sourceFormKey: 'species-b',
+          targetFormKey: 'species-d',
+          method: 'level-up',
+          conditions: [{ kind: 'recoil-damage', minimum: 49 }],
+          cancellable: true,
+          designText: 'take 49 recoil damage',
+        },
+      ],
+    });
+    const recoil = gameInstance(game, {
+      id: 'recoil',
+      speciesId: 'species-b',
+      evolutionCounters: { recoilDamage: 49, partySteps: 0 },
+    });
+    const plain = gameInstance(game, { id: 'plain', speciesId: 'species-a' });
+    const view = selectPartyView(
+      overworldState({}, snapshot({ party: [recoil, plain], boxes: [] })),
+      recoilGame,
+      menu,
+    )!;
+    expect(view.slots[0]).toMatchObject({
+      showsRecoilCounter: true,
+      recoilDamage: 49,
+    });
+    expect(view.slots[1]).toMatchObject({
+      showsRecoilCounter: false,
+      recoilDamage: 0,
+    });
+  });
+
   it('exposes the summary Evolve action only for a level-100 eligible member', () => {
     const ready = gameInstance(game, {
       id: 'ready',

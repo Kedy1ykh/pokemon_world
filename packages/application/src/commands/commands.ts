@@ -154,6 +154,13 @@ export type AppCommand =
       readonly instanceId: string;
       readonly moveId: string;
     }
+  /** Move one known move to a new slot in the Party member's move list. */
+  | {
+      readonly type: 'move.reorder';
+      readonly instanceId: string;
+      readonly moveId: string;
+      readonly toIndex: number;
+    }
   /** Move one Party member to a new slot; the order is saved as shown. */
   | {
       readonly type: 'party.reorder';

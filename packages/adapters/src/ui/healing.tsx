@@ -5,7 +5,7 @@ import {
   selectPartyView,
 } from '@pokeworld/application';
 import { MenuFrame } from './menu-frame';
-import { MoveLearnPrompt } from './menu-parts';
+import { MoveLearnPrompt, TrayPanel } from './menu-parts';
 import { UI_STRINGS } from './strings';
 import { TutorialCallout } from './tutorial';
 import type { MenuScreenProps } from './types';
@@ -90,7 +90,12 @@ export function HealingScreen({
             <li key={index}>
               {member.name} — {copy.hp} {member.currentHp}
               {member.maxHp === null ? '' : `/${member.maxHp}`}
-              {member.status === 'none' ? '' : ` · ${member.status}`}
+              {member.status === 'none'
+                ? ''
+                : ` · ${
+                    UI_STRINGS.menus.party.statusLabels[member.status] ??
+                    member.status
+                  }`}
             </li>
           ))}
         </ul>
@@ -117,7 +122,20 @@ export function HealingScreen({
         </button>
       </div>
       {reminder !== null && (
-        <div className="pw-tray" aria-label={copy.reminderHeading}>
+        <TrayPanel
+          label={copy.reminderHeading}
+          onClose={() => {
+            if (reminder.stage === 'targets') setReminder(null);
+            else if (reminder.stage === 'moves') {
+              setReminder({ stage: 'targets' });
+            } else {
+              setReminder({
+                stage: 'moves',
+                instanceId: reminder.instanceId,
+              });
+            }
+          }}
+        >
           <h3>{copy.reminderHeading}</h3>
           <p className="pw-hint">{copy.moveReminderBody}</p>
           {reminder.stage === 'targets' && (
@@ -175,6 +193,23 @@ export function HealingScreen({
                       >
                         {move.name}
                       </button>
+                      <p className="pw-hint">
+                        {copy.reminderMoveMeta(
+                          UI_STRINGS.battle.types[
+                            move.type as keyof typeof UI_STRINGS.battle.types
+                          ] ?? move.type,
+                          move.category === null
+                            ? copy.noValue
+                            : copy.moveCategories[move.category],
+                          move.basePower === null
+                            ? copy.noValue
+                            : String(move.basePower),
+                          move.accuracy === null
+                            ? copy.noValue
+                            : String(move.accuracy),
+                          move.pp,
+                        )}
+                      </p>
                       {move.known && (
                         <p
                           id={`pw-reminder-known-${move.moveId}`}
@@ -221,7 +256,7 @@ export function HealingScreen({
               {copy.reminderClose}
             </button>
           )}
-        </div>
+        </TrayPanel>
       )}
     </MenuFrame>
   );

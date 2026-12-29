@@ -290,6 +290,7 @@ describe('offline content service', () => {
     });
     expect(storage.names()).toEqual([
       offlineContentCacheName(first.manifest.contentVersion),
+      `${OFFLINE_CONTENT_STAGING_CACHE_PREFIX}${second.manifest.contentVersion}`,
       OFFLINE_CONTENT_META_CACHE_NAME,
     ]);
     const manifestInCache = await storage.caches
@@ -316,6 +317,47 @@ describe('offline content service', () => {
       offlineContentCacheName(second.manifest.contentVersion),
       OFFLINE_CONTENT_META_CACHE_NAME,
     ]);
+  });
+
+  it('resumes an interrupted download from its verified staged files', async () => {
+    const bundle = makeBundle({
+      versionChar: 'a',
+      chunkBody: '{"chunk":"resume"}',
+    });
+    const storage = new FakeCacheStorage();
+    let failAsset = true;
+    const firstFetcher = async (url: string): Promise<Response> => {
+      if (failAsset && url.endsWith('/assets/art/alpha.png')) {
+        throw new Error('network dropped');
+      }
+      return bundle.fetcher(url);
+    };
+    await expect(
+      createService(bundle, storage, firstFetcher).downloadAll(),
+    ).rejects.toMatchObject({ code: 'fetch-failed' });
+    expect(
+      storage.names().some((name) =>
+        name.startsWith(OFFLINE_CONTENT_STAGING_CACHE_PREFIX),
+      ),
+    ).toBe(true);
+
+    failAsset = false;
+    const fetched: string[] = [];
+    const resumed = await createService(bundle, storage, async (url) => {
+      fetched.push(url);
+      return bundle.fetcher(url);
+    }).downloadAll();
+    expect(fetched).toEqual([`${BASE}assets/art/alpha.png`]);
+    expect(resumed).toMatchObject({
+      complete: true,
+      cachedEntries: 3,
+      state: 'current',
+    });
+    expect(
+      storage.names().some((name) =>
+        name.startsWith(OFFLINE_CONTENT_STAGING_CACHE_PREFIX),
+      ),
+    ).toBe(false);
   });
 
   it('refuses a changed manifest and a corrupted chunk before replacing the pack', async () => {
@@ -355,7 +397,16 @@ describe('offline content service', () => {
       cachedVersion: first.manifest.contentVersion,
       state: 'update-available',
     });
-    expect(storage.names().some((name) => name.startsWith(OFFLINE_CONTENT_STAGING_CACHE_PREFIX))).toBe(false);
+    expect(
+      storage.names().includes(
+        offlineContentCacheName(corrupted.manifest.contentVersion),
+      ),
+    ).toBe(false);
+    expect(
+      storage.names().includes(
+        offlineContentCacheName(first.manifest.contentVersion),
+      ),
+    ).toBe(true);
   });
 
   it('clears only offline caches and reports unavailable browsers truthfully', async () => {
@@ -433,6 +484,7 @@ describe('offline content service', () => {
     });
     expect(storage.names()).toEqual([
       offlineContentCacheName(first.manifest.contentVersion),
+      `${OFFLINE_CONTENT_STAGING_CACHE_PREFIX}${second.manifest.contentVersion}`,
       OFFLINE_CONTENT_META_CACHE_NAME,
     ]);
     const oldCache = storage.caches.get(

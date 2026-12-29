@@ -202,9 +202,11 @@ describe('completion certificate and credits', () => {
       within(certificate).getByRole('button', { name: 'Skip credits' }),
     ).toBeTruthy();
 
-    fireEvent.click(
-      within(certificate).getByRole('button', { name: 'Play credits' }),
-    );
+    const playCredits = within(certificate).getByRole('button', {
+      name: 'Play credits',
+    });
+    playCredits.focus();
+    fireEvent.click(playCredits);
     const credits = await screen.findByRole('dialog', { name: 'Credits' });
     expect(
       credits.querySelector<HTMLElement>(
@@ -223,6 +225,13 @@ describe('completion certificate and credits', () => {
     const certificateAgain = await screen.findByRole('dialog', {
       name: 'Completion certificate',
     });
+    await waitFor(() =>
+      expect(document.activeElement).toBe(
+        within(certificateAgain).getByRole('button', {
+          name: 'Replay credits',
+        }),
+      ),
+    );
     expect(
       within(certificateAgain).getByRole('button', {
         name: 'Replay credits',

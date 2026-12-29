@@ -336,6 +336,46 @@ describe('Party screen', () => {
     await screen.findByRole('dialog', { name: /is ready to evolve/ });
   });
 
+  it('reorders the known moves of a Party member', async () => {
+    const facts = menuFacts();
+    const game = menuGame(facts);
+    const harness = await renderMenuApp({
+      party: [
+        gameInstance(game, {
+          id: 'mon-1',
+          speciesId: 'species-a',
+          moves: [{ moveId: 'move-a' }, { moveId: 'move-b' }],
+        }),
+      ],
+    });
+    const dialog = await openScreen('Party', 'Party');
+    const mon = dialog.querySelector('[data-instance-id="mon-1"]') as HTMLElement;
+    fireEvent.click(
+      within(mon).getByRole('button', { name: 'Move A: move down' }),
+    );
+    await waitFor(() =>
+      expect(
+        harness.controller.store
+          .getState()
+          .save!.party.instances[0]!.moves.map((slot) => slot.moveId),
+      ).toEqual(['move-b', 'move-a']),
+    );
+    const reordered = dialog.querySelector(
+      '[data-instance-id="mon-1"]',
+    ) as HTMLElement;
+    fireEvent.click(
+      within(reordered).getByRole('button', { name: 'Move A: move up' }),
+    );
+    await waitFor(() =>
+      expect(
+        harness.controller.store
+          .getState()
+          .save!.party.instances[0]!.moves.map((slot) => slot.moveId),
+      ).toEqual(['move-a', 'move-b']),
+    );
+    expect(screen.getByText('Move order updated.')).toBeTruthy();
+  });
+
   it('reorders Party members, renames with a form, and releases with confirmation', async () => {
     const facts = menuFacts();
     const game = menuGame(facts);
@@ -477,6 +517,27 @@ describe('Party screen', () => {
 });
 
 describe('Bag screen', () => {
+  it('unwinds one level from a Bag tray and returns focus to the opener', async () => {
+    const harness = await renderMenuApp();
+    const dialog = await openScreen('Bag', 'Bag');
+    const potionRow = dialog.querySelector(
+      '[data-item-id="potion"]',
+    ) as HTMLElement;
+    const use = within(potionRow).getByRole('button', { name: 'Use' });
+    use.focus();
+    fireEvent.click(use);
+    expect(within(potionRow).getByLabelText('Use Potion on')).toBeTruthy();
+    fireEvent.keyDown(document, { key: 'Escape' });
+    await waitFor(() =>
+      expect(within(potionRow).queryByLabelText('Use Potion on')).toBeNull(),
+    );
+    expect(screen.getByRole('dialog', { name: 'Bag' })).toBeTruthy();
+    expect(harness.controller.store.getState().screen).toBe('bag');
+    expect(document.activeElement).toBe(use);
+    fireEvent.keyDown(document, { key: 'Escape' });
+    await screen.findByRole('dialog', { name: 'Paused' });
+  });
+
   it('lists the slice pockets and supports use, give, and toss with disabled reasons', async () => {
     const harness = await renderMenuApp();
     const dialog = await openScreen('Bag', 'Bag');
@@ -1004,6 +1065,13 @@ describe('Settings screen', () => {
 });
 
 describe('Save screen and exit', () => {
+  it('shows the current slot label and the last-saved time', async () => {
+    await renderMenuApp();
+    const dialog = await openScreen('Save', 'Save');
+    expect(within(dialog).getByText('Slot 1')).toBeTruthy();
+    expect(within(dialog).getByText(/Last saved/)).toBeTruthy();
+  });
+
   it('saves now, exports, reports status, and exits without saving', async () => {
     const harness = await renderMenuApp();
     const dialog = await openScreen('Save', 'Save');
@@ -1063,6 +1131,12 @@ describe('Save screen and exit', () => {
     fireEvent.click(within(mon).getByRole('button', { name: 'Use Potion' }));
     await waitFor(() =>
       expect(harness.controller.store.getState().save!.party.instances[0]!.currentHp).toBe(21),
+    );
+    // The use tray is its own layer: the first Escape closes it, the second
+    // unwinds the Party screen to the pause hub.
+    fireEvent.keyDown(document, { key: 'Escape' });
+    await waitFor(() =>
+      expect(document.querySelector('.pw-tray')).toBeNull(),
     );
     fireEvent.keyDown(document, { key: 'Escape' });
     await screen.findByRole('dialog', { name: 'Paused' });

@@ -277,15 +277,17 @@ The full contract is covered by `tests/save-*.test.ts`, `tests/autosave.test.ts`
   and every chunk's content hash, copies the complete pack into a cache named
   for its content version, and only then moves the meta pointer the worker
   reads. A failure or cancellation during fetch, copy, or the pointer write
-  leaves the previous pack active; obsolete version caches are removed after
-  the switch. Updating or clearing the pack only touches Cache Storage, never
-  IndexedDB saves. The status also reports whether the active service worker
-  has the app shell ready, so Download All Content cannot claim offline boot is
-  ready before the worker is active.
+  leaves the previous pack active and keeps the version's verified staging
+  cache, so the next attempt resumes from the staged files; obsolete version
+  caches are removed after the switch. Updating or clearing the pack only
+  touches Cache Storage, never IndexedDB saves. The status also reports whether
+  the active service worker has the app shell ready, so Download All Content
+  cannot claim offline boot is ready before the worker is active.
 - **Settings and screen.** The Settings Offline section and the
-  `download-all-content` screen (reachable from Settings) share one panel that
-  shows the current/update state with Download All Content and Remove Offline
-  Content actions.
+  `download-all-content` screen (reachable from the title menu and Settings)
+  share one panel that shows the current/update state, the pack's file and
+  content-chunk size, and the Download All Content and Remove Offline Content
+  actions.
 - **Static build.** `pnpm build:static` (part of `pnpm build`) assembles
   `.generated/static` with the production shell and the content bundle under
   `content/`, deterministically and without timestamps. `pnpm static:serve`
@@ -343,7 +345,9 @@ without a slice migration or rewrite:
 5. **UI and accessibility.** M2 adds the full screen set, remapping, text
    scaling/speed, reduced motion, stronger hints, and the accessibility pass
    on top of the same command-driven state tree. The slice-minimum screens do
-   not hold private gameplay state.
+   not hold private gameplay state. Every DOM surface exposes semantic
+   names/roles/state and live announcements; the Phaser canvas overworld is
+   explicitly not fully playable nonvisually, as accepted in #26.
 6. **Acceptance.** M2 adds the U1–U21/S1–S16 matrices and headless/browser
    acceptance layers. The M1 PR smoke remains the production-browser gate.
 

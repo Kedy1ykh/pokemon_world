@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import {
   OverworldView,
   SystemBox,
@@ -41,6 +41,58 @@ function overworldState(controls: ControlBindings): AppState {
 }
 
 describe('binding-aware prompts', () => {
+  it('keeps a persistent save-failed status in the overworld HUD', () => {
+    const state: AppState = {
+      ...overworldState(normalizeControlBindings({})),
+      saveStatus: 'failed',
+    };
+    render(
+      <OverworldView
+        state={state}
+        dispatch={() => undefined}
+        world={testWorld().catalog}
+      />,
+    );
+    expect(screen.getByText('Save failed — open Save')).toBeTruthy();
+  });
+
+  it('shows the zone-entry banner with the current zone and level band', () => {
+    render(
+      <OverworldView
+        state={overworldState(normalizeControlBindings({}))}
+        dispatch={() => undefined}
+        world={testWorld().catalog}
+      />,
+    );
+    const banner = document.querySelector('.pw-zone-banner');
+    expect(banner?.textContent).toContain('Hearthplain');
+    expect(banner?.getAttribute('role')).toBe('status');
+  });
+
+  it('shows Saved briefly and then clears it', () => {
+    vi.useFakeTimers();
+    try {
+      const state: AppState = {
+        ...overworldState(normalizeControlBindings({})),
+        saveStatus: 'saved',
+      };
+      render(
+        <OverworldView
+          state={state}
+          dispatch={() => undefined}
+          world={testWorld().catalog}
+        />,
+      );
+      expect(screen.getByText('Saved.')).toBeTruthy();
+      act(() => {
+        vi.advanceTimersByTime(2100);
+      });
+      expect(screen.queryByText('Saved.')).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('shows the current primary interact and menu bindings and follows remapping', () => {
     const world = testWorld().catalog;
     const first = normalizeControlBindings({

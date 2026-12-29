@@ -300,6 +300,30 @@ describe('battle command UI', () => {
     });
   });
 
+  it('explains a disabled move with zero PP in visible text', () => {
+    const state = battleState();
+    const noPp: BattleState = {
+      ...state,
+      player: {
+        ...state.player,
+        party: state.player.party.map((combatant) => ({
+          ...combatant,
+          moves: combatant.moves.map((slot) => ({ ...slot, pp: 0 })),
+        })),
+      },
+    };
+    renderBattle(runtimeFor(noPp));
+    fireEvent.click(
+      screen.getByRole('button', { name: UI_STRINGS.battle.commands.fight }),
+    );
+    const move = screen.getByRole('button', {
+      name: /Move A/,
+    }) as HTMLButtonElement;
+    expect(move.disabled).toBe(true);
+    expect(screen.getByText(UI_STRINGS.battle.noPp)).toBeTruthy();
+    expect(move.getAttribute('aria-describedby')).toBe('pw-battle-no-pp');
+  });
+
   it('unwinds the move grid with Escape and opens the Bag and Party screens with Back', () => {
     const { dispatch } = renderBattle(runtimeFor(battleState()));
     fireEvent.click(
@@ -626,6 +650,27 @@ describe('battle prompts and catch sequence', () => {
     ).not.toBeNull();
   });
 
+  it('keeps the catch-shake count available to assistive tech with motion on', () => {
+    const state = battleState();
+    const beats = buildBattleBeats(
+      [
+        { kind: 'catch-shakes', shakes: 2, checks: [false, false] },
+        {
+          kind: 'catch-succeeded',
+          side: 'player',
+          targetName: 'Species B',
+          speciesId: 'species-b',
+          ballId: 'poke-ball',
+          message: 'Gotcha! Species B was caught!',
+        },
+      ],
+      { state, content: battleContent, reducedMotion: false },
+    );
+    renderBattle(runtimeFor(state, { beats }));
+    expect(document.querySelectorAll('.pw-battle-pip')).toHaveLength(3);
+    expect(screen.getByText('Shakes: 2')).toBeTruthy();
+  });
+
   it('shows the move-learning prompt and dispatches learn and decline decisions', () => {
     const state = battleState();
     const moveLearn: BattleRuntimeState['reward'] = {
@@ -659,5 +704,11 @@ describe('battle prompts and catch sequence', () => {
       type: 'battle.resolveMoveLearn',
       action: 'decline',
     });
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(dispatch).toHaveBeenCalledWith({
+      type: 'battle.resolveMoveLearn',
+      action: 'decline',
+    });
+    expect(dispatch).toHaveBeenCalledTimes(3);
   });
 });
