@@ -816,6 +816,7 @@
   "family": "zones",
   "records": [
     {
+      "battleBackdrop": "water",
       "firstHourBelt": true,
       "habitats": [
         "cave_cavern_crystal_magnetic",

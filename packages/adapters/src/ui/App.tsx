@@ -157,6 +157,20 @@ function t0SkinStyle(menu: MenuCatalog | undefined): CSSProperties | undefined {
   } as CSSProperties;
 }
 
+function t0ScreenArtStyle(
+  menu: MenuCatalog | undefined,
+): CSSProperties | undefined {
+  const screenArt = menu?.screenArt;
+  if (screenArt === undefined) return undefined;
+  const entries = Object.entries(screenArt).filter(
+    (pair): pair is [string, string] => pair[1] !== undefined,
+  );
+  if (entries.length === 0) return undefined;
+  return Object.fromEntries(
+    entries.map(([key, url]) => [`--pw-screen-${key}-url`, cssAssetUrl(url)]),
+  ) as CSSProperties;
+}
+
 /**
  * Root DOM overlay tree. The world (or title/save list) stays mounted under
  * the pause hub so Escape can unwind one level and focus returns to where it
@@ -198,6 +212,11 @@ export function App({
   const menuScreen = menuOverlayFor(state);
   const base = baseFor(state);
   const skinStyle = t0SkinStyle(menu);
+  const screenArtStyle = t0ScreenArtStyle(menu);
+  const artStyle =
+    skinStyle === undefined && screenArtStyle === undefined
+      ? undefined
+      : { ...skinStyle, ...screenArtStyle };
   const modalOpen = overlay !== null || menuScreen !== null;
   const modalSurface =
     modalOpen ||
@@ -221,7 +240,8 @@ export function App({
     <main
       className={`pw-app pw-app--${base}`}
       data-skin={skinStyle === undefined ? undefined : 't0'}
-      style={skinStyle}
+      data-ui-art={screenArtStyle === undefined ? undefined : 't0'}
+      style={artStyle}
       data-screen={state.screen}
       data-phase={state.phase}
       data-menu-open={menuScreen !== null ? 'true' : undefined}

@@ -12,6 +12,7 @@ import {
   wildEntryRecordSchema,
   worldIndexRecordSchema,
   zoneAppearanceRecordSchema,
+  type HabitatRecord,
   type MapIndexRecord,
   type RuntimeMapRecord,
   type SaveSnapshot,
@@ -35,6 +36,8 @@ export interface WorldCatalog {
   readonly startMapId: string | null;
   readonly startAnchorId: string | null;
   readonly zonesById: Readonly<Record<string, ZoneRecord>>;
+  /** The authored habitats keyed by id; each names its #29 battle stage. */
+  readonly habitatsById: Readonly<Record<string, HabitatRecord>>;
   /** Content-authored fallback fill colours for environment art assets. */
   readonly assetColors: Readonly<Record<string, string>>;
   /** Resolved T0 overworld sheets when the composition root supplies a URL resolver. */
@@ -139,6 +142,7 @@ export async function loadWorldCatalog(
     ),
   );
   const zones = await session.listZones();
+  const habitats = await session.listHabitats();
   const worldIndexIds = [...session.listRecordIds(WORLD_INDEX_FAMILY_ID)].sort();
   const worldIndexRecords = await Promise.all(
     worldIndexIds.map((id) =>
@@ -159,6 +163,8 @@ export async function loadWorldCatalog(
   }
   const zonesById: Record<string, ZoneRecord> = {};
   for (const zone of zones) zonesById[zone.id] = zone;
+  const habitatsById: Record<string, HabitatRecord> = {};
+  for (const habitat of habitats) habitatsById[habitat.id] = habitat;
   const assets = await session.listAssets();
   const assetColors: Record<string, string> = {};
   const environmentUrls: Record<string, string> = {};
@@ -210,6 +216,7 @@ export async function loadWorldCatalog(
     startMapId,
     startAnchorId,
     zonesById,
+    habitatsById,
     assetColors,
     ...(options.resolveAssetUrl === undefined
       ? {}

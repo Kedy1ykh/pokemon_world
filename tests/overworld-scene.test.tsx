@@ -41,6 +41,7 @@ const VISIBLE_SPAWN: ActiveSpawn = {
   spawnId: 'sp-0016-hearthplain-primary-node-1',
   appearanceId: 'sp-0016-hearthplain-primary',
   entryId: 'sp-0016',
+  habitatId: 'forest',
   speciesId: 'pidgey',
   formKey: 'pidgey',
   level: 5,

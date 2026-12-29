@@ -1,5 +1,6 @@
 import type {
   AcquiredSummary,
+  BattleBackdropArchetype,
   BattleKind,
   BattleState,
   EvolutionOffer,
@@ -30,6 +31,8 @@ export interface BattleRuntimeState {
   readonly battleId: string;
   readonly kind: BattleKind;
   readonly spawnId: string | null;
+  /** The #29 environment stage selected for this battle. */
+  readonly backdrop: BattleBackdropArchetype;
   readonly opponentSpeciesId: string;
   readonly opponentFormKey: string;
   readonly state: BattleState;

@@ -41,10 +41,10 @@ describe('asset coverage report', () => {
         forms: { total: 1143, m2Required: 371, m3Pending: 772 },
         starters: { total: 312, m2Required: 312, m3Pending: 0 },
         artSlots: {
-          total: 8063,
-          m2Required: 2659,
+          total: 8097,
+          m2Required: 2693,
           m3Pending: 5404,
-          present: 663,
+          present: 697,
           placeholder: 1996,
           missing: 5404,
         },
@@ -56,7 +56,7 @@ describe('asset coverage report', () => {
           placeholder: 570,
           missing: 1544,
         },
-        entries: { total: 3429, final: 860, placeholder: 2569 },
+        entries: { total: 3463, final: 894, placeholder: 2569 },
       },
     });
     expect(Object.keys(report.forms)).toHaveLength(1143);
@@ -95,6 +95,18 @@ describe('asset coverage report', () => {
     });
 
     expect(report.audioSlots['music:title']).toEqual(['m2-required', 'present']);
+    expect(report.artSlots['env:backdrop-anomaly']).toEqual([
+      'm2-required',
+      'present',
+    ]);
+    expect(report.artSlots['env:backdrop-forest']).toEqual([
+      'm2-required',
+      'present',
+    ]);
+    expect(report.artSlots['ui:screen-party']).toEqual([
+      'm2-required',
+      'present',
+    ]);
     expect(report.audioSlots['cry:pidgey']).toEqual(['m2-required', 'present']);
     expect(report.audioSlots['cry:bulbasaur']).toEqual([
       'm2-required',

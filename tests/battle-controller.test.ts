@@ -87,6 +87,7 @@ async function createBattleHarness(
   options: {
     readonly wildLevel?: number;
     readonly wildSpeciesId?: string;
+    readonly wildHabitatId?: string;
     readonly bag?: SaveSnapshot['bag'];
     readonly playerLevel?: number;
     readonly includeStarter?: boolean;
@@ -126,7 +127,7 @@ async function createBattleHarness(
         id: 'wild-appearance-1',
         entryId: 'wild-entry-1',
         zoneId: 'hearthplain',
-        habitatId: 'town_city_port_market',
+        habitatId: options.wildHabitatId ?? 'town_city_port_market',
         rarity: 'common',
         level: wildLevel,
         tierWeight: 50,
@@ -276,6 +277,16 @@ async function winBattle(controller: AppController): Promise<void> {
 }
 
 describe('wild encounter orchestration', () => {
+  it('selects the #29 battle backdrop from the spawn habitat', async () => {
+    const h = await createBattleHarness({ wildHabitatId: 'forest' });
+    await startBattle(h.controller);
+    expect(h.controller.store.getState().battle!.backdrop).toBe('forest');
+    expect(h.controller.store.getState().world!.spawns.spawns[0]!.habitatId).toBe(
+      'forest',
+    );
+    h.controller.dispose();
+  });
+
   it('starts the battle with the device Shift/Set battle style', async () => {
     const h = await createBattleHarness();
     expect(

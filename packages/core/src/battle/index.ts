@@ -1,5 +1,6 @@
 export * from './accuracy';
 export * from './ai';
+export * from './backdrops';
 export * from './catch';
 export * from './content';
 export * from './damage';

@@ -1,10 +1,10 @@
-# Slice asset manifest and pack
+# Slice and M2 asset manifest and pack
 
-This directory is the authored source for the M1 asset manifest (#70). The
-content pipeline validates it, emits the runtime `assets` family, copies the
-vendored files into the generated content bundle, and writes `ASSETS.md` plus
-`OFL-NOTICES.md`. Nothing here is fetched at runtime: every entry names a local
-file under `files/`.
+This directory is the authored source for the asset manifest (#70) and the M2
+art pack (#125). The content pipeline validates it, emits the runtime `assets`
+family, copies the vendored files into the generated content bundle, and
+writes `ASSETS.md` plus `OFL-NOTICES.md`. Nothing here is fetched at runtime:
+every entry names a local file under `files/`.
 
 ```text
 content/assets/
@@ -12,8 +12,8 @@ content/assets/
     scope.json   # slice coverage roots (zones, extra form keys, evolutions)
     forms.json   # battle/dex/overworld + T1 battle variant slots
     art.json     # T0 player/NPC sprite slots + the placeholder terminal
-    ui.json      # T0 UI chrome, clean runtime components, badges, balls, item icons
-    env.json     # T0 environment, props, buildings and the shared backdrop
+    ui.json      # T0 UI chrome, 27 screen backdrops, clean components, badges, balls, icons
+    env.json     # T0 environment, props, buildings and the 8 battle backdrops
     font.json    # the one OFL font slot
     audio.json   # first-build music, stingers, SFX, ambience + placeholders
     cries.json   # TPC cries and synthesized fallback slots
@@ -32,7 +32,7 @@ content/assets/
   licenses/      # pack-level license texts and source record
 ```
 
-The authored pack has 860 final entries and four placeholders: the
+The authored pack has 894 final entries and four placeholders: the
 `overworld:trumbeak` gap (PMD SpriteCollab has no sheet for it) and the three
 `placeholder:` terminals. The final pack includes the AI-generated T0 art,
 music, stingers, signature SFX and 86 synthesized cry fallbacks; T1
@@ -40,7 +40,7 @@ battle/dex sprites and battle variants; 85 T2 PMD overworld sheets; TPC cries;
 two CC0 ambience beds; and the OFL font. At load time the pipeline additionally
 derives labeled placeholders for the 285 starter forms outside the slice asset
 scope, filling all nine per-form slots from the fixed 312-species starter pool
-wherever the authored manifest has no entry (2,565 derived entries; 3,429
+wherever the authored manifest has no entry (2,565 derived entries; 3,463
 runtime entries in total). The T1/T2/CC0/OFL files are vendored from the pinned
 web sources recorded in
 [`licenses/README.md`](licenses/README.md); they are accepted under the #10
@@ -89,6 +89,42 @@ pack art. The 79 animated T1 battle GIFs whose native canvas was not 96×96 are
 normalized to 96×96 logical canvases, preserving native scale (downscaling
 only when larger), frame timing and loop; the manifest records the
 modification.
+
+## M2 art pack (#125)
+
+The authored pack adds 34 final T0 entries for the M2-owned presentation art:
+
+- **Battle backdrops.** `env:backdrop-battle` is the M1 shared stage and maps
+  to the `grassland` #29 archetype. Seven new 960×540 backdrops complete the
+  eight accepted environment archetypes: `env:backdrop-forest`,
+  `env:backdrop-cave`, `env:backdrop-water`, `env:backdrop-snow`,
+  `env:backdrop-volcanic`, `env:backdrop-ruins` and `env:backdrop-anomaly`.
+  Each new backdrop falls back to the shared `env:backdrop-battle`, then
+  `placeholder:art`, and carries a content-authored `fallbackColor`. The
+  battle catalog resolves all eight. The closed archetype vocabulary lives in
+  `@pokeworld/core`; each authored habitat record and zone record names its
+  stage in `battleBackdrop`. Wild battles use the spawn habitat's stage and
+  trainer or unique battles use the current zone's stage; an omitted field
+  defaults to the shared grassland backdrop.
+- **Screen art.** Twenty-seven 640×360 backdrops cover the 27-screen interface
+  as `ui:screen-<key>` entries. The required keys are `title`, `save-list`,
+  `name-entry`, `starter-select`, `intro`, `pause`, `party`, `pokedex`, `bag`,
+  `storage`, `map`, `journal`, `shop`, `healing`, `battle`, `dialogue`,
+  `message-log`, `save-menu`, `settings`, `download-all-content`, `credits`,
+  `certificate`, `recovery`, `tutorial`, `evolution-confirm`,
+  `move-learning` and `evolution`. The screen art is label-free so the runtime
+  draws every menu, battle, dialogue and evolution surface over it; each
+  entry falls back to the clean `ui:panel` frame and then `placeholder:art`.
+  The menu catalog resolves the 27 URLs and the app publishes them as
+  `--pw-screen-<key>-url` custom properties.
+
+Both sets are declared in their category `requiredSlots`, so the validation
+gate rejects a missing M2 art slot with `ASSET-MISSING` and the deterministic
+`assets:coverage` report counts each one as `m2-required`. The generator is
+[`tools/art/generate_m2_art.py`](../../tools/art/generate_m2_art.py); it draws
+every pixel from code, writes `tools/art/m2-art-mapping.json`, and has no
+external image inputs. Regenerating needs Python 3.10+ and Pillow; the script
+is an offline authoring tool and is not part of the pnpm gate.
 
 ## Manifest entry fields
 

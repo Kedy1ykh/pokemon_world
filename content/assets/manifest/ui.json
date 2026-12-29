@@ -9,7 +9,34 @@
     "ui:battle-panel",
     "ui:button",
     "ui:button-primary",
-    "ui:button-danger"
+    "ui:button-danger",
+    "ui:screen-title",
+    "ui:screen-save-list",
+    "ui:screen-name-entry",
+    "ui:screen-starter-select",
+    "ui:screen-intro",
+    "ui:screen-pause",
+    "ui:screen-party",
+    "ui:screen-pokedex",
+    "ui:screen-bag",
+    "ui:screen-storage",
+    "ui:screen-map",
+    "ui:screen-journal",
+    "ui:screen-shop",
+    "ui:screen-healing",
+    "ui:screen-battle",
+    "ui:screen-dialogue",
+    "ui:screen-message-log",
+    "ui:screen-save-menu",
+    "ui:screen-settings",
+    "ui:screen-download-all-content",
+    "ui:screen-credits",
+    "ui:screen-certificate",
+    "ui:screen-recovery",
+    "ui:screen-tutorial",
+    "ui:screen-evolution-confirm",
+    "ui:screen-move-learning",
+    "ui:screen-evolution"
   ],
   "entries": [
     {
@@ -597,6 +624,546 @@
       "format": "png",
       "file": "art/t0/ui/panel.png",
       "fallback": [
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "ui:screen-bag",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 screen art for the M2 27-screen interface (#125)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/125",
+      "modifications": [
+        "AI-generated original; label-free screen backdrop"
+      ],
+      "format": "png",
+      "file": "art/t0/ui/screen-bag.png",
+      "fallback": [
+        "ui:panel",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "ui:screen-battle",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 screen art for the M2 27-screen interface (#125)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/125",
+      "modifications": [
+        "AI-generated original; label-free screen backdrop"
+      ],
+      "format": "png",
+      "file": "art/t0/ui/screen-battle.png",
+      "fallback": [
+        "ui:panel",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "ui:screen-certificate",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 screen art for the M2 27-screen interface (#125)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/125",
+      "modifications": [
+        "AI-generated original; label-free screen backdrop"
+      ],
+      "format": "png",
+      "file": "art/t0/ui/screen-certificate.png",
+      "fallback": [
+        "ui:panel",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "ui:screen-credits",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 screen art for the M2 27-screen interface (#125)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/125",
+      "modifications": [
+        "AI-generated original; label-free screen backdrop"
+      ],
+      "format": "png",
+      "file": "art/t0/ui/screen-credits.png",
+      "fallback": [
+        "ui:panel",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "ui:screen-dialogue",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 screen art for the M2 27-screen interface (#125)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/125",
+      "modifications": [
+        "AI-generated original; label-free screen backdrop"
+      ],
+      "format": "png",
+      "file": "art/t0/ui/screen-dialogue.png",
+      "fallback": [
+        "ui:panel",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "ui:screen-download-all-content",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 screen art for the M2 27-screen interface (#125)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/125",
+      "modifications": [
+        "AI-generated original; label-free screen backdrop"
+      ],
+      "format": "png",
+      "file": "art/t0/ui/screen-download-all-content.png",
+      "fallback": [
+        "ui:panel",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "ui:screen-evolution",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 screen art for the M2 27-screen interface (#125)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/125",
+      "modifications": [
+        "AI-generated original; label-free screen backdrop"
+      ],
+      "format": "png",
+      "file": "art/t0/ui/screen-evolution.png",
+      "fallback": [
+        "ui:panel",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "ui:screen-evolution-confirm",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 screen art for the M2 27-screen interface (#125)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/125",
+      "modifications": [
+        "AI-generated original; label-free screen backdrop"
+      ],
+      "format": "png",
+      "file": "art/t0/ui/screen-evolution-confirm.png",
+      "fallback": [
+        "ui:panel",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "ui:screen-healing",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 screen art for the M2 27-screen interface (#125)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/125",
+      "modifications": [
+        "AI-generated original; label-free screen backdrop"
+      ],
+      "format": "png",
+      "file": "art/t0/ui/screen-healing.png",
+      "fallback": [
+        "ui:panel",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "ui:screen-intro",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 screen art for the M2 27-screen interface (#125)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/125",
+      "modifications": [
+        "AI-generated original; label-free screen backdrop"
+      ],
+      "format": "png",
+      "file": "art/t0/ui/screen-intro.png",
+      "fallback": [
+        "ui:panel",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "ui:screen-journal",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 screen art for the M2 27-screen interface (#125)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/125",
+      "modifications": [
+        "AI-generated original; label-free screen backdrop"
+      ],
+      "format": "png",
+      "file": "art/t0/ui/screen-journal.png",
+      "fallback": [
+        "ui:panel",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "ui:screen-map",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 screen art for the M2 27-screen interface (#125)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/125",
+      "modifications": [
+        "AI-generated original; label-free screen backdrop"
+      ],
+      "format": "png",
+      "file": "art/t0/ui/screen-map.png",
+      "fallback": [
+        "ui:panel",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "ui:screen-message-log",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 screen art for the M2 27-screen interface (#125)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/125",
+      "modifications": [
+        "AI-generated original; label-free screen backdrop"
+      ],
+      "format": "png",
+      "file": "art/t0/ui/screen-message-log.png",
+      "fallback": [
+        "ui:panel",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "ui:screen-move-learning",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 screen art for the M2 27-screen interface (#125)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/125",
+      "modifications": [
+        "AI-generated original; label-free screen backdrop"
+      ],
+      "format": "png",
+      "file": "art/t0/ui/screen-move-learning.png",
+      "fallback": [
+        "ui:panel",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "ui:screen-name-entry",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 screen art for the M2 27-screen interface (#125)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/125",
+      "modifications": [
+        "AI-generated original; label-free screen backdrop"
+      ],
+      "format": "png",
+      "file": "art/t0/ui/screen-name-entry.png",
+      "fallback": [
+        "ui:panel",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "ui:screen-party",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 screen art for the M2 27-screen interface (#125)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/125",
+      "modifications": [
+        "AI-generated original; label-free screen backdrop"
+      ],
+      "format": "png",
+      "file": "art/t0/ui/screen-party.png",
+      "fallback": [
+        "ui:panel",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "ui:screen-pause",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 screen art for the M2 27-screen interface (#125)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/125",
+      "modifications": [
+        "AI-generated original; label-free screen backdrop"
+      ],
+      "format": "png",
+      "file": "art/t0/ui/screen-pause.png",
+      "fallback": [
+        "ui:panel",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "ui:screen-pokedex",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 screen art for the M2 27-screen interface (#125)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/125",
+      "modifications": [
+        "AI-generated original; label-free screen backdrop"
+      ],
+      "format": "png",
+      "file": "art/t0/ui/screen-pokedex.png",
+      "fallback": [
+        "ui:panel",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "ui:screen-recovery",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 screen art for the M2 27-screen interface (#125)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/125",
+      "modifications": [
+        "AI-generated original; label-free screen backdrop"
+      ],
+      "format": "png",
+      "file": "art/t0/ui/screen-recovery.png",
+      "fallback": [
+        "ui:panel",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "ui:screen-save-list",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 screen art for the M2 27-screen interface (#125)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/125",
+      "modifications": [
+        "AI-generated original; label-free screen backdrop"
+      ],
+      "format": "png",
+      "file": "art/t0/ui/screen-save-list.png",
+      "fallback": [
+        "ui:panel",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "ui:screen-save-menu",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 screen art for the M2 27-screen interface (#125)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/125",
+      "modifications": [
+        "AI-generated original; label-free screen backdrop"
+      ],
+      "format": "png",
+      "file": "art/t0/ui/screen-save-menu.png",
+      "fallback": [
+        "ui:panel",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "ui:screen-settings",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 screen art for the M2 27-screen interface (#125)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/125",
+      "modifications": [
+        "AI-generated original; label-free screen backdrop"
+      ],
+      "format": "png",
+      "file": "art/t0/ui/screen-settings.png",
+      "fallback": [
+        "ui:panel",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "ui:screen-shop",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 screen art for the M2 27-screen interface (#125)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/125",
+      "modifications": [
+        "AI-generated original; label-free screen backdrop"
+      ],
+      "format": "png",
+      "file": "art/t0/ui/screen-shop.png",
+      "fallback": [
+        "ui:panel",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "ui:screen-starter-select",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 screen art for the M2 27-screen interface (#125)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/125",
+      "modifications": [
+        "AI-generated original; label-free screen backdrop"
+      ],
+      "format": "png",
+      "file": "art/t0/ui/screen-starter-select.png",
+      "fallback": [
+        "ui:panel",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "ui:screen-storage",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 screen art for the M2 27-screen interface (#125)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/125",
+      "modifications": [
+        "AI-generated original; label-free screen backdrop"
+      ],
+      "format": "png",
+      "file": "art/t0/ui/screen-storage.png",
+      "fallback": [
+        "ui:panel",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "ui:screen-title",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 screen art for the M2 27-screen interface (#125)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/125",
+      "modifications": [
+        "AI-generated original; label-free screen backdrop"
+      ],
+      "format": "png",
+      "file": "art/t0/ui/screen-title.png",
+      "fallback": [
+        "ui:panel",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "ui:screen-tutorial",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 screen art for the M2 27-screen interface (#125)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/125",
+      "modifications": [
+        "AI-generated original; label-free screen backdrop"
+      ],
+      "format": "png",
+      "file": "art/t0/ui/screen-tutorial.png",
+      "fallback": [
+        "ui:panel",
         "placeholder:art"
       ],
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"

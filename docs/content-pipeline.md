@@ -40,7 +40,7 @@ One merge order, applied in this sequence:
   - `design/starters.json` — the fixed 312-species starter pool plus the selection configuration (`all` or a `subset` of pool species). The committed live selection is `all` (the full pool, #126); the M1 pin in `design/m1-gate.json` retains the 27-species slice subset, and the 312 records are never rewritten to isolate the slice.
    - `design/limits.json` — the named per-save limits: one Master Ball, one Kubfu Scroll shared by Scroll of Darkness and Scroll of Waters, 999 Gimmighoul Coins, and the four per-save form alternatives. Item limits must agree with the item economy’s `perSaveLimit`.
    - `design/battle-rules.json` — the accepted battle-rules input facts. Design-only families are merged after overrides and revalidated.
-   - `design/encounters/<zone-slug>.json` — one file per encounter zone, carrying that zone's definition and appearances. `design/encounters/habitats.json`, `wild-entries.json`, and `glasshouse.json` carry the habitat table, two-level wild entries, and Glasshouse exhibits. `crosswalk/zone-appearances.json` maps game appearance ids to the exact research appearance ids.
+  - `design/encounters/<zone-slug>.json` — one file per encounter zone, carrying that zone's definition and appearances (including its #29 `battleBackdrop` stage). `design/encounters/habitats.json`, `wild-entries.json`, and `glasshouse.json` carry the habitat table (each habitat also names its `battleBackdrop`), two-level wild entries, and Glasshouse exhibits. `crosswalk/zone-appearances.json` maps game appearance ids to the exact research appearance ids.
 
 The merged result is revalidated after the layers are applied. `pnpm validate` and `pnpm content:build` emit nothing when validation has any error.
 
@@ -526,14 +526,15 @@ entry `url` is provenance metadata, while runtime playback uses the local
 accepted when their authorship is recorded and disclosed; the generated
 credits carry an Authorship column.
 
-The authored pack has 860 final entries and four placeholders. The final
-entries cover the AI-generated T0 art and first-build audio, T1 battle/dex and
+The authored pack has 894 final entries and four placeholders. The final
+entries cover the AI-generated T0 art (including the M2 pack's 8 battle
+backdrops and 27 screen backdrops), first-build audio, T1 battle/dex and
 animated/back/shiny battle variants, T2 PMD Idle overworld sheets, TPC cries
 with synthesized fallbacks, two CC0 ambience beds, and the OFL font. The
 authored non-terminal placeholder is Trumbeak's PMD overworld gap; the other
 three are the `placeholder:` terminals. At load time the pipeline adds 2,565
-derived starter placeholders (285 starter forms x 9 slots), for 3,429 runtime
-entries: 860 final and 2,569 placeholders. `pnpm size:check` measures the first-build audio
+derived starter placeholders (285 starter forms x 9 slots), for 3,463 runtime
+entries: 894 final and 2,569 placeholders. `pnpm size:check` measures the first-build audio
 package as the unique local files named by the `assets` family's audio entries:
 at most 20 MB raw (`first-build-audio`, `SIZE-AUDIO-BUDGET`; a missing file
 fails with `SIZE-AUDIO-FILE-MISSING`). Art files are excluded from that budget.

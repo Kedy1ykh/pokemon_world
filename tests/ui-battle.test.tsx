@@ -122,6 +122,7 @@ function runtimeFor(
     battleId: 'battle-1',
     kind: 'wild',
     spawnId: 'wild-1',
+    backdrop: 'grassland',
     opponentSpeciesId: 'species-b',
     opponentFormKey: 'species-b',
     state,

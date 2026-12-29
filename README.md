@@ -20,23 +20,27 @@ wild entries, the pinned 27-species M1 starter subset (the live selection is
 the full 312-species pool), 41 slice items, and 231 slice-reachable handlers
 (122 move / 68 ability / 41 item), all declared `M1` and implemented.
 
-The first-build audio pack (#86) and the slice art pack (#85) are complete and
-wired into the runtime. The authored manifest has 860 final entries and four
-placeholders: the `overworld:trumbeak` PMD gap (no PMD sheet exists) and the
-three `placeholder:` terminals. At load time the pipeline also derives labeled
-placeholders for all nine per-form slots of the 285 starters outside the slice
-asset scope (2,565 entries), so the full 312-starter pool has no missing
-references and the runtime `assets` family holds 3,429 entries.
-The final pack includes AI-generated T0 art, music, stingers, signature SFX and
-86 synthesized cry fallbacks; T1 battle sprites with animated/back/shiny
-variants; TPC cries; two CC0 ambience beds; and the OFL font. AI authorship is
-disclosed in the manifest and generated credits (see
+The first-build audio pack (#86), the slice art pack (#85), and the M2 art pack
+(#125) are complete and wired into the runtime. The authored manifest has 894
+final entries and four placeholders: the `overworld:trumbeak` PMD gap (no PMD
+sheet exists) and the three `placeholder:` terminals. At load time the pipeline
+also derives labeled placeholders for all nine per-form slots of the 285
+starters outside the slice asset scope (2,565 entries), so the full 312-starter
+pool has no missing references and the runtime `assets` family holds 3,463
+entries. The M2 pack adds the seven remaining #29 battle backdrops (eight total
+with the shared grassland backdrop) and 27 T0 screen backdrops for the full
+interface; every entry records provenance and AI disclosure. The final pack
+includes AI-generated T0 art, music, stingers, signature SFX and 86 synthesized
+cry fallbacks; T1 battle sprites with animated/back/shiny variants; TPC cries;
+two CC0 ambience beds; and the OFL font. AI authorship is disclosed in the
+manifest and generated credits (see
 [`content/assets/licenses/README.md`](content/assets/licenses/README.md)).
 The first-build audio technical verification record is
 [`docs/audio-verification.md`](docs/audio-verification.md).
 The code/content gate and the production Chromium smoke are green. The runtime
 uses battle/dex, back and animated front sprites (the animated fronts are
-normalized to 96x96 canvases), the shared backdrop, ball and badge art, the T0
+normalized to 96x96 canvases), the habitat/zone-selected #29 backdrop, the
+per-screen T0 interface art, ball and badge art, the T0
 environment tileset/props/buildings, the T0 player/NPC and T2 PMD overworld
 art, the T0 item-icon sheet and the OFL font, and five clean T0 runtime
 components derived from the chrome/battle-UI design (the original labelled

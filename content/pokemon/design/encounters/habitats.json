@@ -2,110 +2,137 @@
   "family": "habitats",
   "records": [
     {
+      "battleBackdrop": "cave",
       "id": "cave_cavern_crystal_magnetic",
       "natural": true
     },
     {
+      "battleBackdrop": "cave",
       "id": "cave_water_underground_lake",
       "natural": true
     },
     {
+      "battleBackdrop": "ruins",
       "id": "cemetery_haunted_site",
       "natural": true
     },
     {
+      "battleBackdrop": "water",
       "id": "coast_beach",
       "natural": true
     },
     {
+      "battleBackdrop": "water",
       "id": "coral_reef_seafloor",
       "natural": true
     },
     {
+      "battleBackdrop": "volcanic",
       "id": "desert_dunes_oasis",
       "natural": true
     },
     {
+      "battleBackdrop": "anomaly",
       "id": "dream_psychic_otherworld",
       "natural": true
     },
     {
+      "battleBackdrop": "grassland",
       "id": "flower_meadow_orchard_farmland",
       "natural": true
     },
     {
+      "battleBackdrop": "forest",
       "id": "forest",
       "natural": true
     },
     {
+      "battleBackdrop": "grassland",
       "id": "grassland_prairie_savanna",
       "natural": true
     },
     {
+      "battleBackdrop": "ruins",
       "id": "industrial_power_factory_sewer_rail",
       "natural": true
     },
     {
+      "battleBackdrop": "forest",
       "id": "jungle_rainforest_bamboo",
       "natural": true
     },
     {
+      "battleBackdrop": "water",
       "id": "lake_pond",
       "natural": true
     },
     {
+      "battleBackdrop": "forest",
       "id": "marsh_swamp",
       "natural": true
     },
     {
+      "battleBackdrop": "cave",
       "id": "mountain_highlands_canyon_badlands",
       "natural": true
     },
     {
+      "battleBackdrop": "water",
       "id": "ocean_open_sea",
       "natural": true
     },
     {
+      "battleBackdrop": "water",
       "id": "river_waterfall",
       "natural": true
     },
     {
+      "battleBackdrop": "ruins",
       "id": "ruins_ancient_sites",
       "natural": true
     },
     {
+      "battleBackdrop": "forest",
       "id": "sacred_grove_ancient_tree",
       "natural": true
     },
     {
+      "battleBackdrop": "anomaly",
       "id": "sky_peak_cloud_space",
       "natural": true
     },
     {
+      "battleBackdrop": "snow",
       "id": "snowfield_glacier_frozen_lake",
       "natural": true
     },
     {
+      "battleBackdrop": "anomaly",
       "id": "time_space_anomalies",
       "natural": false
     },
     {
+      "battleBackdrop": "grassland",
       "id": "town_city_port_market",
       "natural": true
     },
     {
+      "battleBackdrop": "anomaly",
       "id": "ultra_space_wormhole_alien_world",
       "natural": false
     },
     {
+      "battleBackdrop": "cave",
       "id": "underground_deep",
       "natural": true
     },
     {
+      "battleBackdrop": "volcanic",
       "id": "volcano_ash_hot_springs",
       "natural": true
     },
     {
+      "battleBackdrop": "cave",
       "id": "wasteland_mine_quarry",
       "natural": true
     }

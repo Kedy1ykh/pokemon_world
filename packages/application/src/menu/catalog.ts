@@ -1,5 +1,10 @@
 import { SHOPS_FAMILY_ID, shopRecordSchema } from '@pokeworld/core';
 import type { ContentSession } from '../index';
+import {
+  UI_SCREEN_ART_KEYS,
+  uiScreenArtAssetId,
+  type UiScreenArtKey,
+} from './screen-art';
 
 /** Display facts the non-battle menus need beyond GameContent's rules. */
 export interface MenuItemInfo {
@@ -52,6 +57,8 @@ export interface MenuCatalog {
   readonly fontUrl: string | null;
   /** Clean T0 frame and button skin URLs for the non-battle interface. */
   readonly skin: MenuSkin;
+  /** Resolved T0 art URL per screen (`ui:screen-<key>`), keyed by screen art key. */
+  readonly screenArt?: Readonly<Partial<Record<UiScreenArtKey, string>>>;
   readonly shops: Readonly<Record<string, MenuShopView>>;
   /** The item economy's 50% sell price for every sellable item. */
   readonly sellPrices: Readonly<Record<string, number>>;
@@ -121,6 +128,7 @@ export async function loadMenuCatalog(
     buttonEntry,
     buttonPrimaryEntry,
     buttonDangerEntry,
+    screenArtEntries,
   ] = await Promise.all([
     session.listItems(),
     session.listAbilities(),
@@ -133,6 +141,11 @@ export async function loadMenuCatalog(
     session.getAsset('ui:button').catch(() => null),
     session.getAsset('ui:button-primary').catch(() => null),
     session.getAsset('ui:button-danger').catch(() => null),
+    Promise.all(
+      UI_SCREEN_ART_KEYS.map((key) =>
+        session.getAsset(uiScreenArtAssetId(key)).catch(() => null),
+      ),
+    ),
   ]);
   const shops = await Promise.all(
     shopIds.map((id) =>
@@ -200,6 +213,14 @@ export async function loadMenuCatalog(
           ? null
           : options.resolveAssetUrl(buttonDangerEntry.file),
     },
+    screenArt: Object.fromEntries(
+      UI_SCREEN_ART_KEYS.flatMap((key, index) => {
+        const entry = screenArtEntries[index];
+        return entry === null || entry === undefined
+          ? []
+          : [[key, options.resolveAssetUrl(entry.file)] as const];
+      }),
+    ),
     shops: Object.fromEntries(
       shops.map((shop) => [
         shop.id,

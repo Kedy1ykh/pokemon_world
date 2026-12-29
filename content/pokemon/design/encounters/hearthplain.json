@@ -573,6 +573,8 @@
   "family": "zones",
   "records": [
     {
+      "battleBackdrop": "grassland",
+      "fieldMusicId": "music:field-hearthplain",
       "firstHourBelt": true,
       "habitats": [
         "cave_cavern_crystal_magnetic",
@@ -588,7 +590,6 @@
         "wasteland_mine_quarry"
       ],
       "id": "hearthplain",
-      "fieldMusicId": "music:field-hearthplain",
       "levelBand": {
         "max": 10,
         "min": 5

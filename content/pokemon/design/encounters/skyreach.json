@@ -1330,6 +1330,7 @@
   "family": "zones",
   "records": [
     {
+      "battleBackdrop": "anomaly",
       "firstHourBelt": false,
       "habitats": [
         "cave_cavern_crystal_magnetic",

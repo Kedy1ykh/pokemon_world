@@ -1611,6 +1611,7 @@
   "family": "zones",
   "records": [
     {
+      "battleBackdrop": "forest",
       "firstHourBelt": false,
       "habitats": [
         "cave_cavern_crystal_magnetic",

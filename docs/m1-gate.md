@@ -113,11 +113,14 @@ The accepted criteria are in `research/22-build-plan.md` §2. Current assessment
 | #86 (M1-H2) | First-build audio pack (five loops, victory/acquisition stingers, 16 SFX, two ambience beds, cries + fallback) and provenance. | **Closed — complete.** The 5 loops, 2 stingers, 16 signature SFX, 86-form synthesized cry fallback, 86 TPC cry primaries and both CC0 ambience beds are final. Title, field/town and battle music, stingers, SFX, cries, and the environment-driven ambience beds are wired into the runtime. The full-corpus fallback bank remains M2/M3. The technical loudness/format/loop verification record is committed at [audio-verification.md](audio-verification.md); it is not a listening test. |
 | #87 (M1-H3) | Authoring-velocity log and first calibration checkpoint, with any M3 re-baseline. | **Closed — complete.** [m1-authoring-velocity.md](m1-authoring-velocity.md) records the owner-reported retrospective estimate (2 h per bucket, 10 h total; measurement 2026-12-26), the method and its limits, and the first M3 re-baseline. Art, audio and QA hours were not recorded; the AI-affected art/audio rows are explicitly deferred. |
 
-The authored manifest has 860 final and four placeholder entries (the Trumbeak
+The authored manifest has 894 final and four placeholder entries (the Trumbeak
 overworld gap and three `placeholder:` terminals). At load time the pipeline
 derives 2,565 more labeled placeholders for the 285 starters outside the slice
 asset scope (nine per-form slots each), so the runtime `assets` family has
-3,429 entries: 860 final and 2,569 placeholders. Placeholders remain labelled
+3,463 entries: 894 final and 2,569 placeholders. The M2 art pack (#125) adds
+the seven remaining #29 battle backdrops and 27 T0 screen backdrops; they are
+final T0 entries wired into the battle and menu catalogs and leave the M1 gate
+green. Placeholders remain labelled
 in the manifest and generated credits and are listed by the asset coverage
 report; validation and the first-build audio budget remain active. The
 T1/T2/CC0/OFL provenance is pinned in the vendored pack and

@@ -4,6 +4,7 @@ import {
   worldIndexRecordSchema,
   type MapIndexRecord,
   type MapPlayerPosition,
+  type HabitatRecord,
   type RuntimeMapObject,
   type RuntimeMapRecord,
   type RuntimeMapSpawn,
@@ -27,6 +28,7 @@ export const TEST_ZONE: ZoneRecord = {
   signatureHabitats: ['town_city_port_market'],
   firstHourBelt: true,
   fieldMusicId: 'music:field-hearthplain',
+  battleBackdrop: 'grassland',
 };
 
 export const TOWN_START: MapPlayerPosition = {
@@ -295,8 +297,17 @@ export function testWorld(
     readonly maps?: readonly RuntimeMapRecord[];
     readonly appearances?: readonly ZoneAppearanceRecord[];
     readonly entries?: readonly WildEntryRecord[];
+    readonly habitats?: readonly HabitatRecord[];
   } = {},
 ): TestWorld {
+  const defaultHabitats: readonly HabitatRecord[] = [
+    {
+      id: 'town_city_port_market',
+      natural: true,
+      battleBackdrop: 'grassland',
+    },
+    { id: 'forest', natural: true, battleBackdrop: 'forest' },
+  ];
   const maps: Record<string, RuntimeMapRecord> = {};
   for (const map of options.maps ?? [testTownMap(), testLabMap()]) {
     maps[map.id] = map;
@@ -359,6 +370,10 @@ export function testWorld(
   }
   const start = options.startMapId ?? 'test-town';
   const startIndex = indexByMapId[start];
+  const habitatsById: Record<string, HabitatRecord> = {};
+  for (const habitat of options.habitats ?? defaultHabitats) {
+    habitatsById[habitat.id] = habitat;
+  }
   const catalog: WorldCatalog = {
     contentVersion: `sha256-${'a'.repeat(64)}`,
     indexByMapId,
@@ -366,6 +381,7 @@ export function testWorld(
     startMapId: startIndex === undefined ? null : start,
     startAnchorId: startIndex?.startAnchorId ?? null,
     zonesById: { [TEST_ZONE.id]: TEST_ZONE },
+    habitatsById,
     assetColors: {},
     worldIndexByMapId,
     loadAppearance: async (appearanceId) => {

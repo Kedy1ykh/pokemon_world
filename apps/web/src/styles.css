@@ -1798,3 +1798,209 @@ input[type='text'] {
 .pw-app[data-skin='t0'] .pw-menu summary:focus-visible {
   outline-color: #ffd166;
 }
+
+/* M2 27-screen T0 interface art (#125): one resolved backdrop per surface.
+   Each rule keeps the existing colour fallback when the art var is absent. */
+.pw-app[data-screen='title'] {
+  background-image: var(--pw-screen-title-url, none);
+  background-size: cover;
+  background-position: center;
+  image-rendering: pixelated;
+}
+
+.pw-app[data-screen='save-list'] {
+  background-image: var(--pw-screen-save-list-url, none);
+  background-size: cover;
+  background-position: center;
+  image-rendering: pixelated;
+}
+
+.pw-app[data-screen='starter-select'] {
+  background-image: var(--pw-screen-starter-select-url, none);
+  background-size: cover;
+  background-position: center;
+  image-rendering: pixelated;
+}
+
+.pw-app[data-screen='intro'],
+.pw-app[data-screen='handoff'] {
+  background-image: var(--pw-screen-intro-url, none);
+  background-size: cover;
+  background-position: center;
+  image-rendering: pixelated;
+}
+
+.pw-overlay[data-overlay='name-entry'] {
+  background-image: var(--pw-screen-name-entry-url, none);
+  background-size: cover;
+  background-position: center;
+  image-rendering: pixelated;
+}
+
+.pw-overlay[data-overlay='confirm-overwrite'],
+.pw-overlay[data-overlay='confirm-delete'],
+.pw-overlay[data-overlay='import'] {
+  background-image: var(--pw-screen-save-list-url, none);
+  background-size: cover;
+  background-position: center;
+  image-rendering: pixelated;
+}
+
+.pw-overlay[data-overlay='recovery'] {
+  background-image: var(--pw-screen-recovery-url, none);
+  background-size: cover;
+  background-position: center;
+  image-rendering: pixelated;
+}
+
+.pw-overlay[data-overlay='pause'] {
+  background-image: var(--pw-screen-pause-url, none);
+  background-size: cover;
+  background-position: center;
+  image-rendering: pixelated;
+}
+
+.pw-overlay[data-overlay='pokedex'] {
+  background-image: var(--pw-screen-pokedex-url, none);
+  background-size: cover;
+  background-position: center;
+  image-rendering: pixelated;
+}
+
+.pw-overlay[data-overlay='party'] {
+  background-image: var(--pw-screen-party-url, none);
+  background-size: cover;
+  background-position: center;
+  image-rendering: pixelated;
+}
+
+.pw-overlay[data-overlay='bag'] {
+  background-image: var(--pw-screen-bag-url, none);
+  background-size: cover;
+  background-position: center;
+  image-rendering: pixelated;
+}
+
+.pw-overlay[data-overlay='storage'] {
+  background-image: var(--pw-screen-storage-url, none);
+  background-size: cover;
+  background-position: center;
+  image-rendering: pixelated;
+}
+
+.pw-overlay[data-overlay='save-menu'],
+.pw-overlay[data-overlay='exit-to-title'] {
+  background-image: var(--pw-screen-save-menu-url, none);
+  background-size: cover;
+  background-position: center;
+  image-rendering: pixelated;
+}
+
+.pw-overlay[data-overlay='settings'] {
+  background-image: var(--pw-screen-settings-url, none);
+  background-size: cover;
+  background-position: center;
+  image-rendering: pixelated;
+}
+
+.pw-overlay[data-overlay='download-all-content'] {
+  background-image: var(--pw-screen-download-all-content-url, none);
+  background-size: cover;
+  background-position: center;
+  image-rendering: pixelated;
+}
+
+.pw-overlay[data-overlay='map'] {
+  background-image: var(--pw-screen-map-url, none);
+  background-size: cover;
+  background-position: center;
+  image-rendering: pixelated;
+}
+
+.pw-overlay[data-overlay='journal'] {
+  background-image: var(--pw-screen-journal-url, none);
+  background-size: cover;
+  background-position: center;
+  image-rendering: pixelated;
+}
+
+.pw-overlay[data-overlay='message-log'] {
+  background-image: var(--pw-screen-message-log-url, none);
+  background-size: cover;
+  background-position: center;
+  image-rendering: pixelated;
+}
+
+.pw-overlay[data-overlay='shop'] {
+  background-image: var(--pw-screen-shop-url, none);
+  background-size: cover;
+  background-position: center;
+  image-rendering: pixelated;
+}
+
+.pw-overlay[data-overlay='healing'] {
+  background-image: var(--pw-screen-healing-url, none);
+  background-size: cover;
+  background-position: center;
+  image-rendering: pixelated;
+}
+
+.pw-overlay[data-overlay='credits'] {
+  background-image: var(--pw-screen-credits-url, none);
+  background-size: cover;
+  background-position: center;
+  image-rendering: pixelated;
+}
+
+.pw-overlay[data-overlay='certificate'] {
+  background-image: var(--pw-screen-certificate-url, none);
+  background-size: cover;
+  background-position: center;
+  image-rendering: pixelated;
+}
+
+.pw-overlay.pw-evolution-confirm {
+  background-image: var(--pw-screen-evolution-confirm-url, none);
+  background-size: cover;
+  background-position: center;
+  image-rendering: pixelated;
+}
+
+/* Battle command panel, dialogue box, tutorial, move learning and the
+   evolution scene are rendered inside their owning surface rather than as
+   standalone overlays. The later rules keep them on top of the T0 skin. */
+.pw-battle[data-skin='t0'] .pw-battle-controls {
+  background-image: var(--pw-screen-battle-url, none);
+  background-size: cover;
+  background-position: center;
+  image-rendering: pixelated;
+}
+
+.pw-app[data-skin='t0'] .pw-dialogue {
+  background-image: var(--pw-screen-dialogue-url, none);
+  background-size: cover;
+  background-position: center;
+  image-rendering: pixelated;
+}
+
+.pw-app[data-skin='t0'] .pw-dialogue[data-system-box='progress'],
+.pw-battle .pw-battle-learn {
+  background-image: var(--pw-screen-move-learning-url, none);
+  background-size: cover;
+  background-position: center;
+  image-rendering: pixelated;
+}
+
+.pw-tutorial {
+  background-image: var(--pw-screen-tutorial-url, none);
+  background-size: cover;
+  background-position: center;
+  image-rendering: pixelated;
+}
+
+.pw-evolution-stage {
+  background-image: var(--pw-screen-evolution-url, none);
+  background-size: cover;
+  background-position: center;
+  image-rendering: pixelated;
+}
