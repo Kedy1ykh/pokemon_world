@@ -7,6 +7,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./src/index.ts"
+    },
+    "./acceptance": {
+      "types": "./dist/acceptance/index.d.ts",
+      "import": "./src/acceptance/index.ts"
     }
   },
   "types": "./dist/index.d.ts",

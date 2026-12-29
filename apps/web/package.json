@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "vite build",
+    "build:acceptance": "vite build --mode acceptance",
     "dev": "vite",
     "smoke:slice": "playwright test --config playwright.config.ts"
   },

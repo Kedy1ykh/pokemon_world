@@ -315,9 +315,14 @@ browser (real app and IndexedDB in; the completed slice journey out).
 - Battle, progression, quest, save, world, and UI tests use deterministic RNG
   and fixtures; negative cases assert the intended code/location.
 - `apps/web` composes the real IndexedDB save service and real content in
-  `main.tsx`. There is no test-only acceptance bridge, no window debug hook,
-  and no bypass of a real acquisition/battle/save/validation step. The #95
-  production Chromium journey is the browser smoke for the gate.
+  `main.tsx`. The production build has no test-only acceptance bridge, no
+  window debug hook, and no bypass of a real
+  acquisition/battle/save/validation step. The separate acceptance mode
+  (`apps/web/dist-acceptance`) adds the bridge, deterministic session streams,
+  bootstrap loadout, and fault-injecting save port behind the
+  `@pokeworld/application/acceptance` subpath; the release scan enforces their
+  absence from production artifacts. See [acceptance.md](acceptance.md). The
+  #95 production Chromium journey is the browser smoke for the gate.
 
 ## M1 handoff to M2
 

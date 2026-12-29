@@ -1,4 +1,9 @@
-import { createReadStream, existsSync, statSync } from 'node:fs';
+import {
+  createReadStream,
+  existsSync,
+  readFileSync,
+  statSync,
+} from 'node:fs';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { createRequire } from 'node:module';
 import path from 'node:path';
@@ -192,54 +197,101 @@ function phaserCoreEntry(): Plugin {
   };
 }
 
-export default defineConfig({
-  plugins: [
-    zodJsonSchemaStubs(),
-    pokeworldContent(),
-    phaserCoreEntry(),
-    VitePWA({
-      // A waiting worker never takes over an open game mid-session; the new
-      // shell activates on the next restart. Saves and the offline pack stay
-      // untouched either way.
-      registerType: 'prompt',
-      injectRegister: 'script-defer',
-      strategies: 'injectManifest',
-      srcDir: '.',
-      filename: 'sw.js',
-      manifest: false,
-      injectManifest: {
-        globPatterns: ['**/*.{js,css,html,png,svg,ico,webmanifest,woff2,json}'],
-        minify: false,
-        rollupFormat: 'iife',
-      },
-    }),
-  ],
-  resolve: {
-    alias: phaserAliases(),
-  },
-  // Phaser's source entries, including the no-physics entry, finish with
-  // `global.Phaser = Phaser` for browser consumers. The browser build has no
-  // Node `global`, so map the unbound identifier to `globalThis`. This is
-  // scope-aware: local variables named `global` inside Phaser (for example
-  // text measurement offsets) are left untouched.
-  define: {
-    global: 'globalThis',
-    // Both shipped Phaser games configure `audio: { noAudio: true }`, and the
-    // WebGL debug bridge is never enabled in production. Phaser's build flags
-    // are `typeof` checks; leaving them undefined makes `typeof` return the
-    // truthy string "undefined", so state them explicitly the way Phaser's own
-    // production bundle does.
-    'typeof FEATURE_SOUND': 'false',
-    'typeof WEBGL_DEBUG': 'false',
-  },
-  build: {
-    target: 'es2022',
-    // Property tree-shake flags are deliberately absent. With
-    // `propertyWriteSideEffects: false`, Rolldown drops Phaser's
-    // `Geom.Triangle` and both Phaser scenes throw on construction
-    // ("Triangle is not a constructor"); `propertyReadSideEffects: false`
-    // breaks the production React boot.
-    sourcemap: false,
-    reportCompressedSize: false,
-  },
+/**
+ * The acceptance build is a separate Vite mode, never the production build.
+ * The production build statically resolves the runtime seam to the disabled
+ * module, so the bridge, deterministic seeds, and fault-injecting save port
+ * are not merely tree-shaken but never reachable from the release graph at
+ * all. The acceptance mode gets the real runtime plus the checked-in manifest.
+ */
+function acceptanceBuildPlugin(acceptance: boolean): Plugin {
+  const root = import.meta.dirname;
+  const runtimeId = path.join(root, 'src', 'acceptance', 'runtime.ts');
+  const disabledId = path.join(
+    root,
+    'src',
+    'acceptance',
+    'runtime-disabled.ts',
+  );
+  const manifestPath = path.resolve(root, '../../acceptance/manifest.json');
+  const manifestModuleId = '\0pokeworld-acceptance-manifest';
+  return {
+    name: 'pokeworld-acceptance-build',
+    enforce: 'pre',
+    resolveId(source) {
+      if (source === './acceptance/runtime') {
+        return acceptance ? runtimeId : disabledId;
+      }
+      if (source === 'virtual:pokeworld-acceptance-manifest') {
+        return manifestModuleId;
+      }
+      return null;
+    },
+    load(id) {
+      if (id !== manifestModuleId) return null;
+      const text = readFileSync(manifestPath, 'utf8');
+      // Parse now so a malformed checked-in manifest fails the acceptance
+      // build instead of shipping an unreadable virtual module.
+      JSON.parse(text);
+      return `export default ${text};`;
+    },
+  };
+}
+
+export default defineConfig(({ mode }) => {
+  const acceptance = mode === 'acceptance';
+  return {
+    plugins: [
+      acceptanceBuildPlugin(acceptance),
+      zodJsonSchemaStubs(),
+      pokeworldContent(),
+      phaserCoreEntry(),
+      VitePWA({
+        // A waiting worker never takes over an open game mid-session; the new
+        // shell activates on the next restart. Saves and the offline pack stay
+        // untouched either way.
+        registerType: 'prompt',
+        injectRegister: 'script-defer',
+        strategies: 'injectManifest',
+        srcDir: '.',
+        filename: 'sw.js',
+        manifest: false,
+        injectManifest: {
+          globPatterns: ['**/*.{js,css,html,png,svg,ico,webmanifest,woff2,json}'],
+          minify: false,
+          rollupFormat: 'iife',
+        },
+      }),
+    ],
+    resolve: {
+      alias: phaserAliases(),
+    },
+    // Phaser's source entries, including the no-physics entry, finish with
+    // `global.Phaser = Phaser` for browser consumers. The browser build has no
+    // Node `global`, so map the unbound identifier to `globalThis`. This is
+    // scope-aware: local variables named `global` inside Phaser (for example
+    // text measurement offsets) are left untouched.
+    define: {
+      global: 'globalThis',
+      __POKEWORLD_ACCEPTANCE_BUILD__: JSON.stringify(acceptance),
+      // Both shipped Phaser games configure `audio: { noAudio: true }`, and
+      // the WebGL debug bridge is never enabled in production. Phaser's build
+      // flags are `typeof` checks; leaving them undefined makes `typeof`
+      // return the truthy string "undefined", so state them explicitly the
+      // way Phaser's own production bundle does.
+      'typeof FEATURE_SOUND': 'false',
+      'typeof WEBGL_DEBUG': 'false',
+    },
+    build: {
+      outDir: acceptance ? 'dist-acceptance' : 'dist',
+      target: 'es2022',
+      // Property tree-shake flags are deliberately absent. With
+      // `propertyWriteSideEffects: false`, Rolldown drops Phaser's
+      // `Geom.Triangle` and both Phaser scenes throw on construction
+      // ("Triangle is not a constructor"); `propertyReadSideEffects: false`
+      // breaks the production React boot.
+      sourcemap: false,
+      reportCompressedSize: false,
+    },
+  };
 });

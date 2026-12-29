@@ -1,0 +1,115 @@
+# Acceptance build, bridge, and manifest (M2-23)
+
+This note describes the acceptance-only runtime boundary. The acquisition
+planner, U/S matrices, and headless/browser pilots are separate M2 tickets;
+they build on the contract recorded here.
+
+## Build separation
+
+The acceptance bridge, its deterministic seed plumbing, and the
+fault-injecting save port are never part of the production build graph.
+
+- `pnpm build:web` / `pnpm build` run the normal Vite production mode into
+  `apps/web/dist`. The Vite config resolves the composition seam
+  (`apps/web/src/acceptance/runtime.ts`) to
+  `apps/web/src/acceptance/runtime-disabled.ts`, a module whose
+  `createAcceptanceRuntime()` returns `null`. The production bundle therefore
+  contains no bridge global, no deterministic streams, and no fault-injecting
+  save port.
+- `pnpm build:acceptance` runs `vite build --mode acceptance` into
+  `apps/web/dist-acceptance`. That mode resolves the real runtime and injects
+  the checked-in `acceptance/manifest.json` through the build-time
+  `virtual:pokeworld-acceptance-manifest` module.
+- `pnpm acceptance:scan` is the release-build assertion. It scans
+  `apps/web/dist` and `.generated/static` for acceptance-only markers
+  and fails with `ACCEPTANCE-RELEASE-MARKER` if any are present. `pnpm build`
+  runs this scan after the production build, static assembly, and size checks,
+  so the offline PR gate cannot ship a bridge by accident.
+- `pnpm acceptance:verify` runs the same scan with `--expect present` against
+  `apps/web/dist-acceptance`, proving an acceptance build actually exposes the
+  bridge before a browser pilot uses it.
+
+The production Chromium smoke (`pnpm smoke:slice`) is unchanged and remains
+bridge-free: it runs against `apps/web/dist`, not the acceptance build.
+
+## Bridge surface
+
+The acceptance runtime installs one read-only global,
+`window.__POKEWORLD_ACCEPTANCE_BRIDGE__`, with this semantic surface:
+
+- `manifest` and `phase` (`bootstrap` or `completion`);
+- `seedSession(seed)` resets the deterministic starter/battle RNG stream and
+  the deterministic id stream. A fresh bridge starts from the manifest's
+  `bootstrap` lane seed, and `beginCompletion(seed?)` defaults to the
+  `completion` lane seed. Seeds are never written to a save; the save stores
+  the rolled values only;
+- `dispatch(command)` accepts a production `AppCommand`. Internal
+  orchestration commands (`internal.*`) are refused, so the bridge exposes no
+  general state setter;
+- `getState()` and `currentSnapshot()` return read-only deep copies for
+  assertions;
+- `bootstrapLoadout(request?)` applies and commits the bootstrap checkpoint;
+- `armSaveBarrier(label?)`, `waitForSaveBarrier()`, `releaseSaveBarrier()`,
+  and `setSaveWriteFailure(reason | null)` control the acceptance save port.
+
+The same headless implementation is exported from
+`@pokeworld/application/acceptance` (`createAcceptanceBridge`,
+`createAcceptanceSavePort`, `createSeededRandomSource`,
+`createDeterministicIdGenerator`, `bootstrapAccessFromWorld`, and
+`validateAcceptanceManifest`) so the headless pilot can consume the same
+contract without a browser.
+
+## Bootstrap loadout
+
+The bootstrap loadout is the sole explicit state-preparation path. It only
+accepts a save whose sole owned Pokémon is the committed starter, and it
+changes only:
+
+- the starter's level, experience, current HP, and a level-legal move set
+  derived from the current form's learnset;
+- the wallet and ordinary Bag stock;
+- the content-derived field abilities and discovered waypoints.
+
+It never changes caught/form/unique/quest/flag state, refuses per-save-limited
+items, and is unavailable after the bridge enters the completion phase. The
+resulting snapshot is validated with the production save invariants before it
+is written through the production save service. No save field is added.
+
+## Manifest
+
+`acceptance/manifest.json` is the single checked-in source for:
+
+- the four lane seeds (`bootstrap`, `completion`, `uniqueness`,
+  `save-integrity`);
+- `contentVersion`, `contentFormatVersion`, `saveSchemaVersion`, and
+  `manifestVersion`;
+- `planHash`, the canonical acquisition-plan hash. It is `null` until M2-24
+  records the plan and its hash; `validateAcceptanceManifest` accepts
+  `requirePlanHash: true` for the planner's blocking gate.
+
+The manifest is not baked into the production build. Its content version is
+pinned; a content change that changes the plan updates the manifest as a
+reviewable change. `validateAcceptanceManifest` reports
+`ACCEPTANCE-MANIFEST-SCHEMA`, `ACCEPTANCE-MANIFEST-VERSION`, and
+`ACCEPTANCE-MANIFEST-PLAN` issues.
+
+## Save fault injection
+
+`createAcceptanceSavePort(inner)` decorates the real SaveService (IndexedDB or
+fake IndexedDB) without implementing persistence itself. It can hold the next
+write at a named pre-commit barrier before the inner service sees it, and can
+fail writes with a production failure reason (`quota`, `unavailable`,
+`aborted`, `invalid`, `unknown`). The decorator is importable only from the
+acceptance module and is absent from the release build, as checked by the
+release scan.
+
+## Coverage
+
+`tests/acceptance-manifest.test.ts`, `tests/acceptance-seeds.test.ts`,
+`tests/acceptance-bootstrap.test.ts`, `tests/acceptance-save-port.test.ts`,
+`tests/acceptance-bridge.test.ts`, and `tests/acceptance-scan.test.ts` cover
+the manifest contract, deterministic seeds, bootstrap constraints, the save
+port barrier/fault behavior, the semantic-command bridge, and the release
+scan's positive and negative cases. The real production/acceptance separation
+is proved by `pnpm build` (which runs `acceptance:scan`) and
+`pnpm build:acceptance && pnpm acceptance:verify`, not by a unit fixture.

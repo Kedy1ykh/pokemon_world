@@ -24,10 +24,13 @@
     "content:fixture:build": "tsx packages/content-pipeline/src/cli.ts build-fixture",
     "content:fixture:validate": "tsx packages/content-pipeline/src/cli.ts validate-fixture",
     "build:web": "pnpm --filter @pokeworld/web build",
+    "build:acceptance": "pnpm --filter @pokeworld/web build:acceptance",
     "build:static": "tsx tools/static-site.ts build --dist apps/web/dist --content .generated/content --out .generated/static",
     "static:serve": "tsx tools/static-site.ts serve --dir .generated/static --port 4174",
-    "build": "pnpm run build:web && pnpm run content:build && pnpm run build:static && pnpm run size:check",
+    "build": "pnpm run build:web && pnpm run content:build && pnpm run build:static && pnpm run size:check && pnpm run acceptance:scan",
     "size:check": "tsx tools/size-check.ts --dist apps/web/dist --content .generated/content",
+    "acceptance:scan": "tsx tools/acceptance-scan.ts --expect absent",
+    "acceptance:verify": "tsx tools/acceptance-scan.ts --dist apps/web/dist-acceptance --expect present",
     "smoke:slice": "pnpm --filter @pokeworld/web smoke:slice"
   },
   "devDependencies": {
