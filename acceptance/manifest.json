@@ -1,0 +1,13 @@
+{
+  "manifestVersion": 1,
+  "contentVersion": "sha256-6f45ea2eea674478634a93b07e4566e0872188fdfecebfb3c104c930c77ea672",
+  "contentFormatVersion": 1,
+  "saveSchemaVersion": 2,
+  "seeds": {
+    "bootstrap": 1592590337,
+    "completion": 1592590338,
+    "uniqueness": 1592590339,
+    "save-integrity": 1592590340
+  },
+  "planHash": null
+}

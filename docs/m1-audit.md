@@ -158,6 +158,13 @@ the production build. It passes locally (~134–252 s test / ~2.2–4.2 m wall)
 with the documented system-Chrome fallback; CI installs bundled Chromium in
 setup.
 
+> M2-23 note: the M1 audit above describes the production shell at M1. M2 adds
+> a separate `--mode acceptance` build and
+> `@pokeworld/application/acceptance` subpath; the production/release graph
+> still resolves `main.tsx`'s acceptance seam to a disabled module, and
+> `pnpm acceptance:scan` enforces that no bridge or build-flag marker reaches
+> `apps/web/dist` or `.generated/static`. See [acceptance.md](acceptance.md).
+
 ## 7. UI bypass — pass
 
 The UI dispatches commands and subscribes to the application state; it does

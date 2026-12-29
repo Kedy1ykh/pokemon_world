@@ -2,6 +2,7 @@
 research/_sources/
 node_modules/
 dist/
+dist-acceptance/
 dist-types/
 dist-tools/
 .generated/

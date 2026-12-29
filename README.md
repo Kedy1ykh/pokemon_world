@@ -121,10 +121,13 @@ requires the matching Playwright Chromium browser before the smoke runs.
 | `pnpm assets:coverage` | Offline deterministic whole-corpus asset coverage report: M2-required vs M3-pending classification for every form, starter and audio slot, plus missing, placeholder and fallback findings. This is a report, not the blocking gate. |
 | `pnpm validate --content-dir <dir>` | Validates a copied or mutated content tree (with the strict gate), used by negative fixtures. |
 | `pnpm test` | Vitest suite at the pipeline, headless-rule, save-service, adapter, and UI seams. |
-| `pnpm build` | Builds the production web shell (PWA manifest and service worker), builds the production content bundle, assembles the downloadable static site, and runs the deterministic size checks. |
+| `pnpm build` | Builds the production web shell (PWA manifest and service worker), builds the production content bundle, assembles the downloadable static site, runs the deterministic size checks, and runs the acceptance release scan. |
+| `pnpm build:acceptance` | Builds the acceptance web shell into `apps/web/dist-acceptance`: the same app plus the acceptance bridge, deterministic session streams, and fault-injecting save port. Never used for release artifacts. |
 | `pnpm build:static` | Assembles the downloadable static build at `.generated/static`: the production shell plus `.generated/content` under `content/`. The output is deterministic and servable by any static file server without the dev or preview server. |
 | `pnpm static:serve` | Serves `.generated/static` on `http://127.0.0.1:4174/` with a plain Node static server, for manual offline verification. |
 | `pnpm size:check` | Deterministic budgets: app shell ≤ 600 KB gzip (614,400 bytes), boot content ≤ 1 MB gzip, each runtime map chunk ≤ 1 MB gzip, first-build audio ≤ 20 MB raw, and the Phaser no-physics guard (`SIZE-PHASER-PHYSICS`). |
+| `pnpm acceptance:scan` | Release-build assertion: scans the production shell and static build for acceptance bridge/fault-injection markers and fails if any are present. `pnpm build` runs it automatically. |
+| `pnpm acceptance:verify` | Scans `apps/web/dist-acceptance` and fails unless the acceptance bridge is present. |
 | `pnpm smoke:slice` | Production-build Chromium slice journey. It needs a prior production build and starts/cleans up its own local preview server, using the real app, IndexedDB, and content. CI installs bundled Chromium in setup; on a machine without it, the journey falls back to system Chrome (`PW_CHANNEL=chrome`). See [apps/web/e2e/README.md](apps/web/e2e/README.md). |
 | `pnpm data:fetch` | The **only** network command: downloads the locked PokeAPI/Showdown files into `.cache/upstream/` and verifies every SHA-256. |
 | `pnpm data:import` | Offline: verifies the snapshot cache against the lock and writes canonical families, crosswalks, and the rejection report. |
@@ -191,7 +194,10 @@ Dependencies point inward:
 - `@pokeworld/application` — headless orchestration: the one serializable
   application state tree, typed commands and pure handlers/selectors, the
   controller (battle entry/exit, map transitions, quests, autosave, new-game
-  handoff), catalogs, and save content facts. Environment-free.
+  handoff), catalogs, and save content facts. Environment-free. Its
+  acceptance-only bridge, bootstrap, deterministic seeds, and fault-injecting
+  save port live behind the `@pokeworld/application/acceptance` subpath and
+  are imported only by the acceptance build.
 - `@pokeworld/adapters` — environment-facing adapters: Phaser overworld/battle
   scenes, React DOM overlays, the IndexedDB save service, the audio service,
   clock/random/id sources, and input. `@pokeworld/adapters/browser` is the
@@ -203,7 +209,9 @@ Dependencies point inward:
   emission.
 - `apps/web` — the playable M1 shell. It composes the real catalogs, the real
   IndexedDB save service, and the real content bundle. There is no test-only
-  acceptance bridge or `window` debug hook.
+  acceptance bridge or `window` debug hook in the production build. The
+  separate `--mode acceptance` build adds the bridge and manifest; see
+  [docs/acceptance.md](docs/acceptance.md).
 
 `pnpm arch:check` enforces the package dependency direction, forbids
 cross-package relative imports, and rejects external imports/globals in the
@@ -223,6 +231,9 @@ headless layers.
   content-authoring hours, measurement method, first calibration checkpoint,
   and M3 re-baseline.
 - [docs/m1-audit.md](docs/m1-audit.md) — the no-slice-shortcut audit.
+- [docs/acceptance.md](docs/acceptance.md) — the M2-23 acceptance build
+  separation, bridge surface, bootstrap loadout, save-port faults, and pinned
+  acceptance manifest.
 - [docs/adr/](docs/adr/) — accepted architecture decisions (learnset
   resolution, the Phaser no-physics build, and the Phaser scene-ready guard).
 
@@ -231,8 +242,9 @@ headless layers.
 PR CI installs the pinned toolchain from the frozen lockfile and installs the
 Playwright Chromium browser in setup only. Gate steps then run with package
 fetching disabled: typecheck, architecture boundaries, the strict M1
-validation, slice coverage, the full test suite, the production build,
-deterministic size checks, and the production Chromium slice smoke. Package
+validation, slice coverage, the full test suite, the production build
+(including the acceptance release scan), deterministic size checks, and the
+production Chromium slice smoke. Package
 fetching and the browser download are the only network steps. See
 [.github/workflows/ci.yml](.github/workflows/ci.yml).
 

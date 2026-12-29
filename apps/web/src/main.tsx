@@ -32,6 +32,7 @@ import {
   loadShellContent,
   shellAudio,
 } from './audio-shell';
+import { createAcceptanceRuntime } from './acceptance/runtime';
 import './styles.css';
 
 const rootElement = document.getElementById('app');
@@ -100,9 +101,16 @@ void (async () => {
           },
         }
       : undefined;
-  const save = createIdbSaveService({
+  // The production build resolves `./acceptance/runtime` to a no-op module;
+  // only the acceptance build gets the deterministic runtime and save port.
+  const acceptanceRuntime = createAcceptanceRuntime(session.contentVersion);
+  const clock = createBrowserClock();
+  const random = acceptanceRuntime?.random ?? createBrowserRandomSource();
+  const ids = acceptanceRuntime?.ids ?? createBrowserIdGenerator();
+  const baseSave = createIdbSaveService({
     validate: (snapshot) => validateSaveSnapshot(snapshot, facts),
   });
+  const save = acceptanceRuntime?.wrapSave(baseSave) ?? baseSave;
   const offline = createOfflineContentService({
     source: session,
     contentBaseUrl: contentBase,
@@ -121,9 +129,9 @@ void (async () => {
     save,
     catalog,
     facts,
-    clock: createBrowserClock(),
-    random: createBrowserRandomSource(),
-    ids: createBrowserIdGenerator(),
+    clock,
+    random,
+    ids,
     download: downloadTextFile,
     world,
     dialogue,
@@ -134,6 +142,12 @@ void (async () => {
     gyms,
     quests,
     battleContent: () => loadBattleContent(session),
+  });
+  acceptanceRuntime?.install({
+    controller,
+    game,
+    world,
+    clock,
   });
   installWorldAudioDirector({
     store: controller.store,
