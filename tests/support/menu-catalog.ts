@@ -29,6 +29,7 @@ export const TEST_MENU_ITEM_IDS = [
   'miracle-seed',
   'fire-stone',
   'pokedex',
+  'sitrus-berry',
 ] as const;
 
 /** Display facts matching the synthetic game content used by menu tests. */
@@ -54,6 +55,10 @@ export function testMenuCatalog(): MenuCatalog {
     pokedex: item('pokedex', 'Pokédex', {
       holdable: false,
       consumable: false,
+    }),
+    'sitrus-berry': item('sitrus-berry', 'Sitrus Berry', {
+      holdable: true,
+      consumable: true,
     }),
   };
   return {

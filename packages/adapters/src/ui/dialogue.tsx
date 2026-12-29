@@ -230,7 +230,9 @@ export function DialogueBox({
         </span>
       )}
       <p className="pw-visually-hidden" aria-live="polite">
-        {fullText}
+        {view.speakerLabel === null
+          ? fullText
+          : `${view.speakerLabel}: ${fullText}`}
       </p>
       <div
         className="pw-dialogue-body"

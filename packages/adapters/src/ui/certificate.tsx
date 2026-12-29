@@ -1,4 +1,4 @@
-import type { ReactElement } from 'react';
+import { useRef, type ReactElement } from 'react';
 import {
   creditsOfferPending,
   selectCompletionView,
@@ -24,6 +24,7 @@ export function CertificateScreen({
   quests,
 }: MenuScreenProps & { readonly quests?: QuestCatalog }): ReactElement {
   const copy = UI_STRINGS.menus.certificate;
+  const creditsRef = useRef<HTMLButtonElement>(null);
   const view = selectCompletionView(state, {
     ...(pokedex === undefined ? {} : { pokedex }),
     ...(quests === undefined ? {} : { quests }),
@@ -36,6 +37,9 @@ export function CertificateScreen({
       heading={copy.heading}
       dispatch={dispatch}
       onBack={() => dispatch({ type: 'completion.leave' })}
+      initialFocus={() =>
+        state.menuReturnFocus === 'credits' ? creditsRef.current : null
+      }
     >
       <p className="pw-intro">{copy.intro}</p>
       {state.save === null ? (
@@ -61,6 +65,7 @@ export function CertificateScreen({
           )}
           <div className="pw-completion-actions">
             <button
+              ref={creditsRef}
               type="button"
               onClick={() =>
                 dispatch({ type: 'menu.openScreen', screen: 'credits' })

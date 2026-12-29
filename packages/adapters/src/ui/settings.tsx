@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactElement } from 'react';
+import { useEffect, useRef, useState, type ReactElement } from 'react';
 import { BATTLE_STYLES } from '@pokeworld/core';
 import {
   DIALOGUE_AUTO_ADVANCE,
@@ -208,6 +208,7 @@ export function SettingsScreen({
   offline,
 }: MenuScreenProps): ReactElement {
   const strings = UI_STRINGS.menus.settings;
+  const downloadRef = useRef<HTMLButtonElement>(null);
   const { audio, dialogue } = state.deviceSettings;
   const accessibility = selectAccessibilitySettings(state);
   const tutorials = selectTutorialSettings(state);
@@ -217,6 +218,11 @@ export function SettingsScreen({
       screen="settings"
       heading={strings.heading}
       dispatch={dispatch}
+      initialFocus={() =>
+        state.menuReturnFocus === 'download-all-content'
+          ? downloadRef.current
+          : null
+      }
     >
       <ControlsSection state={state} dispatch={dispatch} />
       <section
@@ -439,6 +445,7 @@ export function SettingsScreen({
         </div>
         <div className="pw-setting-row">
           <button
+            ref={downloadRef}
             type="button"
             onClick={() =>
               dispatch({

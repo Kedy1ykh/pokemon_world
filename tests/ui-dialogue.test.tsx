@@ -127,6 +127,9 @@ describe('dialogue box', () => {
     expect(visibleText.textContent).toContain(
       'Six companions answered the roll.',
     );
+    expect(
+      dialogue.querySelector('[aria-live="polite"]')?.textContent,
+    ).toContain('The Archivist');
 
     // The handoff summary keeps the six rolled candidates and Wren's rival.
     expect(
@@ -139,9 +142,11 @@ describe('dialogue box', () => {
     expect(rival.textContent).toContain("Wren's partner");
 
     // The log opens from the box and pauses the dialogue while it is open.
-    fireEvent.click(
-      within(dialogue).getByRole('button', { name: 'Message Log' }),
-    );
+    const logButton = within(dialogue).getByRole('button', {
+      name: 'Message Log',
+    });
+    logButton.focus();
+    fireEvent.click(logButton);
     const log = await screen.findByRole('dialog', { name: 'Message Log' });
     expect(within(log).getByText('The Archivist')).toBeTruthy();
     expect(
@@ -156,6 +161,7 @@ describe('dialogue box', () => {
       ).toBeNull(),
     );
     expect(dialogue.hidden).toBe(false);
+    expect(document.activeElement).toBe(logButton);
 
     // Enter advances; Esc/Back never skips a scripted beat.
     fireEvent.keyDown(document, { key: 'Enter' });

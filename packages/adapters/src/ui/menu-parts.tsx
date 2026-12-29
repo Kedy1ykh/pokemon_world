@@ -1,10 +1,50 @@
-import { useId, useState, type ReactElement } from 'react';
+import { useId, useRef, useState, type ReactElement, type ReactNode } from 'react';
 import type {
   AppCommand,
   MenuCatalog,
   MenuMonView,
 } from '@pokeworld/application';
 import { UI_STRINGS } from './strings';
+import { useFocusTrap } from './focus';
+
+/**
+ * One nested action tray inside a menu screen. It is its own focus and Escape
+ * layer: Tab stays inside the tray, Escape backs out one level to the opener,
+ * and focus returns there when the tray closes. `alertdialog` is used for
+ * confirmations; ordinary choosers are labelled groups.
+ */
+export function TrayPanel({
+  label,
+  role = 'group',
+  onClose,
+  initialFocus,
+  className,
+  children,
+}: {
+  readonly label: string;
+  readonly role?: 'group' | 'alertdialog';
+  readonly onClose: () => void;
+  readonly initialFocus?: () => HTMLElement | null;
+  readonly className?: string;
+  readonly children: ReactNode;
+}): ReactElement {
+  const containerRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(containerRef, {
+    onEscape: onClose,
+    initialFocus: () => initialFocus?.() ?? null,
+  });
+  return (
+    <div
+      ref={containerRef}
+      className={className === undefined ? 'pw-tray' : `pw-tray ${className}`}
+      role={role}
+      aria-label={label}
+      tabIndex={-1}
+    >
+      {children}
+    </div>
+  );
+}
 
 function statusLabel(view: MenuMonView): string {
   return UI_STRINGS.menus.party.statusLabels[view.status] ?? view.status;
@@ -83,6 +123,12 @@ export function MonSummary({ view }: { view: MenuMonView }): ReactElement {
         <dt>{UI_STRINGS.menus.party.experience}</dt>
         <dd>{view.experience}</dd>
       </div>
+      {view.showsRecoilCounter && (
+        <div>
+          <dt>{UI_STRINGS.menus.party.recoilDamage}</dt>
+          <dd>{view.recoilDamage}</dd>
+        </div>
+      )}
       {stats !== null && (
         <div>
           <dt>{UI_STRINGS.menus.party.stats}</dt>
@@ -127,7 +173,11 @@ export function MoveLearnPrompt({
     : strings.teachHeading(moveName);
   const hint = full ? strings.forgetHint : strings.teachHint;
   return (
-    <div className="pw-tray pw-move-learn" role="group" aria-label={heading}>
+    <TrayPanel
+      label={heading}
+      onClose={onDecline}
+      className="pw-move-learn"
+    >
       <h3>{heading}</h3>
       <p className="pw-hint">{hint}</p>
       {full ? (
@@ -151,7 +201,7 @@ export function MoveLearnPrompt({
       <button type="button" onClick={onDecline}>
         {strings.dontTeach}
       </button>
-    </div>
+    </TrayPanel>
   );
 }
 
@@ -169,16 +219,22 @@ export function ConfirmItemUse({
 }): ReactElement {
   const strings = UI_STRINGS.menus.fieldUse;
   const heading = strings.confirmHeading(itemName, targetName);
+  const cancelRef = useRef<HTMLButtonElement>(null);
   return (
-    <div className="pw-tray" role="alertdialog" aria-label={heading}>
+    <TrayPanel
+      label={heading}
+      role="alertdialog"
+      onClose={onCancel}
+      initialFocus={() => cancelRef.current}
+    >
       <h3>{heading}</h3>
       <button type="button" className="pw-primary" onClick={onConfirm}>
         {strings.confirm}
       </button>
-      <button type="button" onClick={onCancel}>
+      <button ref={cancelRef} type="button" onClick={onCancel}>
         {strings.cancel}
       </button>
-    </div>
+    </TrayPanel>
   );
 }
 
@@ -207,37 +263,45 @@ export function RenameForm({
 }): ReactElement {
   const inputId = useId();
   const hintId = useId();
+  const inputRef = useRef<HTMLInputElement>(null);
   const [name, setName] = useState(initialName);
   return (
-    <form
-      className="pw-tray pw-rename"
-      aria-label={heading}
-      onSubmit={(event) => {
-        event.preventDefault();
-        onSave(name);
-      }}
+    <TrayPanel
+      label={heading}
+      onClose={onCancel}
+      initialFocus={() => inputRef.current}
+      className="pw-rename-tray"
     >
-      <h3>{heading}</h3>
-      <label htmlFor={inputId}>{label}</label>
-      <input
-        id={inputId}
-        type="text"
-        value={name}
-        autoFocus
-        placeholder={placeholder}
-        aria-describedby={hintId}
-        onChange={(event) => setName(event.currentTarget.value)}
-      />
-      <p id={hintId} className="pw-hint">
-        {hint}
-      </p>
-      <button type="submit" className="pw-primary">
-        {saveLabel}
-      </button>
-      <button type="button" onClick={onCancel}>
-        {UI_STRINGS.cancel}
-      </button>
-    </form>
+      <form
+        className="pw-rename"
+        aria-label={heading}
+        onSubmit={(event) => {
+          event.preventDefault();
+          onSave(name);
+        }}
+      >
+        <h3>{heading}</h3>
+        <label htmlFor={inputId}>{label}</label>
+        <input
+          ref={inputRef}
+          id={inputId}
+          type="text"
+          value={name}
+          placeholder={placeholder}
+          aria-describedby={hintId}
+          onChange={(event) => setName(event.currentTarget.value)}
+        />
+        <p id={hintId} className="pw-hint">
+          {hint}
+        </p>
+        <button type="submit" className="pw-primary">
+          {saveLabel}
+        </button>
+        <button type="button" onClick={onCancel}>
+          {UI_STRINGS.cancel}
+        </button>
+      </form>
+    </TrayPanel>
   );
 }
 
@@ -255,17 +319,23 @@ export function ReleaseConfirm({
   readonly onConfirm: () => void;
   readonly onCancel: () => void;
 }): ReactElement {
+  const cancelRef = useRef<HTMLButtonElement>(null);
   return (
-    <div className="pw-tray" role="alertdialog" aria-label={heading}>
+    <TrayPanel
+      label={heading}
+      role="alertdialog"
+      onClose={onCancel}
+      initialFocus={() => cancelRef.current}
+    >
       <h3>{heading}</h3>
       <p className="pw-hint">{warning}</p>
       <button type="button" className="pw-danger" onClick={onConfirm}>
         {confirmLabel}
       </button>
-      <button type="button" autoFocus onClick={onCancel}>
+      <button ref={cancelRef} type="button" onClick={onCancel}>
         {UI_STRINGS.cancel}
       </button>
-    </div>
+    </TrayPanel>
   );
 }
 

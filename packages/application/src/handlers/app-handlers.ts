@@ -34,6 +34,7 @@ import {
   removeSavePin,
   renameInstance,
   renameStorageBox,
+  reorderMove,
   replaceInstance,
   replaceSaveBody,
   restAtHealingPoint,
@@ -1984,6 +1985,29 @@ function handleAppCommandFrom(
       if (!replaced.ok) return menuFailure(state, 'error.move-forget-failed');
       return {
         state: withMenuSnapshot(state, replaced.snapshot, 'notice.move-forgotten'),
+        effects: [],
+      };
+    }
+    case 'move.reorder': {
+      if (!menuActionGuard(state)) return IDLE(state);
+      const instance = findInstance(state.save!, command.instanceId);
+      if (instance === null) {
+        return menuFailure(state, 'error.move-reorder-failed');
+      }
+      const updated = reorderMove(
+        instance,
+        command.moveId,
+        command.toIndex,
+      );
+      if (updated === instance) {
+        return menuFailure(state, 'error.move-reorder-failed');
+      }
+      const replaced = replaceInstance(state.save!, updated);
+      if (!replaced.ok) {
+        return menuFailure(state, 'error.move-reorder-failed');
+      }
+      return {
+        state: withMenuSnapshot(state, replaced.snapshot, 'notice.move-reordered'),
         effects: [],
       };
     }

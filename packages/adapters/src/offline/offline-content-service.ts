@@ -286,7 +286,16 @@ export function createOfflineContentService(
     const finalCacheName = offlineContentCacheName(plan.contentVersion);
     const stagingName = `${OFFLINE_CONTENT_STAGING_CACHE_PREFIX}${plan.contentVersion}`;
     let committed = false;
-    await safeDeleteCache(stagingName);
+    // Keep a staging cache for this exact content version so an interrupted
+    // download can resume; only stale staging caches from other versions go.
+    for (const name of await store.keys()) {
+      if (
+        name.startsWith(OFFLINE_CONTENT_STAGING_CACHE_PREFIX) &&
+        name !== stagingName
+      ) {
+        await safeDeleteCache(name);
+      }
+    }
     try {
       const staging = await store.open(stagingName);
       for (const [index, entry] of plan.entries.entries()) {
@@ -298,25 +307,39 @@ export function createOfflineContentService(
           );
         }
         const url = contentUrl(entry.path);
-        let response: Response;
-        try {
-          response = await fetcher!(url);
-        } catch {
-          throw new OfflineContentError(
-            'fetch-failed',
-            `Could not download "${entry.path}".`,
-            entry.path,
-          );
+        let response = await staging.match(url);
+        if (response !== undefined) {
+          try {
+            await verifyEntry(
+              entry,
+              response.clone(),
+              plan.contentVersion,
+            );
+          } catch {
+            await staging.delete(url);
+            response = undefined;
+          }
         }
-        if (!response.ok) {
-          throw new OfflineContentError(
-            'fetch-failed',
-            `Could not download "${entry.path}" (${response.status}).`,
-            entry.path,
-          );
+        if (response === undefined) {
+          try {
+            response = await fetcher!(url);
+          } catch {
+            throw new OfflineContentError(
+              'fetch-failed',
+              `Could not download "${entry.path}".`,
+              entry.path,
+            );
+          }
+          if (!response.ok) {
+            throw new OfflineContentError(
+              'fetch-failed',
+              `Could not download "${entry.path}" (${response.status}).`,
+              entry.path,
+            );
+          }
+          await verifyEntry(entry, response, plan.contentVersion);
+          await staging.put(url, response);
         }
-        await verifyEntry(entry, response, plan.contentVersion);
-        await staging.put(url, response);
         options.onProgress?.({
           completed: index + 1,
           total: plan.entries.length,
@@ -368,7 +391,6 @@ export function createOfflineContentService(
       return status();
     } catch (error) {
       if (!committed) {
-        await safeDeleteCache(stagingName);
         await safeDeleteCache(finalCacheName);
       }
       if (error instanceof OfflineContentError) throw error;

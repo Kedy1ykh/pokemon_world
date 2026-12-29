@@ -1,7 +1,7 @@
 import type { AppState } from '@pokeworld/application';
 import type { SaveSlotSummary } from '@pokeworld/core';
 import type { StarterCatalog } from '@pokeworld/application';
-import type { ReactElement } from 'react';
+import { useEffect, useState, type ReactElement } from 'react';
 import {
   completionMarkLabel,
   formatPlaytime,
@@ -79,6 +79,25 @@ export function SlotSummaryDetails({
 
 /** A small status line used where a write may still be saving or failed. */
 export function SaveStatusLine({ state }: { state: AppState }): ReactElement | null {
+  const [savedVisible, setSavedVisible] = useState(
+    state.saveStatus === 'saved',
+  );
+  useEffect(() => {
+    if (state.saveStatus !== 'saved') {
+      setSavedVisible(false);
+      return undefined;
+    }
+    setSavedVisible(true);
+    const timer = setTimeout(() => setSavedVisible(false), 2000);
+    return () => clearTimeout(timer);
+  }, [state.saveStatus]);
+  if (state.saveStatus === 'failed') {
+    return (
+      <p className="pw-save-status" role="status">
+        {UI_STRINGS.world.saveFailed}
+      </p>
+    );
+  }
   if (state.saveStatus === 'saving' || state.busy) {
     return (
       <p className="pw-save-status" role="status">
@@ -86,7 +105,7 @@ export function SaveStatusLine({ state }: { state: AppState }): ReactElement | n
       </p>
     );
   }
-  if (state.saveStatus === 'saved') {
+  if (state.saveStatus === 'saved' && savedVisible) {
     return (
       <p className="pw-save-status" role="status">
         {UI_STRINGS.saved}

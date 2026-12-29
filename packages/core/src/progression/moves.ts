@@ -224,6 +224,32 @@ export function forgetMove(
 }
 
 /**
+ * The Party summary's move-order action: moves one known move to another
+ * slot while keeping each move's current PP. Unknown moves and out-of-range
+ * targets leave the instance untouched.
+ */
+export function reorderMove(
+  instance: PokemonInstance,
+  moveId: string,
+  toIndex: number,
+): PokemonInstance {
+  const fromIndex = instance.moves.findIndex((slot) => slot.moveId === moveId);
+  if (
+    fromIndex < 0 ||
+    toIndex < 0 ||
+    toIndex >= instance.moves.length ||
+    toIndex === fromIndex
+  ) {
+    return instance;
+  }
+  const moves = [...instance.moves];
+  const [slot] = moves.splice(fromIndex, 1);
+  if (slot === undefined) return instance;
+  moves.splice(toIndex, 0, slot);
+  return { ...instance, moves };
+}
+
+/**
  * Moves the current form's canonical learnset keeps available from the Move
  * Reminder: every move with a non-machine method, in learnset order. A
  * declined level-up move therefore needs no save field to stay available.

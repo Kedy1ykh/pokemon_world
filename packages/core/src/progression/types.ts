@@ -5,6 +5,7 @@ import type {
   FormKind,
 } from '../content/records/forms';
 import type { LearnsetEntry } from '../content/records/learnsets';
+import type { MoveCategory } from '../content/records/moves';
 import type { GenderRatio, GrowthRate } from '../content/records/species';
 import type { TypeId } from '../content/records/base-tables';
 import type { BattleRules, Nature } from '../content/records/base-tables';
@@ -66,6 +67,10 @@ export interface ProgressionMoveFacts {
   readonly id: string;
   readonly name: string;
   readonly type: TypeId;
+  /** Present for production content; absent in minimal synthetic fixtures. */
+  readonly category?: MoveCategory;
+  readonly basePower?: number | null;
+  readonly accuracy?: number | null;
   readonly pp: number;
 }
 

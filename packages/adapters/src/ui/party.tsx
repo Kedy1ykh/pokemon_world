@@ -1,4 +1,4 @@
-import { useState, type ReactElement } from 'react';
+import { useRef, useState, type ReactElement } from 'react';
 import {
   selectBagView,
   selectMoveLearnTargets,
@@ -12,6 +12,7 @@ import {
   MonRenameTray,
   MonSummary,
   MoveLearnPrompt,
+  TrayPanel,
 } from './menu-parts';
 import { UI_STRINGS, messageText } from './strings';
 import type { MenuScreenProps } from './types';
@@ -62,6 +63,7 @@ function PartyMon({
   readonly count: number;
 }): ReactElement {
   const strings = UI_STRINGS.menus.party;
+  const forgetCancelRef = useRef<HTMLButtonElement>(null);
   const mine = tray !== null && tray.instanceId === view.instanceId ? tray : null;
   const fieldStrings = UI_STRINGS.menus.fieldUse;
   const bagView = selectBagView(state, menu);
@@ -99,6 +101,14 @@ function PartyMon({
     mine !== null && mine.kind === 'learn'
       ? game?.progression.moves[mine.moveId]?.name ?? mine.moveId
       : '';
+  const moveMove = (moveId: string, toIndex: number): void => {
+    dispatch({
+      type: 'move.reorder',
+      instanceId: view.instanceId,
+      moveId,
+      toIndex,
+    });
+  };
   return (
     <li className="pw-mon" data-instance-id={view.instanceId}>
       <h2>
@@ -111,11 +121,29 @@ function PartyMon({
         <p className="pw-hint">{strings.noMoves}</p>
       ) : (
         <ul className="pw-moves">
-          {view.moves.map((move) => (
+          {view.moves.map((move, moveIndex) => (
             <li key={move.moveId}>
               <span>
                 {move.name} — {strings.pp(move.currentPp, move.pp)}
               </span>{' '}
+              {moveIndex > 0 && (
+                <button
+                  type="button"
+                  aria-label={strings.moveOrderUp(move.name)}
+                  onClick={() => moveMove(move.moveId, moveIndex - 1)}
+                >
+                  {strings.moveUp}
+                </button>
+              )}
+              {moveIndex < view.moves.length - 1 && (
+                <button
+                  type="button"
+                  aria-label={strings.moveOrderDown(move.name)}
+                  onClick={() => moveMove(move.moveId, moveIndex + 1)}
+                >
+                  {strings.moveDown}
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() =>
@@ -251,7 +279,10 @@ function PartyMon({
         )}
       </div>
       {mine !== null && mine.kind === 'use' && (
-        <div className="pw-tray" aria-label={strings.useTrayHeading(view.name)}>
+        <TrayPanel
+          label={strings.useTrayHeading(view.name)}
+          onClose={() => setTray(null)}
+        >
           <h3>{strings.useTrayHeading(view.name)}</h3>
           {trayItems.length === 0 ? (
             <p className="pw-hint">{strings.noUsableItems}</p>
@@ -268,6 +299,11 @@ function PartyMon({
                             <button
                               type="button"
                               disabled={move.currentPp >= move.pp}
+                              aria-describedby={
+                                move.currentPp >= move.pp
+                                  ? `pw-party-use-${view.instanceId}-${item.itemId}-${move.moveId}-reason`
+                                  : undefined
+                              }
                               onClick={() =>
                                 dispatch({
                                   type: 'item.use',
@@ -279,6 +315,14 @@ function PartyMon({
                             >
                               {strings.useOnMove(move.name)}
                             </button>
+                            {move.currentPp >= move.pp && (
+                              <p
+                                id={`pw-party-use-${view.instanceId}-${item.itemId}-${move.moveId}-reason`}
+                                className="pw-hint"
+                              >
+                                {strings.movePpFull}
+                              </p>
+                            )}
                           </li>
                         ))}
                       </ul>
@@ -360,7 +404,7 @@ function PartyMon({
           <button type="button" onClick={() => setTray(null)}>
             {strings.closeTray}
           </button>
-        </div>
+        </TrayPanel>
       )}
       {mine !== null &&
         mine.kind === 'confirm' &&
@@ -402,7 +446,10 @@ function PartyMon({
           />
         )}
       {mine !== null && mine.kind === 'give' && (
-        <div className="pw-tray" aria-label={strings.giveTrayHeading(view.name)}>
+        <TrayPanel
+          label={strings.giveTrayHeading(view.name)}
+          onClose={() => setTray(null)}
+        >
           <h3>{strings.giveTrayHeading(view.name)}</h3>
           {giveItems.length === 0 ? (
             <p className="pw-hint">{strings.noHoldableItems}</p>
@@ -429,12 +476,12 @@ function PartyMon({
           <button type="button" onClick={() => setTray(null)}>
             {strings.closeTray}
           </button>
-        </div>
+        </TrayPanel>
       )}
       {mine !== null && mine.kind === 'form' && (
-        <div
-          className="pw-tray"
-          aria-label={strings.changeFormTrayHeading(view.name)}
+        <TrayPanel
+          label={strings.changeFormTrayHeading(view.name)}
+          onClose={() => setTray(null)}
         >
           <h3>{strings.changeFormTrayHeading(view.name)}</h3>
           <ul>
@@ -460,10 +507,15 @@ function PartyMon({
           <button type="button" onClick={() => setTray(null)}>
             {strings.closeTray}
           </button>
-        </div>
+        </TrayPanel>
       )}
       {mine !== null && mine.kind === 'forget' && forgetting !== null && (
-        <div className="pw-tray" role="alertdialog" aria-label={strings.forgetHeading(view.name, forgetting.name)}>
+        <TrayPanel
+          label={strings.forgetHeading(view.name, forgetting.name)}
+          role="alertdialog"
+          onClose={() => setTray(null)}
+          initialFocus={() => forgetCancelRef.current}
+        >
           <h3>{strings.forgetHeading(view.name, forgetting.name)}</h3>
           <button
             type="button"
@@ -479,10 +531,14 @@ function PartyMon({
           >
             {strings.forgetConfirm}
           </button>
-          <button type="button" onClick={() => setTray(null)}>
+          <button
+            ref={forgetCancelRef}
+            type="button"
+            onClick={() => setTray(null)}
+          >
             {strings.cancel}
           </button>
-        </div>
+        </TrayPanel>
       )}
       {mine !== null && mine.kind === 'rename' && (
         <MonRenameTray

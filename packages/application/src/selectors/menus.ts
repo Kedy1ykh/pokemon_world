@@ -11,6 +11,7 @@ import {
   type BagPocketId,
   type GameContent,
   type InstanceStats,
+  type MoveCategory,
   type PokemonInstance,
   type PokemonStatus,
 } from '@pokeworld/core';
@@ -187,6 +188,10 @@ export interface MenuMonView {
   readonly status: PokemonStatus;
   readonly friendship: number;
   readonly experience: number;
+  /** Accumulated recoil damage for a species with a recoil evolution rule. */
+  readonly recoilDamage: number;
+  /** True when the species or current form has a recoil evolution condition. */
+  readonly showsRecoilCounter: boolean;
   readonly moves: readonly MenuMoveView[];
   readonly stats: InstanceStats['stats'] | null;
   readonly spriteUrl: string | null;
@@ -221,6 +226,12 @@ function monView(
       : [...ownedItemIds, instance.heldItemId];
   const form = content.forms[instance.formKey];
   const species = content.species[instance.speciesId];
+  const showsRecoilCounter = content.evolutionOutcomes.some(
+    (outcome) =>
+      (outcome.sourceFormKey === instance.formKey ||
+        outcome.sourceFormKey === instance.speciesId) &&
+      outcome.conditions.some((condition) => condition.kind === 'recoil-damage'),
+  );
   let stats: InstanceStats['stats'] | null = null;
   let maxHp: number | null = null;
   if (form !== undefined) {
@@ -257,6 +268,8 @@ function monView(
     status: instance.status,
     friendship: instance.friendship,
     experience: instance.experience,
+    recoilDamage: instance.evolutionCounters.recoilDamage,
+    showsRecoilCounter,
     moves: instance.moves.map((slot) => {
       const move = content.moves[slot.moveId];
       return {
@@ -327,6 +340,7 @@ export type BagCategoryId =
   | 'balls'
   | 'items'
   | 'tms'
+  | 'berries'
   | 'key-items';
 
 /** Why an item action is unavailable; the UI maps it to catalog text. */
@@ -375,6 +389,7 @@ function classifyItem(
 ): BagCategoryId {
   const info = menu?.items[itemId];
   if (info?.ball === true) return 'balls';
+  if (itemId.endsWith('-berry')) return 'berries';
   if (info?.holdable === true) return 'items';
   if (info?.tm === true || itemId.startsWith('tm-')) return 'tms';
   if (fieldItemEffect(itemId)?.kind === 'evolution') return 'items';
@@ -457,6 +472,7 @@ export function selectBagView(
     balls: [],
     items: [],
     tms: [],
+    berries: [],
     'key-items': [],
   };
   for (const stack of state.save.bag.items) {
@@ -481,6 +497,7 @@ export function selectBagView(
       { id: 'balls', items: byCategory.balls },
       { id: 'items', items: byCategory.items },
       { id: 'tms', items: byCategory.tms },
+      { id: 'berries', items: byCategory.berries },
       { id: 'key-items', items: byCategory['key-items'] },
     ],
     tmsHidden: false,
@@ -539,6 +556,10 @@ export interface MoveReminderMoveView {
   readonly moveId: string;
   readonly name: string;
   readonly type: string;
+  readonly category: MoveCategory | null;
+  readonly basePower: number | null;
+  readonly accuracy: number | null;
+  readonly pp: number;
   readonly known: boolean;
 }
 
@@ -560,6 +581,10 @@ export function selectMoveReminderMoves(
         moveId,
         name: move.name,
         type: move.type,
+        category: move.category ?? null,
+        basePower: move.basePower ?? null,
+        accuracy: move.accuracy ?? null,
+        pp: move.pp,
         known: instance.moves.some((slot) => slot.moveId === moveId),
       },
     ];
@@ -667,10 +692,22 @@ export interface SaveScreenView {
   readonly canRetry: boolean;
   readonly canExport: boolean;
   readonly canExit: boolean;
+  readonly exportReason: MenuBlockReason | null;
+  readonly exitReason: MenuBlockReason | null;
 }
 
 export function selectSaveScreen(state: AppState): SaveScreenView {
   const availability = selectSaveAvailability(state);
+  const exportReason: MenuBlockReason | null = state.busy
+    ? 'busy'
+    : state.activeSlotId === null
+      ? 'no-save'
+      : null;
+  const exitReason: MenuBlockReason | null = state.busy
+    ? 'busy'
+    : state.activeSlotId === null
+      ? 'no-save'
+      : (state.blockers[0] ?? null);
   return {
     available: availability.available,
     reason: availability.reason,
@@ -678,11 +715,10 @@ export function selectSaveScreen(state: AppState): SaveScreenView {
       !state.busy &&
       state.pendingWrite !== null &&
       state.pendingWrite.purpose === 'save',
-    canExport: !state.busy && state.activeSlotId !== null,
-    canExit:
-      !state.busy &&
-      state.activeSlotId !== null &&
-      state.blockers.length === 0,
+    canExport: exportReason === null,
+    canExit: exitReason === null,
+    exportReason,
+    exitReason,
   };
 }
 

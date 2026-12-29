@@ -4,7 +4,7 @@ import {
   selectSaveScreen,
 } from '@pokeworld/application';
 import { MenuFrame } from './menu-frame';
-import { slotNumber } from './format';
+import { formatSavedAt, slotNumber } from './format';
 import { UI_STRINGS, menuReasonText } from './strings';
 import type { MenuScreenProps } from './types';
 
@@ -31,6 +31,11 @@ export function SaveScreen({
           ? strings.noSave
           : strings.slot(slotNumber(state.activeSlotId))}
       </p>
+      {state.save !== null && (
+        <p className="pw-hint">
+          {UI_STRINGS.saveList.lastSaved}: {formatSavedAt(state.save.lastSavedAt)}
+        </p>
+      )}
       {(state.busy || state.saveStatus === 'saving') && (
         <p role="status">{strings.statusSaving}</p>
       )}
@@ -71,6 +76,7 @@ export function SaveScreen({
         <button
           type="button"
           disabled={!view.canExport}
+          aria-describedby={view.canExport ? undefined : 'pw-export-reason'}
           onClick={() => {
             if (state.activeSlotId === null) return;
             dispatch({ type: 'slot.exportRequest', slotId: state.activeSlotId });
@@ -78,16 +84,27 @@ export function SaveScreen({
         >
           {strings.export}
         </button>
+        {!view.canExport && (
+          <p id="pw-export-reason" className="pw-hint">
+            {menuReasonText(view.exportReason ?? 'busy')}
+          </p>
+        )}
         <button
           ref={exitRef}
           type="button"
           disabled={!view.canExit}
+          aria-describedby={view.canExit ? undefined : 'pw-exit-reason'}
           onClick={() =>
             dispatch({ type: 'menu.openScreen', screen: 'exit-to-title' })
           }
         >
           {strings.exit}
         </button>
+        {!view.canExit && (
+          <p id="pw-exit-reason" className="pw-hint">
+            {menuReasonText(view.exitReason ?? 'busy')}
+          </p>
+        )}
       </div>
     </MenuFrame>
   );

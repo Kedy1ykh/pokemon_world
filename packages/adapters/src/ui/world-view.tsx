@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactElement } from 'react';
+import { useEffect, useRef, useState, type ReactElement } from 'react';
 import {
   ariaKeyShortcut,
   controlKeyLabel,
@@ -17,7 +17,7 @@ import type { OverworldSceneState } from '../scenes/overworld-scene';
 import { bindOverworldKeyboard } from '../input/keyboard';
 import { onPhaserScene, type PhaserSceneHost } from './phaser-scene';
 import { SaveStatusLine } from './parts';
-import { UI_STRINGS } from './strings';
+import { UI_STRINGS, menuReasonText } from './strings';
 import { TutorialCallout } from './tutorial';
 
 export interface OverworldViewProps {
@@ -76,6 +76,18 @@ export function OverworldView({
   const bindingsRef = useRef(state.deviceSettings.controls);
   const active = state.phase === 'overworld';
   const presentation = selectWorldPresentation(state, world);
+  const zoneKey =
+    presentation === null ? null : presentation.zoneId;
+  const [bannerKey, setBannerKey] = useState<string | null>(null);
+  useEffect(() => {
+    if (zoneKey === null) return undefined;
+    setBannerKey(zoneKey);
+    const timer = setTimeout(
+      () => setBannerKey((current) => (current === zoneKey ? null : current)),
+      2500,
+    );
+    return () => clearTimeout(timer);
+  }, [zoneKey]);
   const nextState = sceneStateFor(state, presentation, world);
   sceneStateRef.current = nextState;
   bikeDashRef.current =
@@ -83,6 +95,7 @@ export function OverworldView({
   bindingsRef.current = state.deviceSettings.controls;
   enabledRef.current = selectOverworldFreeControl(state);
   const controls = state.deviceSettings.controls;
+  const pauseAvailability = selectPauseAvailability(state);
   const interactKey =
     controlKeyLabel(controls.interact.primary) ?? UI_STRINGS.unboundKey;
   const menuKey =
@@ -166,7 +179,12 @@ export function OverworldView({
           <div className="pw-world-actions">
             <button
               type="button"
-              disabled={!selectPauseAvailability(state).available}
+              disabled={!pauseAvailability.available}
+              aria-describedby={
+                pauseAvailability.available
+                  ? undefined
+                  : 'pw-world-pause-reason'
+              }
               aria-keyshortcuts={menuShortcuts}
               onClick={() => dispatch({ type: 'menu.open' })}
             >
@@ -176,6 +194,12 @@ export function OverworldView({
                 ({UI_STRINGS.world.menuHint(menuKey)})
               </span>
             </button>
+            {!pauseAvailability.available &&
+              pauseAvailability.reason !== null && (
+                <p id="pw-world-pause-reason" className="pw-hint">
+                  {menuReasonText(pauseAvailability.reason)}
+                </p>
+              )}
           </div>
           {presentation.prompt !== null && (
             <p className="pw-world-prompt" role="status">
@@ -183,6 +207,14 @@ export function OverworldView({
                 interactKey,
                 presentation.prompt,
               )}
+            </p>
+          )}
+          {bannerKey === zoneKey && presentation !== null && (
+            <p className="pw-zone-banner" role="status" aria-live="polite">
+              <strong>{presentation.zoneName}</strong>
+              {presentation.levelBand === null
+                ? null
+                : `  Lv ${presentation.levelBand.min}–${presentation.levelBand.max}`}
             </p>
           )}
           <TutorialCallout

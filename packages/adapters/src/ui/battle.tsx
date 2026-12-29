@@ -707,7 +707,11 @@ function BattleSession({
       dispatch({ type: 'battle.shift', accept: false });
       return;
     }
-    if (beat !== null || showMoveLearn) return;
+    if (showMoveLearn) {
+      dispatch({ type: 'battle.resolveMoveLearn', action: 'decline' });
+      return;
+    }
+    if (beat !== null) return;
     if (showReplacement) return;
     if (mode !== 'commands') {
       setMode('commands');
@@ -962,6 +966,7 @@ function BattleSession({
       role="dialog"
       aria-modal="true"
       aria-label={UI_STRINGS.battle.label}
+      aria-hidden={paused ? true : undefined}
       tabIndex={-1}
       data-battle-kind={battle.kind}
       data-battle-phase={battle.state.phase}
@@ -1111,8 +1116,12 @@ function BattleSession({
                 : lastMessage}
             </p>
             {showShake && (
-              <div className="pw-battle-shake" aria-hidden="true">
-                <span className="pw-battle-pips" data-shakes={shakes}>
+              <div className="pw-battle-shake">
+                <span
+                  className="pw-battle-pips"
+                  aria-hidden="true"
+                  data-shakes={shakes}
+                >
                   {[1, 2, 3].map((pip) => (
                     <span
                       key={pip}
@@ -1121,11 +1130,15 @@ function BattleSession({
                     />
                   ))}
                 </span>
-                {settings.reducedMotion && (
-                  <span className="pw-battle-shake-text">
-                    {UI_STRINGS.battle.shakes(shakes)}
-                  </span>
-                )}
+                <span
+                  className={
+                    settings.reducedMotion
+                      ? 'pw-battle-shake-text'
+                      : 'pw-visually-hidden'
+                  }
+                >
+                  {UI_STRINGS.battle.shakes(shakes)}
+                </span>
               </div>
             )}
             <div className="pw-battle-message-footer">
@@ -1288,6 +1301,9 @@ function BattleSession({
                           type="button"
                           data-battle-move={slot.moveId}
                           disabled={disabled}
+                          aria-describedby={
+                            disabled ? 'pw-battle-no-pp' : undefined
+                          }
                           title={disabled ? UI_STRINGS.battle.noPp : undefined}
                           onClick={() => {
                             dispatch({ type: 'battle.useMove', moveId: slot.moveId });
@@ -1321,6 +1337,11 @@ function BattleSession({
                       );
                     })}
                   </div>
+                  {player.moves.some((slot) => slot.pp <= 0) && (
+                    <p id="pw-battle-no-pp" className="pw-hint">
+                      {UI_STRINGS.battle.noPp}
+                    </p>
+                  )}
                   <button
                     type="button"
                     className="pw-battle-back"

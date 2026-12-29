@@ -33,6 +33,7 @@ export {
   moveDisplayName,
   moveReminderMoveIds,
   movesAtLevel,
+  reorderMove,
   resolveMoveLearn,
   type MoveLearnAction,
   type MoveLearnFailure,

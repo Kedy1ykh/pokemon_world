@@ -81,6 +81,9 @@ const MOVES: readonly ProgressionMoveFacts[] = TEST_MOVE_IDS.map((id) => ({
     .map((part) => `${part[0]!.toUpperCase()}${part.slice(1)}`)
     .join(' '),
   type: 'normal',
+  category: 'physical',
+  basePower: 40,
+  accuracy: 100,
   pp: GAME_MOVE_PP[id]!,
 }));
 
