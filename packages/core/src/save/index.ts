@@ -130,6 +130,7 @@ export {
   createSaveRawExport,
   isSaveSlotIdValue,
   parseSaveExport,
+  saveExportFilename,
   saveExportEnvelopeSchema,
   saveRawExportSchema,
   serializeSaveFile,

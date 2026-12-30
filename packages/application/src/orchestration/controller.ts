@@ -18,6 +18,7 @@ import {
   createStarterPendingSnapshot,
   rollRivalStarter,
   rollStarterCandidates,
+  saveExportFilename,
   serializeSaveFile,
   SAVE_SLOT_IDS,
   touchSaveSnapshot,
@@ -741,12 +742,6 @@ export function createAppController(
     }
   }
 
-  function payloadFilename(slotId: SaveSlotId, raw: boolean): string {
-    return raw
-      ? `pokeworld-save-${slotId}-raw.json`
-      : `pokeworld-save-${slotId}.json`;
-  }
-
   async function refreshSlots(): Promise<void> {
     try {
       const slots = await save.listSlots();
@@ -992,7 +987,7 @@ export function createAppController(
         throw new Error('No download sink is configured.');
       }
       options.download({
-        filename: payloadFilename(slotId, isRaw),
+        filename: saveExportFilename(slotId, isRaw),
         text: serializeSaveFile(file),
       });
       dispatch({ type: 'internal.exportSucceeded', raw: isRaw });

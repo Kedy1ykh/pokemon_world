@@ -51,6 +51,10 @@ The acceptance runtime installs one read-only global,
 - `bootstrapLoadout(request?)` applies and commits the bootstrap checkpoint;
 - `armSaveBarrier(label?)`, `waitForSaveBarrier()`, `releaseSaveBarrier()`,
   and `setSaveWriteFailure(reason | null)` control the acceptance save port.
+- `exportSaveFile(slotId, { raw? })` and `importSaveFile(slotId, text)` are
+  the S11/S16 save-transfer hooks. They serialize a production export (or
+  raw recovery data) and validate, migrate, and import a save file through
+  the production save service.
 
 The same headless implementation is exported from
 `@pokeworld/application/acceptance` (`createAcceptanceBridge`,
@@ -133,6 +137,38 @@ every pending row's mechanics with content fixtures (including the production
 `pokemon.release` path, forms, evolution chains, and quests), and generates
 legal operation sequences with fast-check.
 
+## Save-integrity matrix
+
+`deriveSaveIntegrityMatrix(content, scope)` in
+`packages/core/src/acceptance/save-integrity-matrix.ts` derives the S1–S16
+matrix from the save content facts, save-schema version, migration steps,
+immutable fixture versions, and accepted autosave triggers, using the same
+content-derived slice scope as the acquisition plan. Each row reports its
+layers, pass criteria, and executable subcases; each subcase reports its
+applicable subject ids and, when the current scope cannot run it, the exact
+`pendingContentIds`. A row remains green while at least one subcase applies
+and is `pending-content` only when none can run.
+
+The derivation marks all 16 rows green on the M2 slice: every row has at least
+one applicable subcase. Two content-dependent subcases are `pending-content`:
+S13's completion autosave needs the 953 species outside the slice scope, and
+S15's derived battle-form state needs the 19 battle forms outside the slice
+form scope. The full save-integrity matrix stays at M3.
+M2 content has no removed or renamed IDs, so S8 exercises additions and the
+refusal of removed/renamed species; the alias-migration exception does not
+arise.
+`tests/save-integrity-matrix.test.tsx` executes every applicable subcase
+across fake IndexedDB, the acceptance fault-injecting port, the autosave
+scheduler and controller, and the narrow recovery/save UI checks, and covers
+both pending subcases' mechanics with fixtures.
+
+The S11 save-transfer hooks are also exposed on the acceptance bridge as
+`exportSaveFile` and `importSaveFile` (listed in
+`SAVE_INTEGRITY_BROWSER_HOOKS`). They delegate to the production save service;
+the headless matrix test exercises them against two fake-IndexedDB origins, and
+the Chromium/Firefox pilot executes the real S11 cross-browser transfer in
+M2-28.
+
 ## Coverage
 
 `tests/acceptance-manifest.test.ts`, `tests/acceptance-seeds.test.ts`,
@@ -141,7 +177,9 @@ legal operation sequences with fast-check.
 the manifest contract, deterministic seeds, bootstrap constraints, the save
 port barrier/fault behavior, the semantic-command bridge, and the release
 scan's positive and negative cases. `tests/unique-slot-matrix.test.ts` covers
-the U1–U21 matrix and pending-content derivation. The real
+the U1–U21 matrix and pending-content derivation, and
+`tests/save-integrity-matrix.test.tsx` covers the S1–S16 matrix, its
+pending-content derivation, and the S11 transfer hooks. The real
 production/acceptance separation is proved by `pnpm build` (which runs
 `acceptance:scan`) and
 `pnpm build:acceptance && pnpm acceptance:verify`, not by a unit fixture.

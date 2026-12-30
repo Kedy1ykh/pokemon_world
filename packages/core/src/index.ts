@@ -39,6 +39,21 @@ export {
   type UniqueSlotMatrixScope,
   type UniqueSlotMatrixSpecies,
 } from './acceptance/unique-slot-matrix';
+export {
+  SAVE_INTEGRITY_BROWSER_HOOKS,
+  SAVE_INTEGRITY_MATRIX_ROW_IDS,
+  deriveSaveIntegrityMatrix,
+  type SaveIntegrityBrowserHook,
+  type SaveIntegrityMatrixContent,
+  type SaveIntegrityMatrixLayer,
+  type SaveIntegrityMatrixMigration,
+  type SaveIntegrityMatrixReport,
+  type SaveIntegrityMatrixRow,
+  type SaveIntegrityMatrixRowId,
+  type SaveIntegrityMatrixRowStatus,
+  type SaveIntegrityMatrixScope,
+  type SaveIntegrityMatrixSubcase,
+} from './acceptance/save-integrity-matrix';
 export * from './assets';
 export * from './battle';
 export {
