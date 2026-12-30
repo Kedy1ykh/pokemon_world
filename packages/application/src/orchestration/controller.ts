@@ -50,6 +50,7 @@ import {
 import {
   createAutosaveScheduler,
   type AutosaveScheduler,
+  type AutosaveSchedulerOptions,
   type AutosaveTrigger,
 } from '../autosave';
 import type { AudioService } from '../audio';
@@ -129,6 +130,8 @@ export interface AutosaveOptions {
   readonly debounceMs?: number;
   readonly setTimer?: (callback: () => void, ms: number) => unknown;
   readonly clearTimer?: (handle: unknown) => void;
+  /** Observer for settled autosave writes; the controller still owns the write. */
+  readonly onSettled?: AutosaveSchedulerOptions['onSettled'];
 }
 
 export interface CreateAppControllerOptions {

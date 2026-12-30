@@ -32,6 +32,7 @@
     "size:check": "tsx tools/size-check.ts --dist apps/web/dist --content .generated/content",
     "acceptance:scan": "tsx tools/acceptance-scan.ts --expect absent",
     "acceptance:verify": "tsx tools/acceptance-scan.ts --dist apps/web/dist-acceptance --expect present",
+    "acceptance:headless": "tsx tools/acceptance-headless.ts",
     "smoke:slice": "pnpm --filter @pokeworld/web smoke:slice"
   },
   "devDependencies": {
