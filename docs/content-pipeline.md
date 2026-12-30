@@ -1,9 +1,12 @@
-# Content pipeline (M0 foundation and M1 Hearthplain slice)
+# Content pipeline (M0 foundation, M1 Hearthplain slice, and M2 systems complete)
 
 This note records the production content pipeline: pinned PokeAPI and Pokémon
 Showdown snapshots become the generated content that later families build on,
 and M1 adds the authored Hearthplain slice content, derived slice coverage, and
-the strict M1 gate. It is an implementation note, not a new design decision.
+the strict M1 gate. M2 adds full-roster handler/asset coverage, the
+312-starter placeholder derivation, the checked-in acceptance plan, and the
+cumulative M2 gate that `pnpm validate` now defaults to. It is an
+implementation note, not a new design decision.
 
 M0-02 admitted the base tables: the 18 types, the 18×18 type chart, the 25 natures, and the battle-rules input facts. M0-03 adds the 778 in-scope moves and the shared handler contract. M0-04 adds the 295 in-scope abilities with a handler id or an explicit inert-in-singles marker. M0-05 adds the 1,025 species and their default forms. M0-06 admits the 118 alternate forms and their design rules, bringing forms to 1,143. M0-07 resolves one learnset per admitted form, keyed by learnset id, with event rows stripped. M0-08 adds the 600 items and their item economy. M0-09 adds the 15 encounter zones, 487 wild entries, 833 zone appearances, and 8 Glasshouse exhibits. M0-10 adds the 522 offline evolution outcomes. M0-11 adds the 312-species starter pool, the named per-save limits, the unique/variant facts, and the save-facing record shapes. M0-12 adds the versioned quest/dialogue schema and its 16 `QST-*` codes with no corpus. M0-13 fixes the boot/lazy bundle partition. M0-14 completes the validation gate, the negative suite, offline CI, and this documentation.
 
@@ -11,6 +14,15 @@ M1 adds the slice root configuration (`design/slice.json`), the authored
 Hearthplain map, quest/dialogue, shop, field-task, and asset/audio content,
 derived slice coverage, and the strict `pnpm validate` gate. It does not
 change the M0 counts or the canonical content IDs.
+
+M2 adds no world content: the authored Hearthplain slice remains the only
+world content. It adds no zones, sub-areas, maps, wild entries, quests, side
+content, trainers, or gyms. The M2 changes are systems and contract coverage on
+the M0/M1 content spine: the full in-scope handler and asset coverage, the
+full-pool starter selection, the checked-in slice acquisition plan and
+acceptance manifest, save schema v2 (per-save pins) in core, and the 27-screen
+interface/offline/acceptance work described in
+[architecture.md](architecture.md).
 
 ## Layers and merge order
 
@@ -344,11 +356,12 @@ family — and reports:
   declared `M2`, undeclared, implemented, unimplemented, and non-slice `M1`;
 - `pendingRoots`: configured root IDs with no authored record yet.
 
-The `pnpm validate` script passes `--m1-gate`, so the package command always
-runs the blocking M1 gate; `validate:m1-gate` is its explicit alias. The
-lower-level CLI `validate` command remains available as a non-blocking report
-for authoring (and for the two-mode negative tests); `pnpm slice:coverage` is
-the report-only command.
+The default `pnpm validate` script passes `--m2-gate`, so the package command
+runs the cumulative M2 gate; `validate:m2-gate` is its explicit alias. The
+`validate:m1-gate` script passes `--m1-gate` and stays pinned to the M1
+configuration. The lower-level CLI `validate` command without a gate flag
+remains available as a non-blocking report for authoring (and for the two-mode
+negative tests); `pnpm slice:coverage` is the report-only command.
 
 The M1 starter configuration is pinned in `design/m1-gate.json` (the
 27-species subset). Slice coverage reads that pin rather than the mutable
@@ -456,8 +469,9 @@ full in-scope handler completeness (`M2-HANDLER-UNDECLARED` and
 full-pool selection requirement (`M2-STARTER-SELECTION`), and reports the same
 full-roster counts in its production report, including the same
 `handlerCoverage` object shown by `pnpm coverage:handlers`. `--m1-gate` and `--m2-gate` are
-mutually exclusive (`GATE-MODE-CONFLICT`). The default `pnpm validate` remains
-on the M1 gate until M2-29.
+mutually exclusive (`GATE-MODE-CONFLICT`). This is the default `pnpm validate`
+gate; `validate:m2-gate` remains its explicit alias, and `validate:m1-gate`
+keeps the pinned M1 contract green.
 
 `tests/roster-behavior-table.test.ts` is the deterministic behavior-test table:
 it runs every declarative-effect move through the headless battle engine,
@@ -506,8 +520,8 @@ The plan hash is `sha256` over the canonical plan. `pnpm validate:m2-gate`
 derives the plan, fails with `ACQUISITION-PLAN-*` when no valid plan exists,
 and checks that `acceptance/manifest.json` records the same plan and hash. The
 manifest carries the plan itself so the headless and browser pilots consume
-the validated plan directly. The default `pnpm validate` and the M1 gate also
-report plan failures, but only the M2 gate checks the checked-in acceptance
+the validated plan directly. The M1 gate also reports plan failures, but only
+the M2 gate (now the default `pnpm validate`) checks the checked-in acceptance
 manifest. The full 1,025-species / 99-flag / 94-quest plan remains the M3
 scope; M2 derives the slice plan.
 
@@ -823,10 +837,11 @@ content records, budgets, references, and the derived journal, not taste.
 - `@pokeworld/core` may import only `zod`; `@pokeworld/application` may import only the core. Neither may use DOM, IndexedDB, Node built-ins, or network globals. `pnpm arch:check` enforces this, together with the inward package dependency matrix.
 - Adapters and the content pipeline are the only layers that touch environment I/O. The web shell is the only Vite entry.
 - `pnpm validate`, `pnpm slice:coverage`, `pnpm assets:coverage`, `pnpm test`, `pnpm typecheck`, `pnpm build`, and `pnpm size:check` never fetch upstream content.
-- PR CI performs the frozen install and Playwright Chromium download in setup only. Gate steps run with package fetching disabled: typecheck, architecture check, the strict M1 validation, slice coverage, tests, production build, deterministic size checks, and the production Chromium slice smoke (#95) against the built app with real IndexedDB and content. The smoke self-serves `vite preview` on 127.0.0.1:4173, requires the prior build, and has no separate CI server step; CI uses bundled Chromium, while a local machine without it falls back to system Chrome (documented in `apps/web/e2e/README.md`).
+- PR CI performs the frozen install and Playwright Chromium download in setup only. Gate steps run with package fetching disabled: typecheck, architecture check, the cumulative M2 validation (`pnpm validate`), the pinned M1 validation (`pnpm validate:m1-gate`), slice coverage, tests, production build, deterministic size checks, and the production Chromium slice smoke (#95) against the built app with real IndexedDB and content. The smoke self-serves `vite preview` on 127.0.0.1:4173, requires the prior build, and has no separate CI server step; CI uses bundled Chromium, while a local machine without it falls back to system Chrome (documented in `apps/web/e2e/README.md`). The PR gate stays offline and does not run the acceptance lanes.
+- Nightly CI (`.github/workflows/nightly.yml`) runs the headless acceptance pilot, then the Chromium browser lane, then the Firefox browser lane. The browser jobs install Playwright Chromium and Firefox in setup, upload the evidence as artifacts, and run each lane once with no automatic retry; the Firefox job downloads the Chromium final save for the S11 cross-browser import.
 - Accepted deterministic budgets: production app shell ≤ 600 KB gzip (614,400 bytes), boot content ≤ 1 MB gzip, each runtime map chunk ≤ 1 MB gzip, and the first-build audio package ≤ 20 MB raw; the Phaser no-physics guard must also pass. `pnpm size:check` reports all checks against `.generated/content` in one stable JSON report.
 
-## M1 to M2 handoff
+## M1 to M2 handoff (historical)
 
 1. **Done (#126):** `design/starters.json` `selection` is `all`; the 312 pool
    records and IDs are unchanged and `design/m1-gate.json` keeps the M1
@@ -842,6 +857,46 @@ content records, budgets, references, and the derived journal, not taste.
    content, not a migration, unless an ID is removed or renamed.
 5. M2 adds the remaining interface/accessibility work and acceptance matrices
    on the same command-driven state tree. See [architecture.md](architecture.md).
+
+## M2 to M3 handoff
+
+1. **Content boundary.** M2 added no world content. The M0 data spine keeps the
+   15 zones, 487 wild entries, 833 appearances, 8 Glasshouse exhibits, and
+   1,143 forms; the authored world content remains the Hearthplain slice
+   (9 maps, 2 quests, 1 shop, 1 field task, 35 slice wild entries). M3 authors
+   the remaining zones, sub-areas, maps, quests, side content, trainers, and
+   gyms through the same canonical → override → design families, map
+   compiler, quest corpus, and asset/audio manifests. No new content family or
+   second content source is needed.
+2. **Slice roots.** `design/slice.json` keeps the M1 root list. M3 adds new
+   slice roots only when they are part of the configured scope; the M2 gate
+   keeps failing on `SLICE-ROOT-PENDING` for any configured root without an
+   authored record.
+3. **Handlers and quests.** Handler milestone declarations stay historical
+   metadata; the M2 gate enforces declaration and implementation completeness,
+   not staging labels. M3 adds the 93 Legendary/Mythical quest handlers on the
+   code-owned handler contract and adds their quest content; the generic quest
+   condition/effect/reward/flag vocabulary is complete.
+4. **State and save.** The canonical save is schema v2 with per-save pins and
+   the pure v1→v2 migration. Keep the stable IDs; later milestones add content,
+   not a migration, unless an ID is removed or renamed. No slice-only save
+   field or content shortcut exists to unwind.
+5. **Assets.** `design/starters.json` stays on the full 312-species pool, and
+   `design/m1-gate.json` keeps the 27-species M1 pin. Starter placeholders are
+   derived from the fixed pool and M3 replaces them slot by slot; the
+   whole-corpus `pnpm assets:coverage` report lists the M3 remainder and
+   continues to fail only on M2-required gaps. Slice forms remain excluded
+   from placeholder fallback, so a missing final slice slot still fails.
+6. **Acceptance.** The planner and matrices are parameterized by content scope.
+   M3 extends the target set to the full 1,025 species / 99 flags / 94 quests
+   and updates `acceptance/manifest.json` (plan, hash, and content version) as
+   a reviewable change; the checked-in manifest is already the single plan
+   source shared by validation and both pilots.
+7. **Gates and CI.** `pnpm validate` is the cumulative M2 gate;
+   `pnpm validate:m1-gate` stays pinned; the PR gate stays offline and the
+   nightly workflow runs headless then Chromium then Firefox acceptance with
+   evidence artifacts and no automatic retry. M3/M4 remain separate milestone
+   records and are not authorized by M2.
 
 ## Adding a later family
 

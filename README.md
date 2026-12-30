@@ -4,17 +4,22 @@ PokéWorld is a fan-made, offline-capable Pokémon game project. The repository
 contains the blueprint/research notes and the completed **M0 Foundation** data
 spine (1,025 species, 1,143 forms, 778 moves, 295 abilities, 600 items,
 522 evolution outcomes, the 15-zone encounter data, the 312-species starter
-pool, and the offline content pipeline) plus the completed **M1 Hearthplain
-vertical slice**: the first production-playable game on that spine.
+pool, and the offline content pipeline), the completed **M1 Hearthplain
+vertical slice**: the first production-playable game on that spine, and the
+completed **M2 Systems complete** milestone: the full ruleset, interface,
+offline delivery, and acceptance program on the same slice content.
 
 The slice uses the same canonical → override → design content layers, the same
 stable IDs, the same code-owned handler contract, and the same full save schema
 as later milestones. Slice scope is configuration and authored content, never
 a second content source or a slice-only save format. See
-[docs/m1-gate.md](docs/m1-gate.md) for the current gate status and
-[docs/m1-audit.md](docs/m1-audit.md) for the no-slice-shortcut audit.
+[docs/m2-gate.md](docs/m2-gate.md) for the current gate status and
+[docs/m2-audit.md](docs/m2-audit.md) for the no-slice-shortcut/no-M3-content
+audit; the M1 gate record remains in [docs/m1-gate.md](docs/m1-gate.md).
+M2 is complete; M3 and M4 remain separate, unauthorized milestone records.
 
-At the final M1 content state, `pnpm slice:coverage` reports zero pending
+The Hearthplain slice content is unchanged from the final M1 state:
+`pnpm slice:coverage` reports zero pending
 roots: two quests (Orris and Diancie), nine map sources, the 35 Hearthplain
 wild entries, the pinned 27-species M1 starter subset (the live selection is
 the full 312-species pool), 41 slice items, and 231 slice-reachable handlers
@@ -37,7 +42,9 @@ manifest and generated credits (see
 [`content/assets/licenses/README.md`](content/assets/licenses/README.md)).
 The first-build audio technical verification record is
 [`docs/audio-verification.md`](docs/audio-verification.md).
-The code/content gate and the production Chromium smoke are green. The runtime
+The M2 gate, the production Chromium smoke, the headless acceptance pilot, and
+the Chromium + Firefox offline browser pilot are green on the slice content.
+The runtime
 uses battle/dex, back and animated front sprites (the animated fronts are
 normalized to 96x96 canvases), the habitat/zone-selected #29 backdrop, the
 per-screen T0 interface art, ball and badge art, the T0
@@ -45,10 +52,10 @@ environment tileset/props/buildings, the T0 player/NPC and T2 PMD overworld
 art, the T0 item-icon sheet and the OFL font, and five clean T0 runtime
 components derived from the chrome/battle-UI design (the original labelled
 atlases remain reference art). T1 shiny slots ship as validated fallback
-assets, but M1 has no shiny source and does not select them. The
+assets, but M2 has no shiny source and does not select them. The
 authoring-velocity checkpoint (#87) is recorded in
-[docs/m1-authoring-velocity.md](docs/m1-authoring-velocity.md), and the M1 gate
-is complete.
+[docs/m1-authoring-velocity.md](docs/m1-authoring-velocity.md); the M1 and M2
+gates are complete.
 
 ## The slice at a glance
 
@@ -56,30 +63,39 @@ is complete.
   with six distinct rolled candidates from the full fixed 312-species starter
   pool; rolled ability, nature, and gender; starter
   selection with evolution preview; Archivist handoff; the rival's separately
-  rolled starter; the full save snapshot schema with active plus three recovery
-  snapshots, checksum, export/import, recovery, and migrations.
+  rolled starter; the full save snapshot schema **v2** with up to ten per-save
+  map pins, a pure v1→v2 migration, active plus three recovery snapshots,
+  checksum, export/import, and recovery.
 - **Hearthplain.** Four sub-areas (Starter Town, Millrace Run, Quarry Stair,
   Old Barrow), three visible lairs with only Quarry Stair's Heart-Cut entered,
   the 35 Hearthplain primary wild entries as visible spawns, service interiors,
   waypoints/fog/fast travel, the Hearthmark field-healing point, healing, and
   the T1 Starter Town shop.
 - **Loop.** A visible wild encounter → complete single battle → capture →
-  level-up → at least one evolution, with the Gen IX slice-reachable battle
-  rules and handlers, seeded transcripts, AI tiers, the 23-ball catch family,
-  and the accepted battle presentation.
+  level-up → at least one evolution, with the full Generation IX single-battle
+  ruleset and all 961 in-scope handlers (428 move, 281 ability, 252 item:
+  204 held + 23 balls + 25 battle-use), all 522 evolutions, 99 variant-flag /
+  19 battle / 4 per-save-alternative forms, seeded transcripts, AI tiers, and
+  the accepted battle presentation.
 - **Slice proofs.** Orris's two-beat seed-crate Request; Marlow's Normal gym;
   Diancie's four-beat mythical quest with the unique-slot invariant and
   retryable retreat; the Millrace Run bike/dash field task; the journal and the
   last-100 message log.
-- **Presentation and audio.** The slice-minimum DOM screens over one Phaser
-  canvas, dialogue boxes, a derived journal, the asset manifest with fallback
-  chains and generated credits, and the first-build audio playback contract
-  (five loops, victory and acquisition stingers, 16 signature one-shots, two
-  ambience beds, and slice cries with fallback).
-- **Out of M1.** The full Gen IX ruleset and all handlers, the full 312-species
-  starter selection, the full screen/accessibility/remapping set, the other
-  zones and quests, Wren's rival battles, the main quest, PWA/offline download,
-  and the full art/audio corpora remain M2/M3/M4 scope.
+- **Presentation and audio.** All 27 screens and overlays over one Phaser
+  canvas, the full Settings sections (Controls, Audio, Accessibility, Battle,
+  Offline), keyboard/mouse remapping, text scaling/speed/auto-advance, reduced
+  motion, stronger hints, tutorial callouts, DOM screen-reader semantics, the
+  follower, the full Pokédex, credits/certificate, Download All Content, the
+  installable PWA and downloadable static build. The asset manifest has
+  fallback chains, generated credits, and whole-corpus coverage; the
+  first-build audio playback contract remains (five loops, victory and
+  acquisition stingers, 16 signature one-shots, two ambience beds, and cries
+  with fallback).
+- **Out of M2.** The other zones and quests, Wren's rival battles, the main
+  quest, the 93 Legendary/Mythical quest handlers, the first-hour tutorial
+  prompt content, completion/credits content, the full 1,025-species /
+  99-flag / 94-quest acceptance plan and matrices, the full art/audio/icon
+  corpora, and M4's release packaging and measurements remain M3/M4 scope.
 
 ## Toolchain
 
@@ -113,16 +129,16 @@ requires the matching Playwright Chromium browser before the smoke runs.
 |---|---|
 | `pnpm typecheck` | Strict TypeScript project-reference build across all layers. |
 | `pnpm arch:check` | Automated inward-dependency and headless-environment check. |
-| `pnpm validate` | Offline blocking gate: validates the full production content and the complete **M1 slice contract**. It enables the M1 gate mode (`--m1-gate`). |
-| `pnpm validate:m1-gate` | The explicit strict-gate alias for the same contract. |
-| `pnpm validate:m2-gate` | Offline cumulative **M2** gate report: retained slice-root checks, full-pool starter selection, the complete 961-handler in-scope contract, and the content-derived slice acquisition plan checked against the recorded plan in `acceptance/manifest.json`. It is not the default gate until M2-29. |
+| `pnpm validate` | Offline blocking **cumulative M2 gate** (the default): retained M0/M1 contracts and slice roots, full-pool starter selection, the complete 961-handler in-scope contract, the full-roster form/evolution rules, and the content-derived slice acquisition plan checked against the recorded plan in `acceptance/manifest.json`. |
+| `pnpm validate:m1-gate` | The pinned **M1 gate**, kept on the checked-in 27-species M1 configuration and the original M1 handler-staging rule. |
+| `pnpm validate:m2-gate` | The explicit alias of the default cumulative M2 gate. |
 | `pnpm acquisition:plan` | Offline deterministic report of the slice single-save acquisition plan and its canonical hash. This is a report; the validation gates enforce the plan. |
 | `pnpm acceptance:headless` | Runs the slice bootstrap→completion plan on one save through the real headless application, domain, and save code, executes the headless-layer matrix checks, and writes the evidence report and bootstrap/final save artifacts under `.generated/acceptance/headless/`. Fails on any failed, skipped, timed-out, or invalid run; 20-minute budget. |
 | `pnpm acceptance:browser` | Runs the Chromium and Firefox offline browser lanes against the acceptance build (`--project chromium`, `firefox`, `webkit`, or `all`; WebKit is informational). Each lane starts from a clean profile, completes the real Download All Content action, disables the network, runs the slice plan and browser matrix checks through the real app/IndexedDB/service worker, and forces page reloads and browser-context restarts. The Chromium export and Firefox import prove S11 cross-browser transfer, and every lane writes reports plus save/failure artifacts under `.generated/acceptance/browser/`. Fails on any failed, skipped, timed-out, or invalid gating run; 30-minute target per gating lane and no automatic retry. |
 | `pnpm slice:coverage` | Offline deterministic report of the derived slice coverage, pending roots, and handler staging/implementation status. The M1 starter selection comes from the checked-in `design/m1-gate.json` pin. This is a report, not the blocking gate. |
 | `pnpm coverage:handlers` | Offline deterministic report of the full in-scope handler set (moves, abilities, held items, balls, battle-use items), declarations, implementations, gaps, and the 350-move / 14-ability declarative/inert behavior table. This is a report, not the blocking gate. |
 | `pnpm assets:coverage` | Offline deterministic whole-corpus asset coverage report: M2-required vs M3-pending classification for every form, starter and audio slot, plus missing, placeholder and fallback findings. This is a report, not the blocking gate. |
-| `pnpm validate --content-dir <dir>` | Validates a copied or mutated content tree (with the strict gate), used by negative fixtures. |
+| `pnpm validate --content-dir <dir>` | Validates a copied or mutated content tree with the cumulative M2 gate, used by negative fixtures. |
 | `pnpm test` | Vitest suite at the pipeline, headless-rule, save-service, adapter, and UI seams. |
 | `pnpm build` | Builds the production web shell (PWA manifest and service worker), builds the production content bundle, assembles the downloadable static site, runs the deterministic size checks, and runs the acceptance release scan. |
 | `pnpm build:acceptance` | Builds the acceptance web shell into `apps/web/dist-acceptance`: the same app plus the acceptance bridge, deterministic session streams, and fault-injecting save port. Never used for release artifacts. |
@@ -192,7 +208,8 @@ Dependencies point inward:
 - `@pokeworld/core` — headless domain: content records and the code-owned
   handler registry, the battle engine, capture, EXP/level-up/move learning,
   evolution, encounters, shop/economy, quests/dialogue, the world and
-  map/save/asset schemas and pure rules, and the M1 canonical save snapshot.
+  map/save/asset schemas and pure rules, the canonical save snapshot (schema
+  v2), and the acquisition-plan and acceptance-matrix derivations.
   It may import only `zod`; it has no Phaser, DOM, IndexedDB, Node, or network
   access.
 - `@pokeworld/application` — headless orchestration: the one serializable
@@ -211,7 +228,7 @@ Dependencies point inward:
   lock verification, canonical import, overrides, design merge, maps, quests,
   assets/audio manifests, slice-coverage derivation, validation, and bundle
   emission.
-- `apps/web` — the playable M1 shell. It composes the real catalogs, the real
+- `apps/web` — the playable M2 shell. It composes the real catalogs, the real
   IndexedDB save service, and the real content bundle. There is no test-only
   acceptance bridge or `window` debug hook in the production build. The
   separate `--mode acceptance` build adds the bridge and manifest; see
@@ -224,17 +241,21 @@ headless layers.
 ## Save, content, and gate references
 
 - [docs/architecture.md](docs/architecture.md) — package/state architecture, the
-  canonical save schema and recovery model, the handler-milestone rule, test
-  seams, and the M2 handoff.
+  canonical save schema and recovery model, the M2 handler/interface/offline
+  contracts, test seams, and the M3 handoff.
 - [docs/content-pipeline.md](docs/content-pipeline.md) — layers, production
   layout, maps, the quest corpus, asset/audio manifests, derived slice coverage,
   and stable validation codes.
 - [docs/m1-gate.md](docs/m1-gate.md) — the M1 gate commands, CI steps, the #45
   §2 exit-criteria assessment, and the prerequisite status.
+- [docs/m2-gate.md](docs/m2-gate.md) — the M2 gate commands, the full M2
+  acceptance verification, the M2 effort record, and the M3 handoff.
 - [docs/m1-authoring-velocity.md](docs/m1-authoring-velocity.md) — the M1
   content-authoring hours, measurement method, first calibration checkpoint,
   and M3 re-baseline.
 - [docs/m1-audit.md](docs/m1-audit.md) — the no-slice-shortcut audit.
+- [docs/m2-audit.md](docs/m2-audit.md) — the M2 no-slice-shortcut and
+  no-M3-content audit.
 - [docs/acceptance.md](docs/acceptance.md) — the M2-23 acceptance build
   separation, bridge surface, bootstrap loadout, save-port faults, and pinned
   acceptance manifest.
@@ -243,16 +264,24 @@ headless layers.
 
 ## CI
 
-PR CI installs the pinned toolchain from the frozen lockfile and installs the
-Playwright Chromium browser in setup only. Gate steps then run with package
-fetching disabled: typecheck, architecture boundaries, the strict M1
-validation, slice coverage, the full test suite, the production build
-(including the acceptance release scan), deterministic size checks, and the
-production Chromium slice smoke. Package
-fetching and the browser download are the only network steps. See
-[.github/workflows/ci.yml](.github/workflows/ci.yml).
+PR CI (`.github/workflows/ci.yml`) installs the pinned toolchain from the
+frozen lockfile and installs the Playwright Chromium browser in setup only.
+Gate steps then run with package fetching disabled: typecheck, architecture
+boundaries, the cumulative M2 validation (`pnpm validate`), the pinned M1
+validation (`pnpm validate:m1-gate`), slice coverage, the full test suite, the
+production build (including the static build, size checks, and acceptance
+release scan), deterministic size checks, and the production Chromium slice
+smoke. Package fetching and the browser download are the only network steps;
+the PR gate does not run the acceptance lanes.
 
-The accepted M1 exit criteria and their current assessment are recorded in
+Nightly CI (`.github/workflows/nightly.yml`) runs the three acceptance layers
+in order: the headless pilot (`pnpm acceptance:headless`), then the Chromium
+browser lane, then the Firefox browser lane. The browser jobs install
+Playwright Chromium and Firefox separately in setup, upload their evidence as
+artifacts, and run each lane exactly once with no automatic retry; the Firefox
+lane downloads the Chromium final save for the S11 cross-browser import.
+Both gates are recorded in [docs/m2-gate.md](docs/m2-gate.md).
+
+The accepted M1 exit criteria and their assessment remain in
 [docs/m1-gate.md](docs/m1-gate.md); the authoring-velocity checkpoint (#87) is
-recorded in [docs/m1-authoring-velocity.md](docs/m1-authoring-velocity.md), and
-the M1 gate is complete.
+recorded in [docs/m1-authoring-velocity.md](docs/m1-authoring-velocity.md).

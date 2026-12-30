@@ -254,3 +254,8 @@ no-slice-shortcut audit. The #95 production Chromium smoke is present and
 wired into the gate. The authoring-velocity checkpoint (#87) is recorded and
 all M1 exit criteria pass; the M1 gate is complete (see
 [m1-gate.md](m1-gate.md)).
+
+> M2-29 note: the M2 no-slice-shortcut and no-M3-content audit is
+> [m2-audit.md](m2-audit.md); the current gate record and M3 handoff are
+> [m2-gate.md](m2-gate.md). The M1 gate remains available as
+> `pnpm validate:m1-gate`.

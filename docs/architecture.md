@@ -1,10 +1,12 @@
-# Architecture (M0 spine and M1 Hearthplain slice)
+# Architecture (M0 spine, M1 Hearthplain slice, and M2 systems complete)
 
-This note records the implemented architecture for the M1 slice on the M0
-spine. It complements [content-pipeline.md](content-pipeline.md) (authoring and
-validation) and [m1-gate.md](m1-gate.md) (gate and exit criteria). The accepted
-design authorities remain #23 (stack, architecture, budgets), #25 (save
-lifecycle), #42 (quests/dialogue), #44 (evolution/level-up) and #48 (M1 spec).
+This note records the implemented architecture through M2 on the M0 spine. It
+complements [content-pipeline.md](content-pipeline.md) (authoring and
+validation), [m2-gate.md](m2-gate.md) (M2 gate and acceptance verification), and
+[m1-gate.md](m1-gate.md) (the retained M1 gate). The accepted design
+authorities remain #23 (stack, architecture, budgets), #25 (save lifecycle),
+#42 (quests/dialogue), #44 (evolution/level-up), #48 (M1 spec), and #49 (M2
+spec).
 
 ## Packages and dependency direction
 
@@ -18,12 +20,12 @@ lifecycle), #42 (quests/dialogue), #44 (evolution/level-up) and #48 (M1 spec).
   -> @pokeworld/core
 ```
 
-| Package | M1 responsibility |
+| Package | M2 responsibility |
 |---|---|
-| `@pokeworld/core` | Headless content schemas/handler contracts, battle engine and slice handlers, progression, quests/dialogue, encounters, economy, world and map rules, the full save schema/validators, and asset/manifest types. Imports only `zod`; no Phaser, DOM, IndexedDB, Node, or network. |
-| `@pokeworld/application` | One serializable `AppState`, typed commands, pure handlers/selectors, the app controller and command effects, autosave, new-game/starter orchestration, catalogs, and save content facts. No environment I/O. |
-| `@pokeworld/adapters` | Phaser overworld and battle scenes, React DOM overlays, the IndexedDB save service, the audio service/backend, input bindings, and browser clock/random/id sources. |
-| `@pokeworld/content-pipeline` | Canonical import, overrides, design merge, maps, quests, assets/audio manifests, slice-coverage derivation, validation, and deterministic bundle emission. |
+| `@pokeworld/core` | Headless content schemas/handler contracts, the full Generation IX battle engine and all 961 handlers, progression, quests/dialogue, encounters, economy, world and map rules, the save v2 schema/validators and v1→v2 migration, the acquisition planner, U1–U21/S1–S16 matrix derivations, and asset/manifest types. Imports only `zod`; no Phaser, DOM, IndexedDB, Node, or network. |
+| `@pokeworld/application` | One serializable `AppState`, typed commands, pure handlers/selectors, the app controller and command effects, autosave, new-game/starter orchestration, catalogs, save content facts, the full screen/settings/remapping/accessibility state, and save pins. No environment I/O. Its acceptance-only bridge, bootstrap loadout, deterministic seeds, and fault-injecting save port live behind `@pokeworld/application/acceptance`. |
+| `@pokeworld/adapters` | Phaser overworld and battle scenes, the follower, React DOM overlays for the 27 screens, the IndexedDB save service, the audio service/backend, input bindings, the PWA/service-worker offline content service, and browser clock/random/id sources. |
+| `@pokeworld/content-pipeline` | Canonical import, overrides, design merge, maps, quests, assets/audio manifests, the 312-starter placeholder derivation, slice-coverage and full handler/asset coverage, validation gates, and deterministic bundle emission. |
 | `apps/web` | The playable shell: loads the built content manifest, composes the real catalogs, IndexedDB save service, audio, and UI, and renders the game. |
 
 `pnpm arch:check` enforces the inward dependency matrix, forbids cross-package
@@ -66,8 +68,9 @@ wild appearances, the effective starter selection (slice coverage reads the
 checked-in M1 pin), learnsets, abilities, forms, evolution outcomes gated by
 obtainable items/conditions, slice item roots, and the 23-ball catch family.
 It reports every reachable move, ability, and item handler. `pnpm validate`
-runs the same derivation in **M1 gate mode**
-(`--m1-gate`) and fails on:
+defaults to the cumulative M2 gate; `pnpm validate:m1-gate` runs the pinned M1
+gate and the same derivation in **M1 gate mode** (`--m1-gate`), which fails
+on:
 
 - `SLICE-ROOT-PENDING` — a configured root has no authored record;
 - `SLICE-HANDLER-MILESTONE` — a slice-reachable handler is declared `M2`;
@@ -106,7 +109,8 @@ switch; the handler tests require every counted handler to supply at least
 one runtime behavior (a hook or the ball-modifier hook), so a hollow stub
 cannot pass the gate.
 
-The cumulative M2 gate (`--m2-gate`) derives the full in-scope handler set
+The cumulative M2 gate (`--m2-gate`, the `pnpm validate` default) derives the
+full in-scope handler set
 from content — bespoke move handlers, handler-bearing abilities, held-item
 handlers, ball handlers, and design-declared `battleUse` items — and requires
 every id to be declared and implemented (`M2-HANDLER-UNDECLARED`,
@@ -116,7 +120,7 @@ completeness, requires the full-pool starter selection
 moves and inert-in-singles abilities are explicit non-handler rows in the
 derived behavior table. `pnpm coverage:handlers` reports the same scope,
 declarations, implementations, gaps, and behavior table without blocking;
-`pnpm validate` stays on the M1 gate until M2-29.
+the M1 gate remains available, pinned to the checked-in M1 configuration.
 
 ## Save schema and recovery model
 
@@ -251,6 +255,54 @@ The full contract is covered by `tests/save-*.test.ts`, `tests/autosave.test.ts`
   The shell resolves Phaser's supported core entry plus the factories the
   two scenes use, keeping the no-physics build and the same guard.
 
+## Interface and accessibility (M2)
+
+- **27 screens/overlays.** `APP_SCREENS` holds the accepted set: title,
+  save-list, name-entry, starter-select, handoff, intro, recovery, import,
+  confirm-overwrite, confirm-delete, overworld, pause, pokedex, party, bag,
+  storage, save-menu, exit-to-title, settings, download-all-content, map,
+  journal, message-log, shop, healing, credits, and certificate. The
+  transient battle, dialogue, tutorial, evolution-confirm, move-learning, and
+  evolution surfaces are owned by the same command-driven state tree. The
+  screen-art key set (`UI_SCREEN_ART_KEYS`) also has 27 entries covering the
+  rendered surfaces, and the asset manifest requires every `ui:screen-*`
+  backdrop. The M2 pass extended the 21 slice-minimum screens in place and
+  added intro, Pokédex, download-all-content, credits, certificate, and
+  tutorial callouts; there is no second UI path and no screen beyond this
+  set.
+- **Settings.** Device-level and available from title and pause, never in
+  battle or cutscene. Controls (primary/alternate remapping, conflict
+  detection, reset-to-defaults, fixed browser/DOM aliases), Audio
+  (Music/SFX/Cries sliders with 70/80/70 defaults and master mute),
+  Accessibility (text scale 100/125/150/200%, text speed
+  Slow/Normal/Fast/Instant, auto-advance Off/Slow/Normal/Fast, reduced motion
+  off by default, tutorial prompts/reset, stronger hints), Battle (Shift/Set
+  style), and Offline. Device settings are stored outside the save and never
+  migrate it.
+- **Tutorial callouts.** The closed moment/surface contract and callout UI are
+  complete; individual dismissal, global skip at New Game and in Settings, and
+  reset are device-level and add no save field. M2 ships no production prompt
+  definitions; the first-hour prompt families are M3 content, and tests use a
+  test-only fixture catalog.
+- **Accessibility.** Every DOM surface exposes semantic names/roles/state and
+  live announcements; core flows are keyboard-only with visible focus, no
+  traps, no pointer-only action, and focus return; 200% text/zoom keeps
+  essential controls unclipped; text/icon/shape cues accompany color; prompt
+  action labels reflect the current primary binding; battle/dialogue/status
+  text equivalents exist. The Phaser canvas overworld is explicitly not fully
+  playable nonvisually, as accepted in #26.
+- **Party, Storage, Bag, Map, Journal, Shop, and battle.** Party and Storage
+  expose the full M2 actions (summary, reorder, forget, use item,
+  give/take held item, rename, release, level-100 `Evolve`; box
+  deposit/withdraw/move/search/rename/release); Bag covers
+  medicine/balls/items/TMs/berries/key items with reuse, current-form TM
+  legality, and the same filtered view in battle; the Map adds the ten-pin
+  per-save overlay and accessible pin list; Journal and the last-100 message
+  log are the derived projections; the Shop supports Buy/Sell with the full
+  tier structure, 50% sell, and non-sellable key/unique items. Battle stays
+  the single 2×2 command/move view with Bag/Party targeting, Shift prompt,
+  and no pause/save in battle.
+
 ## Offline, PWA, and delivery (M2-19)
 
 - **Installable PWA.** `apps/web/public/manifest.webmanifest` carries the app
@@ -303,15 +355,20 @@ The full contract is covered by `tests/save-*.test.ts`, `tests/autosave.test.ts`
 
 ## Test seams and proofs
 
-M1 tests at the seams named in #48: the content pipeline (authored inputs in;
-validated chunks/manifests/reports out), the headless rules (serializable state
-plus commands in; deterministic results out), the save service (snapshot plus
-storage port in; atomic snapshots/recovery/export out), and the production-built
-browser (real app and IndexedDB in; the completed slice journey out).
+M1 and M2 tests sit at the seams named in #48 and #49: the content pipeline
+(authored inputs in; validated chunks/manifests/reports out), the headless
+rules (serializable state plus commands in; deterministic results out), the
+save service (snapshot plus storage port in; atomic snapshots/recovery/export
+out), the production-built browser (real app and IndexedDB in; the completed
+slice journey out), and the acceptance build (the bridge and fault-injecting
+save port in; slice plan and matrix evidence out).
 
 - `tests/slice-coverage.test.ts`, `tests/validation-gate.test.ts`,
   `tests/map-content.test.ts`, `tests/asset-manifest.test.ts`, and
   `tests/quest-content.test.ts` cover the pipeline and its negative cases.
+- `tests/m2-final-gate.test.ts` verifies the default M2 gate, the pinned M1
+  gate, the 27 screens/save v2/matrix contracts, and the acceptance plan
+  record; the per-area tests are listed in [m2-gate.md](m2-gate.md).
 - Battle, progression, quest, save, world, and UI tests use deterministic RNG
   and fixtures; negative cases assert the intended code/location.
 - `apps/web` composes the real IndexedDB save service and real content in
@@ -329,7 +386,7 @@ browser (real app and IndexedDB in; the completed slice journey out).
   [acceptance.md](acceptance.md). The
   #95 production Chromium journey is the browser smoke for the gate.
 
-## M1 handoff to M2
+## M1 handoff to M2 (historical)
 
 M1 leaves the following contracts in place so M2/M3 add content and rules
 without a slice migration or rewrite:
@@ -364,3 +421,48 @@ without a slice migration or rewrite:
 The art pack (#85), first-build audio pack (#86), and authoring-velocity
 log (#87) are M1 prerequisites, not M2 work; their status is recorded in
 [m1-gate.md](m1-gate.md).
+
+## M2 handoff to M3
+
+M2 closes with the systems and contracts M3 builds on:
+
+1. **Rules and content contract.** All 961 in-scope handlers, 600 item rows,
+   522 evolutions, 99 variant-flag / 19 battle / 4 per-save-alternative forms,
+   25 natures, three AI tiers, and the full 312-species starter pool are live.
+   M3 adds the 93 Legendary/Mythical quest handlers and world content on the
+   same code-owned handler contract; it does not need generic rule, item,
+   form, or starter work.
+2. **Save contract.** Schema v2 (the full canonical save plus up to ten
+   per-save pins, with the pure v1→v2 migration and immutable v1/v2 fixtures)
+   is the canonical shape. M3 adds content and routes, not a migration, unless
+   an ID is removed or renamed. The 94 unique-slot ledger, quests/flags,
+   starter roll, badges/league facts, and completion marks are unchanged.
+3. **Content and pipeline.** M2 added no zones, sub-areas, maps, wild entries,
+   quests, side content, trainers, gyms, or other world content; Hearthplain
+   remains the only authored world content. M3 authors maps, quests, shops,
+   field tasks, species/forms, dialogue, and assets through the same
+   canonical → override → design pipeline, map compiler, quest schema, and
+   asset/audio manifests. Test fixtures remain test-only.
+4. **Interface.** The 27-screen set, the Settings sections (Controls, Audio,
+   Accessibility, Battle, Offline), remapping, text controls, reduced motion,
+   stronger hints, tutorial callouts, DOM screen-reader semantics, the
+   follower, Pokédex, credits/certificate, and Download All Content are in
+   place. M3 authors the first-hour tutorial prompt content, completion/
+   credits content, and remaining world/screen content on these same screens.
+5. **Offline/PWA.** The installable PWA, service worker, complete offline pack,
+   and downloadable static build are built and proven offline in Chromium and
+   Firefox on slice content. M4 measures the full offline-media ceiling and
+   packages the release installable PWA/static ZIP; M3 supplies the content
+   the pack carries.
+6. **Acceptance.** The acquisition planner, U1–U21/S1–S16 matrices, headless
+   pilot, and Chromium/Firefox browser pilot are parameterized by content
+   scope and green on the slice content with exact `pending-content` sets.
+   M3 supplies the full 1,025-species / 99-flag / 94-quest plan and matrices
+   and the remaining acceptance content; M4 repeats the gate as the release
+   gate.
+7. **Gates and CI.** `pnpm validate` is the cumulative M2 gate;
+   `pnpm validate:m1-gate` stays pinned to the M1 configuration. The PR gate
+   stays offline (M2 gate, pinned M1 gate, tests, build/size, production
+   Chromium smoke), and the nightly workflow runs the headless then
+   Chromium/Firefox acceptance lanes with evidence artifacts and no automatic
+   retry. M3/M4 are separate milestone records and are not authorized by M2.

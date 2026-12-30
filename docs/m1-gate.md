@@ -7,7 +7,10 @@ Bag-item handlers #97, and the #95 late-autosave race fix merged; 2026-12-25),
 with the CI/docs/audit work of #96 and the #98 review fixes applied; the
 AI-generated #85/#86 art and audio pack and the #87 authoring-velocity
 checkpoint were recorded on 2026-12-26. Re-run the commands below for the
-current branch status; the gate is authoritative, not this note.
+current branch status; the gate is authoritative, not this note. M2-29 flipped
+the default `pnpm validate` to the cumulative M2 gate; this note records the
+M1 contract, which stays available as `pnpm validate:m1-gate`. See
+[m2-gate.md](m2-gate.md) for the current gate and M3 handoff.
 
 ## Gate commands
 
@@ -15,14 +18,14 @@ current branch status; the gate is authoritative, not this note.
 |---|---|
 | `pnpm typecheck` | Strict TypeScript build. |
 | `pnpm arch:check` | Package boundaries and headless-environment check. |
-| `pnpm validate` | **Blocking** offline M1 gate. Runs `validate --m1-gate`: full M0 content contract plus the M1 slice roots, 35 Hearthplain entries, 4 sub-areas, pinned 27-species starter subset, Orris, Diancie, Marlow, bike/dash, maps/waypoints/healing/POIs, handler staging/implementation, and asset/audio manifest coverage/fallback. |
-| `pnpm validate:m1-gate` | Explicit alias of the strict gate. |
-| `pnpm validate:m2-gate` | Cumulative M2 gate: retained slice-root checks, full-pool starter selection, the complete 961-handler in-scope contract, and the slice acquisition plan checked against the recorded plan in `acceptance/manifest.json`. It is not the default gate until M2-29. |
+| `pnpm validate` | **Blocking** offline cumulative M2 gate (the default since M2-29); see [m2-gate.md](m2-gate.md). |
+| `pnpm validate:m1-gate` | **Blocking** offline M1 gate pinned to the M1 configuration. Runs `validate --m1-gate`: full M0 content contract plus the M1 slice roots, 35 Hearthplain entries, 4 sub-areas, pinned 27-species starter subset, Orris, Diancie, Marlow, bike/dash, maps/waypoints/healing/POIs, handler staging/implementation, and asset/audio manifest coverage/fallback. |
+| `pnpm validate:m2-gate` | Explicit alias of the cumulative M2 gate: retained slice-root checks, full-pool starter selection, the complete 961-handler in-scope contract, and the slice acquisition plan checked against the recorded plan in `acceptance/manifest.json`. |
 | `pnpm acquisition:plan` | Deterministic report of the slice single-save acquisition plan and its canonical hash; the validation gates enforce the plan. |
 | `pnpm slice:coverage` | Deterministic report of derived slice coverage and pending roots, read from the checked-in M1 starter pin; not the blocking gate. |
 | `pnpm coverage:handlers` | Deterministic report of full in-scope handler coverage and the declarative/inert behavior table; not the blocking gate. |
 | `pnpm test` | Full Vitest suite at the content, rules, save-service, adapter, and UI seams. |
-| `pnpm build` | Production web build, content bundle build, and size checks. |
+| `pnpm build` | Production web build, content bundle build, static site assembly, size checks, and the acceptance release scan. |
 | `pnpm size:check` | Deterministic budgets (shell, boot, maps, first-build audio) and the Phaser no-physics guard. |
 | `pnpm smoke:slice` | Production-build Chromium slice journey; requires the built shell/content and starts/cleans up its own local preview server. CI uses bundled Chromium; local machines without it use the documented system-Chrome fallback ([apps/web/e2e/README.md](../apps/web/e2e/README.md)). |
 
@@ -88,11 +91,11 @@ closes them: the same content-derived report shows all 961 declared and
 implemented with zero undeclared or unimplemented handlers, and the 350
 declarative-effect moves, 14 inert-in-singles abilities, and all 600 item rows
 resolve to their accepted behaviors. `pnpm coverage:handlers` reports the same
-derivation without failing. `pnpm validate` remains on the M1 gate until
-M2-29. The M2 gate also derives the slice single-save acquisition plan and
-requires the matching plan and hash recorded in `acceptance/manifest.json`;
-the default `pnpm validate` reports plan failures but does not check the
-acceptance manifest.
+derivation without failing. The M2 gate also derives the slice single-save
+acquisition plan and requires the matching plan and hash recorded in
+`acceptance/manifest.json`. Since M2-29 the default `pnpm validate` runs that
+gate; `pnpm validate:m1-gate` keeps the M1 contract above pinned to the M1
+configuration.
 
 The 350 declarative-effect moves and 14 inert-in-singles abilities have a
 derived behavior table in the handler coverage report and a deterministic

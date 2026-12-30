@@ -311,3 +311,18 @@ production/acceptance separation is proved by `pnpm build` (which runs
 contract, the WebKit informational rule, the exact S11 import evidence, the
 offline/no-request assertions, the browser-context restart requirement, the
 30-minute budget, and lane selection.
+
+## Gate and CI wiring (M2-29)
+
+`pnpm validate` now defaults to the cumulative M2 gate, which derives the
+slice acquisition plan and checks it (plan and hash) against
+`acceptance/manifest.json`; `pnpm validate:m1-gate` stays pinned to the M1
+configuration. The three acceptance layers are the blocking plan in
+`pnpm validate`, `pnpm acceptance:headless`, and `pnpm acceptance:browser`
+(Chromium then Firefox). The offline PR workflow (`.github/workflows/ci.yml`)
+runs the M2 gate, the pinned M1 gate, the production smoke, and does not run
+the acceptance lanes. The nightly workflow
+(`.github/workflows/nightly.yml`) runs headless then Chromium then Firefox,
+installs Playwright Firefox, uploads each lane's evidence as a GitHub artifact,
+and has no automatic retry. See [m2-gate.md](m2-gate.md) for the gate record
+and [m2-audit.md](m2-audit.md) for the audit.

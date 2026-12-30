@@ -60,6 +60,8 @@ Gate mode:
   --m2-gate      Validate the cumulative M2 gate: the retained slice-root checks plus
                  every in-scope handler declared and implemented, the full-pool starter
                  selection, and the full-roster declarative/inert behavior coverage.
+                 This is the package default (pnpm validate); the M1 gate stays
+                 pinned to its checked-in configuration.
                  --m1-gate and --m2-gate are mutually exclusive.
 
 The fixture family is test-only and is not admitted game content.

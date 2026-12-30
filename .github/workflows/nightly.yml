@@ -1,0 +1,208 @@
+name: Nightly acceptance
+
+on:
+  schedule:
+    # 03:00 UTC every day.
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly-acceptance-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  headless:
+    name: Headless acceptance (slice plan and U/S matrices)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      npm_config_offline: 'true'
+      pnpm_config_offline: 'true'
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up pinned pnpm (setup)
+        uses: pnpm/action-setup@v6.1.1
+        env:
+          npm_config_offline: 'false'
+          pnpm_config_offline: 'false'
+        with:
+          run_install: false
+
+      - name: Set up pinned Node (setup)
+        uses: actions/setup-node@v7.2.0
+        env:
+          npm_config_offline: 'false'
+          pnpm_config_offline: 'false'
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install from frozen lockfile (setup)
+        run: pnpm install --frozen-lockfile
+        env:
+          npm_config_offline: 'false'
+          pnpm_config_offline: 'false'
+
+      - name: Verify offline acceptance environment
+        run: |
+          test "${npm_config_offline}" = "true"
+          test "${pnpm_config_offline}" = "true"
+
+      - name: Run headless acceptance pilot
+        # The lane runs once with no automatic retry; a failed, skipped,
+        # timed-out, missing, or invalid report fails this job.
+        run: pnpm acceptance:headless
+
+      - name: Upload headless evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: acceptance-headless
+          path: .generated/acceptance/headless/
+          if-no-files-found: warn
+          retention-days: 14
+
+  chromium:
+    name: Chromium offline acceptance
+    needs: headless
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      npm_config_offline: 'true'
+      pnpm_config_offline: 'true'
+      PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/.cache/ms-playwright
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up pinned pnpm (setup)
+        uses: pnpm/action-setup@v6.1.1
+        env:
+          npm_config_offline: 'false'
+          pnpm_config_offline: 'false'
+        with:
+          run_install: false
+
+      - name: Set up pinned Node (setup)
+        uses: actions/setup-node@v7.2.0
+        env:
+          npm_config_offline: 'false'
+          pnpm_config_offline: 'false'
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install from frozen lockfile (setup)
+        run: pnpm install --frozen-lockfile
+        env:
+          npm_config_offline: 'false'
+          pnpm_config_offline: 'false'
+
+      - name: Install Playwright Chromium (setup)
+        run: pnpm --filter @pokeworld/web exec playwright install --with-deps chromium
+        env:
+          npm_config_offline: 'false'
+          pnpm_config_offline: 'false'
+
+      - name: Verify offline acceptance environment
+        run: |
+          test "${npm_config_offline}" = "true"
+          test "${pnpm_config_offline}" = "true"
+          test -d "${PLAYWRIGHT_BROWSERS_PATH}"
+
+      - name: Run Chromium offline acceptance pilot
+        # One lane, one run, no automatic retry: skipped, timed-out, missing,
+        # or errored checks fail the lane.
+        run: pnpm acceptance:browser --project chromium
+
+      - name: Upload Chromium evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: acceptance-browser-chromium
+          path: |
+            .generated/acceptance/browser/chromium/*.json
+            .generated/acceptance/browser/chromium/*.png
+            .generated/acceptance/browser/chromium/*.zip
+            .generated/acceptance/browser/summary.json
+          if-no-files-found: warn
+          retention-days: 14
+
+  firefox:
+    name: Firefox offline acceptance
+    needs: chromium
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      npm_config_offline: 'true'
+      pnpm_config_offline: 'true'
+      PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/.cache/ms-playwright
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up pinned pnpm (setup)
+        uses: pnpm/action-setup@v6.1.1
+        env:
+          npm_config_offline: 'false'
+          pnpm_config_offline: 'false'
+        with:
+          run_install: false
+
+      - name: Set up pinned Node (setup)
+        uses: actions/setup-node@v7.2.0
+        env:
+          npm_config_offline: 'false'
+          pnpm_config_offline: 'false'
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install from frozen lockfile (setup)
+        run: pnpm install --frozen-lockfile
+        env:
+          npm_config_offline: 'false'
+          pnpm_config_offline: 'false'
+
+      - name: Install Playwright Firefox (setup)
+        run: pnpm --filter @pokeworld/web exec playwright install --with-deps firefox
+        env:
+          npm_config_offline: 'false'
+          pnpm_config_offline: 'false'
+
+      - name: Download Chromium evidence for S11
+        uses: actions/download-artifact@v4
+        with:
+          name: acceptance-browser-chromium
+          path: .generated/acceptance/browser
+
+      - name: Verify offline acceptance environment
+        run: |
+          test "${npm_config_offline}" = "true"
+          test "${pnpm_config_offline}" = "true"
+          test -d "${PLAYWRIGHT_BROWSERS_PATH}"
+          test -f .generated/acceptance/browser/chromium/report.json
+
+      - name: Run Firefox offline acceptance pilot
+        # The Firefox lane imports the Chromium final save for S11. It runs
+        # once with no automatic retry; skipped, timed-out, missing, or
+        # errored checks fail the lane.
+        run: pnpm acceptance:browser --project firefox
+
+      - name: Upload Firefox evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: acceptance-browser-firefox
+          path: |
+            .generated/acceptance/browser/firefox/*.json
+            .generated/acceptance/browser/firefox/*.png
+            .generated/acceptance/browser/firefox/*.zip
+            .generated/acceptance/browser/summary.json
+          if-no-files-found: warn
+          retention-days: 14

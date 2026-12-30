@@ -442,10 +442,10 @@ describe('production full-roster handler coverage report', () => {
 });
 
 describe('cumulative M2 gate mode', () => {
-  it('keeps the default package gate on the M1 contract', () => {
+  it('uses the cumulative M2 gate as the default package gate', () => {
     const scripts = readJson(path.join(repoRoot, 'package.json')).scripts;
     expect(scripts.validate).toBe(
-      'tsx packages/content-pipeline/src/cli.ts validate --m1-gate',
+      'tsx packages/content-pipeline/src/cli.ts validate --m2-gate',
     );
     expect(scripts['validate:m1-gate']).toBe(
       'tsx packages/content-pipeline/src/cli.ts validate --m1-gate',
