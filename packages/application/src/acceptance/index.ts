@@ -24,6 +24,13 @@ export {
   type AcceptanceSaveFaultController,
 } from './save-port';
 export {
+  exportSaveFile,
+  importSaveFile,
+  type AcceptanceSaveExportFile,
+  type AcceptanceSaveImportFailure,
+  type AcceptanceSaveImportResult,
+} from './save-transfer';
+export {
   applyBootstrapLoadout,
   bootstrapAccessFromWorld,
   type BootstrapAccess,

@@ -178,3 +178,10 @@ export function isSaveSlotIdValue(value: unknown): value is SaveSlotId {
 export function serializeSaveFile(value: unknown): string {
   return `${JSON.stringify(value, null, 2)}\n`;
 }
+
+/** The deterministic download filename for one slot's export file. */
+export function saveExportFilename(slotId: SaveSlotId, raw: boolean): string {
+  return raw
+    ? `pokeworld-save-${slotId}-raw.json`
+    : `pokeworld-save-${slotId}.json`;
+}

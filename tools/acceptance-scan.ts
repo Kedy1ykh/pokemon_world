@@ -31,6 +31,8 @@ export const ACCEPTANCE_RELEASE_MARKERS = [
   'armSaveBarrier',
   'releaseSaveBarrier',
   'setSaveWriteFailure',
+  'exportSaveFile',
+  'importSaveFile',
   'acceptanceBridge',
   'AcceptanceBridge',
 ] as const;

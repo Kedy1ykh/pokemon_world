@@ -2,6 +2,7 @@ import {
   touchSaveSnapshot,
   validateSaveSnapshot,
   type GameContent,
+  type SaveSlotId,
   type SaveSnapshot,
   type ValidationIssue,
 } from '@pokeworld/core';
@@ -20,6 +21,12 @@ import {
   type BootstrapLoadoutRequest,
 } from './bootstrap';
 import type { AcceptanceManifest } from './manifest';
+import {
+  exportSaveFile as exportSaveFileThroughService,
+  importSaveFile as importSaveFileThroughService,
+  type AcceptanceSaveExportFile,
+  type AcceptanceSaveImportResult,
+} from './save-transfer';
 import type { AcceptanceSaveFaultController } from './save-port';
 import type {
   DeterministicIdGenerator,
@@ -81,6 +88,22 @@ export interface AcceptanceBridge {
   waitForSaveBarrier(): Promise<string>;
   releaseSaveBarrier(): void;
   setSaveWriteFailure(reason: SaveWriteFailureReason | null): void;
+  /**
+   * S11/S16 hook: serialize a slot's production export (or raw recovery data)
+   * so the browser pilot can carry one save file between gating browsers.
+   */
+  exportSaveFile(
+    slotId: SaveSlotId,
+    options?: { readonly raw?: boolean },
+  ): Promise<AcceptanceSaveExportFile | null>;
+  /**
+   * S11 hook: validate, migrate, and import a save file into a target slot
+   * through the production save service.
+   */
+  importSaveFile(
+    slotId: SaveSlotId,
+    text: string,
+  ): Promise<AcceptanceSaveImportResult>;
 }
 
 export interface CreateAcceptanceBridgeOptions {
@@ -222,5 +245,9 @@ export function createAcceptanceBridge(
     waitForSaveBarrier: () => savePort.waitForBarrier(),
     releaseSaveBarrier: () => savePort.releaseBarrier(),
     setSaveWriteFailure: (reason) => savePort.setWriteFailure(reason),
+    exportSaveFile: (slotId, options) =>
+      exportSaveFileThroughService(savePort.service, slotId, options),
+    importSaveFile: (slotId, text) =>
+      importSaveFileThroughService(savePort.service, slotId, text),
   };
 }
