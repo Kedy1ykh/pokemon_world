@@ -91,8 +91,8 @@ Chromium slice smoke. The PR gate does not run the acceptance lanes.
 The nightly gate, [.github/workflows/nightly.yml](../.github/workflows/nightly.yml),
 runs on a schedule and on `workflow_dispatch` in three ordered jobs:
 headless, then Chromium, then Firefox (`needs` chain). The browser jobs install
-Playwright Chromium and Firefox separately in setup, use the shared browser
-cache, and upload the lane evidence (report, save artifacts, and failure
+Playwright Chromium and Firefox separately in setup into the shared workspace
+browser path, and upload the lane evidence (report, save artifacts, and failure
 screenshot/trace when present) as GitHub artifacts. Each lane runs exactly
 once with no automatic retry; a failed, skipped, timed-out, missing, or
 invalid gating run fails the job. The Firefox job downloads the Chromium
@@ -108,16 +108,18 @@ evidence and uses the Chromium final save for the S11 cross-browser import.
 | **99 / 19 / 4 forms** (99 variant-flag, 19 battle, 4 per-save alternatives; 1,143 total) | M2 report counts (`forms` 1,143, `variantFlags` 99, `battleForms` 19, `perSaveAlternatives` 4); `tests/forms.test.ts`, `tests/species-forms.test.ts`, `tests/form-change.test.ts`, `tests/battle-form-triggers-m2.test.ts`, and `tests/m2-final-gate.test.ts`. |
 | **27 screens** and the full #26 interface/accessibility pass | `APP_SCREENS` and `UI_SCREEN_ART_KEYS` are both 27; the asset manifest requires all 27 `ui:screen-*` backdrops; the `tests/ui-*.test.tsx` suites, `tests/settings-availability.test.ts`, `tests/keyboard-input.test.ts`, `tests/control-bindings.test.ts`, and `tests/m2-final-gate.test.ts` cover the flows, remapping, focus, screen-reader semantics, and keyboard-only operation. |
 | **Save v2 and pins** | `SAVE_SCHEMA_VERSION = 2`, the v2 snapshot schema with the `pins` section, and the pure 1→2 `SAVE_MIGRATIONS` step; immutable v1/v2 fixtures; `tests/save-*.test.ts`, `tests/save-pins*.test.ts`, `tests/save-migration-export.test.ts`, `tests/idb-save-service.test.ts`, and `tests/save-integrity-matrix.test.tsx`. |
-| **PWA / offline** | `pnpm build` emits the production PWA manifest/service worker and the static build; `pnpm build:static`; `tests/pwa-manifest.test.ts`, `tests/offline-content-plan.test.ts`, `tests/offline-content-service.test.ts`, `tests/offline-content-version.test.ts`, `tests/static-build.test.ts`, and `tests/ui-offline.test.tsx`; the Chromium and Firefox acceptance lanes download all content, disable the network, reload/restart, and require no successful external request. |
+| **PWA / offline** | `pnpm build` emits the production PWA manifest/service worker and the static build; `pnpm build:static`; `tests/pwa-manifest.test.ts`, `tests/offline-content-plan.test.ts`, `tests/offline-content-service.test.ts`, `tests/offline-content-version.test.ts`, `tests/static-build.test.ts`, `tests/ui-offline.test.tsx`, and the wiring check in `tests/m2-final-gate.test.ts`; the Chromium and Firefox acceptance lanes download all content, disable the network, reload/restart, and require no successful external request. |
 | **U1–U21 and S1–S16 matrices** | `UNIQUE_SLOT_MATRIX_ROW_IDS` (21 rows) and `SAVE_INTEGRITY_MATRIX_ROW_IDS` (16 rows); `tests/unique-slot-matrix.test.ts` and `tests/save-integrity-matrix.test.tsx` execute every slice-applicable row/subcase and cover pending rows' mechanics with fixtures; both acceptance pilots assert the exact content-derived `pending-content` sets. |
-| **Three acceptance layers green on slice content** | Layer 1: the blocking slice acquisition plan in `pnpm validate` and `acceptance/manifest.json`. Layer 2: `pnpm acceptance:headless` on one save with forced save/load boundaries and headless matrix checks. Layer 3: `pnpm acceptance:browser` Chromium then Firefox offline on the slice plan with real IndexedDB/service worker. Evidence is written under `.generated/acceptance/` (ignored build output); the recorded local runs on 2026-12-30 passed all three, shared plan hash `sha256-002745dca29a8c4cd09ca8bf91d2fc6f9cd0bd28adf40979e15bf6f6b809b882`, content version `sha256-6f45ea2eea674478634a93b07e4566e0872188fdfecebfb3c104c930c77ea672`. The separate production smoke (`pnpm smoke:slice`) is the bridge-free PR gate. |
+| **Three acceptance layers green on slice content** | Layer 1: the blocking slice acquisition plan in `pnpm validate` and `acceptance/manifest.json`. Layer 2: `pnpm acceptance:headless` on one save with forced save/load boundaries and headless matrix checks. Layer 3: `pnpm acceptance:browser` Chromium then Firefox offline on the slice plan with real IndexedDB/service worker. Evidence is written under `.generated/acceptance/` (ignored build output); the recorded local runs on 2026-12-30 passed all three, shared plan hash `sha256-002745dca29a8c4cd09ca8bf91d2fc6f9cd0bd28adf40979e15bf6f6b809b882`, content version `sha256-6f45ea2eea674478634a93b07e4566e0872188fdfecebfb3c104c930c77ea672`. `tests/m2-final-gate.test.ts` verifies the acceptance scripts and PR/nightly lane wiring. The separate production smoke (`pnpm smoke:slice`) is the bridge-free PR gate. |
 | **Full 312-species starter pool** | M2 report counts (`starterPool` 312, selection `all`); M1 pin still 27 species; `pnpm assets:coverage` reports 312 M2-required starter records with 0 pending; `tests/starter-selection.test.ts`, `tests/starters-limits.test.ts`, `tests/save-starter.test.ts`, and `tests/asset-coverage.test.ts` cover the roll, validation, and placeholder fallback. |
 | **Follower** | `tests/follower.test.ts` and `tests/follower-scene.test.tsx` cover the #27 party-lead derivation, trailing/reappear behavior, form sprite/fallback, no save field, and presentation-only boundary; the runtime integration is described in [architecture.md](architecture.md). |
-| **Manifest coverage** | `pnpm assets:coverage` reports 3,463 runtime entries (894 final + 2,569 placeholders), 0 missing M2-required art or audio slots, 371 M2-required forms and 312 M2-required starters; `tests/asset-coverage.test.ts`, `tests/asset-manifest.test.ts`, and `tests/m2-art-pack.test.ts` cover the report, fallback/placeholder policy, and art pack. |
+| **Manifest coverage** | `pnpm assets:coverage` reports 3,463 runtime entries (894 final + 2,569 placeholders), 0 missing M2-required art or audio slots, 371 M2-required forms and 312 M2-required starters; `tests/asset-coverage.test.ts`, `tests/asset-manifest.test.ts`, `tests/m2-art-pack.test.ts`, and the report assertion in `tests/m2-final-gate.test.ts` cover the report, fallback/placeholder policy, and art pack. |
 | **No slice-only shortcut or M3 content** | [m2-audit.md](m2-audit.md) audits the save shape, content, input/acceptance boundary, UI path, offline behavior, and test seams. |
 
-The automated gate summary for the content-checkable contracts is in
-`tests/m2-final-gate.test.ts`.
+The automated gate summary is in `tests/m2-final-gate.test.ts`: the content
+counts and both validation gates, manifest coverage, the 27 screens, save v2
+player pins, both matrix row sets, follower exports, PWA/offline wiring, and
+the PR/nightly CI lane wiring.
 
 ## M2 effort and gate status
 
@@ -134,7 +136,7 @@ The automated gate summary for the content-checkable contracts is in
   wired as above.
 - **Final gate run status (snapshot base, 2026-12-30):** `pnpm typecheck`
   passed; `pnpm arch:check` passed; both validation gates passed with zero
-  issues; `pnpm test` passed 172 files / 2,597 tests; `pnpm build` (web, PWA,
+  issues; `pnpm test` passed 172 files / 2,598 tests; `pnpm build` (web, PWA,
   content, static site, size checks, and acceptance release scan) and
   `pnpm size:check` passed; `pnpm smoke:slice` passed in about 211 s;
   `pnpm acceptance:headless` passed 110/110 checks; `pnpm acceptance:browser`

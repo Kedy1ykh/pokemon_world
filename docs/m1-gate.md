@@ -41,8 +41,10 @@ M1 contract, which stays available as `pnpm validate:m1-gate`. See
 2. **Offline proof:** the gate steps assert the job-level
    `npm_config_offline=true` / `pnpm_config_offline=true` environment before
    running.
-3. **Gate (offline):** typecheck, architecture boundaries, full M1 validation,
-   the strict gate alias, slice coverage, tests, production build,
+3. **Gate (offline):** typecheck, architecture boundaries, the cumulative M2
+   validation (`pnpm validate`), the pinned M1 validation
+   (`pnpm validate:m1-gate`), slice coverage, tests, production build
+   (including the static build, size checks, and acceptance release scan),
    deterministic size checks, and the production Chromium slice smoke.
 
 The smoke script is `pnpm --filter @pokeworld/web smoke:slice` →
