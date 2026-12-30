@@ -9,10 +9,12 @@ import {
 import type { AppCommand } from '../commands/commands';
 import type { AppController } from '../orchestration/controller';
 import type {
+  SaveReadResult,
   SaveWriteFailureReason,
   SaveWriteResult,
   Clock,
 } from '../ports';
+import type { AutosaveTrigger } from '../autosave';
 import type { AppState } from '../state/app-state';
 import {
   applyBootstrapLoadout,
@@ -88,6 +90,18 @@ export interface AcceptanceBridge {
   waitForSaveBarrier(): Promise<string>;
   releaseSaveBarrier(): void;
   setSaveWriteFailure(reason: SaveWriteFailureReason | null): void;
+  /**
+   * The browser pilot's read-only view of the real save service. It never
+   * mutates storage and delegates every call to the production service.
+   */
+  readSlot(slotId: SaveSlotId): Promise<SaveReadResult>;
+  /** Wait for the controller's pending debounced autosave to settle. */
+  flushAutosave(): Promise<void>;
+  /**
+   * Commit one accepted autosave trigger through the production controller's
+   * autosave path (used by the browser S13 checks).
+   */
+  commitAutosave(trigger: AutosaveTrigger): Promise<SaveWriteResult>;
   /**
    * S11/S16 hook: serialize a slot's production export (or raw recovery data)
    * so the browser pilot can carry one save file between gating browsers.
@@ -245,6 +259,9 @@ export function createAcceptanceBridge(
     waitForSaveBarrier: () => savePort.waitForBarrier(),
     releaseSaveBarrier: () => savePort.releaseBarrier(),
     setSaveWriteFailure: (reason) => savePort.setWriteFailure(reason),
+    readSlot: (slotId) => savePort.service.readSlot(slotId),
+    flushAutosave: () => controller.flushAutosave(),
+    commitAutosave: (trigger) => controller.commitAutosave(trigger),
     exportSaveFile: (slotId, options) =>
       exportSaveFileThroughService(savePort.service, slotId, options),
     importSaveFile: (slotId, text) =>

@@ -36,7 +36,6 @@ import {
   SAVE_MIGRATIONS,
   SAVE_SCHEMA_VERSION,
   UNIQUE_SLOT_MATRIX_ROW_IDS,
-  calculateInstanceStats,
   deriveSaveIntegrityMatrix,
   deriveUniqueSlotMatrix,
   interactionSchema,
@@ -60,7 +59,6 @@ import {
   type RuntimeMapObject,
   type RuntimeMapRecord,
   type SaveContentFacts,
-  type SaveSlotId,
   type SaveSnapshot,
   type WorldIndexRecord,
 } from '@pokeworld/core';
@@ -94,8 +92,11 @@ import {
 } from '@pokeworld/application';
 import {
   ACCEPTANCE_MANIFEST_VERSION,
+  PILOT_BOUNDARY_REQUIRED_PREFIX,
   bootstrapAccessFromWorld,
   createAcceptanceBridge,
+  createAcceptancePilotDriver,
+  createAcceptanceRecordingSaveService,
   createAcceptanceSavePort,
   createDeterministicIdGenerator,
   createSeededRandomSource,
@@ -103,6 +104,7 @@ import {
   validateAcceptanceManifest,
   type AcceptanceBridge,
   type AcceptanceManifest,
+  type AcceptancePilotStepResult,
   type AcceptanceSaveFaultController,
   type BootstrapAccess,
   type DeterministicIdGenerator,
@@ -337,29 +339,6 @@ function distinguishingToken(
   return unique ?? null;
 }
 
-function conditionBeat(
-  condition: Interaction['condition'],
-): { readonly questId: string; readonly beatId: string | null } | null {
-  if (condition === undefined) return null;
-  if ('questStatus' in condition) {
-    return {
-      questId: condition.questStatus,
-      beatId: condition.beatId ?? null,
-    };
-  }
-  return null;
-}
-
-function interactionEffectFlags(interaction: Interaction): string[] {
-  const flags: string[] = [];
-  for (const effect of interaction.effects ?? []) {
-    if ('setFlag' in effect && typeof effect.setFlag === 'string') {
-      flags.push(effect.setFlag);
-    }
-  }
-  return flags;
-}
-
 function objectTiles(
   map: RuntimeMapRecord,
   object: RuntimeMapObject,
@@ -503,63 +482,6 @@ class TestRecorder {
 interface WriteLogger {
   readonly writes: HeadlessWriteRecord[];
   nextSequence(): number;
-}
-
-function createRecordingSaveService(
-  inner: SaveService,
-  logger: WriteLogger,
-): SaveService {
-  async function record(
-    slotId: SaveSlotId,
-    snapshot: SaveSnapshot,
-    write: () => Promise<SaveWriteResult>,
-  ): Promise<SaveWriteResult> {
-    const startedAt = new Date().toISOString();
-    const started = Date.now();
-    let result: SaveWriteResult;
-    try {
-      result = await write();
-    } catch (error) {
-      logger.writes.push({
-        sequence: logger.nextSequence(),
-        slotId,
-        snapshotId: null,
-        checksum: snapshot.checksum,
-        ok: false,
-        reason: errorMessage(error),
-        startedAt,
-        durationMs: Date.now() - started,
-      });
-      throw error;
-    }
-    logger.writes.push({
-      sequence: logger.nextSequence(),
-      slotId,
-      snapshotId: result.ok ? result.snapshotId : null,
-      checksum: snapshot.checksum,
-      ok: result.ok,
-      reason: result.ok ? null : result.reason,
-      startedAt,
-      durationMs: Date.now() - started,
-    });
-    return result;
-  }
-
-  return {
-    listSlots: () => inner.listSlots(),
-    readSlot: (slotId) => inner.readSlot(slotId),
-    writeSnapshot: (slotId, snapshot, options) =>
-      record(slotId, snapshot, () => inner.writeSnapshot(slotId, snapshot, options)),
-    deleteSlot: (slotId) => inner.deleteSlot(slotId),
-    exportSlot: (slotId) => inner.exportSlot(slotId),
-    exportRawSlot: (slotId) => inner.exportRawSlot(slotId),
-    inspectImport: (input) => inner.inspectImport(input),
-    importSnapshot: (slotId, snapshot) =>
-      record(slotId, snapshot, () => inner.importSnapshot(slotId, snapshot)),
-    readDeviceSettings: () => inner.readDeviceSettings(),
-    writeDeviceSettings: (settings) => inner.writeDeviceSettings(settings),
-    requestPersistentStorage: () => inner.requestPersistentStorage(),
-  };
 }
 
 export interface HeadlessRuntime {
@@ -710,14 +632,26 @@ function findWorldWaypointForMap(
   return waypoint ?? null;
 }
 
-// Re-exported for tests of the report helpers.
+// Re-exported for the headless report tests and the browser evidence helpers.
 export {
+  TestRecorder,
+  allInstances,
   beatObjectiveFlags,
+  caughtSpeciesIds,
+  collectSnapshotKeys,
+  compareIds,
+  completedQuestIds,
   distinguishingToken,
   fixtureSchemaVersions,
+  instanceIds,
+  matrixSummary,
+  obtainedVariantFlags,
   pathToTile,
+  snapshotCounts,
+  sortedUnique,
+  uniqueLineageState,
+  uniqueSlotOwnerSummary,
   withoutChecksum,
-  collectSnapshotKeys,
 };
 
 interface MutableEvidence {
@@ -923,7 +857,7 @@ export async function runHeadlessAcceptance(
       validate: (candidate) => validateSaveSnapshot(candidate, runtimeValue.facts),
       now: () => FIXED_NOW,
     });
-    const recording = createRecordingSaveService(inner, logger);
+    const recording = createAcceptanceRecordingSaveService(inner, logger);
     const savePort = createAcceptanceSavePort(recording);
     const controller = createAppController({
       save: savePort.service,
@@ -1356,292 +1290,6 @@ export async function runHeadlessAcceptance(
     }, 'healing service');
   }
 
-  async function ensureTimePhase(
-    targetPhase: import('@pokeworld/core').TimePhase | undefined,
-  ): Promise<void> {
-    if (targetPhase === undefined) return;
-    if (state().save?.time.phase === targetPhase) return;
-    if (state().service?.kind !== 'healing') await openHealingService();
-    for (let guard = 0; guard < 5; guard += 1) {
-      if (state().save?.time.phase === targetPhase) break;
-      current!.bridge.dispatch({ type: 'heal.rest' });
-      await tick();
-      await current!.controller.flushAutosave();
-    }
-    if (state().save?.time.phase !== targetPhase) {
-      throw new Error(`Could not reach the ${targetPhase} time phase.`);
-    }
-    await closeToOverworld();
-  }
-
-  function visibleWildSpawn(
-    entryId: string,
-    speciesId: string,
-  ): {
-    readonly spawnId: string;
-    readonly tileX: number;
-    readonly tileY: number;
-  } | null {
-    const currentState = state();
-    if (currentState.world === null) return null;
-    const spawn = currentState.world.spawns.spawns.find(
-      (candidate) =>
-        candidate.entryId === entryId && candidate.speciesId === speciesId,
-    );
-    return spawn === undefined
-      ? null
-      : {
-          spawnId: spawn.spawnId,
-          tileX: spawn.tileX,
-          tileY: spawn.tileY,
-        };
-  }
-
-  async function engageSpawn(
-    spawn: {
-      readonly spawnId: string;
-      readonly tileX: number;
-      readonly tileY: number;
-    },
-    label: string,
-  ): Promise<void> {
-    const currentState = state();
-    if (currentState.world === null) throw new Error('The world is not active.');
-    const map = currentState.world.map;
-    const forbidden = triggerTilesExcept(map, spawn.spawnId);
-    const encounters = encounterTiles(map);
-    let chosen: { direction: MapDirection; path: MapDirection[] } | null = null;
-    for (const direction of ['up', 'down', 'left', 'right'] as const) {
-      const offset = MAP_DIRECTION_OFFSETS[direction];
-      const x = spawn.tileX - offset.dx;
-      const y = spawn.tileY - offset.dy;
-      const key = `${x},${y}`;
-      if (isTileBlocked(map, x, y)) continue;
-      if (encounters.has(key)) continue;
-      const path = pathToTile(
-        map,
-        currentState.world.player,
-        key,
-        forbidden,
-      );
-      if (path !== null) {
-        chosen = { direction, path };
-        break;
-      }
-    }
-    if (chosen === null) {
-      throw new Error(`No walkable tile adjacent to ${label}.`);
-    }
-    if (chosen.path.length > 0) await walk(chosen.path);
-    current!.bridge.dispatch({ type: 'world.step', direction: chosen.direction });
-    await until(() => {
-      const next = state();
-      return next.battle !== null && !next.busy;
-    }, `${label} battle start`, 60_000);
-  }
-
-  async function waitForBattleSettle(label: string): Promise<void> {
-    await until(
-      () => {
-        const next = state();
-        const battle = next.battle;
-        if (battle === null) return true;
-        if (next.busy) return false;
-        if (battle.finished) return true;
-        if (battle.reward?.pendingMoveLearn != null) return true;
-        return battle.state.phase === 'active';
-      },
-      label,
-      60_000,
-    );
-  }
-
-  async function battleCaptureLoop(
-    label: string,
-  ): Promise<{ throws: number; outcomeKind: string }> {
-    let throws = 0;
-    let healUnavailable = false;
-    for (let guard = 0; guard < 100_000; guard += 1) {
-      const currentState = state();
-      const battle = currentState.battle;
-      if (battle === null) {
-        throw new Error(`${label}: the battle closed unexpectedly.`);
-      }
-      if (battle.reward?.pendingMoveLearn != null) {
-        current!.bridge.dispatch({
-          type: 'battle.resolveMoveLearn',
-          action: 'decline',
-        });
-        await waitForBattleSettle(`${label} move-learn`);
-        continue;
-      }
-      if (battle.finished) {
-        return {
-          throws,
-          outcomeKind: battle.state.outcome?.kind ?? 'unknown',
-        };
-      }
-      if (!currentState.busy && battle.state.phase === 'active') {
-        const save = currentState.save;
-        if (save === null) throw new Error(`${label}: there is no active save.`);
-        const lead = save.party.instances[0];
-        if (lead !== undefined && !healUnavailable) {
-          const maxHp = calculateInstanceStats(
-            lead,
-            runtime!.game.progression,
-          ).maxHp;
-          const needsHeal =
-            lead.currentHp <= maxHp * 0.4 || lead.status !== 'none';
-          if (needsHeal && ownedItemCount(save, 'full-restore') > 0) {
-            const beforeHeal = ownedItemCount(save, 'full-restore');
-            current!.bridge.dispatch({
-              type: 'battle.useItem',
-              itemId: 'full-restore',
-              targetPartyIndex: 0,
-            });
-            await waitForBattleSettle(`${label} heal`);
-            const healedSave = state().save;
-            const afterHeal =
-              healedSave === null
-                ? beforeHeal
-                : ownedItemCount(healedSave, 'full-restore');
-            const healedLead = healedSave?.party.instances[0];
-            if (
-              afterHeal === beforeHeal &&
-              healedLead !== undefined &&
-              (healedLead.currentHp <= maxHp * 0.4 ||
-                healedLead.status !== 'none')
-            ) {
-              healUnavailable = true;
-            }
-            continue;
-          }
-        }
-        if (throws >= 5000) {
-          throw new Error(`${label}: exceeded the throw guard.`);
-        }
-        current!.bridge.dispatch({
-          type: 'battle.throwBall',
-          ballId: 'poke-ball',
-        });
-        throws += 1;
-        await waitForBattleSettle(`${label} throw`);
-        continue;
-      }
-      await waitForBattleSettle(label);
-      await tick();
-    }
-    throw new Error(`${label}: the battle action guard was exceeded.`);
-  }
-
-  async function endBattleCleanup(): Promise<void> {
-    if (state().battle !== null) {
-      current!.bridge.dispatch({ type: 'battle.end' });
-      await until(
-        () => {
-          const next = state();
-          return (
-            next.battle === null ||
-            next.progressBox !== null ||
-            next.evolution !== null
-          );
-        },
-        'battle end',
-      );
-    }
-    for (
-      let guard = 0;
-      guard < 200 && state().progressBox !== null;
-      guard += 1
-    ) {
-      current!.bridge.dispatch({ type: 'progress.advance' });
-      await tick();
-      await until(
-        () => {
-          const next = state();
-          return (
-            next.dialogue !== null ||
-            next.progressBox === null ||
-            next.evolution !== null
-          );
-        },
-        'progress advance',
-      );
-    }
-    if (state().progressBox !== null) {
-      throw new Error('The battle reward lines did not finish.');
-    }
-    if (state().dialogue !== null) await advanceDialogueToEnd();
-    for (let guard = 0; guard < 20 && state().evolution !== null; guard += 1) {
-      current!.bridge.dispatch({ type: 'evolution.cancel' });
-      await tick();
-    }
-    if (state().evolution !== null) {
-      throw new Error('A battle-end evolution offer did not close.');
-    }
-    await closeToOverworld();
-    await current!.controller.flushAutosave();
-  }
-
-  async function manualSave(): Promise<void> {
-    await until(() => {
-      const next = state();
-      return (
-        next.phase === 'overworld' &&
-        next.screen === 'overworld' &&
-        !next.busy &&
-        next.dialogue === null &&
-        !next.messageLog.open &&
-        next.blockers.length === 0
-      );
-    }, 'safe manual save state');
-    const before = logger.writes.length;
-    current!.bridge.dispatch({ type: 'save.now' });
-    await until(
-      () => logger.writes.length > before && !state().busy,
-      'manual save write',
-      60_000,
-    );
-    if (state().saveStatus !== 'saved') {
-      throw new Error(`The manual save did not succeed (${state().saveStatus}).`);
-    }
-    await current!.controller.flushAutosave();
-  }
-
-  async function storeNonStarterParty(): Promise<void> {
-    const currentState = state();
-    if (currentState.save === null) throw new Error('There is no active save.');
-    const toStore = currentState.save.party.instances
-      .filter((instance) => instance.id !== starterInstanceId)
-      .map((instance) => instance.id);
-    if (toStore.length === 0) return;
-    await closeToOverworld();
-    current!.bridge.dispatch({ type: 'menu.open' });
-    await until(
-      () => state().screen === 'pause' || state().menuStack.length > 0,
-      'pause menu',
-    );
-    for (const instanceId of toStore) {
-      current!.bridge.dispatch({ type: 'storage.deposit', instanceId });
-      await tick();
-    }
-    const depositState = state();
-    if (depositState.error !== null) {
-      throw new Error(
-        `Storing a party member failed: ${depositState.error.code}.`,
-      );
-    }
-    current!.bridge.dispatch({ type: 'menu.back' });
-    await until(
-      () =>
-        state().screen === 'overworld' &&
-        state().menuStack.length === 0 &&
-        state().service === null,
-      'menu closed',
-    );
-    await manualSave();
-  }
-
   async function continueSlot(): Promise<void> {
     current!.bridge.dispatch({ type: 'title.openSaveList' });
     await until(() => state().slotsLoaded, 'slot list');
@@ -1767,535 +1415,6 @@ export async function runHeadlessAcceptance(
         !next.busy
       );
     }, 'starter roll');
-  }
-
-  async function executeWildStep(step: AcquisitionPlanStep): Promise<{
-    readonly instanceId: string;
-    readonly throws: number;
-    readonly detail: string;
-  }> {
-    const route = planRouting.find(
-      (candidate) => candidate.entryId === step.routeId,
-    );
-    if (route === undefined) {
-      throw new Error(`No slice route for the wild step "${step.id}".`);
-    }
-    if (route.speciesId !== step.target.speciesId) {
-      throw new Error(
-        `The wild route ${step.routeId} resolves ${route.speciesId}, not ${step.target.speciesId}.`,
-      );
-    }
-    const beforeIds = instanceIds(snapshot());
-    let throws = 0;
-    for (let attempt = 1; attempt <= 20; attempt += 1) {
-      await ensureTimePhase(route.timeGate);
-      await fastTravelToMap(route.mapId);
-      const spawn = visibleWildSpawn(route.entryId, route.speciesId);
-      if (spawn === null) {
-        throw new Error(
-          `No visible spawn for ${route.entryId} on ${route.mapId}.`,
-        );
-      }
-      await engageSpawn(spawn, `wild ${step.target.speciesId}`);
-      const result = await battleCaptureLoop(`wild ${step.target.speciesId}`);
-      throws += result.throws;
-      await endBattleCleanup();
-      if (result.outcomeKind === 'captured') {
-        const newInstance = allInstances(snapshot()).find(
-          (instance) =>
-            !beforeIds.has(instance.id) &&
-            instance.speciesId === step.target.speciesId,
-        );
-        if (newInstance === undefined) {
-          throw new Error(
-            `The capture of ${step.target.speciesId} created no new instance.`,
-          );
-        }
-        await storeNonStarterParty();
-        return {
-          instanceId: newInstance.id,
-          throws,
-          detail: `captured on attempt ${attempt}`,
-        };
-      }
-    }
-    throw new Error(`Could not capture the wild ${step.target.speciesId}.`);
-  }
-
-  function findMapWithUniqueSpawn(speciesId: string): string {
-    const runtimeValue = requireValue(runtime, 'The content runtime is not loaded.');
-    for (const mapId of Object.keys(runtimeValue.maps).sort(compareIds)) {
-      const map = runtimeValue.maps[mapId]!;
-      if (
-        map.spawns.some(
-          (spawn) => spawn.role === 'unique' && spawn.referenceId === speciesId,
-        )
-      ) {
-        return mapId;
-      }
-    }
-    throw new Error(`No map authors a unique spawn for ${speciesId}.`);
-  }
-
-  function findMapWithSite(siteId: string): string {
-    const runtimeValue = requireValue(runtime, 'The content runtime is not loaded.');
-    for (const mapId of Object.keys(runtimeValue.maps).sort(compareIds)) {
-      const map = runtimeValue.maps[mapId]!;
-      if (map.objects.some((object) => object.kind === 'site' && object.id === siteId)) {
-        return mapId;
-      }
-    }
-    throw new Error(`No map authors the site ${siteId}.`);
-  }
-
-  async function captureUnique(
-    speciesId: string,
-    uniqueMapId: string,
-    lairMapId: string,
-  ): Promise<{ readonly instanceId: string; readonly throws: number }> {
-    const beforeIds = instanceIds(snapshot());
-    let throws = 0;
-    for (let attempt = 1; attempt <= 40; attempt += 1) {
-      await ensureOnMap(uniqueMapId);
-      const currentState = state();
-      const spawn = currentState.world?.spawns.uniqueSpawns?.find(
-        (candidate) => candidate.speciesId === speciesId,
-      );
-      if (spawn === undefined) {
-        throw new Error(
-          `The unique ${speciesId} is not visible at ${uniqueMapId}.`,
-        );
-      }
-      await engageSpawn(
-        { spawnId: spawn.spawnId, tileX: spawn.tileX, tileY: spawn.tileY },
-        `unique ${speciesId}`,
-      );
-      const result = await battleCaptureLoop(`unique ${speciesId}`);
-      throws += result.throws;
-      await endBattleCleanup();
-      if (result.outcomeKind === 'captured') {
-        const newInstance = allInstances(snapshot()).find(
-          (instance) => !beforeIds.has(instance.id),
-        );
-        if (newInstance === undefined) {
-          throw new Error(
-            `The unique capture of ${speciesId} created no new instance.`,
-          );
-        }
-        await enterTransitionToMap(lairMapId);
-        await storeNonStarterParty();
-        return { instanceId: newInstance.id, throws };
-      }
-      await performBoundary(
-        `failed-unique:${speciesId}:${attempt}`,
-        'after a failed unique encounter',
-        null,
-      );
-    }
-    throw new Error(`Could not capture the unique ${speciesId}.`);
-  }
-
-  function interactionObjectId(interaction: Interaction): string {
-    if (interaction.target.kind === 'npc') return interaction.target.castId;
-    if (interaction.target.kind === 'object') return interaction.target.objectId;
-    throw new Error(
-      `The quest interaction ${interaction.id} targets a site, not an object.`,
-    );
-  }
-
-  function interactionMapId(interaction: Interaction): string {
-    const runtimeValue = requireValue(runtime, 'The content runtime is not loaded.');
-    if (interaction.target.kind === 'object') {
-      const mapId =
-        runtimeValue.world.mapIdByLocation[
-          mapLocationKey(
-            interaction.target.site.zoneId,
-            interaction.target.site.subAreaId,
-          )
-        ];
-      if (mapId === undefined) {
-        throw new Error(`No map holds the quest object ${interaction.id}.`);
-      }
-      return mapId;
-    }
-    if (interaction.target.kind === 'npc') {
-      const castId = interaction.target.castId;
-      const mapId = Object.keys(runtimeValue.maps)
-        .sort(compareIds)
-        .find((candidate) =>
-          runtimeValue.maps[candidate]!.objects.some(
-            (object) =>
-              object.kind === 'npc' && object.id === castId,
-          ),
-        );
-      if (mapId === undefined) {
-        throw new Error(`No map holds the NPC ${castId}.`);
-      }
-      return mapId;
-    }
-    throw new Error(`The quest interaction ${interaction.id} targets a site.`);
-  }
-
-  async function performQuestInteraction(
-    interaction: Interaction,
-  ): Promise<void> {
-    await ensureOnMap(interactionMapId(interaction));
-    await triggerInteract(
-      interactionObjectId(interaction),
-      `quest interaction ${interaction.id}`,
-    );
-  }
-
-  async function driveQuestBeat(
-    questId: string,
-    beat: BeatLike,
-    allFlags: readonly string[],
-    handlerInteractions: readonly Interaction[],
-    handlersUsed: Set<string>,
-  ): Promise<void> {
-    const needed = allFlags.filter(
-      (flag) => !state().save!.flags.includes(flag),
-    );
-    if (needed.length === 0) {
-      throw new Error(
-        `The quest ${questId} beat ${beat.id} has no unset objective flags to drive.`,
-      );
-    }
-    const runtimeValue = requireValue(runtime, 'The content runtime is not loaded.');
-    for (const flag of needed) {
-      if (state().save!.flags.includes(flag)) continue;
-      const direct = runtimeValue.interactions
-        .filter((interaction) => interactionEffectFlags(interaction).includes(flag))
-        .sort((left, right) => compareIds(left.id, right.id));
-      let interaction: Interaction | undefined = direct[0];
-      if (interaction === undefined) {
-        const token = distinguishingToken(allFlags, flag);
-        const candidates = handlerInteractions.filter(
-          (candidate) =>
-            token !== null && candidate.id.split('-').includes(token),
-        );
-        interaction =
-          candidates.sort((left, right) => compareIds(left.id, right.id))[0] ??
-          (handlerInteractions.length === 1 ? handlerInteractions[0] : undefined);
-      }
-      if (interaction === undefined) {
-        throw new Error(
-          `No interaction sets ${flag} for the quest ${questId} beat ${beat.id}.`,
-        );
-      }
-      await performQuestInteraction(interaction);
-      if (interaction.handlerId !== undefined) {
-        handlersUsed.add(interaction.handlerId);
-      }
-      const progress = state().save!.quests[questId];
-      if (progress?.status === 'complete' || progress?.beatId !== beat.id) break;
-    }
-  }
-
-  async function executeQuestStep(
-    step: AcquisitionPlanStep,
-  ): Promise<{
-    readonly instanceId: string;
-    readonly handlers: readonly string[];
-    readonly beats: readonly string[];
-    readonly throws: number;
-    readonly detail: string;
-  }> {
-    const questId = step.questId;
-    if (questId === null) throw new Error('A quest step names no quest.');
-    const runtimeValue = requireValue(runtime, 'The content runtime is not loaded.');
-    const quest = runtimeValue.quests.quests[questId];
-    if (quest === undefined) throw new Error(`Unknown quest ${questId}.`);
-    if (quest.kind !== 'legendary-mythical') {
-      throw new Error(
-        `The headless pilot does not drive the ${quest.kind} quest ${questId}.`,
-      );
-    }
-    const unique = quest.uniqueEncounter;
-    const uniqueMapId = findMapWithUniqueSpawn(unique.speciesId);
-    if (!('lairId' in unique.site)) {
-      throw new Error(
-        `The headless pilot does not drive the Seam encounter for ${questId}.`,
-      );
-    }
-    const lairMapId = findMapWithSite(unique.site.lairId);
-    const handlersUsed = new Set<string>();
-    const beatsProcessed: string[] = [];
-    let capturedInstanceId: string | null = null;
-    let throws = 0;
-    for (let guard = 0; guard < 50; guard += 1) {
-      const currentState = state();
-      const progress = currentState.save!.quests[questId];
-      if (progress?.status === 'complete') break;
-      const beat =
-        (progress === undefined
-          ? quest.beats[0]
-          : quest.beats.find((candidate) => candidate.id === progress.beatId)) ??
-        quest.beats[0];
-      if (beat === undefined) throw new Error(`The quest ${questId} has no beats.`);
-      if (beatsProcessed[beatsProcessed.length - 1] !== beat.id) {
-        beatsProcessed.push(beat.id);
-      }
-      if (beat.role === 'confrontation') {
-        const captured = await captureUnique(
-          unique.speciesId,
-          uniqueMapId,
-          lairMapId,
-        );
-        capturedInstanceId = captured.instanceId;
-        throws += captured.throws;
-        continue;
-      }
-      const handlerInteractions = runtimeValue.interactions.filter(
-        (interaction) => {
-          if (interaction.handlerId === undefined) return false;
-          const condition = conditionBeat(interaction.condition);
-          return (
-            condition?.questId === questId && condition.beatId === beat.id
-          );
-        },
-      );
-      await driveQuestBeat(
-        questId,
-        beat,
-        beatObjectiveFlags(beat),
-        handlerInteractions,
-        handlersUsed,
-      );
-    }
-    if (state().save!.quests[questId]?.status !== 'complete') {
-      throw new Error(`The quest ${questId} did not complete.`);
-    }
-    if (capturedInstanceId === null) {
-      throw new Error(`The quest ${questId} captured no unique instance.`);
-    }
-    const expectedBeats = quest.beats.map((beat) => beat.id).join(',');
-    if (beatsProcessed.join(',') !== expectedBeats) {
-      throw new Error(
-        `The quest ${questId} processed beats "${beatsProcessed.join(',')}", expected "${expectedBeats}".`,
-      );
-    }
-    for (const handlerId of step.handlerIds) {
-      if (!handlersUsed.has(handlerId)) {
-        throw new Error(`The quest ${questId} never ran the handler ${handlerId}.`);
-      }
-    }
-    return {
-      instanceId: capturedInstanceId,
-      handlers: [...handlersUsed].sort(compareIds),
-      beats: [...beatsProcessed],
-      throws,
-      detail: `beats ${beatsProcessed.join(' -> ')}; handlers ${[...handlersUsed]
-        .sort(compareIds)
-        .join(', ')}`,
-    };
-  }
-
-  async function executeEvolutionStep(step: AcquisitionPlanStep): Promise<{
-    readonly instanceId: string;
-    readonly detail: string;
-  }> {
-    const dependency = step.dependsOn[0];
-    if (step.dependsOn.length !== 1 || dependency === undefined) {
-      throw new Error(`The evolution step ${step.id} does not name one source.`);
-    }
-    const instanceId = stepInstanceIds.get(dependency);
-    if (instanceId === undefined) {
-      throw new Error(
-        `The evolution step ${step.id} has no instance from ${dependency}.`,
-      );
-    }
-    const runtimeValue = requireValue(runtime, 'The content runtime is not loaded.');
-    const source = allInstances(snapshot()).find(
-      (instance) => instance.id === instanceId,
-    );
-    if (source === undefined) {
-      throw new Error(`The evolution source ${instanceId} is not owned.`);
-    }
-    const outcome = runtimeValue.game.progression.evolutionOutcomes.find(
-      (candidate) =>
-        candidate.sourceFormKey === source.formKey &&
-        candidate.targetFormKey === step.target.formKey,
-    );
-    if (outcome === undefined) {
-      throw new Error(
-        `No evolution outcome takes ${source.formKey} to ${step.target.formKey}.`,
-      );
-    }
-    const timeCondition = outcome.conditions.find(
-      (condition) => condition.kind === 'time',
-    );
-    if (timeCondition !== undefined && 'phases' in timeCondition) {
-      const phases = timeCondition.phases;
-      const preferred = phases.includes('day')
-        ? 'day'
-        : phases.includes('dusk')
-          ? 'dusk'
-          : phases[0];
-      await ensureTimePhase(preferred);
-    }
-    await closeToOverworld();
-    current!.bridge.dispatch({ type: 'menu.open' });
-    await until(
-      () => state().screen === 'pause' || state().menuStack.length > 0,
-      'pause menu',
-    );
-    while (!state().save!.party.instances.some((instance) => instance.id === instanceId)) {
-      const party = state().save!.party.instances;
-      if (party.length >= 6) {
-        const victim = [...party]
-          .reverse()
-          .find((instance) => instance.id !== starterInstanceId);
-        if (victim === undefined) {
-          throw new Error(
-            `No party member can make room for the evolution source ${instanceId}.`,
-          );
-        }
-        current!.bridge.dispatch({
-          type: 'storage.deposit',
-          instanceId: victim.id,
-        });
-        await tick();
-      } else {
-        current!.bridge.dispatch({
-          type: 'storage.withdraw',
-          instanceId,
-        });
-        await tick();
-      }
-    }
-    let evolving = state().save!.party.instances.find(
-      (instance) => instance.id === instanceId,
-    );
-    if (evolving === undefined) {
-      throw new Error(`The evolution source ${instanceId} is not in the party.`);
-    }
-    for (let guard = 0; guard < 200 && evolving.level < 100; guard += 1) {
-      const beforeLevel = evolving.level;
-      current!.bridge.dispatch({
-        type: 'item.use',
-        itemId: 'rare-candy',
-        instanceId,
-      });
-      await tick();
-      const next = state().save!.party.instances.find(
-        (instance) => instance.id === instanceId,
-      );
-      if (next === undefined || next.level !== beforeLevel + 1) {
-        throw new Error('A Rare Candy did not level the evolution source.');
-      }
-      evolving = next;
-    }
-    if (evolving.level < 100) {
-      throw new Error(`The evolution source ${instanceId} could not reach level 100.`);
-    }
-    for (const condition of outcome.conditions) {
-      if (condition.kind !== 'known-move-type') continue;
-      const typeId = condition.typeId;
-      const known = evolving.moves.some(
-        (slot) =>
-          runtimeValue.game.progression.moves[slot.moveId]?.type === typeId,
-      );
-      if (known) continue;
-      const form = runtimeValue.game.progression.forms[evolving.formKey];
-      if (form === undefined) {
-        throw new Error(`The evolution source has no form ${evolving.formKey}.`);
-      }
-      const candidate = form.learnsetEntries.find(
-        (entry) =>
-          entry.methods.machine === true &&
-          runtimeValue.game.progression.moves[entry.moveId]?.type === typeId,
-      );
-      if (candidate === undefined) {
-        throw new Error(
-          `No machine move of type ${typeId} exists for ${evolving.formKey}.`,
-        );
-      }
-      const itemId = `tm-${candidate.moveId}`;
-      if (ownedItemCount(state().save!, itemId) <= 0) {
-        throw new Error(`The bootstrap stock does not include ${itemId}.`);
-      }
-      const forgetMoveId = evolving.moves[0]?.moveId;
-      current!.bridge.dispatch({
-        type: 'item.use',
-        itemId,
-        instanceId,
-        ...(forgetMoveId === undefined ? {} : { forgetMoveId }),
-      });
-      await tick();
-      const next = state().save!.party.instances.find(
-        (instance) => instance.id === instanceId,
-      );
-      if (
-        next === undefined ||
-        !next.moves.some((slot) => slot.moveId === candidate.moveId)
-      ) {
-        throw new Error(`The TM ${itemId} did not teach the fairy move.`);
-      }
-      evolving = next;
-    }
-    current!.bridge.dispatch({ type: 'evolution.request', instanceId });
-    await until(() => state().evolution !== null, 'evolution offer');
-    const offer = state().evolution!.offers.find(
-      (candidate) => candidate.instanceId === instanceId,
-    );
-    if (offer === undefined) {
-      throw new Error(`The evolution source ${instanceId} was offered no outcome.`);
-    }
-    const option = offer.options.find(
-      (candidate) =>
-        candidate.targetFormKey === step.target.formKey && !candidate.disabled,
-    );
-    if (option === undefined) {
-      throw new Error(
-        `The evolution to ${step.target.formKey} is unavailable: ${offer.options
-          .map((candidate) => `${candidate.targetFormKey}:${candidate.disabledReason ?? 'ok'}`)
-          .join(', ')}.`,
-      );
-    }
-    current!.bridge.dispatch({
-      type: 'evolution.select',
-      outcomeId: option.outcomeId,
-    });
-    await tick();
-    current!.bridge.dispatch({ type: 'evolution.confirm' });
-    await until(() => state().evolution?.scene !== null && state().evolution?.scene !== undefined, 'evolution scene');
-    current!.bridge.dispatch({ type: 'evolution.advance' });
-    await tick();
-    current!.bridge.dispatch({ type: 'evolution.advance' });
-    await until(() => {
-      const evolution = state().evolution;
-      return (
-        evolution === null ||
-        evolution.refusal !== null ||
-        evolution.scene?.committed === true ||
-        evolution.scene?.done === true
-      );
-    }, 'evolution commit');
-    if (state().evolution?.refusal !== null && state().evolution?.refusal !== undefined) {
-      throw new Error(
-        `The evolution to ${step.target.formKey} was refused: ${state().evolution!.refusal!.text}`,
-      );
-    }
-    current!.bridge.dispatch({ type: 'evolution.advance' });
-    await until(
-      () => state().evolution === null && !state().busy,
-      'evolution finish',
-    );
-    await current!.controller.flushAutosave();
-    const evolved = allInstances(snapshot()).find(
-      (instance) => instance.id === instanceId,
-    );
-    if (evolved === undefined || evolved.formKey !== step.target.formKey) {
-      throw new Error(
-        `The evolution did not produce ${step.target.formKey} on ${instanceId}.`,
-      );
-    }
-    await storeNonStarterParty();
-    return {
-      instanceId,
-      detail: `${outcome.id}: ${source.formKey} -> ${step.target.formKey}`,
-    };
   }
 
   async function ensureLastHealingPoint(): Promise<void> {
@@ -3305,6 +2424,55 @@ export async function runHeadlessAcceptance(
     });
     assertWithinBudget();
 
+    async function executeSharedPlanStep(
+      step: AcquisitionPlanStep,
+    ): Promise<AcceptancePilotStepResult> {
+      const runtimeValue = requireValue(
+        runtime,
+        'The content runtime is not loaded.',
+      );
+      let seed: number | undefined;
+      for (let attempt = 0; attempt < 6; attempt += 1) {
+        const driver = createAcceptancePilotDriver({
+          bridge: requireValue(current, 'The headless session is not open.')
+            .bridge,
+          content: {
+            session: runtimeValue.session,
+            game: runtimeValue.game,
+            world: runtimeValue.world,
+            quests: runtimeValue.quests,
+            facts: runtimeValue.facts,
+            maps: runtimeValue.maps,
+            interactions: runtimeValue.interactions,
+            appearances: runtimeValue.appearances,
+          },
+          writeLog: () => logger.writes,
+        });
+        try {
+          return await driver.executeStep(
+            step.id,
+            Object.fromEntries(stepInstanceIds),
+            seed === undefined ? undefined : { seed },
+          );
+        } catch (error) {
+          if (
+            !errorMessage(error).includes(PILOT_BOUNDARY_REQUIRED_PREFIX)
+          ) {
+            throw error;
+          }
+          await performBoundary(
+            `failed-unique:${step.id}:${attempt + 1}`,
+            'after a failed unique encounter',
+            null,
+          );
+          seed = manifestValue.seeds.completion;
+        }
+      }
+      throw new Error(
+        `The headless pilot could not finish the step ${step.id} after its retries.`,
+      );
+    }
+
     const planSteps = planValue.steps;
     const lastStep = planSteps[planSteps.length - 1];
     if (lastStep === undefined) {
@@ -3337,44 +2505,15 @@ export async function runHeadlessAcceptance(
       const writesBefore = step.kind === 'starter' ? 0 : logger.writes.length;
       const started = Date.now();
       await recorder.check(`plan.step:${step.id}`, async () => {
-        let instanceId: string | null = null;
-        let throws = 0;
-        let handlers: string[] = [];
-        let beats: string[] = [];
-        let detail = '';
-        if (step.kind === 'starter') {
-          const save = snapshot();
-          const chosenStarter = save.chosenStarter;
-          if (
-            chosenStarter === null ||
-            chosenStarter.speciesId !== step.target.speciesId
-          ) {
-            throw new Error('The bootstrap new game chose the wrong starter.');
-          }
-          instanceId = chosenStarter.instanceId;
-          if (instanceId !== starterInstanceId) {
-            throw new Error('The bootstrap starter instance changed.');
-          }
-          detail = 'starter committed by the bootstrap new game';
-        } else if (step.kind === 'wild') {
-          const result = await executeWildStep(step);
-          instanceId = result.instanceId;
-          throws = result.throws;
-          detail = result.detail;
-        } else if (step.kind === 'evolution') {
-          const result = await executeEvolutionStep(step);
-          instanceId = result.instanceId;
-          detail = result.detail;
-        } else if (step.kind === 'quest') {
-          const result = await executeQuestStep(step);
-          instanceId = result.instanceId;
-          handlers = [...result.handlers];
-          beats = [...result.beats];
-          throws = result.throws;
-          detail = result.detail;
-        } else {
-          throw new Error(`The headless pilot cannot execute the step kind ${step.kind}.`);
+        const result = await executeSharedPlanStep(step);
+        if (step.kind === 'starter' && result.instanceId !== starterInstanceId) {
+          throw new Error('The bootstrap starter instance changed.');
         }
+        const instanceId = result.instanceId;
+        const throws = result.throws;
+        const handlers = [...result.handlers];
+        const beats = [...result.beats];
+        const detail = result.detail;
         if (instanceId === null) {
           throw new Error(`The step ${step.id} produced no instance.`);
         }

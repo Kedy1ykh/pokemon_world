@@ -50,3 +50,18 @@ export {
   type AcceptancePhase,
   type CreateAcceptanceBridgeOptions,
 } from './bridge';
+export {
+  ACCEPTANCE_PILOT_GLOBAL,
+  PILOT_BOUNDARY_REQUIRED_PREFIX,
+  createAcceptancePilotDriver,
+  createAcceptanceRecordingSaveService,
+  type AcceptancePilotBootstrapResult,
+  type AcceptancePilotContent,
+  type AcceptancePilotDriver,
+  type AcceptancePilotLoadoutResult,
+  type AcceptancePilotOptions,
+  type AcceptancePilotStepOptions,
+  type AcceptancePilotStepResult,
+  type AcceptancePilotWriteRecord,
+  type AcceptanceWriteLog,
+} from './pilot-driver';

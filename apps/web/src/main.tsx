@@ -143,11 +143,14 @@ void (async () => {
     quests,
     battleContent: () => loadBattleContent(session),
   });
-  acceptanceRuntime?.install({
+  await acceptanceRuntime?.install({
     controller,
     game,
     world,
     clock,
+    session,
+    facts,
+    quests,
   });
   installWorldAudioDirector({
     store: controller.store,

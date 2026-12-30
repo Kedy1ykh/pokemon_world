@@ -1,13 +1,15 @@
 import type {
   AppController,
   Clock,
+  ContentSession,
+  QuestCatalog,
   SaveService,
 } from '@pokeworld/application';
 import type {
   DeterministicIdGenerator,
   SeededRandomSource,
 } from '@pokeworld/application/acceptance';
-import type { GameContent } from '@pokeworld/core';
+import type { GameContent, SaveContentFacts } from '@pokeworld/core';
 import type { WorldCatalog } from '@pokeworld/application';
 
 export interface AcceptanceInstallOptions {
@@ -15,6 +17,9 @@ export interface AcceptanceInstallOptions {
   readonly game: GameContent;
   readonly world: WorldCatalog;
   readonly clock: Clock;
+  readonly session: ContentSession;
+  readonly facts: SaveContentFacts;
+  readonly quests: QuestCatalog;
 }
 
 /**
@@ -26,5 +31,5 @@ export interface AcceptanceRuntimeHandle {
   readonly random: SeededRandomSource;
   readonly ids: DeterministicIdGenerator;
   wrapSave(base: SaveService): SaveService;
-  install(options: AcceptanceInstallOptions): void;
+  install(options: AcceptanceInstallOptions): Promise<void>;
 }
