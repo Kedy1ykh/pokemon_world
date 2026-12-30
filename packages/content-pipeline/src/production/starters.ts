@@ -11,6 +11,7 @@ import type {
   EvolutionsDesignFile,
   FormsDesignFile,
   M1GateConfigFile,
+  M2GateConfigFile,
   StartersDesignFile,
 } from './schemas';
 
@@ -227,4 +228,42 @@ export function validateM1GatePin(
       ),
     );
   });
+}
+
+/**
+ * The M2 gate pin preserves the full starter selection accepted at M2. The
+ * pinned species list must still resolve to the fixed starter pool, so active
+ * M3 content cannot quietly narrow the M2 contract.
+ */
+export function validateM2GatePin(
+  pin: M2GateConfigFile | null,
+  designStarters: StartersDesignFile | null,
+  issues: ValidationIssue[],
+): void {
+  if (pin === null || designStarters === null) return;
+  const poolIds = designStarters.records
+    .map((entry) => entry.id)
+    .sort(compareRecordIds);
+  const pinned = [...pin.starterSpeciesIds].sort(compareRecordIds);
+  if (
+    pinned.length === poolIds.length &&
+    pinned.every((speciesId, index) => speciesId === poolIds[index])
+  ) {
+    return;
+  }
+  const pool = new Set(poolIds);
+  const pinnedSet = new Set(pinned);
+  issues.push(
+    validationIssue(
+      'M2-GATE-PIN-STARTERS',
+      'design/m2-gate.json.starterSpeciesIds',
+      `The M2 gate pin must preserve the full ${poolIds.length}-species starter selection; it differs from the fixed starter pool.`,
+      poolIds,
+      {
+        count: pinned.length,
+        missing: poolIds.filter((speciesId) => !pinnedSet.has(speciesId)),
+        extra: pinned.filter((speciesId) => !pool.has(speciesId)),
+      },
+    ),
+  );
 }

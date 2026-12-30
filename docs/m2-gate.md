@@ -10,6 +10,14 @@ M2 delivers systems on the M0/M1 spine and adds no world content: Hearthplain
 remains the only authored world content. Since M2-29, `pnpm validate` defaults
 to the cumulative **M2 gate**, while `pnpm validate:m1-gate` stays pinned to
 the checked-in M1 configuration (the 27-species `design/m1-gate.json` pin).
+Since M3-01 (#156), `--m2-gate` reads the checked-in `design/m2-gate.json`
+pin for the retained M2 content scope, the 312-species starter selection, the
+M2-required asset scope, and the M2 slice acceptance plan, so the pinned M2
+gate stays green as M3 changes the live content scope, asset requirements,
+and acceptance manifest. `validate --m3-gate` is the explicit M3
+content-complete mode; `pnpm validate` stays the M2 gate until the M3
+close-out (#232) flips it. See
+[content-pipeline.md](content-pipeline.md#m3-content-complete-gate-pinned-m2-gate-and-full-scope-reporting).
 The no-slice-shortcut/no-M3-content audit is
 [m2-audit.md](m2-audit.md); the retained M1 record is
 [m1-gate.md](m1-gate.md).
@@ -67,8 +75,9 @@ configuration assertions one-for-one:
   alternatives, and 522 evolution outcomes are validated across the roster;
   the M1 gate keeps its derived slice counts as reporting.
 - **Slice acquisition plan:** the M2 gate derives the single-save plan, checks
-  it against the recorded plan and `planHash` in
-  `acceptance/manifest.json`, and fails on `ACQUISITION-PLAN-*`.
+  it against the recorded plan and `planHash` preserved in the checked-in
+  `design/m2-gate.json` pin, and fails on `ACQUISITION-PLAN-*`. Passing
+  `--acceptance-manifest` checks an explicit manifest instead.
 - **Asset and manifest coverage:** the M2-required form/starter/audio slots
   (including the 312-starter placeholder/fallback coverage) must be present;
   M3-pending gaps are reported but do not fail the M2 gate.

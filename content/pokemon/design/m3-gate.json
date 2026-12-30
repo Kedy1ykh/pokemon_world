@@ -1,0 +1,45 @@
+{
+  "assets": {
+    "documentedFallbackIds": [
+      "overworld:trumbeak"
+    ]
+  },
+  "cast": {
+    "battle": 13,
+    "supporting": 30,
+    "supportingStates": 94
+  },
+  "family": "m3-gate",
+  "familyCounts": {
+    "field-tasks": 4,
+    "glasshouse-exhibits": 8,
+    "gyms": 8,
+    "league": 5,
+    "rival-battles": 5,
+    "trainer-classes": 12,
+    "trainer-rosters": 96,
+    "wild-entries": 487,
+    "zone-appearances": 833,
+    "zones": 15
+  },
+  "quests": {
+    "legendaryMythical": 94,
+    "main": 1,
+    "mainBeats": 6,
+    "maxSide": 34,
+    "miniBosses": 3,
+    "side": 31,
+    "standardPerZone": 2
+  },
+  "schemaVersion": 1,
+  "trainers": {
+    "rosterRows": 288
+  },
+  "world": {
+    "lairs": 42,
+    "seamLayers": 3,
+    "seamZoneId": "seam",
+    "subAreas": 57,
+    "waypoints": 60
+  }
+}

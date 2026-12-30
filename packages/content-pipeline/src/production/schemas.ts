@@ -1,10 +1,13 @@
 import { z } from 'zod';
 import {
+  acquisitionPlanSchema,
   abilityRecordSchema,
+  assetIdSchema,
   battleRulesSchema,
   canonicalEvolutionGraphRecordSchema,
   evolutionOutcomeSchema,
   formDesignRuleSchema,
+  formKeySchema,
   formRecordSchema,
   glasshouseExhibitRecordSchema,
   habitatRecordSchema,
@@ -25,6 +28,7 @@ import {
   typeRecordSchema,
   wildEntryRecordSchema,
   zoneAppearanceRecordSchema,
+  zoneIdSchema,
   zoneRecordSchema,
 } from '@pokeworld/core';
 import { upstreamDateSchema } from './upstream';
@@ -298,6 +302,122 @@ export const m1GateConfigFileSchema = z.strictObject({
 
 export const sliceDesignFileSchema = sliceDesignSchema;
 
+const uniqueIdList = <T extends z.ZodTypeAny>(schema: T, message: string) =>
+  z
+    .array(schema)
+    .min(1)
+    .refine((ids) => new Set(ids).size === ids.length, { message });
+
+const uint32SeedSchema = z.number().int().min(0).max(0xffffffff);
+const sha256DigestSchema = z.string().regex(/^sha256-[0-9a-f]{64}$/);
+
+const assetCoverageScopeSchema = z.strictObject({
+  zoneIds: uniqueIdList(zoneIdSchema, 'Asset coverage zone ids must be unique.'),
+  formKeys: uniqueIdList(formKeySchema, 'Asset coverage form keys must be unique.'),
+  followEvolutions: z.boolean(),
+});
+
+const acceptanceManifestPinSchema = z.strictObject({
+  manifestVersion: z.literal(1),
+  contentVersion: sha256DigestSchema,
+  contentFormatVersion: z.number().int().positive(),
+  saveSchemaVersion: z.number().int().positive(),
+  seeds: z.strictObject({
+    bootstrap: uint32SeedSchema,
+    completion: uint32SeedSchema,
+    uniqueness: uint32SeedSchema,
+    'save-integrity': uint32SeedSchema,
+  }),
+  planHash: sha256DigestSchema,
+  plan: acquisitionPlanSchema,
+});
+
+/**
+ * The checked-in M2 gate pin. M3 changes the live content scope, the
+ * M2-required asset scope, and the acceptance plan, so the M2 gate reads the
+ * configuration it was accepted with from this file instead.
+ */
+export const m2GateConfigFileSchema = z.strictObject({
+  schemaVersion: z.literal(DESIGN_SCHEMA_VERSION),
+  family: z.literal('m2-gate'),
+  contentScope: sliceDesignFileSchema,
+  starterSelection: z.strictObject({
+    kind: z.literal('all'),
+  }),
+  starterSpeciesIds: uniqueIdList(
+    speciesIdSchema,
+    'M2 gate pin starter species ids must be unique.',
+  ),
+  assetScope: z.strictObject({
+    coverage: assetCoverageScopeSchema,
+    requiredArtSlots: uniqueIdList(
+      assetIdSchema,
+      'M2 gate pin required art slots must be unique.',
+    ),
+    requiredAudioSlots: uniqueIdList(
+      assetIdSchema,
+      'M2 gate pin required audio slots must be unique.',
+    ),
+  }),
+  acceptance: acceptanceManifestPinSchema,
+});
+
+const m3FamilyCountSchema = z.number().int().positive();
+const m3FamilyCountsSchema = z.strictObject({
+  zones: m3FamilyCountSchema,
+  'wild-entries': m3FamilyCountSchema,
+  'zone-appearances': m3FamilyCountSchema,
+  'glasshouse-exhibits': m3FamilyCountSchema,
+  'field-tasks': m3FamilyCountSchema,
+  gyms: m3FamilyCountSchema,
+  'trainer-classes': m3FamilyCountSchema,
+  'trainer-rosters': m3FamilyCountSchema,
+  'rival-battles': m3FamilyCountSchema,
+  league: m3FamilyCountSchema,
+});
+
+/**
+ * The checked-in M3 corpus expectations. These are the accepted content
+ * quantities, kept as design data so the gate derives counts from content and
+ * the accepted design rather than from rules, scenes, or UI.
+ */
+export const m3GateConfigFileSchema = z.strictObject({
+  schemaVersion: z.literal(DESIGN_SCHEMA_VERSION),
+  family: z.literal('m3-gate'),
+  familyCounts: m3FamilyCountsSchema,
+  world: z.strictObject({
+    subAreas: z.number().int().positive(),
+    lairs: z.number().int().positive(),
+    seamZoneId: zoneIdSchema,
+    seamLayers: z.number().int().positive(),
+    waypoints: z.number().int().positive(),
+  }),
+  quests: z
+    .strictObject({
+      legendaryMythical: z.number().int().positive(),
+      side: z.number().int().positive(),
+      maxSide: z.number().int().positive(),
+      standardPerZone: z.number().int().nonnegative(),
+      main: z.number().int().positive(),
+      mainBeats: z.number().int().positive(),
+      miniBosses: z.number().int().nonnegative(),
+    })
+    .refine((quests) => quests.maxSide >= quests.side, {
+      message: 'The M3 side-quest ceiling cannot be below the required count.',
+    }),
+  cast: z.strictObject({
+    supporting: z.number().int().positive(),
+    supportingStates: z.number().int().positive(),
+    battle: z.number().int().positive(),
+  }),
+  trainers: z.strictObject({
+    rosterRows: z.number().int().positive(),
+  }),
+  assets: z.strictObject({
+    documentedFallbackIds: z.array(assetIdSchema),
+  }),
+});
+
 export const limitsDesignFileSchema = z.object({
   schemaVersion: z.literal(DESIGN_SCHEMA_VERSION),
   family: z.literal('limits'),
@@ -511,6 +631,8 @@ export type FormsDesignFile = z.infer<typeof formsDesignFileSchema>;
 export type BattleRulesDesignFile = z.infer<typeof battleRulesDesignFileSchema>;
 export type StartersDesignFile = z.infer<typeof startersDesignFileSchema>;
 export type M1GateConfigFile = z.infer<typeof m1GateConfigFileSchema>;
+export type M2GateConfigFile = z.infer<typeof m2GateConfigFileSchema>;
+export type M3GateConfigFile = z.infer<typeof m3GateConfigFileSchema>;
 export type SliceDesignFile = z.infer<typeof sliceDesignFileSchema>;
 export type LimitsDesignFile = z.infer<typeof limitsDesignFileSchema>;
 export type EvolutionsDesignFile = z.infer<typeof evolutionsDesignFileSchema>;

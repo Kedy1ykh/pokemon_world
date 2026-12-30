@@ -27,6 +27,7 @@ export {
 } from './pipeline';
 export {
   runProductionValidation,
+  runProductionM3Report,
   runProductionAcquisitionPlan,
   runProductionCoverage,
   runProductionHandlerCoverage,
@@ -35,27 +36,41 @@ export {
   type ProductionContentOptions,
 } from './production/content';
 export {
+  M3_CORPUS_SCHEMA_VERSION,
+  deriveM3CorpusReport,
+  emptyM3CorpusReport,
+  type M3CorpusCategory,
+  type M3CorpusCounts,
+  type M3CorpusGap,
+  type M3CorpusInput,
+  type M3CorpusReport,
+} from './production/m3Gate';
+export {
   buildAcquisitionPlannerInput,
   deriveBootstrapStarterChoice,
   deriveProductionAcquisitionPlan,
   readAcceptanceBootstrapSeed,
   validateRecordedAcquisitionPlan,
+  validateRecordedAcquisitionPlanValue,
   type BootstrapStarterChoice,
   type ProductionAcquisitionPlanInput,
 } from './production/acquisitionPlan';
 export {
   ASSET_COVERAGE_SCHEMA_VERSION,
+  type AssetContentResult,
   type AssetCoverageClassification,
   type AssetCoverageCounts,
   type AssetCoverageForm,
   type AssetCoverageGaps,
   type AssetCoverageReport,
+  type AssetCoverageScope,
   type AssetCoverageSlot,
   type AssetCoverageSlotRecord,
   type AssetCoverageSlotSummary,
   type AssetCoverageStarter,
   type AssetCoverageState,
   type AssetCoverageSummary,
+  type AssetRequiredScopeOverride,
 } from './production/assets';
 export { runProductionFetch } from './production/fetch';
 export {

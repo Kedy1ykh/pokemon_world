@@ -67,10 +67,33 @@ const assetScopeFileSchema = z.strictObject({
 });
 type AssetScopeFile = z.infer<typeof assetScopeFileSchema>;
 
+export interface AssetCoverageScope {
+  readonly zoneIds: readonly string[];
+  readonly formKeys: readonly string[];
+  readonly followEvolutions: boolean;
+}
+
+/**
+ * An alternative required scope for a pinned gate run. The live asset manifest
+ * is still parsed and validated, but the required-slot checks and the coverage
+ * classification use this checked-in configuration instead.
+ */
+export interface AssetRequiredScopeOverride {
+  readonly coverage: AssetCoverageScope;
+  readonly requiredArtSlots: readonly string[];
+  readonly requiredAudioSlots: readonly string[];
+  readonly starterSpeciesIds: readonly string[];
+}
+
 export interface AssetContentResult {
   family: FamilyRecords | null;
   count: number;
   coverage: AssetCoverageReport | null;
+  /**
+   * Fixed required slots derived from the live manifest and content: every
+   * authored requiredSlot plus the derived type/status/ball UI slots.
+   */
+  liveRequiredSlots: { art: string[]; audio: string[] };
 }
 
 export type AssetCoverageClassification = 'm2-required' | 'm3-pending';
@@ -304,7 +327,7 @@ export function renderOflNotices(
 }
 
 function deriveSliceFormKeys(
-  coverage: AssetScopeFile['coverage'],
+  coverage: AssetCoverageScope,
   families: ReadonlyMap<string, FamilyRecords>,
   issues: ValidationIssue[],
 ): string[] {
@@ -677,7 +700,7 @@ function validateEntrySemantics(
   }
 }
 
-function formArtSlotIds(form: FormRecord): string[] {
+export function formArtSlotIds(form: FormRecord): string[] {
   return [
     form.assetKeys.battle,
     form.assetKeys.dex,
@@ -688,7 +711,7 @@ function formArtSlotIds(form: FormRecord): string[] {
   ];
 }
 
-function formAudioSlotIds(formKey: string): string[] {
+export function formAudioSlotIds(formKey: string): string[] {
   return [`cry:${formKey}`, `cry-fallback:${formKey}`];
 }
 
@@ -790,12 +813,13 @@ function selectedStarterSpeciesIds(
   return [...selection.selection.speciesIds].sort(compareRecordIds);
 }
 
-function selectedStarterFormKeys(
+function starterFormKeysForSpecies(
   families: ReadonlyMap<string, FamilyRecords>,
+  speciesIds: readonly string[],
 ): string[] {
   const species = families.get(SPECIES_FAMILY_ID)?.records ?? {};
   const formKeys = new Set<string>();
-  for (const speciesId of selectedStarterSpeciesIds(families)) {
+  for (const speciesId of speciesIds) {
     const record = species[speciesId] as SpeciesRecord | undefined;
     if (record !== undefined) formKeys.add(record.defaultFormKey);
   }
@@ -1101,6 +1125,7 @@ export function loadAssetContent(
   assetsDirInput: string,
   families: ReadonlyMap<string, FamilyRecords>,
   issues: ValidationIssue[],
+  options: { requiredScope?: AssetRequiredScopeOverride } = {},
 ): AssetContentResult {
   const issueStart = issues.length;
   const assetsDir = path.resolve(assetsDirInput);
@@ -1114,7 +1139,12 @@ export function loadAssetContent(
         assetsDirInput,
       ),
     );
-    return { family: null, count: 0, coverage: null };
+    return {
+      family: null,
+      count: 0,
+      coverage: null,
+      liveRequiredSlots: { art: [], audio: [] },
+    };
   }
   const manifestDir = path.join(assetsDir, 'manifest');
   if (!existsSync(manifestDir) || !statSync(manifestDir).isDirectory()) {
@@ -1127,7 +1157,12 @@ export function loadAssetContent(
         ASSET_MANIFEST_DIRECTORY,
       ),
     );
-    return { family: null, count: 0, coverage: null };
+    return {
+      family: null,
+      count: 0,
+      coverage: null,
+      liveRequiredSlots: { art: [], audio: [] },
+    };
   }
 
   const sourceNames = readdirSync(manifestDir, { withFileTypes: true })
@@ -1167,8 +1202,8 @@ export function loadAssetContent(
   }
 
   const entries = new Map<string, AssetEntryRecord>();
-  const fixedRequiredArt = new Set<string>();
-  const fixedRequiredAudio = new Set<string>();
+  const liveFixedRequiredArt = new Set<string>();
+  const liveFixedRequiredAudio = new Set<string>();
 
   for (const name of categoryFiles) {
     const location = `${ASSET_MANIFEST_DIRECTORY}/${name}`;
@@ -1210,8 +1245,8 @@ export function loadAssetContent(
         );
         return;
       }
-      if (file.category === 'art') fixedRequiredArt.add(slot);
-      else fixedRequiredAudio.add(slot);
+      if (file.category === 'art') liveFixedRequiredArt.add(slot);
+      else liveFixedRequiredAudio.add(slot);
     });
 
     file.entries.forEach((raw, index) => {
@@ -1280,8 +1315,13 @@ export function loadAssetContent(
   }
 
   const formRecords = families.get(FORM_FAMILY_ID)?.records ?? {};
+  const effectiveCoverage =
+    options.requiredScope?.coverage ??
+    (scope === null ? null : scope.coverage);
   const scopeFormKeys =
-    scope === null ? [] : deriveSliceFormKeys(scope.coverage, families, issues);
+    effectiveCoverage === null
+      ? []
+      : deriveSliceFormKeys(effectiveCoverage, families, issues);
   for (const placeholder of deriveStarterPlaceholderEntries(
     families,
     entries,
@@ -1298,22 +1338,33 @@ export function loadAssetContent(
 
   const typeRecords = families.get(BASE_TABLE_FAMILY_IDS.types)?.records ?? {};
   for (const typeId of Object.keys(typeRecords)) {
-    fixedRequiredArt.add(`ui:type-badge-${typeId}`);
+    liveFixedRequiredArt.add(`ui:type-badge-${typeId}`);
   }
   for (const status of MOVE_STATUS_CONDITIONS) {
-    fixedRequiredArt.add(`ui:status-badge-${status}`);
+    liveFixedRequiredArt.add(`ui:status-badge-${status}`);
   }
   const itemRecords = families.get(ITEM_FAMILY_ID)?.records ?? {};
   for (const [itemId, record] of Object.entries(itemRecords)) {
     if ((record as ItemRecord).ball !== undefined) {
-      fixedRequiredArt.add(`ui:ball-${itemId}`);
+      liveFixedRequiredArt.add(`ui:ball-${itemId}`);
     }
   }
 
-  const starterFormKeys = selectedStarterFormKeys(families);
+  const starterSpeciesIds =
+    options.requiredScope?.starterSpeciesIds ??
+    selectedStarterSpeciesIds(families);
+  const starterFormKeys = starterFormKeysForSpecies(families, starterSpeciesIds);
   const m2FormKeys = new Set<string>([...scopeFormKeys, ...starterFormKeys]);
-  const requiredArt = new Set(fixedRequiredArt);
-  const requiredAudio = new Set(fixedRequiredAudio);
+  const effectiveFixedRequiredArt =
+    options.requiredScope === undefined
+      ? new Set(liveFixedRequiredArt)
+      : new Set(options.requiredScope.requiredArtSlots);
+  const effectiveFixedRequiredAudio =
+    options.requiredScope === undefined
+      ? new Set(liveFixedRequiredAudio)
+      : new Set(options.requiredScope.requiredAudioSlots);
+  const requiredArt = new Set(effectiveFixedRequiredArt);
+  const requiredAudio = new Set(effectiveFixedRequiredAudio);
   for (const formKey of [...m2FormKeys].sort(compareRecordIds)) {
     const form = formRecords[formKey] as FormRecord | undefined;
     if (form === undefined) continue;
@@ -1354,14 +1405,18 @@ export function loadAssetContent(
     families,
     entries,
     m2FormKeys,
-    fixedRequiredArt,
-    fixedRequiredAudio,
+    fixedRequiredArt: effectiveFixedRequiredArt,
+    fixedRequiredAudio: effectiveFixedRequiredAudio,
     issues: issues.slice(issueStart),
   });
   return {
     family: { schemaVersion: ASSET_SCHEMA_VERSION, records },
     count: Object.keys(records).length,
     coverage,
+    liveRequiredSlots: {
+      art: [...liveFixedRequiredArt].sort(compareRecordIds),
+      audio: [...liveFixedRequiredAudio].sort(compareRecordIds),
+    },
   };
 }
 

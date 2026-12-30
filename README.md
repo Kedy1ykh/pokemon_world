@@ -16,7 +16,8 @@ a second content source or a slice-only save format. See
 [docs/m2-gate.md](docs/m2-gate.md) for the current gate status and
 [docs/m2-audit.md](docs/m2-audit.md) for the no-slice-shortcut/no-M3-content
 audit; the M1 gate record remains in [docs/m1-gate.md](docs/m1-gate.md).
-M2 is complete; M3 and M4 remain separate, unauthorized milestone records.
+M2 is complete; M3 is in progress under its published spec, and M4 remains a
+separate milestone record.
 
 The Hearthplain slice content is unchanged from the final M1 state:
 `pnpm slice:coverage` reports zero pending
@@ -129,15 +130,17 @@ requires the matching Playwright Chromium browser before the smoke runs.
 |---|---|
 | `pnpm typecheck` | Strict TypeScript project-reference build across all layers. |
 | `pnpm arch:check` | Automated inward-dependency and headless-environment check. |
-| `pnpm validate` | Offline blocking **cumulative M2 gate** (the default): retained M0/M1 contracts and slice roots, full-pool starter selection, the complete 961-handler in-scope contract, the full-roster form/evolution rules, and the content-derived slice acquisition plan checked against the recorded plan in `acceptance/manifest.json`. |
+| `pnpm validate` | Offline blocking **cumulative M2 gate** (the default): retained M0/M1 contracts and slice roots, full-pool starter selection, the complete 961-handler in-scope contract, the full-roster form/evolution rules, and the content-derived slice acquisition plan checked against the recorded plan preserved in the checked-in `design/m2-gate.json` pin. |
 | `pnpm validate:m1-gate` | The pinned **M1 gate**, kept on the checked-in 27-species M1 configuration and the original M1 handler-staging rule. |
 | `pnpm validate:m2-gate` | The explicit alias of the default cumulative M2 gate. |
+| `pnpm validate:m3-gate` | The explicit cumulative **M3 gate**: the retained M2 contract against the checked-in `design/m2-gate.json` pin plus the accepted full-corpus M3 expectations in `design/m3-gate.json`. Missing M3 content is reported as `M3-GAP`; the default `pnpm validate` stays the M2 gate until the M3 close-out flips it. |
 | `pnpm acquisition:plan` | Offline deterministic report of the slice single-save acquisition plan and its canonical hash. This is a report; the validation gates enforce the plan. |
 | `pnpm acceptance:headless` | Runs the slice bootstrap→completion plan on one save through the real headless application, domain, and save code, executes the headless-layer matrix checks, and writes the evidence report and bootstrap/final save artifacts under `.generated/acceptance/headless/`. Fails on any failed, skipped, timed-out, or invalid run; 20-minute budget. |
 | `pnpm acceptance:browser` | Runs the Chromium and Firefox offline browser lanes against the acceptance build (`--project chromium`, `firefox`, `webkit`, or `all`; WebKit is informational). Each lane starts from a clean profile, completes the real Download All Content action, disables the network, runs the slice plan and browser matrix checks through the real app/IndexedDB/service worker, and forces page reloads and browser-context restarts. The Chromium export and Firefox import prove S11 cross-browser transfer, and every lane writes reports plus save/failure artifacts under `.generated/acceptance/browser/`. Fails on any failed, skipped, timed-out, or invalid gating run; 30-minute target per gating lane and no automatic retry. |
 | `pnpm slice:coverage` | Offline deterministic report of the derived slice coverage, pending roots, and handler staging/implementation status. The M1 starter selection comes from the checked-in `design/m1-gate.json` pin. This is a report, not the blocking gate. |
 | `pnpm coverage:handlers` | Offline deterministic report of the full in-scope handler set (moves, abilities, held items, balls, battle-use items), declarations, implementations, gaps, and the 350-move / 14-ability declarative/inert behavior table. This is a report, not the blocking gate. |
 | `pnpm assets:coverage` | Offline deterministic whole-corpus asset coverage report: M2-required vs M3-pending classification for every form, starter and audio slot, plus missing, placeholder and fallback findings. This is a report, not the blocking gate. |
+| `pnpm m3:coverage` | Offline deterministic M3 content report: accepted full-corpus expectations, actual counts, and M3 gaps, without the retained gate checks. |
 | `pnpm validate --content-dir <dir>` | Validates a copied or mutated content tree with the cumulative M2 gate, used by negative fixtures. |
 | `pnpm test` | Vitest suite at the pipeline, headless-rule, save-service, adapter, and UI seams. |
 | `pnpm build` | Builds the production web shell (PWA manifest and service worker), builds the production content bundle, assembles the downloadable static site, runs the deterministic size checks, and runs the acceptance release scan. |
