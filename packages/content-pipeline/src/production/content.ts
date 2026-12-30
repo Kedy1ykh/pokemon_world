@@ -85,6 +85,7 @@ import {
   type QuestHandlerDeclaration,
   type SliceCoverage,
   type SpeciesRecord,
+  type StarterSelectionConfig,
   type ValidationIssue,
 } from '@pokeworld/core';
 import { validateUpstreamLock } from './baseSources';
@@ -137,6 +138,8 @@ import {
   itemsDesignFileSchema,
   limitsDesignFileSchema,
   m1GateConfigFileSchema,
+  m2GateConfigFileSchema,
+  m3GateConfigFileSchema,
   movesDesignFileSchema,
   overridesFileSchema,
   rejectionReportSchema,
@@ -152,6 +155,8 @@ import {
   type ItemsDesignFile,
   type LimitsDesignFile,
   type M1GateConfigFile,
+  type M2GateConfigFile,
+  type M3GateConfigFile,
   type MovesDesignFile,
   type Override,
   type RejectionReport,
@@ -176,6 +181,7 @@ import {
   renderAssetCredits,
   renderOflNotices,
   type AssetCoverageReport,
+  type AssetRequiredScopeOverride,
 } from './assets';
 import { loadMapContent } from './maps';
 import {
@@ -183,14 +189,20 @@ import {
   validateServiceBindings,
 } from './services';
 import { loadGymsContent, validateGymBindings } from './gyms';
-import { validateM1GatePin, validateStarterFacts } from './starters';
+import { validateM1GatePin, validateM2GatePin, validateStarterFacts } from './starters';
 import { deriveSliceCoverage } from './sliceCoverage';
 import { deriveHandlerCoverage, type HandlerCoverage } from './handlerCoverage';
+import {
+  deriveM3CorpusReport,
+  emptyM3CorpusReport,
+  type M3CorpusReport,
+} from './m3Gate';
 import {
   deriveBootstrapStarterChoice,
   deriveProductionAcquisitionPlan,
   readAcceptanceBootstrapSeed,
   validateRecordedAcquisitionPlan,
+  validateRecordedAcquisitionPlanValue,
 } from './acquisitionPlan';
 import {
   buildUniquenessFamilies,
@@ -415,11 +427,15 @@ interface LoadedProductionContent {
   designEvolutions: EvolutionsDesignFile | null;
   designStarters: StartersDesignFile | null;
   designM1Gate: M1GateConfigFile | null;
+  designM2Gate: M2GateConfigFile | null;
+  designM3Gate: M3GateConfigFile | null;
   designLimits: LimitsDesignFile | null;
   designSlice: SliceDesignFile | null;
   sliceCoverage: SliceCoverage | null;
   handlerCoverage: HandlerCoverage | null;
   assetCoverage: AssetCoverageReport | null;
+  assetFixedRequiredSlots: { art: string[]; audio: string[] } | null;
+  m3Corpus: M3CorpusReport | null;
 }
 
 interface BundlePlan {
@@ -806,6 +822,8 @@ function loadDesign(
   designEvolutions: EvolutionsDesignFile | null;
   designStarters: StartersDesignFile | null;
   designM1Gate: M1GateConfigFile | null;
+  designM2Gate: M2GateConfigFile | null;
+  designM3Gate: M3GateConfigFile | null;
   designLimits: LimitsDesignFile | null;
   designSlice: SliceDesignFile | null;
   battleRulesFamily: FamilyRecords | null;
@@ -962,6 +980,28 @@ function loadDesign(
       issues,
     });
   }
+  let designM2Gate: M2GateConfigFile | null = null;
+  const m2GatePinPath = path.join(contentDir, 'design/m2-gate.json');
+  if (existsSync(m2GatePinPath)) {
+    designM2Gate = loadJsonFile({
+      filePath: m2GatePinPath,
+      location: 'design/m2-gate.json',
+      schema: m2GateConfigFileSchema,
+      schemaCode: 'CONTENT-SCHEMA',
+      issues,
+    });
+  }
+  let designM3Gate: M3GateConfigFile | null = null;
+  const m3GateConfigPath = path.join(contentDir, 'design/m3-gate.json');
+  if (existsSync(m3GateConfigPath)) {
+    designM3Gate = loadJsonFile({
+      filePath: m3GateConfigPath,
+      location: 'design/m3-gate.json',
+      schema: m3GateConfigFileSchema,
+      schemaCode: 'CONTENT-SCHEMA',
+      issues,
+    });
+  }
   const battleRulesFile = loadJsonFile({
     filePath: path.join(contentDir, 'design/battle-rules.json'),
     location: 'design/battle-rules.json',
@@ -1082,6 +1122,8 @@ function loadDesign(
     designEvolutions,
     designStarters,
     designM1Gate,
+    designM2Gate,
+    designM3Gate,
     designLimits,
     designSlice,
     battleRulesFamily,
@@ -3723,6 +3765,9 @@ export interface ProductionContentOptions {
   expectations?: QuestCorpusExpectations;
   m1Gate?: boolean;
   m2Gate?: boolean;
+  m3Gate?: boolean;
+  /** Derive the M3 corpus report without turning its gaps into blocking issues. */
+  m3Report?: boolean;
   /**
    * Starter selection source for the asset required-slot derivation. M1/slice
    * runs default to the checked-in M1 pin so the slice contract stays
@@ -3796,19 +3841,27 @@ function loadProductionContent(
   const families = new Map<string, FamilyRecords>();
   const m1GateRequested = options.m1Gate === true;
   const m2GateRequested = options.m2Gate === true;
-  if (m1GateRequested && m2GateRequested) {
+  const m3GateRequested = options.m3Gate === true;
+  const requestedModes = [
+    m1GateRequested ? 'm1' : null,
+    m2GateRequested ? 'm2' : null,
+    m3GateRequested ? 'm3' : null,
+  ].filter((mode): mode is string => mode !== null);
+  if (requestedModes.length > 1) {
     issues.push(
       validationIssue(
         'GATE-MODE-CONFLICT',
         'cli.gate',
-        'The M1 gate and the cumulative M2 gate cannot run in the same invocation.',
+        'The M1, M2, and M3 gate modes cannot run in the same invocation.',
         'one gate mode',
-        'm1 and m2',
+        requestedModes,
       ),
     );
   }
-  const m1Gate = m1GateRequested && !m2GateRequested;
-  const m2Gate = m2GateRequested && !m1GateRequested;
+  const m1Gate = requestedModes.length === 1 && m1GateRequested;
+  const m2Gate = requestedModes.length === 1 && m2GateRequested;
+  const m3Gate = requestedModes.length === 1 && m3GateRequested;
+  const m2ContractGate = m2Gate || m3Gate;
 
   const lock = loadJsonFile({
     filePath: path.join(contentDir, UPSTREAM_LOCK_FILE),
@@ -3847,6 +3900,8 @@ function loadProductionContent(
     designEvolutions,
     designStarters,
     designM1Gate,
+    designM2Gate,
+    designM3Gate,
     designLimits,
     designSlice,
     battleRulesFamily,
@@ -3855,6 +3910,10 @@ function loadProductionContent(
     starterSelectionFamily,
     limitsFamily,
   } = loadDesign(contentDir, issues);
+  const gateSliceDesign =
+    m2ContractGate && designM2Gate !== null
+      ? designM2Gate.contentScope
+      : designSlice;
   const canonicalEvolutionFacts = loadCanonicalEvolutionFacts(contentDir, issues);
   const encounterDesign = loadEncounterDesign(contentDir, issues);
 
@@ -3980,8 +4039,9 @@ function loadProductionContent(
     issues,
   );
   validateM1GatePin(designM1Gate, designStarters, issues);
+  validateM2GatePin(designM2Gate, designStarters, issues);
   if (
-    (m1Gate || m2Gate) &&
+    (m1Gate || m2ContractGate) &&
     designM1Gate === null &&
     !existsSync(path.join(contentDir, 'design/m1-gate.json'))
   ) {
@@ -3991,6 +4051,36 @@ function loadProductionContent(
         'design/m1-gate.json',
         'The checked-in M1 content configuration pin is required for a gate run.',
         'a checked-in M1 gate pin',
+        undefined,
+      ),
+    );
+  }
+  if (
+    m2ContractGate &&
+    designM2Gate === null &&
+    !existsSync(path.join(contentDir, 'design/m2-gate.json'))
+  ) {
+    issues.push(
+      validationIssue(
+        'M2-GATE-PIN-MISSING',
+        'design/m2-gate.json',
+        'The checked-in M2 content configuration pin is required for an M2 or M3 gate run.',
+        'a checked-in M2 gate pin',
+        undefined,
+      ),
+    );
+  }
+  if (
+    (m3Gate || options.m3Report === true) &&
+    designM3Gate === null &&
+    !existsSync(path.join(contentDir, 'design/m3-gate.json'))
+  ) {
+    issues.push(
+      validationIssue(
+        'M3-GATE-CONFIG-MISSING',
+        'design/m3-gate.json',
+        'The checked-in M3 corpus expectations are required for an M3 gate run.',
+        'a checked-in M3 gate configuration',
         undefined,
       ),
     );
@@ -4130,7 +4220,7 @@ function loadProductionContent(
   const assetsDir =
     options.assetsDir ?? path.join(path.dirname(contentDir), 'assets');
   const assetStarterSelection =
-    options.assetStarterSelection ?? (m2Gate ? 'live' : 'pinned');
+    options.assetStarterSelection ?? (m2ContractGate ? 'live' : 'pinned');
   let assetFamilies = families;
   if (assetStarterSelection === 'pinned' && designM1Gate !== null) {
     assetFamilies = new Map(families);
@@ -4144,13 +4234,30 @@ function loadProductionContent(
       },
     });
   }
-  const assets = loadAssetContent(assetsDir, assetFamilies, issues);
+  const assetRequiredScope: AssetRequiredScopeOverride | undefined =
+    m2ContractGate && designM2Gate !== null
+      ? {
+          coverage: designM2Gate.assetScope.coverage,
+          requiredArtSlots: designM2Gate.assetScope.requiredArtSlots,
+          requiredAudioSlots: designM2Gate.assetScope.requiredAudioSlots,
+          starterSpeciesIds: designM2Gate.starterSpeciesIds,
+        }
+      : undefined;
+  const assets = loadAssetContent(
+    assetsDir,
+    assetFamilies,
+    issues,
+    assetRequiredScope === undefined
+      ? {}
+      : { requiredScope: assetRequiredScope },
+  );
   counts.assets = assets.count;
   const assetCoverage = assets.coverage;
+  const assetFixedRequiredSlots = assets.liveRequiredSlots;
   if (assets.family !== null) {
     families.set(ASSETS_FAMILY_ID, assets.family);
   }
-  validateZoneFieldMusic(families, designSlice, issues);
+  validateZoneFieldMusic(families, gateSliceDesign, issues);
 
   const mapsDir =
     options.mapsDir ?? path.join(path.dirname(contentDir), 'maps');
@@ -4212,10 +4319,10 @@ function loadProductionContent(
   );
 
   let sliceCoverage: SliceCoverage | null = null;
-  if (designSlice !== null) {
+  if (gateSliceDesign !== null) {
     const result = deriveSliceCoverage({
       families,
-      sliceDesign: designSlice,
+      sliceDesign: gateSliceDesign,
       // The slice is the M1 contract: its starter reachability comes from the
       // checked-in M1 pin, never from the mutable design selection that M2
       // flips to the full pool.
@@ -4232,7 +4339,7 @@ function loadProductionContent(
       battleUseItemIds,
       // The cumulative M2 gate keeps the slice-root contract but replaces the
       // M1 staging rule with full in-scope handler coverage below.
-      gate: m1Gate || m2Gate,
+      gate: m1Gate || m2ContractGate,
       handlerGate: m1Gate,
     });
     issues.push(...result.issues);
@@ -4256,7 +4363,7 @@ function loadProductionContent(
     counts.slicePendingRoots = sliceCounts.pendingRoots;
   }
 
-  if (m2Gate) {
+  if (m2ContractGate) {
     const selection = designStarters?.selection ?? null;
     if (selection === null || selection.kind !== 'all') {
       issues.push(
@@ -4277,9 +4384,9 @@ function loadProductionContent(
     handlerRegistry: HANDLER_REGISTRY,
     handlerImplementationRegistry:
       options.handlerImplementationRegistry ?? HANDLER_IMPLEMENTATION_REGISTRY,
-    gate: m2Gate,
+    gate: m2ContractGate,
   });
-  if (m2Gate) issues.push(...handlerCoverageResult.issues);
+  if (m2ContractGate) issues.push(...handlerCoverageResult.issues);
   const handlerCoverage = handlerCoverageResult.coverage;
   const handlerCounts = handlerCoverage.counts;
   counts.moveHandlers = handlerCounts.moveHandlers;
@@ -4295,6 +4402,17 @@ function loadProductionContent(
   counts.handlersUndeclared = handlerCounts.handlersUndeclared;
   counts.handlersUnimplemented = handlerCounts.handlersUnimplemented;
   counts.declaredUnimplemented = handlerCounts.declaredUnimplemented;
+
+  let m3Corpus: M3CorpusReport | null = null;
+  if ((m3Gate || options.m3Report === true) && designM3Gate !== null) {
+    m3Corpus = deriveM3CorpusReport({
+      families,
+      assetCoverage,
+      fixedRequiredArtSlots: assetFixedRequiredSlots.art,
+      fixedRequiredAudioSlots: assetFixedRequiredSlots.audio,
+      expectations: designM3Gate,
+    });
+  }
 
   validateServiceBindings(families, issues);
   validateGymBindings(families, issues);
@@ -4313,11 +4431,15 @@ function loadProductionContent(
     designEvolutions,
     designStarters,
     designM1Gate,
+    designM2Gate,
+    designM3Gate,
     designLimits,
-    designSlice,
+    designSlice: gateSliceDesign,
     sliceCoverage,
     handlerCoverage,
     assetCoverage,
+    assetFixedRequiredSlots,
+    m3Corpus,
   };
 }
 
@@ -4971,19 +5093,29 @@ function deriveLoadedAcquisitionPlan(
   loaded: Awaited<ReturnType<typeof loadProductionContent>>,
   contentVersion: string,
   options: ProductionContentOptions = {},
+  overrides: {
+    bootstrapSeed?: number;
+    starterSelection?: StarterSelectionConfig | null;
+  } = {},
 ): AcquisitionPlanResult {
   const starterSelection =
-    options.m1Gate === true
-      ? (loaded.designM1Gate?.starterSelection ??
-        loaded.designStarters?.selection ??
-        null)
-      : (loaded.designStarters?.selection ??
-        loaded.designM1Gate?.starterSelection ??
-        null);
+    overrides.starterSelection !== undefined
+      ? overrides.starterSelection
+      : options.m1Gate === true
+        ? (loaded.designM1Gate?.starterSelection ??
+          loaded.designStarters?.selection ??
+          null)
+        : (options.m2Gate === true || options.m3Gate === true) &&
+            loaded.designM2Gate !== null
+          ? loaded.designM2Gate.starterSelection
+        : (loaded.designStarters?.selection ??
+          loaded.designM1Gate?.starterSelection ??
+          null);
   const manifestPath = path.resolve(
     options.acceptanceManifestPath ?? 'acceptance/manifest.json',
   );
-  const bootstrapSeed = readAcceptanceBootstrapSeed(manifestPath);
+  const bootstrapSeed =
+    overrides.bootstrapSeed ?? readAcceptanceBootstrapSeed(manifestPath);
   const starterChoice = deriveBootstrapStarterChoice({
     families: loaded.families,
     starterSelection,
@@ -5047,15 +5179,32 @@ export async function runProductionValidation(
 ): Promise<ProductionReport> {
   const loaded = loadProductionContent(contentDirInput, options);
   const handlerCoverage =
-    options.m2Gate === true ? (loaded.handlerCoverage ?? undefined) : undefined;
+    options.m2Gate === true || options.m3Gate === true
+      ? (loaded.handlerCoverage ?? undefined)
+      : undefined;
+  const m3Corpus =
+    options.m3Gate === true || options.m3Report === true
+      ? (loaded.m3Corpus ?? undefined)
+      : undefined;
+  const m3Issues =
+    options.m3Gate === true ? (loaded.m3Corpus?.issues ?? []) : [];
   if (loaded.issues.length > 0) {
-    if (options.m2Gate === true) {
+    if (options.m2Gate === true || options.m3Gate === true) {
       let planResult: AcquisitionPlanResult | null = null;
       try {
+        const pin = loaded.designM2Gate;
+        const pinOverrides =
+          options.acceptanceManifestPath === undefined && pin !== null
+            ? {
+                bootstrapSeed: pin.acceptance.seeds.bootstrap,
+                starterSelection: pin.starterSelection,
+              }
+            : {};
         planResult = deriveLoadedAcquisitionPlan(
           loaded,
           'sha256-diagnostic',
           options,
+          pinOverrides,
         );
       } catch {
         planResult = null;
@@ -5065,52 +5214,103 @@ export async function runProductionValidation(
           (issue) => issue.code !== 'ACQUISITION-PLAN-MISSING',
         );
         return productionReport(
-          [...loaded.issues, ...planIssues],
+          [...loaded.issues, ...planIssues, ...m3Issues],
           applyAcquisitionPlanCounts(loaded.counts, planResult),
           undefined,
           handlerCoverage,
+          m3Corpus,
         );
       }
     }
     return productionReport(
-      loaded.issues,
+      [...loaded.issues, ...m3Issues],
       loaded.counts,
       undefined,
       handlerCoverage,
+      m3Corpus,
     );
   }
   const planned = planContentBundle(loaded.families, loaded.designForms);
   let issues = [...planned.issues];
   let planResult: AcquisitionPlanResult | null = null;
   if (
-    (options.m1Gate === true || options.m2Gate === true) &&
+    (options.m1Gate === true ||
+      options.m2Gate === true ||
+      options.m3Gate === true) &&
     planned.plan !== undefined
   ) {
-    planResult = deriveLoadedAcquisitionPlan(
-      loaded,
-      planned.plan.contentVersion,
-      options,
-    );
-    issues = [...issues, ...planResult.issues];
-    if (options.m2Gate === true) {
+    const pin = loaded.designM2Gate;
+    const pinnedPlanMode =
+      (options.m2Gate === true || options.m3Gate === true) &&
+      options.acceptanceManifestPath === undefined &&
+      pin !== null;
+    if (pinnedPlanMode) {
+      planResult = deriveLoadedAcquisitionPlan(
+        loaded,
+        pin.acceptance.contentVersion,
+        options,
+        {
+          bootstrapSeed: pin.acceptance.seeds.bootstrap,
+          starterSelection: pin.starterSelection,
+        },
+      );
       issues = [
         ...issues,
-        ...validateRecordedAcquisitionPlan(
+        ...planResult.issues,
+        ...validateRecordedAcquisitionPlanValue(
           planResult,
-          planned.plan.contentVersion,
-          path.resolve(
-            options.acceptanceManifestPath ?? 'acceptance/manifest.json',
-          ),
+          pin.acceptance.contentVersion,
+          pin.acceptance,
+          'design/m2-gate.json.acceptance',
         ),
       ];
+    } else {
+      planResult = deriveLoadedAcquisitionPlan(
+        loaded,
+        planned.plan.contentVersion,
+        options,
+      );
+      issues = [...issues, ...planResult.issues];
+      if (options.m2Gate === true || options.m3Gate === true) {
+        issues = [
+          ...issues,
+          ...validateRecordedAcquisitionPlan(
+            planResult,
+            planned.plan.contentVersion,
+            path.resolve(
+              options.acceptanceManifestPath ?? 'acceptance/manifest.json',
+            ),
+          ),
+        ];
+      }
     }
   }
   return productionReport(
-    issues,
+    [...issues, ...m3Issues],
     applyAcquisitionPlanCounts(loaded.counts, planResult),
     planned.plan?.contentVersion,
     handlerCoverage,
+    m3Corpus,
   );
+}
+
+/**
+ * Report-only full-corpus M3 content coverage. Gaps live in `gaps` and
+ * `issues`; the explicit M3 gate turns the same gaps into blocking issues.
+ */
+export async function runProductionM3Report(
+  contentDirInput: string,
+  options: ProductionContentOptions = {},
+): Promise<M3CorpusReport> {
+  const loaded = loadProductionContent(contentDirInput, {
+    ...options,
+    m1Gate: false,
+    m2Gate: false,
+    m3Gate: false,
+    m3Report: true,
+  });
+  if (loaded.m3Corpus !== null) return loaded.m3Corpus;
+  return emptyM3CorpusReport(loaded.issues);
 }
 
 /**
@@ -5126,6 +5326,8 @@ export async function runProductionAcquisitionPlan(
     ...options,
     m1Gate: false,
     m2Gate: false,
+    m3Gate: false,
+    m3Report: false,
   });
   if (loaded.issues.length > 0) {
     return acquisitionPlanReport(loaded.issues, loaded.counts);
@@ -5137,7 +5339,7 @@ export async function runProductionAcquisitionPlan(
   const planResult = deriveLoadedAcquisitionPlan(
     loaded,
     planned.plan.contentVersion,
-    { ...options, m1Gate: false, m2Gate: false },
+    { ...options, m1Gate: false, m2Gate: false, m3Gate: false, m3Report: false },
   );
   return acquisitionPlanReport(
     planResult.issues,
@@ -5197,6 +5399,8 @@ export async function runProductionHandlerCoverage(
     ...options,
     m1Gate: false,
     m2Gate: false,
+    m3Gate: false,
+    m3Report: false,
   });
   const base = buildValidationReport(loaded.issues);
   return {

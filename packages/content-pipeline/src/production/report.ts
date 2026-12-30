@@ -6,6 +6,7 @@ import {
   type ValidationReport,
 } from '@pokeworld/core';
 import type { HandlerCoverage } from './handlerCoverage';
+import type { M3CorpusReport } from './m3Gate';
 
 export interface ProductionCounts {
   types?: number;
@@ -113,6 +114,8 @@ export interface ProductionReport extends ValidationReport {
   contentVersion?: string;
   /** Present on a cumulative M2 gate report: the full derived handler scope. */
   handlerCoverage?: HandlerCoverage;
+  /** Present on an M3 gate or M3 report: the full-corpus content gaps. */
+  m3Corpus?: M3CorpusReport;
 }
 
 export interface SliceCoverageReport extends ValidationReport {
@@ -140,6 +143,7 @@ export function productionReport(
   counts: ProductionCounts,
   contentVersion?: string,
   handlerCoverage?: HandlerCoverage,
+  m3Corpus?: M3CorpusReport,
 ): ProductionReport {
   const base = buildValidationReport(issues);
   const report: ProductionReport = {
@@ -150,6 +154,7 @@ export function productionReport(
   };
   if (contentVersion !== undefined) report.contentVersion = contentVersion;
   if (handlerCoverage !== undefined) report.handlerCoverage = handlerCoverage;
+  if (m3Corpus !== undefined) report.m3Corpus = m3Corpus;
   return report;
 }
 

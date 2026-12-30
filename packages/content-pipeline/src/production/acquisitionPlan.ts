@@ -425,7 +425,6 @@ export function validateRecordedAcquisitionPlan(
   manifestPath: string,
 ): ValidationIssue[] {
   if (planResult.plan === null || planResult.planHash === null) return [];
-  const issues: ValidationIssue[] = [];
   let raw: unknown;
   try {
     raw = JSON.parse(readFileSync(manifestPath, 'utf8'));
@@ -451,12 +450,44 @@ export function validateRecordedAcquisitionPlan(
       ),
     ];
   }
+  return validateRecordedAcquisitionPlanValue(
+    planResult,
+    contentVersion,
+    raw,
+    'acceptance.manifest',
+  );
+}
+
+/**
+ * Validate a content-derived plan against a recorded plan object, either the
+ * live acceptance manifest or the checked-in M2 gate pin. The location prefix
+ * names the checked-in file that carries the recorded plan.
+ */
+export function validateRecordedAcquisitionPlanValue(
+  planResult: AcquisitionPlanResult,
+  contentVersion: string,
+  raw: unknown,
+  locationPrefix: string,
+): ValidationIssue[] {
+  if (planResult.plan === null || planResult.planHash === null) return [];
+  if (!isRecord(raw)) {
+    return [
+      validationIssue(
+        'ACQUISITION-PLAN-MISSING',
+        locationPrefix,
+        'The recorded acquisition plan source must be an object carrying the recorded plan.',
+        'an acquisition plan object',
+        raw,
+      ),
+    ];
+  }
+  const issues: ValidationIssue[] = [];
   const planHash = raw.planHash;
   if (planHash === null || planHash === undefined) {
     issues.push(
       validationIssue(
         'ACQUISITION-PLAN-MISSING',
-        'acceptance.manifest.planHash',
+        `${locationPrefix}.planHash`,
         'No acquisition-plan hash is recorded in the acceptance manifest.',
         planResult.planHash,
         planHash ?? null,
@@ -466,7 +497,7 @@ export function validateRecordedAcquisitionPlan(
     issues.push(
       validationIssue(
         'ACQUISITION-PLAN-HASH',
-        'acceptance.manifest.planHash',
+        `${locationPrefix}.planHash`,
         'The recorded acquisition-plan hash does not match the content-derived plan.',
         planResult.planHash,
         planHash,
@@ -478,7 +509,7 @@ export function validateRecordedAcquisitionPlan(
     issues.push(
       validationIssue(
         'ACQUISITION-PLAN-MISSING',
-        'acceptance.manifest.plan',
+        `${locationPrefix}.plan`,
         'The acceptance manifest does not share the acquisition plan with the pilots.',
         'a recorded acquisition plan',
         null,
@@ -490,7 +521,7 @@ export function validateRecordedAcquisitionPlan(
       issues.push(
         validationIssue(
           'ACQUISITION-PLAN-MISMATCH',
-          'acceptance.manifest.plan',
+          `${locationPrefix}.plan`,
           'The recorded acquisition plan does not match the acquisition-plan schema.',
           'a schema-valid acquisition plan',
           parsed.error.issues.map((entry) => entry.message),
@@ -500,7 +531,7 @@ export function validateRecordedAcquisitionPlan(
       issues.push(
         validationIssue(
           'ACQUISITION-PLAN-MISMATCH',
-          'acceptance.manifest.plan',
+          `${locationPrefix}.plan`,
           'The recorded acquisition plan differs from the content-derived plan.',
           computeAcquisitionPlanHash(planResult.plan),
           computeAcquisitionPlanHash(parsed.data),
@@ -510,7 +541,7 @@ export function validateRecordedAcquisitionPlan(
       issues.push(
         validationIssue(
           'ACQUISITION-PLAN-HASH',
-          'acceptance.manifest.plan.contentVersion',
+          `${locationPrefix}.plan.contentVersion`,
           'The recorded acquisition plan names a different content version.',
           contentVersion,
           parsed.data.contentVersion,

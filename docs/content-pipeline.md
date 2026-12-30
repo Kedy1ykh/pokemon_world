@@ -49,7 +49,7 @@ One merge order, applied in this sequence:
   - `design/forms.json` — one design rule for every admitted form, including defaults: kind, variant flag, acquisition and switch rules, battle-form base and trigger, and per-save alternative status.
   - `design/items.json` and `design/item-economy.json` — the 600-item allowlist/role table and the 600-row item economy.
   - `design/evolutions.json` — the 522 offline evolution outcomes with typed conditions, item consumption, cancellability, and player-choice groups. The canonical PokeAPI rows and evolution graph stay for provenance and cross-checking.
-  - `design/starters.json` — the fixed 312-species starter pool plus the selection configuration (`all` or a `subset` of pool species). The committed live selection is `all` (the full pool, #126); the M1 pin in `design/m1-gate.json` retains the 27-species slice subset, and the 312 records are never rewritten to isolate the slice.
+  - `design/starters.json` — the fixed 312-species starter pool plus the selection configuration (`all` or a `subset` of pool species). The committed live selection is `all` (the full pool, #126); the M1 pin in `design/m1-gate.json` retains the 27-species slice subset, and the 312 records are never rewritten to isolate the slice. `design/m2-gate.json` pins the M2 content scope, the 312-species selection, the M2-required asset scope, and the M2 slice acceptance plan; `design/m3-gate.json` carries the accepted M3 full-corpus expectations.
    - `design/limits.json` — the named per-save limits: one Master Ball, one Kubfu Scroll shared by Scroll of Darkness and Scroll of Waters, 999 Gimmighoul Coins, and the four per-save form alternatives. Item limits must agree with the item economy’s `perSaveLimit`.
    - `design/battle-rules.json` — the accepted battle-rules input facts. Design-only families are merged after overrides and revalidated.
   - `design/encounters/<zone-slug>.json` — one file per encounter zone, carrying that zone's definition and appearances (including its #29 `battleBackdrop` stage). `design/encounters/habitats.json`, `wild-entries.json`, and `glasshouse.json` carry the habitat table (each habitat also names its `battleBackdrop`), two-level wild entries, and Glasshouse exhibits. `crosswalk/zone-appearances.json` maps game appearance ids to the exact research appearance ids.
@@ -98,6 +98,9 @@ content/pokemon/
   design/limits.json                         # named per-save item limits + four form alternatives
   design/battle-rules.json
   design/slice.json                          # M1 slice root ids (zone/gym/quest/task/shop/kits/rewards)
+  design/m1-gate.json                        # M1 starter-selection pin
+  design/m2-gate.json                        # M2 content scope, starter, asset, and acceptance pin
+  design/m3-gate.json                        # accepted M3 full-corpus expectations
   design/shops.json                          # shop stock and service bindings
   design/field-tasks.json                    # field-ability tasks (M1: bike/dash)
   design/encounters/<zone-slug>.json          # 15 zone files: zone definition + its appearances
@@ -482,6 +485,56 @@ unchanged. Its negative tests make an undeclared handler report
 `BATTLE-HANDLER-UNIMPLEMENTED`; `tests/handler-coverage.test.ts` drives the
 matching M2 gate codes and the content-derived gap lists.
 
+## M3 content-complete gate, pinned M2 gate, and full-scope reporting
+
+M3 changes the live content scope and the live acceptance plan, so #156
+(M3-01) adds the M3 gate foundation without authoring world content:
+
+- `design/m2-gate.json` — the checked-in M2 gate pin. It preserves the M2
+  content scope (the slice root ids), the full 312-species starter selection,
+  the M2-required asset scope (the authored coverage scope plus the 96
+  authored/derived fixed required art slots and 25 audio slots), and the M2
+  slice acceptance plan (content version, lane seeds, plan, and plan hash).
+  `--m2-gate` and `--m3-gate` read the pin for the retained M2 contract, so
+  the pinned M2 gate stays green while the live slice configuration, asset
+  requirements, or acceptance manifest move on. A missing pin fails with
+  `M2-GATE-PIN-MISSING`; a drifted starter list fails with
+  `M2-GATE-PIN-STARTERS`. A plan mismatch is reported at
+  `design/m2-gate.json.acceptance.*` with the same `ACQUISITION-PLAN-*` codes.
+  `design/m1-gate.json` remains the M1 starter pin.
+- `design/m3-gate.json` — the accepted full-corpus expectations for zones,
+  sub-area maps, lairs, Seam layers, waypoints, quests, supporting and battle
+  cast, trainers, gyms, League opponents, rival battles, field tasks,
+  Glasshouse exhibits, and the asset/audio corpus. Expectations are counted
+  from content (compiled maps, world-index sites, quest shapes, cast and
+  dialogue records, and asset coverage) against accepted design quantities.
+  The accepted content families are `zones`, `wild-entries`,
+  `zone-appearances`, `glasshouse-exhibits`, `field-tasks`, `gyms`,
+  `trainer-classes`, `trainer-rosters`, `rival-battles`, and `league`; the
+  trainer-roster row expectation counts each `rows` array on `trainer-rosters`
+  records, and the battle-cast expectation is the gym plus League cast total.
+- `validate --m3-gate` (script `validate:m3-gate`) — the explicit cumulative
+  M3 gate. It runs the retained M2 contract against the M2 pin and reports
+  every missing M3 corpus quantity as an `M3-GAP` issue with the expected and
+  actual values, plus the same structured report in `m3Corpus`. The default
+  `pnpm validate` stays the M2 gate until the M3 close-out ticket flips it.
+  `coverage-m3` (script `m3:coverage`) prints the same M3 corpus report
+  without the retained gate checks. `--m1-gate`, `--m2-gate`, and `--m3-gate`
+  are mutually exclusive (`GATE-MODE-CONFLICT`). A missing M3 expectations
+  file fails with `M3-GATE-CONFIG-MISSING`.
+
+The M3 asset expectations cover every form and starter slot plus the live
+fixed required art/audio slots. A placeholder is accepted only when its slot
+id is listed in `design/m3-gate.json.assets.documentedFallbackIds` (the
+documented Trumbeak PMD fallback); every other missing or placeholder slot is
+an M3 gap. The M2-required subset stays protected by the M2 pin, and the M3
+art/audio tickets add their accepted required slots to the live manifest;
+`pnpm assets:coverage` remains the report-only asset coverage command.
+`tests/m3-gate.test.ts` covers the M3 mode, the M2 pin, the
+missing-content report, the mode-conflict rule, and the accepted-design
+counts; the gap report on the M2 content is deterministic and contains no
+M1/M2/slice failure.
+
 ## Single-save acquisition plan (M2-24)
 
 `pnpm acquisition:plan` (CLI `acquisition-plan`) derives the deterministic
@@ -518,12 +571,15 @@ closed over reachable evolutions and form-change forms. The plan:
 
 The plan hash is `sha256` over the canonical plan. `pnpm validate:m2-gate`
 derives the plan, fails with `ACQUISITION-PLAN-*` when no valid plan exists,
-and checks that `acceptance/manifest.json` records the same plan and hash. The
-manifest carries the plan itself so the headless and browser pilots consume
-the validated plan directly. The M1 gate also reports plan failures, but only
-the M2 gate (now the default `pnpm validate`) checks the checked-in acceptance
-manifest. The full 1,025-species / 99-flag / 94-quest plan remains the M3
-scope; M2 derives the slice plan.
+and checks that the checked-in `design/m2-gate.json` pin records the same
+plan and hash (the M2 slice acceptance plan it preserves). Passing
+`--acceptance-manifest <path>` makes the gate check that manifest instead,
+which is the negative-fixture seam. The live `acceptance/manifest.json`
+carries the plan itself so the headless and browser pilots consume the
+validated plan directly; M3 updates it as a reviewable change and M3-74 wires
+the full-corpus plan into the M3 gate. The M1 gate also reports plan failures,
+but only the M2/M3 gates check a recorded plan. The full 1,025-species /
+99-flag / 94-quest plan remains the M3 scope; M2 derives the slice plan.
 
 Plan issue codes are `ACQUISITION-PLAN-MISSING`,
 `ACQUISITION-PLAN-UNOBTAINABLE`, `ACQUISITION-PLAN-QUEST`,

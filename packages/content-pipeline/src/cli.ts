@@ -5,6 +5,7 @@ import { canonicalJson, validationIssue } from '@pokeworld/core';
 import { runFixturePipeline } from './pipeline';
 import {
   runProductionAssetCoverage,
+  runProductionM3Report,
   runProductionAcquisitionPlan,
   runProductionCoverage,
   runProductionHandlerCoverage,
@@ -23,6 +24,7 @@ const USAGE = `Usage:
   tsx packages/content-pipeline/src/cli.ts coverage-slice [--content-dir <dir>] [--quests-dir <dir>] [--assets-dir <dir>] [--maps-dir <dir>]
   tsx packages/content-pipeline/src/cli.ts coverage-handlers [--content-dir <dir>] [--quests-dir <dir>] [--assets-dir <dir>] [--maps-dir <dir>]
   tsx packages/content-pipeline/src/cli.ts coverage-assets [--content-dir <dir>] [--quests-dir <dir>] [--assets-dir <dir>] [--maps-dir <dir>]
+  tsx packages/content-pipeline/src/cli.ts coverage-m3 [--content-dir <dir>] [--quests-dir <dir>] [--assets-dir <dir>] [--maps-dir <dir>]
   tsx packages/content-pipeline/src/cli.ts build-content [--content-dir <dir>] [--quests-dir <dir>] [--assets-dir <dir>] [--maps-dir <dir>] [--out <dir>]
   tsx packages/content-pipeline/src/cli.ts build-fixture [--fixture-dir <dir>] [--out <dir>]
   tsx packages/content-pipeline/src/cli.ts validate-fixture [--fixture-dir <dir>]
@@ -39,6 +41,8 @@ Commands:
                    implementations, gaps, and the declarative/inert behavior table.
   coverage-assets  Offline. Report whole-corpus asset coverage with M2-required and
                    M3-pending classification, placeholder and fallback findings.
+  coverage-m3      Offline. Report the full-corpus M3 content expectations, actual
+                   counts, and M3 gaps without running the cumulative gate.
   build-content    Offline. Validate and write manifest.json plus content-addressed chunks.
   build-fixture    Validate the test-only fixture family and write its bundle.
   validate-fixture Validate the test-only fixture family without writing output.
@@ -62,7 +66,11 @@ Gate mode:
                  selection, and the full-roster declarative/inert behavior coverage.
                  This is the package default (pnpm validate); the M1 gate stays
                  pinned to its checked-in configuration.
-                 --m1-gate and --m2-gate are mutually exclusive.
+  --m3-gate      Validate the cumulative M3 gate: the retained M2 contract against
+                 its checked-in pin plus the full-corpus M3 content expectations.
+                 Missing M3 content is reported as M3 gaps (M3-GAP). The default
+                 stays the M2 gate until the M3 close-out flips it.
+                 --m1-gate, --m2-gate, and --m3-gate are mutually exclusive.
 
 The fixture family is test-only and is not admitted game content.
 `;
@@ -106,6 +114,7 @@ async function main(): Promise<number> {
       'cache-dir': { type: 'string' },
       'm1-gate': { type: 'boolean' },
       'm2-gate': { type: 'boolean' },
+      'm3-gate': { type: 'boolean' },
       'acceptance-manifest': { type: 'string' },
       out: { type: 'string' },
       help: { type: 'boolean', short: 'h' },
@@ -124,6 +133,7 @@ async function main(): Promise<number> {
     command !== 'coverage-slice' &&
     command !== 'coverage-handlers' &&
     command !== 'coverage-assets' &&
+    command !== 'coverage-m3' &&
     command !== 'build-content' &&
     command !== 'build-fixture' &&
     command !== 'validate-fixture'
@@ -179,6 +189,7 @@ async function main(): Promise<number> {
       mapsDir,
       m1Gate: parsed.values['m1-gate'] === true,
       m2Gate: parsed.values['m2-gate'] === true,
+      m3Gate: parsed.values['m3-gate'] === true,
       acceptanceManifestPath: parsed.values['acceptance-manifest'],
     });
     process.stdout.write(`${canonicalJson(report)}\n`);
@@ -218,6 +229,15 @@ async function main(): Promise<number> {
       assetsDir,
       mapsDir,
       m1Gate: parsed.values['m1-gate'] === true,
+    });
+    process.stdout.write(`${canonicalJson(report)}\n`);
+    return report.ok ? 0 : 1;
+  }
+  if (command === 'coverage-m3') {
+    const report = await runProductionM3Report(contentDir, {
+      questsDir,
+      assetsDir,
+      mapsDir,
     });
     process.stdout.write(`${canonicalJson(report)}\n`);
     return report.ok ? 0 : 1;

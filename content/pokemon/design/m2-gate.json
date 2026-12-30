@@ -1,0 +1,2814 @@
+{
+  "schemaVersion": 1,
+  "family": "m2-gate",
+  "contentScope": {
+    "family": "slice",
+    "fieldTaskIds": [
+      "bike-dash"
+    ],
+    "gymIds": [
+      "gym-hearthplain"
+    ],
+    "questIds": [
+      "mythical.diancie",
+      "side.orchard-second-harvest"
+    ],
+    "rewardItemIds": [
+      "miracle-seed"
+    ],
+    "schemaVersion": 1,
+    "shopIds": [
+      "shop-starter-town"
+    ],
+    "starterKitItemIds": [
+      "poke-ball",
+      "potion"
+    ],
+    "zoneIds": [
+      "hearthplain"
+    ]
+  },
+  "starterSelection": {
+    "kind": "all"
+  },
+  "starterSpeciesIds": [
+    "abra",
+    "aipom",
+    "amaura",
+    "anorith",
+    "applin",
+    "archen",
+    "aron",
+    "arrokuda",
+    "axew",
+    "bagon",
+    "baltoy",
+    "barboach",
+    "beldum",
+    "bellsprout",
+    "bergmite",
+    "bidoof",
+    "binacle",
+    "blipbug",
+    "blitzle",
+    "bounsweet",
+    "bramblin",
+    "bronzor",
+    "buizel",
+    "bulbasaur",
+    "buneary",
+    "bunnelby",
+    "burmy",
+    "cacnea",
+    "capsakid",
+    "carvanha",
+    "caterpie",
+    "cetoddle",
+    "charcadet",
+    "charmander",
+    "cherubi",
+    "chespin",
+    "chewtle",
+    "chikorita",
+    "chimchar",
+    "chinchou",
+    "clamperl",
+    "clauncher",
+    "clobbopus",
+    "combee",
+    "corphish",
+    "cottonee",
+    "crabrawler",
+    "cranidos",
+    "croagunk",
+    "cubchoo",
+    "cubone",
+    "cufant",
+    "cutiefly",
+    "cyndaquil",
+    "darumaka",
+    "deerling",
+    "deino",
+    "dewpider",
+    "diglett",
+    "doduo",
+    "dratini",
+    "dreepy",
+    "drifloon",
+    "drilbur",
+    "drowzee",
+    "ducklett",
+    "dunsparce",
+    "duraludon",
+    "duskull",
+    "dwebble",
+    "eevee",
+    "ekans",
+    "electrike",
+    "elgyem",
+    "espurr",
+    "exeggcute",
+    "feebas",
+    "fennekin",
+    "ferroseed",
+    "fidough",
+    "finizen",
+    "finneon",
+    "flabebe",
+    "fletchling",
+    "flittle",
+    "fomantis",
+    "foongus",
+    "frigibax",
+    "frillish",
+    "froakie",
+    "fuecoco",
+    "gastly",
+    "geodude",
+    "gible",
+    "gimmighoul",
+    "girafarig",
+    "glameow",
+    "gligar",
+    "glimmet",
+    "goldeen",
+    "golett",
+    "goomy",
+    "gossifleur",
+    "gothita",
+    "greavard",
+    "grimer",
+    "grookey",
+    "growlithe",
+    "grubbin",
+    "gulpin",
+    "hatenna",
+    "helioptile",
+    "hippopotas",
+    "honedge",
+    "hoothoot",
+    "hoppip",
+    "horsea",
+    "houndour",
+    "impidimp",
+    "inkay",
+    "jangmo-o",
+    "joltik",
+    "kabuto",
+    "karrablast",
+    "klink",
+    "koffing",
+    "krabby",
+    "kricketot",
+    "larvesta",
+    "larvitar",
+    "lechonk",
+    "ledyba",
+    "lickitung",
+    "lileep",
+    "lillipup",
+    "litleo",
+    "litten",
+    "litwick",
+    "lotad",
+    "machop",
+    "magikarp",
+    "magnemite",
+    "makuhita",
+    "mankey",
+    "mareanie",
+    "mareep",
+    "maschiff",
+    "meditite",
+    "meowth",
+    "mienfoo",
+    "milcery",
+    "minccino",
+    "misdreavus",
+    "morelull",
+    "mudbray",
+    "mudkip",
+    "munna",
+    "murkrow",
+    "nacli",
+    "natu",
+    "nickit",
+    "nidoran-f",
+    "nidoran-m",
+    "nincada",
+    "noibat",
+    "nosepass",
+    "numel",
+    "nymble",
+    "oddish",
+    "omanyte",
+    "onix",
+    "oshawott",
+    "pancham",
+    "panpour",
+    "pansage",
+    "pansear",
+    "paras",
+    "patrat",
+    "pawmi",
+    "pawniard",
+    "petilil",
+    "phanpy",
+    "phantump",
+    "pidgey",
+    "pidove",
+    "pikipek",
+    "pineco",
+    "piplup",
+    "poliwag",
+    "poltchageist",
+    "ponyta",
+    "poochyena",
+    "popplio",
+    "porygon",
+    "psyduck",
+    "pumpkaboo",
+    "purrloin",
+    "quaxly",
+    "ralts",
+    "rattata",
+    "rellor",
+    "remoraid",
+    "rhyhorn",
+    "rockruff",
+    "roggenrola",
+    "rolycoly",
+    "rookidee",
+    "rowlet",
+    "rufflet",
+    "salandit",
+    "sandile",
+    "sandshrew",
+    "sandygast",
+    "scatterbug",
+    "scorbunny",
+    "scraggy",
+    "scyther",
+    "seedot",
+    "seel",
+    "sentret",
+    "sewaddle",
+    "shellder",
+    "shellos",
+    "shelmet",
+    "shieldon",
+    "shinx",
+    "shroodle",
+    "shroomish",
+    "shuppet",
+    "silicobra",
+    "sinistea",
+    "sizzlipede",
+    "skiddo",
+    "skitty",
+    "skorupi",
+    "skrelp",
+    "skwovet",
+    "slakoth",
+    "slowpoke",
+    "slugma",
+    "smoliv",
+    "sneasel",
+    "snivy",
+    "snom",
+    "snorunt",
+    "snover",
+    "snubbull",
+    "sobble",
+    "solosis",
+    "spearow",
+    "spheal",
+    "spinarak",
+    "spoink",
+    "sprigatito",
+    "spritzee",
+    "squirtle",
+    "stantler",
+    "starly",
+    "staryu",
+    "stufful",
+    "stunky",
+    "sunkern",
+    "surskit",
+    "swablu",
+    "swinub",
+    "swirlix",
+    "tadbulb",
+    "taillow",
+    "tandemaus",
+    "tangela",
+    "tarountula",
+    "teddiursa",
+    "tentacool",
+    "tepig",
+    "timburr",
+    "tinkatink",
+    "tirtouga",
+    "toedscool",
+    "torchic",
+    "totodile",
+    "trapinch",
+    "treecko",
+    "trubbish",
+    "turtwig",
+    "tympole",
+    "tynamo",
+    "tyrunt",
+    "vanillite",
+    "varoom",
+    "venipede",
+    "venonat",
+    "voltorb",
+    "vullaby",
+    "vulpix",
+    "wailmer",
+    "wattrel",
+    "weedle",
+    "whismur",
+    "wiglett",
+    "wimpod",
+    "wingull",
+    "woobat",
+    "wooloo",
+    "wooper",
+    "wurmple",
+    "yamask",
+    "yamper",
+    "yanma",
+    "yungoos",
+    "zigzagoon",
+    "zorua",
+    "zubat"
+  ],
+  "assetScope": {
+    "coverage": {
+      "zoneIds": [
+        "hearthplain"
+      ],
+      "formKeys": [
+        "diancie",
+        "carbink"
+      ],
+      "followEvolutions": true
+    },
+    "requiredArtSlots": [
+      "env:backdrop-anomaly",
+      "env:backdrop-battle",
+      "env:backdrop-cave",
+      "env:backdrop-forest",
+      "env:backdrop-ruins",
+      "env:backdrop-snow",
+      "env:backdrop-volcanic",
+      "env:backdrop-water",
+      "env:hearthplain-buildings",
+      "env:hearthplain-props",
+      "env:hearthplain-tileset",
+      "font:body",
+      "sprite:npc-set",
+      "sprite:player",
+      "ui:ball-beast-ball",
+      "ui:ball-dive-ball",
+      "ui:ball-dream-ball",
+      "ui:ball-dusk-ball",
+      "ui:ball-fast-ball",
+      "ui:ball-friend-ball",
+      "ui:ball-great-ball",
+      "ui:ball-heal-ball",
+      "ui:ball-heavy-ball",
+      "ui:ball-level-ball",
+      "ui:ball-love-ball",
+      "ui:ball-lure-ball",
+      "ui:ball-luxury-ball",
+      "ui:ball-master-ball",
+      "ui:ball-moon-ball",
+      "ui:ball-nest-ball",
+      "ui:ball-net-ball",
+      "ui:ball-poke-ball",
+      "ui:ball-premier-ball",
+      "ui:ball-quick-ball",
+      "ui:ball-repeat-ball",
+      "ui:ball-timer-ball",
+      "ui:ball-ultra-ball",
+      "ui:battle-panel",
+      "ui:battle-ui",
+      "ui:button",
+      "ui:button-danger",
+      "ui:button-primary",
+      "ui:chrome",
+      "ui:item-icons",
+      "ui:panel",
+      "ui:screen-bag",
+      "ui:screen-battle",
+      "ui:screen-certificate",
+      "ui:screen-credits",
+      "ui:screen-dialogue",
+      "ui:screen-download-all-content",
+      "ui:screen-evolution",
+      "ui:screen-evolution-confirm",
+      "ui:screen-healing",
+      "ui:screen-intro",
+      "ui:screen-journal",
+      "ui:screen-map",
+      "ui:screen-message-log",
+      "ui:screen-move-learning",
+      "ui:screen-name-entry",
+      "ui:screen-party",
+      "ui:screen-pause",
+      "ui:screen-pokedex",
+      "ui:screen-recovery",
+      "ui:screen-save-list",
+      "ui:screen-save-menu",
+      "ui:screen-settings",
+      "ui:screen-shop",
+      "ui:screen-starter-select",
+      "ui:screen-storage",
+      "ui:screen-title",
+      "ui:screen-tutorial",
+      "ui:status-badge-brn",
+      "ui:status-badge-frz",
+      "ui:status-badge-par",
+      "ui:status-badge-psn",
+      "ui:status-badge-slp",
+      "ui:status-badge-tox",
+      "ui:type-badge-bug",
+      "ui:type-badge-dark",
+      "ui:type-badge-dragon",
+      "ui:type-badge-electric",
+      "ui:type-badge-fairy",
+      "ui:type-badge-fighting",
+      "ui:type-badge-fire",
+      "ui:type-badge-flying",
+      "ui:type-badge-ghost",
+      "ui:type-badge-grass",
+      "ui:type-badge-ground",
+      "ui:type-badge-ice",
+      "ui:type-badge-normal",
+      "ui:type-badge-poison",
+      "ui:type-badge-psychic",
+      "ui:type-badge-rock",
+      "ui:type-badge-steel",
+      "ui:type-badge-water"
+    ],
+    "requiredAudioSlots": [
+      "ambience:field-outdoor",
+      "ambience:town",
+      "music:battle-trainer",
+      "music:battle-wild",
+      "music:field-hearthplain",
+      "music:title",
+      "music:town",
+      "sfx:ball-break",
+      "sfx:ball-catch",
+      "sfx:ball-shake",
+      "sfx:ball-throw",
+      "sfx:cancel",
+      "sfx:confirm",
+      "sfx:encounter-whoosh",
+      "sfx:error",
+      "sfx:evolution",
+      "sfx:faint",
+      "sfx:heal",
+      "sfx:hit",
+      "sfx:item-get",
+      "sfx:level-up",
+      "sfx:menu-move",
+      "sfx:text-tick",
+      "stinger:acquisition",
+      "stinger:victory"
+    ]
+  },
+  "acceptance": {
+    "manifestVersion": 1,
+    "contentVersion": "sha256-6f45ea2eea674478634a93b07e4566e0872188fdfecebfb3c104c930c77ea672",
+    "contentFormatVersion": 1,
+    "saveSchemaVersion": 2,
+    "seeds": {
+      "bootstrap": 1592590337,
+      "completion": 1592590338,
+      "uniqueness": 1592590339,
+      "save-integrity": 1592590340
+    },
+    "planHash": "sha256-002745dca29a8c4cd09ca8bf91d2fc6f9cd0bd28adf40979e15bf6f6b809b882",
+    "plan": {
+      "contentVersion": "sha256-6f45ea2eea674478634a93b07e4566e0872188fdfecebfb3c104c930c77ea672",
+      "counts": {
+        "quests": 1,
+        "species": 72,
+        "steps": 74,
+        "variantFlags": 0
+      },
+      "schemaVersion": 1,
+      "scope": {
+        "questIds": [
+          "mythical.diancie",
+          "side.orchard-second-harvest"
+        ],
+        "zoneIds": [
+          "hearthplain"
+        ]
+      },
+      "starter": {
+        "formKey": "gligar",
+        "speciesId": "gligar",
+        "stepId": "starter:gligar"
+      },
+      "steps": [
+        {
+          "acquisition": null,
+          "commandPath": [
+            "starter.confirm"
+          ],
+          "consumes": [],
+          "covers": [
+            {
+              "id": "gligar",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [],
+          "handlerIds": [],
+          "id": "starter:gligar",
+          "kind": "starter",
+          "questId": null,
+          "requires": [],
+          "routeId": "new-game",
+          "target": {
+            "formKey": "gligar",
+            "speciesId": "gligar",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "battle.start",
+            "battle.throwBall"
+          ],
+          "consumes": [
+            {
+              "itemId": "poke-ball",
+              "quantity": 1
+            }
+          ],
+          "covers": [],
+          "dependsOn": [],
+          "handlerIds": [],
+          "id": "materialize:eevee:2",
+          "kind": "wild",
+          "questId": null,
+          "requires": [],
+          "routeId": "sp-0133",
+          "target": {
+            "formKey": "eevee",
+            "speciesId": "eevee",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "battle.start",
+            "battle.throwBall"
+          ],
+          "consumes": [
+            {
+              "itemId": "poke-ball",
+              "quantity": 1
+            }
+          ],
+          "covers": [],
+          "dependsOn": [],
+          "handlerIds": [],
+          "id": "materialize:eevee:3",
+          "kind": "wild",
+          "questId": null,
+          "requires": [],
+          "routeId": "sp-0133",
+          "target": {
+            "formKey": "eevee",
+            "speciesId": "eevee",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "battle.start",
+            "battle.throwBall"
+          ],
+          "consumes": [
+            {
+              "itemId": "poke-ball",
+              "quantity": 1
+            }
+          ],
+          "covers": [
+            {
+              "id": "audino",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [],
+          "handlerIds": [],
+          "id": "species:audino",
+          "kind": "wild",
+          "questId": null,
+          "requires": [],
+          "routeId": "sp-0531",
+          "target": {
+            "formKey": "audino",
+            "speciesId": "audino",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "battle.start",
+            "battle.throwBall"
+          ],
+          "consumes": [
+            {
+              "itemId": "poke-ball",
+              "quantity": 1
+            }
+          ],
+          "covers": [
+            {
+              "id": "azurill",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [],
+          "handlerIds": [],
+          "id": "species:azurill",
+          "kind": "wild",
+          "questId": null,
+          "requires": [],
+          "routeId": "sp-0298",
+          "target": {
+            "formKey": "azurill",
+            "speciesId": "azurill",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "battle.start",
+            "battle.throwBall"
+          ],
+          "consumes": [
+            {
+              "itemId": "poke-ball",
+              "quantity": 1
+            }
+          ],
+          "covers": [
+            {
+              "id": "bidoof",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [],
+          "handlerIds": [],
+          "id": "species:bidoof",
+          "kind": "wild",
+          "questId": null,
+          "requires": [],
+          "routeId": "sp-0399",
+          "target": {
+            "formKey": "bidoof",
+            "speciesId": "bidoof",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "battle.start",
+            "battle.throwBall"
+          ],
+          "consumes": [
+            {
+              "itemId": "poke-ball",
+              "quantity": 1
+            }
+          ],
+          "covers": [
+            {
+              "id": "bunnelby",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [],
+          "handlerIds": [],
+          "id": "species:bunnelby",
+          "kind": "wild",
+          "questId": null,
+          "requires": [],
+          "routeId": "sp-0659",
+          "target": {
+            "formKey": "bunnelby",
+            "speciesId": "bunnelby",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "battle.start",
+            "battle.throwBall"
+          ],
+          "consumes": [
+            {
+              "itemId": "poke-ball",
+              "quantity": 1
+            }
+          ],
+          "covers": [
+            {
+              "id": "chatot",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [],
+          "handlerIds": [],
+          "id": "species:chatot",
+          "kind": "wild",
+          "questId": null,
+          "requires": [],
+          "routeId": "sp-0441",
+          "target": {
+            "formKey": "chatot",
+            "speciesId": "chatot",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "battle.start",
+            "battle.throwBall"
+          ],
+          "consumes": [
+            {
+              "itemId": "poke-ball",
+              "quantity": 1
+            }
+          ],
+          "covers": [
+            {
+              "id": "comfey",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [],
+          "handlerIds": [],
+          "id": "species:comfey",
+          "kind": "wild",
+          "questId": null,
+          "requires": [],
+          "routeId": "sp-0764",
+          "target": {
+            "formKey": "comfey",
+            "speciesId": "comfey",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "battle.start",
+            "battle.throwBall"
+          ],
+          "consumes": [
+            {
+              "itemId": "poke-ball",
+              "quantity": 1
+            }
+          ],
+          "covers": [
+            {
+              "id": "cyclizar",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [],
+          "handlerIds": [],
+          "id": "species:cyclizar",
+          "kind": "wild",
+          "questId": null,
+          "requires": [],
+          "routeId": "sp-0967",
+          "target": {
+            "formKey": "cyclizar",
+            "speciesId": "cyclizar",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "battle.start",
+            "battle.throwBall"
+          ],
+          "consumes": [
+            {
+              "itemId": "poke-ball",
+              "quantity": 1
+            }
+          ],
+          "covers": [
+            {
+              "id": "deerling",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [],
+          "handlerIds": [],
+          "id": "species:deerling",
+          "kind": "wild",
+          "questId": null,
+          "requires": [],
+          "routeId": "sp-0585",
+          "target": {
+            "formKey": "deerling",
+            "speciesId": "deerling",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "battle.start",
+            "battle.throwBall"
+          ],
+          "consumes": [
+            {
+              "itemId": "poke-ball",
+              "quantity": 1
+            }
+          ],
+          "covers": [
+            {
+              "id": "doduo",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [],
+          "handlerIds": [],
+          "id": "species:doduo",
+          "kind": "wild",
+          "questId": null,
+          "requires": [],
+          "routeId": "sp-0084",
+          "target": {
+            "formKey": "doduo",
+            "speciesId": "doduo",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "battle.start",
+            "battle.throwBall"
+          ],
+          "consumes": [
+            {
+              "itemId": "poke-ball",
+              "quantity": 1
+            }
+          ],
+          "covers": [
+            {
+              "id": "drowzee",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [],
+          "handlerIds": [],
+          "id": "species:drowzee",
+          "kind": "wild",
+          "questId": null,
+          "requires": [],
+          "routeId": "sp-0096",
+          "target": {
+            "formKey": "drowzee",
+            "speciesId": "drowzee",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "battle.start",
+            "battle.throwBall"
+          ],
+          "consumes": [
+            {
+              "itemId": "poke-ball",
+              "quantity": 1
+            }
+          ],
+          "covers": [
+            {
+              "id": "eevee",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [],
+          "handlerIds": [],
+          "id": "species:eevee",
+          "kind": "wild",
+          "questId": null,
+          "requires": [],
+          "routeId": "sp-0133",
+          "target": {
+            "formKey": "eevee",
+            "speciesId": "eevee",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "battle.start",
+            "battle.throwBall"
+          ],
+          "consumes": [
+            {
+              "itemId": "poke-ball",
+              "quantity": 1
+            }
+          ],
+          "covers": [
+            {
+              "id": "electrike",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [],
+          "handlerIds": [],
+          "id": "species:electrike",
+          "kind": "wild",
+          "questId": null,
+          "requires": [],
+          "routeId": "sp-0309",
+          "target": {
+            "formKey": "electrike",
+            "speciesId": "electrike",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "battle.start",
+            "battle.throwBall"
+          ],
+          "consumes": [
+            {
+              "itemId": "poke-ball",
+              "quantity": 1
+            }
+          ],
+          "covers": [
+            {
+              "id": "fidough",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [],
+          "handlerIds": [],
+          "id": "species:fidough",
+          "kind": "wild",
+          "questId": null,
+          "requires": [],
+          "routeId": "sp-0926",
+          "target": {
+            "formKey": "fidough",
+            "speciesId": "fidough",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "battle.start",
+            "battle.throwBall"
+          ],
+          "consumes": [
+            {
+              "itemId": "poke-ball",
+              "quantity": 1
+            }
+          ],
+          "covers": [
+            {
+              "id": "flabebe",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [],
+          "handlerIds": [],
+          "id": "species:flabebe",
+          "kind": "wild",
+          "questId": null,
+          "requires": [],
+          "routeId": "sp-0669",
+          "target": {
+            "formKey": "flabebe",
+            "speciesId": "flabebe",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "battle.start",
+            "battle.throwBall"
+          ],
+          "consumes": [
+            {
+              "itemId": "poke-ball",
+              "quantity": 1
+            }
+          ],
+          "covers": [
+            {
+              "id": "fletchling",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [],
+          "handlerIds": [],
+          "id": "species:fletchling",
+          "kind": "wild",
+          "questId": null,
+          "requires": [],
+          "routeId": "sp-0661",
+          "target": {
+            "formKey": "fletchling",
+            "speciesId": "fletchling",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "battle.start",
+            "battle.throwBall"
+          ],
+          "consumes": [
+            {
+              "itemId": "poke-ball",
+              "quantity": 1
+            }
+          ],
+          "covers": [
+            {
+              "id": "gossifleur",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [],
+          "handlerIds": [],
+          "id": "species:gossifleur",
+          "kind": "wild",
+          "questId": null,
+          "requires": [],
+          "routeId": "sp-0829",
+          "target": {
+            "formKey": "gossifleur",
+            "speciesId": "gossifleur",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "battle.start",
+            "battle.throwBall"
+          ],
+          "consumes": [
+            {
+              "itemId": "poke-ball",
+              "quantity": 1
+            }
+          ],
+          "covers": [
+            {
+              "id": "happiny",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [],
+          "handlerIds": [],
+          "id": "species:happiny",
+          "kind": "wild",
+          "questId": null,
+          "requires": [],
+          "routeId": "sp-0440",
+          "target": {
+            "formKey": "happiny",
+            "speciesId": "happiny",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "battle.start",
+            "battle.throwBall"
+          ],
+          "consumes": [
+            {
+              "itemId": "poke-ball",
+              "quantity": 1
+            }
+          ],
+          "covers": [
+            {
+              "id": "igglybuff",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [],
+          "handlerIds": [],
+          "id": "species:igglybuff",
+          "kind": "wild",
+          "questId": null,
+          "requires": [],
+          "routeId": "sp-0174",
+          "target": {
+            "formKey": "igglybuff",
+            "speciesId": "igglybuff",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "battle.start",
+            "battle.throwBall"
+          ],
+          "consumes": [
+            {
+              "itemId": "poke-ball",
+              "quantity": 1
+            }
+          ],
+          "covers": [
+            {
+              "id": "lillipup",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [],
+          "handlerIds": [],
+          "id": "species:lillipup",
+          "kind": "wild",
+          "questId": null,
+          "requires": [],
+          "routeId": "sp-0506",
+          "target": {
+            "formKey": "lillipup",
+            "speciesId": "lillipup",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "battle.start",
+            "battle.throwBall"
+          ],
+          "consumes": [
+            {
+              "itemId": "poke-ball",
+              "quantity": 1
+            }
+          ],
+          "covers": [
+            {
+              "id": "mareep",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [],
+          "handlerIds": [],
+          "id": "species:mareep",
+          "kind": "wild",
+          "questId": null,
+          "requires": [],
+          "routeId": "sp-0179",
+          "target": {
+            "formKey": "mareep",
+            "speciesId": "mareep",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "battle.start",
+            "battle.throwBall"
+          ],
+          "consumes": [
+            {
+              "itemId": "poke-ball",
+              "quantity": 1
+            }
+          ],
+          "covers": [
+            {
+              "id": "milcery",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [],
+          "handlerIds": [],
+          "id": "species:milcery",
+          "kind": "wild",
+          "questId": null,
+          "requires": [],
+          "routeId": "sp-0868",
+          "target": {
+            "formKey": "milcery",
+            "speciesId": "milcery",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "battle.start",
+            "battle.throwBall"
+          ],
+          "consumes": [
+            {
+              "itemId": "poke-ball",
+              "quantity": 1
+            }
+          ],
+          "covers": [
+            {
+              "id": "minccino",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [],
+          "handlerIds": [],
+          "id": "species:minccino",
+          "kind": "wild",
+          "questId": null,
+          "requires": [],
+          "routeId": "sp-0572",
+          "target": {
+            "formKey": "minccino",
+            "speciesId": "minccino",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "battle.start",
+            "battle.throwBall"
+          ],
+          "consumes": [
+            {
+              "itemId": "poke-ball",
+              "quantity": 1
+            }
+          ],
+          "covers": [
+            {
+              "id": "oricorio",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [],
+          "handlerIds": [],
+          "id": "species:oricorio",
+          "kind": "wild",
+          "questId": null,
+          "requires": [],
+          "routeId": "sp-0741",
+          "target": {
+            "formKey": "oricorio",
+            "speciesId": "oricorio",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "battle.start",
+            "battle.throwBall"
+          ],
+          "consumes": [
+            {
+              "itemId": "poke-ball",
+              "quantity": 1
+            }
+          ],
+          "covers": [
+            {
+              "id": "patrat",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [],
+          "handlerIds": [],
+          "id": "species:patrat",
+          "kind": "wild",
+          "questId": null,
+          "requires": [],
+          "routeId": "sp-0504",
+          "target": {
+            "formKey": "patrat",
+            "speciesId": "patrat",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "battle.start",
+            "battle.throwBall"
+          ],
+          "consumes": [
+            {
+              "itemId": "poke-ball",
+              "quantity": 1
+            }
+          ],
+          "covers": [
+            {
+              "id": "pidgey",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [],
+          "handlerIds": [],
+          "id": "species:pidgey",
+          "kind": "wild",
+          "questId": null,
+          "requires": [],
+          "routeId": "sp-0016",
+          "target": {
+            "formKey": "pidgey",
+            "speciesId": "pidgey",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "battle.start",
+            "battle.throwBall"
+          ],
+          "consumes": [
+            {
+              "itemId": "poke-ball",
+              "quantity": 1
+            }
+          ],
+          "covers": [
+            {
+              "id": "pikipek",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [],
+          "handlerIds": [],
+          "id": "species:pikipek",
+          "kind": "wild",
+          "questId": null,
+          "requires": [],
+          "routeId": "sp-0731",
+          "target": {
+            "formKey": "pikipek",
+            "speciesId": "pikipek",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "battle.start",
+            "battle.throwBall"
+          ],
+          "consumes": [
+            {
+              "itemId": "poke-ball",
+              "quantity": 1
+            }
+          ],
+          "covers": [
+            {
+              "id": "rattata",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [],
+          "handlerIds": [],
+          "id": "species:rattata",
+          "kind": "wild",
+          "questId": null,
+          "requires": [],
+          "routeId": "sp-0019",
+          "target": {
+            "formKey": "rattata",
+            "speciesId": "rattata",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "battle.start",
+            "battle.throwBall"
+          ],
+          "consumes": [
+            {
+              "itemId": "poke-ball",
+              "quantity": 1
+            }
+          ],
+          "covers": [
+            {
+              "id": "rookidee",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [],
+          "handlerIds": [],
+          "id": "species:rookidee",
+          "kind": "wild",
+          "questId": null,
+          "requires": [],
+          "routeId": "sp-0821",
+          "target": {
+            "formKey": "rookidee",
+            "speciesId": "rookidee",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "battle.start",
+            "battle.throwBall"
+          ],
+          "consumes": [
+            {
+              "itemId": "poke-ball",
+              "quantity": 1
+            }
+          ],
+          "covers": [
+            {
+              "id": "skitty",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [],
+          "handlerIds": [],
+          "id": "species:skitty",
+          "kind": "wild",
+          "questId": null,
+          "requires": [],
+          "routeId": "sp-0300",
+          "target": {
+            "formKey": "skitty",
+            "speciesId": "skitty",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "battle.start",
+            "battle.throwBall"
+          ],
+          "consumes": [
+            {
+              "itemId": "poke-ball",
+              "quantity": 1
+            }
+          ],
+          "covers": [
+            {
+              "id": "skwovet",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [],
+          "handlerIds": [],
+          "id": "species:skwovet",
+          "kind": "wild",
+          "questId": null,
+          "requires": [],
+          "routeId": "sp-0819",
+          "target": {
+            "formKey": "skwovet",
+            "speciesId": "skwovet",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "battle.start",
+            "battle.throwBall"
+          ],
+          "consumes": [
+            {
+              "itemId": "poke-ball",
+              "quantity": 1
+            }
+          ],
+          "covers": [
+            {
+              "id": "smoliv",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [],
+          "handlerIds": [],
+          "id": "species:smoliv",
+          "kind": "wild",
+          "questId": null,
+          "requires": [],
+          "routeId": "sp-0928",
+          "target": {
+            "formKey": "smoliv",
+            "speciesId": "smoliv",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "battle.start",
+            "battle.throwBall"
+          ],
+          "consumes": [
+            {
+              "itemId": "poke-ball",
+              "quantity": 1
+            }
+          ],
+          "covers": [
+            {
+              "id": "sprigatito",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [],
+          "handlerIds": [],
+          "id": "species:sprigatito",
+          "kind": "wild",
+          "questId": null,
+          "requires": [],
+          "routeId": "sp-0906",
+          "target": {
+            "formKey": "sprigatito",
+            "speciesId": "sprigatito",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "battle.start",
+            "battle.throwBall"
+          ],
+          "consumes": [
+            {
+              "itemId": "poke-ball",
+              "quantity": 1
+            }
+          ],
+          "covers": [
+            {
+              "id": "spritzee",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [],
+          "handlerIds": [],
+          "id": "species:spritzee",
+          "kind": "wild",
+          "questId": null,
+          "requires": [],
+          "routeId": "sp-0682",
+          "target": {
+            "formKey": "spritzee",
+            "speciesId": "spritzee",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "battle.start",
+            "battle.throwBall"
+          ],
+          "consumes": [
+            {
+              "itemId": "poke-ball",
+              "quantity": 1
+            }
+          ],
+          "covers": [
+            {
+              "id": "swirlix",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [],
+          "handlerIds": [],
+          "id": "species:swirlix",
+          "kind": "wild",
+          "questId": null,
+          "requires": [],
+          "routeId": "sp-0684",
+          "target": {
+            "formKey": "swirlix",
+            "speciesId": "swirlix",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "battle.start",
+            "battle.throwBall"
+          ],
+          "consumes": [
+            {
+              "itemId": "poke-ball",
+              "quantity": 1
+            }
+          ],
+          "covers": [
+            {
+              "id": "wooloo",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [],
+          "handlerIds": [],
+          "id": "species:wooloo",
+          "kind": "wild",
+          "questId": null,
+          "requires": [],
+          "routeId": "sp-0831",
+          "target": {
+            "formKey": "wooloo",
+            "speciesId": "wooloo",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": "capture",
+          "commandPath": [
+            "world.interact",
+            "dialogue.advance",
+            "battle.start",
+            "battle.throwBall"
+          ],
+          "consumes": [
+            {
+              "itemId": "poke-ball",
+              "quantity": 1
+            }
+          ],
+          "covers": [
+            {
+              "id": "diancie",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [],
+          "handlerIds": [
+            "mythical.diancie.carbink-dance",
+            "mythical.diancie.diamond-storm"
+          ],
+          "id": "quest:mythical.diancie",
+          "kind": "quest",
+          "questId": "mythical.diancie",
+          "requires": [],
+          "routeId": "mythical.diancie",
+          "target": {
+            "formKey": "diancie",
+            "speciesId": "diancie",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "evolution.request",
+            "evolution.select",
+            "evolution.confirm"
+          ],
+          "consumes": [],
+          "covers": [
+            {
+              "id": "bibarel",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [
+            "species:bidoof"
+          ],
+          "handlerIds": [],
+          "id": "species:bibarel",
+          "kind": "evolution",
+          "questId": null,
+          "requires": [],
+          "routeId": "evo-bibarel",
+          "target": {
+            "formKey": "bibarel",
+            "speciesId": "bibarel",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "evolution.request",
+            "evolution.select",
+            "evolution.confirm"
+          ],
+          "consumes": [],
+          "covers": [
+            {
+              "id": "corvisquire",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [
+            "species:rookidee"
+          ],
+          "handlerIds": [],
+          "id": "species:corvisquire",
+          "kind": "evolution",
+          "questId": null,
+          "requires": [],
+          "routeId": "evo-corvisquire",
+          "target": {
+            "formKey": "corvisquire",
+            "speciesId": "corvisquire",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "evolution.request",
+            "evolution.select",
+            "evolution.confirm"
+          ],
+          "consumes": [],
+          "covers": [
+            {
+              "id": "corviknight",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [
+            "species:corvisquire"
+          ],
+          "handlerIds": [],
+          "id": "species:corviknight",
+          "kind": "evolution",
+          "questId": null,
+          "requires": [],
+          "routeId": "evo-corviknight",
+          "target": {
+            "formKey": "corviknight",
+            "speciesId": "corviknight",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "evolution.request",
+            "evolution.select",
+            "evolution.confirm"
+          ],
+          "consumes": [],
+          "covers": [
+            {
+              "id": "dachsbun",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [
+            "species:fidough"
+          ],
+          "handlerIds": [],
+          "id": "species:dachsbun",
+          "kind": "evolution",
+          "questId": null,
+          "requires": [],
+          "routeId": "evo-dachsbun",
+          "target": {
+            "formKey": "dachsbun",
+            "speciesId": "dachsbun",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "evolution.request",
+            "evolution.select",
+            "evolution.confirm"
+          ],
+          "consumes": [],
+          "covers": [
+            {
+              "id": "diggersby",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [
+            "species:bunnelby"
+          ],
+          "handlerIds": [],
+          "id": "species:diggersby",
+          "kind": "evolution",
+          "questId": null,
+          "requires": [],
+          "routeId": "evo-diggersby",
+          "target": {
+            "formKey": "diggersby",
+            "speciesId": "diggersby",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "evolution.request",
+            "evolution.select",
+            "evolution.confirm"
+          ],
+          "consumes": [],
+          "covers": [
+            {
+              "id": "dodrio",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [
+            "species:doduo"
+          ],
+          "handlerIds": [],
+          "id": "species:dodrio",
+          "kind": "evolution",
+          "questId": null,
+          "requires": [],
+          "routeId": "evo-dodrio",
+          "target": {
+            "formKey": "dodrio",
+            "speciesId": "dodrio",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "evolution.request",
+            "evolution.select",
+            "evolution.confirm"
+          ],
+          "consumes": [],
+          "covers": [
+            {
+              "id": "dolliv",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [
+            "species:smoliv"
+          ],
+          "handlerIds": [],
+          "id": "species:dolliv",
+          "kind": "evolution",
+          "questId": null,
+          "requires": [],
+          "routeId": "evo-dolliv",
+          "target": {
+            "formKey": "dolliv",
+            "speciesId": "dolliv",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "evolution.request",
+            "evolution.select",
+            "evolution.confirm"
+          ],
+          "consumes": [],
+          "covers": [
+            {
+              "id": "arboliva",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [
+            "species:dolliv"
+          ],
+          "handlerIds": [],
+          "id": "species:arboliva",
+          "kind": "evolution",
+          "questId": null,
+          "requires": [],
+          "routeId": "evo-arboliva",
+          "target": {
+            "formKey": "arboliva",
+            "speciesId": "arboliva",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "evolution.request",
+            "evolution.select",
+            "evolution.confirm"
+          ],
+          "consumes": [],
+          "covers": [
+            {
+              "id": "dubwool",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [
+            "species:wooloo"
+          ],
+          "handlerIds": [],
+          "id": "species:dubwool",
+          "kind": "evolution",
+          "questId": null,
+          "requires": [],
+          "routeId": "evo-dubwool",
+          "target": {
+            "formKey": "dubwool",
+            "speciesId": "dubwool",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "evolution.request",
+            "evolution.select",
+            "evolution.confirm"
+          ],
+          "consumes": [],
+          "covers": [
+            {
+              "id": "eldegoss",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [
+            "species:gossifleur"
+          ],
+          "handlerIds": [],
+          "id": "species:eldegoss",
+          "kind": "evolution",
+          "questId": null,
+          "requires": [],
+          "routeId": "evo-eldegoss",
+          "target": {
+            "formKey": "eldegoss",
+            "speciesId": "eldegoss",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "evolution.request",
+            "evolution.select",
+            "evolution.confirm"
+          ],
+          "consumes": [],
+          "covers": [
+            {
+              "id": "espeon",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [
+            "species:eevee"
+          ],
+          "handlerIds": [],
+          "id": "species:espeon",
+          "kind": "evolution",
+          "questId": null,
+          "requires": [],
+          "routeId": "evo-espeon",
+          "target": {
+            "formKey": "espeon",
+            "speciesId": "espeon",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "evolution.request",
+            "evolution.select",
+            "evolution.confirm"
+          ],
+          "consumes": [],
+          "covers": [
+            {
+              "id": "flaaffy",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [
+            "species:mareep"
+          ],
+          "handlerIds": [],
+          "id": "species:flaaffy",
+          "kind": "evolution",
+          "questId": null,
+          "requires": [],
+          "routeId": "evo-flaaffy",
+          "target": {
+            "formKey": "flaaffy",
+            "speciesId": "flaaffy",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "evolution.request",
+            "evolution.select",
+            "evolution.confirm"
+          ],
+          "consumes": [],
+          "covers": [
+            {
+              "id": "ampharos",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [
+            "species:flaaffy"
+          ],
+          "handlerIds": [],
+          "id": "species:ampharos",
+          "kind": "evolution",
+          "questId": null,
+          "requires": [],
+          "routeId": "evo-ampharos",
+          "target": {
+            "formKey": "ampharos",
+            "speciesId": "ampharos",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "evolution.request",
+            "evolution.select",
+            "evolution.confirm"
+          ],
+          "consumes": [],
+          "covers": [
+            {
+              "id": "fletchinder",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [
+            "species:fletchling"
+          ],
+          "handlerIds": [],
+          "id": "species:fletchinder",
+          "kind": "evolution",
+          "questId": null,
+          "requires": [],
+          "routeId": "evo-fletchinder",
+          "target": {
+            "formKey": "fletchinder",
+            "speciesId": "fletchinder",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "evolution.request",
+            "evolution.select",
+            "evolution.confirm"
+          ],
+          "consumes": [],
+          "covers": [
+            {
+              "id": "floette",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [
+            "species:flabebe"
+          ],
+          "handlerIds": [],
+          "id": "species:floette",
+          "kind": "evolution",
+          "questId": null,
+          "requires": [],
+          "routeId": "evo-floette",
+          "target": {
+            "formKey": "floette",
+            "speciesId": "floette",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "evolution.request",
+            "evolution.select",
+            "evolution.confirm"
+          ],
+          "consumes": [],
+          "covers": [
+            {
+              "id": "floragato",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [
+            "species:sprigatito"
+          ],
+          "handlerIds": [],
+          "id": "species:floragato",
+          "kind": "evolution",
+          "questId": null,
+          "requires": [],
+          "routeId": "evo-floragato",
+          "target": {
+            "formKey": "floragato",
+            "speciesId": "floragato",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "evolution.request",
+            "evolution.select",
+            "evolution.confirm"
+          ],
+          "consumes": [],
+          "covers": [
+            {
+              "id": "greedent",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [
+            "species:skwovet"
+          ],
+          "handlerIds": [],
+          "id": "species:greedent",
+          "kind": "evolution",
+          "questId": null,
+          "requires": [],
+          "routeId": "evo-greedent",
+          "target": {
+            "formKey": "greedent",
+            "speciesId": "greedent",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "evolution.request",
+            "evolution.select",
+            "evolution.confirm"
+          ],
+          "consumes": [],
+          "covers": [
+            {
+              "id": "herdier",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [
+            "species:lillipup"
+          ],
+          "handlerIds": [],
+          "id": "species:herdier",
+          "kind": "evolution",
+          "questId": null,
+          "requires": [],
+          "routeId": "evo-herdier",
+          "target": {
+            "formKey": "herdier",
+            "speciesId": "herdier",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "evolution.request",
+            "evolution.select",
+            "evolution.confirm"
+          ],
+          "consumes": [],
+          "covers": [
+            {
+              "id": "hypno",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [
+            "species:drowzee"
+          ],
+          "handlerIds": [],
+          "id": "species:hypno",
+          "kind": "evolution",
+          "questId": null,
+          "requires": [],
+          "routeId": "evo-hypno",
+          "target": {
+            "formKey": "hypno",
+            "speciesId": "hypno",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "evolution.request",
+            "evolution.select",
+            "evolution.confirm"
+          ],
+          "consumes": [],
+          "covers": [
+            {
+              "id": "jigglypuff",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [
+            "species:igglybuff"
+          ],
+          "handlerIds": [],
+          "id": "species:jigglypuff",
+          "kind": "evolution",
+          "questId": null,
+          "requires": [],
+          "routeId": "evo-jigglypuff",
+          "target": {
+            "formKey": "jigglypuff",
+            "speciesId": "jigglypuff",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "evolution.request",
+            "evolution.select",
+            "evolution.confirm"
+          ],
+          "consumes": [],
+          "covers": [
+            {
+              "id": "manectric",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [
+            "species:electrike"
+          ],
+          "handlerIds": [],
+          "id": "species:manectric",
+          "kind": "evolution",
+          "questId": null,
+          "requires": [],
+          "routeId": "evo-manectric",
+          "target": {
+            "formKey": "manectric",
+            "speciesId": "manectric",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "evolution.request",
+            "evolution.select",
+            "evolution.confirm"
+          ],
+          "consumes": [],
+          "covers": [
+            {
+              "id": "marill",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [
+            "species:azurill"
+          ],
+          "handlerIds": [],
+          "id": "species:marill",
+          "kind": "evolution",
+          "questId": null,
+          "requires": [],
+          "routeId": "evo-marill",
+          "target": {
+            "formKey": "marill",
+            "speciesId": "marill",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "evolution.request",
+            "evolution.select",
+            "evolution.confirm"
+          ],
+          "consumes": [],
+          "covers": [
+            {
+              "id": "azumarill",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [
+            "species:marill"
+          ],
+          "handlerIds": [],
+          "id": "species:azumarill",
+          "kind": "evolution",
+          "questId": null,
+          "requires": [],
+          "routeId": "evo-azumarill",
+          "target": {
+            "formKey": "azumarill",
+            "speciesId": "azumarill",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "evolution.request",
+            "evolution.select",
+            "evolution.confirm"
+          ],
+          "consumes": [],
+          "covers": [
+            {
+              "id": "meowscarada",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [
+            "species:floragato"
+          ],
+          "handlerIds": [],
+          "id": "species:meowscarada",
+          "kind": "evolution",
+          "questId": null,
+          "requires": [],
+          "routeId": "evo-meowscarada",
+          "target": {
+            "formKey": "meowscarada",
+            "speciesId": "meowscarada",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "evolution.request",
+            "evolution.select",
+            "evolution.confirm"
+          ],
+          "consumes": [],
+          "covers": [
+            {
+              "id": "pidgeotto",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [
+            "species:pidgey"
+          ],
+          "handlerIds": [],
+          "id": "species:pidgeotto",
+          "kind": "evolution",
+          "questId": null,
+          "requires": [],
+          "routeId": "evo-pidgeotto",
+          "target": {
+            "formKey": "pidgeotto",
+            "speciesId": "pidgeotto",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "evolution.request",
+            "evolution.select",
+            "evolution.confirm"
+          ],
+          "consumes": [],
+          "covers": [
+            {
+              "id": "pidgeot",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [
+            "species:pidgeotto"
+          ],
+          "handlerIds": [],
+          "id": "species:pidgeot",
+          "kind": "evolution",
+          "questId": null,
+          "requires": [],
+          "routeId": "evo-pidgeot",
+          "target": {
+            "formKey": "pidgeot",
+            "speciesId": "pidgeot",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "evolution.request",
+            "evolution.select",
+            "evolution.confirm"
+          ],
+          "consumes": [],
+          "covers": [
+            {
+              "id": "raticate",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [
+            "species:rattata"
+          ],
+          "handlerIds": [],
+          "id": "species:raticate",
+          "kind": "evolution",
+          "questId": null,
+          "requires": [],
+          "routeId": "evo-raticate",
+          "target": {
+            "formKey": "raticate",
+            "speciesId": "raticate",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "evolution.request",
+            "evolution.select",
+            "evolution.confirm"
+          ],
+          "consumes": [],
+          "covers": [
+            {
+              "id": "sawsbuck",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [
+            "species:deerling"
+          ],
+          "handlerIds": [],
+          "id": "species:sawsbuck",
+          "kind": "evolution",
+          "questId": null,
+          "requires": [],
+          "routeId": "evo-sawsbuck",
+          "target": {
+            "formKey": "sawsbuck",
+            "speciesId": "sawsbuck",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "evolution.request",
+            "evolution.select",
+            "evolution.confirm"
+          ],
+          "consumes": [],
+          "covers": [
+            {
+              "id": "stoutland",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [
+            "species:herdier"
+          ],
+          "handlerIds": [],
+          "id": "species:stoutland",
+          "kind": "evolution",
+          "questId": null,
+          "requires": [],
+          "routeId": "evo-stoutland",
+          "target": {
+            "formKey": "stoutland",
+            "speciesId": "stoutland",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "evolution.request",
+            "evolution.select",
+            "evolution.confirm"
+          ],
+          "consumes": [],
+          "covers": [
+            {
+              "id": "sylveon",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [
+            "materialize:eevee:2"
+          ],
+          "handlerIds": [],
+          "id": "species:sylveon",
+          "kind": "evolution",
+          "questId": null,
+          "requires": [],
+          "routeId": "evo-sylveon",
+          "target": {
+            "formKey": "sylveon",
+            "speciesId": "sylveon",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "evolution.request",
+            "evolution.select",
+            "evolution.confirm"
+          ],
+          "consumes": [],
+          "covers": [
+            {
+              "id": "talonflame",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [
+            "species:fletchinder"
+          ],
+          "handlerIds": [],
+          "id": "species:talonflame",
+          "kind": "evolution",
+          "questId": null,
+          "requires": [],
+          "routeId": "evo-talonflame",
+          "target": {
+            "formKey": "talonflame",
+            "speciesId": "talonflame",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "evolution.request",
+            "evolution.select",
+            "evolution.confirm"
+          ],
+          "consumes": [],
+          "covers": [
+            {
+              "id": "trumbeak",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [
+            "species:pikipek"
+          ],
+          "handlerIds": [],
+          "id": "species:trumbeak",
+          "kind": "evolution",
+          "questId": null,
+          "requires": [],
+          "routeId": "evo-trumbeak",
+          "target": {
+            "formKey": "trumbeak",
+            "speciesId": "trumbeak",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "evolution.request",
+            "evolution.select",
+            "evolution.confirm"
+          ],
+          "consumes": [],
+          "covers": [
+            {
+              "id": "toucannon",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [
+            "species:trumbeak"
+          ],
+          "handlerIds": [],
+          "id": "species:toucannon",
+          "kind": "evolution",
+          "questId": null,
+          "requires": [],
+          "routeId": "evo-toucannon",
+          "target": {
+            "formKey": "toucannon",
+            "speciesId": "toucannon",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "evolution.request",
+            "evolution.select",
+            "evolution.confirm"
+          ],
+          "consumes": [],
+          "covers": [
+            {
+              "id": "umbreon",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [
+            "materialize:eevee:3"
+          ],
+          "handlerIds": [],
+          "id": "species:umbreon",
+          "kind": "evolution",
+          "questId": null,
+          "requires": [],
+          "routeId": "evo-umbreon",
+          "target": {
+            "formKey": "umbreon",
+            "speciesId": "umbreon",
+            "variantFlag": false
+          }
+        },
+        {
+          "acquisition": null,
+          "commandPath": [
+            "evolution.request",
+            "evolution.select",
+            "evolution.confirm"
+          ],
+          "consumes": [],
+          "covers": [
+            {
+              "id": "watchog",
+              "kind": "species"
+            }
+          ],
+          "dependsOn": [
+            "species:patrat"
+          ],
+          "handlerIds": [],
+          "id": "species:watchog",
+          "kind": "evolution",
+          "questId": null,
+          "requires": [],
+          "routeId": "evo-watchog",
+          "target": {
+            "formKey": "watchog",
+            "speciesId": "watchog",
+            "variantFlag": false
+          }
+        }
+      ],
+      "targets": {
+        "speciesIds": [
+          "ampharos",
+          "arboliva",
+          "audino",
+          "azumarill",
+          "azurill",
+          "bibarel",
+          "bidoof",
+          "bunnelby",
+          "chatot",
+          "comfey",
+          "corviknight",
+          "corvisquire",
+          "cyclizar",
+          "dachsbun",
+          "deerling",
+          "diancie",
+          "diggersby",
+          "dodrio",
+          "doduo",
+          "dolliv",
+          "drowzee",
+          "dubwool",
+          "eevee",
+          "eldegoss",
+          "electrike",
+          "espeon",
+          "fidough",
+          "flaaffy",
+          "flabebe",
+          "fletchinder",
+          "fletchling",
+          "floette",
+          "floragato",
+          "gligar",
+          "gossifleur",
+          "greedent",
+          "happiny",
+          "herdier",
+          "hypno",
+          "igglybuff",
+          "jigglypuff",
+          "lillipup",
+          "manectric",
+          "mareep",
+          "marill",
+          "meowscarada",
+          "milcery",
+          "minccino",
+          "oricorio",
+          "patrat",
+          "pidgeot",
+          "pidgeotto",
+          "pidgey",
+          "pikipek",
+          "raticate",
+          "rattata",
+          "rookidee",
+          "sawsbuck",
+          "skitty",
+          "skwovet",
+          "smoliv",
+          "sprigatito",
+          "spritzee",
+          "stoutland",
+          "swirlix",
+          "sylveon",
+          "talonflame",
+          "toucannon",
+          "trumbeak",
+          "umbreon",
+          "watchog",
+          "wooloo"
+        ],
+        "variantFormKeys": []
+      }
+    }
+  }
+}
