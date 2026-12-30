@@ -169,6 +169,55 @@ the headless matrix test exercises them against two fake-IndexedDB origins, and
 the Chromium/Firefox pilot executes the real S11 cross-browser transfer in
 M2-28.
 
+## Headless acceptance pilot (M2-27)
+
+`pnpm acceptance:headless` runs the slice bootstrap→completion plan on one
+save through the real headless application, domain, and save code. It:
+
+1. runs production validation (M2 gate) with the checked-in acceptance
+   manifest, derives the acquisition plan from content, and compares the
+   plan and its hash with the manifest;
+2. builds and opens the production content bundle and composes the real
+   controller, catalogs, dialogue, world, services, gyms, quests, and battle
+   content;
+3. starts a new game with the manifest `bootstrap` seed, picks the starter the
+   manifest plan names, completes the handoff, applies the accepted bootstrap
+   loadout (level 100, ordinary stock, and the content-derived field abilities
+   and waypoints), and verifies the checkpoint;
+4. executes every plan step in order through the acceptance bridge's
+   production semantic commands: wild spawns are walked into and caught with
+   production battles, evolutions use the production evolution flow (Rare
+   Candy, TM learning where the authored condition needs a move type, and the
+   `evolution.request`/`select`/`confirm` scene), and the Unique quest drives
+   its authored interactions, handlers, dialogue, and unique capture;
+5. forces a save/load boundary through a fresh controller and IndexedDB
+   service after the bootstrap checkpoint, after every plan step (including
+   the zone batch and the unique acquisition), before and after the final
+   target, and after export/import;
+6. derives the U1–U21 and S1–S16 matrices for the slice scope, asserts their
+   pending-content sets are exact, and executes the slice-applicable
+   save-integrity checks assigned to the headless layer (S13 and S15);
+7. exercises the acceptance save port's quota failure/retry and pre-commit
+   barrier, then writes the evidence report plus the bootstrap and final save
+   artifacts.
+
+Each plan step receives a deterministic scenario seed derived from the
+manifest `completion` lane seed and the step id; the bootstrap new game uses
+the `bootstrap` lane seed. The save stores only rolled values, never a seed.
+Node's `fake-indexeddb` backs the production IndexedDB `SaveService`; no other
+save implementation, test-only state setter, or direct IndexedDB write is
+used. The bootstrap stock is the only fixture-granted state.
+
+Evidence is written to `.generated/acceptance/headless/report.json`, with
+`bootstrap-save.json` and `final-save.json` beside it. The report records the
+lane, host, engine and OS, run id and timestamp, content/save/manifest
+versions, plan hash, lane seeds, bootstrap and final counts, unique ledger
+and quest summaries, every step's seed/writes/throws/timing, boundary
+results, save-write and autosave trigger results, fault-injection results,
+the offline assertion, the matrix reports, the exact pending-content entries,
+and per-test pass/fail timings. A failed, skipped, timed-out, or invalid run
+exits non-zero; the lane budget is 20 minutes.
+
 ## Coverage
 
 `tests/acceptance-manifest.test.ts`, `tests/acceptance-seeds.test.ts`,
@@ -179,7 +228,10 @@ port barrier/fault behavior, the semantic-command bridge, and the release
 scan's positive and negative cases. `tests/unique-slot-matrix.test.ts` covers
 the U1–U21 matrix and pending-content derivation, and
 `tests/save-integrity-matrix.test.tsx` covers the S1–S16 matrix, its
-pending-content derivation, and the S11 transfer hooks. The real
+pending-content derivation, and the S11 transfer hooks.
+`tests/acceptance-headless.test.ts` covers the headless evidence-report
+contract, the missing/pending/failed/over-budget cases, and the pilot's
+quest-driving helpers. The real
 production/acceptance separation is proved by `pnpm build` (which runs
 `acceptance:scan`) and
 `pnpm build:acceptance && pnpm acceptance:verify`, not by a unit fixture.

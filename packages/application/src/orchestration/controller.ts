@@ -129,6 +129,11 @@ export interface AutosaveOptions {
   readonly debounceMs?: number;
   readonly setTimer?: (callback: () => void, ms: number) => unknown;
   readonly clearTimer?: (handle: unknown) => void;
+  /** Observer for settled autosave writes; the controller still owns the write. */
+  readonly onSettled?: (
+    result: SaveWriteResult | null,
+    trigger: AutosaveTrigger,
+  ) => void;
 }
 
 export interface CreateAppControllerOptions {
