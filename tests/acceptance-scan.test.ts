@@ -53,7 +53,8 @@ describe('acceptance release-build scan', () => {
   it('fails the release scan when any bridge or build-flag marker is present', () => {
     const dirty = writeDist({
       'assets/app.js': 'const bridge = createAcceptanceBridge();',
-      'assets/nested.js': 'globalThis.__POKEWORLD_ACCEPTANCE_BRIDGE__ = 1;',
+      'assets/nested.js':
+        'globalThis.__POKEWORLD_ACCEPTANCE_BRIDGE__ = 1; globalThis.__POKEWORLD_ACCEPTANCE_PILOT__ = {};',
     });
     const report = scanAcceptanceBuild({
       distDirs: [dirty],
@@ -67,6 +68,7 @@ describe('acceptance release-build scan', () => {
     expect(report.findings.map((finding) => finding.marker)).toEqual(
       expect.arrayContaining([
         '__POKEWORLD_ACCEPTANCE_BRIDGE__',
+        '__POKEWORLD_ACCEPTANCE_PILOT__',
         'createAcceptanceBridge',
       ]),
     );

@@ -92,7 +92,7 @@ Pin the accepted stack from issue #23:
 | TypeScript | 7.1.2 (strict) |
 | Vite | 8.4.4 |
 | Vitest | 5.1.2 |
-| Playwright | 1.66.1 (production Chromium slice smoke) |
+| Playwright | 1.66.1 (production Chromium slice smoke and Chromium/Firefox browser acceptance pilot) |
 | Zod | 4.6.7 |
 | Phaser | 4.3.0 (no-physics core entry + used factories; ADR-0002) |
 | React / ReactDOM | 19.3.1 |
@@ -118,6 +118,7 @@ requires the matching Playwright Chromium browser before the smoke runs.
 | `pnpm validate:m2-gate` | Offline cumulative **M2** gate report: retained slice-root checks, full-pool starter selection, the complete 961-handler in-scope contract, and the content-derived slice acquisition plan checked against the recorded plan in `acceptance/manifest.json`. It is not the default gate until M2-29. |
 | `pnpm acquisition:plan` | Offline deterministic report of the slice single-save acquisition plan and its canonical hash. This is a report; the validation gates enforce the plan. |
 | `pnpm acceptance:headless` | Runs the slice bootstrap→completion plan on one save through the real headless application, domain, and save code, executes the headless-layer matrix checks, and writes the evidence report and bootstrap/final save artifacts under `.generated/acceptance/headless/`. Fails on any failed, skipped, timed-out, or invalid run; 20-minute budget. |
+| `pnpm acceptance:browser` | Runs the Chromium and Firefox offline browser lanes against the acceptance build (`--project chromium`, `firefox`, `webkit`, or `all`; WebKit is informational). Each lane starts from a clean profile, completes the real Download All Content action, disables the network, runs the slice plan and browser matrix checks through the real app/IndexedDB/service worker, forces page reloads and browser-context restarts, proves S11 cross-browser import, and writes reports plus save/failure artifacts under `.generated/acceptance/browser/`. Fails on any failed, skipped, timed-out, or invalid gating run; 30-minute target per gating lane and no automatic retry. |
 | `pnpm slice:coverage` | Offline deterministic report of the derived slice coverage, pending roots, and handler staging/implementation status. The M1 starter selection comes from the checked-in `design/m1-gate.json` pin. This is a report, not the blocking gate. |
 | `pnpm coverage:handlers` | Offline deterministic report of the full in-scope handler set (moves, abilities, held items, balls, battle-use items), declarations, implementations, gaps, and the 350-move / 14-ability declarative/inert behavior table. This is a report, not the blocking gate. |
 | `pnpm assets:coverage` | Offline deterministic whole-corpus asset coverage report: M2-required vs M3-pending classification for every form, starter and audio slot, plus missing, placeholder and fallback findings. This is a report, not the blocking gate. |
@@ -171,7 +172,8 @@ server, proving the output needs neither the Vite dev server nor the preview
 server. The offline pack plan and update state are headless core logic, the
 cache writer is a browser adapter, and the static build is covered by
 deterministic build and static-server tests. The Chromium + Firefox offline
-acceptance pilot remains the separate M2-28 ticket.
+acceptance pilot (`pnpm acceptance:browser`) runs the slice plan and browser
+save checks against that offline-delivery mechanism.
 
 ## Package boundaries
 

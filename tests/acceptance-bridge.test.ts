@@ -232,4 +232,19 @@ describe('acceptance bridge', () => {
   it('keeps the bridge global name stable for the browser pilot', () => {
     expect(ACCEPTANCE_BRIDGE_GLOBAL).toBe('__POKEWORLD_ACCEPTANCE_BRIDGE__');
   });
+
+  it('reads slots and settles autosave through the production save service', async () => {
+    const h = createHarness();
+    await h.controller.ready;
+    await startNewGame(h);
+    const before = await h.bridge.readSlot('slot-1');
+    expect(before.outcome).toBe('loaded');
+    const committed = await h.bridge.commitAutosave('quest-beat');
+    expect(committed).toMatchObject({ ok: true, slotId: 'slot-1' });
+    const after = await h.bridge.readSlot('slot-1');
+    expect(after.outcome).toBe('loaded');
+    expect(after.activeSnapshotId).not.toBe(before.activeSnapshotId);
+    await h.bridge.flushAutosave();
+    expect((await h.bridge.readSlot('slot-1')).outcome).toBe('loaded');
+  });
 });

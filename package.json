@@ -33,6 +33,7 @@
     "acceptance:scan": "tsx tools/acceptance-scan.ts --expect absent",
     "acceptance:verify": "tsx tools/acceptance-scan.ts --dist apps/web/dist-acceptance --expect present",
     "acceptance:headless": "tsx tools/acceptance-headless.ts",
+    "acceptance:browser": "tsx tools/acceptance-browser.ts",
     "smoke:slice": "pnpm --filter @pokeworld/web smoke:slice"
   },
   "devDependencies": {
@@ -44,10 +45,11 @@
     "@types/node": "22.20.8",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
-    "fast-check": "5.0.1",
     "fake-indexeddb": "6.2.9",
+    "fast-check": "5.0.1",
     "idb": "8.0.4",
     "jsdom": "31.3.0",
+    "playwright": "1.66.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "tsx": "4.23.16",

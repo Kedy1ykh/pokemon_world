@@ -51,6 +51,10 @@ The acceptance runtime installs one read-only global,
 - `bootstrapLoadout(request?)` applies and commits the bootstrap checkpoint;
 - `armSaveBarrier(label?)`, `waitForSaveBarrier()`, `releaseSaveBarrier()`,
   and `setSaveWriteFailure(reason | null)` control the acceptance save port.
+- `readSlot(slotId)`, `flushAutosave()`, and `commitAutosave(trigger)` let the
+  browser pilot inspect the real save service and exercise every accepted
+  autosave trigger through the production controller. They do not add a
+  state setter.
 - `exportSaveFile(slotId, { raw? })` and `importSaveFile(slotId, text)` are
   the S11/S16 save-transfer hooks. They serialize a production export (or
   raw recovery data) and validate, migrate, and import a save file through
@@ -62,6 +66,12 @@ The same headless implementation is exported from
 `createDeterministicIdGenerator`, `bootstrapAccessFromWorld`, and
 `validateAcceptanceManifest`) so the headless pilot can consume the same
 contract without a browser.
+
+The acceptance build also exposes the browser scenario driver as
+`window.__POKEWORLD_ACCEPTANCE_PILOT__`. It receives the app's already-loaded
+content and the bridge, and drives the shared slice plan only through the
+bridge's semantic commands and production save path; it has no general state
+setter and is absent from the release build, like the bridge.
 
 ## Bootstrap loadout
 
@@ -220,6 +230,60 @@ the offline assertion, the matrix reports, the exact pending-content entries,
 and per-test pass/fail timings. A failed, skipped, timed-out, or invalid run
 exits non-zero; the lane budget is 20 minutes.
 
+## Browser acceptance pilot (M2-28)
+
+`pnpm acceptance:browser` runs the Chromium and Firefox lanes; WebKit is
+informational and runs only when selected (`--project webkit` or
+`--project all`). Each gating lane has a 30-minute target, runs exactly once,
+and has no automatic retry. The command builds and validates the generated
+content and the acceptance shell (`apps/web/dist-acceptance`), verifies the
+acceptance bridge is present in that shell (and absent from a release shell
+when one exists), and serves the acceptance build from a plain static server.
+`--skip-build` reuses an existing generated content bundle and acceptance
+shell.
+
+Each lane:
+
+1. launches a clean persistent browser profile and boots the acceptance shell;
+2. completes the real **Download All Content** action from Settings and waits
+   for the product's "All content is available offline." status;
+3. disables the context network and reloads the shell offline, then requires
+   an active service worker to control the page;
+4. runs the same checked-in slice plan as the headless lane through the
+   acceptance build, the real application controller, the real IndexedDB save
+   service, and the production save validation. The acceptance-only scenario
+   driver is exposed as `window.__POKEWORLD_ACCEPTANCE_PILOT__`; like the
+   bridge, it is compiled only into the acceptance shell and is covered by the
+   release scan;
+5. forces a browser page reload after every plan step, and closes and reopens
+   the persistent browser context at the bootstrap checkpoint, after the
+   unique quest acquisition, and after completion. Each boundary continues
+   through the production save list and requires the same valid checksum and
+   counts before and after;
+6. runs the browser save checks: the bootstrap/final invariant assertions, the
+   exact slice-scoped U1–U21 and S1–S16 pending-content sets, every accepted
+   autosave trigger through the real controller, quota write failure with
+   active-snapshot retention and retry, and the pre-commit save barrier held
+   before the real save service and released to commit;
+7. records the complete offline download and asserts that no external request
+   and no non-service-worker response occurred during the offline phases.
+   Same-origin requests cancelled by a page reload are recorded separately as
+   cancelled requests, not as network use.
+
+S11 cross-browser transfer is part of the gating run: the Chromium lane
+exports its final save artifact, and the Firefox lane imports that file into
+slot 2 through the production save service, continues it, and requires the
+same checksum and playable state. A Firefox-only run reuses an existing
+passing Chromium artifact when one is present; otherwise the required S11
+check fails.
+
+Evidence is written to `.generated/acceptance/browser/<project>/report.json`,
+with `bootstrap-save.json` and `final-save.json` beside it and a
+`summary.json` at the browser root. A failed lane also writes its screenshot,
+Playwright trace, storage dump, and last good save when available. A failed,
+timed-out, skipped, missing, or invalid gating lane exits non-zero. A WebKit
+failure is reported but never changes the command's exit code.
+
 ## Coverage
 
 `tests/acceptance-manifest.test.ts`, `tests/acceptance-seeds.test.ts`,
@@ -237,3 +301,7 @@ quest-driving helpers. The real
 production/acceptance separation is proved by `pnpm build` (which runs
 `acceptance:scan`) and
 `pnpm build:acceptance && pnpm acceptance:verify`, not by a unit fixture.
+`tests/acceptance-browser.test.ts` covers the browser evidence-report
+contract, the WebKit informational rule, the exact S11 import evidence, the
+offline/no-request assertions, the browser-context restart requirement, the
+30-minute budget, and lane selection.

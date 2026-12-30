@@ -712,12 +712,23 @@ function findWorldWaypointForMap(
 
 // Re-exported for tests of the report helpers.
 export {
+  allInstances,
   beatObjectiveFlags,
+  caughtSpeciesIds,
+  collectSnapshotKeys,
+  compareIds,
+  completedQuestIds,
   distinguishingToken,
   fixtureSchemaVersions,
+  instanceIds,
+  matrixSummary,
+  obtainedVariantFlags,
   pathToTile,
+  snapshotCounts,
+  sortedUnique,
+  uniqueLineageState,
+  uniqueSlotOwnerSummary,
   withoutChecksum,
-  collectSnapshotKeys,
 };
 
 interface MutableEvidence {
