@@ -19,8 +19,11 @@ import {
   CONTENT_FORMAT_VERSION,
   SAVE_SCHEMA_VERSION,
   canonicalJson,
+  createSaveExportEnvelope,
+  serializeSaveFile,
   type ContentManifest,
   type SaveContentFacts,
+  type SaveSnapshot,
 } from '@pokeworld/core';
 import {
   loadGameplayContent,
@@ -377,6 +380,12 @@ export async function runBrowserAcceptance(
       plan: manifest.plan,
     });
     const access = bootstrapAccessFromWorld(nodeContent.world);
+    const fixtureV1 = JSON.parse(
+      readFileSync(path.join(fixtureDir, 'v1.json'), 'utf8'),
+    ) as unknown as SaveSnapshot;
+    const migrationFixtureText = serializeSaveFile(
+      createSaveExportEnvelope(fixtureV1, '2026-01-02T03:04:05.000Z'),
+    );
 
     const laneContent: BrowserLaneContent = {
       manifest,
@@ -400,6 +409,10 @@ export async function runBrowserAcceptance(
       itemLimits: (nodeContent.game.save.itemLimits ?? []).map((limit) => ({
         itemIds: [...limit.itemIds],
       })),
+      migrationFixture: {
+        text: migrationFixtureText,
+        originalSchemaVersion: 1,
+      },
       content: {
         validationOk: contentValidationOk,
         validationIssueCount: contentValidationIssueCount,
@@ -444,7 +457,7 @@ export async function runBrowserAcceptance(
       } | null = null;
       if (project === 'firefox') {
         const chromiumReport =
-          reports.get('chromium') ?? readLaneReport(laneOutDir, 'chromium');
+          reports.get('chromium') ?? readSiblingLaneReport(laneOutDir, 'chromium');
         const chromiumFinal = chromiumReport?.artifacts.finalSave ?? null;
         if (
           chromiumReport !== null &&
@@ -560,7 +573,7 @@ export async function runBrowserAcceptance(
   return summary;
 }
 
-function readLaneReport(
+function readSiblingLaneReport(
   laneOutDir: string,
   project: BrowserProject,
 ): BrowserEvidenceReport | null {

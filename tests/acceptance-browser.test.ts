@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   BROWSER_ACCEPTANCE_BUDGET_MS,
+  BROWSER_PROJECT_REQUIRED_TEST_IDS,
   BROWSER_REPORT_SCHEMA_VERSION,
   formatBrowserReportSummary,
   validateBrowserEvidenceReport,
@@ -11,6 +12,17 @@ import { selectProjects } from '../tools/acceptance-browser';
 const HASH_A = `sha256-${'a'.repeat(64)}`;
 const HASH_B = `sha256-${'b'.repeat(64)}`;
 const HASH_C = `sha256-${'c'.repeat(64)}`;
+const FIXTURE_TEST_IDS = [
+  ...BROWSER_PROJECT_REQUIRED_TEST_IDS.chromium,
+  'browser.s11.cross-browser',
+  'browser.plan.step:test',
+  'lane.test',
+] as const;
+const FIXTURE_TESTS = FIXTURE_TEST_IDS.map((id) => ({
+  id,
+  status: 'passed' as const,
+  durationMs: 1,
+}));
 
 function validReport(
   overrides: Partial<BrowserEvidenceReport> = {},
@@ -71,7 +83,19 @@ function validReport(
       evolutionSteps: 0,
       questSteps: 0,
       throws: 1,
-      steps: [],
+      steps: [
+        {
+          id: 'test',
+          kind: 'wild',
+          targetSpeciesId: 'gligar',
+          scenarioSeed: 2,
+          instanceId: 'pokemon-1',
+          durationMs: 1,
+          writesBefore: 0,
+          writesAfter: 1,
+          throws: 1,
+        },
+      ],
     },
     final: {
       caughtSpecies: 1,
@@ -149,8 +173,8 @@ function validReport(
       checksum: HASH_C,
     },
     pending: [],
-    requiredTestIds: ['lane.test'],
-    tests: [{ id: 'lane.test', status: 'passed', durationMs: 1 }],
+    requiredTestIds: [...FIXTURE_TEST_IDS],
+    tests: FIXTURE_TESTS,
     artifacts: {
       contentDir: null,
       bootstrapSave: null,

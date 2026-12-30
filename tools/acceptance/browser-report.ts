@@ -27,6 +27,56 @@ export type GatingBrowserProject = (typeof GATING_BROWSER_PROJECTS)[number];
 export const BROWSER_PROJECTS = [...GATING_BROWSER_PROJECTS, 'webkit'] as const;
 export type BrowserProject = (typeof BROWSER_PROJECTS)[number];
 
+/**
+ * Checks every passing browser lane must carry independently of its own
+ * self-registered required-test list, so an omitted check cannot pass.
+ */
+export const BROWSER_COMMON_REQUIRED_TEST_IDS = [
+  'browser.launch',
+  'browser.offline-download',
+  'browser.offline-boot',
+  'browser.acceptance-build',
+  'browser.bootstrap.new-game',
+  'browser.bootstrap.checkpoint',
+  'browser.bootstrap.boundary',
+  'browser.bootstrap.restart',
+  'browser.unique.initial-ledger',
+  'browser.matrices',
+  'browser.matrix.S1-complete-snapshot',
+  'browser.matrix.S2-precommit-barrier',
+  'browser.matrix.S3-quota-failure',
+  'browser.matrix.S4-retention-window',
+  'browser.matrix.S5-active-corruption-recovery',
+  'browser.matrix.S6-all-corrupt-preserved',
+  'browser.matrix.S7-import-migrates',
+  'browser.matrix.S10-invalid-import',
+  'browser.matrix.S12-slots-independent',
+  'browser.matrix.S14-no-false-saved',
+  'browser.boundary.last-target-before',
+  'browser.boundary.zone-batch',
+  'browser.boundary.unique',
+  'browser.boundary.last-target-after',
+  'browser.boundary.complete-restart',
+  'browser.save.fault-injection',
+  'browser.s13.triggers',
+  'browser.final.artifact',
+  'browser.final.save-valid',
+  'browser.completion.final',
+  'browser.final.no-new-fields',
+  'browser.unique.final-ledger',
+  'browser.s15.no-transient-fields',
+  'browser.boundary.export',
+  'browser.offline',
+] as const;
+
+export const BROWSER_PROJECT_REQUIRED_TEST_IDS: Readonly<
+  Record<BrowserProject, readonly string[]>
+> = {
+  chromium: [...BROWSER_COMMON_REQUIRED_TEST_IDS],
+  firefox: [...BROWSER_COMMON_REQUIRED_TEST_IDS, 'browser.s11.cross-browser'],
+  webkit: [...BROWSER_COMMON_REQUIRED_TEST_IDS],
+};
+
 export interface BrowserCrossBrowserEvidence {
   /** `export` is recorded by the Chromium lane, `import` by the importing lane. */
   readonly role: 'export' | 'import';
@@ -376,6 +426,46 @@ export function validateBrowserEvidenceReport(
       issues.push(`The required test id "${id}" is missing from the report.`);
     } else if (report.status === 'passed' && test.status !== 'passed') {
       issues.push(`The required test "${id}" did not pass.`);
+    }
+  }
+  if (report.status === 'passed') {
+    const independentlyRequired =
+      BROWSER_PROJECT_REQUIRED_TEST_IDS[report.project] ?? [];
+    for (const id of independentlyRequired) {
+      const test = report.tests.find((candidate) => candidate.id === id);
+      if (test === undefined) {
+        issues.push(
+          `The passing browser lane is missing the independently required test "${id}".`,
+        );
+      } else if (test.status !== 'passed') {
+        issues.push(
+          `The independently required browser test "${id}" did not pass.`,
+        );
+      }
+    }
+    if (report.completion !== null) {
+      if (
+        report.completion.executedStepCount !==
+          report.completion.planStepCount ||
+        report.completion.steps.length !== report.completion.planStepCount
+      ) {
+        issues.push(
+          'The passing browser lane did not execute every plan step.',
+        );
+      }
+      for (const step of report.completion.steps) {
+        const id = `browser.plan.step:${step.id}`;
+        const test = report.tests.find((candidate) => candidate.id === id);
+        if (test === undefined) {
+          issues.push(
+            `The passing browser lane is missing the plan step test "${id}".`,
+          );
+        } else if (test.status !== 'passed') {
+          issues.push(
+            `The browser plan step test "${id}" did not pass.`,
+          );
+        }
+      }
     }
   }
   for (const pending of report.pending) {

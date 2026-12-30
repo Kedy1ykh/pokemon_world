@@ -52,10 +52,11 @@ import type {
   HeadlessMatrixSummary,
   HeadlessPendingRecord,
   HeadlessStepEvidence,
-  HeadlessTestRecord,
   HeadlessWriteRecord,
 } from './headless-report';
 import {
+  TestRecorder,
+  collectSnapshotKeys,
   compareIds,
   snapshotCounts,
 } from './headless-pilot';
@@ -95,6 +96,10 @@ export interface BrowserLaneContent {
   readonly itemLimits: readonly {
     readonly itemIds: readonly string[];
   }[];
+  readonly migrationFixture: {
+    readonly text: string;
+    readonly originalSchemaVersion: number;
+  };
   readonly content: HeadlessEvidenceReport['content'];
 }
 
@@ -160,69 +165,6 @@ function browserLaunchOptions(
     : {};
 }
 
-class LaneRecorder {
-  readonly tests: HeadlessTestRecord[] = [];
-  readonly requiredIds: string[] = [];
-
-  registerRequired(id: string): void {
-    if (!this.requiredIds.includes(id)) this.requiredIds.push(id);
-  }
-
-  async check<T>(
-    id: string,
-    fn: () => T | Promise<T>,
-    options: {
-      readonly required?: boolean;
-      readonly detail?: (value: T) => string;
-    } = {},
-  ): Promise<T> {
-    if (options.required !== false) this.registerRequired(id);
-    const started = Date.now();
-    try {
-      const value = await fn();
-      this.tests.push({
-        id,
-        status: 'passed',
-        durationMs: Date.now() - started,
-        ...(options.detail === undefined
-          ? {}
-          : { detail: options.detail(value) }),
-      });
-      return value;
-    } catch (error) {
-      this.tests.push({
-        id,
-        status: 'failed',
-        durationMs: Date.now() - started,
-        detail: errorMessage(error),
-      });
-      throw error;
-    }
-  }
-
-  fail(id: string, error: unknown): void {
-    this.tests.push({
-      id,
-      status: 'failed',
-      durationMs: 0,
-      detail: errorMessage(error),
-    });
-  }
-
-  fillMissingRequired(): void {
-    for (const id of this.requiredIds) {
-      if (!this.tests.some((test) => test.id === id)) {
-        this.tests.push({
-          id,
-          status: 'failed',
-          durationMs: 0,
-          detail: 'The lane stopped before this required test ran.',
-        });
-      }
-    }
-  }
-}
-
 export async function runBrowserLane(
   options: BrowserLaneOptions,
 ): Promise<BrowserEvidenceReport> {
@@ -267,7 +209,7 @@ export async function runBrowserLane(
   rmSync(profileDir, { recursive: true, force: true });
   mkdirSync(profileDir, { recursive: true });
 
-  const recorder = new LaneRecorder();
+  const recorder = new TestRecorder();
   const errors: string[] = [];
   const boundaries: HeadlessBoundaryRecord[] = [];
   const stepEvidence: HeadlessStepEvidence[] = [];
@@ -276,6 +218,7 @@ export async function runBrowserLane(
   let final: HeadlessEvidenceReport['final'] = null;
   let save: HeadlessEvidenceReport['save'] = null;
   let faultInjection: HeadlessEvidenceReport['faultInjection'] = null;
+  let quotaObservedFailed = false;
   let crossBrowser: BrowserCrossBrowserEvidence | null = null;
   let autosaveTriggerCounts: Record<string, number> = {};
   let finalValidationIssueCount = 0;
@@ -429,6 +372,7 @@ export async function runBrowserLane(
   async function readSlot(slotId: SaveSlotId): Promise<{
     readonly outcome: string;
     readonly activeSnapshotId: string | null;
+    readonly recoveredSnapshotId: string | null;
     readonly recoveryCount: number;
     readonly snapshot: SaveSnapshot | null;
   }> {
@@ -442,6 +386,7 @@ export async function runBrowserLane(
         return {
           outcome: read.outcome,
           activeSnapshotId: read.activeSnapshotId ?? null,
+          recoveredSnapshotId: read.recoveredSnapshotId ?? null,
           recoveryCount: read.recoveryCount,
           snapshot: read.snapshot ?? null,
         };
@@ -695,7 +640,17 @@ export async function runBrowserLane(
 
   const timer = setTimeout(() => {
     timedOut = true;
-    void context?.close().catch(() => undefined);
+    void (async () => {
+      // Best effort: give the normal failure-artifact capture a short chance
+      // before forcing the hung context closed.
+      await Promise.race([
+        captureFailureArtifacts(),
+        new Promise<void>((resolve) => {
+          setTimeout(resolve, 5_000);
+        }),
+      ]);
+      await closeContext();
+    })().catch(() => undefined);
   }, budgetMs);
   timer.unref?.();
 
@@ -1113,6 +1068,9 @@ export async function runBrowserLane(
             'The quota failure changed the active save or wrote a snapshot.',
           );
         }
+        const quotaState = bridge.getState();
+        const quotaSaveStatus = quotaState.saveStatus;
+        const quotaPendingWrite = quotaState.pendingWrite !== null;
         bridge.setSaveWriteFailure(null);
         bridge.dispatch({ type: 'save.retryPending' });
         {
@@ -1202,10 +1160,49 @@ export async function runBrowserLane(
             heldBeforeCommit: true,
             releasedAndCommitted: true,
           },
+          quotaSaveStatus,
+          quotaPendingWrite,
         };
       });
-      faultInjection = result;
+      faultInjection = { quota: result.quota, barrier: result.barrier };
+      quotaObservedFailed =
+        result.quotaSaveStatus === 'failed' &&
+        result.quotaPendingWrite;
       return 'quota failed truthfully and retried; pre-commit barrier held and released';
+    });
+
+    await recorder.check('browser.matrix.S2-precommit-barrier', async () => {
+      if (
+        faultInjection?.barrier.heldBeforeCommit !== true ||
+        faultInjection.barrier.releasedAndCommitted !== true
+      ) {
+        throw new Error(
+          'The browser lane did not hold and release the pre-commit barrier.',
+        );
+      }
+      return 'barrier held before the real save service and released to commit';
+    });
+
+    await recorder.check('browser.matrix.S3-quota-failure', async () => {
+      if (
+        faultInjection?.quota.failedAsReported !== true ||
+        faultInjection.quota.activeSnapshotUnchanged !== true ||
+        faultInjection.quota.retrySucceeded !== true
+      ) {
+        throw new Error(
+          'The browser lane did not prove the quota failure and retry.',
+        );
+      }
+      return 'quota failure reported truthfully, active unchanged, retry committed';
+    });
+
+    await recorder.check('browser.matrix.S14-no-false-saved', async () => {
+      if (!quotaObservedFailed) {
+        throw new Error(
+          'A failed browser write did not report the failed status and pending retry.',
+        );
+      }
+      return 'a failed write never reported saved and kept its pending retry';
     });
 
     await recorder.check('browser.s13.triggers', async () => {
@@ -1240,6 +1237,7 @@ export async function runBrowserLane(
     });
 
     let finalSnapshot: SaveSnapshot | null = null;
+    let finalSaveText = '';
 
     await recorder.check('browser.final.artifact', async () => {
       const exported = await page!.evaluate(async () => {
@@ -1259,6 +1257,7 @@ export async function runBrowserLane(
       if (exported.file === null) {
         throw new Error('The final save could not be exported.');
       }
+      finalSaveText = exported.file.text;
       writeFileSync(finalSavePath, exported.file.text, 'utf8');
       reportArtifacts.finalSave = finalSavePath;
       const parsed = parseSaveExport(JSON.parse(exported.file.text));
@@ -1322,20 +1321,7 @@ export async function runBrowserLane(
     });
 
     await recorder.check('browser.s15.no-transient-fields', async () => {
-      const keys = new Set<string>();
-      const visit = (value: unknown): void => {
-        if (Array.isArray(value)) {
-          for (const entry of value) visit(entry);
-          return;
-        }
-        if (typeof value === 'object' && value !== null) {
-          for (const [key, entry] of Object.entries(value)) {
-            keys.add(key);
-            visit(entry);
-          }
-        }
-      };
-      visit(writtenFinal);
+      const keys = new Set<string>(collectSnapshotKeys(writtenFinal));
       for (const forbidden of [
         'rng',
         'rngState',
@@ -1366,6 +1352,293 @@ export async function runBrowserLane(
         complete: true,
       });
       return `${record.id}: ${record.checksum}`;
+    });
+
+    await recorder.check('browser.matrix.S1-complete-snapshot', async () => {
+      const current = await currentSnapshot();
+      const read = await readSlot('slot-1');
+      if (read.outcome !== 'loaded' || read.snapshot === null) {
+        throw new Error('The browser active save did not load a snapshot.');
+      }
+      if (current === null || read.snapshot.checksum !== current.checksum) {
+        throw new Error(
+          'The browser active snapshot differs from the controller snapshot.',
+        );
+      }
+      const issues = validateSaveSnapshot(read.snapshot, content.facts);
+      if (issues.length > 0) {
+        throw new Error(
+          `The browser active snapshot is invalid: ${issues
+            .slice(0, 5)
+            .map((issue) => `${issue.code} ${issue.location}`)
+            .join('; ')}`,
+        );
+      }
+      return `slot-1 ${read.activeSnapshotId ?? 'no-active'} ${read.snapshot.checksum}`;
+    });
+
+    await recorder.check('browser.matrix.S4-retention-window', async () => {
+      const read = await readSlot('slot-1');
+      if (read.outcome !== 'loaded') {
+        throw new Error(
+          `The retention-window check loaded ${read.outcome}, not the active save.`,
+        );
+      }
+      if (read.recoveryCount !== 3) {
+        throw new Error(
+          `The browser save retained ${read.recoveryCount} recovery snapshots, expected 3.`,
+        );
+      }
+      return 'active + 3 recovery snapshots retained';
+    });
+
+    await recorder.check('browser.matrix.S10-invalid-import', async () => {
+      const result = await page!.evaluate(async () => {
+        const globals = window as unknown as AcceptanceGlobals;
+        const bridge = globals.__POKEWORLD_ACCEPTANCE_BRIDGE__;
+        const imported = await bridge.importSaveFile(
+          'slot-3',
+          '{"format":"not-a-save"}',
+        );
+        const read = await bridge.readSlot('slot-3');
+        return {
+          ok: imported.ok,
+          code: imported.ok ? null : imported.code,
+          outcome: read.outcome,
+        };
+      });
+      if (result.ok) {
+        throw new Error('The browser import accepted an invalid save file.');
+      }
+      if (result.outcome !== 'empty') {
+        throw new Error(
+          `The invalid import touched slot 3 (${result.outcome}).`,
+        );
+      }
+      return `invalid import rejected with ${result.code ?? 'unknown code'}`;
+    });
+
+    await recorder.check('browser.matrix.S7-import-migrates', async () => {
+      const result = await page!.evaluate(
+        async (text) => {
+          const globals = window as unknown as AcceptanceGlobals;
+          const bridge = globals.__POKEWORLD_ACCEPTANCE_BRIDGE__;
+          const imported = await bridge.importSaveFile('slot-3', text);
+          if (!imported.ok) {
+            return {
+              ok: false as const,
+              code: imported.code,
+              message: imported.message,
+            };
+          }
+          const read = await bridge.readSlot('slot-3');
+          return {
+            ok: true as const,
+            migratedFrom: imported.migratedFrom,
+            originalSchemaVersion: imported.originalSchemaVersion,
+            schemaVersion: imported.snapshot.schemaVersion,
+            outcome: read.outcome,
+            readSchemaVersion: read.snapshot?.schemaVersion ?? null,
+          };
+        },
+        content.migrationFixture.text,
+      );
+      if (!result.ok) {
+        throw new Error(
+          `The v1 fixture failed to import in the browser: ${result.code} ${result.message}`,
+        );
+      }
+      if (
+        result.originalSchemaVersion !==
+          content.migrationFixture.originalSchemaVersion ||
+        result.migratedFrom !== content.migrationFixture.originalSchemaVersion
+      ) {
+        throw new Error(
+          `The browser import reported migration v${String(result.originalSchemaVersion)}->v${String(result.migratedFrom)}.`,
+        );
+      }
+      if (
+        result.schemaVersion !== content.saveSchemaVersion ||
+        result.outcome !== 'loaded' ||
+        result.readSchemaVersion !== content.saveSchemaVersion
+      ) {
+        throw new Error(
+          `The browser migrated save is v${String(result.schemaVersion)} (read ${String(result.readSchemaVersion)}, ${result.outcome}).`,
+        );
+      }
+      return `v1 fixture migrated to v${result.schemaVersion} in slot 3`;
+    });
+
+    await recorder.check('browser.matrix.S5-active-corruption-recovery', async () => {
+      const result = await page!.evaluate(
+        async (saveText) => {
+          const globals = window as unknown as AcceptanceGlobals;
+          const bridge = globals.__POKEWORLD_ACCEPTANCE_BRIDGE__;
+          const pilot = globals.__POKEWORLD_ACCEPTANCE_PILOT__;
+          const imported = await bridge.importSaveFile('slot-3', saveText);
+          if (!imported.ok) {
+            throw new Error(
+              `The slot-3 seed import failed: ${imported.code} ${imported.message}`,
+            );
+          }
+          await pilot.continueSlot('slot-3');
+          for (let index = 0; index < 3; index += 1) {
+            const committed = await bridge.commitAutosave('quest-beat');
+            if (!committed.ok) {
+              throw new Error(
+                `The slot-3 history write failed: ${committed.reason}.`,
+              );
+            }
+          }
+          const before = await bridge.readSlot('slot-3');
+          if (
+            before.outcome !== 'loaded' ||
+            before.activeSnapshotId === undefined ||
+            before.activeSnapshotId === null
+          ) {
+            throw new Error('The slot-3 history did not load an active snapshot.');
+          }
+          const activeId = before.activeSnapshotId;
+          const openRequest = indexedDB.open('pokeworld-saves');
+          const db = await new Promise<IDBDatabase>((resolve, reject) => {
+            openRequest.onsuccess = () => resolve(openRequest.result);
+            openRequest.onerror = () => reject(openRequest.error);
+          });
+          const tx = db.transaction('snapshots', 'readwrite');
+          const txDone = new Promise<void>((resolve, reject) => {
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+            tx.onabort = () => reject(tx.error);
+          });
+          const store = tx.objectStore('snapshots');
+          const getRequest = store.get(activeId);
+          const row = await new Promise<
+            { id: string; snapshot: { checksum: string } } | undefined
+          >((resolve, reject) => {
+            getRequest.onsuccess = () =>
+              resolve(
+                getRequest.result as
+                  | { id: string; snapshot: { checksum: string } }
+                  | undefined,
+              );
+            getRequest.onerror = () => reject(getRequest.error);
+          });
+          if (row === undefined) {
+            throw new Error('The active snapshot row is missing.');
+          }
+          row.snapshot.checksum = `sha256-${'0'.repeat(64)}`;
+          store.put(row);
+          await txDone;
+          db.close();
+          const after = await bridge.readSlot('slot-3');
+          return {
+            outcome: after.outcome,
+            recoveredSnapshotId: after.recoveredSnapshotId ?? null,
+            checksum: after.snapshot?.checksum ?? null,
+          };
+        },
+        finalSaveText,
+      );
+      if (result.outcome !== 'recovered') {
+        throw new Error(
+          `The browser corrupted active save did not recover (${result.outcome}).`,
+        );
+      }
+      if (result.recoveredSnapshotId === null || result.checksum === null) {
+        throw new Error(
+          'The browser recovered no valid recovery snapshot.',
+        );
+      }
+      return `corrupt active recovered from ${result.recoveredSnapshotId}`;
+    });
+
+    await recorder.check('browser.matrix.S6-all-corrupt-preserved', async () => {
+      const result = await page!.evaluate(async () => {
+        const globals = window as unknown as AcceptanceGlobals;
+        const bridge = globals.__POKEWORLD_ACCEPTANCE_BRIDGE__;
+        const openRequest = indexedDB.open('pokeworld-saves');
+        const db = await new Promise<IDBDatabase>((resolve, reject) => {
+          openRequest.onsuccess = () => resolve(openRequest.result);
+          openRequest.onerror = () => reject(openRequest.error);
+        });
+        const tx = db.transaction('snapshots', 'readwrite');
+        const txDone = new Promise<void>((resolve, reject) => {
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+          tx.onabort = () => reject(tx.error);
+        });
+        const store = tx.objectStore('snapshots');
+        const index = store.index('bySlot');
+        const rows = await new Promise<
+          Array<{ id: string; snapshot: { checksum: string } }>
+        >((resolve, reject) => {
+          const request = index.getAll('slot-3');
+          request.onsuccess = () =>
+            resolve(
+              request.result as Array<{
+                id: string;
+                snapshot: { checksum: string };
+              }>,
+            );
+          request.onerror = () => reject(request.error);
+        });
+        for (const row of rows) {
+          row.snapshot.checksum = `sha256-${'0'.repeat(64)}`;
+          store.put(row);
+        }
+        await txDone;
+        db.close();
+        const after = await bridge.readSlot('slot-3');
+        const raw = await bridge.exportSaveFile('slot-3', { raw: true });
+        let snapshotCount = 0;
+        if (raw !== null) {
+          const parsed = JSON.parse(raw.text) as {
+            snapshots?: Record<string, unknown>;
+          };
+          snapshotCount = Object.keys(parsed.snapshots ?? {}).length;
+        }
+        return {
+          outcome: after.outcome,
+          issueCodes: (after.issues ?? []).map((issue) => issue.code),
+          rawIsRaw: raw === null ? false : raw.raw,
+          snapshotCount,
+        };
+      });
+      if (result.outcome !== 'unrecoverable') {
+        throw new Error(
+          `The fully corrupt browser slot returned ${result.outcome}.`,
+        );
+      }
+      if (result.issueCodes.length === 0) {
+        throw new Error('The fully corrupt browser slot reported no issues.');
+      }
+      if (!result.rawIsRaw || result.snapshotCount !== 4) {
+        throw new Error(
+          `The raw recovery export preserved ${result.snapshotCount} snapshots (raw=${String(result.rawIsRaw)}).`,
+        );
+      }
+      return `all ${result.snapshotCount} snapshots corrupt, unrecoverable, raw export preserved`;
+    });
+
+    await recorder.check('browser.matrix.S12-slots-independent', async () => {
+      const result = await page!.evaluate(async (expectedChecksum) => {
+        const globals = window as unknown as AcceptanceGlobals;
+        const bridge = globals.__POKEWORLD_ACCEPTANCE_BRIDGE__;
+        const pilot = globals.__POKEWORLD_ACCEPTANCE_PILOT__;
+        await pilot.continueSlot('slot-1');
+        const read = await bridge.readSlot('slot-1');
+        return {
+          outcome: read.outcome,
+          checksum: read.snapshot?.checksum ?? null,
+          matches: read.snapshot?.checksum === expectedChecksum,
+        };
+      }, writtenFinal.checksum);
+      if (result.outcome !== 'loaded' || !result.matches) {
+        throw new Error(
+          'Corrupting slot 3 changed slot 1 or made it unloadable.',
+        );
+      }
+      return 'corrupting slot 3 left slot 1 intact and loadable';
     });
 
     if (project === 'chromium') {

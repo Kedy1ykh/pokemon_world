@@ -254,7 +254,8 @@ Each lane:
    service, and the production save validation. The acceptance-only scenario
    driver is exposed as `window.__POKEWORLD_ACCEPTANCE_PILOT__`; like the
    bridge, it is compiled only into the acceptance shell and is covered by the
-   release scan;
+   release scan. The headless lane executes its plan steps through the same
+   `createAcceptancePilotDriver` implementation;
 5. forces a browser page reload after every plan step, and closes and reopens
    the persistent browser context at the bootstrap checkpoint, after the
    unique quest acquisition, and after completion. Each boundary continues
@@ -264,7 +265,12 @@ Each lane:
    exact slice-scoped U1–U21 and S1–S16 pending-content sets, every accepted
    autosave trigger through the real controller, quota write failure with
    active-snapshot retention and retry, and the pre-commit save barrier held
-   before the real save service and released to commit;
+   before the real save service and released to commit. It also executes the
+   browser-held save-integrity subcases: a complete active snapshot, the
+   retention window, active-snapshot corruption with recovery fallback,
+   all-snapshots corruption with a preserved raw export, v1 fixture import
+   migration, invalid import rejection, slot independence, and no false saved
+   status after a failed write;
 7. records the complete offline download and asserts that no external request
    and no non-service-worker response occurred during the offline phases.
    Same-origin requests cancelled by a page reload are recorded separately as

@@ -135,6 +135,11 @@ export function createAcceptanceRecordingSaveService(
   };
 }
 
+/**
+ * A failed unique encounter must cross a save/load boundary before its retry.
+ * The driver cannot reload the page itself, so it signals the host through a
+ * message prefix: `page.evaluate` does not preserve a custom error class.
+ */
 export const PILOT_BOUNDARY_REQUIRED_PREFIX = '[[PILOT_BOUNDARY_REQUIRED]]';
 
 /** The global name the browser acceptance pilot uses to reach the scenario driver. */
