@@ -108,7 +108,9 @@ Evidence:
   `SLICE-HANDLER-MILESTONE`, `SLICE-HANDLER-UNDECLARED`,
   `SLICE-HANDLER-UNIMPLEMENTED`, and `SLICE-HANDLER-NONSLICE-M1` in gate mode.
 - `tests/slice-coverage.test.ts` covers the positive derivation and each
-  negative handler case; `pnpm validate` enables the gate by default.
+  negative handler case; `pnpm validate:m1-gate` enables the M1 gate (the
+  default `pnpm validate` is now the cumulative M2 gate and keeps the
+  slice-root checks).
 - Item design records may carry the authored `battleUse: true` marker for
   Battle Bag use; those item ids resolve runtime `use-item` handlers keyed by
   item id even when their held-item behavior is inert. The derived coverage
@@ -254,3 +256,8 @@ no-slice-shortcut audit. The #95 production Chromium smoke is present and
 wired into the gate. The authoring-velocity checkpoint (#87) is recorded and
 all M1 exit criteria pass; the M1 gate is complete (see
 [m1-gate.md](m1-gate.md)).
+
+> M2-29 note: the M2 no-slice-shortcut and no-M3-content audit is
+> [m2-audit.md](m2-audit.md); the current gate record and M3 handoff are
+> [m2-gate.md](m2-gate.md). The M1 gate remains available as
+> `pnpm validate:m1-gate`.
