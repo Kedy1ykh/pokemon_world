@@ -105,6 +105,8 @@ export interface ProductionCounts {
   shops?: number;
   fieldTasks?: number;
   gyms?: number;
+  trainerClasses?: number;
+  trainerRosters?: number;
   worldIndexMaps?: number;
 }
 

@@ -24,6 +24,8 @@ import {
   STARTERS_FAMILY_ID,
   STARTER_SELECTION_FAMILY_ID,
   STARTER_SELECTION_RECORD_ID,
+  TRAINER_CLASSES_FAMILY_ID,
+  TRAINER_ROSTERS_FAMILY_ID,
   UNIQUE_SPECIES_FAMILY_ID,
   VARIANT_FORMS_FAMILY_ID,
   WILD_ENTRY_FAMILY_ID,
@@ -52,6 +54,8 @@ import {
   speciesRecordSchema,
   starterPoolEntrySchema,
   starterSelectionRecordSchema,
+  trainerClassRecordSchema,
+  trainerRosterRecordSchema,
   runtimeMapSchema,
   typeChartRowSchema,
   typeRecordSchema,
@@ -85,6 +89,8 @@ import {
   type SpeciesIndexRecord,
   type StarterPoolEntry,
   type StarterSelectionConfig,
+  type TrainerClassRecord,
+  type TrainerRosterRecord,
   type TypeChart,
   type TypeChartRow,
   type TypeId,
@@ -166,6 +172,10 @@ export interface ContentSession {
   listVariantForms(): Promise<readonly VariantFormFact[]>;
   getGym(id: string): Promise<GymRecord>;
   listGyms(): Promise<readonly GymRecord[]>;
+  getTrainerClass(id: string): Promise<TrainerClassRecord>;
+  listTrainerClasses(): Promise<readonly TrainerClassRecord[]>;
+  getTrainerRoster(id: string): Promise<TrainerRosterRecord>;
+  listTrainerRosters(): Promise<readonly TrainerRosterRecord[]>;
 }
 
 function toTypeChart(rows: readonly TypeChartRow[]): TypeChart {
@@ -372,6 +382,14 @@ export async function openContent(
       listFamily(VARIANT_FORMS_FAMILY_ID, variantFormFactSchema),
     getGym: (id) => loader.getRecord(GYMS_FAMILY_ID, id, gymRecordSchema),
     listGyms: () => listFamily(GYMS_FAMILY_ID, gymRecordSchema),
+    getTrainerClass: (id) =>
+      loader.getRecord(TRAINER_CLASSES_FAMILY_ID, id, trainerClassRecordSchema),
+    listTrainerClasses: () =>
+      listFamily(TRAINER_CLASSES_FAMILY_ID, trainerClassRecordSchema),
+    getTrainerRoster: (id) =>
+      loader.getRecord(TRAINER_ROSTERS_FAMILY_ID, id, trainerRosterRecordSchema),
+    listTrainerRosters: () =>
+      listFamily(TRAINER_ROSTERS_FAMILY_ID, trainerRosterRecordSchema),
   };
 }
 
@@ -615,6 +633,13 @@ export {
   loadGymCatalog,
   type GymCatalog,
 } from './world/gyms';
+export {
+  findTrainerRoster,
+  loadTrainerCatalog,
+  selectOrdinaryTrainerRoster,
+  type OrdinaryTrainerBattleSelection,
+  type TrainerCatalog,
+} from './world/trainers';
 export { loadSaveContentFacts } from './save/content-facts';
 export {
   buildStarterCandidateViews,

@@ -79,6 +79,7 @@ export * from './records/maps';
 export * from './records/shops';
 export * from './records/field-tasks';
 export * from './records/gyms';
+export * from './records/trainers';
 export * from './records/world-index';
 /**
  * Handler declaration and implementation metadata is code-owned build and

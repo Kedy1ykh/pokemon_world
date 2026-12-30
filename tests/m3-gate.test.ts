@@ -1,4 +1,4 @@
-import { readFileSync, rmSync } from 'node:fs';
+import { rmSync } from 'node:fs';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { computeAcquisitionPlanHash } from '@pokeworld/core';
@@ -6,6 +6,7 @@ import {
   assetsDirForContent,
   cleanupTempDirs,
   copyProductionContent,
+  csvRecords,
   editJson,
   expectIssue,
   productionContentPath,
@@ -15,54 +16,6 @@ import {
 } from './support/content-fixtures';
 
 afterEach(cleanupTempDirs);
-
-function parseCsv(text: string): string[][] {
-  const rows: string[][] = [];
-  let row: string[] = [];
-  let field = '';
-  let quoted = false;
-  for (let index = 0; index < text.length; index += 1) {
-    const char = text[index]!;
-    if (quoted) {
-      if (char === '"') {
-        if (text[index + 1] === '"') {
-          field += '"';
-          index += 1;
-        } else {
-          quoted = false;
-        }
-      } else {
-        field += char;
-      }
-    } else if (char === '"') {
-      quoted = true;
-    } else if (char === ',') {
-      row.push(field);
-      field = '';
-    } else if (char === '\n') {
-      row.push(field);
-      field = '';
-      rows.push(row);
-      row = [];
-    } else if (char !== '\r') {
-      field += char;
-    }
-  }
-  if (field.length > 0 || row.length > 0) {
-    row.push(field);
-    rows.push(row);
-  }
-  return rows.filter((entry) => entry.length > 0 && entry[0] !== '');
-}
-
-function csvRecords(fileName: string): Record<string, string>[] {
-  const rows = parseCsv(readFileSync(path.join(repoRoot, 'research', fileName), 'utf8'));
-  const [header, ...body] = rows;
-  if (header === undefined) return [];
-  return body.map((row) =>
-    Object.fromEntries(header.map((column, index) => [column, row[index] ?? ''])),
-  );
-}
 
 describe('M3 content-complete gate', () => {
   it('adds an explicit M3 gate while keeping the default M2 gate', () => {
@@ -110,15 +63,6 @@ describe('M3 content-complete gate', () => {
         actual: 1,
       }),
     );
-    expect(report.issues).toContainEqual(
-      expect.objectContaining({
-        code: 'M3-GAP',
-        location: 'm3.trainers.classes',
-        expected: 12,
-        actual: 0,
-      }),
-    );
-
     const categoryIds = Object.keys(report.m3Corpus.categories);
     for (const id of [
       'zones',
@@ -151,8 +95,8 @@ describe('M3 content-complete gate', () => {
           gyms: 1,
           league: 0,
           'rival-battles': 0,
-          'trainer-classes': 0,
-          'trainer-rosters': 0,
+          'trainer-classes': 12,
+          'trainer-rosters': 96,
           'wild-entries': 487,
           'zone-appearances': 833,
           zones: 15,
@@ -163,10 +107,13 @@ describe('M3 content-complete gate', () => {
         waypoints: 4,
         quests: { legendaryMythical: 1, side: 1, main: 0, mainBeats: 0, miniBosses: 0 },
         cast: { supporting: 2, supportingStates: 2, battle: 1 },
-        trainers: { rosterRows: 0 },
+        trainers: { rosterRows: 288 },
         assets: { forms: 86, starters: 27 },
       },
       categories: {
+        'trainers.classes': { expected: 12, actual: 12, ok: true },
+        'trainers.rosters': { expected: 96, actual: 96, ok: true },
+        'trainers.rosterRows': { expected: 288, actual: 288, ok: true },
         'assets.forms': { expected: 1143, actual: 86, ok: false },
         'assets.starters': { expected: 312, actual: 27, ok: false },
         'assets.artSlots': { expected: 8097, actual: 698, ok: false },
@@ -186,7 +133,7 @@ describe('M3 content-complete gate', () => {
       scope: 'm3-corpus',
       ok: false,
     });
-    expect(report.gaps.length).toBe(41);
+    expect(report.gaps.length).toBe(38);
   });
 
   it('rejects every pair of gate modes', () => {

@@ -16,7 +16,11 @@ import {
   type ShopRecord,
   type ValidationIssue,
 } from '@pokeworld/core';
-import type { FamilyRecords } from './familyRecords';
+import {
+  recordsOf,
+  type FamilyRecords,
+  type RawRecord,
+} from './familyRecords';
 
 const SHOPS_DESIGN_FILE = 'design/shops.json';
 const FIELD_TASKS_DESIGN_FILE = 'design/field-tasks.json';
@@ -63,17 +67,6 @@ function readDesignFile<T>(
     return null;
   }
   return parsed.data;
-}
-
-interface RawRecord {
-  readonly [key: string]: unknown;
-}
-
-function recordsOf(
-  families: ReadonlyMap<string, FamilyRecords>,
-  familyId: string,
-): Record<string, RawRecord> {
-  return families.get(familyId)?.records ?? {};
 }
 
 function interactionRecords(

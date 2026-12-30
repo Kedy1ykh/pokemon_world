@@ -1,0 +1,1785 @@
+{
+  "family": "trainer-rosters",
+  "records": [
+    {
+      "classId": "ridgewalker",
+      "id": "ridgewalker/T1/base",
+      "rows": [
+        {
+          "speciesId": "wooper"
+        },
+        {
+          "speciesId": "doduo"
+        }
+      ],
+      "tier": "T1",
+      "variant": "base"
+    },
+    {
+      "classId": "ridgewalker",
+      "id": "ridgewalker/T1/rematch",
+      "rows": [
+        {
+          "speciesId": "wooper"
+        },
+        {
+          "speciesId": "doduo"
+        },
+        {
+          "speciesId": "rookidee"
+        }
+      ],
+      "tier": "T1",
+      "variant": "rematch"
+    },
+    {
+      "classId": "ridgewalker",
+      "id": "ridgewalker/T2/base",
+      "rows": [
+        {
+          "speciesId": "sandshrew"
+        },
+        {
+          "speciesId": "starly"
+        }
+      ],
+      "tier": "T2",
+      "variant": "base"
+    },
+    {
+      "classId": "ridgewalker",
+      "id": "ridgewalker/T2/rematch",
+      "rows": [
+        {
+          "speciesId": "sandshrew"
+        },
+        {
+          "speciesId": "staravia"
+        },
+        {
+          "heldItemId": "soft-sand",
+          "speciesId": "rhyhorn"
+        }
+      ],
+      "tier": "T2",
+      "variant": "rematch"
+    },
+    {
+      "classId": "ridgewalker",
+      "id": "ridgewalker/T3/base",
+      "rows": [
+        {
+          "speciesId": "dwebble"
+        },
+        {
+          "speciesId": "nosepass"
+        },
+        {
+          "speciesId": "swinub"
+        }
+      ],
+      "tier": "T3",
+      "variant": "base"
+    },
+    {
+      "classId": "ridgewalker",
+      "id": "ridgewalker/T3/rematch",
+      "rows": [
+        {
+          "speciesId": "dwebble"
+        },
+        {
+          "speciesId": "nosepass"
+        },
+        {
+          "speciesId": "swinub"
+        },
+        {
+          "heldItemId": "hard-stone",
+          "speciesId": "lileep"
+        }
+      ],
+      "tier": "T3",
+      "variant": "rematch"
+    },
+    {
+      "classId": "ridgewalker",
+      "id": "ridgewalker/T4/base",
+      "rows": [
+        {
+          "speciesId": "golem"
+        },
+        {
+          "speciesId": "rhydon"
+        },
+        {
+          "speciesId": "steelix"
+        }
+      ],
+      "tier": "T4",
+      "variant": "base"
+    },
+    {
+      "classId": "ridgewalker",
+      "id": "ridgewalker/T4/rematch",
+      "rows": [
+        {
+          "speciesId": "golem"
+        },
+        {
+          "speciesId": "rhydon"
+        },
+        {
+          "speciesId": "steelix"
+        },
+        {
+          "heldItemId": "hard-stone",
+          "speciesId": "aerodactyl"
+        }
+      ],
+      "tier": "T4",
+      "variant": "rematch"
+    },
+    {
+      "classId": "campsite-keeper",
+      "id": "campsite-keeper/T1/base",
+      "rows": [
+        {
+          "speciesId": "lillipup"
+        },
+        {
+          "speciesId": "bunnelby"
+        }
+      ],
+      "tier": "T1",
+      "variant": "base"
+    },
+    {
+      "classId": "campsite-keeper",
+      "id": "campsite-keeper/T1/rematch",
+      "rows": [
+        {
+          "speciesId": "lillipup"
+        },
+        {
+          "speciesId": "bunnelby"
+        },
+        {
+          "speciesId": "deerling"
+        }
+      ],
+      "tier": "T1",
+      "variant": "rematch"
+    },
+    {
+      "classId": "campsite-keeper",
+      "id": "campsite-keeper/T2/base",
+      "rows": [
+        {
+          "speciesId": "lillipup"
+        },
+        {
+          "speciesId": "bunnelby"
+        }
+      ],
+      "tier": "T2",
+      "variant": "base"
+    },
+    {
+      "classId": "campsite-keeper",
+      "id": "campsite-keeper/T2/rematch",
+      "rows": [
+        {
+          "speciesId": "herdier"
+        },
+        {
+          "speciesId": "bunnelby"
+        },
+        {
+          "heldItemId": "silk-scarf",
+          "speciesId": "deerling"
+        }
+      ],
+      "tier": "T2",
+      "variant": "rematch"
+    },
+    {
+      "classId": "campsite-keeper",
+      "id": "campsite-keeper/T3/base",
+      "rows": [
+        {
+          "speciesId": "bidoof"
+        },
+        {
+          "speciesId": "bunnelby"
+        },
+        {
+          "speciesId": "applin"
+        }
+      ],
+      "tier": "T3",
+      "variant": "base"
+    },
+    {
+      "classId": "campsite-keeper",
+      "id": "campsite-keeper/T3/rematch",
+      "rows": [
+        {
+          "speciesId": "bibarel"
+        },
+        {
+          "speciesId": "diggersby"
+        },
+        {
+          "speciesId": "applin"
+        },
+        {
+          "heldItemId": "miracle-seed",
+          "speciesId": "bounsweet"
+        }
+      ],
+      "tier": "T3",
+      "variant": "rematch"
+    },
+    {
+      "classId": "campsite-keeper",
+      "id": "campsite-keeper/T4/base",
+      "rows": [
+        {
+          "speciesId": "lillipup"
+        },
+        {
+          "speciesId": "deerling"
+        },
+        {
+          "speciesId": "skwovet"
+        }
+      ],
+      "tier": "T4",
+      "variant": "base"
+    },
+    {
+      "classId": "campsite-keeper",
+      "id": "campsite-keeper/T4/rematch",
+      "rows": [
+        {
+          "speciesId": "stoutland"
+        },
+        {
+          "speciesId": "sawsbuck"
+        },
+        {
+          "speciesId": "greedent"
+        },
+        {
+          "heldItemId": "silk-scarf",
+          "speciesId": "dubwool"
+        }
+      ],
+      "tier": "T4",
+      "variant": "rematch"
+    },
+    {
+      "classId": "angler",
+      "id": "angler/T1/base",
+      "rows": [
+        {
+          "speciesId": "magikarp"
+        },
+        {
+          "speciesId": "goldeen"
+        }
+      ],
+      "tier": "T1",
+      "variant": "base"
+    },
+    {
+      "classId": "angler",
+      "id": "angler/T1/rematch",
+      "rows": [
+        {
+          "speciesId": "magikarp"
+        },
+        {
+          "speciesId": "goldeen"
+        },
+        {
+          "speciesId": "barboach"
+        }
+      ],
+      "tier": "T1",
+      "variant": "rematch"
+    },
+    {
+      "classId": "angler",
+      "id": "angler/T2/base",
+      "rows": [
+        {
+          "speciesId": "tympole"
+        },
+        {
+          "speciesId": "tentacool"
+        }
+      ],
+      "tier": "T2",
+      "variant": "base"
+    },
+    {
+      "classId": "angler",
+      "id": "angler/T2/rematch",
+      "rows": [
+        {
+          "speciesId": "tympole"
+        },
+        {
+          "speciesId": "tentacool"
+        },
+        {
+          "heldItemId": "mystic-water",
+          "speciesId": "wishiwashi"
+        }
+      ],
+      "tier": "T2",
+      "variant": "rematch"
+    },
+    {
+      "classId": "angler",
+      "id": "angler/T3/base",
+      "rows": [
+        {
+          "speciesId": "gyarados"
+        },
+        {
+          "speciesId": "tentacruel"
+        },
+        {
+          "speciesId": "poliwhirl"
+        }
+      ],
+      "tier": "T3",
+      "variant": "base"
+    },
+    {
+      "classId": "angler",
+      "id": "angler/T3/rematch",
+      "rows": [
+        {
+          "speciesId": "gyarados"
+        },
+        {
+          "speciesId": "tentacruel"
+        },
+        {
+          "speciesId": "poliwhirl"
+        },
+        {
+          "heldItemId": "mystic-water",
+          "speciesId": "tympole"
+        }
+      ],
+      "tier": "T3",
+      "variant": "rematch"
+    },
+    {
+      "classId": "angler",
+      "id": "angler/T4/base",
+      "rows": [
+        {
+          "speciesId": "walrein"
+        },
+        {
+          "speciesId": "kabutops"
+        },
+        {
+          "speciesId": "omastar"
+        }
+      ],
+      "tier": "T4",
+      "variant": "base"
+    },
+    {
+      "classId": "angler",
+      "id": "angler/T4/rematch",
+      "rows": [
+        {
+          "speciesId": "walrein"
+        },
+        {
+          "speciesId": "kabutops"
+        },
+        {
+          "speciesId": "omastar"
+        },
+        {
+          "heldItemId": "mystic-water",
+          "speciesId": "carracosta"
+        }
+      ],
+      "tier": "T4",
+      "variant": "rematch"
+    },
+    {
+      "classId": "concord-surveyor",
+      "id": "concord-surveyor/T1/base",
+      "rows": [
+        {
+          "speciesId": "electrike"
+        },
+        {
+          "speciesId": "mareep"
+        }
+      ],
+      "tier": "T1",
+      "variant": "base"
+    },
+    {
+      "classId": "concord-surveyor",
+      "id": "concord-surveyor/T1/rematch",
+      "rows": [
+        {
+          "speciesId": "electrike"
+        },
+        {
+          "speciesId": "mareep"
+        },
+        {
+          "speciesId": "wooper"
+        }
+      ],
+      "tier": "T1",
+      "variant": "rematch"
+    },
+    {
+      "classId": "concord-surveyor",
+      "id": "concord-surveyor/T2/base",
+      "rows": [
+        {
+          "speciesId": "magnemite"
+        },
+        {
+          "speciesId": "shinx"
+        }
+      ],
+      "tier": "T2",
+      "variant": "base"
+    },
+    {
+      "classId": "concord-surveyor",
+      "id": "concord-surveyor/T2/rematch",
+      "rows": [
+        {
+          "speciesId": "magnemite"
+        },
+        {
+          "speciesId": "luxio"
+        },
+        {
+          "heldItemId": "magnet",
+          "speciesId": "voltorb"
+        }
+      ],
+      "tier": "T2",
+      "variant": "rematch"
+    },
+    {
+      "classId": "concord-surveyor",
+      "id": "concord-surveyor/T3/base",
+      "rows": [
+        {
+          "speciesId": "boltund"
+        },
+        {
+          "speciesId": "lanturn"
+        },
+        {
+          "speciesId": "morpeko"
+        }
+      ],
+      "tier": "T3",
+      "variant": "base"
+    },
+    {
+      "classId": "concord-surveyor",
+      "id": "concord-surveyor/T3/rematch",
+      "rows": [
+        {
+          "speciesId": "boltund"
+        },
+        {
+          "speciesId": "lanturn"
+        },
+        {
+          "speciesId": "morpeko"
+        },
+        {
+          "heldItemId": "soft-sand",
+          "speciesId": "golett"
+        }
+      ],
+      "tier": "T3",
+      "variant": "rematch"
+    },
+    {
+      "classId": "concord-surveyor",
+      "id": "concord-surveyor/T4/base",
+      "rows": [
+        {
+          "speciesId": "manectric"
+        },
+        {
+          "speciesId": "ampharos"
+        },
+        {
+          "speciesId": "morpeko"
+        }
+      ],
+      "tier": "T4",
+      "variant": "base"
+    },
+    {
+      "classId": "concord-surveyor",
+      "id": "concord-surveyor/T4/rematch",
+      "rows": [
+        {
+          "speciesId": "manectric"
+        },
+        {
+          "speciesId": "ampharos"
+        },
+        {
+          "speciesId": "morpeko"
+        },
+        {
+          "heldItemId": "magnet",
+          "speciesId": "arctozolt"
+        }
+      ],
+      "tier": "T4",
+      "variant": "rematch"
+    },
+    {
+      "classId": "archive-student",
+      "id": "archive-student/T1/base",
+      "rows": [
+        {
+          "speciesId": "drowzee"
+        },
+        {
+          "speciesId": "togepi"
+        }
+      ],
+      "tier": "T1",
+      "variant": "base"
+    },
+    {
+      "classId": "archive-student",
+      "id": "archive-student/T1/rematch",
+      "rows": [
+        {
+          "speciesId": "drowzee"
+        },
+        {
+          "speciesId": "togepi"
+        },
+        {
+          "speciesId": "slowpoke"
+        }
+      ],
+      "tier": "T1",
+      "variant": "rematch"
+    },
+    {
+      "classId": "archive-student",
+      "id": "archive-student/T2/base",
+      "rows": [
+        {
+          "speciesId": "spoink"
+        },
+        {
+          "speciesId": "snubbull"
+        }
+      ],
+      "tier": "T2",
+      "variant": "base"
+    },
+    {
+      "classId": "archive-student",
+      "id": "archive-student/T2/rematch",
+      "rows": [
+        {
+          "speciesId": "spoink"
+        },
+        {
+          "speciesId": "snubbull"
+        },
+        {
+          "heldItemId": "metal-coat",
+          "speciesId": "klefki"
+        }
+      ],
+      "tier": "T2",
+      "variant": "rematch"
+    },
+    {
+      "classId": "archive-student",
+      "id": "archive-student/T3/base",
+      "rows": [
+        {
+          "speciesId": "kadabra"
+        },
+        {
+          "speciesId": "kirlia"
+        },
+        {
+          "speciesId": "gothita"
+        }
+      ],
+      "tier": "T3",
+      "variant": "base"
+    },
+    {
+      "classId": "archive-student",
+      "id": "archive-student/T3/rematch",
+      "rows": [
+        {
+          "speciesId": "kadabra"
+        },
+        {
+          "speciesId": "gardevoir"
+        },
+        {
+          "speciesId": "gothorita"
+        },
+        {
+          "heldItemId": "twisted-spoon",
+          "speciesId": "solosis"
+        }
+      ],
+      "tier": "T3",
+      "variant": "rematch"
+    },
+    {
+      "classId": "archive-student",
+      "id": "archive-student/T4/base",
+      "rows": [
+        {
+          "speciesId": "reuniclus"
+        },
+        {
+          "speciesId": "meowstic"
+        },
+        {
+          "speciesId": "metagross"
+        }
+      ],
+      "tier": "T4",
+      "variant": "base"
+    },
+    {
+      "classId": "archive-student",
+      "id": "archive-student/T4/rematch",
+      "rows": [
+        {
+          "speciesId": "reuniclus"
+        },
+        {
+          "speciesId": "meowstic"
+        },
+        {
+          "speciesId": "metagross"
+        },
+        {
+          "heldItemId": "metal-coat",
+          "speciesId": "bronzong"
+        }
+      ],
+      "tier": "T4",
+      "variant": "rematch"
+    },
+    {
+      "classId": "field-naturalist",
+      "id": "field-naturalist/T1/base",
+      "rows": [
+        {
+          "speciesId": "caterpie"
+        },
+        {
+          "speciesId": "weedle"
+        }
+      ],
+      "tier": "T1",
+      "variant": "base"
+    },
+    {
+      "classId": "field-naturalist",
+      "id": "field-naturalist/T1/rematch",
+      "rows": [
+        {
+          "speciesId": "butterfree"
+        },
+        {
+          "speciesId": "beedrill"
+        },
+        {
+          "speciesId": "wurmple"
+        }
+      ],
+      "tier": "T1",
+      "variant": "rematch"
+    },
+    {
+      "classId": "field-naturalist",
+      "id": "field-naturalist/T2/base",
+      "rows": [
+        {
+          "speciesId": "starly"
+        },
+        {
+          "speciesId": "cacnea"
+        }
+      ],
+      "tier": "T2",
+      "variant": "base"
+    },
+    {
+      "classId": "field-naturalist",
+      "id": "field-naturalist/T2/rematch",
+      "rows": [
+        {
+          "speciesId": "staravia"
+        },
+        {
+          "speciesId": "cacnea"
+        },
+        {
+          "heldItemId": "miracle-seed",
+          "speciesId": "sprigatito"
+        }
+      ],
+      "tier": "T2",
+      "variant": "rematch"
+    },
+    {
+      "classId": "field-naturalist",
+      "id": "field-naturalist/T3/base",
+      "rows": [
+        {
+          "speciesId": "scyther"
+        },
+        {
+          "speciesId": "heracross"
+        },
+        {
+          "speciesId": "gloom"
+        }
+      ],
+      "tier": "T3",
+      "variant": "base"
+    },
+    {
+      "classId": "field-naturalist",
+      "id": "field-naturalist/T3/rematch",
+      "rows": [
+        {
+          "speciesId": "scyther"
+        },
+        {
+          "speciesId": "heracross"
+        },
+        {
+          "speciesId": "gloom"
+        },
+        {
+          "heldItemId": "silver-powder",
+          "speciesId": "pinsir"
+        }
+      ],
+      "tier": "T3",
+      "variant": "rematch"
+    },
+    {
+      "classId": "field-naturalist",
+      "id": "field-naturalist/T4/base",
+      "rows": [
+        {
+          "speciesId": "corviknight"
+        },
+        {
+          "speciesId": "crustle"
+        },
+        {
+          "speciesId": "abomasnow"
+        }
+      ],
+      "tier": "T4",
+      "variant": "base"
+    },
+    {
+      "classId": "field-naturalist",
+      "id": "field-naturalist/T4/rematch",
+      "rows": [
+        {
+          "speciesId": "corviknight"
+        },
+        {
+          "speciesId": "crustle"
+        },
+        {
+          "speciesId": "abomasnow"
+        },
+        {
+          "heldItemId": "sharp-beak",
+          "speciesId": "noivern"
+        }
+      ],
+      "tier": "T4",
+      "variant": "rematch"
+    },
+    {
+      "classId": "relic-collector",
+      "id": "relic-collector/T1/base",
+      "rows": [
+        {
+          "speciesId": "anorith"
+        },
+        {
+          "speciesId": "poltchageist"
+        }
+      ],
+      "tier": "T1",
+      "variant": "base"
+    },
+    {
+      "classId": "relic-collector",
+      "id": "relic-collector/T1/rematch",
+      "rows": [
+        {
+          "speciesId": "anorith"
+        },
+        {
+          "speciesId": "poltchageist"
+        },
+        {
+          "speciesId": "wooper"
+        }
+      ],
+      "tier": "T1",
+      "variant": "rematch"
+    },
+    {
+      "classId": "relic-collector",
+      "id": "relic-collector/T2/base",
+      "rows": [
+        {
+          "speciesId": "litwick"
+        },
+        {
+          "speciesId": "dwebble"
+        }
+      ],
+      "tier": "T2",
+      "variant": "base"
+    },
+    {
+      "classId": "relic-collector",
+      "id": "relic-collector/T2/rematch",
+      "rows": [
+        {
+          "speciesId": "litwick"
+        },
+        {
+          "speciesId": "dwebble"
+        },
+        {
+          "heldItemId": "soft-sand",
+          "speciesId": "drilbur"
+        }
+      ],
+      "tier": "T2",
+      "variant": "rematch"
+    },
+    {
+      "classId": "relic-collector",
+      "id": "relic-collector/T3/base",
+      "rows": [
+        {
+          "speciesId": "spiritomb"
+        },
+        {
+          "speciesId": "dhelmise"
+        },
+        {
+          "speciesId": "golett"
+        }
+      ],
+      "tier": "T3",
+      "variant": "base"
+    },
+    {
+      "classId": "relic-collector",
+      "id": "relic-collector/T3/rematch",
+      "rows": [
+        {
+          "speciesId": "spiritomb"
+        },
+        {
+          "speciesId": "dhelmise"
+        },
+        {
+          "speciesId": "golett"
+        },
+        {
+          "heldItemId": "spell-tag",
+          "speciesId": "mimikyu"
+        }
+      ],
+      "tier": "T3",
+      "variant": "rematch"
+    },
+    {
+      "classId": "relic-collector",
+      "id": "relic-collector/T4/base",
+      "rows": [
+        {
+          "speciesId": "cradily"
+        },
+        {
+          "speciesId": "kabutops"
+        },
+        {
+          "speciesId": "aggron"
+        }
+      ],
+      "tier": "T4",
+      "variant": "base"
+    },
+    {
+      "classId": "relic-collector",
+      "id": "relic-collector/T4/rematch",
+      "rows": [
+        {
+          "speciesId": "cradily"
+        },
+        {
+          "speciesId": "kabutops"
+        },
+        {
+          "speciesId": "aggron"
+        },
+        {
+          "heldItemId": "soft-sand",
+          "speciesId": "claydol"
+        }
+      ],
+      "tier": "T4",
+      "variant": "rematch"
+    },
+    {
+      "classId": "duelist",
+      "id": "duelist/T1/base",
+      "rows": [
+        {
+          "speciesId": "croagunk"
+        },
+        {
+          "speciesId": "murkrow"
+        }
+      ],
+      "tier": "T1",
+      "variant": "base"
+    },
+    {
+      "classId": "duelist",
+      "id": "duelist/T1/rematch",
+      "rows": [
+        {
+          "speciesId": "croagunk"
+        },
+        {
+          "speciesId": "murkrow"
+        },
+        {
+          "speciesId": "eevee"
+        }
+      ],
+      "tier": "T1",
+      "variant": "rematch"
+    },
+    {
+      "classId": "duelist",
+      "id": "duelist/T2/base",
+      "rows": [
+        {
+          "speciesId": "houndour"
+        },
+        {
+          "speciesId": "scraggy"
+        }
+      ],
+      "tier": "T2",
+      "variant": "base"
+    },
+    {
+      "classId": "duelist",
+      "id": "duelist/T2/rematch",
+      "rows": [
+        {
+          "speciesId": "houndour"
+        },
+        {
+          "speciesId": "scraggy"
+        },
+        {
+          "heldItemId": "black-glasses",
+          "speciesId": "pawniard"
+        }
+      ],
+      "tier": "T2",
+      "variant": "rematch"
+    },
+    {
+      "classId": "duelist",
+      "id": "duelist/T3/base",
+      "rows": [
+        {
+          "speciesId": "sharpedo"
+        },
+        {
+          "speciesId": "heracross"
+        },
+        {
+          "speciesId": "clobbopus"
+        }
+      ],
+      "tier": "T3",
+      "variant": "base"
+    },
+    {
+      "classId": "duelist",
+      "id": "duelist/T3/rematch",
+      "rows": [
+        {
+          "speciesId": "sharpedo"
+        },
+        {
+          "speciesId": "heracross"
+        },
+        {
+          "speciesId": "clobbopus"
+        },
+        {
+          "heldItemId": "black-belt",
+          "speciesId": "passimian"
+        }
+      ],
+      "tier": "T3",
+      "variant": "rematch"
+    },
+    {
+      "classId": "duelist",
+      "id": "duelist/T4/base",
+      "rows": [
+        {
+          "speciesId": "pangoro"
+        },
+        {
+          "speciesId": "scrafty"
+        },
+        {
+          "speciesId": "mienfoo"
+        }
+      ],
+      "tier": "T4",
+      "variant": "base"
+    },
+    {
+      "classId": "duelist",
+      "id": "duelist/T4/rematch",
+      "rows": [
+        {
+          "speciesId": "pangoro"
+        },
+        {
+          "speciesId": "scrafty"
+        },
+        {
+          "speciesId": "mienshao"
+        },
+        {
+          "heldItemId": "black-belt",
+          "speciesId": "hawlucha"
+        }
+      ],
+      "tier": "T4",
+      "variant": "rematch"
+    },
+    {
+      "classId": "road-carrier",
+      "id": "road-carrier/T1/base",
+      "rows": [
+        {
+          "speciesId": "pidgey"
+        },
+        {
+          "speciesId": "pikipek"
+        }
+      ],
+      "tier": "T1",
+      "variant": "base"
+    },
+    {
+      "classId": "road-carrier",
+      "id": "road-carrier/T1/rematch",
+      "rows": [
+        {
+          "speciesId": "pidgey"
+        },
+        {
+          "speciesId": "pikipek"
+        },
+        {
+          "speciesId": "rookidee"
+        }
+      ],
+      "tier": "T1",
+      "variant": "rematch"
+    },
+    {
+      "classId": "road-carrier",
+      "id": "road-carrier/T2/base",
+      "rows": [
+        {
+          "speciesId": "starly"
+        },
+        {
+          "speciesId": "pidove"
+        }
+      ],
+      "tier": "T2",
+      "variant": "base"
+    },
+    {
+      "classId": "road-carrier",
+      "id": "road-carrier/T2/rematch",
+      "rows": [
+        {
+          "speciesId": "staravia"
+        },
+        {
+          "speciesId": "pidove"
+        },
+        {
+          "heldItemId": "silk-scarf",
+          "speciesId": "spearow"
+        }
+      ],
+      "tier": "T2",
+      "variant": "rematch"
+    },
+    {
+      "classId": "road-carrier",
+      "id": "road-carrier/T3/base",
+      "rows": [
+        {
+          "speciesId": "staravia"
+        },
+        {
+          "speciesId": "noctowl"
+        },
+        {
+          "speciesId": "corvisquire"
+        }
+      ],
+      "tier": "T3",
+      "variant": "base"
+    },
+    {
+      "classId": "road-carrier",
+      "id": "road-carrier/T3/rematch",
+      "rows": [
+        {
+          "speciesId": "staravia"
+        },
+        {
+          "speciesId": "noctowl"
+        },
+        {
+          "speciesId": "corvisquire"
+        },
+        {
+          "heldItemId": "sharp-beak",
+          "speciesId": "cramorant"
+        }
+      ],
+      "tier": "T3",
+      "variant": "rematch"
+    },
+    {
+      "classId": "road-carrier",
+      "id": "road-carrier/T4/base",
+      "rows": [
+        {
+          "speciesId": "skarmory"
+        },
+        {
+          "speciesId": "noctowl"
+        },
+        {
+          "speciesId": "pelipper"
+        }
+      ],
+      "tier": "T4",
+      "variant": "base"
+    },
+    {
+      "classId": "road-carrier",
+      "id": "road-carrier/T4/rematch",
+      "rows": [
+        {
+          "speciesId": "skarmory"
+        },
+        {
+          "speciesId": "noctowl"
+        },
+        {
+          "speciesId": "pelipper"
+        },
+        {
+          "heldItemId": "sharp-beak",
+          "speciesId": "noivern"
+        }
+      ],
+      "tier": "T4",
+      "variant": "rematch"
+    },
+    {
+      "classId": "storyteller",
+      "id": "storyteller/T1/base",
+      "rows": [
+        {
+          "speciesId": "drowzee"
+        },
+        {
+          "speciesId": "frillish"
+        }
+      ],
+      "tier": "T1",
+      "variant": "base"
+    },
+    {
+      "classId": "storyteller",
+      "id": "storyteller/T1/rematch",
+      "rows": [
+        {
+          "speciesId": "drowzee"
+        },
+        {
+          "speciesId": "frillish"
+        },
+        {
+          "speciesId": "exeggcute"
+        }
+      ],
+      "tier": "T1",
+      "variant": "rematch"
+    },
+    {
+      "classId": "storyteller",
+      "id": "storyteller/T2/base",
+      "rows": [
+        {
+          "speciesId": "litwick"
+        },
+        {
+          "speciesId": "spoink"
+        }
+      ],
+      "tier": "T2",
+      "variant": "base"
+    },
+    {
+      "classId": "storyteller",
+      "id": "storyteller/T2/rematch",
+      "rows": [
+        {
+          "speciesId": "litwick"
+        },
+        {
+          "speciesId": "spoink"
+        },
+        {
+          "heldItemId": "metal-coat",
+          "speciesId": "klefki"
+        }
+      ],
+      "tier": "T2",
+      "variant": "rematch"
+    },
+    {
+      "classId": "storyteller",
+      "id": "storyteller/T3/base",
+      "rows": [
+        {
+          "speciesId": "mimikyu"
+        },
+        {
+          "speciesId": "spiritomb"
+        },
+        {
+          "speciesId": "dhelmise"
+        }
+      ],
+      "tier": "T3",
+      "variant": "base"
+    },
+    {
+      "classId": "storyteller",
+      "id": "storyteller/T3/rematch",
+      "rows": [
+        {
+          "speciesId": "mimikyu"
+        },
+        {
+          "speciesId": "spiritomb"
+        },
+        {
+          "speciesId": "dhelmise"
+        },
+        {
+          "heldItemId": "spell-tag",
+          "speciesId": "sinistea"
+        }
+      ],
+      "tier": "T3",
+      "variant": "rematch"
+    },
+    {
+      "classId": "storyteller",
+      "id": "storyteller/T4/base",
+      "rows": [
+        {
+          "speciesId": "gardevoir"
+        },
+        {
+          "speciesId": "drifblim"
+        },
+        {
+          "speciesId": "sableye"
+        }
+      ],
+      "tier": "T4",
+      "variant": "base"
+    },
+    {
+      "classId": "storyteller",
+      "id": "storyteller/T4/rematch",
+      "rows": [
+        {
+          "speciesId": "gardevoir"
+        },
+        {
+          "speciesId": "drifblim"
+        },
+        {
+          "speciesId": "sableye"
+        },
+        {
+          "heldItemId": "metal-coat",
+          "speciesId": "bronzong"
+        }
+      ],
+      "tier": "T4",
+      "variant": "rematch"
+    },
+    {
+      "classId": "shrine-pilgrim",
+      "id": "shrine-pilgrim/T1/base",
+      "rows": [
+        {
+          "speciesId": "bellsprout"
+        },
+        {
+          "speciesId": "budew"
+        }
+      ],
+      "tier": "T1",
+      "variant": "base"
+    },
+    {
+      "classId": "shrine-pilgrim",
+      "id": "shrine-pilgrim/T1/rematch",
+      "rows": [
+        {
+          "speciesId": "bellsprout"
+        },
+        {
+          "speciesId": "budew"
+        },
+        {
+          "speciesId": "cottonee"
+        }
+      ],
+      "tier": "T1",
+      "variant": "rematch"
+    },
+    {
+      "classId": "shrine-pilgrim",
+      "id": "shrine-pilgrim/T2/base",
+      "rows": [
+        {
+          "speciesId": "cacnea"
+        },
+        {
+          "speciesId": "capsakid"
+        }
+      ],
+      "tier": "T2",
+      "variant": "base"
+    },
+    {
+      "classId": "shrine-pilgrim",
+      "id": "shrine-pilgrim/T2/rematch",
+      "rows": [
+        {
+          "speciesId": "cacnea"
+        },
+        {
+          "speciesId": "capsakid"
+        },
+        {
+          "heldItemId": "silk-scarf",
+          "speciesId": "deerling"
+        }
+      ],
+      "tier": "T2",
+      "variant": "rematch"
+    },
+    {
+      "classId": "shrine-pilgrim",
+      "id": "shrine-pilgrim/T3/base",
+      "rows": [
+        {
+          "speciesId": "breloom"
+        },
+        {
+          "speciesId": "vileplume"
+        },
+        {
+          "speciesId": "hatenna"
+        }
+      ],
+      "tier": "T3",
+      "variant": "base"
+    },
+    {
+      "classId": "shrine-pilgrim",
+      "id": "shrine-pilgrim/T3/rematch",
+      "rows": [
+        {
+          "speciesId": "breloom"
+        },
+        {
+          "speciesId": "vileplume"
+        },
+        {
+          "speciesId": "hattrem"
+        },
+        {
+          "heldItemId": "black-glasses",
+          "speciesId": "morgrem"
+        }
+      ],
+      "tier": "T3",
+      "variant": "rematch"
+    },
+    {
+      "classId": "shrine-pilgrim",
+      "id": "shrine-pilgrim/T4/base",
+      "rows": [
+        {
+          "speciesId": "abomasnow"
+        },
+        {
+          "speciesId": "clefable"
+        },
+        {
+          "speciesId": "gardevoir"
+        }
+      ],
+      "tier": "T4",
+      "variant": "base"
+    },
+    {
+      "classId": "shrine-pilgrim",
+      "id": "shrine-pilgrim/T4/rematch",
+      "rows": [
+        {
+          "speciesId": "abomasnow"
+        },
+        {
+          "speciesId": "clefable"
+        },
+        {
+          "speciesId": "gardevoir"
+        },
+        {
+          "heldItemId": "metal-coat",
+          "speciesId": "mawile"
+        }
+      ],
+      "tier": "T4",
+      "variant": "rematch"
+    },
+    {
+      "classId": "tinker",
+      "id": "tinker/T1/base",
+      "rows": [
+        {
+          "speciesId": "totodile"
+        },
+        {
+          "speciesId": "mareep"
+        }
+      ],
+      "tier": "T1",
+      "variant": "base"
+    },
+    {
+      "classId": "tinker",
+      "id": "tinker/T1/rematch",
+      "rows": [
+        {
+          "speciesId": "totodile"
+        },
+        {
+          "speciesId": "mareep"
+        },
+        {
+          "speciesId": "krabby"
+        }
+      ],
+      "tier": "T1",
+      "variant": "rematch"
+    },
+    {
+      "classId": "tinker",
+      "id": "tinker/T2/base",
+      "rows": [
+        {
+          "speciesId": "frogadier"
+        },
+        {
+          "speciesId": "magnemite"
+        }
+      ],
+      "tier": "T2",
+      "variant": "base"
+    },
+    {
+      "classId": "tinker",
+      "id": "tinker/T2/rematch",
+      "rows": [
+        {
+          "speciesId": "frogadier"
+        },
+        {
+          "speciesId": "magnemite"
+        },
+        {
+          "heldItemId": "magnet",
+          "speciesId": "luxio"
+        }
+      ],
+      "tier": "T2",
+      "variant": "rematch"
+    },
+    {
+      "classId": "tinker",
+      "id": "tinker/T3/base",
+      "rows": [
+        {
+          "speciesId": "lanturn"
+        },
+        {
+          "speciesId": "boltund"
+        },
+        {
+          "speciesId": "porygon"
+        }
+      ],
+      "tier": "T3",
+      "variant": "base"
+    },
+    {
+      "classId": "tinker",
+      "id": "tinker/T3/rematch",
+      "rows": [
+        {
+          "speciesId": "lanturn"
+        },
+        {
+          "speciesId": "boltund"
+        },
+        {
+          "speciesId": "porygon"
+        },
+        {
+          "heldItemId": "mystic-water",
+          "speciesId": "starmie"
+        }
+      ],
+      "tier": "T3",
+      "variant": "rematch"
+    },
+    {
+      "classId": "tinker",
+      "id": "tinker/T4/base",
+      "rows": [
+        {
+          "speciesId": "manectric"
+        },
+        {
+          "speciesId": "ampharos"
+        },
+        {
+          "speciesId": "eelektross"
+        }
+      ],
+      "tier": "T4",
+      "variant": "base"
+    },
+    {
+      "classId": "tinker",
+      "id": "tinker/T4/rematch",
+      "rows": [
+        {
+          "speciesId": "manectric"
+        },
+        {
+          "speciesId": "ampharos"
+        },
+        {
+          "speciesId": "eelektross"
+        },
+        {
+          "heldItemId": "magnet",
+          "speciesId": "boltund"
+        }
+      ],
+      "tier": "T4",
+      "variant": "rematch"
+    }
+  ],
+  "schemaVersion": 1,
+  "tiers": [
+    {
+      "id": "T1",
+      "zoneIds": [
+        "hearthplain",
+        "glimmerwood",
+        "mirewood"
+      ]
+    },
+    {
+      "id": "T2",
+      "zoneIds": [
+        "harborline",
+        "cinderworks",
+        "sunscar",
+        "cinder-caldera"
+      ]
+    },
+    {
+      "id": "T3",
+      "zoneIds": [
+        "canopy",
+        "frostveil",
+        "wayfarer",
+        "tideglass"
+      ]
+    },
+    {
+      "id": "T4",
+      "zoneIds": [
+        "spireward",
+        "skyreach",
+        "deepreach",
+        "seam"
+      ]
+    }
+  ],
+  "typeBoostItems": [
+    {
+      "itemId": "silver-powder",
+      "typeId": "bug"
+    },
+    {
+      "itemId": "black-glasses",
+      "typeId": "dark"
+    },
+    {
+      "itemId": "dragon-fang",
+      "typeId": "dragon"
+    },
+    {
+      "itemId": "magnet",
+      "typeId": "electric"
+    },
+    {
+      "itemId": "fairy-feather",
+      "typeId": "fairy"
+    },
+    {
+      "itemId": "black-belt",
+      "typeId": "fighting"
+    },
+    {
+      "itemId": "charcoal",
+      "typeId": "fire"
+    },
+    {
+      "itemId": "sharp-beak",
+      "typeId": "flying"
+    },
+    {
+      "itemId": "spell-tag",
+      "typeId": "ghost"
+    },
+    {
+      "itemId": "miracle-seed",
+      "typeId": "grass"
+    },
+    {
+      "itemId": "soft-sand",
+      "typeId": "ground"
+    },
+    {
+      "itemId": "never-melt-ice",
+      "typeId": "ice"
+    },
+    {
+      "itemId": "silk-scarf",
+      "typeId": "normal"
+    },
+    {
+      "itemId": "poison-barb",
+      "typeId": "poison"
+    },
+    {
+      "itemId": "twisted-spoon",
+      "typeId": "psychic"
+    },
+    {
+      "itemId": "hard-stone",
+      "typeId": "rock"
+    },
+    {
+      "itemId": "metal-coat",
+      "typeId": "steel"
+    },
+    {
+      "itemId": "mystic-water",
+      "typeId": "water"
+    }
+  ]
+}
