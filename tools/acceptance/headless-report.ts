@@ -162,7 +162,24 @@ export interface HeadlessEvidenceReport {
       readonly speciesId: string;
       readonly ownerInstanceId: string;
     }[];
+    readonly uniqueLedger: readonly {
+      readonly speciesId: string;
+      readonly state: 'unacquired' | 'acquired';
+      readonly ownerInstanceId: string | null;
+      readonly lineageState:
+        | 'unacquired'
+        | 'owned-instance'
+        | 'evolved-lineage'
+        | 'invalid';
+    }[];
+    readonly variantFlagFormKeys: readonly string[];
+    readonly variantFlagTotal: number;
     readonly completedQuests: readonly string[];
+    readonly questSummary: readonly {
+      readonly questId: string;
+      readonly status: 'not-started' | 'active' | 'complete';
+      readonly beatId: string | null;
+    }[];
     readonly completionMarks: readonly string[];
     readonly fullPokedexComplete: boolean;
     readonly saveFields: readonly string[];
@@ -287,6 +304,8 @@ export function validateHeadlessEvidenceReport(
   }
   if (!Number.isFinite(report.budgetMs) || report.budgetMs <= 0) {
     issues.push('The headless run budget is missing.');
+  } else if (report.budgetMs > HEADLESS_ACCEPTANCE_BUDGET_MS) {
+    issues.push('The headless run budget must not exceed the accepted 20-minute lane budget.');
   }
   if (report.status === 'passed') {
     for (const [label, value] of [

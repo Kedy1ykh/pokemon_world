@@ -19,46 +19,28 @@ async function main(): Promise<number> {
     args: process.argv.slice(2),
     allowPositionals: false,
     options: {
-      'content-dir': { type: 'string' },
-      'acceptance-manifest': { type: 'string' },
       out: { type: 'string' },
-      'budget-ms': { type: 'string' },
       help: { type: 'boolean', short: 'h' },
     },
   });
   if (parsed.values.help === true) {
     process.stdout.write(
-      `Usage: tsx tools/acceptance-headless.ts [--out <dir>] [--content-dir <dir>] [--acceptance-manifest <file>] [--budget-ms <ms>]\n\nRuns the slice bootstrap-to-completion acceptance plan on one save through the real headless application, domain, and save code. Writes report.json and the bootstrap/final save artifacts under the output directory.\n`,
+      `Usage: tsx tools/acceptance-headless.ts [--out <dir>]\n\nRuns the slice bootstrap-to-completion acceptance plan on one save through the real headless application, domain, and save code, using the checked-in content and acceptance manifest. Writes report.json and the bootstrap/final save artifacts under the output directory. The hard budget is 20 minutes.\n`,
     );
     return 0;
   }
-  const budgetMs =
-    parsed.values['budget-ms'] === undefined
-      ? HEADLESS_ACCEPTANCE_BUDGET_MS
-      : Number(parsed.values['budget-ms']);
-  if (!Number.isFinite(budgetMs) || budgetMs <= 0) {
-    process.stderr.write('--budget-ms must be a positive number.\n');
-    return 1;
-  }
   const timer = setTimeout(() => {
     process.stderr.write(
-      `The headless acceptance lane exceeded its ${budgetMs}ms budget.\n`,
+      `The headless acceptance lane exceeded its ${HEADLESS_ACCEPTANCE_BUDGET_MS}ms budget.\n`,
     );
     process.exit(1);
-  }, budgetMs);
+  }, HEADLESS_ACCEPTANCE_BUDGET_MS);
   timer.unref?.();
   try {
     const report = await runHeadlessAcceptance({
-      ...(parsed.values['content-dir'] === undefined
-        ? {}
-        : { contentDir: parsed.values['content-dir'] }),
-      ...(parsed.values['acceptance-manifest'] === undefined
-        ? {}
-        : { acceptanceManifestPath: parsed.values['acceptance-manifest'] }),
       ...(parsed.values.out === undefined
         ? {}
         : { outDir: parsed.values.out }),
-      budgetMs,
     });
     const validation = validateHeadlessEvidenceReport(report);
     process.stdout.write(formatHeadlessReportSummary(report));

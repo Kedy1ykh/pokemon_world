@@ -193,7 +193,8 @@ save through the real headless application, domain, and save code. It:
 5. forces a save/load boundary through a fresh controller and IndexedDB
    service after the bootstrap checkpoint, after every plan step (including
    the zone batch and the unique acquisition), before and after the final
-   target, and after export/import;
+   target, and separately after export and after import; a failed unique
+   encounter also forces a boundary before its retry;
 6. derives the U1–U21 and S1–S16 matrices for the slice scope, asserts their
    pending-content sets are exact, and executes the slice-applicable
    save-integrity checks assigned to the headless layer (S13 and S15);
@@ -212,7 +213,8 @@ Evidence is written to `.generated/acceptance/headless/report.json`, with
 `bootstrap-save.json` and `final-save.json` beside it. The report records the
 lane, host, engine and OS, run id and timestamp, content/save/manifest
 versions, plan hash, lane seeds, bootstrap and final counts, unique ledger
-and quest summaries, every step's seed/writes/throws/timing, boundary
+rows with owner and lineage state, the variant-flag summary, the quest
+completion summary, every step's seed/writes/throws/timing, boundary
 results, save-write and autosave trigger results, fault-injection results,
 the offline assertion, the matrix reports, the exact pending-content entries,
 and per-test pass/fail timings. A failed, skipped, timed-out, or invalid run

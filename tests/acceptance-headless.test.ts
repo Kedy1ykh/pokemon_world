@@ -8,14 +8,10 @@ import {
   beatObjectiveFlags,
   collectSnapshotKeys,
   distinguishingToken,
-  expectedUniquePendingRows,
   fixtureSchemaVersions,
   pathToTile,
   withoutChecksum,
 } from '../tools/acceptance/headless-pilot';
-import {
-  type SaveContentFacts,
-} from '@pokeworld/core';
 import { TOWN_START, testTownMap } from './support/world-fixtures';
 
 const HASH_A = `sha256-${'a'.repeat(64)}`;
@@ -87,7 +83,18 @@ function validReport(): HeadlessEvidenceReport {
       uniqueSlotsAcquired: 0,
       uniqueSlotsTotal: 1,
       uniqueSlotOwners: [],
+      uniqueLedger: [
+        {
+          speciesId: 'gligar',
+          state: 'unacquired',
+          ownerInstanceId: null,
+          lineageState: 'unacquired',
+        },
+      ],
+      variantFlagFormKeys: [],
+      variantFlagTotal: 0,
       completedQuests: [],
+      questSummary: [],
       completionMarks: [],
       fullPokedexComplete: false,
       saveFields: [],
@@ -290,55 +297,6 @@ describe('headless pilot quest-driving helpers', () => {
     );
     expect(Object.keys(withoutChecksum(value as never)).sort()).toEqual([
       'nested',
-    ]);
-  });
-
-  it('derives pending rows from content facts and quests', () => {
-    const facts: SaveContentFacts = {
-      species: [],
-      forms: [],
-      abilityIds: [],
-      natureIds: [],
-      moveIds: [],
-      itemIds: [],
-      uniqueSpeciesIds: [],
-      variantFlagFormKeys: [],
-      perSaveAlternatives: [],
-      uniqueEvolutionRoutes: [],
-      itemLimits: [],
-      mapSiteIds: [],
-      starterPoolSpeciesIds: [],
-    };
-    const quests = {
-      contentVersion: HASH_A,
-      quests: {},
-      discoveries: {},
-      flags: [],
-      flagGroups: {},
-    };
-    const pending = expectedUniquePendingRows(facts, quests, {
-      speciesIds: [],
-      formKeys: [],
-      questIds: [],
-    });
-    expect(pending).toEqual([
-      'U2',
-      'U3',
-      'U4',
-      'U5',
-      'U6',
-      'U7',
-      'U8',
-      'U9',
-      'U10',
-      'U11',
-      'U12',
-      'U13',
-      'U14',
-      'U15',
-      'U16',
-      'U18',
-      'U20',
     ]);
   });
 

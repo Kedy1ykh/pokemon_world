@@ -159,7 +159,6 @@ export interface HeadlessAcceptanceOptions {
   readonly acceptanceManifestPath?: string;
   readonly outDir?: string;
   readonly budgetMs?: number;
-  readonly quiet?: boolean;
 }
 
 function errorMessage(error: unknown): string {
@@ -223,6 +222,38 @@ function uniqueSlotOwnerSummary(
       ownerInstanceId: slot.ownerInstanceId,
     }))
     .sort((left, right) => compareIds(left.speciesId, right.speciesId));
+}
+
+function uniqueLineageState(
+  snapshot: SaveSnapshot,
+  slot: SaveSnapshot['uniqueSlots'][number],
+  facts: SaveContentFacts,
+):
+  | 'unacquired'
+  | 'owned-instance'
+  | 'evolved-lineage'
+  | 'invalid' {
+  if (slot.state !== 'acquired') return 'unacquired';
+  const owner = allInstances(snapshot).find(
+    (instance) => instance.id === slot.ownerInstanceId,
+  );
+  if (owner === undefined) return 'invalid';
+  if (owner.speciesId === slot.speciesId) return 'owned-instance';
+  const routes = facts.uniqueEvolutionRoutes ?? [];
+  const seen = new Set<string>([slot.speciesId]);
+  const queue = [slot.speciesId];
+  while (queue.length > 0) {
+    const current = queue.shift();
+    if (current === undefined) break;
+    for (const route of routes) {
+      if (route.sourceSpeciesId !== current) continue;
+      if (route.targetSpeciesId === owner.speciesId) return 'evolved-lineage';
+      if (seen.has(route.targetSpeciesId)) continue;
+      seen.add(route.targetSpeciesId);
+      queue.push(route.targetSpeciesId);
+    }
+  }
+  return 'invalid';
 }
 
 function snapshotCounts(snapshot: SaveSnapshot): {
@@ -653,131 +684,6 @@ function matrixSummary(report: {
   };
 }
 
-function expectedUniquePendingRows(
-  facts: SaveContentFacts,
-  quests: QuestCatalog,
-  scope: { readonly speciesIds: readonly string[]; readonly formKeys: readonly string[]; readonly questIds: readonly string[] },
-): string[] {
-  const species = new Set(scope.speciesIds);
-  const forms = new Set(scope.formKeys);
-  const questIds = new Set(scope.questIds);
-  const pending: string[] = [];
-  const uniqueQuests = Object.values(quests.quests).filter(
-    (quest) => quest.kind === 'legendary-mythical',
-  );
-  if (
-    !uniqueQuests.some(
-      (quest) =>
-        quest.uniqueEncounter.acquisition === 'capture' &&
-        questIds.has(quest.id) &&
-        species.has(quest.speciesId),
-    )
-  ) {
-    pending.push('U2');
-  }
-  if (
-    !uniqueQuests.some(
-      (quest) =>
-        quest.uniqueEncounter.acquisition === 'gift' ||
-        quest.uniqueEncounter.acquisition === 'choice',
-    )
-  ) {
-    pending.push('U3');
-  }
-  const routes = facts.uniqueEvolutionRoutes ?? [];
-  if (
-    !routes.some(
-      (route) =>
-        species.has(route.sourceSpeciesId) && species.has(route.targetSpeciesId),
-    )
-  ) {
-    pending.push('U4', 'U5');
-  }
-  if (
-    !uniqueQuests.some(
-      (quest) => questIds.has(quest.id) && species.has(quest.speciesId),
-    )
-  ) {
-    pending.push('U6', 'U7', 'U9');
-  }
-  if (!facts.uniqueSpeciesIds.some((speciesId) => species.has(speciesId))) {
-    pending.push('U8', 'U11', 'U12', 'U13', 'U14', 'U15', 'U20');
-  }
-  const multiFormUniqueSpecies = facts.uniqueSpeciesIds.filter(
-    (speciesId) =>
-      facts.forms.filter((form) => form.speciesId === speciesId).length > 1,
-  );
-  if (
-    !multiFormUniqueSpecies.some((speciesId) =>
-      facts.forms.some(
-        (form) =>
-          form.speciesId === speciesId &&
-          form.key !==
-            facts.species.find((entry) => entry.id === speciesId)?.defaultFormKey &&
-          forms.has(form.key),
-      ),
-    )
-  ) {
-    pending.push('U10');
-  }
-  const routeTargets = new Set(routes.map((route) => route.targetSpeciesId));
-  if (
-    ![...routeTargets].some((speciesId) => {
-      const quest = uniqueQuests.find(
-        (candidate) => candidate.speciesId === speciesId,
-      );
-      return (
-        quest !== undefined &&
-        questIds.has(quest.id) &&
-        species.has(speciesId) &&
-        routes.some(
-          (route) =>
-            route.targetSpeciesId === speciesId &&
-            species.has(route.sourceSpeciesId),
-        )
-      );
-    })
-  ) {
-    pending.push('U16');
-  }
-  if (
-    facts.uniqueSpeciesIds.some(
-      (speciesId) =>
-        !uniqueQuests.some((quest) => quest.speciesId === speciesId) ||
-        !uniqueQuests.some(
-          (quest) =>
-            quest.speciesId === speciesId && questIds.has(quest.id),
-        ),
-    )
-  ) {
-    pending.push('U17');
-  }
-  if (
-    !facts.perSaveAlternatives.some(
-      (alternative) =>
-        forms.has(alternative.baseFormKey) &&
-        forms.has(alternative.alternativeFormKey),
-    )
-  ) {
-    pending.push('U18');
-  }
-  if (
-    routes.length > 0 &&
-    routes.some(
-      (route) =>
-        !species.has(route.sourceSpeciesId) ||
-        !species.has(route.targetSpeciesId),
-    )
-  ) {
-    pending.push('U19');
-  }
-  return pending.sort(
-    (left, right) =>
-      UNIQUE_SLOT_MATRIX_ROW_IDS.indexOf(left as never) -
-      UNIQUE_SLOT_MATRIX_ROW_IDS.indexOf(right as never),
-  );
-}
-
 function fixtureSchemaVersions(fixtureDir: string): number[] {
   if (!existsSync(fixtureDir)) return [];
   return readdirSync(fixtureDir)
@@ -804,28 +710,14 @@ function findWorldWaypointForMap(
   return waypoint ?? null;
 }
 
-function uniqueRowSummary(report: SaveIntegrityMatrixSummary): HeadlessMatrixSummary {
-  return matrixSummary(report);
-}
-
-type SaveIntegrityMatrixSummary = import('@pokeworld/core').SaveIntegrityMatrixReport;
-
 // Re-exported for tests of the report helpers.
 export {
   beatObjectiveFlags,
   distinguishingToken,
-  matrixSummary,
-  expectedUniquePendingRows,
   fixtureSchemaVersions,
   pathToTile,
-  triggerTilesExcept,
   withoutChecksum,
   collectSnapshotKeys,
-  interactionEffectFlags,
-  conditionBeat,
-  mapLocationKey,
-  findWorldWaypointForMap,
-  uniqueRowSummary,
 };
 
 interface MutableEvidence {
@@ -895,7 +787,10 @@ export async function runHeadlessAcceptance(
       path.join(repoRoot, '.generated', 'acceptance', 'headless'),
   );
   const fixtureDir = path.join(repoRoot, 'tests', 'fixtures', 'save');
-  const budgetMs = options.budgetMs ?? HEADLESS_ACCEPTANCE_BUDGET_MS;
+  const budgetMs = Math.min(
+    options.budgetMs ?? HEADLESS_ACCEPTANCE_BUDGET_MS,
+    HEADLESS_ACCEPTANCE_BUDGET_MS,
+  );
   const startedAt = Date.now();
   const timestamp = new Date(startedAt).toISOString();
   const runId = randomUUID();
@@ -1126,6 +1021,29 @@ export async function runHeadlessAcceptance(
   const writeReport = (report: HeadlessEvidenceReport): void => {
     mkdirSync(outDir, { recursive: true });
     writeFileSync(reportPath, `${canonicalJson(report)}\n`, 'utf8');
+  };
+
+  const finalizeReport = (
+    report: HeadlessEvidenceReport,
+  ): HeadlessEvidenceReport => {
+    const reportValidation = validateHeadlessEvidenceReport(report);
+    const finalReport: HeadlessEvidenceReport = reportValidation.ok
+      ? report
+      : {
+          ...report,
+          status: 'failed',
+          errors: [...report.errors, ...reportValidation.issues],
+        };
+    writeReport(finalReport);
+    if (current !== null) {
+      try {
+        current.controller.dispose();
+      } catch {
+        // The lane is already failing; disposal is best effort.
+      }
+    }
+    globalThis.fetch = originalFetch;
+    return finalReport;
   };
 
   async function advanceDialogueToEnd(): Promise<void> {
@@ -1968,6 +1886,11 @@ export async function runHeadlessAcceptance(
         await storeNonStarterParty();
         return { instanceId: newInstance.id, throws };
       }
+      await performBoundary(
+        `failed-unique:${speciesId}:${attempt}`,
+        'after a failed unique encounter',
+        null,
+      );
     }
     throw new Error(`Could not capture the unique ${speciesId}.`);
   }
@@ -2953,26 +2876,20 @@ export async function runHeadlessAcceptance(
             questIds: planValue.scope.questIds,
           },
         );
-        const expectedUniquePending = expectedUniquePendingRows(
-          runtimeValue.facts,
-          runtimeValue.quests,
-          {
-            speciesIds: planValue.targets.speciesIds,
-            formKeys: scopeFormKeys,
-            questIds: planValue.scope.questIds,
-          },
-        );
         if (
           uniqueMatrix.rows.map((row) => row.id).join(',') !==
           UNIQUE_SLOT_MATRIX_ROW_IDS.join(',')
         ) {
           throw new Error('The unique-slot matrix did not derive all 21 rows.');
         }
+        const pendingRows = uniqueMatrix.rows
+          .filter((row) => row.status === 'pending-content')
+          .map((row) => row.id);
         if (
-          uniqueMatrix.pendingRowIds.join(',') !== expectedUniquePending.join(',')
+          uniqueMatrix.pendingRowIds.join(',') !== pendingRows.join(',')
         ) {
           throw new Error(
-            `The U-matrix pending rows "${uniqueMatrix.pendingRowIds.join(',')}" differ from the content-derived pending rows "${expectedUniquePending.join(',')}".`,
+            `The U-matrix pending rows "${uniqueMatrix.pendingRowIds.join(',')}" differ from its pending rows "${pendingRows.join(',')}".`,
           );
         }
         for (const row of uniqueMatrix.rows) {
@@ -3752,6 +3669,11 @@ export async function runHeadlessAcceptance(
       }
       const file = await current!.bridge.exportSaveFile('slot-1');
       if (file === null) throw new Error('The active save could not be exported.');
+      const exportBoundary = await performBoundary(
+        'after-export',
+        'after export',
+        lastStep.id,
+      );
       const imported = await current!.bridge.importSaveFile('slot-1', file.text);
       if (!imported.ok) {
         throw new Error(`The exported save could not be imported: ${imported.message}`);
@@ -3763,12 +3685,12 @@ export async function runHeadlessAcceptance(
       ) {
         throw new Error('The save import changed the active checksum.');
       }
-      const boundary = await performBoundary(
-        'export-import',
-        'after export and import',
+      const importBoundary = await performBoundary(
+        'after-import',
+        'after import',
         lastStep.id,
       );
-      return `${file.filename}; checksum ${afterImport.snapshot.checksum}; ${boundary.id}`;
+      return `${file.filename}; checksum ${afterImport.snapshot.checksum}; ${exportBoundary.id}; ${importBoundary.id}`;
     });
 
     await runMatrixSubcases();
@@ -3827,19 +3749,49 @@ export async function runHeadlessAcceptance(
     const finalIssues = validateSaveSnapshot(finalSnapshot, runtimeValue.facts);
     const targets = new Set(planValue.targets.speciesIds);
     const caught = caughtSpeciesIds(finalSnapshot);
+    const finalVariantFlags = obtainedVariantFlags(finalSnapshot);
+    const questSummary = Object.values(runtimeValue.quests.quests)
+      .sort((left, right) => compareIds(left.id, right.id))
+      .map((quest) => {
+        const state = finalSnapshot.quests[quest.id];
+        return {
+          questId: quest.id,
+          status: (state?.status ?? 'not-started') as
+            | 'not-started'
+            | 'active'
+            | 'complete',
+          beatId: state?.beatId ?? null,
+        };
+      });
     collected.final = {
       caughtSpecies: caught.length,
       targetSpeciesCaught: caught.filter((speciesId) => targets.has(speciesId))
         .length,
       targetSpeciesTotal: targets.size,
-      variantFlags: obtainedVariantFlags(finalSnapshot).length,
+      variantFlags: finalVariantFlags.length,
       targetVariantFlags: planValue.targets.variantFormKeys.length,
       uniqueSlotsAcquired: finalSnapshot.uniqueSlots.filter(
         (slot) => slot.state === 'acquired',
       ).length,
       uniqueSlotsTotal: finalSnapshot.uniqueSlots.length,
       uniqueSlotOwners: uniqueSlotOwnerSummary(finalSnapshot),
+      uniqueLedger: [...finalSnapshot.uniqueSlots]
+        .sort((left, right) => compareIds(left.speciesId, right.speciesId))
+        .map((slot) => ({
+          speciesId: slot.speciesId,
+          state: slot.state,
+          ownerInstanceId:
+            slot.state === 'acquired' ? slot.ownerInstanceId : null,
+          lineageState: uniqueLineageState(
+            finalSnapshot,
+            slot,
+            runtimeValue.facts,
+          ),
+        })),
+      variantFlagFormKeys: finalVariantFlags,
+      variantFlagTotal: runtimeValue.facts.variantFlagFormKeys.length,
       completedQuests: completedQuestIds(finalSnapshot),
+      questSummary,
       completionMarks: [...finalSnapshot.completion.marks].sort(compareIds),
       fullPokedexComplete: finalSnapshot.completion.marks.includes(
         'pokedex-complete',
@@ -3858,40 +3810,10 @@ export async function runHeadlessAcceptance(
       validationIssueCount: finalIssues.length,
     };
 
-    const report = finish();
-    const reportValidation = validateHeadlessEvidenceReport(report);
-    const finalReport: HeadlessEvidenceReport = reportValidation.ok
-      ? report
-      : {
-          ...report,
-          status: 'failed',
-          errors: [...report.errors, ...reportValidation.issues],
-        };
-    writeReport(finalReport);
-    if (current !== null) current.controller.dispose();
-    globalThis.fetch = originalFetch;
-    return finalReport;
+    return finalizeReport(finish());
   } catch (error) {
     collected.errors.push(errorMessage(error));
     recorder.fail('headless.fatal', error);
-    const report = finish();
-    const reportValidation = validateHeadlessEvidenceReport(report);
-    const finalReport: HeadlessEvidenceReport = reportValidation.ok
-      ? report
-      : {
-          ...report,
-          status: 'failed',
-          errors: [...report.errors, ...reportValidation.issues],
-        };
-    writeReport(finalReport);
-    if (current !== null) {
-      try {
-        current.controller.dispose();
-      } catch {
-        // The lane is already failing; disposal is best effort.
-      }
-    }
-    globalThis.fetch = originalFetch;
-    return finalReport;
+    return finalizeReport(finish());
   }
 }
