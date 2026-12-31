@@ -1,0 +1,34 @@
+{
+  "id": "glide-first-updraft",
+  "target": {
+    "kind": "object",
+    "objectId": "canopy-sail-updraft",
+    "site": {
+      "zoneId": "glimmerwood",
+      "subAreaId": "hollowheart"
+    }
+  },
+  "event": "enter",
+  "condition": {
+    "all": [
+      {
+        "flag": "world.glide.haul"
+      },
+      {
+        "not": {
+          "flag": "world.glide.complete"
+        }
+      }
+    ]
+  },
+  "handlerId": "world.field-task",
+  "scriptId": "glide-first-updraft-script",
+  "effects": [
+    {
+      "setFlag": "world.glide.complete"
+    },
+    {
+      "grantFieldAbility": "glide"
+    }
+  ]
+}

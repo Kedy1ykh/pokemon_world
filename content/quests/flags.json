@@ -31,17 +31,17 @@
       "initial": false
     },
     {
-      "id": "world.climb.peg-tool-crib",
+      "id": "world.glide.sail-lines",
       "owner": "world",
       "initial": false
     },
     {
-      "id": "world.climb.refit",
+      "id": "world.glide.haul",
       "owner": "world",
       "initial": false
     },
     {
-      "id": "world.climb.complete",
+      "id": "world.glide.complete",
       "owner": "world",
       "initial": false
     },
@@ -195,6 +195,21 @@
     {
       "id": "mythical.diancie.colony-settled",
       "owner": "mythical.diancie",
+      "initial": false
+    },
+    {
+      "id": "world.climb.peg-tool-crib",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.climb.refit",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.climb.complete",
+      "owner": "world",
       "initial": false
     },
     {

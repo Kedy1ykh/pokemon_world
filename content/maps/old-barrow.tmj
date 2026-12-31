@@ -6362,6 +6362,72 @@
      "width": 16,
      "x": 608,
      "y": 496
+    },
+    {
+     "height": 16,
+     "id": 58,
+     "name": "old-barrow-to-hollowheart",
+     "properties": [
+      {
+       "name": "trigger",
+       "type": "string",
+       "value": "enter"
+      },
+      {
+       "name": "targetZone",
+       "type": "string",
+       "value": "glimmerwood"
+      },
+      {
+       "name": "targetSubArea",
+       "type": "string",
+       "value": "hollowheart"
+      },
+      {
+       "name": "targetAnchor",
+       "type": "string",
+       "value": "hollowheart-from-old-barrow"
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Hollowheart"
+      }
+     ],
+     "rotation": 0,
+     "type": "transition",
+     "visible": true,
+     "width": 16,
+     "x": 272,
+     "y": 528
+    },
+    {
+     "height": 16,
+     "id": 59,
+     "name": "old-barrow-from-hollowheart",
+     "properties": [
+      {
+       "name": "role",
+       "type": "string",
+       "value": "entry"
+      },
+      {
+       "name": "anchorId",
+       "type": "string",
+       "value": "old-barrow-from-hollowheart"
+      },
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "up"
+      }
+     ],
+     "rotation": 0,
+     "type": "spawn",
+     "visible": true,
+     "width": 16,
+     "x": 272,
+     "y": 512
     }
    ],
    "opacity": 1,
@@ -6372,7 +6438,7 @@
   }
  ],
  "nextlayerid": 5,
- "nextobjectid": 58,
+ "nextobjectid": 60,
  "orientation": "orthogonal",
  "properties": [
   {

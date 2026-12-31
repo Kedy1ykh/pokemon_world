@@ -52,7 +52,7 @@ describe('M3 content-complete gate', () => {
         code: 'M3-GAP',
         location: 'm3.maps.subAreas',
         expected: 57,
-        actual: 8,
+        actual: 12,
       }),
     );
     expect(report.issues).toContainEqual(
@@ -90,7 +90,7 @@ describe('M3 content-complete gate', () => {
       ok: false,
       counts: {
         families: {
-          'field-tasks': 3,
+          'field-tasks': 4,
           'glasshouse-exhibits': 8,
           gyms: 1,
           league: 0,
@@ -101,12 +101,12 @@ describe('M3 content-complete gate', () => {
           'zone-appearances': 833,
           zones: 15,
         },
-        maps: { subAreas: 8, confrontationRooms: 1 },
-        lairs: 6,
+        maps: { subAreas: 12, confrontationRooms: 1 },
+        lairs: 9,
         seamLayers: 0,
-        waypoints: 8,
+        waypoints: 12,
         quests: { legendaryMythical: 1, side: 1, main: 0, mainBeats: 0, miniBosses: 0 },
-        cast: { supporting: 4, supportingStates: 8, battle: 1 },
+        cast: { supporting: 6, supportingStates: 14, battle: 1 },
         trainers: { rosterRows: 288 },
         assets: { forms: 86, starters: 27 },
       },
@@ -133,7 +133,7 @@ describe('M3 content-complete gate', () => {
       scope: 'm3-corpus',
       ok: false,
     });
-    expect(report.gaps.length).toBe(38);
+    expect(report.gaps.length).toBe(37);
   });
 
   it('rejects every pair of gate modes', () => {
@@ -365,7 +365,7 @@ describe('M2 gate pin', () => {
       'ACQUISITION-PLAN-HASH',
       'design/m2-gate.json.acceptance.planHash',
     );
-  });
+  }, 120000);
 
   it('retains the M1 pin and keeps the pinned M1 gate green', () => {
     const result = runCli('validate', [

@@ -59,6 +59,36 @@
       "scriptId": "starter-town-healing-script"
     },
     {
+      "id": "bracken",
+      "name": "Bracken",
+      "kind": "supporting",
+      "supportingRole": "zone-local",
+      "overworldSpriteRow": 1,
+      "scriptId": "bracken-talk-script"
+    },
+    {
+      "id": "nettle",
+      "name": "Nettle",
+      "kind": "supporting",
+      "supportingRole": "site-resident",
+      "overworldSpriteRow": 2,
+      "scriptId": "nettle-talk-script"
+    },
+    {
+      "id": "hollowheart-shopkeeper",
+      "name": "Hollowheart shopkeeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 6,
+      "scriptId": "hollowheart-shop-script"
+    },
+    {
+      "id": "hollowheart-healer",
+      "name": "Hollowheart healer",
+      "kind": "one-off",
+      "overworldSpriteRow": 7,
+      "scriptId": "hollowheart-healing-script"
+    },
+    {
       "id": "player",
       "name": "Player",
       "kind": "core"
