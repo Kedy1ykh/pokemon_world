@@ -507,7 +507,7 @@ export function computeItemEvolutionOffers(
 }
 
 export function selectFormAbility(
-  instance: PokemonInstance,
+  instance: Pick<PokemonInstance, 'abilityId'>,
   source: ProgressionContent['forms'][string],
   target: ProgressionContent['forms'][string],
 ): string {

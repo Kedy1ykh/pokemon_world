@@ -103,7 +103,13 @@ export function objectVisibleWithFlags(
   object: RuntimeMapObject,
   flags: ReadonlySet<string> = NO_FLAGS,
 ): boolean {
-  if (object.kind !== 'prop' && object.kind !== 'transition') return true;
+  if (
+    object.kind !== 'prop' &&
+    object.kind !== 'npc' &&
+    object.kind !== 'transition'
+  ) {
+    return true;
+  }
   if (object.visibleWhenFlag !== undefined && !flags.has(object.visibleWhenFlag)) {
     return false;
   }

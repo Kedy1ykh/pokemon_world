@@ -2,5 +2,8 @@
   "id": "wren-talk",
   "target": { "kind": "npc", "castId": "wren" },
   "event": "interact",
+  "condition": {
+    "subArea": { "zoneId": "hearthplain", "subAreaId": "starter-archive" }
+  },
   "scriptId": "wren-talk-script"
 }

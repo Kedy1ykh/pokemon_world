@@ -820,6 +820,14 @@ function finishDialogue(
       ...(dialogue.battleGymId === undefined
         ? []
         : [{ type: 'battle.startGym' as const, gymId: dialogue.battleGymId }]),
+      ...(dialogue.battleRivalId === undefined
+        ? []
+        : [
+            {
+              type: 'battle.startRival' as const,
+              rivalId: dialogue.battleRivalId,
+            },
+          ]),
       ...(dialogue.autosaveTrigger === undefined
         ? []
         : [
@@ -1695,6 +1703,9 @@ function handleAppCommandFrom(
         ...(command.battleGymId === undefined
           ? {}
           : { battleGymId: command.battleGymId }),
+        ...(command.battleRivalId === undefined
+          ? {}
+          : { battleRivalId: command.battleRivalId }),
       };
       if (isDialogueComplete(started.cursor)) {
         return withStageEffects(

@@ -2391,6 +2391,44 @@
     },
     {
      "height": 16,
+     "id": 20,
+     "name": "wren",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "sprite:npc-set"
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Wren"
+      },
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "up"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "wren-battle"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "world.handoff-complete"
+      }
+     ],
+     "rotation": 0,
+     "type": "npc",
+     "visible": true,
+     "width": 16,
+     "x": 96,
+     "y": 144
+    },
+    {
+     "height": 16,
      "id": 21,
      "name": "starter-town-start",
      "properties": [

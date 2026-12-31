@@ -94,7 +94,7 @@ describe('M3 content-complete gate', () => {
           'glasshouse-exhibits': 8,
           gyms: 1,
           league: 0,
-          'rival-battles': 0,
+          'rival-battles': 1,
           'trainer-classes': 12,
           'trainer-rosters': 96,
           'wild-entries': 487,

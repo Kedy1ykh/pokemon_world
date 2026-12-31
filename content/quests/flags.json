@@ -11,6 +11,11 @@
       "initial": false
     },
     {
+      "id": "world.rival.wren-0.won",
+      "owner": "world",
+      "initial": false
+    },
+    {
       "id": "world.bike-dash.crank-pin",
       "owner": "world",
       "initial": false

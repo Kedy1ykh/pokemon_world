@@ -18,6 +18,7 @@ import {
   loadDialogueCatalog,
   loadGameplayContent,
   loadGymCatalog,
+  loadRivalCatalog,
   loadMenuCatalog,
   loadPokedexCatalog,
   loadQuestCatalog,
@@ -57,6 +58,7 @@ void (async () => {
     dialogue,
     services,
     gyms,
+    rivals,
     quests,
     battle,
   ] =
@@ -77,6 +79,7 @@ void (async () => {
       loadDialogueCatalog(session),
       loadServiceCatalog(session),
       loadGymCatalog(session),
+      loadRivalCatalog(session),
       loadQuestCatalog(session),
       loadBattleCatalog(session, {
         resolveAssetUrl: (file) => new URL(`assets/${file}`, contentBase).href,
@@ -140,6 +143,7 @@ void (async () => {
     audio,
     services,
     gyms,
+    rivals,
     quests,
     battleContent: () => loadBattleContent(session),
   });
