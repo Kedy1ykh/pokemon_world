@@ -116,7 +116,7 @@ describe('M3 content-complete gate', () => {
         'trainers.rosterRows': { expected: 288, actual: 288, ok: true },
         'assets.forms': { expected: 1143, actual: 86, ok: false },
         'assets.starters': { expected: 312, actual: 27, ok: false },
-        'assets.artSlots': { expected: 8822, actual: 2480, ok: false },
+        'assets.artSlots': { expected: 8822, actual: 8822, ok: true },
         'assets.audioSlots': { expected: 2311, actual: 197, ok: false },
       },
     });
@@ -133,7 +133,7 @@ describe('M3 content-complete gate', () => {
       scope: 'm3-corpus',
       ok: false,
     });
-    expect(report.gaps.length).toBe(35);
+    expect(report.gaps.length).toBe(34);
   });
 
   it('rejects every pair of gate modes', () => {

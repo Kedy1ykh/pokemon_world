@@ -70,6 +70,10 @@ export function snapshotTree(
 ): Record<string, string> {
   const files: Record<string, string> = {};
   for (const name of readdirSync(path.join(root, relative)).sort()) {
+    // Generated `assets/` output is the copied vendored art and audio corpus
+    // (~86 MB after #161). Determinism tests snapshot generated text, not the
+    // binary copies; asset presence is asserted directly by the asset tests.
+    if (relative === '' && name === 'assets') continue;
     const childRelative = relative ? path.join(relative, name) : name;
     const absolute = path.join(root, childRelative);
     if (statSync(absolute).isDirectory()) {
