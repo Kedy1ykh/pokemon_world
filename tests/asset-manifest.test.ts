@@ -81,14 +81,15 @@ describe('slice asset manifest', () => {
         (entry) => entry.id,
       ),
     );
-    // The authored pack is 9,022: M1 864 + M2 34 art entries + M3 39 zone
+    // The authored pack is 9,066: M1 864 + M2 34 art entries + M3 39 zone
     // environment entries + M3 86 human sprites + M3-07 1,057 follower
     // overworld entries + M3-07 600 per-item icon entries + M3-06 6,342
-    // battle/dex/variant entries. The remaining 570 starter placeholders
-    // (285 starter forms x 2 cry slots) are derived at load time from the
-    // fixed starter pool and are part of the runtime content.
-    expect(authored.size).toBe(9022);
-    expect(report.counts.assets).toBe(9592);
+    // battle/dex/variant entries + M3-08 44 audio cues. The remaining 570
+    // starter placeholders (285 starter forms x 2 cry slots) are derived at
+    // load time from the fixed starter pool and are part of the runtime
+    // content.
+    expect(authored.size).toBe(9066);
+    expect(report.counts.assets).toBe(9636);
   });
 
   it('emits the runtime assets family in boot, vendors files and serves entries through the session', async () => {
@@ -175,7 +176,7 @@ describe('slice asset manifest', () => {
       new DirectoryChunkSource(path.join(outDir, 'chunks')),
     );
     const assets = await session.listAssets();
-    expect(assets).toHaveLength(9592);
+    expect(assets).toHaveLength(9636);
     expect(assets.filter((entry) => entry.placeholder)).toHaveLength(621);
     const byId = new Map(assets.map((entry) => [entry.id, entry] as const));
 
@@ -247,7 +248,7 @@ describe('slice asset manifest', () => {
     const credits = readFileSync(path.join(outDir, 'ASSETS.md'), 'utf8');
     expect(credits).toContain('`battle:bulbasaur`');
     expect(credits).toContain('`cry-fallback:bulbasaur`');
-    expect(credits).toContain('- Total assets: 9592');
+    expect(credits).toContain('- Total assets: 9636');
     expect(credits).toContain('- Placeholder assets: 621');
   });
 
@@ -555,7 +556,7 @@ describe('slice asset manifest', () => {
     const firstBuildCues = audio.filter((entry: any) =>
       /^(music|stinger|sfx):/.test(entry.id),
     );
-    expect(firstBuildCues).toHaveLength(23);
+    expect(firstBuildCues).toHaveLength(67);
     for (const entry of firstBuildCues) {
       expect(entry.placeholder, entry.id).toBe(false);
       expect(entry.authorship, entry.id).toBe('ai-generated');
@@ -616,9 +617,9 @@ describe('slice asset manifest', () => {
       'placeholder:audio-loop',
       'placeholder:audio-one-shot',
     ]);
-    expect(all).toHaveLength(9022);
+    expect(all).toHaveLength(9066);
     expect(all.filter((entry) => entry.placeholder)).toHaveLength(51);
-    expect(all.filter((entry) => !entry.placeholder)).toHaveLength(8971);
+    expect(all.filter((entry) => !entry.placeholder)).toHaveLength(9015);
   });
 
   it('rejects audio loop semantics that disagree with the partition', () => {

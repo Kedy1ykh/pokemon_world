@@ -203,7 +203,7 @@ describe('M2 art pack runtime wiring (#125)', () => {
     ).toBe(true);
 
     const credits = readFileSync(path.join(outDir, 'ASSETS.md'), 'utf8');
-    expect(credits).toContain('- Total assets: 9592');
+    expect(credits).toContain('- Total assets: 9636');
     expect(credits).toContain('`env:backdrop-forest`');
     expect(credits).toContain('`ui:screen-party`');
     for (const id of [...BACKDROP_IDS, ...SCREEN_IDS]) {

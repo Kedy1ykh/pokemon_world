@@ -15,7 +15,7 @@ content/assets/
     ui.json      # T0 UI chrome, 27 screen backdrops, clean components, badges, balls, sheet + 600 per-item icons
     env.json     # T0 environment (Hearthplain + 13 zone sets), props, buildings and the 8 battle backdrops
     font.json    # the one OFL font slot
-    audio.json   # first-build music, stingers, SFX, ambience + placeholders
+    audio.json   # M1/M2 + M3 music, stingers, SFX, ambience + placeholders
     cries.json   # TPC cries and synthesized fallback slots
   files/         # vendored local files, paths referenced by entries
     art/pokeapi/ # T1 battle/dex default sprites (1,143 forms, shared)
@@ -33,7 +33,7 @@ content/assets/
   licenses/      # pack-level license texts and source record
 ```
 
-The authored pack has 8,971 final entries and 51 placeholders: the 48
+The authored pack has 9,015 final entries and 51 placeholders: the 48
 documented overworld fallbacks (the 47 PMD SpriteCollab species gaps, including
 Trumbeak, plus `gimmighoul-roaming`) and the three `placeholder:` terminals.
 The final pack includes the AI-generated T0 art (including 279 original
@@ -44,7 +44,7 @@ aliases; TPC cries; two CC0 ambience beds; and the OFL font. At load time the
 pipeline additionally derives labeled placeholders for the two remaining cry
 slots of the 285 starter forms outside the slice asset scope, filling
 them from the fixed 312-species starter pool wherever the authored manifest
-has no entry (570 derived entries; 9,592 runtime entries in total). The
+has no entry (570 derived entries; 9,636 runtime entries in total). The
 600 per-item item icons are `ui:item-icon-<itemId>` entries: 298 PokeAPI T1
 sprites, 23 balls reusing the existing T0 ball files, and 279 original
 AI-generated T0 icons (277 TMs plus `old-stick` and `oricorio-nectar`). The
@@ -250,6 +250,58 @@ with its mapping at
 Pillow and ImageMagick 7 and may use the network to fetch the pinned raw
 files; `--verify-only` is local. It is an offline authoring tool and is not
 part of any pnpm gate or runtime path.
+
+## M3 audio catalogue (#163)
+
+The M3 audio catalogue adds 44 final T0 entries that complete the #21 score and
+one-shot bank to 24 loops, 3 stingers and 40 SFX:
+
+- 13 zone field loops `music:field-<zone>` — Glimmerwood, Mirewood Basin,
+  Harborline (field), Canopy Reach, Cinderworks, Sunscar Badlands, Cinder
+  Caldera, Frostveil Highlands, Wayfarer Ruins, Tideglass Archipelago,
+  Spireward Range, Skyreach Spires, and Deepreach (Hearthplain already ships);
+- three battle loops `music:battle-league`, `music:battle-legendary`, and
+  `music:battle-seam` (wild and trainer battles already ship);
+- `music:harborline` (Harborline settlement), `music:facility` (shared
+  healing/shop/storage interior), and `music:credits`;
+- `stinger:completion`, the only new stinger. The delivered `stinger:victory`
+  and `stinger:acquisition` are not re-authored or double-counted;
+- the pinned 24-cue SFX set: `sfx:menu-open`, `sfx:menu-close`,
+  `sfx:bag-open`, `sfx:party-open`, `sfx:pc-open`, `sfx:tab-move`,
+  `sfx:screen-transition`, `sfx:door`, `sfx:stairs`, `sfx:pickup`,
+  `sfx:field-heal`, `sfx:waypoint`, `sfx:bike-dash`, `sfx:run-away`,
+  `sfx:stat-up`, `sfx:stat-down`, `sfx:status-tick`, `sfx:low-hp`,
+  `sfx:move-miss`, `sfx:super-effective`, `sfx:not-very-effective`,
+  `sfx:badge-get`, `sfx:quest-update`, and `sfx:tm-learn` (the M1 16 stay,
+  for 40 total).
+
+Every new id is in `audio.json`'s `requiredSlots`, so `pnpm assets:coverage`
+and `pnpm m3:coverage` account for all of them. Each entry is final
+(`placeholder: false`), `tier: "T0"`, `authorship: "ai-generated"` (tool/model
+disclosed in `author`), CC0-1.0, and carries a local `audio/.../*.ogg` file,
+provenance at the #163 issue, and the documented fallback (`placeholder:audio-loop`
+for loops, `placeholder:audio-one-shot` for the fanfare and SFX). Loops record
+`loop: true` with `loopStartSeconds: 0` and `loopEndSeconds` equal to the
+duration; the fanfare and SFX record `loop: false`.
+
+The generator is
+[`tools/audio/generate_m3_audio.py`](../../tools/audio/generate_m3_audio.py), an
+offline Python/ffmpeg authoring tool built on the M1 synthesis engine; it
+writes `tools/audio/m3-audio-mapping.json`. The applier is
+[`tools/audio/apply_m3_audio.py`](../../tools/audio/apply_m3_audio.py) and the
+independent technical verifier is
+[`tools/audio/verify_m3_audio.py`](../../tools/audio/verify_m3_audio.py); its
+result is recorded in
+[`docs/m3-audio-verification.md`](../../docs/m3-audio-verification.md).
+Regeneration needs Python 3.10+ and ffmpeg; none of these tools run in the
+pnpm gate.
+
+The 20 MB first-build audio budget continues to measure the frozen M1/M2
+package pinned in `tools/audio/first-build-audio-ids.json` (25 fixed cues and
+the 86 slice form cry slots, 8,872,761 bytes of files). The M3 catalogue and
+the #164 cry corpus are reported separately by `pnpm size:check` as
+`full-audio` with no ceiling; the full offline-media ceiling remains an M4
+measurement. The full cry corpus is #164 scope and is not part of this pack.
 
 ## Manifest entry fields
 

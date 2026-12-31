@@ -281,7 +281,7 @@ describe('M3 form battle/dex sprite corpus (#161)', () => {
         placeholder: 48,
         missing: 0,
       },
-      entries: { total: 9592, final: 8971, placeholder: 621 },
+      entries: { total: 9636, final: 9015, placeholder: 621 },
       forms: { total: 1143, m2Required: 371, m3Pending: 772 },
       starters: { total: 312, m2Required: 312, m3Pending: 0 },
     });
@@ -342,7 +342,7 @@ describe('M3 form battle/dex sprite corpus (#161)', () => {
       'assets.artSlots': { expected: 8822, actual: 8822, ok: true },
       'assets.forms': { expected: 1143, actual: 86, ok: false },
       'assets.starters': { expected: 312, actual: 27, ok: false },
-      'assets.audioSlots': { expected: 2311, actual: 197, ok: false },
+      'assets.audioSlots': { expected: 2355, actual: 241, ok: false },
     });
     // Still red for #163 (audio) and #164 (cries); the art slots are complete.
     expect(report.gaps).toHaveLength(34);
@@ -383,8 +383,8 @@ describe('M3 form battle/dex credits (#161)', () => {
 
   it('generates credits rows with provenance for every battle/dex/variant slot', () => {
     const credits = readFileSync(path.join(outDir, 'ASSETS.md'), 'utf8');
-    expect(credits).toContain('- Total assets: 9592');
-    expect(credits).toContain('- Final assets: 8971');
+    expect(credits).toContain('- Total assets: 9636');
+    expect(credits).toContain('- Final assets: 9015');
     expect(credits).toContain('- Placeholder assets: 621');
     const rowIds = new Set(
       credits

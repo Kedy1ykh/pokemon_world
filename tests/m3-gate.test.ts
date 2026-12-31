@@ -117,7 +117,7 @@ describe('M3 content-complete gate', () => {
         'assets.forms': { expected: 1143, actual: 86, ok: false },
         'assets.starters': { expected: 312, actual: 27, ok: false },
         'assets.artSlots': { expected: 8822, actual: 8822, ok: true },
-        'assets.audioSlots': { expected: 2311, actual: 197, ok: false },
+        'assets.audioSlots': { expected: 2355, actual: 241, ok: false },
       },
     });
   });
