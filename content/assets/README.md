@@ -223,11 +223,12 @@ slice-form entries rather than rebuilding them.
   distinct form cry and intentionally shares the species-default `cherrim`
   file `421.ogg`, with the shared file noted in its manifest modification.
   These are the only two primary slots that share a file.
-- **Upstream format exceptions.** Five pinned PokeAPI/cries payloads are MP3
-  audio under `.ogg` paths (`melmetal`, `meltan`, `oricorio-pom-pom`, `pikachu`
-  and `ursaluna-bloodmoon`). They are vendored byte-for-byte, recorded with
-  `format: "mp3"` and a manifest modification note; the other 1,138 primary
-  slots are Ogg Vorbis.
+- **Upstream MP3 payloads.** Five pinned PokeAPI/cries payloads are MP3 audio
+  under `.ogg` paths (`melmetal`, `meltan`, `oricorio-pom-pom`, `pikachu` and
+  `ursaluna-bloodmoon`). The vendor tool transcodes them to true Ogg Vorbis
+  with ffmpeg/libvorbis; their manifest entries record `format: "ogg"` and the
+  modification, and the mapping records `transcodedFrom: "mp3"`. All 1,143
+  primary slots are Ogg Vorbis.
 - **Fallback bank.** 1,143 final `cry-fallback:<formKey>` T0 entries, one per
   canonical form, in `files/audio/cry-fallback/`. The 86 M1 slice files keep
   their #86 provenance and bytes; the 1,057 missing files were synthesized with

@@ -30,7 +30,9 @@ import {
   type ActiveUniqueSpawn,
   type AcquisitionMetadata,
   type BattleAction,
+  type BattleBackdropArchetype,
   type BattleContent,
+  type BattleInit,
   type BattleKind,
   type BattleOutcome,
   type BattleState,
@@ -330,6 +332,65 @@ export function createAppController(
     return kind === 'trainer' ? 'music:battle-trainer' : 'music:battle-wild';
   }
 
+  interface TrainerBattleStart {
+    readonly content: BattleContent;
+    readonly init: BattleInit;
+    readonly battleId: string;
+    readonly backdrop: BattleBackdropArchetype;
+    readonly gymId: string | null;
+    readonly rivalId: string | null;
+    readonly classTrainer: ClassTrainerBattleRef | null;
+    readonly observedSpeciesIds: readonly string[];
+  }
+
+  /**
+   * Shared tail of every authored trainer battle start: mark the roster seen,
+   * create the engine battle, publish the battle state, and start its music.
+   * Returns false when the built battle has no sendable active opponent.
+   */
+  function startTrainerBattleRuntime(start: TrainerBattleStart): boolean {
+    markObservedSpecies(host, start.observedSpeciesIds);
+    const rng = seededPrng(battleSeed());
+    const created = createBattle(start.init, start.content, rng);
+    const activeOpponent =
+      created.state.opponent.party[created.state.opponent.activeIndex];
+    if (activeOpponent === undefined) return false;
+    battleRuntime = {
+      content: start.content,
+      rng,
+      spawn: null,
+      gymId: start.gymId,
+      rivalId: start.rivalId,
+      classTrainer: start.classTrainer,
+      kind: start.init.kind,
+      battleId: start.battleId,
+      outcome: null,
+      rewardSession: null,
+      evolutionContext: {},
+    };
+    dispatch({
+      type: 'internal.battleStarted',
+      battleId: start.battleId,
+      kind: start.init.kind,
+      spawnId: null,
+      backdrop: start.backdrop,
+      opponentSpeciesId: activeOpponent.speciesId,
+      opponentFormKey: activeOpponent.formKey,
+      state: created.state,
+      beats: buildBattleBeats(created.events, {
+        state: created.state,
+        content: start.content,
+        reducedMotion: selectAccessibilitySettings(store.getState()).reducedMotion,
+      }),
+    });
+    try {
+      void options.audio?.playMusic(battleCueFor(start.init.kind));
+    } catch {
+      // Audio is best-effort; the battle still runs.
+    }
+    return true;
+  }
+
   /** Start one battle from a visible spawn; the save is not written yet. */
   async function startBattle(spawnId: string): Promise<void> {
     const state = store.getState();
@@ -496,51 +557,20 @@ export function createAppController(
         failBattle();
         return;
       }
-      markObservedSpecies(
-        host,
-        gym.roster.map((member) => member.speciesId),
-      );
-      const rng = seededPrng(battleSeed());
-      const created = createBattle(init, content, rng);
-      const activeOpponent =
-        created.state.opponent.party[created.state.opponent.activeIndex];
-      if (activeOpponent === undefined) {
+      if (
+        !startTrainerBattleRuntime({
+          content,
+          init,
+          battleId,
+          backdrop,
+          gymId: gym.id,
+          rivalId: null,
+          classTrainer: null,
+          observedSpeciesIds: gym.roster.map((member) => member.speciesId),
+        })
+      ) {
         failBattle();
         return;
-      }
-      battleRuntime = {
-        content,
-        rng,
-        spawn: null,
-        gymId: gym.id,
-        rivalId: null,
-        classTrainer: null,
-        kind: init.kind,
-        battleId,
-        outcome: null,
-        rewardSession: null,
-        evolutionContext: {},
-      };
-      dispatch({
-        type: 'internal.battleStarted',
-        battleId,
-        kind: init.kind,
-        spawnId: null,
-        backdrop,
-        opponentSpeciesId: activeOpponent.speciesId,
-        opponentFormKey: activeOpponent.formKey,
-        state: created.state,
-        beats: buildBattleBeats(created.events, {
-          state: created.state,
-          content,
-          reducedMotion:
-            selectAccessibilitySettings(store.getState()).reducedMotion,
-        }),
-      });
-      try {
-        void options.audio?.playMusic(battleCueFor(init.kind));
-      } catch {
-        // Audio is best-effort; the battle still runs.
       }
     } catch {
       failBattle();
@@ -597,51 +627,22 @@ export function createAppController(
         failBattle();
         return;
       }
-      markObservedSpecies(
-        host,
-        init.opponent.party.map((member) => member.speciesId),
-      );
-      const rng = seededPrng(battleSeed());
-      const created = createBattle(init, content, rng);
-      const activeOpponent =
-        created.state.opponent.party[created.state.opponent.activeIndex];
-      if (activeOpponent === undefined) {
+      if (
+        !startTrainerBattleRuntime({
+          content,
+          init,
+          battleId,
+          backdrop,
+          gymId: null,
+          rivalId: rival.id,
+          classTrainer: null,
+          observedSpeciesIds: init.opponent.party.map(
+            (member) => member.speciesId,
+          ),
+        })
+      ) {
         failBattle();
         return;
-      }
-      battleRuntime = {
-        content,
-        rng,
-        spawn: null,
-        gymId: null,
-        rivalId: rival.id,
-        classTrainer: null,
-        kind: init.kind,
-        battleId,
-        outcome: null,
-        rewardSession: null,
-        evolutionContext: {},
-      };
-      dispatch({
-        type: 'internal.battleStarted',
-        battleId,
-        kind: init.kind,
-        spawnId: null,
-        backdrop,
-        opponentSpeciesId: activeOpponent.speciesId,
-        opponentFormKey: activeOpponent.formKey,
-        state: created.state,
-        beats: buildBattleBeats(created.events, {
-          state: created.state,
-          content,
-          reducedMotion:
-            selectAccessibilitySettings(store.getState()).reducedMotion,
-        }),
-      });
-      try {
-        void options.audio?.playMusic(battleCueFor(init.kind));
-      } catch {
-        // Audio is best-effort; the battle still runs.
       }
     } catch {
       failBattle();
@@ -729,51 +730,22 @@ export function createAppController(
         failBattle();
         return;
       }
-      markObservedSpecies(
-        host,
-        init.opponent.party.map((member) => member.speciesId),
-      );
-      const rng = seededPrng(battleSeed());
-      const created = createBattle(init, content, rng);
-      const activeOpponent =
-        created.state.opponent.party[created.state.opponent.activeIndex];
-      if (activeOpponent === undefined) {
+      if (
+        !startTrainerBattleRuntime({
+          content,
+          init,
+          battleId,
+          backdrop,
+          gymId: null,
+          rivalId: null,
+          classTrainer: { kind: 'mini-boss', questId: battle.questId },
+          observedSpeciesIds: init.opponent.party.map(
+            (member) => member.speciesId,
+          ),
+        })
+      ) {
         failBattle();
         return;
-      }
-      battleRuntime = {
-        content,
-        rng,
-        spawn: null,
-        gymId: null,
-        rivalId: null,
-        classTrainer: { kind: 'mini-boss', questId: battle.questId },
-        kind: init.kind,
-        battleId,
-        outcome: null,
-        rewardSession: null,
-        evolutionContext: {},
-      };
-      dispatch({
-        type: 'internal.battleStarted',
-        battleId,
-        kind: init.kind,
-        spawnId: null,
-        backdrop,
-        opponentSpeciesId: activeOpponent.speciesId,
-        opponentFormKey: activeOpponent.formKey,
-        state: created.state,
-        beats: buildBattleBeats(created.events, {
-          state: created.state,
-          content,
-          reducedMotion:
-            selectAccessibilitySettings(store.getState()).reducedMotion,
-        }),
-      });
-      try {
-        void options.audio?.playMusic(battleCueFor(init.kind));
-      } catch {
-        // Audio is best-effort; the battle still runs.
       }
     } catch {
       failBattle();

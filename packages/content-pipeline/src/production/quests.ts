@@ -15,6 +15,7 @@ import {
   WORLD_INDEX_FAMILY_ID,
   ZONE_FAMILY_ID,
   castFileSchema,
+  collectConditionLeaves,
   dialogueScriptSchema,
   flagRegistryFileSchema,
   interactionSchema,
@@ -585,29 +586,6 @@ interface ConditionSite {
   progression: boolean;
   beatIndex?: number;
   kind: 'lead' | 'objective' | 'beat' | 'interaction' | 'dialogue';
-}
-
-interface ConditionLeaf {
-  location: string;
-  condition: Condition;
-}
-
-function collectConditionLeaves(condition: Condition, location: string): ConditionLeaf[] {
-  if ('all' in condition) {
-    return condition.all.flatMap((entry, index) =>
-      collectConditionLeaves(entry, `${location}.all[${index}]`),
-    );
-  }
-  if ('any' in condition) {
-    return condition.any.flatMap((entry, index) =>
-      collectConditionLeaves(entry, `${location}.any[${index}]`),
-    );
-  }
-  if ('not' in condition) {
-    return collectConditionLeaves(condition.not, `${location}.not`);
-  }
-  const key = Object.keys(condition)[0]!;
-  return [{ location: `${location}.${key}`, condition }];
 }
 
 function collectEffectSites(corpus: QuestCorpus): EffectSite[] {
@@ -2885,7 +2863,9 @@ function validateQuestCorpusSemantics(
       collectConditionLeaves(condition, '').some((leaf) => {
         const inner = leaf.condition;
         if ('questStatus' in inner) return inner.questStatus !== ownerQuestId;
-        if ('badgeAtLeast' in inner || 'completionMark' in inner) return true;
+        if ('badgeAtLeast' in inner || 'badge' in inner || 'completionMark' in inner) {
+          return true;
+        }
         if ('uniqueSlot' in inner) {
           const quest = corpus.quests.get(ownerQuestId);
           return !(
@@ -3000,6 +2980,12 @@ function validateQuestCorpusSemantics(
         });
       }
       if ('badgeAtLeast' in inner) {
+        violations.push({
+          location: leaf.location,
+          message: 'Quest progression reads badge/league progress.',
+        });
+      }
+      if ('badge' in inner) {
         violations.push({
           location: leaf.location,
           message: 'Quest progression reads badge/league progress.',
@@ -3193,7 +3179,13 @@ function validateQuestCorpusSemantics(
         const acquired = acquiredUnique.has(condition.uniqueSlot.speciesId);
         return condition.uniqueSlot.state === 'acquired' ? acquired : !acquired;
       }
-      if ('badgeAtLeast' in condition || 'completionMark' in condition) return false;
+      if (
+        'badgeAtLeast' in condition ||
+        'badge' in condition ||
+        'completionMark' in condition
+      ) {
+        return false;
+      }
       if ('countAtLeast' in condition) {
         const count = condition.countAtLeast;
         let total = 0;

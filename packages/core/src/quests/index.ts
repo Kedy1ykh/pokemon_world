@@ -1,5 +1,7 @@
 export {
+  collectConditionLeaves,
   evaluateQuestCondition,
+  type ConditionLeaf,
   type ConditionFacts,
 } from './condition';
 export {

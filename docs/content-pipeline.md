@@ -845,14 +845,19 @@ chunk index. Loader lookups use the generic
 
 Handler IDs resolve only against the code-owned registry. The production
 registry carries only handlers with a declared scope and allowed writes: the
-slice's world field-service seams (`world.shop`, `world.heal`,
-`world.field-heal`, `world.field-task`) for M1 plus the Diancie trial handlers
+M1 world seams (`world.shop`, `world.heal`, `world.field-heal`,
+`world.field-task`, `world.gym`), the M3 `world.rival` and
+`world.mini-boss` seams, and the Diancie trial handlers
 `mythical.diancie.carbink-dance` and `mythical.diancie.diamond-storm`, each
-declared with the exclusive flag groups it may `choose`. Placeholder handler
-IDs in test fixtures cannot pass production validation; tests inject a
-test-only declaration. Corpus-scale rules (the 94 Legendary/Mythical coverage
-and side density) are parameterized by `QuestCorpusExpectations` and exercised
-locally by test fixtures. The 16
+declared with the exclusive flag groups it may `choose`. A `world.mini-boss`
+interaction binds one NPC cast member to the quest's `miniBoss` declaration;
+the controller starts its class-roster trainer battle while the quest is
+active at the trial beat, and the win records the derived
+`world.miniboss.<castId>.won` flag, which is never authored as an effect.
+Placeholder handler IDs in test fixtures cannot pass production validation;
+tests inject a test-only declaration. Corpus-scale rules (the 94
+Legendary/Mythical coverage and side density) are parameterized by
+`QuestCorpusExpectations` and exercised locally by test fixtures. The 16
 `QST-*` codes and corpus-dependent rules are blocking for the real M1 slice
 content, not only for fixtures.
 
@@ -874,7 +879,11 @@ variant-flag references against the merged content; `weather` uses the
 Runtime advancement and journal projection receive the current zone's derived
 weather without storing it in the save; `countAtLeast.objectives` is scoped to
 the owning quest so one quest can never count another's ready objectives. The
-save shape stays exactly the existing `quests` and `flags` fields.
+save shape stays exactly the existing `quests` and `flags` fields. M3 adds the
+closed `{ "badge": "<badgeId>" }` condition for content that must name one
+earned badge, such as a gym's post-battle dialogue; the save projection
+exposes the earned badge-id set alongside the badge count. Validation treats
+it like `badgeAtLeast` when judging quest-progression gates.
 
 ### Slice quest content and world changes
 

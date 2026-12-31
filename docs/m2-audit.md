@@ -90,7 +90,7 @@ Hearthplain slice:
 |---|---|
 | 93 Legendary/Mythical quest handlers | Absent. `PRODUCTION_QUEST_HANDLER_REGISTRY` carries only the five world-scoped service seams (`world.shop`, `world.heal`, `world.field-heal`, `world.field-task`, `world.gym`) and the two slice Diancie trial handlers. The closed quest vocabulary and fixtures are complete. |
 | Other zones, sub-areas, maps, wild placements, side quests, trainers, gyms | Not authored. The authored map/quest/shop/field-task content is the Hearthplain slice above; `design/slice.json` lists no other roots. |
-| First-hour tutorial prompt content | Not authored in M2; authored by M3-16 in `packages/application/src/tutorial/first-hour.ts` (16 records). `packages/application/src/tutorial/catalog.ts` is the complete closed contract; M2 tests exercise it with a test-only fixture catalog. |
+| First-hour tutorial prompt content | Not authored. `packages/application/src/tutorial/catalog.ts` is the complete closed contract with **no production prompt definitions**; tests exercise it with a test-only fixture catalog. |
 | Completion acknowledgements and credits content | Not authored; the certificate and credits screens read the existing completion marks and credits-seen state. |
 | Full form acquisition routes, quest deliveries, and world placements | Not authored. M2 implements the form rules for all 1,143 records; non-slice form world routes/placements remain M3 content. |
 | Full art/audio/icon corpus | Not pulled. `pnpm assets:coverage` reports 894 final and 2,569 placeholder runtime entries, 371 M2-required forms (772 M3-pending), 312 M2-required starters, and 5,404 M3-pending art slots / 1,544 M3-pending audio slots, with **zero missing M2-required slots**. |

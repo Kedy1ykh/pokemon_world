@@ -11,8 +11,10 @@ PokeAPI cry file, and downloads only the OGG files that are missing from
 The commit is pinned to ``b3a9044bb839b5e3152aaa536c7b463a0fcf0140``. The one
 canonical form without a PokeAPI form id, ``cherrim-sunshine``, intentionally
 reuses the species-default cry ``cherrim`` / ``421.ogg`` (#21); the manifest
-records that modification. Existing files are never overwritten, so the 86
-slice cries stay byte-identical.
+records that modification. Five pinned upstream payloads are MP3 audio under
+``.ogg`` paths; they are transcoded to true Ogg Vorbis with ffmpeg/libvorbis
+and the mapping records ``transcodedFrom: "mp3"``. Existing Ogg files are
+never overwritten, so the 86 slice cries stay byte-identical.
 
 This is an explicit network authoring step and is never loaded by runtime code
 or by the pnpm gate. Pass ``--verify-only`` to check the local pack and mapping
@@ -23,8 +25,8 @@ Run:
     python3 tools/audio/vendor_tpc_cries.py
     python3 tools/audio/vendor_tpc_cries.py --verify-only
 
-Needs Python 3.10+, network access for the first run, and ffprobe on PATH
-(override with --ffprobe).
+Needs Python 3.10+, network access for the first run, and ffmpeg/ffprobe on
+PATH (override with --ffmpeg/--ffprobe).
 """
 
 from __future__ import annotations
@@ -56,6 +58,10 @@ RAW_BASE = (
 SPECIES_DEFAULT_OVERRIDES = {"cherrim-sunshine": "cherrim"}
 
 FFPROBE = os.environ.get("FFPROBE", "/usr/bin/ffprobe")
+FFMPEG = os.environ.get("FFMPEG", "/usr/bin/ffmpeg")
+
+# The pinned upstream tree serves these PokeAPI ids as MP3 under .ogg paths.
+TRANSCODED_UPSTREAM_MP3_IDS = {25, 808, 809, 10123, 10272}
 
 
 def load_crosswalk() -> dict:
@@ -134,8 +140,17 @@ def fetch_one(pokeapi_id: int) -> dict:
                 raise RuntimeError(f"not an Ogg or MP3 file: {url}")
             tmp = path.with_suffix(".ogg.tmp")
             tmp.write_bytes(bytes_)
-            tmp.replace(path)
-            return {"pokeapiId": pokeapi_id, "skipped": False, "bytes": len(bytes_)}
+            if is_mp3(bytes_):
+                transcode_mp3_to_ogg(tmp, path)
+                tmp.unlink(missing_ok=True)
+            else:
+                tmp.replace(path)
+            return {
+                "pokeapiId": pokeapi_id,
+                "skipped": False,
+                "bytes": len(bytes_),
+                "transcoded": is_mp3(bytes_),
+            }
         except Exception as exc:  # retry transient network failures
             last_error = exc
             time.sleep(0.5 * attempt)
@@ -150,18 +165,53 @@ def is_mp3(bytes_: bytes) -> bool:
     """ID3 tag or an MPEG frame-sync header.
 
     A handful of pinned PokeAPI/cries files are MP3 payloads under a .ogg
-    path; they are vendored byte-for-byte and recorded with format "mp3".
+    path; they are transcoded to Ogg Vorbis by ``transcode_mp3_to_ogg``.
     """
     if bytes_[:3] == b"ID3":
         return True
     return len(bytes_) >= 2 and bytes_[0] == 0xFF and (bytes_[1] & 0xE0) == 0xE0
 
 
+def transcode_mp3_to_ogg(src: Path, dst: Path) -> None:
+    """Transcode one local MP3 payload to a true Ogg Vorbis file."""
+    tmp = dst.with_name(dst.name + ".transcode.ogg")
+    cmd = [
+        FFMPEG, "-hide_banner", "-loglevel", "error", "-y", "-i", str(src),
+        "-map_metadata", "-1", "-c:a", "libvorbis", "-q:a", "6",
+        "-fflags", "+bitexact", "-flags:a", "+bitexact", str(tmp),
+    ]
+    result = subprocess.run(
+        cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True
+    )
+    if result.returncode != 0:
+        tmp.unlink(missing_ok=True)
+        raise RuntimeError(f"ffmpeg transcode failed for {src}\n{result.stderr}")
+    if not is_ogg(tmp.read_bytes()[:4]):
+        tmp.unlink(missing_ok=True)
+        raise RuntimeError(f"transcode did not produce Ogg Vorbis: {dst}")
+    tmp.replace(dst)
+
+
+def transcode_existing_mp3(targets: dict) -> list[int]:
+    """Transcode any existing MP3 payload at its .ogg path into true Ogg."""
+    transcoded = []
+    for pokeapi_id in sorted(
+        {target["pokeapiId"] for target in targets.values()}
+    ):
+        path = OUT_CRY_DIR / f"{pokeapi_id}.ogg"
+        if not path.exists():
+            continue
+        with path.open("rb") as handle:
+            head = handle.read(4)
+        if is_mp3(head):
+            transcode_mp3_to_ogg(path, path)
+            transcoded.append(pokeapi_id)
+    return transcoded
+
+
 def format_for_codec(codec: str) -> str:
     if codec == "vorbis":
         return "ogg"
-    if codec in ("mp3", "mp3float"):
-        return "mp3"
     raise RuntimeError(f"unsupported TPC cry codec: {codec}")
 
 
@@ -180,6 +230,11 @@ def mapping_entry(form_key: str, target: dict) -> dict:
         "sampleRate": info["sample_rate"],
         "channels": info["channels"],
         "sha256": sha256_file(path),
+        **(
+            {"transcodedFrom": "mp3"}
+            if target["pokeapiId"] in TRANSCODED_UPSTREAM_MP3_IDS
+            else {}
+        ),
         **({"sharedSpeciesDefault": True} if target["sharedSpeciesDefault"] else {}),
     }
 
@@ -219,8 +274,13 @@ def verify(targets: dict) -> int:
         info = ffprobe_audio(path)
         if round(info["duration"], 3) != entry["durationSeconds"]:
             errors.append(f"duration mismatch for {form_key}")
-        if format_for_codec(info["codec"]) != entry["format"]:
+        if info["codec"] != "vorbis" or entry["format"] != "ogg":
             errors.append(f"format mismatch for {form_key}: {info['codec']}")
+        if target["pokeapiId"] in TRANSCODED_UPSTREAM_MP3_IDS:
+            if entry.get("transcodedFrom") != "mp3":
+                errors.append(f"missing transcodedFrom note for {form_key}")
+        elif entry.get("transcodedFrom") is not None:
+            errors.append(f"unexpected transcodedFrom note for {form_key}")
         if sha256_file(path) != entry["sha256"]:
             errors.append(f"digest mismatch for {form_key}")
         if entry["file"] != target["file"]:
@@ -280,6 +340,12 @@ def main(argv=None) -> int:
         for failure in failures:
             print(failure, file=sys.stderr)
         return 1
+    transcoded = transcode_existing_mp3(targets)
+    if transcoded:
+        print(
+            f"transcoded {len(transcoded)} upstream MP3 payloads to Ogg Vorbis",
+            flush=True,
+        )
     mapping = write_mapping(targets)
     print(
         f"wrote {len(mapping['entries'])} mapping entries "

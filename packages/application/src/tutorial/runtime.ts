@@ -57,7 +57,13 @@ function derivedTriggers(
 ): readonly TutorialTrigger[] {
   const triggers: TutorialTrigger[] = [];
   const freeControl = selectOverworldFreeControl(state);
-  if (freeControl) triggers.push({ moment: 'first-control' });
+  if (freeControl && state.world !== null) {
+    triggers.push({
+      moment: 'first-control',
+      zone: state.world.zoneId,
+      subAreaId: state.world.subAreaId,
+    });
+  }
   // The pause-hub family also queues an event trigger when a save succeeds,
   // covering the first autosave before the player opens the pause hub.
   if (state.screen === 'pause') {
@@ -114,6 +120,13 @@ function matchesTrigger(
   if (
     wanted.fieldTaskStepId !== undefined &&
     wanted.fieldTaskStepId !== active.fieldTaskStepId
+  ) {
+    return false;
+  }
+  if (wanted.zone !== undefined && wanted.zone !== active.zone) return false;
+  if (
+    wanted.subAreaId !== undefined &&
+    wanted.subAreaId !== active.subAreaId
   ) {
     return false;
   }

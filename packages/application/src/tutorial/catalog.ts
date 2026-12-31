@@ -38,6 +38,9 @@ export interface TutorialTrigger {
   readonly fieldTaskStage?: TutorialFieldTaskStage;
   readonly fieldTaskId?: string;
   readonly fieldTaskStepId?: string;
+  /** Optional location scope; omitted keys are wildcards. */
+  readonly zone?: string;
+  readonly subAreaId?: string;
 }
 
 export interface TutorialPrompt {

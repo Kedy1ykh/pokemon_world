@@ -14917,9 +14917,9 @@
       "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/809.ogg",
       "modifications": [
-        "vendored as-is from PokeAPI/cries; the pinned upstream cries/pokemon/latest/809.ogg payload is MP3 despite the .ogg path"
+        "the pinned upstream cries/pokemon/latest/809.ogg payload is MP3; transcoded to Ogg Vorbis with ffmpeg/libvorbis"
       ],
-      "format": "mp3",
+      "format": "ogg",
       "file": "audio/cries/809.ogg",
       "fallback": [
         "cry-fallback:melmetal",
@@ -14994,9 +14994,9 @@
       "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/808.ogg",
       "modifications": [
-        "vendored as-is from PokeAPI/cries; the pinned upstream cries/pokemon/latest/808.ogg payload is MP3 despite the .ogg path"
+        "the pinned upstream cries/pokemon/latest/808.ogg payload is MP3; transcoded to Ogg Vorbis with ffmpeg/libvorbis"
       ],
-      "format": "mp3",
+      "format": "ogg",
       "file": "audio/cries/808.ogg",
       "fallback": [
         "cry-fallback:meltan",
@@ -17221,9 +17221,9 @@
       "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/10123.ogg",
       "modifications": [
-        "vendored as-is from PokeAPI/cries; the pinned upstream cries/pokemon/latest/10123.ogg payload is MP3 despite the .ogg path"
+        "the pinned upstream cries/pokemon/latest/10123.ogg payload is MP3; transcoded to Ogg Vorbis with ffmpeg/libvorbis"
       ],
-      "format": "mp3",
+      "format": "ogg",
       "file": "audio/cries/10123.ogg",
       "fallback": [
         "cry-fallback:oricorio-pom-pom",
@@ -18248,9 +18248,9 @@
       "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/25.ogg",
       "modifications": [
-        "vendored as-is from PokeAPI/cries; the pinned upstream cries/pokemon/latest/25.ogg payload is MP3 despite the .ogg path"
+        "the pinned upstream cries/pokemon/latest/25.ogg payload is MP3; transcoded to Ogg Vorbis with ffmpeg/libvorbis"
       ],
-      "format": "mp3",
+      "format": "ogg",
       "file": "audio/cries/25.ogg",
       "fallback": [
         "cry-fallback:pikachu",
@@ -26125,9 +26125,9 @@
       "copyright": "All audio contents © The Pokémon Company; repository distributed under CC0 1.0 Universal",
       "url": "https://raw.githubusercontent.com/PokeAPI/cries/b3a9044bb839b5e3152aaa536c7b463a0fcf0140/cries/pokemon/latest/10272.ogg",
       "modifications": [
-        "vendored as-is from PokeAPI/cries; the pinned upstream cries/pokemon/latest/10272.ogg payload is MP3 despite the .ogg path"
+        "the pinned upstream cries/pokemon/latest/10272.ogg payload is MP3; transcoded to Ogg Vorbis with ffmpeg/libvorbis"
       ],
-      "format": "mp3",
+      "format": "ogg",
       "file": "audio/cries/10272.ogg",
       "fallback": [
         "cry-fallback:ursaluna-bloodmoon",

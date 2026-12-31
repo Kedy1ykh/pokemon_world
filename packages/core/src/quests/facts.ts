@@ -154,6 +154,7 @@ export function conditionFactsFromSave(
     owned,
     fieldAbilities: new Set(snapshot.world.fieldAbilities),
     badges: snapshot.progress.badges.length,
+    earnedBadges: new Set(snapshot.progress.badges),
     completionMarks: new Set(snapshot.completion.marks),
     ...(location === null
       ? {}
