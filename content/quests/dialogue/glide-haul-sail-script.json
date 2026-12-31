@@ -1,0 +1,13 @@
+{
+  "id": "glide-haul-sail-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Canopy Sail billows full, its mast singing with the wind."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "bracken-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "bracken"
+  },
+  "event": "interact",
+  "scriptId": "bracken-talk-script"
+}

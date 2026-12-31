@@ -1,0 +1,18 @@
+{
+  "id": "haunted-grove-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "haunted-grove-waypoint",
+    "site": {
+      "zoneId": "glimmerwood",
+      "subAreaId": "haunted-grove"
+    }
+  },
+  "event": "enter",
+  "scriptId": "haunted-grove-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "haunted-grove-waypoint"
+    }
+  ]
+}

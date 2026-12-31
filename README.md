@@ -27,25 +27,32 @@ the full 312-species pool), 41 slice items, and 231 slice-reachable handlers
 (122 move / 68 ability / 41 item), all declared `M1` and implemented.
 
 The first-build audio pack (#86), the slice art pack (#85), the M2 art pack
-(#125), the M3 zone environment pack (#159), and the M3 human sprite pack
-(#160), and the M3 audio catalogue (#163) are complete and wired into the
-runtime. The authored manifest has 1063 final entries and four
-placeholders: the `overworld:trumbeak` PMD gap (no PMD sheet exists) and the
-three `placeholder:` terminals. At load time the pipeline also derives labeled
-placeholders for all nine per-form slots of the 285 starters outside the
-slice asset scope (2,565 entries), so the full 312-starter pool has no missing
-references and the runtime `assets` family holds 3,632
-entries. The M2 pack adds the seven remaining #29 battle backdrops (eight total
+(#125), the M3 zone environment pack (#159), the M3 human sprite pack (#160),
+the M3-07 follower and item-icon corpus (#162), and the M3 audio catalogue
+(#163) are complete and wired into the runtime. The authored manifest has
+2673 final entries and 51 placeholders: the 48 documented overworld fallbacks
+(the 47 PMD SpriteCollab species gaps, including Trumbeak, plus
+`gimmighoul-roaming`) and the three `placeholder:` terminals. At load time the
+pipeline also derives labeled placeholders for the eight still-unauthored
+per-form slots of the 285 starters outside the slice asset scope (2,280
+entries), so the full 312-starter pool has no missing references and the
+runtime `assets` family holds 5,004 entries. The M2 pack adds the seven
+remaining #29 battle backdrops (eight total
 with the shared grassland backdrop) and 27 T0 screen backdrops for the full
 interface; the M3 pack adds the 13 zone environment sets (tileset, props and
 buildings for Glimmerwood, Mirewood Basin and the 11 wave-2 zones, covering
 their accepted sub-areas and service interiors) and 86 human sprites for the
 30 supporting cast, 13 battle-cast characters, 12 ordinary trainer classes and
-core cast (including the Wren and field-lead trainer sprites). The M3 audio
-catalogue adds the 19 remaining loops (13 zone field cues, 3 battle cues,
-Harborline, the shared facility, and credits), the single completion fanfare,
-and the pinned 24-cue SFX set (40 SFX total); the victory/acquisition stingers
-are not re-authored, and the full cry corpus remains #164 scope. Every entry records provenance
+core cast (including the Wren and field-lead trainer sprites). M3-07 adds the
+full follower overworld corpus (893 new PMD Idle sheets, 117 admitted-alternate
+base-species aliases, and the 47 documented placeholders) and 600 per-item item
+icons (298 PokeAPI sprites, 23 reused AI-generated balls, and 279 original
+AI-generated T0 icons); the legacy `ui:item-icons` sheet remains for the M2
+pin. The M3 audio catalogue adds the 19 remaining loops (13 zone field cues,
+3 battle cues, Harborline, the shared facility, and credits), the single
+completion fanfare, and the pinned 24-cue SFX set (40 SFX total); the
+victory/acquisition stingers are not re-authored, and the full cry corpus
+remains #164 scope. Every entry records provenance
 and AI disclosure. The final pack
 includes AI-generated T0 art, music, stingers, signature SFX and 86 synthesized
 cry fallbacks; T1 battle sprites with animated/back/shiny variants; TPC cries;

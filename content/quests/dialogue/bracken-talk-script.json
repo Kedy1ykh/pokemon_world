@@ -1,0 +1,72 @@
+{
+  "id": "bracken-talk-script",
+  "variants": [
+    {
+      "id": "request",
+      "condition": {
+        "all": [
+          {
+            "flag": "world.glide.sail-lines"
+          },
+          {
+            "not": {
+              "flag": "world.glide.haul"
+            }
+          }
+        ]
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "bracken",
+          "text": "The sail-lines are free of their tangle.\nNow haul the Canopy Sail full when the wind turns."
+        }
+      ]
+    },
+    {
+      "id": "mystery",
+      "condition": {
+        "all": [
+          {
+            "flag": "world.glide.haul"
+          },
+          {
+            "not": {
+              "flag": "world.glide.complete"
+            }
+          }
+        ]
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "bracken",
+          "text": "The sail is taking the wind.\nRide the first updraft when you are ready."
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "condition": {
+        "flag": "world.glide.complete"
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "bracken",
+          "text": "You rode the first updraft.\nThe forest's quiet sounds different from up there, doesn't it?"
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "bracken",
+          "text": "The hanging gardens are quiet today.\nA good keeper learns when the forest's quiet changes."
+        }
+      ]
+    }
+  ]
+}

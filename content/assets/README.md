@@ -10,18 +10,19 @@ every entry names a local file under `files/`.
 content/assets/
   manifest/
     scope.json   # slice coverage roots (zones, extra form keys, evolutions)
-    forms.json   # battle/dex/overworld + T1 battle variant slots
+    forms.json   # battle/dex/overworld + T1 battle variant slots (full follower corpus)
     art.json     # T0 player/NPC sprite slots + the placeholder terminal
-    ui.json      # T0 UI chrome, 27 screen backdrops, clean components, badges, balls, icons
+    ui.json      # T0 UI chrome, 27 screen backdrops, clean components, badges, balls, sheet + 600 per-item icons
     env.json     # T0 environment (Hearthplain + 13 zone sets), props, buildings and the 8 battle backdrops
     font.json    # the one OFL font slot
     audio.json   # M1/M2 + M3 music, stingers, SFX, ambience + placeholders
     cries.json   # TPC cries and synthesized fallback slots
   files/         # vendored local files, paths referenced by entries
     art/pokeapi/ # T1 battle/dex default sprites (86 files, shared)
+    art/pokeapi/items/ # 298 T1 PokeAPI item sprites
     art/pokeapi/animated|back|shiny|back-shiny/ # T1 battle variants
-    art/t0/      # AI-generated T0 UI, environment and sprite art
-    art/pmd/     # T2 PMD SpriteCollab Idle overworld sheets (85 files)
+    art/t0/      # AI-generated T0 UI, environment, sprite and icon art (incl. 279 item icons)
+    art/pmd/     # T2 PMD SpriteCollab Idle overworld sheets (978 species files)
     audio/cries/ # T1 TPC cries (86 files)
     audio/cry-fallback/ # synthesized fallback cries (86 files)
     audio/music|stingers|sfx/ # AI-generated first-build audio
@@ -32,16 +33,23 @@ content/assets/
   licenses/      # pack-level license texts and source record
 ```
 
-The authored pack has 1063 final entries and four placeholders: the
-`overworld:trumbeak` gap (PMD SpriteCollab has no sheet for it) and the three
-`placeholder:` terminals. The final pack includes the AI-generated T0 art,
-music, stingers, signature SFX and 86 synthesized cry fallbacks; T1
-battle/dex sprites and battle variants; 85 T2 PMD overworld sheets; TPC cries;
-two CC0 ambience beds; and the OFL font. At load time the pipeline additionally
-derives labeled placeholders for the 285 starter forms outside the slice asset
-scope, filling all nine per-form slots from the fixed 312-species starter pool
-wherever the authored manifest has no entry (2,565 derived entries; 3,632
-runtime entries in total). The T1/T2/CC0/OFL files are vendored from the pinned
+The authored pack has 2673 final entries and 51 placeholders: the 48
+documented overworld fallbacks (the 47 PMD SpriteCollab species gaps, including
+Trumbeak, plus `gimmighoul-roaming`) and the three `placeholder:` terminals.
+The final pack includes the AI-generated T0 art (including 279 original
+per-item icons), music, stingers, signature SFX and 86 synthesized cry
+fallbacks; T1 battle/dex sprites, 298 T1 item sprites and battle variants; 978
+T2 PMD overworld species sheets plus 117 admitted-alternate base-species
+aliases; TPC cries; two CC0 ambience beds; and the OFL font. At load time the
+pipeline additionally derives labeled placeholders for the eight remaining
+per-form slots of the 285 starter forms outside the slice asset scope, filling
+them from the fixed 312-species starter pool wherever the authored manifest
+has no entry (2,280 derived entries; 5,004 runtime entries in total). The
+600 per-item item icons are `ui:item-icon-<itemId>` entries: 298 PokeAPI T1
+sprites, 23 balls reusing the existing T0 ball files, and 279 original
+AI-generated T0 icons (277 TMs plus `old-stick` and `oricorio-nectar`). The
+legacy `ui:item-icons` sheet remains in the manifest for the M2 pin and as the
+runtime compatibility fallback. The T1/T2/CC0/OFL files are vendored from the pinned
 web sources recorded in
 [`licenses/README.md`](licenses/README.md); they are accepted under the #10
 tiers, not legal clearance. The AI-generated originals are disclosed there

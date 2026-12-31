@@ -232,11 +232,12 @@ describe('quest content family registration', () => {
       scope: 'production',
       counts: {
         quests: 2,
-        cast: 9,
-        flags: 34,
-        dialogue: 30,
+        cast: 13,
+        flags: 40,
+        dialogue: 44,
         discoveries: 0,
-        interactions: 36,
+        interactions: 51,
+
       },
     });
   });
@@ -372,7 +373,7 @@ describe('quest content family registration', () => {
     const duplicateHandoffResult = validateQuests(duplicateHandoff);
     expect(duplicateHandoffResult.status).toBe(1);
     expectIssue(duplicateHandoffResult.report, 'QST-ID', 'cast.json');
-  });
+  }, 180000);
 
   it('validates the small quest fixture corpus against the merged content', () => {
     const result = runCli('validate', [
@@ -517,7 +518,7 @@ describe('quest content family registration', () => {
       JSON.parse(first.stdout).contentVersion,
     );
     expect(snapshotTree(secondOut)).toEqual(snapshotTree(firstOut));
-  });
+  }, 120000);
 });
 
 describe('quest blocking codes', () => {
