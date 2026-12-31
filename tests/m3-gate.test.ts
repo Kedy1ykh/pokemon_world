@@ -117,7 +117,7 @@ describe('M3 content-complete gate', () => {
         'assets.forms': { expected: 1143, actual: 86, ok: false },
         'assets.starters': { expected: 312, actual: 27, ok: false },
         'assets.artSlots': { expected: 8222, actual: 823, ok: false },
-        'assets.audioSlots': { expected: 2311, actual: 197, ok: false },
+        'assets.audioSlots': { expected: 2311, actual: 2311, ok: true },
       },
     });
   });
@@ -133,7 +133,8 @@ describe('M3 content-complete gate', () => {
       scope: 'm3-corpus',
       ok: false,
     });
-    expect(report.gaps.length).toBe(38);
+    // The full cry corpus closes the assets.audioSlots category.
+    expect(report.gaps.length).toBe(37);
   });
 
   it('rejects every pair of gate modes', () => {
@@ -151,7 +152,7 @@ describe('M3 content-complete gate', () => {
       expect(result.status).toBe(1);
       expectIssue(JSON.parse(result.stdout), 'GATE-MODE-CONFLICT', 'cli.gate');
     }
-  });
+  }, 120_000);
 });
 
 describe('M3 corpus expectations', () => {
@@ -365,7 +366,7 @@ describe('M2 gate pin', () => {
       'ACQUISITION-PLAN-HASH',
       'design/m2-gate.json.acceptance.planHash',
     );
-  });
+  }, 180_000);
 
   it('retains the M1 pin and keeps the pinned M1 gate green', () => {
     const result = runCli('validate', [

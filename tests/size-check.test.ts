@@ -217,14 +217,14 @@ describe('deterministic size checks', () => {
           id: 'boot',
           dependencies: [],
           records: {
-            // Two fallback-format logical entries share one vendored file; the
+            // Two first-build logical entries share one vendored file; the
             // package size must count the file once, not once per entry.
             'music:field-hearthplain': audioRecord(
               'music:field-hearthplain',
               'audio/field.ogg',
             ),
-            'music:field-hearthplain-mp3': audioRecord(
-              'music:field-hearthplain-mp3',
+            'music:title': audioRecord(
+              'music:title',
               'audio/field.ogg',
             ),
             'env:hearthplain-backdrop': {
@@ -246,6 +246,11 @@ describe('deterministic size checks', () => {
     expect(report.checks).toContainEqual({
       id: 'first-build-audio',
       budgetBytes: AUDIO_BUDGET_BYTES,
+      actualBytes: 4096,
+      files: 1,
+    });
+    expect(report.checks).toContainEqual({
+      id: 'full-corpus-audio',
       actualBytes: 4096,
       files: 1,
     });
@@ -284,6 +289,70 @@ describe('deterministic size checks', () => {
         location: 'assets/audio/field.ogg',
       }),
     );
+  });
+
+  it('reports the full cry corpus without charging it to first-build audio', () => {
+    const contentDir = makeTempDir();
+    const distDir = makeTempDir();
+    writeFileSync(path.join(distDir, 'index.html'), '<!doctype html>', 'utf8');
+    mkdirSync(path.join(contentDir, 'assets', 'audio'), { recursive: true });
+    writeFileSync(
+      path.join(contentDir, 'assets', 'audio', 'slice.ogg'),
+      randomBytes(4096),
+    );
+    writeFileSync(
+      path.join(contentDir, 'assets', 'audio', 'full.ogg'),
+      randomBytes(AUDIO_BUDGET_BYTES + 1),
+    );
+    const audioRecord = (id: string, file: string) => ({
+      id,
+      file,
+      audio: {
+        durationSeconds: 0.6,
+        loop: false,
+        loopStartSeconds: 0,
+        loopEndSeconds: 0.6,
+      },
+    });
+    writeContentBundle(
+      contentDir,
+      [
+        {
+          id: 'boot',
+          dependencies: [],
+          records: {
+            'battle:pidgey': { id: 'battle:pidgey', file: 'art/background.png' },
+            // A slice form's cries stay in the first-build package.
+            'cry:pidgey': audioRecord('cry:pidgey', 'audio/slice.ogg'),
+            'music:title': audioRecord('music:title', 'audio/slice.ogg'),
+            // Non-slice forms are full-corpus audio and have no cap here.
+            'cry:bulbasaur': audioRecord(
+              'cry:bulbasaur',
+              'audio/full.ogg',
+            ),
+          },
+        },
+      ],
+      'assets',
+    );
+
+    const report = runSizeCheck({ distDir, contentDir });
+    expect(report.ok).toBe(true);
+    expect(report.issues).toEqual([]);
+    expect(report.checks).toContainEqual({
+      id: 'first-build-audio',
+      budgetBytes: AUDIO_BUDGET_BYTES,
+      actualBytes: 4096,
+      files: 1,
+    });
+    const full = report.checks.find(
+      (check) => check.id === 'full-corpus-audio',
+    );
+    expect(full).toEqual({
+      id: 'full-corpus-audio',
+      actualBytes: AUDIO_BUDGET_BYTES + 1 + 4096,
+      files: 2,
+    });
   });
 
   it('gives each runtime map chunk its own gzip budget', () => {

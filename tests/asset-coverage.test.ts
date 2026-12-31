@@ -52,11 +52,11 @@ describe('asset coverage report', () => {
           total: 2311,
           m2Required: 767,
           m3Pending: 1544,
-          present: 197,
-          placeholder: 570,
-          missing: 1544,
+          present: 2311,
+          placeholder: 0,
+          missing: 0,
         },
-        entries: { total: 3588, final: 1019, placeholder: 2569 },
+        entries: { total: 5132, final: 3133, placeholder: 1999 },
       },
     });
     expect(Object.keys(report.forms)).toHaveLength(1143);
@@ -110,11 +110,11 @@ describe('asset coverage report', () => {
     expect(report.audioSlots['cry:pidgey']).toEqual(['m2-required', 'present']);
     expect(report.audioSlots['cry:bulbasaur']).toEqual([
       'm2-required',
-      'placeholder',
+      'present',
     ]);
     expect(report.audioSlots['cry-fallback:bulbasaur']).toEqual([
       'm2-required',
-      'placeholder',
+      'present',
     ]);
     expect(report.artSlots['overworld:trumbeak']).toEqual([
       'm2-required',
@@ -127,12 +127,10 @@ describe('asset coverage report', () => {
 
     expect(report.gaps.missingM2Required).toEqual([]);
     expect(report.gaps.fallbackProblems).toEqual([]);
-    expect(report.gaps.placeholders).toHaveLength(2569);
+    expect(report.gaps.placeholders).toHaveLength(1999);
     expect(report.gaps.placeholders).toEqual(
       expect.arrayContaining([
         'battle:bulbasaur',
-        'cry:bulbasaur',
-        'cry-fallback:bulbasaur',
         'overworld:trumbeak',
         'placeholder:art',
         'placeholder:audio-loop',
@@ -142,11 +140,11 @@ describe('asset coverage report', () => {
     // Final slice slots are never replaced by derived placeholders.
     expect(report.gaps.placeholders).not.toContain('battle:pidgey');
     expect(report.gaps.placeholders).not.toContain('cry-fallback:pidgey');
-    expect(report.gaps.missingM3Pending).toHaveLength(6948);
+    expect(report.gaps.missingM3Pending).toHaveLength(5404);
     expect(report.gaps.missingM3Pending).not.toContain('battle:bulbasaur');
     expect(report.gaps.missingM3Pending).not.toContain('cry-fallback:bulbasaur');
     expect(report.gaps.missingM3Pending).toContain('battle:venusaur');
-    expect(report.gaps.missingM3Pending).toContain('cry-fallback:venusaur');
+    expect(report.gaps.missingM3Pending).not.toContain('cry-fallback:venusaur');
   });
 });
 

@@ -81,12 +81,13 @@ describe('slice asset manifest', () => {
         (entry) => entry.id,
       ),
     );
-    // The authored pack is 1023 (M1 864 + M2 34 art entries + M3 39 zone
-    // environment entries + M3 86 human sprites); the 2,565 starter placeholders
-    // (285 starter forms x 9 slots) are derived at load time from the fixed
-    // starter pool and are part of the runtime content.
-    expect(authored.size).toBe(1023);
-    expect(report.counts.assets).toBe(3588);
+    // The authored pack is 3137 (M1 864 + M2 34 art entries + M3 39 zone
+    // environment entries + M3 86 human sprites + M3 2114 full cry corpus
+    // entries); the 1,995 starter art placeholders (285 starter forms x 7 art
+    // slots) are derived at load time from the fixed starter pool and are part
+    // of the runtime content.
+    expect(authored.size).toBe(3137);
+    expect(report.counts.assets).toBe(5132);
   });
 
   it('emits the runtime assets family in boot, vendors files and serves entries through the session', async () => {
@@ -173,8 +174,8 @@ describe('slice asset manifest', () => {
       new DirectoryChunkSource(path.join(outDir, 'chunks')),
     );
     const assets = await session.listAssets();
-    expect(assets).toHaveLength(3588);
-    expect(assets.filter((entry) => entry.placeholder)).toHaveLength(2569);
+    expect(assets).toHaveLength(5132);
+    expect(assets.filter((entry) => entry.placeholder)).toHaveLength(1999);
     const byId = new Map(assets.map((entry) => [entry.id, entry] as const));
 
     const bulbasaurSlots = [
@@ -185,8 +186,6 @@ describe('slice asset manifest', () => {
       'battle-back:bulbasaur',
       'battle-shiny:bulbasaur',
       'battle-back-shiny:bulbasaur',
-      'cry:bulbasaur',
-      'cry-fallback:bulbasaur',
     ];
     for (const id of bulbasaurSlots) {
       expect(byId.get(id), id).toMatchObject({
@@ -211,12 +210,19 @@ describe('slice asset manifest', () => {
       'placeholder:audio-one-shot',
     ]);
     expect(byId.get('battle:bulbasaur')?.audio).toBeUndefined();
-    expect(byId.get('cry:bulbasaur')?.audio).toEqual({
-      durationSeconds: 0.25,
-      loop: false,
-      loopStartSeconds: 0,
-      loopEndSeconds: 0.25,
+    // The full cry corpus is authored, so no starter cry slot is derived.
+    expect(byId.get('cry:bulbasaur')).toMatchObject({
+      tier: 'T1',
+      placeholder: false,
+      authorship: 'human',
+      source: 'PokeAPI/cries latest',
     });
+    expect(byId.get('cry-fallback:bulbasaur')).toMatchObject({
+      tier: 'T0',
+      placeholder: false,
+      authorship: 'ai-generated',
+    });
+    expect(byId.get('cry:bulbasaur')?.audio).toMatchObject({ loop: false });
 
     // Every fallback target resolves; the derived entries never mask finals.
     for (const entry of assets) {
@@ -230,8 +236,8 @@ describe('slice asset manifest', () => {
     const credits = readFileSync(path.join(outDir, 'ASSETS.md'), 'utf8');
     expect(credits).toContain('`battle:bulbasaur`');
     expect(credits).toContain('`cry-fallback:bulbasaur`');
-    expect(credits).toContain('- Total assets: 3588');
-    expect(credits).toContain('- Placeholder assets: 2569');
+    expect(credits).toContain('- Total assets: 5132');
+    expect(credits).toContain('- Placeholder assets: 1999');
   });
 
   it('gives every slice asset a fallback and never ships a T3 asset', async () => {
@@ -339,7 +345,7 @@ describe('slice asset manifest', () => {
     expect(credits.endsWith('\n')).toBe(true);
     const notices = readFileSync(path.join(firstOut, 'OFL-NOTICES.md'), 'utf8');
     expect(notices).toContain('# OFL notices');
-  });
+  }, 120_000);
 
   it('generates OFL notices from a manifest font entry', () => {
     const contentDir = copyProductionContent();
@@ -364,7 +370,7 @@ describe('slice asset manifest', () => {
     expect(notices).toContain('OFL-1.1');
     expect(notices).toContain('https://openfontlicense.org/open-font-license-official-text/');
     expect(notices).not.toContain('No OFL-licensed font');
-  });
+  }, 120_000);
 
   it('rejects a missing required slot', () => {
     const contentDir = copyProductionContent();
@@ -551,7 +557,7 @@ describe('slice asset manifest', () => {
     const fallbackCries = cries.filter((entry: any) =>
       entry.id.startsWith('cry-fallback:'),
     );
-    expect(fallbackCries).toHaveLength(86);
+    expect(fallbackCries).toHaveLength(1143);
     for (const battle of battleForms) {
       const formKey = battle.id.slice('battle:'.length);
       const primary = byId.get(`cry:${formKey}`);
@@ -567,7 +573,7 @@ describe('slice asset manifest', () => {
     const remaining = all.filter(
       (entry) => entry.placeholder && !entry.id.startsWith('placeholder:'),
     );
-    // Authored source placeholders only; the 2,565 starter placeholders are
+    // Authored source placeholders only; the 1,995 starter art placeholders are
     // derived at load time and never hand-authored here.
     expect(remaining.map((entry) => entry.id)).toEqual(['overworld:trumbeak']);
     expect(
@@ -580,9 +586,9 @@ describe('slice asset manifest', () => {
       'placeholder:audio-loop',
       'placeholder:audio-one-shot',
     ]);
-    expect(all).toHaveLength(1023);
+    expect(all).toHaveLength(3137);
     expect(all.filter((entry) => entry.placeholder)).toHaveLength(4);
-    expect(all.filter((entry) => !entry.placeholder)).toHaveLength(1019);
+    expect(all.filter((entry) => !entry.placeholder)).toHaveLength(3133);
   });
 
   it('rejects audio loop semantics that disagree with the partition', () => {

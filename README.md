@@ -27,13 +27,14 @@ the full 312-species pool), 41 slice items, and 231 slice-reachable handlers
 (122 move / 68 ability / 41 item), all declared `M1` and implemented.
 
 The first-build audio pack (#86), the slice art pack (#85), the M2 art pack
-(#125), the M3 zone environment pack (#159), and the M3 human sprite pack
-(#160) are complete and wired into the runtime. The authored manifest has 1019 final entries and four
+(#125), the M3 zone environment pack (#159), the M3 human sprite pack
+(#160), and the M3 full cry corpus (#164) are complete and wired into the
+runtime. The authored manifest has 3133 final entries and four
 placeholders: the `overworld:trumbeak` PMD gap (no PMD sheet exists) and the
 three `placeholder:` terminals. At load time the pipeline also derives labeled
-placeholders for all nine per-form slots of the 285 starters outside the
-slice asset scope (2,565 entries), so the full 312-starter pool has no missing
-references and the runtime `assets` family holds 3,588
+placeholders for the seven art slots of the 285 starters outside the slice
+asset scope (1,995 entries), so the full 312-starter pool has no missing
+references and the runtime `assets` family holds 5,132
 entries. The M2 pack adds the seven remaining #29 battle backdrops (eight total
 with the shared grassland backdrop) and 27 T0 screen backdrops for the full
 interface; the M3 pack adds the 13 zone environment sets (tileset, props and
@@ -42,13 +43,16 @@ their accepted sub-areas and service interiors) and 86 human sprites for the
 30 supporting cast, 13 battle-cast characters, 12 ordinary trainer classes and
 core cast (including the Wren and field-lead trainer sprites). Every entry records provenance
 and AI disclosure. The final pack
-includes AI-generated T0 art, music, stingers, signature SFX and 86 synthesized
-cry fallbacks; T1 battle sprites with animated/back/shiny variants; TPC cries;
-two CC0 ambience beds; and the OFL font. AI authorship is disclosed in the
+includes AI-generated T0 art, music, stingers, signature SFX and 1,143
+synthesized cry fallbacks; T1 battle sprites with animated/back/shiny variants;
+TPC primary cries for all 1,143 canonical forms from 1,142 unique vendored
+files; two CC0 ambience beds; and the OFL font. AI authorship is disclosed in the
 manifest and generated credits (see
 [`content/assets/licenses/README.md`](content/assets/licenses/README.md)).
 The first-build audio technical verification record is
 [`docs/audio-verification.md`](docs/audio-verification.md).
+The M3 full cry corpus verification record is
+[`docs/m3-cry-corpus-verification.md`](docs/m3-cry-corpus-verification.md).
 The M2 gate, the production Chromium smoke, the headless acceptance pilot, and
 the Chromium + Firefox offline browser pilot are green on the slice content.
 The runtime
@@ -97,7 +101,9 @@ gates are complete.
   fallback chains, generated credits, and whole-corpus coverage; the
   first-build audio playback contract remains (five loops, victory and
   acquisition stingers, 16 signature one-shots, two ambience beds, and cries
-  with fallback).
+  with fallback). The full cry corpus is delivered: every canonical form has a
+  final TPC primary slot where PokeAPI/cries supplies the file and a synthesized
+  fallback, with `cherrim-sunshine` sharing the species-default `421.ogg`.
 - **Out of M2.** The other zones and quests, Wren's rival battles, the main
   quest, the 93 Legendary/Mythical quest handlers, the first-hour tutorial
   prompt content, completion/credits content, the full 1,025-species /
@@ -153,7 +159,7 @@ requires the matching Playwright Chromium browser before the smoke runs.
 | `pnpm build:acceptance` | Builds the acceptance web shell into `apps/web/dist-acceptance`: the same app plus the acceptance bridge, deterministic session streams, and fault-injecting save port. Never used for release artifacts. |
 | `pnpm build:static` | Assembles the downloadable static build at `.generated/static`: the production shell plus `.generated/content` under `content/`. The output is deterministic and servable by any static file server without the dev or preview server. |
 | `pnpm static:serve` | Serves `.generated/static` on `http://127.0.0.1:4174/` with a plain Node static server, for manual offline verification. |
-| `pnpm size:check` | Deterministic budgets: app shell ≤ 600 KB gzip (614,400 bytes), boot content ≤ 1 MB gzip, each runtime map chunk ≤ 1 MB gzip, first-build audio ≤ 20 MB raw, and the Phaser no-physics guard (`SIZE-PHASER-PHYSICS`). |
+| `pnpm size:check` | Deterministic budgets: app shell ≤ 600 KB gzip (614,400 bytes), boot content ≤ 1 MB gzip, each runtime map chunk ≤ 1 MB gzip, first-build audio ≤ 20 MB raw, and the Phaser no-physics guard (`SIZE-PHASER-PHYSICS`). The first-build audio check covers the pinned M2 required-audio slots (the #86 first-build cues) and the 86 slice forms' TPC/fallback cries; the full cry corpus is reported separately as `full-corpus-audio` without a cap (the full offline-media ceiling remains M4). |
 | `pnpm acceptance:scan` | Release-build assertion: scans the production shell and static build for acceptance bridge/fault-injection markers and fails if any are present. `pnpm build` runs it automatically. |
 | `pnpm acceptance:verify` | Scans `apps/web/dist-acceptance` and fails unless the acceptance bridge is present. |
 | `pnpm smoke:slice` | Production-build Chromium slice journey. It needs a prior production build and starts/cleans up its own local preview server, using the real app, IndexedDB, and content. CI installs bundled Chromium in setup; on a machine without it, the journey falls back to system Chrome (`PW_CHANNEL=chrome`). See [apps/web/e2e/README.md](apps/web/e2e/README.md). |

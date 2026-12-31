@@ -48,6 +48,48 @@ export interface SizeCheckOptions {
   contentDir?: string;
 }
 
+const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+/**
+ * The first-build audio package is pinned by the checked-in M2 gate. Its
+ * required audio slots are the M1 first-build cues; M3 loops, SFX and the
+ * full cry corpus are reported separately and do not consume this budget.
+ */
+function loadFirstBuildAudioSlotIds(): Set<string> {
+  const pinPath = path.join(
+    REPO_ROOT,
+    'content/pokemon/design/m2-gate.json',
+  );
+  const pin = JSON.parse(readFileSync(pinPath, 'utf8')) as {
+    assetScope?: { requiredAudioSlots?: unknown };
+  };
+  const slots = pin.assetScope?.requiredAudioSlots;
+  if (!Array.isArray(slots) || !slots.every((slot) => typeof slot === 'string')) {
+    throw new Error('m2-gate.json is missing assetScope.requiredAudioSlots');
+  }
+  return new Set(slots);
+}
+
+/**
+ * A cry slot belongs to the first-build package when its form is one of the
+ * 86 slice forms (the forms with a `battle:` asset). The rest of the 1,143
+ * form-keyed corpus is M3 full-corpus audio.
+ */
+function isFirstBuildAudioEntry(
+  entryId: string,
+  firstBuildSlots: ReadonlySet<string>,
+  sliceFormKeys: ReadonlySet<string>,
+): boolean {
+  if (entryId.startsWith('placeholder:')) return true;
+  if (entryId.startsWith('cry:')) {
+    return sliceFormKeys.has(entryId.slice('cry:'.length));
+  }
+  if (entryId.startsWith('cry-fallback:')) {
+    return sliceFormKeys.has(entryId.slice('cry-fallback:'.length));
+  }
+  return firstBuildSlots.has(entryId);
+}
+
 function collectFiles(directory: string, relative = ''): string[] {
   const files: string[] = [];
   for (const entry of readdirSync(path.join(directory, relative), { withFileTypes: true }).sort(
@@ -236,7 +278,14 @@ export function runSizeCheck(options: SizeCheckOptions): SizeCheckReport {
             (family) => family.id === 'assets',
           );
           if (assetsFamily !== undefined) {
-            const audioFiles = new Set<string>();
+            const firstBuildSlots = loadFirstBuildAudioSlotIds();
+            const sliceFormKeys = new Set(
+              Object.keys(assetsFamily.records)
+                .filter((id) => id.startsWith('battle:'))
+                .map((id) => id.slice('battle:'.length)),
+            );
+            // file -> whether at least one first-build entry names it.
+            const audioFiles = new Map<string, boolean>();
             const audioChunkIds = [
               ...new Set(Object.values(assetsFamily.records)),
             ].sort(compareStrings);
@@ -293,7 +342,9 @@ export function runSizeCheck(options: SizeCheckOptions): SizeCheckReport {
                 );
                 continue;
               }
-              for (const raw of Object.values(payload['records'])) {
+              for (const [entryId, raw] of Object.entries(
+                payload['records'],
+              )) {
                 if (!isPlainRecord(raw) || raw['audio'] === undefined) continue;
                 const file = raw['file'];
                 if (typeof file !== 'string' || file.length === 0) {
@@ -306,13 +357,23 @@ export function runSizeCheck(options: SizeCheckOptions): SizeCheckReport {
                   );
                   continue;
                 }
-                audioFiles.add(file);
+                const firstBuild = isFirstBuildAudioEntry(
+                  entryId,
+                  firstBuildSlots,
+                  sliceFormKeys,
+                );
+                audioFiles.set(
+                  file,
+                  (audioFiles.get(file) ?? false) || firstBuild,
+                );
               }
             }
 
-            let actualAudioBytes = 0;
-            let audioFileCount = 0;
-            for (const file of [...audioFiles].sort(compareStrings)) {
+            let fullAudioBytes = 0;
+            let fullAudioFileCount = 0;
+            let firstBuildAudioBytes = 0;
+            let firstBuildAudioFileCount = 0;
+            for (const file of [...audioFiles.keys()].sort(compareStrings)) {
               const audioPath = path.join(contentDir, 'assets', file);
               if (!existsSync(audioPath) || !statSync(audioPath).isFile()) {
                 issues.push(
@@ -326,26 +387,38 @@ export function runSizeCheck(options: SizeCheckOptions): SizeCheckReport {
                 );
                 continue;
               }
-              actualAudioBytes += statSync(audioPath).size;
-              audioFileCount += 1;
+              const bytes = statSync(audioPath).size;
+              fullAudioBytes += bytes;
+              fullAudioFileCount += 1;
+              if (audioFiles.get(file) === true) {
+                firstBuildAudioBytes += bytes;
+                firstBuildAudioFileCount += 1;
+              }
             }
             checks.push({
               id: 'first-build-audio',
               budgetBytes: AUDIO_BUDGET_BYTES,
-              actualBytes: actualAudioBytes,
-              files: audioFileCount,
+              actualBytes: firstBuildAudioBytes,
+              files: firstBuildAudioFileCount,
             });
-            if (actualAudioBytes > AUDIO_BUDGET_BYTES) {
+            if (firstBuildAudioBytes > AUDIO_BUDGET_BYTES) {
               issues.push(
                 validationIssue(
                   'SIZE-AUDIO-BUDGET',
                   path.relative(process.cwd(), contentDir) || contentDir,
-                  `First-build audio package is ${actualAudioBytes} bytes, over the ${AUDIO_BUDGET_BYTES}-byte budget.`,
+                  `First-build audio package is ${firstBuildAudioBytes} bytes, over the ${AUDIO_BUDGET_BYTES}-byte budget.`,
                   AUDIO_BUDGET_BYTES,
-                  actualAudioBytes,
+                  firstBuildAudioBytes,
                 ),
               );
             }
+            // The full vendored corpus is reported without a cap; the
+            // measured full offline-media ceiling remains M4 (#50).
+            checks.push({
+              id: 'full-corpus-audio',
+              actualBytes: fullAudioBytes,
+              files: fullAudioFileCount,
+            });
           }
 
           // One runtime map chunk has its own accepted budget (#48/#72).
