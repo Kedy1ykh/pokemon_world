@@ -69,6 +69,9 @@ export function testMenuCatalog(): MenuCatalog {
       'ability-b': { id: 'ability-b', name: 'Ability B' },
     },
     sprites: {},
+    itemIconUrls: Object.fromEntries(
+      TEST_MENU_ITEM_IDS.map((id) => [id, `/test-item-icons/${id}.png`]),
+    ),
     itemIconUrl: '/test-item-icons.png',
     itemIconCells: {
       potion: 0,
