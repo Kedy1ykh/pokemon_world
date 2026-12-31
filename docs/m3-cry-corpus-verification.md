@@ -16,8 +16,8 @@ auditioned by ear. The first-build audio record remains
 | Final `cry-fallback:<formKey>` slots | 1,143 |
 | Unique fallback files | 1,143 |
 | Derived form cry slots in coverage | 2,286 |
-| Audio slots reported present / missing | 2,311 / 0 |
-| Runtime assets after the full corpus | 11,136 (11,085 final, 51 placeholder) |
+| Audio slots reported present / missing | 2,355 / 0 |
+| Runtime assets after the full corpus | 11,180 (11,129 final, 51 placeholder) |
 
 The 86 M1 slice `cry:` entries, the 86 M1 slice `cry-fallback:` entries and
 their files are preserved byte-identically. 1,056 TPC files and 1,057 fallback
@@ -71,7 +71,7 @@ files were added.
 `pnpm assets:coverage` reports `ok: true`; all 2,286 form cry slots are
 present, with 0 audio placeholders and 0 missing audio slots, and the form cry
 completion brings every form's full slot set to final. `m3:coverage` reports
-the `assets.audioSlots` category as expected 2,311 / actual 2,311 / ok (31
+the `assets.audioSlots` category as expected 2,355 / actual 2,355 / ok (31
 unrelated M3 gaps remain).
 
 Generated `ASSETS.md` lists every primary and fallback id with its authorship,
@@ -86,9 +86,9 @@ python3 tools/audio/vendor_tpc_cries.py --verify-only
 python3 tools/audio/generate_m3_cry_fallbacks.py --verify-only
   verified 1143 fallback cries: 0 error(s)
 pnpm assets:coverage
-  ok: true; audioSlots present 2311, placeholder 0, missing 0
+  ok: true; audioSlots present 2355, placeholder 0, missing 0
 pnpm m3:coverage
-  assets.audioSlots expected 2311, actual 2311, ok: true
+  assets.audioSlots expected 2355, actual 2355, ok: true
 ```
 
 The vendor script is the explicit network authoring step and is not part of

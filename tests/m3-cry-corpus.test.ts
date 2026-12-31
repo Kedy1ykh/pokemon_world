@@ -316,18 +316,18 @@ describe('M3 full cry corpus (#164)', () => {
     const report = JSON.parse(coverage.stdout);
     expect(report.ok).toBe(true);
     expect(report.counts.audioSlots).toEqual({
-      total: 2311,
-      m2Required: 767,
+      total: 2355,
+      m2Required: 811,
       // The 772 non-M2 forms keep their m3-pending classification; all
       // 1,544 of those slots are now present rather than missing.
       m3Pending: 1544,
-      present: 2311,
+      present: 2355,
       placeholder: 0,
       missing: 0,
     });
     expect(report.counts.entries).toEqual({
-      total: 11136,
-      final: 11085,
+      total: 11180,
+      final: 11129,
       placeholder: 51,
     });
     expect(report.gaps.missingM3Pending).toHaveLength(0);
@@ -349,10 +349,10 @@ describe('M3 full cry corpus (#164)', () => {
     ]);
     expect(built.status, built.stderr).toBe(0);
     const credits = readFileSync(path.join(outDir, 'ASSETS.md'), 'utf8');
-    expect(credits).toContain('- Total assets: 11136');
-    expect(credits).toContain('- Final assets: 11085');
+    expect(credits).toContain('- Total assets: 11180');
+    expect(credits).toContain('- Final assets: 11129');
     expect(credits).toContain('- Placeholder assets: 51');
-    expect(credits).toContain('- Audio assets: 2313');
+    expect(credits).toContain('- Audio assets: 2357');
     for (const formKey of FORM_KEYS) {
       expect(credits, `cry:${formKey}`).toContain(`| \`cry:${formKey}\` |`);
       expect(credits, `cry-fallback:${formKey}`).toContain(
