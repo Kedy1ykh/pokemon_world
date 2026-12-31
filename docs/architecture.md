@@ -204,8 +204,11 @@ The full contract is covered by `tests/save-*.test.ts`, `tests/autosave.test.ts`
   and props, lighting and weather draw from runtime map data. The ground layer
   can load the T0 environment tileset by tile type, and the player/NPC sheets
   load from T0 actor assets using each cast entry's `overworldSpriteRow`;
-  map props/buildings use authored `artFrame` cells from the T0 environment
-  sheets, with flat-colour fallbacks where no frame is authored. Visible wild
+  map props/buildings use authored `artFrame` cells from whichever zone
+  environment sheet the map names, with the sheet grid carried by the
+  manifest's `spriteSheet` metadata and exposed as `environmentSheets`, so the
+  scene holds no zone literal; flat-colour fallbacks apply where no frame is
+  authored. Visible wild
   spawns use T2 PMD Idle sheets, whose frame grid and columns come from the
   manifest; rows 0/2/4/6 face down/left/up/right.
   The overworld follower is the saved party's active lead (the first

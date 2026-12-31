@@ -1,4 +1,4 @@
-# Slice and M2 asset manifest and pack
+# Slice, M2, and M3 asset manifest and packs
 
 This directory is the authored source for the asset manifest (#70) and the M2
 art pack (#125). The content pipeline validates it, emits the runtime `assets`
@@ -13,7 +13,7 @@ content/assets/
     forms.json   # battle/dex/overworld + T1 battle variant slots
     art.json     # T0 player/NPC sprite slots + the placeholder terminal
     ui.json      # T0 UI chrome, 27 screen backdrops, clean components, badges, balls, icons
-    env.json     # T0 environment, props, buildings and the 8 battle backdrops
+    env.json     # T0 environment (Hearthplain + 13 zone sets), props, buildings and the 8 battle backdrops
     font.json    # the one OFL font slot
     audio.json   # first-build music, stingers, SFX, ambience + placeholders
     cries.json   # TPC cries and synthesized fallback slots
@@ -32,7 +32,7 @@ content/assets/
   licenses/      # pack-level license texts and source record
 ```
 
-The authored pack has 894 final entries and four placeholders: the
+The authored pack has 933 final entries and four placeholders: the
 `overworld:trumbeak` gap (PMD SpriteCollab has no sheet for it) and the three
 `placeholder:` terminals. The final pack includes the AI-generated T0 art,
 music, stingers, signature SFX and 86 synthesized cry fallbacks; T1
@@ -40,7 +40,7 @@ battle/dex sprites and battle variants; 85 T2 PMD overworld sheets; TPC cries;
 two CC0 ambience beds; and the OFL font. At load time the pipeline additionally
 derives labeled placeholders for the 285 starter forms outside the slice asset
 scope, filling all nine per-form slots from the fixed 312-species starter pool
-wherever the authored manifest has no entry (2,565 derived entries; 3,463
+wherever the authored manifest has no entry (2,565 derived entries; 3,502
 runtime entries in total). The T1/T2/CC0/OFL files are vendored from the pinned
 web sources recorded in
 [`licenses/README.md`](licenses/README.md); they are accepted under the #10
@@ -125,6 +125,45 @@ gate rejects a missing M2 art slot with `ASSET-MISSING` and the deterministic
 every pixel from code, writes `tools/art/m2-art-mapping.json`, and has no
 external image inputs. Regenerating needs Python 3.10+ and Pillow; the script
 is an offline authoring tool and is not part of the pnpm gate.
+
+## M3 zone environment pack (#159)
+
+The M3 zone environment pack adds 39 final T0 entries for Glimmerwood, Mirewood
+Basin and the 11 wave-2 zones (the 13 accepted M3 zones). Each zone carries
+the same environment set Hearthplain established, so its accepted sub-area
+maps and service interiors (gym, archive/lab, shop, healing) draw from one
+authored set:
+
+- `env:<zone>-tileset` — 256×256, 8×8 cells of 32 px, the opaque terrain and
+  interior tiles (ground, paths, water, stone, foliage, fences, roofs, walls,
+  windows, doors, signs, lanterns);
+- `env:<zone>-props` — 256×128, 8×4 cells of 32 px, the transparent prop
+  vocabulary (trees, bushes, rocks, flowers, crops, fences, furniture, well,
+  trail marker, beehive, planter);
+- `env:<zone>-buildings` — 512×256, 2×2 cells of 256×128, the transparent
+  archive, gym, healing/shop and cottage fronts.
+
+The cell layouts match the Hearthplain sheets, so the authored `artFrame`
+vocabulary resolves unchanged for every zone; only the palette and per-zone
+motif differ. Every entry carries a `spriteSheet` grid. The world catalog
+exposes those grids as `environmentSheets`, and the overworld scene loads and
+draws the tileset/props/buildings named by the current map's `assetId` instead
+of a slice literal. The 39 entries are in `env.json`'s `requiredSlots`, so
+`pnpm assets:coverage` accounts for all 13 zones and reports each slot as
+present. Each entry is final (`placeholder: false`), `tier: "T0"`,
+`authorship: "ai-generated"` (tool/model disclosed in `author`), CC0-1.0,
+and falls back through its Hearthplain counterpart to `placeholder:art`.
+
+The generator is
+[`tools/art/generate_m3_zone_env_art.py`](../../tools/art/generate_m3_zone_env_art.py);
+it draws every pixel from Pillow vector primitives with seeded randomness and
+the shared Silkscreen label font, writes
+`tools/art/m3-zone-art-mapping.json`, and has no external image inputs. Each
+zone palette follows its accepted biome and landmark (Glimmerwood's moss and
+teal, Mirewood's bog green, Cinder Caldera's basalt and lava, Frostveil's
+snow, Deepreach's crystal, Tideglass's coral, and so on). Regenerating needs
+Python 3.10+ and Pillow; the script is an offline authoring tool and is not
+part of the pnpm gate.
 
 ## Manifest entry fields
 

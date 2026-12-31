@@ -26,6 +26,7 @@ const FOLLOWER: OverworldFollower = {
 
 const FOLLOWER_ART: OverworldSceneArt = {
   environmentUrls: {},
+  environmentSheets: {},
   actorUrls: {},
   npcSpriteRows: {},
   overworldSprites: { pidgey: PIGEY_SHEET },

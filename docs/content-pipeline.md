@@ -675,15 +675,16 @@ entry `url` is provenance metadata, while runtime playback uses the local
 accepted when their authorship is recorded and disclosed; the generated
 credits carry an Authorship column.
 
-The authored pack has 894 final entries and four placeholders. The final
+The authored pack has 933 final entries and four placeholders. The final
 entries cover the AI-generated T0 art (including the M2 pack's 8 battle
-backdrops and 27 screen backdrops), first-build audio, T1 battle/dex and
+backdrops, 27 screen backdrops, and the M3 pack's 39 zone environment
+sheets), first-build audio, T1 battle/dex and
 animated/back/shiny battle variants, T2 PMD Idle overworld sheets, TPC cries
 with synthesized fallbacks, two CC0 ambience beds, and the OFL font. The
 authored non-terminal placeholder is Trumbeak's PMD overworld gap; the other
 three are the `placeholder:` terminals. At load time the pipeline adds 2,565
-derived starter placeholders (285 starter forms x 9 slots), for 3,463 runtime
-entries: 894 final and 2,569 placeholders. `pnpm size:check` measures the first-build audio
+derived starter placeholders (285 starter forms x 9 slots), for 3,502 runtime
+entries: 933 final and 2,569 placeholders. `pnpm size:check` measures the first-build audio
 package as the unique local files named by the `assets` family's audio entries:
 at most 20 MB raw (`first-build-audio`, `SIZE-AUDIO-BUDGET`; a missing file
 fails with `SIZE-AUDIO-FILE-MISSING`). Art files are excluded from that budget.

@@ -52,6 +52,8 @@ export interface WorldCatalog {
 export interface WorldArt {
   /** Environment sheet URLs keyed by manifest asset id (`env:*`). */
   readonly environmentUrls: Readonly<Record<string, string>>;
+  /** Environment sheet grids keyed by manifest asset id (`env:*`). */
+  readonly environmentSheets: Readonly<Record<string, WorldEnvironmentSheet>>;
   /** Actor sheet URLs keyed by manifest asset id (`sprite:*`). */
   readonly actorUrls: Readonly<Record<string, string>>;
   /** T0 NPC sheet row keyed by content cast id; the player has its own sheet. */
@@ -62,6 +64,13 @@ export interface WorldArt {
 
 export interface WorldOverworldSprite {
   readonly url: string;
+  readonly frameWidth: number;
+  readonly frameHeight: number;
+  readonly columns: number;
+  readonly rows: number;
+}
+
+export interface WorldEnvironmentSheet {
   readonly frameWidth: number;
   readonly frameHeight: number;
   readonly columns: number;
@@ -168,6 +177,7 @@ export async function loadWorldCatalog(
   const assets = await session.listAssets();
   const assetColors: Record<string, string> = {};
   const environmentUrls: Record<string, string> = {};
+  const environmentSheets: Record<string, WorldEnvironmentSheet> = {};
   const actorUrls: Record<string, string> = {};
   const overworldSprites: Record<string, WorldOverworldSprite> = {};
   for (const asset of assets) {
@@ -177,6 +187,9 @@ export async function loadWorldCatalog(
     if (options.resolveAssetUrl !== undefined && !asset.placeholder) {
       if (asset.tier === 'T0' && asset.id.startsWith('env:')) {
         environmentUrls[asset.id] = options.resolveAssetUrl(asset.file);
+        if (asset.spriteSheet !== undefined) {
+          environmentSheets[asset.id] = { ...asset.spriteSheet };
+        }
       } else if (asset.tier === 'T0' && asset.id.startsWith('sprite:')) {
         actorUrls[asset.id] = options.resolveAssetUrl(asset.file);
       } else if (
@@ -220,7 +233,15 @@ export async function loadWorldCatalog(
     assetColors,
     ...(options.resolveAssetUrl === undefined
       ? {}
-      : { art: { environmentUrls, actorUrls, npcSpriteRows, overworldSprites } }),
+      : {
+          art: {
+            environmentUrls,
+            environmentSheets,
+            actorUrls,
+            npcSpriteRows,
+            overworldSprites,
+          },
+        }),
     worldIndexByMapId,
     loadAppearance: (appearanceId) =>
       session.getRecord(

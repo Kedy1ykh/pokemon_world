@@ -23,6 +23,8 @@ export const OVERWORLD_PIXEL_SCALE = 2;
 export interface OverworldSceneArt {
   /** Resolved T0 environment sheet URLs keyed by manifest asset id. */
   readonly environmentUrls: Readonly<Record<string, string>>;
+  /** Environment sheet grids keyed by manifest asset id. */
+  readonly environmentSheets: Readonly<Record<string, OverworldEnvironmentSheet>>;
   /** Resolved T0 actor sheet URLs keyed by manifest asset id. */
   readonly actorUrls: Readonly<Record<string, string>>;
   /** T0 NPC sheet row keyed by content cast id. */
@@ -33,6 +35,13 @@ export interface OverworldSceneArt {
 
 export interface OverworldSpriteSheet {
   readonly url: string;
+  readonly frameWidth: number;
+  readonly frameHeight: number;
+  readonly columns: number;
+  readonly rows: number;
+}
+
+export interface OverworldEnvironmentSheet {
   readonly frameWidth: number;
   readonly frameHeight: number;
   readonly columns: number;
@@ -131,8 +140,6 @@ const TILESET_TEXTURE_PREFIX = 'tileset:';
 const ACTOR_TEXTURE_PREFIX = 'actor:';
 const PLAYER_ART_ID = 'sprite:player';
 const NPC_ART_ID = 'sprite:npc-set';
-const PROPS_ART_ID = 'env:hearthplain-props';
-const BUILDINGS_ART_ID = 'env:hearthplain-buildings';
 const ACTOR_SHEET_CELL = 32;
 const ACTOR_SHEET_COLUMNS = 4;
 const ACTOR_DIRECTION_COLUMN: Readonly<Record<MapDirection, number>> = {
@@ -150,12 +157,6 @@ const PMD_DIRECTION_ROW: Readonly<Record<MapDirection, number>> = {
 };
 const T0_TILESET_COLUMNS = 8;
 const PROP_ART_COLUMNS = 8;
-const ENVIRONMENT_SHEETS: Readonly<
-  Record<string, { readonly frameWidth: number; readonly frameHeight: number }>
-> = {
-  [PROPS_ART_ID]: { frameWidth: 32, frameHeight: 32 },
-  [BUILDINGS_ART_ID]: { frameWidth: 256, frameHeight: 128 },
-};
 
 function tileFrame(row: number, column: number): number {
   return row * T0_TILESET_COLUMNS + column;
@@ -344,17 +345,12 @@ function followerStartTrail(
   ];
 }
 
-function propArtFrame(
-  assetId: string,
-  artFrame: string,
-): number | null {
-  if (assetId === BUILDINGS_ART_ID) {
-    return BUILDING_ART_FRAMES[artFrame] ?? null;
-  }
-  if (assetId === PROPS_ART_ID) {
-    return PROP_ART_FRAMES[artFrame] ?? null;
-  }
-  return null;
+function propArtFrame(artFrame: string): number | null {
+  return BUILDING_ART_FRAMES[artFrame] ?? PROP_ART_FRAMES[artFrame] ?? null;
+}
+
+function isBuildingArtFrame(artFrame: string | undefined): boolean {
+  return artFrame !== undefined && BUILDING_ART_FRAMES[artFrame] !== undefined;
 }
 
 function playerFrame(facing: MapDirection): number {
@@ -589,12 +585,13 @@ export class OverworldScene extends Scene {
     for (const tileset of state.map.tilesets) {
       const url = art.environmentUrls[tileset.assetId];
       if (url === undefined) continue;
+      const sheet = art.environmentSheets[tileset.assetId];
       if (
         this.queueArtSheet(
           tilesetTextureKey(tileset.assetId),
           url,
-          ART_TILESET_CELL,
-          ART_TILESET_CELL,
+          sheet?.frameWidth ?? ART_TILESET_CELL,
+          sheet?.frameHeight ?? ART_TILESET_CELL,
         )
       ) {
         queued = true;
@@ -614,7 +611,11 @@ export class OverworldScene extends Scene {
         queued = true;
       }
     }
-    for (const [assetId, sheet] of Object.entries(ENVIRONMENT_SHEETS)) {
+    for (const object of state.map.objects) {
+      if (object.kind !== 'prop') continue;
+      const assetId = object.assetId;
+      const sheet = art.environmentSheets[assetId];
+      if (sheet === undefined) continue;
       const url = art.environmentUrls[assetId];
       if (url === undefined) continue;
       if (
@@ -919,7 +920,7 @@ export class OverworldScene extends Scene {
       const frame =
         object.artFrame === undefined
           ? null
-          : propArtFrame(object.assetId, object.artFrame);
+          : propArtFrame(object.artFrame);
       const sheetKey = environmentSheetTextureKey(object.assetId);
       if (
         frame !== null &&
@@ -928,7 +929,7 @@ export class OverworldScene extends Scene {
       ) {
         this.drawShadow(x + width / 2, depth - 2, width * 0.82);
         const sprite =
-          object.assetId === BUILDINGS_ART_ID
+          isBuildingArtFrame(object.artFrame)
             ? this.add
                 .image(x + width / 2, depth, sheetKey, frame)
                 .setOrigin(0.5, 1)

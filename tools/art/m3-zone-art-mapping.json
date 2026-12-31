@@ -1,0 +1,550 @@
+{
+  "entries": [
+    {
+      "id": "env:canopy-tileset",
+      "zoneId": "canopy",
+      "file": "art/t0/env/canopy-tileset.png",
+      "format": "png",
+      "width": 256,
+      "height": 256,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 8,
+        "rows": 8
+      }
+    },
+    {
+      "id": "env:canopy-props",
+      "zoneId": "canopy",
+      "file": "art/t0/env/canopy-props.png",
+      "format": "png",
+      "width": 256,
+      "height": 128,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 8,
+        "rows": 4
+      }
+    },
+    {
+      "id": "env:canopy-buildings",
+      "zoneId": "canopy",
+      "file": "art/t0/env/canopy-buildings.png",
+      "format": "png",
+      "width": 512,
+      "height": 256,
+      "spriteSheet": {
+        "frameWidth": 256,
+        "frameHeight": 128,
+        "columns": 2,
+        "rows": 2
+      }
+    },
+    {
+      "id": "env:cinder-caldera-tileset",
+      "zoneId": "cinder-caldera",
+      "file": "art/t0/env/cinder-caldera-tileset.png",
+      "format": "png",
+      "width": 256,
+      "height": 256,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 8,
+        "rows": 8
+      }
+    },
+    {
+      "id": "env:cinder-caldera-props",
+      "zoneId": "cinder-caldera",
+      "file": "art/t0/env/cinder-caldera-props.png",
+      "format": "png",
+      "width": 256,
+      "height": 128,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 8,
+        "rows": 4
+      }
+    },
+    {
+      "id": "env:cinder-caldera-buildings",
+      "zoneId": "cinder-caldera",
+      "file": "art/t0/env/cinder-caldera-buildings.png",
+      "format": "png",
+      "width": 512,
+      "height": 256,
+      "spriteSheet": {
+        "frameWidth": 256,
+        "frameHeight": 128,
+        "columns": 2,
+        "rows": 2
+      }
+    },
+    {
+      "id": "env:cinderworks-tileset",
+      "zoneId": "cinderworks",
+      "file": "art/t0/env/cinderworks-tileset.png",
+      "format": "png",
+      "width": 256,
+      "height": 256,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 8,
+        "rows": 8
+      }
+    },
+    {
+      "id": "env:cinderworks-props",
+      "zoneId": "cinderworks",
+      "file": "art/t0/env/cinderworks-props.png",
+      "format": "png",
+      "width": 256,
+      "height": 128,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 8,
+        "rows": 4
+      }
+    },
+    {
+      "id": "env:cinderworks-buildings",
+      "zoneId": "cinderworks",
+      "file": "art/t0/env/cinderworks-buildings.png",
+      "format": "png",
+      "width": 512,
+      "height": 256,
+      "spriteSheet": {
+        "frameWidth": 256,
+        "frameHeight": 128,
+        "columns": 2,
+        "rows": 2
+      }
+    },
+    {
+      "id": "env:deepreach-tileset",
+      "zoneId": "deepreach",
+      "file": "art/t0/env/deepreach-tileset.png",
+      "format": "png",
+      "width": 256,
+      "height": 256,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 8,
+        "rows": 8
+      }
+    },
+    {
+      "id": "env:deepreach-props",
+      "zoneId": "deepreach",
+      "file": "art/t0/env/deepreach-props.png",
+      "format": "png",
+      "width": 256,
+      "height": 128,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 8,
+        "rows": 4
+      }
+    },
+    {
+      "id": "env:deepreach-buildings",
+      "zoneId": "deepreach",
+      "file": "art/t0/env/deepreach-buildings.png",
+      "format": "png",
+      "width": 512,
+      "height": 256,
+      "spriteSheet": {
+        "frameWidth": 256,
+        "frameHeight": 128,
+        "columns": 2,
+        "rows": 2
+      }
+    },
+    {
+      "id": "env:frostveil-tileset",
+      "zoneId": "frostveil",
+      "file": "art/t0/env/frostveil-tileset.png",
+      "format": "png",
+      "width": 256,
+      "height": 256,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 8,
+        "rows": 8
+      }
+    },
+    {
+      "id": "env:frostveil-props",
+      "zoneId": "frostveil",
+      "file": "art/t0/env/frostveil-props.png",
+      "format": "png",
+      "width": 256,
+      "height": 128,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 8,
+        "rows": 4
+      }
+    },
+    {
+      "id": "env:frostveil-buildings",
+      "zoneId": "frostveil",
+      "file": "art/t0/env/frostveil-buildings.png",
+      "format": "png",
+      "width": 512,
+      "height": 256,
+      "spriteSheet": {
+        "frameWidth": 256,
+        "frameHeight": 128,
+        "columns": 2,
+        "rows": 2
+      }
+    },
+    {
+      "id": "env:glimmerwood-tileset",
+      "zoneId": "glimmerwood",
+      "file": "art/t0/env/glimmerwood-tileset.png",
+      "format": "png",
+      "width": 256,
+      "height": 256,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 8,
+        "rows": 8
+      }
+    },
+    {
+      "id": "env:glimmerwood-props",
+      "zoneId": "glimmerwood",
+      "file": "art/t0/env/glimmerwood-props.png",
+      "format": "png",
+      "width": 256,
+      "height": 128,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 8,
+        "rows": 4
+      }
+    },
+    {
+      "id": "env:glimmerwood-buildings",
+      "zoneId": "glimmerwood",
+      "file": "art/t0/env/glimmerwood-buildings.png",
+      "format": "png",
+      "width": 512,
+      "height": 256,
+      "spriteSheet": {
+        "frameWidth": 256,
+        "frameHeight": 128,
+        "columns": 2,
+        "rows": 2
+      }
+    },
+    {
+      "id": "env:harborline-tileset",
+      "zoneId": "harborline",
+      "file": "art/t0/env/harborline-tileset.png",
+      "format": "png",
+      "width": 256,
+      "height": 256,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 8,
+        "rows": 8
+      }
+    },
+    {
+      "id": "env:harborline-props",
+      "zoneId": "harborline",
+      "file": "art/t0/env/harborline-props.png",
+      "format": "png",
+      "width": 256,
+      "height": 128,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 8,
+        "rows": 4
+      }
+    },
+    {
+      "id": "env:harborline-buildings",
+      "zoneId": "harborline",
+      "file": "art/t0/env/harborline-buildings.png",
+      "format": "png",
+      "width": 512,
+      "height": 256,
+      "spriteSheet": {
+        "frameWidth": 256,
+        "frameHeight": 128,
+        "columns": 2,
+        "rows": 2
+      }
+    },
+    {
+      "id": "env:mirewood-tileset",
+      "zoneId": "mirewood",
+      "file": "art/t0/env/mirewood-tileset.png",
+      "format": "png",
+      "width": 256,
+      "height": 256,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 8,
+        "rows": 8
+      }
+    },
+    {
+      "id": "env:mirewood-props",
+      "zoneId": "mirewood",
+      "file": "art/t0/env/mirewood-props.png",
+      "format": "png",
+      "width": 256,
+      "height": 128,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 8,
+        "rows": 4
+      }
+    },
+    {
+      "id": "env:mirewood-buildings",
+      "zoneId": "mirewood",
+      "file": "art/t0/env/mirewood-buildings.png",
+      "format": "png",
+      "width": 512,
+      "height": 256,
+      "spriteSheet": {
+        "frameWidth": 256,
+        "frameHeight": 128,
+        "columns": 2,
+        "rows": 2
+      }
+    },
+    {
+      "id": "env:skyreach-tileset",
+      "zoneId": "skyreach",
+      "file": "art/t0/env/skyreach-tileset.png",
+      "format": "png",
+      "width": 256,
+      "height": 256,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 8,
+        "rows": 8
+      }
+    },
+    {
+      "id": "env:skyreach-props",
+      "zoneId": "skyreach",
+      "file": "art/t0/env/skyreach-props.png",
+      "format": "png",
+      "width": 256,
+      "height": 128,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 8,
+        "rows": 4
+      }
+    },
+    {
+      "id": "env:skyreach-buildings",
+      "zoneId": "skyreach",
+      "file": "art/t0/env/skyreach-buildings.png",
+      "format": "png",
+      "width": 512,
+      "height": 256,
+      "spriteSheet": {
+        "frameWidth": 256,
+        "frameHeight": 128,
+        "columns": 2,
+        "rows": 2
+      }
+    },
+    {
+      "id": "env:spireward-tileset",
+      "zoneId": "spireward",
+      "file": "art/t0/env/spireward-tileset.png",
+      "format": "png",
+      "width": 256,
+      "height": 256,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 8,
+        "rows": 8
+      }
+    },
+    {
+      "id": "env:spireward-props",
+      "zoneId": "spireward",
+      "file": "art/t0/env/spireward-props.png",
+      "format": "png",
+      "width": 256,
+      "height": 128,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 8,
+        "rows": 4
+      }
+    },
+    {
+      "id": "env:spireward-buildings",
+      "zoneId": "spireward",
+      "file": "art/t0/env/spireward-buildings.png",
+      "format": "png",
+      "width": 512,
+      "height": 256,
+      "spriteSheet": {
+        "frameWidth": 256,
+        "frameHeight": 128,
+        "columns": 2,
+        "rows": 2
+      }
+    },
+    {
+      "id": "env:sunscar-tileset",
+      "zoneId": "sunscar",
+      "file": "art/t0/env/sunscar-tileset.png",
+      "format": "png",
+      "width": 256,
+      "height": 256,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 8,
+        "rows": 8
+      }
+    },
+    {
+      "id": "env:sunscar-props",
+      "zoneId": "sunscar",
+      "file": "art/t0/env/sunscar-props.png",
+      "format": "png",
+      "width": 256,
+      "height": 128,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 8,
+        "rows": 4
+      }
+    },
+    {
+      "id": "env:sunscar-buildings",
+      "zoneId": "sunscar",
+      "file": "art/t0/env/sunscar-buildings.png",
+      "format": "png",
+      "width": 512,
+      "height": 256,
+      "spriteSheet": {
+        "frameWidth": 256,
+        "frameHeight": 128,
+        "columns": 2,
+        "rows": 2
+      }
+    },
+    {
+      "id": "env:tideglass-tileset",
+      "zoneId": "tideglass",
+      "file": "art/t0/env/tideglass-tileset.png",
+      "format": "png",
+      "width": 256,
+      "height": 256,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 8,
+        "rows": 8
+      }
+    },
+    {
+      "id": "env:tideglass-props",
+      "zoneId": "tideglass",
+      "file": "art/t0/env/tideglass-props.png",
+      "format": "png",
+      "width": 256,
+      "height": 128,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 8,
+        "rows": 4
+      }
+    },
+    {
+      "id": "env:tideglass-buildings",
+      "zoneId": "tideglass",
+      "file": "art/t0/env/tideglass-buildings.png",
+      "format": "png",
+      "width": 512,
+      "height": 256,
+      "spriteSheet": {
+        "frameWidth": 256,
+        "frameHeight": 128,
+        "columns": 2,
+        "rows": 2
+      }
+    },
+    {
+      "id": "env:wayfarer-tileset",
+      "zoneId": "wayfarer",
+      "file": "art/t0/env/wayfarer-tileset.png",
+      "format": "png",
+      "width": 256,
+      "height": 256,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 8,
+        "rows": 8
+      }
+    },
+    {
+      "id": "env:wayfarer-props",
+      "zoneId": "wayfarer",
+      "file": "art/t0/env/wayfarer-props.png",
+      "format": "png",
+      "width": 256,
+      "height": 128,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 8,
+        "rows": 4
+      }
+    },
+    {
+      "id": "env:wayfarer-buildings",
+      "zoneId": "wayfarer",
+      "file": "art/t0/env/wayfarer-buildings.png",
+      "format": "png",
+      "width": 512,
+      "height": 256,
+      "spriteSheet": {
+        "frameWidth": 256,
+        "frameHeight": 128,
+        "columns": 2,
+        "rows": 2
+      }
+    }
+  ]
+}
