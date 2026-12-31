@@ -1,0 +1,9 @@
+{
+  "id": "hollowheart-healing",
+  "target": {
+    "kind": "npc",
+    "castId": "hollowheart-healer"
+  },
+  "event": "interact",
+  "handlerId": "world.heal"
+}

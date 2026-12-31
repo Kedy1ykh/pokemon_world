@@ -1,0 +1,34 @@
+{
+  "id": "climb-switchback-climb",
+  "target": {
+    "kind": "object",
+    "objectId": "switchback-climb",
+    "site": {
+      "zoneId": "hearthplain",
+      "subAreaId": "quarry-stair"
+    }
+  },
+  "event": "enter",
+  "condition": {
+    "all": [
+      {
+        "flag": "world.climb.refit"
+      },
+      {
+        "not": {
+          "flag": "world.climb.complete"
+        }
+      }
+    ]
+  },
+  "handlerId": "world.field-task",
+  "scriptId": "climb-switchback-climb-script",
+  "effects": [
+    {
+      "setFlag": "world.climb.complete"
+    },
+    {
+      "grantFieldAbility": "climb"
+    }
+  ]
+}
