@@ -8,7 +8,9 @@ export default defineConfig({
   test: {
     include: ['tests/**/*.test.ts', 'tests/**/*.test.tsx'],
     environment: 'node',
-    testTimeout: 30000,
-    hookTimeout: 30000,
+    // The vendored art corpus (#161) makes a full content build copy ~86 MB;
+    // tests that build content once per case need more than the old 30s.
+    testTimeout: 120000,
+    hookTimeout: 120000,
   },
 });

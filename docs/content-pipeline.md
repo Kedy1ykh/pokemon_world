@@ -644,7 +644,9 @@ validation selection, so `pnpm content:build` and every gate contain the same
 entries. Slice forms are excluded from this derivation, so a missing final slot
 on one of the 86 slice forms still fails `ASSET-MISSING`; authored entries
 always win on the remaining starter forms, so M3 can replace placeholders one
-slot at a time. The derived entries are ordinary manifest records in the
+slot at a time. After #161 authored their six battle/dex/variant slots, the 285
+starters outside the slice scope retain only their overworld and two cry
+derived placeholders. The derived entries are ordinary manifest records in the
 runtime `assets` family, generated credits, and the coverage report.
 
 `pnpm assets:coverage` (`coverage-assets`) is the deterministic whole-corpus
@@ -675,16 +677,19 @@ entry `url` is provenance metadata, while runtime playback uses the local
 accepted when their authorship is recorded and disclosed; the generated
 credits carry an Authorship column.
 
-The authored pack has 1019 final entries and four placeholders. The final
+The authored pack has 7361 final entries and four placeholders. The final
 entries cover the AI-generated T0 art (including the M2 pack's 8 battle
 backdrops, 27 screen backdrops, the M3 pack's 39 zone environment
-sheets, and the M3 human sprite corpus's 86 sprites), first-build audio, T1 battle/dex and
-animated/back/shiny battle variants, T2 PMD Idle overworld sheets, TPC cries
+sheets, and the M3 human sprite corpus's 86 sprites), first-build audio, the T1
+battle/dex and animated/back/shiny battle variants for all 1,143 forms
+(6,342 new entries in #161, with Xerneas' static animated alias), T2 PMD Idle
+overworld sheets, TPC cries
 with synthesized fallbacks, two CC0 ambience beds, and the OFL font. The
 authored non-terminal placeholder is Trumbeak's PMD overworld gap; the other
-three are the `placeholder:` terminals. At load time the pipeline adds 2,565
-derived starter placeholders (285 starter forms x 9 slots), for 3,588 runtime
-entries: 1019 final and 2,569 placeholders. `pnpm size:check` measures the first-build audio
+three are the `placeholder:` terminals. At load time the pipeline adds 855
+derived starter placeholders (285 starter forms x the remaining overworld and
+two cry slots), for 8,220 runtime entries: 7361 final and 859 placeholders.
+`pnpm size:check` measures the first-build audio
 package as the unique local files named by the `assets` family's audio entries:
 at most 20 MB raw (`first-build-audio`, `SIZE-AUDIO-BUDGET`; a missing file
 fails with `SIZE-AUDIO-FILE-MISSING`). Art files are excluded from that budget.

@@ -18,7 +18,7 @@ content/assets/
     audio.json   # first-build music, stingers, SFX, ambience + placeholders
     cries.json   # TPC cries and synthesized fallback slots
   files/         # vendored local files, paths referenced by entries
-    art/pokeapi/ # T1 battle/dex default sprites (86 files, shared)
+    art/pokeapi/ # T1 battle/dex default sprites (1,143 forms, shared)
     art/pokeapi/animated|back|shiny|back-shiny/ # T1 battle variants
     art/t0/      # AI-generated T0 UI, environment and sprite art
     art/pmd/     # T2 PMD SpriteCollab Idle overworld sheets (85 files)
@@ -32,16 +32,17 @@ content/assets/
   licenses/      # pack-level license texts and source record
 ```
 
-The authored pack has 1019 final entries and four placeholders: the
+The authored pack has 7361 final entries and four placeholders: the
 `overworld:trumbeak` gap (PMD SpriteCollab has no sheet for it) and the three
 `placeholder:` terminals. The final pack includes the AI-generated T0 art,
 music, stingers, signature SFX and 86 synthesized cry fallbacks; T1
-battle/dex sprites and battle variants; 85 T2 PMD overworld sheets; TPC cries;
+battle/dex sprites and battle variants for all 1,143 forms; 85 T2 PMD overworld sheets; TPC cries;
 two CC0 ambience beds; and the OFL font. At load time the pipeline additionally
 derives labeled placeholders for the 285 starter forms outside the slice asset
-scope, filling all nine per-form slots from the fixed 312-species starter pool
-wherever the authored manifest has no entry (2,565 derived entries; 3,588
-runtime entries in total). The T1/T2/CC0/OFL files are vendored from the pinned
+scope, filling every remaining per-form slot from the fixed 312-species
+starter pool wherever the authored manifest has no entry (855 derived entries:
+their overworld slots and two cry slots; 8,220 runtime entries in total). The
+T1/T2/CC0/OFL files are vendored from the pinned
 web sources recorded in
 [`licenses/README.md`](licenses/README.md); they are accepted under the #10
 tiers, not legal clearance. The AI-generated originals are disclosed there
@@ -202,6 +203,46 @@ choices derived from the cast or class id, writes
 `tools/art/m3-human-sprite-mapping.json`, and has no external image inputs.
 Regenerating needs Python 3.10+ and Pillow; the script is an offline authoring
 tool and is not part of the pnpm gate.
+
+## M3 form battle/dex pack (#161)
+
+The M3 form battle/dex pack adds 6,342 final T1 entries for the 1,057 forms
+the M1 pack did not author. The 86 M1 forms and their 516 battle/dex/variant
+entries are left untouched. Every one of the 1,143 admitted forms now has its
+six slots:
+
+- `battle:` and `dex:` share one 96×96 static front PNG at
+  `art/pokeapi/{stem}.png`, matching the M1 convention;
+- `battle-animated:` is the Gen V animated front at
+  `art/pokeapi/animated/{stem}.gif`;
+- `battle-back:`, `battle-shiny:` and `battle-back-shiny:` are the back,
+  shiny-front and shiny-back PNGs under `art/pokeapi/back/`, `shiny/` and
+  `back-shiny/`.
+
+The pinned source is PokeAPI/sprites at `d7b009d9`. The pack writes 5,284 new
+files: 4,228 static PNGs (front, back, shiny, shiny-back) and 1,056 animated
+GIFs. Most forms use the crosswalk's `pokeapi.id`; Cherrim Sunshine, the one
+admitted alternate without a PokeAPI row, uses the repository's existing
+`421-sunshine` sprite stem. Xerneas has no Gen V animated file at the pin, so
+`battle-animated:xerneas` is a final static alias to `art/pokeapi/716.png`
+with fallback `battle:xerneas` and `placeholder:art` and its own modification
+note. No placeholder is authored for it.
+
+All 1,142 animated GIFs have a 96×96 canvas. 1,080 needed normalization (1,002
+of them in this pack) and 62 were already 96×96 and are copied verbatim,
+matching the seven M1 files that needed no modification. Normalization uses
+the M1 ImageMagick pipeline (`-coalesce`, Mitchell-filter `-resize 96x96>`
+only for a larger canvas, transparent `-extent 96x96`, `-layers Optimize`),
+preserving native scale, frame timing and loop; every modified entry records
+that fact.
+
+The vendoring tool is
+[`tools/art/vendor_m3_form_sprites.py`](../../tools/art/vendor_m3_form_sprites.py)
+with its mapping at
+`tools/art/m3-form-battle-dex-mapping.json`. A full run needs Python 3.10+,
+Pillow and ImageMagick 7 and may use the network to fetch the pinned raw
+files; `--verify-only` is local. It is an offline authoring tool and is not
+part of any pnpm gate or runtime path.
 
 ## Manifest entry fields
 

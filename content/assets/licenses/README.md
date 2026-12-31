@@ -1,7 +1,9 @@
 # Vendored asset licenses and source record
 
 Retrieved 2026-12-25; T1 variant files and AI-generated originals added
-2026-12-26; the M2 art pack (#125) added its 34 T0 files on 2026-12-28.
+2026-12-26; the M2 art pack (#125) added its 34 T0 files on 2026-12-28; the
+M3 form battle/dex pack (#161) added 5,284 T1 PokeAPI/sprites files on
+2026-12-31.
 Runtime files live under `../files`; these texts and this record are
 pack-level provenance and are not loaded at runtime.
 
@@ -11,7 +13,7 @@ licenses below are not legal clearance.
 
 | Source | Pinned revision | Local use | Terms | License text |
 |---|---|---|---|---|
-| [PokeAPI/sprites](https://github.com/PokeAPI/sprites) | `d7b009d97244ac1454f6ef44ed808ad5b9f8edab` | 86 default 96×96 PNGs from `sprites/pokemon/{id}.png` shared by `battle:`/`dex:`, plus 86 animated front GIFs and 86 each of back, shiny-front and shiny-back PNGs for the T1 battle variants. The 79 animated GIFs whose native canvas was not 96×96 are normalized to 96×96 logical canvases (native scale preserved, downscaling only when larger, frame timing and loop preserved), and the manifest records the modification. Animated credits: Caruban, Lucidious89 and contributors via [Eevee Expo resource 1544](https://eeveeexpo.com/resources/1544/); Smogon community, KingOfThe-X-Roads, DoveKyle and FallenDeity per the upstream README. | Images © The Pokémon Company; repository distributed under CC0 1.0. T1 canon fan use. | [`pokeapi-sprites-licence.txt`](pokeapi-sprites-licence.txt) |
+| [PokeAPI/sprites](https://github.com/PokeAPI/sprites) | `d7b009d97244ac1454f6ef44ed808ad5b9f8edab` | 1,143 static 96×96 front PNGs from `sprites/pokemon/{stem}.png` shared by `battle:`/`dex:` (the 117 PokeAPI-mapped alternates at 10001+ and Cherrim Sunshine's `421-sunshine` stem included), plus 1,142 animated front GIFs and 1,143 each of back, shiny-front and shiny-back PNGs for the T1 battle variants. The 1,080 animated GIFs whose native canvas was not 96×96 are normalized to 96×96 logical canvases (native scale preserved, downscaling only when larger, frame timing and loop preserved), 62 were already 96×96 and copied verbatim, and the manifest records the modification. Xerneas has no Gen V animated file, so `battle-animated:xerneas` is a final static alias to the 96×96 front sprite. Animated credits: Caruban, Lucidious89 and contributors via [Eevee Expo resource 1544](https://eeveeexpo.com/resources/1544/); Smogon community, KingOfThe-X-Roads, DoveKyle and FallenDeity per the upstream README. | Images © The Pokémon Company; repository distributed under CC0 1.0. T1 canon fan use. | [`pokeapi-sprites-licence.txt`](pokeapi-sprites-licence.txt) |
 | [PokeAPI/cries](https://github.com/PokeAPI/cries) | `b3a9044bb839b5e3152aaa536c7b463a0fcf0140` | 86 `cries/pokemon/latest/{id}.ogg` TPC cries | Audio © The Pokémon Company; repository distributed under CC0 1.0. T1 canon fan use. | [`pokeapi-cries-license.txt`](pokeapi-cries-license.txt) |
 | [PMD SpriteCollab](https://github.com/PMDCollab/SpriteCollab) | `c63b0dba873eb89ac5be0286437e1e7244d7e785` | 85 `sprite/{id}/Idle-Anim.png` sheets; the manifest's per-form `author` values come from each `credits.txt`, filtered to Idle contributors | CC BY-NC 4.0 for community contributions; Pokémon characters © The Pokémon Company. T2 community use. Trumbeak has no overworld sheet and keeps its placeholder. | [`pmd-spritecollab-license.md`](pmd-spritecollab-license.md) |
 | [OpenGameArt: Ambient Bird Sounds](https://opengameart.org/content/ambient-bird-sounds) | file retrieved 2026-12-25 | `ambience:field-outdoor` | CC0 1.0; author isaiah658 | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |

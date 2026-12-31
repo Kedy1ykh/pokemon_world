@@ -81,12 +81,13 @@ describe('slice asset manifest', () => {
         (entry) => entry.id,
       ),
     );
-    // The authored pack is 1023 (M1 864 + M2 34 art entries + M3 39 zone
-    // environment entries + M3 86 human sprites); the 2,565 starter placeholders
-    // (285 starter forms x 9 slots) are derived at load time from the fixed
-    // starter pool and are part of the runtime content.
-    expect(authored.size).toBe(1023);
-    expect(report.counts.assets).toBe(3588);
+    // The authored pack is 7365 (the previous 1023 entries plus the 6,342
+    // battle/dex/variant slots for the 1,057 forms M1 did not author); the 855
+    // remaining starter placeholders (285 starter forms x 3 slots: overworld
+    // and the two cry slots) are derived at load time from the fixed starter
+    // pool and are part of the runtime content.
+    expect(authored.size).toBe(7365);
+    expect(report.counts.assets).toBe(8220);
   });
 
   it('emits the runtime assets family in boot, vendors files and serves entries through the session', async () => {
@@ -158,7 +159,7 @@ describe('slice asset manifest', () => {
     expect(assetIds).toContain('ui:ball-poke-ball');
   });
 
-  it('derives labeled starter placeholders for the full pool in runtime content and credits', async () => {
+  it('derives the remaining starter placeholders while authored form sprites win', async () => {
     const outDir = makeTempDir();
     const built = runCli('build-content', [
       '--content-dir',
@@ -173,22 +174,33 @@ describe('slice asset manifest', () => {
       new DirectoryChunkSource(path.join(outDir, 'chunks')),
     );
     const assets = await session.listAssets();
-    expect(assets).toHaveLength(3588);
-    expect(assets.filter((entry) => entry.placeholder)).toHaveLength(2569);
+    expect(assets).toHaveLength(8220);
+    expect(assets.filter((entry) => entry.placeholder)).toHaveLength(859);
     const byId = new Map(assets.map((entry) => [entry.id, entry] as const));
 
-    const bulbasaurSlots = [
+    const bulbasaurFinalArt = [
       'battle:bulbasaur',
       'dex:bulbasaur',
-      'overworld:bulbasaur',
       'battle-animated:bulbasaur',
       'battle-back:bulbasaur',
       'battle-shiny:bulbasaur',
       'battle-back-shiny:bulbasaur',
+    ];
+    for (const id of bulbasaurFinalArt) {
+      expect(byId.get(id), id).toMatchObject({
+        tier: 'T1',
+        placeholder: false,
+        authorship: 'human',
+        source: expect.stringContaining('PokeAPI/sprites'),
+        license: 'TPC-Copyright (images © The Pokémon Company; repository CC0-1.0)',
+      });
+    }
+    const bulbasaurPlaceholderSlots = [
+      'overworld:bulbasaur',
       'cry:bulbasaur',
       'cry-fallback:bulbasaur',
     ];
-    for (const id of bulbasaurSlots) {
+    for (const id of bulbasaurPlaceholderSlots) {
       expect(byId.get(id), id).toMatchObject({
         tier: 'T0',
         placeholder: true,
@@ -201,6 +213,7 @@ describe('slice asset manifest', () => {
     }
     expect(byId.get('battle:bulbasaur')?.fallback).toEqual(['placeholder:art']);
     expect(byId.get('battle-animated:bulbasaur')?.fallback).toEqual([
+      'battle:bulbasaur',
       'placeholder:art',
     ]);
     expect(byId.get('cry:bulbasaur')?.fallback).toEqual([
@@ -230,8 +243,8 @@ describe('slice asset manifest', () => {
     const credits = readFileSync(path.join(outDir, 'ASSETS.md'), 'utf8');
     expect(credits).toContain('`battle:bulbasaur`');
     expect(credits).toContain('`cry-fallback:bulbasaur`');
-    expect(credits).toContain('- Total assets: 3588');
-    expect(credits).toContain('- Placeholder assets: 2569');
+    expect(credits).toContain('- Total assets: 8220');
+    expect(credits).toContain('- Placeholder assets: 859');
   });
 
   it('gives every slice asset a fallback and never ships a T3 asset', async () => {
@@ -289,22 +302,30 @@ describe('slice asset manifest', () => {
     }
   });
 
-  it('normalizes every animated T1 battle sprite to a 96x96 canvas', () => {
+  it('puts every animated T1 battle slot on a 96x96 canvas', () => {
     const assetsDir = assetsDirForContent(productionContentPath);
     const forms = readSource(assetsDir, 'forms.json').entries;
     const animated = forms.filter((entry: any) =>
       entry.id.startsWith('battle-animated:'),
     );
-    expect(animated).toHaveLength(86);
+    expect(animated).toHaveLength(1143);
     for (const entry of animated) {
-      const header = readFileSync(
+      const bytes = readFileSync(
         path.join(assetsDir, 'files', entry.file),
-      ).subarray(0, 10);
-      expect(header.subarray(0, 6).toString('ascii'), entry.id).toMatch(
-        /^GIF8[79]a$/,
       );
-      expect(header.readUInt16LE(6), entry.id).toBe(96);
-      expect(header.readUInt16LE(8), entry.id).toBe(96);
+      if (entry.id === 'battle-animated:xerneas') {
+        expect(entry.format, entry.id).toBe('png');
+        expect(bytes.subarray(1, 4).toString('ascii'), entry.id).toBe('PNG');
+        expect(bytes.readUInt32BE(16), entry.id).toBe(96);
+        expect(bytes.readUInt32BE(20), entry.id).toBe(96);
+      } else {
+        const header = bytes.subarray(0, 10);
+        expect(header.subarray(0, 6).toString('ascii'), entry.id).toMatch(
+          /^GIF8[79]a$/,
+        );
+        expect(header.readUInt16LE(6), entry.id).toBe(96);
+        expect(header.readUInt16LE(8), entry.id).toBe(96);
+      }
     }
   });
 
@@ -534,12 +555,12 @@ describe('slice asset manifest', () => {
     ).toHaveLength(2);
 
     const battleForms = forms.filter((entry: any) => entry.id.startsWith('battle:'));
-    expect(battleForms).toHaveLength(86);
+    expect(battleForms).toHaveLength(1143);
     const variantPrefixes = BATTLE_VARIANT_ASSET_PARTITIONS.map(
       (partition) => `${partition}:`,
     );
     for (const prefix of variantPrefixes) {
-      expect(forms.filter((entry: any) => entry.id.startsWith(prefix))).toHaveLength(86);
+      expect(forms.filter((entry: any) => entry.id.startsWith(prefix))).toHaveLength(1143);
       for (const entry of forms.filter((candidate: any) =>
         candidate.id.startsWith(prefix),
       )) {
@@ -552,8 +573,8 @@ describe('slice asset manifest', () => {
       entry.id.startsWith('cry-fallback:'),
     );
     expect(fallbackCries).toHaveLength(86);
-    for (const battle of battleForms) {
-      const formKey = battle.id.slice('battle:'.length);
+    for (const fallbackCry of fallbackCries) {
+      const formKey = fallbackCry.id.slice('cry-fallback:'.length);
       const primary = byId.get(`cry:${formKey}`);
       expect(primary, formKey).toBeDefined();
       expect(primary!.fallback, formKey).toContain(`cry-fallback:${formKey}`);
@@ -567,8 +588,8 @@ describe('slice asset manifest', () => {
     const remaining = all.filter(
       (entry) => entry.placeholder && !entry.id.startsWith('placeholder:'),
     );
-    // Authored source placeholders only; the 2,565 starter placeholders are
-    // derived at load time and never hand-authored here.
+    // Authored source placeholders only; the remaining 855 starter
+    // placeholders are derived at load time and never hand-authored here.
     expect(remaining.map((entry) => entry.id)).toEqual(['overworld:trumbeak']);
     expect(
       all
@@ -580,9 +601,9 @@ describe('slice asset manifest', () => {
       'placeholder:audio-loop',
       'placeholder:audio-one-shot',
     ]);
-    expect(all).toHaveLength(1023);
+    expect(all).toHaveLength(7365);
     expect(all.filter((entry) => entry.placeholder)).toHaveLength(4);
-    expect(all.filter((entry) => !entry.placeholder)).toHaveLength(1019);
+    expect(all.filter((entry) => !entry.placeholder)).toHaveLength(7361);
   });
 
   it('rejects audio loop semantics that disagree with the partition', () => {
@@ -727,7 +748,18 @@ describe('slice asset manifest', () => {
     for (const entry of forms.filter((candidate: any) =>
       candidate.id.startsWith('battle-animated:'),
     )) {
-      expect(entry.format, entry.id).toBe('gif');
+      if (entry.id === 'battle-animated:xerneas') {
+        expect(entry.format, entry.id).toBe('png');
+        expect(entry.file, entry.id).toBe(
+          byId.get('battle:xerneas')?.file,
+        );
+        expect(entry.fallback, entry.id).toEqual([
+          'battle:xerneas',
+          'placeholder:art',
+        ]);
+      } else {
+        expect(entry.format, entry.id).toBe('gif');
+      }
     }
   });
 

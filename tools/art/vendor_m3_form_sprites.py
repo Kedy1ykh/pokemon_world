@@ -300,9 +300,9 @@ def build_entries(forms: list[tuple[str, dict, str]], outputs: dict) -> list[dic
                 [f"battle-back:{form}", f"battle:{form}", "placeholder:art"]
                 if slot == "battle-back-shiny"
                 else (
-                    [f"battle:{form}", "placeholder:art"]
-                    if slot != "battle"
-                    else ["placeholder:art"]
+                    ["placeholder:art"]
+                    if slot in ("battle", "dex")
+                    else [f"battle:{form}", "placeholder:art"]
                 )
             )
             source_text = {
@@ -389,11 +389,8 @@ def update_manifest(entries: list[dict], owned_forms: set[str]) -> None:
         entry
         for entry in manifest["entries"]
         if not (
-            entry["id"] in prefixes
-            or (
-                entry["id"].split(":", 1)[1] in owned_forms
-                and entry["id"].startswith(prefixes)
-            )
+            entry["id"].split(":", 1)[1] in owned_forms
+            and entry["id"].startswith(prefixes)
         )
     ]
     combined = preserved + entries
@@ -455,6 +452,9 @@ def main() -> int:
     required_sources: dict[str, tuple[str, str]] = {}
     for form, _record, stem in forms:
         for slot in OWNED_SLOTS:
+            # battle: and dex: share one source/target file; process it once.
+            if slot == "dex":
+                continue
             if slot == "battle-animated" and form in STATIC_ANIMATED_ALIASES:
                 continue
             source = FILE_LAYOUT[slot][1].format(stem=stem)
@@ -487,6 +487,8 @@ def main() -> int:
     jobs = []
     for form, _record, stem in forms:
         for slot in OWNED_SLOTS:
+            if slot == "dex":
+                continue
             if slot == "battle-animated" and form in STATIC_ANIMATED_ALIASES:
                 continue
             source = FILE_LAYOUT[slot][1].format(stem=stem)
@@ -549,6 +551,7 @@ def main() -> int:
             outputs[(form, slot)] = info
 
     for form, _record, _stem in forms:
+        outputs[(form, "dex")] = outputs[(form, "battle")]
         for slot in OWNED_SLOTS:
             if slot == "battle-animated" and form in STATIC_ANIMATED_ALIASES:
                 continue
@@ -583,7 +586,8 @@ def main() -> int:
             encoding="utf-8",
         )
         update_manifest(entries, {form for form, _record, _stem in forms})
-        print(f"wrote {len(outputs)} files, {len(entries)} entries, {len(forms)} forms")
+        unique_files = len({info["file"] for info in outputs.values()})
+        print(f"wrote {unique_files} files, {len(entries)} entries, {len(forms)} forms")
     else:
         if not MAPPING_PATH.exists():
             print("ERROR: mapping file is missing", file=sys.stderr)

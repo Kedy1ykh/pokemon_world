@@ -296,8 +296,8 @@ describe('M3 zone environment art runtime wiring (#159)', () => {
 
   it('generates credits rows for every zone sheet and resolves the generated credits', async () => {
     const credits = readFileSync(path.join(outDir, 'ASSETS.md'), 'utf8');
-    expect(credits).toContain('- Total assets: 3588');
-    expect(credits).toContain('- Final assets: 1019');
+    expect(credits).toContain('- Total assets: 8220');
+    expect(credits).toContain('- Final assets: 7361');
     expect(credits).toContain('`env:glimmerwood-tileset`');
     for (const id of ZONE_ASSET_IDS) {
       const row = credits
