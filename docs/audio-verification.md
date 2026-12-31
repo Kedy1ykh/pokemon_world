@@ -1,4 +1,6 @@
 > Durable verification record for the first-build audio pack (#86). The generator and verifier scripts remain pre-integration workspace tooling; this file preserves the result. Audio was not auditioned by ear.
+>
+> The M3 full cry corpus (#164) verification record is [`m3-cry-corpus-verification.md`](m3-cry-corpus-verification.md); this M1 record stays historical.
 
 # M1 first-build audio package verification
 

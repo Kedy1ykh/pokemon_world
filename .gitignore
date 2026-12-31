@@ -11,3 +11,7 @@ dist-tools/
 .pnpm-store/
 coverage/
 .cache/
+
+# Python authoring-tool bytecode
+__pycache__/
+*.pyc
