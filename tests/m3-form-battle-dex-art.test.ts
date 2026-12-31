@@ -345,7 +345,7 @@ describe('M3 form battle/dex sprite corpus (#161)', () => {
       'assets.audioSlots': { expected: 2311, actual: 197, ok: false },
     });
     // Still red for #163 (audio) and #164 (cries); the art slots are complete.
-    expect(report.gaps).toHaveLength(37);
+    expect(report.gaps).toHaveLength(34);
   });
 });
 
