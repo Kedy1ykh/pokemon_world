@@ -32,7 +32,7 @@ content/assets/
   licenses/      # pack-level license texts and source record
 ```
 
-The authored pack has 933 final entries and four placeholders: the
+The authored pack has 1019 final entries and four placeholders: the
 `overworld:trumbeak` gap (PMD SpriteCollab has no sheet for it) and the three
 `placeholder:` terminals. The final pack includes the AI-generated T0 art,
 music, stingers, signature SFX and 86 synthesized cry fallbacks; T1
@@ -40,7 +40,7 @@ battle/dex sprites and battle variants; 85 T2 PMD overworld sheets; TPC cries;
 two CC0 ambience beds; and the OFL font. At load time the pipeline additionally
 derives labeled placeholders for the 285 starter forms outside the slice asset
 scope, filling all nine per-form slots from the fixed 312-species starter pool
-wherever the authored manifest has no entry (2,565 derived entries; 3,502
+wherever the authored manifest has no entry (2,565 derived entries; 3,588
 runtime entries in total). The T1/T2/CC0/OFL files are vendored from the pinned
 web sources recorded in
 [`licenses/README.md`](licenses/README.md); they are accepted under the #10
@@ -164,6 +164,44 @@ teal, Mirewood's bog green, Cinder Caldera's basalt and lava, Frostveil's
 snow, Deepreach's crystal, Tideglass's coral, and so on). Regenerating needs
 Python 3.10+ and Pillow; the script is an offline authoring tool and is not
 part of the pnpm gate.
+
+## M3 human sprite pack (#160)
+
+The M3 human sprite pack adds 86 final T0 entries for the accepted human
+sprite corpus:
+
+- `sprite:human-supporting-<castId>` — 30 supporting-cast overworld sheets
+  (one unique four-direction sheet per named supporting NPC, #41);
+- `sprite:human-battle-cast-<castId>` and
+  `sprite:trainer-battle-cast-<castId>` — the 13 named battle-cast characters
+  (8 gym leaders, 4 Keepers, Champion Tarn) with one overworld sheet and one
+  trainer battle sprite each (#40);
+- `sprite:human-class-<classId>` and `sprite:trainer-class-<classId>` — the 12
+  ordinary trainer classes with one shared overworld sheet and one shared
+  trainer battle sprite each (#40);
+- `sprite:human-core-<castId>` — the Archivist, the Concord Director, Wren,
+  and the Concord field lead; `sprite:trainer-core-<castId>` adds the trainer
+  battle sprites for Wren and the Concord field lead. The M1 `sprite:player`
+  covers the core player, and the M1 `sprite:npc-set` remains the shared
+  generic/additional human sheet.
+
+An overworld sheet is 128×32, one row of four 32 px direction frames in the
+same down/left/right/up order as the M1 `sprite:npc-set` rows, and carries a
+`spriteSheet` grid. A trainer battle sprite is a single 96×96 front-facing
+frame. Each entry is final (`placeholder: false`), `tier: "T0"`,
+`authorship: "ai-generated"` (tool/model disclosed in `author`), CC0-1.0, and
+falls back to the shared `sprite:npc-set` and then `placeholder:art`. The
+human sprite ids are the stable keys cast and trainer content records can
+reference; the world catalog exposes every T0 `sprite:` file through
+`actorUrls`.
+
+The generator is
+[`tools/art/generate_m3_human_sprites.py`](../../tools/art/generate_m3_human_sprites.py);
+it draws every pixel from Pillow primitives with seeded colour and silhouette
+choices derived from the cast or class id, writes
+`tools/art/m3-human-sprite-mapping.json`, and has no external image inputs.
+Regenerating needs Python 3.10+ and Pillow; the script is an offline authoring
+tool and is not part of the pnpm gate.
 
 ## Manifest entry fields
 

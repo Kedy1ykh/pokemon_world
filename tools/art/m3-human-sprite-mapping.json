@@ -1,0 +1,1390 @@
+{
+  "entries": [
+    {
+      "id": "sprite:human-battle-cast-bram",
+      "group": "battle-cast",
+      "subjectId": "bram",
+      "name": "Bram",
+      "role": "Fossil prospector",
+      "kind": "overworld",
+      "file": "art/t0/human/battle-cast/bram.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-battle-cast-ciel",
+      "group": "battle-cast",
+      "subjectId": "ciel",
+      "name": "Ciel",
+      "role": "Astronomer",
+      "kind": "overworld",
+      "file": "art/t0/human/battle-cast/ciel.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-battle-cast-hale",
+      "group": "battle-cast",
+      "subjectId": "hale",
+      "name": "Hale",
+      "role": "Keeper of Memory",
+      "kind": "overworld",
+      "file": "art/t0/human/battle-cast/hale.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-battle-cast-kett",
+      "group": "battle-cast",
+      "subjectId": "kett",
+      "name": "Kett",
+      "role": "Signal foreman",
+      "kind": "overworld",
+      "file": "art/t0/human/battle-cast/kett.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-battle-cast-linnet",
+      "group": "battle-cast",
+      "subjectId": "linnet",
+      "name": "Linnet",
+      "role": "Keeper of Wonder",
+      "kind": "overworld",
+      "file": "art/t0/human/battle-cast/linnet.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-battle-cast-maren",
+      "group": "battle-cast",
+      "subjectId": "maren",
+      "name": "Maren",
+      "role": "Lighthouse keeper",
+      "kind": "overworld",
+      "file": "art/t0/human/battle-cast/maren.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-battle-cast-marlow",
+      "group": "battle-cast",
+      "subjectId": "marlow",
+      "name": "Marlow",
+      "role": "Millkeeper",
+      "kind": "overworld",
+      "file": "art/t0/human/battle-cast/marlow.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-battle-cast-niv",
+      "group": "battle-cast",
+      "subjectId": "niv",
+      "name": "Niv",
+      "role": "Ice-fisher",
+      "kind": "overworld",
+      "file": "art/t0/human/battle-cast/niv.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-battle-cast-oriel",
+      "group": "battle-cast",
+      "subjectId": "oriel",
+      "name": "Oriel",
+      "role": "Keeper of Oath",
+      "kind": "overworld",
+      "file": "art/t0/human/battle-cast/oriel.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-battle-cast-rhea",
+      "group": "battle-cast",
+      "subjectId": "rhea",
+      "name": "Rhea",
+      "role": "Springkeeper",
+      "kind": "overworld",
+      "file": "art/t0/human/battle-cast/rhea.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-battle-cast-rook",
+      "group": "battle-cast",
+      "subjectId": "rook",
+      "name": "Rook",
+      "role": "Keeper of Craft",
+      "kind": "overworld",
+      "file": "art/t0/human/battle-cast/rook.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-battle-cast-tansy",
+      "group": "battle-cast",
+      "subjectId": "tansy",
+      "name": "Tansy",
+      "role": "Silk-weaver",
+      "kind": "overworld",
+      "file": "art/t0/human/battle-cast/tansy.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-battle-cast-tarn",
+      "group": "battle-cast",
+      "subjectId": "tarn",
+      "name": "Tarn",
+      "role": "Champion of Troth",
+      "kind": "overworld",
+      "file": "art/t0/human/battle-cast/tarn.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-class-angler",
+      "group": "class",
+      "subjectId": "angler",
+      "name": "Angler",
+      "role": "Fisher",
+      "kind": "overworld",
+      "file": "art/t0/human/class/angler.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-class-archive-student",
+      "group": "class",
+      "subjectId": "archive-student",
+      "name": "Archive student",
+      "role": "Student",
+      "kind": "overworld",
+      "file": "art/t0/human/class/archive-student.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-class-campsite-keeper",
+      "group": "class",
+      "subjectId": "campsite-keeper",
+      "name": "Campsite keeper",
+      "role": "Rest-stop keeper",
+      "kind": "overworld",
+      "file": "art/t0/human/class/campsite-keeper.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-class-concord-surveyor",
+      "group": "class",
+      "subjectId": "concord-surveyor",
+      "name": "Concord surveyor",
+      "role": "Surveyor",
+      "kind": "overworld",
+      "file": "art/t0/human/class/concord-surveyor.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-class-duelist",
+      "group": "class",
+      "subjectId": "duelist",
+      "name": "Duelist",
+      "role": "Road duelist",
+      "kind": "overworld",
+      "file": "art/t0/human/class/duelist.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-class-field-naturalist",
+      "group": "class",
+      "subjectId": "field-naturalist",
+      "name": "Field naturalist",
+      "role": "Naturalist",
+      "kind": "overworld",
+      "file": "art/t0/human/class/field-naturalist.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-class-relic-collector",
+      "group": "class",
+      "subjectId": "relic-collector",
+      "name": "Relic collector",
+      "role": "Collector",
+      "kind": "overworld",
+      "file": "art/t0/human/class/relic-collector.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-class-ridgewalker",
+      "group": "class",
+      "subjectId": "ridgewalker",
+      "name": "Ridgewalker",
+      "role": "Back-country traveler",
+      "kind": "overworld",
+      "file": "art/t0/human/class/ridgewalker.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-class-road-carrier",
+      "group": "class",
+      "subjectId": "road-carrier",
+      "name": "Road carrier",
+      "role": "Courier",
+      "kind": "overworld",
+      "file": "art/t0/human/class/road-carrier.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-class-shrine-pilgrim",
+      "group": "class",
+      "subjectId": "shrine-pilgrim",
+      "name": "Shrine pilgrim",
+      "role": "Pilgrim",
+      "kind": "overworld",
+      "file": "art/t0/human/class/shrine-pilgrim.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-class-storyteller",
+      "group": "class",
+      "subjectId": "storyteller",
+      "name": "Storyteller",
+      "role": "Tale-teller",
+      "kind": "overworld",
+      "file": "art/t0/human/class/storyteller.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-class-tinker",
+      "group": "class",
+      "subjectId": "tinker",
+      "name": "Tinker",
+      "role": "Repairer",
+      "kind": "overworld",
+      "file": "art/t0/human/class/tinker.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-core-archivist",
+      "group": "core",
+      "subjectId": "archivist",
+      "name": "The Archivist",
+      "role": "Archive keeper and starter handoff host",
+      "kind": "overworld",
+      "file": "art/t0/human/core/archivist.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-core-concord-field-lead",
+      "group": "core",
+      "subjectId": "concord-field-lead",
+      "name": "The Concord field lead",
+      "role": "Concord field lead",
+      "kind": "overworld",
+      "file": "art/t0/human/core/concord-field-lead.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-core-director",
+      "group": "core",
+      "subjectId": "director",
+      "name": "The Concord Director",
+      "role": "Concord director",
+      "kind": "overworld",
+      "file": "art/t0/human/core/director.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-core-wren",
+      "group": "core",
+      "subjectId": "wren",
+      "name": "Wren",
+      "role": "League hopeful and friendly rival",
+      "kind": "overworld",
+      "file": "art/t0/human/core/wren.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-supporting-alaric",
+      "group": "supporting",
+      "subjectId": "alaric",
+      "name": "Alaric",
+      "role": "Sword-heir",
+      "kind": "overworld",
+      "file": "art/t0/human/supporting/alaric.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-supporting-bracken",
+      "group": "supporting",
+      "subjectId": "bracken",
+      "name": "Bracken",
+      "role": "Garden-keeper",
+      "kind": "overworld",
+      "file": "art/t0/human/supporting/bracken.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-supporting-cobb",
+      "group": "supporting",
+      "subjectId": "cobb",
+      "name": "Cobb",
+      "role": "Archive aide",
+      "kind": "overworld",
+      "file": "art/t0/human/supporting/cobb.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-supporting-cora",
+      "group": "supporting",
+      "subjectId": "cora",
+      "name": "Cora",
+      "role": "Academy librarian",
+      "kind": "overworld",
+      "file": "art/t0/human/supporting/cora.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-supporting-corwin",
+      "group": "supporting",
+      "subjectId": "corwin",
+      "name": "Corwin",
+      "role": "Maskwright's heir",
+      "kind": "overworld",
+      "file": "art/t0/human/supporting/corwin.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-supporting-edda",
+      "group": "supporting",
+      "subjectId": "edda",
+      "name": "Edda",
+      "role": "Shield-heir",
+      "kind": "overworld",
+      "file": "art/t0/human/supporting/edda.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-supporting-emrys",
+      "group": "supporting",
+      "subjectId": "emrys",
+      "name": "Emrys",
+      "role": "Entrance-post researcher",
+      "kind": "overworld",
+      "file": "art/t0/human/supporting/emrys.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-supporting-fenwick",
+      "group": "supporting",
+      "subjectId": "fenwick",
+      "name": "Fenwick",
+      "role": "Lock-keeper",
+      "kind": "overworld",
+      "file": "art/t0/human/supporting/fenwick.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-supporting-garnet",
+      "group": "supporting",
+      "subjectId": "garnet",
+      "name": "Garnet",
+      "role": "Crystal-expedition scholar",
+      "kind": "overworld",
+      "file": "art/t0/human/supporting/garnet.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-supporting-gorse",
+      "group": "supporting",
+      "subjectId": "gorse",
+      "name": "Gorse",
+      "role": "Forge-master",
+      "kind": "overworld",
+      "file": "art/t0/human/supporting/gorse.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-supporting-hedda",
+      "group": "supporting",
+      "subjectId": "hedda",
+      "name": "Hedda",
+      "role": "Memory-keeper",
+      "kind": "overworld",
+      "file": "art/t0/human/supporting/hedda.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-supporting-heron",
+      "group": "supporting",
+      "subjectId": "heron",
+      "name": "Heron",
+      "role": "Storm-watch fisher",
+      "kind": "overworld",
+      "file": "art/t0/human/supporting/heron.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-supporting-hollis",
+      "group": "supporting",
+      "subjectId": "hollis",
+      "name": "Hollis",
+      "role": "Works-engineer",
+      "kind": "overworld",
+      "file": "art/t0/human/supporting/hollis.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-supporting-isla",
+      "group": "supporting",
+      "subjectId": "isla",
+      "name": "Isla",
+      "role": "Tide-priest",
+      "kind": "overworld",
+      "file": "art/t0/human/supporting/isla.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-supporting-kestrel",
+      "group": "supporting",
+      "subjectId": "kestrel",
+      "name": "Kestrel",
+      "role": "Dojo-master",
+      "kind": "overworld",
+      "file": "art/t0/human/supporting/kestrel.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-supporting-merrin",
+      "group": "supporting",
+      "subjectId": "merrin",
+      "name": "Merrin",
+      "role": "Orchard-keeper",
+      "kind": "overworld",
+      "file": "art/t0/human/supporting/merrin.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-supporting-mica",
+      "group": "supporting",
+      "subjectId": "mica",
+      "name": "Mica",
+      "role": "Shell-carver",
+      "kind": "overworld",
+      "file": "art/t0/human/supporting/mica.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-supporting-nell",
+      "group": "supporting",
+      "subjectId": "nell",
+      "name": "Nell",
+      "role": "Bathhouse collector",
+      "kind": "overworld",
+      "file": "art/t0/human/supporting/nell.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-supporting-nettle",
+      "group": "supporting",
+      "subjectId": "nettle",
+      "name": "Nettle",
+      "role": "Shadow-boxer",
+      "kind": "overworld",
+      "file": "art/t0/human/supporting/nettle.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-supporting-nim",
+      "group": "supporting",
+      "subjectId": "nim",
+      "name": "Nim",
+      "role": "Star-counter",
+      "kind": "overworld",
+      "file": "art/t0/human/supporting/nim.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-supporting-orris",
+      "group": "supporting",
+      "subjectId": "orris",
+      "name": "Orris",
+      "role": "Orchard-keeper",
+      "kind": "overworld",
+      "file": "art/t0/human/supporting/orris.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-supporting-osric",
+      "group": "supporting",
+      "subjectId": "osric",
+      "name": "Osric",
+      "role": "Testament Chamber reader",
+      "kind": "overworld",
+      "file": "art/t0/human/supporting/osric.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-supporting-pell",
+      "group": "supporting",
+      "subjectId": "pell",
+      "name": "Pell",
+      "role": "Ice-festival keeper",
+      "kind": "overworld",
+      "file": "art/t0/human/supporting/pell.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-supporting-quill",
+      "group": "supporting",
+      "subjectId": "quill",
+      "name": "Quill",
+      "role": "Dig-camp epigrapher",
+      "kind": "overworld",
+      "file": "art/t0/human/supporting/quill.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-supporting-sedge",
+      "group": "supporting",
+      "subjectId": "sedge",
+      "name": "Sedge",
+      "role": "Fen-warden",
+      "kind": "overworld",
+      "file": "art/t0/human/supporting/sedge.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-supporting-thistle",
+      "group": "supporting",
+      "subjectId": "thistle",
+      "name": "Thistle",
+      "role": "Weald-warden",
+      "kind": "overworld",
+      "file": "art/t0/human/supporting/thistle.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-supporting-tilda",
+      "group": "supporting",
+      "subjectId": "tilda",
+      "name": "Tilda",
+      "role": "Festival-master",
+      "kind": "overworld",
+      "file": "art/t0/human/supporting/tilda.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-supporting-tobin",
+      "group": "supporting",
+      "subjectId": "tobin",
+      "name": "Tobin",
+      "role": "Fossil Lab apprentice",
+      "kind": "overworld",
+      "file": "art/t0/human/supporting/tobin.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-supporting-vesper",
+      "group": "supporting",
+      "subjectId": "vesper",
+      "name": "Vesper",
+      "role": "Star-reader",
+      "kind": "overworld",
+      "file": "art/t0/human/supporting/vesper.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:human-supporting-yarrow",
+      "group": "supporting",
+      "subjectId": "yarrow",
+      "name": "Yarrow",
+      "role": "Bathhouse keeper",
+      "kind": "overworld",
+      "file": "art/t0/human/supporting/yarrow.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "id": "sprite:trainer-battle-cast-bram",
+      "group": "battle-cast",
+      "subjectId": "bram",
+      "name": "Bram",
+      "role": "Fossil prospector",
+      "kind": "trainer",
+      "file": "art/t0/human/trainer/bram.png",
+      "format": "png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "id": "sprite:trainer-battle-cast-ciel",
+      "group": "battle-cast",
+      "subjectId": "ciel",
+      "name": "Ciel",
+      "role": "Astronomer",
+      "kind": "trainer",
+      "file": "art/t0/human/trainer/ciel.png",
+      "format": "png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "id": "sprite:trainer-battle-cast-hale",
+      "group": "battle-cast",
+      "subjectId": "hale",
+      "name": "Hale",
+      "role": "Keeper of Memory",
+      "kind": "trainer",
+      "file": "art/t0/human/trainer/hale.png",
+      "format": "png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "id": "sprite:trainer-battle-cast-kett",
+      "group": "battle-cast",
+      "subjectId": "kett",
+      "name": "Kett",
+      "role": "Signal foreman",
+      "kind": "trainer",
+      "file": "art/t0/human/trainer/kett.png",
+      "format": "png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "id": "sprite:trainer-battle-cast-linnet",
+      "group": "battle-cast",
+      "subjectId": "linnet",
+      "name": "Linnet",
+      "role": "Keeper of Wonder",
+      "kind": "trainer",
+      "file": "art/t0/human/trainer/linnet.png",
+      "format": "png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "id": "sprite:trainer-battle-cast-maren",
+      "group": "battle-cast",
+      "subjectId": "maren",
+      "name": "Maren",
+      "role": "Lighthouse keeper",
+      "kind": "trainer",
+      "file": "art/t0/human/trainer/maren.png",
+      "format": "png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "id": "sprite:trainer-battle-cast-marlow",
+      "group": "battle-cast",
+      "subjectId": "marlow",
+      "name": "Marlow",
+      "role": "Millkeeper",
+      "kind": "trainer",
+      "file": "art/t0/human/trainer/marlow.png",
+      "format": "png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "id": "sprite:trainer-battle-cast-niv",
+      "group": "battle-cast",
+      "subjectId": "niv",
+      "name": "Niv",
+      "role": "Ice-fisher",
+      "kind": "trainer",
+      "file": "art/t0/human/trainer/niv.png",
+      "format": "png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "id": "sprite:trainer-battle-cast-oriel",
+      "group": "battle-cast",
+      "subjectId": "oriel",
+      "name": "Oriel",
+      "role": "Keeper of Oath",
+      "kind": "trainer",
+      "file": "art/t0/human/trainer/oriel.png",
+      "format": "png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "id": "sprite:trainer-battle-cast-rhea",
+      "group": "battle-cast",
+      "subjectId": "rhea",
+      "name": "Rhea",
+      "role": "Springkeeper",
+      "kind": "trainer",
+      "file": "art/t0/human/trainer/rhea.png",
+      "format": "png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "id": "sprite:trainer-battle-cast-rook",
+      "group": "battle-cast",
+      "subjectId": "rook",
+      "name": "Rook",
+      "role": "Keeper of Craft",
+      "kind": "trainer",
+      "file": "art/t0/human/trainer/rook.png",
+      "format": "png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "id": "sprite:trainer-battle-cast-tansy",
+      "group": "battle-cast",
+      "subjectId": "tansy",
+      "name": "Tansy",
+      "role": "Silk-weaver",
+      "kind": "trainer",
+      "file": "art/t0/human/trainer/tansy.png",
+      "format": "png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "id": "sprite:trainer-battle-cast-tarn",
+      "group": "battle-cast",
+      "subjectId": "tarn",
+      "name": "Tarn",
+      "role": "Champion of Troth",
+      "kind": "trainer",
+      "file": "art/t0/human/trainer/tarn.png",
+      "format": "png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "id": "sprite:trainer-class-angler",
+      "group": "class",
+      "subjectId": "angler",
+      "name": "Angler",
+      "role": "Fisher",
+      "kind": "trainer",
+      "file": "art/t0/human/trainer/angler.png",
+      "format": "png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "id": "sprite:trainer-class-archive-student",
+      "group": "class",
+      "subjectId": "archive-student",
+      "name": "Archive student",
+      "role": "Student",
+      "kind": "trainer",
+      "file": "art/t0/human/trainer/archive-student.png",
+      "format": "png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "id": "sprite:trainer-class-campsite-keeper",
+      "group": "class",
+      "subjectId": "campsite-keeper",
+      "name": "Campsite keeper",
+      "role": "Rest-stop keeper",
+      "kind": "trainer",
+      "file": "art/t0/human/trainer/campsite-keeper.png",
+      "format": "png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "id": "sprite:trainer-class-concord-surveyor",
+      "group": "class",
+      "subjectId": "concord-surveyor",
+      "name": "Concord surveyor",
+      "role": "Surveyor",
+      "kind": "trainer",
+      "file": "art/t0/human/trainer/concord-surveyor.png",
+      "format": "png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "id": "sprite:trainer-class-duelist",
+      "group": "class",
+      "subjectId": "duelist",
+      "name": "Duelist",
+      "role": "Road duelist",
+      "kind": "trainer",
+      "file": "art/t0/human/trainer/duelist.png",
+      "format": "png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "id": "sprite:trainer-class-field-naturalist",
+      "group": "class",
+      "subjectId": "field-naturalist",
+      "name": "Field naturalist",
+      "role": "Naturalist",
+      "kind": "trainer",
+      "file": "art/t0/human/trainer/field-naturalist.png",
+      "format": "png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "id": "sprite:trainer-class-relic-collector",
+      "group": "class",
+      "subjectId": "relic-collector",
+      "name": "Relic collector",
+      "role": "Collector",
+      "kind": "trainer",
+      "file": "art/t0/human/trainer/relic-collector.png",
+      "format": "png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "id": "sprite:trainer-class-ridgewalker",
+      "group": "class",
+      "subjectId": "ridgewalker",
+      "name": "Ridgewalker",
+      "role": "Back-country traveler",
+      "kind": "trainer",
+      "file": "art/t0/human/trainer/ridgewalker.png",
+      "format": "png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "id": "sprite:trainer-class-road-carrier",
+      "group": "class",
+      "subjectId": "road-carrier",
+      "name": "Road carrier",
+      "role": "Courier",
+      "kind": "trainer",
+      "file": "art/t0/human/trainer/road-carrier.png",
+      "format": "png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "id": "sprite:trainer-class-shrine-pilgrim",
+      "group": "class",
+      "subjectId": "shrine-pilgrim",
+      "name": "Shrine pilgrim",
+      "role": "Pilgrim",
+      "kind": "trainer",
+      "file": "art/t0/human/trainer/shrine-pilgrim.png",
+      "format": "png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "id": "sprite:trainer-class-storyteller",
+      "group": "class",
+      "subjectId": "storyteller",
+      "name": "Storyteller",
+      "role": "Tale-teller",
+      "kind": "trainer",
+      "file": "art/t0/human/trainer/storyteller.png",
+      "format": "png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "id": "sprite:trainer-class-tinker",
+      "group": "class",
+      "subjectId": "tinker",
+      "name": "Tinker",
+      "role": "Repairer",
+      "kind": "trainer",
+      "file": "art/t0/human/trainer/tinker.png",
+      "format": "png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "id": "sprite:trainer-core-concord-field-lead",
+      "group": "core",
+      "subjectId": "concord-field-lead",
+      "name": "The Concord field lead",
+      "role": "Concord field lead",
+      "kind": "trainer",
+      "file": "art/t0/human/trainer/concord-field-lead.png",
+      "format": "png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "id": "sprite:trainer-core-wren",
+      "group": "core",
+      "subjectId": "wren",
+      "name": "Wren",
+      "role": "League hopeful and friendly rival",
+      "kind": "trainer",
+      "file": "art/t0/human/trainer/wren.png",
+      "format": "png",
+      "width": 96,
+      "height": 96
+    }
+  ]
+}
