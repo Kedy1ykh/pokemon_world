@@ -1,0 +1,28 @@
+{
+  "id": "nettle-talk-script",
+  "variants": [
+    {
+      "id": "changed",
+      "condition": {
+        "flag": "world.glide.complete"
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "nettle",
+          "text": "That was the sail's updraft overhead.\nGood footwork, rider. The Haunted Grove's echoes will hear about it."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "nettle",
+          "text": "I spar with the forest echoes.\nThey never pull their punches, so neither do I."
+        }
+      ]
+    }
+  ]
+}

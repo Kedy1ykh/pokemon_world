@@ -1,0 +1,13 @@
+{
+  "id": "glide-first-updraft-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first updraft lifts you clear of the gallery.\nGlide is yours now, always ready."
+        }
+      ]
+    }
+  ]
+}

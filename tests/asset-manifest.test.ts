@@ -81,13 +81,14 @@ describe('slice asset manifest', () => {
         (entry) => entry.id,
       ),
     );
-    // The authored pack is 7365 (the previous 1023 entries plus the 6,342
-    // battle/dex/variant slots for the 1,057 forms M1 did not author); the 855
-    // remaining starter placeholders (285 starter forms x 3 slots: overworld
-    // and the two cry slots) are derived at load time from the fixed starter
-    // pool and are part of the runtime content.
-    expect(authored.size).toBe(7365);
-    expect(report.counts.assets).toBe(8220);
+    // The authored pack is 9,022: M1 864 + M2 34 art entries + M3 39 zone
+    // environment entries + M3 86 human sprites + M3-07 1,057 follower
+    // overworld entries + M3-07 600 per-item icon entries + M3-06 6,342
+    // battle/dex/variant entries. The remaining 570 starter placeholders
+    // (285 starter forms x 2 cry slots) are derived at load time from the
+    // fixed starter pool and are part of the runtime content.
+    expect(authored.size).toBe(9022);
+    expect(report.counts.assets).toBe(9592);
   });
 
   it('emits the runtime assets family in boot, vendors files and serves entries through the session', async () => {
@@ -159,7 +160,7 @@ describe('slice asset manifest', () => {
     expect(assetIds).toContain('ui:ball-poke-ball');
   });
 
-  it('derives the remaining starter placeholders while authored form sprites win', async () => {
+  it('derives labeled starter placeholders for the full pool in runtime content and credits', async () => {
     const outDir = makeTempDir();
     const built = runCli('build-content', [
       '--content-dir',
@@ -174,8 +175,8 @@ describe('slice asset manifest', () => {
       new DirectoryChunkSource(path.join(outDir, 'chunks')),
     );
     const assets = await session.listAssets();
-    expect(assets).toHaveLength(8220);
-    expect(assets.filter((entry) => entry.placeholder)).toHaveLength(859);
+    expect(assets).toHaveLength(9592);
+    expect(assets.filter((entry) => entry.placeholder)).toHaveLength(621);
     const byId = new Map(assets.map((entry) => [entry.id, entry] as const));
 
     const bulbasaurFinalArt = [
@@ -195,12 +196,7 @@ describe('slice asset manifest', () => {
         license: 'TPC-Copyright (images © The Pokémon Company; repository CC0-1.0)',
       });
     }
-    const bulbasaurPlaceholderSlots = [
-      'overworld:bulbasaur',
-      'cry:bulbasaur',
-      'cry-fallback:bulbasaur',
-    ];
-    for (const id of bulbasaurPlaceholderSlots) {
+    for (const id of ['cry:bulbasaur', 'cry-fallback:bulbasaur']) {
       expect(byId.get(id), id).toMatchObject({
         tier: 'T0',
         placeholder: true,
@@ -212,6 +208,14 @@ describe('slice asset manifest', () => {
       });
     }
     expect(byId.get('battle:bulbasaur')?.fallback).toEqual(['placeholder:art']);
+    expect(byId.get('overworld:bulbasaur')).toMatchObject({
+      tier: 'T2',
+      placeholder: false,
+      authorship: 'human',
+      source: 'PMD SpriteCollab Idle animation',
+      file: 'art/pmd/0001/idle-anim.png',
+      fallback: ['placeholder:art'],
+    });
     expect(byId.get('battle-animated:bulbasaur')?.fallback).toEqual([
       'battle:bulbasaur',
       'placeholder:art',
@@ -243,8 +247,8 @@ describe('slice asset manifest', () => {
     const credits = readFileSync(path.join(outDir, 'ASSETS.md'), 'utf8');
     expect(credits).toContain('`battle:bulbasaur`');
     expect(credits).toContain('`cry-fallback:bulbasaur`');
-    expect(credits).toContain('- Total assets: 8220');
-    expect(credits).toContain('- Placeholder assets: 859');
+    expect(credits).toContain('- Total assets: 9592');
+    expect(credits).toContain('- Placeholder assets: 621');
   });
 
   it('gives every slice asset a fallback and never ships a T3 asset', async () => {
@@ -302,7 +306,7 @@ describe('slice asset manifest', () => {
     }
   });
 
-  it('puts every animated T1 battle slot on a 96x96 canvas', () => {
+  it('normalizes every animated T1 battle sprite to a 96x96 canvas', () => {
     const assetsDir = assetsDirForContent(productionContentPath);
     const forms = readSource(assetsDir, 'forms.json').entries;
     const animated = forms.filter((entry: any) =>
@@ -534,10 +538,16 @@ describe('slice asset manifest', () => {
     const sprites = readSource(assetsDir, 'art.json').entries.filter(
       (entry: any) => entry.id.startsWith('sprite:'),
     );
-    expect(ui).toHaveLength(82);
+    const uiChrome = ui.filter(
+      (entry: any) => !entry.id.startsWith('ui:item-icon-'),
+    );
+    // The 600 per-item icons carry their own mixed PokeAPI/T0 provenance and
+    // are covered by tests/m3-item-icon-corpus.test.ts.
+    expect(uiChrome).toHaveLength(82);
+    expect(ui).toHaveLength(682);
     expect(env).toHaveLength(50);
     expect(sprites).toHaveLength(88);
-    for (const entry of [...ui, ...env, ...sprites]) {
+    for (const entry of [...uiChrome, ...env, ...sprites]) {
       expect(entry.placeholder, entry.id).toBe(false);
       expect(entry.authorship, entry.id).toBe('ai-generated');
     }
@@ -588,9 +598,14 @@ describe('slice asset manifest', () => {
     const remaining = all.filter(
       (entry) => entry.placeholder && !entry.id.startsWith('placeholder:'),
     );
-    // Authored source placeholders only; the remaining 855 starter
-    // placeholders are derived at load time and never hand-authored here.
-    expect(remaining.map((entry) => entry.id)).toEqual(['overworld:trumbeak']);
+    // Authored source placeholders are exactly the documented overworld
+    // fallbacks; the 570 starter placeholders are derived at load time and
+    // never hand-authored here.
+    expect(remaining.map((entry) => entry.id).sort()).toEqual(
+      readJson(
+        path.join(productionContentPath, 'design/m3-gate.json'),
+      ).assets.documentedFallbackIds,
+    );
     expect(
       all
         .filter((entry) => entry.id.startsWith('placeholder:'))
@@ -601,9 +616,9 @@ describe('slice asset manifest', () => {
       'placeholder:audio-loop',
       'placeholder:audio-one-shot',
     ]);
-    expect(all).toHaveLength(7365);
-    expect(all.filter((entry) => entry.placeholder)).toHaveLength(4);
-    expect(all.filter((entry) => !entry.placeholder)).toHaveLength(7361);
+    expect(all).toHaveLength(9022);
+    expect(all.filter((entry) => entry.placeholder)).toHaveLength(51);
+    expect(all.filter((entry) => !entry.placeholder)).toHaveLength(8971);
   });
 
   it('rejects audio loop semantics that disagree with the partition', () => {

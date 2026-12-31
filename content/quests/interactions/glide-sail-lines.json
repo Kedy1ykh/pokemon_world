@@ -1,0 +1,24 @@
+{
+  "id": "glide-sail-lines",
+  "target": {
+    "kind": "object",
+    "objectId": "canopy-sail-lines",
+    "site": {
+      "zoneId": "glimmerwood",
+      "subAreaId": "hollowheart"
+    }
+  },
+  "event": "enter",
+  "condition": {
+    "not": {
+      "flag": "world.glide.sail-lines"
+    }
+  },
+  "handlerId": "world.field-task",
+  "scriptId": "glide-sail-lines-script",
+  "effects": [
+    {
+      "setFlag": "world.glide.sail-lines"
+    }
+  ]
+}

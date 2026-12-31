@@ -49,12 +49,12 @@ const CROSSWALK = readJson(
 ).records;
 const FORMS = Object.keys(CROSSWALK).sort();
 
-/** The 86 forms M1 authored are exactly the forms with an authored overworld entry. */
-function m1Forms(entries: any[]): Set<string> {
+/** The 86 forms M1 authored are exactly the forms with an authored cry. */
+function m1Forms(_entries?: any[]): Set<string> {
   return new Set(
-    entries
-      .filter((entry) => entry.id.startsWith('overworld:'))
-      .map((entry) => entry.id.slice('overworld:'.length)),
+    readJson(path.join(assetsDir, 'manifest/cries.json')).entries
+      .filter((entry: any) => entry.id.startsWith('cry:'))
+      .map((entry: any) => entry.id.slice('cry:'.length)),
   );
 }
 
@@ -70,7 +70,7 @@ describe('M3 form battle/dex sprite corpus (#161)', () => {
   it('covers all 1,143 forms across all six battle/dex/variant slots', () => {
     const entries = allEntries();
     expect(FORMS).toHaveLength(1143);
-    expect(entries).toHaveLength(6944);
+    expect(entries).toHaveLength(8001);
     const idMap = byId();
     for (const form of FORMS) {
       for (const slot of FORMS_SLOTS) {
@@ -90,8 +90,8 @@ describe('M3 form battle/dex sprite corpus (#161)', () => {
         });
       }
     }
-    // #161 does not author the overworld slots; those are #162.
-    expect(entries.filter((entry) => entry.id.startsWith('overworld:'))).toHaveLength(86);
+    // #162 authors the overworld slot for every form as well.
+    expect(entries.filter((entry) => entry.id.startsWith('overworld:'))).toHaveLength(1143);
   });
 
   it('shares the static file and provenance between battle and dex, and chains every fallback', () => {
@@ -274,14 +274,14 @@ describe('M3 form battle/dex sprite corpus (#161)', () => {
     expect(report.ok).toBe(true);
     expect(report.counts).toMatchObject({
       artSlots: {
-        total: 8222,
-        m2Required: 2818,
+        total: 8822,
+        m2Required: 3418,
         m3Pending: 5404,
-        present: 7164,
-        placeholder: 286,
-        missing: 772,
+        present: 8774,
+        placeholder: 48,
+        missing: 0,
       },
-      entries: { total: 8220, final: 7361, placeholder: 859 },
+      entries: { total: 9592, final: 8971, placeholder: 621 },
       forms: { total: 1143, m2Required: 371, m3Pending: 772 },
       starters: { total: 312, m2Required: 312, m3Pending: 0 },
     });
@@ -300,23 +300,23 @@ describe('M3 form battle/dex sprite corpus (#161)', () => {
     }
     expect(report.gaps.missingM2Required).toEqual([]);
     expect(report.gaps.fallbackProblems).toEqual([]);
-    expect(report.gaps.placeholders).toHaveLength(859);
+    expect(report.gaps.placeholders).toHaveLength(621);
     expect(report.gaps.placeholders).toEqual(
       expect.arrayContaining([
         'cry:bulbasaur',
         'cry-fallback:bulbasaur',
-        'overworld:bulbasaur',
         'overworld:trumbeak',
         'placeholder:art',
       ]),
     );
     expect(report.gaps.placeholders).not.toContain('battle:bulbasaur');
-    expect(report.gaps.missingM3Pending).toHaveLength(2316);
+    expect(report.gaps.placeholders).not.toContain('overworld:bulbasaur');
+    expect(report.gaps.missingM3Pending).toHaveLength(1544);
     expect(
       report.gaps.missingM3Pending.filter((id: string) =>
         id.startsWith('overworld:'),
       ),
-    ).toHaveLength(772);
+    ).toHaveLength(0);
     for (const id of Object.keys(report.artSlots)) {
       if (FORMS_SLOTS.some((slot) => id.startsWith(`${slot}:`))) {
         expect(report.artSlots[id][1], id).toBe('present');
@@ -339,13 +339,13 @@ describe('M3 form battle/dex sprite corpus (#161)', () => {
     expect(m3.status).toBe(1);
     const report = JSON.parse(m3.stdout);
     expect(report.categories).toMatchObject({
-      'assets.artSlots': { expected: 8222, actual: 7165, ok: false },
+      'assets.artSlots': { expected: 8822, actual: 8822, ok: true },
       'assets.forms': { expected: 1143, actual: 86, ok: false },
       'assets.starters': { expected: 312, actual: 27, ok: false },
       'assets.audioSlots': { expected: 2311, actual: 197, ok: false },
     });
-    // Still red for #162 (overworld), #163 (audio/icons) and #164 (cries).
-    expect(report.gaps).toHaveLength(38);
+    // Still red for #163 (audio) and #164 (cries); the art slots are complete.
+    expect(report.gaps).toHaveLength(37);
   });
 });
 
@@ -383,9 +383,9 @@ describe('M3 form battle/dex credits (#161)', () => {
 
   it('generates credits rows with provenance for every battle/dex/variant slot', () => {
     const credits = readFileSync(path.join(outDir, 'ASSETS.md'), 'utf8');
-    expect(credits).toContain('- Total assets: 8220');
-    expect(credits).toContain('- Final assets: 7361');
-    expect(credits).toContain('- Placeholder assets: 859');
+    expect(credits).toContain('- Total assets: 9592');
+    expect(credits).toContain('- Final assets: 8971');
+    expect(credits).toContain('- Placeholder assets: 621');
     const rowIds = new Set(
       credits
         .split('\n')

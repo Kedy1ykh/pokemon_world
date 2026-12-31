@@ -1,0 +1,13 @@
+{
+  "id": "climb-handhold-refit-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The handhold rail settles into its old sockets.\nThe cut steps hold firm under a steady hand."
+        }
+      ]
+    }
+  ]
+}

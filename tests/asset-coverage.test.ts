@@ -41,12 +41,12 @@ describe('asset coverage report', () => {
         forms: { total: 1143, m2Required: 371, m3Pending: 772 },
         starters: { total: 312, m2Required: 312, m3Pending: 0 },
         artSlots: {
-          total: 8222,
-          m2Required: 2818,
+          total: 8822,
+          m2Required: 3418,
           m3Pending: 5404,
-          present: 7164,
-          placeholder: 286,
-          missing: 772,
+          present: 8774,
+          placeholder: 48,
+          missing: 0,
         },
         audioSlots: {
           total: 2311,
@@ -56,7 +56,7 @@ describe('asset coverage report', () => {
           placeholder: 570,
           missing: 1544,
         },
-        entries: { total: 8220, final: 7361, placeholder: 859 },
+        entries: { total: 9592, final: 8971, placeholder: 621 },
       },
     });
     expect(Object.keys(report.forms)).toHaveLength(1143);
@@ -127,7 +127,7 @@ describe('asset coverage report', () => {
 
     expect(report.gaps.missingM2Required).toEqual([]);
     expect(report.gaps.fallbackProblems).toEqual([]);
-    expect(report.gaps.placeholders).toHaveLength(859);
+    expect(report.gaps.placeholders).toHaveLength(621);
     expect(report.gaps.placeholders).toEqual(
       expect.arrayContaining([
         'cry:bulbasaur',
@@ -142,11 +142,13 @@ describe('asset coverage report', () => {
     expect(report.gaps.placeholders).not.toContain('battle:pidgey');
     expect(report.gaps.placeholders).not.toContain('cry-fallback:pidgey');
     expect(report.gaps.placeholders).not.toContain('battle:bulbasaur');
-    expect(report.gaps.placeholders).not.toContain('battle-animated:bulbasaur');
-    expect(report.gaps.missingM3Pending).toHaveLength(2316);
+    expect(report.gaps.placeholders).not.toContain('overworld:bulbasaur');
+    expect(report.gaps.missingM3Pending).toHaveLength(1544);
     expect(report.gaps.missingM3Pending).not.toContain('battle:bulbasaur');
     expect(report.gaps.missingM3Pending).not.toContain('cry-fallback:bulbasaur');
-    expect(report.gaps.missingM3Pending).toContain('overworld:venusaur');
+    expect(report.gaps.missingM3Pending).not.toContain('battle:venusaur');
+    expect(report.gaps.missingM3Pending).not.toContain('overworld:venusaur');
+    expect(report.gaps.missingM3Pending).toContain('cry:venusaur');
     expect(report.gaps.missingM3Pending).toContain('cry-fallback:venusaur');
   });
 });
@@ -180,7 +182,7 @@ describe('asset coverage validation', () => {
     const coverage = runCoverage();
     expect(coverage.result.status).toBe(0);
     expect(coverage.report.gaps.missingM3Pending.length).toBeGreaterThan(0);
-    expect(coverage.report.gaps.missingM3Pending).toContain('overworld:venusaur');
+    expect(coverage.report.gaps.missingM3Pending).toContain('cry:venusaur');
   });
 
   it('classifies starter slots from the live selection while the M1 pin stays at 27', () => {

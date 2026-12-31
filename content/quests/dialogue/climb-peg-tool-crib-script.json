@@ -1,0 +1,13 @@
+{
+  "id": "climb-peg-tool-crib-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Three fallen climbing pegs lie in the quarry's tool crib.\nEmpty sockets run up the first landing where they pulled free."
+        }
+      ]
+    }
+  ]
+}

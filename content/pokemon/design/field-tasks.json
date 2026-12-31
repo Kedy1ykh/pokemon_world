@@ -41,6 +41,86 @@
           "autosaveTrigger": "key-item-pickup"
         }
       ]
+    },
+    {
+      "id": "glide",
+      "name": "The Canopy Sail",
+      "description": "Free the three tangled sail-lines from the treehouse gallery hooks, haul the sail full, and ride the first updraft.",
+      "zoneId": "glimmerwood",
+      "fieldAbility": "glide",
+      "steps": [
+        {
+          "id": "sail-lines",
+          "title": "Free the three tangled sail-lines",
+          "zoneId": "glimmerwood",
+          "subAreaId": "hollowheart",
+          "objectId": "canopy-sail-lines",
+          "flag": "world.glide.sail-lines",
+          "scriptId": "glide-sail-lines-script",
+          "autosaveTrigger": "key-item-pickup"
+        },
+        {
+          "id": "haul-sail",
+          "title": "Haul the Canopy Sail full",
+          "zoneId": "glimmerwood",
+          "subAreaId": "hollowheart",
+          "objectId": "canopy-sail",
+          "flag": "world.glide.haul",
+          "scriptId": "glide-haul-sail-script",
+          "autosaveTrigger": "key-item-pickup"
+        },
+        {
+          "id": "first-updraft",
+          "title": "Ride the first updraft",
+          "zoneId": "glimmerwood",
+          "subAreaId": "hollowheart",
+          "objectId": "canopy-sail-updraft",
+          "flag": "world.glide.complete",
+          "grantsFieldAbility": "glide",
+          "scriptId": "glide-first-updraft-script",
+          "autosaveTrigger": "key-item-pickup"
+        }
+      ]
+    },
+    {
+      "id": "climb",
+      "name": "Quarry Stair Climb",
+      "description": "Find the three fallen climbing pegs at the quarry's tool crib and first landing, refit the handhold rail, and climb the repaired switchback.",
+      "zoneId": "hearthplain",
+      "fieldAbility": "climb",
+      "steps": [
+        {
+          "id": "peg-tool-crib",
+          "title": "Find the three fallen climbing pegs",
+          "zoneId": "hearthplain",
+          "subAreaId": "quarry-stair",
+          "objectId": "peg-tool-crib",
+          "flag": "world.climb.peg-tool-crib",
+          "scriptId": "climb-peg-tool-crib-script",
+          "autosaveTrigger": "key-item-pickup"
+        },
+        {
+          "id": "handhold-refit",
+          "title": "Refit the handhold rail",
+          "zoneId": "hearthplain",
+          "subAreaId": "quarry-stair",
+          "objectId": "handhold-refit",
+          "flag": "world.climb.refit",
+          "scriptId": "climb-handhold-refit-script",
+          "autosaveTrigger": "key-item-pickup"
+        },
+        {
+          "id": "switchback-climb",
+          "title": "Climb the repaired switchback",
+          "zoneId": "hearthplain",
+          "subAreaId": "quarry-stair",
+          "objectId": "switchback-climb",
+          "flag": "world.climb.complete",
+          "grantsFieldAbility": "climb",
+          "scriptId": "climb-switchback-climb-script",
+          "autosaveTrigger": "key-item-pickup"
+        }
+      ]
     }
   ]
 }

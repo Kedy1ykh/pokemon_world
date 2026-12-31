@@ -1,0 +1,9 @@
+{
+  "id": "nettle-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "nettle"
+  },
+  "event": "interact",
+  "scriptId": "nettle-talk-script"
+}
