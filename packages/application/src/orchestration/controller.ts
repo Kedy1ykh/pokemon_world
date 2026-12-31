@@ -11,6 +11,7 @@ import {
   PRODUCTION_QUEST_HANDLER_IMPLEMENTATIONS,
   PRODUCTION_QUEST_HANDLER_REGISTRY,
   resolveVisibleSpawns,
+  rivalBattleState,
   runQuestHandler,
   resolveAnchor,
   zoneWeatherForPhase,
@@ -67,6 +68,7 @@ import {
 } from '../gameplay';
 import {
   battleActionOptions,
+  buildRivalBattleInit,
   buildTrainerBattleInit,
   buildWildBattleInit,
 } from '../battle/init';
@@ -125,6 +127,7 @@ import {
   type ServiceCatalog,
 } from '../world/services';
 import { findGymAt, type GymCatalog } from '../world/gyms';
+import { findRivalAt, type RivalCatalog } from '../world/rivals';
 
 export interface AutosaveOptions {
   readonly debounceMs?: number;
@@ -170,6 +173,8 @@ export interface CreateAppControllerOptions {
   readonly services?: ServiceCatalog;
   /** Authored gym battles: fixed rosters, Boss plans, and badges. */
   readonly gyms?: GymCatalog;
+  /** Authored rival battles: fixed partners, rolled starter ace, win flags. */
+  readonly rivals?: RivalCatalog;
   /** Authored quest family: definitions, flags, and exclusive groups. */
   readonly quests?: QuestCatalog;
   /** The device audio port; settings changes are applied here. */
@@ -234,6 +239,7 @@ export function createAppController(
     game,
     services,
     gyms,
+    rivals,
     quests,
   } = options;
   const commandStore = createCommandStore<AppState, AppCommand, AppEffect>(
@@ -261,6 +267,7 @@ export function createAppController(
     readonly rng: ReturnType<typeof seededPrng>;
     readonly spawn: ActiveSpawn | ActiveUniqueSpawn | null;
     readonly gymId: string | null;
+    readonly rivalId: string | null;
     readonly kind: BattleKind;
     readonly battleId: string;
     outcome: BattleOutcome | null;
@@ -393,6 +400,7 @@ export function createAppController(
         rng,
         spawn,
         gymId: null,
+        rivalId: null,
         kind: init.kind,
         battleId,
         outcome: null,
@@ -490,6 +498,107 @@ export function createAppController(
         rng,
         spawn: null,
         gymId: gym.id,
+        rivalId: null,
+        kind: init.kind,
+        battleId,
+        outcome: null,
+        rewardSession: null,
+        evolutionContext: {},
+      };
+      dispatch({
+        type: 'internal.battleStarted',
+        battleId,
+        kind: init.kind,
+        spawnId: null,
+        backdrop,
+        opponentSpeciesId: activeOpponent.speciesId,
+        opponentFormKey: activeOpponent.formKey,
+        state: created.state,
+        beats: buildBattleBeats(created.events, {
+          state: created.state,
+          content,
+          reducedMotion:
+            selectAccessibilitySettings(store.getState()).reducedMotion,
+        }),
+      });
+      try {
+        void options.audio?.playMusic(battleCueFor(init.kind));
+      } catch {
+        // Audio is best-effort; the battle still runs.
+      }
+    } catch {
+      failBattle();
+    }
+  }
+
+  /** Start one authored rival battle from a rival interaction. */
+  async function startRivalBattle(rivalId: string): Promise<void> {
+    const state = store.getState();
+    if (
+      state.battle !== null ||
+      state.save === null ||
+      state.world === null ||
+      game === undefined ||
+      rivals === undefined
+    ) {
+      failBattle();
+      return;
+    }
+    const rival = rivals.rivals[rivalId];
+    if (rival === undefined) {
+      failBattle();
+      return;
+    }
+    try {
+      const content = await getBattleContent();
+      const latest = store.getState();
+      if (
+        latest.save === null ||
+        latest.world === null ||
+        latest.battle !== null ||
+        latest.dialogue !== null
+      ) {
+        failBattle();
+        return;
+      }
+      // A won rival battle never rematches; the accepted badge threshold and
+      // the committed rival starter are the only availability gates.
+      const rivalState = rivalBattleState(latest.save, rival);
+      if (!rivalState.available) return;
+      const battleId = ids.next('battle');
+      const backdrop = backdropArchetypeForZone(
+        worldCatalog?.zonesById[latest.world.zoneId],
+      );
+      const init = buildRivalBattleInit({
+        battleId,
+        save: latest.save,
+        rival,
+        style: selectBattleSettings(latest).style,
+        game,
+        content,
+      });
+      if (init === null) {
+        failBattle();
+        return;
+      }
+      markObservedSpecies(
+        host,
+        init.opponent.party.map((member) => member.speciesId),
+      );
+      const rng = seededPrng(battleSeed());
+      const created = createBattle(init, content, rng);
+      const activeOpponent =
+        created.state.opponent.party[created.state.opponent.activeIndex];
+      if (activeOpponent === undefined) {
+        failBattle();
+        return;
+      }
+      battleRuntime = {
+        content,
+        rng,
+        spawn: null,
+        gymId: null,
+        rivalId: rival.id,
         kind: init.kind,
         battleId,
         outcome: null,
@@ -620,6 +729,8 @@ export function createAppController(
       state.world === null ? undefined : worldCatalog?.zonesById[state.world.zoneId];
     const gym =
       runtime.gymId === null ? undefined : gyms?.gyms[runtime.gymId];
+    const rival =
+      runtime.rivalId === null ? undefined : rivals?.rivals[runtime.rivalId];
     const evolutionZoneId =
       state.world?.zoneId ?? state.save?.location?.zoneId ?? null;
     const evolutionSiteId =
@@ -663,6 +774,9 @@ export function createAppController(
       nickname: null,
       ...(outcome.kind === 'victory' && gym !== undefined
         ? { badgeIds: [gym.badgeId] }
+        : {}),
+      ...(outcome.kind === 'victory' && rival !== undefined
+        ? { flagIds: [rival.winFlag] }
         : {}),
       evolutionContext,
     });
@@ -1254,6 +1368,7 @@ export function createAppController(
       let autosaveTrigger: AutosaveTrigger | undefined;
       let handlerEffects: readonly Effect[] = [];
       let battleGymId: string | undefined;
+      let battleRivalId: string | undefined;
       if (matched.handlerId === 'world.gym') {
         if (gyms === undefined) {
           dispatch({ type: 'internal.interactionUnavailable' });
@@ -1267,6 +1382,21 @@ export function createAppController(
         // After the badge is earned the badge-conditioned script shows the
         // post-battle lines; there is no rematch in the slice.
         if (!hasBadge(snapshot, gym.badgeId)) battleGymId = gym.id;
+      } else if (matched.handlerId === 'world.rival') {
+        if (rivals === undefined) {
+          dispatch({ type: 'internal.interactionUnavailable' });
+          return;
+        }
+        const rival = findRivalAt(rivals, target, snapshot);
+        if (rival === null) {
+          dispatch({ type: 'internal.interactionUnavailable' });
+          return;
+        }
+        // A won rival battle shows the post-battle lines and never rematches;
+        // an unmet badge threshold or missing starter leaves it deferred.
+        if (rivalBattleState(snapshot, rival).available) {
+          battleRivalId = rival.id;
+        }
       } else if (matched.handlerId === 'world.field-task') {
         if (services === undefined) {
           dispatch({ type: 'internal.interactionUnavailable' });
@@ -1394,11 +1524,16 @@ export function createAppController(
           handoffLocation: null,
           ...(autosaveTrigger === undefined ? {} : { autosaveTrigger }),
           ...(battleGymId === undefined ? {} : { battleGymId }),
+          ...(battleRivalId === undefined ? {} : { battleRivalId }),
         });
         return;
       }
       if (battleGymId !== undefined) {
         await startGymBattle(battleGymId);
+        return;
+      }
+      if (battleRivalId !== undefined) {
+        await startRivalBattle(battleRivalId);
         return;
       }
       if (autosaveTrigger !== undefined) autosave.trigger(autosaveTrigger);
@@ -1718,6 +1853,9 @@ export function createAppController(
         case 'battle.startGym':
           await startGymBattle(effect.gymId);
           return;
+        case 'battle.startRival':
+          await startRivalBattle(effect.rivalId);
+          return;
         case 'battle.act':
           actBattle(effect.action);
           return;
@@ -1844,6 +1982,9 @@ export function createAppController(
           failBattle();
           return;
         case 'battle.startGym':
+          failBattle();
+          return;
+        case 'battle.startRival':
           failBattle();
           return;
         case 'battle.act':

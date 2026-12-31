@@ -1,0 +1,30 @@
+{
+  "family": "rival-battles",
+  "schemaVersion": 1,
+  "records": [
+    {
+      "id": "rival-wren-0",
+      "castId": "wren",
+      "trainerName": "Wren",
+      "badgeCount": 0,
+      "level": 5,
+      "zoneId": "hearthplain",
+      "subAreaId": "starter-town",
+      "objectId": "wren",
+      "winFlag": "world.rival.wren-0.won",
+      "ai": {
+        "tier": "trainer"
+      },
+      "partners": [
+        {
+          "speciesId": "pidgey",
+          "formKey": "pidgey",
+          "level": 5,
+          "abilityId": "keen-eye",
+          "natureId": "jolly",
+          "moves": ["tackle", "sand-attack"]
+        }
+      ]
+    }
+  ]
+}

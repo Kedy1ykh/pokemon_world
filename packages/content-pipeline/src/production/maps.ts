@@ -609,6 +609,20 @@ function compileObject(
     }
     const label = stringProperty(bag, 'label', base, issues, true);
     if (label === undefined) return null;
+    const visibleWhenFlag = stringProperty(
+      bag,
+      'visibleWhenFlag',
+      base,
+      issues,
+      false,
+    );
+    const hiddenWhenFlag = stringProperty(
+      bag,
+      'hiddenWhenFlag',
+      base,
+      issues,
+      false,
+    );
     const parsed = npcObjectSchema.safeParse({
       kind: 'npc',
       id: object.name,
@@ -621,6 +635,8 @@ function compileObject(
       facing: facing ?? 'down',
       assetId,
       ...(interactionId === undefined ? {} : { interactionId }),
+      ...(visibleWhenFlag === undefined ? {} : { visibleWhenFlag }),
+      ...(hiddenWhenFlag === undefined ? {} : { hiddenWhenFlag }),
     });
     if (!parsed.success) {
       for (const entry of parsed.error.issues) {

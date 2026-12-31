@@ -402,6 +402,7 @@ describe('production moves bundle and loader', () => {
       'moves',
       'natures',
       'quests',
+      'rival-battles',
       'shops',
       'species',
       'species-index',

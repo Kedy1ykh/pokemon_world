@@ -1206,6 +1206,11 @@
               "name": "interactionId",
               "type": "string",
               "value": "wren-talk"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.handoff-complete"
             }
           ],
           "rotation": 0,

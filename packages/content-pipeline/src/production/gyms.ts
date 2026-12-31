@@ -68,7 +68,7 @@ function readGymDesignFile(
   return parsed.data;
 }
 
-function targetMatchesSite(
+export function targetMatchesSite(
   interaction: Interaction,
   zoneId: string,
   subAreaId: string,
@@ -86,7 +86,7 @@ function targetMatchesSite(
   return false;
 }
 
-function knownLearnsetMove(
+export function knownLearnsetMove(
   forms: Record<string, RawRecord>,
   learnsets: Record<string, RawRecord>,
   member: GymRecord['roster'][number],

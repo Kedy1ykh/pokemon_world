@@ -190,6 +190,7 @@ import {
 } from './services';
 import { loadGymsContent, validateGymBindings } from './gyms';
 import { loadTrainersContent } from './trainers';
+import { loadRivalsContent, validateRivalBindings } from './rivals';
 import { validateM1GatePin, validateM2GatePin, validateStarterFacts } from './starters';
 import { deriveSliceCoverage } from './sliceCoverage';
 import { deriveHandlerCoverage, type HandlerCoverage } from './handlerCoverage';
@@ -4322,6 +4323,15 @@ function loadProductionContent(
     families.set(familyId, family);
   }
 
+  // Rival battles are authored content records: cast, fixed partners, the
+  // accepted milestone, and the persistent win flag resolve through the same
+  // generic pipeline as every other content family.
+  const rivals = loadRivalsContent(contentDir, families, issues);
+  counts.rivalBattles = rivals.counts.rivalBattles;
+  for (const [familyId, family] of rivals.families) {
+    families.set(familyId, family);
+  }
+
   const battleUseItemIds = new Set(
     (designItems?.records ?? [])
       .filter((entry) => entry.battleUse === true)
@@ -4426,6 +4436,7 @@ function loadProductionContent(
 
   validateServiceBindings(families, issues);
   validateGymBindings(families, issues);
+  validateRivalBindings(families, issues);
 
   return {
     issues,

@@ -1,5 +1,6 @@
 import {
   acquire,
+  applyQuestEffects,
   applyBattleRewards,
   awardBadge,
   computePostBattleEvolutionOffers,
@@ -74,6 +75,12 @@ export interface BattleRewardSessionOptions {
    * as the rewards. A loss never awards a badge.
    */
   readonly badgeIds?: readonly string[];
+  /**
+   * Persistent flags this victory records. The controller passes only the
+   * rival battle's win flag; the session writes it once, inside the same
+   * battle-end snapshot/autosave as the rewards. A loss never writes flags.
+   */
+  readonly flagIds?: readonly string[];
 }
 
 export interface BattleRewardSession {
@@ -239,6 +246,18 @@ export function createBattleRewardSession(
         for (const badgeId of options.badgeIds) {
           snapshot = awardBadge(snapshot, badgeId);
         }
+      }
+      if (outcome.kind === 'victory' && options.flagIds !== undefined) {
+        const applied = applyQuestEffects(
+          snapshot,
+          options.flagIds.map((flagId) => ({ setFlag: flagId })),
+        );
+        if (!applied.ok) {
+          throw new Error(
+            `Battle win flag application failed: ${applied.reason}`,
+          );
+        }
+        snapshot = applied.snapshot;
       }
       host.applySnapshot(snapshot);
       const write = await host.commitAutosave('battle-end');

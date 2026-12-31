@@ -233,10 +233,10 @@ describe('quest content family registration', () => {
       counts: {
         quests: 2,
         cast: 9,
-        flags: 33,
-        dialogue: 29,
+        flags: 34,
+        dialogue: 30,
         discoveries: 0,
-        interactions: 35,
+        interactions: 36,
       },
     });
   });
@@ -932,16 +932,19 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'world.field-heal',
       'world.field-task',
       'world.gym',
+      'world.rival',
       'mythical.diancie.carbink-dance',
       'mythical.diancie.diamond-storm',
     ]);
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY) {
-      expect(declaration.milestone).toBe('M1');
-    }
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 5)) {
+      expect(declaration.milestone).toBe('M1');
       expect(declaration.scope).toBe('world');
     }
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(5)) {
+    expect(
+      PRODUCTION_QUEST_HANDLER_REGISTRY[5],
+    ).toMatchObject({ id: 'world.rival', scope: 'world', milestone: 'M3' });
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(6)) {
+      expect(declaration.milestone).toBe('M1');
       expect(declaration.scope).toBe('mythical.diancie');
     }
 

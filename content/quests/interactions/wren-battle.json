@@ -1,0 +1,15 @@
+{
+  "id": "wren-battle",
+  "target": { "kind": "npc", "castId": "wren" },
+  "event": "interact",
+  "condition": {
+    "all": [
+      { "flag": "world.handoff-complete" },
+      {
+        "subArea": { "zoneId": "hearthplain", "subAreaId": "starter-town" }
+      }
+    ]
+  },
+  "handlerId": "world.rival",
+  "scriptId": "wren-battle-script"
+}

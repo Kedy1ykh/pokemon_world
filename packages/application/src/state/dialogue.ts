@@ -37,6 +37,11 @@ export interface DialogueRuntimeState {
    * battle. The controller sets it only while the badge is unearned.
    */
   readonly battleGymId?: string;
+  /**
+   * Set for a pre-battle rival script: finishing it starts this rival's
+   * battle. The controller sets it only while the battle is available.
+   */
+  readonly battleRivalId?: string;
 }
 
 /** The last-100 log is session state; it is never part of a save snapshot. */

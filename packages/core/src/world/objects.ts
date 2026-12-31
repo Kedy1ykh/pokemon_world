@@ -72,6 +72,10 @@ export const npcObjectSchema = z.strictObject({
   facing: mapDirectionSchema,
   assetId: assetIdSchema,
   interactionId: interactionIdSchema.optional(),
+  /** Draw this NPC only while the flag is set. */
+  visibleWhenFlag: flagIdSchema.optional(),
+  /** Draw this NPC until the flag is set. */
+  hiddenWhenFlag: flagIdSchema.optional(),
 });
 export type MapNpcObject = z.infer<typeof npcObjectSchema>;
 

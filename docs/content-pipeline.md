@@ -105,6 +105,7 @@ content/pokemon/
   design/field-tasks.json                    # field-ability tasks (M1: bike/dash)
   design/trainer-classes.json                # 12 ordinary trainer classes
   design/trainer-rosters.json                # 96 T1-T4 base/rematch rosters + tier zones + type-boost item map
+  design/rival-battles.json                  # rival battles: cast, fixed partners, milestone, site, win flag
   design/encounters/<zone-slug>.json          # 15 zone files: zone definition + its appearances
   design/encounters/habitats.json             # 27 habitat ids: 25 natural + 2 Seam special
   design/encounters/wild-entries.json         # 487 research sp-/rf-/pf- wild entries
@@ -125,6 +126,21 @@ validator uses. A placed ordinary trainer's rest-refreshed
 `world.trainer.<placement>.defeated` flag drive base/rematch selection
 (`ordinaryTrainerFlags` / `ordinaryTrainerState`); `world.rematch.*` flags must
 set `refreshOnRest`.
+
+The rival-battle family is `rival-battles` (`design/rival-battles.json`): one
+record per rival battle with its cast, accepted badge-count/level milestone,
+site binding, persistent `world.rival.<battle>.won` flag, Trainer AI, and
+fixed partners. The rival's separately rolled starter is appended as the ace
+by the battle resolver; it is never authored in the record. The validator
+enforces the accepted milestone level and team size, ordinary level-legal
+partners, the itemless first two battles, holdable/obtainable later items, and
+exactly one `world.rival` interaction at the record's site. The win flag must
+not refresh on rest, so a loss leaves the battle available and a win never
+rematches; it is written once inside the battle-end snapshot.
+The Starter Town Wren is gated with `visibleWhenFlag: world.handoff-complete`,
+and the archive handoff Wren keeps its M2 talk interaction with
+`hiddenWhenFlag: world.handoff-complete`, so Wren's handoff presence is
+preserved and the battle appears only after the starter handoff.
 
 Generated files use sorted object keys, sorted record ids, no timestamps, no paths, and no build metadata, and end with a newline. Repeated imports are byte-identical.
 

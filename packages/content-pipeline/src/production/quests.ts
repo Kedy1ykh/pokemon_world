@@ -20,6 +20,7 @@ import {
   interactionSchema,
   isOrdinaryTrainerDefeatedFlag,
   isOrdinaryTrainerRematchFlag,
+  isRivalWinFlag,
   journalDiscoverySchema,
   questSchema,
   questsVersionFileSchema,
@@ -789,6 +790,10 @@ function validateQuestCorpusSemantics(
   }
   for (const flag of corpus.flagOrder) {
     if (flag.initial) producedFlags.add(flag.id);
+    // A rival battle win flag is written by the battle-end domain source when
+    // the rival is beaten; the rival content family validates the record-to-
+    // flag binding and the flag's declaration.
+    if (isRivalWinFlag(flag.id)) producedFlags.add(flag.id);
   }
   for (const declaration of handlerDeclarations) {
     if (!attachedHandlerIds.has(declaration.id)) continue;
@@ -1397,6 +1402,15 @@ function validateQuestCorpusSemantics(
         'QST-FLAG',
         `${location}.refreshOnRest`,
         'An ordinary-trainer defeat record must persist across rests.',
+        false,
+        true,
+      );
+    }
+    if (isRivalWinFlag(flag.id) && flag.refreshOnRest === true) {
+      report(
+        'QST-FLAG',
+        `${location}.refreshOnRest`,
+        'A rival win record must persist across rests so a win never rematches.',
         false,
         true,
       );

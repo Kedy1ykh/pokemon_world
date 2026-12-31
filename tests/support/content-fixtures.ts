@@ -119,6 +119,7 @@ export function copyProductionContentWithoutServices(): string {
   rmSync(path.join(dir, 'design/shops.json'), { force: true });
   rmSync(path.join(dir, 'design/field-tasks.json'), { force: true });
   rmSync(path.join(dir, 'design/gyms.json'), { force: true });
+  rmSync(path.join(dir, 'design/rival-battles.json'), { force: true });
   return dir;
 }
 

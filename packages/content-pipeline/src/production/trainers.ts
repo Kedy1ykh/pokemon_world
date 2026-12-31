@@ -36,6 +36,7 @@ import {
   type FamilyRecords,
   type RawRecord,
 } from './familyRecords';
+import { isOrdinarySpecies, legalAtLevel } from './rosterLegality';
 
 const TRAINER_CLASSES_DESIGN_FILE = 'design/trainer-classes.json';
 const TRAINER_ROSTERS_DESIGN_FILE = 'design/trainer-rosters.json';
@@ -127,16 +128,6 @@ function readDesignFile<T>(
   return parsed.data;
 }
 
-function isOrdinarySpecies(species: RawRecord | undefined): boolean {
-  if (species === undefined) return false;
-  return (
-    species['isLegendary'] !== true &&
-    species['isMythical'] !== true &&
-    species['isUltraBeast'] !== true &&
-    species['isParadox'] !== true
-  );
-}
-
 interface LocalityFacts {
   readonly zones: Record<string, RawRecord>;
   readonly wildEntries: Record<string, RawRecord>;
@@ -217,50 +208,6 @@ function localSpeciesForZone(
     }
   }
   return localSpecies;
-}
-
-/**
- * Whether a form can legally exist at a level: every level-up evolution on
- * some path into it must be available at or below that level. Non-level
- * methods are legal at any level, mirroring the accepted roster validator.
- */
-function legalAtLevel(
-  facts: LocalityFacts,
-  formKey: string,
-  level: number,
-  visited: ReadonlySet<string> = new Set(),
-): boolean {
-  if (visited.has(formKey)) return true;
-  const nextVisited = new Set(visited);
-  nextVisited.add(formKey);
-  const incoming = Object.values(facts.evolutions).filter(
-    (raw) => raw['targetFormKey'] === formKey,
-  );
-  if (incoming.length === 0) return true;
-  for (const outcome of incoming) {
-    if (outcome['method'] === 'level-up') {
-      const conditions = Array.isArray(outcome['conditions'])
-        ? (outcome['conditions'] as unknown[])
-        : [];
-      const levelBlocked = conditions.some((condition) => {
-        const record = asRecord(condition);
-        return (
-          record?.['kind'] === 'level' &&
-          typeof record['level'] === 'number' &&
-          record['level'] > level
-        );
-      });
-      if (levelBlocked) continue;
-    }
-    const source = outcome['sourceFormKey'];
-    if (
-      typeof source === 'string' &&
-      legalAtLevel(facts, source, level, nextVisited)
-    ) {
-      return true;
-    }
-  }
-  return false;
 }
 
 interface TierFacts {
@@ -716,7 +663,7 @@ function validateRoster(
     }
     if (
       minLevel !== null &&
-      !legalAtLevel(locality, row.speciesId, minLevel)
+      !legalAtLevel(locality.evolutions, row.speciesId, minLevel)
     ) {
       issues.push(
         validationIssue(

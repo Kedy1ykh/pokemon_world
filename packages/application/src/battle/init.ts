@@ -13,7 +13,9 @@ import {
   type GameContent,
   type GymRecord,
   type PokemonGender,
+  type RivalBattleRecord,
   type SaveSnapshot,
+  resolveRivalBattleRoster,
 } from '@pokeworld/core';
 
 /** Facts the application knows about the wild target that the engine cannot read. */
@@ -214,6 +216,84 @@ export function buildTrainerBattleInit(
       activeIndex: 0,
     },
     ai: { tier: gym.ai.tier, plan: gym.ai.plan },
+  };
+}
+
+export interface BuildRivalBattleInitOptions {
+  readonly battleId: string;
+  readonly save: SaveSnapshot;
+  readonly rival: RivalBattleRecord;
+  readonly game: GameContent;
+  readonly content: BattleContent;
+  /** Device battle style; Shift is the accepted default. */
+  readonly style?: BattleStyle;
+}
+
+/**
+ * Start one authored rival battle. The fixed partners come from the rival
+ * record and the ace is the save's separately rolled starter resolved at the
+ * battle level (#40); the engine owns every rule (doubled rival prize, capture
+ * and Run refusal, Shift prompt, Trainer AI). A roster without a committed
+ * rival starter returns null so the overworld never enters a battle it cannot
+ * build.
+ */
+export function buildRivalBattleInit(
+  options: BuildRivalBattleInitOptions,
+): BattleInit | null {
+  const { battleId, save, rival, game, content } = options;
+  const player = playerCombatants(save);
+  const activeIndex = activeLeadIndex(save.party.instances);
+  if (activeIndex < 0) return null;
+  const rivalStarter = save.rivalStarter;
+  if (rivalStarter === null) return null;
+
+  const seed = spawnSeed(`${battleId}|${rival.id}`);
+  const roster = resolveRivalBattleRoster(
+    rival,
+    rivalStarter,
+    game.progression,
+  );
+  const party = roster.map((member, index) => {
+    if (game.progression.forms[member.formKey] === undefined) {
+      throw new Error(`Unknown rival form "${member.formKey}".`);
+    }
+    const moves = member.moves.map((moveId) => {
+      const move = content.moves[moveId];
+      if (move === undefined) {
+        throw new Error(`Unknown rival move "${moveId}".`);
+      }
+      return { moveId, pp: move.pp };
+    });
+    return {
+      instanceId: `rival-${battleId}-${index + 1}`,
+      speciesId: member.speciesId,
+      formKey: member.formKey,
+      level: member.level,
+      abilityId: member.abilityId,
+      natureId: member.natureId,
+      gender:
+        member.gender ??
+        pickGender(
+          content,
+          member.speciesId,
+          spawnSeed(`${seed}|${index}`),
+        ),
+      moves,
+      heldItemId: member.heldItemId ?? null,
+    };
+  });
+  return {
+    battleId,
+    kind: 'trainer',
+    style: options.style ?? 'shift',
+    player: { party: player, activeIndex },
+    opponent: {
+      trainerName: rival.trainerName,
+      trainerKind: 'rival',
+      party,
+      activeIndex: 0,
+    },
+    ai: { tier: rival.ai.tier },
   };
 }
 
