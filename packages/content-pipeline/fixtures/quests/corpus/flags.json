@@ -3,6 +3,7 @@
     { "id": "world.fixture.note-read", "owner": "world", "initial": false },
     { "id": "world.fixture.lamp-recovered", "owner": "world", "initial": false },
     { "id": "world.fixture.site-cleared", "owner": "world", "initial": false },
+    { "id": "world.miniboss.fixture-warden.won", "owner": "world", "initial": false },
     { "id": "world.fixture.echo-heard", "owner": "world", "initial": false },
     { "id": "world.fixture.trial-cleared", "owner": "world", "initial": false },
     { "id": "world.fixture.main-start", "owner": "world", "initial": false },

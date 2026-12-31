@@ -1,0 +1,19 @@
+{
+  "id": "old-barrow-press-wedge-niche",
+  "target": {
+    "kind": "object",
+    "objectId": "old-press-wedge-niche",
+    "site": { "zoneId": "hearthplain", "subAreaId": "old-barrow" }
+  },
+  "event": "interact",
+  "condition": {
+    "all": [
+      { "flag": "world.old-barrow-press-examined" },
+      { "not": { "flag": "world.old-barrow-press-wedge-found" } }
+    ]
+  },
+  "scriptId": "old-press-wedge-script",
+  "effects": [
+    { "setFlag": "world.old-barrow-press-wedge-found" }
+  ]
+}

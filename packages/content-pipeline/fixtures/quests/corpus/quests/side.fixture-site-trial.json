@@ -30,7 +30,7 @@
         {
           "id": "clear-trial",
           "text": "Clear the fixture trial site.",
-          "doneWhen": { "flag": "world.fixture.site-cleared" }
+          "doneWhen": { "flag": "world.miniboss.fixture-warden.won" }
         }
       ],
       "effects": [

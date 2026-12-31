@@ -828,6 +828,14 @@ function finishDialogue(
               rivalId: dialogue.battleRivalId,
             },
           ]),
+      ...(dialogue.battleClassTrainer === undefined
+        ? []
+        : [
+            {
+              type: 'battle.startClassTrainer' as const,
+              battle: dialogue.battleClassTrainer,
+            },
+          ]),
       ...(dialogue.autosaveTrigger === undefined
         ? []
         : [
@@ -1706,6 +1714,9 @@ function handleAppCommandFrom(
         ...(command.battleRivalId === undefined
           ? {}
           : { battleRivalId: command.battleRivalId }),
+        ...(command.battleClassTrainer === undefined
+          ? {}
+          : { battleClassTrainer: command.battleClassTrainer }),
       };
       if (isDialogueComplete(started.cursor)) {
         return withStageEffects(

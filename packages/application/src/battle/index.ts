@@ -7,8 +7,10 @@ export {
 } from './backdrops';
 export {
   battleActionOptions,
+  buildClassTrainerBattleInit,
   buildTrainerBattleInit,
   buildWildBattleInit,
+  type BuildClassTrainerBattleInitOptions,
   type BuildTrainerBattleInitOptions,
   type BuildWildBattleInitOptions,
   type WildEncounterFacts,

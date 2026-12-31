@@ -1,0 +1,67 @@
+{
+  "id": "dabney-siding-script",
+  "variants": [
+    {
+      "id": "after-win",
+      "condition": { "flag": "world.miniboss.dabney.won" },
+      "budgetFor": [{ "questId": "side.siding-signal" }],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "dabney",
+          "text": "A steady hand and a sharper read. The signal-box is yours to keep working."
+        },
+        {
+          "kind": "line",
+          "speakerId": "dabney",
+          "text": "The lamp's lit and the lineside walk is open. Mind the sleepers on your way round."
+        }
+      ]
+    },
+    {
+      "id": "pre-battle",
+      "condition": {
+        "all": [
+          {
+            "questStatus": "side.siding-signal",
+            "status": "active",
+            "beatId": "settle-siding"
+          },
+          { "not": { "flag": "world.miniboss.dabney.won" } }
+        ]
+      },
+      "budgetFor": [{ "questId": "side.siding-signal" }],
+      "statements": [
+        {
+          "kind": "stage",
+          "actions": [
+            { "enter": "dabney" },
+            { "cameraPan": "rail-siding" },
+            { "wait": 0.2 }
+          ]
+        },
+        {
+          "kind": "line",
+          "speakerId": "dabney",
+          "text": "So Orris sent you to relight the siding. The signal-box is free, but I won't hand over a lamp to just anyone."
+        },
+        {
+          "kind": "line",
+          "speakerId": "dabney",
+          "text": "One Tinker's duel. Beat my team and the lamp burns again — and the lineside walk opens to you."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "budgetFor": [{ "questId": "side.siding-signal" }],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "dabney",
+          "text": "Dabney taps a wrench against the signal-box. 'The rail's quiet, but the lamp needs more than a new bulb.'"
+        }
+      ]
+    }
+  ]
+}

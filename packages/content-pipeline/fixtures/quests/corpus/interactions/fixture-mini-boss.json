@@ -1,0 +1,6 @@
+{
+  "id": "fixture-mini-boss",
+  "target": { "kind": "npc", "castId": "fixture-warden" },
+  "event": "interact",
+  "handlerId": "world.mini-boss"
+}

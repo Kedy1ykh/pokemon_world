@@ -81,6 +81,13 @@ export interface BattleRewardSessionOptions {
    * battle-end snapshot/autosave as the rewards. A loss never writes flags.
    */
   readonly flagIds?: readonly string[];
+  /**
+   * Optional composition hook run after the victory flags are written and
+   * before the battle-end snapshot is applied and autosaved. A mini-boss uses
+   * it to advance its quest trial beat and pay the once-only reward in the
+   * same snapshot; a loss never calls it.
+   */
+  readonly afterVictory?: (snapshot: SaveSnapshot) => SaveSnapshot;
 }
 
 export interface BattleRewardSession {
@@ -258,6 +265,9 @@ export function createBattleRewardSession(
           );
         }
         snapshot = applied.snapshot;
+      }
+      if (outcome.kind === 'victory' && options.afterVictory !== undefined) {
+        snapshot = options.afterVictory(snapshot);
       }
       host.applySnapshot(snapshot);
       const write = await host.commitAutosave('battle-end');

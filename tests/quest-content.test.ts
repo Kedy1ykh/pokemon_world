@@ -13,6 +13,7 @@ import {
   PRODUCTION_QUEST_HANDLER_REGISTRY,
   questSchema,
   type ContentManifest,
+  type QuestHandlerDeclaration,
 } from '@pokeworld/core';
 import {
   cleanupTempDirs,
@@ -231,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 2,
-        cast: 17,
-        flags: 43,
-        dialogue: 55,
-        discoveries: 0,
-        interactions: 63,
+        quests: 4,
+        cast: 18,
+        flags: 53,
+        dialogue: 61,
+        discoveries: 1,
+        interactions: 69,
       },
     });
   });
@@ -390,10 +391,10 @@ describe('quest content family registration', () => {
       counts: {
         quests: 4,
         cast: 5,
-        flags: 21,
+        flags: 22,
         dialogue: 4,
         discoveries: 1,
-        interactions: 11,
+        interactions: 12,
       },
     });
   });
@@ -691,6 +692,107 @@ describe('quest blocking codes', () => {
     );
   });
 
+  it('emits QST-SIDE when a mini-boss has no world.mini-boss interaction binding', () => {
+    const dir = copyQuestCorpus();
+    editJson(path.join(dir, 'interactions/fixture-mini-boss.json'), (value) => {
+      value.target.castId = 'fixture-giver';
+    });
+    const result = validateCorpus(dir);
+    expect(result.status).toBe(1);
+    expectIssue(
+      JSON.parse(result.stdout),
+      'QST-SIDE',
+      'quests/side.fixture-site-trial.json.miniBoss',
+    );
+  });
+
+  it('emits QST-SIDE when the derived mini-boss win flag is not declared', () => {
+    const dir = copyQuestCorpus();
+    editJson(path.join(dir, 'flags.json'), (value) => {
+      value.flags = value.flags.filter(
+        (flag: any) => flag.id !== 'world.miniboss.fixture-warden.won',
+      );
+    });
+    const result = validateCorpus(dir);
+    expect(result.status).toBe(1);
+    expectIssue(
+      JSON.parse(result.stdout),
+      'QST-SIDE',
+      'quests/side.fixture-site-trial.json.miniBoss.castId',
+    );
+  });
+
+  it('emits QST-SIDE when the mini-boss win flag refreshes on rest', () => {
+    const dir = copyQuestCorpus();
+    editJson(path.join(dir, 'flags.json'), (value) => {
+      const flag = value.flags.find(
+        (candidate: any) =>
+          candidate.id === 'world.miniboss.fixture-warden.won',
+      );
+      flag.refreshOnRest = true;
+    });
+    const result = validateCorpus(dir);
+    expect(result.status).toBe(1);
+    expectIssue(
+      JSON.parse(result.stdout),
+      'QST-SIDE',
+      'quests/side.fixture-site-trial.json.miniBoss.castId',
+    );
+  });
+
+  it('emits QST-SIDE when the trial beat does not read the derived win flag', () => {
+    const dir = copyQuestCorpus();
+    editJson(
+      path.join(dir, 'quests/side.fixture-site-trial.json'),
+      (value) => {
+        value.beats[0].objectives[0].doneWhen = {
+          flag: 'world.fixture.site-cleared',
+        };
+      },
+    );
+    const result = validateCorpus(dir);
+    expect(result.status).toBe(1);
+    expectIssue(
+      JSON.parse(result.stdout),
+      'QST-SIDE',
+      'quests/side.fixture-site-trial.json.beats',
+    );
+  });
+
+  it('emits QST-SIDE when the trial beat declares a handler', () => {
+    const dir = copyQuestCorpus();
+    editJson(
+      path.join(dir, 'quests/side.fixture-site-trial.json'),
+      (value) => {
+        value.beats[0].handlerId = 'world.mini-boss';
+      },
+    );
+    const result = validateCorpus(dir);
+    expect(result.status).toBe(1);
+    expectIssue(
+      JSON.parse(result.stdout),
+      'QST-SIDE',
+      'quests/side.fixture-site-trial.json.beats[0].handlerId',
+    );
+  });
+
+  it('emits QST-SIDE when a mini-boss does not use its T1 rematch roster', () => {
+    const dir = copyQuestCorpus();
+    editJson(
+      path.join(dir, 'quests/side.fixture-site-trial.json'),
+      (value) => {
+        value.miniBoss.roster = { tier: 'T2', variant: 'rematch' };
+      },
+    );
+    const result = validateCorpus(dir);
+    expect(result.status).toBe(1);
+    expectIssue(
+      JSON.parse(result.stdout),
+      'QST-SIDE',
+      'quests/side.fixture-site-trial.json.miniBoss.roster',
+    );
+  });
+
   it('emits QST-MAIN when the main quest does not close with Renewed Bargain', () => {
     const dir = copyQuestCorpus();
     editJson(path.join(dir, 'quests/main.fixture-bargain.json'), (value) => {
@@ -933,6 +1035,7 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'world.field-task',
       'world.gym',
       'world.rival',
+      'world.mini-boss',
       'mythical.diancie.carbink-dance',
       'mythical.diancie.diamond-storm',
     ]);
@@ -943,7 +1046,14 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
     expect(
       PRODUCTION_QUEST_HANDLER_REGISTRY[5],
     ).toMatchObject({ id: 'world.rival', scope: 'world', milestone: 'M3' });
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(6)) {
+    expect(
+      PRODUCTION_QUEST_HANDLER_REGISTRY[6],
+    ).toMatchObject({
+      id: 'world.mini-boss',
+      scope: 'world',
+      milestone: 'M3',
+    });
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(7)) {
       expect(declaration.milestone).toBe('M1');
       expect(declaration.scope).toBe('mythical.diancie');
     }
@@ -952,13 +1062,20 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
     editJson(path.join(dir, 'quests/side.fixture-lost-lamp.json'), (value) => {
       value.beats[0].handlerId = 'fixture.lost-lamp-beat';
     });
-    const registry = [
+    const registry: QuestHandlerDeclaration[] = [
       {
         id: 'fixture.lost-lamp-beat',
         scope: 'side.fixture-lost-lamp',
-        milestone: 'M1' as const,
+        milestone: 'M1',
         allowedFlagWrites: [] as string[],
-        allowedEffectKinds: ['setFlag' as const],
+        allowedEffectKinds: ['setFlag'],
+      },
+      {
+        id: 'world.mini-boss',
+        scope: 'world',
+        milestone: 'M3',
+        allowedFlagWrites: [] as string[],
+        allowedEffectKinds: [],
       },
     ];
     expect(loadQuestContent(dir, { handlerRegistry: registry }).issues).toEqual([]);
