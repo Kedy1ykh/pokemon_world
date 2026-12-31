@@ -1,0 +1,18 @@
+{
+  "id": "drowned-bell-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "drowned-bell-waypoint",
+    "site": {
+      "zoneId": "mirewood",
+      "subAreaId": "drowned-bell"
+    }
+  },
+  "event": "enter",
+  "scriptId": "drowned-bell-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "drowned-bell-waypoint"
+    }
+  ]
+}

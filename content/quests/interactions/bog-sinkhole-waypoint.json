@@ -1,0 +1,18 @@
+{
+  "id": "bog-sinkhole-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "bog-sinkhole-waypoint",
+    "site": {
+      "zoneId": "mirewood",
+      "subAreaId": "bog-sinkhole"
+    }
+  },
+  "event": "enter",
+  "scriptId": "bog-sinkhole-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "bog-sinkhole-waypoint"
+    }
+  ]
+}

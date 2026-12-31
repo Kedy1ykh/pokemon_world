@@ -1,0 +1,18 @@
+{
+  "id": "swim-dive-lock-crank-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The lock crank gives, and the sluice opens to the delta."
+        },
+        {
+          "kind": "line",
+          "speakerId": "fenwick",
+          "text": "Kit's yours. Swim and dive as the water asks \u2014 no HM, no item, no new button to learn."
+        }
+      ]
+    }
+  ]
+}

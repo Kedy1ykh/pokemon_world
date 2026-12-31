@@ -62,6 +62,36 @@
       "id": "player",
       "name": "Player",
       "kind": "core"
+    },
+    {
+      "id": "sedge",
+      "name": "Sedge",
+      "kind": "supporting",
+      "supportingRole": "zone-local",
+      "overworldSpriteRow": 3,
+      "scriptId": "sedge-talk-script"
+    },
+    {
+      "id": "fenwick",
+      "name": "Fenwick",
+      "kind": "supporting",
+      "supportingRole": "site-resident",
+      "overworldSpriteRow": 1,
+      "scriptId": "fenwick-talk-script"
+    },
+    {
+      "id": "stilt-shopkeeper",
+      "name": "Stilt shopkeeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 6,
+      "scriptId": "stilt-shopkeeper-script"
+    },
+    {
+      "id": "stilt-healer",
+      "name": "Stilt healer",
+      "kind": "one-off",
+      "overworldSpriteRow": 7,
+      "scriptId": "stilt-healer-script"
     }
   ]
 }

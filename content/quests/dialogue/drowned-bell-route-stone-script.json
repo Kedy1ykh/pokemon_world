@@ -1,0 +1,17 @@
+{
+  "id": "drowned-bell-route-stone-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Drowned Bell's waystone is worn smooth by tide and thumb."
+        },
+        {
+          "kind": "line",
+          "text": "You read the old water-marks and mark the shrine's place in your notes."
+        }
+      ]
+    }
+  ]
+}

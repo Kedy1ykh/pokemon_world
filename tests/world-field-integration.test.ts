@@ -363,9 +363,11 @@ describe('visible Hearthplain spawn content', () => {
     for (const entry of entries) entryById[entry.id] = entry;
     const appearanceById: Record<string, ZoneAppearanceRecord> = {};
     for (const appearance of appearances) appearanceById[appearance.id] = appearance;
-    const maps = await Promise.all(
-      [...session.listMapIds()].sort().map((id) => session.getMap(id)),
-    );
+    const maps = (
+      await Promise.all(
+        [...session.listMapIds()].sort().map((id) => session.getMap(id)),
+      )
+    ).filter((map) => map.zoneId === 'hearthplain');
     const wildNodes = maps.flatMap((map) =>
       map.spawns
         .filter((spawn) => spawn.role === 'wild')
@@ -842,5 +844,264 @@ describe('world catalog presentation content', () => {
     expect(
       town.objects.find((object) => object.id === 'archive-building'),
     ).toMatchObject({ kind: 'prop', artFrame: 'archive' });
+  });
+});
+
+/** Walk onto a transition and wait for the target map to settle. */
+async function walkIntoTransition(
+  controller: AppController,
+  objectId: string,
+): Promise<void> {
+  const state = controller.store.getState();
+  if (state.world === null) throw new Error('The world is not active.');
+  const map = state.world.map;
+  const object = map.objects.find((candidate) => candidate.id === objectId);
+  if (object === undefined || object.kind !== 'transition') {
+    throw new Error(`Unknown transition ${objectId}.`);
+  }
+  const target = objectTiles(map, object)[0]!;
+  const path = pathToTile(
+    map,
+    state.world.player,
+    target,
+    triggerTilesExcept(map, objectId),
+  );
+  if (path === null) throw new Error(`No walkable path to ${objectId}.`);
+  await walk(controller, path);
+  await until(() => {
+    const current = controller.store.getState();
+    return (
+      !current.busy &&
+      !current.world?.transitioning &&
+      current.world?.mapId !== map.id
+    );
+  });
+}
+
+describe('Mirewood Basin field runtime', () => {
+  it('completes the Swim/Dive task with a permanent ability, no item spend, and no new input', async () => {
+    const { controller, memory } = createHarness();
+    await controller.ready;
+    await startIn(controller, {
+      zoneId: 'mirewood',
+      subAreaId: 'sunken-lock',
+      anchorId: 'sunken-lock-entry',
+    });
+    const flags = (): readonly string[] =>
+      controller.store.getState().save?.flags ?? [];
+    const before = controller.store.getState();
+    const bagBefore = before.save!.bag;
+    const moneyBefore = before.save!.player.money;
+    const questsBefore = JSON.stringify(before.save!.quests);
+    const controlsBefore = JSON.parse(
+      JSON.stringify(before.deviceSettings.controls),
+    );
+
+    await triggerEnter(controller, 'sluice-intake-flood-wood');
+    expect(controller.store.getState().tutorialTriggers).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          moment: 'field-ability',
+          fieldTaskStage: 'site',
+          fieldTaskId: 'swim-dive',
+          fieldTaskStepId: 'flood-wood',
+        }),
+      ]),
+    );
+    await advanceDialogue(controller);
+    expect(flags()).toContain('world.swim-dive.flood-wood');
+    expect(
+      controller.store.getState().save?.world.fieldAbilities,
+    ).not.toContain('swim-dive');
+
+    await triggerEnter(controller, 'sluice-lock-crank');
+    await advanceDialogue(controller);
+    expect(flags()).toContain('world.swim-dive.complete');
+    const state = controller.store.getState();
+    expect(state.save?.world.fieldAbilities).toContain('swim-dive');
+    // Permanent ability, no item or money spent, no new input mapping, and
+    // no quest or badge gate was touched.
+    expect(state.save?.bag).toEqual(bagBefore);
+    expect(state.save?.player.money).toBe(moneyBefore);
+    expect(JSON.stringify(state.save?.quests)).toBe(questsBefore);
+    expect(state.deviceSettings.controls).toEqual(controlsBefore);
+    expect(state.save?.world.discoveredWaypoints).not.toContain(
+      'sunken-lock-waypoint',
+    );
+
+    await controller.flushAutosave();
+    const stored = newestStored(memory);
+    expect(stored.world.fieldAbilities).toContain('swim-dive');
+    expect(stored.flags).toEqual(
+      expect.arrayContaining([
+        'world.swim-dive.flood-wood',
+        'world.swim-dive.complete',
+      ]),
+    );
+    expect(stored.bag).toEqual(bagBefore);
+    controller.dispose();
+
+    const reloaded = createHarness(memory);
+    await reloaded.controller.ready;
+    reloaded.controller.dispatch({ type: 'slot.continue', slotId: 'slot-1' });
+    await until(() => {
+      const current = reloaded.controller.store.getState();
+      return (
+        current.phase === 'overworld' &&
+        current.world !== null &&
+        !current.busy
+      );
+    });
+    const reloadedState = reloaded.controller.store.getState();
+    expect(reloadedState.save?.world.fieldAbilities).toContain('swim-dive');
+    expect(reloadedState.world?.mapId).toBe('sunken-lock');
+    expect(validateSaveSnapshot(reloadedState.save!, facts)).toEqual([]);
+    reloaded.controller.dispose();
+  });
+
+  it('switches Sedge and Fenwick dialogue states on the accepted Mirewood flags', async () => {
+    const { controller } = createHarness();
+    await controller.ready;
+    await startIn(controller, {
+      zoneId: 'mirewood',
+      subAreaId: 'stilt-hamlet',
+      anchorId: 'stilt-hamlet-start',
+    });
+    const setFlags = (flags: readonly string[]): void => {
+      const base = controller.currentSnapshot()!;
+      controller.applySnapshot(replaceSaveBody(base, { flags: [...flags] }));
+    };
+
+    await triggerInteract(controller, 'sedge');
+    expect(controller.store.getState().dialogue?.variantId).toBe('base');
+    await advanceDialogue(controller);
+
+    setFlags(['world.swim-dive.flood-wood']);
+    await triggerInteract(controller, 'sedge');
+    expect(controller.store.getState().dialogue?.variantId).toBe('request');
+    await advanceDialogue(controller);
+
+    setFlags(['world.swim-dive.flood-wood', 'world.swim-dive.complete']);
+    await triggerInteract(controller, 'sedge');
+    expect(controller.store.getState().dialogue?.variantId).toBe('world');
+    await advanceDialogue(controller);
+
+    setFlags(['world.mirewood.drowned-bell-route-read']);
+    await triggerInteract(controller, 'sedge');
+    expect(controller.store.getState().dialogue?.variantId).toBe('mystery');
+    await advanceDialogue(controller);
+
+    setFlags([]);
+    await triggerInteract(controller, 'fenwick');
+    expect(controller.store.getState().dialogue?.variantId).toBe('base');
+    await advanceDialogue(controller);
+
+    setFlags(['world.swim-dive.complete']);
+    await triggerInteract(controller, 'fenwick');
+    expect(controller.store.getState().dialogue?.variantId).toBe('changed');
+    await advanceDialogue(controller);
+    controller.dispose();
+  });
+
+  it('opens the Stilt Hamlet shop and healing service', async () => {
+    const shop = createHarness();
+    await shop.controller.ready;
+    await startIn(shop.controller, {
+      zoneId: 'mirewood',
+      subAreaId: 'stilt-hamlet-shop',
+      anchorId: 'stilt-hamlet-shop-entry',
+    });
+    await triggerInteract(shop.controller, 'stilt-shopkeeper');
+    expect(shop.controller.store.getState().screen).toBe('shop');
+    expect(shop.controller.store.getState().service).toEqual({
+      kind: 'shop',
+      shopId: 'shop-stilt-hamlet',
+    });
+    shop.controller.dispatch({ type: 'menu.back' });
+    expect(shop.controller.store.getState().screen).toBe('overworld');
+    shop.controller.dispose();
+
+    const healing = createHarness();
+    await healing.controller.ready;
+    await startIn(healing.controller, {
+      zoneId: 'mirewood',
+      subAreaId: 'stilt-hamlet-healing',
+      anchorId: 'stilt-hamlet-healing-entry',
+    });
+    await triggerInteract(healing.controller, 'stilt-healer');
+    expect(healing.controller.store.getState().screen).toBe('healing');
+    expect(healing.controller.store.getState().service).toMatchObject({
+      kind: 'healing',
+      point: {
+        zoneId: 'mirewood',
+        subAreaId: 'stilt-hamlet-healing',
+        field: false,
+      },
+    });
+    healing.controller.dispose();
+  });
+
+  it('heals at the Drowned Bell field point and discovers Mirewood sites', async () => {
+    const { controller } = createHarness();
+    await controller.ready;
+    await startIn(controller, {
+      zoneId: 'mirewood',
+      subAreaId: 'drowned-bell',
+      anchorId: 'drowned-bell-entry',
+    });
+    const flags = (): readonly string[] =>
+      controller.store.getState().save?.flags ?? [];
+
+    await triggerEnter(controller, 'drowned-bell-field-heal');
+    expect(controller.store.getState().screen).toBe('healing');
+    expect(controller.store.getState().service).toMatchObject({
+      kind: 'healing',
+      point: {
+        zoneId: 'mirewood',
+        subAreaId: 'drowned-bell',
+        field: true,
+      },
+    });
+    controller.dispatch({ type: 'menu.back' });
+    expect(controller.store.getState().screen).toBe('overworld');
+
+    await triggerEnter(controller, 'drowned-bell-route-stone');
+    await advanceDialogue(controller);
+    expect(flags()).toContain('world.mirewood.drowned-bell-route-read');
+
+    await triggerEnter(controller, 'drowned-bell-waypoint');
+    await advanceDialogue(controller);
+    expect(
+      controller.store.getState().save?.world.discoveredWaypoints,
+    ).toContain('drowned-bell-waypoint');
+    controller.dispose();
+  });
+
+  it('crosses R2 between Millrace Run and Sunken Lock in both directions', async () => {
+    const { controller } = createHarness();
+    await controller.ready;
+    await startIn(controller, {
+      zoneId: 'hearthplain',
+      subAreaId: 'millrace-run',
+      anchorId: 'millrace-run-entry',
+    });
+    await walkIntoTransition(controller, 'millrace-run-to-sunken-lock');
+    let state = controller.store.getState();
+    expect(state.world?.mapId).toBe('sunken-lock');
+    expect(state.save?.location).toEqual({
+      zoneId: 'mirewood',
+      subAreaId: 'sunken-lock',
+      anchorId: 'sunken-lock-from-millrace',
+    });
+
+    await walkIntoTransition(controller, 'sunken-lock-to-millrace');
+    state = controller.store.getState();
+    expect(state.world?.mapId).toBe('millrace-run');
+    expect(state.save?.location).toEqual({
+      zoneId: 'hearthplain',
+      subAreaId: 'millrace-run',
+      anchorId: 'millrace-run-from-sunken-lock',
+    });
+    controller.dispose();
   });
 });

@@ -181,6 +181,21 @@
       "id": "mythical.diancie.colony-settled",
       "owner": "mythical.diancie",
       "initial": false
+    },
+    {
+      "id": "world.swim-dive.flood-wood",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.swim-dive.complete",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.mirewood.drowned-bell-route-read",
+      "owner": "world",
+      "initial": false
     }
   ]
 }

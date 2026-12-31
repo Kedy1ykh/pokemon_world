@@ -1,0 +1,34 @@
+{
+  "id": "swim-dive-lock-crank",
+  "target": {
+    "kind": "object",
+    "objectId": "sluice-lock-crank",
+    "site": {
+      "zoneId": "mirewood",
+      "subAreaId": "sunken-lock"
+    }
+  },
+  "event": "enter",
+  "condition": {
+    "all": [
+      {
+        "flag": "world.swim-dive.flood-wood"
+      },
+      {
+        "not": {
+          "flag": "world.swim-dive.complete"
+        }
+      }
+    ]
+  },
+  "handlerId": "world.field-task",
+  "scriptId": "swim-dive-lock-crank-script",
+  "effects": [
+    {
+      "setFlag": "world.swim-dive.complete"
+    },
+    {
+      "grantFieldAbility": "swim-dive"
+    }
+  ]
+}

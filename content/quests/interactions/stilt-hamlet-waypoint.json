@@ -1,0 +1,18 @@
+{
+  "id": "stilt-hamlet-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "stilt-hamlet-waypoint",
+    "site": {
+      "zoneId": "mirewood",
+      "subAreaId": "stilt-hamlet"
+    }
+  },
+  "event": "enter",
+  "scriptId": "stilt-hamlet-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "stilt-hamlet-waypoint"
+    }
+  ]
+}
