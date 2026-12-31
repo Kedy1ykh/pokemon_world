@@ -26,7 +26,51 @@
     "sfx:heal",
     "sfx:item-get",
     "ambience:field-outdoor",
-    "ambience:town"
+    "ambience:town",
+    "music:field-glimmerwood",
+    "music:field-mirewood",
+    "music:field-harborline",
+    "music:field-canopy",
+    "music:field-cinderworks",
+    "music:field-sunscar",
+    "music:field-cinder-caldera",
+    "music:field-frostveil",
+    "music:field-wayfarer",
+    "music:field-tideglass",
+    "music:field-spireward",
+    "music:field-skyreach",
+    "music:field-deepreach",
+    "music:battle-league",
+    "music:battle-legendary",
+    "music:battle-seam",
+    "music:harborline",
+    "music:facility",
+    "music:credits",
+    "stinger:completion",
+    "sfx:menu-open",
+    "sfx:menu-close",
+    "sfx:bag-open",
+    "sfx:party-open",
+    "sfx:pc-open",
+    "sfx:tab-move",
+    "sfx:screen-transition",
+    "sfx:door",
+    "sfx:stairs",
+    "sfx:pickup",
+    "sfx:field-heal",
+    "sfx:waypoint",
+    "sfx:bike-dash",
+    "sfx:run-away",
+    "sfx:stat-up",
+    "sfx:stat-down",
+    "sfx:status-tick",
+    "sfx:low-hp",
+    "sfx:move-miss",
+    "sfx:super-effective",
+    "sfx:not-very-effective",
+    "sfx:badge-get",
+    "sfx:quest-update",
+    "sfx:tm-learn"
   ],
   "entries": [
     {
@@ -80,6 +124,81 @@
       }
     },
     {
+      "id": "music:battle-league",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 music loop for the League gauntlet (M3 #163)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/163",
+      "modifications": [
+        "AI-generated original; no third-party audio"
+      ],
+      "format": "ogg",
+      "file": "audio/music/battle-league.ogg",
+      "fallback": [
+        "placeholder:audio-loop"
+      ],
+      "audio": {
+        "durationSeconds": 76.8,
+        "loop": true,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 76.8
+      }
+    },
+    {
+      "id": "music:battle-legendary",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 music loop for a Legendary/Mythical confrontation (M3 #163)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/163",
+      "modifications": [
+        "AI-generated original; no third-party audio"
+      ],
+      "format": "ogg",
+      "file": "audio/music/battle-legendary.ogg",
+      "fallback": [
+        "placeholder:audio-loop"
+      ],
+      "audio": {
+        "durationSeconds": 76.522,
+        "loop": true,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 76.522
+      }
+    },
+    {
+      "id": "music:battle-seam",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 music loop for the Seam (M3 #163)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/163",
+      "modifications": [
+        "AI-generated original; no third-party audio"
+      ],
+      "format": "ogg",
+      "file": "audio/music/battle-seam.ogg",
+      "fallback": [
+        "placeholder:audio-loop"
+      ],
+      "audio": {
+        "durationSeconds": 83.81,
+        "loop": true,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 83.81
+      }
+    },
+    {
       "id": "music:battle-trainer",
       "tier": "T0",
       "placeholder": false,
@@ -130,6 +249,231 @@
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
+      "id": "music:credits",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 music loop for the completion credits (M3 #163)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/163",
+      "modifications": [
+        "AI-generated original; no third-party audio"
+      ],
+      "format": "ogg",
+      "file": "audio/music/credits.ogg",
+      "fallback": [
+        "placeholder:audio-loop"
+      ],
+      "audio": {
+        "durationSeconds": 106.667,
+        "loop": true,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 106.667
+      }
+    },
+    {
+      "id": "music:facility",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 music loop for healing, shop and storage facilities (M3 #163)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/163",
+      "modifications": [
+        "AI-generated original; no third-party audio"
+      ],
+      "format": "ogg",
+      "file": "audio/music/facility.ogg",
+      "fallback": [
+        "placeholder:audio-loop"
+      ],
+      "audio": {
+        "durationSeconds": 77.143,
+        "loop": true,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 77.143
+      }
+    },
+    {
+      "id": "music:field-canopy",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 music loop for Canopy Reach (M3 #163)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/163",
+      "modifications": [
+        "AI-generated original; no third-party audio"
+      ],
+      "format": "ogg",
+      "file": "audio/music/field-canopy.ogg",
+      "fallback": [
+        "placeholder:audio-loop"
+      ],
+      "audio": {
+        "durationSeconds": 110.769,
+        "loop": true,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 110.769
+      }
+    },
+    {
+      "id": "music:field-cinder-caldera",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 music loop for Cinder Caldera (M3 #163)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/163",
+      "modifications": [
+        "AI-generated original; no third-party audio"
+      ],
+      "format": "ogg",
+      "file": "audio/music/field-cinder-caldera.ogg",
+      "fallback": [
+        "placeholder:audio-loop"
+      ],
+      "audio": {
+        "durationSeconds": 117.551,
+        "loop": true,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 117.551
+      }
+    },
+    {
+      "id": "music:field-cinderworks",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 music loop for Cinderworks (M3 #163)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/163",
+      "modifications": [
+        "AI-generated original; no third-party audio"
+      ],
+      "format": "ogg",
+      "file": "audio/music/field-cinderworks.ogg",
+      "fallback": [
+        "placeholder:audio-loop"
+      ],
+      "audio": {
+        "durationSeconds": 102.857,
+        "loop": true,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 102.857
+      }
+    },
+    {
+      "id": "music:field-deepreach",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 music loop for Deepreach (M3 #163)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/163",
+      "modifications": [
+        "AI-generated original; no third-party audio"
+      ],
+      "format": "ogg",
+      "file": "audio/music/field-deepreach.ogg",
+      "fallback": [
+        "placeholder:audio-loop"
+      ],
+      "audio": {
+        "durationSeconds": 120.0,
+        "loop": true,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 120.0
+      }
+    },
+    {
+      "id": "music:field-frostveil",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 music loop for Frostveil Highlands (M3 #163)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/163",
+      "modifications": [
+        "AI-generated original; no third-party audio"
+      ],
+      "format": "ogg",
+      "file": "audio/music/field-frostveil.ogg",
+      "fallback": [
+        "placeholder:audio-loop"
+      ],
+      "audio": {
+        "durationSeconds": 101.053,
+        "loop": true,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 101.053
+      }
+    },
+    {
+      "id": "music:field-glimmerwood",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 music loop for Glimmerwood (M3 #163)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/163",
+      "modifications": [
+        "AI-generated original; no third-party audio"
+      ],
+      "format": "ogg",
+      "file": "audio/music/field-glimmerwood.ogg",
+      "fallback": [
+        "placeholder:audio-loop"
+      ],
+      "audio": {
+        "durationSeconds": 96.0,
+        "loop": true,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 96.0
+      }
+    },
+    {
+      "id": "music:field-harborline",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 music loop for the Harborline field route (M3 #163)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/163",
+      "modifications": [
+        "AI-generated original; no third-party audio"
+      ],
+      "format": "ogg",
+      "file": "audio/music/field-harborline.ogg",
+      "fallback": [
+        "placeholder:audio-loop"
+      ],
+      "audio": {
+        "durationSeconds": 99.31,
+        "loop": true,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 99.31
+      }
+    },
+    {
       "id": "music:field-hearthplain",
       "tier": "T0",
       "placeholder": false,
@@ -153,6 +497,181 @@
         "loopEndSeconds": 96.0
       },
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "music:field-mirewood",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 music loop for Mirewood Basin (M3 #163)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/163",
+      "modifications": [
+        "AI-generated original; no third-party audio"
+      ],
+      "format": "ogg",
+      "file": "audio/music/field-mirewood.ogg",
+      "fallback": [
+        "placeholder:audio-loop"
+      ],
+      "audio": {
+        "durationSeconds": 106.667,
+        "loop": true,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 106.667
+      }
+    },
+    {
+      "id": "music:field-skyreach",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 music loop for Skyreach Spires (M3 #163)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/163",
+      "modifications": [
+        "AI-generated original; no third-party audio"
+      ],
+      "format": "ogg",
+      "file": "audio/music/field-skyreach.ogg",
+      "fallback": [
+        "placeholder:audio-loop"
+      ],
+      "audio": {
+        "durationSeconds": 96.0,
+        "loop": true,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 96.0
+      }
+    },
+    {
+      "id": "music:field-spireward",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 music loop for Spireward Range (M3 #163)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/163",
+      "modifications": [
+        "AI-generated original; no third-party audio"
+      ],
+      "format": "ogg",
+      "file": "audio/music/field-spireward.ogg",
+      "fallback": [
+        "placeholder:audio-loop"
+      ],
+      "audio": {
+        "durationSeconds": 112.941,
+        "loop": true,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 112.941
+      }
+    },
+    {
+      "id": "music:field-sunscar",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 music loop for Sunscar Badlands (M3 #163)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/163",
+      "modifications": [
+        "AI-generated original; no third-party audio"
+      ],
+      "format": "ogg",
+      "file": "audio/music/field-sunscar.ogg",
+      "fallback": [
+        "placeholder:audio-loop"
+      ],
+      "audio": {
+        "durationSeconds": 108.679,
+        "loop": true,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 108.679
+      }
+    },
+    {
+      "id": "music:field-tideglass",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 music loop for Tideglass Archipelago (M3 #163)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/163",
+      "modifications": [
+        "AI-generated original; no third-party audio"
+      ],
+      "format": "ogg",
+      "file": "audio/music/field-tideglass.ogg",
+      "fallback": [
+        "placeholder:audio-loop"
+      ],
+      "audio": {
+        "durationSeconds": 97.627,
+        "loop": true,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 97.627
+      }
+    },
+    {
+      "id": "music:field-wayfarer",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 music loop for Wayfarer Ruins (M3 #163)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/163",
+      "modifications": [
+        "AI-generated original; no third-party audio"
+      ],
+      "format": "ogg",
+      "file": "audio/music/field-wayfarer.ogg",
+      "fallback": [
+        "placeholder:audio-loop"
+      ],
+      "audio": {
+        "durationSeconds": 104.727,
+        "loop": true,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 104.727
+      }
+    },
+    {
+      "id": "music:harborline",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 music loop for Harborline settlement (M3 #163)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/163",
+      "modifications": [
+        "AI-generated original; no third-party audio"
+      ],
+      "format": "ogg",
+      "file": "audio/music/harborline.ogg",
+      "fallback": [
+        "placeholder:audio-loop"
+      ],
+      "audio": {
+        "durationSeconds": 83.077,
+        "loop": true,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 83.077
+      }
     },
     {
       "id": "music:title",
@@ -246,6 +765,56 @@
         "loop": false,
         "loopStartSeconds": 0,
         "loopEndSeconds": 0.25
+      }
+    },
+    {
+      "id": "sfx:badge-get",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 sound effect for earning a badge (M3 #163)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/163",
+      "modifications": [
+        "AI-generated original; no third-party audio"
+      ],
+      "format": "ogg",
+      "file": "audio/sfx/badge-get.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.985,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.985
+      }
+    },
+    {
+      "id": "sfx:bag-open",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 sound effect for opening the bag (M3 #163)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/163",
+      "modifications": [
+        "AI-generated original; no third-party audio"
+      ],
+      "format": "ogg",
+      "file": "audio/sfx/bag-open.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.295,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.295
       }
     },
     {
@@ -349,6 +918,31 @@
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
+      "id": "sfx:bike-dash",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 sound effect for bike dashing (M3 #163)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/163",
+      "modifications": [
+        "AI-generated original; no third-party audio"
+      ],
+      "format": "ogg",
+      "file": "audio/sfx/bike-dash.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.515,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.515
+      }
+    },
+    {
       "id": "sfx:cancel",
       "tier": "T0",
       "placeholder": false,
@@ -397,6 +991,31 @@
         "loopEndSeconds": 0.235
       },
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sfx:door",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 sound effect for passing through a door (M3 #163)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/163",
+      "modifications": [
+        "AI-generated original; no third-party audio"
+      ],
+      "format": "ogg",
+      "file": "audio/sfx/door.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.415,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.415
+      }
     },
     {
       "id": "sfx:encounter-whoosh",
@@ -499,6 +1118,31 @@
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
+      "id": "sfx:field-heal",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 sound effect for a field heal (M3 #163)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/163",
+      "modifications": [
+        "AI-generated original; no third-party audio"
+      ],
+      "format": "ogg",
+      "file": "audio/sfx/field-heal.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.735,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.735
+      }
+    },
+    {
       "id": "sfx:heal",
       "tier": "T0",
       "placeholder": false,
@@ -599,6 +1243,56 @@
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
+      "id": "sfx:low-hp",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 sound effect for the low-HP warning (M3 #163)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/163",
+      "modifications": [
+        "AI-generated original; no third-party audio"
+      ],
+      "format": "ogg",
+      "file": "audio/sfx/low-hp.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.455,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.455
+      }
+    },
+    {
+      "id": "sfx:menu-close",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 sound effect for closing a menu (M3 #163)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/163",
+      "modifications": [
+        "AI-generated original; no third-party audio"
+      ],
+      "format": "ogg",
+      "file": "audio/sfx/menu-close.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.195,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.195
+      }
+    },
+    {
       "id": "sfx:menu-move",
       "tier": "T0",
       "placeholder": false,
@@ -622,6 +1316,381 @@
         "loopEndSeconds": 0.095
       },
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sfx:menu-open",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 sound effect for opening a menu (M3 #163)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/163",
+      "modifications": [
+        "AI-generated original; no third-party audio"
+      ],
+      "format": "ogg",
+      "file": "audio/sfx/menu-open.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.215,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.215
+      }
+    },
+    {
+      "id": "sfx:move-miss",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 sound effect for a move missing (M3 #163)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/163",
+      "modifications": [
+        "AI-generated original; no third-party audio"
+      ],
+      "format": "ogg",
+      "file": "audio/sfx/move-miss.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.295,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.295
+      }
+    },
+    {
+      "id": "sfx:not-very-effective",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 sound effect for a not-very-effective hit (M3 #163)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/163",
+      "modifications": [
+        "AI-generated original; no third-party audio"
+      ],
+      "format": "ogg",
+      "file": "audio/sfx/not-very-effective.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.455,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.455
+      }
+    },
+    {
+      "id": "sfx:party-open",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 sound effect for opening the party screen (M3 #163)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/163",
+      "modifications": [
+        "AI-generated original; no third-party audio"
+      ],
+      "format": "ogg",
+      "file": "audio/sfx/party-open.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.275,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.275
+      }
+    },
+    {
+      "id": "sfx:pc-open",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 sound effect for opening PC storage (M3 #163)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/163",
+      "modifications": [
+        "AI-generated original; no third-party audio"
+      ],
+      "format": "ogg",
+      "file": "audio/sfx/pc-open.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.415,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.415
+      }
+    },
+    {
+      "id": "sfx:pickup",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 sound effect for collecting a world pickup (M3 #163)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/163",
+      "modifications": [
+        "AI-generated original; no third-party audio"
+      ],
+      "format": "ogg",
+      "file": "audio/sfx/pickup.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.355,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.355
+      }
+    },
+    {
+      "id": "sfx:quest-update",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 sound effect for a quest update (M3 #163)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/163",
+      "modifications": [
+        "AI-generated original; no third-party audio"
+      ],
+      "format": "ogg",
+      "file": "audio/sfx/quest-update.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.615,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.615
+      }
+    },
+    {
+      "id": "sfx:run-away",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 sound effect for running from a wild battle (M3 #163)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/163",
+      "modifications": [
+        "AI-generated original; no third-party audio"
+      ],
+      "format": "ogg",
+      "file": "audio/sfx/run-away.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.455,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.455
+      }
+    },
+    {
+      "id": "sfx:screen-transition",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 sound effect for a screen transition (M3 #163)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/163",
+      "modifications": [
+        "AI-generated original; no third-party audio"
+      ],
+      "format": "ogg",
+      "file": "audio/sfx/screen-transition.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.355,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.355
+      }
+    },
+    {
+      "id": "sfx:stairs",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 sound effect for climbing stairs (M3 #163)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/163",
+      "modifications": [
+        "AI-generated original; no third-party audio"
+      ],
+      "format": "ogg",
+      "file": "audio/sfx/stairs.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.335,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.335
+      }
+    },
+    {
+      "id": "sfx:stat-down",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 sound effect for a stat decrease (M3 #163)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/163",
+      "modifications": [
+        "AI-generated original; no third-party audio"
+      ],
+      "format": "ogg",
+      "file": "audio/sfx/stat-down.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.555,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.555
+      }
+    },
+    {
+      "id": "sfx:stat-up",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 sound effect for a stat increase (M3 #163)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/163",
+      "modifications": [
+        "AI-generated original; no third-party audio"
+      ],
+      "format": "ogg",
+      "file": "audio/sfx/stat-up.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.555,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.555
+      }
+    },
+    {
+      "id": "sfx:status-tick",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 sound effect for a status condition tick (M3 #163)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/163",
+      "modifications": [
+        "AI-generated original; no third-party audio"
+      ],
+      "format": "ogg",
+      "file": "audio/sfx/status-tick.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.295,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.295
+      }
+    },
+    {
+      "id": "sfx:super-effective",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 sound effect for a super-effective hit (M3 #163)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/163",
+      "modifications": [
+        "AI-generated original; no third-party audio"
+      ],
+      "format": "ogg",
+      "file": "audio/sfx/super-effective.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.635,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.635
+      }
+    },
+    {
+      "id": "sfx:tab-move",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 sound effect for moving between tabs (M3 #163)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/163",
+      "modifications": [
+        "AI-generated original; no third-party audio"
+      ],
+      "format": "ogg",
+      "file": "audio/sfx/tab-move.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.105,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.105
+      }
     },
     {
       "id": "sfx:text-tick",
@@ -649,6 +1718,56 @@
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
+      "id": "sfx:tm-learn",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 sound effect for learning a TM move (M3 #163)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/163",
+      "modifications": [
+        "AI-generated original; no third-party audio"
+      ],
+      "format": "ogg",
+      "file": "audio/sfx/tm-learn.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.935,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.935
+      }
+    },
+    {
+      "id": "sfx:waypoint",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 sound effect for using a waypoint (M3 #163)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/163",
+      "modifications": [
+        "AI-generated original; no third-party audio"
+      ],
+      "format": "ogg",
+      "file": "audio/sfx/waypoint.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 0.635,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 0.635
+      }
+    },
+    {
       "id": "stinger:acquisition",
       "tier": "T0",
       "placeholder": false,
@@ -672,6 +1791,31 @@
         "loopEndSeconds": 4.8
       },
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "stinger:completion",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 completion fanfare for any Completion track (M3 #163)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/163",
+      "modifications": [
+        "AI-generated original; no third-party audio"
+      ],
+      "format": "ogg",
+      "file": "audio/stingers/completion.ogg",
+      "fallback": [
+        "placeholder:audio-one-shot"
+      ],
+      "audio": {
+        "durationSeconds": 4.2,
+        "loop": false,
+        "loopStartSeconds": 0,
+        "loopEndSeconds": 4.2
+      }
     },
     {
       "id": "stinger:victory",

@@ -44,19 +44,19 @@ describe('asset coverage report', () => {
           total: 8822,
           m2Required: 3418,
           m3Pending: 5404,
-          present: 2432,
-          placeholder: 1758,
-          missing: 4632,
+          present: 8774,
+          placeholder: 48,
+          missing: 0,
         },
         audioSlots: {
-          total: 2311,
-          m2Required: 767,
+          total: 2355,
+          m2Required: 811,
           m3Pending: 1544,
-          present: 197,
+          present: 241,
           placeholder: 570,
           missing: 1544,
         },
-        entries: { total: 4960, final: 2629, placeholder: 2331 },
+        entries: { total: 9636, final: 9015, placeholder: 621 },
       },
     });
     expect(Object.keys(report.forms)).toHaveLength(1143);
@@ -122,15 +122,14 @@ describe('asset coverage report', () => {
     ]);
     expect(report.artSlots['battle:bulbasaur']).toEqual([
       'm2-required',
-      'placeholder',
+      'present',
     ]);
 
     expect(report.gaps.missingM2Required).toEqual([]);
     expect(report.gaps.fallbackProblems).toEqual([]);
-    expect(report.gaps.placeholders).toHaveLength(2331);
+    expect(report.gaps.placeholders).toHaveLength(621);
     expect(report.gaps.placeholders).toEqual(
       expect.arrayContaining([
-        'battle:bulbasaur',
         'cry:bulbasaur',
         'cry-fallback:bulbasaur',
         'overworld:trumbeak',
@@ -142,10 +141,14 @@ describe('asset coverage report', () => {
     // Final slice slots are never replaced by derived placeholders.
     expect(report.gaps.placeholders).not.toContain('battle:pidgey');
     expect(report.gaps.placeholders).not.toContain('cry-fallback:pidgey');
-    expect(report.gaps.missingM3Pending).toHaveLength(6176);
+    expect(report.gaps.placeholders).not.toContain('battle:bulbasaur');
+    expect(report.gaps.placeholders).not.toContain('overworld:bulbasaur');
+    expect(report.gaps.missingM3Pending).toHaveLength(1544);
     expect(report.gaps.missingM3Pending).not.toContain('battle:bulbasaur');
     expect(report.gaps.missingM3Pending).not.toContain('cry-fallback:bulbasaur');
-    expect(report.gaps.missingM3Pending).toContain('battle:venusaur');
+    expect(report.gaps.missingM3Pending).not.toContain('battle:venusaur');
+    expect(report.gaps.missingM3Pending).not.toContain('overworld:venusaur');
+    expect(report.gaps.missingM3Pending).toContain('cry:venusaur');
     expect(report.gaps.missingM3Pending).toContain('cry-fallback:venusaur');
   });
 });
@@ -179,7 +182,7 @@ describe('asset coverage validation', () => {
     const coverage = runCoverage();
     expect(coverage.result.status).toBe(0);
     expect(coverage.report.gaps.missingM3Pending.length).toBeGreaterThan(0);
-    expect(coverage.report.gaps.missingM3Pending).toContain('battle:venusaur');
+    expect(coverage.report.gaps.missingM3Pending).toContain('cry:venusaur');
   });
 
   it('classifies starter slots from the live selection while the M1 pin stays at 27', () => {
@@ -193,7 +196,7 @@ describe('asset coverage validation', () => {
     expect(live.report.gaps.missingM2Required).toEqual([]);
     expect(live.report.artSlots['battle:bulbasaur']).toEqual([
       'm2-required',
-      'placeholder',
+      'present',
     ]);
 
     const pin = readJson(
@@ -216,7 +219,7 @@ describe('asset coverage validation', () => {
     });
     expect(coverage.report.artSlots['battle:bulbasaur']).toEqual([
       'm3-pending',
-      'placeholder',
+      'present',
     ]);
     expect(coverage.report.gaps.missingM2Required).toEqual([]);
 

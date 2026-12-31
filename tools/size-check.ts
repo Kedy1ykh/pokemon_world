@@ -18,6 +18,33 @@ export const MAP_CHUNK_BUDGET_GZIP_BYTES = 1024 * 1024;
 export const AUDIO_BUDGET_BYTES = 20 * 1024 * 1024;
 
 /**
+ * The 20 MB audio budget is the accepted *first-build* package (#21/#48): the
+ * frozen M1/M2 cues plus the slice cry slots. The pin stores those entry ids
+ * so growing the M3 catalogue or the #164 cry corpus cannot silently expand
+ * the first-build measurement. Everything else is reported as `full-audio`
+ * without a ceiling; the full offline-media ceiling is an M4 measurement.
+ */
+interface FirstBuildAudioPin {
+  requiredSlotIds: string[];
+  sliceCryFormKeys: string[];
+}
+
+function loadFirstBuildAudioIds(): Set<string> {
+  const pinPath = path.join(
+    path.dirname(fileURLToPath(import.meta.url)),
+    'audio',
+    'first-build-audio-ids.json',
+  );
+  const pin = JSON.parse(readFileSync(pinPath, 'utf8')) as FirstBuildAudioPin;
+  const ids = new Set<string>(pin.requiredSlotIds);
+  for (const formKey of pin.sliceCryFormKeys) {
+    ids.add(`cry:${formKey}`);
+    ids.add(`cry-fallback:${formKey}`);
+  }
+  return ids;
+}
+
+/**
  * Phaser's default entry ships Arcade and Matter physics. The slice uses
  * neither and resolves `phaser` to its no-physics entry (ADR-0002), so these
  * names must not appear in the production shell. The check is a guard for the
@@ -229,14 +256,18 @@ export function runSizeCheck(options: SizeCheckOptions): SizeCheckReport {
             );
           }
 
-          // The first-build audio package is measured as raw vendored bytes
-          // (#21/#48). Every audio logical entry names a local file; fallback
-          // format entries may share a file, so each unique file counts once.
+          // Audio is measured as raw vendored bytes. Every audio logical entry
+          // names a local file; fallback format entries may share a file, so
+          // each unique file counts once. `first-build-audio` is capped at the
+          // accepted 20 MB package (#21/#48); `full-audio` reports the whole
+          // corpus (M3 catalogue, #164 cries) without a ceiling.
           const assetsFamily = manifest.families.find(
             (family) => family.id === 'assets',
           );
           if (assetsFamily !== undefined) {
+            const firstBuildAudioIds = loadFirstBuildAudioIds();
             const audioFiles = new Set<string>();
+            const firstBuildAudioFiles = new Set<string>();
             const audioChunkIds = [
               ...new Set(Object.values(assetsFamily.records)),
             ].sort(compareStrings);
@@ -296,6 +327,7 @@ export function runSizeCheck(options: SizeCheckOptions): SizeCheckReport {
               for (const raw of Object.values(payload['records'])) {
                 if (!isPlainRecord(raw) || raw['audio'] === undefined) continue;
                 const file = raw['file'];
+                const id = raw['id'];
                 if (typeof file !== 'string' || file.length === 0) {
                   issues.push(
                     validationIssue(
@@ -307,11 +339,19 @@ export function runSizeCheck(options: SizeCheckOptions): SizeCheckReport {
                   continue;
                 }
                 audioFiles.add(file);
+                if (
+                  typeof id === 'string' &&
+                  firstBuildAudioIds.has(id)
+                ) {
+                  firstBuildAudioFiles.add(file);
+                }
               }
             }
 
-            let actualAudioBytes = 0;
-            let audioFileCount = 0;
+            let fullAudioBytes = 0;
+            let fullAudioFileCount = 0;
+            let firstBuildAudioBytes = 0;
+            let firstBuildAudioFileCount = 0;
             for (const file of [...audioFiles].sort(compareStrings)) {
               const audioPath = path.join(contentDir, 'assets', file);
               if (!existsSync(audioPath) || !statSync(audioPath).isFile()) {
@@ -326,23 +366,33 @@ export function runSizeCheck(options: SizeCheckOptions): SizeCheckReport {
                 );
                 continue;
               }
-              actualAudioBytes += statSync(audioPath).size;
-              audioFileCount += 1;
+              const bytes = statSync(audioPath).size;
+              fullAudioBytes += bytes;
+              fullAudioFileCount += 1;
+              if (firstBuildAudioFiles.has(file)) {
+                firstBuildAudioBytes += bytes;
+                firstBuildAudioFileCount += 1;
+              }
             }
             checks.push({
               id: 'first-build-audio',
               budgetBytes: AUDIO_BUDGET_BYTES,
-              actualBytes: actualAudioBytes,
-              files: audioFileCount,
+              actualBytes: firstBuildAudioBytes,
+              files: firstBuildAudioFileCount,
             });
-            if (actualAudioBytes > AUDIO_BUDGET_BYTES) {
+            checks.push({
+              id: 'full-audio',
+              actualBytes: fullAudioBytes,
+              files: fullAudioFileCount,
+            });
+            if (firstBuildAudioBytes > AUDIO_BUDGET_BYTES) {
               issues.push(
                 validationIssue(
                   'SIZE-AUDIO-BUDGET',
                   path.relative(process.cwd(), contentDir) || contentDir,
-                  `First-build audio package is ${actualAudioBytes} bytes, over the ${AUDIO_BUDGET_BYTES}-byte budget.`,
+                  `First-build audio package is ${firstBuildAudioBytes} bytes, over the ${AUDIO_BUDGET_BYTES}-byte budget.`,
                   AUDIO_BUDGET_BYTES,
-                  actualAudioBytes,
+                  firstBuildAudioBytes,
                 ),
               );
             }

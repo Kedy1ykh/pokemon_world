@@ -182,7 +182,10 @@ describe('deterministic size checks', () => {
     ]);
   });
 
-  function writeAudioBundle(audioBytes: number): {
+  function writeAudioBundle(
+    audioBytes: number,
+    extraRecords: Record<string, unknown> = {},
+  ): {
     contentDir: string;
     distDir: string;
   } {
@@ -231,6 +234,7 @@ describe('deterministic size checks', () => {
               id: 'env:hearthplain-backdrop',
               file: 'art/background.png',
             },
+            ...extraRecords,
           },
         },
       ],
@@ -246,6 +250,11 @@ describe('deterministic size checks', () => {
     expect(report.checks).toContainEqual({
       id: 'first-build-audio',
       budgetBytes: AUDIO_BUDGET_BYTES,
+      actualBytes: 4096,
+      files: 1,
+    });
+    expect(report.checks).toContainEqual({
+      id: 'full-audio',
       actualBytes: 4096,
       files: 1,
     });
@@ -269,6 +278,44 @@ describe('deterministic size checks', () => {
       actualBytes: AUDIO_BUDGET_BYTES + 1,
       files: 1,
     });
+  });
+
+  it('reports audio beyond the frozen first-build package separately without a ceiling', () => {
+    const { contentDir, distDir } = writeAudioBundle(4096, {
+      'music:field-glimmerwood': {
+        id: 'music:field-glimmerwood',
+        file: 'audio/music/field-glimmerwood.ogg',
+        audio: {
+          durationSeconds: 96,
+          loop: true,
+          loopStartSeconds: 0,
+          loopEndSeconds: 96,
+        },
+      },
+    });
+    mkdirSync(path.join(contentDir, 'assets', 'audio', 'music'), {
+      recursive: true,
+    });
+    writeFileSync(
+      path.join(contentDir, 'assets', 'audio', 'music', 'field-glimmerwood.ogg'),
+      randomBytes(AUDIO_BUDGET_BYTES + 1),
+    );
+    const report = runSizeCheck({ distDir, contentDir });
+    expect(report.ok).toBe(true);
+    expect(report.checks).toContainEqual({
+      id: 'first-build-audio',
+      budgetBytes: AUDIO_BUDGET_BYTES,
+      actualBytes: 4096,
+      files: 1,
+    });
+    expect(report.checks).toContainEqual({
+      id: 'full-audio',
+      actualBytes: AUDIO_BUDGET_BYTES + 1 + 4096,
+      files: 2,
+    });
+    expect(report.issues.map((issue) => issue.code)).not.toContain(
+      'SIZE-AUDIO-BUDGET',
+    );
   });
 
   it('fails when a manifest audio file is missing from the build output', () => {

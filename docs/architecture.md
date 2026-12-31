@@ -254,7 +254,9 @@ The full contract is covered by `tests/save-*.test.ts`, `tests/autosave.test.ts`
   headings, bag names and shop actions.
 - **Budgets.** `pnpm size:check` enforces the app shell ≤ 600 KB gzip, boot
   content ≤ 1 MB gzip, each runtime map chunk ≤ 1 MB gzip, the first-build
-  audio package ≤ 20 MB raw, and the Phaser no-physics guard from ADR-0002.
+  audio package ≤ 20 MB raw over the frozen M1/M2 audio ids, and the Phaser
+  no-physics guard from ADR-0002. The expanded audio corpus is reported
+  separately as `full-audio` with no ceiling until the M4 measurement.
   The shell resolves Phaser's supported core entry plus the factories the
   two scenes use, keeping the no-physics build and the same guard.
 

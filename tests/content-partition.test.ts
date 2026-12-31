@@ -472,6 +472,7 @@ describe('accepted boot and lazy partition', () => {
       'app-shell',
       'boot-content',
       'first-build-audio',
+      'full-audio',
       ...mapChunkIds,
     ].sort());
   });
