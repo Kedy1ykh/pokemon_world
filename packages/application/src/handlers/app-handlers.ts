@@ -2239,19 +2239,19 @@ function handleAppCommandFrom(
       );
     case 'tutorial.dismiss': {
       if (state.busy) return IDLE(state);
-      if (
-        command.promptId.length === 0 ||
-        state.deviceSettings.tutorials.dismissed.includes(command.promptId)
-      ) {
-        return IDLE(state);
+      const dismissed = state.deviceSettings.tutorials.dismissed;
+      const known = new Set(dismissed);
+      const added: string[] = [];
+      for (const id of [command.promptId, ...(command.alsoPromptIds ?? [])]) {
+        if (id.length === 0 || known.has(id)) continue;
+        known.add(id);
+        added.push(id);
       }
+      if (added.length === 0) return IDLE(state);
       return persistDeviceSettings(
         state,
         updateDeviceTutorials(state.deviceSettings, {
-          dismissed: [
-            ...state.deviceSettings.tutorials.dismissed,
-            command.promptId,
-          ],
+          dismissed: [...dismissed, ...added],
         }),
       );
     }

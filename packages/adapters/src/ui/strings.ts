@@ -35,6 +35,8 @@ export const UI_STRINGS = {
     label: 'Tutorial',
     dismiss: 'Dismiss',
     dismissNamed: (title: string) => `Dismiss tutorial: ${title}`,
+    acceptNamed: (label: string, title: string) =>
+      `${label} tutorial: ${title}`,
   },
   journey: {
     heading: 'Journey',

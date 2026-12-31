@@ -8,7 +8,10 @@ import {
   within,
 } from '@testing-library/react';
 import { renderUiApp, type UiHarness } from './support/ui-harness';
-import { selectDialogueView } from '@pokeworld/application';
+import {
+  FIRST_HOUR_TUTORIAL_CATALOG,
+  selectDialogueView,
+} from '@pokeworld/application';
 import {
   TEST_HANDOFF_CONFIG,
   testDialogueCatalog,
@@ -81,6 +84,13 @@ function tutorialHarness(): Promise<UiHarness> {
   return renderUiApp({
     world: testWorld().catalog,
     tutorial: testTutorialCatalog(),
+  });
+}
+
+function productionTutorialHarness(): Promise<UiHarness> {
+  return renderUiApp({
+    world: testWorld().catalog,
+    tutorial: FIRST_HOUR_TUTORIAL_CATALOG,
   });
 }
 
@@ -249,6 +259,62 @@ describe('tutorial callouts in the onboarding flow', () => {
     fireEvent.keyDown(document, { key: 'Escape' });
     await screen.findByRole('dialog', { name: 'Paused' });
     await screen.findByRole('note', { name: 'Tutorial' });
+    harness.unmount();
+  });
+});
+
+describe('production first-hour callouts in the onboarding flow', () => {
+  it('dismisses the pause-hub callout, persists the dismissal device-level, and resets it', async () => {
+    const harness = await productionTutorialHarness();
+    await finishOnboarding(harness, { showTutorials: true });
+
+    await openPause(harness);
+    const callout = await screen.findByRole('note', { name: 'Tutorial' });
+    expect(callout.getAttribute('data-tutorial-id')).toBe(
+      'first-hour-pause-save',
+    );
+    expect(within(callout).getByText('Pause hub and saving')).toBeTruthy();
+    expect(
+      within(callout).getByText(/Open the pause hub with M/),
+    ).toBeTruthy();
+
+    fireEvent.click(
+      within(callout).getByRole('button', {
+        name: 'Dismiss tutorial: Pause hub and saving',
+      }),
+    );
+    await waitFor(() =>
+      expect(screen.queryByRole('note', { name: 'Tutorial' })).toBeNull(),
+    );
+    expect(
+      harness.controller.store.getState().deviceSettings.tutorials.dismissed,
+    ).toEqual(['first-hour-pause-save']);
+    await waitFor(async () => {
+      const stored = await harness.memory.service.readDeviceSettings();
+      expect(stored.tutorials.dismissed).toEqual(['first-hour-pause-save']);
+    });
+
+    // The dismissal lives on the device, never in the save snapshot.
+    expect(
+      JSON.stringify(harness.controller.store.getState().save),
+    ).not.toContain('first-hour-pause-save');
+
+    harness.controller.dispatch({ type: 'settings.resetTutorials' });
+    const restored = await screen.findByRole('note', { name: 'Tutorial' });
+    expect(restored.getAttribute('data-tutorial-id')).toBe(
+      'first-hour-pause-save',
+    );
+    harness.unmount();
+  });
+
+  it('globally skips the production catalog from the New Game toggle', async () => {
+    const harness = await productionTutorialHarness();
+    await finishOnboarding(harness, { showTutorials: false });
+    await openPause(harness);
+    expect(screen.queryByRole('note', { name: 'Tutorial' })).toBeNull();
+    expect(
+      harness.controller.store.getState().deviceSettings.tutorials.enabled,
+    ).toBe(false);
     harness.unmount();
   });
 });

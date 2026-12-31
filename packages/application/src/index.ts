@@ -591,6 +591,7 @@ export {
   selectTutorialSettings,
 } from './selectors/settings';
 export {
+  TUTORIAL_MOMENTS,
   type TutorialFieldTaskStage,
   type TutorialMoment,
   type TutorialPrompt,
@@ -598,6 +599,7 @@ export {
   type TutorialSurface,
   type TutorialTrigger,
 } from './tutorial/catalog';
+export { FIRST_HOUR_TUTORIAL_CATALOG } from './tutorial/first-hour';
 export { selectTutorialPrompt } from './tutorial/runtime';
 export {
   selectBikeDashUnlocked,

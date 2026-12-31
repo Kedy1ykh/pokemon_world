@@ -75,7 +75,7 @@ export interface AppProps {
   readonly audio?: AudioService;
   /** Authored quest family for the Journal projection. */
   readonly quests?: QuestCatalog;
-  /** Contextual tutorial prompt definitions; empty in M2 production. */
+  /** Contextual tutorial prompt definitions; the web app passes the first-hour catalog. */
   readonly tutorial?: TutorialPromptCatalog;
   /** Offline pack controls for Settings and Download All Content. */
   readonly offline?: OfflineContentService;

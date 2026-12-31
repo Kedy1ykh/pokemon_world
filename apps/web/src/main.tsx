@@ -10,6 +10,7 @@ import {
   downloadTextFile,
 } from '@pokeworld/adapters/browser';
 import {
+  FIRST_HOUR_TUTORIAL_CATALOG,
   createAppController,
   findNpcMapIndex,
   installWorldAudioDirector,
@@ -185,6 +186,7 @@ void (async () => {
       battle={battle}
       audio={audio}
       offline={offline}
+      tutorial={FIRST_HOUR_TUTORIAL_CATALOG}
     />,
   );
 })().catch((error: unknown) => {

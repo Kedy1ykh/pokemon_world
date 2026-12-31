@@ -1,9 +1,9 @@
 import type { TutorialPromptCatalog } from '@pokeworld/application';
 
 /**
- * Test-only tutorial prompt content. The real first-hour prompt families are
- * M3 content; M2 proves the runtime against these neutral fixtures and ships
- * no prompt definitions in production.
+ * Test-only tutorial prompt content. The production first-hour catalog lives
+ * in `packages/application/src/tutorial/first-hour.ts`; these neutral fixtures
+ * keep the generic runtime tests stable.
  */
 export function testTutorialCatalog(): TutorialPromptCatalog {
   return {

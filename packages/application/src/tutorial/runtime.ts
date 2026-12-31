@@ -1,3 +1,9 @@
+import {
+  INPUT_ACTIONS,
+  controlKeyLabel,
+  type ControlBindings,
+  type InputAction,
+} from '../controls';
 import { selectOverworldFreeControl } from '../selectors/world';
 import type { AppState } from '../state/app-state';
 import type {
@@ -12,6 +18,37 @@ export interface TutorialSelectionOptions {
   readonly surface?: TutorialSurface;
   /** True when the player currently holds at least one Ball in the Bag. */
   readonly holdingBall?: boolean;
+}
+
+const ACTION_TOKENS = new Set<string>(INPUT_ACTIONS);
+const UNBOUND_LABEL = 'Unbound';
+
+/**
+ * Resolve `{action}` tokens to the action's current primary key label. The
+ * catalog is authored with tokens and resolved at selection time, so a remap
+ * changes the next callout without regenerating the catalog. Unknown tokens
+ * are left untouched; authored content is validated to use only actions.
+ */
+function resolveActionTokens(
+  text: string,
+  controls: ControlBindings,
+): string {
+  return text.replace(/\{([a-z-]+)\}/g, (whole, token: string) => {
+    if (!ACTION_TOKENS.has(token)) return whole;
+    const binding = controls[token as InputAction];
+    return controlKeyLabel(binding.primary) ?? UNBOUND_LABEL;
+  });
+}
+
+function resolvePromptText(
+  prompt: TutorialPrompt,
+  controls: ControlBindings,
+): TutorialPrompt {
+  return {
+    ...prompt,
+    title: resolveActionTokens(prompt.title, controls),
+    body: resolveActionTokens(prompt.body, controls),
+  };
 }
 
 function derivedTriggers(
@@ -112,7 +149,7 @@ export function selectTutorialPrompt(
     ) {
       continue;
     }
-    return prompt;
+    return resolvePromptText(prompt, state.deviceSettings.controls);
   }
   return null;
 }

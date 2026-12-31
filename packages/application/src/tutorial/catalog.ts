@@ -1,8 +1,8 @@
 /**
  * The closed set of contextual tutorial moments, surfaces, and prompt
- * definitions. The runtime is complete in M2 with no production prompt
- * definitions: the first-hour prompt families are M3 content, and the M2
- * tests exercise this contract with a test-only fixture catalog.
+ * definitions. The M2 runtime is generic; the first-hour prompt families are
+ * authored in `first-hour.ts`, and tests may still exercise this contract with
+ * a test-only fixture catalog.
  */
 export const TUTORIAL_MOMENTS = [
   'first-control',
@@ -47,6 +47,17 @@ export interface TutorialPrompt {
   readonly surfaces: readonly TutorialSurface[];
   readonly title: string;
   readonly body: string;
+  /**
+   * Optional accept control. When present the callout offers this action
+   * beside Dismiss; accepting dismisses only this prompt.
+   */
+  readonly accept?: { readonly label: string };
+  /**
+   * Extra prompt ids dismissed together with this prompt when the player
+   * declines it with Dismiss. Used by the guided first catch so a declined
+   * offer and its reveal-only guide disappear together in one device write.
+   */
+  readonly dismissAlso?: readonly string[];
 }
 
 export interface TutorialPromptCatalog {
