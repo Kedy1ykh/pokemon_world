@@ -658,6 +658,27 @@ describe('failed writes and retry', () => {
 });
 
 describe('manual save and autosave', () => {
+  it('queues the pause-hub tutorial trigger from the first autosave', async () => {
+    const h = createHarness();
+    await h.controller.ready;
+    await startNewGame(h.controller);
+    const candidate =
+      h.controller.store.getState().save!.starterRoll.candidates[0]!;
+    h.controller.dispatch({
+      type: 'starter.confirm',
+      speciesId: candidate.speciesId,
+      nickname: '',
+    });
+    await until(() => h.controller.store.getState().phase === 'handoff');
+    expect(h.controller.store.getState().tutorialTriggers).toEqual([]);
+
+    h.controller.triggerAutosave('battle-end');
+    await h.controller.flushAutosave();
+    const state = h.controller.store.getState();
+    expect(state.saveStatus).toBe('saved');
+    expect(state.tutorialTriggers).toEqual([{ moment: 'pause-hub' }]);
+  });
+
   it('touches the timestamp on manual save and coalesces autosave triggers', async () => {
     const h = createHarness();
     await h.controller.ready;
