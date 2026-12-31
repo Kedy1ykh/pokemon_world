@@ -80,9 +80,7 @@ environment tileset/props/buildings, the T0 player/NPC and T2 PMD overworld
 art, the T0 item-icon sheet and the OFL font, and five clean T0 runtime
 components derived from the chrome/battle-UI design (the original labelled
 atlases remain reference art). T1 shiny slots ship as validated fallback
-assets, but M2 has no shiny source and does not select them. The
-authoring-velocity checkpoint (#87) is recorded in
-[docs/m1-authoring-velocity.md](docs/m1-authoring-velocity.md); the M1 and M2
+assets, but M2 has no shiny source and does not select them. The M1 and M2
 gates are complete.
 
 ## The slice at a glance
@@ -282,9 +280,6 @@ headless layers.
   §2 exit-criteria assessment, and the prerequisite status.
 - [docs/m2-gate.md](docs/m2-gate.md) — the M2 gate commands, the full M2
   acceptance verification, the M2 effort record, and the M3 handoff.
-- [docs/m1-authoring-velocity.md](docs/m1-authoring-velocity.md) — the M1
-  content-authoring hours, measurement method, first calibration checkpoint,
-  and M3 re-baseline.
 - [docs/m1-audit.md](docs/m1-audit.md) — the no-slice-shortcut audit.
 - [docs/m2-audit.md](docs/m2-audit.md) — the M2 no-slice-shortcut and
   no-M3-content audit.
@@ -315,5 +310,4 @@ lane downloads the Chromium final save for the S11 cross-browser import.
 Both gates are recorded in [docs/m2-gate.md](docs/m2-gate.md).
 
 The accepted M1 exit criteria and their assessment remain in
-[docs/m1-gate.md](docs/m1-gate.md); the authoring-velocity checkpoint (#87) is
-recorded in [docs/m1-authoring-velocity.md](docs/m1-authoring-velocity.md).
+[docs/m1-gate.md](docs/m1-gate.md).
