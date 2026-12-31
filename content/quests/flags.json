@@ -31,6 +31,21 @@
       "initial": false
     },
     {
+      "id": "world.glide.sail-lines",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.glide.haul",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.glide.complete",
+      "owner": "world",
+      "initial": false
+    },
+    {
       "id": "world.old-barrow-press-examined",
       "owner": "world",
       "initial": false

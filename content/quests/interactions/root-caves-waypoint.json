@@ -1,0 +1,18 @@
+{
+  "id": "root-caves-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "root-caves-waypoint",
+    "site": {
+      "zoneId": "glimmerwood",
+      "subAreaId": "root-caves"
+    }
+  },
+  "event": "enter",
+  "scriptId": "root-caves-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "root-caves-waypoint"
+    }
+  ]
+}

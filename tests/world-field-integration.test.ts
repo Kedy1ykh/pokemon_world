@@ -363,9 +363,11 @@ describe('visible Hearthplain spawn content', () => {
     for (const entry of entries) entryById[entry.id] = entry;
     const appearanceById: Record<string, ZoneAppearanceRecord> = {};
     for (const appearance of appearances) appearanceById[appearance.id] = appearance;
-    const maps = await Promise.all(
-      [...session.listMapIds()].sort().map((id) => session.getMap(id)),
-    );
+    const maps = (
+      await Promise.all(
+        [...session.listMapIds()].sort().map((id) => session.getMap(id)),
+      )
+    ).filter((map) => map.zoneId === 'hearthplain');
     const wildNodes = maps.flatMap((map) =>
       map.spawns
         .filter((spawn) => spawn.role === 'wild')
@@ -777,6 +779,81 @@ describe('field services through the real content', () => {
     expect(state.save?.party).toEqual(ids.party);
     expect(state.save?.uniqueSlots).toEqual(ids.unique);
     expect(state.world?.mapId).toBe('millrace-run');
+    expect(validateSaveSnapshot(state.save!, facts)).toEqual([]);
+    reloaded.controller.dispose();
+  });
+
+  it('completes the Glide task at the Canopy Sail and persists the permanent field ability', async () => {
+    const { controller, memory } = createHarness();
+    await controller.ready;
+    await startIn(controller, {
+      zoneId: 'glimmerwood',
+      subAreaId: 'hollowheart',
+      anchorId: 'hollowheart-start',
+    });
+    const flags = (): readonly string[] =>
+      controller.store.getState().save?.flags ?? [];
+    const bagBefore = controller.currentSnapshot()!.bag;
+    const controlsBefore = controller.store.getState().deviceSettings.controls;
+
+    await triggerEnter(controller, 'canopy-sail-lines');
+    expect(controller.store.getState().tutorialTriggers).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          moment: 'field-ability',
+          fieldTaskStage: 'site',
+          fieldTaskId: 'glide',
+          fieldTaskStepId: 'sail-lines',
+        }),
+      ]),
+    );
+    await advanceDialogue(controller);
+    expect(flags()).toContain('world.glide.sail-lines');
+    expect(flags()).not.toContain('world.glide.haul');
+
+    await triggerEnter(controller, 'canopy-sail');
+    await advanceDialogue(controller);
+    expect(flags()).toContain('world.glide.haul');
+    expect(flags()).not.toContain('world.glide.complete');
+
+    await triggerEnter(controller, 'canopy-sail-updraft');
+    await advanceDialogue(controller);
+    expect(flags()).toContain('world.glide.complete');
+    const done = controller.store.getState();
+    expect(done.save?.world.fieldAbilities).toContain('glide');
+    // Glide consumes no item and adds no new input binding.
+    expect(controller.currentSnapshot()!.bag).toEqual(bagBefore);
+    expect(done.deviceSettings.controls).toEqual(controlsBefore);
+    // The Glide task does not discover any Glimmerwood waypoint or lair.
+    expect(done.save?.world.discoveredWaypoints).not.toContain(
+      'root-caves-waypoint',
+    );
+    expect(done.save?.world.discoveredWaypoints).not.toContain(
+      'haunted-grove-waypoint',
+    );
+    await controller.flushAutosave();
+    const stored = newestStored(memory);
+    expect(stored.world.fieldAbilities).toContain('glide');
+    expect(stored.flags).toEqual(
+      expect.arrayContaining([
+        'world.glide.sail-lines',
+        'world.glide.haul',
+        'world.glide.complete',
+      ]),
+    );
+    expect(validateSaveSnapshot(stored, facts)).toEqual([]);
+    controller.dispose();
+
+    const reloaded = createHarness(memory);
+    await reloaded.controller.ready;
+    reloaded.controller.dispatch({ type: 'slot.continue', slotId: 'slot-1' });
+    await until(() => {
+      const state = reloaded.controller.store.getState();
+      return state.phase === 'overworld' && state.world !== null && !state.busy;
+    });
+    const state = reloaded.controller.store.getState();
+    expect(state.save?.world.fieldAbilities).toContain('glide');
+    expect(state.world?.mapId).toBe('hollowheart');
     expect(validateSaveSnapshot(state.save!, facts)).toEqual([]);
     reloaded.controller.dispose();
   });
