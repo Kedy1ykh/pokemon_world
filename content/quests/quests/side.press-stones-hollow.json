@@ -1,0 +1,61 @@
+{
+  "id": "side.press-stones-hollow",
+  "kind": "side",
+  "shape": "mystery",
+  "zoneId": "hearthplain",
+  "title": "The Press-Stone's Hollow",
+  "journal": {
+    "lead": "The old press at Old Barrow has a loose press-stone with a carved hollow and a chisel-note naming a missing wedge."
+  },
+  "leads": [
+    {
+      "id": "press-stone-environmental",
+      "kind": "environmental",
+      "source": { "interactionId": "old-barrow-press-examine" }
+    }
+  ],
+  "beats": [
+    {
+      "id": "read-press",
+      "title": "Read the old press",
+      "goal": "Examine the loose press-stone at the Old Barrow press and read the carved hollow and chisel-note.",
+      "objectives": [
+        {
+          "id": "read-press",
+          "text": "Read the old press",
+          "doneWhen": { "flag": "world.old-barrow-press-examined" },
+          "assistHint": "The old press stands on the olive terraces of Old Barrow."
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.press-stones-hollow.clue-found" }
+      ]
+    },
+    {
+      "id": "refit-wedge",
+      "title": "Refit the wedge",
+      "goal": "Find the press-wedge in the old terrace-wall niche and refit it.",
+      "objectives": [
+        {
+          "id": "find-press-wedge",
+          "text": "Find the press-wedge",
+          "doneWhen": {
+            "all": [
+              { "flag": "side.press-stones-hollow.clue-found" },
+              { "flag": "world.old-barrow-press-wedge-found" }
+            ]
+          },
+          "assistHint": "Search the old terrace wall near the press for the missing wedge."
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.press-stones-hollow.press-refitted" },
+        { "setFlag": "side.press-stones-hollow.press-turns" }
+      ]
+    }
+  ],
+  "rewards": [
+    { "recordDiscovery": "old-barrow-press-hollow" },
+    { "grantItem": { "itemId": "hard-stone", "quantity": 1 } }
+  ]
+}

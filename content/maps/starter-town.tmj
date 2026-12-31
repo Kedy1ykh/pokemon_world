@@ -2188,7 +2188,7 @@
       {
        "name": "label",
        "type": "string",
-       "value": "Hearthplain — Starter Town"
+       "value": "Hearthplain \u2014 Starter Town"
       },
       {
        "name": "interactionId",
@@ -2375,11 +2375,6 @@
        "name": "facing",
        "type": "string",
        "value": "down"
-      },
-      {
-       "name": "interactionId",
-       "type": "string",
-       "value": "orris-talk"
       }
      ],
      "rotation": 0,

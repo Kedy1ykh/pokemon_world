@@ -3,5 +3,8 @@
   "target": { "kind": "npc", "castId": "orris" },
   "event": "interact",
   "scriptId": "orris-talk-script",
-  "effects": [{ "discoverQuest": "side.orchard-second-harvest" }]
+  "effects": [
+    { "discoverQuest": "side.orchard-second-harvest" },
+    { "discoverQuest": "side.siding-signal" }
+  ]
 }

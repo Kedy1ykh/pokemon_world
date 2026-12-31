@@ -2,10 +2,15 @@
   "id": "old-barrow-press-script",
   "variants": [
     {
+      "budgetFor": [{ "questId": "side.press-stones-hollow" }],
       "statements": [
         {
           "kind": "line",
           "text": "The old press is cold and quiet. A thin film of olive dust coats the screw."
+        },
+        {
+          "kind": "line",
+          "text": "Its loose press-stone turns aside. A carved hollow sits at its center, and a chisel-note names the missing press-wedge."
         }
       ]
     }

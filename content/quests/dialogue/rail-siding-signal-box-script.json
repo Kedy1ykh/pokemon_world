@@ -1,0 +1,25 @@
+{
+  "id": "rail-siding-signal-box-script",
+  "variants": [
+    {
+      "id": "after-lamp",
+      "condition": { "flag": "side.siding-signal.signal-lamp-lit" },
+      "budgetFor": [{ "questId": "side.siding-signal" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The signal-box hums quietly. The lamp above it burns steady and bright."
+        }
+      ]
+    },
+    {
+      "budgetFor": [{ "questId": "side.siding-signal" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The signal-box door hangs open. Its lamp line is dead, but the semaphore lever and signal crank still look serviceable."
+        }
+      ]
+    }
+  ]
+}

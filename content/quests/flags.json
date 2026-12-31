@@ -51,8 +51,58 @@
       "initial": false
     },
     {
+      "id": "world.old-barrow-press-wedge-found",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.siding.lever-reset",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.siding.crank-freed",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.miniboss.dabney.won",
+      "owner": "world",
+      "initial": false
+    },
+    {
       "id": "side.orchard-second-harvest.crates-recovered",
       "owner": "side.orchard-second-harvest",
+      "initial": false
+    },
+    {
+      "id": "side.press-stones-hollow.clue-found",
+      "owner": "side.press-stones-hollow",
+      "initial": false
+    },
+    {
+      "id": "side.press-stones-hollow.press-refitted",
+      "owner": "side.press-stones-hollow",
+      "initial": false
+    },
+    {
+      "id": "side.press-stones-hollow.press-turns",
+      "owner": "side.press-stones-hollow",
+      "initial": false
+    },
+    {
+      "id": "side.siding-signal.signal-box-freed",
+      "owner": "side.siding-signal",
+      "initial": false
+    },
+    {
+      "id": "side.siding-signal.signal-lamp-lit",
+      "owner": "side.siding-signal",
+      "initial": false
+    },
+    {
+      "id": "side.siding-signal.lineside-walk-open",
+      "owner": "side.siding-signal",
       "initial": false
     },
     {

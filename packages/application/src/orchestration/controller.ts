@@ -1,10 +1,12 @@
 import {
   applyAction,
+  advanceQuests,
   conditionFactsFromSave,
   computePostBattleEvolutionOffers,
   createBattle,
   encounterNodesFromMap,
   hasBadge,
+  miniBossWinFlag,
   interactionLabel,
   playerStartSpawn,
   positionAnchorId,
@@ -68,6 +70,7 @@ import {
 } from '../gameplay';
 import {
   battleActionOptions,
+  buildClassTrainerBattleInit,
   buildRivalBattleInit,
   buildTrainerBattleInit,
   buildWildBattleInit,
@@ -128,6 +131,13 @@ import {
 } from '../world/services';
 import { findGymAt, type GymCatalog } from '../world/gyms';
 import { findRivalAt, type RivalCatalog } from '../world/rivals';
+import {
+  findMiniBossAt,
+  miniBossBattleState,
+  selectMiniBossBattle,
+  type ClassTrainerBattleRef,
+} from '../world/miniBosses';
+import type { TrainerCatalog } from '../world/trainers';
 
 export interface AutosaveOptions {
   readonly debounceMs?: number;
@@ -175,6 +185,8 @@ export interface CreateAppControllerOptions {
   readonly gyms?: GymCatalog;
   /** Authored rival battles: fixed partners, rolled starter ace, win flags. */
   readonly rivals?: RivalCatalog;
+  /** Authored ordinary-trainer classes and rosters for class-roster battles. */
+  readonly trainers?: TrainerCatalog;
   /** Authored quest family: definitions, flags, and exclusive groups. */
   readonly quests?: QuestCatalog;
   /** The device audio port; settings changes are applied here. */
@@ -240,6 +252,7 @@ export function createAppController(
     services,
     gyms,
     rivals,
+    trainers,
     quests,
   } = options;
   const commandStore = createCommandStore<AppState, AppCommand, AppEffect>(
@@ -268,6 +281,7 @@ export function createAppController(
     readonly spawn: ActiveSpawn | ActiveUniqueSpawn | null;
     readonly gymId: string | null;
     readonly rivalId: string | null;
+    readonly classTrainer: ClassTrainerBattleRef | null;
     readonly kind: BattleKind;
     readonly battleId: string;
     outcome: BattleOutcome | null;
@@ -401,6 +415,7 @@ export function createAppController(
         spawn,
         gymId: null,
         rivalId: null,
+        classTrainer: null,
         kind: init.kind,
         battleId,
         outcome: null,
@@ -499,6 +514,7 @@ export function createAppController(
         spawn: null,
         gymId: gym.id,
         rivalId: null,
+        classTrainer: null,
         kind: init.kind,
         battleId,
         outcome: null,
@@ -599,6 +615,139 @@ export function createAppController(
         spawn: null,
         gymId: null,
         rivalId: rival.id,
+        classTrainer: null,
+        kind: init.kind,
+        battleId,
+        outcome: null,
+        rewardSession: null,
+        evolutionContext: {},
+      };
+      dispatch({
+        type: 'internal.battleStarted',
+        battleId,
+        kind: init.kind,
+        spawnId: null,
+        backdrop,
+        opponentSpeciesId: activeOpponent.speciesId,
+        opponentFormKey: activeOpponent.formKey,
+        state: created.state,
+        beats: buildBattleBeats(created.events, {
+          state: created.state,
+          content,
+          reducedMotion:
+            selectAccessibilitySettings(store.getState()).reducedMotion,
+        }),
+      });
+      try {
+        void options.audio?.playMusic(battleCueFor(init.kind));
+      } catch {
+        // Audio is best-effort; the battle still runs.
+      }
+    } catch {
+      failBattle();
+    }
+  }
+
+  /** Start one class-roster trainer battle: a Site-trial mini-boss. */
+  async function startClassTrainerBattle(
+    battle: ClassTrainerBattleRef,
+  ): Promise<void> {
+    const state = store.getState();
+    if (
+      battle.kind !== 'mini-boss' ||
+      state.battle !== null ||
+      state.save === null ||
+      state.world === null ||
+      game === undefined ||
+      quests === undefined ||
+      trainers === undefined ||
+      dialogueCatalog === undefined
+    ) {
+      failBattle();
+      return;
+    }
+    const quest = quests.quests[battle.questId];
+    if (
+      quest === undefined ||
+      quest.kind !== 'side' ||
+      quest.shape !== 'site-trial' ||
+      quest.miniBoss === undefined
+    ) {
+      failBattle();
+      return;
+    }
+    const miniBoss = quest.miniBoss;
+    try {
+      const content = await getBattleContent();
+      const latest = store.getState();
+      if (
+        latest.save === null ||
+        latest.world === null ||
+        latest.battle !== null ||
+        latest.dialogue !== null
+      ) {
+        failBattle();
+        return;
+      }
+      // The battle is available only at the trial beat with its derived win
+      // flag absent. A win never rematches; a loss leaves this unchanged.
+      if (selectMiniBossBattle(latest.save, quest, trainers) === null) return;
+      const castNames = await dialogueCatalog.getCastNames([miniBoss.castId]);
+      const trainerName = castNames[miniBoss.castId];
+      if (trainerName === undefined || trainerName.trim() === '') {
+        failBattle();
+        return;
+      }
+      const current = store.getState();
+      if (
+        current.save === null ||
+        current.world === null ||
+        current.battle !== null ||
+        current.dialogue !== null
+      ) {
+        failBattle();
+        return;
+      }
+      const selection = selectMiniBossBattle(current.save, quest, trainers);
+      if (selection === null) return;
+      const battleId = ids.next('battle');
+      const backdrop = backdropArchetypeForZone(
+        worldCatalog?.zonesById[current.world.zoneId],
+      );
+      const init = buildClassTrainerBattleInit({
+        battleId,
+        save: current.save,
+        trainerName,
+        roster: selection.roster,
+        level: selection.level,
+        aiTier: miniBoss.aiTier,
+        style: selectBattleSettings(current).style,
+        game,
+        content,
+      });
+      if (init === null) {
+        failBattle();
+        return;
+      }
+      markObservedSpecies(
+        host,
+        init.opponent.party.map((member) => member.speciesId),
+      );
+      const rng = seededPrng(battleSeed());
+      const created = createBattle(init, content, rng);
+      const activeOpponent =
+        created.state.opponent.party[created.state.opponent.activeIndex];
+      if (activeOpponent === undefined) {
+        failBattle();
+        return;
+      }
+      battleRuntime = {
+        content,
+        rng,
+        spawn: null,
+        gymId: null,
+        rivalId: null,
+        classTrainer: { kind: 'mini-boss', questId: battle.questId },
         kind: init.kind,
         battleId,
         outcome: null,
@@ -731,6 +880,12 @@ export function createAppController(
       runtime.gymId === null ? undefined : gyms?.gyms[runtime.gymId];
     const rival =
       runtime.rivalId === null ? undefined : rivals?.rivals[runtime.rivalId];
+    const miniBossQuest =
+      runtime.classTrainer?.kind === 'mini-boss'
+        ? quests?.quests[runtime.classTrainer.questId]
+        : undefined;
+    const miniBoss =
+      miniBossQuest?.kind === 'side' ? miniBossQuest.miniBoss : undefined;
     const evolutionZoneId =
       state.world?.zoneId ?? state.save?.location?.zoneId ?? null;
     const evolutionSiteId =
@@ -759,6 +914,37 @@ export function createAppController(
       runtime.spawn !== null
         ? uniqueCaptureMetadata(runtime.spawn.speciesId)
         : undefined;
+    // A mini-boss win advances its quest's trial beat and pays the once-only
+    // reward inside the same battle-end snapshot as the win flag. Validation
+    // guarantees the trial beat reads the derived flag, so this cannot fail
+    // for admitted content; a failure aborts the commit rather than saving a
+    // half-completed trial.
+    const afterVictory =
+      miniBoss === undefined || quests === undefined
+        ? undefined
+        : (snapshot: SaveSnapshot): SaveSnapshot => {
+            const weather =
+              state.world === null || worldCatalog === undefined
+                ? undefined
+                : weatherForLocation(
+                    snapshot,
+                    worldCatalog,
+                    state.world.zoneId,
+                  );
+            const advanced = advanceQuests(snapshot, {
+              questDefinitions: quests.quests,
+              flagGroups: quests.flagGroups,
+              initialFlags: initialFlagIds(quests.flags),
+              facts: game.save,
+              ...(weather === undefined ? {} : { weather }),
+            });
+            if (!advanced.ok) {
+              throw new Error(
+                `The mini-boss trial quest could not advance: ${advanced.reason}`,
+              );
+            }
+            return advanced.snapshot;
+          };
     const session = createBattleRewardSession({
       host,
       content: game,
@@ -778,6 +964,10 @@ export function createAppController(
       ...(outcome.kind === 'victory' && rival !== undefined
         ? { flagIds: [rival.winFlag] }
         : {}),
+      ...(outcome.kind === 'victory' && miniBoss !== undefined
+        ? { flagIds: [miniBossWinFlag(miniBoss.castId)] }
+        : {}),
+      ...(afterVictory === undefined ? {} : { afterVictory }),
       evolutionContext,
     });
     runtime.rewardSession = session;
@@ -1369,6 +1559,7 @@ export function createAppController(
       let handlerEffects: readonly Effect[] = [];
       let battleGymId: string | undefined;
       let battleRivalId: string | undefined;
+      let battleClassTrainer: ClassTrainerBattleRef | undefined;
       if (matched.handlerId === 'world.gym') {
         if (gyms === undefined) {
           dispatch({ type: 'internal.interactionUnavailable' });
@@ -1396,6 +1587,24 @@ export function createAppController(
         // an unmet badge threshold or missing starter leaves it deferred.
         if (rivalBattleState(snapshot, rival).available) {
           battleRivalId = rival.id;
+        }
+      } else if (matched.handlerId === 'world.mini-boss') {
+        if (quests === undefined || trainers === undefined) {
+          dispatch({ type: 'internal.interactionUnavailable' });
+          return;
+        }
+        const miniBossQuest = findMiniBossAt(quests, matched.target);
+        if (miniBossQuest === null) {
+          dispatch({ type: 'internal.interactionUnavailable' });
+          return;
+        }
+        // A won trial shows its post-battle script and never rematches; a
+        // loss leaves the quest active at the trial beat, so it stays open.
+        if (miniBossBattleState(snapshot, miniBossQuest).available) {
+          battleClassTrainer = {
+            kind: 'mini-boss',
+            questId: miniBossQuest.id,
+          };
         }
       } else if (matched.handlerId === 'world.field-task') {
         if (services === undefined) {
@@ -1525,6 +1734,9 @@ export function createAppController(
           ...(autosaveTrigger === undefined ? {} : { autosaveTrigger }),
           ...(battleGymId === undefined ? {} : { battleGymId }),
           ...(battleRivalId === undefined ? {} : { battleRivalId }),
+          ...(battleClassTrainer === undefined
+            ? {}
+            : { battleClassTrainer }),
         });
         return;
       }
@@ -1534,6 +1746,10 @@ export function createAppController(
       }
       if (battleRivalId !== undefined) {
         await startRivalBattle(battleRivalId);
+        return;
+      }
+      if (battleClassTrainer !== undefined) {
+        await startClassTrainerBattle(battleClassTrainer);
         return;
       }
       if (autosaveTrigger !== undefined) autosave.trigger(autosaveTrigger);
@@ -1856,6 +2072,9 @@ export function createAppController(
         case 'battle.startRival':
           await startRivalBattle(effect.rivalId);
           return;
+        case 'battle.startClassTrainer':
+          await startClassTrainerBattle(effect.battle);
+          return;
         case 'battle.act':
           actBattle(effect.action);
           return;
@@ -1985,6 +2204,9 @@ export function createAppController(
           failBattle();
           return;
         case 'battle.startRival':
+          failBattle();
+          return;
+        case 'battle.startClassTrainer':
           failBattle();
           return;
         case 'battle.act':

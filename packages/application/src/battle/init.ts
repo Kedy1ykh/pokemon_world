@@ -15,7 +15,9 @@ import {
   type PokemonGender,
   type RivalBattleRecord,
   type SaveSnapshot,
+  type TrainerRosterRecord,
   resolveRivalBattleRoster,
+  resolveOrdinaryTrainerRoster,
 } from '@pokeworld/core';
 
 /** Facts the application knows about the wild target that the engine cannot read. */
@@ -294,6 +296,80 @@ export function buildRivalBattleInit(
       activeIndex: 0,
     },
     ai: { tier: rival.ai.tier },
+  };
+}
+
+export interface BuildClassTrainerBattleInitOptions {
+  readonly battleId: string;
+  readonly save: SaveSnapshot;
+  readonly trainerName: string;
+  readonly roster: TrainerRosterRecord;
+  readonly level: number;
+  readonly aiTier: 'trainer' | 'boss';
+  readonly game: GameContent;
+  readonly content: BattleContent;
+  /** Device battle style; Shift is the accepted default. */
+  readonly style?: BattleStyle;
+}
+
+/**
+ * Start one ordinary class-roster trainer battle. The roster resolves through
+ * the same ordinary-trainer rules as placed trainers (derived moves, ability,
+ * nature, and authored held items), and the engine owns every standard trainer
+ * rule. The first consumer is the itemless T1 rematch mini-boss.
+ */
+export function buildClassTrainerBattleInit(
+  options: BuildClassTrainerBattleInitOptions,
+): BattleInit | null {
+  const { battleId, save, trainerName, roster, level, game, content } = options;
+  if (trainerName.trim() === '') {
+    throw new Error('A class trainer battle needs a non-empty trainer name.');
+  }
+  const player = playerCombatants(save);
+  const activeIndex = activeLeadIndex(save.party.instances);
+  if (activeIndex < 0) return null;
+
+  const seed = spawnSeed(`${battleId}|${roster.id}`);
+  const members = resolveOrdinaryTrainerRoster(roster, level, game.progression);
+  const party = members.map((member, index) => {
+    if (game.progression.forms[member.formKey] === undefined) {
+      throw new Error(`Unknown trainer form "${member.formKey}".`);
+    }
+    const moves = member.moves.map((moveId) => {
+      const move = content.moves[moveId];
+      if (move === undefined) {
+        throw new Error(`Unknown trainer move "${moveId}".`);
+      }
+      return { moveId, pp: move.pp };
+    });
+    return {
+      instanceId: `class-${battleId}-${index + 1}`,
+      speciesId: member.speciesId,
+      formKey: member.formKey,
+      level: member.level,
+      abilityId: member.abilityId,
+      natureId: member.natureId,
+      gender: pickGender(
+        content,
+        member.speciesId,
+        spawnSeed(`${seed}|${index}`),
+      ),
+      moves,
+      heldItemId: member.heldItemId ?? null,
+    };
+  });
+  return {
+    battleId,
+    kind: 'trainer',
+    style: options.style ?? 'shift',
+    player: { party: player, activeIndex },
+    opponent: {
+      trainerName,
+      trainerKind: 'regular',
+      party,
+      activeIndex: 0,
+    },
+    ai: { tier: options.aiTier },
   };
 }
 
