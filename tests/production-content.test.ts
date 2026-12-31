@@ -839,10 +839,14 @@ describe('production bundle and loader', () => {
     expectBoot('glasshouse-exhibits', 'rhyhorn', false);
 
     expect(Object.keys(familyRecords('discoveries'))).toEqual([
+      'mirewood-drowned-logbook',
       'old-barrow-press-hollow',
     ]);
     expect(Object.keys(familyRecords('quests'))).toEqual([
       'mythical.diancie',
+      'side.counting-posts',
+      'side.lock-keepers-float',
+      'side.net-house',
       'side.orchard-second-harvest',
       'side.press-stones-hollow',
       'side.siding-signal',

@@ -2,47 +2,37 @@
   "id": "sedge-talk-script",
   "variants": [
     {
-      "id": "world",
-      "condition": {
-        "flag": "world.swim-dive.complete"
-      },
-      "statements": [
-        {
-          "kind": "line",
-          "speakerId": "sedge",
-          "text": "The sluice runs quiet now, and the delta reads its levels true."
-        },
-        {
-          "kind": "line",
-          "speakerId": "sedge",
-          "text": "Fenwick keeps his gates well. The water keeps no secrets from a patient warden."
-        }
-      ]
-    },
-    {
       "id": "request",
       "condition": {
-        "all": [
+        "any": [
           {
-            "flag": "world.swim-dive.flood-wood"
+            "all": [
+              { "flag": "world.mirewood.lock-keepers-float-heard" },
+              { "not": { "flag": "side.lock-keepers-float.depth-gauge-reads" } }
+            ]
           },
           {
-            "not": {
-              "flag": "world.swim-dive.complete"
-            }
+            "all": [
+              { "flag": "world.mirewood.net-house-heard" },
+              { "not": { "flag": "side.net-house.boardwalk-shortcut-open" } }
+            ]
           }
         ]
       },
+      "budgetFor": [
+        { "questId": "side.lock-keepers-float" },
+        { "questId": "side.net-house" }
+      ],
       "statements": [
         {
           "kind": "line",
           "speakerId": "sedge",
-          "text": "Fenwick has been watching that intake all season."
+          "text": "Fenwick's depth-gauge floats broke loose in the delta reeds — three bright floats, all told."
         },
         {
           "kind": "line",
           "speakerId": "sedge",
-          "text": "Turn the lock crank when the wood is clear, and he will hand you the swim/dive kit."
+          "text": "The old net-house hoist is seized, and an angler named Minter has taken it over. Fenwick knows that hoist; ask him if you get stuck."
         }
       ]
     },
@@ -50,26 +40,38 @@
       "id": "mystery",
       "condition": {
         "all": [
-          {
-            "flag": "world.mirewood.drowned-bell-route-read"
-          },
-          {
-            "not": {
-              "flag": "world.swim-dive.flood-wood"
-            }
-          }
+          { "flag": "world.mirewood.tide-tallies-read" },
+          { "not": { "flag": "side.counting-posts.counting-post-restored" } }
         ]
       },
+      "budgetFor": [{ "questId": "side.counting-posts" }],
       "statements": [
         {
           "kind": "line",
           "speakerId": "sedge",
-          "text": "You found the old bell's stone at the shrine? The delta remembers what the water takes."
-        },
+          "text": "You found the fresh notch in the stilt-post tallies? Then you know where the counting posts keep their oldest record."
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "condition": {
+        "any": [
+          { "flag": "side.lock-keepers-float.depth-gauge-reads" },
+          { "flag": "side.counting-posts.counting-post-restored" },
+          { "flag": "side.net-house.boardwalk-shortcut-open" }
+        ]
+      },
+      "budgetFor": [
+        { "questId": "side.lock-keepers-float" },
+        { "questId": "side.counting-posts" },
+        { "questId": "side.net-house" }
+      ],
+      "statements": [
         {
           "kind": "line",
           "speakerId": "sedge",
-          "text": "Mind the posts when the mist is thick. They count more than the tides do."
+          "text": "The gauge reads true, the counting post stands restored, and the net-house hoist runs clean again. The delta is itself today."
         }
       ]
     },

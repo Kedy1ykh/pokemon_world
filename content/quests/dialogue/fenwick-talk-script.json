@@ -4,18 +4,25 @@
     {
       "id": "changed",
       "condition": {
-        "flag": "world.swim-dive.complete"
+        "any": [
+          { "flag": "side.lock-keepers-float.depth-gauge-reads" },
+          { "flag": "side.net-house.boardwalk-shortcut-open" }
+        ]
       },
+      "budgetFor": [
+        { "questId": "side.lock-keepers-float" },
+        { "questId": "side.net-house" }
+      ],
       "statements": [
         {
           "kind": "line",
           "speakerId": "fenwick",
-          "text": "The lock runs clean and the kit is yours to keep."
+          "text": "You've a keeper's eye for the water. The delta runs true because of it."
         },
         {
           "kind": "line",
           "speakerId": "fenwick",
-          "text": "No gate opens in vain while you carry it."
+          "text": "No gate opens in vain while you carry that care."
         }
       ]
     },

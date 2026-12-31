@@ -4753,11 +4753,6 @@
               "name": "facing",
               "type": "string",
               "value": "down"
-            },
-            {
-              "name": "interactionId",
-              "type": "string",
-              "value": "fenwick-talk"
             }
           ],
           "rotation": 0,
@@ -8036,6 +8031,601 @@
           "width": 16,
           "x": 32,
           "y": 384
+        },
+        {
+          "height": 16,
+          "id": 118,
+          "name": "gauge-float-1",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:mirewood-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Gauge float"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "gauge-float-1"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.mirewood.gauge-float.1"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 560,
+          "y": 144
+        },
+        {
+          "height": 16,
+          "id": 119,
+          "name": "gauge-float-2",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:mirewood-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Gauge float"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "gauge-float-2"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.mirewood.gauge-float.2"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 608,
+          "y": 176
+        },
+        {
+          "height": 16,
+          "id": 120,
+          "name": "gauge-float-3",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:mirewood-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Gauge float"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "gauge-float-3"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.mirewood.gauge-float.3"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 512,
+          "y": 192
+        },
+        {
+          "height": 16,
+          "id": 121,
+          "name": "depth-gauge",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:mirewood-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Depth-gauge"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "side.lock-keepers-float.depth-gauge-reads"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 464,
+          "y": 288
+        },
+        {
+          "height": 16,
+          "id": 122,
+          "name": "depth-gauge-restored",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:mirewood-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Restored depth-gauge"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "well"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "side.lock-keepers-float.depth-gauge-reads"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 464,
+          "y": 288
+        },
+        {
+          "height": 16,
+          "id": 123,
+          "name": "counting-post-tallies",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:mirewood-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Tide-tally post"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "counting-posts-tallies"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "side.counting-posts.counting-post-restored"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 32,
+          "y": 32
+        },
+        {
+          "height": 16,
+          "id": 124,
+          "name": "counting-post-restored",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:mirewood-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Restored counting post"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "side.counting-posts.counting-post-restored"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 32,
+          "y": 32
+        },
+        {
+          "height": 16,
+          "id": 125,
+          "name": "counting-post-niche",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:mirewood-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Tally-niche"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "crate"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "counting-post-niche"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 480,
+          "y": 336
+        },
+        {
+          "height": 16,
+          "id": 126,
+          "name": "counting-post-logbook",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:mirewood-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Drowned logbook"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "basket"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.mirewood.logbook-recovered"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 464,
+          "y": 352
+        },
+        {
+          "height": 16,
+          "id": 127,
+          "name": "net-house-hoist",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:mirewood-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Seized net-hoist winch"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "crate"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "net-house-hoist"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.net-house.winch-freed"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 64,
+          "y": 112
+        },
+        {
+          "height": 16,
+          "id": 128,
+          "name": "net-house-hoist-working",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:mirewood-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Working net-house hoist"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "barrel"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "side.net-house.hoist-works"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 64,
+          "y": 112
+        },
+        {
+          "height": 16,
+          "id": 129,
+          "name": "net-house-rack",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:mirewood-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Net rack"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "fence-post"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "net-house-rack"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.net-house.rack-reset"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 128,
+          "y": 112
+        },
+        {
+          "height": 16,
+          "id": 130,
+          "name": "net-house-rack-set",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:mirewood-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Reset net rack"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "fence-post"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "world.net-house.rack-reset"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 128,
+          "y": 112
+        },
+        {
+          "height": 16,
+          "id": 131,
+          "name": "net-house-boardwalk-shortcut",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:mirewood-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Boardwalk shortcut"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "trail-marker"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "side.net-house.boardwalk-shortcut-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 496,
+          "y": 352
+        },
+        {
+          "height": 16,
+          "id": 132,
+          "name": "minter",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "sprite:npc-set"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Minter"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "minter-net-house"
+            }
+          ],
+          "rotation": 0,
+          "type": "npc",
+          "visible": true,
+          "width": 16,
+          "x": 112,
+          "y": 96
         }
       ],
       "opacity": 1,

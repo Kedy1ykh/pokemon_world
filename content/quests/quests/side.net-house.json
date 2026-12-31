@@ -1,0 +1,77 @@
+{
+  "id": "side.net-house",
+  "kind": "side",
+  "shape": "site-trial",
+  "zoneId": "mirewood",
+  "title": "The Net-House",
+  "journal": {
+    "lead": "Sedge says the old net-house hoist is jammed and an angler named Minter has taken over the Stilt Hamlet's net-house."
+  },
+  "leads": [
+    {
+      "id": "sedge-net-house-site-trial",
+      "kind": "social",
+      "source": { "interactionId": "sedge-talk" }
+    }
+  ],
+  "miniBoss": {
+    "castId": "minter",
+    "trainerClassId": "angler",
+    "roster": { "tier": "T1", "variant": "rematch" },
+    "level": 14,
+    "aiTier": "boss"
+  },
+  "beats": [
+    {
+      "id": "clear-net-hoist",
+      "title": "Clear the net-hoist",
+      "goal": "Free the seized winch and reset the net rack in the old net-house.",
+      "objectives": [
+        {
+          "id": "clear-net-hoist",
+          "text": "Free the net-house hoist",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.net-house.winch-freed",
+                "world.net-house.rack-reset"
+              ],
+              "n": 2
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.net-house.winch-freed",
+              "world.net-house.rack-reset"
+            ],
+            "target": 2
+          },
+          "assistHint": "The old net-house stands on the west side of the Stilt Hamlet."
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.net-house.hoist-cleared" }
+      ]
+    },
+    {
+      "id": "settle-net-house",
+      "title": "Settle the net-house",
+      "goal": "Face Minter, the angler who has taken over the net-house, in an optional mini-boss battle.",
+      "objectives": [
+        {
+          "id": "settle-net-house",
+          "text": "Settle the net-house with Minter",
+          "doneWhen": { "flag": "world.miniboss.minter.won" },
+          "assistHint": "Minter keeps watch in the old net-house."
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.net-house.hoist-works" },
+        { "setFlag": "side.net-house.boardwalk-shortcut-open" }
+      ]
+    }
+  ],
+  "rewards": [
+    { "grantItem": { "itemId": "expert-belt", "quantity": 1 } }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fenwick-net-house-script",
+  "variants": [
+    {
+      "id": "hoist-note",
+      "budgetFor": [{ "questId": "side.net-house" }],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "fenwick",
+          "text": "That net-house hoist is old and proud. Free the winch and square the rack, and it will lift without complaint."
+        }
+      ]
+    }
+  ]
+}

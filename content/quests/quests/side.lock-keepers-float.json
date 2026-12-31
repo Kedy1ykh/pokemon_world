@@ -1,0 +1,72 @@
+{
+  "id": "side.lock-keepers-float",
+  "kind": "side",
+  "shape": "request",
+  "zoneId": "mirewood",
+  "title": "The Lock-Keeper's Float",
+  "journal": {
+    "lead": "Sedge says Fenwick's depth-gauge floats broke loose in the delta reeds — three bright floats scattered between the Stilt Hamlet's boardwalk and the delta causeway."
+  },
+  "leads": [
+    {
+      "id": "sedge-lock-keepers-float",
+      "kind": "social",
+      "source": { "interactionId": "sedge-talk" }
+    }
+  ],
+  "beats": [
+    {
+      "id": "recover-floats",
+      "title": "Recover the floats",
+      "goal": "Find the three bright gauge floats scattered in the delta reeds around the Stilt Hamlet.",
+      "objectives": [
+        {
+          "id": "recover-floats",
+          "text": "Recover the gauge floats",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.mirewood.gauge-float.1",
+                "world.mirewood.gauge-float.2",
+                "world.mirewood.gauge-float.3"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.mirewood.gauge-float.1",
+              "world.mirewood.gauge-float.2",
+              "world.mirewood.gauge-float.3"
+            ],
+            "target": 3
+          },
+          "assistHint": "Check the reeds and the delta causeway east of the Stilt Hamlet."
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.lock-keepers-float.floats-recovered" }
+      ]
+    },
+    {
+      "id": "refit-gauge",
+      "title": "Refit the gauge",
+      "goal": "Return the three floats to Fenwick and fit them so the depth-gauge reads again.",
+      "objectives": [
+        {
+          "id": "refit-gauge",
+          "text": "Return the floats to Fenwick",
+          "doneWhen": { "flag": "world.mirewood.depth-gauge-restored" },
+          "assistHint": "Fenwick keeps the depth-gauge beside the Stilt Hamlet boardwalk."
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.lock-keepers-float.depth-gauge-reads" }
+      ]
+    }
+  ],
+  "rewards": [
+    { "grantMoney": 1000 },
+    { "grantItem": { "itemId": "mystic-water", "quantity": 1 } }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "mirewood-drowned-logbook",
+  "title": "The Drowned Delta Logbook",
+  "prose": "The tally-niche under the boardwalk has kept the delta's oldest record dry through a dozen floods. Its pages are swollen but legible: a lock-keeper's count of the tides, notch by notch, season by season, each mark tied to the day the sluice gates last opened. The last entry breaks off mid-count with a note to restore the counting post before the water takes the tallies again.",
+  "site": {
+    "zoneId": "mirewood",
+    "subAreaId": "stilt-hamlet"
+  }
+}

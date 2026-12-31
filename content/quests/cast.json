@@ -130,6 +130,13 @@
       "kind": "one-off",
       "overworldSpriteRow": 7,
       "scriptId": "stilt-healer-script"
+    },
+    {
+      "id": "minter",
+      "name": "Minter",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "minter-net-house-script"
     }
   ]
 }

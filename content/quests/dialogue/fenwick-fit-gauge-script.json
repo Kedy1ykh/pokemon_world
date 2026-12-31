@@ -1,0 +1,21 @@
+{
+  "id": "fenwick-fit-gauge-script",
+  "variants": [
+    {
+      "id": "fit-gauge",
+      "budgetFor": [{ "questId": "side.lock-keepers-float" }],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "fenwick",
+          "text": "There they are — all three, and not a crack between them."
+        },
+        {
+          "kind": "line",
+          "speakerId": "fenwick",
+          "text": "Seat them in the gauge and it will read the delta's levels true again."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "side.counting-posts",
+  "kind": "side",
+  "shape": "mystery",
+  "zoneId": "mirewood",
+  "title": "The Counting Posts",
+  "journal": {
+    "lead": "Carved tide-tallies run up the Stilt Hamlet's stilt posts — and one fresh notch points somewhere under the boardwalk."
+  },
+  "leads": [
+    {
+      "id": "stilt-post-tallies-environmental",
+      "kind": "environmental",
+      "source": { "interactionId": "counting-posts-tallies" }
+    }
+  ],
+  "beats": [
+    {
+      "id": "read-tallies",
+      "title": "Read the tide-tallies",
+      "goal": "Read the carvings on the stilt posts and find the one fresh notch.",
+      "objectives": [
+        {
+          "id": "read-tallies",
+          "text": "Read the stilt-post tallies",
+          "doneWhen": { "flag": "world.mirewood.tide-tallies-read" },
+          "assistHint": "The stilt posts stand around the Stilt Hamlet square."
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.counting-posts.clue-found" }
+      ]
+    },
+    {
+      "id": "find-niche",
+      "title": "Find the tally-niche",
+      "goal": "Follow the fresh notch to the tally-niche under the boardwalk, open it, and recover the drowned logbook.",
+      "objectives": [
+        {
+          "id": "find-niche",
+          "text": "Find the tally-niche",
+          "doneWhen": {
+            "all": [
+              { "flag": "side.counting-posts.clue-found" },
+              { "flag": "world.mirewood.tally-niche-opened" }
+            ]
+          },
+          "assistHint": "The fresh notch points under the boardwalk east of the square."
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.counting-posts.logbook-recovered" },
+        { "setFlag": "side.counting-posts.counting-post-restored" }
+      ]
+    }
+  ],
+  "rewards": [
+    { "recordDiscovery": "mirewood-drowned-logbook" },
+    { "grantItem": { "itemId": "great-ball", "quantity": 1 } }
+  ]
+}

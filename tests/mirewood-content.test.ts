@@ -523,7 +523,9 @@ describe('Mirewood Basin field content', () => {
     expect(await session.listRecordIds('trainer-classes')).toHaveLength(12);
     expect(await session.listRivalBattles()).toHaveLength(1);
     // The field ticket authors no quest: every Mirewood interaction it adds
-    // is a service, waypoint, route-stone, or field-task interaction.
+    // is a service, waypoint, route-stone, or field-task interaction. The
+    // story ticket (#170) re-keys Sedge and Fenwick separately, so those two
+    // dialogue interactions are asserted by the story tests.
     const interactions = await Promise.all(
       [
         'stilt-hamlet-waypoint',
@@ -536,8 +538,6 @@ describe('Mirewood Basin field content', () => {
         'stilt-hamlet-shop',
         'swim-dive-flood-wood',
         'swim-dive-lock-crank',
-        'sedge-talk',
-        'fenwick-talk',
       ].map((id) =>
         session.getRecord(QUEST_FAMILY_IDS.interactions, id, interactionSchema),
       ),

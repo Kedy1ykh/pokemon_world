@@ -1,0 +1,20 @@
+{
+  "id": "counting-post-niche",
+  "target": {
+    "kind": "object",
+    "objectId": "counting-post-niche",
+    "site": { "zoneId": "mirewood", "subAreaId": "stilt-hamlet" }
+  },
+  "event": "interact",
+  "condition": {
+    "all": [
+      { "flag": "world.mirewood.tide-tallies-read" },
+      { "not": { "flag": "world.mirewood.tally-niche-opened" } }
+    ]
+  },
+  "scriptId": "counting-post-niche-script",
+  "effects": [
+    { "setFlag": "world.mirewood.tally-niche-opened" },
+    { "setFlag": "world.mirewood.logbook-recovered" }
+  ]
+}
