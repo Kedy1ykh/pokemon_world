@@ -1,0 +1,14 @@
+{
+  "id": "old-press-wedge-script",
+  "variants": [
+    {
+      "budgetFor": [{ "questId": "side.press-stones-hollow" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A wedge of dark olive-wood is lodged in the terrace-wall niche. It matches the hollow in the press-stone."
+        }
+      ]
+    }
+  ]
+}

@@ -8970,6 +8970,229 @@
      "width": 16,
      "x": 368,
      "y": 576
+    },
+    {
+     "height": 16,
+     "id": 98,
+     "name": "rail-siding-signal-box",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Rail-siding signal-box"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "rail-siding-signal-box-examine"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "crate"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 176,
+     "y": 528
+    },
+    {
+     "height": 16,
+     "id": 99,
+     "name": "rail-siding-semaphore-lever",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Semaphore lever"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "siding-semaphore-lever"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "trail-marker"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 208,
+     "y": 544
+    },
+    {
+     "height": 16,
+     "id": 100,
+     "name": "rail-siding-signal-crank",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Signal crank"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "siding-signal-crank"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "barrel"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 240,
+     "y": 544
+    },
+    {
+     "height": 16,
+     "id": 101,
+     "name": "rail-siding-signal-lamp",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Siding signal lamp"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "side.siding-signal.signal-lamp-lit"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "lantern"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 272,
+     "y": 528
+    },
+    {
+     "height": 16,
+     "id": 102,
+     "name": "rail-siding-lineside-walk",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Lineside walk"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "side.siding-signal.lineside-walk-open"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "trail-marker"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 32,
+     "x": 352,
+     "y": 608
+    },
+    {
+     "height": 16,
+     "id": 103,
+     "name": "dabney",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "sprite:npc-set"
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Dabney"
+      },
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "down"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "dabney-siding"
+      }
+     ],
+     "rotation": 0,
+     "type": "npc",
+     "visible": true,
+     "width": 16,
+     "x": 304,
+     "y": 576
     }
    ],
    "opacity": 1,
@@ -8980,7 +9203,7 @@
   }
  ],
  "nextlayerid": 5,
- "nextobjectid": 98,
+ "nextobjectid": 104,
  "orientation": "orthogonal",
  "properties": [
   {

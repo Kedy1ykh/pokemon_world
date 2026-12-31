@@ -105,8 +105,8 @@ describe('M3 content-complete gate', () => {
         lairs: 3,
         seamLayers: 0,
         waypoints: 4,
-        quests: { legendaryMythical: 1, side: 1, main: 0, mainBeats: 0, miniBosses: 0 },
-        cast: { supporting: 2, supportingStates: 2, battle: 1 },
+        quests: { legendaryMythical: 1, side: 3, main: 0, mainBeats: 0, miniBosses: 1 },
+        cast: { supporting: 2, supportingStates: 6, battle: 1 },
         trainers: { rosterRows: 288 },
         assets: { forms: 86, starters: 27 },
       },
@@ -133,7 +133,7 @@ describe('M3 content-complete gate', () => {
       scope: 'm3-corpus',
       ok: false,
     });
-    expect(report.gaps.length).toBe(38);
+    expect(report.gaps.length).toBe(36);
   });
 
   it('rejects every pair of gate modes', () => {

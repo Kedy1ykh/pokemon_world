@@ -17,6 +17,9 @@
   "scriptId": "old-barrow-press-script",
   "effects": [
     {
+      "discoverQuest": "side.press-stones-hollow"
+    },
+    {
       "setFlag": "world.old-barrow-press-examined"
     }
   ]

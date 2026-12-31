@@ -28,7 +28,8 @@
       "name": "Orris",
       "kind": "supporting",
       "supportingRole": "zone-local",
-      "overworldSpriteRow": 3
+      "overworldSpriteRow": 3,
+      "scriptId": "orris-talk-script"
     },
     {
       "id": "marlow",
@@ -57,6 +58,13 @@
       "kind": "one-off",
       "overworldSpriteRow": 7,
       "scriptId": "starter-town-healing-script"
+    },
+    {
+      "id": "dabney",
+      "name": "Dabney",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "dabney-siding-script"
     },
     {
       "id": "player",

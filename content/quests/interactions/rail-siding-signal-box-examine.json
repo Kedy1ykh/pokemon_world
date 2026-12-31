@@ -1,0 +1,10 @@
+{
+  "id": "rail-siding-signal-box-examine",
+  "target": {
+    "kind": "object",
+    "objectId": "rail-siding-signal-box",
+    "site": { "zoneId": "hearthplain", "subAreaId": "millrace-run" }
+  },
+  "event": "interact",
+  "scriptId": "rail-siding-signal-box-script"
+}

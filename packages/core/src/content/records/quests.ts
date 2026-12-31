@@ -578,6 +578,13 @@ export const PRODUCTION_QUEST_HANDLER_REGISTRY: readonly QuestHandlerDeclaration
     allowedEffectKinds: [],
   },
   {
+    id: 'world.mini-boss',
+    scope: 'world',
+    milestone: 'M3',
+    allowedFlagWrites: [],
+    allowedEffectKinds: [],
+  },
+  {
     id: 'mythical.diancie.carbink-dance',
     scope: 'mythical.diancie',
     milestone: 'M1',

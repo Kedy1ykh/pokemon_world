@@ -32,6 +32,7 @@ export async function loadSaveContentFacts(
     limits,
     starterPool,
     questIds,
+    discoveryIds,
     flagIds,
     worldIndexIds,
   ] = await Promise.all([
@@ -42,6 +43,9 @@ export async function loadSaveContentFacts(
     session.listLimits(),
     session.selectStarters(),
     Promise.resolve([...session.listRecordIds(QUEST_FAMILY_IDS.quests)].sort()),
+    Promise.resolve(
+      [...session.listRecordIds(QUEST_FAMILY_IDS.discoveries)].sort(),
+    ),
     Promise.resolve([...session.listRecordIds(QUEST_FAMILY_IDS.flags)].sort()),
     Promise.resolve([...session.listRecordIds(WORLD_INDEX_FAMILY_ID)].sort()),
   ]);
@@ -159,6 +163,7 @@ export async function loadSaveContentFacts(
     itemLimits,
     starterPoolSpeciesIds: starterPool.map((entry) => entry.id),
     quests,
+    discoveryIds,
     flags,
   };
 }
