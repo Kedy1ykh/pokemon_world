@@ -1,0 +1,14 @@
+{
+  "id": "stilt-shopkeeper-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "stilt-shopkeeper",
+          "text": "The T1 shelves are stocked with Pok\u00e9 Balls, Potions, and the usual travel goods."
+        }
+      ]
+    }
+  ]
+}

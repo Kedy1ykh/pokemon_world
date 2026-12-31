@@ -22,7 +22,9 @@ import {
 } from '@pokeworld/application';
 import {
   MAP_DIRECTION_OFFSETS,
+  QUEST_FAMILY_IDS,
   calculateInstanceStats,
+  interactionSchema,
   isTileBlocked,
   objectTileBounds,
   ownedItemCount,
@@ -363,9 +365,11 @@ describe('visible Hearthplain spawn content', () => {
     for (const entry of entries) entryById[entry.id] = entry;
     const appearanceById: Record<string, ZoneAppearanceRecord> = {};
     for (const appearance of appearances) appearanceById[appearance.id] = appearance;
-    const maps = await Promise.all(
-      [...session.listMapIds()].sort().map((id) => session.getMap(id)),
-    );
+    const maps = (
+      await Promise.all(
+        [...session.listMapIds()].sort().map((id) => session.getMap(id)),
+      )
+    ).filter((map) => map.zoneId === 'hearthplain');
     const wildNodes = maps.flatMap((map) =>
       map.spawns
         .filter((spawn) => spawn.role === 'wild')
@@ -780,6 +784,252 @@ describe('field services through the real content', () => {
     expect(validateSaveSnapshot(state.save!, facts)).toEqual([]);
     reloaded.controller.dispose();
   });
+
+  it('completes the Glide task at the Canopy Sail and persists the permanent field ability', async () => {
+    const { controller, memory } = createHarness();
+    await controller.ready;
+    await startIn(controller, {
+      zoneId: 'glimmerwood',
+      subAreaId: 'hollowheart',
+      anchorId: 'hollowheart-start',
+    });
+    const flags = (): readonly string[] =>
+      controller.store.getState().save?.flags ?? [];
+    const bagBefore = controller.currentSnapshot()!.bag;
+    const controlsBefore = controller.store.getState().deviceSettings.controls;
+
+    await triggerEnter(controller, 'canopy-sail-lines');
+    expect(controller.store.getState().tutorialTriggers).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          moment: 'field-ability',
+          fieldTaskStage: 'site',
+          fieldTaskId: 'glide',
+          fieldTaskStepId: 'sail-lines',
+        }),
+      ]),
+    );
+    await advanceDialogue(controller);
+    expect(flags()).toContain('world.glide.sail-lines');
+    expect(flags()).not.toContain('world.glide.haul');
+
+    await triggerEnter(controller, 'canopy-sail');
+    await advanceDialogue(controller);
+    expect(flags()).toContain('world.glide.haul');
+    expect(flags()).not.toContain('world.glide.complete');
+
+    await triggerEnter(controller, 'canopy-sail-updraft');
+    await advanceDialogue(controller);
+    expect(flags()).toContain('world.glide.complete');
+    const done = controller.store.getState();
+    expect(done.save?.world.fieldAbilities).toContain('glide');
+    // Glide consumes no item and adds no new input binding.
+    expect(controller.currentSnapshot()!.bag).toEqual(bagBefore);
+    expect(done.deviceSettings.controls).toEqual(controlsBefore);
+    // The Glide task does not discover any Glimmerwood waypoint or lair.
+    expect(done.save?.world.discoveredWaypoints).not.toContain(
+      'root-caves-waypoint',
+    );
+    expect(done.save?.world.discoveredWaypoints).not.toContain(
+      'haunted-grove-waypoint',
+    );
+    await controller.flushAutosave();
+    const stored = newestStored(memory);
+    expect(stored.world.fieldAbilities).toContain('glide');
+    expect(stored.flags).toEqual(
+      expect.arrayContaining([
+        'world.glide.sail-lines',
+        'world.glide.haul',
+        'world.glide.complete',
+      ]),
+    );
+    expect(validateSaveSnapshot(stored, facts)).toEqual([]);
+    controller.dispose();
+
+    const reloaded = createHarness(memory);
+    await reloaded.controller.ready;
+    reloaded.controller.dispatch({ type: 'slot.continue', slotId: 'slot-1' });
+    await until(() => {
+      const state = reloaded.controller.store.getState();
+      return state.phase === 'overworld' && state.world !== null && !state.busy;
+    });
+    const state = reloaded.controller.store.getState();
+    expect(state.save?.world.fieldAbilities).toContain('glide');
+    expect(state.world?.mapId).toBe('hollowheart');
+    expect(validateSaveSnapshot(state.save!, facts)).toEqual([]);
+    reloaded.controller.dispose();
+  });
+  it('completes the climb task through enter interactions and persists the permanent field ability', async () => {
+    const { controller, memory } = createHarness();
+    await controller.ready;
+    await startIn(controller, {
+      zoneId: 'hearthplain',
+      subAreaId: 'quarry-stair',
+      anchorId: 'quarry-stair-start',
+    });
+    const flags = (): readonly string[] =>
+      controller.store.getState().save?.flags ?? [];
+    const bagBefore = controller.currentSnapshot()!.bag;
+    const partyBefore = controller.currentSnapshot()!.party;
+    await triggerEnter(controller, 'peg-tool-crib');
+    expect(controller.store.getState().tutorialTriggers).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          moment: 'field-ability',
+          fieldTaskStage: 'site',
+          fieldTaskId: 'climb',
+          fieldTaskStepId: 'peg-tool-crib',
+        }),
+      ]),
+    );
+    await advanceDialogue(controller);
+    expect(flags()).toContain('world.climb.peg-tool-crib');
+    expect(controller.store.getState().save?.world.fieldAbilities).not.toContain(
+      'climb',
+    );
+    await controller.flushAutosave();
+    expect(newestStored(memory).flags).toContain('world.climb.peg-tool-crib');
+
+    await triggerEnter(controller, 'handhold-refit');
+    await advanceDialogue(controller);
+    expect(flags()).toContain('world.climb.refit');
+    expect(controller.store.getState().save?.world.fieldAbilities).not.toContain(
+      'climb',
+    );
+    await triggerEnter(controller, 'switchback-climb');
+    await advanceDialogue(controller);
+    expect(flags()).toContain('world.climb.complete');
+    expect(controller.store.getState().save?.world.fieldAbilities).toContain(
+      'climb',
+    );
+    expect(controller.store.getState().tutorialTriggers).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          moment: 'field-ability',
+          fieldTaskStage: 'earned',
+          fieldTaskId: 'climb',
+          fieldTaskStepId: 'switchback-climb',
+        }),
+      ]),
+    );
+    // The task grants the permanent ability without spending an item or
+    // changing the party; only the climb task grants climb.
+    const after = controller.currentSnapshot()!;
+    expect(after.bag).toEqual(bagBefore);
+    expect(after.party).toEqual(partyBefore);
+    const climb = services.fieldTasks['climb'];
+    expect(climb?.steps.map((step) => step.id)).toEqual([
+      'peg-tool-crib',
+      'handhold-refit',
+      'switchback-climb',
+    ]);
+    expect(
+      Object.values(services.fieldTasks)
+        .filter((task) =>
+          task.steps.some((step) => step.grantsFieldAbility === 'climb'),
+        )
+        .map((task) => task.id),
+    ).toEqual(['climb']);
+
+    await controller.flushAutosave();
+    const stored = newestStored(memory);
+    expect(stored.world.fieldAbilities).toContain('climb');
+    expect(stored.flags).toEqual(
+      expect.arrayContaining([
+        'world.climb.peg-tool-crib',
+        'world.climb.refit',
+        'world.climb.complete',
+      ]),
+    );
+    controller.dispose();
+
+    const reloaded = createHarness(memory);
+    await reloaded.controller.ready;
+    reloaded.controller.dispatch({ type: 'slot.continue', slotId: 'slot-1' });
+    await until(() => {
+      const state = reloaded.controller.store.getState();
+      return state.phase === 'overworld' && state.world !== null && !state.busy;
+    });
+    const state = reloaded.controller.store.getState();
+    expect(state.save?.world.fieldAbilities).toContain('climb');
+    expect(state.save?.flags).toEqual(
+      expect.arrayContaining([
+        'world.climb.peg-tool-crib',
+        'world.climb.refit',
+        'world.climb.complete',
+      ]),
+    );
+    expect(state.world?.mapId).toBe('quarry-stair');
+    expect(validateSaveSnapshot(state.save!, facts)).toEqual([]);
+    reloaded.controller.dispose();
+  });
+
+  it('preserves the Old Barrow and Millrace Cave lair sites, waypoints, and ungated field access', async () => {
+    const expectations = [
+      {
+        mapId: 'old-barrow',
+        lairId: 'old-barrow-lair',
+        waypointId: 'old-barrow-waypoint',
+      },
+      {
+        mapId: 'millrace-run',
+        lairId: 'millrace-cave-lair',
+        waypointId: 'millrace-cave-waypoint',
+      },
+    ] as const;
+    for (const { mapId, lairId, waypointId } of expectations) {
+      const map = await world.loadMap(mapId);
+      expect(map.objects).toContainEqual(
+        expect.objectContaining({ kind: 'site', id: lairId, siteKind: 'lair' }),
+      );
+      expect(map.objects).toContainEqual(
+        expect.objectContaining({
+          kind: 'site',
+          id: waypointId,
+          siteKind: 'waypoint',
+          interactionId: waypointId,
+        }),
+      );
+      expect(world.worldIndexByMapId[mapId]?.sites).toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({
+            id: lairId,
+            siteKind: 'lair',
+            category: 'lair',
+          }),
+          expect.objectContaining({
+            id: waypointId,
+            siteKind: 'waypoint',
+            category: 'waypoint',
+          }),
+        ]),
+      );
+    }
+    const interactionIds = session.listRecordIds(QUEST_FAMILY_IDS.interactions);
+    const interactions = await Promise.all(
+      interactionIds.map((id) =>
+        session.getRecord(QUEST_FAMILY_IDS.interactions, id, interactionSchema),
+      ),
+    );
+    for (const { lairId, waypointId } of expectations) {
+      const waypoint = interactions.find(
+        (interaction) => interaction.id === waypointId,
+      );
+      expect(waypoint?.condition).toBeUndefined();
+      expect(waypoint?.effects).toEqual([{ discoverWaypoint: waypointId }]);
+      // No interaction gates a Hearthplain secondary lair behind a field
+      // ability; the wave-3 confrontation interiors remain the only gates.
+      expect(
+        interactions.filter(
+          (interaction) =>
+            interaction.target.kind === 'object' &&
+            interaction.target.objectId === lairId &&
+            interaction.condition !== undefined &&
+            JSON.stringify(interaction.condition).includes('fieldAbility'),
+        ),
+      ).toEqual([]);
+    }
+  });
 });
 
 describe('world catalog presentation content', () => {
@@ -833,6 +1083,17 @@ describe('world catalog presentation content', () => {
     expect(withArt.art?.environmentUrls['sprite:player']).toBeUndefined();
     expect(menu.itemIconUrl).toBe('art/t0/ui/item-icons.png');
     expect(menu.itemIconCells['potion']).toBe(0);
+    expect(menu.itemIconUrls['potion']).toBe('art/pokeapi/items/potion.png');
+    expect(menu.itemIconUrls['poke-ball']).toBe(
+      'art/t0/ui/ball-poke-ball.png',
+    );
+    expect(menu.itemIconUrls['tm-acid-spray']).toBe(
+      'art/t0/ui/item-icon-tm-acid-spray.png',
+    );
+    expect(menu.itemIconUrls['ability-capsule']).toBe(
+      'art/pokeapi/items/ability-capsule.png',
+    );
+    expect(Object.keys(menu.itemIconUrls)).toHaveLength(600);
     expect(menu.fontUrl).toBe('fonts/silkscreen/silkscreen-regular.ttf');
     expect(menu.skin.panelUrl).toBe('art/t0/ui/panel.png');
     expect(menu.skin.buttonUrl).toBe('art/t0/ui/button.png');
@@ -842,5 +1103,264 @@ describe('world catalog presentation content', () => {
     expect(
       town.objects.find((object) => object.id === 'archive-building'),
     ).toMatchObject({ kind: 'prop', artFrame: 'archive' });
+  });
+});
+
+/** Walk onto a transition and wait for the target map to settle. */
+async function walkIntoTransition(
+  controller: AppController,
+  objectId: string,
+): Promise<void> {
+  const state = controller.store.getState();
+  if (state.world === null) throw new Error('The world is not active.');
+  const map = state.world.map;
+  const object = map.objects.find((candidate) => candidate.id === objectId);
+  if (object === undefined || object.kind !== 'transition') {
+    throw new Error(`Unknown transition ${objectId}.`);
+  }
+  const target = objectTiles(map, object)[0]!;
+  const path = pathToTile(
+    map,
+    state.world.player,
+    target,
+    triggerTilesExcept(map, objectId),
+  );
+  if (path === null) throw new Error(`No walkable path to ${objectId}.`);
+  await walk(controller, path);
+  await until(() => {
+    const current = controller.store.getState();
+    return (
+      !current.busy &&
+      !current.world?.transitioning &&
+      current.world?.mapId !== map.id
+    );
+  });
+}
+
+describe('Mirewood Basin field runtime', () => {
+  it('completes the Swim/Dive task with a permanent ability, no item spend, and no new input', async () => {
+    const { controller, memory } = createHarness();
+    await controller.ready;
+    await startIn(controller, {
+      zoneId: 'mirewood',
+      subAreaId: 'sunken-lock',
+      anchorId: 'sunken-lock-entry',
+    });
+    const flags = (): readonly string[] =>
+      controller.store.getState().save?.flags ?? [];
+    const before = controller.store.getState();
+    const bagBefore = before.save!.bag;
+    const moneyBefore = before.save!.player.money;
+    const questsBefore = JSON.stringify(before.save!.quests);
+    const controlsBefore = JSON.parse(
+      JSON.stringify(before.deviceSettings.controls),
+    );
+
+    await triggerEnter(controller, 'sluice-intake-flood-wood');
+    expect(controller.store.getState().tutorialTriggers).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          moment: 'field-ability',
+          fieldTaskStage: 'site',
+          fieldTaskId: 'swim-dive',
+          fieldTaskStepId: 'flood-wood',
+        }),
+      ]),
+    );
+    await advanceDialogue(controller);
+    expect(flags()).toContain('world.swim-dive.flood-wood');
+    expect(
+      controller.store.getState().save?.world.fieldAbilities,
+    ).not.toContain('swim-dive');
+
+    await triggerEnter(controller, 'sluice-lock-crank');
+    await advanceDialogue(controller);
+    expect(flags()).toContain('world.swim-dive.complete');
+    const state = controller.store.getState();
+    expect(state.save?.world.fieldAbilities).toContain('swim-dive');
+    // Permanent ability, no item or money spent, no new input mapping, and
+    // no quest or badge gate was touched.
+    expect(state.save?.bag).toEqual(bagBefore);
+    expect(state.save?.player.money).toBe(moneyBefore);
+    expect(JSON.stringify(state.save?.quests)).toBe(questsBefore);
+    expect(state.deviceSettings.controls).toEqual(controlsBefore);
+    expect(state.save?.world.discoveredWaypoints).not.toContain(
+      'sunken-lock-waypoint',
+    );
+
+    await controller.flushAutosave();
+    const stored = newestStored(memory);
+    expect(stored.world.fieldAbilities).toContain('swim-dive');
+    expect(stored.flags).toEqual(
+      expect.arrayContaining([
+        'world.swim-dive.flood-wood',
+        'world.swim-dive.complete',
+      ]),
+    );
+    expect(stored.bag).toEqual(bagBefore);
+    controller.dispose();
+
+    const reloaded = createHarness(memory);
+    await reloaded.controller.ready;
+    reloaded.controller.dispatch({ type: 'slot.continue', slotId: 'slot-1' });
+    await until(() => {
+      const current = reloaded.controller.store.getState();
+      return (
+        current.phase === 'overworld' &&
+        current.world !== null &&
+        !current.busy
+      );
+    });
+    const reloadedState = reloaded.controller.store.getState();
+    expect(reloadedState.save?.world.fieldAbilities).toContain('swim-dive');
+    expect(reloadedState.world?.mapId).toBe('sunken-lock');
+    expect(validateSaveSnapshot(reloadedState.save!, facts)).toEqual([]);
+    reloaded.controller.dispose();
+  });
+
+  it('switches Sedge and Fenwick dialogue states on the accepted Mirewood flags', async () => {
+    const { controller } = createHarness();
+    await controller.ready;
+    await startIn(controller, {
+      zoneId: 'mirewood',
+      subAreaId: 'stilt-hamlet',
+      anchorId: 'stilt-hamlet-start',
+    });
+    const setFlags = (flags: readonly string[]): void => {
+      const base = controller.currentSnapshot()!;
+      controller.applySnapshot(replaceSaveBody(base, { flags: [...flags] }));
+    };
+
+    await triggerInteract(controller, 'sedge');
+    expect(controller.store.getState().dialogue?.variantId).toBe('base');
+    await advanceDialogue(controller);
+
+    setFlags(['world.swim-dive.flood-wood']);
+    await triggerInteract(controller, 'sedge');
+    expect(controller.store.getState().dialogue?.variantId).toBe('request');
+    await advanceDialogue(controller);
+
+    setFlags(['world.swim-dive.flood-wood', 'world.swim-dive.complete']);
+    await triggerInteract(controller, 'sedge');
+    expect(controller.store.getState().dialogue?.variantId).toBe('world');
+    await advanceDialogue(controller);
+
+    setFlags(['world.mirewood.drowned-bell-route-read']);
+    await triggerInteract(controller, 'sedge');
+    expect(controller.store.getState().dialogue?.variantId).toBe('mystery');
+    await advanceDialogue(controller);
+
+    setFlags([]);
+    await triggerInteract(controller, 'fenwick');
+    expect(controller.store.getState().dialogue?.variantId).toBe('base');
+    await advanceDialogue(controller);
+
+    setFlags(['world.swim-dive.complete']);
+    await triggerInteract(controller, 'fenwick');
+    expect(controller.store.getState().dialogue?.variantId).toBe('changed');
+    await advanceDialogue(controller);
+    controller.dispose();
+  });
+
+  it('opens the Stilt Hamlet shop and healing service', async () => {
+    const shop = createHarness();
+    await shop.controller.ready;
+    await startIn(shop.controller, {
+      zoneId: 'mirewood',
+      subAreaId: 'stilt-hamlet-shop',
+      anchorId: 'stilt-hamlet-shop-entry',
+    });
+    await triggerInteract(shop.controller, 'stilt-shopkeeper');
+    expect(shop.controller.store.getState().screen).toBe('shop');
+    expect(shop.controller.store.getState().service).toEqual({
+      kind: 'shop',
+      shopId: 'shop-stilt-hamlet',
+    });
+    shop.controller.dispatch({ type: 'menu.back' });
+    expect(shop.controller.store.getState().screen).toBe('overworld');
+    shop.controller.dispose();
+
+    const healing = createHarness();
+    await healing.controller.ready;
+    await startIn(healing.controller, {
+      zoneId: 'mirewood',
+      subAreaId: 'stilt-hamlet-healing',
+      anchorId: 'stilt-hamlet-healing-entry',
+    });
+    await triggerInteract(healing.controller, 'stilt-healer');
+    expect(healing.controller.store.getState().screen).toBe('healing');
+    expect(healing.controller.store.getState().service).toMatchObject({
+      kind: 'healing',
+      point: {
+        zoneId: 'mirewood',
+        subAreaId: 'stilt-hamlet-healing',
+        field: false,
+      },
+    });
+    healing.controller.dispose();
+  });
+
+  it('heals at the Drowned Bell field point and discovers Mirewood sites', async () => {
+    const { controller } = createHarness();
+    await controller.ready;
+    await startIn(controller, {
+      zoneId: 'mirewood',
+      subAreaId: 'drowned-bell',
+      anchorId: 'drowned-bell-entry',
+    });
+    const flags = (): readonly string[] =>
+      controller.store.getState().save?.flags ?? [];
+
+    await triggerEnter(controller, 'drowned-bell-field-heal');
+    expect(controller.store.getState().screen).toBe('healing');
+    expect(controller.store.getState().service).toMatchObject({
+      kind: 'healing',
+      point: {
+        zoneId: 'mirewood',
+        subAreaId: 'drowned-bell',
+        field: true,
+      },
+    });
+    controller.dispatch({ type: 'menu.back' });
+    expect(controller.store.getState().screen).toBe('overworld');
+
+    await triggerEnter(controller, 'drowned-bell-route-stone');
+    await advanceDialogue(controller);
+    expect(flags()).toContain('world.mirewood.drowned-bell-route-read');
+
+    await triggerEnter(controller, 'drowned-bell-waypoint');
+    await advanceDialogue(controller);
+    expect(
+      controller.store.getState().save?.world.discoveredWaypoints,
+    ).toContain('drowned-bell-waypoint');
+    controller.dispose();
+  });
+
+  it('crosses R2 between Millrace Run and Sunken Lock in both directions', async () => {
+    const { controller } = createHarness();
+    await controller.ready;
+    await startIn(controller, {
+      zoneId: 'hearthplain',
+      subAreaId: 'millrace-run',
+      anchorId: 'millrace-run-entry',
+    });
+    await walkIntoTransition(controller, 'millrace-run-to-sunken-lock');
+    let state = controller.store.getState();
+    expect(state.world?.mapId).toBe('sunken-lock');
+    expect(state.save?.location).toEqual({
+      zoneId: 'mirewood',
+      subAreaId: 'sunken-lock',
+      anchorId: 'sunken-lock-from-millrace',
+    });
+
+    await walkIntoTransition(controller, 'sunken-lock-to-millrace');
+    state = controller.store.getState();
+    expect(state.world?.mapId).toBe('millrace-run');
+    expect(state.save?.location).toEqual({
+      zoneId: 'hearthplain',
+      subAreaId: 'millrace-run',
+      anchorId: 'millrace-run-from-sunken-lock',
+    });
+    controller.dispose();
   });
 });

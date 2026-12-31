@@ -41,12 +41,12 @@ describe('asset coverage report', () => {
         forms: { total: 1143, m2Required: 371, m3Pending: 772 },
         starters: { total: 312, m2Required: 312, m3Pending: 0 },
         artSlots: {
-          total: 8222,
-          m2Required: 2818,
+          total: 8822,
+          m2Required: 3418,
           m3Pending: 5404,
-          present: 822,
-          placeholder: 1996,
-          missing: 5404,
+          present: 2432,
+          placeholder: 1758,
+          missing: 4632,
         },
         audioSlots: {
           total: 2311,
@@ -56,7 +56,7 @@ describe('asset coverage report', () => {
           placeholder: 0,
           missing: 0,
         },
-        entries: { total: 5132, final: 3133, placeholder: 1999 },
+        entries: { total: 6504, final: 4743, placeholder: 1761 },
       },
     });
     expect(Object.keys(report.forms)).toHaveLength(1143);
@@ -127,7 +127,7 @@ describe('asset coverage report', () => {
 
     expect(report.gaps.missingM2Required).toEqual([]);
     expect(report.gaps.fallbackProblems).toEqual([]);
-    expect(report.gaps.placeholders).toHaveLength(1999);
+    expect(report.gaps.placeholders).toHaveLength(1761);
     expect(report.gaps.placeholders).toEqual(
       expect.arrayContaining([
         'battle:bulbasaur',
@@ -140,7 +140,7 @@ describe('asset coverage report', () => {
     // Final slice slots are never replaced by derived placeholders.
     expect(report.gaps.placeholders).not.toContain('battle:pidgey');
     expect(report.gaps.placeholders).not.toContain('cry-fallback:pidgey');
-    expect(report.gaps.missingM3Pending).toHaveLength(5404);
+    expect(report.gaps.missingM3Pending).toHaveLength(4632);
     expect(report.gaps.missingM3Pending).not.toContain('battle:bulbasaur');
     expect(report.gaps.missingM3Pending).not.toContain('cry-fallback:bulbasaur');
     expect(report.gaps.missingM3Pending).toContain('battle:venusaur');

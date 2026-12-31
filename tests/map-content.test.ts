@@ -62,18 +62,30 @@ function object(map: any, name: string): any {
   return found;
 }
 
-describe('authored Hearthplain map sources compile to runtime scene data', () => {
-  it('builds all Hearthplain maps, boots only the index, and emits one lazy chunk per map', async () => {
+describe('authored map sources compile to runtime scene data', () => {
+  it('builds all authored maps, boots only the index, and emits one lazy chunk per map', async () => {
     const mapIds = [
+      'bog-sinkhole',
+      'drowned-bell',
+      'haunted-grove',
+      'hollowheart',
+      'hollowheart-healing',
+      'hollowheart-shop',
       'marlow-gym',
       'millrace-run',
+      'moss-shrines',
       'old-barrow',
       'quarry-stair',
       'quarry-stair-heart-cut',
+      'root-caves',
       'starter-archive',
       'starter-town',
       'starter-town-healing',
       'starter-town-shop',
+      'stilt-hamlet',
+      'stilt-hamlet-healing',
+      'stilt-hamlet-shop',
+      'sunken-lock',
     ];
     const outDir = makeTempDir('map-build');
     const manifest = buildContent(outDir);

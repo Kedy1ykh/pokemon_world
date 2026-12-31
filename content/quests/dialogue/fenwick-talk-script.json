@@ -1,0 +1,38 @@
+{
+  "id": "fenwick-talk-script",
+  "variants": [
+    {
+      "id": "changed",
+      "condition": {
+        "flag": "world.swim-dive.complete"
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "fenwick",
+          "text": "The lock runs clean and the kit is yours to keep."
+        },
+        {
+          "kind": "line",
+          "speakerId": "fenwick",
+          "text": "No gate opens in vain while you carry it."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "fenwick",
+          "text": "The delta's levels read plain enough to me."
+        },
+        {
+          "kind": "line",
+          "speakerId": "fenwick",
+          "text": "If the sluice needs clearing, the intake is the place to start."
+        }
+      ]
+    }
+  ]
+}

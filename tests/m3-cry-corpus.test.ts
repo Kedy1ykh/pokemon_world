@@ -324,11 +324,11 @@ describe('M3 full cry corpus (#164)', () => {
       missing: 0,
     });
     expect(report.counts.entries).toEqual({
-      total: 5132,
-      final: 3133,
-      placeholder: 1999,
+      total: 6504,
+      final: 4743,
+      placeholder: 1761,
     });
-    expect(report.gaps.missingM3Pending).toHaveLength(5404);
+    expect(report.gaps.missingM3Pending).toHaveLength(4632);
     for (const formKey of FORM_KEYS) {
       expect(report.gaps.missingM3Pending).not.toContain(`cry:${formKey}`);
       expect(report.gaps.missingM3Pending).not.toContain(
@@ -347,9 +347,9 @@ describe('M3 full cry corpus (#164)', () => {
     ]);
     expect(built.status, built.stderr).toBe(0);
     const credits = readFileSync(path.join(outDir, 'ASSETS.md'), 'utf8');
-    expect(credits).toContain('- Total assets: 5132');
-    expect(credits).toContain('- Final assets: 3133');
-    expect(credits).toContain('- Placeholder assets: 1999');
+    expect(credits).toContain('- Total assets: 6504');
+    expect(credits).toContain('- Final assets: 4743');
+    expect(credits).toContain('- Placeholder assets: 1761');
     expect(credits).toContain('- Audio assets: 2313');
     for (const formKey of FORM_KEYS) {
       expect(credits, `cry:${formKey}`).toContain(`| \`cry:${formKey}\` |`);

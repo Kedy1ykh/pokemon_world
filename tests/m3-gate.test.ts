@@ -52,7 +52,7 @@ describe('M3 content-complete gate', () => {
         code: 'M3-GAP',
         location: 'm3.maps.subAreas',
         expected: 57,
-        actual: 4,
+        actual: 12,
       }),
     );
     expect(report.issues).toContainEqual(
@@ -90,7 +90,7 @@ describe('M3 content-complete gate', () => {
       ok: false,
       counts: {
         families: {
-          'field-tasks': 1,
+          'field-tasks': 4,
           'glasshouse-exhibits': 8,
           gyms: 1,
           league: 0,
@@ -101,12 +101,12 @@ describe('M3 content-complete gate', () => {
           'zone-appearances': 833,
           zones: 15,
         },
-        maps: { subAreas: 4, confrontationRooms: 1 },
-        lairs: 3,
+        maps: { subAreas: 12, confrontationRooms: 1 },
+        lairs: 9,
         seamLayers: 0,
-        waypoints: 4,
+        waypoints: 12,
         quests: { legendaryMythical: 1, side: 1, main: 0, mainBeats: 0, miniBosses: 0 },
-        cast: { supporting: 2, supportingStates: 2, battle: 1 },
+        cast: { supporting: 6, supportingStates: 14, battle: 1 },
         trainers: { rosterRows: 288 },
         assets: { forms: 86, starters: 27 },
       },
@@ -116,7 +116,7 @@ describe('M3 content-complete gate', () => {
         'trainers.rosterRows': { expected: 288, actual: 288, ok: true },
         'assets.forms': { expected: 1143, actual: 86, ok: false },
         'assets.starters': { expected: 312, actual: 27, ok: false },
-        'assets.artSlots': { expected: 8222, actual: 823, ok: false },
+        'assets.artSlots': { expected: 8822, actual: 2480, ok: false },
         'assets.audioSlots': { expected: 2311, actual: 2311, ok: true },
       },
     });
@@ -134,7 +134,7 @@ describe('M3 content-complete gate', () => {
       ok: false,
     });
     // The full cry corpus closes the assets.audioSlots category.
-    expect(report.gaps.length).toBe(37);
+    expect(report.gaps.length).toBe(36);
   });
 
   it('rejects every pair of gate modes', () => {

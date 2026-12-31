@@ -1,0 +1,13 @@
+{
+  "id": "climb-switchback-climb-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The repaired switchback carries you up the quarry face.\nThe stair is yours to climb from now on."
+        }
+      ]
+    }
+  ]
+}

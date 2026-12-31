@@ -8970,6 +8970,72 @@
      "width": 16,
      "x": 368,
      "y": 576
+    },
+    {
+     "height": 16,
+     "id": 98,
+     "name": "millrace-run-to-sunken-lock",
+     "properties": [
+      {
+       "name": "trigger",
+       "type": "string",
+       "value": "enter"
+      },
+      {
+       "name": "targetZone",
+       "type": "string",
+       "value": "mirewood"
+      },
+      {
+       "name": "targetSubArea",
+       "type": "string",
+       "value": "sunken-lock"
+      },
+      {
+       "name": "targetAnchor",
+       "type": "string",
+       "value": "sunken-lock-from-millrace"
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Sunken Lock"
+      }
+     ],
+     "rotation": 0,
+     "type": "transition",
+     "visible": true,
+     "width": 16,
+     "x": 752,
+     "y": 160
+    },
+    {
+     "height": 16,
+     "id": 99,
+     "name": "millrace-run-from-sunken-lock",
+     "properties": [
+      {
+       "name": "role",
+       "type": "string",
+       "value": "entry"
+      },
+      {
+       "name": "anchorId",
+       "type": "string",
+       "value": "millrace-run-from-sunken-lock"
+      },
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "left"
+      }
+     ],
+     "rotation": 0,
+     "type": "spawn",
+     "visible": true,
+     "width": 16,
+     "x": 736,
+     "y": 160
     }
    ],
    "opacity": 1,
@@ -8980,7 +9046,7 @@
   }
  ],
  "nextlayerid": 5,
- "nextobjectid": 98,
+ "nextobjectid": 100,
  "orientation": "orthogonal",
  "properties": [
   {

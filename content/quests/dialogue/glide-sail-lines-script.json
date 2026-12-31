@@ -1,0 +1,13 @@
+{
+  "id": "glide-sail-lines-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Three tangled sail-lines hang from the treehouse gallery hooks.\nOne by one, they fall slack."
+        }
+      ]
+    }
+  ]
+}

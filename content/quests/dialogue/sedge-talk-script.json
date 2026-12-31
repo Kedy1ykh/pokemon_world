@@ -1,0 +1,92 @@
+{
+  "id": "sedge-talk-script",
+  "variants": [
+    {
+      "id": "world",
+      "condition": {
+        "flag": "world.swim-dive.complete"
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "sedge",
+          "text": "The sluice runs quiet now, and the delta reads its levels true."
+        },
+        {
+          "kind": "line",
+          "speakerId": "sedge",
+          "text": "Fenwick keeps his gates well. The water keeps no secrets from a patient warden."
+        }
+      ]
+    },
+    {
+      "id": "request",
+      "condition": {
+        "all": [
+          {
+            "flag": "world.swim-dive.flood-wood"
+          },
+          {
+            "not": {
+              "flag": "world.swim-dive.complete"
+            }
+          }
+        ]
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "sedge",
+          "text": "Fenwick has been watching that intake all season."
+        },
+        {
+          "kind": "line",
+          "speakerId": "sedge",
+          "text": "Turn the lock crank when the wood is clear, and he will hand you the swim/dive kit."
+        }
+      ]
+    },
+    {
+      "id": "mystery",
+      "condition": {
+        "all": [
+          {
+            "flag": "world.mirewood.drowned-bell-route-read"
+          },
+          {
+            "not": {
+              "flag": "world.swim-dive.flood-wood"
+            }
+          }
+        ]
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "sedge",
+          "text": "You found the old bell's stone at the shrine? The delta remembers what the water takes."
+        },
+        {
+          "kind": "line",
+          "speakerId": "sedge",
+          "text": "Mind the posts when the mist is thick. They count more than the tides do."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "sedge",
+          "text": "The reeds are still today, and the spring runs slow."
+        },
+        {
+          "kind": "line",
+          "speakerId": "sedge",
+          "text": "Walk softly by the water. It listens to those who listen back."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "stilt-hamlet-healing",
+  "target": {
+    "kind": "npc",
+    "castId": "stilt-healer"
+  },
+  "event": "interact",
+  "handlerId": "world.heal"
+}
