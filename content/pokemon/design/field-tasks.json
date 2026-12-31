@@ -121,6 +121,36 @@
           "autosaveTrigger": "key-item-pickup"
         }
       ]
+    },
+    {
+      "id": "swim-dive",
+      "name": "Clear the Sunken Lock",
+      "description": "Clear flood-wood from the sluice intake and turn the lock crank; Fenwick hands over the swim/dive kit.",
+      "zoneId": "mirewood",
+      "fieldAbility": "swim-dive",
+      "steps": [
+        {
+          "id": "flood-wood",
+          "title": "Clear the flood-wood",
+          "zoneId": "mirewood",
+          "subAreaId": "sunken-lock",
+          "objectId": "sluice-intake-flood-wood",
+          "flag": "world.swim-dive.flood-wood",
+          "scriptId": "swim-dive-flood-wood-script",
+          "autosaveTrigger": "key-item-pickup"
+        },
+        {
+          "id": "lock-crank",
+          "title": "Turn the lock crank",
+          "zoneId": "mirewood",
+          "subAreaId": "sunken-lock",
+          "objectId": "sluice-lock-crank",
+          "flag": "world.swim-dive.complete",
+          "grantsFieldAbility": "swim-dive",
+          "scriptId": "swim-dive-lock-crank-script",
+          "autosaveTrigger": "key-item-pickup"
+        }
+      ]
     }
   ]
 }

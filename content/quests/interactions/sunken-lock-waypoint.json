@@ -1,0 +1,18 @@
+{
+  "id": "sunken-lock-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "sunken-lock-waypoint",
+    "site": {
+      "zoneId": "mirewood",
+      "subAreaId": "sunken-lock"
+    }
+  },
+  "event": "enter",
+  "scriptId": "sunken-lock-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "sunken-lock-waypoint"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "fenwick-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "fenwick"
+  },
+  "event": "interact",
+  "scriptId": "fenwick-talk-script"
+}

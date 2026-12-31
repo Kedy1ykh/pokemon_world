@@ -1,0 +1,9 @@
+{
+  "id": "sedge-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "sedge"
+  },
+  "event": "interact",
+  "scriptId": "sedge-talk-script"
+}

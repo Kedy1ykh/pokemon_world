@@ -1,0 +1,24 @@
+{
+  "id": "swim-dive-flood-wood",
+  "target": {
+    "kind": "object",
+    "objectId": "sluice-intake-flood-wood",
+    "site": {
+      "zoneId": "mirewood",
+      "subAreaId": "sunken-lock"
+    }
+  },
+  "event": "enter",
+  "condition": {
+    "not": {
+      "flag": "world.swim-dive.flood-wood"
+    }
+  },
+  "handlerId": "world.field-task",
+  "scriptId": "swim-dive-flood-wood-script",
+  "effects": [
+    {
+      "setFlag": "world.swim-dive.flood-wood"
+    }
+  ]
+}

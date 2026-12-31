@@ -1,0 +1,18 @@
+{
+  "id": "drowned-bell-route-stone",
+  "target": {
+    "kind": "object",
+    "objectId": "drowned-bell-route-stone",
+    "site": {
+      "zoneId": "mirewood",
+      "subAreaId": "drowned-bell"
+    }
+  },
+  "event": "enter",
+  "scriptId": "drowned-bell-route-stone-script",
+  "effects": [
+    {
+      "setFlag": "world.mirewood.drowned-bell-route-read"
+    }
+  ]
+}
