@@ -1,0 +1,13 @@
+{
+  "id": "hollowheart-field-heal",
+  "target": {
+    "kind": "object",
+    "objectId": "hollowheart-field-heal",
+    "site": {
+      "zoneId": "glimmerwood",
+      "subAreaId": "hollowheart"
+    }
+  },
+  "event": "enter",
+  "handlerId": "world.field-heal"
+}

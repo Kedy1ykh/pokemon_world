@@ -1,0 +1,9 @@
+{
+  "id": "hollowheart-shop",
+  "target": {
+    "kind": "npc",
+    "castId": "hollowheart-shopkeeper"
+  },
+  "event": "interact",
+  "handlerId": "world.shop"
+}
