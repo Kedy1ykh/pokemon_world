@@ -644,7 +644,9 @@ validation selection, so `pnpm content:build` and every gate contain the same
 entries. Slice forms are excluded from this derivation, so a missing final slot
 on one of the 86 slice forms still fails `ASSET-MISSING`; authored entries
 always win on the remaining starter forms, so M3 can replace placeholders one
-slot at a time. The derived entries are ordinary manifest records in the
+slot at a time. After #161 authored their battle/dex/variant slots and #162
+their overworld slots, the 285 starters outside the slice scope retain only
+their two cry derived placeholders. The derived entries are ordinary manifest records in the
 runtime `assets` family, generated credits, and the coverage report.
 
 `pnpm assets:coverage` (`coverage-assets`) is the deterministic whole-corpus
@@ -675,12 +677,13 @@ entry `url` is provenance metadata, while runtime playback uses the local
 accepted when their authorship is recorded and disclosed; the generated
 credits carry an Authorship column.
 
-The authored pack has 2,629 final entries and 51 placeholders. The final
+The authored pack has 8,971 final entries and 51 placeholders. The final
 entries cover the AI-generated T0 art (including the M2 pack's 8 battle
 backdrops, 27 screen backdrops, the M3 pack's 39 zone environment sheets, the
 M3 human sprite corpus's 86 sprites, and the M3-07 corpus's 279 original item
-icons), first-build audio, 298 T1 PokeAPI item sprites, T1 battle/dex and
-animated/back/shiny battle variants, 978 T2 PMD Idle overworld species sheets
+icons), first-build audio, 298 T1 PokeAPI item sprites, the T1 battle/dex and
+animated/back/shiny battle variants for all 1,143 forms (6,342 entries added
+by #161, with Xerneas' static animated alias), 978 T2 PMD Idle overworld species sheets
 plus 117 admitted-alternate base-species aliases, TPC cries with synthesized
 fallbacks, two CC0 ambience beds, and the OFL font. The 48 authored
 non-terminal placeholders are exactly the documented overworld fallbacks: the
@@ -689,8 +692,8 @@ three authored placeholders are the `placeholder:` terminals. The 600
 `ui:item-icon-<itemId>` entries sit alongside the retained M2 `ui:item-icons`
 sheet (298 PokeAPI T1, 23 reused T0 balls, 279 original AI-generated T0 icons)
 and the runtime menu resolves per-item entries with the sheet as fallback. At
-load time the pipeline adds 2,280 derived starter placeholders (285 starter
-forms x 8 remaining slots), for 4,960 runtime entries: 2,629 final and 2,331
+load time the pipeline adds 570 derived starter placeholders (285 starter
+forms x 2 remaining cry slots), for 9,592 runtime entries: 8,971 final and 621
 placeholders. `pnpm size:check` measures the first-build audio
 package as the unique local files named by the `assets` family's audio entries:
 at most 20 MB raw (`first-build-audio`, `SIZE-AUDIO-BUDGET`; a missing file

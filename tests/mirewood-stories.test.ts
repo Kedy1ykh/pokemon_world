@@ -517,6 +517,7 @@ describe('Mirewood Basin stories content', () => {
       'recover-floats',
       'refit-gauge',
     ]);
+    expect(m1.journal.lead).toContain('depth-gauge');
     expect(m1.beats[0]!.objectives[0]!.progress).toEqual({
       flags: [
         'world.mirewood.gauge-float.1',
@@ -545,6 +546,7 @@ describe('Mirewood Basin stories content', () => {
       'read-tallies',
       'find-niche',
     ]);
+    expect(m2.journal.lead).toContain('tide-tallies');
     expect(m2.beats[1]!.effects).toEqual(
       expect.arrayContaining([
         { setFlag: 'side.counting-posts.logbook-recovered' },
@@ -575,6 +577,7 @@ describe('Mirewood Basin stories content', () => {
       'clear-net-hoist',
       'settle-net-house',
     ]);
+    expect(m3.journal.lead).toContain('net-house');
     expect(m3.beats[1]!.objectives[0]!.doneWhen).toEqual({ flag: WIN_FLAG });
     expect(m3.beats[1]!.handlerId).toBeUndefined();
     expect(m3.beats[1]!.effects).toEqual(

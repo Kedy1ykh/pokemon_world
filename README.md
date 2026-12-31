@@ -28,14 +28,15 @@ the full 312-species pool), 41 slice items, and 231 slice-reachable handlers
 
 The first-build audio pack (#86), the slice art pack (#85), the M2 art pack
 (#125), the M3 zone environment pack (#159), the M3 human sprite pack (#160),
-and the M3-07 follower and item-icon corpus (#162) are complete and wired into
-the runtime. The authored manifest has 2,629 final entries and 51 placeholders:
+the M3-07 follower and item-icon corpus (#162), and the M3 form battle/dex pack
+(#161) are complete and wired into the runtime. The authored manifest has
+8,971 final entries and 51 placeholders:
 the 48 documented overworld fallbacks (the 47 PMD SpriteCollab species gaps,
 including Trumbeak, plus `gimmighoul-roaming`) and the three `placeholder:`
 terminals. At load time the pipeline also derives labeled placeholders for the
-eight still-unauthored per-form slots of the 285 starters outside the slice
-asset scope (2,280 entries), so the full 312-starter pool has no missing
-references and the runtime `assets` family holds 4,960 entries. The M2 pack
+two still-unauthored cry slots of the 285 starters outside the slice
+asset scope (570 entries), so the full 312-starter pool has no missing
+references and the runtime `assets` family holds 9,592 entries. The M2 pack
 adds the seven remaining #29 battle backdrops (eight total
 with the shared grassland backdrop) and 27 T0 screen backdrops for the full
 interface; the M3 pack adds the 13 zone environment sets (tileset, props and
@@ -47,7 +48,10 @@ full follower overworld corpus (893 new PMD Idle sheets, 117 admitted-alternate
 base-species aliases, and the 47 documented placeholders) and 600 per-item item
 icons (298 PokeAPI sprites, 23 reused AI-generated balls, and 279 original
 AI-generated T0 icons); the legacy `ui:item-icons` sheet remains for the M2
-pin. Every entry records provenance
+pin. M3-06 adds the six battle/dex/variant slots for the remaining 1,057
+forms: 1,143 shared static battle/dex sprites, 1,143 back, 1,143 shiny-front
+and 1,143 shiny-back sprites, 1,142 animated GIFs on 96×96 canvases, and
+Xerneas' final static animated alias. Every entry records provenance
 and AI disclosure. The final pack
 includes AI-generated T0 art, music, stingers, signature SFX and 86 synthesized
 cry fallbacks; T1 battle sprites with animated/back/shiny variants; TPC cries;
