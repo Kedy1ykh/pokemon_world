@@ -1,0 +1,40 @@
+{
+  "id": "nettle-talk-script",
+  "variants": [
+    {
+      "id": "changed",
+      "condition": {
+        "any": [
+          {
+            "questStatus": "side.high-walk",
+            "status": "active"
+          },
+          {
+            "questStatus": "side.high-walk",
+            "status": "complete"
+          }
+        ]
+      },
+      "budgetFor": [
+        { "questId": "side.high-walk" }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "nettle",
+          "text": "Lark's name carries up the old high walk now. The Duelist reads footwork better than anyone in the forest — face them and you'll learn something."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "nettle",
+          "text": "I spar with the forest echoes.\nThey never pull their punches, so neither do I."
+        }
+      ]
+    }
+  ]
+}

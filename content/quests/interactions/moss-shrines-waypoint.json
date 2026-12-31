@@ -1,0 +1,18 @@
+{
+  "id": "moss-shrines-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "moss-shrines-waypoint",
+    "site": {
+      "zoneId": "glimmerwood",
+      "subAreaId": "moss-shrines"
+    }
+  },
+  "event": "enter",
+  "scriptId": "moss-shrines-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "moss-shrines-waypoint"
+    }
+  ]
+}

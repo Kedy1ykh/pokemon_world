@@ -1,0 +1,35 @@
+{
+  "id": "tansy-talk-script",
+  "variants": [
+    {
+      "id": "after-badge",
+      "condition": { "badge": "glimmerwood-badge" },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "tansy",
+          "text": "You read the forest well. Take the Glimmerwood badge."
+        },
+        {
+          "kind": "line",
+          "speakerId": "tansy",
+          "text": "The little ones will remember how gently you fought."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "tansy",
+          "text": "Easy now — the little ones are watching. Show me you can be gentle and sharp."
+        },
+        {
+          "kind": "line",
+          "speakerId": "tansy",
+          "text": "Best my three Bug Pokémon, and the Glimmerwood badge is yours."
+        }
+      ]
+    }
+  ]
+}

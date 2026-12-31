@@ -1,0 +1,11 @@
+{
+  "id": "net-house-rack",
+  "target": {
+    "kind": "object",
+    "objectId": "net-house-rack",
+    "site": { "zoneId": "mirewood", "subAreaId": "stilt-hamlet" }
+  },
+  "event": "interact",
+  "scriptId": "net-house-rack-script",
+  "effects": [{ "setFlag": "world.net-house.rack-reset" }]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "minter-net-house",
+  "target": {
+    "kind": "npc",
+    "castId": "minter"
+  },
+  "event": "interact",
+  "handlerId": "world.mini-boss",
+  "scriptId": "minter-net-house-script"
+}

@@ -1,0 +1,94 @@
+{
+  "id": "bracken-talk-script",
+  "variants": [
+    {
+      "id": "request",
+      "condition": {
+        "any": [
+          {
+            "questStatus": "side.moss-clock",
+            "status": "active"
+          },
+          {
+            "questStatus": "side.high-walk",
+            "status": "active"
+          }
+        ]
+      },
+      "budgetFor": [
+        { "questId": "side.moss-clock" },
+        { "questId": "side.high-walk" }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "bracken",
+          "text": "The hanging gardens' moss-clock has stopped. Its channel runs dry from the leaf-plug at the upper basin."
+        },
+        {
+          "kind": "line",
+          "speakerId": "bracken",
+          "text": "On the old high walk, a duelist named Lark has claimed the top. The jammed gallery hatch keeps everyone else out."
+        }
+      ]
+    },
+    {
+      "id": "mystery",
+      "condition": {
+        "questStatus": "side.lantern-in-the-flower-glade",
+        "status": "active"
+      },
+      "budgetFor": [
+        { "questId": "side.lantern-in-the-flower-glade" }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "bracken",
+          "text": "A note turned up by the flower glade — something about a lamplighter and a hooded lantern. The wind has been unusually quiet there."
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "condition": {
+        "any": [
+          {
+            "questStatus": "side.moss-clock",
+            "status": "complete"
+          },
+          {
+            "questStatus": "side.lantern-in-the-flower-glade",
+            "status": "complete"
+          },
+          {
+            "questStatus": "side.high-walk",
+            "status": "complete"
+          }
+        ]
+      },
+      "budgetFor": [
+        { "questId": "side.moss-clock" },
+        { "questId": "side.lantern-in-the-flower-glade" },
+        { "questId": "side.high-walk" }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "bracken",
+          "text": "The hanging gardens sound like themselves again. Small kindnesses leave a long echo in this forest."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "bracken",
+          "text": "The hanging gardens are quiet today.\nA good keeper learns when the forest's quiet changes."
+        }
+      ]
+    }
+  ]
+}

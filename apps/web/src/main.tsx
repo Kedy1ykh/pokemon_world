@@ -10,6 +10,7 @@ import {
   downloadTextFile,
 } from '@pokeworld/adapters/browser';
 import {
+  FIRST_HOUR_TUTORIAL_CATALOG,
   createAppController,
   findNpcMapIndex,
   installWorldAudioDirector,
@@ -19,6 +20,7 @@ import {
   loadGameplayContent,
   loadGymCatalog,
   loadRivalCatalog,
+  loadTrainerCatalog,
   loadMenuCatalog,
   loadPokedexCatalog,
   loadQuestCatalog,
@@ -59,6 +61,7 @@ void (async () => {
     services,
     gyms,
     rivals,
+    trainers,
     quests,
     battle,
   ] =
@@ -80,6 +83,7 @@ void (async () => {
       loadServiceCatalog(session),
       loadGymCatalog(session),
       loadRivalCatalog(session),
+      loadTrainerCatalog(session),
       loadQuestCatalog(session),
       loadBattleCatalog(session, {
         resolveAssetUrl: (file) => new URL(`assets/${file}`, contentBase).href,
@@ -144,6 +148,7 @@ void (async () => {
     services,
     gyms,
     rivals,
+    trainers,
     quests,
     battleContent: () => loadBattleContent(session),
   });
@@ -181,6 +186,7 @@ void (async () => {
       battle={battle}
       audio={audio}
       offline={offline}
+      tutorial={FIRST_HOUR_TUTORIAL_CATALOG}
     />,
   );
 })().catch((error: unknown) => {

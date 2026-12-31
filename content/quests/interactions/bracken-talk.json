@@ -1,0 +1,13 @@
+{
+  "id": "bracken-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "bracken"
+  },
+  "event": "interact",
+  "scriptId": "bracken-talk-script",
+  "effects": [
+    { "discoverQuest": "side.moss-clock" },
+    { "discoverQuest": "side.high-walk" }
+  ]
+}

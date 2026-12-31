@@ -1,0 +1,24 @@
+{
+  "id": "climb-peg-tool-crib",
+  "target": {
+    "kind": "object",
+    "objectId": "peg-tool-crib",
+    "site": {
+      "zoneId": "hearthplain",
+      "subAreaId": "quarry-stair"
+    }
+  },
+  "event": "enter",
+  "condition": {
+    "not": {
+      "flag": "world.climb.peg-tool-crib"
+    }
+  },
+  "handlerId": "world.field-task",
+  "scriptId": "climb-peg-tool-crib-script",
+  "effects": [
+    {
+      "setFlag": "world.climb.peg-tool-crib"
+    }
+  ]
+}

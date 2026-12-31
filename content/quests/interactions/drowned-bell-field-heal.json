@@ -1,0 +1,13 @@
+{
+  "id": "drowned-bell-field-heal",
+  "target": {
+    "kind": "object",
+    "objectId": "drowned-bell-field-heal",
+    "site": {
+      "zoneId": "mirewood",
+      "subAreaId": "drowned-bell"
+    }
+  },
+  "event": "enter",
+  "handlerId": "world.field-heal"
+}

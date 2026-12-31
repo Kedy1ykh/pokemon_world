@@ -1,0 +1,23 @@
+{
+  "id": "high-walk-hatch",
+  "target": {
+    "kind": "object",
+    "objectId": "hollowheart-high-walk-hatch",
+    "site": { "zoneId": "glimmerwood", "subAreaId": "hollowheart" }
+  },
+  "event": "interact",
+  "condition": {
+    "all": [
+      {
+        "questStatus": "side.high-walk",
+        "status": "active",
+        "beatId": "free-hatch"
+      },
+      { "not": { "flag": "world.high-walk.hatch-freed" } }
+    ]
+  },
+  "scriptId": "high-walk-hatch-script",
+  "effects": [
+    { "setFlag": "world.high-walk.hatch-freed" }
+  ]
+}

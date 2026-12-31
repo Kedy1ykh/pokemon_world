@@ -10,20 +10,21 @@ every entry names a local file under `files/`.
 content/assets/
   manifest/
     scope.json   # slice coverage roots (zones, extra form keys, evolutions)
-    forms.json   # battle/dex/overworld + T1 battle variant slots
+    forms.json   # battle/dex/overworld + T1 battle variant slots (full follower corpus)
     art.json     # T0 player/NPC sprite slots + the placeholder terminal
-    ui.json      # T0 UI chrome, 27 screen backdrops, clean components, badges, balls, icons
+    ui.json      # T0 UI chrome, 27 screen backdrops, clean components, badges, balls, sheet + 600 per-item icons
     env.json     # T0 environment (Hearthplain + 13 zone sets), props, buildings and the 8 battle backdrops
     font.json    # the one OFL font slot
-    audio.json   # first-build music, stingers, SFX, ambience + placeholders
+    audio.json   # M1/M2 + M3 music, stingers, SFX, ambience + placeholders
     cries.json   # TPC cries and synthesized fallback slots
   files/         # vendored local files, paths referenced by entries
-    art/pokeapi/ # T1 battle/dex default sprites (86 files, shared)
+    art/pokeapi/ # T1 battle/dex default sprites (1,143 forms, shared)
+    art/pokeapi/items/ # 298 T1 PokeAPI item sprites
     art/pokeapi/animated|back|shiny|back-shiny/ # T1 battle variants
-    art/t0/      # AI-generated T0 UI, environment and sprite art
-    art/pmd/     # T2 PMD SpriteCollab Idle overworld sheets (85 files)
-    audio/cries/ # T1 TPC cries (86 files)
-    audio/cry-fallback/ # synthesized fallback cries (86 files)
+    art/t0/      # AI-generated T0 UI, environment, sprite and icon art (incl. 279 item icons)
+    art/pmd/     # T2 PMD SpriteCollab Idle overworld sheets (978 species files)
+    audio/cries/ # T1 TPC cries (1,142 files, 1,143 primary slots)
+    audio/cry-fallback/ # synthesized fallback cries (1,143 files)
     audio/music|stingers|sfx/ # AI-generated first-build audio
     audio/ambience/ # two CC0 ambience beds
     fonts/silkscreen/ # one OFL font
@@ -32,16 +33,22 @@ content/assets/
   licenses/      # pack-level license texts and source record
 ```
 
-The authored pack has 1019 final entries and four placeholders: the
-`overworld:trumbeak` gap (PMD SpriteCollab has no sheet for it) and the three
-`placeholder:` terminals. The final pack includes the AI-generated T0 art,
-music, stingers, signature SFX and 86 synthesized cry fallbacks; T1
-battle/dex sprites and battle variants; 85 T2 PMD overworld sheets; TPC cries;
-two CC0 ambience beds; and the OFL font. At load time the pipeline additionally
-derives labeled placeholders for the 285 starter forms outside the slice asset
-scope, filling all nine per-form slots from the fixed 312-species starter pool
-wherever the authored manifest has no entry (2,565 derived entries; 3,588
-runtime entries in total). The T1/T2/CC0/OFL files are vendored from the pinned
+The authored pack has 11,129 final entries and 51 placeholders: the 48
+documented overworld fallbacks (the 47 PMD SpriteCollab species gaps, including
+Trumbeak, plus `gimmighoul-roaming`) and the three `placeholder:` terminals.
+The final pack includes the AI-generated T0 art (including 279 original
+per-item icons), music, stingers, signature SFX, the M3 audio catalogue and
+1,143 synthesized cry fallbacks; T1 battle/dex sprites for all 1,143 forms, 298
+T1 item sprites and battle variants; 978 T2 PMD overworld species sheets plus
+117 admitted-alternate base-species aliases; TPC primary cries for all 1,143
+canonical forms from 1,142 unique files; two CC0 ambience beds; and the OFL
+font. All per-form slots are now authored, so the pipeline derives no starter
+placeholders and the runtime `assets` family holds 11,180 entries. The 600
+per-item item icons are `ui:item-icon-<itemId>` entries: 298 PokeAPI T1
+sprites, 23 balls reusing the existing T0 ball files, and 279 original
+AI-generated T0 icons (277 TMs plus `old-stick` and `oricorio-nectar`). The
+legacy `ui:item-icons` sheet remains in the manifest for the M2 pin and as the
+runtime compatibility fallback. The T1/T2/CC0/OFL files are vendored from the pinned
 web sources recorded in
 [`licenses/README.md`](licenses/README.md); they are accepted under the #10
 tiers, not legal clearance. The AI-generated originals are disclosed there
@@ -203,6 +210,137 @@ choices derived from the cast or class id, writes
 Regenerating needs Python 3.10+ and Pillow; the script is an offline authoring
 tool and is not part of the pnpm gate.
 
+## M3 full cry corpus (#164)
+
+The full cry corpus adds 2,114 final entries so every canonical form has both
+`cry:<formKey>` and `cry-fallback:<formKey>` slots. It extends the 86 M1
+slice-form entries rather than rebuilding them.
+
+- **Primary TPC cries.** 1,143 final `cry:<formKey>` T1 entries from 1,142
+  unique vendored files in `files/audio/cries/`. A form with a PokeAPI form id
+  uses `audio/cries/<pokeapiId>.ogg` from the pinned PokeAPI/cries commit
+  `b3a9044bb839b5e3152aaa536c7b463a0fcf0140`. `cherrim-sunshine` has no
+  distinct form cry and intentionally shares the species-default `cherrim`
+  file `421.ogg`, with the shared file noted in its manifest modification.
+  These are the only two primary slots that share a file.
+- **Upstream MP3 payloads.** Five pinned PokeAPI/cries payloads are MP3 audio
+  under `.ogg` paths (`melmetal`, `meltan`, `oricorio-pom-pom`, `pikachu` and
+  `ursaluna-bloodmoon`). The vendor tool transcodes them to true Ogg Vorbis
+  with ffmpeg/libvorbis; their manifest entries record `format: "ogg"` and the
+  modification, and the mapping records `transcodedFrom: "mp3"`. All 1,143
+  primary slots are Ogg Vorbis.
+- **Fallback bank.** 1,143 final `cry-fallback:<formKey>` T0 entries, one per
+  canonical form, in `files/audio/cry-fallback/`. The 86 M1 slice files keep
+  their #86 provenance and bytes; the 1,057 missing files were synthesized with
+  the same `build_cry` design into 48 kHz mono Ogg Vorbis one-shots. Every
+  fallback is `authorship: "ai-generated"`, CC0-1.0, and falls back to
+  `placeholder:audio-one-shot`.
+
+Each primary falls back through its own form's fallback and then
+`placeholder:audio-one-shot`. `cries.json` keeps `requiredSlots: []`; the cry
+slots are derived per form and the coverage report accounts for all 2,286.
+
+The reviewed authoring tools are
+[`tools/audio/vendor_tpc_cries.py`](../../tools/audio/vendor_tpc_cries.py), the
+explicit network authoring step that is never runtime code, and
+[`tools/audio/generate_m3_cry_fallbacks.py`](../../tools/audio/generate_m3_cry_fallbacks.py),
+the deterministic offline fallback generator. They write
+`tools/audio/m3-tpc-cry-mapping.json` and
+`tools/audio/m3-cry-fallback-mapping.json` and both support `--verify-only`.
+No runtime code fetches audio over the network.
+
+## M3 form battle/dex pack (#161)
+
+The M3 form battle/dex pack adds 6,342 final T1 entries for the 1,057 forms
+the M1 pack did not author. The 86 M1 forms and their 516 battle/dex/variant
+entries are left untouched. Every one of the 1,143 admitted forms now has its
+six slots:
+
+- `battle:` and `dex:` share one 96×96 static front PNG at
+  `art/pokeapi/{stem}.png`, matching the M1 convention;
+- `battle-animated:` is the Gen V animated front at
+  `art/pokeapi/animated/{stem}.gif`;
+- `battle-back:`, `battle-shiny:` and `battle-back-shiny:` are the back,
+  shiny-front and shiny-back PNGs under `art/pokeapi/back/`, `shiny/` and
+  `back-shiny/`.
+
+The pinned source is PokeAPI/sprites at `d7b009d9`. The pack writes 5,284 new
+files: 4,228 static PNGs (front, back, shiny, shiny-back) and 1,056 animated
+GIFs. Most forms use the crosswalk's `pokeapi.id`; Cherrim Sunshine, the one
+admitted alternate without a PokeAPI row, uses the repository's existing
+`421-sunshine` sprite stem. Xerneas has no Gen V animated file at the pin, so
+`battle-animated:xerneas` is a final static alias to `art/pokeapi/716.png`
+with fallback `battle:xerneas` and `placeholder:art` and its own modification
+note. No placeholder is authored for it.
+
+All 1,142 animated GIFs have a 96×96 canvas. 1,080 needed normalization (1,002
+of them in this pack) and 62 were already 96×96 and are copied verbatim,
+matching the seven M1 files that needed no modification. Normalization uses
+the M1 ImageMagick pipeline (`-coalesce`, Mitchell-filter `-resize 96x96>`
+only for a larger canvas, transparent `-extent 96x96`, `-layers Optimize`),
+preserving native scale, frame timing and loop; every modified entry records
+that fact.
+
+The vendoring tool is
+[`tools/art/vendor_m3_form_sprites.py`](../../tools/art/vendor_m3_form_sprites.py)
+with its mapping at
+`tools/art/m3-form-battle-dex-mapping.json`. A full run needs Python 3.10+,
+Pillow and ImageMagick 7 and may use the network to fetch the pinned raw
+files; `--verify-only` is local. It is an offline authoring tool and is not
+part of any pnpm gate or runtime path.
+
+## M3 audio catalogue (#163)
+
+The M3 audio catalogue adds 44 final T0 entries that complete the #21 score and
+one-shot bank to 24 loops, 3 stingers and 40 SFX:
+
+- 13 zone field loops `music:field-<zone>` — Glimmerwood, Mirewood Basin,
+  Harborline (field), Canopy Reach, Cinderworks, Sunscar Badlands, Cinder
+  Caldera, Frostveil Highlands, Wayfarer Ruins, Tideglass Archipelago,
+  Spireward Range, Skyreach Spires, and Deepreach (Hearthplain already ships);
+- three battle loops `music:battle-league`, `music:battle-legendary`, and
+  `music:battle-seam` (wild and trainer battles already ship);
+- `music:harborline` (Harborline settlement), `music:facility` (shared
+  healing/shop/storage interior), and `music:credits`;
+- `stinger:completion`, the only new stinger. The delivered `stinger:victory`
+  and `stinger:acquisition` are not re-authored or double-counted;
+- the pinned 24-cue SFX set: `sfx:menu-open`, `sfx:menu-close`,
+  `sfx:bag-open`, `sfx:party-open`, `sfx:pc-open`, `sfx:tab-move`,
+  `sfx:screen-transition`, `sfx:door`, `sfx:stairs`, `sfx:pickup`,
+  `sfx:field-heal`, `sfx:waypoint`, `sfx:bike-dash`, `sfx:run-away`,
+  `sfx:stat-up`, `sfx:stat-down`, `sfx:status-tick`, `sfx:low-hp`,
+  `sfx:move-miss`, `sfx:super-effective`, `sfx:not-very-effective`,
+  `sfx:badge-get`, `sfx:quest-update`, and `sfx:tm-learn` (the M1 16 stay,
+  for 40 total).
+
+Every new id is in `audio.json`'s `requiredSlots`, so `pnpm assets:coverage`
+and `pnpm m3:coverage` account for all of them. Each entry is final
+(`placeholder: false`), `tier: "T0"`, `authorship: "ai-generated"` (tool/model
+disclosed in `author`), CC0-1.0, and carries a local `audio/.../*.ogg` file,
+provenance at the #163 issue, and the documented fallback (`placeholder:audio-loop`
+for loops, `placeholder:audio-one-shot` for the fanfare and SFX). Loops record
+`loop: true` with `loopStartSeconds: 0` and `loopEndSeconds` equal to the
+duration; the fanfare and SFX record `loop: false`.
+
+The generator is
+[`tools/audio/generate_m3_audio.py`](../../tools/audio/generate_m3_audio.py), an
+offline Python/ffmpeg authoring tool built on the M1 synthesis engine; it
+writes `tools/audio/m3-audio-mapping.json`. The applier is
+[`tools/audio/apply_m3_audio.py`](../../tools/audio/apply_m3_audio.py) and the
+independent technical verifier is
+[`tools/audio/verify_m3_audio.py`](../../tools/audio/verify_m3_audio.py); its
+result is recorded in
+[`docs/m3-audio-verification.md`](../../docs/m3-audio-verification.md).
+Regeneration needs Python 3.10+ and ffmpeg; none of these tools run in the
+pnpm gate.
+
+The 20 MB first-build audio budget continues to measure the frozen M1/M2
+package pinned in `tools/audio/first-build-audio-ids.json` (25 fixed cues and
+the 86 slice form cry slots, 8,872,761 bytes of files). The M3 catalogue and
+the #164 cry corpus are reported separately by `pnpm size:check` as
+`full-audio` with no ceiling; the full offline-media ceiling remains an M4
+measurement.
+
 ## Manifest entry fields
 
 Every entry carries stable provenance and fallback facts:
@@ -272,6 +410,9 @@ Audio cue ids in the first-build package are:
 - ambience: `ambience:field-outdoor`, `ambience:town`.
 - cry fallbacks: `cry-fallback:<formKey>` for every slice form; each primary
   `cry:<formKey>` falls back to it, then to `placeholder:audio-one-shot`.
+
+The full cry corpus extends those first-build ids to every canonical form; the
+first-build audio budget continues to count only the 86 slice forms' cry files.
 
 `sfx:ball-catch` is the accepted "ball click/catch" one-shot and
 `sfx:item-get` is the accepted item-get spelling.

@@ -72,6 +72,7 @@ import {
   loadGameplayContent,
   loadGymCatalog,
   loadRivalCatalog,
+  loadTrainerCatalog,
   loadQuestCatalog,
   loadSaveContentFacts,
   loadServiceCatalog,
@@ -85,6 +86,7 @@ import {
   type DialogueCatalog,
   type GymCatalog,
   type RivalCatalog,
+  type TrainerCatalog,
   type QuestCatalog,
   type SaveService,
   type SaveWriteResult,
@@ -496,6 +498,7 @@ export interface HeadlessRuntime {
   readonly services: ServiceCatalog;
   readonly gyms: GymCatalog;
   readonly rivals: RivalCatalog;
+  readonly trainers: TrainerCatalog;
   readonly quests: QuestCatalog;
   readonly battleContent: BattleContent;
   readonly handoff: {
@@ -510,7 +513,7 @@ export interface HeadlessRuntime {
 async function loadRuntime(
   session: ContentSession,
 ): Promise<HeadlessRuntime> {
-  const [facts, catalog, world, game, dialogue, services, gyms, rivals, quests, battleContent] =
+  const [facts, catalog, world, game, dialogue, services, gyms, rivals, trainers, quests, battleContent] =
     await Promise.all([
       loadSaveContentFacts(session),
       loadStarterCatalog(session, { resolveAssetUrl: (file) => file }),
@@ -520,6 +523,7 @@ async function loadRuntime(
       loadServiceCatalog(session),
       loadGymCatalog(session),
       loadRivalCatalog(session),
+      loadTrainerCatalog(session),
       loadQuestCatalog(session),
       loadBattleContent(session),
     ]);
@@ -560,6 +564,7 @@ async function loadRuntime(
     services,
     gyms,
     rivals,
+    trainers,
     quests,
     battleContent,
     handoff,
@@ -880,6 +885,7 @@ export async function runHeadlessAcceptance(
       services: runtimeValue.services,
       gyms: runtimeValue.gyms,
       rivals: runtimeValue.rivals,
+      trainers: runtimeValue.trainers,
       quests: runtimeValue.quests,
       battleContent: async () => runtimeValue.battleContent,
       autosave: {

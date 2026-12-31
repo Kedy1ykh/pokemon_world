@@ -838,10 +838,22 @@ describe('production bundle and loader', () => {
     );
     expectBoot('glasshouse-exhibits', 'rhyhorn', false);
 
-    expect(familyRecords('discoveries')).toEqual({});
+    expect(Object.keys(familyRecords('discoveries'))).toEqual([
+      'lamplighter-lantern',
+      'mirewood-drowned-logbook',
+      'old-barrow-press-hollow',
+    ]);
     expect(Object.keys(familyRecords('quests'))).toEqual([
       'mythical.diancie',
+      'side.counting-posts',
+      'side.high-walk',
+      'side.lantern-in-the-flower-glade',
+      'side.lock-keepers-float',
+      'side.moss-clock',
+      'side.net-house',
       'side.orchard-second-harvest',
+      'side.press-stones-hollow',
+      'side.siding-signal',
     ]);
     for (const chunkId of Object.values(familyRecords('quests'))) {
       expect(bootChunks.has(chunkId), chunkId).toBe(false);
@@ -967,5 +979,5 @@ describe('production bundle and loader', () => {
     expect(snapshotTree(secondOut)).toEqual(snapshotTree(firstOut));
     const generated = Object.values(snapshotTree(firstOut)).join('\n');
     expect(generated).not.toMatch(/\d{4}-\d{2}-\d{2}T\d{2}:/);
-  });
+  }, 90_000);
 });

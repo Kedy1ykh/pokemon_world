@@ -1,0 +1,17 @@
+{
+  "id": "swim-dive-flood-wood-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You drag the flood-wood clear of the sluice intake."
+        },
+        {
+          "kind": "line",
+          "text": "The water starts to move again, slow and steady."
+        }
+      ]
+    }
+  ]
+}

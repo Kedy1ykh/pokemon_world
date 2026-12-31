@@ -1,0 +1,94 @@
+{
+  "id": "sedge-talk-script",
+  "variants": [
+    {
+      "id": "request",
+      "condition": {
+        "any": [
+          {
+            "all": [
+              { "flag": "world.mirewood.lock-keepers-float-heard" },
+              { "not": { "flag": "side.lock-keepers-float.depth-gauge-reads" } }
+            ]
+          },
+          {
+            "all": [
+              { "flag": "world.mirewood.net-house-heard" },
+              { "not": { "flag": "side.net-house.boardwalk-shortcut-open" } }
+            ]
+          }
+        ]
+      },
+      "budgetFor": [
+        { "questId": "side.lock-keepers-float" },
+        { "questId": "side.net-house" }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "sedge",
+          "text": "Fenwick's depth-gauge floats broke loose in the delta reeds — three bright floats, all told."
+        },
+        {
+          "kind": "line",
+          "speakerId": "sedge",
+          "text": "The old net-house hoist is seized, and an angler named Minter has taken it over. Fenwick knows that hoist; ask him if you get stuck."
+        }
+      ]
+    },
+    {
+      "id": "mystery",
+      "condition": {
+        "all": [
+          { "flag": "world.mirewood.tide-tallies-read" },
+          { "not": { "flag": "side.counting-posts.counting-post-restored" } }
+        ]
+      },
+      "budgetFor": [{ "questId": "side.counting-posts" }],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "sedge",
+          "text": "You found the fresh notch in the stilt-post tallies? Then you know where the counting posts keep their oldest record."
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "condition": {
+        "any": [
+          { "flag": "side.lock-keepers-float.depth-gauge-reads" },
+          { "flag": "side.counting-posts.counting-post-restored" },
+          { "flag": "side.net-house.boardwalk-shortcut-open" }
+        ]
+      },
+      "budgetFor": [
+        { "questId": "side.lock-keepers-float" },
+        { "questId": "side.counting-posts" },
+        { "questId": "side.net-house" }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "sedge",
+          "text": "The gauge reads true, the counting post stands restored, and the net-house hoist runs clean again. The delta is itself today."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "sedge",
+          "text": "The reeds are still today, and the spring runs slow."
+        },
+        {
+          "kind": "line",
+          "speakerId": "sedge",
+          "text": "Walk softly by the water. It listens to those who listen back."
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,38 @@
 import type { Condition } from '../content/records/quests';
 
+/** One non-composite condition leaf with its address in the condition tree. */
+export interface ConditionLeaf {
+  readonly location: string;
+  readonly condition: Condition;
+}
+
+/**
+ * Flatten a condition tree into its leaves. `all`, `any`, and `not` are
+ * structural; every other variant is a leaf. One traversal keeps content
+ * validation, progression analysis, and world selection in sync when the
+ * closed vocabulary grows.
+ */
+export function collectConditionLeaves(
+  condition: Condition,
+  location = '',
+): ConditionLeaf[] {
+  if ('all' in condition) {
+    return condition.all.flatMap((entry, index) =>
+      collectConditionLeaves(entry, `${location}.all[${index}]`),
+    );
+  }
+  if ('any' in condition) {
+    return condition.any.flatMap((entry, index) =>
+      collectConditionLeaves(entry, `${location}.any[${index}]`),
+    );
+  }
+  if ('not' in condition) {
+    return collectConditionLeaves(condition.not, `${location}.not`);
+  }
+  const key = Object.keys(condition)[0]!;
+  return [{ location: `${location}.${key}`, condition }];
+}
+
 /**
  * The read-only facts a condition evaluates against. The application builds
  * these from a save snapshot and derived world facts; content never reaches
@@ -30,6 +63,8 @@ export interface ConditionFacts {
   readonly owned?: ReadonlySet<string>;
   readonly fieldAbilities?: ReadonlySet<string>;
   readonly badges?: number;
+  /** Badge ids earned in this save. Absence means no badge matches. */
+  readonly earnedBadges?: ReadonlySet<string>;
   readonly completionMarks?: ReadonlySet<string>;
   readonly zone?: string;
   readonly subArea?: { readonly zoneId: string; readonly subAreaId: string };
@@ -110,6 +145,9 @@ export function evaluateQuestCondition(
   }
   if ('badgeAtLeast' in condition) {
     return (facts.badges ?? 0) >= condition.badgeAtLeast;
+  }
+  if ('badge' in condition) {
+    return facts.earnedBadges?.has(condition.badge) === true;
   }
   if ('completionMark' in condition) {
     return facts.completionMarks?.has(condition.completionMark) === true;

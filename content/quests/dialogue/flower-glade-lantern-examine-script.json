@@ -1,0 +1,18 @@
+{
+  "id": "flower-glade-lantern-examine-script",
+  "variants": [
+    {
+      "budgetFor": [{ "questId": "side.lantern-in-the-flower-glade" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The hooded lantern hangs silent over the flowers. Its ring is empty where the wind-chime should hang."
+        },
+        {
+          "kind": "line",
+          "text": "You trace the ring with a finger. The metal is cold, but not yet beyond mending."
+        }
+      ]
+    }
+  ]
+}

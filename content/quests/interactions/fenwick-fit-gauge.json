@@ -1,0 +1,16 @@
+{
+  "id": "fenwick-fit-gauge",
+  "target": {
+    "kind": "npc",
+    "castId": "fenwick"
+  },
+  "event": "interact",
+  "condition": {
+    "all": [
+      { "flag": "side.lock-keepers-float.floats-recovered" },
+      { "not": { "flag": "world.mirewood.depth-gauge-restored" } }
+    ]
+  },
+  "scriptId": "fenwick-fit-gauge-script",
+  "effects": [{ "setFlag": "world.mirewood.depth-gauge-restored" }]
+}

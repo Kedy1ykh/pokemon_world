@@ -1,0 +1,18 @@
+{
+  "id": "high-walk-hatch-script",
+  "variants": [
+    {
+      "budgetFor": [{ "questId": "side.high-walk" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The gallery hatch is jammed on old root and rust. The high walk beyond it has been shut for a long time."
+        },
+        {
+          "kind": "line",
+          "text": "You work the handle free. The hatch swings open above the hanging gardens."
+        }
+      ]
+    }
+  ]
+}

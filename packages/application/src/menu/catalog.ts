@@ -49,9 +49,20 @@ export interface MenuCatalog {
   readonly abilities: Readonly<Record<string, MenuAbilityInfo>>;
   /** Resolved sprite URL per form key (dex/battle fallback chain). */
   readonly sprites: Readonly<Record<string, string>>;
-  /** Resolved T0 item-icon sheet, or null when the pack slot is absent. */
+  /**
+   * Resolved per-item T1/T0 icon URL (`ui:item-icon-<itemId>`), keyed by item
+   * id. This is the primary item-icon source for the 600-item corpus.
+   */
+  readonly itemIconUrls: Readonly<Record<string, string>>;
+  /**
+   * Compatibility fallback: the resolved T0 item-icon sheet, or null when the
+   * pack slot is absent. Used only for an item with no per-item icon.
+   */
   readonly itemIconUrl: string | null;
-  /** Row-major cell index in the T0 8x4 item-icon sheet, by item id. */
+  /**
+   * Compatibility fallback: row-major cell index in the T0 8x4 item-icon
+   * sheet, by item id.
+   */
   readonly itemIconCells: Readonly<Record<string, number>>;
   /** Resolved OFL body font URL, or null when the pack slot is absent. */
   readonly fontUrl: string | null;
@@ -107,6 +118,13 @@ const ITEM_ICON_CELLS: Readonly<Record<string, number>> = Object.fromEntries(
   ITEM_ICON_IDS.map((id, index) => [id, index]),
 );
 
+/** The per-item icon asset id shape; the manifest owns which items exist. */
+export const ITEM_ICON_ASSET_PREFIX = 'ui:item-icon-' as const;
+
+export function itemIconAssetId(itemId: string): string {
+  return `${ITEM_ICON_ASSET_PREFIX}${itemId}`;
+}
+
 /**
  * Build the menu display catalog from the content session. Item names and
  * flags, ability names, and species/form sprite URLs come from content; the
@@ -129,6 +147,7 @@ export async function loadMenuCatalog(
     buttonPrimaryEntry,
     buttonDangerEntry,
     screenArtEntries,
+    assets,
   ] = await Promise.all([
     session.listItems(),
     session.listAbilities(),
@@ -146,6 +165,7 @@ export async function loadMenuCatalog(
         session.getAsset(uiScreenArtAssetId(key)).catch(() => null),
       ),
     ),
+    session.listAssets(),
   ]);
   const shops = await Promise.all(
     shopIds.map((id) =>
@@ -187,11 +207,19 @@ export async function loadMenuCatalog(
     }
   }
 
+  const itemIconUrls: Record<string, string> = {};
+  for (const asset of assets) {
+    if (!asset.id.startsWith(ITEM_ICON_ASSET_PREFIX)) continue;
+    itemIconUrls[asset.id.slice(ITEM_ICON_ASSET_PREFIX.length)] =
+      options.resolveAssetUrl(asset.file);
+  }
+
   return {
     contentVersion: session.contentVersion,
     items: itemById,
     abilities: abilityById,
     sprites,
+    itemIconUrls,
     itemIconUrl:
       itemIconEntry === null
         ? null

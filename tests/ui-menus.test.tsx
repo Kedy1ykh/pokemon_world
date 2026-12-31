@@ -106,10 +106,11 @@ async function renderMenuApp(options: {
   readonly boxed?: readonly (readonly ReturnType<typeof gameInstance>[])[];
   readonly openPause?: boolean;
   readonly seed?: boolean;
+  readonly menu?: MenuCatalog;
 } = {}): Promise<MenuHarness> {
   const facts = menuFacts();
   const game = menuGame(facts);
-  const menu = testMenuCatalog();
+  const menu = options.menu ?? testMenuCatalog();
   const audio = createFakeAudio();
   const party = options.party ?? [
     gameInstance(game, { id: 'mon-1', speciesId: 'species-a', currentHp: 5 }),
@@ -542,11 +543,13 @@ describe('Bag screen', () => {
     const harness = await renderMenuApp();
     const dialog = await openScreen('Bag', 'Bag');
     expect(dialog.querySelectorAll('.pw-item-icon').length).toBeGreaterThan(0);
-    expect(
-      (dialog.querySelector(
-        '[data-item-id="potion"] .pw-item-icon',
-      ) as HTMLElement).style.backgroundPosition,
-    ).toBe('0px 0px');
+    const potionIcon = dialog.querySelector(
+      '[data-item-id="potion"] .pw-item-icon',
+    ) as HTMLElement;
+    expect(potionIcon.style.backgroundImage).toContain(
+      '/test-item-icons/potion.png',
+    );
+    expect(potionIcon.style.backgroundPosition).toBe('center center');
     for (const heading of ['Medicine', 'Balls', 'Items', 'Key items']) {
       expect(within(dialog).getByRole('heading', { name: heading })).toBeTruthy();
     }
@@ -597,6 +600,21 @@ describe('Bag screen', () => {
         harness.controller.store.getState().save!.party.instances[0]!.heldItemId,
       ).toBe('leftovers'),
     );
+  });
+
+  it('falls back to the shared item-icon sheet when an item has no per-item entry', async () => {
+    const sheetOnly: MenuCatalog = {
+      ...testMenuCatalog(),
+      itemIconUrls: {},
+    };
+    const harness = await renderMenuApp({ menu: sheetOnly });
+    void harness;
+    const dialog = await openScreen('Bag', 'Bag');
+    const potionIcon = dialog.querySelector(
+      '[data-item-id="potion"] .pw-item-icon',
+    ) as HTMLElement;
+    expect(potionIcon.style.backgroundImage).toContain('/test-item-icons.png');
+    expect(potionIcon.style.backgroundPosition).toBe('0px 0px');
   });
 });
 

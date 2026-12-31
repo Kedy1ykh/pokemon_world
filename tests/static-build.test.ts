@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { buildStaticSite, createStaticServer } from '../tools/static-site';
@@ -49,7 +49,11 @@ describe('downloadable static build', () => {
 
     const tree = snapshotTree(outDir);
     expect(tree['index.html']).toContain('<div id="app">');
-    expect(tree['assets/index-abc.js']).toBe('console.log("shell");');
+    // `snapshotTree` skips the top-level `assets/` directory (the copied
+    // vendored corpus), so the app-shell script is asserted directly.
+    expect(
+      readFileSync(path.join(outDir, 'assets', 'index-abc.js'), 'utf8'),
+    ).toBe('console.log("shell");');
     expect(tree['sw.js']).toContain('addEventListener');
     expect(tree['manifest.webmanifest']).toContain('PokéWorld');
     const contentTree = snapshotTree(contentDir);

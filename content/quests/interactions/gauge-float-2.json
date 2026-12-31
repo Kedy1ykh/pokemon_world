@@ -1,0 +1,11 @@
+{
+  "id": "gauge-float-2",
+  "target": {
+    "kind": "object",
+    "objectId": "gauge-float-2",
+    "site": { "zoneId": "mirewood", "subAreaId": "stilt-hamlet" }
+  },
+  "event": "interact",
+  "scriptId": "gauge-float-script",
+  "effects": [{ "setFlag": "world.mirewood.gauge-float.2" }]
+}

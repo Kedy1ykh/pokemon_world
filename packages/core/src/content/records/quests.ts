@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { speciesIdSchema as canonicalSpeciesIdSchema } from './species';
 import { weatherStateIdSchema } from './encounters';
+import { badgeIdSchema } from '../../save/sections/progress';
 
 /**
  * Quest and dialogue content family.
@@ -143,6 +144,7 @@ export type Condition =
   | { owned: { speciesId: string; formKey?: string } }
   | { fieldAbility: FieldAbilityId }
   | { badgeAtLeast: number }
+  | { badge: string }
   | { completionMark: CompletionMarkId }
   | { zone: string }
   | { subArea: SubAreaRef }
@@ -164,6 +166,7 @@ export const CONDITION_KINDS = [
   'owned',
   'fieldAbility',
   'badgeAtLeast',
+  'badge',
   'completionMark',
   'zone',
   'subArea',
@@ -208,6 +211,7 @@ export const conditionSchema: z.ZodType<Condition> = z.lazy(() =>
     }),
     z.strictObject({ fieldAbility: fieldAbilityIdSchema }),
     z.strictObject({ badgeAtLeast: z.number().int().nonnegative() }),
+    z.strictObject({ badge: badgeIdSchema }),
     z.strictObject({ completionMark: completionMarkIdSchema }),
     z.strictObject({ zone: zoneIdSchema }),
     z.strictObject({ subArea: subAreaRefSchema }),
@@ -572,6 +576,13 @@ export const PRODUCTION_QUEST_HANDLER_REGISTRY: readonly QuestHandlerDeclaration
   },
   {
     id: 'world.rival',
+    scope: 'world',
+    milestone: 'M3',
+    allowedFlagWrites: [],
+    allowedEffectKinds: [],
+  },
+  {
+    id: 'world.mini-boss',
     scope: 'world',
     milestone: 'M3',
     allowedFlagWrites: [],

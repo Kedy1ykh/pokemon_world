@@ -56,6 +56,11 @@ const GYM_LOCATION: LocationState = {
   subAreaId: 'marlow-gym',
   anchorId: 'gym-entry',
 };
+const TANSY_GYM_LOCATION: LocationState = {
+  zoneId: 'glimmerwood',
+  subAreaId: 'tansy-gym',
+  anchorId: 'gym-entry',
+};
 
 let content: ProductionSaveContent;
 let world: WorldCatalog;
@@ -267,6 +272,13 @@ function victorySnapshot(): SaveSnapshot {
   });
 }
 
+function tansyVictorySnapshot(): SaveSnapshot {
+  return replaceSaveBody(victorySnapshot(), {
+    location: TANSY_GYM_LOCATION,
+    lastHealingPoint: TANSY_GYM_LOCATION,
+  });
+}
+
 function defeatSnapshot(): SaveSnapshot {
   const base = baseCommittedSnapshot();
   const facts = content.catalog.factsById['pidgey']!;
@@ -303,6 +315,22 @@ async function startInGym(
     return (
       state.phase === 'overworld' &&
       state.world?.mapId === 'marlow-gym' &&
+      !state.busy
+    );
+  });
+}
+
+async function startInTansyGym(
+  controller: AppController,
+): Promise<void> {
+  await controller.ready;
+  controller.dispatch({ type: 'title.openSaveList' });
+  controller.dispatch({ type: 'slot.continue', slotId: 'slot-1' });
+  await until(() => {
+    const state = controller.store.getState();
+    return (
+      state.phase === 'overworld' &&
+      state.world?.mapId === 'tansy-gym' &&
       !state.busy
     );
   });
@@ -402,6 +430,40 @@ async function standBeforeMarlow(controller: AppController): Promise<void> {
   throw new Error('No walkable tile adjacent to Marlow.');
 }
 
+async function standBeforeTansy(controller: AppController): Promise<void> {
+  const state = controller.store.getState();
+  if (state.world === null) throw new Error('The world is not active.');
+  const map = state.world.map;
+  const tansy = map.objects.find(
+    (object) => object.kind === 'npc' && object.id === 'tansy',
+  );
+  if (tansy === undefined) throw new Error('Tansy is not in the gym.');
+  const tileX = tansy.x / map.tileWidth;
+  const tileY = tansy.y / map.tileHeight;
+  for (const direction of ['up', 'down', 'left', 'right'] as const) {
+    const offset = {
+      up: { dx: 0, dy: -1 },
+      down: { dx: 0, dy: 1 },
+      left: { dx: -1, dy: 0 },
+      right: { dx: 1, dy: 0 },
+    }[direction];
+    const candidateX = tileX - offset.dx;
+    const candidateY = tileY - offset.dy;
+    const path = pathToTile(
+      map,
+      state.world.player,
+      candidateX,
+      candidateY,
+    );
+    if (path === null) continue;
+    await walk(controller, path);
+    controller.dispatch({ type: 'world.step', direction });
+    await until(() => !controller.store.getState().busy);
+    return;
+  }
+  throw new Error('No walkable tile adjacent to Tansy.');
+}
+
 async function advanceDialogue(controller: AppController): Promise<void> {
   for (let guard = 0; guard < 20; guard += 1) {
     if (controller.store.getState().dialogue === null) return;
@@ -445,6 +507,19 @@ async function startGymBattle(
   await until(() => controller.store.getState().dialogue !== null);
   const pre = controller.store.getState();
   expect(pre.dialogue?.scriptId).toBe('marlow-talk-script');
+  expect(pre.dialogue?.variantId).toBeNull();
+  await advanceDialogue(controller);
+  await until(() => controller.store.getState().battle !== null);
+}
+
+async function startTansyBattle(
+  controller: AppController,
+): Promise<void> {
+  await standBeforeTansy(controller);
+  controller.dispatch({ type: 'world.interact' });
+  await until(() => controller.store.getState().dialogue !== null);
+  const pre = controller.store.getState();
+  expect(pre.dialogue?.scriptId).toBe('tansy-talk-script');
   expect(pre.dialogue?.variantId).toBeNull();
   await advanceDialogue(controller);
   await until(() => controller.store.getState().battle !== null);
@@ -817,6 +892,163 @@ describe('Marlow gym battle flow', () => {
     expect(state.battle?.kind).toBe('trainer');
     expect(state.battle?.state.opponent.trainerName).toBe('Marlow');
     expect(state.save?.progress.badges).toEqual([]);
+    controller.dispose();
+  });
+});
+
+describe('Tansy gym battle flow', () => {
+  it('plays Tansy, awards only the Glimmerwood badge and prize once, and never rematches after the badge', async () => {
+    const memory = seedMemory(tansyVictorySnapshot());
+    const controller = createController(memory, new RecordingAudio());
+    await startInTansyGym(controller);
+    let state = controller.store.getState();
+    expect(state.save?.location).toEqual(TANSY_GYM_LOCATION);
+    expect(state.save?.player.money).toBe(3000);
+    expect(state.save?.progress.badges).toEqual([]);
+
+    await startTansyBattle(controller);
+    state = controller.store.getState();
+    const battle = state.battle!;
+    expect(battle.kind).toBe('trainer');
+    expect(battle.state.opponent.trainerName).toBe('Tansy');
+    expect(battle.state.opponent.trainerKind).toBe('gym');
+    expect(battle.state.ai.tier).toBe('boss');
+    expect(battle.state.ai.plan).toEqual({
+      lookahead: true,
+      openingMoveId: 'sleep-powder',
+      preferredMoveIds: [
+        'sleep-powder',
+        'confusion',
+        'gust',
+        'absorb',
+        'twineedle',
+        'rage',
+      ],
+    });
+    expect(
+      battle.state.opponent.party.map((member) => member.speciesId),
+    ).toEqual(['butterfree', 'beautifly', 'beedrill']);
+    expect(
+      battle.state.opponent.party.every((member) => member.level === 14),
+    ).toBe(true);
+
+    await fightToEnd(controller);
+    await until(
+      () => controller.store.getState().battle?.finished === true,
+    );
+    state = controller.store.getState();
+    expect(state.battle!.state.outcome?.kind).toBe('victory');
+    // 50 x highest level 14 x 2 for the gym.
+    expect(state.battle!.state.outcome?.prizeMoney).toBe(1400);
+    expect(state.save?.player.money).toBe(4400);
+    expect(state.save?.progress.badges).toEqual(['glimmerwood-badge']);
+    expect(validateSaveSnapshot(state.save!, content.facts)).toEqual([]);
+    const stored = newestStored(memory);
+    expect(stored.progress.badges).toEqual(['glimmerwood-badge']);
+    expect(stored.player.money).toBe(4400);
+
+    controller.dispatch({ type: 'battle.end' });
+    await until(() => controller.store.getState().battle === null);
+    await finishPostBattlePanels(controller);
+    // The badge-conditioned post-battle lines never start a rematch.
+    controller.dispatch({ type: 'world.interact' });
+    await until(() => controller.store.getState().dialogue !== null);
+    const post = controller.store.getState();
+    expect(post.dialogue?.variantId).toBe('after-badge');
+    await advanceDialogue(controller);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(controller.store.getState().battle).toBeNull();
+    controller.dispose();
+
+    const reloaded = createController(memory, new RecordingAudio());
+    await startInTansyGym(reloaded);
+    state = reloaded.store.getState();
+    expect(state.save?.progress.badges).toEqual(['glimmerwood-badge']);
+    expect(state.save?.player.money).toBe(4400);
+    await standBeforeTansy(reloaded);
+    reloaded.dispatch({ type: 'world.interact' });
+    await until(() => reloaded.store.getState().dialogue !== null);
+    expect(reloaded.store.getState().dialogue?.variantId).toBe('after-badge');
+    await advanceDialogue(reloaded);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(reloaded.store.getState().battle).toBeNull();
+    reloaded.dispose();
+  });
+});
+
+describe('gym dialogue badge gates', () => {
+  function withBadges(
+    snapshot: SaveSnapshot,
+    badges: readonly string[],
+  ): SaveSnapshot {
+    return replaceSaveBody(snapshot, {
+      progress: { ...snapshot.progress, badges: [...badges] },
+    });
+  }
+
+  it("shows Marlow's pre-battle line when only another badge is earned", async () => {
+    const controller = createController(
+      seedMemory(withBadges(victorySnapshot(), ['glimmerwood-badge'])),
+      new RecordingAudio(),
+    );
+    await startInGym(controller);
+    await standBeforeMarlow(controller);
+    controller.dispatch({ type: 'world.interact' });
+    await until(() => controller.store.getState().dialogue !== null);
+    expect(controller.store.getState().dialogue?.variantId).toBeNull();
+    await advanceDialogue(controller);
+    await until(() => controller.store.getState().battle !== null);
+    expect(
+      controller.store.getState().battle?.state.opponent.trainerName,
+    ).toBe('Marlow');
+    controller.dispose();
+  });
+
+  it("shows Marlow's post-battle line only after the Hearthplain badge", async () => {
+    const controller = createController(
+      seedMemory(withBadges(victorySnapshot(), ['hearthplain-badge'])),
+      new RecordingAudio(),
+    );
+    await startInGym(controller);
+    await standBeforeMarlow(controller);
+    controller.dispatch({ type: 'world.interact' });
+    await until(() => controller.store.getState().dialogue !== null);
+    const state = controller.store.getState();
+    expect(state.dialogue?.variantId).toBe('after-badge');
+    expect(state.battle).toBeNull();
+    controller.dispose();
+  });
+
+  it("shows Tansy's pre-battle line when only the earlier badge is earned", async () => {
+    const controller = createController(
+      seedMemory(withBadges(tansyVictorySnapshot(), ['hearthplain-badge'])),
+      new RecordingAudio(),
+    );
+    await startInTansyGym(controller);
+    await standBeforeTansy(controller);
+    controller.dispatch({ type: 'world.interact' });
+    await until(() => controller.store.getState().dialogue !== null);
+    expect(controller.store.getState().dialogue?.variantId).toBeNull();
+    await advanceDialogue(controller);
+    await until(() => controller.store.getState().battle !== null);
+    expect(
+      controller.store.getState().battle?.state.opponent.trainerName,
+    ).toBe('Tansy');
+    controller.dispose();
+  });
+
+  it("shows Tansy's post-battle line only after the Glimmerwood badge", async () => {
+    const controller = createController(
+      seedMemory(withBadges(tansyVictorySnapshot(), ['glimmerwood-badge'])),
+      new RecordingAudio(),
+    );
+    await startInTansyGym(controller);
+    await standBeforeTansy(controller);
+    controller.dispatch({ type: 'world.interact' });
+    await until(() => controller.store.getState().dialogue !== null);
+    const state = controller.store.getState();
+    expect(state.dialogue?.variantId).toBe('after-badge');
+    expect(state.battle).toBeNull();
     controller.dispose();
   });
 });

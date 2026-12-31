@@ -1,3 +1,9 @@
+import {
+  INPUT_ACTIONS,
+  controlKeyLabel,
+  type ControlBindings,
+  type InputAction,
+} from '../controls';
 import { selectOverworldFreeControl } from '../selectors/world';
 import type { AppState } from '../state/app-state';
 import type {
@@ -14,13 +20,50 @@ export interface TutorialSelectionOptions {
   readonly holdingBall?: boolean;
 }
 
+const ACTION_TOKENS = new Set<string>(INPUT_ACTIONS);
+const UNBOUND_LABEL = 'Unbound';
+
+/**
+ * Resolve `{action}` tokens to the action's current primary key label. The
+ * catalog is authored with tokens and resolved at selection time, so a remap
+ * changes the next callout without regenerating the catalog. Unknown tokens
+ * are left untouched; authored content is validated to use only actions.
+ */
+function resolveActionTokens(
+  text: string,
+  controls: ControlBindings,
+): string {
+  return text.replace(/\{([a-z-]+)\}/g, (whole, token: string) => {
+    if (!ACTION_TOKENS.has(token)) return whole;
+    const binding = controls[token as InputAction];
+    return controlKeyLabel(binding.primary) ?? UNBOUND_LABEL;
+  });
+}
+
+function resolvePromptText(
+  prompt: TutorialPrompt,
+  controls: ControlBindings,
+): TutorialPrompt {
+  return {
+    ...prompt,
+    title: resolveActionTokens(prompt.title, controls),
+    body: resolveActionTokens(prompt.body, controls),
+  };
+}
+
 function derivedTriggers(
   state: AppState,
   options: Pick<TutorialSelectionOptions, 'holdingBall'>,
 ): readonly TutorialTrigger[] {
   const triggers: TutorialTrigger[] = [];
   const freeControl = selectOverworldFreeControl(state);
-  if (freeControl) triggers.push({ moment: 'first-control' });
+  if (freeControl && state.world !== null) {
+    triggers.push({
+      moment: 'first-control',
+      zone: state.world.zoneId,
+      subAreaId: state.world.subAreaId,
+    });
+  }
   // The pause-hub family also queues an event trigger when a save succeeds,
   // covering the first autosave before the player opens the pause hub.
   if (state.screen === 'pause') {
@@ -80,6 +123,13 @@ function matchesTrigger(
   ) {
     return false;
   }
+  if (wanted.zone !== undefined && wanted.zone !== active.zone) return false;
+  if (
+    wanted.subAreaId !== undefined &&
+    wanted.subAreaId !== active.subAreaId
+  ) {
+    return false;
+  }
   return true;
 }
 
@@ -112,7 +162,7 @@ export function selectTutorialPrompt(
     ) {
       continue;
     }
-    return prompt;
+    return resolvePromptText(prompt, state.deviceSettings.controls);
   }
   return null;
 }

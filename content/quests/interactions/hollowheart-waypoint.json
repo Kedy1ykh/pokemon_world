@@ -1,0 +1,18 @@
+{
+  "id": "hollowheart-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "hollowheart-waypoint",
+    "site": {
+      "zoneId": "glimmerwood",
+      "subAreaId": "hollowheart"
+    }
+  },
+  "event": "enter",
+  "scriptId": "hollowheart-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "hollowheart-waypoint"
+    }
+  ]
+}

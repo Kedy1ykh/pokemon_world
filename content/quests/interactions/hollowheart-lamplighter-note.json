@@ -1,0 +1,14 @@
+{
+  "id": "hollowheart-lamplighter-note",
+  "target": {
+    "kind": "object",
+    "objectId": "hollowheart-lamplighter-note",
+    "site": { "zoneId": "glimmerwood", "subAreaId": "hollowheart" }
+  },
+  "event": "interact",
+  "effects": [
+    { "discoverQuest": "side.lantern-in-the-flower-glade" },
+    { "setFlag": "world.lantern.note-read" }
+  ],
+  "scriptId": "hollowheart-lamplighter-note-script"
+}

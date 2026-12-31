@@ -1,0 +1,9 @@
+{
+  "id": "stilt-hamlet-shop",
+  "target": {
+    "kind": "npc",
+    "castId": "stilt-shopkeeper"
+  },
+  "event": "interact",
+  "handlerId": "world.shop"
+}

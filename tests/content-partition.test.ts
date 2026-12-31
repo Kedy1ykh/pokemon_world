@@ -146,10 +146,22 @@ describe('accepted boot and lazy partition', () => {
     ]) {
       expectFamilyBooted(familyId);
     }
-    expect(familyRecords('discoveries')).toEqual({});
+    expect(Object.keys(familyRecords('discoveries'))).toEqual([
+      'lamplighter-lantern',
+      'mirewood-drowned-logbook',
+      'old-barrow-press-hollow',
+    ]);
     expect(Object.keys(familyRecords('quests'))).toEqual([
       'mythical.diancie',
+      'side.counting-posts',
+      'side.high-walk',
+      'side.lantern-in-the-flower-glade',
+      'side.lock-keepers-float',
+      'side.moss-clock',
+      'side.net-house',
       'side.orchard-second-harvest',
+      'side.press-stones-hollow',
+      'side.siding-signal',
     ]);
     for (const chunkId of Object.values(familyRecords('quests'))) {
       expect(boot.has(chunkId), chunkId).toBe(false);
@@ -455,6 +467,12 @@ describe('accepted boot and lazy partition', () => {
     expect(audio).toBeDefined();
     expect(audio!.budgetBytes).toBe(AUDIO_BUDGET_BYTES);
     expect(audio!.actualBytes).toBeLessThanOrEqual(AUDIO_BUDGET_BYTES);
+    const fullAudio = checked.checks.find(
+      (check) => check.id === 'full-audio',
+    );
+    expect(fullAudio).toBeDefined();
+    expect(fullAudio!.budgetBytes).toBeUndefined();
+    expect(fullAudio!.actualBytes).toBeGreaterThanOrEqual(audio!.actualBytes!);
     const mapsFamily = manifest.families.find((family) => family.id === 'maps');
     const mapChunkIds = [
       ...new Set(Object.values(mapsFamily?.records ?? {})),
@@ -464,6 +482,7 @@ describe('accepted boot and lazy partition', () => {
       'app-shell',
       'boot-content',
       'first-build-audio',
+      'full-audio',
       ...mapChunkIds,
     ].sort());
   });

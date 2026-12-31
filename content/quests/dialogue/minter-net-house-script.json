@@ -1,0 +1,67 @@
+{
+  "id": "minter-net-house-script",
+  "variants": [
+    {
+      "id": "after-win",
+      "condition": { "flag": "world.miniboss.minter.won" },
+      "budgetFor": [{ "questId": "side.net-house" }],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "minter",
+          "text": "Ha! You read the current better than I did."
+        },
+        {
+          "kind": "line",
+          "speakerId": "minter",
+          "text": "The hoist is yours to run, and the boardwalk shortcut is open. Mind the net pegs."
+        }
+      ]
+    },
+    {
+      "id": "pre-battle",
+      "condition": {
+        "all": [
+          {
+            "questStatus": "side.net-house",
+            "status": "active",
+            "beatId": "settle-net-house"
+          },
+          { "not": { "flag": "world.miniboss.minter.won" } }
+        ]
+      },
+      "budgetFor": [{ "questId": "side.net-house" }],
+      "statements": [
+        {
+          "kind": "stage",
+          "actions": [
+            { "enter": "minter" },
+            { "cameraPan": "net-house" },
+            { "wait": 0.2 }
+          ]
+        },
+        {
+          "kind": "line",
+          "speakerId": "minter",
+          "text": "So Sedge sent you to clear the hoist. It's free now — but I'm not handing over the net-house to just anyone."
+        },
+        {
+          "kind": "line",
+          "speakerId": "minter",
+          "text": "One Angler's match. Beat my team and the hoist works for you — and the boardwalk shortcut opens."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "budgetFor": [{ "questId": "side.net-house" }],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "minter",
+          "text": "Minter leans on the old net-house rail. 'The hoist needs more than a strong back. Show me you can read the water.'"
+        }
+      ]
+    }
+  ]
+}

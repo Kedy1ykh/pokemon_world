@@ -393,6 +393,10 @@ describe('production dialogue and interaction content', () => {
         status: 'active',
         beatId: 'recover-crates',
       },
+      'side.siding-signal': {
+        status: 'active',
+        beatId: 'free-signal-box',
+      },
     });
     for (let guard = 0; guard < 4; guard += 1) {
       if (controller.store.getState().dialogue === null) break;
@@ -472,6 +476,10 @@ describe('production dialogue and interaction content', () => {
         status: 'complete',
         beatId: 'return-crates',
       },
+      'side.siding-signal': {
+        status: 'active',
+        beatId: 'free-signal-box',
+      },
     });
     expect(controller.store.getState().save?.flags).toEqual(
       expect.arrayContaining([
@@ -529,7 +537,9 @@ describe('production dialogue and interaction content', () => {
     // Completed content is not farmable: a second talk never pays again.
     await faceAndInteract(controller, 'orris');
     view = selectDialogueView(controller.store.getState());
-    expect(view).toMatchObject({ variantId: 'world' });
+    // The siding lead is still active, so Orris offers that request instead
+    // of the completed-orchard world line; the reward is never granted twice.
+    expect(view).toMatchObject({ variantId: 'request' });
     for (let guard = 0; guard < 4; guard += 1) {
       if (controller.store.getState().dialogue === null) break;
       controller.dispatch({ type: 'dialogue.advance' });
@@ -569,10 +579,17 @@ describe('production dialogue and interaction content', () => {
         status: 'active',
         beatId: 'recover-crates',
       },
+      'side.siding-signal': {
+        status: 'active',
+        beatId: 'free-signal-box',
+      },
     });
     controller.dispatch({ type: 'dialogue.advance' });
     expect(controller.store.getState().dialogue).not.toBeNull();
-    controller.dispatch({ type: 'dialogue.advance' });
+    for (let guard = 0; guard < 4; guard += 1) {
+      if (controller.store.getState().dialogue === null) break;
+      controller.dispatch({ type: 'dialogue.advance' });
+    }
     expect(controller.store.getState().dialogue).toBeNull();
     controller.dispose();
   });

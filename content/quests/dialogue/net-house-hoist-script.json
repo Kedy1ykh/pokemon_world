@@ -1,0 +1,15 @@
+{
+  "id": "net-house-hoist-script",
+  "variants": [
+    {
+      "id": "free-hoist",
+      "budgetFor": [{ "questId": "side.net-house" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The seized winch gives with a groan, its chain running free again."
+        }
+      ]
+    }
+  ]
+}

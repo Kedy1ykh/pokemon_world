@@ -1,0 +1,19 @@
+{
+  "id": "counting-posts-tallies-script",
+  "variants": [
+    {
+      "id": "read-tallies",
+      "budgetFor": [{ "questId": "side.counting-posts" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Carved tide-tallies climb the stilt post, notch over notch."
+        },
+        {
+          "kind": "line",
+          "text": "One mark is fresh, and it points under the boardwalk."
+        }
+      ]
+    }
+  ]
+}

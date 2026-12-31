@@ -49,6 +49,62 @@
       ],
       "subAreaId": "marlow-gym",
       "zoneId": "hearthplain"
+    },
+    {
+      "ai": {
+        "plan": {
+          "lookahead": true,
+          "openingMoveId": "sleep-powder",
+          "preferredMoveIds": [
+            "sleep-powder",
+            "confusion",
+            "gust",
+            "absorb",
+            "twineedle",
+            "rage"
+          ]
+        },
+        "tier": "boss"
+      },
+      "badgeId": "glimmerwood-badge",
+      "id": "gym-glimmerwood",
+      "leader": {
+        "castId": "tansy",
+        "trainerName": "Tansy"
+      },
+      "name": "Tansy's Gym",
+      "objectId": "tansy",
+      "roster": [
+        {
+          "abilityId": "compound-eyes",
+          "formKey": "butterfree",
+          "heldItemId": "sitrus-berry",
+          "level": 14,
+          "moves": ["confusion", "gust", "poison-powder", "sleep-powder"],
+          "natureId": "timid",
+          "speciesId": "butterfree"
+        },
+        {
+          "abilityId": "swarm",
+          "formKey": "beautifly",
+          "heldItemId": "sitrus-berry",
+          "level": 14,
+          "moves": ["absorb", "gust"],
+          "natureId": "modest",
+          "speciesId": "beautifly"
+        },
+        {
+          "abilityId": "sniper",
+          "formKey": "beedrill",
+          "heldItemId": "silver-powder",
+          "level": 14,
+          "moves": ["rage", "fury-attack", "twineedle"],
+          "natureId": "jolly",
+          "speciesId": "beedrill"
+        }
+      ],
+      "subAreaId": "tansy-gym",
+      "zoneId": "glimmerwood"
     }
   ],
   "schemaVersion": 1

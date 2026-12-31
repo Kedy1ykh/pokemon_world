@@ -39,6 +39,7 @@ import type {
   SaveWriteFailureReason,
 } from '../ports';
 import type { TutorialTrigger } from '../tutorial/catalog';
+import type { ClassTrainerBattleRef } from '../world/miniBosses';
 import type {
   HealingPointState,
   MenuBlocker,
@@ -207,8 +208,16 @@ export type AppCommand =
   | { readonly type: 'settings.setTutorials'; readonly patch: Partial<TutorialSettings> }
   /** Re-enable tutorial prompts and clear every individual dismissal. */
   | { readonly type: 'settings.resetTutorials' }
-  /** Dismiss one tutorial callout; the prompt id is stored device-level. */
-  | { readonly type: 'tutorial.dismiss'; readonly promptId: string }
+  /**
+   * Dismiss one tutorial callout; the prompt ids are stored device-level in
+   * one write. `alsoPromptIds` lets a decline close related prompts (the
+   * guided first catch offer and its guide) atomically.
+   */
+  | {
+      readonly type: 'tutorial.dismiss';
+      readonly promptId: string;
+      readonly alsoPromptIds?: readonly string[];
+    }
   /** Change the Shift/Set battle style; device-level. */
   | { readonly type: 'settings.setBattle'; readonly patch: Partial<BattleSettings> }
   /** Assign or clear one remappable control binding; device-level. */
@@ -355,6 +364,8 @@ export type AppCommand =
       readonly battleGymId?: string;
       /** Start this rival battle when the pre-battle script finishes. */
       readonly battleRivalId?: string;
+      /** Start this class-roster battle when the pre-battle script finishes. */
+      readonly battleClassTrainer?: ClassTrainerBattleRef;
     }
   | {
       readonly type: 'internal.interactionEffects';
@@ -462,6 +473,10 @@ export type AppEffect =
   | { readonly type: 'battle.start'; readonly spawnId: string }
   | { readonly type: 'battle.startGym'; readonly gymId: string }
   | { readonly type: 'battle.startRival'; readonly rivalId: string }
+  | {
+      readonly type: 'battle.startClassTrainer';
+      readonly battle: ClassTrainerBattleRef;
+    }
   | {
       readonly type: 'battle.act';
       readonly action: import('@pokeworld/core').BattleAction;

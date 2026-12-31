@@ -92,21 +92,28 @@ describe('Pokedex catalog', () => {
     expect(meowth?.dexNumber).toBe(52);
   });
 
-  it('resolves every Pokedex form through the shared placeholder fallback', async () => {
+  it('resolves every Pokedex form to final art without the placeholder fallback', async () => {
     const { session } = await loadProductionSaveContent();
-    const [catalog, menu, placeholder] = await Promise.all([
+    const [catalog, menu, placeholder, assets] = await Promise.all([
       loadPokedexCatalog(session),
       loadMenuCatalog(session, {
         resolveAssetUrl: (file) => `/content/assets/${file}`,
       }),
       session.getAsset('placeholder:art'),
+      session.listAssets(),
     ]);
+    const assetsById = new Map(assets.map((asset) => [asset.id, asset]));
     const formKeys = Object.keys(catalog.forms);
-    expect(formKeys.length).toBeGreaterThan(1000);
+    expect(formKeys).toHaveLength(1143);
     for (const formKey of formKeys) {
-      expect(menu.sprites[formKey], formKey).toBeDefined();
+      const dexAsset = assetsById.get(`dex:${formKey}`);
+      expect(dexAsset, formKey).toBeDefined();
+      expect(dexAsset!.placeholder, formKey).toBe(false);
+      expect(menu.sprites[formKey], formKey).toBe(
+        `/content/assets/${dexAsset!.file}`,
+      );
     }
-    expect(Object.values(menu.sprites)).toContain(
+    expect(Object.values(menu.sprites)).not.toContain(
       `/content/assets/${placeholder.file}`,
     );
   });

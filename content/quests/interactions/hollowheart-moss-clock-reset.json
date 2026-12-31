@@ -1,0 +1,25 @@
+{
+  "id": "hollowheart-moss-clock-reset",
+  "target": {
+    "kind": "object",
+    "objectId": "hollowheart-moss-clock",
+    "site": { "zoneId": "glimmerwood", "subAreaId": "hollowheart" }
+  },
+  "event": "interact",
+  "condition": {
+    "all": [
+      {
+        "questStatus": "side.moss-clock",
+        "status": "active",
+        "beatId": "reset-clock"
+      },
+      { "flag": "side.moss-clock.channel-cleared" },
+      { "not": { "flag": "world.moss-clock.clock-reset" } }
+    ]
+  },
+  "scriptId": "hollowheart-moss-clock-reset-script",
+  "effects": [
+    { "setFlag": "world.moss-clock.clock-reset" },
+    { "setFlag": "world.moss-clock.misting" }
+  ]
+}

@@ -31,13 +31,78 @@
       "initial": false
     },
     {
+      "id": "world.glide.sail-lines",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.glide.haul",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.glide.complete",
+      "owner": "world",
+      "initial": false
+    },
+    {
       "id": "world.old-barrow-press-examined",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.old-barrow-press-wedge-found",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.siding.lever-reset",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.siding.crank-freed",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.miniboss.dabney.won",
       "owner": "world",
       "initial": false
     },
     {
       "id": "side.orchard-second-harvest.crates-recovered",
       "owner": "side.orchard-second-harvest",
+      "initial": false
+    },
+    {
+      "id": "side.press-stones-hollow.clue-found",
+      "owner": "side.press-stones-hollow",
+      "initial": false
+    },
+    {
+      "id": "side.press-stones-hollow.press-refitted",
+      "owner": "side.press-stones-hollow",
+      "initial": false
+    },
+    {
+      "id": "side.press-stones-hollow.press-turns",
+      "owner": "side.press-stones-hollow",
+      "initial": false
+    },
+    {
+      "id": "side.siding-signal.signal-box-freed",
+      "owner": "side.siding-signal",
+      "initial": false
+    },
+    {
+      "id": "side.siding-signal.signal-lamp-lit",
+      "owner": "side.siding-signal",
+      "initial": false
+    },
+    {
+      "id": "side.siding-signal.lineside-walk-open",
+      "owner": "side.siding-signal",
       "initial": false
     },
     {
@@ -180,6 +245,216 @@
     {
       "id": "mythical.diancie.colony-settled",
       "owner": "mythical.diancie",
+      "initial": false
+    },
+    {
+      "id": "world.climb.peg-tool-crib",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.climb.refit",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.climb.complete",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.swim-dive.flood-wood",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.swim-dive.complete",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.mirewood.drowned-bell-route-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.mirewood.lock-keepers-float-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.mirewood.net-house-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.mirewood.gauge-float.1",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.mirewood.gauge-float.2",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.mirewood.gauge-float.3",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.mirewood.depth-gauge-restored",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.mirewood.tide-tallies-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.mirewood.tally-niche-opened",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.mirewood.logbook-recovered",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.net-house.winch-freed",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.net-house.rack-reset",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.miniboss.minter.won",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "side.lock-keepers-float.floats-recovered",
+      "owner": "side.lock-keepers-float",
+      "initial": false
+    },
+    {
+      "id": "side.lock-keepers-float.depth-gauge-reads",
+      "owner": "side.lock-keepers-float",
+      "initial": false
+    },
+    {
+      "id": "side.counting-posts.clue-found",
+      "owner": "side.counting-posts",
+      "initial": false
+    },
+    {
+      "id": "side.counting-posts.logbook-recovered",
+      "owner": "side.counting-posts",
+      "initial": false
+    },
+    {
+      "id": "side.counting-posts.counting-post-restored",
+      "owner": "side.counting-posts",
+      "initial": false
+    },
+    {
+      "id": "side.net-house.hoist-cleared",
+      "owner": "side.net-house",
+      "initial": false
+    },
+    {
+      "id": "side.net-house.hoist-works",
+      "owner": "side.net-house",
+      "initial": false
+    },
+    {
+      "id": "side.net-house.boardwalk-shortcut-open",
+      "owner": "side.net-house",
+      "initial": false
+    },
+    {
+      "id": "world.moss-clock.channel-cleared",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.moss-clock.clock-reset",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.moss-clock.misting",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.lantern.note-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.lantern.lantern-examined",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.lantern.wind-chime-recovered",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.lantern.wind-chime-refitted",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.high-walk.hatch-freed",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.miniboss.lark.won",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "side.moss-clock.channel-cleared",
+      "owner": "side.moss-clock",
+      "initial": false
+    },
+    {
+      "id": "side.moss-clock.clock-reset",
+      "owner": "side.moss-clock",
+      "initial": false
+    },
+    {
+      "id": "side.lantern-in-the-flower-glade.lantern-found",
+      "owner": "side.lantern-in-the-flower-glade",
+      "initial": false
+    },
+    {
+      "id": "side.lantern-in-the-flower-glade.lantern-lit",
+      "owner": "side.lantern-in-the-flower-glade",
+      "initial": false
+    },
+    {
+      "id": "side.lantern-in-the-flower-glade.encounter-assist",
+      "owner": "side.lantern-in-the-flower-glade",
+      "initial": false
+    },
+    {
+      "id": "side.high-walk.hatch-freed",
+      "owner": "side.high-walk",
+      "initial": false
+    },
+    {
+      "id": "side.high-walk.opened",
+      "owner": "side.high-walk",
       "initial": false
     }
   ]

@@ -1,0 +1,18 @@
+{
+  "id": "flower-glade-lantern-refit-script",
+  "variants": [
+    {
+      "budgetFor": [{ "questId": "side.lantern-in-the-flower-glade" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You hook the wind-chime back onto the lantern's ring. The brass settles against the glass."
+        },
+        {
+          "kind": "line",
+          "text": "A breeze turns the chime. The lantern answers with a warm glow, even before dusk."
+        }
+      ]
+    }
+  ]
+}

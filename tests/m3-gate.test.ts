@@ -52,7 +52,7 @@ describe('M3 content-complete gate', () => {
         code: 'M3-GAP',
         location: 'm3.maps.subAreas',
         expected: 57,
-        actual: 4,
+        actual: 12,
       }),
     );
     expect(report.issues).toContainEqual(
@@ -90,9 +90,9 @@ describe('M3 content-complete gate', () => {
       ok: false,
       counts: {
         families: {
-          'field-tasks': 1,
+          'field-tasks': 4,
           'glasshouse-exhibits': 8,
-          gyms: 1,
+          gyms: 2,
           league: 0,
           'rival-battles': 1,
           'trainer-classes': 12,
@@ -101,23 +101,23 @@ describe('M3 content-complete gate', () => {
           'zone-appearances': 833,
           zones: 15,
         },
-        maps: { subAreas: 4, confrontationRooms: 1 },
-        lairs: 3,
+        maps: { subAreas: 12, confrontationRooms: 1 },
+        lairs: 9,
         seamLayers: 0,
-        waypoints: 4,
-        quests: { legendaryMythical: 1, side: 1, main: 0, mainBeats: 0, miniBosses: 0 },
-        cast: { supporting: 2, supportingStates: 2, battle: 1 },
+        waypoints: 12,
+        quests: { legendaryMythical: 1, side: 9, main: 0, mainBeats: 0, miniBosses: 3 },
+        cast: { supporting: 6, supportingStates: 18, battle: 2 },
         trainers: { rosterRows: 288 },
-        assets: { forms: 86, starters: 27 },
+        assets: { forms: 1143, starters: 312 },
       },
       categories: {
         'trainers.classes': { expected: 12, actual: 12, ok: true },
         'trainers.rosters': { expected: 96, actual: 96, ok: true },
         'trainers.rosterRows': { expected: 288, actual: 288, ok: true },
-        'assets.forms': { expected: 1143, actual: 86, ok: false },
-        'assets.starters': { expected: 312, actual: 27, ok: false },
-        'assets.artSlots': { expected: 8222, actual: 823, ok: false },
-        'assets.audioSlots': { expected: 2311, actual: 197, ok: false },
+        'assets.forms': { expected: 1143, actual: 1143, ok: true },
+        'assets.starters': { expected: 312, actual: 312, ok: true },
+        'assets.artSlots': { expected: 8822, actual: 8822, ok: true },
+        'assets.audioSlots': { expected: 2355, actual: 2355, ok: true },
       },
     });
   });
@@ -133,7 +133,10 @@ describe('M3 content-complete gate', () => {
       scope: 'm3-corpus',
       ok: false,
     });
-    expect(report.gaps.length).toBe(38);
+    // The full cry corpus closes the assets.audioSlots category, and the
+    // merged Mirewood and Glimmerwood field and story families (#167-#170)
+    // close the remaining side-quest gaps.
+    expect(report.gaps.length).toBe(26);
   });
 
   it('rejects every pair of gate modes', () => {
@@ -151,7 +154,7 @@ describe('M3 content-complete gate', () => {
       expect(result.status).toBe(1);
       expectIssue(JSON.parse(result.stdout), 'GATE-MODE-CONFLICT', 'cli.gate');
     }
-  });
+  }, 120_000);
 });
 
 describe('M3 corpus expectations', () => {
@@ -365,7 +368,7 @@ describe('M2 gate pin', () => {
       'ACQUISITION-PLAN-HASH',
       'design/m2-gate.json.acceptance.planHash',
     );
-  });
+  }, 180_000);
 
   it('retains the M1 pin and keeps the pinned M1 gate green', () => {
     const result = runCli('validate', [

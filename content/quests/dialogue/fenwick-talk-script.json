@@ -1,0 +1,45 @@
+{
+  "id": "fenwick-talk-script",
+  "variants": [
+    {
+      "id": "changed",
+      "condition": {
+        "any": [
+          { "flag": "side.lock-keepers-float.depth-gauge-reads" },
+          { "flag": "side.net-house.boardwalk-shortcut-open" }
+        ]
+      },
+      "budgetFor": [
+        { "questId": "side.lock-keepers-float" },
+        { "questId": "side.net-house" }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "fenwick",
+          "text": "You've a keeper's eye for the water. The delta runs true because of it."
+        },
+        {
+          "kind": "line",
+          "speakerId": "fenwick",
+          "text": "No gate opens in vain while you carry that care."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "fenwick",
+          "text": "The delta's levels read plain enough to me."
+        },
+        {
+          "kind": "line",
+          "speakerId": "fenwick",
+          "text": "If the sluice needs clearing, the intake is the place to start."
+        }
+      ]
+    }
+  ]
+}

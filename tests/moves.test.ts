@@ -435,10 +435,22 @@ describe('production moves bundle and loader', () => {
     }
     expect(bootChunks.has(recordChunk('species', 'caterpie'))).toBe(true);
     expect(bootChunks.has(recordChunk('species', 'mew'))).toBe(false);
-    expect(family('discoveries')).toEqual({});
+    expect(Object.keys(family('discoveries'))).toEqual([
+      'lamplighter-lantern',
+      'mirewood-drowned-logbook',
+      'old-barrow-press-hollow',
+    ]);
     expect(Object.keys(family('quests'))).toEqual([
       'mythical.diancie',
+      'side.counting-posts',
+      'side.high-walk',
+      'side.lantern-in-the-flower-glade',
+      'side.lock-keepers-float',
+      'side.moss-clock',
+      'side.net-house',
       'side.orchard-second-harvest',
+      'side.press-stones-hollow',
+      'side.siding-signal',
     ]);
     for (const chunkId of Object.values(family('quests'))) {
       expect(bootChunks.has(chunkId), chunkId).toBe(false);

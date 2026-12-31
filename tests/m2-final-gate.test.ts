@@ -99,10 +99,10 @@ describe('final M2 gate', () => {
         sliceHandlersUndeclared: 0,
         sliceHandlersUnimplemented: 0,
         slicePendingRoots: 0,
-        maps: 9,
-        quests: 2,
-        shops: 1,
-        fieldTasks: 1,
+        maps: 22,
+        quests: 10,
+        shops: 3,
+        fieldTasks: 4,
       },
     });
     expect(report.handlerCoverage.counts).toMatchObject({
@@ -186,9 +186,9 @@ describe('final M2 gate', () => {
       ok: true,
       issues: [],
       counts: {
-        entries: { final: 1019, placeholder: 2569, total: 3588 },
-        artSlots: { m2Required: 2818 },
-        audioSlots: { m2Required: 767 },
+        entries: { final: 11129, placeholder: 51, total: 11180 },
+        artSlots: { m2Required: 3418 },
+        audioSlots: { m2Required: 811 },
         forms: { m2Required: 371, m3Pending: 772, total: 1143 },
         starters: { m2Required: 312, m3Pending: 0, total: 312 },
       },

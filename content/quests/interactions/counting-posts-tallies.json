@@ -1,0 +1,14 @@
+{
+  "id": "counting-posts-tallies",
+  "target": {
+    "kind": "object",
+    "objectId": "counting-post-tallies",
+    "site": { "zoneId": "mirewood", "subAreaId": "stilt-hamlet" }
+  },
+  "event": "interact",
+  "scriptId": "counting-posts-tallies-script",
+  "effects": [
+    { "discoverQuest": "side.counting-posts" },
+    { "setFlag": "world.mirewood.tide-tallies-read" }
+  ]
+}

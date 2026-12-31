@@ -144,10 +144,12 @@ recovery copy. The schema (`saveSnapshotBodyV2Schema` in
   location, no custom labels).
 
 Derived state (weather, Dex counts, completion predicates, battle forms) and
-device settings are never stored in the save. A battle form is rejected by
-load validation. All 94 unique species require a slot even though only Diancie
-is reachable in M1; an acquired slot needs exactly one owned instance, an
-unacquired slot needs none, and per-save form alternatives share one ledger.
+device settings are never stored in the save. The save projects the earned
+badge ids, so content can require one specific badge (`{ badge: "<id>" }`)
+instead of only a badge count. A battle form is rejected by load validation.
+All 94 unique species require a slot even though only Diancie is reachable in
+M1; an acquired slot needs exactly one owned instance, an unacquired slot
+needs none, and per-save form alternatives share one ledger.
 Pins are validated against the authored map sites and the save's discovered
 waypoints/POIs: unknown, undiscovered, duplicate, or over-limit pins refuse
 the load into recovery. Pins are playable state, not device settings; they
@@ -155,6 +157,10 @@ persist through the accepted autosave triggers, manual save, and the
 tab-hidden best-effort write, and add no autosave trigger. The Map overlay
 places and removes pins on discovered locations and the keyboard-accessible
 pin list lists every discovered location with the same ten-pin limit.
+Flags must be declared in `flags.json`, except the derived `discovery.<id>`
+flags written by a discovery effect: load validation accepts one when `<id>`
+is an authored discovery, so recording a discovery needs no separate flag
+declaration.
 
 Storage and lifecycle (`packages/adapters/src/save/idb-save-service.ts` and
 `packages/application/src/save/`):
@@ -254,7 +260,9 @@ The full contract is covered by `tests/save-*.test.ts`, `tests/autosave.test.ts`
   headings, bag names and shop actions.
 - **Budgets.** `pnpm size:check` enforces the app shell ≤ 600 KB gzip, boot
   content ≤ 1 MB gzip, each runtime map chunk ≤ 1 MB gzip, the first-build
-  audio package ≤ 20 MB raw, and the Phaser no-physics guard from ADR-0002.
+  audio package ≤ 20 MB raw over the frozen M1/M2 audio ids, and the Phaser
+  no-physics guard from ADR-0002. The expanded audio corpus is reported
+  separately as `full-audio` with no ceiling until the M4 measurement.
   The shell resolves Phaser's supported core entry plus the factories the
   two scenes use, keeping the no-physics build and the same guard.
 
@@ -284,9 +292,13 @@ The full contract is covered by `tests/save-*.test.ts`, `tests/autosave.test.ts`
   migrate it.
 - **Tutorial callouts.** The closed moment/surface contract and callout UI are
   complete; individual dismissal, global skip at New Game and in Settings, and
-  reset are device-level and add no save field. M2 ships no production prompt
-  definitions; the first-hour prompt families are M3 content, and tests use a
-  test-only fixture catalog.
+  reset are device-level and add no save field. The production first-hour
+  catalog in `packages/application/src/tutorial/first-hour.ts` supplies the
+  seven prompt families; action tokens resolve to the current primary bindings
+  when a prompt is selected. The `first-control` prompt is location-scoped to
+  Hearthplain/Starter Town through the trigger's optional zone/sub-area keys,
+  so free control or a tutorial reset elsewhere does not offer it; the gate
+  adds no save field. Tests also use a test-only fixture catalog.
 - **Accessibility.** Every DOM surface exposes semantic names/roles/state and
   live announcements; core flows are keyboard-only with visible focus, no
   traps, no pointer-only action, and focus return; 200% text/zoom keeps
