@@ -833,6 +833,17 @@ describe('world catalog presentation content', () => {
     expect(withArt.art?.environmentUrls['sprite:player']).toBeUndefined();
     expect(menu.itemIconUrl).toBe('art/t0/ui/item-icons.png');
     expect(menu.itemIconCells['potion']).toBe(0);
+    expect(menu.itemIconUrls['potion']).toBe('art/pokeapi/items/potion.png');
+    expect(menu.itemIconUrls['poke-ball']).toBe(
+      'art/t0/ui/ball-poke-ball.png',
+    );
+    expect(menu.itemIconUrls['tm-acid-spray']).toBe(
+      'art/t0/ui/item-icon-tm-acid-spray.png',
+    );
+    expect(menu.itemIconUrls['ability-capsule']).toBe(
+      'art/pokeapi/items/ability-capsule.png',
+    );
+    expect(Object.keys(menu.itemIconUrls)).toHaveLength(600);
     expect(menu.fontUrl).toBe('fonts/silkscreen/silkscreen-regular.ttf');
     expect(menu.skin.panelUrl).toBe('art/t0/ui/panel.png');
     expect(menu.skin.buttonUrl).toBe('art/t0/ui/button.png');

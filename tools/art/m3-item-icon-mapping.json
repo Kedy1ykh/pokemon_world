@@ -2270,1939 +2270,1939 @@
       "itemId": "tm-acid-spray",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-acid-spray.png",
-      "sha256": "7d6c34e86a99ef3719b19434e6770c77954a619cbc97c9353f904501b3abecb1"
+      "sha256": "b12a31a25f6407a5f1820386ba2c79be93adb6878f5cedf35edbcb51ae034e3d"
     },
     {
       "id": "ui:item-icon-tm-acrobatics",
       "itemId": "tm-acrobatics",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-acrobatics.png",
-      "sha256": "f61027b13d7dc1c54fcfb3c3c33ad6834183aa7dd66659f2a76bc9e67473a4c0"
+      "sha256": "b791477f0dec3e38ebd85167f2717336d3d54621bd3d6169771b12d6673b92d1"
     },
     {
       "id": "ui:item-icon-tm-aerial-ace",
       "itemId": "tm-aerial-ace",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-aerial-ace.png",
-      "sha256": "b0b78b335dd65d845e616b47e0fac70ddeffccc46d61dd9a1c4fe79bab076a25"
+      "sha256": "34573b32a060d587358fba79133fddaa3161bb221deacff9ba575cb26da8eb16"
     },
     {
       "id": "ui:item-icon-tm-agility",
       "itemId": "tm-agility",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-agility.png",
-      "sha256": "cae02e489eed18e6e52b8b76dc5a9d1328a3d6da6d47c47a6dadd41b39f21b3b"
+      "sha256": "0f92e007e89d324bd85b3fddb9a3792f03d4e69b12bba693b229bdf1654acd16"
     },
     {
       "id": "ui:item-icon-tm-air-cutter",
       "itemId": "tm-air-cutter",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-air-cutter.png",
-      "sha256": "40eb01369f08e64ae6b0c1740b6cad3b96601a778427aae0bb89efe6e9ba2fe7"
+      "sha256": "48cb6aa95cb40b3dc8b9c9c8557898113c2986fc7a91053afbc63eca3144b9ae"
     },
     {
       "id": "ui:item-icon-tm-air-slash",
       "itemId": "tm-air-slash",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-air-slash.png",
-      "sha256": "0561f7c0d9dc0623930bb70f632906409e9a5837caa20f59f6799297c87f0c90"
+      "sha256": "ca14997880389b223ac7ee1f549264819179e42c86e9e76880ef66f9ab9970d5"
     },
     {
       "id": "ui:item-icon-tm-alluring-voice",
       "itemId": "tm-alluring-voice",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-alluring-voice.png",
-      "sha256": "d1ed2d0b6609993c5af4b88c0e119fb7a7b504bd5af821491d67f911146fc7e5"
+      "sha256": "2ca122d009627a2545a491b21e7f10c9ee96b7306aa420c325fac98ce544895c"
     },
     {
       "id": "ui:item-icon-tm-ally-switch",
       "itemId": "tm-ally-switch",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-ally-switch.png",
-      "sha256": "380fa9e5f6cc441ff768b17c04b8162dfae5b71ae0e1af18df4c3f21d6c175f3"
+      "sha256": "d97d86fd44dc8f6c841aadcecab3eaa708a5e5898f8b4215fd360f9e525a8705"
     },
     {
       "id": "ui:item-icon-tm-amnesia",
       "itemId": "tm-amnesia",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-amnesia.png",
-      "sha256": "9d9cc3956d69ce01f8576ac2a32071413df8e5840cbfdeb020bd7a352ded0947"
+      "sha256": "6fc40cc4a7145421673d6b50e2af660962f0e752cfbda67f1ac32e479521c8c6"
     },
     {
       "id": "ui:item-icon-tm-assurance",
       "itemId": "tm-assurance",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-assurance.png",
-      "sha256": "8d5b4bd0a7f980dd3d45fe24dece51d4c40b3e13cfc0e84f3584c47ad6ac34b6"
+      "sha256": "c384150b95ec419e2aa005e26d63c75800403998f4dd6d7033192b15b5d025f6"
     },
     {
       "id": "ui:item-icon-tm-attract",
       "itemId": "tm-attract",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-attract.png",
-      "sha256": "ec8383bb95f3238b44d47bc794c9b3fe31a6fe23f36bc690aa94db5482e665e9"
+      "sha256": "610e547bc9683b2d4d09e65fa1d26768103d73f6c482fecffa8fa5d74b61106a"
     },
     {
       "id": "ui:item-icon-tm-aura-sphere",
       "itemId": "tm-aura-sphere",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-aura-sphere.png",
-      "sha256": "8447fb17919fc4ac8f511071d5295e8a8571cd3b6bc9454fa89f96a2e3f3d9fd"
+      "sha256": "5a24d045c07b1774c2c72eea8db8eab4891230d2fc93ca74842312c3ae7582f5"
     },
     {
       "id": "ui:item-icon-tm-avalanche",
       "itemId": "tm-avalanche",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-avalanche.png",
-      "sha256": "8326e99bbed4a26615be8d188a685fa99949bd19aab4160b3238d5d9c1b8c7c8"
+      "sha256": "ab1987a995c7fcae0963bffba00cd35b16574c104b06377a8a5c8e0bd4e5760a"
     },
     {
       "id": "ui:item-icon-tm-baton-pass",
       "itemId": "tm-baton-pass",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-baton-pass.png",
-      "sha256": "90f8bba86bfaf2200b09a75f48d6a2b1d60d8b8bf1a81d2e2612d9f4bcd8af9e"
+      "sha256": "65c2dc4bb46903eaece7a7e3f40a31e2cc61ba00ee47b7333a3780fb77dade4e"
     },
     {
       "id": "ui:item-icon-tm-beat-up",
       "itemId": "tm-beat-up",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-beat-up.png",
-      "sha256": "de09256cbd2d151b74c7379f54139041f748c9e3c0d274f022d3b53ddfcad0dd"
+      "sha256": "02720c94b82b3767201754cb300eef2395fc85df851fabb77c9065bde67e4a88"
     },
     {
       "id": "ui:item-icon-tm-blast-burn",
       "itemId": "tm-blast-burn",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-blast-burn.png",
-      "sha256": "33b854ab115ef802f21199454ad722bd7d2e04bc4f2e3a9afae56be7b980939d"
+      "sha256": "2b125f6bf02ac297e2fe46086741e4e82457a8b80a5786f28ad6a5463a03eaef"
     },
     {
       "id": "ui:item-icon-tm-blaze-kick",
       "itemId": "tm-blaze-kick",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-blaze-kick.png",
-      "sha256": "387652db9c053b21d9d63669da3bf9a5f5f99f3022ca0005e0430ec1c0db3865"
+      "sha256": "3f5db5e929be3b0a9a02af821c440b96d05b54b15533fdd4929297b627db6fc4"
     },
     {
       "id": "ui:item-icon-tm-blizzard",
       "itemId": "tm-blizzard",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-blizzard.png",
-      "sha256": "c9b73231cdb06b4aa4cc1aa2063c615e6770271ffca1116f82922eebf1d12d4a"
+      "sha256": "c84106f173079c1d43f4d10476f6657435d75009eeaa05d84bc05f586764ff4f"
     },
     {
       "id": "ui:item-icon-tm-body-press",
       "itemId": "tm-body-press",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-body-press.png",
-      "sha256": "457b42b966b62797234e15f34ebd5f28bc9ee0ad6469d611c76c5623dc32fd0d"
+      "sha256": "8fd92f92cb6efcc4a8d71fa4b30c3d3c237c412e16b43f9a45c5d7d43e79c939"
     },
     {
       "id": "ui:item-icon-tm-body-slam",
       "itemId": "tm-body-slam",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-body-slam.png",
-      "sha256": "5ee7f630f50322b42961415b93e3e771ac1611844f9e3afeb6cc0b1f25b4a128"
+      "sha256": "1c88f2138c2d8183261815f21177b28e0784ef7e648ed8b083d542581d57ad69"
     },
     {
       "id": "ui:item-icon-tm-bounce",
       "itemId": "tm-bounce",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-bounce.png",
-      "sha256": "b934dd0ae9e8326e11e9887ece49524882c0a11bb47cc84c571ada301a7bc161"
+      "sha256": "c373fd5a3af1deaca1f19a76de312ce572bee604c87b22ef4a8c2e8f6330def8"
     },
     {
       "id": "ui:item-icon-tm-brave-bird",
       "itemId": "tm-brave-bird",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-brave-bird.png",
-      "sha256": "4051748b8f7794288b999c28a83ef05af1694f1d2373e21c8feb75c0773b0bcf"
+      "sha256": "d3620e562f3d074618dbf96015c8289f7070c326a2ea7b134b0ae61f666bca67"
     },
     {
       "id": "ui:item-icon-tm-breaking-swipe",
       "itemId": "tm-breaking-swipe",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-breaking-swipe.png",
-      "sha256": "ffa30aaed933087e47c7dafe4f9b41da5c3cc1e9d9b3ba517af954a86d2d2191"
+      "sha256": "a8013416f854f24175a0166e50cf7af3c2a0130cdc99dc783843959c55df637c"
     },
     {
       "id": "ui:item-icon-tm-brick-break",
       "itemId": "tm-brick-break",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-brick-break.png",
-      "sha256": "d25030f28885b87ab031288ab6b10bce74f48775e53fc111df57e08fe537a397"
+      "sha256": "e94ecee029dadaaca7041e8a58dc2c2178a91d01ca279b337b545655ea7e352a"
     },
     {
       "id": "ui:item-icon-tm-brine",
       "itemId": "tm-brine",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-brine.png",
-      "sha256": "7a9c66364a53924ac4b16bbeae3f5ab92225b12d94614dddf170cb67f0289297"
+      "sha256": "3986129bc14cb127596f4a5820a5e6211c6a0b90482a0a2664de16e9333cd65f"
     },
     {
       "id": "ui:item-icon-tm-brutal-swing",
       "itemId": "tm-brutal-swing",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-brutal-swing.png",
-      "sha256": "c3895795fa3f38613faa9024abf96a36b08d9a9a7bb8bb614542505498bfc2a8"
+      "sha256": "70320a75d9597454f4fdd17e812394b132039101d1a99f675a6e9fee3c016670"
     },
     {
       "id": "ui:item-icon-tm-bug-bite",
       "itemId": "tm-bug-bite",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-bug-bite.png",
-      "sha256": "75934f795299d055176bbb85bdaccce93696b187fc54ac68ff763589147ced16"
+      "sha256": "7d695f7a369002eb852749603324666d0a483c1ecce0f3afd564fa96a84f0ea7"
     },
     {
       "id": "ui:item-icon-tm-bug-buzz",
       "itemId": "tm-bug-buzz",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-bug-buzz.png",
-      "sha256": "85e157f3166a086889cb281f3886c1f2e6a300350395cc7e94af2c631ca81ea8"
+      "sha256": "4618c251d4af0cbb7d16fcdc1bb07e238d5774172f677b25427de71e2c7ea456"
     },
     {
       "id": "ui:item-icon-tm-bulk-up",
       "itemId": "tm-bulk-up",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-bulk-up.png",
-      "sha256": "1e4ec59ddcf2db34a7237d1701c49c79b61ab24eb9fe54008ae2b5c3bf1e5106"
+      "sha256": "143ce8b551e8d93a803a0331d5ff84b4bc170bcfdf360976726a9cb14e778f56"
     },
     {
       "id": "ui:item-icon-tm-bulldoze",
       "itemId": "tm-bulldoze",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-bulldoze.png",
-      "sha256": "bc92d8060eb746f85c11f419793663325bdd625deefbd16b9f62bbe1096cd95c"
+      "sha256": "b9c9fdeeef1852d4ef75af0fdcadde373e5e7136738c25124bb6af6fb2d5b8da"
     },
     {
       "id": "ui:item-icon-tm-bullet-seed",
       "itemId": "tm-bullet-seed",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-bullet-seed.png",
-      "sha256": "1e9315c6804f87f142da01b7c403fc88aff923779fec4be37bc66141f26316d7"
+      "sha256": "6399420068e3b0db98d0890be0696690572f63b68935bd069ad76874fceb8a59"
     },
     {
       "id": "ui:item-icon-tm-burning-jealousy",
       "itemId": "tm-burning-jealousy",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-burning-jealousy.png",
-      "sha256": "50f05f57a811e91c49356a1bc59580f78439d3a41876f225d2dfb89bd641777e"
+      "sha256": "ee4409dda1db30974ea59002c6cebc3e389c0ccbf9cc4b79274467c70cae80a9"
     },
     {
       "id": "ui:item-icon-tm-calm-mind",
       "itemId": "tm-calm-mind",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-calm-mind.png",
-      "sha256": "f1829b6f53fbbcbc8fca4a60f3b073be00c906f239b5c86cd470fdf73f0ac46f"
+      "sha256": "6011c24cc62b419465b40c6a26b6c3409c1317ca71c4a8699e79292556928f19"
     },
     {
       "id": "ui:item-icon-tm-charge",
       "itemId": "tm-charge",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-charge.png",
-      "sha256": "71a89f395fb035586fc9b6b8599f4651bf1ea19a17352ba4b4b4752223db2cfa"
+      "sha256": "e7a0ca0fc7e9f533d136535e61141c4f452d92475d6bcd1e008485bc3169f2ae"
     },
     {
       "id": "ui:item-icon-tm-charge-beam",
       "itemId": "tm-charge-beam",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-charge-beam.png",
-      "sha256": "6b320bdbef734d494572c17df8840cee84942189cd940ba039e5bc4da460e819"
+      "sha256": "f9512b9d199560abc0d8ff593f4ee90acb0c7fb503d9f4987c9d00b44c440dd0"
     },
     {
       "id": "ui:item-icon-tm-charm",
       "itemId": "tm-charm",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-charm.png",
-      "sha256": "360fc3e58360676d897adb409e81b093c7cad7c02d3f8d2785e909b9e0faf8d2"
+      "sha256": "25e0505ba44791529862b89ee2575db1bc163d6b28ef4a69de430431ab6d6666"
     },
     {
       "id": "ui:item-icon-tm-chilling-water",
       "itemId": "tm-chilling-water",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-chilling-water.png",
-      "sha256": "a0cf5d892068bb97faf14a6d8618483a85dd444da36a3af0184d7990083a9586"
+      "sha256": "fb554264279f2bab119426d078450719890423b1fbd4a3ec25e4fe7eefe104d8"
     },
     {
       "id": "ui:item-icon-tm-close-combat",
       "itemId": "tm-close-combat",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-close-combat.png",
-      "sha256": "cb7d4e7ac655b81fb92443bdc8433f078b11fc4c6afc261195dae0bc94458b6f"
+      "sha256": "02ce54eb81406452e0727d4fab6a2f1184450a73c652bb6ee1bdf0c24ba19810"
     },
     {
       "id": "ui:item-icon-tm-confide",
       "itemId": "tm-confide",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-confide.png",
-      "sha256": "2c7bc8d8748463d3d1887aa4da5b8adc20c8e665bdecec1dab664dbec0f62b9b"
+      "sha256": "08daa620d3e10a937f8eafcee57e1c0bd502532d97886b94063e40b959de178a"
     },
     {
       "id": "ui:item-icon-tm-confuse-ray",
       "itemId": "tm-confuse-ray",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-confuse-ray.png",
-      "sha256": "c348974c882cd763ccd94f98a4680b1bab323e543aa0a815653ebe779f4cbd6a"
+      "sha256": "30a49eeb61441b774ac21add6d213dd0646989b91253689204a86467e608e37d"
     },
     {
       "id": "ui:item-icon-tm-cosmic-power",
       "itemId": "tm-cosmic-power",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-cosmic-power.png",
-      "sha256": "192be02c0679f46f89c95b6705ec2113037f4deca31506b7fc4015307e8e02a7"
+      "sha256": "94b354429ffd0f774bf754ca7c311f37a52ab2b22c4dcb852299f056995b8140"
     },
     {
       "id": "ui:item-icon-tm-cross-poison",
       "itemId": "tm-cross-poison",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-cross-poison.png",
-      "sha256": "1e20896ad7b7bfb78f0ed7fd71a5bed0b814a96837d547d48f01b2853efbc782"
+      "sha256": "6d1a9d5d3ee1ffb66d1955c21daeae98426c968bafe21eb35ee245a7647f6480"
     },
     {
       "id": "ui:item-icon-tm-crunch",
       "itemId": "tm-crunch",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-crunch.png",
-      "sha256": "5b93523b0cde5c0e711b45c2fd89229b201a9ae858befa86ba98aa434007aad2"
+      "sha256": "5e79ea018c24c4e6f200ce40989518d2e87af1aafc0e8d9e4c11dd33cee57f31"
     },
     {
       "id": "ui:item-icon-tm-curse",
       "itemId": "tm-curse",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-curse.png",
-      "sha256": "a2e78bcfd4cb7be58cdb81506eddd7ac45a7fead03bec8655a4832762c6ae6c6"
+      "sha256": "61da02e03856d37e735a702977e890b9088cae74f6137b17b2168ae679358669"
     },
     {
       "id": "ui:item-icon-tm-dark-pulse",
       "itemId": "tm-dark-pulse",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-dark-pulse.png",
-      "sha256": "5c07063ee0da8f4b93d25d122187d43b54c3617b357940fdccb576050d8deef0"
+      "sha256": "4316b696c544d03b959f4020d083cdf5e4299b82a7994d3b2c94404846c96c9a"
     },
     {
       "id": "ui:item-icon-tm-darkest-lariat",
       "itemId": "tm-darkest-lariat",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-darkest-lariat.png",
-      "sha256": "f79b7b8fa85a8bdd5796cf640f9ca3b72b9521ce51016685a3c180abc26fdf96"
+      "sha256": "2d131e4374aef21213287260287c29503205e0f3ceb44f9bff989cd44f525ab1"
     },
     {
       "id": "ui:item-icon-tm-dazzling-gleam",
       "itemId": "tm-dazzling-gleam",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-dazzling-gleam.png",
-      "sha256": "baa814df35083b3764adcedb75f75299ebb86e69f32f145629cf42058b718202"
+      "sha256": "b265e5e7e3d4126056bf9ccd50624bfb47299cf4af9551448a694094c5a72d35"
     },
     {
       "id": "ui:item-icon-tm-dig",
       "itemId": "tm-dig",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-dig.png",
-      "sha256": "2845c7b379d1c0949d1cb65ca18d3c186c15037058152357b09a4daa463f004f"
+      "sha256": "5ebfbc209d00262c7530142216bf6554adad0f7fdc1393bd81d2dad66492b0a5"
     },
     {
       "id": "ui:item-icon-tm-disarming-voice",
       "itemId": "tm-disarming-voice",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-disarming-voice.png",
-      "sha256": "a1d2e256e41bd0040f44301cefe4a585d4dd1e1ccec4972f5767a65befc2c308"
+      "sha256": "db45b8fa8ba2b390e821ce7345cc4d68b33077044c1c87cf4ff5cbbb13a9901b"
     },
     {
       "id": "ui:item-icon-tm-dive",
       "itemId": "tm-dive",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-dive.png",
-      "sha256": "455c0bb0d5d92c7dfa356c7fc523773a6e6719c0801a9eb72447bb3cda0a30af"
+      "sha256": "e542a3a20feb0971d9b4d3d8d21a0d499407026396a662ab3b1a3f5035a5cffd"
     },
     {
       "id": "ui:item-icon-tm-double-team",
       "itemId": "tm-double-team",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-double-team.png",
-      "sha256": "93d249335222a7b5b4e920e9061024b30d5821cd76070514e8496b7afc419ae0"
+      "sha256": "1ab851bec8041c3f20ab09100baa9ec4397ada2c47615ffd107f45e2ed9a85c8"
     },
     {
       "id": "ui:item-icon-tm-double-edge",
       "itemId": "tm-double-edge",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-double-edge.png",
-      "sha256": "32f10c328ec08ce0fff34565cb3eb63e7aa72ca7ecc48a30b31fad912cf1e92c"
+      "sha256": "d63d17a8962458cf2bc7ec8b30bebcad2e4225697eda85a6a6964af989fcbaac"
     },
     {
       "id": "ui:item-icon-tm-draco-meteor",
       "itemId": "tm-draco-meteor",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-draco-meteor.png",
-      "sha256": "3beb8baf54f0929a0671750f1a9eec80acd1fe1ad3d5afb700c16b56eb71a07d"
+      "sha256": "9f84f1f6086e4297f30cb7017f2c706fa8e03927670ab7b07cece5ca071bb2b7"
     },
     {
       "id": "ui:item-icon-tm-dragon-claw",
       "itemId": "tm-dragon-claw",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-dragon-claw.png",
-      "sha256": "7abb7afe9a90d8a4f257783ec70c1c6aa7026877008d9b450dbd442783db24a2"
+      "sha256": "b09f50b0003d4398cf4842d9b68d7db140986d8fcbbc168a60a44514033d0809"
     },
     {
       "id": "ui:item-icon-tm-dragon-dance",
       "itemId": "tm-dragon-dance",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-dragon-dance.png",
-      "sha256": "25da2151ddfc879568d440307eb9969472613578f16d34eb2b80e4868c308d45"
+      "sha256": "56c11e6d175b9e49906f3e8d6bc855f5f537e8c8f3134562cb64af594bbcb70b"
     },
     {
       "id": "ui:item-icon-tm-dragon-pulse",
       "itemId": "tm-dragon-pulse",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-dragon-pulse.png",
-      "sha256": "66f461d0b08a196b080bdf9f8a8dcb83929ec70e9a6b5e4e1b7be1d81c6466c0"
+      "sha256": "0d5b2cb2aad5e4679b44e5f03ce8e1a9f0baeb166cf4bd5d597b714a321db32a"
     },
     {
       "id": "ui:item-icon-tm-dragon-tail",
       "itemId": "tm-dragon-tail",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-dragon-tail.png",
-      "sha256": "1bc3b19b9c80daf20ab723ee6fde4e819927b731ca6852f457521b27b969afce"
+      "sha256": "b2fd359b64db5303551e62270012cf82760d1cabd118dbe61591fb5e4aea0c37"
     },
     {
       "id": "ui:item-icon-tm-drain-punch",
       "itemId": "tm-drain-punch",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-drain-punch.png",
-      "sha256": "95fe5c75cea65c2e03836ca75d5d70280670cebadb061c45be9f0748e11261b4"
+      "sha256": "69eae093dce84a9d95b80e71b8bac4f2d6b5d8d54dd5a104d2829ab9c26b4475"
     },
     {
       "id": "ui:item-icon-tm-draining-kiss",
       "itemId": "tm-draining-kiss",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-draining-kiss.png",
-      "sha256": "fa94a7bc99f2b6aacec4b0b92a282752b5373c45776ff4851c7e246b065b1b9f"
+      "sha256": "203f5cd4eca9a6f26770d3ecc5a5bfb76a28ca6ce54785980cc7f45c7c200e51"
     },
     {
       "id": "ui:item-icon-tm-dream-eater",
       "itemId": "tm-dream-eater",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-dream-eater.png",
-      "sha256": "14e2b6829ca454d266c1991535d03087c63571f127cca33dbd5923e34cb33737"
+      "sha256": "cd872535812843c058c3ec53654e819106aeaaad6b1f1bc9b39d1a5d6ee96d9f"
     },
     {
       "id": "ui:item-icon-tm-drill-run",
       "itemId": "tm-drill-run",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-drill-run.png",
-      "sha256": "44a404934084612f3b749e0771ddc78cb738402d8d8653926074ee7d81484c28"
+      "sha256": "92a6dc3f5680d2ee5f68cbc6da7cdaaf246ee613e40d124acd37eee7bae35c08"
     },
     {
       "id": "ui:item-icon-tm-dual-wingbeat",
       "itemId": "tm-dual-wingbeat",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-dual-wingbeat.png",
-      "sha256": "45cc28ccb7665e118d5b747d9af82150d5b8d1bbee14b5ba3e769d47b4215f2d"
+      "sha256": "5c19c5bbc7a0c77d50e8da1aee19105a1f084965333ed0b538d1536a2122d653"
     },
     {
       "id": "ui:item-icon-tm-earth-power",
       "itemId": "tm-earth-power",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-earth-power.png",
-      "sha256": "1420c0af985561e5d53959d6598042da358bb5771161acb0cbcb3077df92ff6d"
+      "sha256": "a2e0b458e7c5aa6a897c4b52960e6524a085fc77a7552000441080192eae2cdb"
     },
     {
       "id": "ui:item-icon-tm-earthquake",
       "itemId": "tm-earthquake",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-earthquake.png",
-      "sha256": "9034a43199f4cbd5eb3800d50faa339527384fca61f44dc49b16530299521f11"
+      "sha256": "b3d4ef1d42652cc40fe5027277d7ef08a611ca7c6e79c85a41709282146ba797"
     },
     {
       "id": "ui:item-icon-tm-echoed-voice",
       "itemId": "tm-echoed-voice",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-echoed-voice.png",
-      "sha256": "f633762dc0b3421a9e4b6c2cbb0fd15d1cf61226c0a1c1ab3d32f4a52e8ae8e4"
+      "sha256": "a8ddec78a689e3a5a42d5e8f0cd8250d2ca21cb42f2d61aa14aac02052a9df16"
     },
     {
       "id": "ui:item-icon-tm-eerie-impulse",
       "itemId": "tm-eerie-impulse",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-eerie-impulse.png",
-      "sha256": "cd62410c9333185a0a0f0e046f722eb821b5c1497c63c88a78cf1e3d1b8b438d"
+      "sha256": "ffeb50c01daa51bf803440bb3b989e4c128b83a8ea31d68b99a83053efbdaadb"
     },
     {
       "id": "ui:item-icon-tm-electric-terrain",
       "itemId": "tm-electric-terrain",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-electric-terrain.png",
-      "sha256": "dae227d8a3ee2a26ad4081d454ead0816846000240ae2d1d50f16ef8aaab6eb5"
+      "sha256": "fdedec73f039e2a282d5440d27406862e43715582c3f1d310e250fe52b1888c9"
     },
     {
       "id": "ui:item-icon-tm-electro-ball",
       "itemId": "tm-electro-ball",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-electro-ball.png",
-      "sha256": "b46cb8479f1645d1ab14f93b015cadb476db85c1606512f573db587118df3acd"
+      "sha256": "c446696c50f43221798544608067dff0e41f8bc06b2ffe403f75512a199897ba"
     },
     {
       "id": "ui:item-icon-tm-electroweb",
       "itemId": "tm-electroweb",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-electroweb.png",
-      "sha256": "7f2c3cfe8e1d626b2fd1b6efec9ed2a34add054aebb4fdaa9823de4393cfe385"
+      "sha256": "bdeebf4c85b043bcc71c3475ff817fd7e0ec9129a169276d7ae33a6da4f301ee"
     },
     {
       "id": "ui:item-icon-tm-encore",
       "itemId": "tm-encore",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-encore.png",
-      "sha256": "f706bd3619e55d0342f626df0e885d944caca9b92419edd46ec8714370aa93f2"
+      "sha256": "739ef28e2f870dd1b48f6237b96ff3f56634655b085a0e67240cf9a29d8abf7c"
     },
     {
       "id": "ui:item-icon-tm-endeavor",
       "itemId": "tm-endeavor",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-endeavor.png",
-      "sha256": "965d8aa735f9347c5a7def2f8385fff5eda484f839bb71e9854e9d7b3aa9a482"
+      "sha256": "16567d69784084dc6be09a29364d3bad17d5bbf43dbb9bc5206fbceff0b9464c"
     },
     {
       "id": "ui:item-icon-tm-endure",
       "itemId": "tm-endure",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-endure.png",
-      "sha256": "8d5c58d92345c4e8c075d86eb82434fc93b0cb2d6fb759d288157e27bb7a426a"
+      "sha256": "a7bbddadb4e247601b93dc6d0cebf0b3d0bbff3e69df34828ed14e325f560a38"
     },
     {
       "id": "ui:item-icon-tm-energy-ball",
       "itemId": "tm-energy-ball",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-energy-ball.png",
-      "sha256": "5b147a060d7d69e675411553e4fbe8db97abaac8b7036c9f0187b26d3f41b3ff"
+      "sha256": "5bf7716a5e44cbf2b68ab892d1fa105c062d89ad2372e14b0c761db3a1273049"
     },
     {
       "id": "ui:item-icon-tm-expanding-force",
       "itemId": "tm-expanding-force",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-expanding-force.png",
-      "sha256": "9a676499fb9d8b676c22c1e08f1dbaff6fe0c129b5eee951c99e7bc05658e08a"
+      "sha256": "ad1aaaef2811285f4a6f46ca789ddd2ea7165679fd26626a052342fe232f450b"
     },
     {
       "id": "ui:item-icon-tm-facade",
       "itemId": "tm-facade",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-facade.png",
-      "sha256": "d5330a0edd0c845e0b0226186e774d179bcdaf2014fe96a05cc88e02b39fe82c"
+      "sha256": "d3f325f6378ffddacb46cf81dc85d0503cd434ceb32c4d3f2051eb93cc0f86f1"
     },
     {
       "id": "ui:item-icon-tm-fake-tears",
       "itemId": "tm-fake-tears",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-fake-tears.png",
-      "sha256": "e9a4f597a36d34e5b7a999098478a07af1752c0dca19372728566eb9156e5af4"
+      "sha256": "4f65beff9cd9e89602cfb1420171a1b11d8a6ee574ebb5bc971846e6cdc9e705"
     },
     {
       "id": "ui:item-icon-tm-false-swipe",
       "itemId": "tm-false-swipe",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-false-swipe.png",
-      "sha256": "32cd737791d111d9f46e14722fa2a8191ae212d36976dc499f18080b6159c7e1"
+      "sha256": "5453daeea8cc3b55b72e4729541d43a5dbd7176d2c7214237f2130269be908b8"
     },
     {
       "id": "ui:item-icon-tm-feather-dance",
       "itemId": "tm-feather-dance",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-feather-dance.png",
-      "sha256": "7d3dd89a4dbc84fd66db1fc763ca6b8c32bd30d18b0e6244f2970df44d05d49f"
+      "sha256": "0f7331b72421b40a7907e51c42f9c3a59eb2257f6a086747d92069446fa5090c"
     },
     {
       "id": "ui:item-icon-tm-fire-blast",
       "itemId": "tm-fire-blast",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-fire-blast.png",
-      "sha256": "ae65edf637bdbd30b690d183b313c54c3fb31750cff233d2856650dcec752e40"
+      "sha256": "929ca5b215e9c20cf09889e3cbe2120ff2f612de33fc427960e85243d6ad94b1"
     },
     {
       "id": "ui:item-icon-tm-fire-fang",
       "itemId": "tm-fire-fang",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-fire-fang.png",
-      "sha256": "248716f706560a8a1e4ab43c888d87d61d3c36d7f82038560a511a23fd2bfef8"
+      "sha256": "3298ee5455d244404514110c266c5c4a275fce5ff391725d3e611c92a8cce4cb"
     },
     {
       "id": "ui:item-icon-tm-fire-pledge",
       "itemId": "tm-fire-pledge",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-fire-pledge.png",
-      "sha256": "3bf4ac94bbe9ef2885efcfdd1e24d5abaaed1a6c5ea7c29384ee8422f56e1aee"
+      "sha256": "aeb4547d59799f02c8eb08c1a84133696744c818d15e11a1001b75e01c3b07ec"
     },
     {
       "id": "ui:item-icon-tm-fire-punch",
       "itemId": "tm-fire-punch",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-fire-punch.png",
-      "sha256": "dfc06f7545638f00e2dacada57aa67b09b9e2f1bc5c902f2ae80a4bb79b7f153"
+      "sha256": "a463c55b706131a3fff91a2f55e3ef9835ebb81ebdd1255eada5d03d1e55ea3e"
     },
     {
       "id": "ui:item-icon-tm-fire-spin",
       "itemId": "tm-fire-spin",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-fire-spin.png",
-      "sha256": "853bf8c862038d5d9c67185dc5b3d732767b4a165fa98fa1f5bb328147f7f964"
+      "sha256": "fd6e7413952bff75a3fbbcb56e64ae66a61dfb7b100fc27f8d4adf783f2c4945"
     },
     {
       "id": "ui:item-icon-tm-flame-charge",
       "itemId": "tm-flame-charge",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-flame-charge.png",
-      "sha256": "484f6baef375f10f2942653c4442fb981d49a7d9a9ff7ec7f4a02c01183d9ff2"
+      "sha256": "02ebe91bec703afc2b50fbcfa32d5724d2f4405ff30b754bcdc18e9b84cf5dd5"
     },
     {
       "id": "ui:item-icon-tm-flamethrower",
       "itemId": "tm-flamethrower",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-flamethrower.png",
-      "sha256": "aa8a8668f714664508e0b3c457f87916abd6546749f707735152f4b9502eaa2e"
+      "sha256": "17f7b7848e002f331d7d334d1c9fd6dc5d72ebf5624d872feaf70cab1af97df7"
     },
     {
       "id": "ui:item-icon-tm-flare-blitz",
       "itemId": "tm-flare-blitz",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-flare-blitz.png",
-      "sha256": "0d1e2ed8b5612ad05da6fb2dd46dce3315020c7e6d70095706a26be618b7ced9"
+      "sha256": "7432f2c33d4e2ae1da6c5fae7f9f2cf8ec6b3ddcef60190624c6fe6348170a54"
     },
     {
       "id": "ui:item-icon-tm-flash-cannon",
       "itemId": "tm-flash-cannon",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-flash-cannon.png",
-      "sha256": "1124009a9e832aed17be4fb8726f9bad39df70825d24c00600d746112155301d"
+      "sha256": "01a15f1824cfa69423af9913092d7ad7a1fa9a510fc439425fc26c327fb33ac1"
     },
     {
       "id": "ui:item-icon-tm-fling",
       "itemId": "tm-fling",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-fling.png",
-      "sha256": "5669c4d70edc31707cde11f18590fc9eb3eb8b70fa64e887a5f4d112fda1701d"
+      "sha256": "6c3e5eb64d7c7188c4f19bee1af5d1f9a239ea2da9568687ca1a504037ef3349"
     },
     {
       "id": "ui:item-icon-tm-flip-turn",
       "itemId": "tm-flip-turn",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-flip-turn.png",
-      "sha256": "c4b4124aaf769f47924e9998ba8f491e670353dcf5459fa96859aeab9ae0e964"
+      "sha256": "09f3b79c088cf75a216d16f4ebd786e7892400ff33d47571f0a6a825a17a47fb"
     },
     {
       "id": "ui:item-icon-tm-fly",
       "itemId": "tm-fly",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-fly.png",
-      "sha256": "30f108fac3850bcf7ea06abb0946368b96da6b06096006c03e97aaed906330ec"
+      "sha256": "398c5afa60cb8fb9c8c24691a55c04a97213de09506f592de60ae1c4fcd86514"
     },
     {
       "id": "ui:item-icon-tm-focus-blast",
       "itemId": "tm-focus-blast",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-focus-blast.png",
-      "sha256": "3d2803e176ba3b9363b793c9fea7a5c2ebcdee44668124fe7d007b214919e53c"
+      "sha256": "a8ae48b90b9d38a07105b96bcda8ed0fed438a58fe35ac6e12e6e20dbb0053cb"
     },
     {
       "id": "ui:item-icon-tm-focus-energy",
       "itemId": "tm-focus-energy",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-focus-energy.png",
-      "sha256": "33655efa3cd3942aa1e0317064520e9150500f0928c47547136c18ec42334dc5"
+      "sha256": "85916fac9294b166f9e43683cee6719d05fd06709027a43a2c1adf98258c397c"
     },
     {
       "id": "ui:item-icon-tm-focus-punch",
       "itemId": "tm-focus-punch",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-focus-punch.png",
-      "sha256": "1cd499a6bdf22cb151f18f962bff11b6e24c6aff211769a1fb9b0b1e728a422c"
+      "sha256": "26642bd5b3c008b29151d6cdc0136eecd5ab484dc40fb36b2ac81201fa15d897"
     },
     {
       "id": "ui:item-icon-tm-foul-play",
       "itemId": "tm-foul-play",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-foul-play.png",
-      "sha256": "502f16fec699556465a10c722c7a995ab692edd7848430faa406e061ae90fe55"
+      "sha256": "d1ecada7de23380b55e9291ae5fcb33b231729e79bd96395564a8ecac5f4df7a"
     },
     {
       "id": "ui:item-icon-tm-frenzy-plant",
       "itemId": "tm-frenzy-plant",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-frenzy-plant.png",
-      "sha256": "03c2048ff605e37e389e42afad1563145bf7eb5d82c742c31a978f265e97f8b8"
+      "sha256": "9dc1e1d57e9a17e1c5c9f5870884fce0aadee08e4b67ba19d67650ec4efe2229"
     },
     {
       "id": "ui:item-icon-tm-future-sight",
       "itemId": "tm-future-sight",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-future-sight.png",
-      "sha256": "2df5298167c58da4a78fdfd669d1099e91467782a3757e16e91c28ca239acac3"
+      "sha256": "187c4966016a2b97ab1101e1b42f89031a43dbe53cb4990a40470fc91c7e76b2"
     },
     {
       "id": "ui:item-icon-tm-giga-drain",
       "itemId": "tm-giga-drain",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-giga-drain.png",
-      "sha256": "e28c7e3d016837d4196641e00a004ef7f1acaab2fb3fa25e2041d1bdcb6017fd"
+      "sha256": "25cca478182ae83a6134438824ebde86eda7424d08b30f0163f0b1054471656a"
     },
     {
       "id": "ui:item-icon-tm-giga-impact",
       "itemId": "tm-giga-impact",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-giga-impact.png",
-      "sha256": "7285823f4e1a72d221b11893f20e7a8b2d976c6e177128c000fd5755d320b88d"
+      "sha256": "bf4d48828e180d710f507def781cc1f93c6f30c1cc50a6764fb642d9a7aa35e9"
     },
     {
       "id": "ui:item-icon-tm-grass-knot",
       "itemId": "tm-grass-knot",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-grass-knot.png",
-      "sha256": "ba23d140678351c6a514804ec5e6f78780044f08681c53c5a199a46b8b1ef277"
+      "sha256": "2a09b5778c1a0cd0000db82220c4ad67a198f852fc50730be4b6d6618e512885"
     },
     {
       "id": "ui:item-icon-tm-grass-pledge",
       "itemId": "tm-grass-pledge",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-grass-pledge.png",
-      "sha256": "b72b8ebe377d47f04cfa841a0661d1d5a852da0de797426d3a3acec96e0fea8a"
+      "sha256": "279fb715f2bed3cd1cabed8e02bc317bd499ca902722e0dcb7ad2fead78d230b"
     },
     {
       "id": "ui:item-icon-tm-grassy-glide",
       "itemId": "tm-grassy-glide",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-grassy-glide.png",
-      "sha256": "427175d1597996b9b42fd1dc0d4f2d81b9a455436ec4901c8a2b3b78faac7300"
+      "sha256": "9049b5a6ac60ecb705e706bbe57aff490bc89dca21f42632cc77650b0bb351e4"
     },
     {
       "id": "ui:item-icon-tm-grassy-terrain",
       "itemId": "tm-grassy-terrain",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-grassy-terrain.png",
-      "sha256": "629d6697d4da807e8b9cba8de79fc55cb95051c6298a0bccd4e4b960688da63a"
+      "sha256": "28476112403636c36060ce5d17140263a2d6e8b09583fdb7a1a99372155b13b0"
     },
     {
       "id": "ui:item-icon-tm-gravity",
       "itemId": "tm-gravity",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-gravity.png",
-      "sha256": "ddc2f35a8b3feb017b48dec905e3c37726d822f256ca18fded282b81069dde29"
+      "sha256": "a812ee1c8c1bcdb54b1a758b0de38643507d2dad3895c97b5882b201ff68003e"
     },
     {
       "id": "ui:item-icon-tm-guard-swap",
       "itemId": "tm-guard-swap",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-guard-swap.png",
-      "sha256": "987c3c9a23986213710b0c06ec427e534152fa744bbfaf1a2c544d764c7957ca"
+      "sha256": "e345974a0ac7b8c830c8aa71651440be5f8f5b307bd81772a1388c1959a3f6ff"
     },
     {
       "id": "ui:item-icon-tm-gunk-shot",
       "itemId": "tm-gunk-shot",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-gunk-shot.png",
-      "sha256": "5715b8924a2b24ef578f804b68ba6c630189d88415eb109dccb60c6bb10f8195"
+      "sha256": "383b3a02cd38ca41c2c04a737df945f2bacb569755536de974925a0783d3dcc8"
     },
     {
       "id": "ui:item-icon-tm-gyro-ball",
       "itemId": "tm-gyro-ball",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-gyro-ball.png",
-      "sha256": "817bad9e9ca534a2f9b04ebfbcba86b12826bc06f6388331ae9af3329bd9a66b"
+      "sha256": "247c138f340d54ccf88dcb892a32ee573eb4ffa2c247b8451e1451ad9af1f292"
     },
     {
       "id": "ui:item-icon-tm-hard-press",
       "itemId": "tm-hard-press",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-hard-press.png",
-      "sha256": "97daf3585deb7ebc134a5d9607b77b3cd154c3c1a9ef8fd3bbe8ec879c3cdfe9"
+      "sha256": "9b13455b45b9a26eda9947572e7d0d2b7349f7867e5737afe3c76b51b2d0fb1e"
     },
     {
       "id": "ui:item-icon-tm-haze",
       "itemId": "tm-haze",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-haze.png",
-      "sha256": "a3b3d140a600321cedb40e5bc3bdae9e16c8512b49086fd1c1b4d2b47f9068b8"
+      "sha256": "05d129da92c849c60086209d912f95d06fa0f23fcc9ef9d974a435b89e2fb05a"
     },
     {
       "id": "ui:item-icon-tm-heat-crash",
       "itemId": "tm-heat-crash",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-heat-crash.png",
-      "sha256": "c5df56252e96f86038c2834eed41a0d65aa893d492d5abbd0b3358fbe6c41128"
+      "sha256": "0300ed4cdea40dd25b664df4eafed4581ab12f48058cb430b5723254258c3b7c"
     },
     {
       "id": "ui:item-icon-tm-heat-wave",
       "itemId": "tm-heat-wave",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-heat-wave.png",
-      "sha256": "3d8840aed1bff667ed57b889619cd974fa65aeedd4da4d11f1a59707e495644a"
+      "sha256": "067efda8fde6b347a8647a5f93aeda4547a1955f13e30d9dcbe74915de19fb84"
     },
     {
       "id": "ui:item-icon-tm-heavy-slam",
       "itemId": "tm-heavy-slam",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-heavy-slam.png",
-      "sha256": "3376f236f28aa5b7ad6d00eda3625a7d92e968783480b1ee517bfc9dda9fff42"
+      "sha256": "26ea27a00180df76460947ac8d93458adda87566b6395f66e4765fc4cdd6f74b"
     },
     {
       "id": "ui:item-icon-tm-hex",
       "itemId": "tm-hex",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-hex.png",
-      "sha256": "75476eca1ecebb0f22e268f052b9f8a33e249e307236db80f3330cee461c1633"
+      "sha256": "8bd2e5e89d740f72144017af65f00df11ad855e940ea0923e1daf48c508876d7"
     },
     {
       "id": "ui:item-icon-tm-high-horsepower",
       "itemId": "tm-high-horsepower",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-high-horsepower.png",
-      "sha256": "8d80445acd5e735af89a905be474ccc2b0a2321323e01c224df6f1e4e1bed100"
+      "sha256": "d4ce70984e90e49a2fce3e80b6c0285adc26c9cf35c2cd4d90827103af8bdde7"
     },
     {
       "id": "ui:item-icon-tm-hurricane",
       "itemId": "tm-hurricane",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-hurricane.png",
-      "sha256": "b8698b6d00f594a1acda6868d5b97685efc85261a68f00ab60aec7007f5925be"
+      "sha256": "cf80514ffd4fe8c093f2c1404adc7a1dca69a4a17a3e6d6681f1570fab6b6b22"
     },
     {
       "id": "ui:item-icon-tm-hydro-cannon",
       "itemId": "tm-hydro-cannon",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-hydro-cannon.png",
-      "sha256": "6a65bf64247b7e74811f83fcb8dd03b7755608f761a347c6b26dee2569a3f0d4"
+      "sha256": "ab0a1cb8723f7b8fd58b32f22110f2a3dc4f4cb964634ec58d41cd2b5e87bd8a"
     },
     {
       "id": "ui:item-icon-tm-hydro-pump",
       "itemId": "tm-hydro-pump",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-hydro-pump.png",
-      "sha256": "6ea73b5b7b23f68f40f3831088fa1909bce51a27dff95d96b3a4bdd3b3938848"
+      "sha256": "aa9a8b4209abfe298c1aa45b7d81859c6250f65a6e93ccf027552e2fd0bac04d"
     },
     {
       "id": "ui:item-icon-tm-hyper-beam",
       "itemId": "tm-hyper-beam",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-hyper-beam.png",
-      "sha256": "cbc451bb1877bd0ab91cf56b5703937ee901cec72ef18b00def35e96f29298bd"
+      "sha256": "5461d4d5756b930501a1a8e1adc379481867cb14070e09641f2d6c1d50c8e76f"
     },
     {
       "id": "ui:item-icon-tm-hyper-voice",
       "itemId": "tm-hyper-voice",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-hyper-voice.png",
-      "sha256": "730b8a644ccd540ea1cf8ac9a361a45996da968a8066cf2503eae9b1e87a9e47"
+      "sha256": "a0c6e15069dc88807542e849d7cc5df804080e87e6509547d81e4129a9b81446"
     },
     {
       "id": "ui:item-icon-tm-ice-beam",
       "itemId": "tm-ice-beam",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-ice-beam.png",
-      "sha256": "0b2efc253644ad83e3f1503b101a5a2810021fdd5c167a45d697298c510b3d86"
+      "sha256": "5ee4e3b640376b1db590af4b02c4cdce279b916be5ec21b54d1e98740495ac8c"
     },
     {
       "id": "ui:item-icon-tm-ice-fang",
       "itemId": "tm-ice-fang",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-ice-fang.png",
-      "sha256": "8ed43a5834228c7ab0d406c9766cdd8d230436523419773c1d83814e7074e36d"
+      "sha256": "584c7e81f28651a777766bd0d81ac6e1d8b4e018a9db863b574cced0bb4bc7ba"
     },
     {
       "id": "ui:item-icon-tm-ice-punch",
       "itemId": "tm-ice-punch",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-ice-punch.png",
-      "sha256": "08067f9e162be8cffc9525f3ef31617a6b8be5c417342a5c48daf1932cd0cc43"
+      "sha256": "3f891cbafdaddb0d3c3a6c29deae366b46c0e597112a29bc46655e76d726c6e9"
     },
     {
       "id": "ui:item-icon-tm-ice-spinner",
       "itemId": "tm-ice-spinner",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-ice-spinner.png",
-      "sha256": "c279d133cee0e9a63cf64a3863701408cf6c9ad58c767792fffcef33ec8f6a0a"
+      "sha256": "a126eb34fd08f9e8e97263b0d855b01fd048e4afefe8d669293b1df09e58851b"
     },
     {
       "id": "ui:item-icon-tm-icicle-spear",
       "itemId": "tm-icicle-spear",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-icicle-spear.png",
-      "sha256": "af536cfa1794e95e082dae82e5c9ff4cfb5099bb53d6cc1a3d4aeb80fe09ce6e"
+      "sha256": "bd13e4c33380b1df65268a4f9b1c5685fc72c3edc70a03f8b1d05821a81c6d4d"
     },
     {
       "id": "ui:item-icon-tm-icy-wind",
       "itemId": "tm-icy-wind",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-icy-wind.png",
-      "sha256": "ab96d9a7c9b50e4d9e696bef9a4d7d87ab696e97c37cd2b4f6b63ed13d40a2cd"
+      "sha256": "430dbebad0fe936e2934524d1eb795014a315e4735b850b969ff66ce6ba6a5bf"
     },
     {
       "id": "ui:item-icon-tm-imprison",
       "itemId": "tm-imprison",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-imprison.png",
-      "sha256": "6d465d3bedb5a381eb55b29ebf8ea33b0827ba3a8316867b7de760837fbc5042"
+      "sha256": "acc52f2fc8b8cae2c9dac77116afeb49c47224adac3c072bfd13ebfb83119ce9"
     },
     {
       "id": "ui:item-icon-tm-infestation",
       "itemId": "tm-infestation",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-infestation.png",
-      "sha256": "d1f2f66aea30069646d5b449273c64c8e44a94f196d32c111639d41d99e62770"
+      "sha256": "ce7b4fee27ee82b6be4c54f5968e88bf26c625d81d46ed33720d9af8f94a271a"
     },
     {
       "id": "ui:item-icon-tm-iron-defense",
       "itemId": "tm-iron-defense",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-iron-defense.png",
-      "sha256": "41df3b8c1e25cb1cf04c61df71af8e5ecab1764fe22f232de5653e3b5fc6b5b2"
+      "sha256": "7b12334a20f998f17da1dd48e590a1c3b6f29e7cf1db32d152a4bc22fe00bf84"
     },
     {
       "id": "ui:item-icon-tm-iron-head",
       "itemId": "tm-iron-head",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-iron-head.png",
-      "sha256": "48254098d4a80f54c44e0f32f6920e936d30042738f402522f3f78ede76e21d8"
+      "sha256": "1d25e8288aa7a3ef4b714fa366f2f7305bd0abcfd9d7b2911722b093eee9211d"
     },
     {
       "id": "ui:item-icon-tm-iron-tail",
       "itemId": "tm-iron-tail",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-iron-tail.png",
-      "sha256": "8eb5777bacf26a524b179e15b0e4c10c64c5ed8b1ce4705631a79b1bf3e3590e"
+      "sha256": "54f90e2223d8a6b1cf08feb9145bb33dda9233c987200ac5a16b5eb17ab7934b"
     },
     {
       "id": "ui:item-icon-tm-knock-off",
       "itemId": "tm-knock-off",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-knock-off.png",
-      "sha256": "8b37e1a0be4ccc8a44bedc7b947825fe8ed827343cbf3d8b34f1da467681f402"
+      "sha256": "0921b5195a17c363cfbbb4799108c16b89267a383be08f755b39251c47816dd1"
     },
     {
       "id": "ui:item-icon-tm-lash-out",
       "itemId": "tm-lash-out",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-lash-out.png",
-      "sha256": "aa1b64a740e9ec9da2eb2d93a18d367a87a7ec71bc9503570b5c88abd8e1d857"
+      "sha256": "f2d8e8ef5fe2118290ef4079f1af3b6dc09519554dff47ea5b02ff25ca8804b7"
     },
     {
       "id": "ui:item-icon-tm-leaf-blade",
       "itemId": "tm-leaf-blade",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-leaf-blade.png",
-      "sha256": "d1852cf34d350366717816d551a95c2a79028b4058f1028e46ddd56fd3328e67"
+      "sha256": "0c5e551e02ea79de2efdfde7254c76982cb6e6cbf1fe85757a147e584c499533"
     },
     {
       "id": "ui:item-icon-tm-leaf-storm",
       "itemId": "tm-leaf-storm",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-leaf-storm.png",
-      "sha256": "da9f4f060729372fb09774f7bd7d893bb08b768e8826e9519f0431f7208d6571"
+      "sha256": "5d6f5c25be455ecff32d6c47c7673b085f57aba80cf02d799138519e6144bdb0"
     },
     {
       "id": "ui:item-icon-tm-leech-life",
       "itemId": "tm-leech-life",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-leech-life.png",
-      "sha256": "474fc51f57e1173fbe07d0d196426bf7d2118aaa247d77595aa202e047abfffa"
+      "sha256": "cb78cf8f68d9578f59b751403adb875c473d665a19380f33eee02f1b93b0acea"
     },
     {
       "id": "ui:item-icon-tm-light-screen",
       "itemId": "tm-light-screen",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-light-screen.png",
-      "sha256": "26c40d45b4df479c81c68b25f31dc04514a7d452fd4a5178d4dba85d80ccd245"
+      "sha256": "c095597679dfcec771032971432cbba941206bb7ad56143fad1b906f85b6bfaf"
     },
     {
       "id": "ui:item-icon-tm-liquidation",
       "itemId": "tm-liquidation",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-liquidation.png",
-      "sha256": "aa03946e48b1ce1a848f95395b419144508fa379ca09e20bf582f09b1d2d8131"
+      "sha256": "660b3a98b9986c31ff08c5acde9aea4f8dde067c2bf30bf5fe276587208acb3c"
     },
     {
       "id": "ui:item-icon-tm-low-kick",
       "itemId": "tm-low-kick",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-low-kick.png",
-      "sha256": "10b6f5fafaaf4119275fd10f539861c9be7f813ad6b287d5d0ada063e4a51d82"
+      "sha256": "87b4a814a5ff0db8f36de11e60e0cb44e5b9f0ab25257dd1368dfe3a444394b6"
     },
     {
       "id": "ui:item-icon-tm-low-sweep",
       "itemId": "tm-low-sweep",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-low-sweep.png",
-      "sha256": "05ea5d5f4bcf116a0b1d90202ad08d6fcc1c2f9731788d59e2626e531eb4d75c"
+      "sha256": "1af6006aded9b0ef16a430f3ba4dd64d20a9de669f6c7c74b890bb4fba9536ce"
     },
     {
       "id": "ui:item-icon-tm-lunge",
       "itemId": "tm-lunge",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-lunge.png",
-      "sha256": "9a6b6284c9140dfed4b20497a462d4f0763630c743e48f9e582f2216c9789f74"
+      "sha256": "ad2d34e5cc76e0558268deb73f2be2018b6e50e90d64a8af7327f84d81b304bb"
     },
     {
       "id": "ui:item-icon-tm-magic-room",
       "itemId": "tm-magic-room",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-magic-room.png",
-      "sha256": "0a0ab8ce6c4bcc9694d47f557309c0700a1d29d7c5d0d6562a86399e2acad08b"
+      "sha256": "1f9e4d135e2caa248d073f38050007e0b1f9a8844d53adddb4a252578b94b42a"
     },
     {
       "id": "ui:item-icon-tm-magical-leaf",
       "itemId": "tm-magical-leaf",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-magical-leaf.png",
-      "sha256": "bb152abe0cdf4de7c1e613a119d2e7836a230191d1c00d748e27e8435f762288"
+      "sha256": "d6e871345fe0e520df55d866d6d9e354aaa4968c519ddd63ffadf625b9c94c7b"
     },
     {
       "id": "ui:item-icon-tm-mega-kick",
       "itemId": "tm-mega-kick",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-mega-kick.png",
-      "sha256": "d453c9480864a853169a93251c91ca488d306cc4f3de001d7be888a245300098"
+      "sha256": "0a0dcfdc4d608bc829559073948a80e76b6be189a18b5f6c30d538c83bfac5ef"
     },
     {
       "id": "ui:item-icon-tm-mega-punch",
       "itemId": "tm-mega-punch",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-mega-punch.png",
-      "sha256": "251a39542903bbb7450a229e4cfbeebcd120f6bed29c6db4c790a214878229e7"
+      "sha256": "3bbf9fa7c23a688d458cb0ec859cad81bd024bbeb5c0f66821858c42db93a0b0"
     },
     {
       "id": "ui:item-icon-tm-megahorn",
       "itemId": "tm-megahorn",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-megahorn.png",
-      "sha256": "59854211c037ced1976bfcb9ca1017f6267e578a510c0e761d4feeebed2c6fe1"
+      "sha256": "7e7639f615a45006741217a02c49aa26a56867ae8726124088285aab709bd5fb"
     },
     {
       "id": "ui:item-icon-tm-metal-claw",
       "itemId": "tm-metal-claw",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-metal-claw.png",
-      "sha256": "900dbe655e3b9724287ec04ed1e25a5e2397dbf1b3fced60ffa7d313ab9ed9a3"
+      "sha256": "2fc1c1d8c35cf234b920597e622ae1e1a9d836439929cb7042a093c2f5386f83"
     },
     {
       "id": "ui:item-icon-tm-metal-sound",
       "itemId": "tm-metal-sound",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-metal-sound.png",
-      "sha256": "e9195aa0130ec8be70d2f8820be0181040940b90cb90316613fa90c08c128d59"
+      "sha256": "72fa8116420d3b8a0f6b8a2eaec0049a5f14c72a3e2b5352d3ce6f4e479d31e5"
     },
     {
       "id": "ui:item-icon-tm-meteor-beam",
       "itemId": "tm-meteor-beam",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-meteor-beam.png",
-      "sha256": "ea89e94531d2bbbd0ae23fa13ee65a04279a7d854202876ecd61ba4e720def2d"
+      "sha256": "63cbd9a8f42cf3116efcd32218066beebfd65f0dcfe284d142984ab02ef3d728"
     },
     {
       "id": "ui:item-icon-tm-metronome",
       "itemId": "tm-metronome",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-metronome.png",
-      "sha256": "f706bd3619e55d0342f626df0e885d944caca9b92419edd46ec8714370aa93f2"
+      "sha256": "068a345cefbc72ada6f8a1c5880cc99f435577d42fe95327b9aa9beb3c7a3c4a"
     },
     {
       "id": "ui:item-icon-tm-misty-explosion",
       "itemId": "tm-misty-explosion",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-misty-explosion.png",
-      "sha256": "67068a6da6bce242f88623788e100324f2eea8b476ce74ec5b09f61da655e89b"
+      "sha256": "d5c0b27dcc91946704d069011a228895400f3bd685023c2f7aa45ab821538dc8"
     },
     {
       "id": "ui:item-icon-tm-misty-terrain",
       "itemId": "tm-misty-terrain",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-misty-terrain.png",
-      "sha256": "0de4b963061c9da87a8af20fede88b808499b6964926701e860871b96c35c4f6"
+      "sha256": "96c0f399c79535a0d7432288abc155c11dcb45979d61a2a5961549a86d8a9acd"
     },
     {
       "id": "ui:item-icon-tm-mud-shot",
       "itemId": "tm-mud-shot",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-mud-shot.png",
-      "sha256": "8f05613f093da4ce0fb275ac7b32acc8f053ffa94f39aacd8c13caac46f385a8"
+      "sha256": "bcf39091500c695d89293da764c90e7af8f677036517b3f2c503c8af031a504c"
     },
     {
       "id": "ui:item-icon-tm-mud-slap",
       "itemId": "tm-mud-slap",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-mud-slap.png",
-      "sha256": "50143abd4159babf890b8247bf92882164c57e402bb4aad4d78a0d8f3cfce0a4"
+      "sha256": "bb85301ba870c99be80d40427463b243984267f140111c4f2548c093dc5ab06f"
     },
     {
       "id": "ui:item-icon-tm-muddy-water",
       "itemId": "tm-muddy-water",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-muddy-water.png",
-      "sha256": "53c1fc22518b63f657dc868b911f151216ecb456413127e51fa5b1d8f6c98d84"
+      "sha256": "04d1075eab824942228ad1cb9afb7e10b16d9d07c362e6a42561fe304bb21969"
     },
     {
       "id": "ui:item-icon-tm-mystical-fire",
       "itemId": "tm-mystical-fire",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-mystical-fire.png",
-      "sha256": "b8f9c6dc6507491cb146662cef808a893179c31e392cbb6388f8afc172b45d3d"
+      "sha256": "fa6ebbd4beb3a6a55bd9b0ea72f19769739cc3369c61bd3df40c8dd7c124006c"
     },
     {
       "id": "ui:item-icon-tm-nasty-plot",
       "itemId": "tm-nasty-plot",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-nasty-plot.png",
-      "sha256": "e44bd51355de572713ff260a628ba57529a278d3ce13573c5a479b71823d139f"
+      "sha256": "c06251cfd3e683ef0102d751baa3c77e763cd489f0d51277025b27966a3b578d"
     },
     {
       "id": "ui:item-icon-tm-nature-power",
       "itemId": "tm-nature-power",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-nature-power.png",
-      "sha256": "b246323be5d2335e5831cf580e26a00927e6b8e6a23d67f711e21a7688a7dfe6"
+      "sha256": "599234922a46169c1412fe9be32e826fd5a52ffa4db0c869d5e5ffae5db9cfaf"
     },
     {
       "id": "ui:item-icon-tm-night-shade",
       "itemId": "tm-night-shade",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-night-shade.png",
-      "sha256": "e917d8bf01c5bf1d08955e80f2d2237764997bf2bd0df2e1741f23b1d9101d15"
+      "sha256": "e048c6920f1b046223113fe8a1eeb0ff556f28949189f0db8a3d1bbb18df4104"
     },
     {
       "id": "ui:item-icon-tm-outrage",
       "itemId": "tm-outrage",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-outrage.png",
-      "sha256": "d44c03b44f8896d15a056993d19763fca893cd641f43ac2d1e3658e88ea33f54"
+      "sha256": "d477169fec9d9cf2abf0878d7275d6453ae654e0a501aaf474dae68bdb6c761f"
     },
     {
       "id": "ui:item-icon-tm-overheat",
       "itemId": "tm-overheat",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-overheat.png",
-      "sha256": "3e6f245cdb7ab6a51de882a969522b5fc824dda8d5e05c5d58f647059eb619b4"
+      "sha256": "548e7fd0afa9250c658bb5705dbde22f25aea3bf88e1cca5c0dd93403f67cf9d"
     },
     {
       "id": "ui:item-icon-tm-pain-split",
       "itemId": "tm-pain-split",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-pain-split.png",
-      "sha256": "ae11f57bcc43608a2a5908ebc2ebb5ca3ab4dc8644efc85b501df27bc19e5484"
+      "sha256": "f9912e1ef1a6b461ebb0c596212f8ee99d828a7e23ad209e90d5b2ff70a7091e"
     },
     {
       "id": "ui:item-icon-tm-pay-day",
       "itemId": "tm-pay-day",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-pay-day.png",
-      "sha256": "bbb0cb10090cbd5bf17ca7696f511b9a1f805cd504032a60ea3f19d1ba580311"
+      "sha256": "748ff74b782f8aae1112c3945841b8fabdaafa46cd229af3ddd85bec00b48e1d"
     },
     {
       "id": "ui:item-icon-tm-payback",
       "itemId": "tm-payback",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-payback.png",
-      "sha256": "088de7d0a62e866347f77787b12bd248d6745b3515c777f07453750bd90a3df4"
+      "sha256": "4ae6b907b97e61d4168d45b8cdbe0e2144e4811b52cd951f7304c5b7abe0ecb3"
     },
     {
       "id": "ui:item-icon-tm-petal-blizzard",
       "itemId": "tm-petal-blizzard",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-petal-blizzard.png",
-      "sha256": "70543cb27b626e2ba47d90f9c41752b7c7c207e7c0856c4f5cd34f0526813ad5"
+      "sha256": "2397526d6f9c20f89c8a4b20fcd8f3c7ad6bd254a9ba30708ffe717f2a6b5790"
     },
     {
       "id": "ui:item-icon-tm-phantom-force",
       "itemId": "tm-phantom-force",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-phantom-force.png",
-      "sha256": "6916f94d840f6adfd949b8d69be4f1ec19784381448a36b736e9d0014abfc4e8"
+      "sha256": "b227354bd8e960fb5644cc14459b341e658156cbe5c59408ec099c1216c53d68"
     },
     {
       "id": "ui:item-icon-tm-pin-missile",
       "itemId": "tm-pin-missile",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-pin-missile.png",
-      "sha256": "cbd2b0810683b2980a00bc330cc681e9505e6575549c2bc2baa9da6e86562552"
+      "sha256": "5ea3dd2db776c954dcc7076f63e11921f59c70f9b6bfe6489f3dc9e1a4f5dfba"
     },
     {
       "id": "ui:item-icon-tm-play-rough",
       "itemId": "tm-play-rough",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-play-rough.png",
-      "sha256": "1c48dd54cb55796923e443549a0a7d8ff2f771eef261105198dff913a1770d79"
+      "sha256": "12d6cf5a0dc6c2a66c7acac3fd1a69cce351fada4af2864a6dda6ef9dd655907"
     },
     {
       "id": "ui:item-icon-tm-poison-jab",
       "itemId": "tm-poison-jab",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-poison-jab.png",
-      "sha256": "c03ef2d2f33136719f701484ef0bd70d617b496f073e174d988070e1757f1858"
+      "sha256": "75aac818ac3444a570df3333ac5bc7044364a1df9d5802b5c91ee76a5f40514b"
     },
     {
       "id": "ui:item-icon-tm-poison-tail",
       "itemId": "tm-poison-tail",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-poison-tail.png",
-      "sha256": "e1f971c4b3df6c33e898bc22e1d93775cfe9afa2a9b3174f54bacd09c091e0f2"
+      "sha256": "46fd962a42c50eea9a853c522ff26340aa1c674a0254de031df4e4f2cc40c41b"
     },
     {
       "id": "ui:item-icon-tm-pollen-puff",
       "itemId": "tm-pollen-puff",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-pollen-puff.png",
-      "sha256": "076e48eea644cf14240d691eece313e58b48674bedb86eb0e11115a84ba2a7b1"
+      "sha256": "2830fd873148c5d38993fe08b1e6a5322a63956b8c920feacf3139eaff0d0b53"
     },
     {
       "id": "ui:item-icon-tm-poltergeist",
       "itemId": "tm-poltergeist",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-poltergeist.png",
-      "sha256": "74472bc0c4757750f617a1ebc6418175bb56ce2d469d29481ef93bbacfbb622d"
+      "sha256": "dc79dbc1c6df29305bdaa2e02a47196d713eafc3f10e8ac06debff239b7e183e"
     },
     {
       "id": "ui:item-icon-tm-pounce",
       "itemId": "tm-pounce",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-pounce.png",
-      "sha256": "9c1deb3adb70a850a6a2d92ee7e5f5b705137deff1ac9ac7fa9ac754bfb244d2"
+      "sha256": "288601ca9d86af233431f8549c42cf9a98ac54cbfea7d75ba4e44d5fd9a0511b"
     },
     {
       "id": "ui:item-icon-tm-power-gem",
       "itemId": "tm-power-gem",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-power-gem.png",
-      "sha256": "759615ad762b3e9ea9bdac1c0480cdc1cfe704d45f0f2c9bcd3d4c946d20e84c"
+      "sha256": "859e55f0350f1fcbfaba7b8a7c4f727240fec9ebb08521c248163585a5f07603"
     },
     {
       "id": "ui:item-icon-tm-power-swap",
       "itemId": "tm-power-swap",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-power-swap.png",
-      "sha256": "317443193d7baecc19daf679e531a7703e8e66230ea02aa25fd779076c7c8b00"
+      "sha256": "7c2b858319fb282e4b63749d26d066b126f0bb2a4aa83f9ab3241591f8964524"
     },
     {
       "id": "ui:item-icon-tm-power-whip",
       "itemId": "tm-power-whip",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-power-whip.png",
-      "sha256": "da9f4f060729372fb09774f7bd7d893bb08b768e8826e9519f0431f7208d6571"
+      "sha256": "e227cc3574323c47ad926662dc835f2d0182da3a0eb4b190431a8402e269f6b5"
     },
     {
       "id": "ui:item-icon-tm-protect",
       "itemId": "tm-protect",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-protect.png",
-      "sha256": "c549070d4caab888539f3ac36ed26d9f458d206516fcf9672a9e4c22d943125b"
+      "sha256": "02ff00769d88b0bfdbe92307d9a13ec5447f2b6e4f8ca0d0cfe3444008bb1b8d"
     },
     {
       "id": "ui:item-icon-tm-psybeam",
       "itemId": "tm-psybeam",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-psybeam.png",
-      "sha256": "cc0e6ab7a13ec53feacab9a7d53df247e10967bd004ad249798bdb763171bbbf"
+      "sha256": "48589399b55b362aff9c44032dc8585587258a08a37e1d04e96a8e53e601da2f"
     },
     {
       "id": "ui:item-icon-tm-psych-up",
       "itemId": "tm-psych-up",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-psych-up.png",
-      "sha256": "0c471aada32e7b8fe66dc1944067dd2a5b3fa42072eb697b98ca9c551872630e"
+      "sha256": "febdc852ddc526570f6c3a97db1e0ad6115715ffa317313b4798fb84eb21daaf"
     },
     {
       "id": "ui:item-icon-tm-psychic",
       "itemId": "tm-psychic",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-psychic.png",
-      "sha256": "987c3c9a23986213710b0c06ec427e534152fa744bbfaf1a2c544d764c7957ca"
+      "sha256": "769ee48fb44ef1974fb31af1d37df627b1cccd8139670e0dbc5a77bcfb61a262"
     },
     {
       "id": "ui:item-icon-tm-psychic-fangs",
       "itemId": "tm-psychic-fangs",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-psychic-fangs.png",
-      "sha256": "bb9864896a0509bcbfa4cb87a3b7971f5015f26534f4ea23b930decacfd6fd90"
+      "sha256": "da39da27de36b40765293ccddc68d68325f441be6eb6d8a9813c7b15d1533bdd"
     },
     {
       "id": "ui:item-icon-tm-psychic-noise",
       "itemId": "tm-psychic-noise",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-psychic-noise.png",
-      "sha256": "6d465d3bedb5a381eb55b29ebf8ea33b0827ba3a8316867b7de760837fbc5042"
+      "sha256": "e7f8046f1c352b71157d5bb386c294aeae32b509f85620d660238d8f1c224b5c"
     },
     {
       "id": "ui:item-icon-tm-psychic-terrain",
       "itemId": "tm-psychic-terrain",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-psychic-terrain.png",
-      "sha256": "9a278d9226ed354cf61891ac9d5afa6057c6598f85a6ad22f0bb459a6eefb47f"
+      "sha256": "0082b6af0739f43f43a0ed392b55a2691d677da430e86f0a5ee32ce290178899"
     },
     {
       "id": "ui:item-icon-tm-psycho-cut",
       "itemId": "tm-psycho-cut",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-psycho-cut.png",
-      "sha256": "f850acbd9e717d78e90e180b813acc077b37e2d887f7b374e3276af901921ed6"
+      "sha256": "4cfee3e66d7ad3450aab809fe4ca71ea171ffa47277213d62c8ed8f52edbf7e7"
     },
     {
       "id": "ui:item-icon-tm-psyshock",
       "itemId": "tm-psyshock",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-psyshock.png",
-      "sha256": "c262fe142c2aae113aa5d1775e02d565c2ee6e115764b82233f3ba082011f2b3"
+      "sha256": "0e6cb27c4f0c6c6f0c6dd008daf8f5d549e80cc5b81b4bd48646c8d9207c6549"
     },
     {
       "id": "ui:item-icon-tm-rain-dance",
       "itemId": "tm-rain-dance",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-rain-dance.png",
-      "sha256": "2648bc60d6d7f0335cab59f8f83b1447e00ff205d9a63f3d39a49fda0a7040c7"
+      "sha256": "287e4cbaf7ae3529106bb6cf2fc2024a067db9ceb7414011f4d6573f094dee33"
     },
     {
       "id": "ui:item-icon-tm-razor-shell",
       "itemId": "tm-razor-shell",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-razor-shell.png",
-      "sha256": "582cb2639738ea0cf2414bd1885b872f3e3b133f94433f1e493ea93fee06fe4c"
+      "sha256": "d13229868cffba54391419cf712cde9cce2f2c14646a93422038966c72b6b795"
     },
     {
       "id": "ui:item-icon-tm-reflect",
       "itemId": "tm-reflect",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-reflect.png",
-      "sha256": "1de14c04f851e8988d91015d7cd1bb2d5bcd2d0757d084cad1966338ec74b8d5"
+      "sha256": "289399f78cd38b30765afecf9514b0f4f1dacb7786037eeceb2914aaf00ec9e4"
     },
     {
       "id": "ui:item-icon-tm-rest",
       "itemId": "tm-rest",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-rest.png",
-      "sha256": "1fe26e0c294b2fe457b97b585363f76e10d8a4926456c888879b9108a639dbae"
+      "sha256": "ee9672510c69c03c05b35713294f3b5bd64997e42c8efef29bb507c44d20ce80"
     },
     {
       "id": "ui:item-icon-tm-retaliate",
       "itemId": "tm-retaliate",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-retaliate.png",
-      "sha256": "f0de715f8bfc6ff57d3314169ab3c79482af5a71fc412fde6bda641fb9c2de0a"
+      "sha256": "48108a15bcae3e5cc398bb9e1b3ac53e112b7feed3aa6c71a53636f8260def16"
     },
     {
       "id": "ui:item-icon-tm-revenge",
       "itemId": "tm-revenge",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-revenge.png",
-      "sha256": "744f3db7036f3a2bb6ad711df5fcc23098c1b9fa05aa02f725c8a6a2481a45fa"
+      "sha256": "875539e1e0550b6b4a47f9450be039d410bc389832b424cb23691499c9cb8323"
     },
     {
       "id": "ui:item-icon-tm-reversal",
       "itemId": "tm-reversal",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-reversal.png",
-      "sha256": "47e2ba63f91b386179163a9d697fd733a24623c730be8af89467f98ec836d8b1"
+      "sha256": "415db6f681e50ba39f12146f32d7d2de19f6c8be8d497d92bbce467f68d91dc2"
     },
     {
       "id": "ui:item-icon-tm-roar",
       "itemId": "tm-roar",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-roar.png",
-      "sha256": "18ae1529c8887fe5404ed19ef7e7b148357e491e163b52f3cf3682451f03812d"
+      "sha256": "a45f958eb526d0794256bdf7efbc9c677e27505d62caea00075424e8654ed61e"
     },
     {
       "id": "ui:item-icon-tm-rock-blast",
       "itemId": "tm-rock-blast",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-rock-blast.png",
-      "sha256": "4e0c1bbc18a705394e322726d6c14c059bc4dfdefdc638312e77e1e9cfd30168"
+      "sha256": "1ecb0ca79b97ff217c0634e6aa33656712de5bbd503166db488e7d5cf7d6c100"
     },
     {
       "id": "ui:item-icon-tm-rock-slide",
       "itemId": "tm-rock-slide",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-rock-slide.png",
-      "sha256": "9bd17107193813febad41f171eefaf78584f6b56159bb30dd20102d4b47485fb"
+      "sha256": "a46ac9b9f4dd13381c2380a4759ba7af81ac65eeca75f5bfb00b266c71ec278d"
     },
     {
       "id": "ui:item-icon-tm-rock-tomb",
       "itemId": "tm-rock-tomb",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-rock-tomb.png",
-      "sha256": "8cc97da309ce001aeea03cae410faee6f2b7ef9387a1472260e3cb7dca1bf3cc"
+      "sha256": "456984dde31f1d8a5e276c9546837b38b76b059c9d8ef86f3dbe0c46d99706f6"
     },
     {
       "id": "ui:item-icon-tm-roost",
       "itemId": "tm-roost",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-roost.png",
-      "sha256": "959a9b8bc122bcfe41b8ccca300fd72d638773d14b67df5987dec23626baea72"
+      "sha256": "1c4fe90a9eba512357a05d2b2c9e680fd9667a964655364c6ead9da49a120998"
     },
     {
       "id": "ui:item-icon-tm-round",
       "itemId": "tm-round",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-round.png",
-      "sha256": "bd32f9244b38dced20af638239bde3aca0c8cc383ac065f5de7719cc9ba54558"
+      "sha256": "5caaccaf943c08098ccba2af9234703a503b74ba8e159b90c00502d8c6d1b7f7"
     },
     {
       "id": "ui:item-icon-tm-safeguard",
       "itemId": "tm-safeguard",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-safeguard.png",
-      "sha256": "cc7a1ec0436c883f2e4c225956721ac9dd79b1528de655fd5000ce1735e95d87"
+      "sha256": "0831381610b01845d60738d2852d07d0ebfc251fd4b3d6abf8ec6febd0c743be"
     },
     {
       "id": "ui:item-icon-tm-sand-tomb",
       "itemId": "tm-sand-tomb",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-sand-tomb.png",
-      "sha256": "c0ef6d38796001d628b1b4b5930d5893e256feca07a96436ec333960566c2f87"
+      "sha256": "f80367c3f8f74bdccb9345566db9ed68f4d69686d155832133cfb4ace5bdf84e"
     },
     {
       "id": "ui:item-icon-tm-sandstorm",
       "itemId": "tm-sandstorm",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-sandstorm.png",
-      "sha256": "e0becff2a083c74ce7c6e48d32f77a0e3a85b8c86a0557c75519565456c641d5"
+      "sha256": "4b3ef64a803fed920eea98bfce0dc68f04262649dc3d2dfd71147caee134a12a"
     },
     {
       "id": "ui:item-icon-tm-scald",
       "itemId": "tm-scald",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-scald.png",
-      "sha256": "667fba108f8cffe8f73169611d832a2bfe99e5e48f2335b9b1e003efae1fcaa7"
+      "sha256": "bbfab4f1dcabc007147870e63b0fafb97e5ab388b4616061553b1b800d2c3d1d"
     },
     {
       "id": "ui:item-icon-tm-scale-shot",
       "itemId": "tm-scale-shot",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-scale-shot.png",
-      "sha256": "45e1fda6af4a818505be63888adb1264adfef468ef7d7cb92ea00692e19526ab"
+      "sha256": "ead5cd8a638a70e84b9348f14d90c9b0edb9729e0899fc9a2b103b47c0013c7b"
     },
     {
       "id": "ui:item-icon-tm-scary-face",
       "itemId": "tm-scary-face",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-scary-face.png",
-      "sha256": "dfef750e97900568ad1b838f8793abf1003c0dd77a55642df0c806db57af4e1b"
+      "sha256": "a5d10ea7853f6f5528834f4ae62c880176ebe37fa66faaa585aaedb832149ab0"
     },
     {
       "id": "ui:item-icon-tm-scorching-sands",
       "itemId": "tm-scorching-sands",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-scorching-sands.png",
-      "sha256": "f9f816f941c2eba914747b22c70dea56d50a20a0fb2be638425d25b3002067d0"
+      "sha256": "f4b84d257bcc9ab631bff0449347d04d4e2d18dc6bf9840bde46b9053217882b"
     },
     {
       "id": "ui:item-icon-tm-screech",
       "itemId": "tm-screech",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-screech.png",
-      "sha256": "c2a3f4325fb01e1900e1c830f4e32711c736a6ffbb2183ff9e5a9c33cf448895"
+      "sha256": "0b65dfd662cad71538ee455f491ca962b3628fd4cc27631542de8d49a44b6915"
     },
     {
       "id": "ui:item-icon-tm-seed-bomb",
       "itemId": "tm-seed-bomb",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-seed-bomb.png",
-      "sha256": "544b90c9d0b6e56abbba2b63fad6c4059336101bd2d776a6e84d476487c941ba"
+      "sha256": "aa98a8fb79370c0aa261f2e5732b617901a7b6bcc95c66746cae8b06a3a4df21"
     },
     {
       "id": "ui:item-icon-tm-self-destruct",
       "itemId": "tm-self-destruct",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-self-destruct.png",
-      "sha256": "c1e01ce9ed34b109d5ce2023290cf061c2e781cc25fa638eb024c268c6da8c18"
+      "sha256": "231c1cef6fdc49dd481254e1492de1245fd22605ed2ad498d9fef4328de4b342"
     },
     {
       "id": "ui:item-icon-tm-shadow-ball",
       "itemId": "tm-shadow-ball",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-shadow-ball.png",
-      "sha256": "e2aa8fd4f8efded09dd50a1d84aa67b8e5a042caff13d6f52a45c4fc14dc4e50"
+      "sha256": "6b4cfe98c443d7be3368a5fd90e03746a8828ca97f8b8bcc5515bb6cd5339fa9"
     },
     {
       "id": "ui:item-icon-tm-shadow-claw",
       "itemId": "tm-shadow-claw",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-shadow-claw.png",
-      "sha256": "8616540f2a4f3b33570e7ba7dadfecb32a9b48f0411b879b564476e01e4be989"
+      "sha256": "53f65e4df7535be386bd3f87d086a1b84a0670264af41a69296e3a01d10c4b49"
     },
     {
       "id": "ui:item-icon-tm-skill-swap",
       "itemId": "tm-skill-swap",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-skill-swap.png",
-      "sha256": "9b964378e25028bba7f02ac67fa521ccab108b3a20cb132aa08f7133b8a3a1b4"
+      "sha256": "e57c518c4e036d5d2aa62f32a9b2a47aa252c645b67707c0c6c43a83782cafcb"
     },
     {
       "id": "ui:item-icon-tm-skitter-smack",
       "itemId": "tm-skitter-smack",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-skitter-smack.png",
-      "sha256": "041471a2b2d266f08b77d4f753583dee18ae42ce8c782df6bf6ed05d967e1a3a"
+      "sha256": "94721eaf376f178e2902d518b7a848997c698a666ef3c36448819f2581728e82"
     },
     {
       "id": "ui:item-icon-tm-sleep-talk",
       "itemId": "tm-sleep-talk",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-sleep-talk.png",
-      "sha256": "c4e2364bd7ce60f3c765bda2b0b0f3a2eec956b8a186371f1ffa258be224dd4a"
+      "sha256": "8cd8d5953ecd2c5bccdc075937066c13a92c449396004ad618d1e200160621e8"
     },
     {
       "id": "ui:item-icon-tm-sludge-bomb",
       "itemId": "tm-sludge-bomb",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-sludge-bomb.png",
-      "sha256": "1cfc7d0d2aafe5a3875762d7d2c0f569728f27a75c9d4900528678a6ffab1ee8"
+      "sha256": "cccb59b22a01a3d3790e1a17db9a27348d0d64fa8d0b7d6793f6909344e84b73"
     },
     {
       "id": "ui:item-icon-tm-sludge-wave",
       "itemId": "tm-sludge-wave",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-sludge-wave.png",
-      "sha256": "7948e4822813e4d5b42875577af25e1595fdeb30011b408c150e8f0b1ecb3f4a"
+      "sha256": "411fdcff52d2530721a78287f2b32d40d407f6db405ef967d42e82431acf1034"
     },
     {
       "id": "ui:item-icon-tm-smack-down",
       "itemId": "tm-smack-down",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-smack-down.png",
-      "sha256": "3c7b4cf2890d5d0ee438bcf0a23c52ec96890cc01c611b778841cf0daac75615"
+      "sha256": "0b841de446f74103ee1515969c8404553613ae709e93feeb7dfd5ec23fe80f1a"
     },
     {
       "id": "ui:item-icon-tm-smart-strike",
       "itemId": "tm-smart-strike",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-smart-strike.png",
-      "sha256": "914ba75003b0a5d31da7fdbf6ddff879afdc17ead786a7e62b62b1eaa801a62c"
+      "sha256": "5fb31c2a13b2b045b50e33bad922c405ceb76f616e22ead855a072cc7eb4714f"
     },
     {
       "id": "ui:item-icon-tm-snarl",
       "itemId": "tm-snarl",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-snarl.png",
-      "sha256": "3206cb47bbb073a364ed3efb43607edd22524ed78ec65da3bdfaa12aba903207"
+      "sha256": "de93d1703ec6be7ed264f86addf6b811a95451792d504b7e8559cd1e85f2b79d"
     },
     {
       "id": "ui:item-icon-tm-snore",
       "itemId": "tm-snore",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-snore.png",
-      "sha256": "7fa586621608c2ccad3d2be65e8388ef2c688845cfdc99ae4a782f7496d2d719"
+      "sha256": "2a0154a31b98aeefccb5b163e1afbeb68474e261cdd2e8efe2a67979ff315a79"
     },
     {
       "id": "ui:item-icon-tm-snowscape",
       "itemId": "tm-snowscape",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-snowscape.png",
-      "sha256": "0419d64d72400e2ce2c14a6bc0d5bc41bf2f46f8bbb8df26b8812c5382b82125"
+      "sha256": "0005d7479ff77ddb353406f366a4a46718b0ab59b3a727f0186c51d0a11f7823"
     },
     {
       "id": "ui:item-icon-tm-solar-beam",
       "itemId": "tm-solar-beam",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-solar-beam.png",
-      "sha256": "b3dca7de243be1eb2db92eb679694fc02178cf46ebc96cb5c3c7173cfd0e2c64"
+      "sha256": "55f6e5216b0308e762bceb8e637eb8675f95a012fe6b4aa265b715ce5fd39c2b"
     },
     {
       "id": "ui:item-icon-tm-solar-blade",
       "itemId": "tm-solar-blade",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-solar-blade.png",
-      "sha256": "7abe7c1e35cbd740d27a7f0c556e1810137e3e1b9abc339b671b308dfec364e9"
+      "sha256": "1e7f8f27f690927def31b8be6d84b046e41e77ce2631cb7bf006ec49c7da1006"
     },
     {
       "id": "ui:item-icon-tm-speed-swap",
       "itemId": "tm-speed-swap",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-speed-swap.png",
-      "sha256": "527c885207e6ecd45a3704fbd15ccef6de9c7402ae1214feb8b71fc36ebd1d92"
+      "sha256": "cdd73b35e06f930abebe6a966f35a4e007eaba9fe18eb8b29981f7794fe58c47"
     },
     {
       "id": "ui:item-icon-tm-spikes",
       "itemId": "tm-spikes",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-spikes.png",
-      "sha256": "794b05dcfbb72bd3ce71b719d310fafa5d1430062d9aed15bac42912d07584bc"
+      "sha256": "cbb845bcdde9d20c568cab83d0720d3a3411d981d7b4c5d2013736764e9d59b4"
     },
     {
       "id": "ui:item-icon-tm-spite",
       "itemId": "tm-spite",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-spite.png",
-      "sha256": "ed8e7ace95c9b513a403718aec663b76cf28877ef3b2ab62b047c069969f96fd"
+      "sha256": "fe6582f49ab3c8e0b1b0573745542802363214229297ac7127dde317150c42b1"
     },
     {
       "id": "ui:item-icon-tm-stealth-rock",
       "itemId": "tm-stealth-rock",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-stealth-rock.png",
-      "sha256": "0f9ef61ff1882f84240edc811bf1936f8f784a461c320332b4c9f0e2d59f3045"
+      "sha256": "9173a04910ebc6c385b868da2ade09f4e3ac379da5998de9b6b465bf7645e995"
     },
     {
       "id": "ui:item-icon-tm-steel-beam",
       "itemId": "tm-steel-beam",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-steel-beam.png",
-      "sha256": "2935ba40620a35662adaf64263bea7ecceda2b5832c35eef9c4ee6d49d524b92"
+      "sha256": "7a82291de08d3ab5029d13f1a62b44b4fdb1866cb6d74fedaa161e273bfd8353"
     },
     {
       "id": "ui:item-icon-tm-steel-wing",
       "itemId": "tm-steel-wing",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-steel-wing.png",
-      "sha256": "8ef876bc923b0bf774010b5c4a37ec0659cdaaa9096d6273ef9872f18e7cf94a"
+      "sha256": "b5f58bbd961bec3ccb3df1305bb253ee12555c9bde93953a2f8dcf54e241c8c3"
     },
     {
       "id": "ui:item-icon-tm-stomping-tantrum",
       "itemId": "tm-stomping-tantrum",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-stomping-tantrum.png",
-      "sha256": "8d2777aaffcf041273ceb14a02ef27cc33a677ebad4b35cd72233ac2e7788f8c"
+      "sha256": "270a366b6fffdbef01be8c527fca774971527c519a44860d044df4b6ff753062"
     },
     {
       "id": "ui:item-icon-tm-stone-edge",
       "itemId": "tm-stone-edge",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-stone-edge.png",
-      "sha256": "6cd1b531fc3a0fd9b283662a47bba0c13a201f5b743f514229cdbe9b25f45378"
+      "sha256": "c24100da70d14130749d6efffca0304c7662576c112d4cc061f61584209ea737"
     },
     {
       "id": "ui:item-icon-tm-stored-power",
       "itemId": "tm-stored-power",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-stored-power.png",
-      "sha256": "2cfe855b82d28987e7a6bb3c8b91f28cb9b38ef089a8163d4105fe2dcb05da11"
+      "sha256": "0f751a92665c72fecc1feb012392208abc695af56e61218af2c53ce70af91c5b"
     },
     {
       "id": "ui:item-icon-tm-struggle-bug",
       "itemId": "tm-struggle-bug",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-struggle-bug.png",
-      "sha256": "5dd02e6e47c27abcaf75ab59bfffff87e04d7e658c3974d2fdce382c559b65ce"
+      "sha256": "20d38a9a56b9303083b8db3daf5ab9f089e10ec1f1ff8a751e3a401ffd3a40ea"
     },
     {
       "id": "ui:item-icon-tm-substitute",
       "itemId": "tm-substitute",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-substitute.png",
-      "sha256": "ffb695b813e2396b6c4d6e8f62fbcce9434405fe7af819b55154cca182c58542"
+      "sha256": "5fbb3a97fd890fdfd497dc0fb3d37eeddff4bd7ac7b6fe635c32e901499a588d"
     },
     {
       "id": "ui:item-icon-tm-sunny-day",
       "itemId": "tm-sunny-day",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-sunny-day.png",
-      "sha256": "b292fe3f5199df1d79502d244d7b4c4cb5c7aa1bea1ec20517e53241930dbed3"
+      "sha256": "f1c9f9ba2ab7855c1ecce25afe90f285cb46d668cbcb06d68f49ff7e597b9f56"
     },
     {
       "id": "ui:item-icon-tm-super-fang",
       "itemId": "tm-super-fang",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-super-fang.png",
-      "sha256": "35917d84318017651f69e661979796e444bc992053ca7944aacafaa012a0ff9d"
+      "sha256": "0705d63837be3009e1bd912c32a23427bc0452619b9099a0c19e067ad48512ae"
     },
     {
       "id": "ui:item-icon-tm-supercell-slam",
       "itemId": "tm-supercell-slam",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-supercell-slam.png",
-      "sha256": "95057743c397af728a59b345a71a3be4c43c8c1fc98b8811464b9b50459a3b33"
+      "sha256": "38e914893415c39289fa4948192ac6b62770aa90ee1c97ee4171aa071bd54d79"
     },
     {
       "id": "ui:item-icon-tm-superpower",
       "itemId": "tm-superpower",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-superpower.png",
-      "sha256": "55ae70f3b32d06181430ead6d44114d5949f112cc85aae0ebf13794a95e2603b"
+      "sha256": "8d8770ae0bee0e7e151ecef9abfc4fd48491099f343789bd706ad1e6524a22d5"
     },
     {
       "id": "ui:item-icon-tm-surf",
       "itemId": "tm-surf",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-surf.png",
-      "sha256": "3f731de1de751618e955c563c13f85a2187e917df421dea2dc6c9f5b941b3e98"
+      "sha256": "c7abd3ae1acf6da3251386ec5d7efc90dbffbd5debb3c08d6445b856ab976db8"
     },
     {
       "id": "ui:item-icon-tm-swagger",
       "itemId": "tm-swagger",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-swagger.png",
-      "sha256": "2b507dd9677f5b73009f3603891170001999a344778b2b3cb65b76205dfd0d50"
+      "sha256": "92f641d39283507cc9d31972390dbdb94156d97b9e64ddbe39140d4226d68f9a"
     },
     {
       "id": "ui:item-icon-tm-swift",
       "itemId": "tm-swift",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-swift.png",
-      "sha256": "22843c8d4e0e3cae3259c973e91287f46751d928db02e165d8ed327d3a4918ac"
+      "sha256": "02f9ab52c58163d80594b06c138a2c0fa1df74554d983b95995cef47b4ed58df"
     },
     {
       "id": "ui:item-icon-tm-swords-dance",
       "itemId": "tm-swords-dance",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-swords-dance.png",
-      "sha256": "78472fd5df751f2625b56104f4ac0bca1ce026a769ccb417f7c8837a465fd83a"
+      "sha256": "4535b4ecb0648170faeecbc1acda3a9c20668f383c195c075bf3d9a5f0032d23"
     },
     {
       "id": "ui:item-icon-tm-tail-slap",
       "itemId": "tm-tail-slap",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-tail-slap.png",
-      "sha256": "4699e7776920ffea029f9dd2538785c3e8f50b0a8fcc28a72ae97a8c6dedf960"
+      "sha256": "522372a1b3837a1da5a901cda721b96a0006a86ebf7c4e578c20040c55692a26"
     },
     {
       "id": "ui:item-icon-tm-tailwind",
       "itemId": "tm-tailwind",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-tailwind.png",
-      "sha256": "caa88c36f170e31e32a5337d552fd298ae1483b2a48959f8b46bb690feda0add"
+      "sha256": "988e722dfe9300fe90320a72fc0b5bfedd4f9d39e4082a3140b8160b6c379422"
     },
     {
       "id": "ui:item-icon-tm-take-down",
       "itemId": "tm-take-down",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-take-down.png",
-      "sha256": "8230cdbaffd7819904e951c083a018376aca0b3724f420ee2a2e2f1ce5eeedc7"
+      "sha256": "87cbb1737e7517858b1e119ac89131a9f94494dd55b672d8e8a16f6f9887a323"
     },
     {
       "id": "ui:item-icon-tm-taunt",
       "itemId": "tm-taunt",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-taunt.png",
-      "sha256": "b54f4f217b1210b3cc674c2945b84a9685f3239e22a47d90ef5557e2a18a3383"
+      "sha256": "e4dce732a26efad601f864eba41755270a4dccb100344911d105cf0890c4169c"
     },
     {
       "id": "ui:item-icon-tm-temper-flare",
       "itemId": "tm-temper-flare",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-temper-flare.png",
-      "sha256": "598fd10ec485cbd9f5949fc5042d12576af1a2a4977e206903a65a8d875486a2"
+      "sha256": "c19b9f3e9666f53ec99be479bec8b977dcca14a514c6f51f337000647ff13958"
     },
     {
       "id": "ui:item-icon-tm-thief",
       "itemId": "tm-thief",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-thief.png",
-      "sha256": "3bc5e2517f1fc9bf63844a541b04b75753df22c810335d147788af479d5c09e6"
+      "sha256": "2be83b88d3ce1012ab2a75680b76a6aba8f0b0a147ecca52b3bb8ef4b666b5c8"
     },
     {
       "id": "ui:item-icon-tm-throat-chop",
       "itemId": "tm-throat-chop",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-throat-chop.png",
-      "sha256": "d80263c31182fbc190216db28fc71e6d48393b72b7a9352f64ba4e5654fca591"
+      "sha256": "042ddd28e44bb98964db10f12d819139b5ef3defd54b4703ea2ea36aebeb25eb"
     },
     {
       "id": "ui:item-icon-tm-thunder",
       "itemId": "tm-thunder",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-thunder.png",
-      "sha256": "a1e45f49b279b94fc1079d781f5925b67cd05bf4c0ea2f83858d7e46c4473e19"
+      "sha256": "ea251656af84c4cc65a1c7af36d7076292c88c97858220297e4ca1431f4c32f7"
     },
     {
       "id": "ui:item-icon-tm-thunder-fang",
       "itemId": "tm-thunder-fang",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-thunder-fang.png",
-      "sha256": "56aad9c412e9e87e731b0a897b47c22ce01519083ffa7e96f7dea7c0cf077585"
+      "sha256": "12e5df75c68e22537e427917458f17d300624e66ce15ca2d5d431f1073ab0b08"
     },
     {
       "id": "ui:item-icon-tm-thunder-punch",
       "itemId": "tm-thunder-punch",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-thunder-punch.png",
-      "sha256": "c0bde41272484fd5233aa4b54f82b90f538a78057e5f7a0edd922ac4c2bcae7f"
+      "sha256": "24d204797d48a0897c74e8241421241fb3d7fa33078d8c70e02a2d689bf03fdb"
     },
     {
       "id": "ui:item-icon-tm-thunder-wave",
       "itemId": "tm-thunder-wave",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-thunder-wave.png",
-      "sha256": "e84d6fde364f8fcb932d1bcb4e8b6dd9d4b64a87c7f3f26e404aebadc0d59968"
+      "sha256": "806209669d02e2ee24f7ffc756550d0d9da33660d88d9f5f0bedbb4c7e2649c0"
     },
     {
       "id": "ui:item-icon-tm-thunderbolt",
       "itemId": "tm-thunderbolt",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-thunderbolt.png",
-      "sha256": "c159987877f7cbf98b33f8a3352300f55087702392d47cb6b892e896d9269da0"
+      "sha256": "0db66c67cecf3b4fc9c3adb5b23a495bdcc1430ee012078e0730bc0bef98be17"
     },
     {
       "id": "ui:item-icon-tm-torment",
       "itemId": "tm-torment",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-torment.png",
-      "sha256": "5160147ae24d0957311579c0c16250ad75ba18328eb494b65318f6123d83c471"
+      "sha256": "4b74e42b822b577b5fd4b497060a98ee27fd2ba1158829c697f331d8888dcb8e"
     },
     {
       "id": "ui:item-icon-tm-toxic",
       "itemId": "tm-toxic",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-toxic.png",
-      "sha256": "64deef9e8de4a358ded1d3d5a7a2b212f442d5efb36b288f72c3e841d7169c50"
+      "sha256": "b0fe30194464dcdbfafe991247a8b3655942ed7666a716aa882893f128f8ffa2"
     },
     {
       "id": "ui:item-icon-tm-toxic-spikes",
       "itemId": "tm-toxic-spikes",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-toxic-spikes.png",
-      "sha256": "f3d6e9ace041882cb92d5c698114fcd9086eb3498c724c19aa64f91681dce2a5"
+      "sha256": "f667b8d729255d73f1304f58cf283ab40da470538c5198ad7a4d0b0fef6ac6d0"
     },
     {
       "id": "ui:item-icon-tm-trailblaze",
       "itemId": "tm-trailblaze",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-trailblaze.png",
-      "sha256": "427175d1597996b9b42fd1dc0d4f2d81b9a455436ec4901c8a2b3b78faac7300"
+      "sha256": "cd7a548bf0b6546ca087e6fedbb43a15f9a2411410d07965c60812b8320a0c27"
     },
     {
       "id": "ui:item-icon-tm-tri-attack",
       "itemId": "tm-tri-attack",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-tri-attack.png",
-      "sha256": "c3327fea850a8c0d98e167946e92097dd96c6443a4b25a8fb3ac316ab0d6b116"
+      "sha256": "3ba49b40d4cdda6506dba9ebcd3cd2e1d800f98225d92656d9295d48eaa4db0b"
     },
     {
       "id": "ui:item-icon-tm-trick",
       "itemId": "tm-trick",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-trick.png",
-      "sha256": "30eac455f95b622b463364df45c3fc82540ee34df78587f3e77332f555b86f7f"
+      "sha256": "91cfcf94e4512c1e5776c2aa7a60adea4eaec34494502a0d950efa4f9c5562e8"
     },
     {
       "id": "ui:item-icon-tm-trick-room",
       "itemId": "tm-trick-room",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-trick-room.png",
-      "sha256": "29468c36dd21b3fb15c78a603990428fb64c83bf74d115bf8f9041f9d77446a1"
+      "sha256": "4dbfcd77eaf1d617ed08abef17a9e4f1c60a1ce9584f6617494fc4ee8120ae61"
     },
     {
       "id": "ui:item-icon-tm-triple-axel",
       "itemId": "tm-triple-axel",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-triple-axel.png",
-      "sha256": "5411ec956eff523de2935ca72bb4612585e360e85d1cee7ec96592f2e6d1161f"
+      "sha256": "8331ec11bf3b5d35fba2cc568a046e37e62cbb14e06633242fb21c8a2acf5e60"
     },
     {
       "id": "ui:item-icon-tm-u-turn",
       "itemId": "tm-u-turn",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-u-turn.png",
-      "sha256": "cf72a81beda9ca9395b6dcee4a89021a14fa16f0a26a86d35dbb29d974ad8631"
+      "sha256": "e0d973c8375c468cbae4c765aae8e68558b969a546593afe78909b0f02aa2df7"
     },
     {
       "id": "ui:item-icon-tm-upper-hand",
       "itemId": "tm-upper-hand",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-upper-hand.png",
-      "sha256": "13fc1a54b75aef160c31ccb22870975cdd92c7c7e0c3cbf38f42052ada255061"
+      "sha256": "cc7aebaaa3b44a651770e1c2aec1e6bd27dba7f6f266f7635946c3f866a7a94e"
     },
     {
       "id": "ui:item-icon-tm-uproar",
       "itemId": "tm-uproar",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-uproar.png",
-      "sha256": "4da9b8ff72c53d423007aac1109644b142514c3ea801a45567c1e5f0348229f3"
+      "sha256": "1f20219f2501796416afad7499a98b7f15f695ea9d7ad7f609915716ed30e6ec"
     },
     {
       "id": "ui:item-icon-tm-vacuum-wave",
       "itemId": "tm-vacuum-wave",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-vacuum-wave.png",
-      "sha256": "2edf3a5ee6ce7e8d7dc9732e4ee6818c58df48d2a1e08d8df48e23159a0ca60a"
+      "sha256": "b2d8fe45ac3a4d900b154aa632542eecaa7d98a32fbfb72334032c6adba620a3"
     },
     {
       "id": "ui:item-icon-tm-venom-drench",
       "itemId": "tm-venom-drench",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-venom-drench.png",
-      "sha256": "7af0da127a4e3e43938fc60baac255fa38941f74752b06344e86861a031e8aa8"
+      "sha256": "c1a9b2f08c1c673f00c0d17ab72ad29dcc016a6d47e4b8f0422cfd61bbf64baf"
     },
     {
       "id": "ui:item-icon-tm-venoshock",
       "itemId": "tm-venoshock",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-venoshock.png",
-      "sha256": "c4b9d53f910e01012d1b5b692e7d821a7d3cc983d6b3f895c24360b71f1c7780"
+      "sha256": "eea853a4611f54a8cfdbc451a44c734ad462c17e4c53faafb638a18914d68230"
     },
     {
       "id": "ui:item-icon-tm-volt-switch",
       "itemId": "tm-volt-switch",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-volt-switch.png",
-      "sha256": "5af04a1e089b4813b80fba9a633f6c883b8c365adf8f1c0e262d81600688c005"
+      "sha256": "e8bca5a08030fd9e65e9750b0a1d6bb6d1760b65a3fa2d1a8517e6a09b55bc48"
     },
     {
       "id": "ui:item-icon-tm-water-pledge",
       "itemId": "tm-water-pledge",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-water-pledge.png",
-      "sha256": "dc219835aec12e89a9685c97f4a8b392f175d77e999910e0c10198e8e9a4bfcf"
+      "sha256": "855905e642477061a536b67160e24a381e6afe7cd0656d4bf89302129e14cef8"
     },
     {
       "id": "ui:item-icon-tm-water-pulse",
       "itemId": "tm-water-pulse",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-water-pulse.png",
-      "sha256": "0e03cc51c5787be13dbb7e7adf615ad7397d2f58806c8bb7f4a8837411b88a49"
+      "sha256": "d4a10fd847b571db30986ac8de666da8e46dd70eb82a381795dd258025b3d9dd"
     },
     {
       "id": "ui:item-icon-tm-waterfall",
       "itemId": "tm-waterfall",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-waterfall.png",
-      "sha256": "d3c11246eb66599f7f64beaeaaa77474838d1dcbbd3538248e428ae242595f52"
+      "sha256": "2623e2c39c505b12d510b3a6c03b15dfe33fd802d3fdb7fdb74cd72d586c6fca"
     },
     {
       "id": "ui:item-icon-tm-weather-ball",
       "itemId": "tm-weather-ball",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-weather-ball.png",
-      "sha256": "ee39c4bcbe9635f97ea1ab3a6853f0bc924acd05b0ca8a8763e692501e6884e9"
+      "sha256": "91e98bd8de522a4828324e523c38ed3009ff808519aff514700d10974cb1a559"
     },
     {
       "id": "ui:item-icon-tm-whirlpool",
       "itemId": "tm-whirlpool",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-whirlpool.png",
-      "sha256": "59b73b3a243f58df714ee4f5ca1ec0b0ef4e5cde42fb8435656b586a1bd5afbc"
+      "sha256": "806da0515691bc0e0deed4c6d0e9333552192358feb577a1c62f405df2892dbd"
     },
     {
       "id": "ui:item-icon-tm-wild-charge",
       "itemId": "tm-wild-charge",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-wild-charge.png",
-      "sha256": "4d03e38a8d7596087942c6d944aee35c6c6c0223b3a900b02b0363ee6ad9dc48"
+      "sha256": "3d6392639d14155f3b941b14872f6755c004e504836dfd80cbef23e10cc2f733"
     },
     {
       "id": "ui:item-icon-tm-will-o-wisp",
       "itemId": "tm-will-o-wisp",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-will-o-wisp.png",
-      "sha256": "2475592f8b9e61b6ffc945c7cc5715f3812a87b510cb17b869183713097b1336"
+      "sha256": "71efaa686679b66ec2e5218b2121ff2aa9d669aebfb33a5ea8d082caf832a677"
     },
     {
       "id": "ui:item-icon-tm-wonder-room",
       "itemId": "tm-wonder-room",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-wonder-room.png",
-      "sha256": "82e0e63de1b2a0318d024888c245196557714abb1d32f51ec739a9f60f4194b0"
+      "sha256": "a783d853f658ea49a31c302b363f4a4baa60e1f22ecf3e98291b7b868cf88bf3"
     },
     {
       "id": "ui:item-icon-tm-work-up",
       "itemId": "tm-work-up",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-work-up.png",
-      "sha256": "a006a74bf96461b071c9209c3a194cb86203f194c4255c066ae517b714449be5"
+      "sha256": "cc2ce08dad77fe9cb3bba2c79f93ad3fd6a2e62da12510792d4099c70455fb7a"
     },
     {
       "id": "ui:item-icon-tm-x-scissor",
       "itemId": "tm-x-scissor",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-x-scissor.png",
-      "sha256": "466c0c3357b1353b226fb3db9863f7a83b45d38d0dd23592b6d37b2141ccaca2"
+      "sha256": "1c3d478fb0f46e6507e2ede7ac9de05c75929ea0e02cb38d113c608dc2cb10a3"
     },
     {
       "id": "ui:item-icon-tm-zen-headbutt",
       "itemId": "tm-zen-headbutt",
       "kind": "ai-generated",
       "file": "art/t0/ui/item-icon-tm-zen-headbutt.png",
-      "sha256": "bc371aecafc04532345b52fb932a917430ae03aa2d1b0f63bb93aace481de554"
+      "sha256": "8cf8417ab21212150d0eb6ce6407e17f1833881940333962820c0655f4d1a8eb"
     }
   ]
 }

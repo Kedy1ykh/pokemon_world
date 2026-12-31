@@ -38,8 +38,9 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import io
 import json
-import re
+import math
 import sys
 import time
 import urllib.error
@@ -256,7 +257,7 @@ def pmd_sprite_sheet(anim_data: str, png: bytes) -> dict[str, int]:
         raise ValueError("no Idle animation in AnimData.xml")
     frame_width = int(idle.findtext("FrameWidth"))
     frame_height = int(idle.findtext("FrameHeight"))
-    with Image.open(ImageBytes(png)) as image:
+    with Image.open(io.BytesIO(png)) as image:
         width, height = image.size
     if width % frame_width != 0 or height % frame_height != 0:
         raise ValueError(
@@ -269,13 +270,6 @@ def pmd_sprite_sheet(anim_data: str, png: bytes) -> dict[str, int]:
         "columns": width // frame_width,
         "rows": height // frame_height,
     }
-
-
-def ImageBytes(data: bytes):
-    import io
-
-    return io.BytesIO(data)
-
 
 def pmd_fetch_species(species_id: str, pokedex_id: int, names: dict[str, str]):
     p4 = f"{pokedex_id:04d}"
@@ -360,21 +354,19 @@ def draw_t0_icon(item_id: str, item: dict, move_type: str) -> Image.Image:
         type_names = list(TYPE_COLORS)
         sides = 3 + (type_names.index(move_type) if move_type in type_names else 0) % 7
         points = []
-        import math
-
         for index in range(sides):
             angle = -math.pi / 2 + (2 * math.pi * index / sides)
             points.append((32 + 13 * math.cos(angle), 32 + 13 * math.sin(angle)))
         draw.polygon(points, fill=light, outline=ink, width=2)
         draw.ellipse((29, 29, 35, 35), fill=dark)
-        # A unique 3x3 pixel signature keeps every TM icon distinct.
-        for row in range(3):
-            for column in range(3):
-                bit = digest[row * 3 + column] & 1
+        # A 5x5 pixel signature keeps every TM icon distinct.
+        for row in range(5):
+            for column in range(5):
+                bit = digest[row * 5 + column] & 1
                 if bit:
-                    x = 47 + column * 3
-                    y = 13 + row * 3
-                    draw.rectangle((x, y, x + 2, y + 2), fill=ink)
+                    x = 46 + column * 2
+                    y = 10 + row * 2
+                    draw.rectangle((x, y, x + 1, y + 1), fill=ink)
     elif item_id == "old-stick":
         draw.line((14, 54, 46, 12), fill=ink, width=7)
         draw.line((16, 52, 44, 14), fill=(152, 105, 59, 255), width=4)
@@ -398,8 +390,6 @@ def ensure_t0_icon(item_id: str, item: dict, move_type: str) -> None:
 
 
 def _png_bytes(image: Image.Image) -> bytes:
-    import io
-
     buffer = io.BytesIO()
     image.save(buffer, format="PNG")
     return buffer.getvalue()
