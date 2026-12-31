@@ -2,8 +2,94 @@
   "schemaVersion": 1,
   "category": "art",
   "requiredSlots": [
+    "sprite:human-battle-cast-bram",
+    "sprite:human-battle-cast-ciel",
+    "sprite:human-battle-cast-hale",
+    "sprite:human-battle-cast-kett",
+    "sprite:human-battle-cast-linnet",
+    "sprite:human-battle-cast-maren",
+    "sprite:human-battle-cast-marlow",
+    "sprite:human-battle-cast-niv",
+    "sprite:human-battle-cast-oriel",
+    "sprite:human-battle-cast-rhea",
+    "sprite:human-battle-cast-rook",
+    "sprite:human-battle-cast-tansy",
+    "sprite:human-battle-cast-tarn",
+    "sprite:human-class-angler",
+    "sprite:human-class-archive-student",
+    "sprite:human-class-campsite-keeper",
+    "sprite:human-class-concord-surveyor",
+    "sprite:human-class-duelist",
+    "sprite:human-class-field-naturalist",
+    "sprite:human-class-relic-collector",
+    "sprite:human-class-ridgewalker",
+    "sprite:human-class-road-carrier",
+    "sprite:human-class-shrine-pilgrim",
+    "sprite:human-class-storyteller",
+    "sprite:human-class-tinker",
+    "sprite:human-core-archivist",
+    "sprite:human-core-concord-field-lead",
+    "sprite:human-core-director",
+    "sprite:human-core-wren",
+    "sprite:human-supporting-alaric",
+    "sprite:human-supporting-bracken",
+    "sprite:human-supporting-cobb",
+    "sprite:human-supporting-cora",
+    "sprite:human-supporting-corwin",
+    "sprite:human-supporting-edda",
+    "sprite:human-supporting-emrys",
+    "sprite:human-supporting-fenwick",
+    "sprite:human-supporting-garnet",
+    "sprite:human-supporting-gorse",
+    "sprite:human-supporting-hedda",
+    "sprite:human-supporting-heron",
+    "sprite:human-supporting-hollis",
+    "sprite:human-supporting-isla",
+    "sprite:human-supporting-kestrel",
+    "sprite:human-supporting-merrin",
+    "sprite:human-supporting-mica",
+    "sprite:human-supporting-nell",
+    "sprite:human-supporting-nettle",
+    "sprite:human-supporting-nim",
+    "sprite:human-supporting-orris",
+    "sprite:human-supporting-osric",
+    "sprite:human-supporting-pell",
+    "sprite:human-supporting-quill",
+    "sprite:human-supporting-sedge",
+    "sprite:human-supporting-thistle",
+    "sprite:human-supporting-tilda",
+    "sprite:human-supporting-tobin",
+    "sprite:human-supporting-vesper",
+    "sprite:human-supporting-yarrow",
+    "sprite:npc-set",
     "sprite:player",
-    "sprite:npc-set"
+    "sprite:trainer-battle-cast-bram",
+    "sprite:trainer-battle-cast-ciel",
+    "sprite:trainer-battle-cast-hale",
+    "sprite:trainer-battle-cast-kett",
+    "sprite:trainer-battle-cast-linnet",
+    "sprite:trainer-battle-cast-maren",
+    "sprite:trainer-battle-cast-marlow",
+    "sprite:trainer-battle-cast-niv",
+    "sprite:trainer-battle-cast-oriel",
+    "sprite:trainer-battle-cast-rhea",
+    "sprite:trainer-battle-cast-rook",
+    "sprite:trainer-battle-cast-tansy",
+    "sprite:trainer-battle-cast-tarn",
+    "sprite:trainer-class-angler",
+    "sprite:trainer-class-archive-student",
+    "sprite:trainer-class-campsite-keeper",
+    "sprite:trainer-class-concord-surveyor",
+    "sprite:trainer-class-duelist",
+    "sprite:trainer-class-field-naturalist",
+    "sprite:trainer-class-relic-collector",
+    "sprite:trainer-class-ridgewalker",
+    "sprite:trainer-class-road-carrier",
+    "sprite:trainer-class-shrine-pilgrim",
+    "sprite:trainer-class-storyteller",
+    "sprite:trainer-class-tinker",
+    "sprite:trainer-core-concord-field-lead",
+    "sprite:trainer-core-wren"
   ],
   "entries": [
     {
@@ -21,6 +107,1540 @@
       "format": "svg",
       "file": "placeholders/placeholder-art.svg",
       "fallback": []
+    },
+    {
+      "id": "sprite:human-battle-cast-bram",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Bram (Fossil prospector) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/battle-cast/bram.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-battle-cast-ciel",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Ciel (Astronomer) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/battle-cast/ciel.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-battle-cast-hale",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Hale (Keeper of Memory) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/battle-cast/hale.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-battle-cast-kett",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Kett (Signal foreman) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/battle-cast/kett.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-battle-cast-linnet",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Linnet (Keeper of Wonder) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/battle-cast/linnet.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-battle-cast-maren",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Maren (Lighthouse keeper) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/battle-cast/maren.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-battle-cast-marlow",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Marlow (Millkeeper) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/battle-cast/marlow.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-battle-cast-niv",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Niv (Ice-fisher) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/battle-cast/niv.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-battle-cast-oriel",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Oriel (Keeper of Oath) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/battle-cast/oriel.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-battle-cast-rhea",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Rhea (Springkeeper) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/battle-cast/rhea.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-battle-cast-rook",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Rook (Keeper of Craft) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/battle-cast/rook.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-battle-cast-tansy",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Tansy (Silk-weaver) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/battle-cast/tansy.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-battle-cast-tarn",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Tarn (Champion of Troth) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/battle-cast/tarn.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-class-angler",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Angler (Fisher) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/class/angler.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-class-archive-student",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Archive student (Student) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/class/archive-student.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-class-campsite-keeper",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Campsite keeper (Rest-stop keeper) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/class/campsite-keeper.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-class-concord-surveyor",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Concord surveyor (Surveyor) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/class/concord-surveyor.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-class-duelist",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Duelist (Road duelist) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/class/duelist.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-class-field-naturalist",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Field naturalist (Naturalist) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/class/field-naturalist.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-class-relic-collector",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Relic collector (Collector) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/class/relic-collector.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-class-ridgewalker",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Ridgewalker (Back-country traveler) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/class/ridgewalker.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-class-road-carrier",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Road carrier (Courier) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/class/road-carrier.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-class-shrine-pilgrim",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Shrine pilgrim (Pilgrim) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/class/shrine-pilgrim.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-class-storyteller",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Storyteller (Tale-teller) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/class/storyteller.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-class-tinker",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Tinker (Repairer) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/class/tinker.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-core-archivist",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for The Archivist (Archive keeper and starter handoff host) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/core/archivist.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-core-concord-field-lead",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for The Concord field lead (Concord field lead) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/core/concord-field-lead.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-core-director",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for The Concord Director (Concord director) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/core/director.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-core-wren",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Wren (League hopeful and friendly rival) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/core/wren.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-supporting-alaric",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Alaric (Sword-heir) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/supporting/alaric.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-supporting-bracken",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Bracken (Garden-keeper) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/supporting/bracken.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-supporting-cobb",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Cobb (Archive aide) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/supporting/cobb.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-supporting-cora",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Cora (Academy librarian) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/supporting/cora.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-supporting-corwin",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Corwin (Maskwright's heir) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/supporting/corwin.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-supporting-edda",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Edda (Shield-heir) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/supporting/edda.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-supporting-emrys",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Emrys (Entrance-post researcher) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/supporting/emrys.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-supporting-fenwick",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Fenwick (Lock-keeper) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/supporting/fenwick.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-supporting-garnet",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Garnet (Crystal-expedition scholar) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/supporting/garnet.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-supporting-gorse",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Gorse (Forge-master) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/supporting/gorse.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-supporting-hedda",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Hedda (Memory-keeper) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/supporting/hedda.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-supporting-heron",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Heron (Storm-watch fisher) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/supporting/heron.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-supporting-hollis",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Hollis (Works-engineer) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/supporting/hollis.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-supporting-isla",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Isla (Tide-priest) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/supporting/isla.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-supporting-kestrel",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Kestrel (Dojo-master) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/supporting/kestrel.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-supporting-merrin",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Merrin (Orchard-keeper) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/supporting/merrin.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-supporting-mica",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Mica (Shell-carver) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/supporting/mica.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-supporting-nell",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Nell (Bathhouse collector) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/supporting/nell.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-supporting-nettle",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Nettle (Shadow-boxer) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/supporting/nettle.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-supporting-nim",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Nim (Star-counter) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/supporting/nim.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-supporting-orris",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Orris (Orchard-keeper) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/supporting/orris.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-supporting-osric",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Osric (Testament Chamber reader) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/supporting/osric.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-supporting-pell",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Pell (Ice-festival keeper) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/supporting/pell.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-supporting-quill",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Quill (Dig-camp epigrapher) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/supporting/quill.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-supporting-sedge",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Sedge (Fen-warden) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/supporting/sedge.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-supporting-thistle",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Thistle (Weald-warden) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/supporting/thistle.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-supporting-tilda",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Tilda (Festival-master) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/supporting/tilda.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-supporting-tobin",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Tobin (Fossil Lab apprentice) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/supporting/tobin.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-supporting-vesper",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Vesper (Star-reader) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/supporting/vesper.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:human-supporting-yarrow",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Yarrow (Bathhouse keeper) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/supporting/yarrow.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "spriteSheet": {
+        "frameWidth": 32,
+        "frameHeight": 32,
+        "columns": 4,
+        "rows": 1
+      },
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "sprite:npc-set",
@@ -56,6 +1676,546 @@
       "format": "png",
       "file": "art/t0/sprite/player.png",
       "fallback": [
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:trainer-battle-cast-bram",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Bram (Fossil prospector) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/trainer/bram.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:trainer-battle-cast-ciel",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Ciel (Astronomer) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/trainer/ciel.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:trainer-battle-cast-hale",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Hale (Keeper of Memory) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/trainer/hale.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:trainer-battle-cast-kett",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Kett (Signal foreman) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/trainer/kett.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:trainer-battle-cast-linnet",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Linnet (Keeper of Wonder) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/trainer/linnet.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:trainer-battle-cast-maren",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Maren (Lighthouse keeper) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/trainer/maren.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:trainer-battle-cast-marlow",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Marlow (Millkeeper) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/trainer/marlow.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:trainer-battle-cast-niv",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Niv (Ice-fisher) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/trainer/niv.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:trainer-battle-cast-oriel",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Oriel (Keeper of Oath) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/trainer/oriel.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:trainer-battle-cast-rhea",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Rhea (Springkeeper) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/trainer/rhea.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:trainer-battle-cast-rook",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Rook (Keeper of Craft) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/trainer/rook.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:trainer-battle-cast-tansy",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Tansy (Silk-weaver) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/trainer/tansy.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:trainer-battle-cast-tarn",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Tarn (Champion of Troth) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/trainer/tarn.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:trainer-class-angler",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Angler (Fisher) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/trainer/angler.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:trainer-class-archive-student",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Archive student (Student) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/trainer/archive-student.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:trainer-class-campsite-keeper",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Campsite keeper (Rest-stop keeper) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/trainer/campsite-keeper.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:trainer-class-concord-surveyor",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Concord surveyor (Surveyor) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/trainer/concord-surveyor.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:trainer-class-duelist",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Duelist (Road duelist) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/trainer/duelist.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:trainer-class-field-naturalist",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Field naturalist (Naturalist) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/trainer/field-naturalist.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:trainer-class-relic-collector",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Relic collector (Collector) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/trainer/relic-collector.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:trainer-class-ridgewalker",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Ridgewalker (Back-country traveler) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/trainer/ridgewalker.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:trainer-class-road-carrier",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Road carrier (Courier) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/trainer/road-carrier.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:trainer-class-shrine-pilgrim",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Shrine pilgrim (Pilgrim) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/trainer/shrine-pilgrim.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:trainer-class-storyteller",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Storyteller (Tale-teller) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/trainer/storyteller.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:trainer-class-tinker",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Tinker (Repairer) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/trainer/tinker.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:trainer-core-concord-field-lead",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for The Concord field lead (Concord field lead) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/trainer/concord-field-lead.png",
+      "fallback": [
+        "sprite:npc-set",
+        "placeholder:art"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "sprite:trainer-core-wren",
+      "tier": "T0",
+      "placeholder": false,
+      "authorship": "ai-generated",
+      "source": "AI-generated original T0 human sprite for Wren (League hopeful and friendly rival) for the accepted human sprite corpus (M3 #160)",
+      "author": "DeepSeek Harness (deepseek-flash)",
+      "license": "CC0-1.0",
+      "url": "https://github.com/Kedy1ykh/pokemon_world/issues/160",
+      "modifications": [
+        "AI-generated original; no third-party art"
+      ],
+      "format": "png",
+      "file": "art/t0/human/trainer/wren.png",
+      "fallback": [
+        "sprite:npc-set",
         "placeholder:art"
       ],
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"

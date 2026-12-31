@@ -27,18 +27,20 @@ the full 312-species pool), 41 slice items, and 231 slice-reachable handlers
 (122 move / 68 ability / 41 item), all declared `M1` and implemented.
 
 The first-build audio pack (#86), the slice art pack (#85), the M2 art pack
-(#125), and the M3 zone environment pack (#159) are complete and wired into
-the runtime. The authored manifest has 933 final entries and four
+(#125), the M3 zone environment pack (#159), and the M3 human sprite pack
+(#160) are complete and wired into the runtime. The authored manifest has 1019 final entries and four
 placeholders: the `overworld:trumbeak` PMD gap (no PMD sheet exists) and the
 three `placeholder:` terminals. At load time the pipeline also derives labeled
 placeholders for all nine per-form slots of the 285 starters outside the
 slice asset scope (2,565 entries), so the full 312-starter pool has no missing
-references and the runtime `assets` family holds 3,502
+references and the runtime `assets` family holds 3,588
 entries. The M2 pack adds the seven remaining #29 battle backdrops (eight total
 with the shared grassland backdrop) and 27 T0 screen backdrops for the full
 interface; the M3 pack adds the 13 zone environment sets (tileset, props and
 buildings for Glimmerwood, Mirewood Basin and the 11 wave-2 zones, covering
-their accepted sub-areas and service interiors). Every entry records provenance
+their accepted sub-areas and service interiors) and 86 human sprites for the
+30 supporting cast, 13 battle-cast characters, 12 ordinary trainer classes and
+core cast (including the Wren and field-lead trainer sprites). Every entry records provenance
 and AI disclosure. The final pack
 includes AI-generated T0 art, music, stingers, signature SFX and 86 synthesized
 cry fallbacks; T1 battle sprites with animated/back/shiny variants; TPC cries;

@@ -116,7 +116,7 @@ describe('M3 content-complete gate', () => {
         'trainers.rosterRows': { expected: 288, actual: 288, ok: true },
         'assets.forms': { expected: 1143, actual: 86, ok: false },
         'assets.starters': { expected: 312, actual: 27, ok: false },
-        'assets.artSlots': { expected: 8136, actual: 737, ok: false },
+        'assets.artSlots': { expected: 8222, actual: 823, ok: false },
         'assets.audioSlots': { expected: 2311, actual: 197, ok: false },
       },
     });
