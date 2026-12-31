@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 7,
-        cast: 19,
-        flags: 73,
-        dialogue: 69,
-        discoveries: 2,
-        interactions: 79,
+        quests: 10,
+        cast: 21,
+        flags: 89,
+        dialogue: 78,
+        discoveries: 3,
+        interactions: 88,
       },
     });
   });

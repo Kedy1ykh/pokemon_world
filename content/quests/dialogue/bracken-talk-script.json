@@ -4,57 +4,79 @@
     {
       "id": "request",
       "condition": {
-        "all": [
+        "any": [
           {
-            "flag": "world.glide.sail-lines"
+            "questStatus": "side.moss-clock",
+            "status": "active"
           },
           {
-            "not": {
-              "flag": "world.glide.haul"
-            }
+            "questStatus": "side.high-walk",
+            "status": "active"
           }
         ]
       },
+      "budgetFor": [
+        { "questId": "side.moss-clock" },
+        { "questId": "side.high-walk" }
+      ],
       "statements": [
         {
           "kind": "line",
           "speakerId": "bracken",
-          "text": "The sail-lines are free of their tangle.\nNow haul the Canopy Sail full when the wind turns."
+          "text": "The hanging gardens' moss-clock has stopped. Its channel runs dry from the leaf-plug at the upper basin."
+        },
+        {
+          "kind": "line",
+          "speakerId": "bracken",
+          "text": "On the old high walk, a duelist named Lark has claimed the top. The jammed gallery hatch keeps everyone else out."
         }
       ]
     },
     {
       "id": "mystery",
       "condition": {
-        "all": [
-          {
-            "flag": "world.glide.haul"
-          },
-          {
-            "not": {
-              "flag": "world.glide.complete"
-            }
-          }
-        ]
+        "questStatus": "side.lantern-in-the-flower-glade",
+        "status": "active"
       },
+      "budgetFor": [
+        { "questId": "side.lantern-in-the-flower-glade" }
+      ],
       "statements": [
         {
           "kind": "line",
           "speakerId": "bracken",
-          "text": "The sail is taking the wind.\nRide the first updraft when you are ready."
+          "text": "A note turned up by the flower glade — something about a lamplighter and a hooded lantern. The wind has been unusually quiet there."
         }
       ]
     },
     {
       "id": "world",
       "condition": {
-        "flag": "world.glide.complete"
+        "any": [
+          {
+            "questStatus": "side.moss-clock",
+            "status": "complete"
+          },
+          {
+            "questStatus": "side.lantern-in-the-flower-glade",
+            "status": "complete"
+          },
+          {
+            "questStatus": "side.high-walk",
+            "status": "complete"
+          }
+        ]
       },
+      "budgetFor": [
+        { "questId": "side.moss-clock" },
+        { "questId": "side.lantern-in-the-flower-glade" },
+        { "questId": "side.high-walk" }
+      ],
       "statements": [
         {
           "kind": "line",
           "speakerId": "bracken",
-          "text": "You rode the first updraft.\nThe forest's quiet sounds different from up there, doesn't it?"
+          "text": "The hanging gardens sound like themselves again. Small kindnesses leave a long echo in this forest."
         }
       ]
     },

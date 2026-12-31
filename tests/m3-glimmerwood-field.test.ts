@@ -465,18 +465,25 @@ describe('Glimmerwood supporting cast and R1 transitions', () => {
     );
     expect(brackenConditions).toEqual({
       request: {
-        all: [
-          { flag: 'world.glide.sail-lines' },
-          { not: { flag: 'world.glide.haul' } },
+        any: [
+          { questStatus: 'side.moss-clock', status: 'active' },
+          { questStatus: 'side.high-walk', status: 'active' },
         ],
       },
       mystery: {
-        all: [
-          { flag: 'world.glide.haul' },
-          { not: { flag: 'world.glide.complete' } },
+        questStatus: 'side.lantern-in-the-flower-glade',
+        status: 'active',
+      },
+      world: {
+        any: [
+          { questStatus: 'side.moss-clock', status: 'complete' },
+          {
+            questStatus: 'side.lantern-in-the-flower-glade',
+            status: 'complete',
+          },
+          { questStatus: 'side.high-walk', status: 'complete' },
         ],
       },
-      world: { flag: 'world.glide.complete' },
     });
 
     const nettleScript = await session.getRecord(
@@ -493,7 +500,12 @@ describe('Glimmerwood supporting cast and R1 transitions', () => {
     expect(
       nettleScript.variants.find((variant) => variant.id === 'changed')
         ?.condition,
-    ).toEqual({ flag: 'world.glide.complete' });
+    ).toEqual({
+      any: [
+        { questStatus: 'side.high-walk', status: 'active' },
+        { questStatus: 'side.high-walk', status: 'complete' },
+      ],
+    });
 
     for (const id of ['bracken', 'nettle']) {
       expect(
@@ -577,7 +589,7 @@ describe('Glimmerwood no-gating and ticket boundaries', () => {
     expect(r1).toBeDefined();
   });
 
-  it('adds no quest, gym, trainer, or gated progression content in this ticket', async () => {
+  it('carries only the accepted Glimmerwood stories, gym, and cast', async () => {
     const questIds = session.listRecordIds(QUEST_FAMILY_IDS.quests);
     const quests = await Promise.all(
       questIds.map((id) =>
@@ -585,10 +597,17 @@ describe('Glimmerwood no-gating and ticket boundaries', () => {
       ),
     );
     expect(
-      quests.filter(
-        (quest) => 'zoneId' in quest && quest.zoneId === 'glimmerwood',
-      ),
-    ).toEqual([]);
+      quests
+        .filter(
+          (quest) => 'zoneId' in quest && quest.zoneId === 'glimmerwood',
+        )
+        .map((quest) => quest.id)
+        .sort(),
+    ).toEqual([
+      'side.high-walk',
+      'side.lantern-in-the-flower-glade',
+      'side.moss-clock',
+    ]);
 
     const gymIds = session.listRecordIds(GYMS_FAMILY_ID);
     const gyms = await Promise.all(
@@ -596,11 +615,15 @@ describe('Glimmerwood no-gating and ticket boundaries', () => {
         session.getRecord(GYMS_FAMILY_ID, id, gymRecordSchema),
       ),
     );
-    expect(gyms.filter((gym) => gym.zoneId === 'glimmerwood')).toEqual([]);
+    expect(
+      gyms.filter((gym) => gym.zoneId === 'glimmerwood').map((gym) => gym.id),
+    ).toEqual(['gym-glimmerwood']);
 
     const allowedNpcIds = new Set([
       'bracken',
       'nettle',
+      'lark',
+      'tansy',
       'hollowheart-shopkeeper',
       'hollowheart-healer',
     ]);
@@ -612,7 +635,11 @@ describe('Glimmerwood no-gating and ticket boundaries', () => {
       for (const npcId of npcIds) {
         expect(allowedNpcIds.has(npcId), `${id}.${npcId}`).toBe(true);
       }
-      expect(siteKinds(record), id).not.toContain('gym');
+      if (id === 'hollowheart') {
+        expect(siteKinds(record), id).toContain('gym');
+      } else {
+        expect(siteKinds(record), id).not.toContain('gym');
+      }
     }
   });
 });

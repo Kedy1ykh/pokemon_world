@@ -376,6 +376,86 @@
       "id": "side.net-house.boardwalk-shortcut-open",
       "owner": "side.net-house",
       "initial": false
+    },
+    {
+      "id": "world.moss-clock.channel-cleared",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.moss-clock.clock-reset",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.moss-clock.misting",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.lantern.note-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.lantern.lantern-examined",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.lantern.wind-chime-recovered",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.lantern.wind-chime-refitted",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.high-walk.hatch-freed",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.miniboss.lark.won",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "side.moss-clock.channel-cleared",
+      "owner": "side.moss-clock",
+      "initial": false
+    },
+    {
+      "id": "side.moss-clock.clock-reset",
+      "owner": "side.moss-clock",
+      "initial": false
+    },
+    {
+      "id": "side.lantern-in-the-flower-glade.lantern-found",
+      "owner": "side.lantern-in-the-flower-glade",
+      "initial": false
+    },
+    {
+      "id": "side.lantern-in-the-flower-glade.lantern-lit",
+      "owner": "side.lantern-in-the-flower-glade",
+      "initial": false
+    },
+    {
+      "id": "side.lantern-in-the-flower-glade.encounter-assist",
+      "owner": "side.lantern-in-the-flower-glade",
+      "initial": false
+    },
+    {
+      "id": "side.high-walk.hatch-freed",
+      "owner": "side.high-walk",
+      "initial": false
+    },
+    {
+      "id": "side.high-walk.opened",
+      "owner": "side.high-walk",
+      "initial": false
     }
   ]
 }

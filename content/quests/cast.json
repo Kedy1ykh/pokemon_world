@@ -83,6 +83,20 @@
       "scriptId": "nettle-talk-script"
     },
     {
+      "id": "lark",
+      "name": "Lark",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "lark-high-walk-script"
+    },
+    {
+      "id": "tansy",
+      "name": "Tansy",
+      "kind": "battle",
+      "overworldSpriteRow": 4,
+      "scriptId": "tansy-talk-script"
+    },
+    {
       "id": "hollowheart-shopkeeper",
       "name": "Hollowheart shopkeeper",
       "kind": "one-off",

@@ -1,0 +1,18 @@
+{
+  "id": "flower-glade-wind-chime-script",
+  "variants": [
+    {
+      "budgetFor": [{ "questId": "side.lantern-in-the-flower-glade" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A small brass wind-chime is wedged in the hollow stump, its clapper caught on bark."
+        },
+        {
+          "kind": "line",
+          "text": "You work the chime free. It rings once, soft and clear."
+        }
+      ]
+    }
+  ]
+}

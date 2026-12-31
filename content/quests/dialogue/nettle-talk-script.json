@@ -4,13 +4,25 @@
     {
       "id": "changed",
       "condition": {
-        "flag": "world.glide.complete"
+        "any": [
+          {
+            "questStatus": "side.high-walk",
+            "status": "active"
+          },
+          {
+            "questStatus": "side.high-walk",
+            "status": "complete"
+          }
+        ]
       },
+      "budgetFor": [
+        { "questId": "side.high-walk" }
+      ],
       "statements": [
         {
           "kind": "line",
           "speakerId": "nettle",
-          "text": "That was the sail's updraft overhead.\nGood footwork, rider. The Haunted Grove's echoes will hear about it."
+          "text": "Lark's name carries up the old high walk now. The Duelist reads footwork better than anyone in the forest — face them and you'll learn something."
         }
       ]
     },

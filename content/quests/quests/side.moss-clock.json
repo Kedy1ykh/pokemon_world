@@ -1,0 +1,60 @@
+{
+  "id": "side.moss-clock",
+  "kind": "side",
+  "shape": "request",
+  "zoneId": "glimmerwood",
+  "title": "The Moss-Clock",
+  "journal": {
+    "lead": "Bracken says the hanging gardens' moss-clock has stopped. Its feeding channel has gone dry, and the clock's counterweight waits for the water to return."
+  },
+  "leads": [
+    {
+      "id": "bracken-moss-clock",
+      "kind": "social",
+      "source": { "interactionId": "bracken-talk" }
+    }
+  ],
+  "beats": [
+    {
+      "id": "clear-channel",
+      "title": "Clear the dry channel",
+      "goal": "Trace the dry garden channel from the moss-clock to the upper basin and clear the leaf-plug at the intake.",
+      "objectives": [
+        {
+          "id": "clear-channel",
+          "text": "Clear the garden's dry channel",
+          "doneWhen": { "flag": "world.moss-clock.channel-cleared" },
+          "assistHint": "Follow the dry channel from the hanging gardens to the leaf-plugged intake."
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.moss-clock.channel-cleared" }
+      ]
+    },
+    {
+      "id": "reset-clock",
+      "title": "Reset the moss-clock",
+      "goal": "Return to the hanging gardens and reset the moss-clock's counterweight now that water reaches it.",
+      "objectives": [
+        {
+          "id": "reset-clock",
+          "text": "Reset the moss-clock",
+          "doneWhen": {
+            "all": [
+              { "flag": "side.moss-clock.channel-cleared" },
+              { "flag": "world.moss-clock.clock-reset" }
+            ]
+          },
+          "assistHint": "Reset the counterweight at the moss-clock in the hanging gardens."
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.moss-clock.clock-reset" }
+      ]
+    }
+  ],
+  "rewards": [
+    { "grantMoney": 1000 },
+    { "grantItem": { "itemId": "big-root", "quantity": 1 } }
+  ]
+}
