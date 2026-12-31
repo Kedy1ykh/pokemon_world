@@ -105,7 +105,7 @@ describe('M3 content-complete gate', () => {
         lairs: 9,
         seamLayers: 0,
         waypoints: 12,
-        quests: { legendaryMythical: 1, side: 3, main: 0, mainBeats: 0, miniBosses: 1 },
+        quests: { legendaryMythical: 1, side: 6, main: 0, mainBeats: 0, miniBosses: 2 },
         cast: { supporting: 6, supportingStates: 18, battle: 1 },
         trainers: { rosterRows: 288 },
         assets: { forms: 1143, starters: 312 },
@@ -133,8 +133,9 @@ describe('M3 content-complete gate', () => {
       scope: 'm3-corpus',
       ok: false,
     });
-    // The full cry corpus closes the assets.audioSlots category.
-    expect(report.gaps.length).toBe(31);
+    // The full cry corpus closes the assets.audioSlots category, and the
+    // Mirewood field and story families (#169/#170) close two more gaps.
+    expect(report.gaps.length).toBe(29);
   });
 
   it('rejects every pair of gate modes', () => {
