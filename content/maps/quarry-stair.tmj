@@ -6221,6 +6221,105 @@
           "width": 16,
           "x": 432,
           "y": 160
+        },
+        {
+          "height": 16,
+          "id": 72,
+          "name": "peg-tool-crib",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:hearthplain-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Quarry tool crib"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "climb-peg-tool-crib"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 256,
+          "y": 304
+        },
+        {
+          "height": 16,
+          "id": 73,
+          "name": "handhold-refit",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:hearthplain-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Handhold rail"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "climb-handhold-refit"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 352,
+          "y": 304
+        },
+        {
+          "height": 16,
+          "id": 74,
+          "name": "switchback-climb",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:hearthplain-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Repaired switchback"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "climb-switchback-climb"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 368,
+          "y": 224
         }
       ],
       "opacity": 1,

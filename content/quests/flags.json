@@ -31,6 +31,21 @@
       "initial": false
     },
     {
+      "id": "world.climb.peg-tool-crib",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.climb.refit",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.climb.complete",
+      "owner": "world",
+      "initial": false
+    },
+    {
       "id": "world.old-barrow-press-examined",
       "owner": "world",
       "initial": false
