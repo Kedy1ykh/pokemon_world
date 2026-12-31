@@ -1,0 +1,114 @@
+{
+  "family": "trainer-classes",
+  "records": [
+    {
+      "flavor": "Knows every pass in Troth and carries a weather rock.",
+      "id": "ridgewalker",
+      "name": "Ridgewalker",
+      "notes": "Trainer AI; rematches after rest; prize 50\u20bd \u00d7 highest team level.",
+      "presentation": "one shared original overworld sprite + one shared original trainer battle sprite",
+      "role": "Back-country traveler",
+      "rosterModel": "T1\u2013T4 base and rematch rosters in 17-trainer-rosters.csv; base sizes 2/2/3/3, rematch sizes 3/3/4/4"
+    },
+    {
+      "flavor": "Runs the roadside camps; feeds travelers and battles strays.",
+      "id": "campsite-keeper",
+      "name": "Campsite keeper",
+      "notes": "Trainer AI; rematches after rest; prize 50\u20bd \u00d7 highest team level.",
+      "presentation": "one shared original overworld sprite + one shared original trainer battle sprite",
+      "role": "Rest-stop keeper",
+      "rosterModel": "T1\u2013T4 base and rematch rosters in 17-trainer-rosters.csv; base sizes 2/2/3/3, rematch sizes 3/3/4/4"
+    },
+    {
+      "flavor": "Fishes the rivers, lakes, and harbor walls.",
+      "id": "angler",
+      "name": "Angler",
+      "notes": "Trainer AI; rematches after rest; prize 50\u20bd \u00d7 highest team level.",
+      "presentation": "one shared original overworld sprite + one shared original trainer battle sprite",
+      "role": "Fisher",
+      "rosterModel": "T1\u2013T4 base and rematch rosters in 17-trainer-rosters.csv; base sizes 2/2/3/3, rematch sizes 3/3/4/4"
+    },
+    {
+      "flavor": "Surveys routes for the Concord's infrastructure work.",
+      "id": "concord-surveyor",
+      "name": "Concord surveyor",
+      "notes": "Trainer AI; rematches after rest; prize 50\u20bd \u00d7 highest team level.",
+      "presentation": "one shared original overworld sprite + one shared original trainer battle sprite",
+      "role": "Surveyor",
+      "rosterModel": "T1\u2013T4 base and rematch rosters in 17-trainer-rosters.csv; base sizes 2/2/3/3, rematch sizes 3/3/4/4"
+    },
+    {
+      "flavor": "Studies at Harborline Academy; bright, curious, and prone to over-teaching.",
+      "id": "archive-student",
+      "name": "Archive student",
+      "notes": "Trainer AI; rematches after rest; prize 50\u20bd \u00d7 highest team level.",
+      "presentation": "one shared original overworld sprite + one shared original trainer battle sprite",
+      "role": "Student",
+      "rosterModel": "T1\u2013T4 base and rematch rosters in 17-trainer-rosters.csv; base sizes 2/2/3/3, rematch sizes 3/3/4/4"
+    },
+    {
+      "flavor": "Observes Troth's flora and fauna with a battered sketchbook.",
+      "id": "field-naturalist",
+      "name": "Field naturalist",
+      "notes": "Trainer AI; rematches after rest; prize 50\u20bd \u00d7 highest team level.",
+      "presentation": "one shared original overworld sprite + one shared original trainer battle sprite",
+      "role": "Naturalist",
+      "rosterModel": "T1\u2013T4 base and rematch rosters in 17-trainer-rosters.csv; base sizes 2/2/3/3, rematch sizes 3/3/4/4"
+    },
+    {
+      "flavor": "Hunts Wayfarer relics and old stones.",
+      "id": "relic-collector",
+      "name": "Relic collector",
+      "notes": "Trainer AI; rematches after rest; prize 50\u20bd \u00d7 highest team level.",
+      "presentation": "one shared original overworld sprite + one shared original trainer battle sprite",
+      "role": "Collector",
+      "rosterModel": "T1\u2013T4 base and rematch rosters in 17-trainer-rosters.csv; base sizes 2/2/3/3, rematch sizes 3/3/4/4"
+    },
+    {
+      "flavor": "Battle-hungry road duelist who tests every passer-by.",
+      "id": "duelist",
+      "name": "Duelist",
+      "notes": "Trainer AI; rematches after rest; prize 50\u20bd \u00d7 highest team level.",
+      "presentation": "one shared original overworld sprite + one shared original trainer battle sprite",
+      "role": "Road duelist",
+      "rosterModel": "T1\u2013T4 base and rematch rosters in 17-trainer-rosters.csv; base sizes 2/2/3/3, rematch sizes 3/3/4/4"
+    },
+    {
+      "flavor": "Couriers on the shrine-roads; fast, load-bearing, and always late.",
+      "id": "road-carrier",
+      "name": "Road carrier",
+      "notes": "Trainer AI; rematches after rest; prize 50\u20bd \u00d7 highest team level.",
+      "presentation": "one shared original overworld sprite + one shared original trainer battle sprite",
+      "role": "Courier",
+      "rosterModel": "T1\u2013T4 base and rematch rosters in 17-trainer-rosters.csv; base sizes 2/2/3/3, rematch sizes 3/3/4/4"
+    },
+    {
+      "flavor": "Collects and performs old tales at firesides.",
+      "id": "storyteller",
+      "name": "Storyteller",
+      "notes": "Trainer AI; rematches after rest; prize 50\u20bd \u00d7 highest team level.",
+      "presentation": "one shared original overworld sprite + one shared original trainer battle sprite",
+      "role": "Tale-teller",
+      "rosterModel": "T1\u2013T4 base and rematch rosters in 17-trainer-rosters.csv; base sizes 2/2/3/3, rematch sizes 3/3/4/4"
+    },
+    {
+      "flavor": "Walks the old waystone roads.",
+      "id": "shrine-pilgrim",
+      "name": "Shrine pilgrim",
+      "notes": "Trainer AI; rematches after rest; prize 50\u20bd \u00d7 highest team level.",
+      "presentation": "one shared original overworld sprite + one shared original trainer battle sprite",
+      "role": "Pilgrim",
+      "rosterModel": "T1\u2013T4 base and rematch rosters in 17-trainer-rosters.csv; base sizes 2/2/3/3, rematch sizes 3/3/4/4"
+    },
+    {
+      "flavor": "Repairs clocks, lamps, and rail fittings.",
+      "id": "tinker",
+      "name": "Tinker",
+      "notes": "Trainer AI; rematches after rest; prize 50\u20bd \u00d7 highest team level.",
+      "presentation": "one shared original overworld sprite + one shared original trainer battle sprite",
+      "role": "Repairer",
+      "rosterModel": "T1\u2013T4 base and rematch rosters in 17-trainer-rosters.csv; base sizes 2/2/3/3, rematch sizes 3/3/4/4"
+    }
+  ],
+  "schemaVersion": 1
+}

@@ -21,7 +21,12 @@ import {
   type Interaction,
   type ValidationIssue,
 } from '@pokeworld/core';
-import type { FamilyRecords } from './familyRecords';
+import {
+  asRecord,
+  recordsOf,
+  type FamilyRecords,
+  type RawRecord,
+} from './familyRecords';
 
 const GYMS_DESIGN_FILE = 'design/gyms.json';
 
@@ -30,10 +35,6 @@ const gymDesignFileSchema = z.strictObject({
   schemaVersion: z.literal(GYM_SCHEMA_VERSION),
   records: z.array(gymRecordSchema),
 });
-
-interface RawRecord {
-  readonly [key: string]: unknown;
-}
 
 function readGymDesignFile(
   contentDir: string,
@@ -65,19 +66,6 @@ function readGymDesignFile(
     return null;
   }
   return parsed.data;
-}
-
-function recordsOf(
-  families: ReadonlyMap<string, FamilyRecords>,
-  familyId: string,
-): Record<string, RawRecord> {
-  return families.get(familyId)?.records ?? {};
-}
-
-function asRecord(value: unknown): RawRecord | null {
-  return typeof value === 'object' && value !== null && !Array.isArray(value)
-    ? (value as RawRecord)
-    : null;
 }
 
 function targetMatchesSite(

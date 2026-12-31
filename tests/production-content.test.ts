@@ -759,6 +759,8 @@ describe('production bundle and loader', () => {
       'species-index',
       'starter-selection',
       'starters',
+      'trainer-classes',
+      'trainer-rosters',
       'type-chart',
       'types',
       'unique-species',

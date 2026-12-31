@@ -6,6 +6,9 @@ import {
   FORM_FAMILY_ID,
   QUEST_FAMILY_IDS,
   QUEST_SCHEMA_VERSION,
+  ROSTER_TIERS,
+  ROSTER_VARIANTS,
+  TRAINER_ROSTERS_FAMILY_ID,
   UNIQUE_SPECIES_FAMILY_ID,
   VARIANT_FORMS_FAMILY_ID,
   WILD_ENTRY_FAMILY_ID,
@@ -15,9 +18,12 @@ import {
   dialogueScriptSchema,
   flagRegistryFileSchema,
   interactionSchema,
+  isOrdinaryTrainerDefeatedFlag,
+  isOrdinaryTrainerRematchFlag,
   journalDiscoverySchema,
   questSchema,
   questsVersionFileSchema,
+  trainerRosterKey,
   type BudgetFor,
   type CastEntry,
   type Condition,
@@ -28,6 +34,8 @@ import {
   type JournalDiscovery,
   type Quest,
   type QuestHandlerDeclaration,
+  type RosterTier,
+  type RosterVariant,
   validationIssue,
   type ValidationIssue,
 } from '@pokeworld/core';
@@ -392,6 +400,45 @@ export function referenceCatalogFromFamilies(
   if (zones) catalog.zones = zones;
   const trainerClasses = ids('trainer-classes');
   if (trainerClasses) catalog.trainerClasses = trainerClasses;
+  const trainerRosterRecords = families.get(TRAINER_ROSTERS_FAMILY_ID)?.records;
+  if (trainerRosterRecords !== undefined) {
+    const rosters = new Set<string>();
+    const rosterSpecies = new Map<string, readonly string[]>();
+    for (const raw of Object.values(trainerRosterRecords)) {
+      const record = raw as {
+        classId?: unknown;
+        tier?: unknown;
+        variant?: unknown;
+        rows?: unknown;
+      };
+      if (
+        typeof record.classId !== 'string' ||
+        typeof record.tier !== 'string' ||
+        typeof record.variant !== 'string' ||
+        !Array.isArray(record.rows)
+      ) {
+        continue;
+      }
+      if (
+        !(ROSTER_TIERS as readonly string[]).includes(record.tier) ||
+        !(ROSTER_VARIANTS as readonly string[]).includes(record.variant)
+      ) {
+        continue;
+      }
+      const tier = record.tier as RosterTier;
+      const variant = record.variant as RosterVariant;
+      rosters.add(`${tier}/${variant}`);
+      const species = record.rows
+        .map((row) => (row as { speciesId?: unknown }).speciesId)
+        .filter((speciesId): speciesId is string => typeof speciesId === 'string');
+      rosterSpecies.set(
+        trainerRosterKey(record.classId, tier, variant),
+        species,
+      );
+    }
+    if (rosters.size > 0) catalog.rosters = rosters;
+    if (rosterSpecies.size > 0) catalog.rosterSpecies = rosterSpecies;
+  }
   // Lairs, waypoints, POIs, and their zone bands are compiled map metadata
   // (#74). The unique encounter references a lair and the validator checks
   // its level against the lair's zone-band top, so the quest corpus must see
@@ -1330,6 +1377,30 @@ function validateQuestCorpusSemantics(
         flag.id,
       );
     }
+    if (
+      isOrdinaryTrainerRematchFlag(flag.id) &&
+      flag.refreshOnRest !== true
+    ) {
+      report(
+        'QST-FLAG',
+        `${location}.refreshOnRest`,
+        'An ordinary-trainer rematch flag must refresh on rest.',
+        true,
+        flag.refreshOnRest ?? false,
+      );
+    }
+    if (
+      isOrdinaryTrainerDefeatedFlag(flag.id) &&
+      flag.refreshOnRest === true
+    ) {
+      report(
+        'QST-FLAG',
+        `${location}.refreshOnRest`,
+        'An ordinary-trainer defeat record must persist across rests.',
+        false,
+        true,
+      );
+    }
     if (!producedFlags.has(flag.id)) {
       report(
         'QST-FLAG',
@@ -2014,7 +2085,11 @@ function validateQuestCorpusSemantics(
           quest.miniBoss.level,
         );
       }
-      const rosterKey = `${quest.miniBoss.trainerClassId}/${quest.miniBoss.roster.tier}/${quest.miniBoss.roster.variant}`;
+      const rosterKey = trainerRosterKey(
+        quest.miniBoss.trainerClassId,
+        quest.miniBoss.roster.tier,
+        quest.miniBoss.roster.variant,
+      );
       const rosterSpecies = references.rosterSpecies?.get(rosterKey);
       if (rosterSpecies !== undefined) {
         if (rosterSpecies.length < 2 || rosterSpecies.length > 4) {

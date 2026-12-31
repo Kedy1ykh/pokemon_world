@@ -189,6 +189,7 @@ import {
   validateServiceBindings,
 } from './services';
 import { loadGymsContent, validateGymBindings } from './gyms';
+import { loadTrainersContent } from './trainers';
 import { validateM1GatePin, validateM2GatePin, validateStarterFacts } from './starters';
 import { deriveSliceCoverage } from './sliceCoverage';
 import { deriveHandlerCoverage, type HandlerCoverage } from './handlerCoverage';
@@ -4269,6 +4270,15 @@ function loadProductionContent(
   counts.worldIndexMaps = Object.keys(
     families.get(WORLD_INDEX_FAMILY_ID)?.records ?? {},
   ).length;
+
+  // Ordinary-trainer classes and rosters are ordinary content families:
+  // quest mini-boss references resolve through the same reference catalog.
+  const trainers = loadTrainersContent(contentDir, families, issues);
+  counts.trainerClasses = trainers.counts.trainerClasses;
+  counts.trainerRosters = trainers.counts.trainerRosters;
+  for (const [familyId, family] of trainers.families) {
+    families.set(familyId, family);
+  }
 
   const questsDir =
     options.questsDir ?? path.join(path.dirname(contentDir), 'quests');

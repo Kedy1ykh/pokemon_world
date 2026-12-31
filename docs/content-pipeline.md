@@ -103,6 +103,8 @@ content/pokemon/
   design/m3-gate.json                        # accepted M3 full-corpus expectations
   design/shops.json                          # shop stock and service bindings
   design/field-tasks.json                    # field-ability tasks (M1: bike/dash)
+  design/trainer-classes.json                # 12 ordinary trainer classes
+  design/trainer-rosters.json                # 96 T1-T4 base/rematch rosters + tier zones + type-boost item map
   design/encounters/<zone-slug>.json          # 15 zone files: zone definition + its appearances
   design/encounters/habitats.json             # 27 habitat ids: 25 natural + 2 Seam special
   design/encounters/wild-entries.json         # 487 research sp-/rf-/pf- wild entries
@@ -113,6 +115,16 @@ content/pokemon/
 The M1 authored families beside `content/pokemon/` are `content/quests/`
 (quests, cast, flags, dialogue, discoveries, interactions), `content/maps/`
 (Tiled sources), and `content/assets/` (manifest sources and vendored files).
+
+The ordinary-trainer families are `trainer-classes` (the 12 shared-presentation
+class records) and `trainer-rosters` (96 `${classId}/${tier}/${variant}`
+records whose rows are default-form species and the ace's held item). The
+roster file also carries the tier/zone groups and the type-boost item map the
+validator uses. A placed ordinary trainer's rest-refreshed
+`world.rematch.<placement>` flag and monotonic
+`world.trainer.<placement>.defeated` flag drive base/rematch selection
+(`ordinaryTrainerFlags` / `ordinaryTrainerState`); `world.rematch.*` flags must
+set `refreshOnRest`.
 
 Generated files use sorted object keys, sorted record ids, no timestamps, no paths, and no build metadata, and end with a newline. Repeated imports are byte-identical.
 

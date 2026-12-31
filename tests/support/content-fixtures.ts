@@ -191,3 +191,55 @@ export function expectStructuredIssues(report: any): void {
     expect(issue).toHaveProperty('actual');
   }
 }
+
+/** Parse the small CSV subset used by the committed research tables. */
+export function parseCsv(text: string): string[][] {
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let field = '';
+  let quoted = false;
+  for (let index = 0; index < text.length; index += 1) {
+    const char = text[index]!;
+    if (quoted) {
+      if (char === '"') {
+        if (text[index + 1] === '"') {
+          field += '"';
+          index += 1;
+        } else {
+          quoted = false;
+        }
+      } else {
+        field += char;
+      }
+    } else if (char === '"') {
+      quoted = true;
+    } else if (char === ',') {
+      row.push(field);
+      field = '';
+    } else if (char === '\n') {
+      row.push(field);
+      field = '';
+      rows.push(row);
+      row = [];
+    } else if (char !== '\r') {
+      field += char;
+    }
+  }
+  if (field.length > 0 || row.length > 0) {
+    row.push(field);
+    rows.push(row);
+  }
+  return rows.filter((entry) => entry.length > 0 && entry[0] !== '');
+}
+
+/** Read one research CSV as typed records keyed by its header row. */
+export function csvRecords(fileName: string): Record<string, string>[] {
+  const rows = parseCsv(
+    readFileSync(path.join(repoRoot, 'research', fileName), 'utf8'),
+  );
+  const [header, ...body] = rows;
+  if (header === undefined) return [];
+  return body.map((row) =>
+    Object.fromEntries(header.map((column, index) => [column, row[index] ?? ''])),
+  );
+}
