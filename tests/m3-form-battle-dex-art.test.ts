@@ -49,12 +49,21 @@ const CROSSWALK = readJson(
 ).records;
 const FORMS = Object.keys(CROSSWALK).sort();
 
-/** The 86 forms M1 authored are exactly the forms with an authored cry. */
+/**
+ * The 86 forms M1 authored are the forms whose slice cry fallback still
+ * carries the preserved #86 provenance. The full cry corpus now authors a
+ * primary and fallback slot for every form, so the cry ids alone no longer
+ * identify the M1 set.
+ */
 function m1Forms(_entries?: any[]): Set<string> {
   return new Set(
     readJson(path.join(assetsDir, 'manifest/cries.json')).entries
-      .filter((entry: any) => entry.id.startsWith('cry:'))
-      .map((entry: any) => entry.id.slice('cry:'.length)),
+      .filter(
+        (entry: any) =>
+          entry.id.startsWith('cry-fallback:') &&
+          entry.source === 'AI-generated synthesized cry fallback for #86',
+      )
+      .map((entry: any) => entry.id.slice('cry-fallback:'.length)),
   );
 }
 
