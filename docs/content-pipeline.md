@@ -353,7 +353,7 @@ Stable code families:
 - `EVOLUTION-*` — the 522-outcome contract, canonical graph cross-check, typed conditions and external-condition rejection, item/move/zone/ability/nature/party references, choice groups, unique-slot rules, acyclicity, and the offline route proof.
 - `STARTER-*`, `LIMIT-*`, `UNIQUE-*` — the 312-species starter pool (count, eligibility, exclusions, selection and subset validity), the named per-save limits (item/form references, item-economy agreement, double-spend, Kubfu Scroll grouping, both alternative branches), and the 94 unique species / 99 variant flags / four per-save alternatives / six dual-route unique species facts.
 - `ENCOUNTER-*` — the encounter-zone, habitat, wild-entry, appearance, Glasshouse, and crosswalk families: counts, zone facts and first-hour belt markers, habitat table and natural coverage, zone quotas, four rarity tiers and share bands, level bands with the Bloodmoon exception, condition gates against zone weather cycles, tier/spawn weight sums, primary/secondary placement, the Seam Ultra Beast/Paradox partition, the Rockruff ability guarantee, the Glasshouse roster and non-wild venue, and the research appearance crosswalk. Zone `fieldMusicId` references are checked as `ZONE-FIELD-MUSIC`.
-- `SIZE-*` — the deterministic app-shell (≤ 600 KB gzip), boot-content (≤ 1 MB gzip), runtime map chunk (≤ 1 MB gzip), and first-build audio (≤ 20 MB raw) budgets, plus the Phaser no-physics guard, reported separately by `pnpm size:check`.
+- `SIZE-*` — the deterministic app-shell (≤ 600 KB gzip), boot-content (≤ 1 MB gzip), runtime map chunk (≤ 1 MB gzip), and first-build audio (≤ 20 MB raw) budgets, the uncapped `full-audio` corpus report, plus the Phaser no-physics guard, reported separately by `pnpm size:check`.
 - `STATIC-*` — the downloadable static build's shell and content inputs, manifest readability, and output-location safety (`STATIC-DIST-MISSING`, `STATIC-CONTENT-MISSING`, `STATIC-CONTENT-MANIFEST`, `STATIC-OUTPUT-UNSAFE`), reported by `pnpm build:static`.
 - `SAVE-*` — the pure save-facing record validators in `@pokeworld/core` (instance, dex record, unique slot, cross-record invariants). They are not part of the `pnpm validate` content report.
 - `CROSSWALK-SPECIES-MISMATCH` — a species crosswalk row that disagrees with its canonical dex number or slug.
@@ -675,19 +675,25 @@ entry `url` is provenance metadata, while runtime playback uses the local
 accepted when their authorship is recorded and disclosed; the generated
 credits carry an Authorship column.
 
-The authored pack has 1019 final entries and four placeholders. The final
+The authored pack has 1063 final entries and four placeholders. The final
 entries cover the AI-generated T0 art (including the M2 pack's 8 battle
 backdrops, 27 screen backdrops, the M3 pack's 39 zone environment
-sheets, and the M3 human sprite corpus's 86 sprites), first-build audio, T1 battle/dex and
+sheets, and the M3 human sprite corpus's 86 sprites), first-build audio, the
+M3 audio catalogue (19 loops, the completion fanfare, and 24 SFX), T1 battle/dex and
 animated/back/shiny battle variants, T2 PMD Idle overworld sheets, TPC cries
 with synthesized fallbacks, two CC0 ambience beds, and the OFL font. The
 authored non-terminal placeholder is Trumbeak's PMD overworld gap; the other
 three are the `placeholder:` terminals. At load time the pipeline adds 2,565
-derived starter placeholders (285 starter forms x 9 slots), for 3,588 runtime
-entries: 1019 final and 2,569 placeholders. `pnpm size:check` measures the first-build audio
-package as the unique local files named by the `assets` family's audio entries:
-at most 20 MB raw (`first-build-audio`, `SIZE-AUDIO-BUDGET`; a missing file
-fails with `SIZE-AUDIO-FILE-MISSING`). Art files are excluded from that budget.
+derived starter placeholders (285 starter forms x 9 slots), for 3,632 runtime
+entries: 1063 final and 2,569 placeholders. `pnpm size:check` measures the
+frozen first-build audio package (the entry ids pinned in
+`tools/audio/first-build-audio-ids.json`: the 25 M1/M2 fixed cues and the 86
+slice cry slots) as unique local files: at most 20 MB raw
+(`first-build-audio`, `SIZE-AUDIO-BUDGET`). The whole audio corpus (M3
+catalogue plus the #164 cry corpus) is reported separately as `full-audio`
+with no ceiling, because the full offline-media ceiling is an M4 measurement.
+A missing file fails with `SIZE-AUDIO-FILE-MISSING`. Art files are excluded
+from the audio budgets.
 
 Stable codes: `ASSET-SCHEMA`, `ASSET-DUPLICATE`, `ASSET-MISSING`,
 `ASSET-DANGLING`, `ASSET-PARTITION`, `ASSET-FALLBACK-MISSING`,
@@ -924,7 +930,7 @@ content records, budgets, references, and the derived journal, not taste.
 - `pnpm validate`, `pnpm slice:coverage`, `pnpm assets:coverage`, `pnpm test`, `pnpm typecheck`, `pnpm build`, and `pnpm size:check` never fetch upstream content.
 - PR CI performs the frozen install and Playwright Chromium download in setup only. Gate steps run with package fetching disabled: typecheck, architecture check, the cumulative M2 validation (`pnpm validate`), the pinned M1 validation (`pnpm validate:m1-gate`), slice coverage, tests, production build, deterministic size checks, and the production Chromium slice smoke (#95) against the built app with real IndexedDB and content. The smoke self-serves `vite preview` on 127.0.0.1:4173, requires the prior build, and has no separate CI server step; CI uses bundled Chromium, while a local machine without it falls back to system Chrome (documented in `apps/web/e2e/README.md`). The PR gate stays offline and does not run the acceptance lanes.
 - Nightly CI (`.github/workflows/nightly.yml`) runs the headless acceptance pilot, then the Chromium browser lane, then the Firefox browser lane. The browser jobs install Playwright Chromium and Firefox in setup, upload the evidence as artifacts, and run each lane once with no automatic retry; the Firefox job downloads the Chromium final save for the S11 cross-browser import.
-- Accepted deterministic budgets: production app shell ≤ 600 KB gzip (614,400 bytes), boot content ≤ 1 MB gzip, each runtime map chunk ≤ 1 MB gzip, and the first-build audio package ≤ 20 MB raw; the Phaser no-physics guard must also pass. `pnpm size:check` reports all checks against `.generated/content` in one stable JSON report.
+- Accepted deterministic budgets: production app shell ≤ 600 KB gzip (614,400 bytes), boot content ≤ 1 MB gzip, each runtime map chunk ≤ 1 MB gzip, and the first-build audio package ≤ 20 MB raw; the Phaser no-physics guard must also pass. `pnpm size:check` reports all checks against `.generated/content` in one stable JSON report, including the uncapped `full-audio` corpus measurement (its ceiling is an M4 decision).
 
 ## M1 to M2 handoff (historical)
 

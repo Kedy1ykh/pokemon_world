@@ -327,8 +327,8 @@ describe('M3 human sprite corpus runtime and credits (#160)', () => {
 
   it('generates credits rows for every human sprite', () => {
     const credits = readFileSync(path.join(outDir, 'ASSETS.md'), 'utf8');
-    expect(credits).toContain('- Total assets: 3588');
-    expect(credits).toContain('- Final assets: 1019');
+    expect(credits).toContain('- Total assets: 3632');
+    expect(credits).toContain('- Final assets: 1063');
     for (const id of EXPECTED_IDS) {
       const row = credits
         .split('\n')

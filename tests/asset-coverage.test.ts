@@ -49,14 +49,14 @@ describe('asset coverage report', () => {
           missing: 5404,
         },
         audioSlots: {
-          total: 2311,
-          m2Required: 767,
+          total: 2355,
+          m2Required: 811,
           m3Pending: 1544,
-          present: 197,
+          present: 241,
           placeholder: 570,
           missing: 1544,
         },
-        entries: { total: 3588, final: 1019, placeholder: 2569 },
+        entries: { total: 3632, final: 1063, placeholder: 2569 },
       },
     });
     expect(Object.keys(report.forms)).toHaveLength(1143);
