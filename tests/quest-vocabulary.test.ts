@@ -455,6 +455,8 @@ describe('the closed condition vocabulary', () => {
     expect(conditionHolds({ fieldAbility: 'climb' }, facts)).toBe(false);
     expect(conditionHolds({ badgeAtLeast: 1 }, facts)).toBe(true);
     expect(conditionHolds({ badgeAtLeast: 2 }, facts)).toBe(false);
+    expect(conditionHolds({ badge: 'hearthplain-badge' }, facts)).toBe(true);
+    expect(conditionHolds({ badge: 'glimmerwood-badge' }, facts)).toBe(false);
     expect(conditionHolds({ completionMark: 'champion' }, facts)).toBe(true);
     expect(conditionHolds({ completionMark: 'renewed-bargain' }, facts)).toBe(false);
 

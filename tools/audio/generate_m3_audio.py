@@ -36,6 +36,18 @@ import wave
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
+from audio_synthesis import (
+    NOISE_BUF,
+    SINE_TABLE,
+    SR,
+    TBL_MASK,
+    TBL_N,
+    TWO_PI,
+    fade_out,
+    wave_value,
+    write_mono_wav,
+)
+
 # --------------------------------------------------------------------------
 # Paths / constants
 # --------------------------------------------------------------------------
@@ -46,42 +58,6 @@ OUT_AUDIO = ASSET_FILES / "audio"
 MAPPING_PATH = HERE / "m3-audio-mapping.json"
 FFMPEG = os.environ.get("FFMPEG", "/usr/bin/ffmpeg")
 FFPROBE = os.environ.get("FFPROBE", "/usr/bin/ffprobe")
-
-SR = 48000
-TBL_N = 2048
-TBL_MASK = TBL_N - 1
-TWO_PI = math.pi * 2.0
-SINE_TABLE = [math.sin(TWO_PI * i / TBL_N) for i in range(TBL_N)]
-
-
-def rng_from(*parts: str) -> int:
-    """Stable 64-bit seed from textual parts (SHA-256, no Python hash())."""
-    h = hashlib.sha256("|".join(parts).encode("utf-8")).digest()
-    return int.from_bytes(h[:8], "big")
-
-
-class RNG:
-    """Tiny deterministic LCG, independent of Python/random implementation."""
-
-    __slots__ = ("s",)
-
-    def __init__(self, seed: int):
-        self.s = (seed & 0xFFFFFFFF) or 0x1234567
-
-    def u32(self) -> int:
-        self.s = (1664525 * self.s + 1013904223) & 0xFFFFFFFF
-        return self.s
-
-    def random(self) -> float:
-        # top 24 bits -> [0,1)
-        return (self.u32() >> 8) / 16777216.0
-
-    def uniform(self, a: float, b: float) -> float:
-        return a + (b - a) * self.random()
-
-    def choice(self, seq):
-        return seq[int(self.random() * len(seq)) % len(seq)]
-
 
 # --------------------------------------------------------------------------
 # Band-limited wavetables (cached per MIDI note / duty)
@@ -122,27 +98,6 @@ def wave_table(wave: str, midi: int, duty: float = 0.5):
         tab = [v / peak for v in acc]
     _TABLES[key] = tab
     return tab
-
-
-# --------------------------------------------------------------------------
-# Dry noise bed (shared by drums and SFX; deterministic)
-# --------------------------------------------------------------------------
-NOISE_LEN = SR * 3
-NOISE_BUF = []
-STATE = 0x13579BDF
-
-
-def _build_noise():
-    global NOISE_BUF
-    s = STATE
-    buf = [0.0] * NOISE_LEN
-    for i in range(NOISE_LEN):
-        s = (1664525 * s + 1013904223) & 0xFFFFFFFF
-        buf[i] = ((s >> 8) / 8388608.0) - 1.0
-    NOISE_BUF = buf
-
-
-_build_noise()
 
 
 # --------------------------------------------------------------------------
@@ -1514,18 +1469,6 @@ STINGER_BUILDERS = {
 }
 
 
-def _wave_value(phase, wave, duty):
-    if wave == "sine":
-        return SINE_TABLE[int(phase * TBL_N) & TBL_MASK]
-    if wave == "pulse":
-        return (1.0 - duty) if phase < duty else -duty
-    if wave == "saw":
-        return 2.0 * phase - 1.0
-    if wave == "tri":
-        return 1.0 - 4.0 * abs(phase - 0.5)
-    raise ValueError(wave)
-
-
 def add_tone(buf, start, gate, f0, f1=None, wave="sine", gain=0.3, attack=0.002,
              decay=0.08, sustain=0.0, release=0.03, duty=0.5, vib_rate=0.0,
              vib_cents=0.0, curve="lin", env="adsr"):
@@ -1567,7 +1510,7 @@ def add_tone(buf, start, gate, f0, f1=None, wave="sine", gain=0.3, attack=0.002,
         phase += f / SR
         if phase >= 1.0:
             phase -= 1.0
-        x = _wave_value(phase, wave, duty)
+        x = wave_value(phase, wave, duty)
         j = start_i + i
         if 0 <= j < len(buf):
             buf[j] += x * e * gain
@@ -2020,14 +1963,6 @@ _I_RE = re.compile(r"I:\s+(-?(?:\d+(?:\.\d+)?|inf))\s+LUFS")
 _TP_RE = re.compile(r"Peak:\s+(-?(?:\d+(?:\.\d+)?|inf))\s+dBFS")
 
 
-def _fade_out(samples, ms=3.0):
-    n = min(len(samples), int(round(ms * SR / 1000.0)))
-    if n <= 1:
-        return
-    for i in range(n):
-        samples[-n + i] *= 1.0 - (i + 1) / n
-
-
 SFX_LEAD_IN = 0.015   # seconds of silence before every SFX one-shot
 CRY_LEAD_IN = 0.005   # seconds of silence before every cry-fallback one-shot
 
@@ -2048,15 +1983,15 @@ def pad_one_shot_tail(samples, fade_ms=25.0, pad_ms=20.0):
     edge is quiet for every cue.
     """
     buffered = list(samples)
-    _fade_out(buffered, fade_ms)
+    fade_out(buffered, fade_ms)
     buffered.extend([0.0] * int(round(pad_ms * SR / 1000.0)))
     return buffered
 
 
 def write_stereo_wav(path, L, R, one_shot=False, peak_target=0.90):
     if one_shot:
-        _fade_out(L)
-        _fade_out(R)
+        fade_out(L)
+        fade_out(R)
     peak = max(max(map(abs, L)), max(map(abs, R)))
     scale = peak_target / peak if peak > 1e-12 else 1.0
     n = len(L)
@@ -2066,21 +2001,6 @@ def write_stereo_wav(path, L, R, one_shot=False, peak_target=0.90):
         arr[2 * i + 1] = int(R[i] * scale * 32767.0)
     with wave.open(str(path), "wb") as w:
         w.setnchannels(2)
-        w.setsampwidth(2)
-        w.setframerate(SR)
-        w.writeframes(arr.tobytes())
-
-
-def write_mono_wav(path, samples, one_shot=True, peak_target=0.90):
-    if one_shot:
-        _fade_out(samples)
-    peak = max(map(abs, samples)) if samples else 0.0
-    scale = peak_target / peak if peak > 1e-12 else 1.0
-    arr = array.array("h", [0]) * len(samples)
-    for i, v in enumerate(samples):
-        arr[i] = int(v * scale * 32767.0)
-    with wave.open(str(path), "wb") as w:
-        w.setnchannels(1)
         w.setsampwidth(2)
         w.setframerate(SR)
         w.writeframes(arr.tobytes())

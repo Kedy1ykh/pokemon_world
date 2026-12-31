@@ -39,7 +39,8 @@
           "n": 1
         }
       },
-      { "countAtLeast": { "objectives": ["find-note"], "n": 1 } }
+      { "countAtLeast": { "objectives": ["find-note"], "n": 1 } },
+      { "badge": "hearthplain-badge" }
     ]
   },
   "scriptId": "fixture-vocabulary-script"

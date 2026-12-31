@@ -495,6 +495,30 @@ describe('first-hour prompt action labels', () => {
   });
 });
 
+describe('first-control prompt location gate', () => {
+  it('offers the first-hour prompt only inside Hearthplain Starter Town', () => {
+    const catalog = catalogWithIds('first-hour-move-interact');
+    const inTown = overworldState();
+    expect(
+      selectTutorialPrompt(inTown, catalog, { surface: 'overworld' })?.id,
+    ).toBe('first-hour-move-interact');
+
+    const otherSubArea = overworldState({
+      world: { ...inTown.world!, subAreaId: 'starter-archive' },
+    });
+    expect(
+      selectTutorialPrompt(otherSubArea, catalog, { surface: 'overworld' }),
+    ).toBeNull();
+
+    const otherZone = overworldState({
+      world: { ...inTown.world!, zoneId: 'glimmerwood' },
+    });
+    expect(
+      selectTutorialPrompt(otherZone, catalog, { surface: 'overworld' }),
+    ).toBeNull();
+  });
+});
+
 describe('guided first catch prompts', () => {
   it('offers guidance in a wild battle holding a Ball and advances to the guide on accept', () => {
     const catalog = FIRST_HOUR_TUTORIAL_CATALOG;

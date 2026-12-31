@@ -74,6 +74,7 @@ describe('dialogue variant selection', () => {
       owned: new Set(['pidgey', 'eevee/eevee']),
       fieldAbilities: new Set(['bike-dash']),
       badges: 1,
+      earnedBadges: new Set(['hearthplain-badge']),
       completionMarks: new Set(['champion']),
       zone: 'hearthplain',
       subArea: { zoneId: 'hearthplain', subAreaId: 'starter-town' },
@@ -110,6 +111,8 @@ describe('dialogue variant selection', () => {
     expect(evaluateQuestCondition({ fieldAbility: 'bike-dash' }, facts)).toBe(true);
     expect(evaluateQuestCondition({ badgeAtLeast: 1 }, facts)).toBe(true);
     expect(evaluateQuestCondition({ badgeAtLeast: 2 }, facts)).toBe(false);
+    expect(evaluateQuestCondition({ badge: 'hearthplain-badge' }, facts)).toBe(true);
+    expect(evaluateQuestCondition({ badge: 'glimmerwood-badge' }, facts)).toBe(false);
     expect(evaluateQuestCondition({ completionMark: 'champion' }, facts)).toBe(true);
     expect(evaluateQuestCondition({ zone: 'hearthplain' }, facts)).toBe(true);
     expect(
@@ -131,6 +134,7 @@ describe('dialogue variant selection', () => {
   it('treats missing facts as false rather than permissive defaults', () => {
     expect(evaluateQuestCondition({ flag: 'world.a' }, {})).toBe(false);
     expect(evaluateQuestCondition({ moneyAtLeast: 1 }, {})).toBe(false);
+    expect(evaluateQuestCondition({ badge: 'hearthplain-badge' }, {})).toBe(false);
     expect(evaluateQuestCondition({ uniqueSlot: { speciesId: 'diancie', state: 'unacquired' } }, {})).toBe(true);
     expect(evaluateQuestCondition({ uniqueSlot: { speciesId: 'diancie', state: 'acquired' } }, {})).toBe(false);
     expect(evaluateQuestCondition({ any: [] }, {})).toBe(false);

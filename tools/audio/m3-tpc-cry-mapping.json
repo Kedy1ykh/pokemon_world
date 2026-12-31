@@ -7161,12 +7161,13 @@
       "formKey": "melmetal",
       "pokeapiId": 809,
       "file": "audio/cries/809.ogg",
-      "format": "mp3",
+      "format": "ogg",
       "upstreamPath": "cries/pokemon/latest/809.ogg",
       "durationSeconds": 1.454,
       "sampleRate": 44100,
       "channels": 1,
-      "sha256": "7c91247fdb3bcab8c80bd2aa43e0ce2d8d3aa689865de63b75122826be6e589a"
+      "sha256": "d69a393cc57aea872da4a320df3b9ae1d48bf58988cb8b236693b50f50938f2e",
+      "transcodedFrom": "mp3"
     },
     {
       "id": "cry:meloetta",
@@ -7197,12 +7198,13 @@
       "formKey": "meltan",
       "pokeapiId": 808,
       "file": "audio/cries/808.ogg",
-      "format": "mp3",
+      "format": "ogg",
       "upstreamPath": "cries/pokemon/latest/808.ogg",
       "durationSeconds": 0.87,
       "sampleRate": 48000,
       "channels": 1,
-      "sha256": "294d80a15dd2e75fdb176e908303df2f13562d15c3a88099c907563676ffc5ee"
+      "sha256": "4e35c303c37127c28baaccfaac0f02e0c4e5a6f6fbe6c62363e50c81676b1cad",
+      "transcodedFrom": "mp3"
     },
     {
       "id": "cry:meowscarada",
@@ -8265,12 +8267,13 @@
       "formKey": "oricorio-pom-pom",
       "pokeapiId": 10123,
       "file": "audio/cries/10123.ogg",
-      "format": "mp3",
+      "format": "ogg",
       "upstreamPath": "cries/pokemon/latest/10123.ogg",
       "durationSeconds": 1.731,
       "sampleRate": 48000,
       "channels": 1,
-      "sha256": "d0cdd1c18b14c3f970094f85326bfec4fde7a604004d55ff1fbc98b2a4c6acf4"
+      "sha256": "deabd66400c277cdeb174339d19ef6ef6cd4990b214075bcee20d114f9e8dc6c",
+      "transcodedFrom": "mp3"
     },
     {
       "id": "cry:oricorio-sensu",
@@ -8757,12 +8760,13 @@
       "formKey": "pikachu",
       "pokeapiId": 25,
       "file": "audio/cries/25.ogg",
-      "format": "mp3",
+      "format": "ogg",
       "upstreamPath": "cries/pokemon/latest/25.ogg",
       "durationSeconds": 0.926,
       "sampleRate": 48000,
       "channels": 1,
-      "sha256": "1ec10c893184b155a110d746ff0560f291978f32ce90c283b9871e61d6df12a1"
+      "sha256": "9bdcb797269121c3fc628c808f37a89d2ada55b0233307e0bee7278015696699",
+      "transcodedFrom": "mp3"
     },
     {
       "id": "cry:pikipek",
@@ -12537,12 +12541,13 @@
       "formKey": "ursaluna-bloodmoon",
       "pokeapiId": 10272,
       "file": "audio/cries/10272.ogg",
-      "format": "mp3",
+      "format": "ogg",
       "upstreamPath": "cries/pokemon/latest/10272.ogg",
       "durationSeconds": 1.55,
       "sampleRate": 48000,
       "channels": 1,
-      "sha256": "5a051faec16094298fa44682174fc1cd78b3d8c9e088fecc6b81d2294e4f1350"
+      "sha256": "8a65152415caa7d655647f507e1c26dd3221f23020fed644b7f940c2a97953a1",
+      "transcodedFrom": "mp3"
     },
     {
       "id": "cry:ursaring",

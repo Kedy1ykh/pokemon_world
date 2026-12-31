@@ -16,7 +16,11 @@ export const FIRST_HOUR_TUTORIAL_CATALOG: TutorialPromptCatalog = {
   prompts: [
     {
       id: 'first-hour-move-interact',
-      trigger: { moment: 'first-control' },
+      trigger: {
+        moment: 'first-control',
+        zone: 'hearthplain',
+        subAreaId: 'starter-town',
+      },
       surfaces: ['overworld'],
       title: 'Move and interact',
       body:

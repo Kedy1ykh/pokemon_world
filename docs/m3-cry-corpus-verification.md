@@ -27,23 +27,24 @@ files were added.
 
 - Source: PokeAPI/cries pinned commit
   `b3a9044bb839b5e3152aaa536c7b463a0fcf0140`, `cries/pokemon/latest/{id}.ogg`.
-- 1,142 unique files (16,557,284 bytes), 1,143 primary form slots.
+- 1,142 unique files (16,595,147 bytes), 1,143 primary form slots.
 - `cherrim-sunshine` intentionally shares the species-default `cherrim` file
   `421.ogg`; it is the only two-slot file share and carries a manifest
   modification note.
-- 1,138 primary slots are Ogg Vorbis. Five pinned upstream payloads are MP3
-  audio under `.ogg` paths — `melmetal`, `meltan`, `oricorio-pom-pom`,
-  `pikachu`, `ursaluna-bloodmoon` — vendored byte-for-byte with
-  `format: "mp3"` and a manifest modification note.
+- All 1,143 primary slots are Ogg Vorbis. Five pinned upstream payloads are
+  MP3 audio under `.ogg` paths — `melmetal`, `meltan`, `oricorio-pom-pom`,
+  `pikachu`, `ursaluna-bloodmoon` — transcoded to true Ogg Vorbis with
+  ffmpeg/libvorbis; they carry `format: "ogg"`, a manifest modification note,
+  and `transcodedFrom: "mp3"` in the mapping.
 - Every TPC entry is `tier: "T1"`, `authorship: "human"`, author
   `The Pokémon Company`, TPC license/copyright metadata, a pinned raw URL, and
   the chain `cry:<formKey>` -> `cry-fallback:<formKey>` ->
   `placeholder:audio-one-shot`.
 - Format, duration and local-file mapping:
   `tools/audio/m3-tpc-cry-mapping.json`
-  (SHA-256 `b121984c3dc6f7110a2945826a8bca28be983088d8f0dccb39d82785a4e8a660`).
+  (SHA-256 `b7fefa457c3a83931c0ce6b5e826a0915d53baa9a5bda2dacf9300435c20387e`).
 - TPC file digest (`audio/cries/<id>.ogg:<sha256>` sorted lines):
-  `e789ecba61399d32a40cdbc1b4780bd9168faad5cee4432e293a2a0159a2a0ec`.
+  `aea7f8ea859b9547f348f5e5056068037102a7764c9efa2054c32caf2fb70f23`.
 
 ## Fallback bank
 
@@ -76,7 +77,7 @@ unrelated M3 gaps remain).
 
 Generated `ASSETS.md` lists every primary and fallback id with its authorship,
 license, local file and fallback chain, including the shared `421.ogg` TPC
-file and the five MP3 format exceptions.
+file and the five upstream MP3 payloads transcoded to Ogg Vorbis.
 
 ## Commands run
 

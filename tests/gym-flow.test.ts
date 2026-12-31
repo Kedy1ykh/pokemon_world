@@ -975,3 +975,80 @@ describe('Tansy gym battle flow', () => {
     reloaded.dispose();
   });
 });
+
+describe('gym dialogue badge gates', () => {
+  function withBadges(
+    snapshot: SaveSnapshot,
+    badges: readonly string[],
+  ): SaveSnapshot {
+    return replaceSaveBody(snapshot, {
+      progress: { ...snapshot.progress, badges: [...badges] },
+    });
+  }
+
+  it("shows Marlow's pre-battle line when only another badge is earned", async () => {
+    const controller = createController(
+      seedMemory(withBadges(victorySnapshot(), ['glimmerwood-badge'])),
+      new RecordingAudio(),
+    );
+    await startInGym(controller);
+    await standBeforeMarlow(controller);
+    controller.dispatch({ type: 'world.interact' });
+    await until(() => controller.store.getState().dialogue !== null);
+    expect(controller.store.getState().dialogue?.variantId).toBeNull();
+    await advanceDialogue(controller);
+    await until(() => controller.store.getState().battle !== null);
+    expect(
+      controller.store.getState().battle?.state.opponent.trainerName,
+    ).toBe('Marlow');
+    controller.dispose();
+  });
+
+  it("shows Marlow's post-battle line only after the Hearthplain badge", async () => {
+    const controller = createController(
+      seedMemory(withBadges(victorySnapshot(), ['hearthplain-badge'])),
+      new RecordingAudio(),
+    );
+    await startInGym(controller);
+    await standBeforeMarlow(controller);
+    controller.dispatch({ type: 'world.interact' });
+    await until(() => controller.store.getState().dialogue !== null);
+    const state = controller.store.getState();
+    expect(state.dialogue?.variantId).toBe('after-badge');
+    expect(state.battle).toBeNull();
+    controller.dispose();
+  });
+
+  it("shows Tansy's pre-battle line when only the earlier badge is earned", async () => {
+    const controller = createController(
+      seedMemory(withBadges(tansyVictorySnapshot(), ['hearthplain-badge'])),
+      new RecordingAudio(),
+    );
+    await startInTansyGym(controller);
+    await standBeforeTansy(controller);
+    controller.dispatch({ type: 'world.interact' });
+    await until(() => controller.store.getState().dialogue !== null);
+    expect(controller.store.getState().dialogue?.variantId).toBeNull();
+    await advanceDialogue(controller);
+    await until(() => controller.store.getState().battle !== null);
+    expect(
+      controller.store.getState().battle?.state.opponent.trainerName,
+    ).toBe('Tansy');
+    controller.dispose();
+  });
+
+  it("shows Tansy's post-battle line only after the Glimmerwood badge", async () => {
+    const controller = createController(
+      seedMemory(withBadges(tansyVictorySnapshot(), ['glimmerwood-badge'])),
+      new RecordingAudio(),
+    );
+    await startInTansyGym(controller);
+    await standBeforeTansy(controller);
+    controller.dispatch({ type: 'world.interact' });
+    await until(() => controller.store.getState().dialogue !== null);
+    const state = controller.store.getState();
+    expect(state.dialogue?.variantId).toBe('after-badge');
+    expect(state.battle).toBeNull();
+    controller.dispose();
+  });
+});

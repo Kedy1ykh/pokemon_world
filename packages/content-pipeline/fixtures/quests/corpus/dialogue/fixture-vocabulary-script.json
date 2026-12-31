@@ -9,6 +9,13 @@
       ]
     },
     {
+      "id": "badge-id",
+      "condition": { "badge": "hearthplain-badge" },
+      "statements": [
+        { "kind": "line", "speakerId": "fixture-giver", "text": "Fixture specific badge line." }
+      ]
+    },
+    {
       "statements": [
         { "kind": "line", "speakerId": "fixture-giver", "text": "Fixture default line." }
       ]

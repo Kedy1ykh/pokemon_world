@@ -1,4 +1,5 @@
 import {
+  collectConditionLeaves,
   miniBossWinFlag,
   type Beat,
   type Condition,
@@ -37,20 +38,13 @@ export interface MiniBossBattleSelection {
 }
 
 function conditionReadsFlag(condition: Condition, flagId: string): boolean {
-  if ('all' in condition) {
-    return condition.all.some((entry) => conditionReadsFlag(entry, flagId));
-  }
-  if ('any' in condition) {
-    return condition.any.some((entry) => conditionReadsFlag(entry, flagId));
-  }
-  if ('not' in condition) {
-    return conditionReadsFlag(condition.not, flagId);
-  }
-  if ('flag' in condition) return condition.flag === flagId;
-  if ('countAtLeast' in condition) {
-    return (condition.countAtLeast.flags ?? []).includes(flagId);
-  }
-  return false;
+  return collectConditionLeaves(condition).some((leaf) => {
+    if ('flag' in leaf.condition) return leaf.condition.flag === flagId;
+    if ('countAtLeast' in leaf.condition) {
+      return (leaf.condition.countAtLeast.flags ?? []).includes(flagId);
+    }
+    return false;
+  });
 }
 
 /** The quest's single trial beat: the objective that reads the derived win flag. */

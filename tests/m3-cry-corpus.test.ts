@@ -46,9 +46,10 @@ function manifest(): { entries: any[]; requiredSlots: string[] } {
 
 /**
  * The pinned PokeAPI/cries tree stores five payloads as MP3 under .ogg paths.
- * They are vendored byte-for-byte and recorded with the real format.
+ * The vendor step transcodes them to true Ogg Vorbis primaries and records
+ * that modification.
  */
-const PINNED_MP3_FORM_KEYS = [
+const TRANSCODED_MP3_FORM_KEYS = [
   'melmetal',
   'meltan',
   'oricorio-pom-pom',
@@ -65,7 +66,7 @@ const CROSSWALK = crosswalkRecords();
 
 function isFinalAudio(entry: any): void {
   expect(entry.placeholder).toBe(false);
-  expect(['ogg', 'mp3']).toContain(entry.format);
+  expect(entry.format).toBe('ogg');
   expect(entry.audio.loop).toBe(false);
   expect(entry.audio.loopStartSeconds).toBe(0);
   expect(entry.audio.durationSeconds).toBeGreaterThan(0);
@@ -142,13 +143,13 @@ describe('M3 full cry corpus (#164)', () => {
         ]);
         expect(entry!.modifications[0]).toMatch(/cherrim/i);
       } else if (
-        (PINNED_MP3_FORM_KEYS as readonly string[]).includes(formKey)
+        (TRANSCODED_MP3_FORM_KEYS as readonly string[]).includes(formKey)
       ) {
-        expect(entry!.format).toBe('mp3');
+        expect(entry!.format).toBe('ogg');
         expect(entry!.file).toBe(`audio/cries/${pokeapi.id}.ogg`);
-        expect(entry!.modifications).toEqual([
-          expect.stringMatching(/MP3/),
-        ]);
+        expect(entry!.modifications).toHaveLength(1);
+        expect(entry!.modifications[0]).toMatch(/MP3/);
+        expect(entry!.modifications[0]).toMatch(/transcod/i);
       } else {
         expect(entry!.format).toBe('ogg');
         expect(pokeapi, formKey).toBeDefined();
@@ -178,7 +179,7 @@ describe('M3 full cry corpus (#164)', () => {
     )) {
       formatCounts[entry.format] = (formatCounts[entry.format] ?? 0) + 1;
     }
-    expect(formatCounts).toEqual({ ogg: 1138, mp3: 5 });
+    expect(formatCounts).toEqual({ ogg: 1143 });
   });
 
   it('extends the fallback bank with AI-disclosed provenance and keeps the slice entries', () => {
@@ -244,15 +245,8 @@ describe('M3 full cry corpus (#164)', () => {
     );
     for (const entry of primary) {
       const bytes = checkFile(entry.file, entry.id);
-      if (entry.format === 'ogg') {
-        expect(bytes.subarray(0, 4).toString('ascii'), entry.id).toBe('OggS');
-      } else {
-        expect(entry.format, entry.id).toBe('mp3');
-        const mp3 =
-          bytes.subarray(0, 3).toString('ascii') === 'ID3' ||
-          (bytes[0] === 0xff && (bytes[1]! & 0xe0) === 0xe0);
-        expect(mp3, entry.id).toBe(true);
-      }
+      expect(entry.format, entry.id).toBe('ogg');
+      expect(bytes.subarray(0, 4).toString('ascii'), entry.id).toBe('OggS');
     }
     for (const entry of fallback) {
       const bytes = checkFile(entry.file, entry.id);
@@ -298,6 +292,15 @@ describe('M3 full cry corpus (#164)', () => {
       expect(sha256(readFileSync(file)), entry.id).toBe(entry.sha256);
     }
     for (const entry of tpcMapping.entries) {
+      if (
+        (TRANSCODED_MP3_FORM_KEYS as readonly string[]).includes(
+          entry.formKey,
+        )
+      ) {
+        expect(entry.transcodedFrom, entry.id).toBe('mp3');
+      } else {
+        expect(entry.transcodedFrom, entry.id).toBeUndefined();
+      }
       const manifestEntry = byId.get(entry.id);
       expect(manifestEntry, entry.id).toBeDefined();
       expect(entry.file, entry.id).toBe(manifestEntry!.file);

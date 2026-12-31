@@ -98,6 +98,15 @@ describe('first-hour tutorial prompt catalog', () => {
     }
   });
 
+  it('scopes the first-control prompt to Hearthplain Starter Town', () => {
+    const [prompt] = promptsForMoment(FIRST_HOUR_TUTORIAL_CATALOG, 'first-control');
+    expect(prompt?.trigger).toEqual({
+      moment: 'first-control',
+      zone: 'hearthplain',
+      subAreaId: 'starter-town',
+    });
+  });
+
   it('covers every accepted field ability with a site and earned prompt, matched by task id only', () => {
     const fieldPrompts = promptsForMoment(
       FIRST_HOUR_TUTORIAL_CATALOG,
