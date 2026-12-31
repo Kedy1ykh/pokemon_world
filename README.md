@@ -28,16 +28,15 @@ the full 312-species pool), 41 slice items, and 231 slice-reachable handlers
 
 The first-build audio pack (#86), the slice art pack (#85), the M2 art pack
 (#125), the M3 zone environment pack (#159), the M3 human sprite pack (#160),
-the M3-07 follower and item-icon corpus (#162), the M3 form battle/dex pack
-(#161), and the M3 audio catalogue (#163) are complete and wired into the
-runtime. The authored manifest has 9,015 final entries and 51 placeholders:
-the 48 documented overworld fallbacks (the 47 PMD SpriteCollab species gaps,
-including Trumbeak, plus `gimmighoul-roaming`) and the three `placeholder:`
-terminals. At load time the pipeline also derives labeled placeholders for the
-two still-unauthored cry slots of the 285 starters outside the slice
-asset scope (570 entries), so the full 312-starter pool has no missing
-references and the runtime `assets` family holds 9,636 entries. The M2 pack
-adds the seven remaining #29 battle backdrops (eight total
+the M3 full cry corpus (#164), the M3-07 follower and item-icon corpus
+(#162), the M3 form battle/dex pack (#161), and the M3 audio catalogue
+(#163) are complete and wired into the runtime. The authored manifest has
+11,129 final entries and 51 placeholders: the 48 documented overworld
+fallbacks (the 47 PMD SpriteCollab species gaps, including Trumbeak, plus
+`gimmighoul-roaming`) and the three `placeholder:` terminals. All per-form
+slots are now authored, so the pipeline derives no starter placeholders and
+the runtime `assets` family holds 11,180 entries. The M2 pack adds the seven
+remaining #29 battle backdrops (eight total
 with the shared grassland backdrop) and 27 T0 screen backdrops for the full
 interface; the M3 pack adds the 13 zone environment sets (tileset, props and
 buildings for Glimmerwood, Mirewood Basin and the 11 wave-2 zones, covering
@@ -54,18 +53,23 @@ and 1,143 shiny-back sprites, 1,142 animated GIFs on 96×96 canvases, and
 Xerneas' final static animated alias. The M3 audio catalogue adds the 19
 remaining loops (13 zone field cues, 3 battle cues, Harborline, the shared
 facility, and credits), the single completion fanfare, and the pinned 24-cue
-SFX set (40 SFX total); the victory/acquisition stingers are not re-authored,
-and the full cry corpus remains #164 scope. Every entry records provenance
+SFX set (40 SFX total); the victory/acquisition stingers are not re-authored.
+The M3 full cry corpus adds final TPC primary cries for all 1,143 canonical
+forms and final synthesized fallbacks for all 1,143 forms, preserving the 86
+slice entries and files. Every entry records provenance
 and AI disclosure. The final pack
-includes AI-generated T0 art, music, stingers, signature SFX and 86 synthesized
-cry fallbacks; T1 battle sprites with animated/back/shiny variants; TPC cries;
-two CC0 ambience beds; and the OFL font. AI authorship is disclosed in the
+includes AI-generated T0 art, music, stingers, signature SFX and 1,143
+synthesized cry fallbacks; T1 battle sprites with animated/back/shiny variants;
+TPC primary cries for all 1,143 canonical forms from 1,142 unique vendored
+files; two CC0 ambience beds; and the OFL font. AI authorship is disclosed in the
 manifest and generated credits (see
 [`content/assets/licenses/README.md`](content/assets/licenses/README.md)).
 The first-build audio technical verification record is
 [`docs/audio-verification.md`](docs/audio-verification.md); the M3 audio
 catalogue verification record is
-[`docs/m3-audio-verification.md`](docs/m3-audio-verification.md).
+[`docs/m3-audio-verification.md`](docs/m3-audio-verification.md); the M3
+full cry corpus verification record is
+[`docs/m3-cry-corpus-verification.md`](docs/m3-cry-corpus-verification.md).
 The M2 gate, the production Chromium smoke, the headless acceptance pilot, and
 the Chromium + Firefox offline browser pilot are green on the slice content.
 The runtime
@@ -114,7 +118,9 @@ gates are complete.
   fallback chains, generated credits, and whole-corpus coverage; the
   first-build audio playback contract remains (five loops, victory and
   acquisition stingers, 16 signature one-shots, two ambience beds, and cries
-  with fallback).
+  with fallback). The full cry corpus is delivered: every canonical form has a
+  final TPC primary slot where PokeAPI/cries supplies the file and a synthesized
+  fallback, with `cherrim-sunshine` sharing the species-default `421.ogg`.
 - **Out of M2.** The other zones and quests, Wren's rival battles, the main
   quest, the 93 Legendary/Mythical quest handlers, the first-hour tutorial
   prompt content, completion/credits content, the full 1,025-species /

@@ -459,6 +459,12 @@ describe('accepted boot and lazy partition', () => {
     expect(audio).toBeDefined();
     expect(audio!.budgetBytes).toBe(AUDIO_BUDGET_BYTES);
     expect(audio!.actualBytes).toBeLessThanOrEqual(AUDIO_BUDGET_BYTES);
+    const fullAudio = checked.checks.find(
+      (check) => check.id === 'full-audio',
+    );
+    expect(fullAudio).toBeDefined();
+    expect(fullAudio!.budgetBytes).toBeUndefined();
+    expect(fullAudio!.actualBytes).toBeGreaterThanOrEqual(audio!.actualBytes!);
     const mapsFamily = manifest.families.find((family) => family.id === 'maps');
     const mapChunkIds = [
       ...new Set(Object.values(mapsFamily?.records ?? {})),

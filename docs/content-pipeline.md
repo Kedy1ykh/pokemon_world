@@ -677,24 +677,25 @@ entry `url` is provenance metadata, while runtime playback uses the local
 accepted when their authorship is recorded and disclosed; the generated
 credits carry an Authorship column.
 
-The authored pack has 9,015 final entries and 51 placeholders. The final
+The authored pack has 11,129 final entries and 51 placeholders. The final
 entries cover the AI-generated T0 art (including the M2 pack's 8 battle
 backdrops, 27 screen backdrops, the M3 pack's 39 zone environment sheets, the
 M3 human sprite corpus's 86 sprites, and the M3-07 corpus's 279 original item
 icons), first-build audio, the M3 audio catalogue (19 loops, the completion
 fanfare, and 24 SFX), 298 T1 PokeAPI item sprites, the T1 battle/dex and
 animated/back/shiny battle variants for all 1,143 forms (6,342 entries added
-by #161, with Xerneas' static animated alias), 978 T2 PMD Idle overworld species sheets
-plus 117 admitted-alternate base-species aliases, TPC cries with synthesized
-fallbacks, two CC0 ambience beds, and the OFL font. The 48 authored
-non-terminal placeholders are exactly the documented overworld fallbacks: the
-47 PMD species gaps (including Trumbeak) plus `gimmighoul-roaming`; the other
-three authored placeholders are the `placeholder:` terminals. The 600
+by #161, with Xerneas' static animated alias), 978 T2 PMD Idle overworld
+species sheets plus 117 admitted-alternate base-species aliases, TPC primary
+cries for all 1,143 canonical forms with a synthesized fallback for each, two
+CC0 ambience beds, and the OFL font. The 48 authored non-terminal placeholders
+are exactly the documented overworld fallbacks: the 47 PMD species gaps
+(including Trumbeak) plus `gimmighoul-roaming`; the other three authored
+placeholders are the `placeholder:` terminals. The 600
 `ui:item-icon-<itemId>` entries sit alongside the retained M2 `ui:item-icons`
 sheet (298 PokeAPI T1, 23 reused T0 balls, 279 original AI-generated T0 icons)
-and the runtime menu resolves per-item entries with the sheet as fallback. At
-load time the pipeline adds 570 derived starter placeholders (285 starter
-forms x 2 remaining cry slots), for 9,636 runtime entries: 9,015 final and 621
+and the runtime menu resolves per-item entries with the sheet as fallback. All
+per-form slots are now authored, so the pipeline adds no derived starter
+placeholders; the runtime holds 11,180 entries: 11,129 final and 51
 placeholders. `pnpm size:check` measures the frozen first-build audio package
 (the entry ids pinned in `tools/audio/first-build-audio-ids.json`: the 25
 M1/M2 fixed cues and the 86 slice cry slots) as unique local files: at most

@@ -49,12 +49,21 @@ const CROSSWALK = readJson(
 ).records;
 const FORMS = Object.keys(CROSSWALK).sort();
 
-/** The 86 forms M1 authored are exactly the forms with an authored cry. */
+/**
+ * The 86 forms M1 authored are the forms whose slice cry fallback still
+ * carries the preserved #86 provenance. The full cry corpus now authors a
+ * primary and fallback slot for every form, so the cry ids alone no longer
+ * identify the M1 set.
+ */
 function m1Forms(_entries?: any[]): Set<string> {
   return new Set(
     readJson(path.join(assetsDir, 'manifest/cries.json')).entries
-      .filter((entry: any) => entry.id.startsWith('cry:'))
-      .map((entry: any) => entry.id.slice('cry:'.length)),
+      .filter(
+        (entry: any) =>
+          entry.id.startsWith('cry-fallback:') &&
+          entry.source === 'AI-generated synthesized cry fallback for #86',
+      )
+      .map((entry: any) => entry.id.slice('cry-fallback:'.length)),
   );
 }
 
@@ -281,7 +290,7 @@ describe('M3 form battle/dex sprite corpus (#161)', () => {
         placeholder: 48,
         missing: 0,
       },
-      entries: { total: 9636, final: 9015, placeholder: 621 },
+      entries: { total: 11180, final: 11129, placeholder: 51 },
       forms: { total: 1143, m2Required: 371, m3Pending: 772 },
       starters: { total: 312, m2Required: 312, m3Pending: 0 },
     });
@@ -300,18 +309,16 @@ describe('M3 form battle/dex sprite corpus (#161)', () => {
     }
     expect(report.gaps.missingM2Required).toEqual([]);
     expect(report.gaps.fallbackProblems).toEqual([]);
-    expect(report.gaps.placeholders).toHaveLength(621);
+    expect(report.gaps.placeholders).toHaveLength(51);
     expect(report.gaps.placeholders).toEqual(
       expect.arrayContaining([
-        'cry:bulbasaur',
-        'cry-fallback:bulbasaur',
         'overworld:trumbeak',
         'placeholder:art',
       ]),
     );
     expect(report.gaps.placeholders).not.toContain('battle:bulbasaur');
     expect(report.gaps.placeholders).not.toContain('overworld:bulbasaur');
-    expect(report.gaps.missingM3Pending).toHaveLength(1544);
+    expect(report.gaps.missingM3Pending).toHaveLength(0);
     expect(
       report.gaps.missingM3Pending.filter((id: string) =>
         id.startsWith('overworld:'),
@@ -340,12 +347,13 @@ describe('M3 form battle/dex sprite corpus (#161)', () => {
     const report = JSON.parse(m3.stdout);
     expect(report.categories).toMatchObject({
       'assets.artSlots': { expected: 8822, actual: 8822, ok: true },
-      'assets.forms': { expected: 1143, actual: 86, ok: false },
-      'assets.starters': { expected: 312, actual: 27, ok: false },
-      'assets.audioSlots': { expected: 2355, actual: 241, ok: false },
+      'assets.forms': { expected: 1143, actual: 1143, ok: true },
+      'assets.starters': { expected: 312, actual: 312, ok: true },
+      'assets.audioSlots': { expected: 2355, actual: 2355, ok: true },
     });
-    // Still red for #163 (audio) and #164 (cries); the art slots are complete.
-    expect(report.gaps).toHaveLength(34);
+    // The art, form and cry slots are complete; the remaining gaps are the
+    // other M3 content families and #163's music/SFX additions.
+    expect(report.gaps).toHaveLength(31);
   });
 });
 
@@ -383,9 +391,9 @@ describe('M3 form battle/dex credits (#161)', () => {
 
   it('generates credits rows with provenance for every battle/dex/variant slot', () => {
     const credits = readFileSync(path.join(outDir, 'ASSETS.md'), 'utf8');
-    expect(credits).toContain('- Total assets: 9636');
-    expect(credits).toContain('- Final assets: 9015');
-    expect(credits).toContain('- Placeholder assets: 621');
+    expect(credits).toContain('- Total assets: 11180');
+    expect(credits).toContain('- Final assets: 11129');
+    expect(credits).toContain('- Placeholder assets: 51');
     const rowIds = new Set(
       credits
         .split('\n')
