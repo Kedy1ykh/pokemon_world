@@ -50,7 +50,11 @@ function statusLabel(view: MenuMonView): string {
   return UI_STRINGS.menus.party.statusLabels[view.status] ?? view.status;
 }
 
-/** Decorative T0 item icon from the shared 8x4 sheet. */
+/**
+ * Decorative item icon. The 600-item corpus resolves one `ui:item-icon-*`
+ * entry per item; the shared 8x4 T0 sheet remains only as compatibility
+ * fallback when the pack has no per-item entry.
+ */
 export function ItemIcon({
   itemId,
   menu,
@@ -58,6 +62,20 @@ export function ItemIcon({
   readonly itemId: string;
   readonly menu?: MenuCatalog;
 }): ReactElement | null {
+  const perItemUrl = menu?.itemIconUrls?.[itemId] ?? null;
+  if (perItemUrl !== null) {
+    return (
+      <span
+        className="pw-item-icon pw-item-icon-per-item"
+        aria-hidden="true"
+        style={{
+          backgroundImage: `url("${perItemUrl}")`,
+          backgroundPosition: 'center',
+          backgroundSize: 'contain',
+        }}
+      />
+    );
+  }
   const url = menu?.itemIconUrl ?? null;
   const cell = menu?.itemIconCells[itemId];
   if (url === null || cell === undefined) return null;
