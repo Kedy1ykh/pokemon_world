@@ -41,10 +41,10 @@ describe('asset coverage report', () => {
         forms: { total: 1143, m2Required: 371, m3Pending: 772 },
         starters: { total: 312, m2Required: 312, m3Pending: 0 },
         artSlots: {
-          total: 8097,
-          m2Required: 2693,
+          total: 8136,
+          m2Required: 2732,
           m3Pending: 5404,
-          present: 697,
+          present: 736,
           placeholder: 1996,
           missing: 5404,
         },
@@ -56,7 +56,7 @@ describe('asset coverage report', () => {
           placeholder: 570,
           missing: 1544,
         },
-        entries: { total: 3463, final: 894, placeholder: 2569 },
+        entries: { total: 3502, final: 933, placeholder: 2569 },
       },
     });
     expect(Object.keys(report.forms)).toHaveLength(1143);

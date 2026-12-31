@@ -246,7 +246,7 @@ describe('Phaser HEADLESS overworld scene', () => {
     expect(activeScene.getSnapshot().renderedSpawns).toBe(0);
   });
 
-  it('draws ground art from an existing T0 tileset texture, falling back to colours otherwise', async () => {
+  it('draws ground and prop art for any authored T0 zone sheet from manifest metadata', async () => {
     const parent = document.createElement('div');
     document.body.append(parent);
     const game = scenes.createOverworldGame({
@@ -273,7 +273,7 @@ describe('Phaser HEADLESS overworld scene', () => {
     source.width = 256;
     source.height = 256;
     const texture = game.textures.addCanvas(
-      'tileset:env:hearthplain-tileset',
+      'tileset:env:glimmerwood-tileset',
       source,
     );
     expect(texture).not.toBeNull();
@@ -314,20 +314,48 @@ describe('Phaser HEADLESS overworld scene', () => {
     };
     addFrames('actor:sprite:player', 128, 128);
     addFrames('actor:sprite:npc-set', 128, 256);
-    addFrames('sheet:env:hearthplain-props', 256, 128);
+    addFrames('sheet:env:glimmerwood-props', 256, 128);
     addFrames('pmd:pidgey', 120, 320, 24, 40);
-    expect(game.textures.exists('tileset:env:hearthplain-tileset')).toBe(true);
+    expect(game.textures.exists('tileset:env:glimmerwood-tileset')).toBe(true);
     expect(
-      game.textures.get('tileset:env:hearthplain-tileset').frameTotal,
+      game.textures.get('tileset:env:glimmerwood-tileset').frameTotal,
     ).toBeGreaterThan(1);
 
     const activeScene = scene as unknown as OverworldScene;
+    const baseMap = testTownMap();
+    const glimmerwoodMap = {
+      ...baseMap,
+      tilesets: baseMap.tilesets.map((tileset) => ({
+        ...tileset,
+        assetId: 'env:glimmerwood-tileset',
+      })),
+      objects: baseMap.objects.map((object) =>
+        object.kind === 'prop'
+          ? { ...object, assetId: 'env:glimmerwood-props' }
+          : object,
+      ),
+    };
     activeScene.applyState(
       townState({
+        map: glimmerwoodMap,
         art: {
           environmentUrls: {
-            'env:hearthplain-tileset': 'memory://overworld-art-test',
-            'env:hearthplain-props': 'memory://props-art-test',
+            'env:glimmerwood-tileset': 'memory://overworld-art-test',
+            'env:glimmerwood-props': 'memory://props-art-test',
+          },
+          environmentSheets: {
+            'env:glimmerwood-tileset': {
+              frameWidth: 32,
+              frameHeight: 32,
+              columns: 8,
+              rows: 8,
+            },
+            'env:glimmerwood-props': {
+              frameWidth: 32,
+              frameHeight: 32,
+              columns: 8,
+              rows: 4,
+            },
           },
           actorUrls: {
             'sprite:player': 'memory://player-art-test',
