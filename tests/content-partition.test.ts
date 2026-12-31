@@ -147,10 +147,14 @@ describe('accepted boot and lazy partition', () => {
       expectFamilyBooted(familyId);
     }
     expect(Object.keys(familyRecords('discoveries'))).toEqual([
+      'mirewood-drowned-logbook',
       'old-barrow-press-hollow',
     ]);
     expect(Object.keys(familyRecords('quests'))).toEqual([
       'mythical.diancie',
+      'side.counting-posts',
+      'side.lock-keepers-float',
+      'side.net-house',
       'side.orchard-second-harvest',
       'side.press-stones-hollow',
       'side.siding-signal',

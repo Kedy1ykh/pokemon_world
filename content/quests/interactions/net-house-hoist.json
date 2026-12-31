@@ -1,0 +1,11 @@
+{
+  "id": "net-house-hoist",
+  "target": {
+    "kind": "object",
+    "objectId": "net-house-hoist",
+    "site": { "zoneId": "mirewood", "subAreaId": "stilt-hamlet" }
+  },
+  "event": "interact",
+  "scriptId": "net-house-hoist-script",
+  "effects": [{ "setFlag": "world.net-house.winch-freed" }]
+}

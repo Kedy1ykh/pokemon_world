@@ -5,5 +5,11 @@
     "castId": "sedge"
   },
   "event": "interact",
-  "scriptId": "sedge-talk-script"
+  "scriptId": "sedge-talk-script",
+  "effects": [
+    { "discoverQuest": "side.lock-keepers-float" },
+    { "discoverQuest": "side.net-house" },
+    { "setFlag": "world.mirewood.lock-keepers-float-heard" },
+    { "setFlag": "world.mirewood.net-house-heard" }
+  ]
 }

@@ -1,0 +1,15 @@
+{
+  "id": "gauge-float-script",
+  "variants": [
+    {
+      "id": "float",
+      "budgetFor": [{ "questId": "side.lock-keepers-float" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A bright gauge float comes loose from the reeds, its painted depth marks still legible."
+        }
+      ]
+    }
+  ]
+}

@@ -6,6 +6,7 @@ import {
   loadDialogueCatalog,
   loadGameplayContent,
   loadMenuCatalog,
+  loadQuestCatalog,
   loadSaveContentFacts,
   loadServiceCatalog,
   loadStarterCatalog,
@@ -16,6 +17,7 @@ import {
   type ContentSession,
   type DialogueCatalog,
   type MenuCatalog,
+  type QuestCatalog,
   type ServiceCatalog,
   type StarterCatalog,
   type WorldCatalog,
@@ -65,6 +67,7 @@ let dialogue: DialogueCatalog;
 let services: ServiceCatalog;
 let game: GameContent;
 let menu: MenuCatalog;
+let quests: QuestCatalog;
 
 beforeAll(async () => {
   const outDir = makeTempDir('world-field-content');
@@ -81,7 +84,7 @@ beforeAll(async () => {
     new DirectoryChunkSource(path.join(outDir, 'chunks')),
   );
   const resolveAssetUrl = (file: string): string => file;
-  [facts, catalog, world, dialogue, services, game, menu] = await Promise.all([
+  [facts, catalog, world, dialogue, services, game, menu, quests] = await Promise.all([
     loadSaveContentFacts(session),
     loadStarterCatalog(session, { resolveAssetUrl }),
     loadWorldCatalog(session),
@@ -89,6 +92,7 @@ beforeAll(async () => {
     loadServiceCatalog(session),
     loadGameplayContent(session),
     loadMenuCatalog(session, { resolveAssetUrl }),
+    loadQuestCatalog(session),
   ]);
 }, 180000);
 
@@ -121,6 +125,7 @@ function createHarness(
     world,
     dialogue,
     services,
+    quests,
     game,
   });
   return { controller, memory };
@@ -1218,7 +1223,7 @@ describe('Mirewood Basin field runtime', () => {
     reloaded.controller.dispose();
   });
 
-  it('switches Sedge and Fenwick dialogue states on the accepted Mirewood flags', async () => {
+  it('switches Sedge and Fenwick dialogue states on the accepted Mirewood story flags', async () => {
     const { controller } = createHarness();
     await controller.ready;
     await startIn(controller, {
@@ -1232,22 +1237,25 @@ describe('Mirewood Basin field runtime', () => {
     };
 
     await triggerInteract(controller, 'sedge');
-    expect(controller.store.getState().dialogue?.variantId).toBe('base');
-    await advanceDialogue(controller);
-
-    setFlags(['world.swim-dive.flood-wood']);
-    await triggerInteract(controller, 'sedge');
     expect(controller.store.getState().dialogue?.variantId).toBe('request');
     await advanceDialogue(controller);
 
-    setFlags(['world.swim-dive.flood-wood', 'world.swim-dive.complete']);
-    await triggerInteract(controller, 'sedge');
-    expect(controller.store.getState().dialogue?.variantId).toBe('world');
-    await advanceDialogue(controller);
-
-    setFlags(['world.mirewood.drowned-bell-route-read']);
+    setFlags([
+      'side.lock-keepers-float.depth-gauge-reads',
+      'side.net-house.boardwalk-shortcut-open',
+      'world.mirewood.tide-tallies-read',
+    ]);
     await triggerInteract(controller, 'sedge');
     expect(controller.store.getState().dialogue?.variantId).toBe('mystery');
+    await advanceDialogue(controller);
+
+    setFlags([
+      'side.lock-keepers-float.depth-gauge-reads',
+      'side.counting-posts.counting-post-restored',
+      'side.net-house.boardwalk-shortcut-open',
+    ]);
+    await triggerInteract(controller, 'sedge');
+    expect(controller.store.getState().dialogue?.variantId).toBe('world');
     await advanceDialogue(controller);
 
     setFlags([]);
@@ -1255,7 +1263,7 @@ describe('Mirewood Basin field runtime', () => {
     expect(controller.store.getState().dialogue?.variantId).toBe('base');
     await advanceDialogue(controller);
 
-    setFlags(['world.swim-dive.complete']);
+    setFlags(['side.lock-keepers-float.depth-gauge-reads']);
     await triggerInteract(controller, 'fenwick');
     expect(controller.store.getState().dialogue?.variantId).toBe('changed');
     await advanceDialogue(controller);

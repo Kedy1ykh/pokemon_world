@@ -1,0 +1,15 @@
+{
+  "id": "fenwick-net-house",
+  "target": {
+    "kind": "npc",
+    "castId": "fenwick"
+  },
+  "event": "interact",
+  "condition": {
+    "all": [
+      { "flag": "world.mirewood.net-house-heard" },
+      { "not": { "flag": "side.net-house.boardwalk-shortcut-open" } }
+    ]
+  },
+  "scriptId": "fenwick-net-house-script"
+}

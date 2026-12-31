@@ -1,0 +1,19 @@
+{
+  "id": "counting-post-niche-script",
+  "variants": [
+    {
+      "id": "open-niche",
+      "budgetFor": [{ "questId": "side.counting-posts" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The tally-niche opens with a creak of old stilt wood."
+        },
+        {
+          "kind": "line",
+          "text": "Inside lies a drowned logbook, its pages swollen but legible — and the counting post stands restored."
+        }
+      ]
+    }
+  ]
+}

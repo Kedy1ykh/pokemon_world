@@ -1,0 +1,15 @@
+{
+  "id": "net-house-rack-script",
+  "variants": [
+    {
+      "id": "reset-rack",
+      "budgetFor": [{ "questId": "side.net-house" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The net rack swings back into place, its pegs squared and ready."
+        }
+      ]
+    }
+  ]
+}
