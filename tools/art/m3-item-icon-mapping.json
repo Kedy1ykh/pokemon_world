@@ -1,0 +1,4208 @@
+{
+  "pin": {
+    "repository": "https://github.com/PokeAPI/sprites",
+    "commit": "d7b009d97244ac1454f6ef44ed808ad5b9f8edab"
+  },
+  "entries": [
+    {
+      "id": "ui:item-icon-ability-capsule",
+      "itemId": "ability-capsule",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/ability-capsule.png",
+      "sha256": "a487f780f692d6079dfb4d3caeed61295eeae8f5cf6417a0577d2fba5c736ca0"
+    },
+    {
+      "id": "ui:item-icon-ability-patch",
+      "itemId": "ability-patch",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/ability-patch.png",
+      "sha256": "259cd1faf65353372cbed119acf998fcc89677751cd7d5a6c17c4e6ee65c3202"
+    },
+    {
+      "id": "ui:item-icon-beast-ball",
+      "itemId": "beast-ball",
+      "kind": "ball",
+      "file": "art/t0/ui/ball-beast-ball.png",
+      "sha256": "dd220710173dbddb80f5dd83d9cfc53286b90c5124026ce6b71ba4a2e878cc35"
+    },
+    {
+      "id": "ui:item-icon-dive-ball",
+      "itemId": "dive-ball",
+      "kind": "ball",
+      "file": "art/t0/ui/ball-dive-ball.png",
+      "sha256": "67adcd5453ab9f1aa3741f304398eddc382a37e06d1ba64994088942e6daa139"
+    },
+    {
+      "id": "ui:item-icon-dream-ball",
+      "itemId": "dream-ball",
+      "kind": "ball",
+      "file": "art/t0/ui/ball-dream-ball.png",
+      "sha256": "eee3dc9d4257e2caf7380ee62af556e71bd815b15bd3b626a040473450f2ca4c"
+    },
+    {
+      "id": "ui:item-icon-dusk-ball",
+      "itemId": "dusk-ball",
+      "kind": "ball",
+      "file": "art/t0/ui/ball-dusk-ball.png",
+      "sha256": "7b0abb1ed6cc6ea3defb8efd19b7260f3b0e6e417b2fced4539964eed603fe4f"
+    },
+    {
+      "id": "ui:item-icon-fast-ball",
+      "itemId": "fast-ball",
+      "kind": "ball",
+      "file": "art/t0/ui/ball-fast-ball.png",
+      "sha256": "6b2f269da19a94e1a28b353824f57bc3436f79e0f9e23411110c2828741052d5"
+    },
+    {
+      "id": "ui:item-icon-friend-ball",
+      "itemId": "friend-ball",
+      "kind": "ball",
+      "file": "art/t0/ui/ball-friend-ball.png",
+      "sha256": "116471e8ab8529b5244ce2810a6664cdf1d57d5345a7318c2f473b702bbfaea3"
+    },
+    {
+      "id": "ui:item-icon-great-ball",
+      "itemId": "great-ball",
+      "kind": "ball",
+      "file": "art/t0/ui/ball-great-ball.png",
+      "sha256": "9dd5a41e855aba30e48044e26326a617c19072084238fafddb7af9a85f4e672a"
+    },
+    {
+      "id": "ui:item-icon-heal-ball",
+      "itemId": "heal-ball",
+      "kind": "ball",
+      "file": "art/t0/ui/ball-heal-ball.png",
+      "sha256": "9bee9f496a54b109a9dc40306967bc517e757a4317957791f88ffea9f0f5f2b3"
+    },
+    {
+      "id": "ui:item-icon-heavy-ball",
+      "itemId": "heavy-ball",
+      "kind": "ball",
+      "file": "art/t0/ui/ball-heavy-ball.png",
+      "sha256": "c8bf7a3aecd969cbf0f90759ca0572761b39b75b2d9c4bb31d7b52a9e9f8ce70"
+    },
+    {
+      "id": "ui:item-icon-level-ball",
+      "itemId": "level-ball",
+      "kind": "ball",
+      "file": "art/t0/ui/ball-level-ball.png",
+      "sha256": "33e72a88f7c490cf63191c9aa113107d59c74bc6b27b44e7af1040db0c35cb74"
+    },
+    {
+      "id": "ui:item-icon-love-ball",
+      "itemId": "love-ball",
+      "kind": "ball",
+      "file": "art/t0/ui/ball-love-ball.png",
+      "sha256": "ce88bc25ee03c607ca95b39a55e547d70a86544c110b0ecea9c157a7c9ce3b7a"
+    },
+    {
+      "id": "ui:item-icon-lure-ball",
+      "itemId": "lure-ball",
+      "kind": "ball",
+      "file": "art/t0/ui/ball-lure-ball.png",
+      "sha256": "70a951762521f3b318eefc509ba4218703f512536fc7436bc4ba7a3576dfc222"
+    },
+    {
+      "id": "ui:item-icon-luxury-ball",
+      "itemId": "luxury-ball",
+      "kind": "ball",
+      "file": "art/t0/ui/ball-luxury-ball.png",
+      "sha256": "0c89f181e6495fb43c2344cbb34f963dc326c43b33179f33ee6a3c8975310db5"
+    },
+    {
+      "id": "ui:item-icon-master-ball",
+      "itemId": "master-ball",
+      "kind": "ball",
+      "file": "art/t0/ui/ball-master-ball.png",
+      "sha256": "d28270b75179f3b21e06c80edc252fcf9447dd11501e39f0cff714e5b4685794"
+    },
+    {
+      "id": "ui:item-icon-moon-ball",
+      "itemId": "moon-ball",
+      "kind": "ball",
+      "file": "art/t0/ui/ball-moon-ball.png",
+      "sha256": "9beab3f6e5a6601ad92430e0b318b16534860273f8e65e650ab1f64634f38333"
+    },
+    {
+      "id": "ui:item-icon-nest-ball",
+      "itemId": "nest-ball",
+      "kind": "ball",
+      "file": "art/t0/ui/ball-nest-ball.png",
+      "sha256": "95cf85e76f94f9c5e58d7ae4a7623cfba327a5deb2e213ecc6f5910603f36a56"
+    },
+    {
+      "id": "ui:item-icon-net-ball",
+      "itemId": "net-ball",
+      "kind": "ball",
+      "file": "art/t0/ui/ball-net-ball.png",
+      "sha256": "9b0b910a4b13529b9c6a7c9dcbf365dab683fecc1e747bff338b508e75fe6eff"
+    },
+    {
+      "id": "ui:item-icon-poke-ball",
+      "itemId": "poke-ball",
+      "kind": "ball",
+      "file": "art/t0/ui/ball-poke-ball.png",
+      "sha256": "d2258e217dbd7240bd4ae9459c4d7f8615321fcfa0d41d14ce695600177ea9f8"
+    },
+    {
+      "id": "ui:item-icon-premier-ball",
+      "itemId": "premier-ball",
+      "kind": "ball",
+      "file": "art/t0/ui/ball-premier-ball.png",
+      "sha256": "3f4b8892718763402df5d09eebfa83bb198bd344b7153501d67b8e3d6245753b"
+    },
+    {
+      "id": "ui:item-icon-quick-ball",
+      "itemId": "quick-ball",
+      "kind": "ball",
+      "file": "art/t0/ui/ball-quick-ball.png",
+      "sha256": "999fe313e14e08e1a3a46dadd0d78a33ec6b4b84944742e2349f331b70082ab9"
+    },
+    {
+      "id": "ui:item-icon-repeat-ball",
+      "itemId": "repeat-ball",
+      "kind": "ball",
+      "file": "art/t0/ui/ball-repeat-ball.png",
+      "sha256": "66a55b40c25dd95600795881aa3f3676479823d9bf37ac70328f49796f12df4f"
+    },
+    {
+      "id": "ui:item-icon-timer-ball",
+      "itemId": "timer-ball",
+      "kind": "ball",
+      "file": "art/t0/ui/ball-timer-ball.png",
+      "sha256": "9bacf9dac522a354e65e6a0577aea514a6475101ff7175644dcfe0c5f7645c65"
+    },
+    {
+      "id": "ui:item-icon-ultra-ball",
+      "itemId": "ultra-ball",
+      "kind": "ball",
+      "file": "art/t0/ui/ball-ultra-ball.png",
+      "sha256": "0124100954e12afbbc82c1c5cb865df3d78e235313aeba7fe2bb75f94661671e"
+    },
+    {
+      "id": "ui:item-icon-dire-hit",
+      "itemId": "dire-hit",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/dire-hit.png",
+      "sha256": "0c560de0bd62696ccbeb50860b4e42fe15b862ef4efffe0df695c9099fa0f363"
+    },
+    {
+      "id": "ui:item-icon-guard-spec",
+      "itemId": "guard-spec",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/guard-spec.png",
+      "sha256": "cc4ff1c5c8d7ba3af46892085f8ce4e8aa152fa0cbadd4e17b2e32793f124dd8"
+    },
+    {
+      "id": "ui:item-icon-x-accuracy",
+      "itemId": "x-accuracy",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/x-accuracy.png",
+      "sha256": "b0b514736fdc7eec42d067fb92b9f5206f537af35db60bbe20d1538a42d5f26f"
+    },
+    {
+      "id": "ui:item-icon-x-attack",
+      "itemId": "x-attack",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/x-attack.png",
+      "sha256": "0f65730b204214479be053c1525bd85b89499c0679ccd49730199af7e09d0b5a"
+    },
+    {
+      "id": "ui:item-icon-x-defense",
+      "itemId": "x-defense",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/x-defense.png",
+      "sha256": "10808ab27a4878fdbc70627fa0637417987f4fe4578d9b38064e19f67fa5b191"
+    },
+    {
+      "id": "ui:item-icon-x-sp-atk",
+      "itemId": "x-sp-atk",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/x-sp-atk.png",
+      "sha256": "a1410b2fbc618ccb1a457cc20f5fc134f6b627b3bddc22d7cec49e64cadc23b5"
+    },
+    {
+      "id": "ui:item-icon-x-sp-def",
+      "itemId": "x-sp-def",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/x-sp-def.png",
+      "sha256": "b72f4625a333b84a72cec801ae4e19fe43f23f696f59c3635b240ae9a83a116f"
+    },
+    {
+      "id": "ui:item-icon-x-speed",
+      "itemId": "x-speed",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/x-speed.png",
+      "sha256": "cd46a41f1476507c73398bcd2c239aae7b95e46079ce006d7906ded65ebd5914"
+    },
+    {
+      "id": "ui:item-icon-auspicious-armor",
+      "itemId": "auspicious-armor",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/auspicious-armor.png",
+      "sha256": "69f32c331ed7e4688946a2d33c41f78e3812eb0b9be0d84fc53446335d3d2c21"
+    },
+    {
+      "id": "ui:item-icon-black-augurite",
+      "itemId": "black-augurite",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/black-augurite.png",
+      "sha256": "921bf9de8fdfd762a1f65180afdf49f6a780aa6e6784d1098115f86247a00f3a"
+    },
+    {
+      "id": "ui:item-icon-cracked-pot",
+      "itemId": "cracked-pot",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/cracked-pot.png",
+      "sha256": "59de86959b934af55f222dfcdd9b1cad02812a6ca199a18465aa270a4b583815"
+    },
+    {
+      "id": "ui:item-icon-dawn-stone",
+      "itemId": "dawn-stone",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/dawn-stone.png",
+      "sha256": "7d234d687853296a6a4a185a9c27cc637d9da917c70df02770c815f455e6f211"
+    },
+    {
+      "id": "ui:item-icon-dragon-scale",
+      "itemId": "dragon-scale",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/dragon-scale.png",
+      "sha256": "c799da7310254aea308a043252e0f008e9369062d49de4a5ace30f79e868c5e5"
+    },
+    {
+      "id": "ui:item-icon-dubious-disc",
+      "itemId": "dubious-disc",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/dubious-disc.png",
+      "sha256": "ebec32bdd0e33c68ee67659021c17ca191a485638df0cdcf942eb1de02c508e9"
+    },
+    {
+      "id": "ui:item-icon-dusk-stone",
+      "itemId": "dusk-stone",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/dusk-stone.png",
+      "sha256": "a61afc1d5fcf1bc25f70a3b496ce2efdc37ee77fc386d2cf14c7442763693637"
+    },
+    {
+      "id": "ui:item-icon-electirizer",
+      "itemId": "electirizer",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/electirizer.png",
+      "sha256": "6844f22b246baf79f76c43add7a0c340aa93f4842b5ec01b9c86dfb949a77d2b"
+    },
+    {
+      "id": "ui:item-icon-everstone",
+      "itemId": "everstone",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/everstone.png",
+      "sha256": "a5e65c949695ddddff3e3c687f6a5f29078f410893270185e25414fcc8aff0e0"
+    },
+    {
+      "id": "ui:item-icon-fire-stone",
+      "itemId": "fire-stone",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/fire-stone.png",
+      "sha256": "79b9f7aa7adf5f43465545cfb7b510789c90215b27680d91acaa0690c57f2507"
+    },
+    {
+      "id": "ui:item-icon-galarica-cuff",
+      "itemId": "galarica-cuff",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/galarica-cuff.png",
+      "sha256": "492606efed2d40d1faabe41414b9791175a904ea8c44abb9cebd06d4b9c91d5b"
+    },
+    {
+      "id": "ui:item-icon-galarica-wreath",
+      "itemId": "galarica-wreath",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/galarica-wreath.png",
+      "sha256": "851febf22891cc7960898ef05238813e835e74247d5be159ed48b06c518cad9f"
+    },
+    {
+      "id": "ui:item-icon-gimmighoul-coin",
+      "itemId": "gimmighoul-coin",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/gimmighoul-coin.png",
+      "sha256": "4e47ea6ddd4dd887283007a1343fd165089417fe84d00cdce9a3e0f23fd122bb"
+    },
+    {
+      "id": "ui:item-icon-ice-stone",
+      "itemId": "ice-stone",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/ice-stone.png",
+      "sha256": "942109074edc6eb97d691f914a50694307366c6349bd96f186a037cad49782d0"
+    },
+    {
+      "id": "ui:item-icon-leaf-stone",
+      "itemId": "leaf-stone",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/leaf-stone.png",
+      "sha256": "f7987d279723736d568ada3cece6936d441c61f3ccec401a7e236020bacd7f5e"
+    },
+    {
+      "id": "ui:item-icon-linking-cord",
+      "itemId": "linking-cord",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/linking-cord.png",
+      "sha256": "273ed4c35cfe7bed0fcbe04c9c53ee97d445c95300bf3cb56fb7a414ba288b2c"
+    },
+    {
+      "id": "ui:item-icon-magmarizer",
+      "itemId": "magmarizer",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/magmarizer.png",
+      "sha256": "d676893cc4b679e5dd83b6ad5071030cf80323df7db3042c12d52a0984d02f41"
+    },
+    {
+      "id": "ui:item-icon-malicious-armor",
+      "itemId": "malicious-armor",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/malicious-armor.png",
+      "sha256": "9d778734f91f4d9f634de3bdce4791c736c25e51a65ed09494c96b47273afeff"
+    },
+    {
+      "id": "ui:item-icon-meltan-candy",
+      "itemId": "meltan-candy",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/meltan-candy.png",
+      "sha256": "a4cddaafd0c1709feb4856c5228c8da725b74f1354e5a3a958ec1cb92a3f9b90"
+    },
+    {
+      "id": "ui:item-icon-metal-alloy",
+      "itemId": "metal-alloy",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/metal-alloy.png",
+      "sha256": "8b689610c16045c3a6bf2ff74e83226a5623a7e1ec81320cf51564ea72efdf49"
+    },
+    {
+      "id": "ui:item-icon-moon-stone",
+      "itemId": "moon-stone",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/moon-stone.png",
+      "sha256": "44757f9cc107f23cc6775c93edc5b0eea429f2e08c5e547ee325c699d77c2742"
+    },
+    {
+      "id": "ui:item-icon-oval-stone",
+      "itemId": "oval-stone",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/oval-stone.png",
+      "sha256": "8be8d081352b631a53f08f8b15990e1d585959586038d6993bd30129662e9d67"
+    },
+    {
+      "id": "ui:item-icon-peat-block",
+      "itemId": "peat-block",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/peat-block.png",
+      "sha256": "c370bd25c112f2a70cd84a13c2c56163ff8af39feeda9b1e4a36ce388d0e86b3"
+    },
+    {
+      "id": "ui:item-icon-prism-scale",
+      "itemId": "prism-scale",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/prism-scale.png",
+      "sha256": "30a888f336fadfa8de6c2428d2da32e274c66307e3d7828957e422af67c5327f"
+    },
+    {
+      "id": "ui:item-icon-protector",
+      "itemId": "protector",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/protector.png",
+      "sha256": "5064bd927ff40b27454bee9b6827d4918e005ba80f0c58a39a2c4624154b0f83"
+    },
+    {
+      "id": "ui:item-icon-reaper-cloth",
+      "itemId": "reaper-cloth",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/reaper-cloth.png",
+      "sha256": "04a58d75cd1ff0f0f4565fb5dd0b84a688882d59c3ab7a15a3612f7c06300763"
+    },
+    {
+      "id": "ui:item-icon-sachet",
+      "itemId": "sachet",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/sachet.png",
+      "sha256": "764e3d5d573e367f8cc70caf18aa512297aa2e725ca52a7e986d125128b96238"
+    },
+    {
+      "id": "ui:item-icon-scroll-of-darkness",
+      "itemId": "scroll-of-darkness",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/scroll-of-darkness.png",
+      "sha256": "1d1fc94f0771b7713247c7fe70a8abe8ef2d46354877fb7768031c06620a8422"
+    },
+    {
+      "id": "ui:item-icon-scroll-of-waters",
+      "itemId": "scroll-of-waters",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/scroll-of-waters.png",
+      "sha256": "1eb280295bdc859529c425e3e0c0ce78a097b0af394969d6dc1e97de0be454a2"
+    },
+    {
+      "id": "ui:item-icon-shiny-stone",
+      "itemId": "shiny-stone",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/shiny-stone.png",
+      "sha256": "5013cd61e7f9eb724b45fd3e4eb6bc28fd180a56a2f462eaecfb20da94cd9876"
+    },
+    {
+      "id": "ui:item-icon-strawberry-sweet",
+      "itemId": "strawberry-sweet",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/strawberry-sweet.png",
+      "sha256": "76d493adcf68bf584ba0800ad2f9cb71b38b57014e9822728d4d6a95c81d58cd"
+    },
+    {
+      "id": "ui:item-icon-sun-stone",
+      "itemId": "sun-stone",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/sun-stone.png",
+      "sha256": "3542840d250e42276ad079d6cf7a3950d5db7b67bb45df1a5182f6a28ff2fab4"
+    },
+    {
+      "id": "ui:item-icon-sweet-apple",
+      "itemId": "sweet-apple",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/sweet-apple.png",
+      "sha256": "6b9d46d20193eafb1719dcbe43c2450771f55ed1942bceeb1ea40416ee7c0e41"
+    },
+    {
+      "id": "ui:item-icon-syrupy-apple",
+      "itemId": "syrupy-apple",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/syrupy-apple.png",
+      "sha256": "378310acc45654e1316ade716dea2f378173f433f24dfbd5d231a630bf410897"
+    },
+    {
+      "id": "ui:item-icon-tart-apple",
+      "itemId": "tart-apple",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/tart-apple.png",
+      "sha256": "be4f9c829b5a55b7b77c0f249dec86c8b450260ad11591b2793d0937ef9ce82a"
+    },
+    {
+      "id": "ui:item-icon-thunder-stone",
+      "itemId": "thunder-stone",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/thunder-stone.png",
+      "sha256": "74fa4c73cad9285a250f8f7e8e434409b3e89670adc6f30b419b709fce1bad10"
+    },
+    {
+      "id": "ui:item-icon-unremarkable-teacup",
+      "itemId": "unremarkable-teacup",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/unremarkable-teacup.png",
+      "sha256": "2d8e2ea9d1d76f04c4ca921262fa3bd37e046520758021b14300f355f624c340"
+    },
+    {
+      "id": "ui:item-icon-up-grade",
+      "itemId": "up-grade",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/up-grade.png",
+      "sha256": "03bf246e7880dcc155b0f2fb1d896810537078a1589dee871dafb2962a21ec08"
+    },
+    {
+      "id": "ui:item-icon-water-stone",
+      "itemId": "water-stone",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/water-stone.png",
+      "sha256": "a213ec2d62b816073a9a78bf659b436de8e196df3b14437b3d768f466b3e9616"
+    },
+    {
+      "id": "ui:item-icon-whipped-dream",
+      "itemId": "whipped-dream",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/whipped-dream.png",
+      "sha256": "29cc7287f94eed433a82323646cd81355cf60acba3ef307ee24b220b76f79610"
+    },
+    {
+      "id": "ui:item-icon-gracidea",
+      "itemId": "gracidea",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/gracidea.png",
+      "sha256": "8d4de4f2ffe891406570e88471e6383b2c6ef158c8b9ced3b9bd379f3f8c3a43"
+    },
+    {
+      "id": "ui:item-icon-meteorite",
+      "itemId": "meteorite",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/meteorite.png",
+      "sha256": "31cbb76e1215acb510aa5bc408c8f9c4a5d8417f785a5d3d9c4d3b047c23b1a8"
+    },
+    {
+      "id": "ui:item-icon-oricorio-nectar",
+      "itemId": "oricorio-nectar",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-oricorio-nectar.png",
+      "sha256": "8f0cb8fd7ad5c37c36e950a12eb9f1da359c0440fe52eecb0a1172c6e9d41e44"
+    },
+    {
+      "id": "ui:item-icon-prison-bottle",
+      "itemId": "prison-bottle",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/prison-bottle.png",
+      "sha256": "d524bb2f40ba4f6ed8c0142c068efaf2ad10099ef71b89733d0dd608080b7257"
+    },
+    {
+      "id": "ui:item-icon-reveal-glass",
+      "itemId": "reveal-glass",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/reveal-glass.png",
+      "sha256": "0dc52d4ce0d91fa06822c433c8aa160b1ab9681262586ca46175c45ab829c818"
+    },
+    {
+      "id": "ui:item-icon-rotom-catalog",
+      "itemId": "rotom-catalog",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/rotom-catalog.png",
+      "sha256": "5a19a8ac4d7a4717df928813846f3e8aa79092930749e0ebb0170185c04411d9"
+    },
+    {
+      "id": "ui:item-icon-zygarde-cube",
+      "itemId": "zygarde-cube",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/zygarde-cube.png",
+      "sha256": "830dfb4afabb1ac00ac9a6bc5cc7e5783bb75f87619d3e2c014aab3a5f27ffbb"
+    },
+    {
+      "id": "ui:item-icon-ability-shield",
+      "itemId": "ability-shield",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/ability-shield.png",
+      "sha256": "662ad4cbf8e7bd7b47a8d14ddb5eed0e8f103d598473410eb4d159d9ea28c91b"
+    },
+    {
+      "id": "ui:item-icon-absorb-bulb",
+      "itemId": "absorb-bulb",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/absorb-bulb.png",
+      "sha256": "2363f6695d7b2b721b457336ddbe690a6e8338c87654aff3af9f8836ec898185"
+    },
+    {
+      "id": "ui:item-icon-adamant-crystal",
+      "itemId": "adamant-crystal",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/adamant-crystal.png",
+      "sha256": "702d126aac0f77d6eee8623d573c0341d765bf563c12b667893e71650fb45583"
+    },
+    {
+      "id": "ui:item-icon-adamant-orb",
+      "itemId": "adamant-orb",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/adamant-orb.png",
+      "sha256": "a6c69daccb247a33425876ab630389038153868c27c9126fea2dc89601ed044a"
+    },
+    {
+      "id": "ui:item-icon-adrenaline-orb",
+      "itemId": "adrenaline-orb",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/adrenaline-orb.png",
+      "sha256": "a62055413c3848c6ddfe245dd6a304e91d5e2834818f33a7b8014de9bb7bacd9"
+    },
+    {
+      "id": "ui:item-icon-aguav-berry",
+      "itemId": "aguav-berry",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/aguav-berry.png",
+      "sha256": "f4ec2260d295ee8f23fa3dc34bd5b0d1ad677248ddceae705727b9ba14f06d5a"
+    },
+    {
+      "id": "ui:item-icon-air-balloon",
+      "itemId": "air-balloon",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/air-balloon.png",
+      "sha256": "3e2616fb6e51a20e10487b12bb9a24512383ddf1fc87cd87bedf59de7a46bd91"
+    },
+    {
+      "id": "ui:item-icon-apicot-berry",
+      "itemId": "apicot-berry",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/apicot-berry.png",
+      "sha256": "e76593848f83824a10e36efb40899d3b38f2c44a3e4db0ed1ca54a4edc09170a"
+    },
+    {
+      "id": "ui:item-icon-aspear-berry",
+      "itemId": "aspear-berry",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/aspear-berry.png",
+      "sha256": "162489a00a8cac2545b74fad77dc79632198d3e09e153e688130b4238a563ae7"
+    },
+    {
+      "id": "ui:item-icon-assault-vest",
+      "itemId": "assault-vest",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/assault-vest.png",
+      "sha256": "1460feea1310ecffceb7d3b157f53a4b0f9f38e68db12de880412dc97b2ef3a2"
+    },
+    {
+      "id": "ui:item-icon-babiri-berry",
+      "itemId": "babiri-berry",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/babiri-berry.png",
+      "sha256": "4ccd5cc64b20575bafe64ef861725b964b4f621c038169df30b3cac211b37bd5"
+    },
+    {
+      "id": "ui:item-icon-big-root",
+      "itemId": "big-root",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/big-root.png",
+      "sha256": "02e7ab37d3b9f168ded6159f1b9f1d9ada1b79b48b2019b0aff560bc27208502"
+    },
+    {
+      "id": "ui:item-icon-binding-band",
+      "itemId": "binding-band",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/binding-band.png",
+      "sha256": "f68babc23cb281f357a95657a402d6e0fa0599ccb8d79847c8a4d049de41bed9"
+    },
+    {
+      "id": "ui:item-icon-black-belt",
+      "itemId": "black-belt",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/black-belt.png",
+      "sha256": "b59e45d1720bcabc91dd4bc5ecc7ef9401d5e130fc8dcb8e911fa897c8a3ac9b"
+    },
+    {
+      "id": "ui:item-icon-black-glasses",
+      "itemId": "black-glasses",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/black-glasses.png",
+      "sha256": "da56b1cd8e4056396116d85d23adcbd1eee331be13207ae28e705c0bea77e62d"
+    },
+    {
+      "id": "ui:item-icon-black-sludge",
+      "itemId": "black-sludge",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/black-sludge.png",
+      "sha256": "abdceb134cb9cbde477175bbd4f78c44b315a6ff7f3395ebc90757908eccdf4f"
+    },
+    {
+      "id": "ui:item-icon-blunder-policy",
+      "itemId": "blunder-policy",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/blunder-policy.png",
+      "sha256": "7d387a3870e352730d548f84c520ada6a1d22653f560dbcc37e1092b69bc27ed"
+    },
+    {
+      "id": "ui:item-icon-booster-energy",
+      "itemId": "booster-energy",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/booster-energy.png",
+      "sha256": "102ff180bd1909699e41eeec345c3765aae2ac826d81ee6eeb70c99e4bbdd81e"
+    },
+    {
+      "id": "ui:item-icon-bright-powder",
+      "itemId": "bright-powder",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/bright-powder.png",
+      "sha256": "7b8fe42c9d3d4253b14be2200e0fcbc23f102c9dd7465133123c646b431f694a"
+    },
+    {
+      "id": "ui:item-icon-bug-memory",
+      "itemId": "bug-memory",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/bug-memory.png",
+      "sha256": "25c1b7ea83ee78cce0779a73fb176a0b036205a0756006d148edd6a882b0c923"
+    },
+    {
+      "id": "ui:item-icon-burn-drive",
+      "itemId": "burn-drive",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/burn-drive.png",
+      "sha256": "889a981e128d7f79d76d0a418a228f65bc5c1203936e6f1d9391d60a0ea06c6a"
+    },
+    {
+      "id": "ui:item-icon-cell-battery",
+      "itemId": "cell-battery",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/cell-battery.png",
+      "sha256": "853c9148518c786c811ac39e466e023f3018ab9120fc9fc838daca5e9ce9b7bc"
+    },
+    {
+      "id": "ui:item-icon-charcoal",
+      "itemId": "charcoal",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/charcoal.png",
+      "sha256": "c5182215d365c29a3d604c69ec3e2dd269f5a4b9d50a85d820c9c0dc70011c6e"
+    },
+    {
+      "id": "ui:item-icon-charti-berry",
+      "itemId": "charti-berry",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/charti-berry.png",
+      "sha256": "8675038a42a47bd002532214af1fa94ead6573476fef7eab5ef0c65502d0e16f"
+    },
+    {
+      "id": "ui:item-icon-cheri-berry",
+      "itemId": "cheri-berry",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/cheri-berry.png",
+      "sha256": "949f8cb36532f09ff97ca41f97db3104abc16c209496181fea38839d79c5ce00"
+    },
+    {
+      "id": "ui:item-icon-chesto-berry",
+      "itemId": "chesto-berry",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/chesto-berry.png",
+      "sha256": "6620e6507a3bc28c08f5f264e5b461cad0db9dce647d3cab0a4f5421e36abafd"
+    },
+    {
+      "id": "ui:item-icon-chilan-berry",
+      "itemId": "chilan-berry",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/chilan-berry.png",
+      "sha256": "f84548b41899db4755f6c07259d9d0750452e8879d9f574101197e1aea3667df"
+    },
+    {
+      "id": "ui:item-icon-chill-drive",
+      "itemId": "chill-drive",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/chill-drive.png",
+      "sha256": "5799efd05d3b8df1d5bdd8a8dce136cbffc1751dabfd9ee07ae9916935c5eda2"
+    },
+    {
+      "id": "ui:item-icon-choice-band",
+      "itemId": "choice-band",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/choice-band.png",
+      "sha256": "17840fdb9791faebc8254396b3b440fc81ca6398f9375701fea526685397d97d"
+    },
+    {
+      "id": "ui:item-icon-choice-scarf",
+      "itemId": "choice-scarf",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/choice-scarf.png",
+      "sha256": "b9e564e71ff8369fca2764f243168655a89ea82444ae1ec367da13405b0d11c7"
+    },
+    {
+      "id": "ui:item-icon-choice-specs",
+      "itemId": "choice-specs",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/choice-specs.png",
+      "sha256": "296e7f9beb6fca1e6f3f300fc595d855371da2afdda7b8aef4261d98986e9469"
+    },
+    {
+      "id": "ui:item-icon-chople-berry",
+      "itemId": "chople-berry",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/chople-berry.png",
+      "sha256": "03e499f067f5679b0cec8eb015b90bfa7ae26e0507d1815fdedf48e41190a56e"
+    },
+    {
+      "id": "ui:item-icon-clear-amulet",
+      "itemId": "clear-amulet",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/clear-amulet.png",
+      "sha256": "c2d5604f359c80e141d97fb97d8e3a7318e997429c36205c15a54318ccd114ed"
+    },
+    {
+      "id": "ui:item-icon-coba-berry",
+      "itemId": "coba-berry",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/coba-berry.png",
+      "sha256": "db26fb90b9b56dfa8f74f09571f0b591ba55954494de6aba6543afbe79983b08"
+    },
+    {
+      "id": "ui:item-icon-colbur-berry",
+      "itemId": "colbur-berry",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/colbur-berry.png",
+      "sha256": "98a92b28058e3059dd139a4a5652bc496c0ad2778ad6a3c5f72491a69a0503e0"
+    },
+    {
+      "id": "ui:item-icon-cornerstone-mask",
+      "itemId": "cornerstone-mask",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/cornerstone-mask.png",
+      "sha256": "a6a244923275519766641fff2c8d94f7658ad36cd70499f0730cc778a0752827"
+    },
+    {
+      "id": "ui:item-icon-covert-cloak",
+      "itemId": "covert-cloak",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/covert-cloak.png",
+      "sha256": "8a23fa34ef56a59bde9ee687e2539e923c67f6a7fd8deaf284daba3d92bc06dd"
+    },
+    {
+      "id": "ui:item-icon-custap-berry",
+      "itemId": "custap-berry",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/custap-berry.png",
+      "sha256": "fe06847e6e3f5919c749809b1c4b5e0283721dc6b2b16e851679f8ef63f72f58"
+    },
+    {
+      "id": "ui:item-icon-damp-rock",
+      "itemId": "damp-rock",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/damp-rock.png",
+      "sha256": "0a59a4ab1f2b68e769e226b8a259218b26cd2d608282b7bb81c6c359b99e05c3"
+    },
+    {
+      "id": "ui:item-icon-dark-memory",
+      "itemId": "dark-memory",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/dark-memory.png",
+      "sha256": "12c414ac043189fcaf5988b80cc4eb8f2ec0790ada52689133e802fc1f9540af"
+    },
+    {
+      "id": "ui:item-icon-deep-sea-scale",
+      "itemId": "deep-sea-scale",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/deep-sea-scale.png",
+      "sha256": "45548b19e82837db6bb3ee7290eb3e4709ce46d14adda31e1cb4ec4448c6dc8d"
+    },
+    {
+      "id": "ui:item-icon-deep-sea-tooth",
+      "itemId": "deep-sea-tooth",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/deep-sea-tooth.png",
+      "sha256": "2e3de67d55b774ce8302280deb8a19b44715806806dd290363b55b56d4213374"
+    },
+    {
+      "id": "ui:item-icon-destiny-knot",
+      "itemId": "destiny-knot",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/destiny-knot.png",
+      "sha256": "7d489d8a93ce716fa34d7cc157d179aee56d06d2580cc201618e6f74336d0de3"
+    },
+    {
+      "id": "ui:item-icon-douse-drive",
+      "itemId": "douse-drive",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/douse-drive.png",
+      "sha256": "2b06f5c69852ec7fc70dea5146ca6bcc8e5ecaa4bb91a6553fc9b14eed8477a9"
+    },
+    {
+      "id": "ui:item-icon-draco-plate",
+      "itemId": "draco-plate",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/draco-plate.png",
+      "sha256": "52e4665f0350eac7ac7c8dcb24dcd8ef1ed9f0d8ce9d288a8e00c1add7795d85"
+    },
+    {
+      "id": "ui:item-icon-dragon-fang",
+      "itemId": "dragon-fang",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/dragon-fang.png",
+      "sha256": "9bcca1e7a0c2710e49cfc1f6f305716c38a2f2bf7a003a59668bb593424c03e6"
+    },
+    {
+      "id": "ui:item-icon-dragon-memory",
+      "itemId": "dragon-memory",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/dragon-memory.png",
+      "sha256": "020ac1d7dd7006b6b13138555500e1b29d48d0675bd48dde855879eda1ec3d2e"
+    },
+    {
+      "id": "ui:item-icon-dread-plate",
+      "itemId": "dread-plate",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/dread-plate.png",
+      "sha256": "42141aed10b8d4fe0e63d0a13e3a9555b6fa2527c6f8af43ff122ed4b439ed36"
+    },
+    {
+      "id": "ui:item-icon-earth-plate",
+      "itemId": "earth-plate",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/earth-plate.png",
+      "sha256": "fc82c71a700eec95ec6d1197ba985abb1c59076a3b04c03eccb717668806c508"
+    },
+    {
+      "id": "ui:item-icon-eject-button",
+      "itemId": "eject-button",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/eject-button.png",
+      "sha256": "5904bef74cf71de4e3f09de6ff9d22b1b8030f5aa9753cb8cf4df9f7e7cc9468"
+    },
+    {
+      "id": "ui:item-icon-eject-pack",
+      "itemId": "eject-pack",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/eject-pack.png",
+      "sha256": "6df55dd3306eac71884b80ecc1a8f42997215d0eece1705c86a46c05031fb813"
+    },
+    {
+      "id": "ui:item-icon-electric-memory",
+      "itemId": "electric-memory",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/electric-memory.png",
+      "sha256": "d525deffb01b73c0e430ddfa166ff0885a7f3fec316e18b78c2ee10e96071775"
+    },
+    {
+      "id": "ui:item-icon-electric-seed",
+      "itemId": "electric-seed",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/electric-seed.png",
+      "sha256": "ce8a6a71708e46d936d0af418c16dd99c044688766d1d15e2998f3b07cc53c11"
+    },
+    {
+      "id": "ui:item-icon-enigma-berry",
+      "itemId": "enigma-berry",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/enigma-berry.png",
+      "sha256": "82def9b910844c2349f35dc83aca7eedcbf933d86263ada0f2bbd16acb8a8afe"
+    },
+    {
+      "id": "ui:item-icon-eviolite",
+      "itemId": "eviolite",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/eviolite.png",
+      "sha256": "d506d4001770a478cf1ca2b4d60d48dd80bf130ec58a785f8be4a3c7120594b0"
+    },
+    {
+      "id": "ui:item-icon-expert-belt",
+      "itemId": "expert-belt",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/expert-belt.png",
+      "sha256": "3811a302b525bce42baed337b6288a7c9687b0741d7ee1a543187c6d11bfcba1"
+    },
+    {
+      "id": "ui:item-icon-fairy-feather",
+      "itemId": "fairy-feather",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/fairy-feather.png",
+      "sha256": "a9fb9af7e4fa96503cfc537863f67778c62c9367ad58412e474c0abf4c7921f3"
+    },
+    {
+      "id": "ui:item-icon-fairy-memory",
+      "itemId": "fairy-memory",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/fairy-memory.png",
+      "sha256": "d1c18a2a44b1a9ac6f3373f7fdb2b791dbba4ac40bc1db81b4dc23d5ebd4b576"
+    },
+    {
+      "id": "ui:item-icon-fighting-memory",
+      "itemId": "fighting-memory",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/fighting-memory.png",
+      "sha256": "75e2a49593b9739db66a324b9b402941c2acb180069548d20e61c8c4ef2723bd"
+    },
+    {
+      "id": "ui:item-icon-figy-berry",
+      "itemId": "figy-berry",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/figy-berry.png",
+      "sha256": "c2c4ba18f7dba66744bcf4503ca9cb96b9c6809257e86f6065db61d07a9fd507"
+    },
+    {
+      "id": "ui:item-icon-fire-memory",
+      "itemId": "fire-memory",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/fire-memory.png",
+      "sha256": "bdf23fe61b3d55df7a5672603c803c0aa7e9b637551add851337c7997a71dbe9"
+    },
+    {
+      "id": "ui:item-icon-fist-plate",
+      "itemId": "fist-plate",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/fist-plate.png",
+      "sha256": "9cb2a927412eac7c366db83d351a070840210777fcc793cfa2c531200e50d48e"
+    },
+    {
+      "id": "ui:item-icon-flame-orb",
+      "itemId": "flame-orb",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/flame-orb.png",
+      "sha256": "cba2a8def19286e2bb91969f41672c33ea92c07035567997c01d38889764b62f"
+    },
+    {
+      "id": "ui:item-icon-flame-plate",
+      "itemId": "flame-plate",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/flame-plate.png",
+      "sha256": "7919e275fcc5b80807587b300837b0dd704f82cf7c30dac39137ff371d0e16aa"
+    },
+    {
+      "id": "ui:item-icon-float-stone",
+      "itemId": "float-stone",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/float-stone.png",
+      "sha256": "e5bc27437e4252d9a21ea91c7091da1fd9524bdce71514e7106209d96ad264a0"
+    },
+    {
+      "id": "ui:item-icon-flying-memory",
+      "itemId": "flying-memory",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/flying-memory.png",
+      "sha256": "1e1b041c5bd98197ce66d0edb4ee43f534a5c43cb4a110219a9b47524add4a6c"
+    },
+    {
+      "id": "ui:item-icon-focus-band",
+      "itemId": "focus-band",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/focus-band.png",
+      "sha256": "af85df578cb1632c657b08e2ac89d087d0844d1f068847fd116130d76db75b68"
+    },
+    {
+      "id": "ui:item-icon-focus-sash",
+      "itemId": "focus-sash",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/focus-sash.png",
+      "sha256": "8a8ab615483640419ca3ddf42c88944cb93b3d5d8286f07717dfbf4f1b562727"
+    },
+    {
+      "id": "ui:item-icon-ganlon-berry",
+      "itemId": "ganlon-berry",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/ganlon-berry.png",
+      "sha256": "4f51fee468b67db200a44a3920b27cd2c9215a5fd7507f6ff1f0f7652822ad54"
+    },
+    {
+      "id": "ui:item-icon-ghost-memory",
+      "itemId": "ghost-memory",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/ghost-memory.png",
+      "sha256": "31b0b3191c1e14da1fe706785a4f0685c530a9152c60441a9c9c2e8359ebd60d"
+    },
+    {
+      "id": "ui:item-icon-grass-memory",
+      "itemId": "grass-memory",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/grass-memory.png",
+      "sha256": "4d29d44b7f0643836161794b180163c12e4c0a0f177d1c140f50c4fd16e8d611"
+    },
+    {
+      "id": "ui:item-icon-grassy-seed",
+      "itemId": "grassy-seed",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/grassy-seed.png",
+      "sha256": "b52009c5c9ae941a7e8aa34902e9a82a4a64a1f8b712b9b83f6f5e745c35f39d"
+    },
+    {
+      "id": "ui:item-icon-grip-claw",
+      "itemId": "grip-claw",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/grip-claw.png",
+      "sha256": "35741ec56d5cd20b18a526aa6351a4b92aac9a5dca98ae7be6d48616441002ce"
+    },
+    {
+      "id": "ui:item-icon-griseous-core",
+      "itemId": "griseous-core",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/griseous-core.png",
+      "sha256": "32c6f530c2d2ac0076395f73a3d25904dfbd70fbc275c49ab204be065140e26e"
+    },
+    {
+      "id": "ui:item-icon-griseous-orb",
+      "itemId": "griseous-orb",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/griseous-orb.png",
+      "sha256": "fb533699af9461e110b28c6805a50dcf98f52cfbf33c070e6b28188b332fa344"
+    },
+    {
+      "id": "ui:item-icon-ground-memory",
+      "itemId": "ground-memory",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/ground-memory.png",
+      "sha256": "807d1ced87bb8fddc56fded762392f299cf5d305d65e9c13fed61dcbcb69db12"
+    },
+    {
+      "id": "ui:item-icon-haban-berry",
+      "itemId": "haban-berry",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/haban-berry.png",
+      "sha256": "06e19bce4e09c45c180538eb85ea1ce9fb05df2d510f2a79c6cf1c3c35d48759"
+    },
+    {
+      "id": "ui:item-icon-hard-stone",
+      "itemId": "hard-stone",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/hard-stone.png",
+      "sha256": "e76b5895ec2976cd5abae3e216b8c8eacf68ebd040d5fb697b42f37af3cb70d4"
+    },
+    {
+      "id": "ui:item-icon-hearthflame-mask",
+      "itemId": "hearthflame-mask",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/hearthflame-mask.png",
+      "sha256": "6b13f9b2b0c81f3e120be11bfa821bd4d124d2c8827cb5a53b90d54a0f3ff0fb"
+    },
+    {
+      "id": "ui:item-icon-heat-rock",
+      "itemId": "heat-rock",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/heat-rock.png",
+      "sha256": "7e0b5c54641c31a4ed6285b0220f29ddeb5031a6d124b6aaa49ff16f7ce1afea"
+    },
+    {
+      "id": "ui:item-icon-heavy-duty-boots",
+      "itemId": "heavy-duty-boots",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/heavy-duty-boots.png",
+      "sha256": "414deaf1c937de77a6c417e46ada0842085f644ffe28bc673b19b7d65ad4275e"
+    },
+    {
+      "id": "ui:item-icon-iapapa-berry",
+      "itemId": "iapapa-berry",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/iapapa-berry.png",
+      "sha256": "70a34724b4a89c642ff69675cef87b8dd3a43cd834f06a24b81f1ca1a7383e8b"
+    },
+    {
+      "id": "ui:item-icon-ice-memory",
+      "itemId": "ice-memory",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/ice-memory.png",
+      "sha256": "a1e2bdc4cc152f208f57ac161c33d19a3071247c3522cdc5f6fb78c31e2a3476"
+    },
+    {
+      "id": "ui:item-icon-icicle-plate",
+      "itemId": "icicle-plate",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/icicle-plate.png",
+      "sha256": "fbc2f53fcbea43a2a1efd26faab6d92cdb0901fd6fe5bec8a94a7b9646217298"
+    },
+    {
+      "id": "ui:item-icon-icy-rock",
+      "itemId": "icy-rock",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/icy-rock.png",
+      "sha256": "5e744772e4a3fdea97bb47f7a484aae958c7caf901b0cdf5cb67cbe8107652d5"
+    },
+    {
+      "id": "ui:item-icon-insect-plate",
+      "itemId": "insect-plate",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/insect-plate.png",
+      "sha256": "51b836ea1d5a284c663b116c51a5d5a5afce96d5a3d6863bff500b0b7a2b3ca6"
+    },
+    {
+      "id": "ui:item-icon-iron-ball",
+      "itemId": "iron-ball",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/iron-ball.png",
+      "sha256": "e28e8a1ec070769432eaa935db109515845d7e81f6f8805a40c77261af8f35d8"
+    },
+    {
+      "id": "ui:item-icon-iron-plate",
+      "itemId": "iron-plate",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/iron-plate.png",
+      "sha256": "0bec83ad23dee09d79ab53d4783e88d58540c5fe4bdefca78ba2673c4fe9517e"
+    },
+    {
+      "id": "ui:item-icon-jaboca-berry",
+      "itemId": "jaboca-berry",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/jaboca-berry.png",
+      "sha256": "b480db964048bff1689e7003d612202899ce86af176aa349d4b6c85529fce37e"
+    },
+    {
+      "id": "ui:item-icon-kasib-berry",
+      "itemId": "kasib-berry",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/kasib-berry.png",
+      "sha256": "8ebdffc2650b06e7a70a066051d04621e23a3ba1f0026219b3ce6bc67e5ae61c"
+    },
+    {
+      "id": "ui:item-icon-kebia-berry",
+      "itemId": "kebia-berry",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/kebia-berry.png",
+      "sha256": "bca389c73eaa1475e9d3733b409e960763f56963e1c066b5498ab32e15c83243"
+    },
+    {
+      "id": "ui:item-icon-kee-berry",
+      "itemId": "kee-berry",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/kee-berry.png",
+      "sha256": "faf17ba975b65095bcacdf15436b5bcc7e3cf0600cab5d49a42be5c1cc81c70b"
+    },
+    {
+      "id": "ui:item-icon-kings-rock",
+      "itemId": "kings-rock",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/kings-rock.png",
+      "sha256": "b29da56002e1d397688ef36f0f3efcc290a6a852cf0ab10bbddfa8155f935bdf"
+    },
+    {
+      "id": "ui:item-icon-lagging-tail",
+      "itemId": "lagging-tail",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/lagging-tail.png",
+      "sha256": "7f72342aeaee268dfe4b069909b451ee0e9f398115646b764808be542eae78c7"
+    },
+    {
+      "id": "ui:item-icon-lansat-berry",
+      "itemId": "lansat-berry",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/lansat-berry.png",
+      "sha256": "382346bb47b87d83a6152c55356b188eee8bfa47b96f0b63dce9c847dd01dc9b"
+    },
+    {
+      "id": "ui:item-icon-stick",
+      "itemId": "stick",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/stick.png",
+      "sha256": "1c5b3e7eef62668309f66807a124900b49549f81049f30e23a47e771790789c1"
+    },
+    {
+      "id": "ui:item-icon-leftovers",
+      "itemId": "leftovers",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/leftovers.png",
+      "sha256": "3ea874aaa17bbcb682131876763ca2f9a896644f7a2b5d9c51ea234f7aace558"
+    },
+    {
+      "id": "ui:item-icon-leppa-berry",
+      "itemId": "leppa-berry",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/leppa-berry.png",
+      "sha256": "69db79560fd815477f5a6901ee08c4ebaed368bb420e07547dfea0a79b5bd2f4"
+    },
+    {
+      "id": "ui:item-icon-liechi-berry",
+      "itemId": "liechi-berry",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/liechi-berry.png",
+      "sha256": "e6278b9b9db67497cf5833c964b960453cb81a34b914b8ad27cf545fec550fd1"
+    },
+    {
+      "id": "ui:item-icon-life-orb",
+      "itemId": "life-orb",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/life-orb.png",
+      "sha256": "6a9aed6825c88c6ecce1f96c7584c32dc82f18873e6550303d1ae620982c38ef"
+    },
+    {
+      "id": "ui:item-icon-light-ball",
+      "itemId": "light-ball",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/light-ball.png",
+      "sha256": "244a301fdd43aac1a7ae6ff163491de8cb04e5e79684d3a7bf5fb45f2f76b3b9"
+    },
+    {
+      "id": "ui:item-icon-light-clay",
+      "itemId": "light-clay",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/light-clay.png",
+      "sha256": "54f33c82aa8f6a0f0f323929230ca9663a477092745b5e9e0c1ff1c8bbb247ec"
+    },
+    {
+      "id": "ui:item-icon-loaded-dice",
+      "itemId": "loaded-dice",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/loaded-dice.png",
+      "sha256": "83c27e0e5c88d1eaad5d6110f082f15d3a5669b8ad095aacec81925e5c3c728c"
+    },
+    {
+      "id": "ui:item-icon-lucky-punch",
+      "itemId": "lucky-punch",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/lucky-punch.png",
+      "sha256": "a4fdc1f1156b42ce0e719f3001f78f8622d3482fb027637a58f856f4d0c0060e"
+    },
+    {
+      "id": "ui:item-icon-lum-berry",
+      "itemId": "lum-berry",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/lum-berry.png",
+      "sha256": "eab0124365d18b7439b553edd5cf02e17297b72495a79e37114ee5398d0e3996"
+    },
+    {
+      "id": "ui:item-icon-luminous-moss",
+      "itemId": "luminous-moss",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/luminous-moss.png",
+      "sha256": "f3938661adfba2eda8450048209d8d5ebd8ac46e8dfbc44ff5ab9934574b22fb"
+    },
+    {
+      "id": "ui:item-icon-lustrous-globe",
+      "itemId": "lustrous-globe",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/lustrous-globe.png",
+      "sha256": "6f86132e6a833a643eae5647cc9449bfc5bc6079d56c5c78269438bc135a6a97"
+    },
+    {
+      "id": "ui:item-icon-lustrous-orb",
+      "itemId": "lustrous-orb",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/lustrous-orb.png",
+      "sha256": "3b92c4872f6a8aecef516bbee460847018629474ae217b1005eb300891e45c9e"
+    },
+    {
+      "id": "ui:item-icon-magnet",
+      "itemId": "magnet",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/magnet.png",
+      "sha256": "6f05827802c3947cbc5a51204a7499537dfe91f69d231b95cafd807e38e29b9b"
+    },
+    {
+      "id": "ui:item-icon-mago-berry",
+      "itemId": "mago-berry",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/mago-berry.png",
+      "sha256": "6f15fb1070773c2394bd99bd7586414290664dfe188be2f4d5eb8194533d0cb0"
+    },
+    {
+      "id": "ui:item-icon-maranga-berry",
+      "itemId": "maranga-berry",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/maranga-berry.png",
+      "sha256": "b755721d21c6c74b0baa41bf2a13dc9b7bf412e73a1cba5fba9c4b41bd45c5c4"
+    },
+    {
+      "id": "ui:item-icon-meadow-plate",
+      "itemId": "meadow-plate",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/meadow-plate.png",
+      "sha256": "6be2fe1bbb8e6893cf6ab9bc7237143e3181cfda7443449346ed1dfcf98d1b48"
+    },
+    {
+      "id": "ui:item-icon-mental-herb",
+      "itemId": "mental-herb",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/mental-herb.png",
+      "sha256": "7b6aca24bfc6537348931accf7eb06d9e45a836a93758eeade5e8faf76573c06"
+    },
+    {
+      "id": "ui:item-icon-metal-coat",
+      "itemId": "metal-coat",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/metal-coat.png",
+      "sha256": "1330f67b135121a15e27e17d3da64ae9065dfbda5ea85f4ad7bc5285c6aaa92c"
+    },
+    {
+      "id": "ui:item-icon-metal-powder",
+      "itemId": "metal-powder",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/metal-powder.png",
+      "sha256": "d36393d00a49eba971cf6b7ae102acbaa26c8eec63b882ced5ef8820303ab841"
+    },
+    {
+      "id": "ui:item-icon-metronome",
+      "itemId": "metronome",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/metronome.png",
+      "sha256": "69583284cdf3ff26669276e69c12672b0522f7662893ad1ddc5afaa849cccc40"
+    },
+    {
+      "id": "ui:item-icon-micle-berry",
+      "itemId": "micle-berry",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/micle-berry.png",
+      "sha256": "90f5b8c127ea65d9e6cb0243f82b465c2b2f446fcd508ac991ada5aa37cc6b6e"
+    },
+    {
+      "id": "ui:item-icon-mind-plate",
+      "itemId": "mind-plate",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/mind-plate.png",
+      "sha256": "218aa776f911a00b8cbec6d140ccc46a55689f34c333a13511ef2c6626adb171"
+    },
+    {
+      "id": "ui:item-icon-miracle-seed",
+      "itemId": "miracle-seed",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/miracle-seed.png",
+      "sha256": "2fa7c32270c089d858976f0f262b436d1feca44d6469dabdb4c8250444163cf1"
+    },
+    {
+      "id": "ui:item-icon-mirror-herb",
+      "itemId": "mirror-herb",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/mirror-herb.png",
+      "sha256": "791a9e14bf1c9d06c08c9b46a907f9c5ccc1d3d2deb5cd0f2812c2b6eed0c6ae"
+    },
+    {
+      "id": "ui:item-icon-misty-seed",
+      "itemId": "misty-seed",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/misty-seed.png",
+      "sha256": "8715de4dc748a2058f742594023c315d2c33c767b279a9d02746733f995ba5cb"
+    },
+    {
+      "id": "ui:item-icon-muscle-band",
+      "itemId": "muscle-band",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/muscle-band.png",
+      "sha256": "5dd40cc2c6129b84b7a882e1adff80b6cfea5f204e537dd4466baca9403683a3"
+    },
+    {
+      "id": "ui:item-icon-mystic-water",
+      "itemId": "mystic-water",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/mystic-water.png",
+      "sha256": "50db9161bf64687ab5998060c3b08f36300d1eef059e50b11cd36c4c3a58b789"
+    },
+    {
+      "id": "ui:item-icon-never-melt-ice",
+      "itemId": "never-melt-ice",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/never-melt-ice.png",
+      "sha256": "abf2fe57c80d03a417e42eb0bccd35cf5c34ae3246f84116873220150a4ec123"
+    },
+    {
+      "id": "ui:item-icon-normal-gem",
+      "itemId": "normal-gem",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/normal-gem.png",
+      "sha256": "772f03d8c9dee32fc2ca396b1a3b5a81b7e4cb7ff02c71bd7ffdb33c624238c9"
+    },
+    {
+      "id": "ui:item-icon-occa-berry",
+      "itemId": "occa-berry",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/occa-berry.png",
+      "sha256": "b4c94b94159227fed46ccad3c063f3a9b418f7ef9eab635ccd17197c1ca814fb"
+    },
+    {
+      "id": "ui:item-icon-oran-berry",
+      "itemId": "oran-berry",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/oran-berry.png",
+      "sha256": "4d4d31e7c29a4540d5f438b87bb1762bf3cd7b0920e523fc9020f6c0bace1c1a"
+    },
+    {
+      "id": "ui:item-icon-passho-berry",
+      "itemId": "passho-berry",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/passho-berry.png",
+      "sha256": "48786c103dcde11eee3b938c360259c687ab44b0d4ea3aae6fcc8099f1b05671"
+    },
+    {
+      "id": "ui:item-icon-payapa-berry",
+      "itemId": "payapa-berry",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/payapa-berry.png",
+      "sha256": "95bced7a647a219b7e6ba313a6fb83b0d911dd6428beca1b4f6403d3a3e7457b"
+    },
+    {
+      "id": "ui:item-icon-pecha-berry",
+      "itemId": "pecha-berry",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/pecha-berry.png",
+      "sha256": "9efb16dc703ef654ce0532329613d51150dcc3c9a77f0101f33d54b15a00028a"
+    },
+    {
+      "id": "ui:item-icon-persim-berry",
+      "itemId": "persim-berry",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/persim-berry.png",
+      "sha256": "e09597ca2770a12a55683e4e631361093491883a111363641a9b46f4b8929b2d"
+    },
+    {
+      "id": "ui:item-icon-petaya-berry",
+      "itemId": "petaya-berry",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/petaya-berry.png",
+      "sha256": "f955acdb9b3bdc652400d17d469c9e7fa5a766eabf8b680daef2e6b751e439e8"
+    },
+    {
+      "id": "ui:item-icon-pixie-plate",
+      "itemId": "pixie-plate",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/pixie-plate.png",
+      "sha256": "ba374c3451099fe36eff4be7225609841559137694d6d74469fa163be09385f7"
+    },
+    {
+      "id": "ui:item-icon-poison-barb",
+      "itemId": "poison-barb",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/poison-barb.png",
+      "sha256": "01abc73e0c0d9016339cddcdf780969339734a51508003f4c659c5a4e3b7fd46"
+    },
+    {
+      "id": "ui:item-icon-poison-memory",
+      "itemId": "poison-memory",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/poison-memory.png",
+      "sha256": "ec186a9a3068826b91319e1547bc518306ca7c8ddd7398dd535ffd567594a9f6"
+    },
+    {
+      "id": "ui:item-icon-power-anklet",
+      "itemId": "power-anklet",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/power-anklet.png",
+      "sha256": "872418b1ac10e0e582e6e9e968da6a0fd7fde4dd8d77680dd083864ad0944d11"
+    },
+    {
+      "id": "ui:item-icon-power-band",
+      "itemId": "power-band",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/power-band.png",
+      "sha256": "a5f57ef7466130fdbd124d5f4bcf702c903a015687eaf59eac3ae71d0bbf9c59"
+    },
+    {
+      "id": "ui:item-icon-power-belt",
+      "itemId": "power-belt",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/power-belt.png",
+      "sha256": "1c3dec1eca838f65e6b4261f736f1e8c7a1662e09bbc64457b9550b5fb3625eb"
+    },
+    {
+      "id": "ui:item-icon-power-bracer",
+      "itemId": "power-bracer",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/power-bracer.png",
+      "sha256": "a672ddf38ea6919f7b62dbb2b96b25237b483f8d323ad37619f090d56961d464"
+    },
+    {
+      "id": "ui:item-icon-power-herb",
+      "itemId": "power-herb",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/power-herb.png",
+      "sha256": "d5c44416ca08878d87c4da5f8781ad7b4e96ffeb577712da65ad3ba0e146db2c"
+    },
+    {
+      "id": "ui:item-icon-power-lens",
+      "itemId": "power-lens",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/power-lens.png",
+      "sha256": "f9357a3d02ffb923729ffc0fd386cd49468981881083dbb65fc3f2a8e2ccacbd"
+    },
+    {
+      "id": "ui:item-icon-power-weight",
+      "itemId": "power-weight",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/power-weight.png",
+      "sha256": "15c78a902a45031cbbf0130854048c1d4d590ba53be9930b0a346777c831d5ea"
+    },
+    {
+      "id": "ui:item-icon-protective-pads",
+      "itemId": "protective-pads",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/protective-pads.png",
+      "sha256": "b4c58e4cac84ac3b0eccc82de970af6eda72d440de1ef1eb5f6c60f636862d93"
+    },
+    {
+      "id": "ui:item-icon-psychic-memory",
+      "itemId": "psychic-memory",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/psychic-memory.png",
+      "sha256": "c88b9a9931ab15dfe631ca19d5f368461dc8fcddfeb48534f9e34662e221877e"
+    },
+    {
+      "id": "ui:item-icon-psychic-seed",
+      "itemId": "psychic-seed",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/psychic-seed.png",
+      "sha256": "977e0c3097df380336e4cad0fba34d9a01451d7d30d85ecdbab90f44070fa4d0"
+    },
+    {
+      "id": "ui:item-icon-punching-glove",
+      "itemId": "punching-glove",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/punching-glove.png",
+      "sha256": "2b8161db5e8a190f965b1e6b6c16456c8301a5b9a2c09bed3cea32636c3f7414"
+    },
+    {
+      "id": "ui:item-icon-quick-claw",
+      "itemId": "quick-claw",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/quick-claw.png",
+      "sha256": "7495a24979a42b3995d079b4e4931580000df56c9105a8380ca2b068b9d5192f"
+    },
+    {
+      "id": "ui:item-icon-quick-powder",
+      "itemId": "quick-powder",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/quick-powder.png",
+      "sha256": "41e1dcf2ee9044823054b4dc5bb3f75142fa988be974ec9e939667eb11a765e2"
+    },
+    {
+      "id": "ui:item-icon-rawst-berry",
+      "itemId": "rawst-berry",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/rawst-berry.png",
+      "sha256": "3c3976d2121647f4c1b19673de8424baa80f59f5d4ea91e447c14fef5da64066"
+    },
+    {
+      "id": "ui:item-icon-razor-claw",
+      "itemId": "razor-claw",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/razor-claw.png",
+      "sha256": "1f3cbde2d227a8d5afec45ec629352072f9c4938174b99a24dd01277ab582d7e"
+    },
+    {
+      "id": "ui:item-icon-razor-fang",
+      "itemId": "razor-fang",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/razor-fang.png",
+      "sha256": "a0bf2707c33ed5e936dabe1fad83fb9c08758de0e5f1385c65c0c005af7e5b14"
+    },
+    {
+      "id": "ui:item-icon-red-card",
+      "itemId": "red-card",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/red-card.png",
+      "sha256": "f4013628933157faa84754eb66d379c23223c2637ba0d8261d4d13b4fef58323"
+    },
+    {
+      "id": "ui:item-icon-rindo-berry",
+      "itemId": "rindo-berry",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/rindo-berry.png",
+      "sha256": "5b00f01a17471cc2f3587b476c9f76900d8049cf2542bcc9efb46431d6255d03"
+    },
+    {
+      "id": "ui:item-icon-ring-target",
+      "itemId": "ring-target",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/ring-target.png",
+      "sha256": "fafc4887a1a5219d31b7d41d30eb73d1f2338718bc0a126ed24cb92480e1156f"
+    },
+    {
+      "id": "ui:item-icon-rock-memory",
+      "itemId": "rock-memory",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/rock-memory.png",
+      "sha256": "81a3c1cfb00e9c25315fa8ae38c676f14318982f63843299395c7aa0c47e3c29"
+    },
+    {
+      "id": "ui:item-icon-rocky-helmet",
+      "itemId": "rocky-helmet",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/rocky-helmet.png",
+      "sha256": "6b1f4ed993bfa0d06e3c80b2c9732c621fc4ba69d166fd570e31783f059878e3"
+    },
+    {
+      "id": "ui:item-icon-room-service",
+      "itemId": "room-service",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/room-service.png",
+      "sha256": "77a7d53d9a2e07d71dae240969c75a5692f726d28ee5b8d6757e6bbae368fa5d"
+    },
+    {
+      "id": "ui:item-icon-roseli-berry",
+      "itemId": "roseli-berry",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/roseli-berry.png",
+      "sha256": "bc238c15f94a67d8895b1b941c22f43c1f78ec3922719c335db23585d5cf9bc4"
+    },
+    {
+      "id": "ui:item-icon-rowap-berry",
+      "itemId": "rowap-berry",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/rowap-berry.png",
+      "sha256": "d83aad9faba4bda0606ad905f2e8c8e353b10ed0b54d536dc21b61901dadacd3"
+    },
+    {
+      "id": "ui:item-icon-rusted-shield",
+      "itemId": "rusted-shield",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/rusted-shield.png",
+      "sha256": "c0f52f9e3dbfcaa334a1df3d95a9e95d5c0d45995496cd55f148bfd52bed469b"
+    },
+    {
+      "id": "ui:item-icon-rusted-sword",
+      "itemId": "rusted-sword",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/rusted-sword.png",
+      "sha256": "c259c9c4e3a6129610bb3ff8ccfbb85ea8676ea557546e6e99eb584276d39c3d"
+    },
+    {
+      "id": "ui:item-icon-safety-goggles",
+      "itemId": "safety-goggles",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/safety-goggles.png",
+      "sha256": "5e4813c700109f30e0dcab197f99c2b8bfd3e8787ae4e16f685f28bc4202e2c7"
+    },
+    {
+      "id": "ui:item-icon-salac-berry",
+      "itemId": "salac-berry",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/salac-berry.png",
+      "sha256": "822648e085456e3df9de8d342bb6969790ee7981492c4ffd0cbf68100f483a01"
+    },
+    {
+      "id": "ui:item-icon-scope-lens",
+      "itemId": "scope-lens",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/scope-lens.png",
+      "sha256": "3fe0e87fbb7f1ee70578e7159dbc9fc62d7b7d364f764a20d99a17c1c6746d61"
+    },
+    {
+      "id": "ui:item-icon-sharp-beak",
+      "itemId": "sharp-beak",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/sharp-beak.png",
+      "sha256": "92d7e794946fb27d1161a4a4c1aaa39fdacc2c45c6339007c197ead96d8b5806"
+    },
+    {
+      "id": "ui:item-icon-shed-shell",
+      "itemId": "shed-shell",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/shed-shell.png",
+      "sha256": "90368eeb8173b9c062fbb8c7b4384d7e7d2281696ee8097f3aa2db52b7c00cde"
+    },
+    {
+      "id": "ui:item-icon-shell-bell",
+      "itemId": "shell-bell",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/shell-bell.png",
+      "sha256": "82a838e863d883178d77fec09fa6825d4e4cf7144a40d931afb360e71bf76238"
+    },
+    {
+      "id": "ui:item-icon-shock-drive",
+      "itemId": "shock-drive",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/shock-drive.png",
+      "sha256": "c123213249286eff9c4f42839b2eeddb43c947a9305a6de943fa7e3de1b67ff4"
+    },
+    {
+      "id": "ui:item-icon-shuca-berry",
+      "itemId": "shuca-berry",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/shuca-berry.png",
+      "sha256": "6932f15326f90ea473005d18a7c13b4d50be5247455cf4daecdb7399c00499b8"
+    },
+    {
+      "id": "ui:item-icon-silk-scarf",
+      "itemId": "silk-scarf",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/silk-scarf.png",
+      "sha256": "54a6a86917ff7a5b7b309b47ffcd3355e8494404cd6a7ec30a1119c62c320000"
+    },
+    {
+      "id": "ui:item-icon-silver-powder",
+      "itemId": "silver-powder",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/silver-powder.png",
+      "sha256": "045bbc3e3c2b60cca3ba9e24d7dc43b5c7d72ac17e2b9765b87e5dc8fcbbd115"
+    },
+    {
+      "id": "ui:item-icon-sitrus-berry",
+      "itemId": "sitrus-berry",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/sitrus-berry.png",
+      "sha256": "934d9dcfdc189fd01987f1e0356e079cf32d4d3aafac89ca3e77158c8f44c10e"
+    },
+    {
+      "id": "ui:item-icon-sky-plate",
+      "itemId": "sky-plate",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/sky-plate.png",
+      "sha256": "328d47f7152dcbf7d67af248a15262162cec7b72f3ad9eb29aabe15b35390ea1"
+    },
+    {
+      "id": "ui:item-icon-smooth-rock",
+      "itemId": "smooth-rock",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/smooth-rock.png",
+      "sha256": "e529af092b7f2b6eb86f61eeee6bc5a37e790b69910940ef52eef3191a8115d1"
+    },
+    {
+      "id": "ui:item-icon-snowball",
+      "itemId": "snowball",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/snowball.png",
+      "sha256": "0c92aa97e1d6bafc0df326d274495dad8c10eae284f256ad5d652a3a1a2ce105"
+    },
+    {
+      "id": "ui:item-icon-soft-sand",
+      "itemId": "soft-sand",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/soft-sand.png",
+      "sha256": "add60c77b9475e06647c443a323c0260a8da406c1de46d01b92be6d70cd25508"
+    },
+    {
+      "id": "ui:item-icon-soul-dew",
+      "itemId": "soul-dew",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/soul-dew.png",
+      "sha256": "417cb68e3d96ec52e6742cb63a8dedf808454016dcc9e7c7648630deffabf0b8"
+    },
+    {
+      "id": "ui:item-icon-spell-tag",
+      "itemId": "spell-tag",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/spell-tag.png",
+      "sha256": "00febed5a51cffe753a83bb25d03a39585bc06a439ec0d9affcd14186bd33c78"
+    },
+    {
+      "id": "ui:item-icon-splash-plate",
+      "itemId": "splash-plate",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/splash-plate.png",
+      "sha256": "ad1599af4f245d8d10e9146919b3f9db6565f7c7b93ef9a940905d015b386cb1"
+    },
+    {
+      "id": "ui:item-icon-spooky-plate",
+      "itemId": "spooky-plate",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/spooky-plate.png",
+      "sha256": "12ad5b66b8943d359bda401f8cb04e65cbcaca6b9e1f7073810869e61b5230e3"
+    },
+    {
+      "id": "ui:item-icon-starf-berry",
+      "itemId": "starf-berry",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/starf-berry.png",
+      "sha256": "90af19d08bbedb5583b53976e5d2e1125d3dc3edc01a67e8963374c1e9add0a3"
+    },
+    {
+      "id": "ui:item-icon-steel-memory",
+      "itemId": "steel-memory",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/steel-memory.png",
+      "sha256": "e9b07b1f29da27a249ec690b0cc121c77ef2f8570e5b7e6afb17fbe534b437be"
+    },
+    {
+      "id": "ui:item-icon-old-stick",
+      "itemId": "old-stick",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-old-stick.png",
+      "sha256": "fe5bc53d06b6777dd620b772eaa825397abf18f65e796b10cf97bd5a96f1baed"
+    },
+    {
+      "id": "ui:item-icon-sticky-barb",
+      "itemId": "sticky-barb",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/sticky-barb.png",
+      "sha256": "8746e725f9731b5d8f06acb35eb589ca834c7d0dc216c66430b6011ed22527ae"
+    },
+    {
+      "id": "ui:item-icon-stone-plate",
+      "itemId": "stone-plate",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/stone-plate.png",
+      "sha256": "65cf9d01c4b23bce4b4f6c61fe2d54c05b95a6766850616b59548cc045b83c1b"
+    },
+    {
+      "id": "ui:item-icon-tanga-berry",
+      "itemId": "tanga-berry",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/tanga-berry.png",
+      "sha256": "b3791845d1536fdf02926b447727cfbedadeca89dbcee05af794c1774a801601"
+    },
+    {
+      "id": "ui:item-icon-terrain-extender",
+      "itemId": "terrain-extender",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/terrain-extender.png",
+      "sha256": "3efe5ebfc5083738357e364631c8ef8ffaed87ce39a7fbbd3390217f7499034b"
+    },
+    {
+      "id": "ui:item-icon-thick-club",
+      "itemId": "thick-club",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/thick-club.png",
+      "sha256": "3dd383bb7f5cef4ba687415ebca0f649d9e05d09c898e31deb2cafce8c2b9139"
+    },
+    {
+      "id": "ui:item-icon-throat-spray",
+      "itemId": "throat-spray",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/throat-spray.png",
+      "sha256": "f3c604541c3e140526ea89845ce60c019280e9b8de8333a698fe7068db3f9c40"
+    },
+    {
+      "id": "ui:item-icon-toxic-orb",
+      "itemId": "toxic-orb",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/toxic-orb.png",
+      "sha256": "a5f28fd5d39b328696648bab2f3d1c7d60bf219c985627cb81e8ac8b04963ebb"
+    },
+    {
+      "id": "ui:item-icon-toxic-plate",
+      "itemId": "toxic-plate",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/toxic-plate.png",
+      "sha256": "dc050b4180424047df0d11edaa58417d54a2b9475c754a8c935c192665d0a73e"
+    },
+    {
+      "id": "ui:item-icon-twisted-spoon",
+      "itemId": "twisted-spoon",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/twisted-spoon.png",
+      "sha256": "39c2ef9e5b055f44a43cd8fbbc4fe86658c65477c2c9b323f471b59def1930ea"
+    },
+    {
+      "id": "ui:item-icon-utility-umbrella",
+      "itemId": "utility-umbrella",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/utility-umbrella.png",
+      "sha256": "9bbd98d2d2b5fe40371cab85d1b1f6f7d234d031ad08b9dbf928376700d7c7bb"
+    },
+    {
+      "id": "ui:item-icon-wacan-berry",
+      "itemId": "wacan-berry",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/wacan-berry.png",
+      "sha256": "f31ca263b9ccc47d2a743878fc271fadedf36925b7e6bd26d54c29f42f821b19"
+    },
+    {
+      "id": "ui:item-icon-water-memory",
+      "itemId": "water-memory",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/water-memory.png",
+      "sha256": "ad86ddf476ae7e2908bf2ca32a38ec81ee20d3183e9a7f2a724a29fe86c468a4"
+    },
+    {
+      "id": "ui:item-icon-weakness-policy",
+      "itemId": "weakness-policy",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/weakness-policy.png",
+      "sha256": "40812e3783b8d51f32c84466dd3b42731ddef358b7259d106a25f2770cb0c8a7"
+    },
+    {
+      "id": "ui:item-icon-wellspring-mask",
+      "itemId": "wellspring-mask",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/wellspring-mask.png",
+      "sha256": "d25b64d3a51ec1aa60c352022fc8c755b3b22700254ec8f2172890ba0a546dfe"
+    },
+    {
+      "id": "ui:item-icon-white-herb",
+      "itemId": "white-herb",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/white-herb.png",
+      "sha256": "0c7b2787c9badff20c5daeaa5c17e26af1a15017b3cc8fcfc53a3879bf671d38"
+    },
+    {
+      "id": "ui:item-icon-wide-lens",
+      "itemId": "wide-lens",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/wide-lens.png",
+      "sha256": "9e6c6a270b00666a4a5d954d0e751d51eae9bb3da250bf277b071407217e71d4"
+    },
+    {
+      "id": "ui:item-icon-wiki-berry",
+      "itemId": "wiki-berry",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/wiki-berry.png",
+      "sha256": "2fc598515ff3d211c382516a071f27c951068ed552b37af0d3f3ec1f76efe3a3"
+    },
+    {
+      "id": "ui:item-icon-wise-glasses",
+      "itemId": "wise-glasses",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/wise-glasses.png",
+      "sha256": "dffccb7b6634ee002b20aecb441e3746160ea767adcce6caace565b68be1e211"
+    },
+    {
+      "id": "ui:item-icon-yache-berry",
+      "itemId": "yache-berry",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/yache-berry.png",
+      "sha256": "77e7e38bddcd0ad8368da55b9fc8ee40b3949e7ab53130cbd4b455ba5a272d62"
+    },
+    {
+      "id": "ui:item-icon-zap-plate",
+      "itemId": "zap-plate",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/zap-plate.png",
+      "sha256": "bccba97e45978335d14a67b8e58419df63581ddba77a58dd81ba6ce99cdf17ce"
+    },
+    {
+      "id": "ui:item-icon-zoom-lens",
+      "itemId": "zoom-lens",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/zoom-lens.png",
+      "sha256": "2009a2d4bf752a16595a010a6c8a5ac82933f936ec3c76e19236f1699e058da4"
+    },
+    {
+      "id": "ui:item-icon-antidote",
+      "itemId": "antidote",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/antidote.png",
+      "sha256": "efb20083fb01637ef6a1cb40f915f2b077a5f275ada59348f4cb81c56afc1581"
+    },
+    {
+      "id": "ui:item-icon-awakening",
+      "itemId": "awakening",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/awakening.png",
+      "sha256": "2d45dbca4dbfb4e54177eaeeb5d43a455dcae92b9f3aa4de03c8a698f2163f0b"
+    },
+    {
+      "id": "ui:item-icon-burn-heal",
+      "itemId": "burn-heal",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/burn-heal.png",
+      "sha256": "b9ceaa0f24332b138de4ccf9b632e7f70c12bbb2e7327f8e6b1da3dfef3fd2d2"
+    },
+    {
+      "id": "ui:item-icon-elixir",
+      "itemId": "elixir",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/elixir.png",
+      "sha256": "4724fa3a2fadaad57dafd4c466a576e359141f75b0242b61944c6e2369d8988e"
+    },
+    {
+      "id": "ui:item-icon-ether",
+      "itemId": "ether",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/ether.png",
+      "sha256": "43bce9d5150562a80bd5cbddb1e11135d70c1338f964f1cf5abef78a038e86de"
+    },
+    {
+      "id": "ui:item-icon-full-heal",
+      "itemId": "full-heal",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/full-heal.png",
+      "sha256": "fc471f27e944e7ce3dc5894981c09faccf9371940e6c2f1355a62a72b9a88466"
+    },
+    {
+      "id": "ui:item-icon-full-restore",
+      "itemId": "full-restore",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/full-restore.png",
+      "sha256": "a6928656a61f57a3619efe7dee701e6b37cbb6472ea234c0d82035e8620ca7b0"
+    },
+    {
+      "id": "ui:item-icon-hyper-potion",
+      "itemId": "hyper-potion",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/hyper-potion.png",
+      "sha256": "0aa7cad60ab3be1181b4a7dcb1b3718542676d281423370c557e78c4d88fe6b0"
+    },
+    {
+      "id": "ui:item-icon-ice-heal",
+      "itemId": "ice-heal",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/ice-heal.png",
+      "sha256": "215aab7f1f823e079e9e4a4f7870fe513a99caa82475d3b4724ce598ac8968df"
+    },
+    {
+      "id": "ui:item-icon-max-elixir",
+      "itemId": "max-elixir",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/max-elixir.png",
+      "sha256": "20edb1619c42fccd2882d67e7c192f45c9186daf72282c254a2bb1c2e4f5a190"
+    },
+    {
+      "id": "ui:item-icon-max-ether",
+      "itemId": "max-ether",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/max-ether.png",
+      "sha256": "b2b2f86e00b5e7b080e44305b9faf6ce9be242662046e689f128c2f0cec9e960"
+    },
+    {
+      "id": "ui:item-icon-max-potion",
+      "itemId": "max-potion",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/max-potion.png",
+      "sha256": "61f408dac10579ed9c02e5d353757d37ca029cb170a66247187ae8b7b7e522bb"
+    },
+    {
+      "id": "ui:item-icon-max-revive",
+      "itemId": "max-revive",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/max-revive.png",
+      "sha256": "a3e20e4d60a33084cfe80a6cdef7742630cc14b082ce46bce10cb52ec0ef0911"
+    },
+    {
+      "id": "ui:item-icon-paralyze-heal",
+      "itemId": "paralyze-heal",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/paralyze-heal.png",
+      "sha256": "fe3c35089c2be77bb364c9de2bdbdc8fa89d19a1ba2b3457186ea72c9fbc2c58"
+    },
+    {
+      "id": "ui:item-icon-potion",
+      "itemId": "potion",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/potion.png",
+      "sha256": "db5a0fa2343c5761599d9efd4514a30125164ced094b55f760a763ed0c9c64d5"
+    },
+    {
+      "id": "ui:item-icon-rare-candy",
+      "itemId": "rare-candy",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/rare-candy.png",
+      "sha256": "e68ad7f41cbd5e0e1ce20fb5be5068e2d976b1370f06b2cef1c5c614a19e79ab"
+    },
+    {
+      "id": "ui:item-icon-revive",
+      "itemId": "revive",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/revive.png",
+      "sha256": "8ed02f56fcd0a8d2525811fbc33d82aebbe7af902ec6752b4857de821505a224"
+    },
+    {
+      "id": "ui:item-icon-super-potion",
+      "itemId": "super-potion",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/super-potion.png",
+      "sha256": "81280672b68b5f8c0e4bf7b7d39567ce170d840296f7812935f740203da66fd5"
+    },
+    {
+      "id": "ui:item-icon-adamant-mint",
+      "itemId": "adamant-mint",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/adamant-mint.png",
+      "sha256": "a204e085941e9524f85311967ec14039004c8b4aef6caaebf6426f780f7e2e58"
+    },
+    {
+      "id": "ui:item-icon-bold-mint",
+      "itemId": "bold-mint",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/bold-mint.png",
+      "sha256": "003dceb6413a6e8d96a947dc6e4f08ae0140aaac7fa029420272f3635c2b8a8e"
+    },
+    {
+      "id": "ui:item-icon-brave-mint",
+      "itemId": "brave-mint",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/brave-mint.png",
+      "sha256": "a204e085941e9524f85311967ec14039004c8b4aef6caaebf6426f780f7e2e58"
+    },
+    {
+      "id": "ui:item-icon-calm-mint",
+      "itemId": "calm-mint",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/calm-mint.png",
+      "sha256": "34b60ef629fb12c0db8c2e79dce744e2170d97ed9d3c9dc27ca91a6ab53ccf20"
+    },
+    {
+      "id": "ui:item-icon-careful-mint",
+      "itemId": "careful-mint",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/careful-mint.png",
+      "sha256": "34b60ef629fb12c0db8c2e79dce744e2170d97ed9d3c9dc27ca91a6ab53ccf20"
+    },
+    {
+      "id": "ui:item-icon-gentle-mint",
+      "itemId": "gentle-mint",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/gentle-mint.png",
+      "sha256": "34b60ef629fb12c0db8c2e79dce744e2170d97ed9d3c9dc27ca91a6ab53ccf20"
+    },
+    {
+      "id": "ui:item-icon-hasty-mint",
+      "itemId": "hasty-mint",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/hasty-mint.png",
+      "sha256": "142f4ba75914474cb41a359994f0179681861372414c8a2cc4e1fe11bfacf823"
+    },
+    {
+      "id": "ui:item-icon-impish-mint",
+      "itemId": "impish-mint",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/impish-mint.png",
+      "sha256": "003dceb6413a6e8d96a947dc6e4f08ae0140aaac7fa029420272f3635c2b8a8e"
+    },
+    {
+      "id": "ui:item-icon-jolly-mint",
+      "itemId": "jolly-mint",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/jolly-mint.png",
+      "sha256": "142f4ba75914474cb41a359994f0179681861372414c8a2cc4e1fe11bfacf823"
+    },
+    {
+      "id": "ui:item-icon-lax-mint",
+      "itemId": "lax-mint",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/lax-mint.png",
+      "sha256": "003dceb6413a6e8d96a947dc6e4f08ae0140aaac7fa029420272f3635c2b8a8e"
+    },
+    {
+      "id": "ui:item-icon-lonely-mint",
+      "itemId": "lonely-mint",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/lonely-mint.png",
+      "sha256": "a204e085941e9524f85311967ec14039004c8b4aef6caaebf6426f780f7e2e58"
+    },
+    {
+      "id": "ui:item-icon-mild-mint",
+      "itemId": "mild-mint",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/mild-mint.png",
+      "sha256": "2844a8b23f89a8e97a8040e0c110bfd74c0c27c36417db619fb77f414f99944b"
+    },
+    {
+      "id": "ui:item-icon-modest-mint",
+      "itemId": "modest-mint",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/modest-mint.png",
+      "sha256": "2844a8b23f89a8e97a8040e0c110bfd74c0c27c36417db619fb77f414f99944b"
+    },
+    {
+      "id": "ui:item-icon-naive-mint",
+      "itemId": "naive-mint",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/naive-mint.png",
+      "sha256": "142f4ba75914474cb41a359994f0179681861372414c8a2cc4e1fe11bfacf823"
+    },
+    {
+      "id": "ui:item-icon-naughty-mint",
+      "itemId": "naughty-mint",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/naughty-mint.png",
+      "sha256": "a204e085941e9524f85311967ec14039004c8b4aef6caaebf6426f780f7e2e58"
+    },
+    {
+      "id": "ui:item-icon-quiet-mint",
+      "itemId": "quiet-mint",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/quiet-mint.png",
+      "sha256": "2844a8b23f89a8e97a8040e0c110bfd74c0c27c36417db619fb77f414f99944b"
+    },
+    {
+      "id": "ui:item-icon-rash-mint",
+      "itemId": "rash-mint",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/rash-mint.png",
+      "sha256": "2844a8b23f89a8e97a8040e0c110bfd74c0c27c36417db619fb77f414f99944b"
+    },
+    {
+      "id": "ui:item-icon-relaxed-mint",
+      "itemId": "relaxed-mint",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/relaxed-mint.png",
+      "sha256": "003dceb6413a6e8d96a947dc6e4f08ae0140aaac7fa029420272f3635c2b8a8e"
+    },
+    {
+      "id": "ui:item-icon-sassy-mint",
+      "itemId": "sassy-mint",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/sassy-mint.png",
+      "sha256": "34b60ef629fb12c0db8c2e79dce744e2170d97ed9d3c9dc27ca91a6ab53ccf20"
+    },
+    {
+      "id": "ui:item-icon-serious-mint",
+      "itemId": "serious-mint",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/serious-mint.png",
+      "sha256": "ed246df392284a012e56fc9a633c237a4e6ff1c1171bd18b38c65d88116317c1"
+    },
+    {
+      "id": "ui:item-icon-timid-mint",
+      "itemId": "timid-mint",
+      "kind": "pokeapi",
+      "file": "art/pokeapi/items/timid-mint.png",
+      "sha256": "142f4ba75914474cb41a359994f0179681861372414c8a2cc4e1fe11bfacf823"
+    },
+    {
+      "id": "ui:item-icon-tm-acid-spray",
+      "itemId": "tm-acid-spray",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-acid-spray.png",
+      "sha256": "7d6c34e86a99ef3719b19434e6770c77954a619cbc97c9353f904501b3abecb1"
+    },
+    {
+      "id": "ui:item-icon-tm-acrobatics",
+      "itemId": "tm-acrobatics",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-acrobatics.png",
+      "sha256": "f61027b13d7dc1c54fcfb3c3c33ad6834183aa7dd66659f2a76bc9e67473a4c0"
+    },
+    {
+      "id": "ui:item-icon-tm-aerial-ace",
+      "itemId": "tm-aerial-ace",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-aerial-ace.png",
+      "sha256": "b0b78b335dd65d845e616b47e0fac70ddeffccc46d61dd9a1c4fe79bab076a25"
+    },
+    {
+      "id": "ui:item-icon-tm-agility",
+      "itemId": "tm-agility",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-agility.png",
+      "sha256": "cae02e489eed18e6e52b8b76dc5a9d1328a3d6da6d47c47a6dadd41b39f21b3b"
+    },
+    {
+      "id": "ui:item-icon-tm-air-cutter",
+      "itemId": "tm-air-cutter",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-air-cutter.png",
+      "sha256": "40eb01369f08e64ae6b0c1740b6cad3b96601a778427aae0bb89efe6e9ba2fe7"
+    },
+    {
+      "id": "ui:item-icon-tm-air-slash",
+      "itemId": "tm-air-slash",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-air-slash.png",
+      "sha256": "0561f7c0d9dc0623930bb70f632906409e9a5837caa20f59f6799297c87f0c90"
+    },
+    {
+      "id": "ui:item-icon-tm-alluring-voice",
+      "itemId": "tm-alluring-voice",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-alluring-voice.png",
+      "sha256": "d1ed2d0b6609993c5af4b88c0e119fb7a7b504bd5af821491d67f911146fc7e5"
+    },
+    {
+      "id": "ui:item-icon-tm-ally-switch",
+      "itemId": "tm-ally-switch",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-ally-switch.png",
+      "sha256": "380fa9e5f6cc441ff768b17c04b8162dfae5b71ae0e1af18df4c3f21d6c175f3"
+    },
+    {
+      "id": "ui:item-icon-tm-amnesia",
+      "itemId": "tm-amnesia",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-amnesia.png",
+      "sha256": "9d9cc3956d69ce01f8576ac2a32071413df8e5840cbfdeb020bd7a352ded0947"
+    },
+    {
+      "id": "ui:item-icon-tm-assurance",
+      "itemId": "tm-assurance",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-assurance.png",
+      "sha256": "8d5b4bd0a7f980dd3d45fe24dece51d4c40b3e13cfc0e84f3584c47ad6ac34b6"
+    },
+    {
+      "id": "ui:item-icon-tm-attract",
+      "itemId": "tm-attract",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-attract.png",
+      "sha256": "ec8383bb95f3238b44d47bc794c9b3fe31a6fe23f36bc690aa94db5482e665e9"
+    },
+    {
+      "id": "ui:item-icon-tm-aura-sphere",
+      "itemId": "tm-aura-sphere",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-aura-sphere.png",
+      "sha256": "8447fb17919fc4ac8f511071d5295e8a8571cd3b6bc9454fa89f96a2e3f3d9fd"
+    },
+    {
+      "id": "ui:item-icon-tm-avalanche",
+      "itemId": "tm-avalanche",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-avalanche.png",
+      "sha256": "8326e99bbed4a26615be8d188a685fa99949bd19aab4160b3238d5d9c1b8c7c8"
+    },
+    {
+      "id": "ui:item-icon-tm-baton-pass",
+      "itemId": "tm-baton-pass",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-baton-pass.png",
+      "sha256": "90f8bba86bfaf2200b09a75f48d6a2b1d60d8b8bf1a81d2e2612d9f4bcd8af9e"
+    },
+    {
+      "id": "ui:item-icon-tm-beat-up",
+      "itemId": "tm-beat-up",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-beat-up.png",
+      "sha256": "de09256cbd2d151b74c7379f54139041f748c9e3c0d274f022d3b53ddfcad0dd"
+    },
+    {
+      "id": "ui:item-icon-tm-blast-burn",
+      "itemId": "tm-blast-burn",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-blast-burn.png",
+      "sha256": "33b854ab115ef802f21199454ad722bd7d2e04bc4f2e3a9afae56be7b980939d"
+    },
+    {
+      "id": "ui:item-icon-tm-blaze-kick",
+      "itemId": "tm-blaze-kick",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-blaze-kick.png",
+      "sha256": "387652db9c053b21d9d63669da3bf9a5f5f99f3022ca0005e0430ec1c0db3865"
+    },
+    {
+      "id": "ui:item-icon-tm-blizzard",
+      "itemId": "tm-blizzard",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-blizzard.png",
+      "sha256": "c9b73231cdb06b4aa4cc1aa2063c615e6770271ffca1116f82922eebf1d12d4a"
+    },
+    {
+      "id": "ui:item-icon-tm-body-press",
+      "itemId": "tm-body-press",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-body-press.png",
+      "sha256": "457b42b966b62797234e15f34ebd5f28bc9ee0ad6469d611c76c5623dc32fd0d"
+    },
+    {
+      "id": "ui:item-icon-tm-body-slam",
+      "itemId": "tm-body-slam",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-body-slam.png",
+      "sha256": "5ee7f630f50322b42961415b93e3e771ac1611844f9e3afeb6cc0b1f25b4a128"
+    },
+    {
+      "id": "ui:item-icon-tm-bounce",
+      "itemId": "tm-bounce",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-bounce.png",
+      "sha256": "b934dd0ae9e8326e11e9887ece49524882c0a11bb47cc84c571ada301a7bc161"
+    },
+    {
+      "id": "ui:item-icon-tm-brave-bird",
+      "itemId": "tm-brave-bird",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-brave-bird.png",
+      "sha256": "4051748b8f7794288b999c28a83ef05af1694f1d2373e21c8feb75c0773b0bcf"
+    },
+    {
+      "id": "ui:item-icon-tm-breaking-swipe",
+      "itemId": "tm-breaking-swipe",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-breaking-swipe.png",
+      "sha256": "ffa30aaed933087e47c7dafe4f9b41da5c3cc1e9d9b3ba517af954a86d2d2191"
+    },
+    {
+      "id": "ui:item-icon-tm-brick-break",
+      "itemId": "tm-brick-break",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-brick-break.png",
+      "sha256": "d25030f28885b87ab031288ab6b10bce74f48775e53fc111df57e08fe537a397"
+    },
+    {
+      "id": "ui:item-icon-tm-brine",
+      "itemId": "tm-brine",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-brine.png",
+      "sha256": "7a9c66364a53924ac4b16bbeae3f5ab92225b12d94614dddf170cb67f0289297"
+    },
+    {
+      "id": "ui:item-icon-tm-brutal-swing",
+      "itemId": "tm-brutal-swing",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-brutal-swing.png",
+      "sha256": "c3895795fa3f38613faa9024abf96a36b08d9a9a7bb8bb614542505498bfc2a8"
+    },
+    {
+      "id": "ui:item-icon-tm-bug-bite",
+      "itemId": "tm-bug-bite",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-bug-bite.png",
+      "sha256": "75934f795299d055176bbb85bdaccce93696b187fc54ac68ff763589147ced16"
+    },
+    {
+      "id": "ui:item-icon-tm-bug-buzz",
+      "itemId": "tm-bug-buzz",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-bug-buzz.png",
+      "sha256": "85e157f3166a086889cb281f3886c1f2e6a300350395cc7e94af2c631ca81ea8"
+    },
+    {
+      "id": "ui:item-icon-tm-bulk-up",
+      "itemId": "tm-bulk-up",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-bulk-up.png",
+      "sha256": "1e4ec59ddcf2db34a7237d1701c49c79b61ab24eb9fe54008ae2b5c3bf1e5106"
+    },
+    {
+      "id": "ui:item-icon-tm-bulldoze",
+      "itemId": "tm-bulldoze",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-bulldoze.png",
+      "sha256": "bc92d8060eb746f85c11f419793663325bdd625deefbd16b9f62bbe1096cd95c"
+    },
+    {
+      "id": "ui:item-icon-tm-bullet-seed",
+      "itemId": "tm-bullet-seed",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-bullet-seed.png",
+      "sha256": "1e9315c6804f87f142da01b7c403fc88aff923779fec4be37bc66141f26316d7"
+    },
+    {
+      "id": "ui:item-icon-tm-burning-jealousy",
+      "itemId": "tm-burning-jealousy",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-burning-jealousy.png",
+      "sha256": "50f05f57a811e91c49356a1bc59580f78439d3a41876f225d2dfb89bd641777e"
+    },
+    {
+      "id": "ui:item-icon-tm-calm-mind",
+      "itemId": "tm-calm-mind",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-calm-mind.png",
+      "sha256": "f1829b6f53fbbcbc8fca4a60f3b073be00c906f239b5c86cd470fdf73f0ac46f"
+    },
+    {
+      "id": "ui:item-icon-tm-charge",
+      "itemId": "tm-charge",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-charge.png",
+      "sha256": "71a89f395fb035586fc9b6b8599f4651bf1ea19a17352ba4b4b4752223db2cfa"
+    },
+    {
+      "id": "ui:item-icon-tm-charge-beam",
+      "itemId": "tm-charge-beam",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-charge-beam.png",
+      "sha256": "6b320bdbef734d494572c17df8840cee84942189cd940ba039e5bc4da460e819"
+    },
+    {
+      "id": "ui:item-icon-tm-charm",
+      "itemId": "tm-charm",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-charm.png",
+      "sha256": "360fc3e58360676d897adb409e81b093c7cad7c02d3f8d2785e909b9e0faf8d2"
+    },
+    {
+      "id": "ui:item-icon-tm-chilling-water",
+      "itemId": "tm-chilling-water",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-chilling-water.png",
+      "sha256": "a0cf5d892068bb97faf14a6d8618483a85dd444da36a3af0184d7990083a9586"
+    },
+    {
+      "id": "ui:item-icon-tm-close-combat",
+      "itemId": "tm-close-combat",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-close-combat.png",
+      "sha256": "cb7d4e7ac655b81fb92443bdc8433f078b11fc4c6afc261195dae0bc94458b6f"
+    },
+    {
+      "id": "ui:item-icon-tm-confide",
+      "itemId": "tm-confide",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-confide.png",
+      "sha256": "2c7bc8d8748463d3d1887aa4da5b8adc20c8e665bdecec1dab664dbec0f62b9b"
+    },
+    {
+      "id": "ui:item-icon-tm-confuse-ray",
+      "itemId": "tm-confuse-ray",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-confuse-ray.png",
+      "sha256": "c348974c882cd763ccd94f98a4680b1bab323e543aa0a815653ebe779f4cbd6a"
+    },
+    {
+      "id": "ui:item-icon-tm-cosmic-power",
+      "itemId": "tm-cosmic-power",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-cosmic-power.png",
+      "sha256": "192be02c0679f46f89c95b6705ec2113037f4deca31506b7fc4015307e8e02a7"
+    },
+    {
+      "id": "ui:item-icon-tm-cross-poison",
+      "itemId": "tm-cross-poison",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-cross-poison.png",
+      "sha256": "1e20896ad7b7bfb78f0ed7fd71a5bed0b814a96837d547d48f01b2853efbc782"
+    },
+    {
+      "id": "ui:item-icon-tm-crunch",
+      "itemId": "tm-crunch",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-crunch.png",
+      "sha256": "5b93523b0cde5c0e711b45c2fd89229b201a9ae858befa86ba98aa434007aad2"
+    },
+    {
+      "id": "ui:item-icon-tm-curse",
+      "itemId": "tm-curse",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-curse.png",
+      "sha256": "a2e78bcfd4cb7be58cdb81506eddd7ac45a7fead03bec8655a4832762c6ae6c6"
+    },
+    {
+      "id": "ui:item-icon-tm-dark-pulse",
+      "itemId": "tm-dark-pulse",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-dark-pulse.png",
+      "sha256": "5c07063ee0da8f4b93d25d122187d43b54c3617b357940fdccb576050d8deef0"
+    },
+    {
+      "id": "ui:item-icon-tm-darkest-lariat",
+      "itemId": "tm-darkest-lariat",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-darkest-lariat.png",
+      "sha256": "f79b7b8fa85a8bdd5796cf640f9ca3b72b9521ce51016685a3c180abc26fdf96"
+    },
+    {
+      "id": "ui:item-icon-tm-dazzling-gleam",
+      "itemId": "tm-dazzling-gleam",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-dazzling-gleam.png",
+      "sha256": "baa814df35083b3764adcedb75f75299ebb86e69f32f145629cf42058b718202"
+    },
+    {
+      "id": "ui:item-icon-tm-dig",
+      "itemId": "tm-dig",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-dig.png",
+      "sha256": "2845c7b379d1c0949d1cb65ca18d3c186c15037058152357b09a4daa463f004f"
+    },
+    {
+      "id": "ui:item-icon-tm-disarming-voice",
+      "itemId": "tm-disarming-voice",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-disarming-voice.png",
+      "sha256": "a1d2e256e41bd0040f44301cefe4a585d4dd1e1ccec4972f5767a65befc2c308"
+    },
+    {
+      "id": "ui:item-icon-tm-dive",
+      "itemId": "tm-dive",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-dive.png",
+      "sha256": "455c0bb0d5d92c7dfa356c7fc523773a6e6719c0801a9eb72447bb3cda0a30af"
+    },
+    {
+      "id": "ui:item-icon-tm-double-team",
+      "itemId": "tm-double-team",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-double-team.png",
+      "sha256": "93d249335222a7b5b4e920e9061024b30d5821cd76070514e8496b7afc419ae0"
+    },
+    {
+      "id": "ui:item-icon-tm-double-edge",
+      "itemId": "tm-double-edge",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-double-edge.png",
+      "sha256": "32f10c328ec08ce0fff34565cb3eb63e7aa72ca7ecc48a30b31fad912cf1e92c"
+    },
+    {
+      "id": "ui:item-icon-tm-draco-meteor",
+      "itemId": "tm-draco-meteor",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-draco-meteor.png",
+      "sha256": "3beb8baf54f0929a0671750f1a9eec80acd1fe1ad3d5afb700c16b56eb71a07d"
+    },
+    {
+      "id": "ui:item-icon-tm-dragon-claw",
+      "itemId": "tm-dragon-claw",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-dragon-claw.png",
+      "sha256": "7abb7afe9a90d8a4f257783ec70c1c6aa7026877008d9b450dbd442783db24a2"
+    },
+    {
+      "id": "ui:item-icon-tm-dragon-dance",
+      "itemId": "tm-dragon-dance",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-dragon-dance.png",
+      "sha256": "25da2151ddfc879568d440307eb9969472613578f16d34eb2b80e4868c308d45"
+    },
+    {
+      "id": "ui:item-icon-tm-dragon-pulse",
+      "itemId": "tm-dragon-pulse",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-dragon-pulse.png",
+      "sha256": "66f461d0b08a196b080bdf9f8a8dcb83929ec70e9a6b5e4e1b7be1d81c6466c0"
+    },
+    {
+      "id": "ui:item-icon-tm-dragon-tail",
+      "itemId": "tm-dragon-tail",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-dragon-tail.png",
+      "sha256": "1bc3b19b9c80daf20ab723ee6fde4e819927b731ca6852f457521b27b969afce"
+    },
+    {
+      "id": "ui:item-icon-tm-drain-punch",
+      "itemId": "tm-drain-punch",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-drain-punch.png",
+      "sha256": "95fe5c75cea65c2e03836ca75d5d70280670cebadb061c45be9f0748e11261b4"
+    },
+    {
+      "id": "ui:item-icon-tm-draining-kiss",
+      "itemId": "tm-draining-kiss",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-draining-kiss.png",
+      "sha256": "fa94a7bc99f2b6aacec4b0b92a282752b5373c45776ff4851c7e246b065b1b9f"
+    },
+    {
+      "id": "ui:item-icon-tm-dream-eater",
+      "itemId": "tm-dream-eater",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-dream-eater.png",
+      "sha256": "14e2b6829ca454d266c1991535d03087c63571f127cca33dbd5923e34cb33737"
+    },
+    {
+      "id": "ui:item-icon-tm-drill-run",
+      "itemId": "tm-drill-run",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-drill-run.png",
+      "sha256": "44a404934084612f3b749e0771ddc78cb738402d8d8653926074ee7d81484c28"
+    },
+    {
+      "id": "ui:item-icon-tm-dual-wingbeat",
+      "itemId": "tm-dual-wingbeat",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-dual-wingbeat.png",
+      "sha256": "45cc28ccb7665e118d5b747d9af82150d5b8d1bbee14b5ba3e769d47b4215f2d"
+    },
+    {
+      "id": "ui:item-icon-tm-earth-power",
+      "itemId": "tm-earth-power",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-earth-power.png",
+      "sha256": "1420c0af985561e5d53959d6598042da358bb5771161acb0cbcb3077df92ff6d"
+    },
+    {
+      "id": "ui:item-icon-tm-earthquake",
+      "itemId": "tm-earthquake",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-earthquake.png",
+      "sha256": "9034a43199f4cbd5eb3800d50faa339527384fca61f44dc49b16530299521f11"
+    },
+    {
+      "id": "ui:item-icon-tm-echoed-voice",
+      "itemId": "tm-echoed-voice",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-echoed-voice.png",
+      "sha256": "f633762dc0b3421a9e4b6c2cbb0fd15d1cf61226c0a1c1ab3d32f4a52e8ae8e4"
+    },
+    {
+      "id": "ui:item-icon-tm-eerie-impulse",
+      "itemId": "tm-eerie-impulse",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-eerie-impulse.png",
+      "sha256": "cd62410c9333185a0a0f0e046f722eb821b5c1497c63c88a78cf1e3d1b8b438d"
+    },
+    {
+      "id": "ui:item-icon-tm-electric-terrain",
+      "itemId": "tm-electric-terrain",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-electric-terrain.png",
+      "sha256": "dae227d8a3ee2a26ad4081d454ead0816846000240ae2d1d50f16ef8aaab6eb5"
+    },
+    {
+      "id": "ui:item-icon-tm-electro-ball",
+      "itemId": "tm-electro-ball",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-electro-ball.png",
+      "sha256": "b46cb8479f1645d1ab14f93b015cadb476db85c1606512f573db587118df3acd"
+    },
+    {
+      "id": "ui:item-icon-tm-electroweb",
+      "itemId": "tm-electroweb",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-electroweb.png",
+      "sha256": "7f2c3cfe8e1d626b2fd1b6efec9ed2a34add054aebb4fdaa9823de4393cfe385"
+    },
+    {
+      "id": "ui:item-icon-tm-encore",
+      "itemId": "tm-encore",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-encore.png",
+      "sha256": "f706bd3619e55d0342f626df0e885d944caca9b92419edd46ec8714370aa93f2"
+    },
+    {
+      "id": "ui:item-icon-tm-endeavor",
+      "itemId": "tm-endeavor",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-endeavor.png",
+      "sha256": "965d8aa735f9347c5a7def2f8385fff5eda484f839bb71e9854e9d7b3aa9a482"
+    },
+    {
+      "id": "ui:item-icon-tm-endure",
+      "itemId": "tm-endure",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-endure.png",
+      "sha256": "8d5c58d92345c4e8c075d86eb82434fc93b0cb2d6fb759d288157e27bb7a426a"
+    },
+    {
+      "id": "ui:item-icon-tm-energy-ball",
+      "itemId": "tm-energy-ball",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-energy-ball.png",
+      "sha256": "5b147a060d7d69e675411553e4fbe8db97abaac8b7036c9f0187b26d3f41b3ff"
+    },
+    {
+      "id": "ui:item-icon-tm-expanding-force",
+      "itemId": "tm-expanding-force",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-expanding-force.png",
+      "sha256": "9a676499fb9d8b676c22c1e08f1dbaff6fe0c129b5eee951c99e7bc05658e08a"
+    },
+    {
+      "id": "ui:item-icon-tm-facade",
+      "itemId": "tm-facade",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-facade.png",
+      "sha256": "d5330a0edd0c845e0b0226186e774d179bcdaf2014fe96a05cc88e02b39fe82c"
+    },
+    {
+      "id": "ui:item-icon-tm-fake-tears",
+      "itemId": "tm-fake-tears",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-fake-tears.png",
+      "sha256": "e9a4f597a36d34e5b7a999098478a07af1752c0dca19372728566eb9156e5af4"
+    },
+    {
+      "id": "ui:item-icon-tm-false-swipe",
+      "itemId": "tm-false-swipe",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-false-swipe.png",
+      "sha256": "32cd737791d111d9f46e14722fa2a8191ae212d36976dc499f18080b6159c7e1"
+    },
+    {
+      "id": "ui:item-icon-tm-feather-dance",
+      "itemId": "tm-feather-dance",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-feather-dance.png",
+      "sha256": "7d3dd89a4dbc84fd66db1fc763ca6b8c32bd30d18b0e6244f2970df44d05d49f"
+    },
+    {
+      "id": "ui:item-icon-tm-fire-blast",
+      "itemId": "tm-fire-blast",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-fire-blast.png",
+      "sha256": "ae65edf637bdbd30b690d183b313c54c3fb31750cff233d2856650dcec752e40"
+    },
+    {
+      "id": "ui:item-icon-tm-fire-fang",
+      "itemId": "tm-fire-fang",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-fire-fang.png",
+      "sha256": "248716f706560a8a1e4ab43c888d87d61d3c36d7f82038560a511a23fd2bfef8"
+    },
+    {
+      "id": "ui:item-icon-tm-fire-pledge",
+      "itemId": "tm-fire-pledge",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-fire-pledge.png",
+      "sha256": "3bf4ac94bbe9ef2885efcfdd1e24d5abaaed1a6c5ea7c29384ee8422f56e1aee"
+    },
+    {
+      "id": "ui:item-icon-tm-fire-punch",
+      "itemId": "tm-fire-punch",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-fire-punch.png",
+      "sha256": "dfc06f7545638f00e2dacada57aa67b09b9e2f1bc5c902f2ae80a4bb79b7f153"
+    },
+    {
+      "id": "ui:item-icon-tm-fire-spin",
+      "itemId": "tm-fire-spin",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-fire-spin.png",
+      "sha256": "853bf8c862038d5d9c67185dc5b3d732767b4a165fa98fa1f5bb328147f7f964"
+    },
+    {
+      "id": "ui:item-icon-tm-flame-charge",
+      "itemId": "tm-flame-charge",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-flame-charge.png",
+      "sha256": "484f6baef375f10f2942653c4442fb981d49a7d9a9ff7ec7f4a02c01183d9ff2"
+    },
+    {
+      "id": "ui:item-icon-tm-flamethrower",
+      "itemId": "tm-flamethrower",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-flamethrower.png",
+      "sha256": "aa8a8668f714664508e0b3c457f87916abd6546749f707735152f4b9502eaa2e"
+    },
+    {
+      "id": "ui:item-icon-tm-flare-blitz",
+      "itemId": "tm-flare-blitz",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-flare-blitz.png",
+      "sha256": "0d1e2ed8b5612ad05da6fb2dd46dce3315020c7e6d70095706a26be618b7ced9"
+    },
+    {
+      "id": "ui:item-icon-tm-flash-cannon",
+      "itemId": "tm-flash-cannon",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-flash-cannon.png",
+      "sha256": "1124009a9e832aed17be4fb8726f9bad39df70825d24c00600d746112155301d"
+    },
+    {
+      "id": "ui:item-icon-tm-fling",
+      "itemId": "tm-fling",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-fling.png",
+      "sha256": "5669c4d70edc31707cde11f18590fc9eb3eb8b70fa64e887a5f4d112fda1701d"
+    },
+    {
+      "id": "ui:item-icon-tm-flip-turn",
+      "itemId": "tm-flip-turn",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-flip-turn.png",
+      "sha256": "c4b4124aaf769f47924e9998ba8f491e670353dcf5459fa96859aeab9ae0e964"
+    },
+    {
+      "id": "ui:item-icon-tm-fly",
+      "itemId": "tm-fly",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-fly.png",
+      "sha256": "30f108fac3850bcf7ea06abb0946368b96da6b06096006c03e97aaed906330ec"
+    },
+    {
+      "id": "ui:item-icon-tm-focus-blast",
+      "itemId": "tm-focus-blast",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-focus-blast.png",
+      "sha256": "3d2803e176ba3b9363b793c9fea7a5c2ebcdee44668124fe7d007b214919e53c"
+    },
+    {
+      "id": "ui:item-icon-tm-focus-energy",
+      "itemId": "tm-focus-energy",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-focus-energy.png",
+      "sha256": "33655efa3cd3942aa1e0317064520e9150500f0928c47547136c18ec42334dc5"
+    },
+    {
+      "id": "ui:item-icon-tm-focus-punch",
+      "itemId": "tm-focus-punch",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-focus-punch.png",
+      "sha256": "1cd499a6bdf22cb151f18f962bff11b6e24c6aff211769a1fb9b0b1e728a422c"
+    },
+    {
+      "id": "ui:item-icon-tm-foul-play",
+      "itemId": "tm-foul-play",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-foul-play.png",
+      "sha256": "502f16fec699556465a10c722c7a995ab692edd7848430faa406e061ae90fe55"
+    },
+    {
+      "id": "ui:item-icon-tm-frenzy-plant",
+      "itemId": "tm-frenzy-plant",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-frenzy-plant.png",
+      "sha256": "03c2048ff605e37e389e42afad1563145bf7eb5d82c742c31a978f265e97f8b8"
+    },
+    {
+      "id": "ui:item-icon-tm-future-sight",
+      "itemId": "tm-future-sight",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-future-sight.png",
+      "sha256": "2df5298167c58da4a78fdfd669d1099e91467782a3757e16e91c28ca239acac3"
+    },
+    {
+      "id": "ui:item-icon-tm-giga-drain",
+      "itemId": "tm-giga-drain",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-giga-drain.png",
+      "sha256": "e28c7e3d016837d4196641e00a004ef7f1acaab2fb3fa25e2041d1bdcb6017fd"
+    },
+    {
+      "id": "ui:item-icon-tm-giga-impact",
+      "itemId": "tm-giga-impact",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-giga-impact.png",
+      "sha256": "7285823f4e1a72d221b11893f20e7a8b2d976c6e177128c000fd5755d320b88d"
+    },
+    {
+      "id": "ui:item-icon-tm-grass-knot",
+      "itemId": "tm-grass-knot",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-grass-knot.png",
+      "sha256": "ba23d140678351c6a514804ec5e6f78780044f08681c53c5a199a46b8b1ef277"
+    },
+    {
+      "id": "ui:item-icon-tm-grass-pledge",
+      "itemId": "tm-grass-pledge",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-grass-pledge.png",
+      "sha256": "b72b8ebe377d47f04cfa841a0661d1d5a852da0de797426d3a3acec96e0fea8a"
+    },
+    {
+      "id": "ui:item-icon-tm-grassy-glide",
+      "itemId": "tm-grassy-glide",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-grassy-glide.png",
+      "sha256": "427175d1597996b9b42fd1dc0d4f2d81b9a455436ec4901c8a2b3b78faac7300"
+    },
+    {
+      "id": "ui:item-icon-tm-grassy-terrain",
+      "itemId": "tm-grassy-terrain",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-grassy-terrain.png",
+      "sha256": "629d6697d4da807e8b9cba8de79fc55cb95051c6298a0bccd4e4b960688da63a"
+    },
+    {
+      "id": "ui:item-icon-tm-gravity",
+      "itemId": "tm-gravity",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-gravity.png",
+      "sha256": "ddc2f35a8b3feb017b48dec905e3c37726d822f256ca18fded282b81069dde29"
+    },
+    {
+      "id": "ui:item-icon-tm-guard-swap",
+      "itemId": "tm-guard-swap",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-guard-swap.png",
+      "sha256": "987c3c9a23986213710b0c06ec427e534152fa744bbfaf1a2c544d764c7957ca"
+    },
+    {
+      "id": "ui:item-icon-tm-gunk-shot",
+      "itemId": "tm-gunk-shot",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-gunk-shot.png",
+      "sha256": "5715b8924a2b24ef578f804b68ba6c630189d88415eb109dccb60c6bb10f8195"
+    },
+    {
+      "id": "ui:item-icon-tm-gyro-ball",
+      "itemId": "tm-gyro-ball",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-gyro-ball.png",
+      "sha256": "817bad9e9ca534a2f9b04ebfbcba86b12826bc06f6388331ae9af3329bd9a66b"
+    },
+    {
+      "id": "ui:item-icon-tm-hard-press",
+      "itemId": "tm-hard-press",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-hard-press.png",
+      "sha256": "97daf3585deb7ebc134a5d9607b77b3cd154c3c1a9ef8fd3bbe8ec879c3cdfe9"
+    },
+    {
+      "id": "ui:item-icon-tm-haze",
+      "itemId": "tm-haze",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-haze.png",
+      "sha256": "a3b3d140a600321cedb40e5bc3bdae9e16c8512b49086fd1c1b4d2b47f9068b8"
+    },
+    {
+      "id": "ui:item-icon-tm-heat-crash",
+      "itemId": "tm-heat-crash",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-heat-crash.png",
+      "sha256": "c5df56252e96f86038c2834eed41a0d65aa893d492d5abbd0b3358fbe6c41128"
+    },
+    {
+      "id": "ui:item-icon-tm-heat-wave",
+      "itemId": "tm-heat-wave",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-heat-wave.png",
+      "sha256": "3d8840aed1bff667ed57b889619cd974fa65aeedd4da4d11f1a59707e495644a"
+    },
+    {
+      "id": "ui:item-icon-tm-heavy-slam",
+      "itemId": "tm-heavy-slam",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-heavy-slam.png",
+      "sha256": "3376f236f28aa5b7ad6d00eda3625a7d92e968783480b1ee517bfc9dda9fff42"
+    },
+    {
+      "id": "ui:item-icon-tm-hex",
+      "itemId": "tm-hex",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-hex.png",
+      "sha256": "75476eca1ecebb0f22e268f052b9f8a33e249e307236db80f3330cee461c1633"
+    },
+    {
+      "id": "ui:item-icon-tm-high-horsepower",
+      "itemId": "tm-high-horsepower",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-high-horsepower.png",
+      "sha256": "8d80445acd5e735af89a905be474ccc2b0a2321323e01c224df6f1e4e1bed100"
+    },
+    {
+      "id": "ui:item-icon-tm-hurricane",
+      "itemId": "tm-hurricane",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-hurricane.png",
+      "sha256": "b8698b6d00f594a1acda6868d5b97685efc85261a68f00ab60aec7007f5925be"
+    },
+    {
+      "id": "ui:item-icon-tm-hydro-cannon",
+      "itemId": "tm-hydro-cannon",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-hydro-cannon.png",
+      "sha256": "6a65bf64247b7e74811f83fcb8dd03b7755608f761a347c6b26dee2569a3f0d4"
+    },
+    {
+      "id": "ui:item-icon-tm-hydro-pump",
+      "itemId": "tm-hydro-pump",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-hydro-pump.png",
+      "sha256": "6ea73b5b7b23f68f40f3831088fa1909bce51a27dff95d96b3a4bdd3b3938848"
+    },
+    {
+      "id": "ui:item-icon-tm-hyper-beam",
+      "itemId": "tm-hyper-beam",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-hyper-beam.png",
+      "sha256": "cbc451bb1877bd0ab91cf56b5703937ee901cec72ef18b00def35e96f29298bd"
+    },
+    {
+      "id": "ui:item-icon-tm-hyper-voice",
+      "itemId": "tm-hyper-voice",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-hyper-voice.png",
+      "sha256": "730b8a644ccd540ea1cf8ac9a361a45996da968a8066cf2503eae9b1e87a9e47"
+    },
+    {
+      "id": "ui:item-icon-tm-ice-beam",
+      "itemId": "tm-ice-beam",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-ice-beam.png",
+      "sha256": "0b2efc253644ad83e3f1503b101a5a2810021fdd5c167a45d697298c510b3d86"
+    },
+    {
+      "id": "ui:item-icon-tm-ice-fang",
+      "itemId": "tm-ice-fang",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-ice-fang.png",
+      "sha256": "8ed43a5834228c7ab0d406c9766cdd8d230436523419773c1d83814e7074e36d"
+    },
+    {
+      "id": "ui:item-icon-tm-ice-punch",
+      "itemId": "tm-ice-punch",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-ice-punch.png",
+      "sha256": "08067f9e162be8cffc9525f3ef31617a6b8be5c417342a5c48daf1932cd0cc43"
+    },
+    {
+      "id": "ui:item-icon-tm-ice-spinner",
+      "itemId": "tm-ice-spinner",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-ice-spinner.png",
+      "sha256": "c279d133cee0e9a63cf64a3863701408cf6c9ad58c767792fffcef33ec8f6a0a"
+    },
+    {
+      "id": "ui:item-icon-tm-icicle-spear",
+      "itemId": "tm-icicle-spear",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-icicle-spear.png",
+      "sha256": "af536cfa1794e95e082dae82e5c9ff4cfb5099bb53d6cc1a3d4aeb80fe09ce6e"
+    },
+    {
+      "id": "ui:item-icon-tm-icy-wind",
+      "itemId": "tm-icy-wind",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-icy-wind.png",
+      "sha256": "ab96d9a7c9b50e4d9e696bef9a4d7d87ab696e97c37cd2b4f6b63ed13d40a2cd"
+    },
+    {
+      "id": "ui:item-icon-tm-imprison",
+      "itemId": "tm-imprison",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-imprison.png",
+      "sha256": "6d465d3bedb5a381eb55b29ebf8ea33b0827ba3a8316867b7de760837fbc5042"
+    },
+    {
+      "id": "ui:item-icon-tm-infestation",
+      "itemId": "tm-infestation",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-infestation.png",
+      "sha256": "d1f2f66aea30069646d5b449273c64c8e44a94f196d32c111639d41d99e62770"
+    },
+    {
+      "id": "ui:item-icon-tm-iron-defense",
+      "itemId": "tm-iron-defense",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-iron-defense.png",
+      "sha256": "41df3b8c1e25cb1cf04c61df71af8e5ecab1764fe22f232de5653e3b5fc6b5b2"
+    },
+    {
+      "id": "ui:item-icon-tm-iron-head",
+      "itemId": "tm-iron-head",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-iron-head.png",
+      "sha256": "48254098d4a80f54c44e0f32f6920e936d30042738f402522f3f78ede76e21d8"
+    },
+    {
+      "id": "ui:item-icon-tm-iron-tail",
+      "itemId": "tm-iron-tail",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-iron-tail.png",
+      "sha256": "8eb5777bacf26a524b179e15b0e4c10c64c5ed8b1ce4705631a79b1bf3e3590e"
+    },
+    {
+      "id": "ui:item-icon-tm-knock-off",
+      "itemId": "tm-knock-off",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-knock-off.png",
+      "sha256": "8b37e1a0be4ccc8a44bedc7b947825fe8ed827343cbf3d8b34f1da467681f402"
+    },
+    {
+      "id": "ui:item-icon-tm-lash-out",
+      "itemId": "tm-lash-out",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-lash-out.png",
+      "sha256": "aa1b64a740e9ec9da2eb2d93a18d367a87a7ec71bc9503570b5c88abd8e1d857"
+    },
+    {
+      "id": "ui:item-icon-tm-leaf-blade",
+      "itemId": "tm-leaf-blade",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-leaf-blade.png",
+      "sha256": "d1852cf34d350366717816d551a95c2a79028b4058f1028e46ddd56fd3328e67"
+    },
+    {
+      "id": "ui:item-icon-tm-leaf-storm",
+      "itemId": "tm-leaf-storm",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-leaf-storm.png",
+      "sha256": "da9f4f060729372fb09774f7bd7d893bb08b768e8826e9519f0431f7208d6571"
+    },
+    {
+      "id": "ui:item-icon-tm-leech-life",
+      "itemId": "tm-leech-life",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-leech-life.png",
+      "sha256": "474fc51f57e1173fbe07d0d196426bf7d2118aaa247d77595aa202e047abfffa"
+    },
+    {
+      "id": "ui:item-icon-tm-light-screen",
+      "itemId": "tm-light-screen",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-light-screen.png",
+      "sha256": "26c40d45b4df479c81c68b25f31dc04514a7d452fd4a5178d4dba85d80ccd245"
+    },
+    {
+      "id": "ui:item-icon-tm-liquidation",
+      "itemId": "tm-liquidation",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-liquidation.png",
+      "sha256": "aa03946e48b1ce1a848f95395b419144508fa379ca09e20bf582f09b1d2d8131"
+    },
+    {
+      "id": "ui:item-icon-tm-low-kick",
+      "itemId": "tm-low-kick",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-low-kick.png",
+      "sha256": "10b6f5fafaaf4119275fd10f539861c9be7f813ad6b287d5d0ada063e4a51d82"
+    },
+    {
+      "id": "ui:item-icon-tm-low-sweep",
+      "itemId": "tm-low-sweep",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-low-sweep.png",
+      "sha256": "05ea5d5f4bcf116a0b1d90202ad08d6fcc1c2f9731788d59e2626e531eb4d75c"
+    },
+    {
+      "id": "ui:item-icon-tm-lunge",
+      "itemId": "tm-lunge",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-lunge.png",
+      "sha256": "9a6b6284c9140dfed4b20497a462d4f0763630c743e48f9e582f2216c9789f74"
+    },
+    {
+      "id": "ui:item-icon-tm-magic-room",
+      "itemId": "tm-magic-room",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-magic-room.png",
+      "sha256": "0a0ab8ce6c4bcc9694d47f557309c0700a1d29d7c5d0d6562a86399e2acad08b"
+    },
+    {
+      "id": "ui:item-icon-tm-magical-leaf",
+      "itemId": "tm-magical-leaf",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-magical-leaf.png",
+      "sha256": "bb152abe0cdf4de7c1e613a119d2e7836a230191d1c00d748e27e8435f762288"
+    },
+    {
+      "id": "ui:item-icon-tm-mega-kick",
+      "itemId": "tm-mega-kick",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-mega-kick.png",
+      "sha256": "d453c9480864a853169a93251c91ca488d306cc4f3de001d7be888a245300098"
+    },
+    {
+      "id": "ui:item-icon-tm-mega-punch",
+      "itemId": "tm-mega-punch",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-mega-punch.png",
+      "sha256": "251a39542903bbb7450a229e4cfbeebcd120f6bed29c6db4c790a214878229e7"
+    },
+    {
+      "id": "ui:item-icon-tm-megahorn",
+      "itemId": "tm-megahorn",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-megahorn.png",
+      "sha256": "59854211c037ced1976bfcb9ca1017f6267e578a510c0e761d4feeebed2c6fe1"
+    },
+    {
+      "id": "ui:item-icon-tm-metal-claw",
+      "itemId": "tm-metal-claw",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-metal-claw.png",
+      "sha256": "900dbe655e3b9724287ec04ed1e25a5e2397dbf1b3fced60ffa7d313ab9ed9a3"
+    },
+    {
+      "id": "ui:item-icon-tm-metal-sound",
+      "itemId": "tm-metal-sound",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-metal-sound.png",
+      "sha256": "e9195aa0130ec8be70d2f8820be0181040940b90cb90316613fa90c08c128d59"
+    },
+    {
+      "id": "ui:item-icon-tm-meteor-beam",
+      "itemId": "tm-meteor-beam",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-meteor-beam.png",
+      "sha256": "ea89e94531d2bbbd0ae23fa13ee65a04279a7d854202876ecd61ba4e720def2d"
+    },
+    {
+      "id": "ui:item-icon-tm-metronome",
+      "itemId": "tm-metronome",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-metronome.png",
+      "sha256": "f706bd3619e55d0342f626df0e885d944caca9b92419edd46ec8714370aa93f2"
+    },
+    {
+      "id": "ui:item-icon-tm-misty-explosion",
+      "itemId": "tm-misty-explosion",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-misty-explosion.png",
+      "sha256": "67068a6da6bce242f88623788e100324f2eea8b476ce74ec5b09f61da655e89b"
+    },
+    {
+      "id": "ui:item-icon-tm-misty-terrain",
+      "itemId": "tm-misty-terrain",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-misty-terrain.png",
+      "sha256": "0de4b963061c9da87a8af20fede88b808499b6964926701e860871b96c35c4f6"
+    },
+    {
+      "id": "ui:item-icon-tm-mud-shot",
+      "itemId": "tm-mud-shot",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-mud-shot.png",
+      "sha256": "8f05613f093da4ce0fb275ac7b32acc8f053ffa94f39aacd8c13caac46f385a8"
+    },
+    {
+      "id": "ui:item-icon-tm-mud-slap",
+      "itemId": "tm-mud-slap",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-mud-slap.png",
+      "sha256": "50143abd4159babf890b8247bf92882164c57e402bb4aad4d78a0d8f3cfce0a4"
+    },
+    {
+      "id": "ui:item-icon-tm-muddy-water",
+      "itemId": "tm-muddy-water",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-muddy-water.png",
+      "sha256": "53c1fc22518b63f657dc868b911f151216ecb456413127e51fa5b1d8f6c98d84"
+    },
+    {
+      "id": "ui:item-icon-tm-mystical-fire",
+      "itemId": "tm-mystical-fire",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-mystical-fire.png",
+      "sha256": "b8f9c6dc6507491cb146662cef808a893179c31e392cbb6388f8afc172b45d3d"
+    },
+    {
+      "id": "ui:item-icon-tm-nasty-plot",
+      "itemId": "tm-nasty-plot",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-nasty-plot.png",
+      "sha256": "e44bd51355de572713ff260a628ba57529a278d3ce13573c5a479b71823d139f"
+    },
+    {
+      "id": "ui:item-icon-tm-nature-power",
+      "itemId": "tm-nature-power",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-nature-power.png",
+      "sha256": "b246323be5d2335e5831cf580e26a00927e6b8e6a23d67f711e21a7688a7dfe6"
+    },
+    {
+      "id": "ui:item-icon-tm-night-shade",
+      "itemId": "tm-night-shade",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-night-shade.png",
+      "sha256": "e917d8bf01c5bf1d08955e80f2d2237764997bf2bd0df2e1741f23b1d9101d15"
+    },
+    {
+      "id": "ui:item-icon-tm-outrage",
+      "itemId": "tm-outrage",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-outrage.png",
+      "sha256": "d44c03b44f8896d15a056993d19763fca893cd641f43ac2d1e3658e88ea33f54"
+    },
+    {
+      "id": "ui:item-icon-tm-overheat",
+      "itemId": "tm-overheat",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-overheat.png",
+      "sha256": "3e6f245cdb7ab6a51de882a969522b5fc824dda8d5e05c5d58f647059eb619b4"
+    },
+    {
+      "id": "ui:item-icon-tm-pain-split",
+      "itemId": "tm-pain-split",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-pain-split.png",
+      "sha256": "ae11f57bcc43608a2a5908ebc2ebb5ca3ab4dc8644efc85b501df27bc19e5484"
+    },
+    {
+      "id": "ui:item-icon-tm-pay-day",
+      "itemId": "tm-pay-day",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-pay-day.png",
+      "sha256": "bbb0cb10090cbd5bf17ca7696f511b9a1f805cd504032a60ea3f19d1ba580311"
+    },
+    {
+      "id": "ui:item-icon-tm-payback",
+      "itemId": "tm-payback",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-payback.png",
+      "sha256": "088de7d0a62e866347f77787b12bd248d6745b3515c777f07453750bd90a3df4"
+    },
+    {
+      "id": "ui:item-icon-tm-petal-blizzard",
+      "itemId": "tm-petal-blizzard",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-petal-blizzard.png",
+      "sha256": "70543cb27b626e2ba47d90f9c41752b7c7c207e7c0856c4f5cd34f0526813ad5"
+    },
+    {
+      "id": "ui:item-icon-tm-phantom-force",
+      "itemId": "tm-phantom-force",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-phantom-force.png",
+      "sha256": "6916f94d840f6adfd949b8d69be4f1ec19784381448a36b736e9d0014abfc4e8"
+    },
+    {
+      "id": "ui:item-icon-tm-pin-missile",
+      "itemId": "tm-pin-missile",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-pin-missile.png",
+      "sha256": "cbd2b0810683b2980a00bc330cc681e9505e6575549c2bc2baa9da6e86562552"
+    },
+    {
+      "id": "ui:item-icon-tm-play-rough",
+      "itemId": "tm-play-rough",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-play-rough.png",
+      "sha256": "1c48dd54cb55796923e443549a0a7d8ff2f771eef261105198dff913a1770d79"
+    },
+    {
+      "id": "ui:item-icon-tm-poison-jab",
+      "itemId": "tm-poison-jab",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-poison-jab.png",
+      "sha256": "c03ef2d2f33136719f701484ef0bd70d617b496f073e174d988070e1757f1858"
+    },
+    {
+      "id": "ui:item-icon-tm-poison-tail",
+      "itemId": "tm-poison-tail",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-poison-tail.png",
+      "sha256": "e1f971c4b3df6c33e898bc22e1d93775cfe9afa2a9b3174f54bacd09c091e0f2"
+    },
+    {
+      "id": "ui:item-icon-tm-pollen-puff",
+      "itemId": "tm-pollen-puff",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-pollen-puff.png",
+      "sha256": "076e48eea644cf14240d691eece313e58b48674bedb86eb0e11115a84ba2a7b1"
+    },
+    {
+      "id": "ui:item-icon-tm-poltergeist",
+      "itemId": "tm-poltergeist",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-poltergeist.png",
+      "sha256": "74472bc0c4757750f617a1ebc6418175bb56ce2d469d29481ef93bbacfbb622d"
+    },
+    {
+      "id": "ui:item-icon-tm-pounce",
+      "itemId": "tm-pounce",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-pounce.png",
+      "sha256": "9c1deb3adb70a850a6a2d92ee7e5f5b705137deff1ac9ac7fa9ac754bfb244d2"
+    },
+    {
+      "id": "ui:item-icon-tm-power-gem",
+      "itemId": "tm-power-gem",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-power-gem.png",
+      "sha256": "759615ad762b3e9ea9bdac1c0480cdc1cfe704d45f0f2c9bcd3d4c946d20e84c"
+    },
+    {
+      "id": "ui:item-icon-tm-power-swap",
+      "itemId": "tm-power-swap",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-power-swap.png",
+      "sha256": "317443193d7baecc19daf679e531a7703e8e66230ea02aa25fd779076c7c8b00"
+    },
+    {
+      "id": "ui:item-icon-tm-power-whip",
+      "itemId": "tm-power-whip",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-power-whip.png",
+      "sha256": "da9f4f060729372fb09774f7bd7d893bb08b768e8826e9519f0431f7208d6571"
+    },
+    {
+      "id": "ui:item-icon-tm-protect",
+      "itemId": "tm-protect",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-protect.png",
+      "sha256": "c549070d4caab888539f3ac36ed26d9f458d206516fcf9672a9e4c22d943125b"
+    },
+    {
+      "id": "ui:item-icon-tm-psybeam",
+      "itemId": "tm-psybeam",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-psybeam.png",
+      "sha256": "cc0e6ab7a13ec53feacab9a7d53df247e10967bd004ad249798bdb763171bbbf"
+    },
+    {
+      "id": "ui:item-icon-tm-psych-up",
+      "itemId": "tm-psych-up",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-psych-up.png",
+      "sha256": "0c471aada32e7b8fe66dc1944067dd2a5b3fa42072eb697b98ca9c551872630e"
+    },
+    {
+      "id": "ui:item-icon-tm-psychic",
+      "itemId": "tm-psychic",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-psychic.png",
+      "sha256": "987c3c9a23986213710b0c06ec427e534152fa744bbfaf1a2c544d764c7957ca"
+    },
+    {
+      "id": "ui:item-icon-tm-psychic-fangs",
+      "itemId": "tm-psychic-fangs",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-psychic-fangs.png",
+      "sha256": "bb9864896a0509bcbfa4cb87a3b7971f5015f26534f4ea23b930decacfd6fd90"
+    },
+    {
+      "id": "ui:item-icon-tm-psychic-noise",
+      "itemId": "tm-psychic-noise",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-psychic-noise.png",
+      "sha256": "6d465d3bedb5a381eb55b29ebf8ea33b0827ba3a8316867b7de760837fbc5042"
+    },
+    {
+      "id": "ui:item-icon-tm-psychic-terrain",
+      "itemId": "tm-psychic-terrain",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-psychic-terrain.png",
+      "sha256": "9a278d9226ed354cf61891ac9d5afa6057c6598f85a6ad22f0bb459a6eefb47f"
+    },
+    {
+      "id": "ui:item-icon-tm-psycho-cut",
+      "itemId": "tm-psycho-cut",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-psycho-cut.png",
+      "sha256": "f850acbd9e717d78e90e180b813acc077b37e2d887f7b374e3276af901921ed6"
+    },
+    {
+      "id": "ui:item-icon-tm-psyshock",
+      "itemId": "tm-psyshock",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-psyshock.png",
+      "sha256": "c262fe142c2aae113aa5d1775e02d565c2ee6e115764b82233f3ba082011f2b3"
+    },
+    {
+      "id": "ui:item-icon-tm-rain-dance",
+      "itemId": "tm-rain-dance",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-rain-dance.png",
+      "sha256": "2648bc60d6d7f0335cab59f8f83b1447e00ff205d9a63f3d39a49fda0a7040c7"
+    },
+    {
+      "id": "ui:item-icon-tm-razor-shell",
+      "itemId": "tm-razor-shell",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-razor-shell.png",
+      "sha256": "582cb2639738ea0cf2414bd1885b872f3e3b133f94433f1e493ea93fee06fe4c"
+    },
+    {
+      "id": "ui:item-icon-tm-reflect",
+      "itemId": "tm-reflect",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-reflect.png",
+      "sha256": "1de14c04f851e8988d91015d7cd1bb2d5bcd2d0757d084cad1966338ec74b8d5"
+    },
+    {
+      "id": "ui:item-icon-tm-rest",
+      "itemId": "tm-rest",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-rest.png",
+      "sha256": "1fe26e0c294b2fe457b97b585363f76e10d8a4926456c888879b9108a639dbae"
+    },
+    {
+      "id": "ui:item-icon-tm-retaliate",
+      "itemId": "tm-retaliate",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-retaliate.png",
+      "sha256": "f0de715f8bfc6ff57d3314169ab3c79482af5a71fc412fde6bda641fb9c2de0a"
+    },
+    {
+      "id": "ui:item-icon-tm-revenge",
+      "itemId": "tm-revenge",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-revenge.png",
+      "sha256": "744f3db7036f3a2bb6ad711df5fcc23098c1b9fa05aa02f725c8a6a2481a45fa"
+    },
+    {
+      "id": "ui:item-icon-tm-reversal",
+      "itemId": "tm-reversal",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-reversal.png",
+      "sha256": "47e2ba63f91b386179163a9d697fd733a24623c730be8af89467f98ec836d8b1"
+    },
+    {
+      "id": "ui:item-icon-tm-roar",
+      "itemId": "tm-roar",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-roar.png",
+      "sha256": "18ae1529c8887fe5404ed19ef7e7b148357e491e163b52f3cf3682451f03812d"
+    },
+    {
+      "id": "ui:item-icon-tm-rock-blast",
+      "itemId": "tm-rock-blast",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-rock-blast.png",
+      "sha256": "4e0c1bbc18a705394e322726d6c14c059bc4dfdefdc638312e77e1e9cfd30168"
+    },
+    {
+      "id": "ui:item-icon-tm-rock-slide",
+      "itemId": "tm-rock-slide",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-rock-slide.png",
+      "sha256": "9bd17107193813febad41f171eefaf78584f6b56159bb30dd20102d4b47485fb"
+    },
+    {
+      "id": "ui:item-icon-tm-rock-tomb",
+      "itemId": "tm-rock-tomb",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-rock-tomb.png",
+      "sha256": "8cc97da309ce001aeea03cae410faee6f2b7ef9387a1472260e3cb7dca1bf3cc"
+    },
+    {
+      "id": "ui:item-icon-tm-roost",
+      "itemId": "tm-roost",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-roost.png",
+      "sha256": "959a9b8bc122bcfe41b8ccca300fd72d638773d14b67df5987dec23626baea72"
+    },
+    {
+      "id": "ui:item-icon-tm-round",
+      "itemId": "tm-round",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-round.png",
+      "sha256": "bd32f9244b38dced20af638239bde3aca0c8cc383ac065f5de7719cc9ba54558"
+    },
+    {
+      "id": "ui:item-icon-tm-safeguard",
+      "itemId": "tm-safeguard",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-safeguard.png",
+      "sha256": "cc7a1ec0436c883f2e4c225956721ac9dd79b1528de655fd5000ce1735e95d87"
+    },
+    {
+      "id": "ui:item-icon-tm-sand-tomb",
+      "itemId": "tm-sand-tomb",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-sand-tomb.png",
+      "sha256": "c0ef6d38796001d628b1b4b5930d5893e256feca07a96436ec333960566c2f87"
+    },
+    {
+      "id": "ui:item-icon-tm-sandstorm",
+      "itemId": "tm-sandstorm",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-sandstorm.png",
+      "sha256": "e0becff2a083c74ce7c6e48d32f77a0e3a85b8c86a0557c75519565456c641d5"
+    },
+    {
+      "id": "ui:item-icon-tm-scald",
+      "itemId": "tm-scald",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-scald.png",
+      "sha256": "667fba108f8cffe8f73169611d832a2bfe99e5e48f2335b9b1e003efae1fcaa7"
+    },
+    {
+      "id": "ui:item-icon-tm-scale-shot",
+      "itemId": "tm-scale-shot",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-scale-shot.png",
+      "sha256": "45e1fda6af4a818505be63888adb1264adfef468ef7d7cb92ea00692e19526ab"
+    },
+    {
+      "id": "ui:item-icon-tm-scary-face",
+      "itemId": "tm-scary-face",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-scary-face.png",
+      "sha256": "dfef750e97900568ad1b838f8793abf1003c0dd77a55642df0c806db57af4e1b"
+    },
+    {
+      "id": "ui:item-icon-tm-scorching-sands",
+      "itemId": "tm-scorching-sands",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-scorching-sands.png",
+      "sha256": "f9f816f941c2eba914747b22c70dea56d50a20a0fb2be638425d25b3002067d0"
+    },
+    {
+      "id": "ui:item-icon-tm-screech",
+      "itemId": "tm-screech",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-screech.png",
+      "sha256": "c2a3f4325fb01e1900e1c830f4e32711c736a6ffbb2183ff9e5a9c33cf448895"
+    },
+    {
+      "id": "ui:item-icon-tm-seed-bomb",
+      "itemId": "tm-seed-bomb",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-seed-bomb.png",
+      "sha256": "544b90c9d0b6e56abbba2b63fad6c4059336101bd2d776a6e84d476487c941ba"
+    },
+    {
+      "id": "ui:item-icon-tm-self-destruct",
+      "itemId": "tm-self-destruct",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-self-destruct.png",
+      "sha256": "c1e01ce9ed34b109d5ce2023290cf061c2e781cc25fa638eb024c268c6da8c18"
+    },
+    {
+      "id": "ui:item-icon-tm-shadow-ball",
+      "itemId": "tm-shadow-ball",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-shadow-ball.png",
+      "sha256": "e2aa8fd4f8efded09dd50a1d84aa67b8e5a042caff13d6f52a45c4fc14dc4e50"
+    },
+    {
+      "id": "ui:item-icon-tm-shadow-claw",
+      "itemId": "tm-shadow-claw",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-shadow-claw.png",
+      "sha256": "8616540f2a4f3b33570e7ba7dadfecb32a9b48f0411b879b564476e01e4be989"
+    },
+    {
+      "id": "ui:item-icon-tm-skill-swap",
+      "itemId": "tm-skill-swap",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-skill-swap.png",
+      "sha256": "9b964378e25028bba7f02ac67fa521ccab108b3a20cb132aa08f7133b8a3a1b4"
+    },
+    {
+      "id": "ui:item-icon-tm-skitter-smack",
+      "itemId": "tm-skitter-smack",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-skitter-smack.png",
+      "sha256": "041471a2b2d266f08b77d4f753583dee18ae42ce8c782df6bf6ed05d967e1a3a"
+    },
+    {
+      "id": "ui:item-icon-tm-sleep-talk",
+      "itemId": "tm-sleep-talk",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-sleep-talk.png",
+      "sha256": "c4e2364bd7ce60f3c765bda2b0b0f3a2eec956b8a186371f1ffa258be224dd4a"
+    },
+    {
+      "id": "ui:item-icon-tm-sludge-bomb",
+      "itemId": "tm-sludge-bomb",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-sludge-bomb.png",
+      "sha256": "1cfc7d0d2aafe5a3875762d7d2c0f569728f27a75c9d4900528678a6ffab1ee8"
+    },
+    {
+      "id": "ui:item-icon-tm-sludge-wave",
+      "itemId": "tm-sludge-wave",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-sludge-wave.png",
+      "sha256": "7948e4822813e4d5b42875577af25e1595fdeb30011b408c150e8f0b1ecb3f4a"
+    },
+    {
+      "id": "ui:item-icon-tm-smack-down",
+      "itemId": "tm-smack-down",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-smack-down.png",
+      "sha256": "3c7b4cf2890d5d0ee438bcf0a23c52ec96890cc01c611b778841cf0daac75615"
+    },
+    {
+      "id": "ui:item-icon-tm-smart-strike",
+      "itemId": "tm-smart-strike",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-smart-strike.png",
+      "sha256": "914ba75003b0a5d31da7fdbf6ddff879afdc17ead786a7e62b62b1eaa801a62c"
+    },
+    {
+      "id": "ui:item-icon-tm-snarl",
+      "itemId": "tm-snarl",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-snarl.png",
+      "sha256": "3206cb47bbb073a364ed3efb43607edd22524ed78ec65da3bdfaa12aba903207"
+    },
+    {
+      "id": "ui:item-icon-tm-snore",
+      "itemId": "tm-snore",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-snore.png",
+      "sha256": "7fa586621608c2ccad3d2be65e8388ef2c688845cfdc99ae4a782f7496d2d719"
+    },
+    {
+      "id": "ui:item-icon-tm-snowscape",
+      "itemId": "tm-snowscape",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-snowscape.png",
+      "sha256": "0419d64d72400e2ce2c14a6bc0d5bc41bf2f46f8bbb8df26b8812c5382b82125"
+    },
+    {
+      "id": "ui:item-icon-tm-solar-beam",
+      "itemId": "tm-solar-beam",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-solar-beam.png",
+      "sha256": "b3dca7de243be1eb2db92eb679694fc02178cf46ebc96cb5c3c7173cfd0e2c64"
+    },
+    {
+      "id": "ui:item-icon-tm-solar-blade",
+      "itemId": "tm-solar-blade",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-solar-blade.png",
+      "sha256": "7abe7c1e35cbd740d27a7f0c556e1810137e3e1b9abc339b671b308dfec364e9"
+    },
+    {
+      "id": "ui:item-icon-tm-speed-swap",
+      "itemId": "tm-speed-swap",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-speed-swap.png",
+      "sha256": "527c885207e6ecd45a3704fbd15ccef6de9c7402ae1214feb8b71fc36ebd1d92"
+    },
+    {
+      "id": "ui:item-icon-tm-spikes",
+      "itemId": "tm-spikes",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-spikes.png",
+      "sha256": "794b05dcfbb72bd3ce71b719d310fafa5d1430062d9aed15bac42912d07584bc"
+    },
+    {
+      "id": "ui:item-icon-tm-spite",
+      "itemId": "tm-spite",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-spite.png",
+      "sha256": "ed8e7ace95c9b513a403718aec663b76cf28877ef3b2ab62b047c069969f96fd"
+    },
+    {
+      "id": "ui:item-icon-tm-stealth-rock",
+      "itemId": "tm-stealth-rock",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-stealth-rock.png",
+      "sha256": "0f9ef61ff1882f84240edc811bf1936f8f784a461c320332b4c9f0e2d59f3045"
+    },
+    {
+      "id": "ui:item-icon-tm-steel-beam",
+      "itemId": "tm-steel-beam",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-steel-beam.png",
+      "sha256": "2935ba40620a35662adaf64263bea7ecceda2b5832c35eef9c4ee6d49d524b92"
+    },
+    {
+      "id": "ui:item-icon-tm-steel-wing",
+      "itemId": "tm-steel-wing",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-steel-wing.png",
+      "sha256": "8ef876bc923b0bf774010b5c4a37ec0659cdaaa9096d6273ef9872f18e7cf94a"
+    },
+    {
+      "id": "ui:item-icon-tm-stomping-tantrum",
+      "itemId": "tm-stomping-tantrum",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-stomping-tantrum.png",
+      "sha256": "8d2777aaffcf041273ceb14a02ef27cc33a677ebad4b35cd72233ac2e7788f8c"
+    },
+    {
+      "id": "ui:item-icon-tm-stone-edge",
+      "itemId": "tm-stone-edge",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-stone-edge.png",
+      "sha256": "6cd1b531fc3a0fd9b283662a47bba0c13a201f5b743f514229cdbe9b25f45378"
+    },
+    {
+      "id": "ui:item-icon-tm-stored-power",
+      "itemId": "tm-stored-power",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-stored-power.png",
+      "sha256": "2cfe855b82d28987e7a6bb3c8b91f28cb9b38ef089a8163d4105fe2dcb05da11"
+    },
+    {
+      "id": "ui:item-icon-tm-struggle-bug",
+      "itemId": "tm-struggle-bug",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-struggle-bug.png",
+      "sha256": "5dd02e6e47c27abcaf75ab59bfffff87e04d7e658c3974d2fdce382c559b65ce"
+    },
+    {
+      "id": "ui:item-icon-tm-substitute",
+      "itemId": "tm-substitute",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-substitute.png",
+      "sha256": "ffb695b813e2396b6c4d6e8f62fbcce9434405fe7af819b55154cca182c58542"
+    },
+    {
+      "id": "ui:item-icon-tm-sunny-day",
+      "itemId": "tm-sunny-day",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-sunny-day.png",
+      "sha256": "b292fe3f5199df1d79502d244d7b4c4cb5c7aa1bea1ec20517e53241930dbed3"
+    },
+    {
+      "id": "ui:item-icon-tm-super-fang",
+      "itemId": "tm-super-fang",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-super-fang.png",
+      "sha256": "35917d84318017651f69e661979796e444bc992053ca7944aacafaa012a0ff9d"
+    },
+    {
+      "id": "ui:item-icon-tm-supercell-slam",
+      "itemId": "tm-supercell-slam",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-supercell-slam.png",
+      "sha256": "95057743c397af728a59b345a71a3be4c43c8c1fc98b8811464b9b50459a3b33"
+    },
+    {
+      "id": "ui:item-icon-tm-superpower",
+      "itemId": "tm-superpower",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-superpower.png",
+      "sha256": "55ae70f3b32d06181430ead6d44114d5949f112cc85aae0ebf13794a95e2603b"
+    },
+    {
+      "id": "ui:item-icon-tm-surf",
+      "itemId": "tm-surf",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-surf.png",
+      "sha256": "3f731de1de751618e955c563c13f85a2187e917df421dea2dc6c9f5b941b3e98"
+    },
+    {
+      "id": "ui:item-icon-tm-swagger",
+      "itemId": "tm-swagger",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-swagger.png",
+      "sha256": "2b507dd9677f5b73009f3603891170001999a344778b2b3cb65b76205dfd0d50"
+    },
+    {
+      "id": "ui:item-icon-tm-swift",
+      "itemId": "tm-swift",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-swift.png",
+      "sha256": "22843c8d4e0e3cae3259c973e91287f46751d928db02e165d8ed327d3a4918ac"
+    },
+    {
+      "id": "ui:item-icon-tm-swords-dance",
+      "itemId": "tm-swords-dance",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-swords-dance.png",
+      "sha256": "78472fd5df751f2625b56104f4ac0bca1ce026a769ccb417f7c8837a465fd83a"
+    },
+    {
+      "id": "ui:item-icon-tm-tail-slap",
+      "itemId": "tm-tail-slap",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-tail-slap.png",
+      "sha256": "4699e7776920ffea029f9dd2538785c3e8f50b0a8fcc28a72ae97a8c6dedf960"
+    },
+    {
+      "id": "ui:item-icon-tm-tailwind",
+      "itemId": "tm-tailwind",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-tailwind.png",
+      "sha256": "caa88c36f170e31e32a5337d552fd298ae1483b2a48959f8b46bb690feda0add"
+    },
+    {
+      "id": "ui:item-icon-tm-take-down",
+      "itemId": "tm-take-down",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-take-down.png",
+      "sha256": "8230cdbaffd7819904e951c083a018376aca0b3724f420ee2a2e2f1ce5eeedc7"
+    },
+    {
+      "id": "ui:item-icon-tm-taunt",
+      "itemId": "tm-taunt",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-taunt.png",
+      "sha256": "b54f4f217b1210b3cc674c2945b84a9685f3239e22a47d90ef5557e2a18a3383"
+    },
+    {
+      "id": "ui:item-icon-tm-temper-flare",
+      "itemId": "tm-temper-flare",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-temper-flare.png",
+      "sha256": "598fd10ec485cbd9f5949fc5042d12576af1a2a4977e206903a65a8d875486a2"
+    },
+    {
+      "id": "ui:item-icon-tm-thief",
+      "itemId": "tm-thief",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-thief.png",
+      "sha256": "3bc5e2517f1fc9bf63844a541b04b75753df22c810335d147788af479d5c09e6"
+    },
+    {
+      "id": "ui:item-icon-tm-throat-chop",
+      "itemId": "tm-throat-chop",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-throat-chop.png",
+      "sha256": "d80263c31182fbc190216db28fc71e6d48393b72b7a9352f64ba4e5654fca591"
+    },
+    {
+      "id": "ui:item-icon-tm-thunder",
+      "itemId": "tm-thunder",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-thunder.png",
+      "sha256": "a1e45f49b279b94fc1079d781f5925b67cd05bf4c0ea2f83858d7e46c4473e19"
+    },
+    {
+      "id": "ui:item-icon-tm-thunder-fang",
+      "itemId": "tm-thunder-fang",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-thunder-fang.png",
+      "sha256": "56aad9c412e9e87e731b0a897b47c22ce01519083ffa7e96f7dea7c0cf077585"
+    },
+    {
+      "id": "ui:item-icon-tm-thunder-punch",
+      "itemId": "tm-thunder-punch",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-thunder-punch.png",
+      "sha256": "c0bde41272484fd5233aa4b54f82b90f538a78057e5f7a0edd922ac4c2bcae7f"
+    },
+    {
+      "id": "ui:item-icon-tm-thunder-wave",
+      "itemId": "tm-thunder-wave",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-thunder-wave.png",
+      "sha256": "e84d6fde364f8fcb932d1bcb4e8b6dd9d4b64a87c7f3f26e404aebadc0d59968"
+    },
+    {
+      "id": "ui:item-icon-tm-thunderbolt",
+      "itemId": "tm-thunderbolt",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-thunderbolt.png",
+      "sha256": "c159987877f7cbf98b33f8a3352300f55087702392d47cb6b892e896d9269da0"
+    },
+    {
+      "id": "ui:item-icon-tm-torment",
+      "itemId": "tm-torment",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-torment.png",
+      "sha256": "5160147ae24d0957311579c0c16250ad75ba18328eb494b65318f6123d83c471"
+    },
+    {
+      "id": "ui:item-icon-tm-toxic",
+      "itemId": "tm-toxic",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-toxic.png",
+      "sha256": "64deef9e8de4a358ded1d3d5a7a2b212f442d5efb36b288f72c3e841d7169c50"
+    },
+    {
+      "id": "ui:item-icon-tm-toxic-spikes",
+      "itemId": "tm-toxic-spikes",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-toxic-spikes.png",
+      "sha256": "f3d6e9ace041882cb92d5c698114fcd9086eb3498c724c19aa64f91681dce2a5"
+    },
+    {
+      "id": "ui:item-icon-tm-trailblaze",
+      "itemId": "tm-trailblaze",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-trailblaze.png",
+      "sha256": "427175d1597996b9b42fd1dc0d4f2d81b9a455436ec4901c8a2b3b78faac7300"
+    },
+    {
+      "id": "ui:item-icon-tm-tri-attack",
+      "itemId": "tm-tri-attack",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-tri-attack.png",
+      "sha256": "c3327fea850a8c0d98e167946e92097dd96c6443a4b25a8fb3ac316ab0d6b116"
+    },
+    {
+      "id": "ui:item-icon-tm-trick",
+      "itemId": "tm-trick",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-trick.png",
+      "sha256": "30eac455f95b622b463364df45c3fc82540ee34df78587f3e77332f555b86f7f"
+    },
+    {
+      "id": "ui:item-icon-tm-trick-room",
+      "itemId": "tm-trick-room",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-trick-room.png",
+      "sha256": "29468c36dd21b3fb15c78a603990428fb64c83bf74d115bf8f9041f9d77446a1"
+    },
+    {
+      "id": "ui:item-icon-tm-triple-axel",
+      "itemId": "tm-triple-axel",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-triple-axel.png",
+      "sha256": "5411ec956eff523de2935ca72bb4612585e360e85d1cee7ec96592f2e6d1161f"
+    },
+    {
+      "id": "ui:item-icon-tm-u-turn",
+      "itemId": "tm-u-turn",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-u-turn.png",
+      "sha256": "cf72a81beda9ca9395b6dcee4a89021a14fa16f0a26a86d35dbb29d974ad8631"
+    },
+    {
+      "id": "ui:item-icon-tm-upper-hand",
+      "itemId": "tm-upper-hand",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-upper-hand.png",
+      "sha256": "13fc1a54b75aef160c31ccb22870975cdd92c7c7e0c3cbf38f42052ada255061"
+    },
+    {
+      "id": "ui:item-icon-tm-uproar",
+      "itemId": "tm-uproar",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-uproar.png",
+      "sha256": "4da9b8ff72c53d423007aac1109644b142514c3ea801a45567c1e5f0348229f3"
+    },
+    {
+      "id": "ui:item-icon-tm-vacuum-wave",
+      "itemId": "tm-vacuum-wave",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-vacuum-wave.png",
+      "sha256": "2edf3a5ee6ce7e8d7dc9732e4ee6818c58df48d2a1e08d8df48e23159a0ca60a"
+    },
+    {
+      "id": "ui:item-icon-tm-venom-drench",
+      "itemId": "tm-venom-drench",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-venom-drench.png",
+      "sha256": "7af0da127a4e3e43938fc60baac255fa38941f74752b06344e86861a031e8aa8"
+    },
+    {
+      "id": "ui:item-icon-tm-venoshock",
+      "itemId": "tm-venoshock",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-venoshock.png",
+      "sha256": "c4b9d53f910e01012d1b5b692e7d821a7d3cc983d6b3f895c24360b71f1c7780"
+    },
+    {
+      "id": "ui:item-icon-tm-volt-switch",
+      "itemId": "tm-volt-switch",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-volt-switch.png",
+      "sha256": "5af04a1e089b4813b80fba9a633f6c883b8c365adf8f1c0e262d81600688c005"
+    },
+    {
+      "id": "ui:item-icon-tm-water-pledge",
+      "itemId": "tm-water-pledge",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-water-pledge.png",
+      "sha256": "dc219835aec12e89a9685c97f4a8b392f175d77e999910e0c10198e8e9a4bfcf"
+    },
+    {
+      "id": "ui:item-icon-tm-water-pulse",
+      "itemId": "tm-water-pulse",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-water-pulse.png",
+      "sha256": "0e03cc51c5787be13dbb7e7adf615ad7397d2f58806c8bb7f4a8837411b88a49"
+    },
+    {
+      "id": "ui:item-icon-tm-waterfall",
+      "itemId": "tm-waterfall",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-waterfall.png",
+      "sha256": "d3c11246eb66599f7f64beaeaaa77474838d1dcbbd3538248e428ae242595f52"
+    },
+    {
+      "id": "ui:item-icon-tm-weather-ball",
+      "itemId": "tm-weather-ball",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-weather-ball.png",
+      "sha256": "ee39c4bcbe9635f97ea1ab3a6853f0bc924acd05b0ca8a8763e692501e6884e9"
+    },
+    {
+      "id": "ui:item-icon-tm-whirlpool",
+      "itemId": "tm-whirlpool",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-whirlpool.png",
+      "sha256": "59b73b3a243f58df714ee4f5ca1ec0b0ef4e5cde42fb8435656b586a1bd5afbc"
+    },
+    {
+      "id": "ui:item-icon-tm-wild-charge",
+      "itemId": "tm-wild-charge",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-wild-charge.png",
+      "sha256": "4d03e38a8d7596087942c6d944aee35c6c6c0223b3a900b02b0363ee6ad9dc48"
+    },
+    {
+      "id": "ui:item-icon-tm-will-o-wisp",
+      "itemId": "tm-will-o-wisp",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-will-o-wisp.png",
+      "sha256": "2475592f8b9e61b6ffc945c7cc5715f3812a87b510cb17b869183713097b1336"
+    },
+    {
+      "id": "ui:item-icon-tm-wonder-room",
+      "itemId": "tm-wonder-room",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-wonder-room.png",
+      "sha256": "82e0e63de1b2a0318d024888c245196557714abb1d32f51ec739a9f60f4194b0"
+    },
+    {
+      "id": "ui:item-icon-tm-work-up",
+      "itemId": "tm-work-up",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-work-up.png",
+      "sha256": "a006a74bf96461b071c9209c3a194cb86203f194c4255c066ae517b714449be5"
+    },
+    {
+      "id": "ui:item-icon-tm-x-scissor",
+      "itemId": "tm-x-scissor",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-x-scissor.png",
+      "sha256": "466c0c3357b1353b226fb3db9863f7a83b45d38d0dd23592b6d37b2141ccaca2"
+    },
+    {
+      "id": "ui:item-icon-tm-zen-headbutt",
+      "itemId": "tm-zen-headbutt",
+      "kind": "ai-generated",
+      "file": "art/t0/ui/item-icon-tm-zen-headbutt.png",
+      "sha256": "bc371aecafc04532345b52fb932a917430ae03aa2d1b0f63bb93aace481de554"
+    }
+  ]
+}
