@@ -1,0 +1,61 @@
+{
+  "id": "side.high-walk",
+  "kind": "side",
+  "shape": "site-trial",
+  "zoneId": "glimmerwood",
+  "title": "The High Walk",
+  "journal": {
+    "lead": "Bracken says the old high walk above the hanging gardens has a jammed gallery hatch, and a duelist named Lark has claimed the top."
+  },
+  "leads": [
+    {
+      "id": "bracken-high-walk",
+      "kind": "social",
+      "source": { "interactionId": "bracken-talk" }
+    }
+  ],
+  "miniBoss": {
+    "castId": "lark",
+    "trainerClassId": "duelist",
+    "roster": { "tier": "T1", "variant": "rematch" },
+    "level": 14,
+    "aiTier": "boss"
+  },
+  "beats": [
+    {
+      "id": "free-hatch",
+      "title": "Free the gallery hatch",
+      "goal": "Traverse the high walk from the Hollowheart and free the jammed gallery hatch.",
+      "objectives": [
+        {
+          "id": "free-hatch",
+          "text": "Free the gallery hatch",
+          "doneWhen": { "flag": "world.high-walk.hatch-freed" },
+          "assistHint": "The jammed gallery hatch waits at the upper gallery above the Hollowheart."
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.high-walk.hatch-freed" }
+      ]
+    },
+    {
+      "id": "settle-high-walk",
+      "title": "Settle the high walk",
+      "goal": "Face Lark, the duelist who has claimed the high walk, in an optional mini-boss battle.",
+      "objectives": [
+        {
+          "id": "settle-high-walk",
+          "text": "Settle the high walk with Lark",
+          "doneWhen": { "flag": "world.miniboss.lark.won" },
+          "assistHint": "Lark waits where the high walk opens above the upper gallery."
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.high-walk.opened" }
+      ]
+    }
+  ],
+  "rewards": [
+    { "grantItem": { "itemId": "scope-lens", "quantity": 1 } }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "lark-high-walk-script",
+  "variants": [
+    {
+      "id": "after-win",
+      "condition": { "flag": "world.miniboss.lark.won" },
+      "budgetFor": [{ "questId": "side.high-walk" }],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "lark",
+          "text": "The high walk is yours to open. I'll be down in the glade if anyone else wants a clean duel."
+        },
+        {
+          "kind": "line",
+          "speakerId": "lark",
+          "text": "Take the walk. The forest looks different from the top."
+        }
+      ]
+    },
+    {
+      "id": "pre-battle",
+      "condition": {
+        "all": [
+          {
+            "questStatus": "side.high-walk",
+            "status": "active",
+            "beatId": "settle-high-walk"
+          },
+          { "not": { "flag": "world.miniboss.lark.won" } }
+        ]
+      },
+      "budgetFor": [{ "questId": "side.high-walk" }],
+      "statements": [
+        {
+          "kind": "stage",
+          "actions": [
+            { "enter": "lark" },
+            { "cameraPan": "hollowheart-upper-gallery" },
+            { "wait": 0.2 }
+          ]
+        },
+        {
+          "kind": "line",
+          "speakerId": "lark",
+          "text": "So you freed the gallery hatch. Good — I was starting to think the high walk would stay shut forever."
+        },
+        {
+          "kind": "line",
+          "speakerId": "lark",
+          "text": "I'm Lark. One Duelist's match, and the walk opens to everyone."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "budgetFor": [{ "questId": "side.high-walk" }],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "lark",
+          "text": "The high walk is a fine place to test your feet. Come back when the hatch is open."
+        }
+      ]
+    }
+  ]
+}

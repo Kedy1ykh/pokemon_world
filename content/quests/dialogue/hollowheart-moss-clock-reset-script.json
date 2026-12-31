@@ -1,0 +1,18 @@
+{
+  "id": "hollowheart-moss-clock-reset-script",
+  "variants": [
+    {
+      "budgetFor": [{ "questId": "side.moss-clock" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The moss-clock's counterweight hangs still, waiting for the water to reach the bucket."
+        },
+        {
+          "kind": "line",
+          "text": "You set the counterweight turning. The clock ticks, and a fine mist settles over the hanging gardens."
+        }
+      ]
+    }
+  ]
+}

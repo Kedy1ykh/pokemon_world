@@ -1,0 +1,7 @@
+{
+  "id": "lark-high-walk",
+  "target": { "kind": "npc", "castId": "lark" },
+  "event": "interact",
+  "handlerId": "world.mini-boss",
+  "scriptId": "lark-high-walk-script"
+}

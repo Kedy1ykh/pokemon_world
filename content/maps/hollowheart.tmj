@@ -8791,6 +8791,501 @@
      "width": 16,
      "x": 48,
      "y": 96
+    },
+    {
+     "id": 136,
+     "name": "hollowheart-moss-clock",
+     "type": "prop",
+     "x": 128,
+     "y": 224,
+     "width": 16,
+     "height": 16,
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:glimmerwood-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Moss-clock"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "lantern"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "hollowheart-moss-clock-reset"
+      }
+     ]
+    },
+    {
+     "id": 137,
+     "name": "hollowheart-moss-channel-intake",
+     "type": "prop",
+     "x": 192,
+     "y": 224,
+     "width": 16,
+     "height": 16,
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:glimmerwood-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Leaf-plugged channel intake"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "planter"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "hollowheart-moss-channel-intake"
+      }
+     ]
+    },
+    {
+     "id": 138,
+     "name": "hollowheart-moss-channel-dry",
+     "type": "prop",
+     "x": 208,
+     "y": 224,
+     "width": 16,
+     "height": 16,
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:glimmerwood-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "planter"
+      },
+      {
+       "name": "hiddenWhenFlag",
+       "type": "string",
+       "value": "world.moss-clock.channel-cleared"
+      }
+     ]
+    },
+    {
+     "id": 139,
+     "name": "hollowheart-garden-misting",
+     "type": "prop",
+     "x": 224,
+     "y": 224,
+     "width": 16,
+     "height": 16,
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:glimmerwood-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "lantern"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "world.moss-clock.misting"
+      }
+     ]
+    },
+    {
+     "id": 140,
+     "name": "hollowheart-lamplighter-note",
+     "type": "prop",
+     "x": 512,
+     "y": 432,
+     "width": 16,
+     "height": 16,
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:glimmerwood-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Lamplighter's note"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "planter"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "hollowheart-lamplighter-note"
+      }
+     ]
+    },
+    {
+     "id": 141,
+     "name": "flower-glade-lantern",
+     "type": "prop",
+     "x": 544,
+     "y": 432,
+     "width": 16,
+     "height": 16,
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:glimmerwood-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Hooded lantern"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "lantern"
+      },
+      {
+       "name": "hiddenWhenFlag",
+       "type": "string",
+       "value": "side.lantern-in-the-flower-glade.lantern-lit"
+      }
+     ]
+    },
+    {
+     "id": 142,
+     "name": "flower-glade-lantern-lit",
+     "type": "prop",
+     "x": 544,
+     "y": 432,
+     "width": 16,
+     "height": 16,
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:glimmerwood-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Lit lantern"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "lantern"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "side.lantern-in-the-flower-glade.lantern-lit"
+      }
+     ]
+    },
+    {
+     "id": 143,
+     "name": "flower-glade-hollow-stump",
+     "type": "prop",
+     "x": 576,
+     "y": 432,
+     "width": 16,
+     "height": 16,
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:glimmerwood-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Hollow stump"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "tree-small"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "flower-glade-wind-chime"
+      }
+     ]
+    },
+    {
+     "id": 144,
+     "name": "hollowheart-high-walk-hatch",
+     "type": "prop",
+     "x": 464,
+     "y": 208,
+     "width": 16,
+     "height": 16,
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:glimmerwood-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Jammed gallery hatch"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "bench"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "high-walk-hatch"
+      }
+     ]
+    },
+    {
+     "id": 145,
+     "name": "hollowheart-high-walk-opened",
+     "type": "prop",
+     "x": 480,
+     "y": 208,
+     "width": 16,
+     "height": 16,
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:glimmerwood-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Opened high walk"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "bench"
+      },
+      {
+      "name": "visibleWhenFlag",
+      "type": "string",
+      "value": "side.high-walk.opened"
+     }
+     ]
+    },
+    {
+     "id": 146,
+     "name": "lark",
+     "type": "npc",
+     "x": 448,
+     "y": 192,
+     "width": 16,
+     "height": 16,
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "sprite:npc-set"
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Lark"
+      },
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "down"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "lark-high-walk"
+      }
+     ]
+    },
+    {
+     "id": 147,
+     "name": "tansy-gym-building",
+     "type": "prop",
+     "x": 64,
+     "y": 320,
+     "width": 80,
+     "height": 64,
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:glimmerwood-buildings"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Tansy's Gym"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "archive"
+      }
+     ]
+    },
+    {
+     "id": 148,
+     "name": "hollowheart-gym",
+     "type": "site",
+     "x": 80,
+     "y": 400,
+     "width": 16,
+     "height": 16,
+     "properties": [
+      {
+       "name": "siteKind",
+       "type": "string",
+       "value": "gym"
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Tansy's Gym"
+      }
+     ]
+    },
+    {
+     "id": 149,
+     "name": "hollowheart-gym-door",
+     "type": "transition",
+     "x": 96,
+     "y": 416,
+     "width": 16,
+     "height": 16,
+     "properties": [
+      {
+       "name": "trigger",
+       "type": "string",
+       "value": "enter"
+      },
+      {
+       "name": "targetZone",
+       "type": "string",
+       "value": "glimmerwood"
+      },
+      {
+       "name": "targetSubArea",
+       "type": "string",
+       "value": "tansy-gym"
+      },
+      {
+       "name": "targetAnchor",
+       "type": "string",
+       "value": "gym-entry"
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Tansy's Gym"
+      }
+     ]
+    },
+    {
+     "id": 150,
+     "name": "hollowheart-gym-door-entry",
+     "type": "spawn",
+     "x": 96,
+     "y": 432,
+     "width": 16,
+     "height": 16,
+     "properties": [
+      {
+       "name": "role",
+       "type": "string",
+       "value": "entry"
+      },
+      {
+       "name": "anchorId",
+       "type": "string",
+       "value": "hollowheart-gym-door"
+      },
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "down"
+      }
+     ]
     }
    ],
    "opacity": 1,
@@ -8801,7 +9296,7 @@
   }
  ],
  "nextlayerid": 5,
- "nextobjectid": 136,
+ "nextobjectid": 151,
  "orientation": "orthogonal",
  "properties": [
   {
@@ -8832,7 +9327,7 @@
   {
    "name": "requiredSites",
    "type": "string",
-   "value": "waypoint,poi,landmark,shop,healing-service,field-healing-point"
+   "value": "waypoint,poi,landmark,shop,healing-service,field-healing-point,gym"
   }
  ],
  "renderorder": "right-down",

@@ -1,0 +1,18 @@
+{
+  "id": "hollowheart-moss-channel-intake-script",
+  "variants": [
+    {
+      "budgetFor": [{ "questId": "side.moss-clock" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The garden channel is dry all the way to the upper basin. A plug of leaves and twigs jams the intake."
+        },
+        {
+          "kind": "line",
+          "text": "You pull the leaf-plug free. Water starts down the channel toward the moss-clock."
+        }
+      ]
+    }
+  ]
+}

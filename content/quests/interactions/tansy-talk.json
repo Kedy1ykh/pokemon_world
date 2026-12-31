@@ -1,0 +1,7 @@
+{
+  "id": "tansy-talk",
+  "target": { "kind": "npc", "castId": "tansy" },
+  "event": "interact",
+  "handlerId": "world.gym",
+  "scriptId": "tansy-talk-script"
+}

@@ -58,6 +58,11 @@ const MILLRACE: LocationState = {
   subAreaId: 'millrace-run',
   anchorId: 'millrace-run-start',
 };
+const HOLLOWHEART: LocationState = {
+  zoneId: 'glimmerwood',
+  subAreaId: 'hollowheart',
+  anchorId: 'hollowheart-start',
+};
 
 let content: ProductionSaveContent;
 let world: WorldCatalog;
@@ -179,6 +184,34 @@ function trialSnapshot(level: number): SaveSnapshot {
   });
 }
 
+function larkBaseSnapshot(level: number): SaveSnapshot {
+  const base = buildSaveFixture(content);
+  const handedOff = replaceSaveBody(base, {
+    flags: [...base.flags, 'world.handoff-complete'],
+  });
+  return replaceSaveBody(boostStarter(handedOff, level), {
+    location: HOLLOWHEART,
+    lastHealingPoint: HOLLOWHEART,
+  });
+}
+
+function larkTrialSnapshot(level: number): SaveSnapshot {
+  const base = larkBaseSnapshot(level);
+  return replaceSaveBody(base, {
+    flags: [
+      ...base.flags,
+      'world.high-walk.hatch-freed',
+      'side.high-walk.hatch-freed',
+    ],
+    quests: {
+      'side.high-walk': {
+        status: 'active',
+        beatId: 'settle-high-walk',
+      },
+    },
+  });
+}
+
 function seededMemory(snapshot: SaveSnapshot): MemorySaveServiceHandle {
   const memory = createMemorySaveService({
     validate: (candidate) => validateSaveSnapshot(candidate, content.facts),
@@ -202,6 +235,20 @@ async function startInMillrace(controller: AppController): Promise<void> {
     return (
       state.phase === 'overworld' &&
       state.world?.mapId === 'millrace-run' &&
+      !state.busy
+    );
+  });
+}
+
+async function startInHollowheart(controller: AppController): Promise<void> {
+  await controller.ready;
+  controller.dispatch({ type: 'title.openSaveList' });
+  controller.dispatch({ type: 'slot.continue', slotId: 'slot-1' });
+  await until(() => {
+    const state = controller.store.getState();
+    return (
+      state.phase === 'overworld' &&
+      state.world?.mapId === 'hollowheart' &&
       !state.busy
     );
   });
@@ -482,6 +529,13 @@ function magnetCount(snapshot: SaveSnapshot): number {
   );
 }
 
+function scopeLensCount(snapshot: SaveSnapshot): number {
+  return (
+    snapshot.bag.items.find((stack) => stack.itemId === 'scope-lens')
+      ?.quantity ?? 0
+  );
+}
+
 describe('The Siding Signal mini-boss', () => {
   it('starts from the binding only at the trial beat and uses the Tinker T1 rematch roster', async () => {
     const controller = createController(seededMemory(trialSnapshot(60)));
@@ -689,6 +743,211 @@ describe('The Siding Signal mini-boss', () => {
       retry.store.getState().battle?.state.opponent.trainerKind,
     ).toBe('regular');
     expect(retry.store.getState().save?.flags).not.toContain(WIN_FLAG);
+    retry.dispose();
+  });
+});
+
+describe('The High Walk mini-boss', () => {
+  const LARK_WIN_FLAG = 'world.miniboss.lark.won';
+
+  it('starts from the binding only at the trial beat and uses the Duelist T1 rematch roster at level 14', async () => {
+    const controller = createController(seededMemory(larkTrialSnapshot(60)));
+    await startInHollowheart(controller);
+    await faceAndInteract(controller, 'lark');
+    let state = controller.store.getState();
+    expect(state.dialogue?.scriptId).toBe('lark-high-walk-script');
+    expect(state.dialogue?.variantId).toBe('pre-battle');
+    await advanceDialogue(controller);
+    await until(() => controller.store.getState().battle !== null);
+
+    state = controller.store.getState();
+    const battle = state.battle!;
+    const roster = findTrainerRoster(trainers, 'duelist', 'T1', 'rematch');
+    expect(roster).not.toBeNull();
+    const expected = resolveOrdinaryTrainerRoster(
+      roster!,
+      14,
+      game.progression,
+    );
+    expect(battle.kind).toBe('trainer');
+    expect(battle.state.opponent.trainerName).toBe('Lark');
+    expect(battle.state.opponent.trainerKind).toBe('regular');
+    expect(battle.state.ai.tier).toBe('boss');
+    expect(battle.state.ai.plan).toBeNull();
+    expect(
+      battle.state.opponent.party.map((member) => ({
+        speciesId: member.speciesId,
+        formKey: member.formKey,
+        level: member.level,
+        abilityId: member.abilityId,
+        natureId: member.natureId,
+        heldItemId: member.heldItemId,
+        moves: member.moves.map((move) => move.moveId),
+      })),
+    ).toEqual(
+      expected.map((member) => ({
+        speciesId: member.speciesId,
+        formKey: member.formKey,
+        level: member.level,
+        abilityId: member.abilityId,
+        natureId: member.natureId,
+        heldItemId: member.heldItemId ?? null,
+        moves: [...member.moves],
+      })),
+    );
+    expect(
+      battle.state.opponent.party.every(
+        (member) => member.level === 14 && member.heldItemId === null,
+      ),
+    ).toBe(true);
+    controller.dispose();
+  });
+
+  it('does not start a battle before the trial beat and fills the neutral post-win state', async () => {
+    const base = larkBaseSnapshot(60);
+    const early = replaceSaveBody(base, {
+      quests: {
+        'side.high-walk': { status: 'active', beatId: 'free-hatch' },
+      },
+    });
+    const controller = createController(seededMemory(early));
+    await startInHollowheart(controller);
+    await faceAndInteract(controller, 'lark');
+    let state = controller.store.getState();
+    expect(state.dialogue?.variantId).toBe('base');
+    await advanceDialogue(controller);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    state = controller.store.getState();
+    expect(state.battle).toBeNull();
+    expect(state.save?.flags).not.toContain(LARK_WIN_FLAG);
+    controller.dispose();
+  });
+
+  it('pays the standard trainer prize, grants the once-only Scope Lens and high-walk change in the win snapshot, and never rematches', async () => {
+    const memory = seededMemory(larkTrialSnapshot(60));
+    const controller = createController(memory);
+    await startInHollowheart(controller);
+    const moneyBefore = controller.store.getState().save!.player.money;
+
+    await faceAndInteract(controller, 'lark');
+    await advanceDialogue(controller);
+    await until(() => controller.store.getState().battle !== null);
+    await fightToEnd(controller);
+    await until(() => controller.store.getState().battle?.finished === true);
+
+    let state = controller.store.getState();
+    expect(state.battle!.state.outcome?.kind).toBe('victory');
+    // 50 x the highest opponent level (14), standard 1x trainer prize.
+    expect(state.battle!.state.outcome?.prizeMoney).toBe(700);
+    expect(state.save!.player.money).toBe(moneyBefore + 700);
+    expect(state.save!.flags).toContain(LARK_WIN_FLAG);
+    expect(state.save!.quests['side.high-walk']).toEqual({
+      status: 'complete',
+      beatId: 'settle-high-walk',
+    });
+    expect(state.save!.quests['side.moss-clock']).toBeUndefined();
+    expect(
+      state.save!.quests['side.lantern-in-the-flower-glade'],
+    ).toBeUndefined();
+    expect(state.save!.flags).toEqual(
+      expect.arrayContaining([
+        'side.high-walk.hatch-freed',
+        'side.high-walk.opened',
+      ]),
+    );
+    expect(scopeLensCount(state.save!)).toBe(1);
+    expect(validateSaveSnapshot(state.save!, content.facts)).toEqual([]);
+
+    const storedAfterWin = newestStored(memory);
+    expect(storedAfterWin.flags).toContain(LARK_WIN_FLAG);
+    expect(storedAfterWin.quests['side.high-walk']?.status).toBe('complete');
+    expect(storedAfterWin.flags).toContain('side.high-walk.opened');
+    expect(scopeLensCount(storedAfterWin)).toBe(1);
+
+    controller.dispatch({ type: 'battle.end' });
+    await until(() => controller.store.getState().battle === null);
+    await finishPostBattlePanels(controller);
+
+    await faceAndInteract(controller, 'lark');
+    state = controller.store.getState();
+    expect(state.dialogue?.variantId).toBe('after-win');
+    await advanceDialogue(controller);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(controller.store.getState().battle).toBeNull();
+    expect(scopeLensCount(controller.store.getState().save!)).toBe(1);
+    expect(controller.store.getState().save!.player.money).toBe(
+      moneyBefore + 700,
+    );
+    controller.dispose();
+
+    const reloaded = createController(seededMemory(newestStored(memory)));
+    await startInHollowheart(reloaded);
+    expect(reloaded.store.getState().save?.flags).toContain(LARK_WIN_FLAG);
+    expect(reloaded.store.getState().battle).toBeNull();
+    await faceAndInteract(reloaded, 'lark');
+    expect(reloaded.store.getState().dialogue?.variantId).toBe('after-win');
+    await advanceDialogue(reloaded);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(reloaded.store.getState().battle).toBeNull();
+    expect(scopeLensCount(reloaded.store.getState().save!)).toBe(1);
+    reloaded.dispose();
+  });
+
+  it('leaves the trial re-challengeable after a whiteout and grants nothing on a loss', async () => {
+    const weakBase = larkTrialSnapshot(2);
+    const weakStarter = weakBase.party.instances[0]!;
+    const weakSnapshot = replaceSaveBody(weakBase, {
+      party: { instances: [{ ...weakStarter, currentHp: 1 }] },
+    });
+    const weakController = createController(seededMemory(weakSnapshot));
+    await startInHollowheart(weakController);
+    await faceAndInteract(weakController, 'lark');
+    await advanceDialogue(weakController);
+    await until(() => weakController.store.getState().battle !== null);
+    await fightToEnd(weakController);
+    await until(() => {
+      const state = weakController.store.getState();
+      return (
+        state.battle?.finished === true &&
+        state.notice?.code === 'notice.whiteout' &&
+        !state.busy
+      );
+    });
+    let lost = weakController.store.getState();
+    expect(lost.battle!.state.outcome?.kind).toBe('defeat');
+    expect(lost.battle!.state.outcome?.prizeMoney).toBe(0);
+    expect(lost.save!.flags).not.toContain(LARK_WIN_FLAG);
+    expect(lost.save!.quests['side.high-walk']).toEqual({
+      status: 'active',
+      beatId: 'settle-high-walk',
+    });
+    expect(lost.save!.flags).not.toContain('side.high-walk.opened');
+    expect(scopeLensCount(lost.save!)).toBe(0);
+    const quest = quests.quests['side.high-walk']!;
+    if (quest.kind !== 'side') throw new Error('Expected a side quest.');
+    expect(miniBossBattleState(lost.save!, quest)).toMatchObject({
+      available: true,
+      won: false,
+    });
+    weakController.dispatch({ type: 'battle.end' });
+    await until(() => weakController.store.getState().battle === null);
+    lost = weakController.store.getState();
+    weakController.dispose();
+
+    const retrySnapshot = replaceSaveBody(boostStarter(lost.save!, 60), {
+      location: HOLLOWHEART,
+      lastHealingPoint: HOLLOWHEART,
+    });
+    const retry = createController(seededMemory(retrySnapshot));
+    await startInHollowheart(retry);
+    await faceAndInteract(retry, 'lark');
+    expect(retry.store.getState().dialogue?.variantId).toBe('pre-battle');
+    await advanceDialogue(retry);
+    await until(() => retry.store.getState().battle !== null);
+    expect(retry.store.getState().battle?.state.opponent.trainerKind).toBe(
+      'regular',
+    );
+    expect(retry.store.getState().save?.flags).not.toContain(LARK_WIN_FLAG);
     retry.dispose();
   });
 });

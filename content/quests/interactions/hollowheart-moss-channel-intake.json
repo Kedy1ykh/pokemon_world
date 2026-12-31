@@ -1,0 +1,23 @@
+{
+  "id": "hollowheart-moss-channel-intake",
+  "target": {
+    "kind": "object",
+    "objectId": "hollowheart-moss-channel-intake",
+    "site": { "zoneId": "glimmerwood", "subAreaId": "hollowheart" }
+  },
+  "event": "interact",
+  "condition": {
+    "all": [
+      {
+        "questStatus": "side.moss-clock",
+        "status": "active",
+        "beatId": "clear-channel"
+      },
+      { "not": { "flag": "world.moss-clock.channel-cleared" } }
+    ]
+  },
+  "scriptId": "hollowheart-moss-channel-intake-script",
+  "effects": [
+    { "setFlag": "world.moss-clock.channel-cleared" }
+  ]
+}

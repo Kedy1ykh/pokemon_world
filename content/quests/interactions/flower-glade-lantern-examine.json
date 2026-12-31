@@ -1,0 +1,23 @@
+{
+  "id": "flower-glade-lantern-examine",
+  "target": {
+    "kind": "object",
+    "objectId": "flower-glade-lantern",
+    "site": { "zoneId": "glimmerwood", "subAreaId": "hollowheart" }
+  },
+  "event": "interact",
+  "condition": {
+    "all": [
+      {
+        "questStatus": "side.lantern-in-the-flower-glade",
+        "status": "active",
+        "beatId": "follow-note"
+      },
+      { "not": { "flag": "world.lantern.lantern-examined" } }
+    ]
+  },
+  "scriptId": "flower-glade-lantern-examine-script",
+  "effects": [
+    { "setFlag": "world.lantern.lantern-examined" }
+  ]
+}

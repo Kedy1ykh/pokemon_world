@@ -1,0 +1,32 @@
+{
+  "id": "flower-glade-wind-chime",
+  "target": {
+    "kind": "object",
+    "objectId": "flower-glade-hollow-stump",
+    "site": { "zoneId": "glimmerwood", "subAreaId": "hollowheart" }
+  },
+  "event": "interact",
+  "condition": {
+    "all": [
+      {
+        "any": [
+          {
+            "questStatus": "side.lantern-in-the-flower-glade",
+            "status": "active",
+            "beatId": "follow-note"
+          },
+          {
+            "questStatus": "side.lantern-in-the-flower-glade",
+            "status": "active",
+            "beatId": "find-missing"
+          }
+        ]
+      },
+      { "not": { "flag": "world.lantern.wind-chime-recovered" } }
+    ]
+  },
+  "scriptId": "flower-glade-wind-chime-script",
+  "effects": [
+    { "setFlag": "world.lantern.wind-chime-recovered" }
+  ]
+}

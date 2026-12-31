@@ -86,6 +86,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'stilt-hamlet-healing',
       'stilt-hamlet-shop',
       'sunken-lock',
+      'tansy-gym',
     ];
     const outDir = makeTempDir('map-build');
     const manifest = buildContent(outDir);

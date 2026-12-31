@@ -99,10 +99,10 @@ describe('final M2 gate', () => {
         sliceHandlersUndeclared: 0,
         sliceHandlersUnimplemented: 0,
         slicePendingRoots: 0,
-        maps: 15,
-        quests: 2,
-        shops: 2,
-        fieldTasks: 3,
+        maps: 22,
+        quests: 7,
+        shops: 3,
+        fieldTasks: 4,
       },
     });
     expect(report.handlerCoverage.counts).toMatchObject({

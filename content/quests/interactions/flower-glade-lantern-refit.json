@@ -1,0 +1,24 @@
+{
+  "id": "flower-glade-lantern-refit",
+  "target": {
+    "kind": "object",
+    "objectId": "flower-glade-lantern",
+    "site": { "zoneId": "glimmerwood", "subAreaId": "hollowheart" }
+  },
+  "event": "interact",
+  "condition": {
+    "all": [
+      {
+        "questStatus": "side.lantern-in-the-flower-glade",
+        "status": "active",
+        "beatId": "find-missing"
+      },
+      { "flag": "world.lantern.wind-chime-recovered" },
+      { "not": { "flag": "world.lantern.wind-chime-refitted" } }
+    ]
+  },
+  "scriptId": "flower-glade-lantern-refit-script",
+  "effects": [
+    { "setFlag": "world.lantern.wind-chime-refitted" }
+  ]
+}

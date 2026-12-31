@@ -5,5 +5,9 @@
     "castId": "bracken"
   },
   "event": "interact",
-  "scriptId": "bracken-talk-script"
+  "scriptId": "bracken-talk-script",
+  "effects": [
+    { "discoverQuest": "side.moss-clock" },
+    { "discoverQuest": "side.high-walk" }
+  ]
 }
