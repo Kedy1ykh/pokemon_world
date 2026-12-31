@@ -1,0 +1,31 @@
+{
+  "id": "climb-handhold-refit",
+  "target": {
+    "kind": "object",
+    "objectId": "handhold-refit",
+    "site": {
+      "zoneId": "hearthplain",
+      "subAreaId": "quarry-stair"
+    }
+  },
+  "event": "enter",
+  "condition": {
+    "all": [
+      {
+        "flag": "world.climb.peg-tool-crib"
+      },
+      {
+        "not": {
+          "flag": "world.climb.refit"
+        }
+      }
+    ]
+  },
+  "handlerId": "world.field-task",
+  "scriptId": "climb-handhold-refit-script",
+  "effects": [
+    {
+      "setFlag": "world.climb.refit"
+    }
+  ]
+}

@@ -90,7 +90,7 @@ describe('M3 content-complete gate', () => {
       ok: false,
       counts: {
         families: {
-          'field-tasks': 1,
+          'field-tasks': 2,
           'glasshouse-exhibits': 8,
           gyms: 1,
           league: 0,

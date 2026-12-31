@@ -102,7 +102,7 @@ describe('final M2 gate', () => {
         maps: 9,
         quests: 2,
         shops: 1,
-        fieldTasks: 1,
+        fieldTasks: 2,
       },
     });
     expect(report.handlerCoverage.counts).toMatchObject({
