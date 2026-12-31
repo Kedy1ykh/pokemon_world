@@ -62,7 +62,7 @@ export interface RenderUiOptions {
   readonly renderWorld?: WorldCatalog;
   /** Authored quest family for journal projection and interaction effects. */
   readonly quests?: QuestCatalog;
-  /** Contextual tutorial prompt definitions (the test-only fixture). */
+  /** Contextual tutorial prompt definitions; tests pass the fixture or the production catalog. */
   readonly tutorial?: TutorialPromptCatalog;
   /** The offline-pack port injected for Settings/offline flows. */
   readonly offline?: OfflineContentService;

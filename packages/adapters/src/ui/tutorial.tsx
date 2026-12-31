@@ -50,13 +50,35 @@ export function TutorialCallout({
     >
       <h2 className="pw-tutorial-title">{prompt.title}</h2>
       <p className="pw-tutorial-body">{prompt.body}</p>
+      {prompt.accept !== undefined && (
+        <button
+          type="button"
+          className="pw-tutorial-accept"
+          aria-label={UI_STRINGS.tutorial.acceptNamed(
+            prompt.accept.label,
+            prompt.title,
+          )}
+          onClick={(event) => {
+            event.stopPropagation();
+            dispatch({ type: 'tutorial.dismiss', promptId: prompt.id });
+          }}
+        >
+          {prompt.accept.label}
+        </button>
+      )}
       <button
         type="button"
         className="pw-tutorial-dismiss"
         aria-label={UI_STRINGS.tutorial.dismissNamed(prompt.title)}
         onClick={(event) => {
           event.stopPropagation();
-          dispatch({ type: 'tutorial.dismiss', promptId: prompt.id });
+          dispatch({
+            type: 'tutorial.dismiss',
+            promptId: prompt.id,
+            ...(prompt.dismissAlso === undefined
+              ? {}
+              : { alsoPromptIds: prompt.dismissAlso }),
+          });
         }}
       >
         {UI_STRINGS.tutorial.dismiss}

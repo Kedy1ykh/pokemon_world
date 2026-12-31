@@ -6,12 +6,14 @@ import {
   fireEvent,
   render,
   screen,
+  within,
 } from '@testing-library/react';
 import {
   BattleView,
   UI_STRINGS,
 } from '@pokeworld/adapters/browser';
 import {
+  FIRST_HOUR_TUTORIAL_CATALOG,
   buildBattleBeats,
   createInitialAppState,
   type AppCommand,
@@ -19,6 +21,7 @@ import {
   type AudioService,
   type BattleCatalog,
   type BattleRuntimeState,
+  type TutorialPromptCatalog,
 } from '@pokeworld/application';
 import {
   createBattle,
@@ -184,6 +187,7 @@ function renderBattle(
   options: {
     readonly overrides?: Partial<AppState>;
     readonly audio?: AudioService;
+    readonly tutorial?: TutorialPromptCatalog;
   } = {},
 ) {
   const dispatch = vi.fn<(command: AppCommand) => void>();
@@ -196,6 +200,7 @@ function renderBattle(
       menu={testMenuCatalog()}
       battleAssets={assets}
       audio={audio}
+      {...(options.tutorial === undefined ? {} : { tutorial: options.tutorial })}
     />,
   );
   return { ...view, dispatch, audio };
@@ -553,6 +558,81 @@ describe('battle HUD, message stream, and log', () => {
 });
 
 describe('battle prompts and catch sequence', () => {
+  it('offers the guided first catch inside battle with Accept and an atomic Dismiss', () => {
+    const base = createInitialAppState();
+    const overrides: Partial<AppState> = {
+      deviceSettings: {
+        ...base.deviceSettings,
+        tutorials: {
+          enabled: true,
+          dismissed: ['first-hour-battle'],
+        },
+      },
+    };
+    const { dispatch } = renderBattle(runtimeFor(battleState()), {
+      overrides,
+      tutorial: FIRST_HOUR_TUTORIAL_CATALOG,
+    });
+
+    const offer = screen.getByRole('note', { name: 'Tutorial' });
+    expect(offer.getAttribute('data-tutorial-id')).toBe(
+      'first-hour-catch-offer',
+    );
+    expect(within(offer).getByText('Try a guided first catch?')).toBeTruthy();
+    expect(within(offer).getByText(/normal Generation IX rule/)).toBeTruthy();
+    expect(within(offer).getByText(/never guaranteed/)).toBeTruthy();
+
+    fireEvent.click(
+      within(offer).getByRole('button', {
+        name: 'Accept tutorial: Try a guided first catch?',
+      }),
+    );
+    expect(dispatch).toHaveBeenCalledWith({
+      type: 'tutorial.dismiss',
+      promptId: 'first-hour-catch-offer',
+    });
+
+    fireEvent.click(
+      within(offer).getByRole('button', {
+        name: 'Dismiss tutorial: Try a guided first catch?',
+      }),
+    );
+    expect(dispatch).toHaveBeenCalledWith({
+      type: 'tutorial.dismiss',
+      promptId: 'first-hour-catch-offer',
+      alsoPromptIds: ['first-hour-catch-guide'],
+    });
+  });
+
+  it('shows the reveal-only catch guide after the offer, with no Accept control', () => {
+    const base = createInitialAppState();
+    const overrides: Partial<AppState> = {
+      deviceSettings: {
+        ...base.deviceSettings,
+        tutorials: {
+          enabled: true,
+          dismissed: ['first-hour-battle', 'first-hour-catch-offer'],
+        },
+      },
+    };
+    renderBattle(runtimeFor(battleState()), {
+      overrides,
+      tutorial: FIRST_HOUR_TUTORIAL_CATALOG,
+    });
+    const guide = screen.getByRole('note', { name: 'Tutorial' });
+    expect(guide.getAttribute('data-tutorial-id')).toBe(
+      'first-hour-catch-guide',
+    );
+    expect(
+      within(guide).queryByRole('button', { name: /^Accept/ }),
+    ).toBeNull();
+    expect(
+      within(guide).getByRole('button', {
+        name: 'Dismiss tutorial: Weaken, then throw a Poké Ball',
+      }),
+    ).toBeTruthy();
+  });
+
   it('shows the Shift prompt with Yes focused by default and Esc selecting No', () => {
     const state = battleState({ phase: 'shift-prompt', shiftTarget: 'Species B' });
     const { dispatch } = renderBattle(runtimeFor(state));

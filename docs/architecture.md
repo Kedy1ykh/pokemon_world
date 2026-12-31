@@ -284,9 +284,10 @@ The full contract is covered by `tests/save-*.test.ts`, `tests/autosave.test.ts`
   migrate it.
 - **Tutorial callouts.** The closed moment/surface contract and callout UI are
   complete; individual dismissal, global skip at New Game and in Settings, and
-  reset are device-level and add no save field. M2 ships no production prompt
-  definitions; the first-hour prompt families are M3 content, and tests use a
-  test-only fixture catalog.
+  reset are device-level and add no save field. The production first-hour
+  catalog in `packages/application/src/tutorial/first-hour.ts` supplies the
+  seven prompt families; action tokens resolve to the current primary bindings
+  when a prompt is selected. Tests also use a test-only fixture catalog.
 - **Accessibility.** Every DOM surface exposes semantic names/roles/state and
   live announcements; core flows are keyboard-only with visible focus, no
   traps, no pointer-only action, and focus return; 200% text/zoom keeps

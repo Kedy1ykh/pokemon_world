@@ -28,7 +28,7 @@ export interface MenuScreenProps extends CatalogScreenProps {
   readonly pokedex?: PokedexCatalog;
   /** Authored zone facts for the summary's weather-gated evolutions. */
   readonly world?: Pick<WorldCatalog, 'zonesById'>;
-  /** Test-only/M2 prompt definitions for contextual tutorial callouts. */
+  /** Contextual tutorial prompt definitions for callouts. */
   readonly tutorial?: TutorialPromptCatalog;
   /** Offline pack controls shared by Settings and Download All Content. */
   readonly offline?: OfflineContentService;

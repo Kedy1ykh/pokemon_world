@@ -719,8 +719,8 @@ describe('field services through the real content', () => {
     const flags = (): readonly string[] =>
       controller.store.getState().save?.flags ?? [];
     await triggerEnter(controller, 'bike-crank-pin');
-    // The task site announces its field-ability tutorial trigger even though
-    // no first-hour prompt content is authored in M2.
+    // The task site announces its field-ability tutorial trigger; the
+    // production first-hour catalog consumes it.
     expect(controller.store.getState().tutorialTriggers).toEqual(
       expect.arrayContaining([
         expect.objectContaining({
