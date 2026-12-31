@@ -81,6 +81,46 @@
           "autosaveTrigger": "key-item-pickup"
         }
       ]
+    },
+    {
+      "id": "climb",
+      "name": "Quarry Stair Climb",
+      "description": "Find the three fallen climbing pegs at the quarry's tool crib and first landing, refit the handhold rail, and climb the repaired switchback.",
+      "zoneId": "hearthplain",
+      "fieldAbility": "climb",
+      "steps": [
+        {
+          "id": "peg-tool-crib",
+          "title": "Find the three fallen climbing pegs",
+          "zoneId": "hearthplain",
+          "subAreaId": "quarry-stair",
+          "objectId": "peg-tool-crib",
+          "flag": "world.climb.peg-tool-crib",
+          "scriptId": "climb-peg-tool-crib-script",
+          "autosaveTrigger": "key-item-pickup"
+        },
+        {
+          "id": "handhold-refit",
+          "title": "Refit the handhold rail",
+          "zoneId": "hearthplain",
+          "subAreaId": "quarry-stair",
+          "objectId": "handhold-refit",
+          "flag": "world.climb.refit",
+          "scriptId": "climb-handhold-refit-script",
+          "autosaveTrigger": "key-item-pickup"
+        },
+        {
+          "id": "switchback-climb",
+          "title": "Climb the repaired switchback",
+          "zoneId": "hearthplain",
+          "subAreaId": "quarry-stair",
+          "objectId": "switchback-climb",
+          "flag": "world.climb.complete",
+          "grantsFieldAbility": "climb",
+          "scriptId": "climb-switchback-climb-script",
+          "autosaveTrigger": "key-item-pickup"
+        }
+      ]
     }
   ]
 }
