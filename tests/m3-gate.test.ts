@@ -105,8 +105,8 @@ describe('M3 content-complete gate', () => {
         lairs: 9,
         seamLayers: 0,
         waypoints: 12,
-        quests: { legendaryMythical: 1, side: 1, main: 0, mainBeats: 0, miniBosses: 0 },
-        cast: { supporting: 6, supportingStates: 14, battle: 1 },
+        quests: { legendaryMythical: 1, side: 3, main: 0, mainBeats: 0, miniBosses: 1 },
+        cast: { supporting: 6, supportingStates: 18, battle: 1 },
         trainers: { rosterRows: 288 },
         assets: { forms: 86, starters: 27 },
       },
@@ -134,7 +134,7 @@ describe('M3 content-complete gate', () => {
       ok: false,
     });
     // The full cry corpus closes the assets.audioSlots category.
-    expect(report.gaps.length).toBe(36);
+    expect(report.gaps.length).toBe(34);
   });
 
   it('rejects every pair of gate modes', () => {

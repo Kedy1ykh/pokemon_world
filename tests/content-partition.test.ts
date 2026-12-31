@@ -146,10 +146,14 @@ describe('accepted boot and lazy partition', () => {
     ]) {
       expectFamilyBooted(familyId);
     }
-    expect(familyRecords('discoveries')).toEqual({});
+    expect(Object.keys(familyRecords('discoveries'))).toEqual([
+      'old-barrow-press-hollow',
+    ]);
     expect(Object.keys(familyRecords('quests'))).toEqual([
       'mythical.diancie',
       'side.orchard-second-harvest',
+      'side.press-stones-hollow',
+      'side.siding-signal',
     ]);
     for (const chunkId of Object.values(familyRecords('quests'))) {
       expect(boot.has(chunkId), chunkId).toBe(false);

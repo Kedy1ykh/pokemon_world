@@ -4564,6 +4564,11 @@
        "name": "artFrame",
        "type": "string",
        "value": "barrel"
+      },
+      {
+       "name": "hiddenWhenFlag",
+       "type": "string",
+       "value": "side.press-stones-hollow.press-refitted"
       }
      ],
      "rotation": 0,
@@ -6366,6 +6371,120 @@
     {
      "height": 16,
      "id": 58,
+     "name": "old-press-wedge-niche",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Press-wedge niche"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "old-barrow-press-wedge-niche"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "stone-wall"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 96,
+     "y": 336
+    },
+    {
+     "height": 16,
+     "id": 59,
+     "name": "old-press-wedge",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Press-wedge"
+      },
+      {
+       "name": "hiddenWhenFlag",
+       "type": "string",
+       "value": "world.old-barrow-press-wedge-found"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "log"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 112,
+     "y": 336
+    },
+    {
+     "height": 32,
+     "id": 60,
+     "name": "old-press-refitted",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Refitted old press"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "side.press-stones-hollow.press-refitted"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "barrel"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 32,
+     "x": 128,
+     "y": 368
+    },
+    {
+     "height": 16,
+     "id": 61,
      "name": "old-barrow-to-hollowheart",
      "properties": [
       {
@@ -6403,7 +6522,7 @@
     },
     {
      "height": 16,
-     "id": 59,
+     "id": 62,
      "name": "old-barrow-from-hollowheart",
      "properties": [
       {
@@ -6438,7 +6557,7 @@
   }
  ],
  "nextlayerid": 5,
- "nextobjectid": 60,
+ "nextobjectid": 63,
  "orientation": "orthogonal",
  "properties": [
   {

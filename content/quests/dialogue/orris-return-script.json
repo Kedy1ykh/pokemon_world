@@ -1,0 +1,33 @@
+{
+  "id": "orris-return-script",
+  "variants": [
+    {
+      "id": "return",
+      "budgetFor": [{ "questId": "side.orchard-second-harvest" }],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "orris",
+          "text": "You found all three! Not a seed spilled?"
+        },
+        {
+          "kind": "prompt",
+          "prompt": "Hand over the seed crates?",
+          "options": [
+            {
+              "label": "Hand over the crates",
+              "effects": [
+                { "setFlag": "world.orchard.crates-returned" }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "speakerId": "orris",
+          "text": "Then the orchard rows go back in today. Take this for your trouble — the next harvest is yours too."
+        }
+      ]
+    }
+  ]
+}

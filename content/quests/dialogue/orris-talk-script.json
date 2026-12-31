@@ -4,92 +4,82 @@
     {
       "id": "request",
       "condition": {
-        "all": [
+        "any": [
           {
             "questStatus": "side.orchard-second-harvest",
-            "status": "active",
-            "beatId": "recover-crates"
+            "status": "active"
           },
           {
-            "not": {
-              "flag": "side.orchard-second-harvest.crates-recovered"
-            }
+            "questStatus": "side.siding-signal",
+            "status": "active"
           }
         ]
       },
       "budgetFor": [
-        {
-          "questId": "side.orchard-second-harvest"
-        }
+        { "questId": "side.orchard-second-harvest" },
+        { "questId": "side.siding-signal" }
       ],
       "statements": [
         {
           "kind": "line",
           "speakerId": "orris",
-          "text": "The storm scattered the new orchard's seed crates along the Millrace."
+          "text": "The storm scattered the new orchard's seed crates along the Millrace. Three crates, all the way out on the riverside."
         },
         {
           "kind": "line",
           "speakerId": "orris",
           "text": "Three crates, all the way out on the riverside. Bring them home and we can still plant the second harvest."
+        },
+        {
+          "kind": "line",
+          "speakerId": "orris",
+          "text": "The old siding's signal lamp has gone dark too. A tinker named Dabney has camped there — free the jammed signal-box and the lamp can burn again."
         }
       ]
     },
     {
-      "id": "return",
+      "id": "mystery",
       "condition": {
-        "questStatus": "side.orchard-second-harvest",
-        "status": "active",
-        "beatId": "return-crates"
+        "questStatus": "side.press-stones-hollow",
+        "status": "active"
       },
-      "budgetFor": [
-        {
-          "questId": "side.orchard-second-harvest"
-        }
-      ],
+      "budgetFor": [{ "questId": "side.press-stones-hollow" }],
       "statements": [
         {
           "kind": "line",
           "speakerId": "orris",
-          "text": "You found all three! Not a seed spilled?"
-        },
-        {
-          "kind": "prompt",
-          "prompt": "Hand over the seed crates?",
-          "options": [
-            {
-              "label": "Hand over the crates",
-              "effects": [
-                {
-                  "setFlag": "world.orchard.crates-returned"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "line",
-          "speakerId": "orris",
-          "text": "Then the orchard rows go back in today. Take this for your trouble — the next harvest is yours too."
+          "text": "The old press on the terraces has a loose stone with a hollow carved into it. If you find its missing wedge, the old screw might turn again."
         }
       ]
     },
     {
       "id": "world",
       "condition": {
-        "questStatus": "side.orchard-second-harvest",
-        "status": "complete"
+        "any": [
+          {
+            "questStatus": "side.orchard-second-harvest",
+            "status": "complete"
+          },
+          {
+            "questStatus": "side.press-stones-hollow",
+            "status": "complete"
+          },
+          {
+            "questStatus": "side.siding-signal",
+            "status": "complete"
+          }
+        ]
       },
       "budgetFor": [
-        {
-          "questId": "side.orchard-second-harvest"
-        }
+        { "questId": "side.orchard-second-harvest" },
+        { "questId": "side.press-stones-hollow" },
+        { "questId": "side.siding-signal" }
       ],
       "statements": [
         {
           "kind": "line",
           "speakerId": "orris",
-          "text": "Look at them — new orchard rows, right where the old ones stood. The second harvest is on its way."
+          "text": "The orchard rows are back in, the old press is turning, and the siding lamp burns again. Hearthplain sounds like itself."
         }
       ]
     },

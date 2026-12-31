@@ -1,0 +1,14 @@
+{
+  "id": "siding-semaphore-lever-script",
+  "variants": [
+    {
+      "budgetFor": [{ "questId": "side.siding-signal" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The semaphore lever is stuck upright. You work it down until it clicks into its rest."
+        }
+      ]
+    }
+  ]
+}

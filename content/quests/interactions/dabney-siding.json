@@ -1,0 +1,7 @@
+{
+  "id": "dabney-siding",
+  "target": { "kind": "npc", "castId": "dabney" },
+  "event": "interact",
+  "handlerId": "world.mini-boss",
+  "scriptId": "dabney-siding-script"
+}

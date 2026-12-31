@@ -1,0 +1,23 @@
+{
+  "id": "siding-semaphore-lever",
+  "target": {
+    "kind": "object",
+    "objectId": "rail-siding-semaphore-lever",
+    "site": { "zoneId": "hearthplain", "subAreaId": "millrace-run" }
+  },
+  "event": "interact",
+  "condition": {
+    "all": [
+      {
+        "questStatus": "side.siding-signal",
+        "status": "active",
+        "beatId": "free-signal-box"
+      },
+      { "not": { "flag": "world.siding.lever-reset" } }
+    ]
+  },
+  "scriptId": "siding-semaphore-lever-script",
+  "effects": [
+    { "setFlag": "world.siding.lever-reset" }
+  ]
+}

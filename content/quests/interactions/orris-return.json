@@ -1,0 +1,11 @@
+{
+  "id": "orris-return",
+  "target": { "kind": "npc", "castId": "orris" },
+  "event": "interact",
+  "condition": {
+    "questStatus": "side.orchard-second-harvest",
+    "status": "active",
+    "beatId": "return-crates"
+  },
+  "scriptId": "orris-return-script"
+}

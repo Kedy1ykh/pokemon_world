@@ -4,6 +4,7 @@ import type {
   MessageLogEntry,
 } from '@pokeworld/core';
 import type { AutosaveTrigger } from '../autosave';
+import type { ClassTrainerBattleRef } from '../world/miniBosses';
 
 /** New-game handoff is either waiting on its intro dialogue or ready to enter. */
 export const HANDOFF_STAGES = ['ready', 'dialogue'] as const;
@@ -42,6 +43,11 @@ export interface DialogueRuntimeState {
    * battle. The controller sets it only while the battle is available.
    */
   readonly battleRivalId?: string;
+  /**
+   * Set for a pre-battle class-trainer script: finishing it starts this
+   * roster battle. A mini-boss sets it only while its trial is available.
+   */
+  readonly battleClassTrainer?: ClassTrainerBattleRef;
 }
 
 /** The last-100 log is session state; it is never part of a save snapshot. */

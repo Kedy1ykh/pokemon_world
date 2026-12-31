@@ -1,0 +1,23 @@
+{
+  "id": "siding-signal-crank",
+  "target": {
+    "kind": "object",
+    "objectId": "rail-siding-signal-crank",
+    "site": { "zoneId": "hearthplain", "subAreaId": "millrace-run" }
+  },
+  "event": "interact",
+  "condition": {
+    "all": [
+      {
+        "questStatus": "side.siding-signal",
+        "status": "active",
+        "beatId": "free-signal-box"
+      },
+      { "not": { "flag": "world.siding.crank-freed" } }
+    ]
+  },
+  "scriptId": "siding-signal-crank-script",
+  "effects": [
+    { "setFlag": "world.siding.crank-freed" }
+  ]
+}

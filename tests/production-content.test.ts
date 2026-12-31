@@ -838,10 +838,14 @@ describe('production bundle and loader', () => {
     );
     expectBoot('glasshouse-exhibits', 'rhyhorn', false);
 
-    expect(familyRecords('discoveries')).toEqual({});
+    expect(Object.keys(familyRecords('discoveries'))).toEqual([
+      'old-barrow-press-hollow',
+    ]);
     expect(Object.keys(familyRecords('quests'))).toEqual([
       'mythical.diancie',
       'side.orchard-second-harvest',
+      'side.press-stones-hollow',
+      'side.siding-signal',
     ]);
     for (const chunkId of Object.values(familyRecords('quests'))) {
       expect(bootChunks.has(chunkId), chunkId).toBe(false);

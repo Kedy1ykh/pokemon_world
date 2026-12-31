@@ -164,6 +164,12 @@ export interface SaveContentFacts {
    * most one member.
    */
   readonly flags?: readonly SaveFlagFact[];
+  /**
+   * Authored journal discovery ids. Recording one writes its derived
+   * `discovery.<id>` flag, which save validation accepts without a matching
+   * declaration in flags.json.
+   */
+  readonly discoveryIds?: readonly string[];
 }
 
 export interface SaveQuestFact {

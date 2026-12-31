@@ -1,0 +1,14 @@
+{
+  "id": "siding-signal-crank-script",
+  "variants": [
+    {
+      "budgetFor": [{ "questId": "side.siding-signal" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The signal crank is seized with rust. A sharp pull frees it, and the signal arm creeps up."
+        }
+      ]
+    }
+  ]
+}

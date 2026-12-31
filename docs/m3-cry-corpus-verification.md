@@ -72,7 +72,7 @@ files were added.
 present, with 0 audio placeholders and 0 missing audio slots. The remaining
 4,632 `m3Pending` art slots belong to the separate art corpus. `m3:coverage`
 reports the `assets.audioSlots` category as expected 2,311 / actual 2,311 /
-ok (36 unrelated M3 gaps remain).
+ok (34 unrelated M3 gaps remain).
 
 Generated `ASSETS.md` lists every primary and fallback id with its authorship,
 license, local file and fallback chain, including the shared `421.ogg` TPC

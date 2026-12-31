@@ -20,8 +20,10 @@ import {
   interactionSchema,
   isOrdinaryTrainerDefeatedFlag,
   isOrdinaryTrainerRematchFlag,
+  isMiniBossWinFlag,
   isRivalWinFlag,
   journalDiscoverySchema,
+  miniBossWinFlag,
   questSchema,
   questsVersionFileSchema,
   trainerRosterKey,
@@ -794,6 +796,10 @@ function validateQuestCorpusSemantics(
     // the rival is beaten; the rival content family validates the record-to-
     // flag binding and the flag's declaration.
     if (isRivalWinFlag(flag.id)) producedFlags.add(flag.id);
+    // A mini-boss win flag is written by the battle-end domain source from a
+    // real class-roster battle; the quest's trial beat reads it and the
+    // mini-boss block validates the binding and declaration.
+    if (isMiniBossWinFlag(flag.id)) producedFlags.add(flag.id);
   }
   for (const declaration of handlerDeclarations) {
     if (!attachedHandlerIds.has(declaration.id)) continue;
@@ -1411,6 +1417,15 @@ function validateQuestCorpusSemantics(
         'QST-FLAG',
         `${location}.refreshOnRest`,
         'A rival win record must persist across rests so a win never rematches.',
+        false,
+        true,
+      );
+    }
+    if (isMiniBossWinFlag(flag.id) && flag.refreshOnRest === true) {
+      report(
+        'QST-FLAG',
+        `${location}.refreshOnRest`,
+        'A mini-boss win record must persist across rests so a win never rematches.',
         false,
         true,
       );
@@ -2104,6 +2119,95 @@ function validateQuestCorpusSemantics(
         quest.miniBoss.roster.tier,
         quest.miniBoss.roster.variant,
       );
+      // The accepted first-hour mini-bosses fight their class's T1 rematch
+      // roster; the roster family already enforces itemless T1 members.
+      if (
+        quest.miniBoss.roster.tier !== 'T1' ||
+        quest.miniBoss.roster.variant !== 'rematch'
+      ) {
+        report(
+          'QST-SIDE',
+          `${base}.miniBoss.roster`,
+          'A first-hour mini-boss must use its class T1 rematch roster.',
+          { tier: 'T1', variant: 'rematch' },
+          quest.miniBoss.roster,
+        );
+      }
+      // The controller intercepts `world.mini-boss` and starts the class
+      // battle only at the quest's trial beat. The binding is the one
+      // unconditioned interaction on the mini-boss cast; scripts may vary by
+      // flag state.
+      const bindings = [...corpus.interactions.values()].filter(
+        (interaction) =>
+          interaction.event === 'interact' &&
+          interaction.handlerId === 'world.mini-boss' &&
+          interaction.target.kind === 'npc' &&
+          interaction.target.castId === quest.miniBoss!.castId,
+      );
+      if (bindings.length !== 1) {
+        report(
+          'QST-SIDE',
+          `${base}.miniBoss`,
+          `A mini-boss needs exactly one world.mini-boss interaction targeting its cast "${quest.miniBoss.castId}", found ${bindings.length}.`,
+          1,
+          bindings.length,
+        );
+      }
+      const winFlag = miniBossWinFlag(quest.miniBoss.castId);
+      const winDeclaration = corpus.flags.get(winFlag);
+      if (winDeclaration === undefined) {
+        report(
+          'QST-SIDE',
+          `${base}.miniBoss.castId`,
+          `A mini-boss requires its derived win flag "${winFlag}" to be declared.`,
+          winFlag,
+          undefined,
+        );
+      } else {
+        if (winDeclaration.owner !== 'world') {
+          report(
+            'QST-SIDE',
+            `${base}.miniBoss.castId`,
+            `The mini-boss win flag "${winFlag}" must be owned by the world.`,
+            'world',
+            winDeclaration.owner,
+          );
+        }
+        if (winDeclaration.refreshOnRest === true) {
+          report(
+            'QST-SIDE',
+            `${base}.miniBoss.castId`,
+            `The mini-boss win flag "${winFlag}" must not refresh on rest.`,
+            false,
+            true,
+          );
+        }
+      }
+      const trialBeats = quest.beats.filter((beat) =>
+        beat.objectives.some((objective) =>
+          collectConditionLeaves(objective.doneWhen, '').some(
+            (leaf) =>
+              'flag' in leaf.condition && leaf.condition.flag === winFlag,
+          ),
+        ),
+      );
+      if (trialBeats.length !== 1) {
+        report(
+          'QST-SIDE',
+          `${base}.beats`,
+          `A mini-boss quest needs exactly one trial beat whose objective reads its derived win flag "${winFlag}", found ${trialBeats.length}.`,
+          1,
+          trialBeats.length,
+        );
+      } else if (trialBeats[0]!.handlerId !== undefined) {
+        report(
+          'QST-SIDE',
+          `${base}.beats[${quest.beats.indexOf(trialBeats[0]!)}].handlerId`,
+          'The mini-boss trial beat is settled by the derived win flag and must not declare a handler.',
+          undefined,
+          trialBeats[0]!.handlerId,
+        );
+      }
       const rosterSpecies = references.rosterSpecies?.get(rosterKey);
       if (rosterSpecies !== undefined) {
         if (rosterSpecies.length < 2 || rosterSpecies.length > 4) {
@@ -3146,6 +3250,20 @@ function validateQuestCorpusSemantics(
         }
         for (const effect of interaction.effects ?? []) {
           applyEffect(effect, true);
+        }
+        if (interaction.handlerId === 'world.mini-boss') {
+          // Reaching the binding interaction lets the player fight the
+          // class battle; its derived win flag is the battle-domain source.
+          for (const candidate of corpus.quests.values()) {
+            if (
+              candidate.kind === 'side' &&
+              candidate.miniBoss !== undefined &&
+              interaction.target.kind === 'npc' &&
+              interaction.target.castId === candidate.miniBoss.castId
+            ) {
+              flags.add(miniBossWinFlag(candidate.miniBoss.castId));
+            }
+          }
         }
         if (interaction.handlerId !== undefined) {
           const declaration = handlerById.get(interaction.handlerId);

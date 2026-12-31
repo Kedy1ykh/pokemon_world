@@ -444,6 +444,15 @@ export function validateSaveSnapshot(
     for (const flagId of snapshot.flags) {
       const flag = flagById.get(flagId);
       if (flag === undefined) {
+        const discoveryId = flagId.startsWith('discovery.')
+          ? flagId.slice('discovery.'.length)
+          : null;
+        if (
+          discoveryId !== null &&
+          facts.discoveryIds?.includes(discoveryId) === true
+        ) {
+          continue;
+        }
         issues.push(
           shapeIssue(
             'SAVE-FLAG-UNKNOWN',

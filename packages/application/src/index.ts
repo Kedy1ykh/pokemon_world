@@ -654,6 +654,15 @@ export {
   type OrdinaryTrainerBattleSelection,
   type TrainerCatalog,
 } from './world/trainers';
+export {
+  findMiniBossAt,
+  miniBossBattleState,
+  miniBossTrialBeat,
+  selectMiniBossBattle,
+  type ClassTrainerBattleRef,
+  type MiniBossBattleSelection,
+  type MiniBossBattleState,
+} from './world/miniBosses';
 export { loadSaveContentFacts } from './save/content-facts';
 export {
   buildStarterCandidateViews,
