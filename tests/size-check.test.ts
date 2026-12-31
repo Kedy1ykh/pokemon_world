@@ -200,9 +200,10 @@ describe('deterministic size checks', () => {
       path.join(contentDir, 'assets', 'art', 'background.png'),
       randomBytes(1024 * 1024),
     );
-    const audioRecord = (id: string, file: string) => ({
+    const audioRecord = (id: string, file: string, source?: string) => ({
       id,
       file,
+      ...(source === undefined ? {} : { source }),
       audio: {
         durationSeconds: 60,
         loop: true,
@@ -304,9 +305,10 @@ describe('deterministic size checks', () => {
       path.join(contentDir, 'assets', 'audio', 'full.ogg'),
       randomBytes(AUDIO_BUDGET_BYTES + 1),
     );
-    const audioRecord = (id: string, file: string) => ({
+    const audioRecord = (id: string, file: string, source?: string) => ({
       id,
       file,
+      ...(source === undefined ? {} : { source }),
       audio: {
         durationSeconds: 0.6,
         loop: false,
@@ -321,9 +323,13 @@ describe('deterministic size checks', () => {
           id: 'boot',
           dependencies: [],
           records: {
-            'battle:pidgey': { id: 'battle:pidgey', file: 'art/background.png' },
             // A slice form's cries stay in the first-build package.
             'cry:pidgey': audioRecord('cry:pidgey', 'audio/slice.ogg'),
+            'cry-fallback:pidgey': audioRecord(
+              'cry-fallback:pidgey',
+              'audio/slice.ogg',
+              'AI-generated synthesized cry fallback for #86',
+            ),
             'music:title': audioRecord('music:title', 'audio/slice.ogg'),
             // Non-slice forms are full-corpus audio and have no cap here.
             'cry:bulbasaur': audioRecord(

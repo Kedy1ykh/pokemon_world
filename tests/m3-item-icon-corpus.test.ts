@@ -230,8 +230,8 @@ describe('M3 item icon runtime and credits (#162)', () => {
 
   it('generates credits rows that disclose the AI-generated icons', () => {
     const credits = readFileSync(path.join(outDir, 'ASSETS.md'), 'utf8');
-    expect(credits).toContain('- Total assets: 6504');
-    expect(credits).toContain('- Final assets: 4743');
+    expect(credits).toContain('- Total assets: 11136');
+    expect(credits).toContain('- Final assets: 11085');
     const rows = new Map(
       credits
         .split('\n')

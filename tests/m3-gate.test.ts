@@ -108,15 +108,15 @@ describe('M3 content-complete gate', () => {
         quests: { legendaryMythical: 1, side: 3, main: 0, mainBeats: 0, miniBosses: 1 },
         cast: { supporting: 6, supportingStates: 18, battle: 1 },
         trainers: { rosterRows: 288 },
-        assets: { forms: 86, starters: 27 },
+        assets: { forms: 1143, starters: 312 },
       },
       categories: {
         'trainers.classes': { expected: 12, actual: 12, ok: true },
         'trainers.rosters': { expected: 96, actual: 96, ok: true },
         'trainers.rosterRows': { expected: 288, actual: 288, ok: true },
-        'assets.forms': { expected: 1143, actual: 86, ok: false },
-        'assets.starters': { expected: 312, actual: 27, ok: false },
-        'assets.artSlots': { expected: 8822, actual: 2480, ok: false },
+        'assets.forms': { expected: 1143, actual: 1143, ok: true },
+        'assets.starters': { expected: 312, actual: 312, ok: true },
+        'assets.artSlots': { expected: 8822, actual: 8822, ok: true },
         'assets.audioSlots': { expected: 2311, actual: 2311, ok: true },
       },
     });
@@ -134,7 +134,7 @@ describe('M3 content-complete gate', () => {
       ok: false,
     });
     // The full cry corpus closes the assets.audioSlots category.
-    expect(report.gaps.length).toBe(34);
+    expect(report.gaps.length).toBe(31);
   });
 
   it('rejects every pair of gate modes', () => {

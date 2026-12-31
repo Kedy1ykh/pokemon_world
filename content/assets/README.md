@@ -18,7 +18,7 @@ content/assets/
     audio.json   # first-build music, stingers, SFX, ambience + placeholders
     cries.json   # TPC cries and synthesized fallback slots
   files/         # vendored local files, paths referenced by entries
-    art/pokeapi/ # T1 battle/dex default sprites (86 files, shared)
+    art/pokeapi/ # T1 battle/dex default sprites (1,143 forms, shared)
     art/pokeapi/items/ # 298 T1 PokeAPI item sprites
     art/pokeapi/animated|back|shiny|back-shiny/ # T1 battle variants
     art/t0/      # AI-generated T0 UI, environment, sprite and icon art (incl. 279 item icons)
@@ -33,24 +33,22 @@ content/assets/
   licenses/      # pack-level license texts and source record
 ```
 
-The authored pack has 4,743 final entries and 51 placeholders: the 48
+The authored pack has 11,085 final entries and 51 placeholders: the 48
 documented overworld fallbacks (the 47 PMD SpriteCollab species gaps, including
 Trumbeak, plus `gimmighoul-roaming`) and the three `placeholder:` terminals.
 The final pack includes the AI-generated T0 art (including 279 original
 per-item icons), music, stingers, signature SFX and 1,143 synthesized cry
-fallbacks; T1 battle/dex sprites, 298 T1 item sprites and battle variants; 978
-T2 PMD overworld species sheets plus 117 admitted-alternate base-species
-aliases; TPC primary cries for all 1,143 canonical forms from 1,142 unique
-files; two CC0 ambience beds; and the OFL font. At load time the pipeline
-additionally derives labeled placeholders for the six remaining per-form slots
-of the 285 starter forms outside the slice asset scope, filling them from the
-fixed 312-species starter pool wherever the authored manifest has no entry
-(1,710 derived entries; 6,504 runtime entries in total). The 600 per-item item
-icons are `ui:item-icon-<itemId>` entries: 298 PokeAPI T1 sprites, 23 balls
-reusing the existing T0 ball files, and 279 original AI-generated T0 icons (277
-TMs plus `old-stick` and `oricorio-nectar`). The legacy `ui:item-icons` sheet
-remains in the manifest for the M2 pin and as the runtime compatibility
-fallback. The T1/T2/CC0/OFL files are vendored from the pinned
+fallbacks; T1 battle/dex sprites for all 1,143 forms, 298 T1 item sprites and
+battle variants; 978 T2 PMD overworld species sheets plus 117 admitted-alternate
+base-species aliases; TPC primary cries for all 1,143 canonical forms from
+1,142 unique files; two CC0 ambience beds; and the OFL font. All per-form slots
+are now authored, so the pipeline derives no starter placeholders and the
+runtime `assets` family holds 11,136 entries. The 600 per-item item icons are
+`ui:item-icon-<itemId>` entries: 298 PokeAPI T1 sprites, 23 balls reusing the
+existing T0 ball files, and 279 original AI-generated T0 icons (277 TMs plus
+`old-stick` and `oricorio-nectar`). The legacy `ui:item-icons` sheet remains in
+the manifest for the M2 pin and as the runtime compatibility fallback. The
+T1/T2/CC0/OFL files are vendored from the pinned
 web sources recorded in
 [`licenses/README.md`](licenses/README.md); they are accepted under the #10
 tiers, not legal clearance. The AI-generated originals are disclosed there
@@ -249,6 +247,46 @@ the deterministic offline fallback generator. They write
 `tools/audio/m3-tpc-cry-mapping.json` and
 `tools/audio/m3-cry-fallback-mapping.json` and both support `--verify-only`.
 No runtime code fetches audio over the network.
+
+## M3 form battle/dex pack (#161)
+
+The M3 form battle/dex pack adds 6,342 final T1 entries for the 1,057 forms
+the M1 pack did not author. The 86 M1 forms and their 516 battle/dex/variant
+entries are left untouched. Every one of the 1,143 admitted forms now has its
+six slots:
+
+- `battle:` and `dex:` share one 96×96 static front PNG at
+  `art/pokeapi/{stem}.png`, matching the M1 convention;
+- `battle-animated:` is the Gen V animated front at
+  `art/pokeapi/animated/{stem}.gif`;
+- `battle-back:`, `battle-shiny:` and `battle-back-shiny:` are the back,
+  shiny-front and shiny-back PNGs under `art/pokeapi/back/`, `shiny/` and
+  `back-shiny/`.
+
+The pinned source is PokeAPI/sprites at `d7b009d9`. The pack writes 5,284 new
+files: 4,228 static PNGs (front, back, shiny, shiny-back) and 1,056 animated
+GIFs. Most forms use the crosswalk's `pokeapi.id`; Cherrim Sunshine, the one
+admitted alternate without a PokeAPI row, uses the repository's existing
+`421-sunshine` sprite stem. Xerneas has no Gen V animated file at the pin, so
+`battle-animated:xerneas` is a final static alias to `art/pokeapi/716.png`
+with fallback `battle:xerneas` and `placeholder:art` and its own modification
+note. No placeholder is authored for it.
+
+All 1,142 animated GIFs have a 96×96 canvas. 1,080 needed normalization (1,002
+of them in this pack) and 62 were already 96×96 and are copied verbatim,
+matching the seven M1 files that needed no modification. Normalization uses
+the M1 ImageMagick pipeline (`-coalesce`, Mitchell-filter `-resize 96x96>`
+only for a larger canvas, transparent `-extent 96x96`, `-layers Optimize`),
+preserving native scale, frame timing and loop; every modified entry records
+that fact.
+
+The vendoring tool is
+[`tools/art/vendor_m3_form_sprites.py`](../../tools/art/vendor_m3_form_sprites.py)
+with its mapping at
+`tools/art/m3-form-battle-dex-mapping.json`. A full run needs Python 3.10+,
+Pillow and ImageMagick 7 and may use the network to fetch the pinned raw
+files; `--verify-only` is local. It is an offline authoring tool and is not
+part of any pnpm gate or runtime path.
 
 ## Manifest entry fields
 

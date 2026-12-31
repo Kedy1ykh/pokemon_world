@@ -44,9 +44,9 @@ describe('asset coverage report', () => {
           total: 8822,
           m2Required: 3418,
           m3Pending: 5404,
-          present: 2432,
-          placeholder: 1758,
-          missing: 4632,
+          present: 8774,
+          placeholder: 48,
+          missing: 0,
         },
         audioSlots: {
           total: 2311,
@@ -56,7 +56,7 @@ describe('asset coverage report', () => {
           placeholder: 0,
           missing: 0,
         },
-        entries: { total: 6504, final: 4743, placeholder: 1761 },
+        entries: { total: 11136, final: 11085, placeholder: 51 },
       },
     });
     expect(Object.keys(report.forms)).toHaveLength(1143);
@@ -122,15 +122,14 @@ describe('asset coverage report', () => {
     ]);
     expect(report.artSlots['battle:bulbasaur']).toEqual([
       'm2-required',
-      'placeholder',
+      'present',
     ]);
 
     expect(report.gaps.missingM2Required).toEqual([]);
     expect(report.gaps.fallbackProblems).toEqual([]);
-    expect(report.gaps.placeholders).toHaveLength(1761);
+    expect(report.gaps.placeholders).toHaveLength(51);
     expect(report.gaps.placeholders).toEqual(
       expect.arrayContaining([
-        'battle:bulbasaur',
         'overworld:trumbeak',
         'placeholder:art',
         'placeholder:audio-loop',
@@ -140,10 +139,16 @@ describe('asset coverage report', () => {
     // Final slice slots are never replaced by derived placeholders.
     expect(report.gaps.placeholders).not.toContain('battle:pidgey');
     expect(report.gaps.placeholders).not.toContain('cry-fallback:pidgey');
-    expect(report.gaps.missingM3Pending).toHaveLength(4632);
+    expect(report.gaps.placeholders).not.toContain('battle:bulbasaur');
+    expect(report.gaps.placeholders).not.toContain('overworld:bulbasaur');
+    expect(report.gaps.placeholders).not.toContain('cry:bulbasaur');
+    expect(report.gaps.placeholders).not.toContain('cry-fallback:bulbasaur');
+    expect(report.gaps.missingM3Pending).toHaveLength(0);
     expect(report.gaps.missingM3Pending).not.toContain('battle:bulbasaur');
     expect(report.gaps.missingM3Pending).not.toContain('cry-fallback:bulbasaur');
-    expect(report.gaps.missingM3Pending).toContain('battle:venusaur');
+    expect(report.gaps.missingM3Pending).not.toContain('battle:venusaur');
+    expect(report.gaps.missingM3Pending).not.toContain('overworld:venusaur');
+    expect(report.gaps.missingM3Pending).not.toContain('cry:venusaur');
     expect(report.gaps.missingM3Pending).not.toContain('cry-fallback:venusaur');
   });
 });
@@ -172,12 +177,24 @@ describe('asset coverage validation', () => {
   });
 
   it('reports M3-pending gaps without failing validation', () => {
-    const validation = validate(productionContentPath);
+    const contentDir = copyProductionContent();
+    editJson(
+      path.join(assetsDirForContent(contentDir), 'manifest/forms.json'),
+      (value: any) => {
+        const index = value.entries.findIndex(
+          (entry: any) => entry.id === 'overworld:abomasnow',
+        );
+        expect(index).toBeGreaterThanOrEqual(0);
+        value.entries.splice(index, 1);
+      },
+    );
+    const validation = validate(contentDir);
     expect(validation.result.status).toBe(0);
-    const coverage = runCoverage();
+    const coverage = runCoverage(contentDir);
     expect(coverage.result.status).toBe(0);
-    expect(coverage.report.gaps.missingM3Pending.length).toBeGreaterThan(0);
-    expect(coverage.report.gaps.missingM3Pending).toContain('battle:venusaur');
+    expect(coverage.report.gaps.missingM3Pending).toEqual(
+      expect.arrayContaining(['overworld:abomasnow']),
+    );
   });
 
   it('classifies starter slots from the live selection while the M1 pin stays at 27', () => {
@@ -191,7 +208,7 @@ describe('asset coverage validation', () => {
     expect(live.report.gaps.missingM2Required).toEqual([]);
     expect(live.report.artSlots['battle:bulbasaur']).toEqual([
       'm2-required',
-      'placeholder',
+      'present',
     ]);
 
     const pin = readJson(
@@ -214,7 +231,7 @@ describe('asset coverage validation', () => {
     });
     expect(coverage.report.artSlots['battle:bulbasaur']).toEqual([
       'm3-pending',
-      'placeholder',
+      'present',
     ]);
     expect(coverage.report.gaps.missingM2Required).toEqual([]);
 

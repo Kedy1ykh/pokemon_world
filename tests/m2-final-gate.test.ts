@@ -186,7 +186,7 @@ describe('final M2 gate', () => {
       ok: true,
       issues: [],
       counts: {
-        entries: { final: 4743, placeholder: 1761, total: 6504 },
+        entries: { final: 11085, placeholder: 51, total: 11136 },
         artSlots: { m2Required: 3418 },
         audioSlots: { m2Required: 767 },
         forms: { m2Required: 371, m3Pending: 772, total: 1143 },

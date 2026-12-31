@@ -17,7 +17,7 @@ auditioned by ear. The first-build audio record remains
 | Unique fallback files | 1,143 |
 | Derived form cry slots in coverage | 2,286 |
 | Audio slots reported present / missing | 2,311 / 0 |
-| Runtime assets after the full corpus | 6,504 (4,743 final, 1,761 placeholder) |
+| Runtime assets after the full corpus | 11,136 (11,085 final, 51 placeholder) |
 
 The 86 M1 slice `cry:` entries, the 86 M1 slice `cry-fallback:` entries and
 their files are preserved byte-identically. 1,056 TPC files and 1,057 fallback
@@ -69,10 +69,10 @@ files were added.
 ## Coverage and credits
 
 `pnpm assets:coverage` reports `ok: true`; all 2,286 form cry slots are
-present, with 0 audio placeholders and 0 missing audio slots. The remaining
-4,632 `m3Pending` art slots belong to the separate art corpus. `m3:coverage`
-reports the `assets.audioSlots` category as expected 2,311 / actual 2,311 /
-ok (34 unrelated M3 gaps remain).
+present, with 0 audio placeholders and 0 missing audio slots, and the form cry
+completion brings every form's full slot set to final. `m3:coverage` reports
+the `assets.audioSlots` category as expected 2,311 / actual 2,311 / ok (31
+unrelated M3 gaps remain).
 
 Generated `ASSETS.md` lists every primary and fallback id with its authorship,
 license, local file and fallback chain, including the shared `421.ogg` TPC

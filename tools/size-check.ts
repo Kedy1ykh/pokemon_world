@@ -72,9 +72,13 @@ function loadFirstBuildAudioSlotIds(): Set<string> {
 
 /**
  * A cry slot belongs to the first-build package when its form is one of the
- * 86 slice forms (the forms with a `battle:` asset). The rest of the 1,143
- * form-keyed corpus is M3 full-corpus audio.
+ * 86 M1 slice forms. Those forms are identified by the preserved #86
+ * provenance of their fallback entry; the rest of the 1,143 form-keyed
+ * corpus is M3 full-corpus audio.
  */
+const FIRST_BUILD_CRY_FALLBACK_SOURCE =
+  'AI-generated synthesized cry fallback for #86';
+
 function isFirstBuildAudioEntry(
   entryId: string,
   firstBuildSlots: ReadonlySet<string>,
@@ -279,13 +283,13 @@ export function runSizeCheck(options: SizeCheckOptions): SizeCheckReport {
           );
           if (assetsFamily !== undefined) {
             const firstBuildSlots = loadFirstBuildAudioSlotIds();
-            const sliceFormKeys = new Set(
-              Object.keys(assetsFamily.records)
-                .filter((id) => id.startsWith('battle:'))
-                .map((id) => id.slice('battle:'.length)),
-            );
             // file -> whether at least one first-build entry names it.
             const audioFiles = new Map<string, boolean>();
+            const audioEntries: {
+              entryId: string;
+              file: string;
+              source?: string;
+            }[] = [];
             const audioChunkIds = [
               ...new Set(Object.values(assetsFamily.records)),
             ].sort(compareStrings);
@@ -357,15 +361,37 @@ export function runSizeCheck(options: SizeCheckOptions): SizeCheckReport {
                   );
                   continue;
                 }
-                const firstBuild = isFirstBuildAudioEntry(
+                audioEntries.push({
                   entryId,
+                  file,
+                  ...(typeof raw['source'] === 'string'
+                    ? { source: raw['source'] }
+                    : {}),
+                });
+                audioFiles.set(file, audioFiles.get(file) ?? false);
+              }
+            }
+
+            const sliceFormKeys = new Set(
+              audioEntries
+                .filter(
+                  (entry) =>
+                    entry.entryId.startsWith('cry-fallback:') &&
+                    entry.source === FIRST_BUILD_CRY_FALLBACK_SOURCE,
+                )
+                .map((entry) =>
+                  entry.entryId.slice('cry-fallback:'.length),
+                ),
+            );
+            for (const entry of audioEntries) {
+              if (
+                isFirstBuildAudioEntry(
+                  entry.entryId,
                   firstBuildSlots,
                   sliceFormKeys,
-                );
-                audioFiles.set(
-                  file,
-                  (audioFiles.get(file) ?? false) || firstBuild,
-                );
+                )
+              ) {
+                audioFiles.set(entry.file, true);
               }
             }
 
