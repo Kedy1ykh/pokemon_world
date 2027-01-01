@@ -44,6 +44,13 @@ export {
   DIANCIE_DIAMOND_STORM_HANDLER_ID,
 } from './diancie-handlers';
 export {
+  ENTEI_MOUNTAINS_THROAT_HANDLER_ID,
+  ENTEI_SUMMER_BEACON_HANDLER_ID,
+  RAIKOU_CROWN_UNMADE_HANDLER_ID,
+  RAIKOU_EARTHING_CIRCUIT_HANDLER_ID,
+  SUICUNE_CLEANSED_WALK_HANDLER_ID,
+} from './gen2a-handlers';
+export {
   JOURNAL_CATEGORIES,
   advanceQuests,
   discoverQuestInSnapshot,

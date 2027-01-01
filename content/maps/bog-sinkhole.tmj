@@ -7193,6 +7193,44 @@
           "width": 16,
           "x": 736,
           "y": 320
+        },
+        {
+          "height": 16,
+          "name": "suicune-stain-bog-sinkhole",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:mirewood-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Choked spring-mouth"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "suicune-stain-bog-sinkhole"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock-pair"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 368,
+          "y": 192,
+          "id": 45
         }
       ],
       "opacity": 1,
@@ -7203,7 +7241,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 45,
+  "nextobjectid": 46,
   "orientation": "orthogonal",
   "properties": [
     {

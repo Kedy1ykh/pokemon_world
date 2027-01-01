@@ -1,0 +1,17 @@
+{
+  "id": "suicune-fen-warden-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "mirewood-fen-warden"
+  },
+  "event": "interact",
+  "scriptId": "mirewood-fen-warden-talk-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.suicune"
+    },
+    {
+      "setFlag": "world.suicune.fen-warden-heard"
+    }
+  ]
+}

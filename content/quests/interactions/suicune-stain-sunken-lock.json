@@ -1,0 +1,19 @@
+{
+  "id": "suicune-stain-sunken-lock",
+  "target": {
+    "kind": "object",
+    "objectId": "suicune-stain-sunken-lock",
+    "site": {
+      "zoneId": "mirewood",
+      "subAreaId": "sunken-lock"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.suicune",
+    "status": "active",
+    "beatId": "cleansed-walk"
+  },
+  "handlerId": "legendary.suicune.cleansed-walk",
+  "scriptId": "suicune-stain-sunken-lock-script"
+}

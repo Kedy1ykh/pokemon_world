@@ -86,6 +86,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'dig-camp-healing',
       'dig-camp-shop',
       'drowned-bell',
+      'drowned-bell-clear-spring',
       'entrance-post',
       'entrance-post-healing',
       'entrance-post-shop',
@@ -110,6 +111,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'industrial-town-shop',
       'island-shrines',
       'lava-tubes',
+      'lava-tubes-cradle-vent',
       'lunar-solar-observatory',
       'maren-gym',
       'market-port',
@@ -158,6 +160,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'underground-lake',
       'underthroat',
       'upper-range',
+      'works-tunnels-storm-vault',
       'written-stair',
     ];
     const outDir = makeTempDir('map-build');

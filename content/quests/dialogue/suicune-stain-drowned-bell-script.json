@@ -1,0 +1,30 @@
+{
+  "id": "suicune-stain-drowned-bell-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.suicune.stain-bell-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.suicune"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The bell's own spring clears. The pure current reaches the inner spring, and the old ford-stones stand clear all the way to the bell."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The current is still foul. The bell's spring does not clear."
+        }
+      ]
+    }
+  ]
+}

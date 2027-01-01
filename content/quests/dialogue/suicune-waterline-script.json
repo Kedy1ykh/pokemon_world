@@ -1,0 +1,17 @@
+{
+  "id": "suicune-waterline-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Drowned Bell's black waterline stands high on the stone, and the rope hangs dry."
+        },
+        {
+          "kind": "line",
+          "text": "The old mark cut into the shrine reads: when the bell can ring, the north wind walks."
+        }
+      ]
+    }
+  ]
+}

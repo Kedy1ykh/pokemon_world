@@ -1,0 +1,19 @@
+{
+  "id": "raikou-ring-dead-line",
+  "target": {
+    "kind": "object",
+    "objectId": "raikou-ring-dead-line",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "dead-line"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.raikou",
+    "status": "active",
+    "beatId": "earthing-circuit"
+  },
+  "handlerId": "legendary.raikou.earthing-circuit",
+  "scriptId": "raikou-ring-dead-line-script"
+}

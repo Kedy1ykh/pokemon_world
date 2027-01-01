@@ -1,0 +1,13 @@
+{
+  "id": "suicune-bell-rope-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The bell-rope is dry and stiff; three stains have choked the basin below it."
+        }
+      ]
+    }
+  ]
+}

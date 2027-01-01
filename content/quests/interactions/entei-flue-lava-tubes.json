@@ -1,0 +1,19 @@
+{
+  "id": "entei-flue-lava-tubes",
+  "target": {
+    "kind": "object",
+    "objectId": "entei-flue-lava-tubes",
+    "site": {
+      "zoneId": "cinder-caldera",
+      "subAreaId": "lava-tubes"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.entei",
+    "status": "active",
+    "beatId": "mountains-throat"
+  },
+  "handlerId": "legendary.entei.mountains-throat",
+  "scriptId": "entei-flue-lava-tubes-script"
+}

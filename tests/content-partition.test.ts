@@ -149,16 +149,22 @@ describe('accepted boot and lazy partition', () => {
     expect(Object.keys(familyRecords('discoveries'))).toEqual([
       'canopy-planters-promise',
       'cinder-caldera-bathhouse-token',
+      'entei-vent-line',
       'frostveil-first-lantern',
       'harborline-low-water-table',
       'lamplighter-lantern',
       'mirewood-drowned-logbook',
       'old-barrow-press-hollow',
+      'raikou-earthing-road',
+      'suicune-ford-stones',
       'sunscar-star-socket',
       'tideglass-storm-watch-lantern',
       'wayfarer-guest-star',
     ]);
     expect(Object.keys(familyRecords('quests'))).toEqual([
+      'legendary.entei',
+      'legendary.raikou',
+      'legendary.suicune',
       'mythical.diancie',
       'side.bathhouse-spring',
       'side.counting-posts',

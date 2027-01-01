@@ -6526,6 +6526,39 @@
           "width": 16,
           "x": 400,
           "y": 144
+        },
+        {
+          "height": 16,
+          "name": "hot-springs-keeper",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "sprite:npc-set"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Hot-springs keeper"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "entei-keeper-talk"
+            }
+          ],
+          "rotation": 0,
+          "type": "npc",
+          "visible": true,
+          "width": 16,
+          "x": 352,
+          "y": 320,
+          "id": 67
         }
       ],
       "opacity": 1,
@@ -6536,7 +6569,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 67,
+  "nextobjectid": 68,
   "orientation": "orthogonal",
   "properties": [
     {
