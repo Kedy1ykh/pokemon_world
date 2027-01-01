@@ -1,0 +1,13 @@
+{
+  "id": "cinder-caldera-shrine-pilgrim-1-battle",
+  "target": {
+    "kind": "object",
+    "objectId": "cinder-caldera-shrine-pilgrim-1",
+    "site": {
+      "zoneId": "cinder-caldera",
+      "subAreaId": "ash-shrine"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.trainer"
+}

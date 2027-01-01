@@ -1,0 +1,17 @@
+{
+  "id": "boiling-crown-glide-gate-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The drop into the crater is too far to take on foot."
+        },
+        {
+          "kind": "line",
+          "text": "Glide would carry you down to the crater lake."
+        }
+      ]
+    }
+  ]
+}

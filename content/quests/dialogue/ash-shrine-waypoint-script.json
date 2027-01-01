@@ -1,0 +1,13 @@
+{
+  "id": "ash-shrine-waypoint-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Ash Shrine's waypoint settles onto your map.\nOld names wait under the ash."
+        }
+      ]
+    }
+  ]
+}
