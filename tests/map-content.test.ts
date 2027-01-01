@@ -67,12 +67,16 @@ describe('authored map sources compile to runtime scene data', () => {
     const mapIds = [
       'academy-library',
       'bog-sinkhole',
+      'dig-camp',
+      'dig-camp-healing',
+      'dig-camp-shop',
       'drowned-bell',
       'harborlight',
       'haunted-grove',
       'hollowheart',
       'hollowheart-healing',
       'hollowheart-shop',
+      'lunar-solar-observatory',
       'market-port',
       'market-port-healing',
       'market-port-shop',
@@ -93,6 +97,8 @@ describe('authored map sources compile to runtime scene data', () => {
       'stilt-hamlet-shop',
       'sunken-lock',
       'tansy-gym',
+      'tombs',
+      'written-stair',
     ];
     const outDir = makeTempDir('map-build');
     const manifest = buildContent(outDir);

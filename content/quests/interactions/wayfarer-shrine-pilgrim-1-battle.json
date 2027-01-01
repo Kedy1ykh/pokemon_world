@@ -1,0 +1,13 @@
+{
+  "id": "wayfarer-shrine-pilgrim-1-battle",
+  "target": {
+    "kind": "object",
+    "objectId": "wayfarer-shrine-pilgrim-1",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "written-stair"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.trainer"
+}

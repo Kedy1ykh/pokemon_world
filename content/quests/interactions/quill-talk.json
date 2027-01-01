@@ -1,0 +1,9 @@
+{
+  "id": "quill-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "quill"
+  },
+  "event": "interact",
+  "scriptId": "quill-talk-script"
+}

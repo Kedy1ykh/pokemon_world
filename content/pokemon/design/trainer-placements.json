@@ -65,6 +65,70 @@
       "objectId": "harborline-concord-surveyor-1",
       "trainerClassId": "concord-surveyor",
       "tier": "T2"
+    },
+    {
+      "id": "wayfarer-concord-surveyor-1",
+      "zoneId": "wayfarer",
+      "subAreaId": "dig-camp",
+      "objectId": "wayfarer-concord-surveyor-1",
+      "trainerClassId": "concord-surveyor",
+      "tier": "T3"
+    },
+    {
+      "id": "wayfarer-campsite-keeper-1",
+      "zoneId": "wayfarer",
+      "subAreaId": "dig-camp",
+      "objectId": "wayfarer-campsite-keeper-1",
+      "trainerClassId": "campsite-keeper",
+      "tier": "T3"
+    },
+    {
+      "id": "wayfarer-shrine-pilgrim-1",
+      "zoneId": "wayfarer",
+      "subAreaId": "written-stair",
+      "objectId": "wayfarer-shrine-pilgrim-1",
+      "trainerClassId": "shrine-pilgrim",
+      "tier": "T3"
+    },
+    {
+      "id": "wayfarer-ridgewalker-1",
+      "zoneId": "wayfarer",
+      "subAreaId": "written-stair",
+      "objectId": "wayfarer-ridgewalker-1",
+      "trainerClassId": "ridgewalker",
+      "tier": "T3"
+    },
+    {
+      "id": "wayfarer-relic-collector-1",
+      "zoneId": "wayfarer",
+      "subAreaId": "tombs",
+      "objectId": "wayfarer-relic-collector-1",
+      "trainerClassId": "relic-collector",
+      "tier": "T3"
+    },
+    {
+      "id": "wayfarer-storyteller-1",
+      "zoneId": "wayfarer",
+      "subAreaId": "tombs",
+      "objectId": "wayfarer-storyteller-1",
+      "trainerClassId": "storyteller",
+      "tier": "T3"
+    },
+    {
+      "id": "wayfarer-field-naturalist-1",
+      "zoneId": "wayfarer",
+      "subAreaId": "lunar-solar-observatory",
+      "objectId": "wayfarer-field-naturalist-1",
+      "trainerClassId": "field-naturalist",
+      "tier": "T3"
+    },
+    {
+      "id": "wayfarer-archive-student-1",
+      "zoneId": "wayfarer",
+      "subAreaId": "lunar-solar-observatory",
+      "objectId": "wayfarer-archive-student-1",
+      "trainerClassId": "archive-student",
+      "tier": "T3"
     }
   ]
 }

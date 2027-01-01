@@ -1,0 +1,9 @@
+{
+  "id": "dig-camp-shop",
+  "target": {
+    "kind": "npc",
+    "castId": "dig-camp-shopkeeper"
+  },
+  "event": "interact",
+  "handlerId": "world.shop"
+}
