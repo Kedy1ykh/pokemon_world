@@ -132,7 +132,7 @@ describe('Cinder Caldera maps and sites', () => {
       'hot-springs-town': {
         subAreaId: 'hot-springs-town',
         environment: 'town',
-        sites: ['waypoint', 'shop', 'healing-service', 'poi'],
+        sites: ['waypoint', 'shop', 'healing-service', 'poi', 'gym'],
       },
       'boiling-crown': {
         subAreaId: 'boiling-crown',
@@ -176,7 +176,7 @@ describe('Cinder Caldera maps and sites', () => {
           (object) => object.kind === 'site' && object.siteKind === 'gym',
         ),
         id,
-      ).toBe(false);
+      ).toBe(id === 'hot-springs-town');
     }
   });
 
@@ -723,8 +723,9 @@ describe('Cinder Caldera supporting cast', () => {
         if (variant.id === 'base') continue;
         expect(variant.condition).toBeDefined();
         const text = JSON.stringify(variant.condition);
-        expect(text).not.toContain('questStatus');
         expect(text).not.toContain('badgeAtLeast');
+        expect(text).not.toContain('completionMark');
+        expect(text).not.toContain('uniqueSlot');
       }
     }
     const yarrowConditions = Object.fromEntries(
@@ -733,19 +734,29 @@ describe('Cinder Caldera supporting cast', () => {
         .map((variant) => [variant.id, variant.condition]),
     );
     expect(yarrowConditions).toEqual({
-      world: {
-        all: [{ flag: ROUTE_READ_FLAG }, { flag: LAIR_REACHED_FLAG }],
+      request: {
+        questStatus: 'side.bathhouse-spring',
+        status: 'active',
       },
       mystery: {
-        all: [{ flag: ROUTE_READ_FLAG }, { not: { flag: LAIR_REACHED_FLAG } }],
+        questStatus: 'side.unclaimed-token',
+        status: 'active',
       },
-      request: {
-        all: [{ flag: LAIR_REACHED_FLAG }, { not: { flag: ROUTE_READ_FLAG } }],
+      world: {
+        any: [
+          { questStatus: 'side.bathhouse-spring', status: 'complete' },
+          { questStatus: 'side.unclaimed-token', status: 'complete' },
+        ],
       },
     });
     expect(
       nellScript.variants.find((variant) => variant.id === 'changed')?.condition,
-    ).toEqual({ flag: ROUTE_READ_FLAG });
+    ).toEqual({
+      any: [
+        { questStatus: 'side.unclaimed-token', status: 'active' },
+        { questStatus: 'side.unclaimed-token', status: 'complete' },
+      ],
+    });
 
     for (const id of ['yarrow', 'nell']) {
       expect(await interaction(`${id}-talk`)).toMatchObject({
@@ -754,6 +765,9 @@ describe('Cinder Caldera supporting cast', () => {
         scriptId: `${id}-talk-script`,
       });
     }
+    expect(await interaction('yarrow-talk')).toMatchObject({
+      effects: [{ discoverQuest: 'side.bathhouse-spring' }],
+    });
     for (const id of ['hot-springs-town-shopkeeper', 'hot-springs-town-healer']) {
       expect(await session.getRecord(QUEST_FAMILY_IDS.cast, id, castEntrySchema)).toMatchObject({
         kind: 'one-off',
@@ -978,19 +992,24 @@ describe('Cinder Caldera ordinary trainers', () => {
 });
 
 describe('Cinder Caldera ticket boundaries', () => {
-  it('authors no Cinder Caldera quest, gym, field task, rival battle, or extra trainer class', async () => {
+  it('carries only the accepted Cinder Caldera stories, gym, field tasks, rivals, and trainer classes', async () => {
     const questIds = session.listRecordIds(QUEST_FAMILY_IDS.quests);
     const quests = await Promise.all(
       questIds.map((id) => session.getRecord(QUEST_FAMILY_IDS.quests, id, questSchema)),
     );
     expect(
-      quests.filter(
-        (quest) => 'zoneId' in quest && quest.zoneId === 'cinder-caldera',
-      ),
-    ).toEqual([]);
+      quests
+        .filter(
+          (quest) => 'zoneId' in quest && quest.zoneId === 'cinder-caldera',
+        )
+        .map((quest) => quest.id)
+        .sort(),
+    ).toEqual(['side.bathhouse-spring', 'side.unclaimed-token']);
     expect(
-      (await session.listGyms()).every((gym) => gym.zoneId !== 'cinder-caldera'),
-    ).toBe(true);
+      (await session.listGyms())
+        .filter((gym) => gym.zoneId === 'cinder-caldera')
+        .map((gym) => gym.id),
+    ).toEqual(['gym-cinder-caldera']);
     expect(
       Object.values(services.fieldTasks).every(
         (task) => task.zoneId !== 'cinder-caldera',

@@ -1,0 +1,60 @@
+{
+  "id": "side.unclaimed-token",
+  "kind": "side",
+  "shape": "mystery",
+  "zoneId": "cinder-caldera",
+  "title": "The Unclaimed Token",
+  "journal": {
+    "lead": "One token on the bathhouse tale-board has no matching half. Its carving points up the old shrine road, toward the Ash Shrine."
+  },
+  "leads": [
+    {
+      "id": "bathhouse-token-board-environmental",
+      "kind": "environmental",
+      "source": { "interactionId": "bathhouse-token-board" }
+    }
+  ],
+  "beats": [
+    {
+      "id": "read-token",
+      "title": "Read the unclaimed token",
+      "goal": "Examine the bathhouse tale-board and find the token without a match.",
+      "objectives": [
+        {
+          "id": "read-token",
+          "text": "Read the unclaimed token",
+          "doneWhen": { "flag": "world.cinder-caldera.tale-token-read" },
+          "assistHint": "The tale-board hangs on the bathhouse wall in Hot-Springs Town."
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.unclaimed-token.token-read" }
+      ]
+    },
+    {
+      "id": "find-match",
+      "title": "Find the matching token",
+      "goal": "Follow the old shrine road and recover the other half of the token at the Ash Shrine.",
+      "objectives": [
+        {
+          "id": "find-match",
+          "text": "Find the matching token",
+          "doneWhen": {
+            "all": [
+              { "flag": "world.cinder-caldera.tale-token-read" },
+              { "flag": "world.cinder-caldera.matching-token-found" }
+            ]
+          },
+          "assistHint": "The token's marks point to the Ash Shrine's old road."
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.unclaimed-token.tokens-paired" }
+      ]
+    }
+  ],
+  "rewards": [
+    { "recordDiscovery": "cinder-caldera-bathhouse-token" },
+    { "grantItem": { "itemId": "heat-rock", "quantity": 1 } }
+  ]
+}

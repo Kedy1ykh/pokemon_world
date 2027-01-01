@@ -7557,6 +7557,87 @@
           "width": 16,
           "x": 240,
           "y": 128
+        },
+        {
+          "height": 16,
+          "id": 96,
+          "name": "spring-stone-3",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Loose spring-stone"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "spring-stone-3"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.cinder-caldera.spring-stone.3"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 176,
+          "y": 160
+        },
+        {
+          "height": 16,
+          "id": 97,
+          "name": "spring-stone-3-seated",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Seated spring-stone"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "world.cinder-caldera.spring-stone.3"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 176,
+          "y": 160
         }
       ],
       "opacity": 1,
@@ -7567,7 +7648,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 96,
+  "nextobjectid": 98,
   "orientation": "orthogonal",
   "properties": [
     {

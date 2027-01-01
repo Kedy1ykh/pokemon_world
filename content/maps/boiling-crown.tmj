@@ -10379,6 +10379,87 @@
           "width": 16,
           "x": 336,
           "y": 352
+        },
+        {
+          "height": 16,
+          "id": 169,
+          "name": "spring-stone-2",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Loose spring-stone"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "spring-stone-2"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.cinder-caldera.spring-stone.2"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 208,
+          "y": 432
+        },
+        {
+          "height": 16,
+          "id": 170,
+          "name": "spring-stone-2-seated",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Seated spring-stone"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "world.cinder-caldera.spring-stone.2"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 208,
+          "y": 432
         }
       ],
       "opacity": 1,
@@ -10389,7 +10470,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 169,
+  "nextobjectid": 171,
   "orientation": "orthogonal",
   "properties": [
     {

@@ -1,0 +1,72 @@
+{
+  "id": "side.bathhouse-spring",
+  "kind": "side",
+  "shape": "request",
+  "zoneId": "cinder-caldera",
+  "title": "The Bathhouse Spring",
+  "journal": {
+    "lead": "Yarrow says the bathhouse's warm pool has gone cold. The three spring-stones that feed its channel — one by the bathhouse, one at the Boiling Crown's foot, one on the Lava Tubes' ash shelf — have been knocked loose."
+  },
+  "leads": [
+    {
+      "id": "yarrow-bathhouse-spring",
+      "kind": "social",
+      "source": { "interactionId": "yarrow-talk" }
+    }
+  ],
+  "beats": [
+    {
+      "id": "seat-spring-stones",
+      "title": "Seat the spring-stones",
+      "goal": "Find the three loose spring-stones and seat them back over their vents.",
+      "objectives": [
+        {
+          "id": "seat-spring-stones",
+          "text": "Seat the three spring-stones",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.cinder-caldera.spring-stone.1",
+                "world.cinder-caldera.spring-stone.2",
+                "world.cinder-caldera.spring-stone.3"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.cinder-caldera.spring-stone.1",
+              "world.cinder-caldera.spring-stone.2",
+              "world.cinder-caldera.spring-stone.3"
+            ],
+            "target": 3
+          },
+          "assistHint": "Look for the loose stones by the bathhouse, at the Boiling Crown's foot, and on the Lava Tubes' ash shelf."
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.bathhouse-spring.stones-seated" }
+      ]
+    },
+    {
+      "id": "warm-the-pool",
+      "title": "Warm the pool",
+      "goal": "Return to Yarrow at the bathhouse and open the spring channel.",
+      "objectives": [
+        {
+          "id": "warm-the-pool",
+          "text": "Open the bathhouse spring channel with Yarrow",
+          "doneWhen": { "flag": "world.cinder-caldera.bathhouse-spring-restored" },
+          "assistHint": "Yarrow keeps the bathhouse at the heart of Hot-Springs Town."
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.bathhouse-spring.pool-warm" }
+      ]
+    }
+  ],
+  "rewards": [
+    { "grantMoney": 1000 },
+    { "grantItem": { "itemId": "charcoal", "quantity": 1 } }
+  ]
+}

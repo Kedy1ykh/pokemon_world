@@ -1,0 +1,16 @@
+{
+  "id": "yarrow-open-spring",
+  "target": {
+    "kind": "npc",
+    "castId": "yarrow"
+  },
+  "event": "interact",
+  "condition": {
+    "all": [
+      { "flag": "side.bathhouse-spring.stones-seated" },
+      { "not": { "flag": "world.cinder-caldera.bathhouse-spring-restored" } }
+    ]
+  },
+  "scriptId": "yarrow-open-spring-script",
+  "effects": [{ "setFlag": "world.cinder-caldera.bathhouse-spring-restored" }]
+}
