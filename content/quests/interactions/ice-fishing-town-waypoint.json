@@ -1,0 +1,18 @@
+{
+  "id": "ice-fishing-town-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "ice-fishing-town-waypoint",
+    "site": {
+      "zoneId": "frostveil",
+      "subAreaId": "ice-fishing-town"
+    }
+  },
+  "event": "enter",
+  "scriptId": "ice-fishing-town-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "ice-fishing-town-waypoint"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "aurora-spire-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "aurora-spire-waypoint",
+    "site": {
+      "zoneId": "frostveil",
+      "subAreaId": "aurora-spire"
+    }
+  },
+  "event": "enter",
+  "scriptId": "aurora-spire-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "aurora-spire-waypoint"
+    }
+  ]
+}

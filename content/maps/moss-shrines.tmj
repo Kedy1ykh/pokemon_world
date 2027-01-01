@@ -8380,6 +8380,72 @@
      "width": 16,
      "x": 304,
      "y": 80
+    },
+    {
+     "height": 16,
+     "id": 121,
+     "name": "moss-shrines-to-snowbound-ruins",
+     "properties": [
+      {
+       "name": "trigger",
+       "type": "string",
+       "value": "enter"
+      },
+      {
+       "name": "targetZone",
+       "type": "string",
+       "value": "frostveil"
+      },
+      {
+       "name": "targetSubArea",
+       "type": "string",
+       "value": "snowbound-ruins"
+      },
+      {
+       "name": "targetAnchor",
+       "type": "string",
+       "value": "snowbound-ruins-from-moss-shrines"
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Snowbound Ruins"
+      }
+     ],
+     "rotation": 0,
+     "type": "transition",
+     "visible": true,
+     "width": 16,
+     "x": 688,
+     "y": 128
+    },
+    {
+     "height": 16,
+     "id": 122,
+     "name": "moss-shrines-from-snowbound-ruins",
+     "properties": [
+      {
+       "name": "role",
+       "type": "string",
+       "value": "entry"
+      },
+      {
+       "name": "anchorId",
+       "type": "string",
+       "value": "moss-shrines-from-snowbound-ruins"
+      },
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "left"
+      }
+     ],
+     "rotation": 0,
+     "type": "spawn",
+     "visible": true,
+     "width": 16,
+     "x": 672,
+     "y": 128
     }
    ],
    "opacity": 1,
@@ -8390,7 +8456,7 @@
   }
  ],
  "nextlayerid": 5,
- "nextobjectid": 121,
+ "nextobjectid": 123,
  "orientation": "orthogonal",
  "properties": [
   {
