@@ -1,0 +1,9 @@
+{
+  "id": "tilda-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "tilda"
+  },
+  "event": "interact",
+  "scriptId": "tilda-talk-script"
+}

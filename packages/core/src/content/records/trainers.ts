@@ -1,16 +1,23 @@
 import { z } from 'zod';
 import {
   itemIdSchema,
+  objectIdSchema,
   ROSTER_TIERS,
   ROSTER_VARIANTS,
   speciesIdSchema,
+  subAreaIdSchema,
   trainerClassIdSchema,
+  zoneIdSchema,
 } from './quests';
 
 export const TRAINER_CLASSES_FAMILY_ID = 'trainer-classes' as const;
 export const TRAINER_ROSTERS_FAMILY_ID = 'trainer-rosters' as const;
+export const TRAINER_PLACEMENTS_FAMILY_ID = 'trainer-placements' as const;
 export const TRAINER_CLASS_SCHEMA_VERSION = 1 as const;
 export const TRAINER_ROSTER_SCHEMA_VERSION = 1 as const;
+export const TRAINER_PLACEMENT_SCHEMA_VERSION = 1 as const;
+
+const kebabId = z.string().regex(/^[a-z][a-z0-9-]*$/, 'expected a kebab-case id');
 
 /** The neutral nature every ordinary-trainer member uses (#40). */
 export const ORDINARY_TRAINER_NATURE_ID = 'hardy' as const;
@@ -65,3 +72,29 @@ export function trainerRosterKey(
 ): string {
   return `${classId}/${tier}/${variant}`;
 }
+
+/**
+ * The shared overworld sprite asset for a trainer class (#40). Classes carry
+ * no per-instance art: every placed ordinary trainer of a class uses this one
+ * sprite, matching the art manifest's class sprite id.
+ */
+export function trainerClassSpriteId(classId: string): string {
+  return `sprite:trainer-class-${classId}`;
+}
+
+/**
+ * One placed ordinary trainer. The placement is the stable flag namespace for
+ * its base/rematch flags; the object id binds the map NPC that opens the
+ * battle through the `world.trainer` interaction. The tier is the zone's
+ * ordinary-trainer tier, and levels, items, moves, ability, and nature derive
+ * from the tier roster and the ordinary-trainer rules.
+ */
+export const trainerPlacementRecordSchema = z.strictObject({
+  id: kebabId,
+  zoneId: zoneIdSchema,
+  subAreaId: subAreaIdSchema,
+  objectId: objectIdSchema,
+  trainerClassId: trainerClassIdSchema,
+  tier: z.enum(ROSTER_TIERS),
+});
+export type TrainerPlacementRecord = z.infer<typeof trainerPlacementRecordSchema>;

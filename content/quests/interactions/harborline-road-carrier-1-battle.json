@@ -1,0 +1,13 @@
+{
+  "id": "harborline-road-carrier-1-battle",
+  "target": {
+    "kind": "object",
+    "objectId": "harborline-road-carrier-1",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "market-port"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.trainer"
+}

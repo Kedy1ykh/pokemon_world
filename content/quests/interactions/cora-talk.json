@@ -1,0 +1,9 @@
+{
+  "id": "cora-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "cora"
+  },
+  "event": "interact",
+  "scriptId": "cora-talk-script"
+}

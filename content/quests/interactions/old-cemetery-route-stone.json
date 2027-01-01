@@ -1,0 +1,18 @@
+{
+  "id": "old-cemetery-route-stone",
+  "target": {
+    "kind": "object",
+    "objectId": "old-cemetery-route-stone",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "academy-library"
+    }
+  },
+  "event": "enter",
+  "scriptId": "old-cemetery-route-stone-script",
+  "effects": [
+    {
+      "setFlag": "world.harborline.old-cemetery-route-read"
+    }
+  ]
+}

@@ -233,11 +233,11 @@ describe('quest content family registration', () => {
       scope: 'production',
       counts: {
         quests: 10,
-        cast: 21,
-        flags: 89,
-        dialogue: 78,
+        cast: 25,
+        flags: 107,
+        dialogue: 91,
         discoveries: 3,
-        interactions: 88,
+        interactions: 111,
       },
     });
   });
@@ -1036,6 +1036,7 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'world.gym',
       'world.rival',
       'world.mini-boss',
+      'world.trainer',
       'mythical.diancie.carbink-dance',
       'mythical.diancie.diamond-storm',
     ]);
@@ -1053,7 +1054,14 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       scope: 'world',
       milestone: 'M3',
     });
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(7)) {
+    expect(
+      PRODUCTION_QUEST_HANDLER_REGISTRY[7],
+    ).toMatchObject({
+      id: 'world.trainer',
+      scope: 'world',
+      milestone: 'M3',
+    });
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(8)) {
       expect(declaration.milestone).toBe('M1');
       expect(declaration.scope).toBe('mythical.diancie');
     }

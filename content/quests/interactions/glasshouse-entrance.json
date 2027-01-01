@@ -1,0 +1,18 @@
+{
+  "id": "glasshouse-entrance",
+  "target": {
+    "kind": "object",
+    "objectId": "glasshouse-entrance",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "academy-library"
+    }
+  },
+  "event": "enter",
+  "scriptId": "glasshouse-entrance-script",
+  "effects": [
+    {
+      "setFlag": "world.harborline.glasshouse-entrance-seen"
+    }
+  ]
+}

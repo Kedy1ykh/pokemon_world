@@ -1,0 +1,9 @@
+{
+  "id": "market-port-healing",
+  "target": {
+    "kind": "npc",
+    "castId": "market-port-healer"
+  },
+  "event": "interact",
+  "handlerId": "world.heal"
+}

@@ -7,26 +7,35 @@ import {
   FORM_FAMILY_ID,
   ITEM_ECONOMY_FAMILY_ID,
   ITEM_FAMILY_ID,
+  MAPS_FAMILY_ID,
+  QUEST_FAMILY_IDS,
   itemIdSchema,
   ordinaryTrainerLevel,
+  ordinaryTrainerFlags,
   ROSTER_TIERS,
   ROSTER_VARIANTS,
   SPECIES_FAMILY_ID,
   TRAINER_CLASSES_FAMILY_ID,
   TRAINER_CLASS_SCHEMA_VERSION,
+  TRAINER_PLACEMENTS_FAMILY_ID,
+  TRAINER_PLACEMENT_SCHEMA_VERSION,
   TRAINER_ROSTERS_FAMILY_ID,
   TRAINER_ROSTER_SCHEMA_VERSION,
   WILD_ENTRY_FAMILY_ID,
   ZONE_APPEARANCE_FAMILY_ID,
   ZONE_FAMILY_ID,
+  trainerClassSpriteId,
   trainerClassRecordSchema,
+  trainerPlacementRecordSchema,
   trainerRosterKey,
   trainerRosterRecordSchema,
   typeIdSchema,
   validationIssue,
   zoneIdSchema,
+  type Interaction,
   type RosterTier,
   type TrainerClassRecord,
+  type TrainerPlacementRecord,
   type TrainerRosterRecord,
   type ValidationIssue,
 } from '@pokeworld/core';
@@ -37,9 +46,11 @@ import {
   type RawRecord,
 } from './familyRecords';
 import { isOrdinarySpecies, legalAtLevel } from './rosterLegality';
+import { targetMatchesSite } from './gyms';
 
 const TRAINER_CLASSES_DESIGN_FILE = 'design/trainer-classes.json';
 const TRAINER_ROSTERS_DESIGN_FILE = 'design/trainer-rosters.json';
+const TRAINER_PLACEMENTS_DESIGN_FILE = 'design/trainer-placements.json';
 
 /** Base sizes per tier: 2/2/3/3; rematch sizes: 3/3/4/4 (#40). */
 const TIER_BASE_SIZES: Readonly<Record<RosterTier, number>> = {
@@ -90,6 +101,12 @@ const trainerRostersDesignFileSchema = z.strictObject({
   tiers: z.array(trainerRosterTierSchema),
   typeBoostItems: z.array(typeBoostItemSchema),
   records: z.array(trainerRosterRecordSchema),
+});
+
+const trainerPlacementsDesignFileSchema = z.strictObject({
+  family: z.literal(TRAINER_PLACEMENTS_FAMILY_ID),
+  schemaVersion: z.literal(TRAINER_PLACEMENT_SCHEMA_VERSION),
+  records: z.array(trainerPlacementRecordSchema),
 });
 
 type TrainerRosterTier = z.infer<typeof trainerRosterTierSchema>;
@@ -393,6 +410,7 @@ function collectTypeBoostItems(
 interface TrainerContentCounts {
   readonly trainerClasses: number;
   readonly trainerRosters: number;
+  readonly trainerPlacements: number;
 }
 
 /**
@@ -404,7 +422,11 @@ export function loadTrainersContent(
   contentDir: string,
   families: ReadonlyMap<string, FamilyRecords>,
   issues: ValidationIssue[],
-): { readonly families: Map<string, FamilyRecords>; readonly counts: TrainerContentCounts } {
+): {
+  readonly families: Map<string, FamilyRecords>;
+  readonly counts: TrainerContentCounts;
+  readonly zoneTiers: ReadonlyMap<string, RosterTier>;
+} {
   const classDesign = readDesignFile(
     contentDir,
     TRAINER_CLASSES_DESIGN_FILE,
@@ -422,7 +444,8 @@ export function loadTrainersContent(
   if (classDesign === null || rosterDesign === null) {
     return {
       families: new Map(),
-      counts: { trainerClasses: 0, trainerRosters: 0 },
+      counts: { trainerClasses: 0, trainerRosters: 0, trainerPlacements: 0 },
+      zoneTiers: new Map(),
     };
   }
 
@@ -457,6 +480,12 @@ export function loadTrainersContent(
   const economy = recordsOf(families, ITEM_ECONOMY_FAMILY_ID);
   const tierFacts = collectTierFacts(rosterDesign, locality, issues);
   const typeBoostItems = collectTypeBoostItems(rosterDesign, families, issues);
+  const zoneTiers = new Map<string, RosterTier>();
+  for (const tier of rosterDesign.tiers) {
+    for (const zoneId of tier.zoneIds) {
+      if (!zoneTiers.has(zoneId)) zoneTiers.set(zoneId, tier.id);
+    }
+  }
 
   const rosterRecords: Record<string, RawRecord> = {};
   const claimedKeys = new Set<string>();
@@ -521,28 +550,314 @@ export function loadTrainersContent(
     }
   }
 
+  const placementDesign = readDesignFile(
+    contentDir,
+    TRAINER_PLACEMENTS_DESIGN_FILE,
+    trainerPlacementsDesignFileSchema,
+    'TRAINER-SCHEMA',
+    issues,
+  );
+  const placementRecords: Record<string, RawRecord> = {};
+  placementDesign?.records.forEach((record, index) => {
+    if (placementRecords[record.id] !== undefined) {
+      issues.push(
+        validationIssue(
+          'TRAINER-PLACEMENT-DUPLICATE',
+          `${TRAINER_PLACEMENTS_DESIGN_FILE}.records[${index}].id`,
+          `Duplicate trainer placement "${record.id}".`,
+          'a unique trainer placement id',
+          record.id,
+        ),
+      );
+      return;
+    }
+    placementRecords[record.id] = record as unknown as RawRecord;
+  });
+
+  const familyEntries: Array<[string, FamilyRecords]> = [
+    [
+      TRAINER_CLASSES_FAMILY_ID,
+      {
+        schemaVersion: TRAINER_CLASS_SCHEMA_VERSION,
+        records: classRecords,
+      },
+    ],
+    [
+      TRAINER_ROSTERS_FAMILY_ID,
+      {
+        schemaVersion: TRAINER_ROSTER_SCHEMA_VERSION,
+        records: rosterRecords,
+      },
+    ],
+  ];
+  if (placementDesign !== null) {
+    familyEntries.push([
+      TRAINER_PLACEMENTS_FAMILY_ID,
+      {
+        schemaVersion: TRAINER_PLACEMENT_SCHEMA_VERSION,
+        records: placementRecords,
+      },
+    ]);
+  }
   return {
-    families: new Map([
-      [
-        TRAINER_CLASSES_FAMILY_ID,
-        {
-          schemaVersion: TRAINER_CLASS_SCHEMA_VERSION,
-          records: classRecords,
-        },
-      ],
-      [
-        TRAINER_ROSTERS_FAMILY_ID,
-        {
-          schemaVersion: TRAINER_ROSTER_SCHEMA_VERSION,
-          records: rosterRecords,
-        },
-      ],
-    ]),
+    families: new Map(familyEntries),
     counts: {
       trainerClasses: Object.keys(classRecords).length,
       trainerRosters: Object.keys(rosterRecords).length,
+      trainerPlacements: Object.keys(placementRecords).length,
     },
+    zoneTiers,
   };
+}
+
+/**
+ * Validate placed ordinary trainers against the maps, quest flags, and battle
+ * domain. Placements are optional content: a content tree with no placements
+ * validates exactly as before. A placement must bind one visible map NPC, one
+ * unconditioned `world.trainer` interaction, its class's shared sprite, its
+ * zone's ordinary-trainer tier, and both rest-refreshed rematch flags.
+ */
+export function validateTrainerPlacements(
+  families: ReadonlyMap<string, FamilyRecords>,
+  zoneTiers: ReadonlyMap<string, RosterTier>,
+  issues: ValidationIssue[],
+): void {
+  const placements = recordsOf(families, TRAINER_PLACEMENTS_FAMILY_ID);
+  const placementIds = Object.keys(placements).sort();
+  if (placementIds.length === 0) return;
+
+  const classes = recordsOf(families, TRAINER_CLASSES_FAMILY_ID);
+  const rosters = recordsOf(families, TRAINER_ROSTERS_FAMILY_ID);
+  const maps = recordsOf(families, MAPS_FAMILY_ID);
+  const interactions = recordsOf(families, QUEST_FAMILY_IDS.interactions);
+  const flags = recordsOf(families, QUEST_FAMILY_IDS.flags);
+
+  const mapByLocation = new Map<string, RawRecord>();
+  for (const map of Object.values(maps)) {
+    if (
+      typeof map['zoneId'] !== 'string' ||
+      typeof map['subAreaId'] !== 'string'
+    ) {
+      continue;
+    }
+    mapByLocation.set(`${map['zoneId']}/${map['subAreaId']}`, map);
+  }
+  for (const id of placementIds) {
+    const placement = placements[id] as unknown as TrainerPlacementRecord;
+    const base = `${TRAINER_PLACEMENTS_DESIGN_FILE}.records.${id}`;
+
+    if (classes[placement.trainerClassId] === undefined) {
+      issues.push(
+        validationIssue(
+          'TRAINER-PLACEMENT-CLASS',
+          `${base}.trainerClassId`,
+          `Placement "${id}" refers to unknown trainer class "${placement.trainerClassId}".`,
+          'an authored trainer class id',
+          placement.trainerClassId,
+        ),
+      );
+    }
+    for (const variant of ROSTER_VARIANTS) {
+      const rosterKey = trainerRosterKey(
+        placement.trainerClassId,
+        placement.tier,
+        variant,
+      );
+      if (rosters[rosterKey] === undefined) {
+        issues.push(
+          validationIssue(
+            'TRAINER-PLACEMENT-ROSTER',
+            `${base}.tier`,
+            `Placement "${id}" needs the ${rosterKey} roster.`,
+            rosterKey,
+            null,
+          ),
+        );
+      }
+    }
+
+    const zoneTier = zoneTiers.get(placement.zoneId);
+    if (zoneTier === undefined) {
+      issues.push(
+        validationIssue(
+          'TRAINER-PLACEMENT-TIER',
+          `${base}.zoneId`,
+          `Placement "${id}" is in a zone with no ordinary-trainer tier.`,
+          'a zone assigned to an ordinary-trainer tier',
+          placement.zoneId,
+        ),
+      );
+    } else if (zoneTier !== placement.tier) {
+      issues.push(
+        validationIssue(
+          'TRAINER-PLACEMENT-TIER',
+          `${base}.tier`,
+          `Placement "${id}" must use its zone's ordinary-trainer tier.`,
+          zoneTier,
+          placement.tier,
+        ),
+      );
+    }
+
+    const map = mapByLocation.get(
+      `${placement.zoneId}/${placement.subAreaId}`,
+    );
+    const objects = Array.isArray(map?.['objects'])
+      ? (map['objects'] as RawRecord[])
+      : [];
+    const site = {
+      zoneId: placement.zoneId,
+      subAreaId: placement.subAreaId,
+    };
+    const npc = objects.find(
+      (object) =>
+        object['kind'] === 'npc' && object['id'] === placement.objectId,
+    );
+    if (npc === undefined) {
+      issues.push(
+        validationIssue(
+          'TRAINER-PLACEMENT-SITE',
+          `${base}.objectId`,
+          `Placement "${id}" needs one authored NPC "${placement.objectId}" in ${placement.zoneId}/${placement.subAreaId}.`,
+          'an authored NPC in the placement site',
+          placement.objectId,
+        ),
+      );
+    } else if (
+      npc['assetId'] !== trainerClassSpriteId(placement.trainerClassId)
+    ) {
+      issues.push(
+        validationIssue(
+          'TRAINER-PLACEMENT-ASSET',
+          `${base}.trainerClassId`,
+          `Placed trainer "${id}" must use the shared sprite of class "${placement.trainerClassId}".`,
+          trainerClassSpriteId(placement.trainerClassId),
+          npc['assetId'] ?? null,
+        ),
+      );
+    }
+
+    const bindings = Object.values(interactions).filter((raw) => {
+      const interaction = raw as unknown as Interaction;
+      return (
+        interaction.handlerId === 'world.trainer' &&
+        interaction.event === 'interact' &&
+        targetMatchesSite(
+          interaction,
+          site.zoneId,
+          site.subAreaId,
+          placement.objectId,
+        )
+      );
+    });
+    if (bindings.length !== 1) {
+      issues.push(
+        validationIssue(
+          'TRAINER-PLACEMENT-INTERACTION',
+          `${base}.objectId`,
+          `Placement "${id}" needs exactly one world.trainer interaction at its NPC, found ${bindings.length}.`,
+          1,
+          bindings.length,
+        ),
+      );
+    } else {
+      const binding = bindings[0]!;
+      if (binding['condition'] !== undefined) {
+        issues.push(
+          validationIssue(
+            'TRAINER-PLACEMENT-INTERACTION',
+            `${base}.objectId`,
+            `Ordinary trainer "${id}" is optional and always available, so its interaction must be unconditioned.`,
+            'no condition',
+            binding['condition'],
+          ),
+        );
+      }
+      if (npc !== undefined && npc['interactionId'] !== binding['id']) {
+        issues.push(
+          validationIssue(
+            'TRAINER-PLACEMENT-INTERACTION',
+            `${base}.objectId`,
+            `NPC "${placement.objectId}" must trigger placement "${id}" through interaction "${String(binding['id'])}".`,
+            binding['id'],
+            npc['interactionId'] ?? null,
+          ),
+        );
+      }
+    }
+
+    const flagIds = ordinaryTrainerFlags(id);
+    const defeated = flags[flagIds.defeated];
+    if (defeated === undefined) {
+      issues.push(
+        validationIssue(
+          'TRAINER-PLACEMENT-FLAG',
+          `${base}.id`,
+          `Placement "${id}" needs its persistent defeat flag "${flagIds.defeated}".`,
+          flagIds.defeated,
+          null,
+        ),
+      );
+    } else {
+      if (defeated['owner'] !== 'world') {
+        issues.push(
+          validationIssue(
+            'TRAINER-PLACEMENT-FLAG',
+            `${base}.id`,
+            `Placement "${id}" defeat flag must be owned by the world.`,
+            'world',
+            defeated['owner'],
+          ),
+        );
+      }
+      if (defeated['refreshOnRest'] === true) {
+        issues.push(
+          validationIssue(
+            'TRAINER-PLACEMENT-FLAG',
+            `${base}.id`,
+            `Placement "${id}" defeat flag must persist across rests.`,
+            false,
+            true,
+          ),
+        );
+      }
+    }
+    const rematch = flags[flagIds.rematch];
+    if (rematch === undefined) {
+      issues.push(
+        validationIssue(
+          'TRAINER-PLACEMENT-FLAG',
+          `${base}.id`,
+          `Placement "${id}" needs its rest-refreshed rematch flag "${flagIds.rematch}".`,
+          flagIds.rematch,
+          null,
+        ),
+      );
+    } else {
+      if (rematch['owner'] !== 'world') {
+        issues.push(
+          validationIssue(
+            'TRAINER-PLACEMENT-FLAG',
+            `${base}.id`,
+            `Placement "${id}" rematch flag must be owned by the world.`,
+            'world',
+            rematch['owner'],
+          ),
+        );
+      }
+      if (rematch['refreshOnRest'] !== true) {
+        issues.push(
+          validationIssue(
+            'TRAINER-PLACEMENT-FLAG',
+            `${base}.id`,
+            `Placement "${id}" rematch flag must refresh on rest.`,
+            true,
+            rematch['refreshOnRest'] ?? false,
+          ),
+        );
+      }
+    }
+  }
 }
 
 interface RosterValidationContext {

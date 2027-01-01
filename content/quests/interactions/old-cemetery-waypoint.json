@@ -1,0 +1,18 @@
+{
+  "id": "old-cemetery-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "old-cemetery-waypoint",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "academy-library"
+    }
+  },
+  "event": "enter",
+  "scriptId": "old-cemetery-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "old-cemetery-waypoint"
+    }
+  ]
+}

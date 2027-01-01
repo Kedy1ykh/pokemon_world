@@ -1,0 +1,18 @@
+{
+  "id": "harborlight-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "harborlight-waypoint",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "harborlight"
+    }
+  },
+  "event": "enter",
+  "scriptId": "harborlight-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "harborlight-waypoint"
+    }
+  ]
+}

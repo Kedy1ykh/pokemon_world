@@ -1,0 +1,18 @@
+{
+  "id": "drowned-tier-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "drowned-tier-waypoint",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "sewers-works"
+    }
+  },
+  "event": "enter",
+  "scriptId": "drowned-tier-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "drowned-tier-waypoint"
+    }
+  ]
+}

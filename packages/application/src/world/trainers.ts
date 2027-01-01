@@ -2,11 +2,15 @@ import {
   ordinaryTrainerLevel,
   ordinaryTrainerState,
   TRAINER_CLASSES_FAMILY_ID,
+  TRAINER_PLACEMENTS_FAMILY_ID,
   TRAINER_ROSTERS_FAMILY_ID,
+  trainerPlacementRecordSchema,
   trainerRosterKey,
+  type InteractionTarget,
   type RosterTier,
   type RosterVariant,
   type SaveSnapshot,
+  type TrainerPlacementRecord,
   type TrainerClassRecord,
   type TrainerRosterRecord,
 } from '@pokeworld/core';
@@ -16,6 +20,7 @@ import type { ContentSession } from '../index';
 export interface TrainerCatalog {
   readonly classes: Readonly<Record<string, TrainerClassRecord>>;
   readonly rosters: Readonly<Record<string, TrainerRosterRecord>>;
+  readonly placements: Readonly<Record<string, TrainerPlacementRecord>>;
 }
 
 export function findTrainerRoster(
@@ -68,7 +73,10 @@ export async function loadTrainerCatalog(
 ): Promise<TrainerCatalog> {
   const classIds = [...session.listRecordIds(TRAINER_CLASSES_FAMILY_ID)].sort();
   const rosterIds = [...session.listRecordIds(TRAINER_ROSTERS_FAMILY_ID)].sort();
-  const [classes, rosters] = await Promise.all([
+  const placementIds = [
+    ...session.listRecordIds(TRAINER_PLACEMENTS_FAMILY_ID),
+  ].sort();
+  const [classes, rosters, placements] = await Promise.all([
     Promise.all(
       classIds.map((id) =>
         session.getTrainerClass(id),
@@ -79,6 +87,15 @@ export async function loadTrainerCatalog(
         session.getTrainerRoster(id),
       ),
     ),
+    Promise.all(
+      placementIds.map((id) =>
+        session.getRecord(
+          TRAINER_PLACEMENTS_FAMILY_ID,
+          id,
+          trainerPlacementRecordSchema,
+        ),
+      ),
+    ),
   ]);
   return {
     classes: Object.fromEntries(
@@ -87,5 +104,28 @@ export async function loadTrainerCatalog(
     rosters: Object.fromEntries(
       rosters.map((record) => [record.id, record] as const),
     ),
+    placements: Object.fromEntries(
+      placements.map((record) => [record.id, record] as const),
+    ),
   };
+}
+
+/**
+ * The authored placement an ordinary-trainer interaction targets. The map
+ * NPC binds the interaction through its explicit `interactionId`, so the
+ * interaction carries the placement's object id and site.
+ */
+export function findTrainerPlacementAt(
+  catalog: TrainerCatalog,
+  target: InteractionTarget,
+): TrainerPlacementRecord | null {
+  if (target.kind !== 'object') return null;
+  return (
+    Object.values(catalog.placements).find(
+      (placement) =>
+        placement.objectId === target.objectId &&
+        placement.zoneId === target.site.zoneId &&
+        placement.subAreaId === target.site.subAreaId,
+    ) ?? null
+  );
 }

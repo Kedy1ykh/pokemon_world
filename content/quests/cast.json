@@ -151,6 +151,36 @@
       "kind": "one-off",
       "overworldSpriteRow": 5,
       "scriptId": "minter-net-house-script"
+    },
+    {
+      "id": "tilda",
+      "name": "Tilda",
+      "kind": "supporting",
+      "supportingRole": "zone-local",
+      "overworldSpriteRow": 3,
+      "scriptId": "tilda-talk-script"
+    },
+    {
+      "id": "cora",
+      "name": "Cora",
+      "kind": "supporting",
+      "supportingRole": "site-resident",
+      "overworldSpriteRow": 2,
+      "scriptId": "cora-talk-script"
+    },
+    {
+      "id": "market-port-shopkeeper",
+      "name": "Harborline shopkeeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 6,
+      "scriptId": "market-port-shopkeeper-script"
+    },
+    {
+      "id": "market-port-healer",
+      "name": "Harborline healer",
+      "kind": "one-off",
+      "overworldSpriteRow": 7,
+      "scriptId": "market-port-healer-script"
     }
   ]
 }

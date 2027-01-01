@@ -1,0 +1,16 @@
+{
+  "id": "sea-caves-lair-gate",
+  "target": {
+    "kind": "object",
+    "objectId": "sea-caves-lair",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "harborlight"
+    }
+  },
+  "event": "enter",
+  "condition": {
+    "fieldAbility": "swim-dive"
+  },
+  "scriptId": "sea-caves-lair-script"
+}

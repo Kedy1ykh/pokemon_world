@@ -5,6 +5,7 @@ import {
   FIELD_TASKS_FAMILY_ID,
   FIELD_TASK_SCHEMA_VERSION,
   ITEM_ECONOMY_FAMILY_ID,
+  ITEM_ECONOMY_SHOP_TIERS,
   ITEM_FAMILY_ID,
   QUEST_FAMILY_IDS,
   SHOPS_FAMILY_ID,
@@ -13,7 +14,9 @@ import {
   shopRecordSchema,
   validationIssue,
   type FieldTaskRecord,
+  type ItemEconomyShopTier,
   type ShopRecord,
+  type ShopTier,
   type ValidationIssue,
 } from '@pokeworld/core';
 import {
@@ -275,13 +278,17 @@ function validateShop(
       continue;
     }
     const row = economy[entry.itemId];
-    if (row === undefined || row['sold'] !== true || row['shopTier'] !== shop.tier) {
+    if (
+      row === undefined ||
+      row['sold'] !== true ||
+      !shopTierAllows(shop.tier, row['shopTier'])
+    ) {
       issues.push(
         validationIssue(
           'SERVICE-STOCK-TIER',
           `${location}.itemId`,
           `Shop "${shop.id}" (tier ${shop.tier}) may not stock item "${entry.itemId}".`,
-          `an item sold at tier ${shop.tier}`,
+          `an item sold at tier ${shop.tier} or below`,
           row?.['shopTier'] ?? null,
         ),
       );
@@ -331,6 +338,36 @@ function validateShop(
       ),
     );
   }
+}
+
+/**
+ * Shops are cumulative: a T2 shop sells T1 and T2 stock, and a T2+ item (TMs
+ * and similar) is first available at T2. The economy stores both the plain
+ * add-at tier and the minimum-tier floor (`T2+`), so compare the floor.
+ */
+const ITEM_ECONOMY_TIER_SET = new Set<string>(ITEM_ECONOMY_SHOP_TIERS);
+const SHOP_TIER_RANK: Readonly<Record<ShopTier, number>> = {
+  T1: 1,
+  T2: 2,
+  T3: 3,
+  T4: 4,
+};
+const ITEM_TIER_RANK: Readonly<Record<ItemEconomyShopTier, number>> = {
+  T1: 1,
+  T2: 2,
+  T3: 3,
+  T4: 4,
+  'T2+': 2,
+};
+
+function shopTierAllows(shopTier: ShopTier, economyTier: unknown): boolean {
+  if (typeof economyTier !== 'string' || !ITEM_ECONOMY_TIER_SET.has(economyTier)) {
+    return false;
+  }
+  return (
+    ITEM_TIER_RANK[economyTier as ItemEconomyShopTier] <=
+    SHOP_TIER_RANK[shopTier]
+  );
 }
 
 function validateFieldTask(

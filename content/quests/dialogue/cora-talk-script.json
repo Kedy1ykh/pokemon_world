@@ -1,0 +1,38 @@
+{
+  "id": "cora-talk-script",
+  "variants": [
+    {
+      "id": "changed",
+      "condition": {
+        "flag": "world.harborline.glasshouse-entrance-seen"
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "cora",
+          "text": "You found the Glasshouse door."
+        },
+        {
+          "kind": "line",
+          "speakerId": "cora",
+          "text": "The keys hang here on their brass ring. Bring me the city’s questions and I will find the shelf that answers them."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "cora",
+          "text": "The Academy's shelves keep their own weather."
+        },
+        {
+          "kind": "line",
+          "speakerId": "cora",
+          "text": "If you need the Glasshouse, its door is at the city's edge."
+        }
+      ]
+    }
+  ]
+}

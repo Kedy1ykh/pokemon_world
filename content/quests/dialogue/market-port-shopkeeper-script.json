@@ -1,0 +1,14 @@
+{
+  "id": "market-port-shopkeeper-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "market-port-shopkeeper",
+          "text": "The Harborline shelves carry T2 stock: balls, medicine, TMs, and the city’s usual travel goods."
+        }
+      ]
+    }
+  ]
+}

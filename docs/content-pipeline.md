@@ -105,6 +105,7 @@ content/pokemon/
   design/field-tasks.json                    # field-ability tasks (M1: bike/dash)
   design/trainer-classes.json                # 12 ordinary trainer classes
   design/trainer-rosters.json                # 96 T1-T4 base/rematch rosters + tier zones + type-boost item map
+  design/trainer-placements.json             # placed ordinary trainers: class/tier + map NPC binding
   design/rival-battles.json                  # rival battles: cast, fixed partners, milestone, site, win flag
   design/encounters/<zone-slug>.json          # 15 zone files: zone definition + its appearances
   design/encounters/habitats.json             # 27 habitat ids: 25 natural + 2 Seam special
@@ -118,14 +119,29 @@ The M1 authored families beside `content/pokemon/` are `content/quests/`
 (Tiled sources), and `content/assets/` (manifest sources and vendored files).
 
 The ordinary-trainer families are `trainer-classes` (the 12 shared-presentation
-class records) and `trainer-rosters` (96 `${classId}/${tier}/${variant}`
-records whose rows are default-form species and the ace's held item). The
+class records), `trainer-rosters` (96 `${classId}/${tier}/${variant}` records
+whose rows are default-form species and the ace's held item), and
+`trainer-placements` (the placed trainers described below). The
 roster file also carries the tier/zone groups and the type-boost item map the
 validator uses. A placed ordinary trainer's rest-refreshed
 `world.rematch.<placement>` flag and monotonic
 `world.trainer.<placement>.defeated` flag drive base/rematch selection
 (`ordinaryTrainerFlags` / `ordinaryTrainerState`); `world.rematch.*` flags must
 set `refreshOnRest`.
+
+Placements are `trainer-placements` (`design/trainer-placements.json`): each
+record binds a zone/sub-area map NPC to a trainer class and the zone's
+ordinary-trainer tier. The map NPC uses the class's shared
+`sprite:trainer-class-<classId>` sprite and an explicit unconditioned
+`world.trainer` interaction; the
+controller starts the class-roster battle (Trainer AI, base roster at band high
+minus two, rematch at band high) and the battle-end domain source writes both
+placement flags. The validator requires the map NPC, the binding interaction,
+the class sprite, the zone's ordinary-trainer tier, the class/tier base and
+rematch rosters, and the two declared flags. Shop stock is cumulative across
+tiers: a T2 shop may stock T1, T2, and `T2+` items (the TM catalogue uses the
+`T2+` floor), and
+the stock's individual prices must match the item economy.
 
 The rival-battle family is `rival-battles` (`design/rival-battles.json`): one
 record per rival battle with its cast, accepted badge-count/level milestone,
@@ -541,6 +557,9 @@ M3 changes the live content scope and the live acceptance plan, so #156
   `trainer-classes`, `trainer-rosters`, `rival-battles`, and `league`; the
   trainer-roster row expectation counts each `rows` array on `trainer-rosters`
   records, and the battle-cast expectation is the gym plus League cast total.
+  The M3 report also counts `trainer-placements` as `trainerPlacements`; the
+  accepted corpus quantities do not fix a placement count, so that family is
+  validated by its own placement rules instead of a fixed gate expectation.
 - `validate --m3-gate` (script `validate:m3-gate`) — the explicit cumulative
   M3 gate. It runs the retained M2 contract against the M2 pin and reports
   every missing M3 corpus quantity as an `M3-GAP` issue with the expected and
@@ -847,7 +866,8 @@ Handler IDs resolve only against the code-owned registry. The production
 registry carries only handlers with a declared scope and allowed writes: the
 M1 world seams (`world.shop`, `world.heal`, `world.field-heal`,
 `world.field-task`, `world.gym`), the M3 `world.rival` and
-`world.mini-boss` seams, and the Diancie trial handlers
+`world.mini-boss` seams, the M3 `world.trainer` seam for placed ordinary
+trainers, and the Diancie trial handlers
 `mythical.diancie.carbink-dance` and `mythical.diancie.diamond-storm`, each
 declared with the exclusive flag groups it may `choose`. A `world.mini-boss`
 interaction binds one NPC cast member to the quest's `miniBoss` declaration;

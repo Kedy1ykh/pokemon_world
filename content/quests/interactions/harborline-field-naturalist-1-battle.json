@@ -1,0 +1,13 @@
+{
+  "id": "harborline-field-naturalist-1-battle",
+  "target": {
+    "kind": "object",
+    "objectId": "harborline-field-naturalist-1",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "harborlight"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.trainer"
+}

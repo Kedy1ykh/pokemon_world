@@ -1,0 +1,13 @@
+{
+  "id": "harborline-angler-1-battle",
+  "target": {
+    "kind": "object",
+    "objectId": "harborline-angler-1",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "harborlight"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.trainer"
+}

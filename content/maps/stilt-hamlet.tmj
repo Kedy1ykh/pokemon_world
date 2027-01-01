@@ -4548,7 +4548,7 @@
             {
               "name": "label",
               "type": "string",
-              "value": "Mirewood Basin \u2014 Stilt Hamlet"
+              "value": "Mirewood Basin — Stilt Hamlet"
             },
             {
               "name": "interactionId",
@@ -8626,6 +8626,72 @@
           "width": 16,
           "x": 112,
           "y": 96
+        },
+        {
+          "height": 16,
+          "id": 133,
+          "name": "stilt-hamlet-to-market-port",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "harborline"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "market-port"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "market-port-from-stilt-hamlet"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Harborline causeway"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 688,
+          "y": 128
+        },
+        {
+          "height": 16,
+          "id": 134,
+          "name": "stilt-hamlet-from-market-port",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "stilt-hamlet-from-market-port"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 672,
+          "y": 128
         }
       ],
       "opacity": 1,
@@ -8636,7 +8702,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 118,
+  "nextobjectid": 135,
   "orientation": "orthogonal",
   "properties": [
     {

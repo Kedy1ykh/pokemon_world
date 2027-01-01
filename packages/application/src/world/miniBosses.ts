@@ -17,13 +17,12 @@ import {
 
 /**
  * The pending class-trainer battle reference carried through dialogue. Today
- * only a Site-trial mini-boss starts one; ordinary placements can add their
- * own kind to this union without new pending-battle plumbing.
+ * a Site-trial mini-boss and a placed ordinary trainer start one through the
+ * same battle-start and battle-end plumbing.
  */
-export interface ClassTrainerBattleRef {
-  readonly kind: 'mini-boss';
-  readonly questId: string;
-}
+export type ClassTrainerBattleRef =
+  | { readonly kind: 'mini-boss'; readonly questId: string }
+  | { readonly kind: 'ordinary'; readonly placementId: string };
 
 export interface MiniBossBattleState {
   readonly available: boolean;

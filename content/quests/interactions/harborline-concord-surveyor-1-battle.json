@@ -1,0 +1,13 @@
+{
+  "id": "harborline-concord-surveyor-1-battle",
+  "target": {
+    "kind": "object",
+    "objectId": "harborline-concord-surveyor-1",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "sewers-works"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.trainer"
+}

@@ -810,3 +810,60 @@ describe('ordinary trainer rematch state', () => {
     });
   });
 });
+
+describe('ordinary trainer placement validation negative cases', () => {
+  it('rejects an unknown class/tier, a missing NPC binding, and a missing rematch flag', () => {
+    const { result, report } = validateCopy((contentDir) => {
+      editJson(path.join(contentDir, 'design/trainer-placements.json'), (value) => {
+        value.records[0].trainerClassId = 'bogus-class';
+        value.records[0].tier = 'T1';
+        value.records[1].objectId = 'missing-npc';
+      });
+      editJson(
+        path.join(path.dirname(contentDir), 'quests/flags.json'),
+        (flags) => {
+          flags.flags = flags.flags.filter(
+            (flag: { id: string }) =>
+              flag.id !== 'world.rematch.harborline-angler-1',
+          );
+        },
+      );
+    });
+    expect(result.status).toBe(1);
+    expectIssuePrefix(
+      report,
+      'TRAINER-PLACEMENT-CLASS',
+      'design/trainer-placements.json.records.harborline-duelist-1',
+    );
+    expectIssuePrefix(
+      report,
+      'TRAINER-PLACEMENT-ROSTER',
+      'design/trainer-placements.json.records.harborline-duelist-1',
+    );
+    expectIssuePrefix(
+      report,
+      'TRAINER-PLACEMENT-TIER',
+      'design/trainer-placements.json.records.harborline-duelist-1',
+    );
+    expectIssuePrefix(
+      report,
+      'TRAINER-PLACEMENT-ASSET',
+      'design/trainer-placements.json.records.harborline-duelist-1',
+    );
+    expectIssuePrefix(
+      report,
+      'TRAINER-PLACEMENT-SITE',
+      'design/trainer-placements.json.records.harborline-road-carrier-1',
+    );
+    expectIssuePrefix(
+      report,
+      'TRAINER-PLACEMENT-INTERACTION',
+      'design/trainer-placements.json.records.harborline-road-carrier-1',
+    );
+    expectIssuePrefix(
+      report,
+      'TRAINER-PLACEMENT-FLAG',
+      'design/trainer-placements.json.records.harborline-angler-1',
+    );
+  });
+});
