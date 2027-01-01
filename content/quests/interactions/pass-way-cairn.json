@@ -1,0 +1,17 @@
+{
+  "id": "pass-way-cairn",
+  "target": {
+    "kind": "object",
+    "objectId": "pass-way-cairn",
+    "site": { "zoneId": "spireward", "subAreaId": "pass" }
+  },
+  "event": "interact",
+  "condition": {
+    "all": [
+      { "flag": "side.pass-way-cairn.stones-recovered" },
+      { "not": { "flag": "world.spireward.way-cairn-reset" } }
+    ]
+  },
+  "scriptId": "pass-way-cairn-script",
+  "effects": [{ "setFlag": "world.spireward.way-cairn-reset" }]
+}

@@ -56,6 +56,7 @@ const CINDERWORKS_MAPS = [
   'steamheart',
   'spoil-mines',
   'dead-line',
+  'kett-gym',
 ] as const;
 
 const LAIRS = ['works-tunnels-lair', 'spoil-mines-lair', 'dead-line-lair'];
@@ -156,7 +157,7 @@ async function placementRecords(): Promise<TrainerPlacementRecord[]> {
 }
 
 describe('Cinderworks maps and sites', () => {
-  it('authors the four sub-areas and two service interiors with their accepted sites', async () => {
+  it('authors the four sub-areas, two service interiors, and the gym venue with their accepted sites', async () => {
     const expected: Record<
       string,
       { subAreaId: string; environment: string; sites: string[] }
@@ -164,7 +165,7 @@ describe('Cinderworks maps and sites', () => {
       'industrial-town': {
         subAreaId: 'industrial-town',
         environment: 'town',
-        sites: ['waypoint', 'shop', 'healing-service', 'poi'],
+        sites: ['waypoint', 'shop', 'healing-service', 'gym', 'poi'],
       },
       steamheart: {
         subAreaId: 'steamheart',
@@ -191,6 +192,11 @@ describe('Cinderworks maps and sites', () => {
         environment: 'interior',
         sites: ['healing-service'],
       },
+      'kett-gym': {
+        subAreaId: 'kett-gym',
+        environment: 'interior',
+        sites: ['gym'],
+      },
     };
     for (const id of CINDERWORKS_MAPS) {
       const record = await map(id);
@@ -202,14 +208,16 @@ describe('Cinderworks maps and sites', () => {
       });
       expect(siteKinds(record), id).toEqual(expect.arrayContaining(sites));
     }
-    for (const id of CINDERWORKS_MAPS) {
-      expect(
-        (await map(id)).objects.some(
-          (object) => object.kind === 'site' && object.siteKind === 'gym',
-        ),
-        id,
-      ).toBe(false);
-    }
+    // The story ticket (#185) adds exactly one gym venue to the zone; the
+    // other Cinderworks maps carry no gym site.
+    const gymMaps = (
+      await Promise.all(CINDERWORKS_MAPS.map((id) => map(id)))
+    ).filter((record) =>
+      record.objects.some(
+        (object) => object.kind === 'site' && object.siteKind === 'gym',
+      ),
+    );
+    expect(gymMaps.map((record) => record.id)).toEqual(['industrial-town', 'kett-gym']);
   });
 
   it('places the three lairs, five waypoints, route stone, landmark, and field heal reachably', async () => {
@@ -294,8 +302,24 @@ describe('Cinderworks maps and sites', () => {
       return target.site?.zoneId === 'cinderworks';
     });
     expect(zoneRecords.length).toBeGreaterThan(0);
+    // The story ticket (#185) adds story-state conditions to the zone's story
+    // objects; every approach, service, and waypoint interaction stays open.
+    const storyObjectIds = new Set([
+      'dead-line-rail-clip-1',
+      'dead-line-rail-clip-2',
+      'dead-line-rail-clip-3',
+      'dead-line-lab-car-ledger',
+      'steamheart-old-gauge',
+    ]);
     for (const record of zoneRecords) {
+      if (storyObjectIds.has(record.id)) continue;
       expect(record.condition, record.id).toBeUndefined();
+    }
+    for (const id of storyObjectIds) {
+      // Story objects may read story state, never a field-ability gate.
+      expect(JSON.stringify((await interaction(id)).condition ?? {})).not.toContain(
+        'fieldAbility',
+      );
     }
     for (const id of LAIRS) {
       const lair = (await Promise.all(CINDERWORKS_MAPS.map((mapId) => map(mapId))))
@@ -305,7 +329,7 @@ describe('Cinderworks maps and sites', () => {
     }
   });
 
-  it('connects Industrial Town to Millrace Run (R3), Bog Sinkhole (R7), and Sewers/Works (R8) in both directions', async () => {
+  it('connects Cinderworks to Millrace Run (R3), Bog Sinkhole (R7), Sewers/Works (R8), Hot-Springs Town (R10), and Bone Quarry (R11) in both directions', async () => {
     const cases = [
       {
         fromMap: 'industrial-town',
@@ -342,6 +366,30 @@ describe('Cinderworks maps and sites', () => {
         reverseTransition: 'sewers-works-to-cinderworks',
         reverseAnchor: 'industrial-town-from-sewers-works',
         reverseEntry: 'sewers-works-from-cinderworks',
+      },
+      {
+        fromMap: 'steamheart',
+        fromTransition: 'steamheart-to-hot-springs-town',
+        toZone: 'cinder-caldera',
+        toSubArea: 'hot-springs-town',
+        toAnchor: 'hot-springs-town-from-steamheart',
+        fromAnchor: 'steamheart-from-hot-springs-town',
+        reverseMap: 'hot-springs-town',
+        reverseTransition: 'hot-springs-town-to-steamheart',
+        reverseAnchor: 'steamheart-from-hot-springs-town',
+        reverseEntry: 'hot-springs-town-from-steamheart',
+      },
+      {
+        fromMap: 'dead-line',
+        fromTransition: 'dead-line-to-bone-quarry',
+        toZone: 'sunscar',
+        toSubArea: 'bone-quarry',
+        toAnchor: 'bone-quarry-from-dead-line',
+        fromAnchor: 'dead-line-from-bone-quarry',
+        reverseMap: 'bone-quarry',
+        reverseTransition: 'bone-quarry-to-dead-line',
+        reverseAnchor: 'dead-line-from-bone-quarry',
+        reverseEntry: 'bone-quarry-from-dead-line',
       },
     ] as const;
     for (const entry of cases) {
@@ -383,16 +431,75 @@ describe('Cinderworks maps and sites', () => {
       ).toBe(true);
     }
 
-    // R10 (Cinder Caldera) and R11 (Sunscar) land in zones whose maps are
-    // not authored yet; the field ticket leaves those links to integration.
+    // The zone's only outbound cross-zone links are the accepted routes:
+    // R3 Millrace Run, R7 Bog Sinkhole, R8 Sewers/Works, R10 Hot-Springs
+    // Town, and R11 Bone Quarry.
+    const externalTransitions: unknown[] = [];
     for (const id of CINDERWORKS_MAPS) {
       const record = await map(id);
       for (const object of record.objects) {
         if (object.kind !== 'transition') continue;
-        expect(object.target.zoneId).not.toBe('cinder-caldera');
-        expect(object.target.zoneId).not.toBe('sunscar');
+        if (object.target.zoneId === 'cinderworks') continue;
+        externalTransitions.push({
+          map: record.id,
+          id: object.id,
+          target: object.target,
+        });
       }
     }
+    externalTransitions.sort((left, right) => {
+      const a = left as { map: string; id: string };
+      const b = right as { map: string; id: string };
+      if (a.map !== b.map) return a.map < b.map ? -1 : 1;
+      return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+    });
+    expect(externalTransitions).toEqual([
+      {
+        map: 'dead-line',
+        id: 'dead-line-to-bone-quarry',
+        target: {
+          zoneId: 'sunscar',
+          subAreaId: 'bone-quarry',
+          anchorId: 'bone-quarry-from-dead-line',
+        },
+      },
+      {
+        map: 'industrial-town',
+        id: 'industrial-town-to-millrace',
+        target: {
+          zoneId: 'hearthplain',
+          subAreaId: 'millrace-run',
+          anchorId: 'millrace-run-from-cinderworks',
+        },
+      },
+      {
+        map: 'industrial-town',
+        id: 'industrial-town-to-sewers-works',
+        target: {
+          zoneId: 'harborline',
+          subAreaId: 'sewers-works',
+          anchorId: 'sewers-works-from-cinderworks',
+        },
+      },
+      {
+        map: 'spoil-mines',
+        id: 'spoil-mines-to-bog-sinkhole',
+        target: {
+          zoneId: 'mirewood',
+          subAreaId: 'bog-sinkhole',
+          anchorId: 'bog-sinkhole-from-spoil-mines',
+        },
+      },
+      {
+        map: 'steamheart',
+        id: 'steamheart-to-hot-springs-town',
+        target: {
+          zoneId: 'cinder-caldera',
+          subAreaId: 'hot-springs-town',
+          anchorId: 'hot-springs-town-from-steamheart',
+        },
+      },
+    ]);
   });
 
   it('links Industrial Town to its three wild sub-areas and its two service interiors', async () => {
@@ -761,23 +868,31 @@ describe('Cinderworks supporting cast', () => {
         .filter((variant) => variant.id !== 'base')
         .map((variant) => [variant.id, variant.condition]),
     );
+    // The story ticket (#185) re-keys the two zone voices to their stories,
+    // keeping the 4/2 state caps. The field flags remain declared world facts.
     expect(hollisConditions).toEqual({
-      world: {
+      request: {
         all: [
-          { flag: ZONE_FLAGS[0] },
-          { flag: ZONE_FLAGS[1] },
+          { flag: 'world.cinderworks.cold-joint-heard' },
+          { not: { flag: 'side.cold-joint.joint-forged' } },
         ],
       },
       mystery: {
-        all: [{ flag: ZONE_FLAGS[0] }, { not: { flag: ZONE_FLAGS[1] } }],
+        all: [
+          { flag: 'world.cinderworks.lab-car-log-read' },
+          { not: { flag: 'side.steamheart-second-gauge.gauge-trued' } },
+        ],
       },
-      request: {
-        all: [{ flag: ZONE_FLAGS[1] }, { not: { flag: ZONE_FLAGS[0] } }],
+      world: {
+        any: [
+          { flag: 'side.cold-joint.joint-forged' },
+          { flag: 'side.steamheart-second-gauge.gauge-trued' },
+        ],
       },
     });
     expect(
       gorseScript.variants.find((variant) => variant.id === 'changed')?.condition,
-    ).toEqual({ flag: ZONE_FLAGS[1] });
+    ).toEqual({ flag: 'side.cold-joint.joint-forged' });
 
     for (const id of ['hollis', 'gorse']) {
       expect(await interaction(`${id}-talk`)).toMatchObject({
@@ -1000,21 +1115,32 @@ describe('Cinderworks ordinary trainers', () => {
 });
 
 describe('Cinderworks ticket boundaries', () => {
-  it('authors no Cinderworks quest, gym, field task, rival battle, or extra trainer class', async () => {
+  it('authors the two side stories and the gym only, with no field task, rival battle, or extra trainer class', async () => {
     const questIds = session.listRecordIds(QUEST_FAMILY_IDS.quests);
     const quests = await Promise.all(
       questIds.map((id) =>
         session.getRecord(QUEST_FAMILY_IDS.quests, id, questSchema),
       ),
     );
+    const zoneQuests = quests.filter(
+      (quest) => 'zoneId' in quest && quest.zoneId === 'cinderworks',
+    );
+    expect(zoneQuests.map((quest) => quest.id).sort()).toEqual([
+      'side.cold-joint',
+      'side.steamheart-second-gauge',
+    ]);
+    for (const quest of zoneQuests) {
+      expect(quest.kind).toBe('side');
+      if (quest.kind === 'side') {
+        expect(quest.shape).not.toBe('site-trial');
+        expect(quest.miniBoss).toBeUndefined();
+      }
+    }
     expect(
-      quests.filter(
-        (quest) => 'zoneId' in quest && quest.zoneId === 'cinderworks',
-      ),
-    ).toEqual([]);
-    expect(
-      (await session.listGyms()).every((gym) => gym.zoneId !== 'cinderworks'),
-    ).toBe(true);
+      (await session.listGyms())
+        .filter((gym) => gym.zoneId === 'cinderworks')
+        .map((gym) => gym.id),
+    ).toEqual(['gym-cinderworks']);
     expect(await session.listRecordIds('trainer-classes')).toHaveLength(12);
     expect(await session.listRivalBattles()).toHaveLength(1);
 

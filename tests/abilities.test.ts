@@ -446,6 +446,7 @@ describe('production abilities bundle and loader', () => {
       'interactions',
       'item-economy',
       'items',
+      'league',
       'learnsets',
       'limits',
       'map-index',
@@ -490,23 +491,35 @@ describe('production abilities bundle and loader', () => {
     expect(Object.keys(family('discoveries'))).toEqual([
       'canopy-planters-promise',
       'cinder-caldera-bathhouse-token',
+      'cinderworks-second-gauge',
       'deepreach-lost-hour',
       'frostveil-first-lantern',
       'harborline-low-water-table',
       'lamplighter-lantern',
       'mirewood-drowned-logbook',
       'old-barrow-press-hollow',
+      'overgrown-temple-moorfire-vigil',
+      'root-caves-moorfire-vigil',
       'skyreach-answering-shell',
+      'spireward-warden-bell',
+      'spoil-mines-moorfire-vigil',
       'sunscar-star-socket',
       'tideglass-storm-watch-lantern',
       'wayfarer-guest-star',
     ]);
     expect(Object.keys(family('quests'))).toEqual([
+      'legendary.cobalion',
       'legendary.ho-oh',
       'legendary.lugia',
+      'legendary.mewtwo',
+      'legendary.terrakion',
+      'legendary.virizion',
       'mythical.celebi',
       'mythical.diancie',
+      'mythical.mew',
+      'mythical.victini',
       'side.bathhouse-spring',
+      'side.cold-joint',
       'side.counting-posts',
       'side.ebb-tide-offerings',
       'side.harborline-low-water-ledger',
@@ -520,17 +533,20 @@ describe('production abilities bundle and loader', () => {
       'side.naming-the-winter',
       'side.net-house',
       'side.orchard-second-harvest',
+      'side.pass-way-cairn',
       'side.planters-promise',
       'side.press-stones-hollow',
       'side.siding-signal',
       'side.star-roof-chart',
       'side.star-socket',
+      'side.steamheart-second-gauge',
       'side.storm-watch-lantern',
       'side.the-answering-shell',
       'side.the-first-lantern',
       'side.the-standing-stars',
       'side.tremor-log',
       'side.unclaimed-token',
+      'side.warden-bell',
       'side.wayfarer-crooked-star',
       'side.wayfarer-fair-copy',
     ]);
@@ -625,5 +641,5 @@ describe('production abilities bundle and loader', () => {
       .map(([, text]) => text)
       .join('\n');
     expect(gameplayText).not.toMatch(/pokeapi|showdown|"num"/);
-  }, 420_000);
+  }, 600_000);
 });

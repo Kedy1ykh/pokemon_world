@@ -1,11 +1,14 @@
 import {
   applyAction,
+  applyQuestEffects,
   advanceQuests,
   conditionFactsFromSave,
   computePostBattleEvolutionOffers,
   createBattle,
+  discoverQuestInSnapshot,
   encounterNodesFromMap,
   hasBadge,
+  leagueBattleState,
   miniBossWinFlag,
   ordinaryTrainerFlags,
   interactionLabel,
@@ -15,6 +18,7 @@ import {
   PRODUCTION_QUEST_HANDLER_REGISTRY,
   resolveVisibleSpawns,
   rivalBattleState,
+  recordLeagueChampionVictory,
   runQuestHandler,
   resolveAnchor,
   zoneWeatherForPhase,
@@ -62,6 +66,7 @@ import {
 } from '../autosave';
 import type { AudioService } from '../audio';
 import {
+  acquireUniqueInSnapshot,
   commitEvolution,
   createBattleRewardSession,
   consumeThrownBall,
@@ -75,6 +80,7 @@ import {
 import {
   battleActionOptions,
   buildClassTrainerBattleInit,
+  buildLeagueBattleInit,
   buildRivalBattleInit,
   buildTrainerBattleInit,
   buildWildBattleInit,
@@ -134,6 +140,7 @@ import {
   type ServiceCatalog,
 } from '../world/services';
 import { findGymAt, type GymCatalog } from '../world/gyms';
+import { findLeagueAt, type LeagueCatalog } from '../world/league';
 import { findRivalAt, type RivalCatalog } from '../world/rivals';
 import {
   findMiniBossAt,
@@ -193,6 +200,8 @@ export interface CreateAppControllerOptions {
   readonly gyms?: GymCatalog;
   /** Authored rival battles: fixed partners, rolled starter ace, win flags. */
   readonly rivals?: RivalCatalog;
+  /** Authored League gauntlet: Elite Four and Champion fixed Boss battles. */
+  readonly league?: LeagueCatalog;
   /** Authored ordinary-trainer classes and rosters for class-roster battles. */
   readonly trainers?: TrainerCatalog;
   /** Authored quest family: definitions, flags, and exclusive groups. */
@@ -260,6 +269,7 @@ export function createAppController(
     services,
     gyms,
     rivals,
+    league,
     trainers,
     quests,
   } = options;
@@ -289,6 +299,7 @@ export function createAppController(
     readonly spawn: ActiveSpawn | ActiveUniqueSpawn | null;
     readonly gymId: string | null;
     readonly rivalId: string | null;
+    readonly leagueId: string | null;
     readonly classTrainer: ClassTrainerBattleRef | null;
     readonly kind: BattleKind;
     readonly battleId: string;
@@ -345,6 +356,7 @@ export function createAppController(
     readonly backdrop: BattleBackdropArchetype;
     readonly gymId: string | null;
     readonly rivalId: string | null;
+    readonly leagueId: string | null;
     readonly classTrainer: ClassTrainerBattleRef | null;
     readonly observedSpeciesIds: readonly string[];
   }
@@ -367,6 +379,7 @@ export function createAppController(
       spawn: null,
       gymId: start.gymId,
       rivalId: start.rivalId,
+      leagueId: start.leagueId,
       classTrainer: start.classTrainer,
       kind: start.init.kind,
       battleId: start.battleId,
@@ -482,6 +495,7 @@ export function createAppController(
         spawn,
         gymId: null,
         rivalId: null,
+        leagueId: null,
         classTrainer: null,
         kind: init.kind,
         battleId,
@@ -571,6 +585,7 @@ export function createAppController(
           backdrop,
           gymId: gym.id,
           rivalId: null,
+          leagueId: null,
           classTrainer: null,
           observedSpeciesIds: gym.roster.map((member) => member.speciesId),
         })
@@ -641,6 +656,85 @@ export function createAppController(
           backdrop,
           gymId: null,
           rivalId: rival.id,
+          leagueId: null,
+          classTrainer: null,
+          observedSpeciesIds: init.opponent.party.map(
+            (member) => member.speciesId,
+          ),
+        })
+      ) {
+        failBattle();
+        return;
+      }
+    } catch {
+      failBattle();
+    }
+  }
+
+  /** Start one authored League gauntlet battle from a Keeper/Champion talk. */
+  async function startLeagueBattle(leagueId: string): Promise<void> {
+    const state = store.getState();
+    if (
+      state.battle !== null ||
+      state.save === null ||
+      state.world === null ||
+      game === undefined ||
+      league === undefined
+    ) {
+      failBattle();
+      return;
+    }
+    const opponent = league.records[leagueId];
+    if (opponent === undefined) {
+      failBattle();
+      return;
+    }
+    try {
+      const content = await getBattleContent();
+      const latest = store.getState();
+      if (
+        latest.save === null ||
+        latest.world === null ||
+        latest.battle !== null ||
+        latest.dialogue !== null
+      ) {
+        failBattle();
+        return;
+      }
+      // Eight badges gate entry, the earlier Keepers' win flags enforce the
+      // gauntlet order, and a win never rematches. A loss writes nothing, so
+      // the same record stays open for a retry.
+      const leagueState = leagueBattleState(
+        latest.save,
+        opponent,
+        Object.values(league.records),
+      );
+      if (!leagueState.available) return;
+      const battleId = ids.next('battle');
+      const backdrop = backdropArchetypeForZone(
+        worldCatalog?.zonesById[latest.world.zoneId],
+      );
+      const init = buildLeagueBattleInit({
+        battleId,
+        save: latest.save,
+        opponent,
+        style: selectBattleSettings(latest).style,
+        game,
+        content,
+      });
+      if (init === null) {
+        failBattle();
+        return;
+      }
+      if (
+        !startTrainerBattleRuntime({
+          content,
+          init,
+          battleId,
+          backdrop,
+          gymId: null,
+          rivalId: null,
+          leagueId: opponent.id,
           classTrainer: null,
           observedSpeciesIds: init.opponent.party.map(
             (member) => member.speciesId,
@@ -796,6 +890,7 @@ export function createAppController(
           backdrop,
           gymId: null,
           rivalId: null,
+          leagueId: null,
           classTrainer: setup.classTrainer,
           observedSpeciesIds: init.opponent.party.map(
             (member) => member.speciesId,
@@ -861,17 +956,26 @@ export function createAppController(
     }
   }
 
+  interface UniqueCaptureClosure {
+    readonly metadata: AcquisitionMetadata;
+    readonly afterCapture: (snapshot: SaveSnapshot) => SaveSnapshot;
+  }
+
   /**
    * The one-commit unique capture payload (#78/#79/#84): the battle-end
    * acquisition fills the unique slot, records dex/variant state, closes the
-   * quest at its confrontation beat, and writes the final beat's world flags
-   * in the same snapshot. Nothing is queued for a later write.
+   * quest at its confrontation beat, and the closure applies every final-beat
+   * effect, quest reward, and capture-time handler effect through the shared
+   * effect path before the same autosave commit. Nothing is queued for a
+   * later write.
    */
-  function uniqueCaptureMetadata(
+  function uniqueCaptureClosure(
     speciesId: string,
-  ): AcquisitionMetadata | undefined {
-    if (quests === undefined) return undefined;
-    const quest = Object.values(quests.quests)
+  ): UniqueCaptureClosure | undefined {
+    if (quests === undefined || game === undefined) return undefined;
+    const catalog = quests;
+    const content = game;
+    const quest = Object.values(catalog.quests)
       .filter((candidate) => candidate.kind === 'legendary-mythical')
       .sort((left, right) =>
         left.id < right.id ? -1 : left.id > right.id ? 1 : 0,
@@ -886,11 +990,69 @@ export function createAppController(
     for (const effect of [...(finalBeat.effects ?? []), ...(quest.rewards ?? [])]) {
       if ('setFlag' in effect) flags.add(effect.setFlag);
     }
+    const handlerIds = [finalBeat.handlerId, quest.handlerId].filter(
+      (handlerId): handlerId is string => handlerId !== undefined,
+    );
+    const effectContext = {
+      facts: content.save,
+      flagGroups: catalog.flagGroups,
+      acquireUnique: (current: SaveSnapshot, targetSpeciesId: string) =>
+        acquireUniqueInSnapshot(current, targetSpeciesId, content, catalog),
+      discoverQuest: (current: SaveSnapshot, questId: string) =>
+        discoverQuestInSnapshot(current, questId, catalog.quests),
+    };
+    const applyCaptureEffects = (
+      snapshot: SaveSnapshot,
+      effects: readonly Effect[],
+    ): SaveSnapshot => {
+      const applied = applyQuestEffects(snapshot, effects, effectContext);
+      if (!applied.ok) {
+        throw new Error(
+          `The unique capture effects could not be applied: ${applied.reason}.`,
+        );
+      }
+      return applied.snapshot;
+    };
     return {
-      questUpdates: {
-        [quest.id]: { status: 'complete', beatId: finalBeat.id },
+      metadata: {
+        questUpdates: {
+          [quest.id]: { status: 'complete', beatId: finalBeat.id },
+        },
+        ...(flags.size === 0 ? {} : { flags: [...flags].sort() }),
       },
-      ...(flags.size === 0 ? {} : { flags: [...flags].sort() }),
+      afterCapture: (snapshot) => {
+        // The acquisition has already filled the slot and closed the quest.
+        // Static completion effects and rewards land first, then the
+        // declared beat and quest handlers run against the completed state
+        // so a handler can read this quest's own flags and inventory.
+        let current = applyCaptureEffects(snapshot, [
+          ...(finalBeat.effects ?? []),
+          ...(quest.rewards ?? []),
+        ]);
+        for (const handlerId of handlerIds) {
+          const overrides = conditionOverridesFor(
+            current,
+            store.getState().world?.zoneId ?? null,
+          );
+          const result = runQuestHandler(
+            {
+              handlerId,
+              ownerQuestId: quest.id,
+              snapshot: current,
+              facts: conditionFactsFromSave(current, overrides),
+            },
+            PRODUCTION_QUEST_HANDLER_IMPLEMENTATIONS,
+            PRODUCTION_QUEST_HANDLER_REGISTRY,
+          );
+          if (!result.ok) {
+            throw new Error(
+              `The unique capture handler "${handlerId}" could not run: ${result.reason}.`,
+            );
+          }
+          current = applyCaptureEffects(current, result.effects);
+        }
+        return current;
+      },
     };
   }
 
@@ -910,6 +1072,8 @@ export function createAppController(
       runtime.gymId === null ? undefined : gyms?.gyms[runtime.gymId];
     const rival =
       runtime.rivalId === null ? undefined : rivals?.rivals[runtime.rivalId];
+    const leagueOpponent =
+      runtime.leagueId === null ? undefined : league?.records[runtime.leagueId];
     const miniBossQuest =
       runtime.classTrainer?.kind === 'mini-boss'
         ? quests?.quests[runtime.classTrainer.questId]
@@ -942,20 +1106,25 @@ export function createAppController(
           }),
       ...(battleFacts === undefined ? {} : { battle: battleFacts }),
     };
-    const captureMetadata =
+    const uniqueCapture =
       runtime.kind === 'unique' &&
       outcome.capture !== null &&
       runtime.spawn !== null
-        ? uniqueCaptureMetadata(runtime.spawn.speciesId)
+        ? uniqueCaptureClosure(runtime.spawn.speciesId)
         : undefined;
     // A mini-boss win advances its quest's trial beat and pays the once-only
     // reward inside the same battle-end snapshot as the win flag. Validation
     // guarantees the trial beat reads the derived flag, so this cannot fail
     // for admitted content; a failure aborts the commit rather than saving a
     // half-completed trial.
+    const championVictory =
+      leagueOpponent?.category === 'champion'
+        ? (snapshot: SaveSnapshot): SaveSnapshot =>
+            recordLeagueChampionVictory(snapshot)
+        : undefined;
     const afterVictory =
       miniBoss === undefined || quests === undefined
-        ? undefined
+        ? championVictory
         : (snapshot: SaveSnapshot): SaveSnapshot => {
             const weather =
               state.world === null || worldCatalog === undefined
@@ -990,13 +1159,21 @@ export function createAppController(
       ...(outcome.capture === null
         ? {}
         : { captureInstanceId: ids.next('pokemon') }),
-      ...(captureMetadata === undefined ? {} : { captureMetadata }),
+      ...(uniqueCapture === undefined
+        ? {}
+        : {
+            captureMetadata: uniqueCapture.metadata,
+            afterCapture: uniqueCapture.afterCapture,
+          }),
       nickname: null,
       ...(outcome.kind === 'victory' && gym !== undefined
         ? { badgeIds: [gym.badgeId] }
         : {}),
       ...(outcome.kind === 'victory' && rival !== undefined
         ? { flagIds: [rival.winFlag] }
+        : {}),
+      ...(outcome.kind === 'victory' && leagueOpponent !== undefined
+        ? { flagIds: [leagueOpponent.winFlag] }
         : {}),
       ...(outcome.kind === 'victory' && miniBoss !== undefined
         ? { flagIds: [miniBossWinFlag(miniBoss.castId)] }
@@ -1596,6 +1773,7 @@ export function createAppController(
       let handlerEffects: readonly Effect[] = [];
       let battleGymId: string | undefined;
       let battleRivalId: string | undefined;
+      let battleLeagueId: string | undefined;
       let battleClassTrainer: ClassTrainerBattleRef | undefined;
       if (matched.handlerId === 'world.gym') {
         if (gyms === undefined) {
@@ -1624,6 +1802,25 @@ export function createAppController(
         // an unmet badge threshold or missing starter leaves it deferred.
         if (rivalBattleState(snapshot, rival).available) {
           battleRivalId = rival.id;
+        }
+      } else if (matched.handlerId === 'world.league') {
+        if (league === undefined) {
+          dispatch({ type: 'internal.interactionUnavailable' });
+          return;
+        }
+        const opponent = findLeagueAt(league, target);
+        if (opponent === null) {
+          dispatch({ type: 'internal.interactionUnavailable' });
+          return;
+        }
+        // Eight badges and the earlier Keepers' win flags are the only gates.
+        // A won battle shows its post-battle script and never rematches; a
+        // loss leaves every fact unchanged so the same record stays open.
+        if (
+          leagueBattleState(snapshot, opponent, Object.values(league.records))
+            .available
+        ) {
+          battleLeagueId = opponent.id;
         }
       } else if (matched.handlerId === 'world.mini-boss') {
         if (quests === undefined || trainers === undefined) {
@@ -1788,6 +1985,7 @@ export function createAppController(
           ...(autosaveTrigger === undefined ? {} : { autosaveTrigger }),
           ...(battleGymId === undefined ? {} : { battleGymId }),
           ...(battleRivalId === undefined ? {} : { battleRivalId }),
+          ...(battleLeagueId === undefined ? {} : { battleLeagueId }),
           ...(battleClassTrainer === undefined
             ? {}
             : { battleClassTrainer }),
@@ -1800,6 +1998,10 @@ export function createAppController(
       }
       if (battleRivalId !== undefined) {
         await startRivalBattle(battleRivalId);
+        return;
+      }
+      if (battleLeagueId !== undefined) {
+        await startLeagueBattle(battleLeagueId);
         return;
       }
       if (battleClassTrainer !== undefined) {
@@ -2125,6 +2327,9 @@ export function createAppController(
           return;
         case 'battle.startRival':
           await startRivalBattle(effect.rivalId);
+          return;
+        case 'battle.startLeague':
+          await startLeagueBattle(effect.leagueId);
           return;
         case 'battle.startClassTrainer':
           await startClassTrainerBattle(effect.battle);

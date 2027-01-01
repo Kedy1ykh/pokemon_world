@@ -21,6 +21,9 @@ import {
   interactionSchema,
   isOrdinaryTrainerDefeatedFlag,
   isOrdinaryTrainerRematchFlag,
+  isFieldLeadWinFlag,
+  isLeagueStateFlag,
+  isLeagueWinFlag,
   isMiniBossWinFlag,
   isRivalWinFlag,
   journalDiscoverySchema,
@@ -778,6 +781,11 @@ function validateQuestCorpusSemantics(
     // real class-roster battle; the quest's trial beat reads it and the
     // mini-boss block validates the binding and declaration.
     if (isMiniBossWinFlag(flag.id)) producedFlags.add(flag.id);
+    // League opponent and field-lead win flags are written by the battle-end
+    // domain source; the League family validates the record-to-flag binding.
+    if (isLeagueWinFlag(flag.id) || isFieldLeadWinFlag(flag.id)) {
+      producedFlags.add(flag.id);
+    }
     // An ordinary trainer's defeat and rest-refreshed rematch records are
     // written by the battle-end domain source from a real class-roster
     // battle; the placement record validates the map binding and declaration.
@@ -1413,6 +1421,18 @@ function validateQuestCorpusSemantics(
         'QST-FLAG',
         `${location}.refreshOnRest`,
         'A mini-boss win record must persist across rests so a win never rematches.',
+        false,
+        true,
+      );
+    }
+    if (
+      (isLeagueWinFlag(flag.id) || isFieldLeadWinFlag(flag.id)) &&
+      flag.refreshOnRest === true
+    ) {
+      report(
+        'QST-FLAG',
+        `${location}.refreshOnRest`,
+        'A League or field-lead win record must persist across rests so a win never rematches.',
         false,
         true,
       );
@@ -3019,6 +3039,12 @@ function validateQuestCorpusSemantics(
         }
       }
       if ('flag' in inner) {
+        if (isLeagueStateFlag(inner.flag)) {
+          violations.push({
+            location: leaf.location,
+            message: 'Quest progression reads League state.',
+          });
+        }
         const flag = corpus.flags.get(inner.flag);
         if (flag && flag.owner !== 'world' && flag.owner !== ownerQuestId) {
           violations.push({
@@ -3040,6 +3066,12 @@ function validateQuestCorpusSemantics(
         (inner.countAtLeast.flags ?? []).forEach((flagId, index) => {
           const flag = corpus.flags.get(flagId);
           const location = `${leaf.location}.flags[${index}]`;
+          if (isLeagueStateFlag(flagId)) {
+            violations.push({
+              location,
+              message: 'Quest progression reads League state.',
+            });
+          }
           if (flag && flag.owner !== 'world' && flag.owner !== ownerQuestId) {
             violations.push({
               location,

@@ -534,6 +534,48 @@
       "scriptId": "edda-talk-script"
     },
     {
+      "id": "kett",
+      "name": "Kett",
+      "kind": "battle",
+      "overworldSpriteRow": 4,
+      "scriptId": "kett-talk-script"
+    },
+    {
+      "id": "hale",
+      "name": "Hale",
+      "kind": "battle",
+      "overworldSpriteRow": 4,
+      "scriptId": "league-hale-script"
+    },
+    {
+      "id": "rook",
+      "name": "Rook",
+      "kind": "battle",
+      "overworldSpriteRow": 4,
+      "scriptId": "league-rook-script"
+    },
+    {
+      "id": "oriel",
+      "name": "Oriel",
+      "kind": "battle",
+      "overworldSpriteRow": 4,
+      "scriptId": "league-oriel-script"
+    },
+    {
+      "id": "linnet",
+      "name": "Linnet",
+      "kind": "battle",
+      "overworldSpriteRow": 4,
+      "scriptId": "league-linnet-script"
+    },
+    {
+      "id": "tarn",
+      "name": "Tarn",
+      "kind": "battle",
+      "overworldSpriteRow": 4,
+      "scriptId": "league-tarn-script"
+    },
+    {
       "id": "tideglass-boatwright",
       "name": "Tideglass boatwright",
       "kind": "one-off",

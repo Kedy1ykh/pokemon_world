@@ -127,6 +127,7 @@ export function copyProductionContentWithoutServices(): string {
   rmSync(path.join(dir, 'design/field-tasks.json'), { force: true });
   rmSync(path.join(dir, 'design/gyms.json'), { force: true });
   rmSync(path.join(dir, 'design/rival-battles.json'), { force: true });
+  rmSync(path.join(dir, 'design/league.json'), { force: true });
   // Placements bind to a zone's shop tier and to the world trainer/rematch
   // flags in the production quest corpus, so the service-free fixture copy
   // drops them alongside the other service-linked families.

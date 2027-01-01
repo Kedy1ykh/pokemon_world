@@ -1,0 +1,52 @@
+{
+  "id": "terrakion-passage-third-script",
+  "variants": [
+    {
+      "budgetFor": [
+        {
+          "questId": "legendary.terrakion"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Three stones hang in the third fall. A clear ring comes from the right stone; the others answer dull."
+        },
+        {
+          "kind": "line",
+          "text": "Dust settles as you choose your strike."
+        },
+        {
+          "kind": "prompt",
+          "prompt": "Which stone do you strike?",
+          "options": [
+            {
+              "label": "Strike the left stone",
+              "effects": [
+                {
+                  "choose": "legendary.terrakion.cave-in-third-uncleared"
+                }
+              ]
+            },
+            {
+              "label": "Strike the middle stone",
+              "effects": [
+                {
+                  "choose": "legendary.terrakion.cave-in-third-uncleared"
+                }
+              ]
+            },
+            {
+              "label": "Strike the right stone",
+              "effects": [
+                {
+                  "choose": "legendary.terrakion.cave-in-third-cleared"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

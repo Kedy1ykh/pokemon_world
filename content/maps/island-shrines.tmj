@@ -8877,7 +8877,230 @@
           "y": 128
         },
         {
-          "id": 115,
+          "height": 16,
+          "name": "island-shrines-ninth-island-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "tideglass"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "island-shrines-ninth-island"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "ninth-island-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Ninth Island"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "mythical.mew.ninth-island-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 192,
+          "y": 160,
+          "id": 115
+        },
+        {
+          "height": 16,
+          "name": "island-shrines-ninth-island-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "island-shrines-ninth-island-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "right"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 208,
+          "y": 160,
+          "id": 116
+        },
+        {
+          "height": 16,
+          "name": "mew-chart-stone",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The tide-marked chart stone"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "mew-chart-stone"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 240,
+          "y": 144,
+          "id": 117
+        },
+        {
+          "height": 16,
+          "name": "mew-tide-shrine-charm",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The tide-charm niche"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "mew-tide-shrine-charm"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "basket"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 112,
+          "y": 32,
+          "id": 118
+        },
+        {
+          "height": 16,
+          "name": "mew-tide-shrine-net",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The net-tangled thicket"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "mew-tide-shrine-net"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "tree-small"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 384,
+          "y": 32,
+          "id": 119
+        },
+        {
+          "height": 16,
+          "name": "mew-tide-shrine-offering",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The toppled offering stone"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "mew-tide-shrine-offering"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 656,
+          "y": 32,
+          "id": 120
+        },
+        {
+          "id": 121,
           "name": "lugia-tide-gauge-1",
           "type": "prop",
           "x": 176,
@@ -8915,7 +9138,7 @@
           ]
         },
         {
-          "id": 116,
+          "id": 122,
           "name": "lugia-tide-gauge-2",
           "type": "prop",
           "x": 224,
@@ -8953,7 +9176,7 @@
           ]
         },
         {
-          "id": 117,
+          "id": 123,
           "name": "lugia-old-mark",
           "type": "prop",
           "x": 192,
@@ -8991,7 +9214,7 @@
           ]
         },
         {
-          "id": 118,
+          "id": 124,
           "name": "lugia-storm-shrine-1",
           "type": "prop",
           "x": 128,
@@ -9029,7 +9252,7 @@
           ]
         },
         {
-          "id": 119,
+          "id": 125,
           "name": "lugia-storm-shrine-2",
           "type": "prop",
           "x": 160,
@@ -9075,7 +9298,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 120,
+  "nextobjectid": 126,
   "orientation": "orthogonal",
   "properties": [
     {

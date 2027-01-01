@@ -1,0 +1,56 @@
+{
+  "id": "league-tarn-script",
+  "variants": [
+    {
+      "id": "after-win",
+      "condition": { "completionMark": "champion" },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "tarn",
+          "text": "The League has a new name to remember. Well fought, Champion."
+        }
+      ]
+    },
+    {
+      "id": "needs-all-badges",
+      "condition": { "not": { "badgeAtLeast": 8 } },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "tarn",
+          "text": "The Crown admits only challengers who hold all eight badges."
+        }
+      ]
+    },
+    {
+      "id": "needs-four-keepers",
+      "condition": {
+        "not": {
+          "all": [
+            { "flag": "world.league.hale.won" },
+            { "flag": "world.league.rook.won" },
+            { "flag": "world.league.oriel.won" },
+            { "flag": "world.league.linnet.won" }
+          ]
+        }
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "tarn",
+          "text": "Only a challenger who has bested all four Keepers may stand before the Champion."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "tarn",
+          "text": "The Crown has heard you coming. Show me why you climbed."
+        }
+      ]
+    }
+  ]
+}

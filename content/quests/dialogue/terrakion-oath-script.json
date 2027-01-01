@@ -1,0 +1,13 @@
+{
+  "id": "terrakion-oath-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A carved oath runs above the passage: the strong break the wall for the small."
+        }
+      ]
+    }
+  ]
+}

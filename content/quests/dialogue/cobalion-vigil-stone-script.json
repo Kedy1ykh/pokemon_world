@@ -1,0 +1,13 @@
+{
+  "id": "cobalion-vigil-stone-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The old vigil-stone is cracked clean across its base. The first line of its carve still reads: stand, do not chase."
+        }
+      ]
+    }
+  ]
+}

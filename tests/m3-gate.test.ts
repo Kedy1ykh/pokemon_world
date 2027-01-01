@@ -3,6 +3,11 @@ import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { computeAcquisitionPlanHash } from '@pokeworld/core';
 import {
+  deriveM3CorpusReport,
+  type FamilyRecords,
+  type M3CorpusInput,
+} from '@pokeworld/content-pipeline';
+import {
   assetsDirForContent,
   cleanupTempDirs,
   copyProductionContent,
@@ -52,7 +57,7 @@ describe('M3 content-complete gate', () => {
         code: 'M3-GAP',
         location: 'm3.quests.legendaryMythical',
         expected: 94,
-        actual: 4,
+        actual: 10,
       }),
     );
     const categoryIds = Object.keys(report.m3Corpus.categories);
@@ -84,8 +89,8 @@ describe('M3 content-complete gate', () => {
         families: {
           'field-tasks': 4,
           'glasshouse-exhibits': 8,
-          gyms: 7,
-          league: 0,
+          gyms: 8,
+          league: 5,
           'rival-battles': 1,
           'trainer-classes': 12,
           'trainer-rosters': 96,
@@ -93,12 +98,12 @@ describe('M3 content-complete gate', () => {
           'zone-appearances': 833,
           zones: 15,
         },
-        maps: { subAreas: 57, confrontationRooms: 4 },
+        maps: { subAreas: 57, confrontationRooms: 10 },
         lairs: 42,
         seamLayers: 0,
         waypoints: 60,
-        quests: { legendaryMythical: 4, side: 27, main: 0, mainBeats: 0, miniBosses: 3 },
-        cast: { supporting: 30, supportingStates: 94, battle: 7 },
+        quests: { legendaryMythical: 10, side: 31, main: 0, mainBeats: 0, miniBosses: 3 },
+        cast: { supporting: 30, supportingStates: 94, battle: 13 },
         trainers: { rosterRows: 288 },
         assets: { forms: 1143, starters: 312 },
       },
@@ -127,9 +132,11 @@ describe('M3 content-complete gate', () => {
     });
     // The merged wave-1/2 field zones close the maps, lairs, and waypoint
     // categories, the merged zone story families close their side-quest gaps,
-    // and the arc roles close the remaining supporting-cast gaps. Gyms, the
-    // remaining side quests, League, rival, Seam, and the battle cast remain open.
-    expect(report.gaps.length).toBe(12);
+    // the arc roles close the remaining supporting-cast gaps, and the League
+    // closes the League-opponent and battle-cast gaps. Rivals, the main quest,
+    // the Legendary/Mythical corpus and confrontation rooms, and the Seam
+    // remain open.
+    expect(report.gaps.length).toBe(6);
   });
 
   it('rejects every pair of gate modes', () => {
@@ -224,6 +231,102 @@ describe('M3 corpus expectations', () => {
       main: 1,
       mainBeats: 6,
       miniBosses: 3,
+    });
+  });
+});
+
+describe('M3 Seam map accounting', () => {
+  it('counts only the accepted Seam layer sub-areas while rooms still count as confrontation rooms', () => {
+    const mapRecord = (
+      id: string,
+      zoneId: string,
+      subAreaId: string,
+      unique = false,
+    ) => ({
+      id,
+      zoneId,
+      subAreaId,
+      environment: 'interior',
+      spawns: unique
+        ? [
+            {
+              id: `${id}-unique`,
+              role: 'unique',
+              anchorId: `${id}-unique`,
+              tileX: 1,
+              tileY: 1,
+              facing: 'down',
+              referenceId: 'deity',
+            },
+          ]
+        : [],
+    });
+    // Three base Seam layers plus three separate confrontation rooms inside
+    // the Seam and one outside it. The rooms share the seam zone but are not
+    // one of the three accepted layer sub-areas.
+    const families = new Map<string, FamilyRecords>([
+      [
+        'maps',
+        {
+          schemaVersion: 1,
+          records: {
+            'seam-warp': mapRecord('seam-warp', 'seam', 'warp'),
+            'seam-rift': mapRecord('seam-rift', 'seam', 'rift'),
+            'seam-inverse': mapRecord('seam-inverse', 'seam', 'inverse'),
+            'seam-deity-room-a': mapRecord(
+              'seam-deity-room-a',
+              'seam',
+              'seam-deity-room-a',
+              true,
+            ),
+            'seam-deity-room-b': mapRecord(
+              'seam-deity-room-b',
+              'seam',
+              'seam-deity-room-b',
+              true,
+            ),
+            'hearth-deity-room': mapRecord(
+              'hearth-deity-room',
+              'hearthplain',
+              'hearth-deity-room',
+              true,
+            ),
+          },
+        },
+      ],
+      [
+        'unique-species',
+        {
+          schemaVersion: 1,
+          records: {
+            'deity-a': { id: 'deity-a' },
+            'deity-b': { id: 'deity-b' },
+            'deity-c': { id: 'deity-c' },
+          },
+        },
+      ],
+    ]);
+    const expectations = readJson(
+      path.join(productionContentPath, 'design/m3-gate.json'),
+    ) as M3CorpusInput['expectations'];
+    const report = deriveM3CorpusReport({
+      families,
+      assetCoverage: null,
+      fixedRequiredArtSlots: [],
+      fixedRequiredAudioSlots: [],
+      expectations,
+    });
+    expect(report.counts.seamLayers).toBe(3);
+    expect(report.counts.maps.confrontationRooms).toBe(3);
+    expect(report.categories.seamLayers).toMatchObject({
+      expected: 3,
+      actual: 3,
+      ok: true,
+    });
+    expect(report.categories['maps.confrontationRooms']).toMatchObject({
+      expected: 3,
+      actual: 3,
+      ok: true,
     });
   });
 });

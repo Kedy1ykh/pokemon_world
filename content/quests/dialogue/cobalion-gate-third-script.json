@@ -1,0 +1,52 @@
+{
+  "id": "cobalion-gate-third-script",
+  "variants": [
+    {
+      "budgetFor": [
+        {
+          "questId": "legendary.cobalion"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "An unruly herd-beast paws at the third outer gate, blocking the standing-mark."
+        },
+        {
+          "kind": "line",
+          "text": "It watches you, ready to bolt."
+        },
+        {
+          "kind": "prompt",
+          "prompt": "How do you answer it?",
+          "options": [
+            {
+              "label": "Stand your ground",
+              "effects": [
+                {
+                  "choose": "legendary.cobalion.standing-third-held"
+                }
+              ]
+            },
+            {
+              "label": "Chase the beast off",
+              "effects": [
+                {
+                  "choose": "legendary.cobalion.standing-third-unheld"
+                }
+              ]
+            },
+            {
+              "label": "Give ground",
+              "effects": [
+                {
+                  "choose": "legendary.cobalion.standing-third-unheld"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

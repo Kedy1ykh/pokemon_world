@@ -1,0 +1,39 @@
+{
+  "id": "mew-fisher-script",
+  "variants": [
+    {
+      "id": "mew-lead",
+      "condition": {
+        "questStatus": "mythical.mew",
+        "status": "active",
+        "beatId": "ninth-island"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.mew"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "heron",
+          "text": "There's a ninth island out past the reef. It rises only in the right fog — a pink shape in its trees, watching the boats."
+        },
+        {
+          "kind": "line",
+          "speakerId": "heron",
+          "text": "The old chart stone at the Island Shrines has the bearing, if the tide-marks still read."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "heron",
+          "text": "The fog's wrong today. The ninth island won't show for a while."
+        }
+      ]
+    }
+  ]
+}

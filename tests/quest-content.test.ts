@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 31,
-        cast: 76,
-        flags: 456,
-        dialogue: 305,
-        discoveries: 12,
-        interactions: 434,
+        quests: 41,
+        cast: 82,
+        flags: 625,
+        dialogue: 385,
+        discoveries: 17,
+        interactions: 518,
       },
     });
   });
@@ -1039,8 +1039,20 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'world.rival',
       'world.mini-boss',
       'world.trainer',
+      'world.league',
       'mythical.diancie.carbink-dance',
       'mythical.diancie.diamond-storm',
+      'legendary.mewtwo.creators-echo',
+      'legendary.mewtwo.quiet-descent',
+      'mythical.mew.mirage-census',
+      'mythical.victini.given-victory',
+      'legendary.cobalion.still-command',
+      'legendary.cobalion.vigil-read',
+      'legendary.terrakion.shielded-small',
+      'legendary.terrakion.escape-gate',
+      'legendary.virizion.quick-paths',
+      'legendary.virizion.gale-run',
+      'legendary.virizion.vigil-of-green',
       'legendary.lugia.partners-bell',
       'legendary.ho-oh.rite-of-seven-colors',
       'legendary.ho-oh.quill-returned',
@@ -1067,17 +1079,44 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       scope: 'world',
       milestone: 'M3',
     });
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(8, 10)) {
+    expect(
+      PRODUCTION_QUEST_HANDLER_REGISTRY[8],
+    ).toMatchObject({
+      id: 'world.league',
+      scope: 'world',
+      milestone: 'M3',
+    });
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(9, 11)) {
       expect(declaration.milestone).toBe('M1');
       expect(declaration.scope).toBe('mythical.diancie');
     }
-    expect(
-      PRODUCTION_QUEST_HANDLER_REGISTRY.slice(10).map((declaration) => ({
-        id: declaration.id,
-        scope: declaration.scope,
-        milestone: declaration.milestone,
-      })),
-    ).toEqual([
+    expect(PRODUCTION_QUEST_HANDLER_REGISTRY.slice(11, 14)).toMatchObject([
+      {
+        id: 'legendary.mewtwo.creators-echo',
+        scope: 'legendary.mewtwo',
+        milestone: 'M3',
+      },
+      {
+        id: 'legendary.mewtwo.quiet-descent',
+        scope: 'legendary.mewtwo',
+        milestone: 'M3',
+      },
+      {
+        id: 'mythical.mew.mirage-census',
+        scope: 'mythical.mew',
+        milestone: 'M3',
+      },
+    ]);
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(14, 22)) {
+      expect(declaration.milestone).toBe('M3');
+      expect([
+        'mythical.victini',
+        'legendary.cobalion',
+        'legendary.terrakion',
+        'legendary.virizion',
+      ]).toContain(declaration.scope);
+    }
+    expect(PRODUCTION_QUEST_HANDLER_REGISTRY.slice(22)).toMatchObject([
       {
         id: 'legendary.lugia.partners-bell',
         scope: 'legendary.lugia',

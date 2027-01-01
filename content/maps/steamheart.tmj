@@ -9204,6 +9204,149 @@
           "width": 16,
           "x": 320,
           "y": 48
+        },
+        {
+          "id": 109,
+          "name": "steamheart-old-gauge",
+          "type": "prop",
+          "x": 640,
+          "y": 288,
+          "width": 16,
+          "height": 16,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Old second gauge"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "steamheart-old-gauge"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.cinderworks.steamheart-gauge-trued"
+            }
+          ]
+        },
+        {
+          "id": 110,
+          "name": "steamheart-gauge-trued",
+          "type": "prop",
+          "x": 640,
+          "y": 288,
+          "width": 16,
+          "height": 16,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Second gauge reading true"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "side.steamheart-second-gauge.gauge-trued"
+            }
+          ]
+        },
+        {
+          "height": 16,
+          "id": 111,
+          "name": "steamheart-to-hot-springs-town",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "cinder-caldera"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "hot-springs-town"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "hot-springs-town-from-steamheart"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Cinder Caldera Hot-Springs Town"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 384,
+          "y": 0
+        },
+        {
+          "height": 16,
+          "id": 112,
+          "name": "steamheart-from-hot-springs-town",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "steamheart-from-hot-springs-town"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 384,
+          "y": 16
         }
       ],
       "opacity": 1,
@@ -9214,7 +9357,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 109,
+  "nextobjectid": 113,
   "orientation": "orthogonal",
   "properties": [
     {

@@ -273,7 +273,7 @@ describe('Sunscar maps, sites, and internal links', () => {
     });
   });
 
-  it('links the sub-areas internally and links only the authored Canopy Reach route', async () => {
+  it('links the sub-areas internally and links the authored Canopy Reach and Spireward Pass routes', async () => {
     const records = await Promise.all(SUNSCAR_MAPS.map((id) => map(id)));
     const byId = new Map(records.map((record) => [record.id, record]));
     for (const [from, to, targetAnchor] of [
@@ -307,9 +307,10 @@ describe('Sunscar maps, sites, and internal links', () => {
         `${to} ${targetAnchor}`,
       ).toBe(true);
     }
-    // R16 now links Oasis Town to Canopy Reach's Terraced Camp. No other
-    // neighbour zone has an authored map, so Sunscar stays otherwise
-    // internally linked.
+    // R11 links Bone Quarry to Cinderworks' Dead Line, R12 links Oasis Town
+    // to Cinder Caldera's Hot-Springs Town, R15 links Bone Quarry to
+    // Spireward's Pass, and R16 links Oasis Town to Canopy Reach's Terraced
+    // Camp. Those are Sunscar's only cross-zone links.
     const camp = await map('terraced-camp');
     expect(
       byId.get('oasis-town')!.objects.find(
@@ -341,6 +342,96 @@ describe('Sunscar maps, sites, and internal links', () => {
     expect(camp.spawns.map((spawn) => spawn.anchorId)).toContain(
       'terraced-camp-from-oasis-town',
     );
+    const boneQuarry = byId.get('bone-quarry')!;
+    const passMap = await map('pass');
+    expect(
+      boneQuarry.objects.find((object) => object.id === 'bone-quarry-to-pass'),
+    ).toMatchObject({
+      kind: 'transition',
+      target: {
+        zoneId: 'spireward',
+        subAreaId: 'pass',
+        anchorId: 'pass-from-bone-quarry',
+      },
+    });
+    expect(
+      passMap.objects.find((object) => object.id === 'pass-to-bone-quarry'),
+    ).toMatchObject({
+      kind: 'transition',
+      target: {
+        zoneId: 'sunscar',
+        subAreaId: 'bone-quarry',
+        anchorId: 'bone-quarry-from-pass',
+      },
+    });
+    expect(boneQuarry.spawns.map((spawn) => spawn.anchorId)).toContain(
+      'bone-quarry-from-pass',
+    );
+    expect(passMap.spawns.map((spawn) => spawn.anchorId)).toContain(
+      'pass-from-bone-quarry',
+    );
+    const hotSprings = await map('hot-springs-town');
+    expect(
+      byId.get('oasis-town')!.objects.find(
+        (object) => object.id === 'oasis-town-to-hot-springs-town',
+      ),
+    ).toMatchObject({
+      kind: 'transition',
+      target: {
+        zoneId: 'cinder-caldera',
+        subAreaId: 'hot-springs-town',
+        anchorId: 'hot-springs-town-from-oasis-town',
+      },
+    });
+    expect(
+      hotSprings.objects.find(
+        (object) => object.id === 'hot-springs-town-to-oasis-town',
+      ),
+    ).toMatchObject({
+      kind: 'transition',
+      target: {
+        zoneId: 'sunscar',
+        subAreaId: 'oasis-town',
+        anchorId: 'oasis-town-from-hot-springs-town',
+      },
+    });
+    expect(
+      byId.get('oasis-town')!.spawns.map((spawn) => spawn.anchorId),
+    ).toContain('oasis-town-from-hot-springs-town');
+    expect(hotSprings.spawns.map((spawn) => spawn.anchorId)).toContain(
+      'hot-springs-town-from-oasis-town',
+    );
+    const deadLine = await map('dead-line');
+    expect(
+      boneQuarry.objects.find(
+        (object) => object.id === 'bone-quarry-to-dead-line',
+      ),
+    ).toMatchObject({
+      kind: 'transition',
+      target: {
+        zoneId: 'cinderworks',
+        subAreaId: 'dead-line',
+        anchorId: 'dead-line-from-bone-quarry',
+      },
+    });
+    expect(
+      deadLine.objects.find(
+        (object) => object.id === 'dead-line-to-bone-quarry',
+      ),
+    ).toMatchObject({
+      kind: 'transition',
+      target: {
+        zoneId: 'sunscar',
+        subAreaId: 'bone-quarry',
+        anchorId: 'bone-quarry-from-dead-line',
+      },
+    });
+    expect(boneQuarry.spawns.map((spawn) => spawn.anchorId)).toContain(
+      'bone-quarry-from-dead-line',
+    );
+    expect(deadLine.spawns.map((spawn) => spawn.anchorId)).toContain(
+      'dead-line-from-bone-quarry',
+    );
     const externalTransitions: unknown[] = [];
     for (const record of records) {
       for (const object of record.objects) {
@@ -363,11 +454,38 @@ describe('Sunscar maps, sites, and internal links', () => {
     expect(externalTransitions).toEqual([
       {
         map: 'oasis-town',
+        id: 'oasis-town-to-hot-springs-town',
+        target: {
+          zoneId: 'cinder-caldera',
+          subAreaId: 'hot-springs-town',
+          anchorId: 'hot-springs-town-from-oasis-town',
+        },
+      },
+      {
+        map: 'oasis-town',
         id: 'oasis-town-to-terraced-camp',
         target: {
           zoneId: 'canopy',
           subAreaId: 'terraced-camp',
           anchorId: 'terraced-camp-from-oasis-town',
+        },
+      },
+      {
+        map: 'bone-quarry',
+        id: 'bone-quarry-to-dead-line',
+        target: {
+          zoneId: 'cinderworks',
+          subAreaId: 'dead-line',
+          anchorId: 'dead-line-from-bone-quarry',
+        },
+      },
+      {
+        map: 'bone-quarry',
+        id: 'bone-quarry-to-pass',
+        target: {
+          zoneId: 'spireward',
+          subAreaId: 'pass',
+          anchorId: 'pass-from-bone-quarry',
         },
       },
     ]);

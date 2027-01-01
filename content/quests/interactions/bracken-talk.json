@@ -8,6 +8,8 @@
   "scriptId": "bracken-talk-script",
   "effects": [
     { "discoverQuest": "side.moss-clock" },
-    { "discoverQuest": "side.high-walk" }
+    { "discoverQuest": "side.high-walk" },
+    { "discoverQuest": "legendary.virizion" },
+    { "setFlag": "world.virizion.grove-keeper-heard" }
   ]
 }

@@ -1,0 +1,11 @@
+{
+  "id": "south-foot-bell-clapper",
+  "target": {
+    "kind": "object",
+    "objectId": "south-foot-bell-clapper",
+    "site": { "zoneId": "spireward", "subAreaId": "south-foot" }
+  },
+  "event": "interact",
+  "scriptId": "spireward-bell-clapper-script",
+  "effects": [{ "setFlag": "world.spireward.bell-clapper-found" }]
+}

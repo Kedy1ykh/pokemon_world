@@ -468,10 +468,16 @@ describe('Mirewood Basin stories content', () => {
         .filter((quest) => quest.kind === 'legendary-mythical')
         .map((quest) => quest.id),
     ).toEqual([
+      'legendary.cobalion',
       'legendary.ho-oh',
       'legendary.lugia',
+      'legendary.mewtwo',
+      'legendary.terrakion',
+      'legendary.virizion',
       'mythical.celebi',
       'mythical.diancie',
+      'mythical.mew',
+      'mythical.victini',
     ]);
   });
 

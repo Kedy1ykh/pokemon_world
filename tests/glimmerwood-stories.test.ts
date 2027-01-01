@@ -192,6 +192,10 @@ describe('The Moss-Clock (G1 Request)', () => {
     expect(state.save?.quests).toEqual({
       'side.moss-clock': { status: 'active', beatId: 'clear-channel' },
       'side.high-walk': { status: 'active', beatId: 'free-hatch' },
+      'legendary.virizion': {
+        status: 'active',
+        beatId: 'sparks-in-the-roots',
+      },
     });
     expect(state.save?.quests['side.lantern-in-the-flower-glade']).toBeUndefined();
     const moneyBefore = state.save!.player.money;

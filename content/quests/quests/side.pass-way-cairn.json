@@ -1,0 +1,77 @@
+{
+  "id": "side.pass-way-cairn",
+  "kind": "side",
+  "shape": "request",
+  "zoneId": "spireward",
+  "title": "The Pass Way-Cairn",
+  "journal": {
+    "lead": "Kestrel says a storm pulled the three stones from the Pass way-cairn and scattered them down to the South Foot, the heal-spring and the old gate. Travellers read that cairn before the climb; it must be set true again."
+  },
+  "leads": [
+    {
+      "id": "kestrel-pass-way-cairn",
+      "kind": "social",
+      "source": { "interactionId": "kestrel-talk" }
+    }
+  ],
+  "beats": [
+    {
+      "id": "recover-waystones",
+      "title": "Recover the waystones",
+      "goal": "Find the three marker-stones that rolled down from the Pass way-cairn to the South Foot, the heal-spring and the old gate.",
+      "objectives": [
+        {
+          "id": "recover-waystones",
+          "text": "Recover the three marker-stones",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.spireward.waystone.south-foot",
+                "world.spireward.waystone.heal-spring",
+                "world.spireward.waystone.old-gate"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.spireward.waystone.south-foot",
+              "world.spireward.waystone.heal-spring",
+              "world.spireward.waystone.old-gate"
+            ],
+            "target": 3
+          },
+          "assistHint": "The stones lie near the First Marker in the South Foot, the Pass heal-spring, and the old climb gate at the Pass."
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.pass-way-cairn.stones-recovered" }
+      ]
+    },
+    {
+      "id": "reset-way-cairn",
+      "title": "Reset the way-cairn",
+      "goal": "Set the three stones back into the way-cairn at the Pass.",
+      "objectives": [
+        {
+          "id": "reset-way-cairn",
+          "text": "Set the way-cairn true",
+          "doneWhen": {
+            "all": [
+              { "flag": "side.pass-way-cairn.stones-recovered" },
+              { "flag": "world.spireward.way-cairn-reset" }
+            ]
+          },
+          "assistHint": "The way-cairn stands beside the Pass trail below the trial bells."
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.pass-way-cairn.waystones-restored" }
+      ]
+    }
+  ],
+  "rewards": [
+    { "grantMoney": 2000 },
+    { "grantItem": { "itemId": "focus-band", "quantity": 1 } }
+  ]
+}

@@ -88,6 +88,17 @@ export interface BattleRewardSessionOptions {
    * same snapshot; a loss never calls it.
    */
   readonly afterVictory?: (snapshot: SaveSnapshot) => SaveSnapshot;
+  /**
+   * Optional composition hook run after a successful capture's acquisition
+   * and before the battle-end snapshot is applied and autosaved. A unique
+   * capture uses it to apply the final beat's effects, quest rewards, and
+   * capture-time handlers in the same commit as the unique-slot fill. A
+   * failed, fled, or knocked-out attempt never calls it.
+   */
+  readonly afterCapture?: (
+    snapshot: SaveSnapshot,
+    acquisition: AcquiredSummary,
+  ) => SaveSnapshot;
 }
 
 export interface BattleRewardSession {
@@ -248,6 +259,9 @@ export function createBattleRewardSession(
         }
         snapshot = acquired.snapshot;
         acquisition = acquired.acquired;
+      }
+      if (acquisition !== null && options.afterCapture !== undefined) {
+        snapshot = options.afterCapture(snapshot, acquisition);
       }
       if (outcome.kind === 'victory' && options.badgeIds !== undefined) {
         for (const badgeId of options.badgeIds) {

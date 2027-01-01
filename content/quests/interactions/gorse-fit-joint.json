@@ -1,0 +1,16 @@
+{
+  "id": "gorse-fit-joint",
+  "target": {
+    "kind": "npc",
+    "castId": "gorse"
+  },
+  "event": "interact",
+  "condition": {
+    "all": [
+      { "flag": "side.cold-joint.clips-recovered" },
+      { "not": { "flag": "world.cinderworks.dead-line-joint-seated" } }
+    ]
+  },
+  "scriptId": "gorse-fit-joint-script",
+  "effects": [{ "setFlag": "world.cinderworks.dead-line-joint-seated" }]
+}

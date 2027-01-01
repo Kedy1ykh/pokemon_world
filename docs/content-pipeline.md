@@ -107,6 +107,7 @@ content/pokemon/
   design/trainer-rosters.json                # 96 T1-T4 base/rematch rosters + tier zones + type-boost item map
   design/trainer-placements.json             # placed ordinary trainers: class/tier + map NPC binding
   design/rival-battles.json                  # rival battles: cast, fixed partners, milestone, site, win flag
+  design/league.json                         # League gauntlet: Elite Four/Champion (plus reserved field-lead category)
   design/encounters/<zone-slug>.json          # 15 zone files: zone definition + its appearances
   design/encounters/habitats.json             # 27 habitat ids: 25 natural + 2 Seam special
   design/encounters/wild-entries.json         # 487 research sp-/rf-/pf- wild entries
@@ -157,6 +158,35 @@ The Starter Town Wren is gated with `visibleWhenFlag: world.handoff-complete`,
 and the archive handoff Wren keeps its M2 talk interaction with
 `hiddenWhenFlag: world.handoff-complete`, so Wren's handoff presence is
 preserved and the battle appears only after the starter handoff.
+
+The League family is `league` (`design/league.json`): one record per Elite Four
+Keeper or Champion, plus a reserved `field-lead` category for the main quest's
+fixed Boss battle. Each record carries its category, gauntlet order, cast,
+site binding, fixed Boss team/plan, and persistent win flag. The accepted
+Elite Four roster is five Pokémon at orders 1–4 (levels 55, 59, 63, 67); the
+Champion is six Pokémon at level 68–70 with the level-70 ace last. The
+validator enforces order/category/team-size/level anchors, ordinary
+default-form members, abilities on the form, natures, fixed holdable/obtainable
+items, Boss plan moves, no repeated species within a team, and no species
+shared with a gym or another League team. League moves are accepted when they
+appear in the form's latest canonical learnset by any admitted method
+(level-up, machine, tutor, egg), matching the accepted #17 roster rule; the gym
+and rival families keep their level-up rule.
+
+`world.league` interactions bind a Keeper/Champion NPC, and the controller
+starts the fixed Boss battle only with all eight badges and after every earlier
+Keeper's win flag is set. The `world.league` win flags
+(`world.league.<recordId>.won`) are written once inside the battle-end
+snapshot; the Champion victory also sets `progress.league.championDefeated` and
+the `champion` completion mark in that same snapshot. The eight-badge entry
+gate is content: a `badgeAtLeast: 8` interaction sets `world.league.admitted`,
+and the League-hall transition is `visibleWhenFlag` that flag. The M3
+League-opponent gate count includes only `elite-four` and `champion` records;
+a future `field-lead` record shares the family (and its own
+`world.field-lead` handler/flag namespace) but never counts as a League
+opponent. Quest progression is barred from reading League gauntlet state
+(`world.league.*`); the field-lead win record is main-quest progress and the
+main quest reads it through its own battle objective.
 
 Generated files use sorted object keys, sorted record ids, no timestamps, no paths, and no build metadata, and end with a newline. Repeated imports are byte-identical.
 
@@ -557,6 +587,9 @@ M3 changes the live content scope and the live acceptance plan, so #156
   `trainer-classes`, `trainer-rosters`, `rival-battles`, and `league`; the
   trainer-roster row expectation counts each `rows` array on `trainer-rosters`
   records, and the battle-cast expectation is the gym plus League cast total.
+  The `league` family count counts only `elite-four`/`champion` records; a
+  reserved `field-lead` record is reported in the raw family count but never
+  as a League opponent.
   The M3 report also counts `trainer-placements` as `trainerPlacements`; the
   accepted corpus quantities do not fix a placement count, so that family is
   validated by its own placement rules instead of a fixed gate expectation.
@@ -817,6 +850,13 @@ branch. A spawn role of `unique` names the confronted species in its
 quest's confrontation beat and the unique slot, never from a wild entry. The
 Heart-Cut's interior is the first authored lair room.
 
+Unique confrontation rooms inside the Seam are separate interior maps in zone
+`seam` whose `subAreaId` is the room id, not `warp`, `rift`, or `inverse`. The
+M3 gate counts `seamLayers` only from the three accepted Seam layer sub-areas
+(`SEAM_LAYERS` in `@pokeworld/core`) and counts every distinct map with a
+`role: unique` spawn as `maps.confrontationRooms`, so extra Seam rooms never
+inflate the layer count while still counting as rooms.
+
 ## Test-only fixture family
 
 The M0-01 walking-skeleton fixture remains at `packages/content-pipeline/fixtures/fixture-family/` and its commands remain for test-only use:
@@ -945,6 +985,35 @@ battle-end acquisition write. Flee, defeat, and knockout leave the slot
 unacquired, the quest on the confrontation beat, and the same node available.
 The quest grants no inventory item, currency, form choice, Mega form, or
 Diancite.
+
+### Unique capture closure and non-capture routes
+
+On a successful unique capture, the capture closure applies the final beat's
+full effect list and the quest's `rewards` through the shared effect path in
+the same battle-end autosave that fills the unique slot, records the Dex
+state, closes the quest, and writes the static final-beat flags. Items, money,
+discoveries, field abilities, discovered waypoints, completion marks, flags,
+and `choose` effects all land in that one snapshot. A failed, fled, or
+knocked-out capture attempt applies none of them and leaves the same node
+available.
+
+A quest or its final beat may declare `handlerId`. The capture closure invokes
+each declared handler through `runQuestHandler` with the owning quest's scope
+and the declaration's allowed effect kinds and flag writes. The handlers run
+after the acquisition and the static final-beat effects/rewards, against that
+completed snapshot, so they can read this quest's own inventory and flags;
+their returned effects are applied in the same commit. A handler failure
+aborts the capture commit instead of saving a partial state. Use a handler for
+conditional or shared deliveries (for example, grant an item only while the
+bag has none, or grant the item selected by an earlier choice flag); leave
+unconditional delivery in the final beat or `rewards`.
+
+Non-capture unique encounters (`acquisition` `gift`, `choice`, or `evolution`)
+never activate a map `role: unique` battle node; their authored
+interaction/hatch completes the quest. The confrontation room still carries
+the `role: unique` spawn for the room gate. When an active capture node has a
+`formChoice`, the spawn uses the option whose `flagId` is set in the save and
+falls back to the species' default form when none is set.
 
 ### Human review checks
 

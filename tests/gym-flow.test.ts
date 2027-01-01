@@ -1985,6 +1985,43 @@ describe('gym dialogue badge gates', () => {
     expect(state.battle).toBeNull();
     controller.dispose();
   });
+
+  it("shows Kett's pre-battle line when only earlier badges are earned", async () => {
+    const controller = createController(
+      seedMemory(
+        withBadges(kettVictorySnapshot(), [
+          'hearthplain-badge',
+          'glimmerwood-badge',
+        ]),
+      ),
+      new RecordingAudio(),
+    );
+    await startInKettGym(controller);
+    await standBeforeKett(controller);
+    controller.dispatch({ type: 'world.interact' });
+    await until(() => controller.store.getState().dialogue !== null);
+    expect(controller.store.getState().dialogue?.variantId).toBeNull();
+    await advanceDialogue(controller);
+    await until(() => controller.store.getState().battle !== null);
+    expect(
+      controller.store.getState().battle?.state.opponent.trainerName,
+    ).toBe('Kett');
+    controller.dispose();
+  });
+  it("shows Kett's post-battle line only after the Cinderworks badge", async () => {
+    const controller = createController(
+      seedMemory(withBadges(kettVictorySnapshot(), ['cinderworks-badge'])),
+      new RecordingAudio(),
+    );
+    await startInKettGym(controller);
+    await standBeforeKett(controller);
+    controller.dispatch({ type: 'world.interact' });
+    await until(() => controller.store.getState().dialogue !== null);
+    const state = controller.store.getState();
+    expect(state.dialogue?.variantId).toBe('after-badge');
+    expect(state.battle).toBeNull();
+    controller.dispose();
+  });
 });
 
 const BRAM_GYM_LOCATION: LocationState = {
@@ -2175,6 +2212,198 @@ describe('Bram gym battle flow', () => {
     expect(state.save?.progress.badges).toEqual(['sunscar-badge']);
     expect(state.save?.player.money).toBe(5600);
     await standBeforeBram(reloaded);
+    reloaded.dispatch({ type: 'world.interact' });
+    await until(() => reloaded.store.getState().dialogue !== null);
+    expect(reloaded.store.getState().dialogue?.variantId).toBe('after-badge');
+    await advanceDialogue(reloaded);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(reloaded.store.getState().battle).toBeNull();
+    reloaded.dispose();
+  });
+});
+
+const KETT_GYM_LOCATION: LocationState = {
+  zoneId: 'cinderworks',
+  subAreaId: 'kett-gym',
+  anchorId: 'gym-entry',
+};
+
+function kettVictorySnapshot(): SaveSnapshot {
+  return replaceSaveBody(victorySnapshot(), {
+    location: KETT_GYM_LOCATION,
+    lastHealingPoint: KETT_GYM_LOCATION,
+  });
+}
+
+async function startInKettGym(
+  controller: AppController,
+): Promise<void> {
+  await controller.ready;
+  controller.dispatch({ type: 'title.openSaveList' });
+  controller.dispatch({ type: 'slot.continue', slotId: 'slot-1' });
+  await until(() => {
+    const state = controller.store.getState();
+    return (
+      state.phase === 'overworld' &&
+      state.world?.mapId === 'kett-gym' &&
+      !state.busy
+    );
+  });
+}
+
+async function standBeforeKett(controller: AppController): Promise<void> {
+  const state = controller.store.getState();
+  if (state.world === null) throw new Error('The world is not active.');
+  const map = state.world.map;
+  const kett = map.objects.find(
+    (object) => object.kind === 'npc' && object.id === 'kett',
+  );
+  if (kett === undefined) throw new Error('Kett is not in the gym.');
+  const tileX = kett.x / map.tileWidth;
+  const tileY = kett.y / map.tileHeight;
+  for (const direction of ['up', 'down', 'left', 'right'] as const) {
+    const offset = {
+      up: { dx: 0, dy: -1 },
+      down: { dx: 0, dy: 1 },
+      left: { dx: -1, dy: 0 },
+      right: { dx: 1, dy: 0 },
+    }[direction];
+    const candidateX = tileX - offset.dx;
+    const candidateY = tileY - offset.dy;
+    const path = pathToTile(
+      map,
+      state.world.player,
+      candidateX,
+      candidateY,
+    );
+    if (path === null) continue;
+    await walk(controller, path);
+    controller.dispatch({ type: 'world.step', direction });
+    await until(() => !controller.store.getState().busy);
+    return;
+  }
+  throw new Error('No walkable tile adjacent to Kett.');
+}
+
+async function startKettBattle(
+  controller: AppController,
+): Promise<void> {
+  await standBeforeKett(controller);
+  controller.dispatch({ type: 'world.interact' });
+  await until(() => controller.store.getState().dialogue !== null);
+  const pre = controller.store.getState();
+  expect(pre.dialogue?.scriptId).toBe('kett-talk-script');
+  expect(pre.dialogue?.variantId).toBeNull();
+  await advanceDialogue(controller);
+  await until(() => controller.store.getState().battle !== null);
+}
+
+describe('Kett gym battle flow', () => {
+  it('enters the gym through the Industrial Town kett-gym site transition', async () => {
+    const snapshot = replaceSaveBody(victorySnapshot(), {
+      location: {
+        zoneId: 'cinderworks',
+        subAreaId: 'industrial-town',
+        anchorId: 'industrial-town-gym-door',
+      },
+    });
+    const controller = createController(seedMemory(snapshot));
+    await controller.ready;
+    controller.dispatch({ type: 'title.openSaveList' });
+    controller.dispatch({ type: 'slot.continue', slotId: 'slot-1' });
+    await until(() => {
+      const state = controller.store.getState();
+      return (
+        state.phase === 'overworld' &&
+        state.world?.mapId === 'industrial-town' &&
+        !state.busy
+      );
+    });
+    controller.dispatch({ type: 'world.step', direction: 'up' });
+    await until(() => {
+      const state = controller.store.getState();
+      return (
+        state.world?.mapId === 'kett-gym' &&
+        state.world.subAreaId === 'kett-gym' &&
+        !state.busy
+      );
+    });
+    expect(controller.store.getState().world?.anchorId).toBe('gym-entry');
+    controller.dispose();
+  });
+
+  it('plays Kett, awards only the Cinderworks badge and prize once, and never rematches after the badge', async () => {
+    const memory = seedMemory(kettVictorySnapshot());
+    const controller = createController(memory, new RecordingAudio());
+    await startInKettGym(controller);
+    let state = controller.store.getState();
+    expect(state.save?.location).toEqual(KETT_GYM_LOCATION);
+    expect(state.save?.player.money).toBe(3000);
+    expect(state.save?.progress.badges).toEqual([]);
+
+    await startKettBattle(controller);
+    state = controller.store.getState();
+    const battle = state.battle!;
+    expect(battle.kind).toBe('trainer');
+    expect(battle.state.opponent.trainerName).toBe('Kett');
+    expect(battle.state.opponent.trainerKind).toBe('gym');
+    expect(battle.state.ai.tier).toBe('boss');
+    expect(battle.state.ai.plan).toEqual({
+      lookahead: true,
+      openingMoveId: 'spark',
+      preferredMoveIds: [
+        'spark',
+        'bite',
+        'thunder-wave',
+        'gyro-ball',
+        'electro-ball',
+        'thunder-shock',
+        'fell-stinger',
+        'thunderbolt',
+        'discharge',
+      ],
+    });
+    expect(
+      battle.state.opponent.party.map((member) => member.speciesId),
+    ).toEqual(['luxio', 'magnemite', 'togedemaru', 'raichu']);
+    expect(
+      battle.state.opponent.party.every((member) => member.level === 22),
+    ).toBe(true);
+
+    await fightToEnd(controller);
+    await until(
+      () => controller.store.getState().battle?.finished === true,
+    );
+    state = controller.store.getState();
+    expect(state.battle!.state.outcome?.kind).toBe('victory');
+    // 50 x highest level 22 x 2 for the gym.
+    expect(state.battle!.state.outcome?.prizeMoney).toBe(2200);
+    expect(state.save?.player.money).toBe(5200);
+    expect(state.save?.progress.badges).toEqual(['cinderworks-badge']);
+    expect(validateSaveSnapshot(state.save!, content.facts)).toEqual([]);
+    const stored = newestStored(memory);
+    expect(stored.progress.badges).toEqual(['cinderworks-badge']);
+    expect(stored.player.money).toBe(5200);
+
+    controller.dispatch({ type: 'battle.end' });
+    await until(() => controller.store.getState().battle === null);
+    await finishPostBattlePanels(controller);
+    // The badge-conditioned post-battle lines never start a rematch.
+    controller.dispatch({ type: 'world.interact' });
+    await until(() => controller.store.getState().dialogue !== null);
+    const post = controller.store.getState();
+    expect(post.dialogue?.variantId).toBe('after-badge');
+    await advanceDialogue(controller);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(controller.store.getState().battle).toBeNull();
+    controller.dispose();
+
+    const reloaded = createController(memory, new RecordingAudio());
+    await startInKettGym(reloaded);
+    state = reloaded.store.getState();
+    expect(state.save?.progress.badges).toEqual(['cinderworks-badge']);
+    expect(state.save?.player.money).toBe(5200);
+    await standBeforeKett(reloaded);
     reloaded.dispatch({ type: 'world.interact' });
     await until(() => reloaded.store.getState().dialogue !== null);
     expect(reloaded.store.getState().dialogue?.variantId).toBe('after-badge');

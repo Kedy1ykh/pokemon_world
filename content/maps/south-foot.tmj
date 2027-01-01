@@ -9718,6 +9718,224 @@
           "width": 16,
           "x": 16,
           "y": 480
+        },
+        {
+          "height": 16,
+          "id": 136,
+          "name": "south-foot-waystone",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:spireward-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Loose South Foot marker-stone"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "south-foot-waystone"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.spireward.waystone.south-foot"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 496,
+          "y": 240
+        },
+        {
+          "height": 16,
+          "id": 137,
+          "name": "south-foot-bell-clapper",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:spireward-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "A worn bell-clapper"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "log"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "south-foot-bell-clapper"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.spireward.bell-clapper-found"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 528,
+          "y": 272
+        },
+        {
+          "height": 16,
+          "id": 138,
+          "name": "south-foot-to-hot-springs-town",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "cinder-caldera"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "hot-springs-town"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "hot-springs-town-from-south-foot"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Cinder Caldera Hot-Springs Town"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 0,
+          "y": 272
+        },
+        {
+          "height": 16,
+          "id": 139,
+          "name": "south-foot-from-hot-springs-town",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "south-foot-from-hot-springs-town"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "right"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 16,
+          "y": 272
+        },
+        {
+          "height": 16,
+          "id": 140,
+          "name": "south-foot-to-entrance-post",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "deepreach"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "entrance-post"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "entrance-post-from-south-foot"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Deepreach entrance post"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 176,
+          "y": 416
+        },
+        {
+          "height": 16,
+          "id": 141,
+          "name": "south-foot-from-entrance-post",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "south-foot-from-entrance-post"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "right"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 192,
+          "y": 416
         }
       ],
       "opacity": 1,
@@ -9728,7 +9946,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 136,
+  "nextobjectid": 142,
   "orientation": "orthogonal",
   "properties": [
     {
