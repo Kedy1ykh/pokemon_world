@@ -181,6 +181,36 @@
       "kind": "one-off",
       "overworldSpriteRow": 7,
       "scriptId": "market-port-healer-script"
+    },
+    {
+      "id": "hollis",
+      "name": "Hollis",
+      "kind": "supporting",
+      "supportingRole": "zone-local",
+      "overworldSpriteRow": 3,
+      "scriptId": "hollis-talk-script"
+    },
+    {
+      "id": "gorse",
+      "name": "Gorse",
+      "kind": "supporting",
+      "supportingRole": "site-resident",
+      "overworldSpriteRow": 1,
+      "scriptId": "gorse-talk-script"
+    },
+    {
+      "id": "industrial-town-shopkeeper",
+      "name": "Cinderworks shopkeeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 6,
+      "scriptId": "industrial-town-shopkeeper-script"
+    },
+    {
+      "id": "industrial-town-healer",
+      "name": "Cinderworks healer",
+      "kind": "one-off",
+      "overworldSpriteRow": 7,
+      "scriptId": "industrial-town-healer-script"
     }
   ]
 }

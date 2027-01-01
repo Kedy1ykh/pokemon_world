@@ -554,6 +554,104 @@
       "owner": "world",
       "initial": false,
       "refreshOnRest": true
+    },
+    {
+      "id": "world.cinderworks.works-tunnels-route-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.cinderworks.steamheart-inspected",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.trainer.cinderworks-tinker-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.cinderworks-tinker-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.cinderworks-road-carrier-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.cinderworks-road-carrier-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.cinderworks-shrine-pilgrim-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.cinderworks-shrine-pilgrim-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.cinderworks-duelist-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.cinderworks-duelist-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.cinderworks-ridgewalker-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.cinderworks-ridgewalker-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.cinderworks-relic-collector-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.cinderworks-relic-collector-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.cinderworks-concord-surveyor-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.cinderworks-concord-surveyor-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.cinderworks-campsite-keeper-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.cinderworks-campsite-keeper-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
     }
   ]
 }

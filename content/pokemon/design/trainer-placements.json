@@ -65,6 +65,70 @@
       "objectId": "harborline-concord-surveyor-1",
       "trainerClassId": "concord-surveyor",
       "tier": "T2"
+    },
+    {
+      "id": "cinderworks-tinker-1",
+      "zoneId": "cinderworks",
+      "subAreaId": "industrial-town",
+      "objectId": "cinderworks-tinker-1",
+      "trainerClassId": "tinker",
+      "tier": "T2"
+    },
+    {
+      "id": "cinderworks-road-carrier-1",
+      "zoneId": "cinderworks",
+      "subAreaId": "industrial-town",
+      "objectId": "cinderworks-road-carrier-1",
+      "trainerClassId": "road-carrier",
+      "tier": "T2"
+    },
+    {
+      "id": "cinderworks-shrine-pilgrim-1",
+      "zoneId": "cinderworks",
+      "subAreaId": "steamheart",
+      "objectId": "cinderworks-shrine-pilgrim-1",
+      "trainerClassId": "shrine-pilgrim",
+      "tier": "T2"
+    },
+    {
+      "id": "cinderworks-duelist-1",
+      "zoneId": "cinderworks",
+      "subAreaId": "steamheart",
+      "objectId": "cinderworks-duelist-1",
+      "trainerClassId": "duelist",
+      "tier": "T2"
+    },
+    {
+      "id": "cinderworks-ridgewalker-1",
+      "zoneId": "cinderworks",
+      "subAreaId": "spoil-mines",
+      "objectId": "cinderworks-ridgewalker-1",
+      "trainerClassId": "ridgewalker",
+      "tier": "T2"
+    },
+    {
+      "id": "cinderworks-relic-collector-1",
+      "zoneId": "cinderworks",
+      "subAreaId": "spoil-mines",
+      "objectId": "cinderworks-relic-collector-1",
+      "trainerClassId": "relic-collector",
+      "tier": "T2"
+    },
+    {
+      "id": "cinderworks-concord-surveyor-1",
+      "zoneId": "cinderworks",
+      "subAreaId": "dead-line",
+      "objectId": "cinderworks-concord-surveyor-1",
+      "trainerClassId": "concord-surveyor",
+      "tier": "T2"
+    },
+    {
+      "id": "cinderworks-campsite-keeper-1",
+      "zoneId": "cinderworks",
+      "subAreaId": "dead-line",
+      "objectId": "cinderworks-campsite-keeper-1",
+      "trainerClassId": "campsite-keeper",
+      "tier": "T2"
     }
   ]
 }
