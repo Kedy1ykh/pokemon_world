@@ -709,15 +709,14 @@ export function createAppController(
         const miniBoss = quest.miniBoss;
         // The battle is available only at the trial beat with its derived win
         // flag absent. A win never rematches; a loss leaves this unchanged.
-        if (selectMiniBossBattle(latest.save, quest, trainers) === null) return;
+        const selection = selectMiniBossBattle(latest.save, quest, trainers);
+        if (selection === null) return;
         const castNames = await dialogueCatalog.getCastNames([miniBoss.castId]);
         const trainerName = castNames[miniBoss.castId];
         if (trainerName === undefined || trainerName.trim() === '') {
           failBattle();
           return;
         }
-        const selection = selectMiniBossBattle(latest.save, quest, trainers);
-        if (selection === null) return;
         setup = {
           trainerName,
           roster: selection.roster,

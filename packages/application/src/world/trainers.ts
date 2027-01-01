@@ -6,6 +6,7 @@ import {
   TRAINER_ROSTERS_FAMILY_ID,
   trainerPlacementRecordSchema,
   trainerRosterKey,
+  type InteractionTarget,
   type RosterTier,
   type RosterVariant,
   type SaveSnapshot,
@@ -116,25 +117,15 @@ export async function loadTrainerCatalog(
  */
 export function findTrainerPlacementAt(
   catalog: TrainerCatalog,
-  target: {
-    readonly kind: string;
-    readonly objectId?: string;
-    readonly site?: {
-      readonly zoneId: string;
-      readonly subAreaId: string;
-    };
-  },
+  target: InteractionTarget,
 ): TrainerPlacementRecord | null {
-  if (target.kind !== 'object' || target.objectId === undefined || target.site === undefined) {
-    return null;
-  }
-  const placement = catalog.placements[target.objectId];
-  if (
-    placement === undefined ||
-    placement.zoneId !== target.site.zoneId ||
-    placement.subAreaId !== target.site.subAreaId
-  ) {
-    return null;
-  }
-  return placement;
+  if (target.kind !== 'object') return null;
+  return (
+    Object.values(catalog.placements).find(
+      (placement) =>
+        placement.objectId === target.objectId &&
+        placement.zoneId === target.site.zoneId &&
+        placement.subAreaId === target.site.subAreaId,
+    ) ?? null
+  );
 }

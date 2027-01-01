@@ -32,6 +32,7 @@ import {
   typeIdSchema,
   validationIssue,
   zoneIdSchema,
+  type Interaction,
   type RosterTier,
   type TrainerClassRecord,
   type TrainerPlacementRecord,
@@ -45,6 +46,7 @@ import {
   type RawRecord,
 } from './familyRecords';
 import { isOrdinarySpecies, legalAtLevel } from './rosterLegality';
+import { targetMatchesSite } from './gyms';
 
 const TRAINER_CLASSES_DESIGN_FILE = 'design/trainer-classes.json';
 const TRAINER_ROSTERS_DESIGN_FILE = 'design/trainer-rosters.json';
@@ -735,24 +737,17 @@ export function validateTrainerPlacements(
       );
     }
 
-    const bindings = Object.values(interactions).filter((interaction) => {
-      const target = interaction['target'];
-      if (
-        interaction['handlerId'] !== 'world.trainer' ||
-        interaction['event'] !== 'interact' ||
-        target === null ||
-        typeof target !== 'object'
-      ) {
-        return false;
-      }
-      const targetRecord = target as RawRecord;
+    const bindings = Object.values(interactions).filter((raw) => {
+      const interaction = raw as unknown as Interaction;
       return (
-        targetRecord['kind'] === 'object' &&
-        targetRecord['objectId'] === placement.objectId &&
-        targetRecord['site'] !== null &&
-        typeof targetRecord['site'] === 'object' &&
-        (targetRecord['site'] as RawRecord)['zoneId'] === site.zoneId &&
-        (targetRecord['site'] as RawRecord)['subAreaId'] === site.subAreaId
+        interaction.handlerId === 'world.trainer' &&
+        interaction.event === 'interact' &&
+        targetMatchesSite(
+          interaction,
+          site.zoneId,
+          site.subAreaId,
+          placement.objectId,
+        )
       );
     });
     if (bindings.length !== 1) {

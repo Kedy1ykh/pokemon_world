@@ -492,7 +492,7 @@
         4,
         4,
         4,
-        5,
+        4,
         4,
         4,
         4,
@@ -540,7 +540,7 @@
         4,
         4,
         4,
-        5,
+        4,
         4,
         4,
         4,
@@ -5549,7 +5549,7 @@
           "visible": true,
           "width": 16,
           "x": 112,
-          "y": 160
+          "y": 176
         },
         {
           "height": 16,
@@ -5747,7 +5747,7 @@
           "type": "site",
           "visible": true,
           "width": 16,
-          "x": 112,
+          "x": 96,
           "y": 128
         },
         {
@@ -5857,6 +5857,92 @@
         {
           "height": 16,
           "id": 33,
+          "name": "harborlight-to-sea-caves",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "harborline"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "harborlight"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "harborlight-sea-caves-landing"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Sea Caves tide crossing"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "world.swim-dive.complete"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 112,
+          "y": 192
+        },
+        {
+          "height": 16,
+          "id": 34,
+          "name": "harborlight-from-sea-caves",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "harborline"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "harborlight"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "harborlight-sea-caves-shore"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Harborlight shore"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "world.swim-dive.complete"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 112,
+          "y": 144
+        },
+        {
+          "height": 16,
+          "id": 35,
           "name": "harborlight-start",
           "properties": [
             {
@@ -5884,7 +5970,7 @@
         },
         {
           "height": 16,
-          "id": 34,
+          "id": 36,
           "name": "harborlight-entry",
           "properties": [
             {
@@ -5912,7 +5998,7 @@
         },
         {
           "height": 16,
-          "id": 35,
+          "id": 37,
           "name": "harborlight-from-market-port",
           "properties": [
             {
@@ -5939,8 +6025,64 @@
           "y": 480
         },
         {
+          "height": 16,
+          "id": 38,
+          "name": "harborlight-sea-caves-landing",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "harborlight-sea-caves-landing"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 112,
+          "y": 128
+        },
+        {
+          "height": 16,
+          "id": 39,
+          "name": "harborlight-sea-caves-shore",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "harborlight-sea-caves-shore"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 112,
+          "y": 208
+        },
+        {
           "height": 0,
-          "id": 36,
+          "id": 40,
           "name": "harborlight-lighthouse-light",
           "point": true,
           "properties": [
@@ -5969,7 +6111,7 @@
         },
         {
           "height": 0,
-          "id": 37,
+          "id": 41,
           "name": "harborlight-beach-light",
           "point": true,
           "properties": [
@@ -5998,7 +6140,7 @@
         },
         {
           "height": 0,
-          "id": 38,
+          "id": 42,
           "name": "harborlight-island-light",
           "point": true,
           "properties": [
@@ -6027,73 +6169,7 @@
         },
         {
           "height": 16,
-          "id": 39,
-          "name": "harborlight-wild-004",
-          "properties": [
-            {
-              "name": "role",
-              "type": "string",
-              "value": "wild"
-            },
-            {
-              "name": "anchorId",
-              "type": "string",
-              "value": "harborlight-wild-004"
-            },
-            {
-              "name": "facing",
-              "type": "string",
-              "value": "down"
-            },
-            {
-              "name": "referenceId",
-              "type": "string",
-              "value": "rf-0079-galarian-harborline-primary"
-            }
-          ],
-          "rotation": 0,
-          "type": "spawn",
-          "visible": true,
-          "width": 16,
-          "x": 208,
-          "y": 16
-        },
-        {
-          "height": 16,
-          "id": 40,
-          "name": "harborlight-wild-005",
-          "properties": [
-            {
-              "name": "role",
-              "type": "string",
-              "value": "wild"
-            },
-            {
-              "name": "anchorId",
-              "type": "string",
-              "value": "harborlight-wild-005"
-            },
-            {
-              "name": "facing",
-              "type": "string",
-              "value": "down"
-            },
-            {
-              "name": "referenceId",
-              "type": "string",
-              "value": "rf-0079-galarian-harborline-primary"
-            }
-          ],
-          "rotation": 0,
-          "type": "spawn",
-          "visible": true,
-          "width": 16,
-          "x": 224,
-          "y": 16
-        },
-        {
-          "height": 16,
-          "id": 41,
+          "id": 43,
           "name": "harborlight-wild-006",
           "properties": [
             {
@@ -6121,12 +6197,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 240,
+          "x": 208,
           "y": 16
         },
         {
           "height": 16,
-          "id": 42,
+          "id": 44,
           "name": "harborlight-wild-007",
           "properties": [
             {
@@ -6154,12 +6230,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 256,
+          "x": 224,
           "y": 16
         },
         {
           "height": 16,
-          "id": 43,
+          "id": 45,
           "name": "harborlight-wild-008",
           "properties": [
             {
@@ -6180,19 +6256,19 @@
             {
               "name": "referenceId",
               "type": "string",
-              "value": "sp-0007-harborline-primary"
+              "value": "rf-0079-galarian-harborline-primary"
             }
           ],
           "rotation": 0,
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 272,
+          "x": 240,
           "y": 16
         },
         {
           "height": 16,
-          "id": 44,
+          "id": 46,
           "name": "harborlight-wild-009",
           "properties": [
             {
@@ -6213,19 +6289,19 @@
             {
               "name": "referenceId",
               "type": "string",
-              "value": "sp-0007-harborline-primary"
+              "value": "rf-0079-galarian-harborline-primary"
             }
           ],
           "rotation": 0,
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 288,
+          "x": 256,
           "y": 16
         },
         {
           "height": 16,
-          "id": 45,
+          "id": 47,
           "name": "harborlight-wild-010",
           "properties": [
             {
@@ -6253,12 +6329,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 304,
+          "x": 272,
           "y": 16
         },
         {
           "height": 16,
-          "id": 46,
+          "id": 48,
           "name": "harborlight-wild-011",
           "properties": [
             {
@@ -6286,12 +6362,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 320,
+          "x": 288,
           "y": 16
         },
         {
           "height": 16,
-          "id": 47,
+          "id": 49,
           "name": "harborlight-wild-012",
           "properties": [
             {
@@ -6312,19 +6388,19 @@
             {
               "name": "referenceId",
               "type": "string",
-              "value": "sp-0072-harborline-primary"
+              "value": "sp-0007-harborline-primary"
             }
           ],
           "rotation": 0,
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 336,
+          "x": 304,
           "y": 16
         },
         {
           "height": 16,
-          "id": 48,
+          "id": 50,
           "name": "harborlight-wild-013",
           "properties": [
             {
@@ -6345,19 +6421,19 @@
             {
               "name": "referenceId",
               "type": "string",
-              "value": "sp-0072-harborline-primary"
+              "value": "sp-0007-harborline-primary"
             }
           ],
           "rotation": 0,
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 352,
+          "x": 320,
           "y": 16
         },
         {
           "height": 16,
-          "id": 49,
+          "id": 51,
           "name": "harborlight-wild-014",
           "properties": [
             {
@@ -6385,12 +6461,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 368,
+          "x": 336,
           "y": 16
         },
         {
           "height": 16,
-          "id": 50,
+          "id": 52,
           "name": "harborlight-wild-015",
           "properties": [
             {
@@ -6418,12 +6494,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 384,
+          "x": 352,
           "y": 16
         },
         {
           "height": 16,
-          "id": 51,
+          "id": 53,
           "name": "harborlight-wild-016",
           "properties": [
             {
@@ -6451,12 +6527,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 400,
+          "x": 368,
           "y": 16
         },
         {
           "height": 16,
-          "id": 52,
+          "id": 54,
           "name": "harborlight-wild-017",
           "properties": [
             {
@@ -6484,12 +6560,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 416,
+          "x": 384,
           "y": 16
         },
         {
           "height": 16,
-          "id": 53,
+          "id": 55,
           "name": "harborlight-wild-018",
           "properties": [
             {
@@ -6517,12 +6593,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 432,
+          "x": 400,
           "y": 16
         },
         {
           "height": 16,
-          "id": 54,
+          "id": 56,
           "name": "harborlight-wild-019",
           "properties": [
             {
@@ -6550,12 +6626,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 448,
+          "x": 416,
           "y": 16
         },
         {
           "height": 16,
-          "id": 55,
+          "id": 57,
           "name": "harborlight-wild-020",
           "properties": [
             {
@@ -6576,19 +6652,19 @@
             {
               "name": "referenceId",
               "type": "string",
-              "value": "sp-0088-harborline-primary"
+              "value": "sp-0072-harborline-primary"
             }
           ],
           "rotation": 0,
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 96,
-          "y": 64
+          "x": 432,
+          "y": 16
         },
         {
           "height": 16,
-          "id": 56,
+          "id": 58,
           "name": "harborlight-wild-021",
           "properties": [
             {
@@ -6609,19 +6685,19 @@
             {
               "name": "referenceId",
               "type": "string",
-              "value": "sp-0088-harborline-primary"
+              "value": "sp-0072-harborline-primary"
             }
           ],
           "rotation": 0,
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 112,
-          "y": 64
+          "x": 448,
+          "y": 16
         },
         {
           "height": 16,
-          "id": 57,
+          "id": 59,
           "name": "harborlight-wild-022",
           "properties": [
             {
@@ -6649,12 +6725,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 128,
+          "x": 96,
           "y": 64
         },
         {
           "height": 16,
-          "id": 58,
+          "id": 60,
           "name": "harborlight-wild-023",
           "properties": [
             {
@@ -6682,12 +6758,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 144,
+          "x": 112,
           "y": 64
         },
         {
           "height": 16,
-          "id": 59,
+          "id": 61,
           "name": "harborlight-wild-024",
           "properties": [
             {
@@ -6715,12 +6791,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 160,
+          "x": 128,
           "y": 64
         },
         {
           "height": 16,
-          "id": 60,
+          "id": 62,
           "name": "harborlight-wild-025",
           "properties": [
             {
@@ -6748,12 +6824,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 64,
-          "y": 80
+          "x": 144,
+          "y": 64
         },
         {
           "height": 16,
-          "id": 61,
+          "id": 63,
           "name": "harborlight-wild-026",
           "properties": [
             {
@@ -6781,12 +6857,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 80,
-          "y": 80
+          "x": 160,
+          "y": 64
         },
         {
           "height": 16,
-          "id": 62,
+          "id": 64,
           "name": "harborlight-wild-027",
           "properties": [
             {
@@ -6814,12 +6890,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 96,
+          "x": 64,
           "y": 80
         },
         {
           "height": 16,
-          "id": 63,
+          "id": 65,
           "name": "harborlight-wild-028",
           "properties": [
             {
@@ -6840,19 +6916,19 @@
             {
               "name": "referenceId",
               "type": "string",
-              "value": "sp-0211-harborline-primary"
+              "value": "sp-0088-harborline-primary"
             }
           ],
           "rotation": 0,
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 464,
-          "y": 16
+          "x": 80,
+          "y": 80
         },
         {
           "height": 16,
-          "id": 64,
+          "id": 66,
           "name": "harborlight-wild-029",
           "properties": [
             {
@@ -6873,19 +6949,19 @@
             {
               "name": "referenceId",
               "type": "string",
-              "value": "sp-0211-harborline-primary"
+              "value": "sp-0088-harborline-primary"
             }
           ],
           "rotation": 0,
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 480,
-          "y": 16
+          "x": 96,
+          "y": 80
         },
         {
           "height": 16,
-          "id": 65,
+          "id": 67,
           "name": "harborlight-wild-030",
           "properties": [
             {
@@ -6913,12 +6989,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 496,
+          "x": 464,
           "y": 16
         },
         {
           "height": 16,
-          "id": 66,
+          "id": 68,
           "name": "harborlight-wild-031",
           "properties": [
             {
@@ -6946,12 +7022,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 512,
+          "x": 480,
           "y": 16
         },
         {
           "height": 16,
-          "id": 67,
+          "id": 69,
           "name": "harborlight-wild-032",
           "properties": [
             {
@@ -6972,19 +7048,19 @@
             {
               "name": "referenceId",
               "type": "string",
-              "value": "sp-0515-harborline-primary"
+              "value": "sp-0211-harborline-primary"
             }
           ],
           "rotation": 0,
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 528,
+          "x": 496,
           "y": 16
         },
         {
           "height": 16,
-          "id": 68,
+          "id": 70,
           "name": "harborlight-wild-033",
           "properties": [
             {
@@ -7005,19 +7081,19 @@
             {
               "name": "referenceId",
               "type": "string",
-              "value": "sp-0515-harborline-primary"
+              "value": "sp-0211-harborline-primary"
             }
           ],
           "rotation": 0,
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 544,
+          "x": 512,
           "y": 16
         },
         {
           "height": 16,
-          "id": 69,
+          "id": 71,
           "name": "harborlight-wild-034",
           "properties": [
             {
@@ -7045,12 +7121,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 560,
+          "x": 528,
           "y": 16
         },
         {
           "height": 16,
-          "id": 70,
+          "id": 72,
           "name": "harborlight-wild-035",
           "properties": [
             {
@@ -7078,12 +7154,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 576,
+          "x": 544,
           "y": 16
         },
         {
           "height": 16,
-          "id": 71,
+          "id": 73,
           "name": "harborlight-wild-036",
           "properties": [
             {
@@ -7111,12 +7187,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 592,
+          "x": 560,
           "y": 16
         },
         {
           "height": 16,
-          "id": 72,
+          "id": 74,
           "name": "harborlight-wild-037",
           "properties": [
             {
@@ -7144,12 +7220,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 608,
+          "x": 576,
           "y": 16
         },
         {
           "height": 16,
-          "id": 73,
+          "id": 75,
           "name": "harborlight-wild-038",
           "properties": [
             {
@@ -7177,12 +7253,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 624,
+          "x": 592,
           "y": 16
         },
         {
           "height": 16,
-          "id": 74,
+          "id": 76,
           "name": "harborlight-wild-039",
           "properties": [
             {
@@ -7210,12 +7286,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 640,
+          "x": 608,
           "y": 16
         },
         {
           "height": 16,
-          "id": 75,
+          "id": 77,
           "name": "harborlight-wild-040",
           "properties": [
             {
@@ -7236,19 +7312,19 @@
             {
               "name": "referenceId",
               "type": "string",
-              "value": "sp-0535-harborline-primary"
+              "value": "sp-0515-harborline-primary"
             }
           ],
           "rotation": 0,
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 656,
+          "x": 624,
           "y": 16
         },
         {
           "height": 16,
-          "id": 76,
+          "id": 78,
           "name": "harborlight-wild-041",
           "properties": [
             {
@@ -7269,19 +7345,19 @@
             {
               "name": "referenceId",
               "type": "string",
-              "value": "sp-0535-harborline-primary"
+              "value": "sp-0515-harborline-primary"
             }
           ],
           "rotation": 0,
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 672,
+          "x": 640,
           "y": 16
         },
         {
           "height": 16,
-          "id": 77,
+          "id": 79,
           "name": "harborlight-wild-042",
           "properties": [
             {
@@ -7309,12 +7385,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 688,
+          "x": 656,
           "y": 16
         },
         {
           "height": 16,
-          "id": 78,
+          "id": 80,
           "name": "harborlight-wild-043",
           "properties": [
             {
@@ -7342,12 +7418,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 704,
+          "x": 672,
           "y": 16
         },
         {
           "height": 16,
-          "id": 79,
+          "id": 81,
           "name": "harborlight-wild-044",
           "properties": [
             {
@@ -7375,12 +7451,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 720,
+          "x": 688,
           "y": 16
         },
         {
           "height": 16,
-          "id": 80,
+          "id": 82,
           "name": "harborlight-wild-045",
           "properties": [
             {
@@ -7408,12 +7484,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 736,
+          "x": 704,
           "y": 16
         },
         {
           "height": 16,
-          "id": 81,
+          "id": 83,
           "name": "harborlight-wild-046",
           "properties": [
             {
@@ -7441,12 +7517,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 752,
+          "x": 720,
           "y": 16
         },
         {
           "height": 16,
-          "id": 82,
+          "id": 84,
           "name": "harborlight-wild-047",
           "properties": [
             {
@@ -7474,12 +7550,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 224,
-          "y": 32
+          "x": 736,
+          "y": 16
         },
         {
           "height": 16,
-          "id": 83,
+          "id": 85,
           "name": "harborlight-wild-048",
           "properties": [
             {
@@ -7491,6 +7567,72 @@
               "name": "anchorId",
               "type": "string",
               "value": "harborlight-wild-048"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            },
+            {
+              "name": "referenceId",
+              "type": "string",
+              "value": "sp-0535-harborline-primary"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 752,
+          "y": 16
+        },
+        {
+          "height": 16,
+          "id": 86,
+          "name": "harborlight-wild-049",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "wild"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "harborlight-wild-049"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            },
+            {
+              "name": "referenceId",
+              "type": "string",
+              "value": "sp-0535-harborline-primary"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 224,
+          "y": 32
+        },
+        {
+          "height": 16,
+          "id": 87,
+          "name": "harborlight-wild-050",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "wild"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "harborlight-wild-050"
             },
             {
               "name": "facing",
@@ -7512,73 +7654,7 @@
         },
         {
           "height": 16,
-          "id": 84,
-          "name": "harborlight-wild-049",
-          "properties": [
-            {
-              "name": "role",
-              "type": "string",
-              "value": "wild"
-            },
-            {
-              "name": "anchorId",
-              "type": "string",
-              "value": "harborlight-wild-049"
-            },
-            {
-              "name": "facing",
-              "type": "string",
-              "value": "down"
-            },
-            {
-              "name": "referenceId",
-              "type": "string",
-              "value": "sp-0594-harborline-primary"
-            }
-          ],
-          "rotation": 0,
-          "type": "spawn",
-          "visible": true,
-          "width": 16,
-          "x": 256,
-          "y": 32
-        },
-        {
-          "height": 16,
-          "id": 85,
-          "name": "harborlight-wild-050",
-          "properties": [
-            {
-              "name": "role",
-              "type": "string",
-              "value": "wild"
-            },
-            {
-              "name": "anchorId",
-              "type": "string",
-              "value": "harborlight-wild-050"
-            },
-            {
-              "name": "facing",
-              "type": "string",
-              "value": "down"
-            },
-            {
-              "name": "referenceId",
-              "type": "string",
-              "value": "sp-0594-harborline-primary"
-            }
-          ],
-          "rotation": 0,
-          "type": "spawn",
-          "visible": true,
-          "width": 16,
-          "x": 272,
-          "y": 32
-        },
-        {
-          "height": 16,
-          "id": 86,
+          "id": 88,
           "name": "harborlight-wild-051",
           "properties": [
             {
@@ -7606,12 +7682,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 304,
+          "x": 256,
           "y": 32
         },
         {
           "height": 16,
-          "id": 87,
+          "id": 89,
           "name": "harborlight-wild-052",
           "properties": [
             {
@@ -7639,12 +7715,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 320,
+          "x": 272,
           "y": 32
         },
         {
           "height": 16,
-          "id": 88,
+          "id": 90,
           "name": "harborlight-wild-053",
           "properties": [
             {
@@ -7656,6 +7732,72 @@
               "name": "anchorId",
               "type": "string",
               "value": "harborlight-wild-053"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            },
+            {
+              "name": "referenceId",
+              "type": "string",
+              "value": "sp-0594-harborline-primary"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 304,
+          "y": 32
+        },
+        {
+          "height": 16,
+          "id": 91,
+          "name": "harborlight-wild-054",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "wild"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "harborlight-wild-054"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            },
+            {
+              "name": "referenceId",
+              "type": "string",
+              "value": "sp-0594-harborline-primary"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 320,
+          "y": 32
+        },
+        {
+          "height": 16,
+          "id": 92,
+          "name": "harborlight-wild-055",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "wild"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "harborlight-wild-055"
             },
             {
               "name": "facing",
@@ -7677,8 +7819,8 @@
         },
         {
           "height": 16,
-          "id": 89,
-          "name": "harborlight-wild-054",
+          "id": 93,
+          "name": "harborlight-wild-056",
           "properties": [
             {
               "name": "role",
@@ -7688,7 +7830,7 @@
             {
               "name": "anchorId",
               "type": "string",
-              "value": "harborlight-wild-054"
+              "value": "harborlight-wild-056"
             },
             {
               "name": "facing",
@@ -7710,73 +7852,7 @@
         },
         {
           "height": 16,
-          "id": 90,
-          "name": "harborlight-wild-055",
-          "properties": [
-            {
-              "name": "role",
-              "type": "string",
-              "value": "wild"
-            },
-            {
-              "name": "anchorId",
-              "type": "string",
-              "value": "harborlight-wild-055"
-            },
-            {
-              "name": "facing",
-              "type": "string",
-              "value": "down"
-            },
-            {
-              "name": "referenceId",
-              "type": "string",
-              "value": "sp-0692-harborline-primary"
-            }
-          ],
-          "rotation": 0,
-          "type": "spawn",
-          "visible": true,
-          "width": 16,
-          "x": 384,
-          "y": 32
-        },
-        {
-          "height": 16,
-          "id": 91,
-          "name": "harborlight-wild-056",
-          "properties": [
-            {
-              "name": "role",
-              "type": "string",
-              "value": "wild"
-            },
-            {
-              "name": "anchorId",
-              "type": "string",
-              "value": "harborlight-wild-056"
-            },
-            {
-              "name": "facing",
-              "type": "string",
-              "value": "down"
-            },
-            {
-              "name": "referenceId",
-              "type": "string",
-              "value": "sp-0692-harborline-primary"
-            }
-          ],
-          "rotation": 0,
-          "type": "spawn",
-          "visible": true,
-          "width": 16,
-          "x": 400,
-          "y": 32
-        },
-        {
-          "height": 16,
-          "id": 92,
+          "id": 94,
           "name": "harborlight-wild-057",
           "properties": [
             {
@@ -7804,12 +7880,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 416,
+          "x": 384,
           "y": 32
         },
         {
           "height": 16,
-          "id": 93,
+          "id": 95,
           "name": "harborlight-wild-058",
           "properties": [
             {
@@ -7837,12 +7913,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 432,
+          "x": 400,
           "y": 32
         },
         {
           "height": 16,
-          "id": 94,
+          "id": 96,
           "name": "harborlight-wild-059",
           "properties": [
             {
@@ -7870,12 +7946,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 464,
+          "x": 416,
           "y": 32
         },
         {
           "height": 16,
-          "id": 95,
+          "id": 97,
           "name": "harborlight-wild-060",
           "properties": [
             {
@@ -7903,12 +7979,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 480,
+          "x": 432,
           "y": 32
         },
         {
           "height": 16,
-          "id": 96,
+          "id": 98,
           "name": "harborlight-wild-061",
           "properties": [
             {
@@ -7936,12 +8012,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 496,
+          "x": 464,
           "y": 32
         },
         {
           "height": 16,
-          "id": 97,
+          "id": 99,
           "name": "harborlight-wild-062",
           "properties": [
             {
@@ -7969,12 +8045,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 512,
+          "x": 480,
           "y": 32
         },
         {
           "height": 16,
-          "id": 98,
+          "id": 100,
           "name": "harborlight-wild-063",
           "properties": [
             {
@@ -7986,6 +8062,72 @@
               "name": "anchorId",
               "type": "string",
               "value": "harborlight-wild-063"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            },
+            {
+              "name": "referenceId",
+              "type": "string",
+              "value": "sp-0692-harborline-primary"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 496,
+          "y": 32
+        },
+        {
+          "height": 16,
+          "id": 101,
+          "name": "harborlight-wild-064",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "wild"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "harborlight-wild-064"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            },
+            {
+              "name": "referenceId",
+              "type": "string",
+              "value": "sp-0692-harborline-primary"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 512,
+          "y": 32
+        },
+        {
+          "height": 16,
+          "id": 102,
+          "name": "harborlight-wild-065",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "wild"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "harborlight-wild-065"
             },
             {
               "name": "facing",
@@ -8007,8 +8149,8 @@
         },
         {
           "height": 16,
-          "id": 99,
-          "name": "harborlight-wild-064",
+          "id": 103,
+          "name": "harborlight-wild-066",
           "properties": [
             {
               "name": "role",
@@ -8018,7 +8160,7 @@
             {
               "name": "anchorId",
               "type": "string",
-              "value": "harborlight-wild-064"
+              "value": "harborlight-wild-066"
             },
             {
               "name": "facing",
@@ -8040,73 +8182,7 @@
         },
         {
           "height": 16,
-          "id": 100,
-          "name": "harborlight-wild-065",
-          "properties": [
-            {
-              "name": "role",
-              "type": "string",
-              "value": "wild"
-            },
-            {
-              "name": "anchorId",
-              "type": "string",
-              "value": "harborlight-wild-065"
-            },
-            {
-              "name": "facing",
-              "type": "string",
-              "value": "down"
-            },
-            {
-              "name": "referenceId",
-              "type": "string",
-              "value": "sp-0746-harborline-primary"
-            }
-          ],
-          "rotation": 0,
-          "type": "spawn",
-          "visible": true,
-          "width": 16,
-          "x": 576,
-          "y": 32
-        },
-        {
-          "height": 16,
-          "id": 101,
-          "name": "harborlight-wild-066",
-          "properties": [
-            {
-              "name": "role",
-              "type": "string",
-              "value": "wild"
-            },
-            {
-              "name": "anchorId",
-              "type": "string",
-              "value": "harborlight-wild-066"
-            },
-            {
-              "name": "facing",
-              "type": "string",
-              "value": "down"
-            },
-            {
-              "name": "referenceId",
-              "type": "string",
-              "value": "sp-0746-harborline-primary"
-            }
-          ],
-          "rotation": 0,
-          "type": "spawn",
-          "visible": true,
-          "width": 16,
-          "x": 592,
-          "y": 32
-        },
-        {
-          "height": 16,
-          "id": 102,
+          "id": 104,
           "name": "harborlight-wild-067",
           "properties": [
             {
@@ -8134,12 +8210,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 624,
+          "x": 576,
           "y": 32
         },
         {
           "height": 16,
-          "id": 103,
+          "id": 105,
           "name": "harborlight-wild-068",
           "properties": [
             {
@@ -8167,12 +8243,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 640,
+          "x": 592,
           "y": 32
         },
         {
           "height": 16,
-          "id": 104,
+          "id": 106,
           "name": "harborlight-wild-069",
           "properties": [
             {
@@ -8193,19 +8269,19 @@
             {
               "name": "referenceId",
               "type": "string",
-              "value": "sp-0771-harborline-primary"
+              "value": "sp-0746-harborline-primary"
             }
           ],
           "rotation": 0,
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 656,
+          "x": 624,
           "y": 32
         },
         {
           "height": 16,
-          "id": 105,
+          "id": 107,
           "name": "harborlight-wild-070",
           "properties": [
             {
@@ -8226,19 +8302,19 @@
             {
               "name": "referenceId",
               "type": "string",
-              "value": "sp-0771-harborline-primary"
+              "value": "sp-0746-harborline-primary"
             }
           ],
           "rotation": 0,
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 672,
+          "x": 640,
           "y": 32
         },
         {
           "height": 16,
-          "id": 106,
+          "id": 108,
           "name": "harborlight-wild-071",
           "properties": [
             {
@@ -8266,12 +8342,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 688,
+          "x": 656,
           "y": 32
         },
         {
           "height": 16,
-          "id": 107,
+          "id": 109,
           "name": "harborlight-wild-072",
           "properties": [
             {
@@ -8299,12 +8375,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 704,
+          "x": 672,
           "y": 32
         },
         {
           "height": 16,
-          "id": 108,
+          "id": 110,
           "name": "harborlight-wild-073",
           "properties": [
             {
@@ -8316,6 +8392,72 @@
               "name": "anchorId",
               "type": "string",
               "value": "harborlight-wild-073"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            },
+            {
+              "name": "referenceId",
+              "type": "string",
+              "value": "sp-0771-harborline-primary"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 688,
+          "y": 32
+        },
+        {
+          "height": 16,
+          "id": 111,
+          "name": "harborlight-wild-074",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "wild"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "harborlight-wild-074"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            },
+            {
+              "name": "referenceId",
+              "type": "string",
+              "value": "sp-0771-harborline-primary"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 704,
+          "y": 32
+        },
+        {
+          "height": 16,
+          "id": 112,
+          "name": "harborlight-wild-075",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "wild"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "harborlight-wild-075"
             },
             {
               "name": "facing",
@@ -8337,8 +8479,8 @@
         },
         {
           "height": 16,
-          "id": 109,
-          "name": "harborlight-wild-074",
+          "id": 113,
+          "name": "harborlight-wild-076",
           "properties": [
             {
               "name": "role",
@@ -8348,7 +8490,7 @@
             {
               "name": "anchorId",
               "type": "string",
-              "value": "harborlight-wild-074"
+              "value": "harborlight-wild-076"
             },
             {
               "name": "facing",
@@ -8370,73 +8512,7 @@
         },
         {
           "height": 16,
-          "id": 110,
-          "name": "harborlight-wild-075",
-          "properties": [
-            {
-              "name": "role",
-              "type": "string",
-              "value": "wild"
-            },
-            {
-              "name": "anchorId",
-              "type": "string",
-              "value": "harborlight-wild-075"
-            },
-            {
-              "name": "facing",
-              "type": "string",
-              "value": "down"
-            },
-            {
-              "name": "referenceId",
-              "type": "string",
-              "value": "sp-0833-harborline-primary"
-            }
-          ],
-          "rotation": 0,
-          "type": "spawn",
-          "visible": true,
-          "width": 16,
-          "x": 752,
-          "y": 32
-        },
-        {
-          "height": 16,
-          "id": 111,
-          "name": "harborlight-wild-076",
-          "properties": [
-            {
-              "name": "role",
-              "type": "string",
-              "value": "wild"
-            },
-            {
-              "name": "anchorId",
-              "type": "string",
-              "value": "harborlight-wild-076"
-            },
-            {
-              "name": "facing",
-              "type": "string",
-              "value": "down"
-            },
-            {
-              "name": "referenceId",
-              "type": "string",
-              "value": "sp-0833-harborline-primary"
-            }
-          ],
-          "rotation": 0,
-          "type": "spawn",
-          "visible": true,
-          "width": 16,
-          "x": 208,
-          "y": 48
-        },
-        {
-          "height": 16,
-          "id": 112,
+          "id": 114,
           "name": "harborlight-wild-077",
           "properties": [
             {
@@ -8464,12 +8540,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 224,
-          "y": 48
+          "x": 752,
+          "y": 32
         },
         {
           "height": 16,
-          "id": 113,
+          "id": 115,
           "name": "harborlight-wild-078",
           "properties": [
             {
@@ -8497,12 +8573,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 240,
+          "x": 208,
           "y": 48
         },
         {
           "height": 16,
-          "id": 114,
+          "id": 116,
           "name": "harborlight-wild-079",
           "properties": [
             {
@@ -8530,12 +8606,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 256,
+          "x": 224,
           "y": 48
         },
         {
           "height": 16,
-          "id": 115,
+          "id": 117,
           "name": "harborlight-wild-080",
           "properties": [
             {
@@ -8563,12 +8639,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 272,
+          "x": 240,
           "y": 48
         },
         {
           "height": 16,
-          "id": 116,
+          "id": 118,
           "name": "harborlight-wild-081",
           "properties": [
             {
@@ -8596,12 +8672,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 288,
+          "x": 256,
           "y": 48
         },
         {
           "height": 16,
-          "id": 117,
+          "id": 119,
           "name": "harborlight-wild-082",
           "properties": [
             {
@@ -8629,12 +8705,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 304,
+          "x": 272,
           "y": 48
         },
         {
           "height": 16,
-          "id": 118,
+          "id": 120,
           "name": "harborlight-wild-083",
           "properties": [
             {
@@ -8655,19 +8731,19 @@
             {
               "name": "referenceId",
               "type": "string",
-              "value": "sp-0846-harborline-primary"
+              "value": "sp-0833-harborline-primary"
             }
           ],
           "rotation": 0,
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 320,
+          "x": 288,
           "y": 48
         },
         {
           "height": 16,
-          "id": 119,
+          "id": 121,
           "name": "harborlight-wild-084",
           "properties": [
             {
@@ -8688,19 +8764,19 @@
             {
               "name": "referenceId",
               "type": "string",
-              "value": "sp-0846-harborline-primary"
+              "value": "sp-0833-harborline-primary"
             }
           ],
           "rotation": 0,
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 336,
+          "x": 304,
           "y": 48
         },
         {
           "height": 16,
-          "id": 120,
+          "id": 122,
           "name": "harborlight-wild-085",
           "properties": [
             {
@@ -8728,12 +8804,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 352,
+          "x": 320,
           "y": 48
         },
         {
           "height": 16,
-          "id": 121,
+          "id": 123,
           "name": "harborlight-wild-086",
           "properties": [
             {
@@ -8761,12 +8837,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 368,
+          "x": 336,
           "y": 48
         },
         {
           "height": 16,
-          "id": 122,
+          "id": 124,
           "name": "harborlight-wild-087",
           "properties": [
             {
@@ -8794,12 +8870,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 384,
+          "x": 352,
           "y": 48
         },
         {
           "height": 16,
-          "id": 123,
+          "id": 125,
           "name": "harborlight-wild-088",
           "properties": [
             {
@@ -8827,12 +8903,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 400,
+          "x": 368,
           "y": 48
         },
         {
           "height": 16,
-          "id": 124,
+          "id": 126,
           "name": "harborlight-wild-089",
           "properties": [
             {
@@ -8860,12 +8936,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 416,
+          "x": 384,
           "y": 48
         },
         {
           "height": 16,
-          "id": 125,
+          "id": 127,
           "name": "harborlight-wild-090",
           "properties": [
             {
@@ -8893,12 +8969,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 432,
+          "x": 400,
           "y": 48
         },
         {
           "height": 16,
-          "id": 126,
+          "id": 128,
           "name": "harborlight-wild-091",
           "properties": [
             {
@@ -8910,6 +8986,72 @@
               "name": "anchorId",
               "type": "string",
               "value": "harborlight-wild-091"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            },
+            {
+              "name": "referenceId",
+              "type": "string",
+              "value": "sp-0846-harborline-primary"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 416,
+          "y": 48
+        },
+        {
+          "height": 16,
+          "id": 129,
+          "name": "harborlight-wild-092",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "wild"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "harborlight-wild-092"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            },
+            {
+              "name": "referenceId",
+              "type": "string",
+              "value": "sp-0846-harborline-primary"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 432,
+          "y": 48
+        },
+        {
+          "height": 16,
+          "id": 130,
+          "name": "harborlight-wild-093",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "wild"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "harborlight-wild-093"
             },
             {
               "name": "facing",
@@ -8931,8 +9073,8 @@
         },
         {
           "height": 16,
-          "id": 127,
-          "name": "harborlight-wild-092",
+          "id": 131,
+          "name": "harborlight-wild-094",
           "properties": [
             {
               "name": "role",
@@ -8942,7 +9084,7 @@
             {
               "name": "anchorId",
               "type": "string",
-              "value": "harborlight-wild-092"
+              "value": "harborlight-wild-094"
             },
             {
               "name": "facing",
@@ -8964,73 +9106,7 @@
         },
         {
           "height": 16,
-          "id": 128,
-          "name": "harborlight-wild-093",
-          "properties": [
-            {
-              "name": "role",
-              "type": "string",
-              "value": "wild"
-            },
-            {
-              "name": "anchorId",
-              "type": "string",
-              "value": "harborlight-wild-093"
-            },
-            {
-              "name": "facing",
-              "type": "string",
-              "value": "down"
-            },
-            {
-              "name": "referenceId",
-              "type": "string",
-              "value": "sp-0960-harborline-primary"
-            }
-          ],
-          "rotation": 0,
-          "type": "spawn",
-          "visible": true,
-          "width": 16,
-          "x": 480,
-          "y": 48
-        },
-        {
-          "height": 16,
-          "id": 129,
-          "name": "harborlight-wild-094",
-          "properties": [
-            {
-              "name": "role",
-              "type": "string",
-              "value": "wild"
-            },
-            {
-              "name": "anchorId",
-              "type": "string",
-              "value": "harborlight-wild-094"
-            },
-            {
-              "name": "facing",
-              "type": "string",
-              "value": "down"
-            },
-            {
-              "name": "referenceId",
-              "type": "string",
-              "value": "sp-0960-harborline-primary"
-            }
-          ],
-          "rotation": 0,
-          "type": "spawn",
-          "visible": true,
-          "width": 16,
-          "x": 496,
-          "y": 48
-        },
-        {
-          "height": 16,
-          "id": 130,
+          "id": 132,
           "name": "harborlight-wild-095",
           "properties": [
             {
@@ -9058,12 +9134,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 512,
+          "x": 480,
           "y": 48
         },
         {
           "height": 16,
-          "id": 131,
+          "id": 133,
           "name": "harborlight-wild-096",
           "properties": [
             {
@@ -9091,12 +9167,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 528,
+          "x": 496,
           "y": 48
         },
         {
           "height": 16,
-          "id": 132,
+          "id": 134,
           "name": "harborlight-wild-097",
           "properties": [
             {
@@ -9124,12 +9200,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 544,
+          "x": 512,
           "y": 48
         },
         {
           "height": 16,
-          "id": 133,
+          "id": 135,
           "name": "harborlight-wild-098",
           "properties": [
             {
@@ -9157,12 +9233,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 560,
+          "x": 528,
           "y": 48
         },
         {
           "height": 16,
-          "id": 134,
+          "id": 136,
           "name": "harborlight-wild-099",
           "properties": [
             {
@@ -9190,12 +9266,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 576,
+          "x": 544,
           "y": 48
         },
         {
           "height": 16,
-          "id": 135,
+          "id": 137,
           "name": "harborlight-wild-100",
           "properties": [
             {
@@ -9223,12 +9299,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 592,
+          "x": 560,
           "y": 48
         },
         {
           "height": 16,
-          "id": 136,
+          "id": 138,
           "name": "harborlight-wild-101",
           "properties": [
             {
@@ -9249,19 +9325,19 @@
             {
               "name": "referenceId",
               "type": "string",
-              "value": "sp-0963-harborline-primary"
+              "value": "sp-0960-harborline-primary"
             }
           ],
           "rotation": 0,
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 608,
+          "x": 576,
           "y": 48
         },
         {
           "height": 16,
-          "id": 137,
+          "id": 139,
           "name": "harborlight-wild-102",
           "properties": [
             {
@@ -9282,19 +9358,19 @@
             {
               "name": "referenceId",
               "type": "string",
-              "value": "sp-0963-harborline-primary"
+              "value": "sp-0960-harborline-primary"
             }
           ],
           "rotation": 0,
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 624,
+          "x": 592,
           "y": 48
         },
         {
           "height": 16,
-          "id": 138,
+          "id": 140,
           "name": "harborlight-wild-103",
           "properties": [
             {
@@ -9322,12 +9398,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 640,
+          "x": 608,
           "y": 48
         },
         {
           "height": 16,
-          "id": 139,
+          "id": 141,
           "name": "harborlight-wild-104",
           "properties": [
             {
@@ -9355,12 +9431,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 656,
+          "x": 624,
           "y": 48
         },
         {
           "height": 16,
-          "id": 140,
+          "id": 142,
           "name": "harborlight-wild-105",
           "properties": [
             {
@@ -9388,12 +9464,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 672,
+          "x": 640,
           "y": 48
         },
         {
           "height": 16,
-          "id": 141,
+          "id": 143,
           "name": "harborlight-wild-106",
           "properties": [
             {
@@ -9421,12 +9497,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 688,
+          "x": 656,
           "y": 48
         },
         {
           "height": 16,
-          "id": 142,
+          "id": 144,
           "name": "harborlight-wild-107",
           "properties": [
             {
@@ -9454,12 +9530,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 704,
+          "x": 672,
           "y": 48
         },
         {
           "height": 16,
-          "id": 143,
+          "id": 145,
           "name": "harborlight-wild-108",
           "properties": [
             {
@@ -9487,12 +9563,12 @@
           "type": "spawn",
           "visible": true,
           "width": 16,
-          "x": 720,
+          "x": 688,
           "y": 48
         },
         {
           "height": 16,
-          "id": 144,
+          "id": 146,
           "name": "harborlight-wild-109",
           "properties": [
             {
@@ -9504,6 +9580,72 @@
               "name": "anchorId",
               "type": "string",
               "value": "harborlight-wild-109"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            },
+            {
+              "name": "referenceId",
+              "type": "string",
+              "value": "sp-0963-harborline-primary"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 704,
+          "y": 48
+        },
+        {
+          "height": 16,
+          "id": 147,
+          "name": "harborlight-wild-110",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "wild"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "harborlight-wild-110"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            },
+            {
+              "name": "referenceId",
+              "type": "string",
+              "value": "sp-0963-harborline-primary"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 720,
+          "y": 48
+        },
+        {
+          "height": 16,
+          "id": 148,
+          "name": "harborlight-wild-111",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "wild"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "harborlight-wild-111"
             },
             {
               "name": "facing",
@@ -9532,7 +9674,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 145,
+  "nextobjectid": 149,
   "orientation": "orthogonal",
   "properties": [
     {

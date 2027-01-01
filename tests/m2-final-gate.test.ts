@@ -101,7 +101,7 @@ describe('final M2 gate', () => {
         slicePendingRoots: 0,
         maps: 28,
         quests: 10,
-        shops: 4,
+        shops: 5,
         fieldTasks: 4,
       },
     });

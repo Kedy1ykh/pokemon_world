@@ -1,3 +1,4 @@
+import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import {
   buildClassTrainerBattleInit,
@@ -17,6 +18,7 @@ import {
   dialogueScriptSchema,
   flagDeclarationSchema,
   interactionSchema,
+  isTileBlocked,
   ordinaryTrainerFlags,
   questSchema,
   replaceSaveBody,
@@ -31,7 +33,13 @@ import {
   type WildEntryRecord,
   type ZoneAppearanceRecord,
 } from '@pokeworld/core';
-import { cleanupTempDirs } from './support/content-fixtures';
+import {
+  cleanupTempDirs,
+  copyProductionContent,
+  editJson,
+  expectIssue,
+  runCli,
+} from './support/content-fixtures';
 import { buildSaveFixture } from './support/save-fixture';
 import {
   loadProductionSaveContent,
@@ -245,6 +253,64 @@ describe('Harborline maps and sites', () => {
         site: { zoneId: 'harborline', subAreaId: 'harborlight' },
       },
     });
+    const access = harborlight.objects.find(
+      (object) =>
+        object.kind === 'transition' && object.id === 'harborlight-to-sea-caves',
+    );
+    expect(access).toMatchObject({
+      visibleWhenFlag: 'world.swim-dive.complete',
+      target: {
+        zoneId: 'harborline',
+        subAreaId: 'harborlight',
+        anchorId: 'harborlight-sea-caves-landing',
+      },
+    });
+    const back = harborlight.objects.find(
+      (object) =>
+        object.kind === 'transition' &&
+        object.id === 'harborlight-from-sea-caves',
+    );
+    expect(back).toMatchObject({
+      visibleWhenFlag: 'world.swim-dive.complete',
+      target: {
+        zoneId: 'harborline',
+        subAreaId: 'harborlight',
+        anchorId: 'harborlight-sea-caves-shore',
+      },
+    });
+    expect(
+      harborlight.spawns.some(
+        (spawn) => spawn.anchorId === 'harborlight-sea-caves-landing',
+      ),
+    ).toBe(true);
+    expect(
+      harborlight.spawns.some(
+        (spawn) => spawn.anchorId === 'harborlight-sea-caves-shore',
+      ),
+    ).toBe(true);
+
+    // Without the flag the island has no walkable link from the mainland:
+    // the cove water surrounds it and the two tide transitions stay hidden.
+    const entry = harborlight.spawns.find(
+      (spawn) => spawn.anchorId === 'harborlight-from-market-port',
+    )!;
+    const seen = new Set([`${entry.tileX},${entry.tileY}`]);
+    const queue: Array<[number, number]> = [[entry.tileX, entry.tileY]];
+    while (queue.length > 0) {
+      const [x, y] = queue.shift()!;
+      for (const [dx, dy] of [[0, -1], [0, 1], [-1, 0], [1, 0]] as const) {
+        const nextX = x + dx;
+        const nextY = y + dy;
+        const key = `${nextX},${nextY}`;
+        if (seen.has(key) || isTileBlocked(harborlight, nextX, nextY)) continue;
+        seen.add(key);
+        queue.push([nextX, nextY]);
+      }
+    }
+    const lair = harborlight.objects.find(
+      (object) => object.kind === 'site' && object.id === 'sea-caves-lair',
+    )!;
+    expect(seen.has(`${lair.x / 16},${lair.y / 16}`)).toBe(false);
   });
 
   it('connects Market/Port to Stilt Hamlet in both directions as R6', async () => {
@@ -420,7 +486,7 @@ describe('Harborline wild appearances', () => {
 });
 
 describe('Harborline services and waypoints', () => {
-  it('binds the T2 Harborline shop, healing service, and Harborlight field heal', async () => {
+  it('binds the T2 Harborline shop, Ball Artisan, healing service, and Harborlight field heal', async () => {
     const shop = services.shops['shop-market-port'];
     expect(shop).toMatchObject({
       id: 'shop-market-port',
@@ -437,9 +503,54 @@ describe('Harborline services and waypoints', () => {
     expect(stockItems.has('poke-ball')).toBe(true);
     expect(stockItems.has('ultra-ball')).toBe(true);
     expect(stockItems.has('tm-acid-spray')).toBe(true);
+    expect(stockItems.has('fast-ball')).toBe(false);
+    expect(stockItems.has('dream-ball')).toBe(false);
     expect(
       shop?.stock.every((entry) => entry.buyPrice > 0 && entry.sellPrice > 0),
     ).toBe(true);
+
+    const artisan = services.shops['shop-market-port-ball-artisan'];
+    expect(artisan).toMatchObject({
+      id: 'shop-market-port-ball-artisan',
+      name: 'Harborline Ball Artisan',
+      tier: 'T3',
+      site: {
+        zoneId: 'harborline',
+        subAreaId: 'market-port',
+        objectId: 'market-port-ball-artisan',
+      },
+    });
+    expect(artisan?.stock.map((entry) => entry.itemId).sort()).toEqual(
+      [
+        'dream-ball',
+        'fast-ball',
+        'friend-ball',
+        'heavy-ball',
+        'level-ball',
+        'love-ball',
+        'lure-ball',
+        'moon-ball',
+      ].sort(),
+    );
+    expect(await interaction('market-port-ball-artisan-shop')).toMatchObject({
+      target: {
+        kind: 'object',
+        objectId: 'market-port-ball-artisan',
+        site: { zoneId: 'harborline', subAreaId: 'market-port' },
+      },
+      event: 'interact',
+      handlerId: 'world.shop',
+    });
+    const market = await map('market-port');
+    expect(
+      market.objects.find(
+        (object) =>
+          object.kind === 'site' && object.id === 'market-port-ball-artisan',
+      ),
+    ).toMatchObject({
+      siteKind: 'shop',
+      interactionId: 'market-port-ball-artisan-shop',
+    });
 
     expect(await interaction('market-port-shop')).toMatchObject({
       target: { kind: 'npc', castId: 'market-port-shopkeeper' },
@@ -474,6 +585,27 @@ describe('Harborline services and waypoints', () => {
         (object) => object.kind === 'npc' && object.id === 'market-port-healer',
       ),
     ).toBe(true);
+  });
+
+  it('rejects an above-tier item in the T2 Harborline shop', () => {
+    const contentDir = copyProductionContent();
+    editJson(path.join(contentDir, 'design/shops.json'), (shops) => {
+      const shop = shops.records.find(
+        (record: { id: string }) => record.id === 'shop-market-port',
+      );
+      shop.stock.push({
+        itemId: 'dream-ball',
+        buyPrice: 3000,
+        sellPrice: 1500,
+      });
+    });
+    const result = runCli('validate', ['--content-dir', contentDir]);
+    expect(result.status).toBe(1);
+    expectIssue(
+      JSON.parse(result.stdout),
+      'SERVICE-STOCK-TIER',
+      expect.stringContaining('design/shops.json.records.shop-market-port'),
+    );
   });
 
   it('discovers all five waypoints with no ability or quest condition', async () => {

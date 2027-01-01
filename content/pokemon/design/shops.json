@@ -588,11 +588,6 @@
           "sellPrice": 375
         },
         {
-          "itemId": "fast-ball",
-          "buyPrice": 1000,
-          "sellPrice": 500
-        },
-        {
           "itemId": "figy-berry",
           "buyPrice": 80,
           "sellPrice": 40
@@ -621,11 +616,6 @@
           "itemId": "focus-sash",
           "buyPrice": 4000,
           "sellPrice": 2000
-        },
-        {
-          "itemId": "friend-ball",
-          "buyPrice": 1000,
-          "sellPrice": 500
         },
         {
           "itemId": "full-heal",
@@ -691,11 +681,6 @@
           "itemId": "heat-rock",
           "buyPrice": 4000,
           "sellPrice": 2000
-        },
-        {
-          "itemId": "heavy-ball",
-          "buyPrice": 1000,
-          "sellPrice": 500
         },
         {
           "itemId": "heavy-duty-boots",
@@ -783,11 +768,6 @@
           "sellPrice": 40
         },
         {
-          "itemId": "level-ball",
-          "buyPrice": 1000,
-          "sellPrice": 500
-        },
-        {
           "itemId": "liechi-berry",
           "buyPrice": 80,
           "sellPrice": 40
@@ -808,11 +788,6 @@
           "sellPrice": 2000
         },
         {
-          "itemId": "love-ball",
-          "buyPrice": 1000,
-          "sellPrice": 500
-        },
-        {
           "itemId": "lucky-punch",
           "buyPrice": 1000,
           "sellPrice": 500
@@ -826,11 +801,6 @@
           "itemId": "luminous-moss",
           "buyPrice": 4000,
           "sellPrice": 2000
-        },
-        {
-          "itemId": "lure-ball",
-          "buyPrice": 1000,
-          "sellPrice": 500
         },
         {
           "itemId": "luxury-ball",
@@ -916,11 +886,6 @@
           "itemId": "misty-seed",
           "buyPrice": 4000,
           "sellPrice": 2000
-        },
-        {
-          "itemId": "moon-ball",
-          "buyPrice": 1000,
-          "sellPrice": 500
         },
         {
           "itemId": "moon-stone",
@@ -2781,6 +2746,59 @@
           "itemId": "zoom-lens",
           "buyPrice": 4000,
           "sellPrice": 2000
+        }
+      ]
+    },
+    {
+      "id": "shop-market-port-ball-artisan",
+      "name": "Harborline Ball Artisan",
+      "restock": "unlimited",
+      "tier": "T3",
+      "site": {
+        "zoneId": "harborline",
+        "subAreaId": "market-port",
+        "objectId": "market-port-ball-artisan"
+      },
+      "stock": [
+        {
+          "itemId": "dream-ball",
+          "buyPrice": 3000,
+          "sellPrice": 1500
+        },
+        {
+          "itemId": "fast-ball",
+          "buyPrice": 1000,
+          "sellPrice": 500
+        },
+        {
+          "itemId": "friend-ball",
+          "buyPrice": 1000,
+          "sellPrice": 500
+        },
+        {
+          "itemId": "heavy-ball",
+          "buyPrice": 1000,
+          "sellPrice": 500
+        },
+        {
+          "itemId": "level-ball",
+          "buyPrice": 1000,
+          "sellPrice": 500
+        },
+        {
+          "itemId": "love-ball",
+          "buyPrice": 1000,
+          "sellPrice": 500
+        },
+        {
+          "itemId": "lure-ball",
+          "buyPrice": 1000,
+          "sellPrice": 500
+        },
+        {
+          "itemId": "moon-ball",
+          "buyPrice": 1000,
+          "sellPrice": 500
         }
       ]
     }

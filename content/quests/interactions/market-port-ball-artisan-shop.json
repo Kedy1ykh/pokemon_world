@@ -1,0 +1,13 @@
+{
+  "id": "market-port-ball-artisan-shop",
+  "target": {
+    "kind": "object",
+    "objectId": "market-port-ball-artisan",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "market-port"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.shop"
+}

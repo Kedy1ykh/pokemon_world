@@ -5584,12 +5584,17 @@
             {
               "name": "siteKind",
               "type": "string",
-              "value": "poi"
+              "value": "shop"
             },
             {
               "name": "label",
               "type": "string",
               "value": "Ball Artisan"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "market-port-ball-artisan-shop"
             }
           ],
           "rotation": 0,

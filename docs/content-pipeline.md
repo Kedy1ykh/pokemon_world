@@ -119,8 +119,9 @@ The M1 authored families beside `content/pokemon/` are `content/quests/`
 (Tiled sources), and `content/assets/` (manifest sources and vendored files).
 
 The ordinary-trainer families are `trainer-classes` (the 12 shared-presentation
-class records) and `trainer-rosters` (96 `${classId}/${tier}/${variant}`
-records whose rows are default-form species and the ace's held item). The
+class records), `trainer-rosters` (96 `${classId}/${tier}/${variant}` records
+whose rows are default-form species and the ace's held item), and
+`trainer-placements` (the placed trainers described below). The
 roster file also carries the tier/zone groups and the type-boost item map the
 validator uses. A placed ordinary trainer's rest-refreshed
 `world.rematch.<placement>` flag and monotonic
@@ -556,6 +557,9 @@ M3 changes the live content scope and the live acceptance plan, so #156
   `trainer-classes`, `trainer-rosters`, `rival-battles`, and `league`; the
   trainer-roster row expectation counts each `rows` array on `trainer-rosters`
   records, and the battle-cast expectation is the gym plus League cast total.
+  The M3 report also counts `trainer-placements` as `trainerPlacements`; the
+  accepted corpus quantities do not fix a placement count, so that family is
+  validated by its own placement rules instead of a fixed gate expectation.
 - `validate --m3-gate` (script `validate:m3-gate`) — the explicit cumulative
   M3 gate. It runs the retained M2 contract against the M2 pin and reports
   every missing M3 corpus quantity as an `M3-GAP` issue with the expected and
@@ -862,7 +866,8 @@ Handler IDs resolve only against the code-owned registry. The production
 registry carries only handlers with a declared scope and allowed writes: the
 M1 world seams (`world.shop`, `world.heal`, `world.field-heal`,
 `world.field-task`, `world.gym`), the M3 `world.rival` and
-`world.mini-boss` seams, and the Diancie trial handlers
+`world.mini-boss` seams, the M3 `world.trainer` seam for placed ordinary
+trainers, and the Diancie trial handlers
 `mythical.diancie.carbink-dance` and `mythical.diancie.diamond-storm`, each
 declared with the exclusive flag groups it may `choose`. A `world.mini-boss`
 interaction binds one NPC cast member to the quest's `miniBoss` declaration;
