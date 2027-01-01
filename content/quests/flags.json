@@ -554,6 +554,109 @@
       "owner": "world",
       "initial": false,
       "refreshOnRest": true
+    },
+    {
+      "id": "world.sunscar.starfall-rim-seen",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.sunscar.sun-tombs-route-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.sunscar.fossil-lab-labelled",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.trainer.sunscar-oasis-campsite-keeper-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.sunscar-oasis-campsite-keeper-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.sunscar-oasis-relic-collector-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.sunscar-oasis-relic-collector-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.sunscar-sinkhole-ridgewalker-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.sunscar-sinkhole-ridgewalker-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.sunscar-sinkhole-field-naturalist-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.sunscar-sinkhole-field-naturalist-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.sunscar-tombs-shrine-pilgrim-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.sunscar-tombs-shrine-pilgrim-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.sunscar-tombs-storyteller-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.sunscar-tombs-storyteller-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.sunscar-quarry-tinker-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.sunscar-quarry-tinker-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.sunscar-quarry-concord-surveyor-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.sunscar-quarry-concord-surveyor-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
     }
   ]
 }

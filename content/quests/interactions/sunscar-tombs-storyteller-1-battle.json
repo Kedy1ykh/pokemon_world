@@ -1,0 +1,13 @@
+{
+  "id": "sunscar-tombs-storyteller-1-battle",
+  "target": {
+    "kind": "object",
+    "objectId": "sunscar-tombs-storyteller-1",
+    "site": {
+      "zoneId": "sunscar",
+      "subAreaId": "sun-tombs"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.trainer"
+}

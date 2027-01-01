@@ -1,0 +1,18 @@
+{
+  "id": "oasis-town-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "oasis-town-waypoint",
+    "site": {
+      "zoneId": "sunscar",
+      "subAreaId": "oasis-town"
+    }
+  },
+  "event": "enter",
+  "scriptId": "oasis-town-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "oasis-town-waypoint"
+    }
+  ]
+}

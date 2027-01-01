@@ -1,0 +1,18 @@
+{
+  "id": "bone-quarry-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "bone-quarry-waypoint",
+    "site": {
+      "zoneId": "sunscar",
+      "subAreaId": "bone-quarry"
+    }
+  },
+  "event": "enter",
+  "scriptId": "bone-quarry-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "bone-quarry-waypoint"
+    }
+  ]
+}

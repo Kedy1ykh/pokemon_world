@@ -1,0 +1,17 @@
+{
+  "id": "sunscar-fossil-lab-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Fossil trays line the lab in careful rows."
+        },
+        {
+          "kind": "line",
+          "text": "Tobin's labels catalogue every print."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "oasis-town-healing",
+  "target": {
+    "kind": "npc",
+    "castId": "sunscar-healer"
+  },
+  "event": "interact",
+  "handlerId": "world.heal"
+}
