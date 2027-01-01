@@ -1,0 +1,38 @@
+{
+  "id": "nell-talk-script",
+  "variants": [
+    {
+      "id": "changed",
+      "condition": {
+        "flag": "world.cinder-caldera.ash-shrine-route-read"
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "nell",
+          "text": "You found the Ash Shrine stone!"
+        },
+        {
+          "kind": "line",
+          "speakerId": "nell",
+          "text": "I have been saving that tale for someone who would come back from the old road. Tell me how the ash looked first."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "nell",
+          "text": "Every traveller leaves a token and takes a tale. That is how the bathhouse keeps its collection."
+        },
+        {
+          "kind": "line",
+          "speakerId": "nell",
+          "text": "Yarrow says I collect gossip. I say I collect weather in bottles."
+        }
+      ]
+    }
+  ]
+}

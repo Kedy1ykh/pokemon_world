@@ -1,0 +1,99 @@
+{
+  "id": "yarrow-talk-script",
+  "variants": [
+    {
+      "id": "world",
+      "condition": {
+        "all": [
+          {
+            "flag": "world.cinder-caldera.ash-shrine-route-read"
+          },
+          {
+            "flag": "world.cinder-caldera.boiling-crown-lair-reached"
+          }
+        ]
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "yarrow",
+          "text": "You have read the Ash Shrine and stood at the rim of the Boiling Crown."
+        },
+        {
+          "kind": "line",
+          "speakerId": "yarrow",
+          "text": "Then you know why the pools run warm. Stay as long as the water holds you."
+        }
+      ]
+    },
+    {
+      "id": "mystery",
+      "condition": {
+        "all": [
+          {
+            "flag": "world.cinder-caldera.ash-shrine-route-read"
+          },
+          {
+            "not": {
+              "flag": "world.cinder-caldera.boiling-crown-lair-reached"
+            }
+          }
+        ]
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "yarrow",
+          "text": "So you read the Ash Shrine stone."
+        },
+        {
+          "kind": "line",
+          "speakerId": "yarrow",
+          "text": "The old marks remember everyone who climbed toward the crown. The bathhouse keeps a place for them."
+        }
+      ]
+    },
+    {
+      "id": "request",
+      "condition": {
+        "all": [
+          {
+            "flag": "world.cinder-caldera.boiling-crown-lair-reached"
+          },
+          {
+            "not": {
+              "flag": "world.cinder-caldera.ash-shrine-route-read"
+            }
+          }
+        ]
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "yarrow",
+          "text": "You came down from the Boiling Crown."
+        },
+        {
+          "kind": "line",
+          "speakerId": "yarrow",
+          "text": "The rim has a temper. Now you know why we keep the pools at the foot of it."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "yarrow",
+          "text": "The bathhouse has a pool for every temper, and the water is hot enough to trade a story for."
+        },
+        {
+          "kind": "line",
+          "speakerId": "yarrow",
+          "text": "Sit wherever the steam finds you."
+        }
+      ]
+    }
+  ]
+}

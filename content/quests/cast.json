@@ -183,6 +183,66 @@
       "scriptId": "market-port-healer-script"
     },
     {
+      "id": "yarrow",
+      "name": "Yarrow",
+      "kind": "supporting",
+      "supportingRole": "zone-local",
+      "overworldSpriteRow": 3,
+      "scriptId": "yarrow-talk-script"
+    },
+    {
+      "id": "nell",
+      "name": "Nell",
+      "kind": "supporting",
+      "supportingRole": "site-resident",
+      "overworldSpriteRow": 1,
+      "scriptId": "nell-talk-script"
+    },
+    {
+      "id": "hot-springs-town-shopkeeper",
+      "name": "Hot-Springs shopkeeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 6,
+      "scriptId": "hot-springs-town-shopkeeper-script"
+    },
+    {
+      "id": "hot-springs-town-healer",
+      "name": "Hot-Springs healer",
+      "kind": "one-off",
+      "overworldSpriteRow": 7,
+      "scriptId": "hot-springs-town-healer-script"
+    },
+    {
+      "id": "hedda",
+      "name": "Hedda",
+      "kind": "supporting",
+      "supportingRole": "zone-local",
+      "overworldSpriteRow": 3,
+      "scriptId": "hedda-talk-script"
+    },
+    {
+      "id": "pell",
+      "name": "Pell",
+      "kind": "supporting",
+      "supportingRole": "site-resident",
+      "overworldSpriteRow": 2,
+      "scriptId": "pell-talk-script"
+    },
+    {
+      "id": "ice-fishing-town-shopkeeper",
+      "name": "Frostveil shopkeeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 6,
+      "scriptId": "ice-fishing-town-shopkeeper-script"
+    },
+    {
+      "id": "ice-fishing-town-healer",
+      "name": "Frostveil healer",
+      "kind": "one-off",
+      "overworldSpriteRow": 7,
+      "scriptId": "ice-fishing-town-healer-script"
+    },
+    {
       "id": "kestrel",
       "name": "Kestrel",
       "kind": "supporting",

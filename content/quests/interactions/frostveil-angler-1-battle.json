@@ -1,0 +1,13 @@
+{
+  "id": "frostveil-angler-1-battle",
+  "target": {
+    "kind": "object",
+    "objectId": "frostveil-angler-1",
+    "site": {
+      "zoneId": "frostveil",
+      "subAreaId": "ice-fishing-town"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.trainer"
+}

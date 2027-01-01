@@ -1,0 +1,17 @@
+{
+  "id": "snowbound-ruins-route-stone-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Snowbound Ruins waystone is scored with old marks."
+        },
+        {
+          "kind": "line",
+          "text": "You copy the marks and mark the ruin in your notes."
+        }
+      ]
+    }
+  ]
+}

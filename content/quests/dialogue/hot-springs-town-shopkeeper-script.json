@@ -1,0 +1,14 @@
+{
+  "id": "hot-springs-town-shopkeeper-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "hot-springs-town-shopkeeper",
+          "text": "The Hot-Springs shelves carry T2 stock: balls, medicine, TMs, and the usual travel goods."
+        }
+      ]
+    }
+  ]
+}
