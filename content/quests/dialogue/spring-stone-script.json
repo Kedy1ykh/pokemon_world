@@ -1,0 +1,15 @@
+{
+  "id": "spring-stone-script",
+  "variants": [
+    {
+      "id": "seat-stone",
+      "budgetFor": [{ "questId": "side.bathhouse-spring" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The loose spring-stone rocks in the ash. You seat it over its vent, and warm water murmurs back through the channel."
+        }
+      ]
+    }
+  ]
+}

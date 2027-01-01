@@ -458,6 +458,26 @@
       "initial": false
     },
     {
+      "id": "side.bathhouse-spring.stones-seated",
+      "owner": "side.bathhouse-spring",
+      "initial": false
+    },
+    {
+      "id": "side.bathhouse-spring.pool-warm",
+      "owner": "side.bathhouse-spring",
+      "initial": false
+    },
+    {
+      "id": "side.unclaimed-token.token-read",
+      "owner": "side.unclaimed-token",
+      "initial": false
+    },
+    {
+      "id": "side.unclaimed-token.tokens-paired",
+      "owner": "side.unclaimed-token",
+      "initial": false
+    },
+    {
       "id": "world.harborline.old-cemetery-route-read",
       "owner": "world",
       "initial": false
@@ -660,6 +680,36 @@
     },
     {
       "id": "world.cinder-caldera.boiling-crown-lair-reached",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.cinder-caldera.spring-stone.1",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.cinder-caldera.spring-stone.2",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.cinder-caldera.spring-stone.3",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.cinder-caldera.bathhouse-spring-restored",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.cinder-caldera.tale-token-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.cinder-caldera.matching-token-found",
       "owner": "world",
       "initial": false
     },

@@ -229,6 +229,13 @@
       "scriptId": "nell-talk-script"
     },
     {
+      "id": "rhea",
+      "name": "Rhea",
+      "kind": "battle",
+      "overworldSpriteRow": 4,
+      "scriptId": "rhea-talk-script"
+    },
+    {
       "id": "hot-springs-town-shopkeeper",
       "name": "Hot-Springs shopkeeper",
       "kind": "one-off",

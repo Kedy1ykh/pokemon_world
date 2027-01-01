@@ -6091,6 +6091,49 @@
           "width": 16,
           "x": 304,
           "y": 96
+        },
+        {
+          "height": 16,
+          "id": 54,
+          "name": "ash-shrine-pilgrim-token",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Ash-pilgrim's token"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "crate"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "ash-shrine-pilgrim-token"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.cinder-caldera.matching-token-found"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 336,
+          "y": 208
         }
       ],
       "opacity": 1,
@@ -6101,7 +6144,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 54,
+  "nextobjectid": 55,
   "orientation": "orthogonal",
   "properties": [
     {

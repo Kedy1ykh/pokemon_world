@@ -95,6 +95,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'overgrown-temple',
       'quarry-stair',
       'quarry-stair-heart-cut',
+      'rhea-gym',
       'root-caves',
       'sewers-works',
       'snowbound-ruins',
