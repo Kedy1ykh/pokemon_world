@@ -413,12 +413,11 @@ describe('League venue, cast, flags, and dialogue', () => {
     expect(celebrationInteraction.handlerId).toBeUndefined();
   });
 
-  it('keeps every quest independent of League state and the Champion mark', async () => {
+  it('keeps every quest independent of League gauntlet state and the Champion mark', async () => {
     const { session } = await loadProductionSaveContent();
     const quests = await loadQuestCatalog(session);
     const text = JSON.stringify(quests.quests);
     expect(text).not.toContain('world.league.');
-    expect(text).not.toContain('world.field-lead.');
     expect(text).not.toContain('"setCompletionMark":"champion"');
   });
 });

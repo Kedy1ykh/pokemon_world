@@ -64,14 +64,12 @@ export function isFieldLeadWinFlag(flagId: string): boolean {
 }
 
 /**
- * League state never gates a quest. This covers the gauntlet win records,
- * the admission flag, and the field-lead win record.
+ * League gauntlet state never gates a quest: the opponent win records and
+ * the admission flag. The field-lead win record is main-quest progress and is
+ * intentionally not part of this helper, so the main quest can read it.
  */
 export function isLeagueStateFlag(flagId: string): boolean {
-  return (
-    flagId.startsWith(LEAGUE_WIN_FLAG_PREFIX) ||
-    flagId.startsWith(FIELD_LEAD_WIN_FLAG_PREFIX)
-  );
+  return flagId.startsWith(LEAGUE_WIN_FLAG_PREFIX);
 }
 
 /**

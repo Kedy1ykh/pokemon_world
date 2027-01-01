@@ -184,7 +184,9 @@ and the League-hall transition is `visibleWhenFlag` that flag. The M3
 League-opponent gate count includes only `elite-four` and `champion` records;
 a future `field-lead` record shares the family (and its own
 `world.field-lead` handler/flag namespace) but never counts as a League
-opponent.
+opponent. Quest progression is barred from reading League gauntlet state
+(`world.league.*`); the field-lead win record is main-quest progress and the
+main quest reads it through its own battle objective.
 
 Generated files use sorted object keys, sorted record ids, no timestamps, no paths, and no build metadata, and end with a newline. Repeated imports are byte-identical.
 
