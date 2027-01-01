@@ -1,0 +1,13 @@
+{
+  "id": "canopy-field-naturalist-1-battle",
+  "target": {
+    "kind": "object",
+    "objectId": "canopy-field-naturalist-1",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "tanglefall"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.trainer"
+}

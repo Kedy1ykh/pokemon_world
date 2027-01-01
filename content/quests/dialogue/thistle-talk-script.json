@@ -1,0 +1,38 @@
+{
+  "id": "thistle-talk-script",
+  "variants": [
+    {
+      "id": "changed",
+      "condition": {
+        "flag": "world.canopy.tanglefall-trail-read"
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "thistle",
+          "text": "You walked the mist trail. Good — most travellers lose it at the first falls."
+        },
+        {
+          "kind": "line",
+          "speakerId": "thistle",
+          "text": "The Tanglefall keeps its paths for those who look before they step."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "thistle",
+          "text": "The Tanglefall paths shift with the mist. Watch the markers, not your feet."
+        },
+        {
+          "kind": "line",
+          "speakerId": "thistle",
+          "text": "If you find the old waystone at the temple, the wardens will want to hear."
+        }
+      ]
+    }
+  ]
+}

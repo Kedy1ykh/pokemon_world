@@ -70,6 +70,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'aurora-spire',
       'bog-sinkhole',
       'boiling-crown',
+      'canopy-cave',
       'drowned-bell',
       'fishing-hamlet',
       'fishing-hamlet-healing',
@@ -95,6 +96,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'millrace-run',
       'moss-shrines',
       'old-barrow',
+      'overgrown-temple',
       'quarry-stair',
       'quarry-stair-heart-cut',
       'root-caves',
@@ -109,7 +111,11 @@ describe('authored map sources compile to runtime scene data', () => {
       'stilt-hamlet-shop',
       'storm-wreck',
       'sunken-lock',
+      'tanglefall',
       'tansy-gym',
+      'terraced-camp',
+      'terraced-camp-healing',
+      'terraced-camp-shop',
       'tideglass-deep',
     ];
     const outDir = makeTempDir('map-build');
@@ -255,7 +261,7 @@ describe('authored map sources compile to runtime scene data', () => {
     expect((await session.listMapIndexes()).map((entry) => entry.id).sort()).toEqual(
       mapIds,
     );
-  }, 180000);
+  }, 240000);
 
   it('is byte-for-byte deterministic across repeated builds', () => {
     const first = makeTempDir('map-determinism-a');
@@ -263,7 +269,7 @@ describe('authored map sources compile to runtime scene data', () => {
     buildContent(first);
     buildContent(second);
     expect(snapshotTree(first)).toEqual(snapshotTree(second));
-  }, 180000);
+  }, 360000);
 });
 
 describe('map compiler negative cases', () => {
