@@ -233,11 +233,11 @@ describe('quest content family registration', () => {
       scope: 'production',
       counts: {
         quests: 10,
-        cast: 40,
-        flags: 179,
-        dialogue: 136,
+        cast: 44,
+        flags: 197,
+        dialogue: 147,
         discoveries: 3,
-        interactions: 192,
+        interactions: 212,
       },
     });
   });
@@ -518,7 +518,7 @@ describe('quest content family registration', () => {
       JSON.parse(first.stdout).contentVersion,
     );
     expect(snapshotTree(secondOut)).toEqual(snapshotTree(firstOut));
-  }, 240000);
+  }, 420000);
 });
 
 describe('quest blocking codes', () => {

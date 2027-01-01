@@ -1,0 +1,14 @@
+{
+  "id": "industrial-town-shopkeeper-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "industrial-town-shopkeeper",
+          "text": "The Cinderworks shelves carry T2 stock: balls, medicine, TMs, and the works’ usual travel goods."
+        }
+      ]
+    }
+  ]
+}

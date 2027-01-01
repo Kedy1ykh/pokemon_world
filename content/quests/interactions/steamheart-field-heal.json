@@ -1,0 +1,13 @@
+{
+  "id": "steamheart-field-heal",
+  "target": {
+    "kind": "object",
+    "objectId": "steamheart-field-heal",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "steamheart"
+    }
+  },
+  "event": "enter",
+  "handlerId": "world.field-heal"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "gorse-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "gorse"
+  },
+  "event": "interact",
+  "scriptId": "gorse-talk-script"
+}
