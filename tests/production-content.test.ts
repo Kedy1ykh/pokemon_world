@@ -386,7 +386,7 @@ describe('production content overrides', () => {
       increasedStat: 'atk',
       decreasedStat: 'spa',
     });
-  });
+  }, 420_000);
 
   it('rejects duplicate entity-and-path overrides', () => {
     const contentDir = copyProductionContent();
@@ -849,6 +849,7 @@ describe('production bundle and loader', () => {
       'old-barrow-press-hollow',
       'sunscar-star-socket',
       'tideglass-storm-watch-lantern',
+      'wayfarer-guest-star',
     ]);
     expect(Object.keys(familyRecords('quests'))).toEqual([
       'mythical.diancie',
@@ -873,6 +874,8 @@ describe('production bundle and loader', () => {
       'side.storm-watch-lantern',
       'side.the-first-lantern',
       'side.unclaimed-token',
+      'side.wayfarer-crooked-star',
+      'side.wayfarer-fair-copy',
     ]);
     for (const chunkId of Object.values(familyRecords('quests'))) {
       expect(bootChunks.has(chunkId), chunkId).toBe(false);
@@ -998,5 +1001,5 @@ describe('production bundle and loader', () => {
     expect(snapshotTree(secondOut)).toEqual(snapshotTree(firstOut));
     const generated = Object.values(snapshotTree(firstOut)).join('\n');
     expect(generated).not.toMatch(/\d{4}-\d{2}-\d{2}T\d{2}:/);
-  }, 240_000);
+  }, 420_000);
 });

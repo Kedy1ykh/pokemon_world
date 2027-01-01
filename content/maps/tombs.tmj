@@ -7802,6 +7802,191 @@
           "width": 16,
           "x": 160,
           "y": 192
+        },
+        {
+          "height": 16,
+          "id": 106,
+          "name": "tombs-lintel",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Tomb lintel"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "tombs-lintel"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 320,
+          "y": 176
+        },
+        {
+          "height": 16,
+          "id": 107,
+          "name": "tombs-star-niche",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Star niche"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "tombs-star-niche"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.wayfarer.star-niche-opened"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 208,
+          "y": 368
+        },
+        {
+          "height": 16,
+          "id": 108,
+          "name": "tombs-star-niche-open",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Open star niche"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "crate"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "world.wayfarer.star-niche-opened"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 208,
+          "y": 384
+        },
+        {
+          "height": 16,
+          "id": 109,
+          "name": "tombs-to-ash-shrine",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "cinder-caldera"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "ash-shrine"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "ash-shrine-from-tombs"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Cinder Caldera Ash Shrine"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 672,
+          "y": 272
+        },
+        {
+          "height": 16,
+          "id": 110,
+          "name": "tombs-from-ash-shrine",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "tombs-from-ash-shrine"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 656,
+          "y": 272
         }
       ],
       "opacity": 1,
@@ -7812,7 +7997,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 106,
+  "nextobjectid": 111,
   "orientation": "orthogonal",
   "properties": [
     {

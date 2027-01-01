@@ -1,0 +1,22 @@
+{
+  "id": "tombs-star-niche",
+  "target": {
+    "kind": "object",
+    "objectId": "tombs-star-niche",
+    "site": { "zoneId": "wayfarer", "subAreaId": "tombs" }
+  },
+  "event": "interact",
+  "condition": {
+    "all": [
+      {
+        "questStatus": "side.wayfarer-crooked-star",
+        "status": "active",
+        "beatId": "open-star-niche"
+      },
+      { "flag": "world.wayfarer.terrace-chart-compared" },
+      { "not": { "flag": "world.wayfarer.star-niche-opened" } }
+    ]
+  },
+  "scriptId": "tombs-star-niche-script",
+  "effects": [{ "setFlag": "world.wayfarer.star-niche-opened" }]
+}

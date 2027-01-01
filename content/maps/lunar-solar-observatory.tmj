@@ -6139,6 +6139,82 @@
           "width": 16,
           "x": 96,
           "y": 48
+        },
+        {
+          "height": 16,
+          "id": 55,
+          "name": "lunar-solar-observatory-ring-rubbing",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Worn ring glyph"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "trail-marker"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "lunar-solar-observatory-ring-rubbing"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 576,
+          "y": 240
+        },
+        {
+          "height": 16,
+          "id": 56,
+          "name": "lunar-solar-observatory-terrace-chart",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Terrace star chart"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "lunar-solar-observatory-terrace-chart"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 432,
+          "y": 224
         }
       ],
       "opacity": 1,
@@ -6149,7 +6225,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 55,
+  "nextobjectid": 57,
   "orientation": "orthogonal",
   "properties": [
     {
