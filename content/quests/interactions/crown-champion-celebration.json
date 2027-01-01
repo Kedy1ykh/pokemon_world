@@ -1,0 +1,10 @@
+{
+  "id": "crown-champion-celebration",
+  "target": {
+    "kind": "object",
+    "objectId": "crown-champion-celebration",
+    "site": { "zoneId": "spireward", "subAreaId": "crown-champion-room" }
+  },
+  "event": "interact",
+  "scriptId": "crown-champion-celebration-script"
+}

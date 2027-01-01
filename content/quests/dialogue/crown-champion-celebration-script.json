@@ -1,0 +1,44 @@
+{
+  "id": "crown-champion-celebration-script",
+  "variants": [
+    {
+      "id": "champion",
+      "condition": { "completionMark": "champion" },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "hale",
+          "text": "Every challenger the Crown remembers has a story. This one ends in a new name."
+        },
+        {
+          "kind": "line",
+          "speakerId": "rook",
+          "text": "Tempered well. The Crown acknowledges you."
+        },
+        {
+          "kind": "line",
+          "speakerId": "oriel",
+          "text": "You kept your word. The Crown acknowledges you."
+        },
+        {
+          "kind": "line",
+          "speakerId": "linnet",
+          "text": "A bright answer. The Crown acknowledges you."
+        },
+        {
+          "kind": "line",
+          "speakerId": "tarn",
+          "text": "The League has a new name to remember. Well fought, Champion."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Champion's dais waits for a new name."
+        }
+      ]
+    }
+  ]
+}

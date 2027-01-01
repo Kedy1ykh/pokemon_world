@@ -2139,6 +2139,36 @@
       "id": "side.steamheart-second-gauge.gauge-trued",
       "owner": "side.steamheart-second-gauge",
       "initial": false
+    },
+    {
+      "id": "world.league.admitted",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.league.hale.won",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.league.rook.won",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.league.oriel.won",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.league.linnet.won",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.league.tarn.won",
+      "owner": "world",
+      "initial": false
     }
   ]
 }

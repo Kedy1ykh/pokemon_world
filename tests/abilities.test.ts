@@ -446,6 +446,7 @@ describe('production abilities bundle and loader', () => {
       'interactions',
       'item-economy',
       'items',
+      'league',
       'learnsets',
       'limits',
       'map-index',

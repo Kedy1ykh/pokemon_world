@@ -53,6 +53,8 @@ const SPIREWARD_MAPS = [
   'pass',
   'upper-range',
   'crown',
+  'crown-league-hall',
+  'crown-champion-room',
   'crown-shop',
   'crown-healing',
 ] as const;
@@ -131,7 +133,7 @@ async function placementRecords(): Promise<TrainerPlacementRecord[]> {
 }
 
 describe('Spireward maps and sites', () => {
-  it('authors the four sub-areas and two service interiors with their accepted sites', async () => {
+  it('authors the four sub-areas, the Crown service interiors, and the League venue with their accepted sites', async () => {
     const expected: Record<
       string,
       { subAreaId: string; environment: string; sites: string[] }
@@ -172,6 +174,16 @@ describe('Spireward maps and sites', () => {
         subAreaId: 'crown-healing',
         environment: 'interior',
         sites: ['healing-service'],
+      },
+      'crown-league-hall': {
+        subAreaId: 'crown-league-hall',
+        environment: 'interior',
+        sites: [],
+      },
+      'crown-champion-room': {
+        subAreaId: 'crown-champion-room',
+        environment: 'interior',
+        sites: ['poi'],
       },
     };
     for (const id of SPIREWARD_MAPS) {
@@ -875,7 +887,7 @@ describe('Spireward supporting cast', () => {
     });
   });
 
-  it('authors the Crown service staff as one-off cast and places only Kestrel as a named supporting NPC', async () => {
+  it('authors the Crown service staff as one-off cast and places the League battle cast in the venue', async () => {
     for (const id of ['crown-shopkeeper', 'crown-healer']) {
       expect(
         await session.getRecord(QUEST_FAMILY_IDS.cast, id, castEntrySchema),
@@ -891,7 +903,16 @@ describe('Spireward supporting cast', () => {
           : [],
       )
       .sort();
-    expect(npcSetIds).toEqual(['crown-healer', 'crown-shopkeeper', 'kestrel']);
+    expect(npcSetIds).toEqual([
+      'crown-healer',
+      'crown-shopkeeper',
+      'hale',
+      'kestrel',
+      'linnet',
+      'oriel',
+      'rook',
+      'tarn',
+    ]);
   });
 });
 

@@ -1,0 +1,7 @@
+{
+  "id": "league-tarn",
+  "target": { "kind": "npc", "castId": "tarn" },
+  "event": "interact",
+  "handlerId": "world.league",
+  "scriptId": "league-tarn-script"
+}
