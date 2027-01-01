@@ -1,0 +1,18 @@
+{
+  "id": "steamheart-old-gauge-script",
+  "variants": [
+    {
+      "budgetFor": [{ "questId": "side.steamheart-second-gauge" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The old gauge's tell-tale is bent aside. You ease it back onto the vein's warmth."
+        },
+        {
+          "kind": "line",
+          "text": "The needle lifts, settles, and reads true for the first time in a long while."
+        }
+      ]
+    }
+  ]
+}

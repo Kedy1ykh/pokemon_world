@@ -440,6 +440,7 @@ describe('production moves bundle and loader', () => {
       'canopy-planters-promise',
       'cinder-caldera-bathhouse-token',
       'deepreach-lost-hour',
+      'cinderworks-second-gauge',
       'frostveil-first-lantern',
       'harborline-low-water-table',
       'lamplighter-lantern',
@@ -454,6 +455,7 @@ describe('production moves bundle and loader', () => {
     expect(Object.keys(family('quests'))).toEqual([
       'mythical.diancie',
       'side.bathhouse-spring',
+      'side.cold-joint',
       'side.counting-posts',
       'side.ebb-tide-offerings',
       'side.harborline-low-water-ledger',
@@ -473,6 +475,7 @@ describe('production moves bundle and loader', () => {
       'side.siding-signal',
       'side.star-roof-chart',
       'side.star-socket',
+      'side.steamheart-second-gauge',
       'side.storm-watch-lantern',
       'side.the-answering-shell',
       'side.the-first-lantern',

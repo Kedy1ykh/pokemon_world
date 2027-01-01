@@ -2,27 +2,24 @@
   "id": "hollis-talk-script",
   "variants": [
     {
-      "id": "world",
+      "id": "request",
       "condition": {
         "all": [
-          {
-            "flag": "world.cinderworks.works-tunnels-route-read"
-          },
-          {
-            "flag": "world.cinderworks.steamheart-inspected"
-          }
+          { "flag": "world.cinderworks.cold-joint-heard" },
+          { "not": { "flag": "side.cold-joint.joint-forged" } }
         ]
       },
+      "budgetFor": [{ "questId": "side.cold-joint" }],
       "statements": [
         {
           "kind": "line",
           "speakerId": "hollis",
-          "text": "You read the Works Tunnels waystone and stood at the engine tower’s base."
+          "text": "That cold joint at the Dead Line's old trestle has cracked clear through."
         },
         {
           "kind": "line",
           "speakerId": "hollis",
-          "text": "The old vein and the old heart are speaking again. Thank you for listening to both."
+          "text": "Three rail clips have worked loose along the abandoned line. Bring them to Gorse; his forge can re-seat the joint."
         }
       ]
     },
@@ -30,53 +27,46 @@
       "id": "mystery",
       "condition": {
         "all": [
-          {
-            "flag": "world.cinderworks.works-tunnels-route-read"
-          },
-          {
-            "not": {
-              "flag": "world.cinderworks.steamheart-inspected"
-            }
-          }
+          { "flag": "world.cinderworks.lab-car-log-read" },
+          { "not": { "flag": "side.steamheart-second-gauge.gauge-trued" } }
         ]
       },
+      "budgetFor": [{ "questId": "side.steamheart-second-gauge" }],
       "statements": [
         {
           "kind": "line",
           "speakerId": "hollis",
-          "text": "So the Works Tunnels waystone took your mark."
+          "text": "You read the lab-car's log? Then you know that old gauge at the Steamheart base was never broken."
         },
         {
           "kind": "line",
           "speakerId": "hollis",
-          "text": "The old energy vein under the Steamheart still remembers what it was built for."
+          "text": "Re-seat its tell-tale and it will read the old energy vein's warmth true again."
         }
       ]
     },
     {
-      "id": "request",
+      "id": "world",
       "condition": {
-        "all": [
-          {
-            "flag": "world.cinderworks.steamheart-inspected"
-          },
-          {
-            "not": {
-              "flag": "world.cinderworks.works-tunnels-route-read"
-            }
-          }
+        "any": [
+          { "flag": "side.cold-joint.joint-forged" },
+          { "flag": "side.steamheart-second-gauge.gauge-trued" }
         ]
       },
+      "budgetFor": [
+        { "questId": "side.cold-joint" },
+        { "questId": "side.steamheart-second-gauge" }
+      ],
       "statements": [
         {
           "kind": "line",
           "speakerId": "hollis",
-          "text": "You found the Steamheart. I can hear the difference in the mains from here."
+          "text": "A stubborn line tells the truth once someone listens long enough."
         },
         {
           "kind": "line",
           "speakerId": "hollis",
-          "text": "The tower runs steady today, and the Dead Line rail wants the same patience."
+          "text": "You have the ear of the works now. Thank you for listening."
         }
       ]
     },

@@ -1,0 +1,18 @@
+{
+  "id": "dead-line-rail-clip-script",
+  "variants": [
+    {
+      "budgetFor": [{ "questId": "side.cold-joint" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A loose rail clip lies half-buried in the ballast, its bolt still bright."
+        },
+        {
+          "kind": "line",
+          "text": "You work it free and pocket it for the Dead Line's cold joint."
+        }
+      ]
+    }
+  ]
+}

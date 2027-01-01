@@ -9204,6 +9204,83 @@
           "width": 16,
           "x": 320,
           "y": 48
+        },
+        {
+          "id": 109,
+          "name": "steamheart-old-gauge",
+          "type": "prop",
+          "x": 640,
+          "y": 288,
+          "width": 16,
+          "height": 16,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Old second gauge"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "steamheart-old-gauge"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.cinderworks.steamheart-gauge-trued"
+            }
+          ]
+        },
+        {
+          "id": 110,
+          "name": "steamheart-gauge-trued",
+          "type": "prop",
+          "x": 640,
+          "y": 288,
+          "width": 16,
+          "height": 16,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Second gauge reading true"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "side.steamheart-second-gauge.gauge-trued"
+            }
+          ]
         }
       ],
       "opacity": 1,
@@ -9214,7 +9291,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 109,
+  "nextobjectid": 111,
   "orientation": "orthogonal",
   "properties": [
     {

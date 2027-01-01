@@ -532,6 +532,13 @@
       "supportingRole": "arc-role",
       "overworldSpriteRow": 2,
       "scriptId": "edda-talk-script"
+    },
+    {
+      "id": "kett",
+      "name": "Kett",
+      "kind": "battle",
+      "overworldSpriteRow": 4,
+      "scriptId": "kett-talk-script"
     }
   ]
 }
