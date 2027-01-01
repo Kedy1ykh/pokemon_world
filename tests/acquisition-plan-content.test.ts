@@ -33,7 +33,7 @@ describe('slice acquisition plan from production content', () => {
       issues: [],
       plan: {
         schemaVersion: 1,
-        counts: { species: 72, variantFlags: 0, quests: 1 },
+        counts: { species: 71, variantFlags: 0, quests: 1 },
       },
     });
     const plan = report.plan;
@@ -44,7 +44,7 @@ describe('slice acquisition plan from production content', () => {
     );
     expect(report.planHash).toBe(manifest.planHash);
     expect(report.plan).toEqual(manifest.plan);
-    expect(plan.targets.speciesIds).toHaveLength(72);
+    expect(plan.targets.speciesIds).toHaveLength(71);
     expect(plan.targets.speciesIds).toContain('diancie');
     expect(plan.targets.speciesIds).not.toContain('bulbasaur');
     expect(plan.targets.variantFormKeys).toEqual([]);
@@ -54,7 +54,7 @@ describe('slice acquisition plan from production content', () => {
     expect(plan.targets.speciesIds).toEqual(
       [...coverage.speciesIds, plan.starter.speciesId].sort(),
     );
-    expect(plan.starter.speciesId).toBe('gligar');
+    expect(plan.starter.speciesId).toBe('bidoof');
     const diancie = plan.steps.find(
       (step: any) => step.questId === 'mythical.diancie' && step.kind === 'quest',
     );
