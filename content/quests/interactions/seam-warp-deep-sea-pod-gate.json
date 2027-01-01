@@ -1,0 +1,18 @@
+{
+  "id": "seam-warp-deep-sea-pod-gate",
+  "target": {
+    "kind": "object",
+    "objectId": "seam-warp-deep-sea-pod-gate",
+    "site": {
+      "zoneId": "seam",
+      "subAreaId": "warp"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "not": {
+      "fieldAbility": "swim-dive"
+    }
+  },
+  "scriptId": "seam-warp-deep-sea-pod-gate-script"
+}
