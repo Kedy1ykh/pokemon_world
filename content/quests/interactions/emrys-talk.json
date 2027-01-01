@@ -5,5 +5,8 @@
     "castId": "emrys"
   },
   "event": "interact",
-  "scriptId": "emrys-talk-script"
+  "scriptId": "emrys-talk-script",
+  "effects": [
+    { "discoverQuest": "side.tremor-log" }
+  ]
 }

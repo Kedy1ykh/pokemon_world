@@ -5595,11 +5595,6 @@
               "name": "facing",
               "type": "string",
               "value": "down"
-            },
-            {
-              "name": "interactionId",
-              "type": "string",
-              "value": "mica-talk"
             }
           ],
           "rotation": 0,
@@ -6308,6 +6303,409 @@
           "width": 0,
           "x": 328,
           "y": 440
+        },
+        {
+          "height": 64,
+          "id": 61,
+          "name": "ciel-gym-building",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-buildings"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Ciel's Gym"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "gym"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 80,
+          "x": 80,
+          "y": 352
+        },
+        {
+          "height": 16,
+          "id": 62,
+          "name": "cloudspire-observatory-gym",
+          "properties": [
+            {
+              "name": "siteKind",
+              "type": "string",
+              "value": "gym"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Ciel's Gym"
+            }
+          ],
+          "rotation": 0,
+          "type": "site",
+          "visible": true,
+          "width": 16,
+          "x": 112,
+          "y": 432
+        },
+        {
+          "height": 16,
+          "id": 63,
+          "name": "cloudspire-observatory-gym-door",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "skyreach"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "ciel-gym"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "gym-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Ciel's Gym"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 128,
+          "y": 448
+        },
+        {
+          "height": 16,
+          "id": 64,
+          "name": "cloudspire-observatory-gym-door-entry",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "cloudspire-observatory-gym-door"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 128,
+          "y": 464
+        },
+        {
+          "height": 16,
+          "id": 65,
+          "name": "cloudspire-observatory-drift-plate",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Drift plate"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "trail-marker"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "cloudspire-observatory-drift-plate"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 560,
+          "y": 144
+        },
+        {
+          "height": 16,
+          "id": 66,
+          "name": "cloudspire-observatory-great-tally",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Great tally"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.skyreach.tally-reset"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "cloudspire-observatory-great-tally"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 560,
+          "y": 160
+        },
+        {
+          "height": 16,
+          "id": 67,
+          "name": "cloudspire-observatory-great-tally-set",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Great tally, true"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "world.skyreach.tally-reset"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 560,
+          "y": 160
+        },
+        {
+          "height": 16,
+          "id": 68,
+          "name": "cloudspire-observatory-wind-shell-rack",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Wind-shell rack"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "crate"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.skyreach.wind-shell-taken"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "cloudspire-observatory-wind-shell-rack"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 432,
+          "y": 224
+        },
+        {
+          "height": 16,
+          "id": 69,
+          "name": "cloudspire-observatory-wind-shell-rack-empty",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Empty wind-shell rack"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "crate"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "world.skyreach.wind-shell-taken"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 432,
+          "y": 224
+        },
+        {
+          "height": 16,
+          "id": 70,
+          "name": "cloudspire-observatory-echo-post",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Echo-post"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.skyreach.echo-shell-hung"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "cloudspire-observatory-echo-post"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 592,
+          "y": 144
+        },
+        {
+          "height": 16,
+          "id": 71,
+          "name": "cloudspire-observatory-echo-post-shell",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The answering shell"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "basket"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "world.skyreach.echo-shell-hung"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 592,
+          "y": 144
         }
       ],
       "opacity": 1,
@@ -6318,7 +6716,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 61,
+  "nextobjectid": 72,
   "orientation": "orthogonal",
   "properties": [
     {
@@ -6349,7 +6747,7 @@
     {
       "name": "requiredSites",
       "type": "string",
-      "value": "waypoint,shop,healing-service,poi"
+      "value": "waypoint,shop,healing-service,poi,gym"
     }
   ],
   "renderorder": "right-down",

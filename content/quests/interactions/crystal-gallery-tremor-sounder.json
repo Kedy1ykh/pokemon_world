@@ -1,0 +1,11 @@
+{
+  "id": "crystal-gallery-tremor-sounder",
+  "target": {
+    "kind": "object",
+    "objectId": "crystal-gallery-tremor-sounder",
+    "site": { "zoneId": "deepreach", "subAreaId": "crystal-gallery" }
+  },
+  "event": "interact",
+  "scriptId": "tremor-sounder-script",
+  "effects": [{ "setFlag": "world.deepreach.tremor-sounder.3" }]
+}

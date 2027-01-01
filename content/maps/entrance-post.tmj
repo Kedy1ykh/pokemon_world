@@ -4812,11 +4812,6 @@
               "name": "facing",
               "type": "string",
               "value": "down"
-            },
-            {
-              "name": "interactionId",
-              "type": "string",
-              "value": "emrys-talk"
             }
           ],
           "rotation": 0,
@@ -5826,6 +5821,120 @@
           "width": 16,
           "x": 576,
           "y": 144
+        },
+        {
+          "height": 16,
+          "id": 52,
+          "name": "entrance-post-tremor-sounder",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Tremor sounder"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "entrance-post-tremor-sounder"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 96,
+          "y": 288
+        },
+        {
+          "height": 16,
+          "id": 53,
+          "name": "entrance-post-tremor-log",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Tremor log"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "side.tremor-log.log-filed"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 304,
+          "y": 160
+        },
+        {
+          "height": 16,
+          "id": 54,
+          "name": "entrance-post-tremor-log-filed",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Filed tremor log"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "side.tremor-log.log-filed"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 304,
+          "y": 160
         }
       ],
       "opacity": 1,
@@ -5836,7 +5945,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 52,
+  "nextobjectid": 55,
   "orientation": "orthogonal",
   "properties": [
     {

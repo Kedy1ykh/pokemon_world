@@ -1,0 +1,11 @@
+{
+  "id": "entrance-post-tremor-sounder",
+  "target": {
+    "kind": "object",
+    "objectId": "entrance-post-tremor-sounder",
+    "site": { "zoneId": "deepreach", "subAreaId": "entrance-post" }
+  },
+  "event": "interact",
+  "scriptId": "tremor-sounder-script",
+  "effects": [{ "setFlag": "world.deepreach.tremor-sounder.1" }]
+}

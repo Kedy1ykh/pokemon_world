@@ -1,0 +1,10 @@
+{
+  "id": "ciel-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "ciel"
+  },
+  "event": "interact",
+  "handlerId": "world.gym",
+  "scriptId": "ciel-talk-script"
+}

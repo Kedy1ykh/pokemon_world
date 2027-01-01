@@ -1,0 +1,21 @@
+{
+  "id": "emrys-file-log-script",
+  "variants": [
+    {
+      "id": "file-log",
+      "budgetFor": [{ "questId": "side.tremor-log" }],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "emrys",
+          "text": "Three counts, all different, all steady. That is not a quieting — that is a shift."
+        },
+        {
+          "kind": "line",
+          "speakerId": "emrys",
+          "text": "I will file them under the deep hour. The post's tremor log is whole again."
+        }
+      ]
+    }
+  ]
+}

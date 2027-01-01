@@ -1,0 +1,19 @@
+{
+  "id": "crystal-gallery-slow-hour-script",
+  "variants": [
+    {
+      "id": "slow-hour",
+      "budgetFor": [{ "questId": "side.lost-hour" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "One crystal at the south shelf pulses a beat behind its neighbours, its facet scored with a Wayfarer hour-mark."
+        },
+        {
+          "kind": "line",
+          "text": "You set your hand to it. The lagging beat catches up, and the whole gallery settles into a single count."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "ciel-talk-script",
+  "variants": [
+    {
+      "id": "after-badge",
+      "condition": { "badge": "skyreach-badge" },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "ciel",
+          "text": "The constellation holds. Cloudspire's badge is yours."
+        },
+        {
+          "kind": "line",
+          "speakerId": "ciel",
+          "text": "I will chart tonight's sky around this battle."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "ciel",
+          "text": "I charted this battle hours ago. Let's see if the stars agree."
+        },
+        {
+          "kind": "line",
+          "speakerId": "ciel",
+          "text": "Best my five Psychic Pokémon, and Cloudspire's badge is yours."
+        }
+      ]
+    }
+  ]
+}
