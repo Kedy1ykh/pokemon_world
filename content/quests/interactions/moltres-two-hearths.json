@@ -1,0 +1,18 @@
+{
+  "id": "moltres-two-hearths",
+  "target": {
+    "kind": "object",
+    "objectId": "moltres-two-hearths",
+    "site": {
+      "zoneId": "cinder-caldera",
+      "subAreaId": "boiling-crown"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.moltres",
+    "status": "active",
+    "beatId": "two-hearths"
+  },
+  "scriptId": "moltres-two-hearths-script"
+}

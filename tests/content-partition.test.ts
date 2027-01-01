@@ -169,13 +169,16 @@ describe('accepted boot and lazy partition', () => {
       'wayfarer-guest-star',
     ]);
     expect(Object.keys(familyRecords('quests'))).toEqual([
+      'legendary.articuno',
       'legendary.cobalion',
       'legendary.entei',
       'legendary.mewtwo',
+      'legendary.moltres',
       'legendary.raikou',
       'legendary.suicune',
       'legendary.terrakion',
       'legendary.virizion',
+      'legendary.zapdos',
       'mythical.diancie',
       'mythical.mew',
       'mythical.victini',
