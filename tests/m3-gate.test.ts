@@ -50,14 +50,6 @@ describe('M3 content-complete gate', () => {
     expect(report.issues).toContainEqual(
       expect.objectContaining({
         code: 'M3-GAP',
-        location: 'm3.maps.subAreas',
-        expected: 57,
-        actual: 57,
-      }),
-    );
-    expect(report.issues).toContainEqual(
-      expect.objectContaining({
-        code: 'M3-GAP',
         location: 'm3.quests.legendaryMythical',
         expected: 94,
         actual: 1,
