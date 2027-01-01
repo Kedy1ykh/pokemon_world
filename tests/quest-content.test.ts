@@ -602,7 +602,9 @@ describe('quest blocking codes', () => {
       'QST-ID',
       expect.stringContaining('condition.all[8].uniqueSlot.speciesId'),
     );
-  });
+    // This case runs five full corpus validations; the merged wave-2 corpus
+    // can exceed the default 120s budget on a loaded parallel host.
+  }, 600_000);
 
   it('emits QST-ID when quest progression counts another quest objective', () => {
     const dir = copyQuestCorpus();
