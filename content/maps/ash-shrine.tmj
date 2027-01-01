@@ -6200,6 +6200,120 @@
           "width": 16,
           "x": 656,
           "y": 432
+        },
+        {
+          "height": 16,
+          "name": "entei-vent-stones",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Cracked vent-stones"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "entei-vent-stones-read"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 352,
+          "y": 192,
+          "id": 57
+        },
+        {
+          "height": 16,
+          "name": "entei-summer-beacon",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Cold summer beacon"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "entei-beacon-light"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 304,
+          "y": 192,
+          "id": 58
+        },
+        {
+          "height": 16,
+          "name": "entei-flue-ash-shrine",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Sealed flue-stone"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "entei-flue-ash-shrine"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 320,
+          "y": 192,
+          "id": 59
         }
       ],
       "opacity": 1,
@@ -6210,7 +6324,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 57,
+  "nextobjectid": 60,
   "orientation": "orthogonal",
   "properties": [
     {

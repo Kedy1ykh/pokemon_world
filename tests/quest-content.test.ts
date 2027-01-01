@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 38,
-        cast: 78,
-        flags: 566,
-        dialogue: 357,
-        discoveries: 17,
-        interactions: 487,
+        quests: 41,
+        cast: 81,
+        flags: 611,
+        dialogue: 380,
+        discoveries: 20,
+        interactions: 510,
       },
     });
   });
@@ -1053,6 +1053,11 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'legendary.virizion.quick-paths',
       'legendary.virizion.gale-run',
       'legendary.virizion.vigil-of-green',
+      'legendary.raikou.earthing-circuit',
+      'legendary.raikou.crown-unmade',
+      'legendary.entei.mountains-throat',
+      'legendary.entei.summer-beacon',
+      'legendary.suicune.cleansed-walk',
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 5)) {
       expect(declaration.milestone).toBe('M1');
@@ -1103,13 +1108,21 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
         milestone: 'M3',
       },
     ]);
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(14)) {
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(14, 22)) {
       expect(declaration.milestone).toBe('M3');
       expect([
         'mythical.victini',
         'legendary.cobalion',
         'legendary.terrakion',
         'legendary.virizion',
+      ]).toContain(declaration.scope);
+    }
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(22)) {
+      expect(declaration.milestone).toBe('M3');
+      expect([
+        'legendary.raikou',
+        'legendary.entei',
+        'legendary.suicune',
       ]).toContain(declaration.scope);
     }
 

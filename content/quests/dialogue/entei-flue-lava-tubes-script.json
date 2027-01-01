@@ -1,0 +1,30 @@
+{
+  "id": "entei-flue-lava-tubes-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.entei.flue-tubes-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.entei"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The outer flue-stone opens. The vent-line draws the rumble on toward the Boiling Crown's foot."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The vent-line has not been opened this far yet. The flue-stone stays sealed."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "id": "legendary.entei",
+  "kind": "legendary-mythical",
+  "speciesId": "entei",
+  "title": "The New Vent",
+  "journal": {
+    "lead": "The hot-springs keeper says the springs have run scalding and the ground under the ash field has groaned since the new fissure opened; a red beast has been seen running the rim. The Ash Shrine's vent-stones are cracked; the old mark says: when the mountain is newly born, give its first roar a throat."
+  },
+  "leads": [
+    {
+      "id": "new-vent-social",
+      "kind": "social",
+      "source": {
+        "interactionId": "entei-keeper-talk"
+      }
+    },
+    {
+      "id": "new-vent-environmental",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "entei-vent-stones-read"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "new-vent",
+      "role": "lead",
+      "title": "The New Vent",
+      "goal": "Learn why the springs run scalding and the ash field groans.",
+      "objectives": [
+        {
+          "id": "hear-keeper",
+          "text": "Hear the hot-springs keeper at the hot-springs town",
+          "doneWhen": {
+            "flag": "world.entei.keeper-heard"
+          }
+        },
+        {
+          "id": "read-vent-line",
+          "text": "Read the Ash Shrine's cracked vent-stones and the fresh fissure at the Lava Tubes' edge",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.entei.vent-stones-read",
+                "world.entei.fissure-marks-read"
+              ],
+              "n": 2
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.entei.vent-stones-read",
+              "world.entei.fissure-marks-read"
+            ],
+            "target": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "mountains-throat",
+      "role": "trial",
+      "signatureId": "legendary.entei.mountains-throat",
+      "title": "The Mountain's Throat",
+      "goal": "Carry the vent-iron along the old vent-line and open the three sealed flue-stones before Entei's first roar.",
+      "objectives": [
+        {
+          "id": "open-three-flues",
+          "text": "Open the three sealed flue-stones in ash-mark order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.entei.flue-ash-held",
+                "legendary.entei.flue-tubes-held",
+                "legendary.entei.flue-crown-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.entei.flue-ash-held",
+              "legendary.entei.flue-tubes-held",
+              "legendary.entei.flue-crown-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.entei.mountains-throat"
+        }
+      ]
+    },
+    {
+      "id": "summer-beacon",
+      "role": "trial",
+      "title": "The Summer Beacon",
+      "goal": "Relight the cold summer beacon from the opened flue's heat so Entei's roar goes down the throat.",
+      "objectives": [
+        {
+          "id": "relight-beacon",
+          "text": "Relight the cold summer beacon at the Ash Shrine",
+          "doneWhen": {
+            "flag": "legendary.entei.beacon-lit"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.entei.summer-beacon"
+        },
+        {
+          "setFlag": "legendary.entei.cradle-vent-open"
+        }
+      ]
+    },
+    {
+      "id": "cradle-vent",
+      "role": "confrontation",
+      "title": "The Cradle Vent",
+      "goal": "Meet and capture Entei at the newborn vent beneath the Lava Tubes.",
+      "objectives": [
+        {
+          "id": "capture-entei",
+          "text": "Capture Entei",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "entei",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "entei"
+          }
+        },
+        {
+          "setFlag": "legendary.entei.vent-settled"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "entei",
+    "site": {
+      "lairId": "lava-tubes-lair"
+    },
+    "level": 28,
+    "acquisition": "capture"
+  }
+}

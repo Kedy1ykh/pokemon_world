@@ -1,0 +1,19 @@
+{
+  "id": "suicune-stain-bog-sinkhole",
+  "target": {
+    "kind": "object",
+    "objectId": "suicune-stain-bog-sinkhole",
+    "site": {
+      "zoneId": "mirewood",
+      "subAreaId": "bog-sinkhole"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.suicune",
+    "status": "active",
+    "beatId": "cleansed-walk"
+  },
+  "handlerId": "legendary.suicune.cleansed-walk",
+  "scriptId": "suicune-stain-bog-sinkhole-script"
+}

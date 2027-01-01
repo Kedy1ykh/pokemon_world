@@ -1,0 +1,78 @@
+{
+  "id": "mirewood-fen-warden-talk-script",
+  "variants": [
+    {
+      "id": "suicune-lead",
+      "condition": {
+        "questStatus": "legendary.suicune",
+        "status": "active",
+        "beatId": "silent-bell"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.suicune"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The bell has not rung since the north wind stalled, and the springs have gone black. Three stains choke the basin: the jammed sluice at the Sunken Lock, the choked spring at the Bog Sinkhole, and the bell's own spring.",
+          "speakerId": "mirewood-fen-warden"
+        },
+        {
+          "kind": "line",
+          "text": "The old mark says: when the bell can ring, the north wind walks. Cleanse the three stains and the old ford-stones will show.",
+          "speakerId": "mirewood-fen-warden"
+        }
+      ]
+    },
+    {
+      "id": "suicune-trial",
+      "condition": {
+        "questStatus": "legendary.suicune",
+        "status": "active",
+        "beatId": "cleansed-walk"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.suicune"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Clear the sluice, clear the spring-mouth, and clear the bell's own spring. Then walk the old ford and ring the bell.",
+          "speakerId": "mirewood-fen-warden"
+        }
+      ]
+    },
+    {
+      "id": "suicune-world",
+      "condition": {
+        "questStatus": "legendary.suicune",
+        "status": "complete"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.suicune"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The basin clears and the north wind is back. The bell has rung.",
+          "speakerId": "mirewood-fen-warden"
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The fen is quiet today. Keep to the boardwalk.",
+          "speakerId": "mirewood-fen-warden"
+        }
+      ]
+    }
+  ]
+}

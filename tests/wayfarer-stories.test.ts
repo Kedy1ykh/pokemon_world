@@ -909,7 +909,10 @@ describe('Wayfarer ticket boundaries', () => {
         .map((quest) => quest.id),
     ).toEqual([
       'legendary.cobalion',
+      'legendary.entei',
       'legendary.mewtwo',
+      'legendary.raikou',
+      'legendary.suicune',
       'legendary.terrakion',
       'legendary.virizion',
       'mythical.diancie',

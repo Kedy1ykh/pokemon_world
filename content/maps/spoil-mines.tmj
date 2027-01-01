@@ -9020,6 +9020,44 @@
           "x": 176,
           "y": 160,
           "id": 100
+        },
+        {
+          "height": 16,
+          "name": "raikou-ring-spoil",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Scorched earthing-ring"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "raikou-ring-spoil"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rail"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 208,
+          "y": 192,
+          "id": 101
         }
       ],
       "opacity": 1,
@@ -9030,7 +9068,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 101,
+  "nextobjectid": 102,
   "orientation": "orthogonal",
   "properties": [
     {

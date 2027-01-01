@@ -1,0 +1,19 @@
+{
+  "id": "suicune-stain-drowned-bell",
+  "target": {
+    "kind": "object",
+    "objectId": "suicune-drowned-spring",
+    "site": {
+      "zoneId": "mirewood",
+      "subAreaId": "drowned-bell"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.suicune",
+    "status": "active",
+    "beatId": "cleansed-walk"
+  },
+  "handlerId": "legendary.suicune.cleansed-walk",
+  "scriptId": "suicune-stain-drowned-bell-script"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "raikou-ring-steamheart",
+  "target": {
+    "kind": "object",
+    "objectId": "raikou-ring-steamheart",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "steamheart"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.raikou",
+    "status": "active",
+    "beatId": "earthing-circuit"
+  },
+  "handlerId": "legendary.raikou.earthing-circuit",
+  "scriptId": "raikou-ring-steamheart-script"
+}

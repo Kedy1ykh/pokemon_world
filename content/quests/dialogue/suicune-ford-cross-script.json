@@ -1,0 +1,30 @@
+{
+  "id": "suicune-ford-cross-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.suicune.ford-walked-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.suicune"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You cross the revealed ford-stones, the pure water carrying you to the Drowned Bell's inner spring."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The ford-stones are not all clear; the black water pushes you back to the last clear stone."
+        }
+      ]
+    }
+  ]
+}

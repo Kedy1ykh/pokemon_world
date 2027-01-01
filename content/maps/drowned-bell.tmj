@@ -5831,6 +5831,11 @@
               "name": "artFrame",
               "type": "string",
               "value": "well"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "suicune-bell-ring"
             }
           ],
           "rotation": 0,
@@ -9338,6 +9343,229 @@
           "width": 16,
           "x": 480,
           "y": 288
+        },
+        {
+          "height": 16,
+          "name": "suicune-black-waterline",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:mirewood-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Black waterline"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "suicune-waterline-read"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 400,
+          "y": 192,
+          "id": 110
+        },
+        {
+          "height": 16,
+          "name": "suicune-dry-bell-rope",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:mirewood-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Dry bell-rope"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "suicune-bell-rope-read"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 432,
+          "y": 208,
+          "id": 111
+        },
+        {
+          "height": 16,
+          "name": "suicune-drowned-spring",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:mirewood-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The bell's spring"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "suicune-stain-drowned-bell"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock-pair"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 448,
+          "y": 208,
+          "id": 112
+        },
+        {
+          "height": 16,
+          "name": "suicune-ford-stones",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:mirewood-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Old Wayfarer ford-stones"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "suicune-ford-cross"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock-pair"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 464,
+          "y": 208,
+          "id": 113
+        },
+        {
+          "height": 16,
+          "name": "drowned-bell-clear-spring-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "mirewood"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "drowned-bell-clear-spring"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "clear-spring-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Clear Spring"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.suicune.clear-spring-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 432,
+          "y": 240,
+          "id": 114
+        },
+        {
+          "height": 16,
+          "name": "drowned-bell-clear-spring-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "drowned-bell-clear-spring-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "right"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 448,
+          "y": 240,
+          "id": 115
         }
       ],
       "opacity": 1,
@@ -9348,7 +9576,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 110,
+  "nextobjectid": 116,
   "orientation": "orthogonal",
   "properties": [
     {

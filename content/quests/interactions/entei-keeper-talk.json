@@ -1,0 +1,17 @@
+{
+  "id": "entei-keeper-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "hot-springs-keeper"
+  },
+  "event": "interact",
+  "scriptId": "hot-springs-keeper-talk-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.entei"
+    },
+    {
+      "setFlag": "world.entei.keeper-heard"
+    }
+  ]
+}
