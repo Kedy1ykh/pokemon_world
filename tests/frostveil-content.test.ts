@@ -965,6 +965,7 @@ describe('Frostveil ticket boundaries', () => {
     const allowedNpcIds = new Set([
       'hedda',
       'pell',
+      'winter-guide',
       'ice-fishing-town-shopkeeper',
       'ice-fishing-town-healer',
       ...TRAINER_PLACEMENT_IDS,
