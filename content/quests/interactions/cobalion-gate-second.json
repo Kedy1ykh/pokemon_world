@@ -1,0 +1,18 @@
+{
+  "id": "cobalion-gate-second",
+  "target": {
+    "kind": "object",
+    "objectId": "cobalion-gate-second",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "overgrown-temple"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.cobalion",
+    "status": "active",
+    "beatId": "three-standing-marks"
+  },
+  "scriptId": "cobalion-gate-second-script"
+}

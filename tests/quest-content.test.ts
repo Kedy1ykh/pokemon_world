@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 32,
+        quests: 36,
         cast: 73,
-        flags: 419,
-        dialogue: 288,
-        discoveries: 14,
-        interactions: 418,
+        flags: 532,
+        dialogue: 336,
+        discoveries: 17,
+        interactions: 466,
       },
     });
   });
@@ -1041,6 +1041,14 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'world.trainer',
       'mythical.diancie.carbink-dance',
       'mythical.diancie.diamond-storm',
+      'mythical.victini.given-victory',
+      'legendary.cobalion.still-command',
+      'legendary.cobalion.vigil-read',
+      'legendary.terrakion.shielded-small',
+      'legendary.terrakion.escape-gate',
+      'legendary.virizion.quick-paths',
+      'legendary.virizion.gale-run',
+      'legendary.virizion.vigil-of-green',
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 5)) {
       expect(declaration.milestone).toBe('M1');
@@ -1063,9 +1071,18 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       scope: 'world',
       milestone: 'M3',
     });
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(8)) {
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(8, 10)) {
       expect(declaration.milestone).toBe('M1');
       expect(declaration.scope).toBe('mythical.diancie');
+    }
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(10)) {
+      expect(declaration.milestone).toBe('M3');
+      expect([
+        'mythical.victini',
+        'legendary.cobalion',
+        'legendary.terrakion',
+        'legendary.virizion',
+      ]).toContain(declaration.scope);
     }
 
     const dir = copyQuestCorpus();

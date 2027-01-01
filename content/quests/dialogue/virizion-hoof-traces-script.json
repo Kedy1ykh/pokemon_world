@@ -1,0 +1,13 @@
+{
+  "id": "virizion-hoof-traces-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Green hoof-traces cut across the scorch-fans, too quick for the sparks to catch."
+        }
+      ]
+    }
+  ]
+}

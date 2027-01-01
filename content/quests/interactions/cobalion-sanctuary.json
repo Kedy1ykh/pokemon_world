@@ -1,0 +1,21 @@
+{
+  "id": "cobalion-sanctuary",
+  "target": {
+    "kind": "object",
+    "objectId": "cobalion-sanctuary",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "overgrown-temple"
+    }
+  },
+  "event": "interact",
+  "scriptId": "cobalion-sanctuary-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.cobalion"
+    },
+    {
+      "setFlag": "world.cobalion.sanctuary-read"
+    }
+  ]
+}

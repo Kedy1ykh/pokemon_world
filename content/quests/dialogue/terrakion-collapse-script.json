@@ -1,0 +1,13 @@
+{
+  "id": "terrakion-collapse-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The old escape passage has fallen in at the three-way split. Dust still sifts from the fall."
+        }
+      ]
+    }
+  ]
+}

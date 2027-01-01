@@ -1,0 +1,30 @@
+{
+  "id": "victini-niche-give-second-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.victini.return-second-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.victini"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second lamp's victory sinks into the niche; the flame steadies."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The flame refuses the gift out of order; the three victories must be given in the tidepool order."
+        }
+      ]
+    }
+  ]
+}

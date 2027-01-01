@@ -9,6 +9,12 @@
   "effects": [
     {
       "discoverQuest": "side.mist-trail"
+    },
+    {
+      "discoverQuest": "legendary.cobalion"
+    },
+    {
+      "setFlag": "world.cobalion.grove-keeper-heard"
     }
   ]
 }

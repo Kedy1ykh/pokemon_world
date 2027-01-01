@@ -1,0 +1,18 @@
+{
+  "id": "victini-child-scene",
+  "target": {
+    "kind": "object",
+    "objectId": "victini-child-scene",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "harborlight"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.victini",
+    "status": "active",
+    "beatId": "three-gifts"
+  },
+  "scriptId": "victini-child-scene-script"
+}
