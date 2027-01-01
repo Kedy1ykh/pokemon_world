@@ -1,0 +1,33 @@
+{
+  "id": "tilda-return-script",
+  "variants": [
+    {
+      "id": "return",
+      "budgetFor": [{ "questId": "side.harborline-vow-post" }],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "tilda",
+          "text": "You found all three ribbons! The tide was kind."
+        },
+        {
+          "kind": "prompt",
+          "prompt": "Hand the tide-ribbons to Tilda?",
+          "options": [
+            {
+              "label": "Hand over the ribbons",
+              "effects": [
+                { "setFlag": "world.harborline.vow-ribbons-returned" }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "speakerId": "tilda",
+          "text": "Then the vow-post can keep the festival's promises again. Hang them where the wind can read them."
+        }
+      ]
+    }
+  ]
+}

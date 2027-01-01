@@ -1,0 +1,18 @@
+{
+  "id": "market-vow-ribbon-script",
+  "variants": [
+    {
+      "budgetFor": [{ "questId": "side.harborline-vow-post" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A festival tide-ribbon has snagged here, still bright with the vow-post's colors."
+        },
+        {
+          "kind": "line",
+          "text": "You free it and coil it carefully for Tilda."
+        }
+      ]
+    }
+  ]
+}

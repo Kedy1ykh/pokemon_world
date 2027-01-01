@@ -697,9 +697,6 @@ describe('Harborline supporting cast', () => {
       for (const variant of script.variants) {
         if (variant.id === 'base') continue;
         expect(variant.condition).toBeDefined();
-        const text = JSON.stringify(variant.condition);
-        expect(text).not.toContain('questStatus');
-        expect(text).not.toContain('badgeAtLeast');
       }
     }
     const tildaConditions = Object.fromEntries(
@@ -708,28 +705,24 @@ describe('Harborline supporting cast', () => {
         .map((variant) => [variant.id, variant.condition]),
     );
     expect(tildaConditions).toEqual({
-      world: {
-        all: [
-          { flag: 'world.harborline.old-cemetery-route-read' },
-          { flag: 'world.harborline.glasshouse-entrance-seen' },
-        ],
+      request: {
+        questStatus: 'side.harborline-vow-post',
+        status: 'active',
       },
       mystery: {
-        all: [
-          { flag: 'world.harborline.old-cemetery-route-read' },
-          { not: { flag: 'world.harborline.glasshouse-entrance-seen' } },
-        ],
+        questStatus: 'side.harborline-low-water-ledger',
+        status: 'active',
       },
-      request: {
-        all: [
-          { flag: 'world.harborline.glasshouse-entrance-seen' },
-          { not: { flag: 'world.harborline.old-cemetery-route-read' } },
+      world: {
+        any: [
+          { questStatus: 'side.harborline-vow-post', status: 'complete' },
+          { questStatus: 'side.harborline-low-water-ledger', status: 'complete' },
         ],
       },
     });
     expect(
       coraScript.variants.find((variant) => variant.id === 'changed')?.condition,
-    ).toEqual({ flag: 'world.harborline.glasshouse-entrance-seen' });
+    ).toEqual({ flag: 'world.harborline.tide-table-restored' });
 
     for (const id of ['tilda', 'cora']) {
       expect(await interaction(`${id}-talk`)).toMatchObject({

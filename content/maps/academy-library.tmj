@@ -5473,11 +5473,6 @@
               "name": "facing",
               "type": "string",
               "value": "down"
-            },
-            {
-              "name": "interactionId",
-              "type": "string",
-              "value": "cora-talk"
             }
           ],
           "rotation": 0,
@@ -6087,6 +6082,87 @@
           "width": 16,
           "x": 576,
           "y": 224
+        },
+        {
+          "height": 16,
+          "id": 54,
+          "name": "academy-vow-ribbon-2",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Loose tide-ribbon"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "academy-vow-ribbon-2"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.harborline.vow-ribbon.2"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 224,
+          "y": 288
+        },
+        {
+          "height": 16,
+          "id": 55,
+          "name": "academy-tide-ledger",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Tide-ledger"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "shelf"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "academy-tide-ledger"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 304,
+          "y": 144
         }
       ],
       "opacity": 1,
@@ -6097,7 +6173,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 54,
+  "nextobjectid": 56,
   "orientation": "orthogonal",
   "properties": [
     {

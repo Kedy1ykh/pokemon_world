@@ -84,6 +84,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'ice-fishing-town-healing',
       'ice-fishing-town-shop',
       'lava-tubes',
+      'maren-gym',
       'market-port',
       'market-port-healing',
       'market-port-shop',

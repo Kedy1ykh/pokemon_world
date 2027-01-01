@@ -1,0 +1,9 @@
+{
+  "id": "harborline-low-water-table",
+  "title": "The Low-Water Table",
+  "prose": "The Harborline Library's tide-ledger was rebound without its low-water page. The old keepers chalked the year's lowest mark at the Harborlight tidepools, and the missing page still carried that table. With the page returned, the ledger reads true again: the harbor's lowest water, the day it turns, and the note the keepers left beneath it — that the tide keeps its promises better than the town does.",
+  "site": {
+    "zoneId": "harborline",
+    "subAreaId": "academy-library"
+  }
+}

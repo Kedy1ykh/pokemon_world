@@ -1,0 +1,98 @@
+{
+  "id": "side.harborline-vow-post",
+  "kind": "side",
+  "shape": "request",
+  "zoneId": "harborline",
+  "title": "The Vow-Post's Ribbons",
+  "journal": {
+    "lead": "Tilda says the Loyalty Festival's vow-post has been stripped of its tide-ribbons. Three ribbon-tags blew loose across the market, the harbor and the Academy road before the festival opens."
+  },
+  "leads": [
+    {
+      "id": "tilda-vow-post",
+      "kind": "social",
+      "source": { "interactionId": "tilda-talk" }
+    }
+  ],
+  "beats": [
+    {
+      "id": "gather-ribbons",
+      "title": "Gather the loose tide-ribbons",
+      "goal": "Find the three tide-ribbons that blew loose from the vow-post across Harborline.",
+      "objectives": [
+        {
+          "id": "gather-ribbons",
+          "text": "Recover the three loose tide-ribbons",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.harborline.vow-ribbon.1",
+                "world.harborline.vow-ribbon.2",
+                "world.harborline.vow-ribbon.3"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.harborline.vow-ribbon.1",
+              "world.harborline.vow-ribbon.2",
+              "world.harborline.vow-ribbon.3"
+            ],
+            "target": 3
+          },
+          "assistHint": "The ribbons caught on the market stalls, the Academy road and the harbor tide line."
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.harborline-vow-post.ribbons-found" }
+      ]
+    },
+    {
+      "id": "return-ribbons",
+      "title": "Bring the ribbons to Tilda",
+      "goal": "Carry the three recovered tide-ribbons back to Tilda at the vow-post.",
+      "objectives": [
+        {
+          "id": "return-ribbons",
+          "text": "Bring the tide-ribbons to Tilda",
+          "doneWhen": {
+            "all": [
+              { "flag": "side.harborline-vow-post.ribbons-found" },
+              { "flag": "world.harborline.vow-ribbons-returned" }
+            ]
+          },
+          "assistHint": "Tilda waits by the vow-post in Harborline's market."
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.harborline-vow-post.ribbons-returned" }
+      ]
+    },
+    {
+      "id": "rehang-ribbons",
+      "title": "Rehang the vows",
+      "goal": "Tie the three tide-ribbons back onto the vow-post.",
+      "objectives": [
+        {
+          "id": "rehang-ribbons",
+          "text": "Rehang the ribbons on the vow-post",
+          "doneWhen": {
+            "all": [
+              { "flag": "side.harborline-vow-post.ribbons-returned" },
+              { "flag": "world.harborline.vow-post-restored" }
+            ]
+          },
+          "assistHint": "The bare vow-post stands beside Harborline's market square."
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.harborline-vow-post.vow-post-restored" }
+      ]
+    }
+  ],
+  "rewards": [
+    { "grantMoney": 1000 },
+    { "grantItem": { "itemId": "silk-scarf", "quantity": 1 } }
+  ]
+}

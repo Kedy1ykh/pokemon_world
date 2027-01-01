@@ -241,6 +241,13 @@
       "kind": "one-off",
       "overworldSpriteRow": 7,
       "scriptId": "ice-fishing-town-healer-script"
+    },
+    {
+      "id": "maren",
+      "name": "Maren",
+      "kind": "battle",
+      "overworldSpriteRow": 4,
+      "scriptId": "maren-talk-script"
     }
   ]
 }

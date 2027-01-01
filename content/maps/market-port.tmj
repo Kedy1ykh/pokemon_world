@@ -5646,11 +5646,6 @@
               "name": "facing",
               "type": "string",
               "value": "down"
-            },
-            {
-              "name": "interactionId",
-              "type": "string",
-              "value": "tilda-talk"
             }
           ],
           "rotation": 0,
@@ -8735,6 +8730,252 @@
           "width": 16,
           "x": 96,
           "y": 48
+        },
+        {
+          "height": 16,
+          "id": 135,
+          "name": "market-vow-ribbon-1",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Loose tide-ribbon"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "market-vow-ribbon-1"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.harborline.vow-ribbon.1"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 544,
+          "y": 352
+        },
+        {
+          "height": 16,
+          "id": 136,
+          "name": "market-vow-post",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Bare vow-post"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "market-vow-post"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.harborline.vow-post-restored"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 256,
+          "y": 320
+        },
+        {
+          "height": 16,
+          "id": 137,
+          "name": "market-vow-post-dressed",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Dressed vow-post"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "world.harborline.vow-post-restored"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 256,
+          "y": 320
+        },
+        {
+          "height": 64,
+          "id": 138,
+          "name": "market-gym-building",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-buildings"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Maren's Gym"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "archive"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 80,
+          "x": 384,
+          "y": 368
+        },
+        {
+          "height": 16,
+          "id": 139,
+          "name": "market-gym",
+          "properties": [
+            {
+              "name": "siteKind",
+              "type": "string",
+              "value": "gym"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Maren's Gym"
+            }
+          ],
+          "rotation": 0,
+          "type": "site",
+          "visible": true,
+          "width": 16,
+          "x": 400,
+          "y": 432
+        },
+        {
+          "height": 16,
+          "id": 140,
+          "name": "market-port-to-gym",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "harborline"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "maren-gym"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "gym-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Maren's Gym"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 400,
+          "y": 448
+        },
+        {
+          "height": 16,
+          "id": 141,
+          "name": "market-port-gym-door",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "market-port-gym-door"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 400,
+          "y": 464
         }
       ],
       "opacity": 1,
@@ -8745,7 +8986,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 135,
+  "nextobjectid": 142,
   "orientation": "orthogonal",
   "properties": [
     {
@@ -8776,7 +9017,7 @@
     {
       "name": "requiredSites",
       "type": "string",
-      "value": "waypoint,shop,healing-service,poi"
+      "value": "waypoint,shop,healing-service,poi,gym"
     }
   ],
   "renderorder": "right-down",

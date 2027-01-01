@@ -105,6 +105,64 @@
       ],
       "subAreaId": "tansy-gym",
       "zoneId": "glimmerwood"
+    },
+    {
+      "ai": {
+        "plan": {
+          "lookahead": true,
+          "openingMoveId": "water-pulse",
+          "preferredMoveIds": ["water-pulse", "aqua-ring", "wide-guard", "minimize", "fell-stinger", "aqua-jet", "bind", "bite", "rapid-spin", "tackle", "water-gun", "harden", "growl", "pound", "play-nice"]
+        },
+        "tier": "boss"
+      },
+      "badgeId": "harborline-badge",
+      "id": "gym-harborline",
+      "leader": {
+        "castId": "maren",
+        "trainerName": "Maren"
+      },
+      "name": "Maren's Gym",
+      "objectId": "maren",
+      "roster": [
+        {
+          "abilityId": "torrent",
+          "formKey": "drizzile",
+          "heldItemId": "mystic-water",
+          "level": 18,
+          "moves": ["water-pulse", "bind", "growl", "pound"],
+          "natureId": "modest",
+          "speciesId": "drizzile"
+        },
+        {
+          "abilityId": "intimidate",
+          "formKey": "qwilfish",
+          "heldItemId": "black-sludge",
+          "level": 18,
+          "moves": ["water-gun", "minimize", "fell-stinger", "harden"],
+          "natureId": "adamant",
+          "speciesId": "qwilfish"
+        },
+        {
+          "abilityId": "regenerator",
+          "formKey": "alomomola",
+          "heldItemId": "leftovers",
+          "level": 18,
+          "moves": ["wide-guard", "aqua-jet", "aqua-ring", "play-nice"],
+          "natureId": "bold",
+          "speciesId": "alomomola"
+        },
+        {
+          "abilityId": "torrent",
+          "formKey": "wartortle",
+          "heldItemId": "mystic-water",
+          "level": 18,
+          "moves": ["water-pulse", "bite", "rapid-spin", "tackle"],
+          "natureId": "modest",
+          "speciesId": "wartortle"
+        }
+      ],
+      "subAreaId": "maren-gym",
+      "zoneId": "harborline"
     }
   ],
   "schemaVersion": 1

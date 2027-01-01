@@ -1,0 +1,11 @@
+{
+  "id": "tilda-return",
+  "target": { "kind": "npc", "castId": "tilda" },
+  "event": "interact",
+  "condition": {
+    "questStatus": "side.harborline-vow-post",
+    "status": "active",
+    "beatId": "return-ribbons"
+  },
+  "scriptId": "tilda-return-script"
+}
