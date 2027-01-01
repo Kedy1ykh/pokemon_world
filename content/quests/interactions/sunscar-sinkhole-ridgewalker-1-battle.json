@@ -1,0 +1,13 @@
+{
+  "id": "sunscar-sinkhole-ridgewalker-1-battle",
+  "target": {
+    "kind": "object",
+    "objectId": "sunscar-sinkhole-ridgewalker-1",
+    "site": {
+      "zoneId": "sunscar",
+      "subAreaId": "starfall-sinkhole"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.trainer"
+}

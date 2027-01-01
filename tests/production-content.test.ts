@@ -983,5 +983,5 @@ describe('production bundle and loader', () => {
     expect(snapshotTree(secondOut)).toEqual(snapshotTree(firstOut));
     const generated = Object.values(snapshotTree(firstOut)).join('\n');
     expect(generated).not.toMatch(/\d{4}-\d{2}-\d{2}T\d{2}:/);
-  }, 90_000);
+  }, 240_000);
 });

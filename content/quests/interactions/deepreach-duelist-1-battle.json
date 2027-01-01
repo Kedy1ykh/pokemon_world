@@ -1,0 +1,13 @@
+{
+  "id": "deepreach-duelist-1-battle",
+  "target": {
+    "kind": "object",
+    "objectId": "deepreach-duelist-1",
+    "site": {
+      "zoneId": "deepreach",
+      "subAreaId": "sealed-ruin"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.trainer"
+}

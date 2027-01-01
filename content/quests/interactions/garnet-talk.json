@@ -1,0 +1,9 @@
+{
+  "id": "garnet-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "garnet"
+  },
+  "event": "interact",
+  "scriptId": "garnet-talk-script"
+}

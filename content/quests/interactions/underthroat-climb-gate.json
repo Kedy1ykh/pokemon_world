@@ -1,0 +1,18 @@
+{
+  "id": "underthroat-climb-gate",
+  "target": {
+    "kind": "object",
+    "objectId": "underthroat-climb-gate",
+    "site": {
+      "zoneId": "deepreach",
+      "subAreaId": "underthroat"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "not": {
+      "fieldAbility": "climb"
+    }
+  },
+  "scriptId": "underthroat-climb-gate-script"
+}

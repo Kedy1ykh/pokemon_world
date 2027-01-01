@@ -1,0 +1,18 @@
+{
+  "id": "starfall-sinkhole-rim",
+  "target": {
+    "kind": "object",
+    "objectId": "starfall-sinkhole-rim",
+    "site": {
+      "zoneId": "sunscar",
+      "subAreaId": "starfall-sinkhole"
+    }
+  },
+  "event": "enter",
+  "scriptId": "starfall-sinkhole-rim-script",
+  "effects": [
+    {
+      "setFlag": "world.sunscar.starfall-rim-seen"
+    }
+  ]
+}

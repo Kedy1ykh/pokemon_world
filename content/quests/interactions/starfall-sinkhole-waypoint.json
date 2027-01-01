@@ -1,0 +1,18 @@
+{
+  "id": "starfall-sinkhole-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "starfall-sinkhole-waypoint",
+    "site": {
+      "zoneId": "sunscar",
+      "subAreaId": "starfall-sinkhole"
+    }
+  },
+  "event": "enter",
+  "scriptId": "starfall-sinkhole-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "starfall-sinkhole-waypoint"
+    }
+  ]
+}

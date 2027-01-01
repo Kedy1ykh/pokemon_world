@@ -1,0 +1,13 @@
+{
+  "id": "tideglass-relic-collector-1-battle",
+  "target": {
+    "kind": "object",
+    "objectId": "tideglass-relic-collector-1",
+    "site": {
+      "zoneId": "tideglass",
+      "subAreaId": "island-shrines"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.trainer"
+}

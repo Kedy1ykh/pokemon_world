@@ -1,0 +1,17 @@
+{
+  "id": "crystal-gallery-hour-crystals-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The hour-crystals pulse in a slow, uneven count."
+        },
+        {
+          "kind": "line",
+          "text": "Garnet would want every strike of that count written down."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "deepreach-shrine-pilgrim-1-battle",
+  "target": {
+    "kind": "object",
+    "objectId": "deepreach-shrine-pilgrim-1",
+    "site": {
+      "zoneId": "deepreach",
+      "subAreaId": "sealed-ruin"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.trainer"
+}

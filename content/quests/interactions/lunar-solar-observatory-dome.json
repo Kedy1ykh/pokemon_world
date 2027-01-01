@@ -1,0 +1,18 @@
+{
+  "id": "lunar-solar-observatory-dome",
+  "target": {
+    "kind": "object",
+    "objectId": "lunar-solar-observatory-dome",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "lunar-solar-observatory"
+    }
+  },
+  "event": "enter",
+  "scriptId": "lunar-solar-observatory-dome-script",
+  "effects": [
+    {
+      "setFlag": "world.wayfarer.observatory-sky-read"
+    }
+  ]
+}

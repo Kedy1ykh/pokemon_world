@@ -1,0 +1,13 @@
+{
+  "id": "sunscar-oasis-relic-collector-1-battle",
+  "target": {
+    "kind": "object",
+    "objectId": "sunscar-oasis-relic-collector-1",
+    "site": {
+      "zoneId": "sunscar",
+      "subAreaId": "oasis-town"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.trainer"
+}

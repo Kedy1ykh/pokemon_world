@@ -1,0 +1,18 @@
+{
+  "id": "tideglass-deep-landmark",
+  "target": {
+    "kind": "object",
+    "objectId": "tideglass-deep-landmark",
+    "site": {
+      "zoneId": "tideglass",
+      "subAreaId": "tideglass-deep"
+    }
+  },
+  "event": "enter",
+  "scriptId": "tideglass-deep-landmark-script",
+  "effects": [
+    {
+      "setFlag": "world.tideglass.deep-charted"
+    }
+  ]
+}

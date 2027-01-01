@@ -1,0 +1,14 @@
+{
+  "id": "fishing-hamlet-healer-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "fishing-hamlet-healer",
+          "text": "Rest here whenever you need. The sea air and the salt tea will set you right."
+        }
+      ]
+    }
+  ]
+}

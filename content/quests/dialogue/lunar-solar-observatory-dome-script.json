@@ -1,0 +1,17 @@
+{
+  "id": "lunar-solar-observatory-dome-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The observatory dome turns on a silent ring."
+        },
+        {
+          "kind": "line",
+          "text": "Through the slit, the terrace lines up with both sun and moon."
+        }
+      ]
+    }
+  ]
+}

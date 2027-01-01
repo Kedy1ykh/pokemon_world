@@ -1,0 +1,17 @@
+{
+  "id": "sun-tombs-route-stone-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Sun-Tombs' waystone is scored with sun-marks."
+        },
+        {
+          "kind": "line",
+          "text": "You copy the marks and mark the tomb in your notes."
+        }
+      ]
+    }
+  ]
+}
