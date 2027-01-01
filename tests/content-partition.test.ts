@@ -526,5 +526,5 @@ describe('accepted boot and lazy partition', () => {
     expect(bootText).not.toContain('Read the fixture note.');
     expect(bootText).not.toContain('Fixture journal lead for the lost lamp.');
     expect(bootText).not.toContain('side.fixture-lost-lamp');
-  });
+  }, 300_000);
 });

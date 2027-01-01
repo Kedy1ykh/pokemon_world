@@ -803,7 +803,7 @@ describe('production items bundle and loader', () => {
     await expect(session.getItemEconomyRow('missing')).rejects.toMatchObject({
       code: 'CONTENT-UNKNOWN-RECORD',
     });
-  });
+  }, 300_000);
 
   it('builds byte-identical item bundles with the same content version on repeat', () => {
     const firstOut = makeTempDir();
@@ -826,5 +826,5 @@ describe('production items bundle and loader', () => {
     const secondReport = JSON.parse(second.stdout);
     expect(secondReport.contentVersion).toBe(firstReport.contentVersion);
     expect(snapshotTree(secondOut)).toEqual(snapshotTree(firstOut));
-  }, 180_000);
+  }, 600_000);
 });

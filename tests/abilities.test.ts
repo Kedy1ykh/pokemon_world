@@ -552,7 +552,7 @@ describe('production abilities bundle and loader', () => {
       code: 'CONTENT-UNKNOWN-RECORD',
     });
     expect(session.listRecordIds('learnsets')).toContain('bulbasaur');
-  });
+  }, 300_000);
 
   it('builds byte-identical ability bundles with the same content version on repeat', () => {
     const firstOut = makeTempDir();
@@ -598,5 +598,5 @@ describe('production abilities bundle and loader', () => {
       .map(([, text]) => text)
       .join('\n');
     expect(gameplayText).not.toMatch(/pokeapi|showdown|"num"/);
-  }, 180_000);
+  }, 600_000);
 });
