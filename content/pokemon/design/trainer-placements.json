@@ -513,6 +513,70 @@
       "objectId": "tideglass-campsite-keeper-1",
       "trainerClassId": "campsite-keeper",
       "tier": "T3"
+    },
+    {
+      "id": "sunscar-oasis-campsite-keeper-1",
+      "zoneId": "sunscar",
+      "subAreaId": "oasis-town",
+      "objectId": "sunscar-oasis-campsite-keeper-1",
+      "trainerClassId": "campsite-keeper",
+      "tier": "T2"
+    },
+    {
+      "id": "sunscar-oasis-relic-collector-1",
+      "zoneId": "sunscar",
+      "subAreaId": "oasis-town",
+      "objectId": "sunscar-oasis-relic-collector-1",
+      "trainerClassId": "relic-collector",
+      "tier": "T2"
+    },
+    {
+      "id": "sunscar-sinkhole-ridgewalker-1",
+      "zoneId": "sunscar",
+      "subAreaId": "starfall-sinkhole",
+      "objectId": "sunscar-sinkhole-ridgewalker-1",
+      "trainerClassId": "ridgewalker",
+      "tier": "T2"
+    },
+    {
+      "id": "sunscar-sinkhole-field-naturalist-1",
+      "zoneId": "sunscar",
+      "subAreaId": "starfall-sinkhole",
+      "objectId": "sunscar-sinkhole-field-naturalist-1",
+      "trainerClassId": "field-naturalist",
+      "tier": "T2"
+    },
+    {
+      "id": "sunscar-tombs-shrine-pilgrim-1",
+      "zoneId": "sunscar",
+      "subAreaId": "sun-tombs",
+      "objectId": "sunscar-tombs-shrine-pilgrim-1",
+      "trainerClassId": "shrine-pilgrim",
+      "tier": "T2"
+    },
+    {
+      "id": "sunscar-tombs-storyteller-1",
+      "zoneId": "sunscar",
+      "subAreaId": "sun-tombs",
+      "objectId": "sunscar-tombs-storyteller-1",
+      "trainerClassId": "storyteller",
+      "tier": "T2"
+    },
+    {
+      "id": "sunscar-quarry-tinker-1",
+      "zoneId": "sunscar",
+      "subAreaId": "bone-quarry",
+      "objectId": "sunscar-quarry-tinker-1",
+      "trainerClassId": "tinker",
+      "tier": "T2"
+    },
+    {
+      "id": "sunscar-quarry-concord-surveyor-1",
+      "zoneId": "sunscar",
+      "subAreaId": "bone-quarry",
+      "objectId": "sunscar-quarry-concord-surveyor-1",
+      "trainerClassId": "concord-surveyor",
+      "tier": "T2"
     }
   ]
 }

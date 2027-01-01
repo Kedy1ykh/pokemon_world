@@ -1,0 +1,38 @@
+{
+  "id": "tobin-talk-script",
+  "variants": [
+    {
+      "id": "changed",
+      "condition": {
+        "flag": "world.sunscar.fossil-lab-labelled"
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "tobin",
+          "text": "You traced the fossil trays in the lab!"
+        },
+        {
+          "kind": "line",
+          "speakerId": "tobin",
+          "text": "Every print gets a careful capital. The next dig starts from whatever the trays remember."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "tobin",
+          "text": "I label fossil trays in careful capitals."
+        },
+        {
+          "kind": "line",
+          "speakerId": "tobin",
+          "text": "The desert buries its old bones deep, but a good label brings them back to the light."
+        }
+      ]
+    }
+  ]
+}

@@ -383,6 +383,36 @@
       "kind": "one-off",
       "overworldSpriteRow": 7,
       "scriptId": "fishing-hamlet-healer-script"
+    },
+    {
+      "id": "vesper",
+      "name": "Vesper",
+      "kind": "supporting",
+      "supportingRole": "zone-local",
+      "overworldSpriteRow": 3,
+      "scriptId": "vesper-talk-script"
+    },
+    {
+      "id": "tobin",
+      "name": "Tobin",
+      "kind": "supporting",
+      "supportingRole": "site-resident",
+      "overworldSpriteRow": 2,
+      "scriptId": "tobin-talk-script"
+    },
+    {
+      "id": "sunscar-shopkeeper",
+      "name": "Sunscar shopkeeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 6,
+      "scriptId": "sunscar-shopkeeper-script"
+    },
+    {
+      "id": "sunscar-healer",
+      "name": "Sunscar healer",
+      "kind": "one-off",
+      "overworldSpriteRow": 7,
+      "scriptId": "sunscar-healer-script"
     }
   ]
 }
