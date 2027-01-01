@@ -10639,6 +10639,204 @@
           "width": 16,
           "x": 464,
           "y": 64
+        },
+        {
+          "height": 16,
+          "id": 145,
+          "name": "sealed-ruin-to-seam-warp",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "seam"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "warp"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "seam-warp-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Warp"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 784,
+          "y": 192
+        },
+        {
+          "height": 16,
+          "id": 146,
+          "name": "sealed-ruin-from-seam-warp",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "sealed-ruin-from-seam-warp"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "right"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 768,
+          "y": 192
+        },
+        {
+          "height": 16,
+          "id": 147,
+          "name": "sealed-ruin-to-seam-rift",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "seam"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "rift"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "seam-rift-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Rift"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 784,
+          "y": 256
+        },
+        {
+          "height": 16,
+          "id": 148,
+          "name": "sealed-ruin-from-seam-rift",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "sealed-ruin-from-seam-rift"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "right"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 768,
+          "y": 256
+        },
+        {
+          "height": 16,
+          "id": 149,
+          "name": "sealed-ruin-to-seam-inverse",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "seam"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "inverse"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "seam-inverse-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Inverse"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 784,
+          "y": 384
+        },
+        {
+          "height": 16,
+          "id": 150,
+          "name": "sealed-ruin-from-seam-inverse",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "sealed-ruin-from-seam-inverse"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "right"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 768,
+          "y": 384
         }
       ],
       "opacity": 1,
@@ -10649,7 +10847,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 145,
+  "nextobjectid": 151,
   "orientation": "orthogonal",
   "properties": [
     {
