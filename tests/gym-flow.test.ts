@@ -125,6 +125,8 @@ class RecordingAudio implements AudioService {
   dispose(): void {}
 }
 
+// The merged gym suite loads the full production content and every gameplay
+// catalog; the hook can exceed the old three-minute limit on a loaded host.
 beforeAll(async () => {
   content = await loadProductionSaveContent();
   const session = content.session;
@@ -138,7 +140,7 @@ beforeAll(async () => {
       loadGameplayContent(session),
       loadBattleContent(session),
     ]);
-}, 180000);
+}, 480000);
 
 afterAll(cleanupTempDirs);
 
