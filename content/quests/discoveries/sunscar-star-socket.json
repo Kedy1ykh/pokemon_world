@@ -1,0 +1,9 @@
+{
+  "id": "sunscar-star-socket",
+  "title": "The Star-Socket at the Sun-Tombs",
+  "prose": "The Sun-Tombs' inner shrine keeps a socket cut for a piece of fallen star-iron. When the first star-readers raised the Starfall Sinkhole plinth, they seated the iron there and cut the socket in the shrine to face it, so the tomb would always know where the star had fallen. The connection was forgotten when the plinth's iron worked loose. Set right again, the two pieces read each other across the sand — a small star-sign, kept by those who wait for the sky to answer.",
+  "site": {
+    "zoneId": "sunscar",
+    "subAreaId": "sun-tombs"
+  }
+}

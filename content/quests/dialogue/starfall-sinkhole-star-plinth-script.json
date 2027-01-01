@@ -1,0 +1,18 @@
+{
+  "id": "starfall-sinkhole-star-plinth-script",
+  "variants": [
+    {
+      "budgetFor": [{ "questId": "side.star-socket" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The star-plinth's iron has worked loose and turned away from the Sun-Tombs."
+        },
+        {
+          "kind": "line",
+          "text": "You seat it true. Far across the sand, the old socket takes on a steady star-light."
+        }
+      ]
+    }
+  ]
+}
