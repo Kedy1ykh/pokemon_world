@@ -1,0 +1,107 @@
+{
+  "id": "edda-talk-script",
+  "variants": [
+    {
+      "id": "arc-done",
+      "condition": {
+        "all": [
+          { "flag": "world.arc.crown-wards.claim-heard" },
+          { "flag": "world.canopy.tanglefall-trail-read" }
+        ]
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "edda",
+          "text": "You have heard my doubt and walked the Tanglefall trail."
+        },
+        {
+          "kind": "line",
+          "speakerId": "edda",
+          "text": "Then I will keep the shield-watch without shame, and answer the old tale with the truth."
+        }
+      ]
+    },
+    {
+      "id": "arc-late",
+      "condition": {
+        "all": [
+          { "flag": "world.canopy.tanglefall-trail-read" },
+          { "not": { "flag": "world.arc.crown-wards.claim-heard" } }
+        ]
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "edda",
+          "text": "You have walked the Tanglefall trail."
+        },
+        {
+          "kind": "line",
+          "speakerId": "edda",
+          "text": "The old weald holds the memory the tale twisted. Will you hear my doubt?"
+        },
+        {
+          "kind": "prompt",
+          "prompt": "Hear the Shield-heir's doubt?",
+          "options": [
+            {
+              "label": "Listen",
+              "effects": [
+                { "setFlag": "world.arc.crown-wards.claim-heard" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arc-early",
+      "condition": {
+        "all": [
+          { "flag": "world.arc.crown-wards.claim-heard" },
+          { "not": { "flag": "world.canopy.tanglefall-trail-read" } }
+        ]
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "edda",
+          "text": "You have heard how I doubt the old tale."
+        },
+        {
+          "kind": "line",
+          "speakerId": "edda",
+          "text": "The Tanglefall's old weald might show us both what the first wards truly kept."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "edda",
+          "text": "The old tale calls the shield a coward's relic. I have kept its watch anyway."
+        },
+        {
+          "kind": "line",
+          "speakerId": "edda",
+          "text": "I am no longer sure the tale is true."
+        },
+        {
+          "kind": "prompt",
+          "prompt": "Hear the Shield-heir's doubt?",
+          "options": [
+            {
+              "label": "Listen",
+              "effects": [
+                { "setFlag": "world.arc.crown-wards.claim-heard" }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
