@@ -11439,6 +11439,72 @@
           "width": 16,
           "x": 368,
           "y": 416
+        },
+        {
+          "height": 16,
+          "id": 196,
+          "name": "written-stair-to-snowbound-ruins",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "frostveil"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "snowbound-ruins"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "snowbound-ruins-from-written-stair"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Frostveil Snowbound Ruins"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 384,
+          "y": 560
+        },
+        {
+          "height": 16,
+          "id": 197,
+          "name": "written-stair-from-snowbound-ruins",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "written-stair-from-snowbound-ruins"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "up"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 384,
+          "y": 528
         }
       ],
       "opacity": 1,
@@ -11449,7 +11515,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 196,
+  "nextobjectid": 198,
   "orientation": "orthogonal",
   "properties": [
     {

@@ -1,0 +1,13 @@
+{
+  "id": "deepreach-storyteller-1-battle",
+  "target": {
+    "kind": "object",
+    "objectId": "deepreach-storyteller-1",
+    "site": {
+      "zoneId": "deepreach",
+      "subAreaId": "entrance-post"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.trainer"
+}

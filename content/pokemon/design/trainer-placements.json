@@ -449,6 +449,198 @@
       "objectId": "wayfarer-archive-student-1",
       "trainerClassId": "archive-student",
       "tier": "T3"
+    },
+    {
+      "id": "tideglass-angler-1",
+      "zoneId": "tideglass",
+      "subAreaId": "fishing-hamlet",
+      "objectId": "tideglass-angler-1",
+      "trainerClassId": "angler",
+      "tier": "T3"
+    },
+    {
+      "id": "tideglass-storyteller-1",
+      "zoneId": "tideglass",
+      "subAreaId": "fishing-hamlet",
+      "objectId": "tideglass-storyteller-1",
+      "trainerClassId": "storyteller",
+      "tier": "T3"
+    },
+    {
+      "id": "tideglass-field-naturalist-1",
+      "zoneId": "tideglass",
+      "subAreaId": "tideglass-deep",
+      "objectId": "tideglass-field-naturalist-1",
+      "trainerClassId": "field-naturalist",
+      "tier": "T3"
+    },
+    {
+      "id": "tideglass-ridgewalker-1",
+      "zoneId": "tideglass",
+      "subAreaId": "tideglass-deep",
+      "objectId": "tideglass-ridgewalker-1",
+      "trainerClassId": "ridgewalker",
+      "tier": "T3"
+    },
+    {
+      "id": "tideglass-shrine-pilgrim-1",
+      "zoneId": "tideglass",
+      "subAreaId": "island-shrines",
+      "objectId": "tideglass-shrine-pilgrim-1",
+      "trainerClassId": "shrine-pilgrim",
+      "tier": "T3"
+    },
+    {
+      "id": "tideglass-relic-collector-1",
+      "zoneId": "tideglass",
+      "subAreaId": "island-shrines",
+      "objectId": "tideglass-relic-collector-1",
+      "trainerClassId": "relic-collector",
+      "tier": "T3"
+    },
+    {
+      "id": "tideglass-duelist-1",
+      "zoneId": "tideglass",
+      "subAreaId": "storm-wreck",
+      "objectId": "tideglass-duelist-1",
+      "trainerClassId": "duelist",
+      "tier": "T3"
+    },
+    {
+      "id": "tideglass-campsite-keeper-1",
+      "zoneId": "tideglass",
+      "subAreaId": "storm-wreck",
+      "objectId": "tideglass-campsite-keeper-1",
+      "trainerClassId": "campsite-keeper",
+      "tier": "T3"
+    },
+    {
+      "id": "sunscar-oasis-campsite-keeper-1",
+      "zoneId": "sunscar",
+      "subAreaId": "oasis-town",
+      "objectId": "sunscar-oasis-campsite-keeper-1",
+      "trainerClassId": "campsite-keeper",
+      "tier": "T2"
+    },
+    {
+      "id": "sunscar-oasis-relic-collector-1",
+      "zoneId": "sunscar",
+      "subAreaId": "oasis-town",
+      "objectId": "sunscar-oasis-relic-collector-1",
+      "trainerClassId": "relic-collector",
+      "tier": "T2"
+    },
+    {
+      "id": "sunscar-sinkhole-ridgewalker-1",
+      "zoneId": "sunscar",
+      "subAreaId": "starfall-sinkhole",
+      "objectId": "sunscar-sinkhole-ridgewalker-1",
+      "trainerClassId": "ridgewalker",
+      "tier": "T2"
+    },
+    {
+      "id": "sunscar-sinkhole-field-naturalist-1",
+      "zoneId": "sunscar",
+      "subAreaId": "starfall-sinkhole",
+      "objectId": "sunscar-sinkhole-field-naturalist-1",
+      "trainerClassId": "field-naturalist",
+      "tier": "T2"
+    },
+    {
+      "id": "sunscar-tombs-shrine-pilgrim-1",
+      "zoneId": "sunscar",
+      "subAreaId": "sun-tombs",
+      "objectId": "sunscar-tombs-shrine-pilgrim-1",
+      "trainerClassId": "shrine-pilgrim",
+      "tier": "T2"
+    },
+    {
+      "id": "sunscar-tombs-storyteller-1",
+      "zoneId": "sunscar",
+      "subAreaId": "sun-tombs",
+      "objectId": "sunscar-tombs-storyteller-1",
+      "trainerClassId": "storyteller",
+      "tier": "T2"
+    },
+    {
+      "id": "sunscar-quarry-tinker-1",
+      "zoneId": "sunscar",
+      "subAreaId": "bone-quarry",
+      "objectId": "sunscar-quarry-tinker-1",
+      "trainerClassId": "tinker",
+      "tier": "T2"
+    },
+    {
+      "id": "sunscar-quarry-concord-surveyor-1",
+      "zoneId": "sunscar",
+      "subAreaId": "bone-quarry",
+      "objectId": "sunscar-quarry-concord-surveyor-1",
+      "trainerClassId": "concord-surveyor",
+      "tier": "T2"
+    },
+    {
+      "id": "deepreach-ridgewalker-1",
+      "zoneId": "deepreach",
+      "subAreaId": "entrance-post",
+      "objectId": "deepreach-ridgewalker-1",
+      "trainerClassId": "ridgewalker",
+      "tier": "T4"
+    },
+    {
+      "id": "deepreach-storyteller-1",
+      "zoneId": "deepreach",
+      "subAreaId": "entrance-post",
+      "objectId": "deepreach-storyteller-1",
+      "trainerClassId": "storyteller",
+      "tier": "T4"
+    },
+    {
+      "id": "deepreach-tinker-1",
+      "zoneId": "deepreach",
+      "subAreaId": "underthroat",
+      "objectId": "deepreach-tinker-1",
+      "trainerClassId": "tinker",
+      "tier": "T4"
+    },
+    {
+      "id": "deepreach-field-naturalist-1",
+      "zoneId": "deepreach",
+      "subAreaId": "crystal-gallery",
+      "objectId": "deepreach-field-naturalist-1",
+      "trainerClassId": "field-naturalist",
+      "tier": "T4"
+    },
+    {
+      "id": "deepreach-relic-collector-1",
+      "zoneId": "deepreach",
+      "subAreaId": "crystal-gallery",
+      "objectId": "deepreach-relic-collector-1",
+      "trainerClassId": "relic-collector",
+      "tier": "T4"
+    },
+    {
+      "id": "deepreach-angler-1",
+      "zoneId": "deepreach",
+      "subAreaId": "underground-lake",
+      "objectId": "deepreach-angler-1",
+      "trainerClassId": "angler",
+      "tier": "T4"
+    },
+    {
+      "id": "deepreach-duelist-1",
+      "zoneId": "deepreach",
+      "subAreaId": "sealed-ruin",
+      "objectId": "deepreach-duelist-1",
+      "trainerClassId": "duelist",
+      "tier": "T4"
+    },
+    {
+      "id": "deepreach-shrine-pilgrim-1",
+      "zoneId": "deepreach",
+      "subAreaId": "sealed-ruin",
+      "objectId": "deepreach-shrine-pilgrim-1",
+      "trainerClassId": "shrine-pilgrim",
+      "tier": "T4"
     }
   ]
 }

@@ -1,0 +1,9 @@
+{
+  "id": "vesper-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "vesper"
+  },
+  "event": "interact",
+  "scriptId": "vesper-talk-script"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "entrance-post-healing",
+  "target": {
+    "kind": "npc",
+    "castId": "entrance-post-healer"
+  },
+  "event": "interact",
+  "handlerId": "world.heal"
+}

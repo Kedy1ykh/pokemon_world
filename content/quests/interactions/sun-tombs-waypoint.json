@@ -1,0 +1,18 @@
+{
+  "id": "sun-tombs-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "sun-tombs-waypoint",
+    "site": {
+      "zoneId": "sunscar",
+      "subAreaId": "sun-tombs"
+    }
+  },
+  "event": "enter",
+  "scriptId": "sun-tombs-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "sun-tombs-waypoint"
+    }
+  ]
+}

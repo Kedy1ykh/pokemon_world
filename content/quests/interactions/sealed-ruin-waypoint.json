@@ -1,0 +1,18 @@
+{
+  "id": "sealed-ruin-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "sealed-ruin-waypoint",
+    "site": {
+      "zoneId": "deepreach",
+      "subAreaId": "sealed-ruin"
+    }
+  },
+  "event": "enter",
+  "scriptId": "sealed-ruin-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "sealed-ruin-waypoint"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "deepreach-entrance-post-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "deepreach-entrance-post-waypoint",
+    "site": {
+      "zoneId": "deepreach",
+      "subAreaId": "entrance-post"
+    }
+  },
+  "event": "enter",
+  "scriptId": "deepreach-entrance-post-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "deepreach-entrance-post-waypoint"
+    }
+  ]
+}

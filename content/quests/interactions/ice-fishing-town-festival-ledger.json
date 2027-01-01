@@ -1,0 +1,14 @@
+{
+  "id": "ice-fishing-town-festival-ledger",
+  "target": {
+    "kind": "object",
+    "objectId": "ice-fishing-town-festival-ledger",
+    "site": { "zoneId": "frostveil", "subAreaId": "ice-fishing-town" }
+  },
+  "event": "interact",
+  "scriptId": "ice-fishing-town-festival-ledger-script",
+  "effects": [
+    { "discoverQuest": "side.the-first-lantern" },
+    { "setFlag": "world.frostveil.festival-ledger-read" }
+  ]
+}

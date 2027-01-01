@@ -1,0 +1,20 @@
+{
+  "id": "pell-festival-lantern-script",
+  "variants": [
+    {
+      "budgetFor": [{ "questId": "side.the-first-lantern" }],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "pell",
+          "text": "That's it — the first lantern. I thought the lake would keep it."
+        },
+        {
+          "kind": "line",
+          "speakerId": "pell",
+          "text": "Hold it steady while I light the wick. There. Let the festival begin."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "sun-tombs-waypoint-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Sun-Tombs' waypoint settles onto your map.\nOld names pull at the dark."
+        }
+      ]
+    }
+  ]
+}

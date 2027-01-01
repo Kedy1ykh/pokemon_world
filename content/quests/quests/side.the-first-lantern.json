@@ -1,0 +1,56 @@
+{
+  "id": "side.the-first-lantern",
+  "kind": "side",
+  "shape": "mystery",
+  "zoneId": "frostveil",
+  "title": "The First Lantern",
+  "journal": {
+    "lead": "A festival ledger by the town square tells of the first lantern of the ice festival, left out on the frozen lake and never brought home. Pell keeps the lanterns dry, but the first one is still waiting under the ice."
+  },
+  "leads": [
+    {
+      "id": "festival-ledger-note",
+      "kind": "environmental",
+      "source": { "interactionId": "ice-fishing-town-festival-ledger" }
+    }
+  ],
+  "beats": [
+    {
+      "id": "follow-ledger",
+      "title": "Follow the ledger",
+      "goal": "Read the festival ledger and find the first lantern frozen at the edge of the lake.",
+      "objectives": [
+        {
+          "id": "follow-ledger",
+          "text": "Read the ledger and find the first lantern",
+          "doneWhen": {
+            "all": [
+              { "flag": "world.frostveil.festival-ledger-read" },
+              { "flag": "world.frostveil.ice-lantern-found" }
+            ]
+          },
+          "assistHint": "The festival ledger sits by the town square; its lantern waits at the frozen lake."
+        }
+      ],
+      "effects": [{ "setFlag": "side.the-first-lantern.lantern-found" }]
+    },
+    {
+      "id": "light-lantern",
+      "title": "Light the first lantern",
+      "goal": "Bring the ice-locked lantern to Pell and light it for the festival.",
+      "objectives": [
+        {
+          "id": "light-lantern",
+          "text": "Light the first lantern with Pell",
+          "doneWhen": { "flag": "world.frostveil.festival-lantern-lit" },
+          "assistHint": "Pell keeps the festival lanterns dry in Ice-Fishing Town."
+        }
+      ],
+      "effects": [{ "setFlag": "side.the-first-lantern.lantern-lit" }]
+    }
+  ],
+  "rewards": [
+    { "recordDiscovery": "frostveil-first-lantern" },
+    { "grantItem": { "itemId": "never-melt-ice", "quantity": 1 } }
+  ]
+}
