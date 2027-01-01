@@ -1,0 +1,70 @@
+{
+  "id": "side.wayfarer-crooked-star",
+  "kind": "side",
+  "shape": "mystery",
+  "zoneId": "wayfarer",
+  "title": "The Crooked Star",
+  "journal": {
+    "lead": "A crooked star mark cut into the Written Stair's foot matches no line of its script. The Observatory terrace keeps the same sky in stone, and the Tombs may keep the rest of the star's record."
+  },
+  "leads": [
+    {
+      "id": "crooked-star-environmental",
+      "kind": "environmental",
+      "source": { "interactionId": "written-stair-crooked-star" }
+    }
+  ],
+  "beats": [
+    {
+      "id": "read-crooked-star",
+      "title": "Read the crooked star",
+      "goal": "Examine the crooked star mark cut into the foot of the Written Stair.",
+      "objectives": [
+        {
+          "id": "read-crooked-star",
+          "text": "Read the crooked star mark",
+          "doneWhen": { "flag": "world.wayfarer.star-mark-read" },
+          "assistHint": "The crooked star is cut beside the stair's foot."
+        }
+      ],
+      "effects": [{ "setFlag": "side.wayfarer-crooked-star.mark-read" }]
+    },
+    {
+      "id": "compare-terrace",
+      "title": "Compare the terrace chart",
+      "goal": "Compare the crooked star with the star chart on the Observatory terrace.",
+      "objectives": [
+        {
+          "id": "compare-terrace",
+          "text": "Compare the mark at the terrace star chart",
+          "doneWhen": { "flag": "world.wayfarer.terrace-chart-compared" },
+          "assistHint": "The Observatory terrace keeps the sky's star chart in stone."
+        }
+      ],
+      "effects": [{ "setFlag": "side.wayfarer-crooked-star.ring-matched" }]
+    },
+    {
+      "id": "open-star-niche",
+      "title": "Open the star niche",
+      "goal": "Follow the matched star to the star niche in the Tombs and open it.",
+      "objectives": [
+        {
+          "id": "open-star-niche",
+          "text": "Open the star niche in the Tombs",
+          "doneWhen": {
+            "all": [
+              { "flag": "world.wayfarer.terrace-chart-compared" },
+              { "flag": "world.wayfarer.star-niche-opened" }
+            ]
+          },
+          "assistHint": "The star niche is cut beside the Tombs sarcophagi."
+        }
+      ],
+      "effects": [{ "setFlag": "side.wayfarer-crooked-star.niche-opened" }]
+    }
+  ],
+  "rewards": [
+    { "recordDiscovery": "wayfarer-guest-star" },
+    { "grantItem": { "itemId": "twisted-spoon", "quantity": 1 } }
+  ]
+}

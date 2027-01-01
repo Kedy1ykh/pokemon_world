@@ -46,9 +46,9 @@ export function runCli(command: string, extra: string[] = []) {
   return spawnSync(process.execPath, ['--import', 'tsx', cliPath, command, ...extra], {
     cwd: repoRoot,
     encoding: 'utf8',
-    // The merged corpus' failure reports now exceed spawnSync's 1 MB default
-    // (the handler-coverage block is ~1.1 MB with the full M3 content).
-    maxBuffer: 32 * 1024 * 1024,
+    // A validation report on the full corpus can exceed the 1 MiB default
+    // when one content family fails and cascades into thousands of issues.
+    maxBuffer: 64 * 1024 * 1024,
   });
 }
 

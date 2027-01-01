@@ -1,0 +1,11 @@
+{
+  "id": "island-shrines-ebb-offering",
+  "target": {
+    "kind": "object",
+    "objectId": "island-shrines-ebb-offering",
+    "site": { "zoneId": "tideglass", "subAreaId": "island-shrines" }
+  },
+  "event": "interact",
+  "scriptId": "tideglass-ebb-offering-script",
+  "effects": [{ "setFlag": "world.tideglass.offering.island-shrines" }]
+}

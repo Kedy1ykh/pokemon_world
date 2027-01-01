@@ -1,0 +1,11 @@
+{
+  "id": "written-stair-script-rubbing",
+  "target": {
+    "kind": "object",
+    "objectId": "written-stair-script-rubbing",
+    "site": { "zoneId": "wayfarer", "subAreaId": "written-stair" }
+  },
+  "event": "interact",
+  "scriptId": "wayfarer-rubbing-script",
+  "effects": [{ "setFlag": "world.wayfarer.rubbing.stair" }]
+}

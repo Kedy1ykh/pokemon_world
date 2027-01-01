@@ -1,0 +1,14 @@
+{
+  "id": "fishing-hamlet-storm-watch-tally",
+  "target": {
+    "kind": "object",
+    "objectId": "fishing-hamlet-storm-watch-tally",
+    "site": { "zoneId": "tideglass", "subAreaId": "fishing-hamlet" }
+  },
+  "event": "interact",
+  "scriptId": "fishing-hamlet-storm-watch-tally-script",
+  "effects": [
+    { "discoverQuest": "side.storm-watch-lantern" },
+    { "setFlag": "world.tideglass.storm-watch-read" }
+  ]
+}
