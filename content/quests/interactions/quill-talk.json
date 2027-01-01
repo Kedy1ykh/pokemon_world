@@ -5,5 +5,10 @@
     "castId": "quill"
   },
   "event": "interact",
-  "scriptId": "quill-talk-script"
+  "scriptId": "quill-talk-script",
+  "effects": [
+    {
+      "discoverQuest": "side.wayfarer-fair-copy"
+    }
+  ]
 }

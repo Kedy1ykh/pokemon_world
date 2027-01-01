@@ -726,11 +726,14 @@ describe('production items bundle and loader', () => {
       'old-barrow-press-hollow',
       'spireward-warden-bell',
       'sunscar-star-socket',
+      'tideglass-storm-watch-lantern',
+      'wayfarer-guest-star',
     ]);
     expect(Object.keys(family('quests'))).toEqual([
       'mythical.diancie',
       'side.bathhouse-spring',
       'side.counting-posts',
+      'side.ebb-tide-offerings',
       'side.harborline-low-water-ledger',
       'side.harborline-vow-post',
       'side.high-walk',
@@ -747,9 +750,12 @@ describe('production items bundle and loader', () => {
       'side.siding-signal',
       'side.star-roof-chart',
       'side.star-socket',
+      'side.storm-watch-lantern',
       'side.the-first-lantern',
       'side.unclaimed-token',
       'side.warden-bell',
+      'side.wayfarer-crooked-star',
+      'side.wayfarer-fair-copy',
     ]);
     for (const chunkId of Object.values(family('quests'))) {
       expect(bootChunks.has(chunkId), chunkId).toBe(false);

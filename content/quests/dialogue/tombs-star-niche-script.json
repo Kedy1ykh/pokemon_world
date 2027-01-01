@@ -1,0 +1,18 @@
+{
+  "id": "tombs-star-niche-script",
+  "variants": [
+    {
+      "budgetFor": [{ "questId": "side.wayfarer-crooked-star" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The star niche's stone turns in its groove, and a stack of clay tablets lies inside."
+        },
+        {
+          "kind": "line",
+          "text": "The Wayfarers kept a careful count of the sky. This guest star has its own season on the tablets."
+        }
+      ]
+    }
+  ]
+}

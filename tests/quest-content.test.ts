@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 22,
+        quests: 26,
         cast: 71,
-        flags: 365,
-        dialogue: 265,
-        discoveries: 9,
-        interactions: 385,
+        flags: 389,
+        dialogue: 275,
+        discoveries: 11,
+        interactions: 399,
       },
     });
   });
@@ -550,8 +550,6 @@ describe('quest blocking codes', () => {
     );
   });
 
-  // Four validated corpus copies over the merged corpus on a loaded host;
-  // this exceeds the 120s default (2027-01-02).
   it('emits QST-ID for unknown weather, non-variant forms, and non-unique slots', () => {
     const weatherDir = copyQuestCorpus();
     editJson(
@@ -604,6 +602,8 @@ describe('quest blocking codes', () => {
       'QST-ID',
       expect.stringContaining('condition.all[8].uniqueSlot.speciesId'),
     );
+    // This case runs five full corpus validations; the merged wave-2 corpus
+    // can exceed the default 120s budget on a loaded parallel host.
   }, 600_000);
 
   it('emits QST-ID when quest progression counts another quest objective', () => {

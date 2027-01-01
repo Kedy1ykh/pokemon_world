@@ -1,0 +1,11 @@
+{
+  "id": "tideglass-deep-ebb-offering",
+  "target": {
+    "kind": "object",
+    "objectId": "tideglass-deep-ebb-offering",
+    "site": { "zoneId": "tideglass", "subAreaId": "tideglass-deep" }
+  },
+  "event": "interact",
+  "scriptId": "tideglass-ebb-offering-script",
+  "effects": [{ "setFlag": "world.tideglass.offering.tideglass-deep" }]
+}

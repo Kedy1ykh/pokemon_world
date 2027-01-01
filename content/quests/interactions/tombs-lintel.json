@@ -1,0 +1,11 @@
+{
+  "id": "tombs-lintel",
+  "target": {
+    "kind": "object",
+    "objectId": "tombs-lintel",
+    "site": { "zoneId": "wayfarer", "subAreaId": "tombs" }
+  },
+  "event": "interact",
+  "scriptId": "wayfarer-rubbing-script",
+  "effects": [{ "setFlag": "world.wayfarer.rubbing.tombs" }]
+}
