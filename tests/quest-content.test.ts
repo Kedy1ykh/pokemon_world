@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 38,
-        cast: 78,
-        flags: 566,
-        dialogue: 356,
+        quests: 42,
+        cast: 80,
+        flags: 670,
+        dialogue: 405,
         discoveries: 17,
-        interactions: 486,
+        interactions: 535,
       },
     });
   });
@@ -1053,6 +1053,19 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'legendary.virizion.quick-paths',
       'legendary.virizion.gale-run',
       'legendary.virizion.vigil-of-green',
+      'legendary.glastrier.frozen-lake',
+      'legendary.glastrier.ice-root-beds',
+      'legendary.glastrier.iceroot-harvest',
+      'legendary.spectrier.three-night-bells',
+      'legendary.spectrier.shade-root-bed',
+      'legendary.spectrier.midnight-ride',
+      'legendary.calyrex.three-harvest-tokens',
+      'legendary.calyrex.borrowed-vessel',
+      'legendary.calyrex.steed-tellings',
+      'legendary.enamorus.three-thaws',
+      'legendary.enamorus.fourth-offering',
+      'legendary.enamorus.thaw-rite',
+      'legendary.enamorus.reveal-glass',
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 5)) {
       expect(declaration.milestone).toBe('M1');
@@ -1110,6 +1123,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
         'legendary.cobalion',
         'legendary.terrakion',
         'legendary.virizion',
+        'legendary.glastrier',
+        'legendary.spectrier',
+        'legendary.calyrex',
+        'legendary.enamorus',
       ]).toContain(declaration.scope);
     }
 

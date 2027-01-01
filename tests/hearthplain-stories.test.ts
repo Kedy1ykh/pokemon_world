@@ -454,6 +454,8 @@ describe('Hearthplain quest leads and cast dialogue states', () => {
     expect(orrisTalk.effects).toEqual([
       { discoverQuest: 'side.orchard-second-harvest' },
       { discoverQuest: 'side.siding-signal' },
+      { discoverQuest: 'legendary.enamorus' },
+      { setFlag: 'world.enamorus.orchard-warden-heard' },
     ]);
     // Lead discovery and progression read no badges, completions, or other
     // quest states: the two stories stand on their own world facts.

@@ -397,6 +397,10 @@ describe('production dialogue and interaction content', () => {
         status: 'active',
         beatId: 'free-signal-box',
       },
+      'legendary.enamorus': {
+        status: 'active',
+        beatId: 'blank-fourth-line',
+      },
     });
     for (let guard = 0; guard < 4; guard += 1) {
       if (controller.store.getState().dialogue === null) break;
@@ -479,6 +483,10 @@ describe('production dialogue and interaction content', () => {
       'side.siding-signal': {
         status: 'active',
         beatId: 'free-signal-box',
+      },
+      'legendary.enamorus': {
+        status: 'active',
+        beatId: 'blank-fourth-line',
       },
     });
     expect(controller.store.getState().save?.flags).toEqual(
@@ -582,6 +590,10 @@ describe('production dialogue and interaction content', () => {
       'side.siding-signal': {
         status: 'active',
         beatId: 'free-signal-box',
+      },
+      'legendary.enamorus': {
+        status: 'active',
+        beatId: 'blank-fourth-line',
       },
     });
     controller.dispatch({ type: 'dialogue.advance' });
