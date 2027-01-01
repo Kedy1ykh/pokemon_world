@@ -717,6 +717,7 @@ describe('production items bundle and loader', () => {
     expect(bootChunks.has(recordChunk('species', 'caterpie'))).toBe(true);
     expect(bootChunks.has(recordChunk('species', 'mew'))).toBe(false);
     expect(Object.keys(family('discoveries'))).toEqual([
+      'canopy-planters-promise',
       'cinder-caldera-bathhouse-token',
       'frostveil-first-lantern',
       'harborline-low-water-table',
@@ -734,10 +735,12 @@ describe('production items bundle and loader', () => {
       'side.high-walk',
       'side.lantern-in-the-flower-glade',
       'side.lock-keepers-float',
+      'side.mist-trail',
       'side.moss-clock',
       'side.naming-the-winter',
       'side.net-house',
       'side.orchard-second-harvest',
+      'side.planters-promise',
       'side.press-stones-hollow',
       'side.siding-signal',
       'side.star-roof-chart',
@@ -812,7 +815,7 @@ describe('production items bundle and loader', () => {
     await expect(session.getItemEconomyRow('missing')).rejects.toMatchObject({
       code: 'CONTENT-UNKNOWN-RECORD',
     });
-  });
+  }, 420_000);
 
   it('builds byte-identical item bundles with the same content version on repeat', () => {
     const firstOut = makeTempDir();

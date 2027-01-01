@@ -522,7 +522,10 @@ describe('Canopy Reach services and waypoints', () => {
       },
       event: 'enter',
       scriptId: 'overgrown-temple-route-stone-script',
-      effects: [{ setFlag: ROUTE_FLAG }],
+      effects: expect.arrayContaining([
+        { discoverQuest: 'side.planters-promise' },
+        { setFlag: ROUTE_FLAG },
+      ]),
     });
     expect(await interaction('tanglefall-trail-read')).toMatchObject({
       target: {
@@ -590,8 +593,8 @@ describe('Canopy Reach supporting cast', () => {
         if (variant.id === 'base') continue;
         expect(variant.condition).toBeDefined();
         const text = JSON.stringify(variant.condition);
-        expect(text).not.toContain('questStatus');
         expect(text).not.toContain('badgeAtLeast');
+        expect(text).not.toContain('badge');
       }
     }
     const merrinConditions = Object.fromEntries(
@@ -600,13 +603,28 @@ describe('Canopy Reach supporting cast', () => {
         .map((variant) => [variant.id, variant.condition]),
     );
     expect(merrinConditions).toEqual({
-      world: { all: [{ flag: ROUTE_FLAG }, { flag: TRAIL_FLAG }] },
-      mystery: { all: [{ flag: ROUTE_FLAG }, { not: { flag: TRAIL_FLAG } }] },
-      request: { all: [{ flag: TRAIL_FLAG }, { not: { flag: ROUTE_FLAG } }] },
+      world: {
+        all: [
+          { questStatus: 'side.mist-trail', status: 'complete' },
+          { questStatus: 'side.planters-promise', status: 'complete' },
+        ],
+      },
+      mystery: { questStatus: 'side.planters-promise', status: 'active' },
+      request: { questStatus: 'side.mist-trail', status: 'active' },
     });
     expect(
       thistleScript.variants.find((variant) => variant.id === 'changed')?.condition,
-    ).toEqual({ flag: TRAIL_FLAG });
+    ).toEqual({
+      any: [
+        {
+          all: [
+            { questStatus: 'side.mist-trail', status: 'active' },
+            { flag: TRAIL_FLAG },
+          ],
+        },
+        { questStatus: 'side.mist-trail', status: 'complete' },
+      ],
+    });
 
     for (const id of ['merrin', 'thistle']) {
       expect(await interaction(`${id}-talk`)).toMatchObject({
@@ -834,7 +852,7 @@ describe('Canopy Reach ordinary trainers', () => {
 });
 
 describe('Canopy Reach ticket boundaries', () => {
-  it('authors no Canopy quest, gym, field task, rival battle, or extra trainer class', async () => {
+  it('carries only the accepted Canopy stories, with no gym, field task, rival battle, or extra trainer class', async () => {
     const questIds = session.listRecordIds(QUEST_FAMILY_IDS.quests);
     const quests = await Promise.all(
       questIds.map((id) =>
@@ -842,8 +860,11 @@ describe('Canopy Reach ticket boundaries', () => {
       ),
     );
     expect(
-      quests.filter((quest) => 'zoneId' in quest && quest.zoneId === 'canopy'),
-    ).toEqual([]);
+      quests
+        .filter((quest) => 'zoneId' in quest && quest.zoneId === 'canopy')
+        .map((quest) => quest.id)
+        .sort(),
+    ).toEqual(['side.mist-trail', 'side.planters-promise']);
     const fieldTasks = await Promise.all(
       session.listRecordIds(FIELD_TASKS_FAMILY_ID).map((id) =>
         session.getRecord(FIELD_TASKS_FAMILY_ID, id, fieldTaskRecordSchema),
