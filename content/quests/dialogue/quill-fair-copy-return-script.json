@@ -1,0 +1,20 @@
+{
+  "id": "quill-fair-copy-return-script",
+  "variants": [
+    {
+      "budgetFor": [{ "questId": "side.wayfarer-fair-copy" }],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "quill",
+          "text": "Three fresh rubbings, and every line-ending reads clean."
+        },
+        {
+          "kind": "line",
+          "speakerId": "quill",
+          "text": "Hold the frame steady — there. The Stair's sentence is whole on the fair copy."
+        }
+      ]
+    }
+  ]
+}

@@ -9652,6 +9652,72 @@
           "width": 16,
           "x": 80,
           "y": 48
+        },
+        {
+          "height": 16,
+          "id": 134,
+          "name": "south-foot-to-written-stair",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "wayfarer"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "written-stair"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "written-stair-from-south-foot"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Wayfarer Ruins Written Stair"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 0,
+          "y": 480
+        },
+        {
+          "height": 16,
+          "id": 135,
+          "name": "south-foot-from-written-stair",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "south-foot-from-written-stair"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "right"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 16,
+          "y": 480
         }
       ],
       "opacity": 1,
@@ -9662,7 +9728,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 134,
+  "nextobjectid": 136,
   "orientation": "orthogonal",
   "properties": [
     {

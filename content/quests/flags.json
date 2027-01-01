@@ -847,6 +847,61 @@
       "initial": false
     },
     {
+      "id": "world.frostveil.cold-sign.frozen-lake",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.frostveil.cold-sign.hot-springs",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.frostveil.cold-sign.docks",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.frostveil.winter-named",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.frostveil.festival-ledger-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.frostveil.ice-lantern-found",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.frostveil.festival-lantern-lit",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "side.naming-the-winter.signs-read",
+      "owner": "side.naming-the-winter",
+      "initial": false
+    },
+    {
+      "id": "side.naming-the-winter.winter-named",
+      "owner": "side.naming-the-winter",
+      "initial": false
+    },
+    {
+      "id": "side.the-first-lantern.lantern-found",
+      "owner": "side.the-first-lantern",
+      "initial": false
+    },
+    {
+      "id": "side.the-first-lantern.lantern-lit",
+      "owner": "side.the-first-lantern",
+      "initial": false
+    },
+    {
       "id": "world.trainer.frostveil-angler-1.defeated",
       "owner": "world",
       "initial": false
@@ -1435,111 +1490,6 @@
       "refreshOnRest": true
     },
     {
-      "id": "world.sunscar.star-glass.1",
-      "owner": "world",
-      "initial": false
-    },
-    {
-      "id": "world.sunscar.star-glass.2",
-      "owner": "world",
-      "initial": false
-    },
-    {
-      "id": "world.sunscar.star-glass.3",
-      "owner": "world",
-      "initial": false
-    },
-    {
-      "id": "world.sunscar.star-chart-refitted",
-      "owner": "world",
-      "initial": false
-    },
-    {
-      "id": "world.sunscar.star-socket-examined",
-      "owner": "world",
-      "initial": false
-    },
-    {
-      "id": "world.sunscar.star-plinth-set",
-      "owner": "world",
-      "initial": false
-    },
-    {
-      "id": "side.star-roof-chart.shards-recovered",
-      "owner": "side.star-roof-chart",
-      "initial": false
-    },
-    {
-      "id": "side.star-roof-chart.chart-refitted",
-      "owner": "side.star-roof-chart",
-      "initial": false
-    },
-    {
-      "id": "side.star-socket.clue-found",
-      "owner": "side.star-socket",
-      "initial": false
-    },
-    {
-      "id": "side.star-socket.star-iron-set",
-      "owner": "side.star-socket",
-      "initial": false
-    },
-    {
-      "id": "world.frostveil.cold-sign.frozen-lake",
-      "owner": "world",
-      "initial": false
-    },
-    {
-      "id": "world.frostveil.cold-sign.hot-springs",
-      "owner": "world",
-      "initial": false
-    },
-    {
-      "id": "world.frostveil.cold-sign.docks",
-      "owner": "world",
-      "initial": false
-    },
-    {
-      "id": "world.frostveil.winter-named",
-      "owner": "world",
-      "initial": false
-    },
-    {
-      "id": "world.frostveil.festival-ledger-read",
-      "owner": "world",
-      "initial": false
-    },
-    {
-      "id": "world.frostveil.ice-lantern-found",
-      "owner": "world",
-      "initial": false
-    },
-    {
-      "id": "world.frostveil.festival-lantern-lit",
-      "owner": "world",
-      "initial": false
-    },
-    {
-      "id": "side.naming-the-winter.signs-read",
-      "owner": "side.naming-the-winter",
-      "initial": false
-    },
-    {
-      "id": "side.naming-the-winter.winter-named",
-      "owner": "side.naming-the-winter",
-      "initial": false
-    },
-    {
-      "id": "side.the-first-lantern.lantern-found",
-      "owner": "side.the-first-lantern",
-      "initial": false
-    },
-    {
-      "id": "side.the-first-lantern.lantern-lit",
-      "owner": "side.the-first-lantern",
-      "initial": false
-    },
-    {
       "id": "world.deepreach.underthroat-climbed",
       "owner": "world",
       "initial": false
@@ -1861,6 +1811,116 @@
       "initial": false
     },
     {
+      "id": "world.wayfarer.rubbing.stair",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.wayfarer.rubbing.tombs",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.wayfarer.rubbing.observatory",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.wayfarer.fair-copy-fitted",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.wayfarer.star-mark-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.wayfarer.terrace-chart-compared",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.wayfarer.star-niche-opened",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "side.wayfarer-fair-copy.rubbings-taken",
+      "owner": "side.wayfarer-fair-copy",
+      "initial": false
+    },
+    {
+      "id": "side.wayfarer-fair-copy.fair-copy-restored",
+      "owner": "side.wayfarer-fair-copy",
+      "initial": false
+    },
+    {
+      "id": "side.wayfarer-crooked-star.mark-read",
+      "owner": "side.wayfarer-crooked-star",
+      "initial": false
+    },
+    {
+      "id": "side.wayfarer-crooked-star.ring-matched",
+      "owner": "side.wayfarer-crooked-star",
+      "initial": false
+    },
+    {
+      "id": "side.wayfarer-crooked-star.niche-opened",
+      "owner": "side.wayfarer-crooked-star",
+      "initial": false
+    },
+    {
+      "id": "world.sunscar.star-glass.1",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.sunscar.star-glass.2",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.sunscar.star-glass.3",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.sunscar.star-chart-refitted",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.sunscar.star-socket-examined",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.sunscar.star-plinth-set",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "side.star-roof-chart.shards-recovered",
+      "owner": "side.star-roof-chart",
+      "initial": false
+    },
+    {
+      "id": "side.star-roof-chart.chart-refitted",
+      "owner": "side.star-roof-chart",
+      "initial": false
+    },
+    {
+      "id": "side.star-socket.clue-found",
+      "owner": "side.star-socket",
+      "initial": false
+    },
+    {
+      "id": "side.star-socket.star-iron-set",
+      "owner": "side.star-socket",
+      "initial": false
+    },
+    {
       "id": "world.arc.maskwright.claim-heard",
       "owner": "world",
       "initial": false
@@ -1868,6 +1928,66 @@
     {
       "id": "world.arc.crown-wards.claim-heard",
       "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.tideglass.offering.island-shrines",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.tideglass.offering.storm-wreck",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.tideglass.offering.tideglass-deep",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.tideglass.offerings-restored",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "side.ebb-tide-offerings.offerings-gathered",
+      "owner": "side.ebb-tide-offerings",
+      "initial": false
+    },
+    {
+      "id": "side.ebb-tide-offerings.offerings-restored",
+      "owner": "side.ebb-tide-offerings",
+      "initial": false
+    },
+    {
+      "id": "world.tideglass.storm-watch-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.tideglass.storm-lantern-found",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.tideglass.storm-lantern-lit",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "side.storm-watch-lantern.tally-read",
+      "owner": "side.storm-watch-lantern",
+      "initial": false
+    },
+    {
+      "id": "side.storm-watch-lantern.lantern-found",
+      "owner": "side.storm-watch-lantern",
+      "initial": false
+    },
+    {
+      "id": "side.storm-watch-lantern.lantern-lit",
+      "owner": "side.storm-watch-lantern",
       "initial": false
     },
     {

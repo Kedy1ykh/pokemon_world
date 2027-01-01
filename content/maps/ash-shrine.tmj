@@ -6134,6 +6134,72 @@
           "width": 16,
           "x": 336,
           "y": 208
+        },
+        {
+          "height": 16,
+          "id": 55,
+          "name": "ash-shrine-to-tombs",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "wayfarer"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "tombs"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "tombs-from-ash-shrine"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Wayfarer Ruins Tombs"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 672,
+          "y": 432
+        },
+        {
+          "height": 16,
+          "id": 56,
+          "name": "ash-shrine-from-tombs",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "ash-shrine-from-tombs"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 656,
+          "y": 432
         }
       ],
       "opacity": 1,
@@ -6144,7 +6210,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 55,
+  "nextobjectid": 57,
   "orientation": "orthogonal",
   "properties": [
     {

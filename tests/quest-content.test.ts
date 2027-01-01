@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 22,
+        quests: 26,
         cast: 72,
-        flags: 365,
-        dialogue: 265,
-        discoveries: 9,
-        interactions: 385,
+        flags: 389,
+        dialogue: 275,
+        discoveries: 11,
+        interactions: 399,
       },
     });
   });
@@ -602,6 +602,8 @@ describe('quest blocking codes', () => {
       'QST-ID',
       expect.stringContaining('condition.all[8].uniqueSlot.speciesId'),
     );
+    // This case runs five full corpus validations; the merged wave-2 corpus
+    // can exceed the default 120s budget on a loaded parallel host.
   }, 600_000);
 
   it('emits QST-ID when quest progression counts another quest objective', () => {

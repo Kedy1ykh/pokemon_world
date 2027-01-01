@@ -2,81 +2,73 @@
   "id": "quill-talk-script",
   "variants": [
     {
-      "id": "world",
+      "id": "request",
       "condition": {
-        "all": [
-          {
-            "flag": "world.wayfarer.written-stair-script-read"
-          },
-          {
-            "flag": "world.wayfarer.observatory-sky-read"
-          }
-        ]
+        "questStatus": "side.wayfarer-fair-copy",
+        "status": "active"
       },
+      "budgetFor": [{ "questId": "side.wayfarer-fair-copy" }],
       "statements": [
         {
           "kind": "line",
           "speakerId": "quill",
-          "text": "You climbed the Stair and read the sky from the observatory."
+          "text": "Three line-endings on the Stair's fair copy have worn past reading. I need fresh rubbings before I can fit them."
         },
         {
           "kind": "line",
           "speakerId": "quill",
-          "text": "Then you have seen how the Wayfarers wrote both stone and stars. Carry the grammar gently."
+          "text": "Take them from the Stair's carvings, the lintel over the Tombs, and the ring at the Observatory."
         }
       ]
     },
     {
       "id": "mystery",
       "condition": {
-        "all": [
-          {
-            "flag": "world.wayfarer.written-stair-script-read"
-          },
-          {
-            "not": {
-              "flag": "world.wayfarer.observatory-sky-read"
-            }
-          }
-        ]
+        "questStatus": "side.wayfarer-crooked-star",
+        "status": "active"
       },
+      "budgetFor": [{ "questId": "side.wayfarer-crooked-star" }],
       "statements": [
         {
           "kind": "line",
           "speakerId": "quill",
-          "text": "You read the Written Stair’s script."
+          "text": "A crooked star at the Stair's foot? The terrace keeps the same sky in stone."
         },
         {
           "kind": "line",
           "speakerId": "quill",
-          "text": "The grammar runs a little crooked near the summit. Osric will want to hear how it ends."
+          "text": "Compare the two, and the Tombs will know where the third mark belongs."
         }
       ]
     },
     {
-      "id": "request",
+      "id": "world",
       "condition": {
-        "all": [
+        "any": [
           {
-            "flag": "world.wayfarer.observatory-sky-read"
+            "questStatus": "side.wayfarer-fair-copy",
+            "status": "complete"
           },
           {
-            "not": {
-              "flag": "world.wayfarer.written-stair-script-read"
-            }
+            "questStatus": "side.wayfarer-crooked-star",
+            "status": "complete"
           }
         ]
       },
+      "budgetFor": [
+        { "questId": "side.wayfarer-fair-copy" },
+        { "questId": "side.wayfarer-crooked-star" }
+      ],
       "statements": [
         {
           "kind": "line",
           "speakerId": "quill",
-          "text": "You stood on the observatory terrace and read the sky."
+          "text": "The fair copy is whole, and the guest star has its niche again."
         },
         {
           "kind": "line",
           "speakerId": "quill",
-          "text": "The Lunar/Solar alignment is older than the dig camp. The Stair explains some of what it measures."
+          "text": "The Wayfarers wrote both stone and stars. You read them both without guessing."
         }
       ]
     },
@@ -91,7 +83,7 @@
         {
           "kind": "line",
           "speakerId": "quill",
-          "text": "The Written Stair is the finest sentence the Wayfarers ever cut. Mind its punctuation."
+          "text": "The Written Stair is the finest sentence the Wayfarers ever cut. I'm only sorry three of its line-endings have worn away."
         }
       ]
     }

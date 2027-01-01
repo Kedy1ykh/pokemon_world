@@ -46,11 +46,9 @@ export function runCli(command: string, extra: string[] = []) {
   return spawnSync(process.execPath, ['--import', 'tsx', cliPath, command, ...extra], {
     cwd: repoRoot,
     encoding: 'utf8',
-    // The merged M3 corpus can produce a multi-megabyte validation report for
-    // a deliberately broken content copy (for example, one cascade from a
-    // duplicated item identity). The 1 MiB default would kill the child with
-    // ENOBUFS and hide the report under test.
-    maxBuffer: 16 * 1024 * 1024,
+    // A validation report on the full corpus can exceed the 1 MiB default
+    // when one content family fails and cascades into thousands of issues.
+    maxBuffer: 64 * 1024 * 1024,
   });
 }
 
