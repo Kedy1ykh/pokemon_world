@@ -1,0 +1,16 @@
+{
+  "id": "glasshouse-exhibit-lapras-revisit",
+  "target": {
+    "kind": "object",
+    "objectId": "glasshouse-exhibit-lapras",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "glasshouse"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "flag": "world.harborline.glasshouse-exhibit-lapras-viewed"
+  },
+  "scriptId": "glasshouse-exhibit-lapras-revisit-script"
+}

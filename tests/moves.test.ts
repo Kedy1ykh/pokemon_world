@@ -438,14 +438,18 @@ describe('production moves bundle and loader', () => {
     expect(bootChunks.has(recordChunk('species', 'mew'))).toBe(false);
     expect(Object.keys(family('discoveries'))).toEqual([
       'frostveil-first-lantern',
+      'harborline-low-water-table',
       'lamplighter-lantern',
       'mirewood-drowned-logbook',
       'old-barrow-press-hollow',
       'skyreach-answering-shell',
+      'sunscar-star-socket',
     ]);
     expect(Object.keys(family('quests'))).toEqual([
       'mythical.diancie',
       'side.counting-posts',
+      'side.harborline-low-water-ledger',
+      'side.harborline-vow-post',
       'side.high-walk',
       'side.lantern-in-the-flower-glade',
       'side.lock-keepers-float',
@@ -455,6 +459,8 @@ describe('production moves bundle and loader', () => {
       'side.orchard-second-harvest',
       'side.press-stones-hollow',
       'side.siding-signal',
+      'side.star-roof-chart',
+      'side.star-socket',
       'side.the-answering-shell',
       'side.the-first-lantern',
       'side.the-standing-stars',

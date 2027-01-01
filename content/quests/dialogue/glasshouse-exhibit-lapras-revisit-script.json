@@ -1,0 +1,17 @@
+{
+  "id": "glasshouse-exhibit-lapras-revisit-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Lapras exhibit is just as you left it."
+        },
+        {
+          "kind": "line",
+          "text": "The Lapras drifts a slow circle and sings one low note."
+        }
+      ]
+    }
+  ]
+}

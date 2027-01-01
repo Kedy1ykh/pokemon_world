@@ -97,20 +97,6 @@
       "scriptId": "tansy-talk-script"
     },
     {
-      "id": "niv",
-      "name": "Niv",
-      "kind": "battle",
-      "overworldSpriteRow": 4,
-      "scriptId": "niv-talk-script"
-    },
-    {
-      "id": "ciel",
-      "name": "Ciel",
-      "kind": "battle",
-      "overworldSpriteRow": 4,
-      "scriptId": "ciel-talk-script"
-    },
-    {
       "id": "hollowheart-shopkeeper",
       "name": "Hollowheart shopkeeper",
       "kind": "one-off",
@@ -429,6 +415,20 @@
       "scriptId": "sunscar-healer-script"
     },
     {
+      "id": "bram",
+      "name": "Bram",
+      "kind": "battle",
+      "overworldSpriteRow": 4,
+      "scriptId": "bram-talk-script"
+    },
+    {
+      "id": "niv",
+      "name": "Niv",
+      "kind": "battle",
+      "overworldSpriteRow": 4,
+      "scriptId": "niv-talk-script"
+    },
+    {
       "id": "emrys",
       "name": "Emrys",
       "kind": "supporting",
@@ -487,6 +487,20 @@
       "kind": "one-off",
       "overworldSpriteRow": 7,
       "scriptId": "cloudspire-observatory-healer-script"
+    },
+    {
+      "id": "ciel",
+      "name": "Ciel",
+      "kind": "battle",
+      "overworldSpriteRow": 4,
+      "scriptId": "ciel-talk-script"
+    },
+    {
+      "id": "maren",
+      "name": "Maren",
+      "kind": "battle",
+      "overworldSpriteRow": 4,
+      "scriptId": "maren-talk-script"
     }
   ]
 }

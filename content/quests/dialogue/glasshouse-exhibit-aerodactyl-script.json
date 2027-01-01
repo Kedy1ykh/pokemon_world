@@ -1,0 +1,17 @@
+{
+  "id": "glasshouse-exhibit-aerodactyl-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The canyon bed is all dry stone and broken ledges."
+        },
+        {
+          "kind": "line",
+          "text": "An Aerodactyl, Lv. 53, perches above the walkway and does not blink."
+        }
+      ]
+    }
+  ]
+}

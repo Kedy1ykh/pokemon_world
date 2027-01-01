@@ -1,0 +1,11 @@
+{
+  "id": "harborlight-vow-ribbon-3",
+  "target": {
+    "kind": "object",
+    "objectId": "harborlight-vow-ribbon-3",
+    "site": { "zoneId": "harborline", "subAreaId": "harborlight" }
+  },
+  "event": "interact",
+  "scriptId": "market-vow-ribbon-script",
+  "effects": [{ "setFlag": "world.harborline.vow-ribbon.3" }]
+}

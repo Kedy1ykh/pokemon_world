@@ -6633,6 +6633,87 @@
         },
         {
           "height": 16,
+          "id": 80,
+          "name": "sun-tombs-star-socket",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Empty star-socket"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "sun-tombs-star-socket"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "side.star-socket.star-iron-set"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 176,
+          "y": 176
+        },
+        {
+          "height": 16,
+          "id": 81,
+          "name": "sun-tombs-star-socket-lit",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Star-lit socket"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "side.star-socket.star-iron-set"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 176,
+          "y": 176
+        },
+        {
+          "height": 16,
           "id": 30,
           "name": "sun-tombs-wild-004",
           "properties": [
@@ -8290,7 +8371,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 80,
+  "nextobjectid": 82,
   "orientation": "orthogonal",
   "properties": [
     {

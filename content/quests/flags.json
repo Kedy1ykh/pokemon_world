@@ -762,61 +762,6 @@
       "initial": false
     },
     {
-      "id": "world.frostveil.cold-sign.frozen-lake",
-      "owner": "world",
-      "initial": false
-    },
-    {
-      "id": "world.frostveil.cold-sign.hot-springs",
-      "owner": "world",
-      "initial": false
-    },
-    {
-      "id": "world.frostveil.cold-sign.docks",
-      "owner": "world",
-      "initial": false
-    },
-    {
-      "id": "world.frostveil.winter-named",
-      "owner": "world",
-      "initial": false
-    },
-    {
-      "id": "world.frostveil.festival-ledger-read",
-      "owner": "world",
-      "initial": false
-    },
-    {
-      "id": "world.frostveil.ice-lantern-found",
-      "owner": "world",
-      "initial": false
-    },
-    {
-      "id": "world.frostveil.festival-lantern-lit",
-      "owner": "world",
-      "initial": false
-    },
-    {
-      "id": "side.naming-the-winter.signs-read",
-      "owner": "side.naming-the-winter",
-      "initial": false
-    },
-    {
-      "id": "side.naming-the-winter.winter-named",
-      "owner": "side.naming-the-winter",
-      "initial": false
-    },
-    {
-      "id": "side.the-first-lantern.lantern-found",
-      "owner": "side.the-first-lantern",
-      "initial": false
-    },
-    {
-      "id": "side.the-first-lantern.lantern-lit",
-      "owner": "side.the-first-lantern",
-      "initial": false
-    },
-    {
       "id": "world.trainer.frostveil-angler-1.defeated",
       "owner": "world",
       "initial": false
@@ -1405,6 +1350,111 @@
       "refreshOnRest": true
     },
     {
+      "id": "world.sunscar.star-glass.1",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.sunscar.star-glass.2",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.sunscar.star-glass.3",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.sunscar.star-chart-refitted",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.sunscar.star-socket-examined",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.sunscar.star-plinth-set",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "side.star-roof-chart.shards-recovered",
+      "owner": "side.star-roof-chart",
+      "initial": false
+    },
+    {
+      "id": "side.star-roof-chart.chart-refitted",
+      "owner": "side.star-roof-chart",
+      "initial": false
+    },
+    {
+      "id": "side.star-socket.clue-found",
+      "owner": "side.star-socket",
+      "initial": false
+    },
+    {
+      "id": "side.star-socket.star-iron-set",
+      "owner": "side.star-socket",
+      "initial": false
+    },
+    {
+      "id": "world.frostveil.cold-sign.frozen-lake",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.frostveil.cold-sign.hot-springs",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.frostveil.cold-sign.docks",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.frostveil.winter-named",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.frostveil.festival-ledger-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.frostveil.ice-lantern-found",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.frostveil.festival-lantern-lit",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "side.naming-the-winter.signs-read",
+      "owner": "side.naming-the-winter",
+      "initial": false
+    },
+    {
+      "id": "side.naming-the-winter.winter-named",
+      "owner": "side.naming-the-winter",
+      "initial": false
+    },
+    {
+      "id": "side.the-first-lantern.lantern-found",
+      "owner": "side.the-first-lantern",
+      "initial": false
+    },
+    {
+      "id": "side.the-first-lantern.lantern-lit",
+      "owner": "side.the-first-lantern",
+      "initial": false
+    },
+    {
       "id": "world.deepreach.underthroat-climbed",
       "owner": "world",
       "initial": false
@@ -1664,6 +1714,116 @@
       "owner": "world",
       "initial": false,
       "refreshOnRest": true
+    },
+    {
+      "id": "world.harborline.glasshouse-exhibit-rhyhorn-viewed",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.harborline.glasshouse-exhibit-tauros-viewed",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.harborline.glasshouse-exhibit-lapras-viewed",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.harborline.glasshouse-exhibit-dondozo-viewed",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.harborline.glasshouse-exhibit-aerodactyl-viewed",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.harborline.glasshouse-exhibit-klawf-viewed",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.harborline.glasshouse-exhibit-eiscue-viewed",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.harborline.glasshouse-exhibit-cryogonal-viewed",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.harborline.vow-ribbon.1",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.harborline.vow-ribbon.2",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.harborline.vow-ribbon.3",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.harborline.vow-ribbons-returned",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.harborline.vow-post-restored",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "side.harborline-vow-post.ribbons-found",
+      "owner": "side.harborline-vow-post",
+      "initial": false
+    },
+    {
+      "id": "side.harborline-vow-post.ribbons-returned",
+      "owner": "side.harborline-vow-post",
+      "initial": false
+    },
+    {
+      "id": "side.harborline-vow-post.vow-post-restored",
+      "owner": "side.harborline-vow-post",
+      "initial": false
+    },
+    {
+      "id": "world.harborline.tide-ledger-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.harborline.low-water-page-found",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.harborline.tide-table-restored",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "side.harborline-low-water-ledger.page-missing",
+      "owner": "side.harborline-low-water-ledger",
+      "initial": false
+    },
+    {
+      "id": "side.harborline-low-water-ledger.page-found",
+      "owner": "side.harborline-low-water-ledger",
+      "initial": false
+    },
+    {
+      "id": "side.harborline-low-water-ledger.tide-table-restored",
+      "owner": "side.harborline-low-water-ledger",
+      "initial": false
     }
   ]
 }

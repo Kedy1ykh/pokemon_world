@@ -870,11 +870,11 @@ describe('Frostveil ticket boundaries', () => {
     expect(
       Object.values(quests.quests).filter((quest) => quest.kind === 'main'),
     ).toEqual([]);
-    expect((await content.session.listGyms()).map((gym) => gym.id).sort()).toEqual([
-      'gym-frostveil',
-      'gym-glimmerwood',
-      'gym-hearthplain',
-    ]);
+    expect(
+      (await content.session.listGyms())
+        .filter((gym) => gym.zoneId === 'frostveil')
+        .map((gym) => gym.id),
+    ).toEqual(['gym-frostveil']);
     expect(await content.session.listRivalBattles()).toHaveLength(1);
     expect(
       await content.session.listRecordIds('trainer-classes'),

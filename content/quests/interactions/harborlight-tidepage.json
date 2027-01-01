@@ -1,0 +1,11 @@
+{
+  "id": "harborlight-tidepage",
+  "target": {
+    "kind": "object",
+    "objectId": "harborlight-tidepage",
+    "site": { "zoneId": "harborline", "subAreaId": "harborlight" }
+  },
+  "event": "interact",
+  "scriptId": "harborlight-tidepage-script",
+  "effects": [{ "setFlag": "world.harborline.low-water-page-found" }]
+}

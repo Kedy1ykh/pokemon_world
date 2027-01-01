@@ -1,0 +1,11 @@
+{
+  "id": "academy-vow-ribbon-2",
+  "target": {
+    "kind": "object",
+    "objectId": "academy-vow-ribbon-2",
+    "site": { "zoneId": "harborline", "subAreaId": "academy-library" }
+  },
+  "event": "interact",
+  "scriptId": "market-vow-ribbon-script",
+  "effects": [{ "setFlag": "world.harborline.vow-ribbon.2" }]
+}
