@@ -1,0 +1,17 @@
+{
+  "id": "ash-shrine-route-stone-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Ash Shrine's waystone is scored with old names."
+        },
+        {
+          "kind": "line",
+          "text": "You copy the marks and mark the shrine in your notes."
+        }
+      ]
+    }
+  ]
+}

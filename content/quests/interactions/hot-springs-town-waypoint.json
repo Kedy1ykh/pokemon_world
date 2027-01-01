@@ -1,0 +1,18 @@
+{
+  "id": "hot-springs-town-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "hot-springs-town-waypoint",
+    "site": {
+      "zoneId": "cinder-caldera",
+      "subAreaId": "hot-springs-town"
+    }
+  },
+  "event": "enter",
+  "scriptId": "hot-springs-town-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "hot-springs-town-waypoint"
+    }
+  ]
+}

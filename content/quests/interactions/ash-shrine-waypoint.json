@@ -1,0 +1,18 @@
+{
+  "id": "ash-shrine-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "ash-shrine-waypoint",
+    "site": {
+      "zoneId": "cinder-caldera",
+      "subAreaId": "ash-shrine"
+    }
+  },
+  "event": "enter",
+  "scriptId": "ash-shrine-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "ash-shrine-waypoint"
+    }
+  ]
+}

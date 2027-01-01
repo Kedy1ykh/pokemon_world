@@ -556,6 +556,104 @@
       "refreshOnRest": true
     },
     {
+      "id": "world.cinder-caldera.ash-shrine-route-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.cinder-caldera.boiling-crown-lair-reached",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.trainer.cinder-caldera-duelist-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.cinder-caldera-duelist-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.cinder-caldera-storyteller-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.cinder-caldera-storyteller-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.cinder-caldera-ridgewalker-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.cinder-caldera-ridgewalker-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.cinder-caldera-relic-collector-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.cinder-caldera-relic-collector-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.cinder-caldera-tinker-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.cinder-caldera-tinker-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.cinder-caldera-campsite-keeper-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.cinder-caldera-campsite-keeper-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.cinder-caldera-shrine-pilgrim-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.cinder-caldera-shrine-pilgrim-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.cinder-caldera-road-carrier-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.cinder-caldera-road-carrier-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
       "id": "world.sunscar.starfall-rim-seen",
       "owner": "world",
       "initial": false
