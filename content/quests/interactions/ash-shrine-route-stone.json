@@ -1,0 +1,18 @@
+{
+  "id": "ash-shrine-route-stone",
+  "target": {
+    "kind": "object",
+    "objectId": "ash-shrine-route-stone",
+    "site": {
+      "zoneId": "cinder-caldera",
+      "subAreaId": "ash-shrine"
+    }
+  },
+  "event": "enter",
+  "scriptId": "ash-shrine-route-stone-script",
+  "effects": [
+    {
+      "setFlag": "world.cinder-caldera.ash-shrine-route-read"
+    }
+  ]
+}

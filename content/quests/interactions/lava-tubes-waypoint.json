@@ -1,0 +1,18 @@
+{
+  "id": "lava-tubes-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "lava-tubes-waypoint",
+    "site": {
+      "zoneId": "cinder-caldera",
+      "subAreaId": "lava-tubes"
+    }
+  },
+  "event": "enter",
+  "scriptId": "lava-tubes-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "lava-tubes-waypoint"
+    }
+  ]
+}
