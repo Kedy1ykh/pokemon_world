@@ -1,0 +1,38 @@
+{
+  "id": "gorse-talk-script",
+  "variants": [
+    {
+      "id": "changed",
+      "condition": {
+        "flag": "world.cinderworks.steamheart-inspected"
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "gorse",
+          "text": "You’ve stood at the engine tower’s base. Good steel knows when it has been seen."
+        },
+        {
+          "kind": "line",
+          "speakerId": "gorse",
+          "text": "Bring me a stubborn piece of it sometime. I’ll judge how it holds."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "gorse",
+          "text": "Metal tells you what it is when you put it under heat."
+        },
+        {
+          "kind": "line",
+          "speakerId": "gorse",
+          "text": "People are much the same. Stand closer to the forge and I’ll show you."
+        }
+      ]
+    }
+  ]
+}

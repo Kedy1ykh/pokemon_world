@@ -1,0 +1,17 @@
+{
+  "id": "first-marker-route-stone-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The First Marker is scored with old range names."
+        },
+        {
+          "kind": "line",
+          "text": "You copy the marks and note where the climb begins."
+        }
+      ]
+    }
+  ]
+}

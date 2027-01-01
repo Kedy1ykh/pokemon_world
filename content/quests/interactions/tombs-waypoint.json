@@ -1,0 +1,18 @@
+{
+  "id": "tombs-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "tombs-waypoint",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "tombs"
+    }
+  },
+  "event": "enter",
+  "scriptId": "tombs-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "tombs-waypoint"
+    }
+  ]
+}

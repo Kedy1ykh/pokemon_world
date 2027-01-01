@@ -1,0 +1,9 @@
+{
+  "id": "hollis-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "hollis"
+  },
+  "event": "interact",
+  "scriptId": "hollis-talk-script"
+}

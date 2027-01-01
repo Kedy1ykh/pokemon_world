@@ -1,0 +1,99 @@
+{
+  "id": "isla-talk-script",
+  "variants": [
+    {
+      "id": "world",
+      "condition": {
+        "all": [
+          {
+            "flag": "world.tideglass.route-read"
+          },
+          {
+            "flag": "world.tideglass.deep-charted"
+          }
+        ]
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "isla",
+          "text": "You have read the shrine waystone and sounded the Deep."
+        },
+        {
+          "kind": "line",
+          "speakerId": "isla",
+          "text": "The tide keeps both prayers now. Rest here whenever the sea lets you."
+        }
+      ]
+    },
+    {
+      "id": "mystery",
+      "condition": {
+        "all": [
+          {
+            "flag": "world.tideglass.route-read"
+          },
+          {
+            "not": {
+              "flag": "world.tideglass.deep-charted"
+            }
+          }
+        ]
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "isla",
+          "text": "So you read the Island Shrines' waystone."
+        },
+        {
+          "kind": "line",
+          "speakerId": "isla",
+          "text": "The old offerings there still turn with the tide. The deep can wait for its own hour."
+        }
+      ]
+    },
+    {
+      "id": "request",
+      "condition": {
+        "all": [
+          {
+            "flag": "world.tideglass.deep-charted"
+          },
+          {
+            "not": {
+              "flag": "world.tideglass.route-read"
+            }
+          }
+        ]
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "isla",
+          "text": "You have charted the Tideglass Deep."
+        },
+        {
+          "kind": "line",
+          "speakerId": "isla",
+          "text": "The water's mood says the deep has noticed you. Read the shrine waystone when you can."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "isla",
+          "text": "The Island Shrines keep the archipelago's oldest promises."
+        },
+        {
+          "kind": "line",
+          "speakerId": "isla",
+          "text": "If the tide lets you, read the waystone there."
+        }
+      ]
+    }
+  ]
+}

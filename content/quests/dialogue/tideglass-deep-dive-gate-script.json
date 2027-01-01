@@ -1,0 +1,17 @@
+{
+  "id": "tideglass-deep-dive-gate-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The deep water beyond the channel is black and still."
+        },
+        {
+          "kind": "line",
+          "text": "Swim/Dive would let you reach the blue hole rim."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "fishing-hamlet-healing",
+  "target": {
+    "kind": "npc",
+    "castId": "fishing-hamlet-healer"
+  },
+  "event": "interact",
+  "handlerId": "world.heal"
+}

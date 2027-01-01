@@ -1,0 +1,18 @@
+{
+  "id": "steamheart-inspect",
+  "target": {
+    "kind": "object",
+    "objectId": "steamheart-landmark",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "steamheart"
+    }
+  },
+  "event": "enter",
+  "scriptId": "steamheart-inspect-script",
+  "effects": [
+    {
+      "setFlag": "world.cinderworks.steamheart-inspected"
+    }
+  ]
+}

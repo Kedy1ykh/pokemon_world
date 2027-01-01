@@ -1,0 +1,13 @@
+{
+  "id": "lunar-solar-observatory-waypoint-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Lunar/Solar Observatory's waypoint settles onto your map.\nThe terrace holds both noon and midnight."
+        }
+      ]
+    }
+  ]
+}

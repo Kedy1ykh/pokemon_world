@@ -6187,6 +6187,72 @@
           "width": 16,
           "x": 448,
           "y": 224
+        },
+        {
+          "height": 16,
+          "id": 56,
+          "name": "sewers-works-to-cinderworks",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "cinderworks"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "industrial-town"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "industrial-town-from-sewers-works"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Cinderworks works road"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 688,
+          "y": 256
+        },
+        {
+          "height": 16,
+          "id": 57,
+          "name": "sewers-works-from-cinderworks",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "sewers-works-from-cinderworks"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 672,
+          "y": 256
         }
       ],
       "opacity": 1,
@@ -6197,7 +6263,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 56,
+  "nextobjectid": 58,
   "orientation": "orthogonal",
   "properties": [
     {

@@ -1,0 +1,13 @@
+{
+  "id": "tideglass-ridgewalker-1-battle",
+  "target": {
+    "kind": "object",
+    "objectId": "tideglass-ridgewalker-1",
+    "site": {
+      "zoneId": "tideglass",
+      "subAreaId": "tideglass-deep"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.trainer"
+}

@@ -1,0 +1,38 @@
+{
+  "id": "osric-talk-script",
+  "variants": [
+    {
+      "id": "changed",
+      "condition": {
+        "flag": "world.wayfarer.observatory-sky-read"
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "osric",
+          "text": "You have read the alignment from the terrace."
+        },
+        {
+          "kind": "line",
+          "speakerId": "osric",
+          "text": "Then you know the observatory asks the sky to be patient, and the sky mostly agrees."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "osric",
+          "text": "The Testament stanzas keep a rhythm even where the stone is broken."
+        },
+        {
+          "kind": "line",
+          "speakerId": "osric",
+          "text": "I read them aloud at the dig camp. I will not guess at a missing line."
+        }
+      ]
+    }
+  ]
+}

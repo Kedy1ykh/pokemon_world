@@ -1,0 +1,17 @@
+{
+  "id": "market-port-tideglass-gate-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The open sea to the south is a long crossing of grey swells."
+        },
+        {
+          "kind": "line",
+          "text": "Swim/Dive would let you reach the Tideglass fishing hamlet."
+        }
+      ]
+    }
+  ]
+}
