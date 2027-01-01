@@ -1,0 +1,18 @@
+{
+  "id": "meteor-field-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "meteor-field-waypoint",
+    "site": {
+      "zoneId": "skyreach",
+      "subAreaId": "meteor-field"
+    }
+  },
+  "event": "enter",
+  "scriptId": "meteor-field-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "meteor-field-waypoint"
+    }
+  ]
+}

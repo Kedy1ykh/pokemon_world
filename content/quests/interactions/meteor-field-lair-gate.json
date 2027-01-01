@@ -1,0 +1,21 @@
+{
+  "id": "meteor-field-lair-gate",
+  "target": {
+    "kind": "object",
+    "objectId": "meteor-field-lair",
+    "site": {
+      "zoneId": "skyreach",
+      "subAreaId": "meteor-field"
+    }
+  },
+  "event": "enter",
+  "condition": {
+    "fieldAbility": "glide"
+  },
+  "scriptId": "meteor-field-lair-script",
+  "effects": [
+    {
+      "setFlag": "world.skyreach.meteor-field-lair-reached"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "glasshouse-exhibit-dondozo-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The coastal basin runs deep, its surface plated with light."
+        },
+        {
+          "kind": "line",
+          "text": "A Dondozo, Lv. 16, rolls one enormous eye toward you."
+        }
+      ]
+    }
+  ]
+}

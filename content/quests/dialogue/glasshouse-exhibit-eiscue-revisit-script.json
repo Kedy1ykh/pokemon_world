@@ -1,0 +1,17 @@
+{
+  "id": "glasshouse-exhibit-eiscue-revisit-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Eiscue exhibit is just as you left it."
+        },
+        {
+          "kind": "line",
+          "text": "The Eiscue turns its ice face to the cool air."
+        }
+      ]
+    }
+  ]
+}

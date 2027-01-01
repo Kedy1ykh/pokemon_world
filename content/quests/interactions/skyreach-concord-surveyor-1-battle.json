@@ -1,0 +1,13 @@
+{
+  "id": "skyreach-concord-surveyor-1-battle",
+  "target": {
+    "kind": "object",
+    "objectId": "skyreach-concord-surveyor-1",
+    "site": {
+      "zoneId": "skyreach",
+      "subAreaId": "cloudspire-observatory"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.trainer"
+}

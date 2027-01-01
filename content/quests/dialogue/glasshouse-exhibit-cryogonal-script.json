@@ -1,0 +1,17 @@
+{
+  "id": "glasshouse-exhibit-cryogonal-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The polar bed's meltwater pool gives the whole room a blue edge."
+        },
+        {
+          "kind": "line",
+          "text": "A Cryogonal, Lv. 32, turns slowly above the water."
+        }
+      ]
+    }
+  ]
+}

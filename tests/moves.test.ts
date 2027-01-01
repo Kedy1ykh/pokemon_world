@@ -439,6 +439,7 @@ describe('production moves bundle and loader', () => {
     expect(Object.keys(family('discoveries'))).toEqual([
       'cinderworks-second-gauge',
       'frostveil-first-lantern',
+      'harborline-low-water-table',
       'lamplighter-lantern',
       'mirewood-drowned-logbook',
       'old-barrow-press-hollow',
@@ -447,6 +448,8 @@ describe('production moves bundle and loader', () => {
       'mythical.diancie',
       'side.cold-joint',
       'side.counting-posts',
+      'side.harborline-low-water-ledger',
+      'side.harborline-vow-post',
       'side.high-walk',
       'side.lantern-in-the-flower-glade',
       'side.lock-keepers-float',

@@ -50,14 +50,6 @@ describe('M3 content-complete gate', () => {
     expect(report.issues).toContainEqual(
       expect.objectContaining({
         code: 'M3-GAP',
-        location: 'm3.maps.subAreas',
-        expected: 57,
-        actual: 53,
-      }),
-    );
-    expect(report.issues).toContainEqual(
-      expect.objectContaining({
-        code: 'M3-GAP',
         location: 'm3.quests.legendaryMythical',
         expected: 94,
         actual: 1,
@@ -92,7 +84,7 @@ describe('M3 content-complete gate', () => {
         families: {
           'field-tasks': 4,
           'glasshouse-exhibits': 8,
-          gyms: 4,
+          gyms: 5,
           league: 0,
           'rival-battles': 1,
           'trainer-classes': 12,
@@ -101,12 +93,12 @@ describe('M3 content-complete gate', () => {
           'zone-appearances': 833,
           zones: 15,
         },
-        maps: { subAreas: 53, confrontationRooms: 1 },
-        lairs: 39,
+        maps: { subAreas: 57, confrontationRooms: 1 },
+        lairs: 42,
         seamLayers: 0,
-        waypoints: 56,
-        quests: { legendaryMythical: 1, side: 13, main: 0, mainBeats: 0, miniBosses: 3 },
-        cast: { supporting: 25, supportingStates: 76, battle: 4 },
+        waypoints: 60,
+        quests: { legendaryMythical: 1, side: 15, main: 0, mainBeats: 0, miniBosses: 3 },
+        cast: { supporting: 27, supportingStates: 82, battle: 5 },
         trainers: { rosterRows: 288 },
         assets: { forms: 1143, starters: 312 },
       },
@@ -134,9 +126,11 @@ describe('M3 content-complete gate', () => {
       ok: false,
     });
     // The full cry corpus closes the assets.audioSlots category, and the
-    // merged Mirewood and Glimmerwood field and story families (#167-#170)
-    // close the remaining side-quest gaps.
-    expect(report.gaps.length).toBe(24);
+    // The merged wave-1/2 field zones close the maps, lairs, and waypoint
+    // categories, and the merged Harborline, Frostveil, and Cinderworks story
+    // families close their side-quest gaps. Gyms, the remaining side quests,
+    // League, rival, Seam, and the rest of the cast families remain open.
+    expect(report.gaps.length).toBe(20);
   });
 
   it('rejects every pair of gate modes', () => {

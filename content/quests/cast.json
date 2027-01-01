@@ -452,6 +452,43 @@
       "scriptId": "entrance-post-healer-script"
     },
     {
+      "id": "nim",
+      "name": "Nim",
+      "kind": "supporting",
+      "supportingRole": "zone-local",
+      "overworldSpriteRow": 3,
+      "scriptId": "nim-talk-script"
+    },
+    {
+      "id": "mica",
+      "name": "Mica",
+      "kind": "supporting",
+      "supportingRole": "site-resident",
+      "overworldSpriteRow": 1,
+      "scriptId": "mica-talk-script"
+    },
+    {
+      "id": "cloudspire-observatory-shopkeeper",
+      "name": "Cloudspire Observatory shopkeeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 6,
+      "scriptId": "cloudspire-observatory-shopkeeper-script"
+    },
+    {
+      "id": "cloudspire-observatory-healer",
+      "name": "Cloudspire Observatory healer",
+      "kind": "one-off",
+      "overworldSpriteRow": 7,
+      "scriptId": "cloudspire-observatory-healer-script"
+    },
+    {
+      "id": "maren",
+      "name": "Maren",
+      "kind": "battle",
+      "overworldSpriteRow": 4,
+      "scriptId": "maren-talk-script"
+    },
+    {
       "id": "kett",
       "name": "Kett",
       "kind": "battle",

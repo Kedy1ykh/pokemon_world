@@ -1,0 +1,38 @@
+{
+  "id": "mica-talk-script",
+  "variants": [
+    {
+      "id": "changed",
+      "condition": {
+        "flag": "world.skyreach.sky-ruins-route-read"
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "mica",
+          "text": "You found the Sky Ruins stone!"
+        },
+        {
+          "kind": "line",
+          "speakerId": "mica",
+          "text": "The wind-shells sing differently on the far ruins. I can carve that into a charm."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "mica",
+          "text": "Wind-shells cut cleanest when the spires are quiet."
+        },
+        {
+          "kind": "line",
+          "speakerId": "mica",
+          "text": "Mica's charms keep the mountain's echoes where you can carry them."
+        }
+      ]
+    }
+  ]
+}

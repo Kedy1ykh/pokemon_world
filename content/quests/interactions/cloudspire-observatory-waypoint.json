@@ -1,0 +1,18 @@
+{
+  "id": "cloudspire-observatory-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "cloudspire-observatory-waypoint",
+    "site": {
+      "zoneId": "skyreach",
+      "subAreaId": "cloudspire-observatory"
+    }
+  },
+  "event": "enter",
+  "scriptId": "cloudspire-observatory-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "cloudspire-observatory-waypoint"
+    }
+  ]
+}
