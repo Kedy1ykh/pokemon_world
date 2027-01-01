@@ -1,0 +1,14 @@
+{
+  "id": "cloudspire-observatory-healer-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "cloudspire-observatory-healer",
+          "text": "Rest here whenever you need. The high air slows a body down."
+        }
+      ]
+    }
+  ]
+}

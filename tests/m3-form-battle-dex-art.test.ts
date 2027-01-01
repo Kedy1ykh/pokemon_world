@@ -353,7 +353,7 @@ describe('M3 form battle/dex sprite corpus (#161)', () => {
     });
     // The art, form and cry slots are complete; the remaining gaps are the
     // other M3 content families and #163's music/SFX additions.
-    expect(report.gaps).toHaveLength(24);
+    expect(report.gaps).toHaveLength(21);
   });
 });
 

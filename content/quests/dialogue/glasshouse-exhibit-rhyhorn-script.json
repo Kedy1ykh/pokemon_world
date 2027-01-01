@@ -1,0 +1,17 @@
+{
+  "id": "glasshouse-exhibit-rhyhorn-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The savanna bed is warm underfoot, its grass cropped short."
+        },
+        {
+          "kind": "line",
+          "text": "A Rhyhorn, Lv. 22, watches from the sun-warmed rock."
+        }
+      ]
+    }
+  ]
+}

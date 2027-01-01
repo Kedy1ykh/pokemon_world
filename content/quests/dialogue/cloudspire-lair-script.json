@@ -1,0 +1,17 @@
+{
+  "id": "cloudspire-lair-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Cloudspire's mouth opens above the wind-shell ledges."
+        },
+        {
+          "kind": "line",
+          "text": "You can reach the lair now that you can climb the spire."
+        }
+      ]
+    }
+  ]
+}

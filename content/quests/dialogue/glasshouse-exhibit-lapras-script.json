@@ -1,0 +1,17 @@
+{
+  "id": "glasshouse-exhibit-lapras-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A saltwater basin fills the coastal bed, its bridge worn smooth."
+        },
+        {
+          "kind": "line",
+          "text": "A Lapras, Lv. 32, rises quietly beside the bridge."
+        }
+      ]
+    }
+  ]
+}

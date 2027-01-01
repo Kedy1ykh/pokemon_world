@@ -1,0 +1,21 @@
+{
+  "id": "sky-ruins-lair-gate",
+  "target": {
+    "kind": "object",
+    "objectId": "sky-ruins-lair",
+    "site": {
+      "zoneId": "skyreach",
+      "subAreaId": "sky-ruins"
+    }
+  },
+  "event": "enter",
+  "condition": {
+    "fieldAbility": "glide"
+  },
+  "scriptId": "sky-ruins-lair-script",
+  "effects": [
+    {
+      "setFlag": "world.skyreach.sky-ruins-lair-reached"
+    }
+  ]
+}

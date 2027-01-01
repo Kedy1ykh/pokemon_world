@@ -1,0 +1,21 @@
+{
+  "id": "cloudspire-lair-gate",
+  "target": {
+    "kind": "object",
+    "objectId": "cloudspire-lair",
+    "site": {
+      "zoneId": "skyreach",
+      "subAreaId": "cloudspire"
+    }
+  },
+  "event": "enter",
+  "condition": {
+    "fieldAbility": "climb"
+  },
+  "scriptId": "cloudspire-lair-script",
+  "effects": [
+    {
+      "setFlag": "world.skyreach.cloudspire-lair-reached"
+    }
+  ]
+}
