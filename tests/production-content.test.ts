@@ -845,10 +845,12 @@ describe('production bundle and loader', () => {
       'lamplighter-lantern',
       'mirewood-drowned-logbook',
       'old-barrow-press-hollow',
+      'tideglass-storm-watch-lantern',
     ]);
     expect(Object.keys(familyRecords('quests'))).toEqual([
       'mythical.diancie',
       'side.counting-posts',
+      'side.ebb-tide-offerings',
       'side.harborline-low-water-ledger',
       'side.harborline-vow-post',
       'side.high-walk',
@@ -860,6 +862,7 @@ describe('production bundle and loader', () => {
       'side.orchard-second-harvest',
       'side.press-stones-hollow',
       'side.siding-signal',
+      'side.storm-watch-lantern',
       'side.the-first-lantern',
     ]);
     for (const chunkId of Object.values(familyRecords('quests'))) {

@@ -6350,11 +6350,6 @@
               "name": "facing",
               "type": "string",
               "value": "down"
-            },
-            {
-              "name": "interactionId",
-              "type": "string",
-              "value": "heron-talk"
             }
           ],
           "rotation": 0,
@@ -11387,6 +11382,120 @@
           "width": 16,
           "x": 496,
           "y": 320
+        },
+        {
+          "height": 16,
+          "id": 184,
+          "name": "fishing-hamlet-storm-watch-tally",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Storm-watch tally"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "fishing-hamlet-storm-watch-tally"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 480,
+          "y": 528
+        },
+        {
+          "height": 16,
+          "id": 185,
+          "name": "fishing-hamlet-storm-watch-lantern",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Dark storm-watch lantern"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.tideglass.storm-lantern-lit"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 592,
+          "y": 512
+        },
+        {
+          "height": 16,
+          "id": 186,
+          "name": "fishing-hamlet-storm-watch-lantern-lit",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Lit storm-watch lantern"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "world.tideglass.storm-lantern-lit"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 592,
+          "y": 512
         }
       ],
       "opacity": 1,
@@ -11397,7 +11506,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 184,
+  "nextobjectid": 187,
   "orientation": "orthogonal",
   "properties": [
     {

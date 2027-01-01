@@ -1,0 +1,25 @@
+{
+  "id": "heron-storm-watch-lantern-script",
+  "variants": [
+    {
+      "budgetFor": [{ "questId": "side.storm-watch-lantern" }],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "heron",
+          "text": "You found it. The old storm-watch lantern, and not a crack in the glass."
+        },
+        {
+          "kind": "line",
+          "speakerId": "heron",
+          "text": "Heron lights the wick from a storm-match. The flame holds steady against the wind."
+        },
+        {
+          "kind": "line",
+          "speakerId": "heron",
+          "text": "We will hang it over the harbor again. The watch is whole."
+        }
+      ]
+    }
+  ]
+}

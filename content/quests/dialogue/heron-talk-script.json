@@ -4,18 +4,28 @@
     {
       "id": "changed",
       "condition": {
-        "flag": "world.tideglass.storm-wreck-charted"
+        "any": [
+          {
+            "questStatus": "side.storm-watch-lantern",
+            "status": "active"
+          },
+          {
+            "questStatus": "side.storm-watch-lantern",
+            "status": "complete"
+          }
+        ]
       },
+      "budgetFor": [{ "questId": "side.storm-watch-lantern" }],
       "statements": [
         {
           "kind": "line",
           "speakerId": "heron",
-          "text": "You reached the storm-island overlook."
+          "text": "You read the tally at the moorings, then. The squall took the old storm-watch lantern off the pier."
         },
         {
           "kind": "line",
           "speakerId": "heron",
-          "text": "Then you know which clouds mean trouble. I will save you a dry seat by the boats."
+          "text": "Find it at Storm-Wreck and I will relight it. The watch is lighter with two sets of eyes."
         }
       ]
     },

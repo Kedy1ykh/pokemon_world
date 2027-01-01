@@ -10436,6 +10436,49 @@
           "width": 16,
           "x": 368,
           "y": 80
+        },
+        {
+          "height": 16,
+          "id": 130,
+          "name": "tideglass-deep-ebb-offering",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Washed-up salt-offering"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "basket"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "tideglass-deep-ebb-offering"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.tideglass.offering.tideglass-deep"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 304,
+          "y": 128
         }
       ],
       "opacity": 1,
@@ -10446,7 +10489,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 130,
+  "nextobjectid": 131,
   "orientation": "orthogonal",
   "properties": [
     {

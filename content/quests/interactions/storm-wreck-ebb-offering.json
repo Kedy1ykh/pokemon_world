@@ -1,0 +1,11 @@
+{
+  "id": "storm-wreck-ebb-offering",
+  "target": {
+    "kind": "object",
+    "objectId": "storm-wreck-ebb-offering",
+    "site": { "zoneId": "tideglass", "subAreaId": "storm-wreck" }
+  },
+  "event": "interact",
+  "scriptId": "tideglass-ebb-offering-script",
+  "effects": [{ "setFlag": "world.tideglass.offering.storm-wreck" }]
+}

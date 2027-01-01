@@ -1724,6 +1724,66 @@
       "id": "side.harborline-low-water-ledger.tide-table-restored",
       "owner": "side.harborline-low-water-ledger",
       "initial": false
+    },
+    {
+      "id": "world.tideglass.offering.island-shrines",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.tideglass.offering.storm-wreck",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.tideglass.offering.tideglass-deep",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.tideglass.offerings-restored",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "side.ebb-tide-offerings.offerings-gathered",
+      "owner": "side.ebb-tide-offerings",
+      "initial": false
+    },
+    {
+      "id": "side.ebb-tide-offerings.offerings-restored",
+      "owner": "side.ebb-tide-offerings",
+      "initial": false
+    },
+    {
+      "id": "world.tideglass.storm-watch-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.tideglass.storm-lantern-found",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.tideglass.storm-lantern-lit",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "side.storm-watch-lantern.tally-read",
+      "owner": "side.storm-watch-lantern",
+      "initial": false
+    },
+    {
+      "id": "side.storm-watch-lantern.lantern-found",
+      "owner": "side.storm-watch-lantern",
+      "initial": false
+    },
+    {
+      "id": "side.storm-watch-lantern.lantern-lit",
+      "owner": "side.storm-watch-lantern",
+      "initial": false
     }
   ]
 }
