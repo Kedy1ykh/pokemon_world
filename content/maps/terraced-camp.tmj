@@ -13498,6 +13498,153 @@
           "width": 16,
           "x": 576,
           "y": 160
+        },
+        {
+          "height": 16,
+          "id": 227,
+          "name": "terraced-camp-promise-bed",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "First planter bed"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "planter"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.canopy.planters-promise-kept"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "terraced-camp-promise-bed"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 672,
+          "y": 240
+        },
+        {
+          "height": 16,
+          "id": 228,
+          "name": "terraced-camp-promise-sapling",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "First planting"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "tree-small"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "world.canopy.planters-promise-kept"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 672,
+          "y": 240
+        },
+        {
+          "height": 16,
+          "id": 229,
+          "name": "terraced-camp-to-oasis-town",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "sunscar"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "oasis-town"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "oasis-town-from-terraced-camp"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Sunscar trail"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 704,
+          "y": 16
+        },
+        {
+          "height": 16,
+          "id": 230,
+          "name": "terraced-camp-from-oasis-town",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "terraced-camp-from-oasis-town"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 704,
+          "y": 48
         }
       ],
       "opacity": 1,
@@ -13508,7 +13655,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 227,
+  "nextobjectid": 231,
   "orientation": "orthogonal",
   "properties": [
     {

@@ -5,5 +5,10 @@
     "castId": "merrin"
   },
   "event": "interact",
-  "scriptId": "merrin-talk-script"
+  "scriptId": "merrin-talk-script",
+  "effects": [
+    {
+      "discoverQuest": "side.mist-trail"
+    }
+  ]
 }

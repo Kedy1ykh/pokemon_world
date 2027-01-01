@@ -1,0 +1,56 @@
+{
+  "id": "side.planters-promise",
+  "kind": "side",
+  "shape": "mystery",
+  "zoneId": "canopy",
+  "title": "The Planters’ Promise",
+  "journal": {
+    "lead": "The Overgrown Temple's waystone is furred with moss and old carving. Its marks speak of a promise the first planters cut into the temple, and the jungle carvings may hold the rest."
+  },
+  "leads": [
+    {
+      "id": "temple-waystone-environmental",
+      "kind": "environmental",
+      "source": { "interactionId": "overgrown-temple-route-stone" }
+    }
+  ],
+  "beats": [
+    {
+      "id": "read-the-promise",
+      "title": "Read the planters' promise",
+      "goal": "Read the Overgrown Temple waystone and find the promise in the jungle carvings.",
+      "objectives": [
+        {
+          "id": "read-the-promise",
+          "text": "Read the waystone and the jungle carvings",
+          "doneWhen": {
+            "all": [
+              { "flag": "world.canopy.overgrown-temple-route-read" },
+              { "flag": "world.canopy.planters-carving-read" }
+            ]
+          },
+          "assistHint": "The waystone stands beside the temple path; the jungle carvings lie in the temple's outer court."
+        }
+      ],
+      "effects": [{ "setFlag": "side.planters-promise.promise-read" }]
+    },
+    {
+      "id": "keep-the-promise",
+      "title": "Keep the promise",
+      "goal": "Set the first cutting in the terraced orchards' planter bed to keep the planters' promise.",
+      "objectives": [
+        {
+          "id": "keep-the-promise",
+          "text": "Set the cutting in the terraced orchards",
+          "doneWhen": { "flag": "world.canopy.planters-promise-kept" },
+          "assistHint": "The first planter bed sits among the terraced orchards at Terraced Camp."
+        }
+      ],
+      "effects": [{ "setFlag": "side.planters-promise.promise-kept" }]
+    }
+  ],
+  "rewards": [
+    { "recordDiscovery": "canopy-planters-promise" },
+    { "grantItem": { "itemId": "big-root", "quantity": 1 } }
+  ]
+}

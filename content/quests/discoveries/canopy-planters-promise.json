@@ -1,0 +1,9 @@
+{
+  "id": "canopy-planters-promise",
+  "title": "The Planters’ Promise",
+  "prose": "The Overgrown Temple's waystone carries the first planters' promise: whoever takes fruit from the terraces must set a cutting back in the first bed, so the grove outlives the hand that planted it. The last line, cut beneath a mossed-over relief of a sapling, was left unfinished, holding the promise open for every harvest still to come.",
+  "site": {
+    "zoneId": "canopy",
+    "subAreaId": "overgrown-temple"
+  }
+}

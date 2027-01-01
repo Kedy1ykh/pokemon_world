@@ -2,44 +2,32 @@
   "id": "merrin-talk-script",
   "variants": [
     {
-      "id": "world",
+      "id": "request",
       "condition": {
-        "all": [
-          {
-            "flag": "world.canopy.overgrown-temple-route-read"
-          },
-          {
-            "flag": "world.canopy.tanglefall-trail-read"
-          }
-        ]
+        "questStatus": "side.mist-trail",
+        "status": "active"
       },
+      "budgetFor": [{ "questId": "side.mist-trail" }],
       "statements": [
         {
           "kind": "line",
           "speakerId": "merrin",
-          "text": "You read the Overgrown Temple waystone and walked Thistle’s mist trail."
+          "text": "The mist slid Thistle's markers up the Tanglefall again. The upper terraces need that path."
         },
         {
           "kind": "line",
           "speakerId": "merrin",
-          "text": "The terraced orchards owe you a harvest’s worth of thanks."
+          "text": "Read the marker where the trail splits, then set the upper cairn above the falls."
         }
       ]
     },
     {
       "id": "mystery",
       "condition": {
-        "all": [
-          {
-            "flag": "world.canopy.overgrown-temple-route-read"
-          },
-          {
-            "not": {
-              "flag": "world.canopy.tanglefall-trail-read"
-            }
-          }
-        ]
+        "questStatus": "side.planters-promise",
+        "status": "active"
       },
+      "budgetFor": [{ "questId": "side.planters-promise" }],
       "statements": [
         {
           "kind": "line",
@@ -49,34 +37,38 @@
         {
           "kind": "line",
           "speakerId": "merrin",
-          "text": "The old planters cut their promises into that stone. The terraces still keep them."
+          "text": "The old planters cut their promises into that stone. The jungle carvings may hold the rest."
         }
       ]
     },
     {
-      "id": "request",
+      "id": "world",
       "condition": {
         "all": [
           {
-            "flag": "world.canopy.tanglefall-trail-read"
+            "questStatus": "side.mist-trail",
+            "status": "complete"
           },
           {
-            "not": {
-              "flag": "world.canopy.overgrown-temple-route-read"
-            }
+            "questStatus": "side.planters-promise",
+            "status": "complete"
           }
         ]
       },
+      "budgetFor": [
+        { "questId": "side.mist-trail" },
+        { "questId": "side.planters-promise" }
+      ],
       "statements": [
         {
           "kind": "line",
           "speakerId": "merrin",
-          "text": "You walked Thistle’s mist trail up the Tanglefall."
+          "text": "You read the waystone and walked Thistle's mist trail."
         },
         {
           "kind": "line",
           "speakerId": "merrin",
-          "text": "The orchards above the falls are sweeter for it. Watch the sky when the rain comes in."
+          "text": "The terraced orchards owe you a harvest's worth of thanks. The promise is kept."
         }
       ]
     },

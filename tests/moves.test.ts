@@ -437,6 +437,7 @@ describe('production moves bundle and loader', () => {
     expect(bootChunks.has(recordChunk('species', 'caterpie'))).toBe(true);
     expect(bootChunks.has(recordChunk('species', 'mew'))).toBe(false);
     expect(Object.keys(family('discoveries'))).toEqual([
+      'canopy-planters-promise',
       'frostveil-first-lantern',
       'lamplighter-lantern',
       'mirewood-drowned-logbook',
@@ -448,10 +449,12 @@ describe('production moves bundle and loader', () => {
       'side.high-walk',
       'side.lantern-in-the-flower-glade',
       'side.lock-keepers-float',
+      'side.mist-trail',
       'side.moss-clock',
       'side.naming-the-winter',
       'side.net-house',
       'side.orchard-second-harvest',
+      'side.planters-promise',
       'side.press-stones-hollow',
       'side.siding-signal',
       'side.the-first-lantern',

@@ -4,8 +4,25 @@
     {
       "id": "changed",
       "condition": {
-        "flag": "world.canopy.tanglefall-trail-read"
+        "any": [
+          {
+            "all": [
+              {
+                "questStatus": "side.mist-trail",
+                "status": "active"
+              },
+              {
+                "flag": "world.canopy.tanglefall-trail-read"
+              }
+            ]
+          },
+          {
+            "questStatus": "side.mist-trail",
+            "status": "complete"
+          }
+        ]
       },
+      "budgetFor": [{ "questId": "side.mist-trail" }],
       "statements": [
         {
           "kind": "line",

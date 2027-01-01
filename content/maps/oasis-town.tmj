@@ -10224,6 +10224,72 @@
           "width": 16,
           "x": 160,
           "y": 480
+        },
+        {
+          "height": 16,
+          "id": 127,
+          "name": "oasis-town-to-terraced-camp",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "canopy"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "terraced-camp"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "terraced-camp-from-oasis-town"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Canopy Reach trail"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 672,
+          "y": 16
+        },
+        {
+          "height": 16,
+          "id": 128,
+          "name": "oasis-town-from-terraced-camp",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "oasis-town-from-terraced-camp"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 672,
+          "y": 48
         }
       ],
       "opacity": 1,
@@ -10234,7 +10300,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 127,
+  "nextobjectid": 129,
   "orientation": "orthogonal",
   "properties": [
     {

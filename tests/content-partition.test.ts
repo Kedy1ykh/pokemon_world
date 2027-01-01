@@ -147,6 +147,7 @@ describe('accepted boot and lazy partition', () => {
       expectFamilyBooted(familyId);
     }
     expect(Object.keys(familyRecords('discoveries'))).toEqual([
+      'canopy-planters-promise',
       'frostveil-first-lantern',
       'lamplighter-lantern',
       'mirewood-drowned-logbook',
@@ -158,10 +159,12 @@ describe('accepted boot and lazy partition', () => {
       'side.high-walk',
       'side.lantern-in-the-flower-glade',
       'side.lock-keepers-float',
+      'side.mist-trail',
       'side.moss-clock',
       'side.naming-the-winter',
       'side.net-house',
       'side.orchard-second-harvest',
+      'side.planters-promise',
       'side.press-stones-hollow',
       'side.siding-signal',
       'side.the-first-lantern',

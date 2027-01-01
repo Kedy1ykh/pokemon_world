@@ -1,0 +1,51 @@
+{
+  "id": "side.mist-trail",
+  "kind": "side",
+  "shape": "request",
+  "zoneId": "canopy",
+  "title": "The Mist Trail",
+  "journal": {
+    "lead": "Merrin says the mist has slid Thistle's trail markers up the Tanglefall and the upper cairn no longer shows the way. Read the marker where the trail splits, then set the cairn above the falls so the upper terraces have a path."
+  },
+  "leads": [
+    {
+      "id": "merrin-mist-trail",
+      "kind": "social",
+      "source": { "interactionId": "merrin-talk" }
+    }
+  ],
+  "beats": [
+    {
+      "id": "walk-mist-trail",
+      "title": "Walk the mist trail",
+      "goal": "Read Thistle's trail marker where the mist trail splits at the Tanglefall.",
+      "objectives": [
+        {
+          "id": "walk-mist-trail",
+          "text": "Read Thistle's trail marker",
+          "doneWhen": { "flag": "world.canopy.tanglefall-trail-read" },
+          "assistHint": "Thistle's marker stands where the mist trail splits below the falls."
+        }
+      ],
+      "effects": [{ "setFlag": "side.mist-trail.trail-walked" }]
+    },
+    {
+      "id": "set-upper-cairn",
+      "title": "Set the upper cairn",
+      "goal": "Set the mist trail's upper cairn above the falls so the next traveller can follow.",
+      "objectives": [
+        {
+          "id": "set-upper-cairn",
+          "text": "Set the upper cairn above the falls",
+          "doneWhen": { "flag": "world.canopy.tanglefall-upper-cairn-set" },
+          "assistHint": "The upper cairn stands by the upper falls."
+        }
+      ],
+      "effects": [{ "setFlag": "side.mist-trail.cairn-set" }]
+    }
+  ],
+  "rewards": [
+    { "grantMoney": 1500 },
+    { "grantItem": { "itemId": "leaf-stone", "quantity": 1 } }
+  ]
+}
