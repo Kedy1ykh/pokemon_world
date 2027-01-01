@@ -1,9 +1,7 @@
 {
   "id": "kestrel-talk",
-  "target": {
-    "kind": "npc",
-    "castId": "kestrel"
-  },
+  "target": { "kind": "npc", "castId": "kestrel" },
   "event": "interact",
-  "scriptId": "kestrel-talk-script"
+  "scriptId": "kestrel-talk-script",
+  "effects": [{ "discoverQuest": "side.pass-way-cairn" }]
 }

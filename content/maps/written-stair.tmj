@@ -11505,6 +11505,72 @@
           "width": 16,
           "x": 384,
           "y": 528
+        },
+        {
+          "height": 16,
+          "id": 198,
+          "name": "written-stair-to-south-foot",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "spireward"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "south-foot"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "south-foot-from-written-stair"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Spireward South Foot"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 384,
+          "y": 0
+        },
+        {
+          "height": 16,
+          "id": 199,
+          "name": "written-stair-from-south-foot",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "written-stair-from-south-foot"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 384,
+          "y": 16
         }
       ],
       "opacity": 1,
@@ -11515,7 +11581,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 198,
+  "nextobjectid": 200,
   "orientation": "orthogonal",
   "properties": [
     {

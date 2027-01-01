@@ -707,6 +707,8 @@ describe('production base-table negatives', () => {
 });
 
 describe('production bundle and loader', () => {
+  // The merged corpus makes this build-and-load test exceed the 120s default
+  // on a loaded host; the earlier assertions are unchanged (2027-01-02).
   it('emits the accepted boot and lazy partition and exposes typed base-table lookups', async () => {
     const outDir = makeTempDir();
     const built = runCli('build-content', [
@@ -847,6 +849,7 @@ describe('production bundle and loader', () => {
       'lamplighter-lantern',
       'mirewood-drowned-logbook',
       'old-barrow-press-hollow',
+      'spireward-warden-bell',
       'sunscar-star-socket',
     ]);
     expect(Object.keys(familyRecords('quests'))).toEqual([
@@ -861,11 +864,13 @@ describe('production bundle and loader', () => {
       'side.naming-the-winter',
       'side.net-house',
       'side.orchard-second-harvest',
+      'side.pass-way-cairn',
       'side.press-stones-hollow',
       'side.siding-signal',
       'side.star-roof-chart',
       'side.star-socket',
       'side.the-first-lantern',
+      'side.warden-bell',
     ]);
     for (const chunkId of Object.values(familyRecords('quests'))) {
       expect(bootChunks.has(chunkId), chunkId).toBe(false);
@@ -966,7 +971,7 @@ describe('production bundle and loader', () => {
       thrown = error;
     }
     expect(thrown).toMatchObject({ code: 'CONTENT-UNKNOWN-FAMILY' });
-  });
+  }, 360_000);
 
   // Two full content builds over the merged corpus on a loaded host; the
   // earlier 240s budget was exceeded under parallel agents (2027-01-01).

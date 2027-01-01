@@ -383,8 +383,9 @@ describe('Spireward maps and sites', () => {
     }
 
     // R18 links the Pass to Frostveil's Snowbound Ruins and R21 links it to
-    // Skyreach's Cloudspire Observatory. R13/R15/R20/R23 targets have no
-    // authored maps yet, so no other cross-zone link is authored.
+    // Skyreach's Cloudspire Observatory. R13, R15, R20, and R23 now link the
+    // range to their authored Cinder Caldera, Sunscar, Wayfarer, and Deepreach
+    // maps.
     const snowbound = await map('snowbound-ruins');
     expect(
       snowbound.objects.find(
@@ -457,6 +458,77 @@ describe('Spireward maps and sites', () => {
       'cloudspire-observatory-from-pass',
     );
 
+    const crossLinks = [
+      [
+        'south-foot',
+        'south-foot-to-hot-springs-town',
+        'cinder-caldera',
+        'hot-springs-town',
+        'hot-springs-town-from-south-foot',
+        'south-foot-from-hot-springs-town',
+      ],
+      [
+        'pass',
+        'pass-to-bone-quarry',
+        'sunscar',
+        'bone-quarry',
+        'bone-quarry-from-pass',
+        'pass-from-bone-quarry',
+      ],
+      [
+        'south-foot',
+        'south-foot-to-written-stair',
+        'wayfarer',
+        'written-stair',
+        'written-stair-from-south-foot',
+        'south-foot-from-written-stair',
+      ],
+      [
+        'south-foot',
+        'south-foot-to-entrance-post',
+        'deepreach',
+        'entrance-post',
+        'entrance-post-from-south-foot',
+        'south-foot-from-entrance-post',
+      ],
+    ] as const;
+    for (const [
+      fromId,
+      outId,
+      zoneId,
+      subAreaId,
+      targetAnchor,
+      ownAnchor,
+    ] of crossLinks) {
+      const from = await map(fromId);
+      const to = await map(subAreaId);
+      expect(
+        from.objects.find(
+          (object) => object.kind === 'transition' && object.id === outId,
+        ),
+        outId,
+      ).toMatchObject({
+        target: { zoneId, subAreaId, anchorId: targetAnchor },
+      });
+      expect(
+        to.spawns.some((spawn) => spawn.anchorId === targetAnchor),
+        targetAnchor,
+      ).toBe(true);
+      expect(
+        from.spawns.some((spawn) => spawn.anchorId === ownAnchor),
+        ownAnchor,
+      ).toBe(true);
+      const reverseId = `${subAreaId}-to-${fromId}`;
+      expect(
+        to.objects.find(
+          (object) => object.kind === 'transition' && object.id === reverseId,
+        ),
+        reverseId,
+      ).toMatchObject({
+        target: { zoneId: 'spireward', subAreaId: fromId, anchorId: ownAnchor },
+      });
+    }
+
     const externalTransitions: unknown[] = [];
     for (const record of await Promise.all(SPIREWARD_MAPS.map((id) => map(id)))) {
       for (const object of record.objects) {
@@ -469,7 +541,31 @@ describe('Spireward maps and sites', () => {
         });
       }
     }
+    externalTransitions.sort((left, right) => {
+      const a = left as { map: string; id: string };
+      const b = right as { map: string; id: string };
+      if (a.map !== b.map) return a.map < b.map ? -1 : 1;
+      return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+    });
     expect(externalTransitions).toEqual([
+      {
+        map: 'pass',
+        id: 'pass-to-bone-quarry',
+        target: {
+          zoneId: 'sunscar',
+          subAreaId: 'bone-quarry',
+          anchorId: 'bone-quarry-from-pass',
+        },
+      },
+      {
+        map: 'pass',
+        id: 'pass-to-cloudspire-observatory',
+        target: {
+          zoneId: 'skyreach',
+          subAreaId: 'cloudspire-observatory',
+          anchorId: 'cloudspire-observatory-from-pass',
+        },
+      },
       {
         map: 'pass',
         id: 'pass-to-snowbound-ruins',
@@ -480,12 +576,30 @@ describe('Spireward maps and sites', () => {
         },
       },
       {
-        map: 'pass',
-        id: 'pass-to-cloudspire-observatory',
+        map: 'south-foot',
+        id: 'south-foot-to-entrance-post',
         target: {
-          zoneId: 'skyreach',
-          subAreaId: 'cloudspire-observatory',
-          anchorId: 'cloudspire-observatory-from-pass',
+          zoneId: 'deepreach',
+          subAreaId: 'entrance-post',
+          anchorId: 'entrance-post-from-south-foot',
+        },
+      },
+      {
+        map: 'south-foot',
+        id: 'south-foot-to-hot-springs-town',
+        target: {
+          zoneId: 'cinder-caldera',
+          subAreaId: 'hot-springs-town',
+          anchorId: 'hot-springs-town-from-south-foot',
+        },
+      },
+      {
+        map: 'south-foot',
+        id: 'south-foot-to-written-stair',
+        target: {
+          zoneId: 'wayfarer',
+          subAreaId: 'written-stair',
+          anchorId: 'written-stair-from-south-foot',
         },
       },
     ]);
@@ -818,7 +932,7 @@ describe('Spireward supporting cast', () => {
       if (variant.id === 'base') continue;
       expect(variant.condition).toBeDefined();
       const text = JSON.stringify(variant.condition);
-      expect(text).not.toContain('questStatus');
+      expect(text).toContain('questStatus');
       expect(text).not.toContain('badgeAtLeast');
     }
     const conditions = Object.fromEntries(
@@ -826,23 +940,16 @@ describe('Spireward supporting cast', () => {
         .filter((variant) => variant.id !== 'base')
         .map((variant) => [variant.id, variant.condition]),
     );
+    // The story ticket (#192) re-keys Kestrel's four states to the two zone
+    // stories, matching the Glimmerwood zone-local pattern. The field flags
+    // remain declared world facts.
     expect(conditions).toEqual({
+      request: { questStatus: 'side.pass-way-cairn', status: 'active' },
+      mystery: { questStatus: 'side.warden-bell', status: 'active' },
       world: {
-        all: [
-          { flag: 'world.spireward.first-marker-read' },
-          { flag: 'world.spireward.league-entrance-seen' },
-        ],
-      },
-      mystery: {
-        all: [
-          { flag: 'world.spireward.first-marker-read' },
-          { not: { flag: 'world.spireward.league-entrance-seen' } },
-        ],
-      },
-      request: {
-        all: [
-          { flag: 'world.spireward.league-entrance-seen' },
-          { not: { flag: 'world.spireward.first-marker-read' } },
+        any: [
+          { questStatus: 'side.pass-way-cairn', status: 'complete' },
+          { questStatus: 'side.warden-bell', status: 'complete' },
         ],
       },
     });
@@ -1105,18 +1212,27 @@ describe('Spireward ordinary trainers', () => {
 });
 
 describe('Spireward ticket boundaries', () => {
-  it('authors no Spireward quest, gym, rival battle, field task, or extra trainer class', async () => {
+  it('authors only the two Spireward stories, with no gym, rival battle, field task, or extra trainer class', async () => {
     const questIds = session.listRecordIds(QUEST_FAMILY_IDS.quests);
     const quests = await Promise.all(
       questIds.map((id) =>
         session.getRecord(QUEST_FAMILY_IDS.quests, id, questSchema),
       ),
     );
-    expect(
-      quests.filter(
-        (quest) => 'zoneId' in quest && quest.zoneId === 'spireward',
-      ),
-    ).toEqual([]);
+    const zoneQuests = quests.filter(
+      (quest) => 'zoneId' in quest && quest.zoneId === 'spireward',
+    );
+    expect(zoneQuests.map((quest) => quest.id).sort()).toEqual([
+      'side.pass-way-cairn',
+      'side.warden-bell',
+    ]);
+    for (const quest of zoneQuests) {
+      expect(quest.kind).toBe('side');
+      if (quest.kind === 'side') {
+        expect(quest.shape).not.toBe('site-trial');
+        expect(quest.miniBoss).toBeUndefined();
+      }
+    }
     expect(
       (await session.listGyms()).every((gym) => gym.zoneId !== 'spireward'),
     ).toBe(true);

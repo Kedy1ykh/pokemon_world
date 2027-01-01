@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 16,
+        quests: 18,
         cast: 70,
-        flags: 337,
-        dialogue: 252,
-        discoveries: 6,
-        interactions: 368,
+        flags: 348,
+        dialogue: 257,
+        discoveries: 7,
+        interactions: 375,
       },
     });
   });
@@ -550,6 +550,8 @@ describe('quest blocking codes', () => {
     );
   });
 
+  // Four validated corpus copies over the merged corpus on a loaded host;
+  // this exceeds the 120s default (2027-01-02).
   it('emits QST-ID for unknown weather, non-variant forms, and non-unique slots', () => {
     const weatherDir = copyQuestCorpus();
     editJson(
@@ -602,7 +604,7 @@ describe('quest blocking codes', () => {
       'QST-ID',
       expect.stringContaining('condition.all[8].uniqueSlot.speciesId'),
     );
-  });
+  }, 600_000);
 
   it('emits QST-ID when quest progression counts another quest objective', () => {
     const dir = copyQuestCorpus();

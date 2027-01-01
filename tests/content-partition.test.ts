@@ -65,6 +65,8 @@ function recordChunk(familyId: string, recordId: string): string {
   return chunkId;
 }
 
+// The merged corpus build exceeds the 120s hook default on a loaded host;
+// the assertions are unchanged (2027-01-02).
 beforeAll(() => {
   outDir = makeTempDir();
   const built = runCli('build-content', [
@@ -78,7 +80,7 @@ beforeAll(() => {
   }
   report = JSON.parse(built.stdout);
   manifest = readJson<ContentManifest>(path.join(outDir, 'manifest.json'));
-});
+}, 360_000);
 
 describe('accepted boot and lazy partition', () => {
   it('boots only boot chunks and exposes the accepted boot families', async () => {
@@ -152,6 +154,7 @@ describe('accepted boot and lazy partition', () => {
       'lamplighter-lantern',
       'mirewood-drowned-logbook',
       'old-barrow-press-hollow',
+      'spireward-warden-bell',
       'sunscar-star-socket',
     ]);
     expect(Object.keys(familyRecords('quests'))).toEqual([
@@ -166,11 +169,13 @@ describe('accepted boot and lazy partition', () => {
       'side.naming-the-winter',
       'side.net-house',
       'side.orchard-second-harvest',
+      'side.pass-way-cairn',
       'side.press-stones-hollow',
       'side.siding-signal',
       'side.star-roof-chart',
       'side.star-socket',
       'side.the-first-lantern',
+      'side.warden-bell',
     ]);
     for (const chunkId of Object.values(familyRecords('quests'))) {
       expect(boot.has(chunkId), chunkId).toBe(false);

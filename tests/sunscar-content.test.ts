@@ -273,7 +273,7 @@ describe('Sunscar maps, sites, and internal links', () => {
     });
   });
 
-  it('links the sub-areas internally, with no cross-zone stubs and no ability-gated lairs', async () => {
+  it('links the sub-areas internally, with the R15 Pass link and no ability-gated lairs', async () => {
     const records = await Promise.all(SUNSCAR_MAPS.map((id) => map(id)));
     const byId = new Map(records.map((record) => [record.id, record]));
     for (const [from, to, targetAnchor] of [
@@ -310,7 +310,16 @@ describe('Sunscar maps, sites, and internal links', () => {
     for (const record of records) {
       for (const object of record.objects) {
         if (object.kind !== 'transition') continue;
-        // No neighbour zone is authored yet, so Sunscar stays internally linked.
+        // The Bone Quarry links up to the authored Spireward Pass as R15; every
+        // other transition stays internal to Sunscar.
+        if (record.id === 'bone-quarry' && object.id === 'bone-quarry-to-pass') {
+          expect(object.target).toEqual({
+            zoneId: 'spireward',
+            subAreaId: 'pass',
+            anchorId: 'pass-from-bone-quarry',
+          });
+          continue;
+        }
         expect(object.target.zoneId, `${record.id}.${object.id}`).toBe('sunscar');
         expect(object.visibleWhenFlag, `${record.id}.${object.id}`).toBeUndefined();
         expect(object.hiddenWhenFlag, `${record.id}.${object.id}`).toBeUndefined();

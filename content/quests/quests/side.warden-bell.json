@@ -1,0 +1,65 @@
+{
+  "id": "side.warden-bell",
+  "kind": "side",
+  "shape": "mystery",
+  "zoneId": "spireward",
+  "title": "The Warden's Bell",
+  "journal": {
+    "lead": "A gate-warden's bell at the Pass hangs mute without its clapper. Its rim carries the old wardens' marks, and the wear on its bracket points down the pass toward the First Marker, where the clapper fell."
+  },
+  "leads": [
+    {
+      "id": "pass-warden-bell-clue",
+      "kind": "environmental",
+      "source": { "interactionId": "pass-warden-bell" }
+    }
+  ],
+  "beats": [
+    {
+      "id": "read-bell",
+      "title": "Read the warden's bell",
+      "goal": "Examine the silent warden's bell at the Pass and find its missing clapper by the First Marker in the South Foot.",
+      "objectives": [
+        {
+          "id": "read-bell",
+          "text": "Read the bell and find its clapper",
+          "doneWhen": {
+            "all": [
+              { "flag": "world.spireward.warden-bell-examined" },
+              { "flag": "world.spireward.bell-clapper-found" }
+            ]
+          },
+          "assistHint": "The warden's bell hangs by the Pass trail; the clapper fell near the First Marker in the South Foot."
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.warden-bell.bell-read" }
+      ]
+    },
+    {
+      "id": "rehang-clapper",
+      "title": "Rehang the clapper",
+      "goal": "Bring the clapper back to the warden's bell at the Pass and hang it true.",
+      "objectives": [
+        {
+          "id": "rehang-clapper",
+          "text": "Rehang the clapper on the warden's bell",
+          "doneWhen": {
+            "all": [
+              { "flag": "side.warden-bell.bell-read" },
+              { "flag": "world.spireward.warden-bell-rung" }
+            ]
+          },
+          "assistHint": "Return to the warden's bell at the Pass with its clapper."
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.warden-bell.bell-rung" }
+      ]
+    }
+  ],
+  "rewards": [
+    { "recordDiscovery": "spireward-warden-bell" },
+    { "grantItem": { "itemId": "magnet", "quantity": 1 } }
+  ]
+}
