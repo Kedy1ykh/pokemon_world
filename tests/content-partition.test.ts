@@ -78,7 +78,7 @@ beforeAll(() => {
   }
   report = JSON.parse(built.stdout);
   manifest = readJson<ContentManifest>(path.join(outDir, 'manifest.json'));
-}, 240_000);
+}, 360_000);
 
 describe('accepted boot and lazy partition', () => {
   it('boots only boot chunks and exposes the accepted boot families', async () => {
@@ -537,5 +537,5 @@ describe('accepted boot and lazy partition', () => {
     expect(bootText).not.toContain('Read the fixture note.');
     expect(bootText).not.toContain('Fixture journal lead for the lost lamp.');
     expect(bootText).not.toContain('side.fixture-lost-lamp');
-  }, 240_000);
+  }, 360_000);
 });

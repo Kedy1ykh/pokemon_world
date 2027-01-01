@@ -9,8 +9,11 @@ export default defineConfig({
     include: ['tests/**/*.test.ts', 'tests/**/*.test.tsx'],
     environment: 'node',
     // The vendored art corpus (#161) makes a full content build copy ~86 MB;
-    // tests that build content once per case need more than the old 30s.
-    testTimeout: 120000,
-    hookTimeout: 120000,
+    // the merged M3 corpus (Deepreach stories #194 plus the concurrently
+    // merged zones) pushes full content builds past the old 120s budget under
+    // parallel agents. Keep the per-test overrides for the heaviest builds and
+    // raise the defaults for the rest.
+    testTimeout: 360_000,
+    hookTimeout: 360_000,
   },
 });
