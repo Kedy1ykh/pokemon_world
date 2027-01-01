@@ -1,0 +1,18 @@
+{
+  "id": "ice-fishing-town-ice-lantern-script",
+  "variants": [
+    {
+      "budgetFor": [{ "questId": "side.the-first-lantern" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A festival lantern is frozen into the lake's edge, its glass dark under the ice."
+        },
+        {
+          "kind": "line",
+          "text": "You work it free and blow on your hands. The wick is dry inside."
+        }
+      ]
+    }
+  ]
+}

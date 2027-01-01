@@ -1,0 +1,21 @@
+{
+  "id": "ice-fishing-town-ice-lantern",
+  "target": {
+    "kind": "object",
+    "objectId": "ice-fishing-town-ice-lantern",
+    "site": { "zoneId": "frostveil", "subAreaId": "ice-fishing-town" }
+  },
+  "event": "interact",
+  "condition": {
+    "all": [
+      {
+        "questStatus": "side.the-first-lantern",
+        "status": "active",
+        "beatId": "follow-ledger"
+      },
+      { "not": { "flag": "world.frostveil.ice-lantern-found" } }
+    ]
+  },
+  "scriptId": "ice-fishing-town-ice-lantern-script",
+  "effects": [{ "setFlag": "world.frostveil.ice-lantern-found" }]
+}

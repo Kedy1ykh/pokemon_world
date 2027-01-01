@@ -5468,11 +5468,6 @@
               "name": "facing",
               "type": "string",
               "value": "down"
-            },
-            {
-              "name": "interactionId",
-              "type": "string",
-              "value": "pell-talk"
             }
           ],
           "rotation": 0,
@@ -7274,6 +7269,475 @@
           "width": 16,
           "x": 64,
           "y": 48
+        },
+        {
+          "height": 64,
+          "id": 90,
+          "name": "niv-gym-building",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:frostveil-buildings"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Niv's Gym"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "archive"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 80,
+          "x": 176,
+          "y": 160
+        },
+        {
+          "height": 16,
+          "id": 91,
+          "name": "ice-fishing-town-gym",
+          "properties": [
+            {
+              "name": "siteKind",
+              "type": "string",
+              "value": "gym"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Niv's Gym"
+            }
+          ],
+          "rotation": 0,
+          "type": "site",
+          "visible": true,
+          "width": 16,
+          "x": 208,
+          "y": 240
+        },
+        {
+          "height": 16,
+          "id": 92,
+          "name": "ice-fishing-town-gym-door",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "frostveil"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "niv-gym"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "gym-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Niv's Gym"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 224,
+          "y": 256
+        },
+        {
+          "height": 16,
+          "id": 93,
+          "name": "ice-fishing-town-gym-door-entry",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "ice-fishing-town-gym-door"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 224,
+          "y": 272
+        },
+        {
+          "height": 16,
+          "id": 94,
+          "name": "ice-fishing-town-memory-rack",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:frostveil-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Memory-rack"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "crate"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.frostveil.winter-named"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "ice-fishing-town-memory-rack"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 400,
+          "y": 112
+        },
+        {
+          "height": 16,
+          "id": 95,
+          "name": "ice-fishing-town-memory-rack-named",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:frostveil-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Named memory-rack"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "world.frostveil.winter-named"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 400,
+          "y": 112
+        },
+        {
+          "height": 16,
+          "id": 96,
+          "name": "ice-fishing-town-cold-sign-lake",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:frostveil-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Lake cold sign"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "ice-fishing-town-cold-sign-lake"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 560,
+          "y": 336
+        },
+        {
+          "height": 16,
+          "id": 97,
+          "name": "ice-fishing-town-cold-sign-spring",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:frostveil-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Hot-springs cold sign"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "ice-fishing-town-cold-sign-spring"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 64,
+          "y": 304
+        },
+        {
+          "height": 16,
+          "id": 98,
+          "name": "ice-fishing-town-cold-sign-docks",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:frostveil-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Dock cold sign"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "ice-fishing-town-cold-sign-docks"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 512,
+          "y": 480
+        },
+        {
+          "height": 16,
+          "id": 99,
+          "name": "ice-fishing-town-festival-ledger",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:frostveil-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Festival ledger"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "ice-fishing-town-festival-ledger"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 336,
+          "y": 176
+        },
+        {
+          "height": 16,
+          "id": 100,
+          "name": "ice-fishing-town-ice-lantern",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:frostveil-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Ice-locked lantern"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "ice-fishing-town-ice-lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 528,
+          "y": 336
+        },
+        {
+          "height": 16,
+          "id": 101,
+          "name": "ice-fishing-town-festival-lantern",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:frostveil-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Festival lantern"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.frostveil.festival-lantern-lit"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 304,
+          "y": 176
+        },
+        {
+          "height": 16,
+          "id": 102,
+          "name": "ice-fishing-town-festival-lantern-lit",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:frostveil-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Lit festival lantern"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "world.frostveil.festival-lantern-lit"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 304,
+          "y": 176
         }
       ],
       "opacity": 1,
@@ -7284,7 +7748,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 90,
+  "nextobjectid": 103,
   "orientation": "orthogonal",
   "properties": [
     {
@@ -7315,7 +7779,7 @@
     {
       "name": "requiredSites",
       "type": "string",
-      "value": "waypoint,shop,healing-service,poi"
+      "value": "waypoint,shop,healing-service,poi,gym"
     }
   ],
   "renderorder": "right-down",

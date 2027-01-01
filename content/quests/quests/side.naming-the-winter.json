@@ -1,0 +1,68 @@
+{
+  "id": "side.naming-the-winter",
+  "kind": "side",
+  "shape": "request",
+  "zoneId": "frostveil",
+  "title": "Naming the Winter",
+  "journal": {
+    "lead": "Hedda's memory-rack has one tablet left blank: the lake closed this winter and no one wrote its name. The three cold signs around Ice-Fishing Town hold the words the winter is waiting for."
+  },
+  "leads": [
+    {
+      "id": "hedda-memory-rack",
+      "kind": "social",
+      "source": { "interactionId": "hedda-talk" }
+    }
+  ],
+  "beats": [
+    {
+      "id": "read-cold-signs",
+      "title": "Read the cold signs",
+      "goal": "Read the three cold signs at the frozen lake, the hot springs, and the boat docks.",
+      "objectives": [
+        {
+          "id": "read-cold-signs",
+          "text": "Read the three cold signs around town",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.frostveil.cold-sign.frozen-lake",
+                "world.frostveil.cold-sign.hot-springs",
+                "world.frostveil.cold-sign.docks"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.frostveil.cold-sign.frozen-lake",
+              "world.frostveil.cold-sign.hot-springs",
+              "world.frostveil.cold-sign.docks"
+            ],
+            "target": 3
+          },
+          "assistHint": "The cold signs stand by the frozen lake, the hot springs, and the boat docks."
+        }
+      ],
+      "effects": [{ "setFlag": "side.naming-the-winter.signs-read" }]
+    },
+    {
+      "id": "name-the-winter",
+      "title": "Name the winter",
+      "goal": "Write the winter's name on Hedda's memory-rack beside the ice-fishing hall.",
+      "objectives": [
+        {
+          "id": "name-the-winter",
+          "text": "Name the winter at the memory-rack",
+          "doneWhen": { "flag": "world.frostveil.winter-named" },
+          "assistHint": "The memory-rack stands outside the ice-fishing hall."
+        }
+      ],
+      "effects": [{ "setFlag": "side.naming-the-winter.winter-named" }]
+    }
+  ],
+  "rewards": [
+    { "grantMoney": 1000 },
+    { "grantItem": { "itemId": "icy-rock", "quantity": 1 } }
+  ]
+}
