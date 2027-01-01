@@ -1,0 +1,9 @@
+{
+  "id": "kestrel-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "kestrel"
+  },
+  "event": "interact",
+  "scriptId": "kestrel-talk-script"
+}

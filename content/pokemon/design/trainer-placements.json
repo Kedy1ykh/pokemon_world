@@ -67,6 +67,70 @@
       "tier": "T2"
     },
     {
+      "id": "canopy-campsite-keeper-1",
+      "zoneId": "canopy",
+      "subAreaId": "terraced-camp",
+      "objectId": "canopy-campsite-keeper-1",
+      "trainerClassId": "campsite-keeper",
+      "tier": "T3"
+    },
+    {
+      "id": "canopy-ridgewalker-1",
+      "zoneId": "canopy",
+      "subAreaId": "terraced-camp",
+      "objectId": "canopy-ridgewalker-1",
+      "trainerClassId": "ridgewalker",
+      "tier": "T3"
+    },
+    {
+      "id": "canopy-angler-1",
+      "zoneId": "canopy",
+      "subAreaId": "tanglefall",
+      "objectId": "canopy-angler-1",
+      "trainerClassId": "angler",
+      "tier": "T3"
+    },
+    {
+      "id": "canopy-field-naturalist-1",
+      "zoneId": "canopy",
+      "subAreaId": "tanglefall",
+      "objectId": "canopy-field-naturalist-1",
+      "trainerClassId": "field-naturalist",
+      "tier": "T3"
+    },
+    {
+      "id": "canopy-relic-collector-1",
+      "zoneId": "canopy",
+      "subAreaId": "canopy-cave",
+      "objectId": "canopy-relic-collector-1",
+      "trainerClassId": "relic-collector",
+      "tier": "T3"
+    },
+    {
+      "id": "canopy-tinker-1",
+      "zoneId": "canopy",
+      "subAreaId": "canopy-cave",
+      "objectId": "canopy-tinker-1",
+      "trainerClassId": "tinker",
+      "tier": "T3"
+    },
+    {
+      "id": "canopy-shrine-pilgrim-1",
+      "zoneId": "canopy",
+      "subAreaId": "overgrown-temple",
+      "objectId": "canopy-shrine-pilgrim-1",
+      "trainerClassId": "shrine-pilgrim",
+      "tier": "T3"
+    },
+    {
+      "id": "canopy-storyteller-1",
+      "zoneId": "canopy",
+      "subAreaId": "overgrown-temple",
+      "objectId": "canopy-storyteller-1",
+      "trainerClassId": "storyteller",
+      "tier": "T3"
+    },
+    {
       "id": "cinder-caldera-duelist-1",
       "zoneId": "cinder-caldera",
       "subAreaId": "hot-springs-town",
@@ -129,6 +193,262 @@
       "objectId": "cinder-caldera-road-carrier-1",
       "trainerClassId": "road-carrier",
       "tier": "T2"
+    },
+    {
+      "id": "frostveil-angler-1",
+      "zoneId": "frostveil",
+      "subAreaId": "ice-fishing-town",
+      "objectId": "frostveil-angler-1",
+      "trainerClassId": "angler",
+      "tier": "T3"
+    },
+    {
+      "id": "frostveil-tinker-1",
+      "zoneId": "frostveil",
+      "subAreaId": "ice-fishing-town",
+      "objectId": "frostveil-tinker-1",
+      "trainerClassId": "tinker",
+      "tier": "T3"
+    },
+    {
+      "id": "frostveil-ridgewalker-1",
+      "zoneId": "frostveil",
+      "subAreaId": "aurora-spire",
+      "objectId": "frostveil-ridgewalker-1",
+      "trainerClassId": "ridgewalker",
+      "tier": "T3"
+    },
+    {
+      "id": "frostveil-shrine-pilgrim-1",
+      "zoneId": "frostveil",
+      "subAreaId": "aurora-spire",
+      "objectId": "frostveil-shrine-pilgrim-1",
+      "trainerClassId": "shrine-pilgrim",
+      "tier": "T3"
+    },
+    {
+      "id": "frostveil-field-naturalist-1",
+      "zoneId": "frostveil",
+      "subAreaId": "ice-caves",
+      "objectId": "frostveil-field-naturalist-1",
+      "trainerClassId": "field-naturalist",
+      "tier": "T3"
+    },
+    {
+      "id": "frostveil-relic-collector-1",
+      "zoneId": "frostveil",
+      "subAreaId": "ice-caves",
+      "objectId": "frostveil-relic-collector-1",
+      "trainerClassId": "relic-collector",
+      "tier": "T3"
+    },
+    {
+      "id": "frostveil-duelist-1",
+      "zoneId": "frostveil",
+      "subAreaId": "snowbound-ruins",
+      "objectId": "frostveil-duelist-1",
+      "trainerClassId": "duelist",
+      "tier": "T3"
+    },
+    {
+      "id": "frostveil-storyteller-1",
+      "zoneId": "frostveil",
+      "subAreaId": "snowbound-ruins",
+      "objectId": "frostveil-storyteller-1",
+      "trainerClassId": "storyteller",
+      "tier": "T3"
+    },
+    {
+      "id": "spireward-ridgewalker-1",
+      "zoneId": "spireward",
+      "subAreaId": "south-foot",
+      "objectId": "spireward-ridgewalker-1",
+      "trainerClassId": "ridgewalker",
+      "tier": "T4"
+    },
+    {
+      "id": "spireward-campsite-keeper-1",
+      "zoneId": "spireward",
+      "subAreaId": "south-foot",
+      "objectId": "spireward-campsite-keeper-1",
+      "trainerClassId": "campsite-keeper",
+      "tier": "T4"
+    },
+    {
+      "id": "spireward-duelist-1",
+      "zoneId": "spireward",
+      "subAreaId": "pass",
+      "objectId": "spireward-duelist-1",
+      "trainerClassId": "duelist",
+      "tier": "T4"
+    },
+    {
+      "id": "spireward-shrine-pilgrim-1",
+      "zoneId": "spireward",
+      "subAreaId": "pass",
+      "objectId": "spireward-shrine-pilgrim-1",
+      "trainerClassId": "shrine-pilgrim",
+      "tier": "T4"
+    },
+    {
+      "id": "spireward-field-naturalist-1",
+      "zoneId": "spireward",
+      "subAreaId": "upper-range",
+      "objectId": "spireward-field-naturalist-1",
+      "trainerClassId": "field-naturalist",
+      "tier": "T4"
+    },
+    {
+      "id": "spireward-relic-collector-1",
+      "zoneId": "spireward",
+      "subAreaId": "upper-range",
+      "objectId": "spireward-relic-collector-1",
+      "trainerClassId": "relic-collector",
+      "tier": "T4"
+    },
+    {
+      "id": "spireward-concord-surveyor-1",
+      "zoneId": "spireward",
+      "subAreaId": "crown",
+      "objectId": "spireward-concord-surveyor-1",
+      "trainerClassId": "concord-surveyor",
+      "tier": "T4"
+    },
+    {
+      "id": "spireward-archive-student-1",
+      "zoneId": "spireward",
+      "subAreaId": "crown",
+      "objectId": "spireward-archive-student-1",
+      "trainerClassId": "archive-student",
+      "tier": "T4"
+    },
+    {
+      "id": "cinderworks-tinker-1",
+      "zoneId": "cinderworks",
+      "subAreaId": "industrial-town",
+      "objectId": "cinderworks-tinker-1",
+      "trainerClassId": "tinker",
+      "tier": "T2"
+    },
+    {
+      "id": "cinderworks-road-carrier-1",
+      "zoneId": "cinderworks",
+      "subAreaId": "industrial-town",
+      "objectId": "cinderworks-road-carrier-1",
+      "trainerClassId": "road-carrier",
+      "tier": "T2"
+    },
+    {
+      "id": "cinderworks-shrine-pilgrim-1",
+      "zoneId": "cinderworks",
+      "subAreaId": "steamheart",
+      "objectId": "cinderworks-shrine-pilgrim-1",
+      "trainerClassId": "shrine-pilgrim",
+      "tier": "T2"
+    },
+    {
+      "id": "cinderworks-duelist-1",
+      "zoneId": "cinderworks",
+      "subAreaId": "steamheart",
+      "objectId": "cinderworks-duelist-1",
+      "trainerClassId": "duelist",
+      "tier": "T2"
+    },
+    {
+      "id": "cinderworks-ridgewalker-1",
+      "zoneId": "cinderworks",
+      "subAreaId": "spoil-mines",
+      "objectId": "cinderworks-ridgewalker-1",
+      "trainerClassId": "ridgewalker",
+      "tier": "T2"
+    },
+    {
+      "id": "cinderworks-relic-collector-1",
+      "zoneId": "cinderworks",
+      "subAreaId": "spoil-mines",
+      "objectId": "cinderworks-relic-collector-1",
+      "trainerClassId": "relic-collector",
+      "tier": "T2"
+    },
+    {
+      "id": "cinderworks-concord-surveyor-1",
+      "zoneId": "cinderworks",
+      "subAreaId": "dead-line",
+      "objectId": "cinderworks-concord-surveyor-1",
+      "trainerClassId": "concord-surveyor",
+      "tier": "T2"
+    },
+    {
+      "id": "cinderworks-campsite-keeper-1",
+      "zoneId": "cinderworks",
+      "subAreaId": "dead-line",
+      "objectId": "cinderworks-campsite-keeper-1",
+      "trainerClassId": "campsite-keeper",
+      "tier": "T2"
+    },
+    {
+      "id": "wayfarer-concord-surveyor-1",
+      "zoneId": "wayfarer",
+      "subAreaId": "dig-camp",
+      "objectId": "wayfarer-concord-surveyor-1",
+      "trainerClassId": "concord-surveyor",
+      "tier": "T3"
+    },
+    {
+      "id": "wayfarer-campsite-keeper-1",
+      "zoneId": "wayfarer",
+      "subAreaId": "dig-camp",
+      "objectId": "wayfarer-campsite-keeper-1",
+      "trainerClassId": "campsite-keeper",
+      "tier": "T3"
+    },
+    {
+      "id": "wayfarer-shrine-pilgrim-1",
+      "zoneId": "wayfarer",
+      "subAreaId": "written-stair",
+      "objectId": "wayfarer-shrine-pilgrim-1",
+      "trainerClassId": "shrine-pilgrim",
+      "tier": "T3"
+    },
+    {
+      "id": "wayfarer-ridgewalker-1",
+      "zoneId": "wayfarer",
+      "subAreaId": "written-stair",
+      "objectId": "wayfarer-ridgewalker-1",
+      "trainerClassId": "ridgewalker",
+      "tier": "T3"
+    },
+    {
+      "id": "wayfarer-relic-collector-1",
+      "zoneId": "wayfarer",
+      "subAreaId": "tombs",
+      "objectId": "wayfarer-relic-collector-1",
+      "trainerClassId": "relic-collector",
+      "tier": "T3"
+    },
+    {
+      "id": "wayfarer-storyteller-1",
+      "zoneId": "wayfarer",
+      "subAreaId": "tombs",
+      "objectId": "wayfarer-storyteller-1",
+      "trainerClassId": "storyteller",
+      "tier": "T3"
+    },
+    {
+      "id": "wayfarer-field-naturalist-1",
+      "zoneId": "wayfarer",
+      "subAreaId": "lunar-solar-observatory",
+      "objectId": "wayfarer-field-naturalist-1",
+      "trainerClassId": "field-naturalist",
+      "tier": "T3"
+    },
+    {
+      "id": "wayfarer-archive-student-1",
+      "zoneId": "wayfarer",
+      "subAreaId": "lunar-solar-observatory",
+      "objectId": "wayfarer-archive-student-1",
+      "trainerClassId": "archive-student",
+      "tier": "T3"
     },
     {
       "id": "skyreach-archive-student-1",

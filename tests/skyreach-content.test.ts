@@ -308,14 +308,79 @@ describe('Skyreach Spires maps and sites', () => {
     }
   });
 
-  it('only links to maps authored in this branch', async () => {
+  it('links the Observatory to Frostveil (R19) and Spireward (R21) in both directions', async () => {
+    const routes = [
+      {
+        sourceMap: 'cloudspire-observatory',
+        sourceId: 'cloudspire-observatory-to-snowbound-ruins',
+        target: {
+          zoneId: 'frostveil',
+          subAreaId: 'snowbound-ruins',
+          anchorId: 'snowbound-ruins-from-cloudspire-observatory',
+        },
+        reverseMap: 'snowbound-ruins',
+        reverseId: 'snowbound-ruins-to-cloudspire-observatory',
+        reverseTarget: {
+          zoneId: 'skyreach',
+          subAreaId: 'cloudspire-observatory',
+          anchorId: 'cloudspire-observatory-from-snowbound-ruins',
+        },
+        arrivalOnSource: 'cloudspire-observatory-from-snowbound-ruins',
+        arrivalOnReverse: 'snowbound-ruins-from-cloudspire-observatory',
+      },
+      {
+        sourceMap: 'cloudspire-observatory',
+        sourceId: 'cloudspire-observatory-to-pass',
+        target: {
+          zoneId: 'spireward',
+          subAreaId: 'pass',
+          anchorId: 'pass-from-cloudspire-observatory',
+        },
+        reverseMap: 'pass',
+        reverseId: 'pass-to-cloudspire-observatory',
+        reverseTarget: {
+          zoneId: 'skyreach',
+          subAreaId: 'cloudspire-observatory',
+          anchorId: 'cloudspire-observatory-from-pass',
+        },
+        arrivalOnSource: 'cloudspire-observatory-from-pass',
+        arrivalOnReverse: 'pass-from-cloudspire-observatory',
+      },
+    ] as const;
+    for (const route of routes) {
+      const source = await map(route.sourceMap);
+      const reverse = await map(route.reverseMap);
+      expect(
+        source.objects.find(
+          (object) => object.kind === 'transition' && object.id === route.sourceId,
+        ),
+        route.sourceId,
+      ).toMatchObject({ kind: 'transition', target: route.target });
+      expect(
+        reverse.objects.find(
+          (object) => object.kind === 'transition' && object.id === route.reverseId,
+        ),
+        route.reverseId,
+      ).toMatchObject({ kind: 'transition', target: route.reverseTarget });
+      expect(source.spawns.some((spawn) => spawn.anchorId === route.arrivalOnSource)).toBe(
+        true,
+      );
+      expect(reverse.spawns.some((spawn) => spawn.anchorId === route.arrivalOnReverse)).toBe(
+        true,
+      );
+      expect(reaches(source, `${route.sourceMap}-entry`, route.sourceId)).toBe(true);
+    }
+    expect(
+      reaches(await map('snowbound-ruins'), 'snowbound-ruins-entry', 'snowbound-ruins-to-cloudspire-observatory'),
+    ).toBe(true);
+    expect(
+      reaches(await map('pass'), 'pass-entry', 'pass-to-cloudspire-observatory'),
+    ).toBe(true);
+
     const mapIds = new Set(session.listMapIds());
     for (const id of SKYREACH_MAPS) {
-      const record = await map(id);
-      for (const object of record.objects) {
+      for (const object of (await map(id)).objects) {
         if (object.kind !== 'transition') continue;
-        // R19 (Frostveil) and R21 (Spireward) stay unlinked until those maps exist.
-        expect(object.target.zoneId, object.id).toBe('skyreach');
         expect(mapIds.has(object.target.subAreaId), object.id).toBe(true);
       }
     }

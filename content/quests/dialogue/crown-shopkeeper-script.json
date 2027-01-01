@@ -1,0 +1,14 @@
+{
+  "id": "crown-shopkeeper-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "crown-shopkeeper",
+          "text": "The Crown shelves carry T4 stock: balls, medicine, TMs, and the plateau’s travel goods."
+        }
+      ]
+    }
+  ]
+}

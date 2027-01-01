@@ -1,0 +1,14 @@
+{
+  "id": "ice-fishing-town-healer-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "ice-fishing-town-healer",
+          "text": "Rest here whenever you need. The hot springs do a body good."
+        }
+      ]
+    }
+  ]
+}

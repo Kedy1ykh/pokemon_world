@@ -1,0 +1,13 @@
+{
+  "id": "pass-field-heal",
+  "target": {
+    "kind": "object",
+    "objectId": "pass-field-heal",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "pass"
+    }
+  },
+  "event": "enter",
+  "handlerId": "world.field-heal"
+}

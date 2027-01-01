@@ -1,0 +1,17 @@
+{
+  "id": "aurora-spire-glacier-gate-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The glacier shelves are too steep to climb."
+        },
+        {
+          "kind": "line",
+          "text": "Climb would let you reach the Aurora Spire."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "spoil-mines-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "spoil-mines-waypoint",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "spoil-mines"
+    }
+  },
+  "event": "enter",
+  "scriptId": "spoil-mines-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "spoil-mines-waypoint"
+    }
+  ]
+}

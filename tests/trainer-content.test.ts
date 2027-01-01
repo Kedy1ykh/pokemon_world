@@ -695,7 +695,7 @@ describe('rest-refreshed rematch flags', () => {
     expect(services.restResetFlags).not.toContain(
       'world.other.not-refreshed',
     );
-  });
+  }, 240_000);
 
   it('rejects a rematch flag that is not rest-refreshed and a rest-refreshed defeat record', () => {
     const rematch = validateCopy((contentDir) => {

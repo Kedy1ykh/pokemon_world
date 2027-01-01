@@ -1,0 +1,13 @@
+{
+  "id": "spireward-archive-student-1-battle",
+  "target": {
+    "kind": "object",
+    "objectId": "spireward-archive-student-1",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "crown"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.trainer"
+}

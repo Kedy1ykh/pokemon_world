@@ -1,0 +1,17 @@
+{
+  "id": "written-stair-route-stone-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Written Stair's waystone is scored with the script of the old road."
+        },
+        {
+          "kind": "line",
+          "text": "You copy the marks and add the summit road to your notes."
+        }
+      ]
+    }
+  ]
+}

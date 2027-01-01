@@ -1,0 +1,9 @@
+{
+  "id": "osric-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "osric"
+  },
+  "event": "interact",
+  "scriptId": "osric-talk-script"
+}

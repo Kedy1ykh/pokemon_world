@@ -1,0 +1,9 @@
+{
+  "id": "dig-camp-healing",
+  "target": {
+    "kind": "npc",
+    "castId": "dig-camp-healer"
+  },
+  "event": "interact",
+  "handlerId": "world.heal"
+}

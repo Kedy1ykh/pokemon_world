@@ -1,0 +1,13 @@
+{
+  "id": "cinderworks-road-carrier-1-battle",
+  "target": {
+    "kind": "object",
+    "objectId": "cinderworks-road-carrier-1",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "industrial-town"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.trainer"
+}

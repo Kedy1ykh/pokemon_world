@@ -1,0 +1,18 @@
+{
+  "id": "tanglefall-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "tanglefall-waypoint",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "tanglefall"
+    }
+  },
+  "event": "enter",
+  "scriptId": "tanglefall-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "tanglefall-waypoint"
+    }
+  ]
+}

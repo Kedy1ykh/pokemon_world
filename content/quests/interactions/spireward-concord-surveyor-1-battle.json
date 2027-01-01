@@ -1,0 +1,13 @@
+{
+  "id": "spireward-concord-surveyor-1-battle",
+  "target": {
+    "kind": "object",
+    "objectId": "spireward-concord-surveyor-1",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "crown"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.trainer"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "dig-camp-waypoint-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Wayfarer Ruins dig camp's waypoint settles onto your map.\nThe dig lamps answer the plateau wind."
+        }
+      ]
+    }
+  ]
+}

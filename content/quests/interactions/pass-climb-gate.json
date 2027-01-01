@@ -1,0 +1,18 @@
+{
+  "id": "pass-climb-gate",
+  "target": {
+    "kind": "object",
+    "objectId": "pass-climb-gate",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "pass"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "not": {
+      "fieldAbility": "climb"
+    }
+  },
+  "scriptId": "pass-climb-gate-script"
+}

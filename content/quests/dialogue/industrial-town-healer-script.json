@@ -1,0 +1,14 @@
+{
+  "id": "industrial-town-healer-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "industrial-town-healer",
+          "text": "Rest here whenever the steam gets into your lungs. The healing house keeps a quiet bench."
+        }
+      ]
+    }
+  ]
+}

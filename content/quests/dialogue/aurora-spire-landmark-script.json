@@ -1,0 +1,17 @@
+{
+  "id": "aurora-spire-landmark-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Aurora Spire rises at the head of the glacier shelves."
+        },
+        {
+          "kind": "line",
+          "text": "At its foot the aurora light pools on the snow."
+        }
+      ]
+    }
+  ]
+}

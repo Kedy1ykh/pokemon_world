@@ -1,0 +1,13 @@
+{
+  "id": "wayfarer-archive-student-1-battle",
+  "target": {
+    "kind": "object",
+    "objectId": "wayfarer-archive-student-1",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "lunar-solar-observatory"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.trainer"
+}

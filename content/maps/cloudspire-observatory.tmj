@@ -5792,6 +5792,82 @@
         {
           "height": 16,
           "id": 44,
+          "name": "cloudspire-observatory-to-snowbound-ruins",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "frostveil"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "snowbound-ruins"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "snowbound-ruins-from-cloudspire-observatory"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Frostveil high trail"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 576,
+          "y": 0
+        },
+        {
+          "height": 16,
+          "id": 45,
+          "name": "cloudspire-observatory-to-pass",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "spireward"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "pass"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "pass-from-cloudspire-observatory"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Spireward high trail"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 640,
+          "y": 0
+        },
+        {
+          "height": 16,
+          "id": 46,
           "name": "cloudspire-observatory-to-shop",
           "properties": [
             {
@@ -5829,7 +5905,7 @@
         },
         {
           "height": 16,
-          "id": 45,
+          "id": 47,
           "name": "cloudspire-observatory-to-healing",
           "properties": [
             {
@@ -5867,7 +5943,7 @@
         },
         {
           "height": 16,
-          "id": 46,
+          "id": 48,
           "name": "cloudspire-observatory-start",
           "properties": [
             {
@@ -5895,7 +5971,7 @@
         },
         {
           "height": 16,
-          "id": 47,
+          "id": 49,
           "name": "cloudspire-observatory-entry",
           "properties": [
             {
@@ -5923,7 +5999,7 @@
         },
         {
           "height": 16,
-          "id": 48,
+          "id": 50,
           "name": "cloudspire-observatory-from-cloudspire",
           "properties": [
             {
@@ -5951,7 +6027,7 @@
         },
         {
           "height": 16,
-          "id": 49,
+          "id": 51,
           "name": "cloudspire-observatory-from-meteor-field",
           "properties": [
             {
@@ -5979,7 +6055,7 @@
         },
         {
           "height": 16,
-          "id": 50,
+          "id": 52,
           "name": "cloudspire-observatory-from-sky-ruins",
           "properties": [
             {
@@ -6007,7 +6083,63 @@
         },
         {
           "height": 16,
-          "id": 51,
+          "id": 53,
+          "name": "cloudspire-observatory-from-snowbound-ruins",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "cloudspire-observatory-from-snowbound-ruins"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 576,
+          "y": 16
+        },
+        {
+          "height": 16,
+          "id": 54,
+          "name": "cloudspire-observatory-from-pass",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "cloudspire-observatory-from-pass"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 640,
+          "y": 16
+        },
+        {
+          "height": 16,
+          "id": 55,
           "name": "cloudspire-observatory-shop-door",
           "properties": [
             {
@@ -6035,7 +6167,7 @@
         },
         {
           "height": 16,
-          "id": 52,
+          "id": 56,
           "name": "cloudspire-observatory-healing-door",
           "properties": [
             {
@@ -6063,7 +6195,7 @@
         },
         {
           "height": 0,
-          "id": 53,
+          "id": 57,
           "name": "observatory-lamp-west",
           "point": true,
           "properties": [
@@ -6092,7 +6224,7 @@
         },
         {
           "height": 0,
-          "id": 54,
+          "id": 58,
           "name": "observatory-lamp-centre",
           "point": true,
           "properties": [
@@ -6121,7 +6253,7 @@
         },
         {
           "height": 0,
-          "id": 55,
+          "id": 59,
           "name": "observatory-lamp-east",
           "point": true,
           "properties": [
@@ -6150,7 +6282,7 @@
         },
         {
           "height": 0,
-          "id": 56,
+          "id": 60,
           "name": "observatory-lamp-south",
           "point": true,
           "properties": [
@@ -6186,7 +6318,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 57,
+  "nextobjectid": 61,
   "orientation": "orthogonal",
   "properties": [
     {

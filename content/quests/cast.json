@@ -183,6 +183,36 @@
       "scriptId": "market-port-healer-script"
     },
     {
+      "id": "merrin",
+      "name": "Merrin",
+      "kind": "supporting",
+      "supportingRole": "zone-local",
+      "overworldSpriteRow": 1,
+      "scriptId": "merrin-talk-script"
+    },
+    {
+      "id": "thistle",
+      "name": "Thistle",
+      "kind": "supporting",
+      "supportingRole": "site-resident",
+      "overworldSpriteRow": 2,
+      "scriptId": "thistle-talk-script"
+    },
+    {
+      "id": "terraced-camp-shopkeeper",
+      "name": "Terraced Camp shopkeeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 6,
+      "scriptId": "terraced-camp-shop-script"
+    },
+    {
+      "id": "terraced-camp-healer",
+      "name": "Terraced Camp healer",
+      "kind": "one-off",
+      "overworldSpriteRow": 7,
+      "scriptId": "terraced-camp-healing-script"
+    },
+    {
       "id": "yarrow",
       "name": "Yarrow",
       "kind": "supporting",
@@ -211,6 +241,118 @@
       "kind": "one-off",
       "overworldSpriteRow": 7,
       "scriptId": "hot-springs-town-healer-script"
+    },
+    {
+      "id": "hedda",
+      "name": "Hedda",
+      "kind": "supporting",
+      "supportingRole": "zone-local",
+      "overworldSpriteRow": 3,
+      "scriptId": "hedda-talk-script"
+    },
+    {
+      "id": "pell",
+      "name": "Pell",
+      "kind": "supporting",
+      "supportingRole": "site-resident",
+      "overworldSpriteRow": 2,
+      "scriptId": "pell-talk-script"
+    },
+    {
+      "id": "ice-fishing-town-shopkeeper",
+      "name": "Frostveil shopkeeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 6,
+      "scriptId": "ice-fishing-town-shopkeeper-script"
+    },
+    {
+      "id": "ice-fishing-town-healer",
+      "name": "Frostveil healer",
+      "kind": "one-off",
+      "overworldSpriteRow": 7,
+      "scriptId": "ice-fishing-town-healer-script"
+    },
+    {
+      "id": "kestrel",
+      "name": "Kestrel",
+      "kind": "supporting",
+      "supportingRole": "zone-local",
+      "overworldSpriteRow": 3,
+      "scriptId": "kestrel-talk-script"
+    },
+    {
+      "id": "crown-shopkeeper",
+      "name": "The Crown shopkeeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 6,
+      "scriptId": "crown-shopkeeper-script"
+    },
+    {
+      "id": "crown-healer",
+      "name": "The Crown healer",
+      "kind": "one-off",
+      "overworldSpriteRow": 7,
+      "scriptId": "crown-healer-script"
+    },
+    {
+      "id": "hollis",
+      "name": "Hollis",
+      "kind": "supporting",
+      "supportingRole": "zone-local",
+      "overworldSpriteRow": 3,
+      "scriptId": "hollis-talk-script"
+    },
+    {
+      "id": "gorse",
+      "name": "Gorse",
+      "kind": "supporting",
+      "supportingRole": "site-resident",
+      "overworldSpriteRow": 1,
+      "scriptId": "gorse-talk-script"
+    },
+    {
+      "id": "industrial-town-shopkeeper",
+      "name": "Cinderworks shopkeeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 6,
+      "scriptId": "industrial-town-shopkeeper-script"
+    },
+    {
+      "id": "industrial-town-healer",
+      "name": "Cinderworks healer",
+      "kind": "one-off",
+      "overworldSpriteRow": 7,
+      "scriptId": "industrial-town-healer-script"
+    },
+    {
+      "id": "quill",
+      "name": "Quill",
+      "kind": "supporting",
+      "supportingRole": "zone-local",
+      "overworldSpriteRow": 3,
+      "scriptId": "quill-talk-script"
+    },
+    {
+      "id": "osric",
+      "name": "Osric",
+      "kind": "supporting",
+      "supportingRole": "site-resident",
+      "overworldSpriteRow": 2,
+      "scriptId": "osric-talk-script"
+    },
+    {
+      "id": "dig-camp-shopkeeper",
+      "name": "Dig-camp shopkeeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 6,
+      "scriptId": "dig-camp-shopkeeper-script"
+    },
+    {
+      "id": "dig-camp-healer",
+      "name": "Dig-camp healer",
+      "kind": "one-off",
+      "overworldSpriteRow": 7,
+      "scriptId": "dig-camp-healer-script"
     },
     {
       "id": "nim",

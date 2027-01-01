@@ -1,0 +1,18 @@
+{
+  "id": "written-stair-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "written-stair-waypoint",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "written-stair"
+    }
+  },
+  "event": "enter",
+  "scriptId": "written-stair-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "written-stair-waypoint"
+    }
+  ]
+}

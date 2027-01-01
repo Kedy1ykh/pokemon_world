@@ -1,0 +1,9 @@
+{
+  "id": "crown-healing",
+  "target": {
+    "kind": "npc",
+    "castId": "crown-healer"
+  },
+  "event": "interact",
+  "handlerId": "world.heal"
+}

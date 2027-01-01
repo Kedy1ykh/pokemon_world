@@ -1,0 +1,18 @@
+{
+  "id": "tanglefall-trail-read",
+  "target": {
+    "kind": "object",
+    "objectId": "tanglefall-trail-marker",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "tanglefall"
+    }
+  },
+  "event": "interact",
+  "scriptId": "tanglefall-trail-read-script",
+  "effects": [
+    {
+      "setFlag": "world.canopy.tanglefall-trail-read"
+    }
+  ]
+}

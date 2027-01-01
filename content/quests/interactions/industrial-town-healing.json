@@ -1,0 +1,9 @@
+{
+  "id": "industrial-town-healing",
+  "target": {
+    "kind": "npc",
+    "castId": "industrial-town-healer"
+  },
+  "event": "interact",
+  "handlerId": "world.heal"
+}
