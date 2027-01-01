@@ -79,6 +79,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'dig-camp-healing',
       'dig-camp-shop',
       'drowned-bell',
+      'glasshouse',
       'harborlight',
       'haunted-grove',
       'hollowheart',

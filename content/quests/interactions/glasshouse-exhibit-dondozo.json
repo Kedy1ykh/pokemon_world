@@ -1,0 +1,23 @@
+{
+  "id": "glasshouse-exhibit-dondozo",
+  "target": {
+    "kind": "object",
+    "objectId": "glasshouse-exhibit-dondozo",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "glasshouse"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "not": {
+      "flag": "world.harborline.glasshouse-exhibit-dondozo-viewed"
+    }
+  },
+  "scriptId": "glasshouse-exhibit-dondozo-script",
+  "effects": [
+    {
+      "setFlag": "world.harborline.glasshouse-exhibit-dondozo-viewed"
+    }
+  ]
+}

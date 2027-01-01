@@ -1,0 +1,16 @@
+{
+  "id": "glasshouse-exhibit-klawf-revisit",
+  "target": {
+    "kind": "object",
+    "objectId": "glasshouse-exhibit-klawf",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "glasshouse"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "flag": "world.harborline.glasshouse-exhibit-klawf-viewed"
+  },
+  "scriptId": "glasshouse-exhibit-klawf-revisit-script"
+}

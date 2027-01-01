@@ -1142,6 +1142,46 @@
       "owner": "world",
       "initial": false,
       "refreshOnRest": true
+    },
+    {
+      "id": "world.harborline.glasshouse-exhibit-rhyhorn-viewed",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.harborline.glasshouse-exhibit-tauros-viewed",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.harborline.glasshouse-exhibit-lapras-viewed",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.harborline.glasshouse-exhibit-dondozo-viewed",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.harborline.glasshouse-exhibit-aerodactyl-viewed",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.harborline.glasshouse-exhibit-klawf-viewed",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.harborline.glasshouse-exhibit-eiscue-viewed",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.harborline.glasshouse-exhibit-cryogonal-viewed",
+      "owner": "world",
+      "initial": false
     }
   ]
 }

@@ -1,0 +1,17 @@
+{
+  "id": "glasshouse-exhibit-aerodactyl-revisit-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Aerodactyl exhibit is just as you left it."
+        },
+        {
+          "kind": "line",
+          "text": "The Aerodactyl opens its wings, catches the warm air, and folds them again."
+        }
+      ]
+    }
+  ]
+}
