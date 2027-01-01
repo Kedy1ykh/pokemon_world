@@ -1,0 +1,9 @@
+{
+  "id": "cinderworks-second-gauge",
+  "title": "The Second Gauge at the Steamheart",
+  "prose": "The abandoned lab-car on the Dead Line kept a water-stained chart of the Steamheart's first gauges. A second gauge was set into the tower's base beside the old energy vein, reading the vein's warmth while the tower's own dial read its heat. When the vein cooled and the works moved on, the second gauge was left to read the vein alone. With its tell-tale re-seated, it finally reads true again.",
+  "site": {
+    "zoneId": "cinderworks",
+    "subAreaId": "steamheart"
+  }
+}

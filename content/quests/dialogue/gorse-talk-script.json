@@ -3,19 +3,18 @@
   "variants": [
     {
       "id": "changed",
-      "condition": {
-        "flag": "world.cinderworks.steamheart-inspected"
-      },
+      "condition": { "flag": "side.cold-joint.joint-forged" },
+      "budgetFor": [{ "questId": "side.cold-joint" }],
       "statements": [
         {
           "kind": "line",
           "speakerId": "gorse",
-          "text": "You’ve stood at the engine tower’s base. Good steel knows when it has been seen."
+          "text": "That joint will hold another winter now. Good steel knows when it has been set right."
         },
         {
           "kind": "line",
           "speakerId": "gorse",
-          "text": "Bring me a stubborn piece of it sometime. I’ll judge how it holds."
+          "text": "Bring me a stubborn piece of the line sometime. I will judge how it holds."
         }
       ]
     },

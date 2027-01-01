@@ -1,0 +1,14 @@
+{
+  "id": "pass-warden-bell",
+  "target": {
+    "kind": "object",
+    "objectId": "pass-warden-bell",
+    "site": { "zoneId": "spireward", "subAreaId": "pass" }
+  },
+  "event": "interact",
+  "scriptId": "pass-warden-bell-script",
+  "effects": [
+    { "discoverQuest": "side.warden-bell" },
+    { "setFlag": "world.spireward.warden-bell-examined" }
+  ]
+}

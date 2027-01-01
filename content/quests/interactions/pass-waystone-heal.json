@@ -1,0 +1,11 @@
+{
+  "id": "pass-waystone-heal",
+  "target": {
+    "kind": "object",
+    "objectId": "pass-waystone-heal",
+    "site": { "zoneId": "spireward", "subAreaId": "pass" }
+  },
+  "event": "interact",
+  "scriptId": "spireward-waystone-script",
+  "effects": [{ "setFlag": "world.spireward.waystone.heal-spring" }]
+}

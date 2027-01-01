@@ -10622,6 +10622,125 @@
         },
         {
           "height": 16,
+          "id": 145,
+          "name": "crystal-gallery-tremor-sounder",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Tremor sounder"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "crystal-gallery-tremor-sounder"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 240,
+          "y": 224
+        },
+        {
+          "height": 16,
+          "id": 146,
+          "name": "crystal-gallery-slow-hour",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Slow hour-crystal"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "trail-marker"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "crystal-gallery-slow-hour"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "side.lost-hour.gallery-retimed"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 512,
+          "y": 416
+        },
+        {
+          "height": 16,
+          "id": 147,
+          "name": "crystal-gallery-retimed",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Retimed hour-crystal"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "side.lost-hour.gallery-retimed"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 512,
+          "y": 416
+        },
+        {
+          "height": 16,
           "name": "crystal-gallery-clones-cradle-entrance",
           "properties": [
             {
@@ -10661,7 +10780,7 @@
           "width": 16,
           "x": 672,
           "y": 160,
-          "id": 145
+          "id": 148
         },
         {
           "height": 16,
@@ -10689,7 +10808,7 @@
           "width": 16,
           "x": 672,
           "y": 144,
-          "id": 146
+          "id": 149
         },
         {
           "height": 16,
@@ -10727,7 +10846,7 @@
           "width": 16,
           "x": 656,
           "y": 160,
-          "id": 147
+          "id": 150
         },
         {
           "height": 16,
@@ -10765,7 +10884,7 @@
           "width": 16,
           "x": 688,
           "y": 160,
-          "id": 148
+          "id": 151
         }
       ],
       "opacity": 1,
@@ -10776,7 +10895,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 149,
+  "nextobjectid": 152,
   "orientation": "orthogonal",
   "properties": [
     {

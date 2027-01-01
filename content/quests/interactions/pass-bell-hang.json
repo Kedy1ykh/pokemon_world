@@ -1,0 +1,17 @@
+{
+  "id": "pass-bell-hang",
+  "target": {
+    "kind": "object",
+    "objectId": "pass-warden-bell",
+    "site": { "zoneId": "spireward", "subAreaId": "pass" }
+  },
+  "event": "interact",
+  "condition": {
+    "all": [
+      { "flag": "side.warden-bell.bell-read" },
+      { "not": { "flag": "world.spireward.warden-bell-rung" } }
+    ]
+  },
+  "scriptId": "pass-bell-hang-script",
+  "effects": [{ "setFlag": "world.spireward.warden-bell-rung" }]
+}
