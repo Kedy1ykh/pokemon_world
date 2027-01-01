@@ -382,9 +382,10 @@ describe('Spireward maps and sites', () => {
       ).toBe(true);
     }
 
-    // R18 links the Pass to Frostveil's Snowbound Ruins and R21 links it to
-    // Skyreach's Cloudspire Observatory. R13/R15/R20/R23 targets have no
-    // authored maps yet, so no other cross-zone link is authored.
+    // R18 links the Pass to Frostveil's Snowbound Ruins, R21 links it to
+    // Skyreach's Cloudspire Observatory, and R20 links the South Foot to
+    // Wayfarer's Written Stair. R13/R15/R23 targets have no authored maps
+    // yet, so no other cross-zone link is authored.
     const snowbound = await map('snowbound-ruins');
     expect(
       snowbound.objects.find(
@@ -471,12 +472,12 @@ describe('Spireward maps and sites', () => {
     }
     expect(externalTransitions).toEqual([
       {
-        map: 'pass',
-        id: 'pass-to-snowbound-ruins',
+        map: 'south-foot',
+        id: 'south-foot-to-written-stair',
         target: {
-          zoneId: 'frostveil',
-          subAreaId: 'snowbound-ruins',
-          anchorId: 'snowbound-ruins-from-pass',
+          zoneId: 'wayfarer',
+          subAreaId: 'written-stair',
+          anchorId: 'written-stair-from-south-foot',
         },
       },
       {
@@ -486,6 +487,15 @@ describe('Spireward maps and sites', () => {
           zoneId: 'skyreach',
           subAreaId: 'cloudspire-observatory',
           anchorId: 'cloudspire-observatory-from-pass',
+        },
+      },
+      {
+        map: 'pass',
+        id: 'pass-to-snowbound-ruins',
+        target: {
+          zoneId: 'frostveil',
+          subAreaId: 'snowbound-ruins',
+          anchorId: 'snowbound-ruins-from-pass',
         },
       },
     ]);

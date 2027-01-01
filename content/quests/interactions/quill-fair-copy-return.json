@@ -1,0 +1,18 @@
+{
+  "id": "quill-fair-copy-return",
+  "target": { "kind": "npc", "castId": "quill" },
+  "event": "interact",
+  "condition": {
+    "all": [
+      {
+        "questStatus": "side.wayfarer-fair-copy",
+        "status": "active",
+        "beatId": "fit-fair-copy"
+      },
+      { "flag": "side.wayfarer-fair-copy.rubbings-taken" },
+      { "not": { "flag": "world.wayfarer.fair-copy-fitted" } }
+    ]
+  },
+  "scriptId": "quill-fair-copy-return-script",
+  "effects": [{ "setFlag": "world.wayfarer.fair-copy-fitted" }]
+}

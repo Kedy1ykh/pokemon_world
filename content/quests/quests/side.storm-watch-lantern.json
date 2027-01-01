@@ -1,0 +1,71 @@
+{
+  "id": "side.storm-watch-lantern",
+  "kind": "side",
+  "shape": "mystery",
+  "zoneId": "tideglass",
+  "title": "The Storm-Watch Lantern",
+  "journal": {
+    "lead": "A storm-watch tally at the fishing hamlet's moorings ends mid-count: the old storm-watch lantern was carried off the pier by the last squall. Heron keeps the watch now, but the lantern that hung over the harbor is gone."
+  },
+  "leads": [
+    {
+      "id": "hamlet-storm-watch-tally",
+      "kind": "environmental",
+      "source": { "interactionId": "fishing-hamlet-storm-watch-tally" }
+    }
+  ],
+  "beats": [
+    {
+      "id": "read-tally",
+      "title": "Read the storm-watch tally",
+      "goal": "Read the storm-watch tally at the fishing hamlet's moorings and learn where the squall took the lantern.",
+      "objectives": [
+        {
+          "id": "read-tally",
+          "text": "Read the storm-watch tally at the moorings",
+          "doneWhen": { "flag": "world.tideglass.storm-watch-read" },
+          "assistHint": "The tally stands by the fishing hamlet's moorings."
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.storm-watch-lantern.tally-read" }
+      ]
+    },
+    {
+      "id": "find-lantern",
+      "title": "Find the storm-watch lantern",
+      "goal": "Search the Storm-Wreck shore for the storm-watch lantern the squall carried off.",
+      "objectives": [
+        {
+          "id": "find-lantern",
+          "text": "Find the storm-watch lantern at Storm-Wreck",
+          "doneWhen": { "flag": "world.tideglass.storm-lantern-found" },
+          "assistHint": "The lantern lies in the cove at Storm-Wreck."
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.storm-watch-lantern.lantern-found" }
+      ]
+    },
+    {
+      "id": "relight-lantern",
+      "title": "Relight the storm watch",
+      "goal": "Bring the storm-watch lantern back to Heron and relight it for the harbor watch.",
+      "objectives": [
+        {
+          "id": "relight-lantern",
+          "text": "Bring the lantern to Heron and relight it",
+          "doneWhen": { "flag": "world.tideglass.storm-lantern-lit" },
+          "assistHint": "Heron keeps the storm watch at the fishing hamlet."
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.storm-watch-lantern.lantern-lit" }
+      ]
+    }
+  ],
+  "rewards": [
+    { "recordDiscovery": "tideglass-storm-watch-lantern" },
+    { "grantItem": { "itemId": "deep-sea-scale", "quantity": 1 } }
+  ]
+}

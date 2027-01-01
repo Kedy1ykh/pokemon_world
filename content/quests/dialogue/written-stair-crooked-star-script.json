@@ -1,0 +1,18 @@
+{
+  "id": "written-stair-crooked-star-script",
+  "variants": [
+    {
+      "budgetFor": [{ "questId": "side.wayfarer-crooked-star" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A small star is cut into the stair's foot, set crooked against every other line of the script."
+        },
+        {
+          "kind": "line",
+          "text": "It is not a mistake. The cut is deliberate, and its point aims up toward the Observatory."
+        }
+      ]
+    }
+  ]
+}

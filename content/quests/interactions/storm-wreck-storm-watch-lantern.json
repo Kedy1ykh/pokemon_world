@@ -1,0 +1,11 @@
+{
+  "id": "storm-wreck-storm-watch-lantern",
+  "target": {
+    "kind": "object",
+    "objectId": "storm-wreck-storm-watch-lantern",
+    "site": { "zoneId": "tideglass", "subAreaId": "storm-wreck" }
+  },
+  "event": "interact",
+  "scriptId": "storm-wreck-storm-watch-lantern-script",
+  "effects": [{ "setFlag": "world.tideglass.storm-lantern-found" }]
+}

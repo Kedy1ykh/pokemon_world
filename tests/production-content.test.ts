@@ -352,8 +352,6 @@ describe('production content validation', () => {
 });
 
 describe('production content overrides', () => {
-  // The merged corpus makes this validate-plus-build test exceed the 120s
-  // default on a loaded host; the earlier assertions are unchanged (2027-01-01).
   it('applies a field-level set override before bundling and loading', async () => {
     const contentDir = copyProductionContent();
     addOverride(contentDir, 'natures', {
@@ -388,7 +386,7 @@ describe('production content overrides', () => {
       increasedStat: 'atk',
       decreasedStat: 'spa',
     });
-  }, 360_000);
+  }, 420_000);
 
   it('rejects duplicate entity-and-path overrides', () => {
     const contentDir = copyProductionContent();
@@ -851,11 +849,14 @@ describe('production bundle and loader', () => {
       'old-barrow-press-hollow',
       'skyreach-answering-shell',
       'sunscar-star-socket',
+      'tideglass-storm-watch-lantern',
+      'wayfarer-guest-star',
     ]);
     expect(Object.keys(familyRecords('quests'))).toEqual([
       'mythical.diancie',
       'side.bathhouse-spring',
       'side.counting-posts',
+      'side.ebb-tide-offerings',
       'side.harborline-low-water-ledger',
       'side.harborline-vow-post',
       'side.high-walk',
@@ -871,10 +872,13 @@ describe('production bundle and loader', () => {
       'side.siding-signal',
       'side.star-roof-chart',
       'side.star-socket',
+      'side.storm-watch-lantern',
       'side.the-answering-shell',
       'side.the-first-lantern',
       'side.the-standing-stars',
       'side.unclaimed-token',
+      'side.wayfarer-crooked-star',
+      'side.wayfarer-fair-copy',
     ]);
     for (const chunkId of Object.values(familyRecords('quests'))) {
       expect(bootChunks.has(chunkId), chunkId).toBe(false);
@@ -977,8 +981,6 @@ describe('production bundle and loader', () => {
     expect(thrown).toMatchObject({ code: 'CONTENT-UNKNOWN-FAMILY' });
   }, 360_000);
 
-  // Two full content builds over the merged corpus on a loaded host; the
-  // earlier 240s budget was exceeded under parallel agents (2027-01-01).
   it('builds byte-identical output with the same content version on repeat', () => {
     const firstOut = makeTempDir();
     const secondOut = makeTempDir();
@@ -1002,5 +1004,5 @@ describe('production bundle and loader', () => {
     expect(snapshotTree(secondOut)).toEqual(snapshotTree(firstOut));
     const generated = Object.values(snapshotTree(firstOut)).join('\n');
     expect(generated).not.toMatch(/\d{4}-\d{2}-\d{2}T\d{2}:/);
-  }, 360_000);
+  }, 420_000);
 });

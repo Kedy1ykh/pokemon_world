@@ -1,0 +1,11 @@
+{
+  "id": "lunar-solar-observatory-ring-rubbing",
+  "target": {
+    "kind": "object",
+    "objectId": "lunar-solar-observatory-ring-rubbing",
+    "site": { "zoneId": "wayfarer", "subAreaId": "lunar-solar-observatory" }
+  },
+  "event": "interact",
+  "scriptId": "wayfarer-rubbing-script",
+  "effects": [{ "setFlag": "world.wayfarer.rubbing.observatory" }]
+}

@@ -8751,6 +8751,130 @@
           "width": 16,
           "x": 640,
           "y": 352
+        },
+        {
+          "height": 16,
+          "id": 112,
+          "name": "island-shrines-ebb-offering",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Washed-up salt-offering"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "basket"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "island-shrines-ebb-offering"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.tideglass.offering.island-shrines"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 576,
+          "y": 400
+        },
+        {
+          "height": 16,
+          "id": 113,
+          "name": "island-shrines-offering-bowl",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Offering bowl"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "basket"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "island-shrines-offering-bowl"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.tideglass.offerings-restored"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 176,
+          "y": 128
+        },
+        {
+          "height": 16,
+          "id": 114,
+          "name": "island-shrines-offering-bowl-full",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Restored offering bowl"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "world.tideglass.offerings-restored"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 176,
+          "y": 128
         }
       ],
       "opacity": 1,
@@ -8761,7 +8885,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 112,
+  "nextobjectid": 115,
   "orientation": "orthogonal",
   "properties": [
     {

@@ -1,0 +1,22 @@
+{
+  "id": "island-shrines-offering-bowl",
+  "target": {
+    "kind": "object",
+    "objectId": "island-shrines-offering-bowl",
+    "site": { "zoneId": "tideglass", "subAreaId": "island-shrines" }
+  },
+  "event": "interact",
+  "condition": {
+    "all": [
+      {
+        "questStatus": "side.ebb-tide-offerings",
+        "status": "active",
+        "beatId": "restore-offerings"
+      },
+      { "flag": "side.ebb-tide-offerings.offerings-gathered" },
+      { "not": { "flag": "world.tideglass.offerings-restored" } }
+    ]
+  },
+  "scriptId": "island-shrines-offering-bowl-script",
+  "effects": [{ "setFlag": "world.tideglass.offerings-restored" }]
+}
