@@ -194,6 +194,7 @@ import {
   validateTrainerPlacements,
 } from './trainers';
 import { loadRivalsContent, validateRivalBindings } from './rivals';
+import { loadLeagueContent, validateLeagueBindings } from './league';
 import { validateM1GatePin, validateM2GatePin, validateStarterFacts } from './starters';
 import { deriveSliceCoverage } from './sliceCoverage';
 import { deriveHandlerCoverage, type HandlerCoverage } from './handlerCoverage';
@@ -4337,6 +4338,15 @@ function loadProductionContent(
     families.set(familyId, family);
   }
 
+  // The League family holds the accepted Elite Four and Champion gauntlet (and
+  // reserves the field-lead category for the main-quest battle). Its roster
+  // legality, site bindings, and persistent win records are validated here.
+  const league = loadLeagueContent(contentDir, families, issues);
+  counts.league = league.counts.league;
+  for (const [familyId, family] of league.families) {
+    families.set(familyId, family);
+  }
+
   const battleUseItemIds = new Set(
     (designItems?.records ?? [])
       .filter((entry) => entry.battleUse === true)
@@ -4442,6 +4452,7 @@ function loadProductionContent(
   validateServiceBindings(families, issues);
   validateGymBindings(families, issues);
   validateRivalBindings(families, issues);
+  validateLeagueBindings(families, issues);
 
   return {
     issues,

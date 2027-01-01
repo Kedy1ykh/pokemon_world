@@ -233,11 +233,11 @@ describe('quest content family registration', () => {
       scope: 'production',
       counts: {
         quests: 34,
-        cast: 73,
-        flags: 447,
-        dialogue: 303,
+        cast: 78,
+        flags: 453,
+        dialogue: 310,
         discoveries: 14,
-        interactions: 433,
+        interactions: 440,
       },
     });
   });
@@ -1039,6 +1039,7 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'world.rival',
       'world.mini-boss',
       'world.trainer',
+      'world.league',
       'mythical.diancie.carbink-dance',
       'mythical.diancie.diamond-storm',
       'legendary.mewtwo.creators-echo',
@@ -1066,11 +1067,18 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       scope: 'world',
       milestone: 'M3',
     });
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(8, 10)) {
+    expect(
+      PRODUCTION_QUEST_HANDLER_REGISTRY[8],
+    ).toMatchObject({
+      id: 'world.league',
+      scope: 'world',
+      milestone: 'M3',
+    });
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(9, 11)) {
       expect(declaration.milestone).toBe('M1');
       expect(declaration.scope).toBe('mythical.diancie');
     }
-    expect(PRODUCTION_QUEST_HANDLER_REGISTRY.slice(10)).toMatchObject([
+    expect(PRODUCTION_QUEST_HANDLER_REGISTRY.slice(11)).toMatchObject([
       {
         id: 'legendary.mewtwo.creators-echo',
         scope: 'legendary.mewtwo',

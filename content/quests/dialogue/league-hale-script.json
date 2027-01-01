@@ -1,0 +1,36 @@
+{
+  "id": "league-hale-script",
+  "variants": [
+    {
+      "id": "after-win",
+      "condition": { "flag": "world.league.hale.won" },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "hale",
+          "text": "A worthy entry in the record."
+        }
+      ]
+    },
+    {
+      "id": "needs-all-badges",
+      "condition": { "not": { "badgeAtLeast": 8 } },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "hale",
+          "text": "The Crown tests only those who carry all eight badges. Return when the last one is yours."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "hale",
+          "text": "The Crown remembers every challenger. I will remember yours."
+        }
+      ]
+    }
+  ]
+}

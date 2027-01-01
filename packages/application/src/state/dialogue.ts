@@ -44,6 +44,12 @@ export interface DialogueRuntimeState {
    */
   readonly battleRivalId?: string;
   /**
+   * Set for a League pre-battle script: finishing it starts this League
+   * opponent's fixed Boss battle. The controller sets it only while the
+   * gauntlet battle is available.
+   */
+  readonly battleLeagueId?: string;
+  /**
    * Set for a pre-battle class-trainer script: finishing it starts this
    * roster battle. A mini-boss sets it only while its trial is available.
    */

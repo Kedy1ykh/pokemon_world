@@ -106,6 +106,7 @@ export interface ProductionCounts {
   fieldTasks?: number;
   gyms?: number;
   rivalBattles?: number;
+  league?: number;
   trainerClasses?: number;
   trainerRosters?: number;
   trainerPlacements?: number;
