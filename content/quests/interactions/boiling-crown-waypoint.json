@@ -1,0 +1,18 @@
+{
+  "id": "boiling-crown-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "boiling-crown-waypoint",
+    "site": {
+      "zoneId": "cinder-caldera",
+      "subAreaId": "boiling-crown"
+    }
+  },
+  "event": "enter",
+  "scriptId": "boiling-crown-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "boiling-crown-waypoint"
+    }
+  ]
+}

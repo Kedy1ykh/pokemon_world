@@ -1,0 +1,17 @@
+{
+  "id": "boiling-crown-climb-gate-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The rim path is too steep to scale without Climb."
+        },
+        {
+          "kind": "line",
+          "text": "A scaled handhold would make the climb."
+        }
+      ]
+    }
+  ]
+}

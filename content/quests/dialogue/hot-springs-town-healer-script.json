@@ -1,0 +1,14 @@
+{
+  "id": "hot-springs-town-healer-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "hot-springs-town-healer",
+          "text": "Rest here whenever you need. The hot springs loosen a body after the ash roads."
+        }
+      ]
+    }
+  ]
+}

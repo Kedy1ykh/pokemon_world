@@ -183,6 +183,36 @@
       "scriptId": "market-port-healer-script"
     },
     {
+      "id": "yarrow",
+      "name": "Yarrow",
+      "kind": "supporting",
+      "supportingRole": "zone-local",
+      "overworldSpriteRow": 3,
+      "scriptId": "yarrow-talk-script"
+    },
+    {
+      "id": "nell",
+      "name": "Nell",
+      "kind": "supporting",
+      "supportingRole": "site-resident",
+      "overworldSpriteRow": 1,
+      "scriptId": "nell-talk-script"
+    },
+    {
+      "id": "hot-springs-town-shopkeeper",
+      "name": "Hot-Springs shopkeeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 6,
+      "scriptId": "hot-springs-town-shopkeeper-script"
+    },
+    {
+      "id": "hot-springs-town-healer",
+      "name": "Hot-Springs healer",
+      "kind": "one-off",
+      "overworldSpriteRow": 7,
+      "scriptId": "hot-springs-town-healer-script"
+    },
+    {
       "id": "isla",
       "name": "Isla",
       "kind": "supporting",

@@ -1,6 +1,6 @@
 {
   "manifestVersion": 1,
-  "contentVersion": "sha256-e849da0a5efd897977703b51dea29491ef21035f754f699260b8ef52c7db6b55",
+  "contentVersion": "sha256-8bf3b9e8b718dff8100654690a13ea25cd84122a088d1dc5d9ccd6e2d9fda440",
   "contentFormatVersion": 1,
   "saveSchemaVersion": 2,
   "seeds": {
@@ -9,9 +9,9 @@
     "uniqueness": 1592590339,
     "save-integrity": 1592590340
   },
-  "planHash": "sha256-34855789a0af3e2e89dbc98a0bc686a14075e28c6b25b71003a9a384ab6a50ce",
+  "planHash": "sha256-1295a3d9aed4480c5cc08b7be2148906c4b70d5e39cf624d3700af6df608b44f",
   "plan": {
-    "contentVersion": "sha256-e849da0a5efd897977703b51dea29491ef21035f754f699260b8ef52c7db6b55",
+    "contentVersion": "sha256-8bf3b9e8b718dff8100654690a13ea25cd84122a088d1dc5d9ccd6e2d9fda440",
     "counts": {
       "quests": 1,
       "species": 72,

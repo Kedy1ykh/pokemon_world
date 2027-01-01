@@ -1,0 +1,18 @@
+{
+  "id": "boiling-crown-glide-gate",
+  "target": {
+    "kind": "object",
+    "objectId": "boiling-crown-glide-gate",
+    "site": {
+      "zoneId": "cinder-caldera",
+      "subAreaId": "boiling-crown"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "not": {
+      "fieldAbility": "glide"
+    }
+  },
+  "scriptId": "boiling-crown-glide-gate-script"
+}
