@@ -1,0 +1,21 @@
+{
+  "id": "tornadus-shrine-mark",
+  "target": {
+    "kind": "object",
+    "objectId": "tornadus-shrine-mark",
+    "site": {
+      "zoneId": "hearthplain",
+      "subAreaId": "old-barrow"
+    }
+  },
+  "event": "interact",
+  "scriptId": "tornadus-shrine-mark-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.tornadus"
+    },
+    {
+      "setFlag": "world.tornadus.shrine-mark-read"
+    }
+  ]
+}

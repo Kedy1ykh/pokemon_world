@@ -1,0 +1,21 @@
+{
+  "id": "thundurus-scorch-rings",
+  "target": {
+    "kind": "object",
+    "objectId": "thundurus-scorch-rings",
+    "site": {
+      "zoneId": "glimmerwood",
+      "subAreaId": "haunted-grove"
+    }
+  },
+  "event": "interact",
+  "scriptId": "thundurus-scorch-rings-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.thundurus"
+    },
+    {
+      "setFlag": "world.thundurus.scorch-rings-read"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "reshiram-clue-tally-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A tally-stone records the court's last sitting. It counts three testimonies heard and none judged true."
+        }
+      ]
+    }
+  ]
+}

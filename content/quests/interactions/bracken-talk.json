@@ -7,7 +7,17 @@
   "event": "interact",
   "scriptId": "bracken-talk-script",
   "effects": [
-    { "discoverQuest": "side.moss-clock" },
-    { "discoverQuest": "side.high-walk" }
+    {
+      "discoverQuest": "side.moss-clock"
+    },
+    {
+      "discoverQuest": "side.high-walk"
+    },
+    {
+      "discoverQuest": "legendary.thundurus"
+    },
+    {
+      "setFlag": "world.thundurus.keeper-heard"
+    }
   ]
 }

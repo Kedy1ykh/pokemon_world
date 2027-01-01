@@ -1,0 +1,13 @@
+{
+  "id": "reshiram-clue-seal-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A broken seal lies in the dirt. The crack runs through the younger heir's mark, not the elder's."
+        }
+      ]
+    }
+  ]
+}

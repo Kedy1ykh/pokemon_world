@@ -1,0 +1,21 @@
+{
+  "id": "reshiram-light-shard-niche",
+  "target": {
+    "kind": "object",
+    "objectId": "reshiram-light-shard-niche",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "tombs"
+    }
+  },
+  "event": "interact",
+  "scriptId": "reshiram-light-shard-niche-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.reshiram"
+    },
+    {
+      "setFlag": "world.reshiram.shard-niche-read"
+    }
+  ]
+}

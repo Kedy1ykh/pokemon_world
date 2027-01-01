@@ -8402,6 +8402,120 @@
               "value": "down"
             }
           ]
+        },
+        {
+          "height": 16,
+          "id": 125,
+          "name": "zekrom-street-lamp-1",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "First unlit street-lamp"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zekrom-street-lamp-1"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 256,
+          "y": 304
+        },
+        {
+          "height": 16,
+          "id": 126,
+          "name": "zekrom-street-lamp-2",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Second unlit street-lamp"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zekrom-street-lamp-2"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 304,
+          "y": 304
+        },
+        {
+          "height": 16,
+          "id": 127,
+          "name": "zekrom-street-lamp-3",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Third unlit street-lamp"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zekrom-street-lamp-3"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 256,
+          "y": 336
         }
       ],
       "opacity": 1,
@@ -8412,7 +8526,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 125,
+  "nextobjectid": 128,
   "orientation": "orthogonal",
   "properties": [
     {

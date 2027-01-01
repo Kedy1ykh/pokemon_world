@@ -1,0 +1,19 @@
+{
+  "id": "thundurus-bolt-2",
+  "target": {
+    "kind": "object",
+    "objectId": "thundurus-bolt-2",
+    "site": {
+      "zoneId": "glimmerwood",
+      "subAreaId": "haunted-grove"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.thundurus",
+    "status": "active",
+    "beatId": "enriching-bolt"
+  },
+  "handlerId": "legendary.thundurus.enriching-bolt",
+  "scriptId": "thundurus-bolt-2-script"
+}

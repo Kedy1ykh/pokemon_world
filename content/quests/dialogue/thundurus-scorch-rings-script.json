@@ -1,0 +1,13 @@
+{
+  "id": "thundurus-scorch-rings-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Three scorch-rings ring the Haunted Grove's edge. Each one's pattern points to a dead heartwood that the storm may safely take."
+        }
+      ]
+    }
+  ]
+}

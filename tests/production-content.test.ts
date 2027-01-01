@@ -843,6 +843,7 @@ describe('production bundle and loader', () => {
       'canopy-planters-promise',
       'cinder-caldera-bathhouse-token',
       'cinderworks-second-gauge',
+      'cinderworks-split-dragon-ideals',
       'deepreach-lost-hour',
       'frostveil-first-lantern',
       'harborline-low-water-table',
@@ -854,9 +855,14 @@ describe('production bundle and loader', () => {
       'sunscar-star-socket',
       'tideglass-storm-watch-lantern',
       'wayfarer-guest-star',
+      'wayfarer-split-dragon-truth',
     ]);
     expect(Object.keys(familyRecords('quests'))).toEqual([
       'legendary.mewtwo',
+      'legendary.reshiram',
+      'legendary.thundurus',
+      'legendary.tornadus',
+      'legendary.zekrom',
       'mythical.diancie',
       'mythical.mew',
       'side.bathhouse-spring',

@@ -1,0 +1,203 @@
+{
+  "id": "legendary.tornadus",
+  "kind": "legendary-mythical",
+  "speciesId": "tornadus",
+  "title": "The Turning Gale",
+  "journal": {
+    "lead": "The orchard-warden says the harvest wind has come early and cold, and the season-wheels at the field-shrine have been turning backward since. Three wheels stand over the frosted blossoms; the shrine mark says: when the wind forgets its turn, climb and turn it back."
+  },
+  "leads": [
+    {
+      "id": "orchard-warden-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "orris-talk"
+      }
+    },
+    {
+      "id": "field-shrine-wheels",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "tornadus-season-wheels"
+      }
+    }
+  ],
+  "handlerId": "legendary.tornadus.reveal-glass",
+  "beats": [
+    {
+      "id": "wind-out-of-season",
+      "role": "lead",
+      "title": "The Wind Out of Season",
+      "goal": "Learn why the harvest wind has turned cold.",
+      "objectives": [
+        {
+          "id": "hear-warden",
+          "text": "Hear the Old Barrow orchard-warden's account",
+          "doneWhen": {
+            "flag": "world.tornadus.warden-heard"
+          }
+        },
+        {
+          "id": "read-shrine",
+          "text": "Examine the backward-turning season-wheels and read the shrine mark",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.tornadus.wheels-read",
+                "world.tornadus.shrine-mark-read"
+              ],
+              "n": 2
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.tornadus.wheels-read",
+              "world.tornadus.shrine-mark-read"
+            ],
+            "target": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-season-wheels",
+      "role": "trial",
+      "title": "The Three Season-Wheels",
+      "goal": "Turn the three reversed season-wheels at the Aurora Spire's ledges.",
+      "objectives": [
+        {
+          "id": "turn-wheels",
+          "text": "Turn the thaw, high-sun, and first-frost wheels to their marked notches",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.tornadus.wheel-thaw-turned",
+                "legendary.tornadus.wheel-sun-turned",
+                "legendary.tornadus.wheel-frost-turned"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.tornadus.wheel-thaw-turned",
+              "legendary.tornadus.wheel-sun-turned",
+              "legendary.tornadus.wheel-frost-turned"
+            ],
+            "target": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "turning-gale",
+      "role": "trial",
+      "signatureId": "legendary.tornadus.turning-gale",
+      "title": "The Turning Gale",
+      "goal": "Turn the three season-vanes in the almanac order to open the Eye of the Gale.",
+      "objectives": [
+        {
+          "id": "turn-gale",
+          "text": "Turn the season-vanes in the order thaw, high sun, first frost",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.tornadus.gale-thaw-held",
+                "legendary.tornadus.gale-sun-held",
+                "legendary.tornadus.gale-frost-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.tornadus.gale-thaw-held",
+              "legendary.tornadus.gale-sun-held",
+              "legendary.tornadus.gale-frost-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.tornadus.gale-turned"
+        }
+      ]
+    },
+    {
+      "id": "eyes-threshold",
+      "role": "trial",
+      "title": "The Eye's Threshold",
+      "goal": "Set the three season-wheel emblems in the Eye's locks in the order of the growing year.",
+      "objectives": [
+        {
+          "id": "set-locks",
+          "text": "Set the thaw, high-sun, and first-frost emblems in the growing-year order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.tornadus.lock-thaw-held",
+                "legendary.tornadus.lock-sun-held",
+                "legendary.tornadus.lock-frost-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.tornadus.lock-thaw-held",
+              "legendary.tornadus.lock-sun-held",
+              "legendary.tornadus.lock-frost-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.tornadus.eye-open"
+        }
+      ]
+    },
+    {
+      "id": "eye-of-the-gale",
+      "role": "confrontation",
+      "title": "The Eye of the Gale",
+      "goal": "Enter the Eye of the Gale and capture Tornadus.",
+      "objectives": [
+        {
+          "id": "capture-tornadus",
+          "text": "Capture Tornadus",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "tornadus",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "tornadus"
+          }
+        },
+        {
+          "setFlag": "legendary.tornadus.false-winter-lifted"
+        },
+        {
+          "setFlag": "legendary.tornadus.wind-vane-restored"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "tornadus",
+    "site": {
+      "lairId": "aurora-spire-lair"
+    },
+    "level": 36,
+    "acquisition": "capture"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "reshiram-niche-ideals-script",
+  "variants": [
+    {
+      "id": "reset",
+      "condition": {
+        "flag": "legendary.reshiram.niche-reset"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.reshiram"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The ideals-side niche is not the Shard's place. The Light Shard's light gutters and resets."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The ideals-side niche rejects the Light Shard; it remains dark."
+        }
+      ]
+    }
+  ]
+}

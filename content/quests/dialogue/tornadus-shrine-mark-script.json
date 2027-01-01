@@ -1,0 +1,13 @@
+{
+  "id": "tornadus-shrine-mark-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The shrine mark is cut deep: 'When the wind forgets its turn, climb and turn it back.'"
+        }
+      ]
+    }
+  ]
+}

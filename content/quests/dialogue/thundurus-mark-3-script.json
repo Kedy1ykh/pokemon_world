@@ -1,0 +1,30 @@
+{
+  "id": "thundurus-mark-3-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.thundurus.dead-target-3"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.thundurus"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You mark the third dead heartwood with storm-bait. It is ready for the bolt."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The storm-bait will not hold on living wood; the third ring resets."
+        }
+      ]
+    }
+  ]
+}
