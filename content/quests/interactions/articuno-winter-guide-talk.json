@@ -1,0 +1,17 @@
+{
+  "id": "articuno-winter-guide-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "winter-guide"
+  },
+  "event": "interact",
+  "scriptId": "articuno-winter-guide-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.articuno"
+    },
+    {
+      "setFlag": "world.articuno.winter-guide-heard"
+    }
+  ]
+}

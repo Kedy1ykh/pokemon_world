@@ -1,0 +1,97 @@
+{
+  "id": "moltres-hot-springs-keeper-script",
+  "variants": [
+    {
+      "id": "lead",
+      "condition": {
+        "questStatus": "legendary.moltres",
+        "status": "active",
+        "beatId": "late-spring"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.moltres"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Spring cannot come while the festival fire is cold, and the fire bird that migrates north with spring has not returned.",
+          "speakerId": "hot-springs-keeper"
+        },
+        {
+          "kind": "line",
+          "text": "The old mark on the cold hearth reads: when the crown is cold, carry the last ember to the rim.",
+          "speakerId": "hot-springs-keeper"
+        },
+        {
+          "kind": "line",
+          "text": "Take the firepot. The last live coal is still in the Boiling Crown's old vent.",
+          "speakerId": "hot-springs-keeper"
+        }
+      ]
+    },
+    {
+      "id": "trial",
+      "condition": {
+        "any": [
+          {
+            "questStatus": "legendary.moltres",
+            "status": "active",
+            "beatId": "borrowed-ember"
+          },
+          {
+            "questStatus": "legendary.moltres",
+            "status": "active",
+            "beatId": "two-hearths"
+          }
+        ]
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.moltres"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Climb the rim to the old vent and take the last live coal. Shelter it at the wind-shelters and carry it to the fire-bowl.",
+          "speakerId": "hot-springs-keeper"
+        },
+        {
+          "kind": "line",
+          "text": "If a gust dims it, the ember rekindles at the last shelter. No harm done.",
+          "speakerId": "hot-springs-keeper"
+        }
+      ]
+    },
+    {
+      "id": "complete",
+      "condition": {
+        "questStatus": "legendary.moltres",
+        "status": "complete"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.moltres"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The fire-bowl is lit, the springs are steaming, and spring is here. The bird came back with it.",
+          "speakerId": "hot-springs-keeper"
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The bathhouse steam is thin today. The hearth needs tending.",
+          "speakerId": "hot-springs-keeper"
+        }
+      ]
+    }
+  ]
+}

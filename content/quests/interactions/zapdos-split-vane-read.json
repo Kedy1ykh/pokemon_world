@@ -1,0 +1,21 @@
+{
+  "id": "zapdos-split-vane-read",
+  "target": {
+    "kind": "object",
+    "objectId": "zapdos-split-vane",
+    "site": {
+      "zoneId": "skyreach",
+      "subAreaId": "cloudspire"
+    }
+  },
+  "event": "interact",
+  "scriptId": "zapdos-split-vane-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.zapdos"
+    },
+    {
+      "setFlag": "world.zapdos.split-vane-read"
+    }
+  ]
+}

@@ -2194,6 +2194,249 @@
       "id": "side.warden-bell.bell-rung",
       "owner": "side.warden-bell",
       "initial": false
+    },
+    {
+      "id": "world.articuno.winter-guide-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.articuno.keystone-ring-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.articuno.keystone-first-held",
+      "owner": "legendary.articuno",
+      "initial": false,
+      "group": "articuno-keystone-first"
+    },
+    {
+      "id": "legendary.articuno.keystone-first-unheld",
+      "owner": "legendary.articuno",
+      "initial": false,
+      "group": "articuno-keystone-first"
+    },
+    {
+      "id": "legendary.articuno.keystone-second-held",
+      "owner": "legendary.articuno",
+      "initial": false,
+      "group": "articuno-keystone-second"
+    },
+    {
+      "id": "legendary.articuno.keystone-second-unheld",
+      "owner": "legendary.articuno",
+      "initial": false,
+      "group": "articuno-keystone-second"
+    },
+    {
+      "id": "legendary.articuno.keystone-third-held",
+      "owner": "legendary.articuno",
+      "initial": false,
+      "group": "articuno-keystone-third"
+    },
+    {
+      "id": "legendary.articuno.keystone-third-unheld",
+      "owner": "legendary.articuno",
+      "initial": false,
+      "group": "articuno-keystone-third"
+    },
+    {
+      "id": "legendary.articuno.form-base",
+      "owner": "legendary.articuno",
+      "initial": false,
+      "group": "articuno-roost-form"
+    },
+    {
+      "id": "legendary.articuno.form-galar",
+      "owner": "legendary.articuno",
+      "initial": false,
+      "group": "articuno-roost-form"
+    },
+    {
+      "id": "legendary.articuno.whiteout-passage",
+      "owner": "legendary.articuno",
+      "initial": false
+    },
+    {
+      "id": "legendary.articuno.long-winter-nave-open",
+      "owner": "legendary.articuno",
+      "initial": false
+    },
+    {
+      "id": "legendary.articuno.roost-reopened",
+      "owner": "legendary.articuno",
+      "initial": false
+    },
+    {
+      "id": "world.zapdos.storm-watch-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.zapdos.split-vane-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.zapdos.coil-windward-held",
+      "owner": "legendary.zapdos",
+      "initial": false,
+      "group": "zapdos-coil-windward"
+    },
+    {
+      "id": "legendary.zapdos.coil-windward-unheld",
+      "owner": "legendary.zapdos",
+      "initial": false,
+      "group": "zapdos-coil-windward"
+    },
+    {
+      "id": "legendary.zapdos.coil-leeward-held",
+      "owner": "legendary.zapdos",
+      "initial": false,
+      "group": "zapdos-coil-leeward"
+    },
+    {
+      "id": "legendary.zapdos.coil-leeward-unheld",
+      "owner": "legendary.zapdos",
+      "initial": false,
+      "group": "zapdos-coil-leeward"
+    },
+    {
+      "id": "legendary.zapdos.coil-crown-held",
+      "owner": "legendary.zapdos",
+      "initial": false,
+      "group": "zapdos-coil-crown"
+    },
+    {
+      "id": "legendary.zapdos.coil-crown-unheld",
+      "owner": "legendary.zapdos",
+      "initial": false,
+      "group": "zapdos-coil-crown"
+    },
+    {
+      "id": "legendary.zapdos.vane-rung-held",
+      "owner": "legendary.zapdos",
+      "initial": false,
+      "group": "zapdos-vane-rung"
+    },
+    {
+      "id": "legendary.zapdos.vane-rung-unheld",
+      "owner": "legendary.zapdos",
+      "initial": false,
+      "group": "zapdos-vane-rung"
+    },
+    {
+      "id": "legendary.zapdos.form-base",
+      "owner": "legendary.zapdos",
+      "initial": false,
+      "group": "zapdos-storm-form"
+    },
+    {
+      "id": "legendary.zapdos.form-galar",
+      "owner": "legendary.zapdos",
+      "initial": false,
+      "group": "zapdos-storm-form"
+    },
+    {
+      "id": "legendary.zapdos.struck-spire",
+      "owner": "legendary.zapdos",
+      "initial": false
+    },
+    {
+      "id": "legendary.zapdos.thunderhead-roost-open",
+      "owner": "legendary.zapdos",
+      "initial": false
+    },
+    {
+      "id": "legendary.zapdos.summer-storm-returns",
+      "owner": "legendary.zapdos",
+      "initial": false
+    },
+    {
+      "id": "world.moltres.hot-springs-keeper-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.moltres.cold-hearth-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.moltres.ember-taken-held",
+      "owner": "legendary.moltres",
+      "initial": false,
+      "group": "moltres-ember-taken"
+    },
+    {
+      "id": "legendary.moltres.ember-taken-unheld",
+      "owner": "legendary.moltres",
+      "initial": false,
+      "group": "moltres-ember-taken"
+    },
+    {
+      "id": "legendary.moltres.ember-sheltered-lower-held",
+      "owner": "legendary.moltres",
+      "initial": false,
+      "group": "moltres-ember-sheltered-lower"
+    },
+    {
+      "id": "legendary.moltres.ember-sheltered-lower-unheld",
+      "owner": "legendary.moltres",
+      "initial": false,
+      "group": "moltres-ember-sheltered-lower"
+    },
+    {
+      "id": "legendary.moltres.ember-sheltered-upper-held",
+      "owner": "legendary.moltres",
+      "initial": false,
+      "group": "moltres-ember-sheltered-upper"
+    },
+    {
+      "id": "legendary.moltres.ember-sheltered-upper-unheld",
+      "owner": "legendary.moltres",
+      "initial": false,
+      "group": "moltres-ember-sheltered-upper"
+    },
+    {
+      "id": "legendary.moltres.fire-bowl-lit-held",
+      "owner": "legendary.moltres",
+      "initial": false,
+      "group": "moltres-fire-bowl-lit"
+    },
+    {
+      "id": "legendary.moltres.fire-bowl-lit-unheld",
+      "owner": "legendary.moltres",
+      "initial": false,
+      "group": "moltres-fire-bowl-lit"
+    },
+    {
+      "id": "legendary.moltres.form-base",
+      "owner": "legendary.moltres",
+      "initial": false,
+      "group": "moltres-hearth-form"
+    },
+    {
+      "id": "legendary.moltres.form-galar",
+      "owner": "legendary.moltres",
+      "initial": false,
+      "group": "moltres-hearth-form"
+    },
+    {
+      "id": "legendary.moltres.borrowed-ember",
+      "owner": "legendary.moltres",
+      "initial": false
+    },
+    {
+      "id": "legendary.moltres.spring-caldera-open",
+      "owner": "legendary.moltres",
+      "initial": false
+    },
+    {
+      "id": "legendary.moltres.spring-returns",
+      "owner": "legendary.moltres",
+      "initial": false
     }
   ]
 }

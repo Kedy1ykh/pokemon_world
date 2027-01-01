@@ -1,0 +1,17 @@
+{
+  "id": "moltres-hot-springs-keeper-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "hot-springs-keeper"
+  },
+  "event": "interact",
+  "scriptId": "moltres-hot-springs-keeper-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.moltres"
+    },
+    {
+      "setFlag": "world.moltres.hot-springs-keeper-heard"
+    }
+  ]
+}

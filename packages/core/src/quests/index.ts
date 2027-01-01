@@ -44,6 +44,11 @@ export {
   DIANCIE_DIAMOND_STORM_HANDLER_ID,
 } from './diancie-handlers';
 export {
+  ARTICUNO_WHITEOUT_PASSAGE_HANDLER_ID,
+  MOLTRES_BORROWED_EMBER_HANDLER_ID,
+  ZAPDOS_STRUCK_SPIRE_HANDLER_ID,
+} from './bird-handlers';
+export {
   JOURNAL_CATEGORIES,
   advanceQuests,
   discoverQuestInSnapshot,

@@ -10460,6 +10460,330 @@
           "width": 16,
           "x": 208,
           "y": 432
+        },
+        {
+          "height": 16,
+          "name": "moltres-old-vent",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Old vent"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "moltres-old-vent"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "legendary.moltres.ember-taken-held"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 320,
+          "y": 96,
+          "id": 171
+        },
+        {
+          "height": 16,
+          "name": "moltres-wind-shelter-lower",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Lower wind-shelter"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "moltres-wind-shelter-lower"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "legendary.moltres.ember-sheltered-lower-held"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 352,
+          "y": 112,
+          "id": 172
+        },
+        {
+          "height": 16,
+          "name": "moltres-wind-shelter-upper",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Upper wind-shelter"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "moltres-wind-shelter-upper"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "legendary.moltres.ember-sheltered-upper-held"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 368,
+          "y": 96,
+          "id": 173
+        },
+        {
+          "height": 16,
+          "name": "moltres-fire-bowl",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The crown fire-bowl"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "moltres-fire-bowl"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "legendary.moltres.fire-bowl-lit-held"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 400,
+          "y": 96,
+          "id": 174
+        },
+        {
+          "height": 16,
+          "name": "moltres-two-hearths",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The two hearths"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "moltres-two-hearths"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "legendary.moltres.spring-caldera-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 576,
+          "y": 80,
+          "id": 175
+        },
+        {
+          "height": 16,
+          "name": "boiling-crown-spring-caldera-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "cinder-caldera"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "boiling-crown-spring-caldera"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "spring-caldera-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Spring Caldera"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.moltres.spring-caldera-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 576,
+          "y": 96,
+          "id": 176
+        },
+        {
+          "height": 16,
+          "name": "boiling-crown-spring-caldera-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "boiling-crown-spring-caldera-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "right"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 560,
+          "y": 96,
+          "id": 177
+        },
+        {
+          "height": 16,
+          "name": "boiling-crown-spring-steam",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Steam rising from the springs"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.moltres.spring-returns"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 560,
+          "y": 112,
+          "id": 178
         }
       ],
       "opacity": 1,
@@ -10470,7 +10794,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 171,
+  "nextobjectid": 179,
   "orientation": "orthogonal",
   "properties": [
     {

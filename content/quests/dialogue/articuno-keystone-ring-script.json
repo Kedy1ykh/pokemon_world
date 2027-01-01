@@ -1,0 +1,13 @@
+{
+  "id": "articuno-keystone-ring-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "An empty ring of frost-worn sockets waits at the Spire's foot. Three keystones are missing, and the old Wayfarer mark reads: the far cold carries those who keep faith, not those who demand passage."
+        }
+      ]
+    }
+  ]
+}

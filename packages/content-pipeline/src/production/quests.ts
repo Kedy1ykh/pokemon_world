@@ -1249,9 +1249,21 @@ function validateQuestCorpusSemantics(
     // test-only fixtures, for example). Only declarations whose scope exists
     // in this corpus are validated and attachable; the production corpus
     // contains every authored quest, so production declarations are never
-    // skipped.
+    // skipped. A subset corpus can also reuse a production quest id for a
+    // synthetic record (the quest-path fixture corpus reuses
+    // "legendary.articuno"), so a quest-scoped declaration belongs to this
+    // corpus only when at least one of its declared flag writes is declared
+    // here; otherwise its flags are foreign to the subset and the whole
+    // declaration is treated as out-of-corpus. A declaration with no flag
+    // writes still attaches by scope alone, and the production corpus keeps
+    // the unknown-flag and write-scope checks for every authored declaration.
     const scopePresent =
       declaration.scope === 'world' || corpus.quests.has(declaration.scope);
+    const declarationPresent =
+      scopePresent &&
+      (declaration.scope === 'world' ||
+        declaration.allowedFlagWrites.length === 0 ||
+        declaration.allowedFlagWrites.some((flagId) => corpus.flags.has(flagId)));
     if (handlerIndices.has(declaration.id)) {
       report(
         'QST-HANDLER',
@@ -1262,9 +1274,9 @@ function validateQuestCorpusSemantics(
       );
     } else {
       handlerIndices.set(declaration.id, index);
-      if (scopePresent) handlerById.set(declaration.id, declaration);
+      if (declarationPresent) handlerById.set(declaration.id, declaration);
     }
-    if (!scopePresent) return;
+    if (!declarationPresent) return;
     declaration.allowedFlagWrites.forEach((flagId, flagIndex) => {
       const flag = corpus.flags.get(flagId);
       if (!flag) {

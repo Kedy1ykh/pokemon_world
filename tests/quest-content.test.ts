@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 32,
-        cast: 73,
-        flags: 419,
-        dialogue: 288,
+        quests: 35,
+        cast: 76,
+        flags: 462,
+        dialogue: 303,
         discoveries: 14,
-        interactions: 418,
+        interactions: 441,
       },
     });
   });
@@ -1041,6 +1041,9 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'world.trainer',
       'mythical.diancie.carbink-dance',
       'mythical.diancie.diamond-storm',
+      'legendary.articuno.whiteout-passage',
+      'legendary.zapdos.struck-spire',
+      'legendary.moltres.borrowed-ember',
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 5)) {
       expect(declaration.milestone).toBe('M1');
@@ -1063,10 +1066,25 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       scope: 'world',
       milestone: 'M3',
     });
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(8)) {
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(8, 10)) {
       expect(declaration.milestone).toBe('M1');
       expect(declaration.scope).toBe('mythical.diancie');
     }
+    expect(
+      PRODUCTION_QUEST_HANDLER_REGISTRY.slice(10).map((declaration) => [
+        declaration.id,
+        declaration.scope,
+        declaration.milestone,
+      ]),
+    ).toEqual([
+      [
+        'legendary.articuno.whiteout-passage',
+        'legendary.articuno',
+        'M3',
+      ],
+      ['legendary.zapdos.struck-spire', 'legendary.zapdos', 'M3'],
+      ['legendary.moltres.borrowed-ember', 'legendary.moltres', 'M3'],
+    ]);
 
     const dir = copyQuestCorpus();
     editJson(path.join(dir, 'quests/side.fixture-lost-lamp.json'), (value) => {

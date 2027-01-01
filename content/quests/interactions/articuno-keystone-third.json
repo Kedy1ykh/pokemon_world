@@ -1,0 +1,19 @@
+{
+  "id": "articuno-keystone-third",
+  "target": {
+    "kind": "object",
+    "objectId": "articuno-keystone-third",
+    "site": {
+      "zoneId": "frostveil",
+      "subAreaId": "ice-caves"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.articuno",
+    "status": "active",
+    "beatId": "whiteout-passage"
+  },
+  "handlerId": "legendary.articuno.whiteout-passage",
+  "scriptId": "articuno-whiteout-passage-script"
+}
