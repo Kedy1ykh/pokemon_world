@@ -1,0 +1,18 @@
+{
+  "id": "pass-warden-bell-script",
+  "variants": [
+    {
+      "budgetFor": [{ "questId": "side.warden-bell" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A gate-warden's bell hangs at the Pass without its clapper."
+        },
+        {
+          "kind": "line",
+          "text": "The bracket is worn smooth where the clapper swung. The wear leads down the pass toward the First Marker."
+        }
+      ]
+    }
+  ]
+}

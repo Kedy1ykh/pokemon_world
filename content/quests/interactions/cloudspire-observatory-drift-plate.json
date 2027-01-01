@@ -1,0 +1,32 @@
+{
+  "id": "cloudspire-observatory-drift-plate",
+  "target": {
+    "kind": "object",
+    "objectId": "cloudspire-observatory-drift-plate",
+    "site": {
+      "zoneId": "skyreach",
+      "subAreaId": "cloudspire-observatory"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "all": [
+      {
+        "questStatus": "side.the-standing-stars",
+        "status": "active",
+        "beatId": "read-the-drift"
+      },
+      {
+        "not": {
+          "flag": "world.skyreach.drift-plate.star-court"
+        }
+      }
+    ]
+  },
+  "scriptId": "skyreach-drift-plate-script",
+  "effects": [
+    {
+      "setFlag": "world.skyreach.drift-plate.star-court"
+    }
+  ]
+}

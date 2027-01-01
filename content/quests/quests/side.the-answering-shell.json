@@ -1,0 +1,58 @@
+{
+  "id": "side.the-answering-shell",
+  "kind": "side",
+  "shape": "mystery",
+  "zoneId": "skyreach",
+  "title": "The Answering Shell",
+  "journal": {
+    "lead": "A wind-shell on Mica's carving rack at the observatory hums when the mountain is quiet. The spires cut their shells to carry echoes, and this one is answering the old marks at the Sky Ruins waystone. Carry it there, then hang it where the whole observatory can hear it."
+  },
+  "leads": [
+    {
+      "id": "wind-shell-rack",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "cloudspire-observatory-wind-shell-rack"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "carry-the-shell",
+      "title": "Carry the shell to the waystone",
+      "goal": "Carry the answering wind-shell to the Sky Ruins waystone and listen for the echo in the old marks.",
+      "objectives": [
+        {
+          "id": "carry-the-shell",
+          "text": "Listen with the shell at the Sky Ruins waystone",
+          "doneWhen": {
+            "all": [
+              { "flag": "world.skyreach.wind-shell-taken" },
+              { "flag": "world.skyreach.sky-ruins-route-read" }
+            ]
+          },
+          "assistHint": "The Sky Ruins waystone stands near the near ruins' edge."
+        }
+      ],
+      "effects": [{ "setFlag": "side.the-answering-shell.echo-heard" }]
+    },
+    {
+      "id": "hang-the-shell",
+      "title": "Hang the answering shell",
+      "goal": "Hang the shell on the observatory's echo-post beside the star court.",
+      "objectives": [
+        {
+          "id": "hang-the-shell",
+          "text": "Hang the shell on the echo-post",
+          "doneWhen": { "flag": "world.skyreach.echo-shell-hung" },
+          "assistHint": "The echo-post stands by the observatory star court."
+        }
+      ],
+      "effects": [{ "setFlag": "side.the-answering-shell.echo-hung" }]
+    }
+  ],
+  "rewards": [
+    { "recordDiscovery": "skyreach-answering-shell" },
+    { "grantItem": { "itemId": "shell-bell", "quantity": 1 } }
+  ]
+}

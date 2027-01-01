@@ -1,9 +1,11 @@
 import {
   applyAction,
+  applyQuestEffects,
   advanceQuests,
   conditionFactsFromSave,
   computePostBattleEvolutionOffers,
   createBattle,
+  discoverQuestInSnapshot,
   encounterNodesFromMap,
   hasBadge,
   miniBossWinFlag,
@@ -62,6 +64,7 @@ import {
 } from '../autosave';
 import type { AudioService } from '../audio';
 import {
+  acquireUniqueInSnapshot,
   commitEvolution,
   createBattleRewardSession,
   consumeThrownBall,
@@ -861,17 +864,26 @@ export function createAppController(
     }
   }
 
+  interface UniqueCaptureClosure {
+    readonly metadata: AcquisitionMetadata;
+    readonly afterCapture: (snapshot: SaveSnapshot) => SaveSnapshot;
+  }
+
   /**
    * The one-commit unique capture payload (#78/#79/#84): the battle-end
    * acquisition fills the unique slot, records dex/variant state, closes the
-   * quest at its confrontation beat, and writes the final beat's world flags
-   * in the same snapshot. Nothing is queued for a later write.
+   * quest at its confrontation beat, and the closure applies every final-beat
+   * effect, quest reward, and capture-time handler effect through the shared
+   * effect path before the same autosave commit. Nothing is queued for a
+   * later write.
    */
-  function uniqueCaptureMetadata(
+  function uniqueCaptureClosure(
     speciesId: string,
-  ): AcquisitionMetadata | undefined {
-    if (quests === undefined) return undefined;
-    const quest = Object.values(quests.quests)
+  ): UniqueCaptureClosure | undefined {
+    if (quests === undefined || game === undefined) return undefined;
+    const catalog = quests;
+    const content = game;
+    const quest = Object.values(catalog.quests)
       .filter((candidate) => candidate.kind === 'legendary-mythical')
       .sort((left, right) =>
         left.id < right.id ? -1 : left.id > right.id ? 1 : 0,
@@ -886,11 +898,69 @@ export function createAppController(
     for (const effect of [...(finalBeat.effects ?? []), ...(quest.rewards ?? [])]) {
       if ('setFlag' in effect) flags.add(effect.setFlag);
     }
+    const handlerIds = [finalBeat.handlerId, quest.handlerId].filter(
+      (handlerId): handlerId is string => handlerId !== undefined,
+    );
+    const effectContext = {
+      facts: content.save,
+      flagGroups: catalog.flagGroups,
+      acquireUnique: (current: SaveSnapshot, targetSpeciesId: string) =>
+        acquireUniqueInSnapshot(current, targetSpeciesId, content, catalog),
+      discoverQuest: (current: SaveSnapshot, questId: string) =>
+        discoverQuestInSnapshot(current, questId, catalog.quests),
+    };
+    const applyCaptureEffects = (
+      snapshot: SaveSnapshot,
+      effects: readonly Effect[],
+    ): SaveSnapshot => {
+      const applied = applyQuestEffects(snapshot, effects, effectContext);
+      if (!applied.ok) {
+        throw new Error(
+          `The unique capture effects could not be applied: ${applied.reason}.`,
+        );
+      }
+      return applied.snapshot;
+    };
     return {
-      questUpdates: {
-        [quest.id]: { status: 'complete', beatId: finalBeat.id },
+      metadata: {
+        questUpdates: {
+          [quest.id]: { status: 'complete', beatId: finalBeat.id },
+        },
+        ...(flags.size === 0 ? {} : { flags: [...flags].sort() }),
       },
-      ...(flags.size === 0 ? {} : { flags: [...flags].sort() }),
+      afterCapture: (snapshot) => {
+        // The acquisition has already filled the slot and closed the quest.
+        // Static completion effects and rewards land first, then the
+        // declared beat and quest handlers run against the completed state
+        // so a handler can read this quest's own flags and inventory.
+        let current = applyCaptureEffects(snapshot, [
+          ...(finalBeat.effects ?? []),
+          ...(quest.rewards ?? []),
+        ]);
+        for (const handlerId of handlerIds) {
+          const overrides = conditionOverridesFor(
+            current,
+            store.getState().world?.zoneId ?? null,
+          );
+          const result = runQuestHandler(
+            {
+              handlerId,
+              ownerQuestId: quest.id,
+              snapshot: current,
+              facts: conditionFactsFromSave(current, overrides),
+            },
+            PRODUCTION_QUEST_HANDLER_IMPLEMENTATIONS,
+            PRODUCTION_QUEST_HANDLER_REGISTRY,
+          );
+          if (!result.ok) {
+            throw new Error(
+              `The unique capture handler "${handlerId}" could not run: ${result.reason}.`,
+            );
+          }
+          current = applyCaptureEffects(current, result.effects);
+        }
+        return current;
+      },
     };
   }
 
@@ -942,11 +1012,11 @@ export function createAppController(
           }),
       ...(battleFacts === undefined ? {} : { battle: battleFacts }),
     };
-    const captureMetadata =
+    const uniqueCapture =
       runtime.kind === 'unique' &&
       outcome.capture !== null &&
       runtime.spawn !== null
-        ? uniqueCaptureMetadata(runtime.spawn.speciesId)
+        ? uniqueCaptureClosure(runtime.spawn.speciesId)
         : undefined;
     // A mini-boss win advances its quest's trial beat and pays the once-only
     // reward inside the same battle-end snapshot as the win flag. Validation
@@ -990,7 +1060,12 @@ export function createAppController(
       ...(outcome.capture === null
         ? {}
         : { captureInstanceId: ids.next('pokemon') }),
-      ...(captureMetadata === undefined ? {} : { captureMetadata }),
+      ...(uniqueCapture === undefined
+        ? {}
+        : {
+            captureMetadata: uniqueCapture.metadata,
+            afterCapture: uniqueCapture.afterCapture,
+          }),
       nickname: null,
       ...(outcome.kind === 'victory' && gym !== undefined
         ? { badgeIds: [gym.badgeId] }

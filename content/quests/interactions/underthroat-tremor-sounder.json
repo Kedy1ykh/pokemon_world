@@ -1,0 +1,11 @@
+{
+  "id": "underthroat-tremor-sounder",
+  "target": {
+    "kind": "object",
+    "objectId": "underthroat-tremor-sounder",
+    "site": { "zoneId": "deepreach", "subAreaId": "underthroat" }
+  },
+  "event": "interact",
+  "scriptId": "tremor-sounder-script",
+  "effects": [{ "setFlag": "world.deepreach.tremor-sounder.2" }]
+}

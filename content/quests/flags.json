@@ -1613,6 +1613,56 @@
       "initial": false
     },
     {
+      "id": "world.skyreach.drift-plate.star-court",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.skyreach.drift-plate.cloudspire-shelf",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.skyreach.drift-plate.meteor-fall",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.skyreach.tally-reset",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.skyreach.wind-shell-taken",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.skyreach.echo-shell-hung",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "side.the-standing-stars.drift-read",
+      "owner": "side.the-standing-stars",
+      "initial": false
+    },
+    {
+      "id": "side.the-standing-stars.tally-reset",
+      "owner": "side.the-standing-stars",
+      "initial": false
+    },
+    {
+      "id": "side.the-answering-shell.echo-heard",
+      "owner": "side.the-answering-shell",
+      "initial": false
+    },
+    {
+      "id": "side.the-answering-shell.echo-hung",
+      "owner": "side.the-answering-shell",
+      "initial": false
+    },
+    {
       "id": "world.trainer.skyreach-archive-student-1.defeated",
       "owner": "world",
       "initial": false
@@ -1988,6 +2038,161 @@
     {
       "id": "side.storm-watch-lantern.lantern-lit",
       "owner": "side.storm-watch-lantern",
+      "initial": false
+    },
+    {
+      "id": "side.tremor-log.readings-taken",
+      "owner": "side.tremor-log",
+      "initial": false
+    },
+    {
+      "id": "side.tremor-log.log-filed",
+      "owner": "side.tremor-log",
+      "initial": false
+    },
+    {
+      "id": "world.deepreach.tremor-sounder.1",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.deepreach.tremor-sounder.2",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.deepreach.tremor-sounder.3",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.deepreach.tremor-log-filed",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "side.lost-hour.clue-found",
+      "owner": "side.lost-hour",
+      "initial": false
+    },
+    {
+      "id": "side.lost-hour.gallery-retimed",
+      "owner": "side.lost-hour",
+      "initial": false
+    },
+    {
+      "id": "world.deepreach.slow-hour-found",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.cinderworks.rail-clip.1",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.cinderworks.rail-clip.2",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.cinderworks.rail-clip.3",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.cinderworks.dead-line-joint-seated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.cinderworks.cold-joint-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.cinderworks.lab-car-log-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.cinderworks.steamheart-gauge-trued",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "side.cold-joint.clips-recovered",
+      "owner": "side.cold-joint",
+      "initial": false
+    },
+    {
+      "id": "side.cold-joint.joint-forged",
+      "owner": "side.cold-joint",
+      "initial": false
+    },
+    {
+      "id": "side.steamheart-second-gauge.log-found",
+      "owner": "side.steamheart-second-gauge",
+      "initial": false
+    },
+    {
+      "id": "side.steamheart-second-gauge.gauge-trued",
+      "owner": "side.steamheart-second-gauge",
+      "initial": false
+    },
+    {
+      "id": "world.spireward.waystone.south-foot",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.spireward.waystone.heal-spring",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.spireward.waystone.old-gate",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.spireward.way-cairn-reset",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.spireward.warden-bell-examined",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.spireward.bell-clapper-found",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.spireward.warden-bell-rung",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "side.pass-way-cairn.stones-recovered",
+      "owner": "side.pass-way-cairn",
+      "initial": false
+    },
+    {
+      "id": "side.pass-way-cairn.waystones-restored",
+      "owner": "side.pass-way-cairn",
+      "initial": false
+    },
+    {
+      "id": "side.warden-bell.bell-read",
+      "owner": "side.warden-bell",
+      "initial": false
+    },
+    {
+      "id": "side.warden-bell.bell-rung",
+      "owner": "side.warden-bell",
       "initial": false
     }
   ]

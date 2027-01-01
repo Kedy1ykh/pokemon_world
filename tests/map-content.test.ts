@@ -73,6 +73,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'bone-quarry',
       'bram-gym',
       'canopy-cave',
+      'ciel-gym',
       'cloudspire',
       'cloudspire-observatory',
       'cloudspire-observatory-healing',
@@ -109,6 +110,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'industrial-town-healing',
       'industrial-town-shop',
       'island-shrines',
+      'kett-gym',
       'lava-tubes',
       'lunar-solar-observatory',
       'maren-gym',
@@ -161,7 +163,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'underground-lake',
       'underthroat',
       'upper-range',
-      'written-stair',
+      'written-stair'
     ];
     const outDir = makeTempDir('map-build');
     const manifest = buildContent(outDir);

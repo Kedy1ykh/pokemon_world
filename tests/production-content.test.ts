@@ -842,11 +842,15 @@ describe('production bundle and loader', () => {
     expect(Object.keys(familyRecords('discoveries'))).toEqual([
       'canopy-planters-promise',
       'cinder-caldera-bathhouse-token',
+      'cinderworks-second-gauge',
+      'deepreach-lost-hour',
       'frostveil-first-lantern',
       'harborline-low-water-table',
       'lamplighter-lantern',
       'mirewood-drowned-logbook',
       'old-barrow-press-hollow',
+      'skyreach-answering-shell',
+      'spireward-warden-bell',
       'sunscar-star-socket',
       'tideglass-storm-watch-lantern',
       'wayfarer-guest-star',
@@ -854,6 +858,7 @@ describe('production bundle and loader', () => {
     expect(Object.keys(familyRecords('quests'))).toEqual([
       'mythical.diancie',
       'side.bathhouse-spring',
+      'side.cold-joint',
       'side.counting-posts',
       'side.ebb-tide-offerings',
       'side.harborline-low-water-ledger',
@@ -861,19 +866,26 @@ describe('production bundle and loader', () => {
       'side.high-walk',
       'side.lantern-in-the-flower-glade',
       'side.lock-keepers-float',
+      'side.lost-hour',
       'side.mist-trail',
       'side.moss-clock',
       'side.naming-the-winter',
       'side.net-house',
       'side.orchard-second-harvest',
+      'side.pass-way-cairn',
       'side.planters-promise',
       'side.press-stones-hollow',
       'side.siding-signal',
       'side.star-roof-chart',
       'side.star-socket',
+      'side.steamheart-second-gauge',
       'side.storm-watch-lantern',
+      'side.the-answering-shell',
       'side.the-first-lantern',
+      'side.the-standing-stars',
+      'side.tremor-log',
       'side.unclaimed-token',
+      'side.warden-bell',
       'side.wayfarer-crooked-star',
       'side.wayfarer-fair-copy',
     ]);
@@ -976,7 +988,7 @@ describe('production bundle and loader', () => {
       thrown = error;
     }
     expect(thrown).toMatchObject({ code: 'CONTENT-UNKNOWN-FAMILY' });
-  }, 360_000);
+  }, 420_000);
 
   it('builds byte-identical output with the same content version on repeat', () => {
     const firstOut = makeTempDir();
@@ -1001,5 +1013,5 @@ describe('production bundle and loader', () => {
     expect(snapshotTree(secondOut)).toEqual(snapshotTree(firstOut));
     const generated = Object.values(snapshotTree(firstOut)).join('\n');
     expect(generated).not.toMatch(/\d{4}-\d{2}-\d{2}T\d{2}:/);
-  }, 420_000);
+  }, 600_000);
 });

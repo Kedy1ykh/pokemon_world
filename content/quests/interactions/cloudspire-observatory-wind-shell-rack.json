@@ -1,0 +1,21 @@
+{
+  "id": "cloudspire-observatory-wind-shell-rack",
+  "target": {
+    "kind": "object",
+    "objectId": "cloudspire-observatory-wind-shell-rack",
+    "site": {
+      "zoneId": "skyreach",
+      "subAreaId": "cloudspire-observatory"
+    }
+  },
+  "event": "interact",
+  "scriptId": "cloudspire-observatory-wind-shell-rack-script",
+  "effects": [
+    {
+      "discoverQuest": "side.the-answering-shell"
+    },
+    {
+      "setFlag": "world.skyreach.wind-shell-taken"
+    }
+  ]
+}

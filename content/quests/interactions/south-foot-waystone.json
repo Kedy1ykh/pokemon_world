@@ -1,0 +1,11 @@
+{
+  "id": "south-foot-waystone",
+  "target": {
+    "kind": "object",
+    "objectId": "south-foot-waystone",
+    "site": { "zoneId": "spireward", "subAreaId": "south-foot" }
+  },
+  "event": "interact",
+  "scriptId": "spireward-waystone-script",
+  "effects": [{ "setFlag": "world.spireward.waystone.south-foot" }]
+}

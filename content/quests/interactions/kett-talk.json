@@ -1,0 +1,7 @@
+{
+  "id": "kett-talk",
+  "target": { "kind": "npc", "castId": "kett" },
+  "event": "interact",
+  "handlerId": "world.gym",
+  "scriptId": "kett-talk-script"
+}

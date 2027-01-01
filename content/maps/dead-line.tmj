@@ -8464,6 +8464,206 @@
           "width": 16,
           "x": 128,
           "y": 48
+        },
+        {
+          "id": 86,
+          "name": "dead-line-rail-clip-1",
+          "type": "prop",
+          "x": 464,
+          "y": 176,
+          "width": 16,
+          "height": 16,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Loose rail clip"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rail"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "dead-line-rail-clip-1"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.cinderworks.rail-clip.1"
+            }
+          ]
+        },
+        {
+          "id": 87,
+          "name": "dead-line-rail-clip-2",
+          "type": "prop",
+          "x": 320,
+          "y": 208,
+          "width": 16,
+          "height": 16,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Loose rail clip"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rail"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "dead-line-rail-clip-2"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.cinderworks.rail-clip.2"
+            }
+          ]
+        },
+        {
+          "id": 88,
+          "name": "dead-line-rail-clip-3",
+          "type": "prop",
+          "x": 640,
+          "y": 144,
+          "width": 16,
+          "height": 16,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Loose rail clip"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rail"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "dead-line-rail-clip-3"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.cinderworks.rail-clip.3"
+            }
+          ]
+        },
+        {
+          "id": 89,
+          "name": "dead-line-lab-car-ledger",
+          "type": "prop",
+          "x": 480,
+          "y": 176,
+          "width": 16,
+          "height": 16,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Lab-car logbook"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "log"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "dead-line-lab-car-ledger"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.cinderworks.lab-car-log-read"
+            }
+          ]
+        },
+        {
+          "id": 90,
+          "name": "dead-line-repaired-joint",
+          "type": "prop",
+          "x": 640,
+          "y": 144,
+          "width": 16,
+          "height": 16,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Re-seated Dead Line joint"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rail"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "side.cold-joint.joint-forged"
+            }
+          ]
         }
       ],
       "opacity": 1,
@@ -8474,7 +8674,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 86,
+  "nextobjectid": 91,
   "orientation": "orthogonal",
   "properties": [
     {

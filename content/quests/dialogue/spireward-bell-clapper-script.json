@@ -1,0 +1,18 @@
+{
+  "id": "spireward-bell-clapper-script",
+  "variants": [
+    {
+      "budgetFor": [{ "questId": "side.warden-bell" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A worn bell-clapper rests against the old marker-rail, its crown scuffed with range dust."
+        },
+        {
+          "kind": "line",
+          "text": "You tuck it away; the bell at the Pass is still waiting."
+        }
+      ]
+    }
+  ]
+}
