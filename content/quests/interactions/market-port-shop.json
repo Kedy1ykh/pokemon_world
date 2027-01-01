@@ -1,0 +1,9 @@
+{
+  "id": "market-port-shop",
+  "target": {
+    "kind": "npc",
+    "castId": "market-port-shopkeeper"
+  },
+  "event": "interact",
+  "handlerId": "world.shop"
+}

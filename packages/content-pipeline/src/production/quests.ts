@@ -778,6 +778,15 @@ function validateQuestCorpusSemantics(
     // real class-roster battle; the quest's trial beat reads it and the
     // mini-boss block validates the binding and declaration.
     if (isMiniBossWinFlag(flag.id)) producedFlags.add(flag.id);
+    // An ordinary trainer's defeat and rest-refreshed rematch records are
+    // written by the battle-end domain source from a real class-roster
+    // battle; the placement record validates the map binding and declaration.
+    if (
+      isOrdinaryTrainerDefeatedFlag(flag.id) ||
+      isOrdinaryTrainerRematchFlag(flag.id)
+    ) {
+      producedFlags.add(flag.id);
+    }
   }
   for (const declaration of handlerDeclarations) {
     if (!attachedHandlerIds.has(declaration.id)) continue;

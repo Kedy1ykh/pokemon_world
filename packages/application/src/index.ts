@@ -650,6 +650,7 @@ export {
   type RivalCatalog,
 } from './world/rivals';
 export {
+  findTrainerPlacementAt,
   findTrainerRoster,
   loadTrainerCatalog,
   selectOrdinaryTrainerRoster,

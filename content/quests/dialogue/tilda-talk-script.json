@@ -1,0 +1,99 @@
+{
+  "id": "tilda-talk-script",
+  "variants": [
+    {
+      "id": "world",
+      "condition": {
+        "all": [
+          {
+            "flag": "world.harborline.old-cemetery-route-read"
+          },
+          {
+            "flag": "world.harborline.glasshouse-entrance-seen"
+          }
+        ]
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "tilda",
+          "text": "You have read the Old Cemetery stone and stood at the Glasshouse door."
+        },
+        {
+          "kind": "line",
+          "speakerId": "tilda",
+          "text": "The festival remembers both kinds of promise. Welcome to the vow-post."
+        }
+      ]
+    },
+    {
+      "id": "mystery",
+      "condition": {
+        "all": [
+          {
+            "flag": "world.harborline.old-cemetery-route-read"
+          },
+          {
+            "not": {
+              "flag": "world.harborline.glasshouse-entrance-seen"
+            }
+          }
+        ]
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "tilda",
+          "text": "So you read the Old Cemetery waystone."
+        },
+        {
+          "kind": "line",
+          "speakerId": "tilda",
+          "text": "The old promises there outlast the tide. The stalls will still be here when you return."
+        }
+      ]
+    },
+    {
+      "id": "request",
+      "condition": {
+        "all": [
+          {
+            "flag": "world.harborline.glasshouse-entrance-seen"
+          },
+          {
+            "not": {
+              "flag": "world.harborline.old-cemetery-route-read"
+            }
+          }
+        ]
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "tilda",
+          "text": "You found the Glasshouse door at the Academy."
+        },
+        {
+          "kind": "line",
+          "speakerId": "tilda",
+          "text": "Cora keeps its keys on a long brass ring. Ask her before the tide turns."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "tilda",
+          "text": "The Loyalty Festival's stalls are open, and the vow-post is ready for a new promise."
+        },
+        {
+          "kind": "line",
+          "speakerId": "tilda",
+          "text": "Make your promise here, and the city will remember it."
+        }
+      ]
+    }
+  ]
+}

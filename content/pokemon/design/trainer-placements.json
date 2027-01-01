@@ -1,0 +1,70 @@
+{
+  "family": "trainer-placements",
+  "schemaVersion": 1,
+  "records": [
+    {
+      "id": "harborline-duelist-1",
+      "zoneId": "harborline",
+      "subAreaId": "market-port",
+      "objectId": "harborline-duelist-1",
+      "trainerClassId": "duelist",
+      "tier": "T2"
+    },
+    {
+      "id": "harborline-road-carrier-1",
+      "zoneId": "harborline",
+      "subAreaId": "market-port",
+      "objectId": "harborline-road-carrier-1",
+      "trainerClassId": "road-carrier",
+      "tier": "T2"
+    },
+    {
+      "id": "harborline-angler-1",
+      "zoneId": "harborline",
+      "subAreaId": "harborlight",
+      "objectId": "harborline-angler-1",
+      "trainerClassId": "angler",
+      "tier": "T2"
+    },
+    {
+      "id": "harborline-field-naturalist-1",
+      "zoneId": "harborline",
+      "subAreaId": "harborlight",
+      "objectId": "harborline-field-naturalist-1",
+      "trainerClassId": "field-naturalist",
+      "tier": "T2"
+    },
+    {
+      "id": "harborline-archive-student-1",
+      "zoneId": "harborline",
+      "subAreaId": "academy-library",
+      "objectId": "harborline-archive-student-1",
+      "trainerClassId": "archive-student",
+      "tier": "T2"
+    },
+    {
+      "id": "harborline-storyteller-1",
+      "zoneId": "harborline",
+      "subAreaId": "academy-library",
+      "objectId": "harborline-storyteller-1",
+      "trainerClassId": "storyteller",
+      "tier": "T2"
+    },
+    {
+      "id": "harborline-tinker-1",
+      "zoneId": "harborline",
+      "subAreaId": "sewers-works",
+      "objectId": "harborline-tinker-1",
+      "trainerClassId": "tinker",
+      "tier": "T2"
+    },
+    {
+      "id": "harborline-concord-surveyor-1",
+      "zoneId": "harborline",
+      "subAreaId": "sewers-works",
+      "objectId": "harborline-concord-surveyor-1",
+      "trainerClassId": "concord-surveyor",
+      "tier": "T2"
+    }
+  ]
+}

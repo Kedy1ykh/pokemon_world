@@ -456,6 +456,104 @@
       "id": "side.high-walk.opened",
       "owner": "side.high-walk",
       "initial": false
+    },
+    {
+      "id": "world.harborline.old-cemetery-route-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.harborline.glasshouse-entrance-seen",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.trainer.harborline-duelist-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.harborline-duelist-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.harborline-road-carrier-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.harborline-road-carrier-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.harborline-angler-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.harborline-angler-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.harborline-field-naturalist-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.harborline-field-naturalist-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.harborline-archive-student-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.harborline-archive-student-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.harborline-storyteller-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.harborline-storyteller-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.harborline-tinker-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.harborline-tinker-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.harborline-concord-surveyor-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.harborline-concord-surveyor-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
     }
   ]
 }

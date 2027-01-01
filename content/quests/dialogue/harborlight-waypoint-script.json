@@ -1,0 +1,13 @@
+{
+  "id": "harborlight-waypoint-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Harborlight's waypoint settles onto your map.\nThe lamp sweeps the bay."
+        }
+      ]
+    }
+  ]
+}

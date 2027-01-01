@@ -40,6 +40,7 @@ export interface M3CorpusCounts {
   gyms: number;
   trainerClasses: number;
   trainerRosters: number;
+  trainerPlacements: number;
   rivalBattles: number;
   leagueOpponents: number;
   maps: { subAreas: number; confrontationRooms: number };
@@ -114,6 +115,7 @@ export function emptyM3CorpusReport(
       gyms: 0,
       trainerClasses: 0,
       trainerRosters: 0,
+      trainerPlacements: 0,
       rivalBattles: 0,
       leagueOpponents: 0,
       maps: { subAreas: 0, confrontationRooms: 0 },
@@ -603,6 +605,7 @@ export function deriveM3CorpusReport(input: M3CorpusInput): M3CorpusReport {
     gyms: familyRecordCount(families, GYMS_FAMILY_ID),
     trainerClasses: familyRecordCount(families, 'trainer-classes'),
     trainerRosters: familyRecordCount(families, 'trainer-rosters'),
+    trainerPlacements: familyRecordCount(families, 'trainer-placements'),
     rivalBattles: familyRecordCount(families, 'rival-battles'),
     leagueOpponents: familyRecordCount(families, 'league'),
     maps: { subAreas, confrontationRooms },

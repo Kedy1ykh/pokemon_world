@@ -1,0 +1,13 @@
+{
+  "id": "harborlight-field-heal",
+  "target": {
+    "kind": "object",
+    "objectId": "harborlight-field-heal",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "harborlight"
+    }
+  },
+  "event": "enter",
+  "handlerId": "world.field-heal"
+}

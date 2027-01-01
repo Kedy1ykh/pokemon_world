@@ -65,12 +65,17 @@ function object(map: any, name: string): any {
 describe('authored map sources compile to runtime scene data', () => {
   it('builds all authored maps, boots only the index, and emits one lazy chunk per map', async () => {
     const mapIds = [
+      'academy-library',
       'bog-sinkhole',
       'drowned-bell',
+      'harborlight',
       'haunted-grove',
       'hollowheart',
       'hollowheart-healing',
       'hollowheart-shop',
+      'market-port',
+      'market-port-healing',
+      'market-port-shop',
       'marlow-gym',
       'millrace-run',
       'moss-shrines',
@@ -78,6 +83,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'quarry-stair',
       'quarry-stair-heart-cut',
       'root-caves',
+      'sewers-works',
       'starter-archive',
       'starter-town',
       'starter-town-healing',

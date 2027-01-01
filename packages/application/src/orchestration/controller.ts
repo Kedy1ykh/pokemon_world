@@ -7,6 +7,7 @@ import {
   encounterNodesFromMap,
   hasBadge,
   miniBossWinFlag,
+  ordinaryTrainerFlags,
   interactionLabel,
   playerStartSpawn,
   positionAnchorId,
@@ -51,6 +52,7 @@ import {
   type StageAction,
   type WildEntryRecord,
   type ZoneAppearanceRecord,
+  type TrainerRosterRecord,
 } from '@pokeworld/core';
 import {
   createAutosaveScheduler,
@@ -139,7 +141,11 @@ import {
   selectMiniBossBattle,
   type ClassTrainerBattleRef,
 } from '../world/miniBosses';
-import type { TrainerCatalog } from '../world/trainers';
+import {
+  findTrainerPlacementAt,
+  selectOrdinaryTrainerRoster,
+  type TrainerCatalog,
+} from '../world/trainers';
 
 export interface AutosaveOptions {
   readonly debounceMs?: number;
@@ -649,13 +655,16 @@ export function createAppController(
     }
   }
 
-  /** Start one class-roster trainer battle: a Site-trial mini-boss. */
+  /**
+   * Start one class-roster trainer battle: a Site-trial mini-boss or a placed
+   * ordinary trainer. Both resolve a class/tier roster through the accepted
+   * ordinary-trainer rules and share the battle-end flag plumbing.
+   */
   async function startClassTrainerBattle(
     battle: ClassTrainerBattleRef,
   ): Promise<void> {
     const state = store.getState();
     if (
-      battle.kind !== 'mini-boss' ||
       state.battle !== null ||
       state.save === null ||
       state.world === null ||
@@ -667,17 +676,6 @@ export function createAppController(
       failBattle();
       return;
     }
-    const quest = quests.quests[battle.questId];
-    if (
-      quest === undefined ||
-      quest.kind !== 'side' ||
-      quest.shape !== 'site-trial' ||
-      quest.miniBoss === undefined
-    ) {
-      failBattle();
-      return;
-    }
-    const miniBoss = quest.miniBoss;
     try {
       const content = await getBattleContent();
       const latest = store.getState();
@@ -690,14 +688,77 @@ export function createAppController(
         failBattle();
         return;
       }
-      // The battle is available only at the trial beat with its derived win
-      // flag absent. A win never rematches; a loss leaves this unchanged.
-      if (selectMiniBossBattle(latest.save, quest, trainers) === null) return;
-      const castNames = await dialogueCatalog.getCastNames([miniBoss.castId]);
-      const trainerName = castNames[miniBoss.castId];
-      if (trainerName === undefined || trainerName.trim() === '') {
-        failBattle();
-        return;
+      let setup: {
+        readonly trainerName: string;
+        readonly roster: TrainerRosterRecord;
+        readonly level: number;
+        readonly aiTier: 'trainer' | 'boss';
+        readonly classTrainer: ClassTrainerBattleRef;
+      };
+      if (battle.kind === 'mini-boss') {
+        const quest = quests.quests[battle.questId];
+        if (
+          quest === undefined ||
+          quest.kind !== 'side' ||
+          quest.shape !== 'site-trial' ||
+          quest.miniBoss === undefined
+        ) {
+          failBattle();
+          return;
+        }
+        const miniBoss = quest.miniBoss;
+        // The battle is available only at the trial beat with its derived win
+        // flag absent. A win never rematches; a loss leaves this unchanged.
+        if (selectMiniBossBattle(latest.save, quest, trainers) === null) return;
+        const castNames = await dialogueCatalog.getCastNames([miniBoss.castId]);
+        const trainerName = castNames[miniBoss.castId];
+        if (trainerName === undefined || trainerName.trim() === '') {
+          failBattle();
+          return;
+        }
+        const selection = selectMiniBossBattle(latest.save, quest, trainers);
+        if (selection === null) return;
+        setup = {
+          trainerName,
+          roster: selection.roster,
+          level: selection.level,
+          aiTier: miniBoss.aiTier,
+          classTrainer: { kind: 'mini-boss', questId: battle.questId },
+        };
+      } else {
+        const placement = trainers.placements[battle.placementId];
+        if (placement === undefined) {
+          failBattle();
+          return;
+        }
+        const trainerClass = trainers.classes[placement.trainerClassId];
+        if (trainerClass === undefined) {
+          failBattle();
+          return;
+        }
+        const zone = worldCatalog?.zonesById[placement.zoneId];
+        if (zone === undefined) {
+          failBattle();
+          return;
+        }
+        // Null means the placed trainer is awaiting a rest after a win, so
+        // the rematch flag is still set. No battle starts and nothing errors.
+        const selection = selectOrdinaryTrainerRoster({
+          catalog: trainers,
+          snapshot: latest.save,
+          placementId: placement.id,
+          classId: placement.trainerClassId,
+          tier: placement.tier,
+          zoneBandHigh: zone.levelBand.max,
+        });
+        if (selection === null) return;
+        setup = {
+          trainerName: trainerClass.name,
+          roster: selection.roster,
+          level: selection.level,
+          aiTier: 'trainer',
+          classTrainer: { kind: 'ordinary', placementId: placement.id },
+        };
       }
       const current = store.getState();
       if (
@@ -709,8 +770,6 @@ export function createAppController(
         failBattle();
         return;
       }
-      const selection = selectMiniBossBattle(current.save, quest, trainers);
-      if (selection === null) return;
       const battleId = ids.next('battle');
       const backdrop = backdropArchetypeForZone(
         worldCatalog?.zonesById[current.world.zoneId],
@@ -718,10 +777,10 @@ export function createAppController(
       const init = buildClassTrainerBattleInit({
         battleId,
         save: current.save,
-        trainerName,
-        roster: selection.roster,
-        level: selection.level,
-        aiTier: miniBoss.aiTier,
+        trainerName: setup.trainerName,
+        roster: setup.roster,
+        level: setup.level,
+        aiTier: setup.aiTier,
         style: selectBattleSettings(current).style,
         game,
         content,
@@ -738,7 +797,7 @@ export function createAppController(
           backdrop,
           gymId: null,
           rivalId: null,
-          classTrainer: { kind: 'mini-boss', questId: battle.questId },
+          classTrainer: setup.classTrainer,
           observedSpeciesIds: init.opponent.party.map(
             (member) => member.speciesId,
           ),
@@ -858,6 +917,10 @@ export function createAppController(
         : undefined;
     const miniBoss =
       miniBossQuest?.kind === 'side' ? miniBossQuest.miniBoss : undefined;
+    const ordinaryPlacement =
+      runtime.classTrainer?.kind === 'ordinary'
+        ? trainers?.placements[runtime.classTrainer.placementId]
+        : undefined;
     const evolutionZoneId =
       state.world?.zoneId ?? state.save?.location?.zoneId ?? null;
     const evolutionSiteId =
@@ -938,6 +1001,9 @@ export function createAppController(
         : {}),
       ...(outcome.kind === 'victory' && miniBoss !== undefined
         ? { flagIds: [miniBossWinFlag(miniBoss.castId)] }
+        : {}),
+      ...(outcome.kind === 'victory' && ordinaryPlacement !== undefined
+        ? { flagIds: Object.values(ordinaryTrainerFlags(ordinaryPlacement.id)) }
         : {}),
       ...(afterVictory === undefined ? {} : { afterVictory }),
       evolutionContext,
@@ -1578,6 +1644,23 @@ export function createAppController(
             questId: miniBossQuest.id,
           };
         }
+      } else if (matched.handlerId === 'world.trainer') {
+        if (trainers === undefined) {
+          dispatch({ type: 'internal.interactionUnavailable' });
+          return;
+        }
+        const placement = findTrainerPlacementAt(trainers, matched.target);
+        if (placement === null) {
+          dispatch({ type: 'internal.interactionUnavailable' });
+          return;
+        }
+        // A placed trainer is available until a win sets its rest-refreshed
+        // rematch flag. The battle start re-checks that state, so an awaiting
+        // trainer simply stays silent rather than erroring.
+        battleClassTrainer = {
+          kind: 'ordinary',
+          placementId: placement.id,
+        };
       } else if (matched.handlerId === 'world.field-task') {
         if (services === undefined) {
           dispatch({ type: 'internal.interactionUnavailable' });

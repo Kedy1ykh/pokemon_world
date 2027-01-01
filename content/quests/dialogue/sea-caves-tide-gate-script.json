@@ -1,0 +1,17 @@
+{
+  "id": "sea-caves-tide-gate-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The tide is too high to reach the Sea Caves."
+        },
+        {
+          "kind": "line",
+          "text": "Swim/Dive would let you cross."
+        }
+      ]
+    }
+  ]
+}

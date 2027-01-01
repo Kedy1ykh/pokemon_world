@@ -1,0 +1,17 @@
+{
+  "id": "sea-caves-lair-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Sea Caves' mouth opens beyond the tide line."
+        },
+        {
+          "kind": "line",
+          "text": "You can reach the lair now that you can swim the currents."
+        }
+      ]
+    }
+  ]
+}

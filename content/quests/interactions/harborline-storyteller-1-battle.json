@@ -1,0 +1,13 @@
+{
+  "id": "harborline-storyteller-1-battle",
+  "target": {
+    "kind": "object",
+    "objectId": "harborline-storyteller-1",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "academy-library"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.trainer"
+}

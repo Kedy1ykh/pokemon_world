@@ -1,0 +1,18 @@
+{
+  "id": "sea-caves-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "sea-caves-waypoint",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "harborlight"
+    }
+  },
+  "event": "enter",
+  "scriptId": "sea-caves-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "sea-caves-waypoint"
+    }
+  ]
+}

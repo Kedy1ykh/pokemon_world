@@ -275,13 +275,17 @@ function validateShop(
       continue;
     }
     const row = economy[entry.itemId];
-    if (row === undefined || row['sold'] !== true || row['shopTier'] !== shop.tier) {
+    if (
+      row === undefined ||
+      row['sold'] !== true ||
+      !shopTierAllows(shop.tier, row['shopTier'])
+    ) {
       issues.push(
         validationIssue(
           'SERVICE-STOCK-TIER',
           `${location}.itemId`,
           `Shop "${shop.id}" (tier ${shop.tier}) may not stock item "${entry.itemId}".`,
-          `an item sold at tier ${shop.tier}`,
+          `an item sold at tier ${shop.tier} or below`,
           row?.['shopTier'] ?? null,
         ),
       );
@@ -331,6 +335,19 @@ function validateShop(
       ),
     );
   }
+}
+
+/**
+ * Shops are cumulative: a T2 shop sells T1 and T2 stock, and a T2+ item (TMs
+ * and similar) is first available at T2. The economy stores both the plain
+ * add-at tier and the minimum-tier floor (`T2+`), so compare the floor.
+ */
+function shopTierAllows(shopTier: string, economyTier: unknown): boolean {
+  if (typeof economyTier !== 'string') return false;
+  const shopMatch = /^T([1-4])$/.exec(shopTier);
+  const itemMatch = /^T([1-4])\+?$/.exec(economyTier);
+  if (shopMatch === null || itemMatch === null) return false;
+  return Number(itemMatch[1]) <= Number(shopMatch[1]);
 }
 
 function validateFieldTask(

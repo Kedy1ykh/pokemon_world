@@ -189,7 +189,10 @@ import {
   validateServiceBindings,
 } from './services';
 import { loadGymsContent, validateGymBindings } from './gyms';
-import { loadTrainersContent } from './trainers';
+import {
+  loadTrainersContent,
+  validateTrainerPlacements,
+} from './trainers';
 import { loadRivalsContent, validateRivalBindings } from './rivals';
 import { validateM1GatePin, validateM2GatePin, validateStarterFacts } from './starters';
 import { deriveSliceCoverage } from './sliceCoverage';
@@ -4277,6 +4280,7 @@ function loadProductionContent(
   const trainers = loadTrainersContent(contentDir, families, issues);
   counts.trainerClasses = trainers.counts.trainerClasses;
   counts.trainerRosters = trainers.counts.trainerRosters;
+  counts.trainerPlacements = trainers.counts.trainerPlacements;
   for (const [familyId, family] of trainers.families) {
     families.set(familyId, family);
   }
@@ -4314,6 +4318,7 @@ function loadProductionContent(
   for (const [familyId, family] of services.families) {
     families.set(familyId, family);
   }
+  validateTrainerPlacements(families, trainers.zoneTiers, issues);
 
   // Gyms are ordinary content families too: the roster, Boss plan, and badge
   // are authored records resolved through the generic slice-root lookup.

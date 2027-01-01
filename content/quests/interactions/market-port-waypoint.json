@@ -1,0 +1,18 @@
+{
+  "id": "market-port-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "market-port-waypoint",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "market-port"
+    }
+  },
+  "event": "enter",
+  "scriptId": "market-port-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "market-port-waypoint"
+    }
+  ]
+}

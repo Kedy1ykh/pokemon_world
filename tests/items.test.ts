@@ -689,6 +689,7 @@ describe('production items bundle and loader', () => {
       'starter-selection',
       'starters',
       'trainer-classes',
+      'trainer-placements',
       'trainer-rosters',
       'type-chart',
       'types',

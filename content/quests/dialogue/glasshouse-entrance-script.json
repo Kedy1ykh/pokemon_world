@@ -1,0 +1,17 @@
+{
+  "id": "glasshouse-entrance-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Glasshouse door is a wall of warm glass and brass."
+        },
+        {
+          "kind": "line",
+          "text": "Cora keeps its keys at the Academy library."
+        }
+      ]
+    }
+  ]
+}

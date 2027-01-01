@@ -108,6 +108,7 @@ export interface ProductionCounts {
   rivalBattles?: number;
   trainerClasses?: number;
   trainerRosters?: number;
+  trainerPlacements?: number;
   worldIndexMaps?: number;
 }
 

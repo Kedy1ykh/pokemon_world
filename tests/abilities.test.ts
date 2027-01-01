@@ -460,6 +460,7 @@ describe('production abilities bundle and loader', () => {
       'starter-selection',
       'starters',
       'trainer-classes',
+      'trainer-placements',
       'trainer-rosters',
       'type-chart',
       'types',

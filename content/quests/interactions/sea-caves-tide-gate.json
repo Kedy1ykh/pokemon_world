@@ -1,0 +1,18 @@
+{
+  "id": "sea-caves-tide-gate",
+  "target": {
+    "kind": "object",
+    "objectId": "sea-caves-tide-gate",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "harborlight"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "not": {
+      "fieldAbility": "swim-dive"
+    }
+  },
+  "scriptId": "sea-caves-tide-gate-script"
+}

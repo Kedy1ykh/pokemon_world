@@ -1,0 +1,14 @@
+{
+  "id": "market-port-healer-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "market-port-healer",
+          "text": "Rest here whenever you need. The harbor wind does a body good."
+        }
+      ]
+    }
+  ]
+}

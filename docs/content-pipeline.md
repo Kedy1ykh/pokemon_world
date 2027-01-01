@@ -105,6 +105,7 @@ content/pokemon/
   design/field-tasks.json                    # field-ability tasks (M1: bike/dash)
   design/trainer-classes.json                # 12 ordinary trainer classes
   design/trainer-rosters.json                # 96 T1-T4 base/rematch rosters + tier zones + type-boost item map
+  design/trainer-placements.json             # placed ordinary trainers: class/tier + map NPC binding
   design/rival-battles.json                  # rival battles: cast, fixed partners, milestone, site, win flag
   design/encounters/<zone-slug>.json          # 15 zone files: zone definition + its appearances
   design/encounters/habitats.json             # 27 habitat ids: 25 natural + 2 Seam special
@@ -126,6 +127,20 @@ validator uses. A placed ordinary trainer's rest-refreshed
 `world.trainer.<placement>.defeated` flag drive base/rematch selection
 (`ordinaryTrainerFlags` / `ordinaryTrainerState`); `world.rematch.*` flags must
 set `refreshOnRest`.
+
+Placements are `trainer-placements` (`design/trainer-placements.json`): each
+record binds a zone/sub-area map NPC to a trainer class and the zone's
+ordinary-trainer tier. The map NPC uses the class's shared
+`sprite:trainer-class-<classId>` sprite and an explicit unconditioned
+`world.trainer` interaction; the
+controller starts the class-roster battle (Trainer AI, base roster at band high
+minus two, rematch at band high) and the battle-end domain source writes both
+placement flags. The validator requires the map NPC, the binding interaction,
+the class sprite, the zone's ordinary-trainer tier, the class/tier base and
+rematch rosters, and the two declared flags. Shop stock is cumulative across
+tiers: a T2 shop may stock T1, T2, and `T2+` items (the TM catalogue uses the
+`T2+` floor), and
+the stock's individual prices must match the item economy.
 
 The rival-battle family is `rival-battles` (`design/rival-battles.json`): one
 record per rival battle with its cast, accepted badge-count/level milestone,
