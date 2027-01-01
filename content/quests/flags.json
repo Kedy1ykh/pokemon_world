@@ -1613,6 +1613,56 @@
       "initial": false
     },
     {
+      "id": "world.skyreach.drift-plate.star-court",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.skyreach.drift-plate.cloudspire-shelf",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.skyreach.drift-plate.meteor-fall",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.skyreach.tally-reset",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.skyreach.wind-shell-taken",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.skyreach.echo-shell-hung",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "side.the-standing-stars.drift-read",
+      "owner": "side.the-standing-stars",
+      "initial": false
+    },
+    {
+      "id": "side.the-standing-stars.tally-reset",
+      "owner": "side.the-standing-stars",
+      "initial": false
+    },
+    {
+      "id": "side.the-answering-shell.echo-heard",
+      "owner": "side.the-answering-shell",
+      "initial": false
+    },
+    {
+      "id": "side.the-answering-shell.echo-hung",
+      "owner": "side.the-answering-shell",
+      "initial": false
+    },
+    {
       "id": "world.trainer.skyreach-archive-student-1.defeated",
       "owner": "world",
       "initial": false

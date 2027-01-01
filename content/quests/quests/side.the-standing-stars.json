@@ -1,0 +1,68 @@
+{
+  "id": "side.the-standing-stars",
+  "kind": "side",
+  "shape": "request",
+  "zoneId": "skyreach",
+  "title": "The Standing Stars",
+  "journal": {
+    "lead": "Nim's night tallies keep sliding because the wind at the Cloudspire nudges the star-plates. Three drift plates mark where the sky should sit — the observatory star court, the Cloudspire's windward shelf, and the Meteor Field's fall-line. Read all three and help Nim set the observatory's great tally true."
+  },
+  "leads": [
+    {
+      "id": "nim-observatory-tallies",
+      "kind": "social",
+      "source": { "interactionId": "nim-talk" }
+    }
+  ],
+  "beats": [
+    {
+      "id": "read-the-drift",
+      "title": "Read the drift",
+      "goal": "Read the drift plates at the observatory star court, the Cloudspire's windward shelf, and the Meteor Field's fall-line.",
+      "objectives": [
+        {
+          "id": "read-the-drift",
+          "text": "Read the three drift plates",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.skyreach.drift-plate.star-court",
+                "world.skyreach.drift-plate.cloudspire-shelf",
+                "world.skyreach.drift-plate.meteor-fall"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.skyreach.drift-plate.star-court",
+              "world.skyreach.drift-plate.cloudspire-shelf",
+              "world.skyreach.drift-plate.meteor-fall"
+            ],
+            "target": 3
+          },
+          "assistHint": "The drift plates stand at the observatory star court, the Cloudspire's windward shelf, and the Meteor Field's fall-line."
+        }
+      ],
+      "effects": [{ "setFlag": "side.the-standing-stars.drift-read" }]
+    },
+    {
+      "id": "set-the-tally",
+      "title": "Set the great tally",
+      "goal": "Re-set the observatory's great tally beside the star court.",
+      "objectives": [
+        {
+          "id": "set-the-tally",
+          "text": "Set the great tally true",
+          "doneWhen": { "flag": "world.skyreach.tally-reset" },
+          "assistHint": "The great tally stands beside the observatory star court."
+        }
+      ],
+      "effects": [{ "setFlag": "side.the-standing-stars.tally-reset" }]
+    }
+  ],
+  "rewards": [
+    { "grantMoney": 2000 },
+    { "grantItem": { "itemId": "twisted-spoon", "quantity": 1 } }
+  ]
+}

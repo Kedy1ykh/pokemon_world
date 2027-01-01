@@ -4,18 +4,35 @@
     {
       "id": "changed",
       "condition": {
-        "flag": "world.skyreach.sky-ruins-route-read"
+        "any": [
+          {
+            "all": [
+              {
+                "questStatus": "side.the-answering-shell",
+                "status": "active"
+              },
+              {
+                "flag": "world.skyreach.sky-ruins-route-read"
+              }
+            ]
+          },
+          {
+            "questStatus": "side.the-answering-shell",
+            "status": "complete"
+          }
+        ]
       },
+      "budgetFor": [{ "questId": "side.the-answering-shell" }],
       "statements": [
         {
           "kind": "line",
           "speakerId": "mica",
-          "text": "You found the Sky Ruins stone!"
+          "text": "So the wind-shell answered the Sky Ruins marks."
         },
         {
           "kind": "line",
           "speakerId": "mica",
-          "text": "The wind-shells sing differently on the far ruins. I can carve that into a charm."
+          "text": "Hang it on the echo-post by the star court. If the mountain has more to say, the whole observatory will hear it."
         }
       ]
     },

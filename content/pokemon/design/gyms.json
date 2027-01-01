@@ -331,6 +331,81 @@
       "ai": {
         "plan": {
           "lookahead": true,
+          "openingMoveId": "calm-mind",
+          "preferredMoveIds": [
+            "calm-mind",
+            "psychic",
+            "recover",
+            "gyro-ball",
+            "heavy-slam",
+            "air-slash",
+            "moonblast"
+          ]
+        },
+        "tier": "boss"
+      },
+      "badgeId": "skyreach-badge",
+      "id": "gym-cloudspire",
+      "leader": {
+        "castId": "ciel",
+        "trainerName": "Ciel"
+      },
+      "name": "Ciel's Gym",
+      "objectId": "ciel",
+      "roster": [
+        {
+          "abilityId": "magic-guard",
+          "formKey": "alakazam",
+          "heldItemId": "life-orb",
+          "level": 58,
+          "moves": ["psychic", "calm-mind"],
+          "natureId": "timid",
+          "speciesId": "alakazam"
+        },
+        {
+          "abilityId": "magic-guard",
+          "formKey": "reuniclus",
+          "heldItemId": "leftovers",
+          "level": 58,
+          "moves": ["psychic", "recover"],
+          "natureId": "modest",
+          "speciesId": "reuniclus"
+        },
+        {
+          "abilityId": "levitate",
+          "formKey": "bronzong",
+          "heldItemId": "leftovers",
+          "level": 58,
+          "moves": ["gyro-ball", "heavy-slam"],
+          "natureId": "relaxed",
+          "speciesId": "bronzong"
+        },
+        {
+          "abilityId": "magic-guard",
+          "formKey": "sigilyph",
+          "heldItemId": "twisted-spoon",
+          "level": 58,
+          "moves": ["air-slash", "psychic"],
+          "natureId": "timid",
+          "speciesId": "sigilyph"
+        },
+        {
+          "abilityId": "trace",
+          "formKey": "gardevoir",
+          "heldItemId": "twisted-spoon",
+          "level": 58,
+          "moves": ["psychic", "moonblast", "calm-mind"],
+          "natureId": "timid",
+          "speciesId": "gardevoir"
+        }
+      ],
+      "subAreaId": "ciel-gym",
+      "zoneId": "skyreach"
+    },
+    {
+      "ai": {
+        "plan": {
+          "lookahead": true,
           "openingMoveId": "water-pulse",
           "preferredMoveIds": ["water-pulse", "aqua-ring", "wide-guard", "minimize", "fell-stinger", "aqua-jet", "bind", "bite", "rapid-spin", "tackle", "water-gun", "harden", "growl", "pound", "play-nice"]
         },
