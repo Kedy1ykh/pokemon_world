@@ -459,7 +459,8 @@ describe('Mirewood Basin stories content', () => {
       kind: 'one-off',
       scriptId: 'minter-net-house-script',
     });
-    // Mirewood adds no gym, no battle-cast leader, and no legendary quest.
+    // Mirewood adds no gym or battle-cast leader; the global
+    // Legendary/Mythical roster is the accepted Gen II-A batch plus Diancie.
     expect((await content.session.listGyms()).every((gym) => gym.zoneId !== 'mirewood')).toBe(
       true,
     );
@@ -467,7 +468,12 @@ describe('Mirewood Basin stories content', () => {
       Object.values(quests.quests)
         .filter((quest) => quest.kind === 'legendary-mythical')
         .map((quest) => quest.id),
-    ).toEqual(['mythical.diancie']);
+    ).toEqual([
+      'legendary.entei',
+      'legendary.raikou',
+      'legendary.suicune',
+      'mythical.diancie',
+    ]);
   });
 
   it('keys Sedge and Fenwick to the accepted four and two story-flag states', async () => {

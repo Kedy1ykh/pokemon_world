@@ -866,7 +866,12 @@ describe('Frostveil ticket boundaries', () => {
       Object.values(quests.quests)
         .filter((quest) => quest.kind === 'legendary-mythical')
         .map((quest) => quest.id),
-    ).toEqual(['mythical.diancie']);
+    ).toEqual([
+      'legendary.entei',
+      'legendary.raikou',
+      'legendary.suicune',
+      'mythical.diancie',
+    ]);
     expect(
       Object.values(quests.quests).filter((quest) => quest.kind === 'main'),
     ).toEqual([]);
