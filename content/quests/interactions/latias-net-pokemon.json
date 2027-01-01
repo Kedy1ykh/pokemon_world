@@ -1,0 +1,19 @@
+{
+  "id": "latias-net-pokemon",
+  "target": {
+    "kind": "object",
+    "objectId": "market-port-net-pokemon",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "market-port"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.latias",
+    "status": "active",
+    "beatId": "collectors-net"
+  },
+  "handlerId": "legendary.latias.collectors-net",
+  "scriptId": "latias-net-pokemon-script"
+}

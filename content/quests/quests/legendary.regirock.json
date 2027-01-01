@@ -1,0 +1,195 @@
+{
+  "id": "legendary.regirock",
+  "kind": "legendary-mythical",
+  "speciesId": "regirock",
+  "title": "The Tomb That Sheds Stones",
+  "journal": {
+    "lead": "The Sun-Tombs have started shedding their stones, and the oasis well has dropped a hand since. The outer court's plinth stands empty; three giant-marked stones are missing from the tomb's walls, and the knuckle-script says the borrowed stone must return to the borrower."
+  },
+  "leads": [
+    {
+      "id": "tomb-keeper-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "regirock-tomb-keeper-talk"
+      }
+    },
+    {
+      "id": "fallen-lintel-and-plinth",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "regirock-fallen-lintel"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "tomb-that-sheds-stones",
+      "role": "lead",
+      "title": "The Tomb That Sheds Stones",
+      "goal": "Find why the Sun-Tombs are shedding masonry and the oasis well is failing.",
+      "objectives": [
+        {
+          "id": "hear-tomb-keeper",
+          "text": "Hear Sunscar's tomb-keeper at the oasis town",
+          "doneWhen": {
+            "flag": "world.regirock.tomb-keeper-heard"
+          }
+        },
+        {
+          "id": "read-outer-court",
+          "text": "Examine the fallen lintel stones and the empty giant plinth in the outer court",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.regirock.lintel-read",
+                "world.regirock.plinth-read"
+              ],
+              "n": 2
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.regirock.lintel-read",
+              "world.regirock.plinth-read"
+            ],
+            "target": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-borrowed-stones",
+      "role": "trial",
+      "title": "The Three Borrowed Stones",
+      "goal": "Recover the stones the giant has drawn loose and carry them to the plinth.",
+      "objectives": [
+        {
+          "id": "free-three-stones",
+          "text": "Free the three giant-marked stones in the outer halls and carry them to the plinth",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.regirock.stone-one",
+                "legendary.regirock.stone-two",
+                "legendary.regirock.stone-three"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.regirock.stone-one",
+              "legendary.regirock.stone-two",
+              "legendary.regirock.stone-three"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.regirock.plinth-ready"
+        }
+      ]
+    },
+    {
+      "id": "stonewrought-body",
+      "role": "trial",
+      "signatureId": "legendary.regirock.stonewrought-body",
+      "title": "The Stonewrought Body",
+      "goal": "Rebuild the giant's body from the borrowed stones in the age-order the script gives: base, torso, crown.",
+      "objectives": [
+        {
+          "id": "set-three-sockets",
+          "text": "Set base, torso, and crown into the plinth sockets in the age-order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.regirock.base-held",
+                "legendary.regirock.torso-held",
+                "legendary.regirock.crown-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.regirock.base-held",
+              "legendary.regirock.torso-held",
+              "legendary.regirock.crown-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.regirock.body-assembled"
+        },
+        {
+          "setFlag": "legendary.regirock.shrine-awakened"
+        }
+      ]
+    },
+    {
+      "id": "testament-read",
+      "role": "trial",
+      "title": "The Testament Read",
+      "goal": "Read the Sun-Tombs' stanza to release the seal.",
+      "objectives": [
+        {
+          "id": "read-stone-stanza",
+          "text": "Carry the plinth's stone rubbing to the Testament Chamber and read the Sun-Tombs' stanza",
+          "doneWhen": {
+            "flag": "legendary.regirock.testament-read"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.regirock.seal-released"
+        },
+        {
+          "recordDiscovery": "regirock-stone-stanza"
+        }
+      ]
+    },
+    {
+      "id": "stonewrought-chamber",
+      "role": "confrontation",
+      "title": "The Stonewrought Chamber",
+      "goal": "Meet and capture Regirock in the Sun-Tombs' Stonewrought Chamber.",
+      "objectives": [
+        {
+          "id": "capture-regirock",
+          "text": "Capture Regirock",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "regirock",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "regirock"
+          }
+        },
+        {
+          "setFlag": "legendary.regirock.tomb-settled"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "regirock",
+    "site": {
+      "lairId": "sun-tombs-lair"
+    },
+    "level": 26,
+    "acquisition": "capture"
+  }
+}

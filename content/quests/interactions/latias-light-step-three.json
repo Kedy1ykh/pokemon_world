@@ -1,0 +1,19 @@
+{
+  "id": "latias-light-step-three",
+  "target": {
+    "kind": "object",
+    "objectId": "sewers-works-light-step-three",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "sewers-works"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.latias",
+    "status": "active",
+    "beatId": "freely-given-down"
+  },
+  "handlerId": "legendary.latias.freely-given-down",
+  "scriptId": "latias-light-step-three-script"
+}

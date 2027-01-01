@@ -1,0 +1,17 @@
+{
+  "id": "registeel-drill-read-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The snapped drill bit lies twisted at the shaft-head."
+        },
+        {
+          "kind": "line",
+          "text": "The rock it broke against is not on any works map."
+        }
+      ]
+    }
+  ]
+}

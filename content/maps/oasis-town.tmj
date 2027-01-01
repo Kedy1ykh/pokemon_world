@@ -10592,6 +10592,77 @@
           "width": 16,
           "x": 48,
           "y": 224
+        },
+        {
+          "height": 16,
+          "name": "sunscar-tomb-keeper",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "sprite:npc-set"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Sunscar tomb-keeper"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "regirock-tomb-keeper-talk"
+            }
+          ],
+          "rotation": 0,
+          "type": "npc",
+          "visible": true,
+          "width": 16,
+          "x": 160,
+          "y": 256,
+          "id": 138
+        },
+        {
+          "height": 16,
+          "name": "oasis-town-well-recovered",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The oasis well runs full"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.regirock.tomb-settled"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "well"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 192,
+          "y": 240,
+          "id": 139
         }
       ],
       "opacity": 1,
@@ -10602,7 +10673,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 138,
+  "nextobjectid": 140,
   "orientation": "orthogonal",
   "properties": [
     {

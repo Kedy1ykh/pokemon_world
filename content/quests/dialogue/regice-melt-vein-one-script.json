@@ -1,0 +1,30 @@
+{
+  "id": "regice-melt-vein-one-script",
+  "variants": [
+    {
+      "id": "set",
+      "condition": {
+        "flag": "legendary.regice.vein-one"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.regice"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first slab's line: high outflow first, before the melt can climb."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The slab lies under meltwater; seat the everlasting ice in the frost-pin to read its line."
+        }
+      ]
+    }
+  ]
+}

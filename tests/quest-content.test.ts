@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 41,
-        cast: 81,
-        flags: 611,
-        dialogue: 380,
-        discoveries: 20,
-        interactions: 510,
+        quests: 45,
+        cast: 83,
+        flags: 684,
+        dialogue: 417,
+        discoveries: 24,
+        interactions: 547,
       },
     });
   });
@@ -1058,6 +1058,18 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'legendary.entei.mountains-throat',
       'legendary.entei.summer-beacon',
       'legendary.suicune.cleansed-walk',
+      'legendary.regirock.three-borrowed-stones',
+      'legendary.regirock.stonewrought-body',
+      'legendary.regirock.testament-read',
+      'legendary.regice.three-melt-veins',
+      'legendary.regice.everlasting-ice',
+      'legendary.regice.cold-socket',
+      'legendary.regice.testament-read',
+      'legendary.registeel.ringing-shaft',
+      'legendary.registeel.ringing-hammers',
+      'legendary.registeel.testament-read',
+      'legendary.latias.collectors-net',
+      'legendary.latias.freely-given-down',
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 5)) {
       expect(declaration.milestone).toBe('M1');
@@ -1117,12 +1129,21 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
         'legendary.virizion',
       ]).toContain(declaration.scope);
     }
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(22)) {
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(22, 27)) {
       expect(declaration.milestone).toBe('M3');
       expect([
         'legendary.raikou',
         'legendary.entei',
         'legendary.suicune',
+      ]).toContain(declaration.scope);
+    }
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(27)) {
+      expect(declaration.milestone).toBe('M3');
+      expect([
+        'legendary.regirock',
+        'legendary.regice',
+        'legendary.registeel',
+        'legendary.latias',
       ]).toContain(declaration.scope);
     }
 

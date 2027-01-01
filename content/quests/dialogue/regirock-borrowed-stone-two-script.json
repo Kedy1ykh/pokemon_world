@@ -1,0 +1,30 @@
+{
+  "id": "regirock-borrowed-stone-two-script",
+  "variants": [
+    {
+      "id": "set",
+      "condition": {
+        "flag": "legendary.regirock.stone-two"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.regirock"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second giant-marked stone comes free. The hall behind the inner shrine settles and holds."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second giant-marked stone is wedged tight; it will not move yet."
+        }
+      ]
+    }
+  ]
+}

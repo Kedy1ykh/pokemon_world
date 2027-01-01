@@ -595,6 +595,20 @@
       "kind": "one-off",
       "overworldSpriteRow": 5,
       "scriptId": "mirewood-fen-warden-talk-script"
+    },
+    {
+      "id": "sunscar-tomb-keeper",
+      "name": "Sunscar tomb-keeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "sunscar-tomb-keeper-talk-script"
+    },
+    {
+      "id": "harbor-warden",
+      "name": "Harborline harbor-warden",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "harbor-warden-talk-script"
     }
   ]
 }
