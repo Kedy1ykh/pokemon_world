@@ -1,0 +1,55 @@
+{
+  "id": "league-linnet-script",
+  "variants": [
+    {
+      "id": "after-win",
+      "condition": { "flag": "world.league.linnet.won" },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "linnet",
+          "text": "A bright answer. The Crown acknowledges you."
+        }
+      ]
+    },
+    {
+      "id": "needs-all-badges",
+      "condition": { "not": { "badgeAtLeast": 8 } },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "linnet",
+          "text": "The Crown tests only those who carry all eight badges. Return when the last one is yours."
+        }
+      ]
+    },
+    {
+      "id": "needs-earlier-keepers",
+      "condition": {
+        "not": {
+          "all": [
+            { "flag": "world.league.hale.won" },
+            { "flag": "world.league.rook.won" },
+            { "flag": "world.league.oriel.won" }
+          ]
+        }
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "linnet",
+          "text": "Wonder waits on memory, craft, and oath. Best the first three Keepers."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "linnet",
+          "text": "Wonder is not the same as weakness. Let me show you."
+        }
+      ]
+    }
+  ]
+}

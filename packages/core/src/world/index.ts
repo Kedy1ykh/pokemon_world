@@ -56,3 +56,4 @@ export * from './exploration';
 export * from './gyms';
 export * from './trainers';
 export * from './rivals';
+export * from './league';

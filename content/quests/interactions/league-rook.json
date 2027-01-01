@@ -1,0 +1,7 @@
+{
+  "id": "league-rook",
+  "target": { "kind": "npc", "castId": "rook" },
+  "event": "interact",
+  "handlerId": "world.league",
+  "scriptId": "league-rook-script"
+}

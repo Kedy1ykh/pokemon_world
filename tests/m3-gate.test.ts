@@ -90,7 +90,7 @@ describe('M3 content-complete gate', () => {
           'field-tasks': 4,
           'glasshouse-exhibits': 8,
           gyms: 8,
-          league: 0,
+          league: 5,
           'rival-battles': 1,
           'trainer-classes': 12,
           'trainer-rosters': 96,
@@ -103,7 +103,7 @@ describe('M3 content-complete gate', () => {
         seamLayers: 3,
         waypoints: 60,
         quests: { legendaryMythical: 3, side: 31, main: 0, mainBeats: 0, miniBosses: 3 },
-        cast: { supporting: 30, supportingStates: 94, battle: 8 },
+        cast: { supporting: 30, supportingStates: 94, battle: 13 },
         trainers: { rosterRows: 288 },
         assets: { forms: 1143, starters: 312 },
       },
@@ -132,11 +132,11 @@ describe('M3 content-complete gate', () => {
     });
     // The merged wave-1/2 field zones close the maps, lairs, and waypoint
     // categories, the merged zone story families close their side-quest gaps,
-    // the arc roles close the remaining supporting-cast gaps, and the Seam
-    // layers close their layer count. Rivals, League, Legendary/Mythical
-    // quests, the main quest, confrontation rooms, and the remaining battle
-    // cast remain open.
-    expect(report.gaps.length).toBe(7);
+    // the arc roles close the remaining supporting-cast gaps, the League
+    // closes the League-opponent and battle-cast gaps, and the Seam layers
+    // close their layer count. Rivals, the main quest, the Legendary/Mythical
+    // corpus, and confrontation rooms remain open.
+    expect(report.gaps.length).toBe(5);
   });
 
   it('rejects every pair of gate modes', () => {
