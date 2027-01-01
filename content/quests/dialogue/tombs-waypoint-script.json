@@ -1,0 +1,13 @@
+{
+  "id": "tombs-waypoint-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Tombs' waypoint settles onto your map.\nOld names cool in the dark."
+        }
+      ]
+    }
+  ]
+}

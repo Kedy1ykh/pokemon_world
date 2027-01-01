@@ -75,6 +75,9 @@ describe('authored map sources compile to runtime scene data', () => {
       'crown-healing',
       'crown-shop',
       'dead-line',
+      'dig-camp',
+      'dig-camp-healing',
+      'dig-camp-shop',
       'drowned-bell',
       'harborlight',
       'haunted-grove',
@@ -92,6 +95,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'industrial-town-healing',
       'industrial-town-shop',
       'lava-tubes',
+      'lunar-solar-observatory',
       'market-port',
       'market-port-healing',
       'market-port-shop',
@@ -122,7 +126,9 @@ describe('authored map sources compile to runtime scene data', () => {
       'terraced-camp',
       'terraced-camp-healing',
       'terraced-camp-shop',
+      'tombs',
       'upper-range',
+      'written-stair',
     ];
     const outDir = makeTempDir('map-build');
     const manifest = buildContent(outDir);

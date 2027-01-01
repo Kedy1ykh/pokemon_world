@@ -1,0 +1,13 @@
+{
+  "id": "written-stair-field-heal",
+  "target": {
+    "kind": "object",
+    "objectId": "written-stair-field-heal",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "written-stair"
+    }
+  },
+  "event": "enter",
+  "handlerId": "world.field-heal"
+}
