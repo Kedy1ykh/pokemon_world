@@ -8498,6 +8498,72 @@
           "width": 16,
           "x": 640,
           "y": 32
+        },
+        {
+          "height": 16,
+          "id": 97,
+          "name": "snowbound-ruins-to-written-stair",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "wayfarer"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "written-stair"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "written-stair-from-snowbound-ruins"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Wayfarer Written Stair"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 752,
+          "y": 320
+        },
+        {
+          "height": 16,
+          "id": 98,
+          "name": "snowbound-ruins-from-written-stair",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "snowbound-ruins-from-written-stair"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 720,
+          "y": 320
         }
       ],
       "opacity": 1,
@@ -8508,7 +8574,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 97,
+  "nextobjectid": 99,
   "orientation": "orthogonal",
   "properties": [
     {

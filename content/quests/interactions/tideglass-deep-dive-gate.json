@@ -1,0 +1,18 @@
+{
+  "id": "tideglass-deep-dive-gate",
+  "target": {
+    "kind": "object",
+    "objectId": "tideglass-deep-dive-gate",
+    "site": {
+      "zoneId": "tideglass",
+      "subAreaId": "tideglass-deep"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "not": {
+      "fieldAbility": "swim-dive"
+    }
+  },
+  "scriptId": "tideglass-deep-dive-gate-script"
+}

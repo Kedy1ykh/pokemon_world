@@ -881,7 +881,7 @@ describe('Frostveil ticket boundaries', () => {
     ).toHaveLength(12);
   });
 
-  it('links Snowbound Ruins to the existing Spireward Pass as R18 and skips absent targets', async () => {
+  it('links Snowbound Ruins to the existing Spireward Pass and Wayfarer Written Stair as R18 and R17 and skips the absent R19 target', async () => {
     const snowbound = await content.session.getMap('snowbound-ruins');
     const pass = await content.session.getMap('pass');
     expect(snowbound.objects).toContainEqual(
@@ -914,10 +914,40 @@ describe('Frostveil ticket boundaries', () => {
     expect(pass.spawns.map((spawn) => spawn.anchorId)).toContain(
       'pass-from-snowbound-ruins',
     );
-    // R17 (Wayfarer Written Stair) and R19 (Skyreach Cloudspire Observatory)
-    // still target unauthored maps, so this ticket adds neither link.
+    const writtenStair = await content.session.getMap('written-stair');
+    expect(snowbound.objects).toContainEqual(
+      expect.objectContaining({
+        kind: 'transition',
+        id: 'snowbound-ruins-to-written-stair',
+        trigger: 'enter',
+        target: {
+          zoneId: 'wayfarer',
+          subAreaId: 'written-stair',
+          anchorId: 'written-stair-from-snowbound-ruins',
+        },
+      }),
+    );
+    expect(writtenStair.objects).toContainEqual(
+      expect.objectContaining({
+        kind: 'transition',
+        id: 'written-stair-to-snowbound-ruins',
+        trigger: 'enter',
+        target: {
+          zoneId: 'frostveil',
+          subAreaId: 'snowbound-ruins',
+          anchorId: 'snowbound-ruins-from-written-stair',
+        },
+      }),
+    );
+    expect(snowbound.spawns.map((spawn) => spawn.anchorId)).toContain(
+      'snowbound-ruins-from-written-stair',
+    );
+    expect(writtenStair.spawns.map((spawn) => spawn.anchorId)).toContain(
+      'written-stair-from-snowbound-ruins',
+    );
+    // R19 (Skyreach Cloudspire Observatory) still targets an unauthored map,
+    // so this ticket adds no link for it.
     const mapIds = new Set(content.session.listMapIds());
-    expect(mapIds.has('written-stair')).toBe(false);
     expect(mapIds.has('cloudspire-observatory')).toBe(false);
   });
 });

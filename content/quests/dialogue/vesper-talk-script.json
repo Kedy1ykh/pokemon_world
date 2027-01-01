@@ -1,0 +1,99 @@
+{
+  "id": "vesper-talk-script",
+  "variants": [
+    {
+      "id": "world",
+      "condition": {
+        "all": [
+          {
+            "flag": "world.sunscar.starfall-rim-seen"
+          },
+          {
+            "flag": "world.sunscar.sun-tombs-route-read"
+          }
+        ]
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "vesper",
+          "text": "You have read the Starfall rim and walked the Sun-Tombs waystone."
+        },
+        {
+          "kind": "line",
+          "speakerId": "vesper",
+          "text": "The desert keeps both promises. Bring me a question worth the asking and the night will answer it."
+        }
+      ]
+    },
+    {
+      "id": "mystery",
+      "condition": {
+        "all": [
+          {
+            "flag": "world.sunscar.starfall-rim-seen"
+          },
+          {
+            "not": {
+              "flag": "world.sunscar.sun-tombs-route-read"
+            }
+          }
+        ]
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "vesper",
+          "text": "So you found the Starfall rim under the observatory."
+        },
+        {
+          "kind": "line",
+          "speakerId": "vesper",
+          "text": "The sinkhole charts its own sky. The Sun-Tombs will still be waiting when you come back down."
+        }
+      ]
+    },
+    {
+      "id": "request",
+      "condition": {
+        "all": [
+          {
+            "flag": "world.sunscar.sun-tombs-route-read"
+          },
+          {
+            "not": {
+              "flag": "world.sunscar.starfall-rim-seen"
+            }
+          }
+        ]
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "vesper",
+          "text": "You walked the Sun-Tombs waystone."
+        },
+        {
+          "kind": "line",
+          "speakerId": "vesper",
+          "text": "Its marks point back toward the rim. Climb to the sinkhole and look down before you trust the reading."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "vesper",
+          "text": "I chart the desert night from the oasis roof."
+        },
+        {
+          "kind": "line",
+          "speakerId": "vesper",
+          "text": "Ask a good question and I will read the right omen for it."
+        }
+      ]
+    }
+  ]
+}

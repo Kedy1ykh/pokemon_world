@@ -1,0 +1,13 @@
+{
+  "id": "underthroat-waypoint-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Underthroat waypoint settles onto your map.\nThe shaft breathes cold air."
+        }
+      ]
+    }
+  ]
+}

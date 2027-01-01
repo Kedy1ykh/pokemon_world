@@ -1,0 +1,13 @@
+{
+  "id": "wayfarer-campsite-keeper-1-battle",
+  "target": {
+    "kind": "object",
+    "objectId": "wayfarer-campsite-keeper-1",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "dig-camp"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.trainer"
+}

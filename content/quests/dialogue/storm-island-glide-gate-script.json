@@ -1,0 +1,17 @@
+{
+  "id": "storm-island-glide-gate-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The storm-island overlook is a tall cliff across the channel."
+        },
+        {
+          "kind": "line",
+          "text": "Glide would let you ride the storm-wind across."
+        }
+      ]
+    }
+  ]
+}

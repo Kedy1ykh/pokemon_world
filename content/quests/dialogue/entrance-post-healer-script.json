@@ -1,0 +1,14 @@
+{
+  "id": "entrance-post-healer-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "entrance-post-healer",
+          "text": "Rest here before the descent. The cave cold settles into the joints."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "lunar-solar-observatory-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "lunar-solar-observatory-waypoint",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "lunar-solar-observatory"
+    }
+  },
+  "event": "enter",
+  "scriptId": "lunar-solar-observatory-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "lunar-solar-observatory-waypoint"
+    }
+  ]
+}

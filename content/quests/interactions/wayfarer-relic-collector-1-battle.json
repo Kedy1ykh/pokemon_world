@@ -1,0 +1,13 @@
+{
+  "id": "wayfarer-relic-collector-1-battle",
+  "target": {
+    "kind": "object",
+    "objectId": "wayfarer-relic-collector-1",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "tombs"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.trainer"
+}

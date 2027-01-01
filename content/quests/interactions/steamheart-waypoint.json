@@ -1,0 +1,18 @@
+{
+  "id": "steamheart-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "steamheart-waypoint",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "steamheart"
+    }
+  },
+  "event": "enter",
+  "scriptId": "steamheart-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "steamheart-waypoint"
+    }
+  ]
+}

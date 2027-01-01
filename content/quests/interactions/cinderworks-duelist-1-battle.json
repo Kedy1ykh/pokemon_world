@@ -1,0 +1,13 @@
+{
+  "id": "cinderworks-duelist-1-battle",
+  "target": {
+    "kind": "object",
+    "objectId": "cinderworks-duelist-1",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "steamheart"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.trainer"
+}
