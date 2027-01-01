@@ -1,0 +1,11 @@
+{
+  "id": "starfall-sinkhole-star-glass-3",
+  "target": {
+    "kind": "object",
+    "objectId": "starfall-sinkhole-star-glass-3",
+    "site": { "zoneId": "sunscar", "subAreaId": "starfall-sinkhole" }
+  },
+  "event": "interact",
+  "scriptId": "sunscar-star-glass-shard-script",
+  "effects": [{ "setFlag": "world.sunscar.star-glass.3" }]
+}

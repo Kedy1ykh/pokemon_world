@@ -442,6 +442,7 @@ describe('production moves bundle and loader', () => {
       'lamplighter-lantern',
       'mirewood-drowned-logbook',
       'old-barrow-press-hollow',
+      'sunscar-star-socket',
       'tideglass-storm-watch-lantern',
     ]);
     expect(Object.keys(family('quests'))).toEqual([
@@ -459,6 +460,8 @@ describe('production moves bundle and loader', () => {
       'side.orchard-second-harvest',
       'side.press-stones-hollow',
       'side.siding-signal',
+      'side.star-roof-chart',
+      'side.star-socket',
       'side.storm-watch-lantern',
       'side.the-first-lantern',
     ]);

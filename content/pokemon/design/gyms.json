@@ -6,7 +6,11 @@
         "plan": {
           "lookahead": true,
           "openingMoveId": "work-up",
-          "preferredMoveIds": ["bite", "quick-attack", "tackle"]
+          "preferredMoveIds": [
+            "bite",
+            "quick-attack",
+            "tackle"
+          ]
         },
         "tier": "boss"
       },
@@ -24,7 +28,12 @@
           "formKey": "lillipup",
           "heldItemId": "oran-berry",
           "level": 10,
-          "moves": ["tackle", "leer", "bite", "work-up"],
+          "moves": [
+            "tackle",
+            "leer",
+            "bite",
+            "work-up"
+          ],
           "natureId": "adamant",
           "speciesId": "lillipup"
         },
@@ -33,7 +42,12 @@
           "formKey": "wooloo",
           "heldItemId": "oran-berry",
           "level": 10,
-          "moves": ["tackle", "growl", "defense-curl", "copycat"],
+          "moves": [
+            "tackle",
+            "growl",
+            "defense-curl",
+            "copycat"
+          ],
           "natureId": "impish",
           "speciesId": "wooloo"
         },
@@ -42,7 +56,12 @@
           "formKey": "eevee",
           "heldItemId": "silk-scarf",
           "level": 10,
-          "moves": ["tackle", "growl", "sand-attack", "quick-attack"],
+          "moves": [
+            "tackle",
+            "growl",
+            "sand-attack",
+            "quick-attack"
+          ],
           "natureId": "jolly",
           "speciesId": "eevee"
         }
@@ -80,7 +99,12 @@
           "formKey": "butterfree",
           "heldItemId": "sitrus-berry",
           "level": 14,
-          "moves": ["confusion", "gust", "poison-powder", "sleep-powder"],
+          "moves": [
+            "confusion",
+            "gust",
+            "poison-powder",
+            "sleep-powder"
+          ],
           "natureId": "timid",
           "speciesId": "butterfree"
         },
@@ -89,7 +113,10 @@
           "formKey": "beautifly",
           "heldItemId": "sitrus-berry",
           "level": 14,
-          "moves": ["absorb", "gust"],
+          "moves": [
+            "absorb",
+            "gust"
+          ],
           "natureId": "modest",
           "speciesId": "beautifly"
         },
@@ -98,13 +125,110 @@
           "formKey": "beedrill",
           "heldItemId": "silver-powder",
           "level": 14,
-          "moves": ["rage", "fury-attack", "twineedle"],
+          "moves": [
+            "rage",
+            "fury-attack",
+            "twineedle"
+          ],
           "natureId": "jolly",
           "speciesId": "beedrill"
         }
       ],
       "subAreaId": "tansy-gym",
       "zoneId": "glimmerwood"
+    },
+    {
+      "ai": {
+        "plan": {
+          "lookahead": true,
+          "openingMoveId": "bulldoze",
+          "preferredMoveIds": [
+            "sucker-punch",
+            "sandstorm",
+            "bulldoze",
+            "knock-off",
+            "assurance",
+            "rollout",
+            "iron-head",
+            "mud-slap",
+            "dig",
+            "crunch",
+            "sand-tomb",
+            "stomp",
+            "strength",
+            "counter"
+          ]
+        },
+        "tier": "boss"
+      },
+      "badgeId": "sunscar-badge",
+      "id": "gym-sunscar",
+      "leader": {
+        "castId": "bram",
+        "trainerName": "Bram"
+      },
+      "name": "Bram's Gym",
+      "objectId": "bram",
+      "roster": [
+        {
+          "abilityId": "stamina",
+          "formKey": "mudbray",
+          "heldItemId": "eviolite",
+          "level": 26,
+          "moves": [
+            "bulldoze",
+            "stomp",
+            "strength",
+            "counter"
+          ],
+          "natureId": "impish",
+          "speciesId": "mudbray"
+        },
+        {
+          "abilityId": "sturdy",
+          "formKey": "donphan",
+          "heldItemId": "soft-sand",
+          "level": 26,
+          "moves": [
+            "bulldoze",
+            "knock-off",
+            "assurance",
+            "rollout"
+          ],
+          "natureId": "adamant",
+          "speciesId": "donphan"
+        },
+        {
+          "abilityId": "sand-stream",
+          "formKey": "hippopotas",
+          "heldItemId": "eviolite",
+          "level": 26,
+          "moves": [
+            "dig",
+            "crunch",
+            "sand-tomb",
+            "sandstorm"
+          ],
+          "natureId": "impish",
+          "speciesId": "hippopotas"
+        },
+        {
+          "abilityId": "tangling-hair",
+          "formKey": "dugtrio-alola",
+          "heldItemId": "soft-sand",
+          "level": 26,
+          "moves": [
+            "iron-head",
+            "bulldoze",
+            "sucker-punch",
+            "mud-slap"
+          ],
+          "natureId": "jolly",
+          "speciesId": "dugtrio"
+        }
+      ],
+      "subAreaId": "bram-gym",
+      "zoneId": "sunscar"
     },
     {
       "ai": {
@@ -137,7 +261,12 @@
           "formKey": "ninetales-alola",
           "heldItemId": "light-clay",
           "level": 36,
-          "moves": ["blizzard", "aurora-beam", "aurora-veil", "confuse-ray"],
+          "moves": [
+            "blizzard",
+            "aurora-beam",
+            "aurora-veil",
+            "confuse-ray"
+          ],
           "natureId": "timid",
           "speciesId": "ninetales"
         },
@@ -146,7 +275,12 @@
           "formKey": "sandslash-alola",
           "heldItemId": "never-melt-ice",
           "level": 36,
-          "moves": ["blizzard", "icicle-crash", "iron-head", "slash"],
+          "moves": [
+            "blizzard",
+            "icicle-crash",
+            "iron-head",
+            "slash"
+          ],
           "natureId": "adamant",
           "speciesId": "sandslash"
         },
@@ -155,7 +289,12 @@
           "formKey": "darmanitan-galar",
           "heldItemId": "choice-scarf",
           "level": 36,
-          "moves": ["ice-punch", "ice-fang", "headbutt", "uproar"],
+          "moves": [
+            "ice-punch",
+            "ice-fang",
+            "headbutt",
+            "uproar"
+          ],
           "natureId": "jolly",
           "speciesId": "darmanitan"
         },
@@ -164,7 +303,10 @@
           "formKey": "lapras",
           "heldItemId": "leftovers",
           "level": 36,
-          "moves": ["confuse-ray", "ice-shard"],
+          "moves": [
+            "confuse-ray",
+            "ice-shard"
+          ],
           "natureId": "modest",
           "speciesId": "lapras"
         },
@@ -173,7 +315,11 @@
           "formKey": "mamoswine",
           "heldItemId": "life-orb",
           "level": 36,
-          "moves": ["ice-shard", "ancient-power", "mist"],
+          "moves": [
+            "ice-shard",
+            "ancient-power",
+            "mist"
+          ],
           "natureId": "adamant",
           "speciesId": "mamoswine"
         }

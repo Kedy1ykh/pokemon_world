@@ -152,6 +152,7 @@ describe('accepted boot and lazy partition', () => {
       'lamplighter-lantern',
       'mirewood-drowned-logbook',
       'old-barrow-press-hollow',
+      'sunscar-star-socket',
       'tideglass-storm-watch-lantern',
     ]);
     expect(Object.keys(familyRecords('quests'))).toEqual([
@@ -169,6 +170,8 @@ describe('accepted boot and lazy partition', () => {
       'side.orchard-second-harvest',
       'side.press-stones-hollow',
       'side.siding-signal',
+      'side.star-roof-chart',
+      'side.star-socket',
       'side.storm-watch-lantern',
       'side.the-first-lantern',
     ]);
