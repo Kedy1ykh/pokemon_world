@@ -1774,6 +1774,16 @@
       "id": "side.harborline-low-water-ledger.tide-table-restored",
       "owner": "side.harborline-low-water-ledger",
       "initial": false
+    },
+    {
+      "id": "world.arc.maskwright.claim-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.arc.crown-wards.claim-heard",
+      "owner": "world",
+      "initial": false
     }
   ]
 }
