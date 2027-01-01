@@ -9976,6 +9976,72 @@
           "width": 16,
           "x": 416,
           "y": 16
+        },
+        {
+          "height": 16,
+          "id": 117,
+          "name": "bone-quarry-to-dead-line",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "cinderworks"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "dead-line"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "dead-line-from-bone-quarry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Cinderworks Dead Line"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 16,
+          "y": 192
+        },
+        {
+          "height": 16,
+          "id": 118,
+          "name": "bone-quarry-from-dead-line",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "bone-quarry-from-dead-line"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "right"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 48,
+          "y": 192
         }
       ],
       "opacity": 1,
@@ -9986,7 +10052,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 117,
+  "nextobjectid": 119,
   "orientation": "orthogonal",
   "properties": [
     {

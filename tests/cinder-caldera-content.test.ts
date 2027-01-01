@@ -276,6 +276,75 @@ describe('Cinder Caldera maps and sites', () => {
     }
   });
 
+  it('links Hot-Springs Town to Cinderworks Steamheart (R10) and Sunscar Oasis Town (R12) in both directions', async () => {
+    const town = await map('hot-springs-town');
+    const cases = [
+      {
+        from: town,
+        id: 'hot-springs-town-to-steamheart',
+        target: {
+          zoneId: 'cinderworks',
+          subAreaId: 'steamheart',
+          anchorId: 'steamheart-from-hot-springs-town',
+        },
+        reverseMapId: 'steamheart',
+        reverseId: 'steamheart-to-hot-springs-town',
+        reverseTarget: {
+          zoneId: 'cinder-caldera',
+          subAreaId: 'hot-springs-town',
+          anchorId: 'hot-springs-town-from-steamheart',
+        },
+      },
+      {
+        from: town,
+        id: 'hot-springs-town-to-oasis-town',
+        target: {
+          zoneId: 'sunscar',
+          subAreaId: 'oasis-town',
+          anchorId: 'oasis-town-from-hot-springs-town',
+        },
+        reverseMapId: 'oasis-town',
+        reverseId: 'oasis-town-to-hot-springs-town',
+        reverseTarget: {
+          zoneId: 'cinder-caldera',
+          subAreaId: 'hot-springs-town',
+          anchorId: 'hot-springs-town-from-oasis-town',
+        },
+      },
+    ] as const;
+    for (const entry of cases) {
+      expect(
+        entry.from.objects.find(
+          (object) => object.kind === 'transition' && object.id === entry.id,
+        ),
+        entry.id,
+      ).toMatchObject({ kind: 'transition', target: entry.target });
+      expect(
+        entry.from.spawns.some(
+          (spawn) => spawn.anchorId === entry.reverseTarget.anchorId,
+        ),
+        entry.reverseTarget.anchorId,
+      ).toBe(true);
+      const reverseMap = await map(entry.reverseMapId);
+      expect(
+        reverseMap.objects.find(
+          (object) =>
+            object.kind === 'transition' && object.id === entry.reverseId,
+        ),
+        entry.reverseId,
+      ).toMatchObject({
+        kind: 'transition',
+        target: entry.reverseTarget,
+      });
+      expect(
+        reverseMap.spawns.some(
+          (spawn) => spawn.anchorId === entry.target.anchorId,
+        ),
+        entry.target.anchorId,
+      ).toBe(true);
+    }
+  });
+
   it('keeps Lava Tubes and Ash Shrine free of ability-gated lairs', async () => {
     for (const [mapId, lairId] of [
       ['lava-tubes', 'lava-tubes-lair'],

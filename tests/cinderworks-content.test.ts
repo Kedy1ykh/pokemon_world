@@ -329,7 +329,7 @@ describe('Cinderworks maps and sites', () => {
     }
   });
 
-  it('connects Industrial Town to Millrace Run (R3), Bog Sinkhole (R7), and Sewers/Works (R8) in both directions', async () => {
+  it('connects Cinderworks to Millrace Run (R3), Bog Sinkhole (R7), Sewers/Works (R8), Hot-Springs Town (R10), and Bone Quarry (R11) in both directions', async () => {
     const cases = [
       {
         fromMap: 'industrial-town',
@@ -366,6 +366,30 @@ describe('Cinderworks maps and sites', () => {
         reverseTransition: 'sewers-works-to-cinderworks',
         reverseAnchor: 'industrial-town-from-sewers-works',
         reverseEntry: 'sewers-works-from-cinderworks',
+      },
+      {
+        fromMap: 'steamheart',
+        fromTransition: 'steamheart-to-hot-springs-town',
+        toZone: 'cinder-caldera',
+        toSubArea: 'hot-springs-town',
+        toAnchor: 'hot-springs-town-from-steamheart',
+        fromAnchor: 'steamheart-from-hot-springs-town',
+        reverseMap: 'hot-springs-town',
+        reverseTransition: 'hot-springs-town-to-steamheart',
+        reverseAnchor: 'steamheart-from-hot-springs-town',
+        reverseEntry: 'hot-springs-town-from-steamheart',
+      },
+      {
+        fromMap: 'dead-line',
+        fromTransition: 'dead-line-to-bone-quarry',
+        toZone: 'sunscar',
+        toSubArea: 'bone-quarry',
+        toAnchor: 'bone-quarry-from-dead-line',
+        fromAnchor: 'dead-line-from-bone-quarry',
+        reverseMap: 'bone-quarry',
+        reverseTransition: 'bone-quarry-to-dead-line',
+        reverseAnchor: 'dead-line-from-bone-quarry',
+        reverseEntry: 'bone-quarry-from-dead-line',
       },
     ] as const;
     for (const entry of cases) {
@@ -407,16 +431,75 @@ describe('Cinderworks maps and sites', () => {
       ).toBe(true);
     }
 
-    // R10 (Cinder Caldera) and R11 (Sunscar) land in zones whose maps are
-    // not authored yet; the field ticket leaves those links to integration.
+    // The zone's only outbound cross-zone links are the accepted routes:
+    // R3 Millrace Run, R7 Bog Sinkhole, R8 Sewers/Works, R10 Hot-Springs
+    // Town, and R11 Bone Quarry.
+    const externalTransitions: unknown[] = [];
     for (const id of CINDERWORKS_MAPS) {
       const record = await map(id);
       for (const object of record.objects) {
         if (object.kind !== 'transition') continue;
-        expect(object.target.zoneId).not.toBe('cinder-caldera');
-        expect(object.target.zoneId).not.toBe('sunscar');
+        if (object.target.zoneId === 'cinderworks') continue;
+        externalTransitions.push({
+          map: record.id,
+          id: object.id,
+          target: object.target,
+        });
       }
     }
+    externalTransitions.sort((left, right) => {
+      const a = left as { map: string; id: string };
+      const b = right as { map: string; id: string };
+      if (a.map !== b.map) return a.map < b.map ? -1 : 1;
+      return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+    });
+    expect(externalTransitions).toEqual([
+      {
+        map: 'dead-line',
+        id: 'dead-line-to-bone-quarry',
+        target: {
+          zoneId: 'sunscar',
+          subAreaId: 'bone-quarry',
+          anchorId: 'bone-quarry-from-dead-line',
+        },
+      },
+      {
+        map: 'industrial-town',
+        id: 'industrial-town-to-millrace',
+        target: {
+          zoneId: 'hearthplain',
+          subAreaId: 'millrace-run',
+          anchorId: 'millrace-run-from-cinderworks',
+        },
+      },
+      {
+        map: 'industrial-town',
+        id: 'industrial-town-to-sewers-works',
+        target: {
+          zoneId: 'harborline',
+          subAreaId: 'sewers-works',
+          anchorId: 'sewers-works-from-cinderworks',
+        },
+      },
+      {
+        map: 'spoil-mines',
+        id: 'spoil-mines-to-bog-sinkhole',
+        target: {
+          zoneId: 'mirewood',
+          subAreaId: 'bog-sinkhole',
+          anchorId: 'bog-sinkhole-from-spoil-mines',
+        },
+      },
+      {
+        map: 'steamheart',
+        id: 'steamheart-to-hot-springs-town',
+        target: {
+          zoneId: 'cinder-caldera',
+          subAreaId: 'hot-springs-town',
+          anchorId: 'hot-springs-town-from-steamheart',
+        },
+      },
+    ]);
   });
 
   it('links Industrial Town to its three wild sub-areas and its two service interiors', async () => {
