@@ -66,6 +66,7 @@ describe('authored map sources compile to runtime scene data', () => {
   it('builds all authored maps, boots only the index, and emits one lazy chunk per map', async () => {
     const mapIds = [
       'academy-library',
+      'aurora-spire',
       'bog-sinkhole',
       'drowned-bell',
       'harborlight',
@@ -73,6 +74,10 @@ describe('authored map sources compile to runtime scene data', () => {
       'hollowheart',
       'hollowheart-healing',
       'hollowheart-shop',
+      'ice-caves',
+      'ice-fishing-town',
+      'ice-fishing-town-healing',
+      'ice-fishing-town-shop',
       'market-port',
       'market-port-healing',
       'market-port-shop',
@@ -84,6 +89,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'quarry-stair-heart-cut',
       'root-caves',
       'sewers-works',
+      'snowbound-ruins',
       'starter-archive',
       'starter-town',
       'starter-town-healing',

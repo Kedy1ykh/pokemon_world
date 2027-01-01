@@ -1,0 +1,13 @@
+{
+  "id": "frostveil-duelist-1-battle",
+  "target": {
+    "kind": "object",
+    "objectId": "frostveil-duelist-1",
+    "site": {
+      "zoneId": "frostveil",
+      "subAreaId": "snowbound-ruins"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.trainer"
+}

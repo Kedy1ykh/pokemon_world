@@ -1,0 +1,18 @@
+{
+  "id": "ice-caves-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "ice-caves-waypoint",
+    "site": {
+      "zoneId": "frostveil",
+      "subAreaId": "ice-caves"
+    }
+  },
+  "event": "enter",
+  "scriptId": "ice-caves-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "ice-caves-waypoint"
+    }
+  ]
+}

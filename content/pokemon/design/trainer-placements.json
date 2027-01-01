@@ -65,6 +65,70 @@
       "objectId": "harborline-concord-surveyor-1",
       "trainerClassId": "concord-surveyor",
       "tier": "T2"
+    },
+    {
+      "id": "frostveil-angler-1",
+      "zoneId": "frostveil",
+      "subAreaId": "ice-fishing-town",
+      "objectId": "frostveil-angler-1",
+      "trainerClassId": "angler",
+      "tier": "T3"
+    },
+    {
+      "id": "frostveil-tinker-1",
+      "zoneId": "frostveil",
+      "subAreaId": "ice-fishing-town",
+      "objectId": "frostveil-tinker-1",
+      "trainerClassId": "tinker",
+      "tier": "T3"
+    },
+    {
+      "id": "frostveil-ridgewalker-1",
+      "zoneId": "frostveil",
+      "subAreaId": "aurora-spire",
+      "objectId": "frostveil-ridgewalker-1",
+      "trainerClassId": "ridgewalker",
+      "tier": "T3"
+    },
+    {
+      "id": "frostveil-shrine-pilgrim-1",
+      "zoneId": "frostveil",
+      "subAreaId": "aurora-spire",
+      "objectId": "frostveil-shrine-pilgrim-1",
+      "trainerClassId": "shrine-pilgrim",
+      "tier": "T3"
+    },
+    {
+      "id": "frostveil-field-naturalist-1",
+      "zoneId": "frostveil",
+      "subAreaId": "ice-caves",
+      "objectId": "frostveil-field-naturalist-1",
+      "trainerClassId": "field-naturalist",
+      "tier": "T3"
+    },
+    {
+      "id": "frostveil-relic-collector-1",
+      "zoneId": "frostveil",
+      "subAreaId": "ice-caves",
+      "objectId": "frostveil-relic-collector-1",
+      "trainerClassId": "relic-collector",
+      "tier": "T3"
+    },
+    {
+      "id": "frostveil-duelist-1",
+      "zoneId": "frostveil",
+      "subAreaId": "snowbound-ruins",
+      "objectId": "frostveil-duelist-1",
+      "trainerClassId": "duelist",
+      "tier": "T3"
+    },
+    {
+      "id": "frostveil-storyteller-1",
+      "zoneId": "frostveil",
+      "subAreaId": "snowbound-ruins",
+      "objectId": "frostveil-storyteller-1",
+      "trainerClassId": "storyteller",
+      "tier": "T3"
     }
   ]
 }
