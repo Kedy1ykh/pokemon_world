@@ -1,0 +1,18 @@
+{
+  "id": "crystal-gallery-hour-crystals",
+  "target": {
+    "kind": "object",
+    "objectId": "crystal-gallery-hour-crystals",
+    "site": {
+      "zoneId": "deepreach",
+      "subAreaId": "crystal-gallery"
+    }
+  },
+  "event": "enter",
+  "scriptId": "crystal-gallery-hour-crystals-script",
+  "effects": [
+    {
+      "setFlag": "world.deepreach.crystal-gallery-seen"
+    }
+  ]
+}

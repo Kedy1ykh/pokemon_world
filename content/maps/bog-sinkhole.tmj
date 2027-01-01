@@ -7127,6 +7127,72 @@
           "width": 16,
           "x": 640,
           "y": 144
+        },
+        {
+          "height": 16,
+          "id": 43,
+          "name": "bog-sinkhole-to-spoil-mines",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "cinderworks"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "spoil-mines"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "spoil-mines-from-bog-sinkhole"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Cinderworks spoil trail"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 752,
+          "y": 320
+        },
+        {
+          "height": 16,
+          "id": 44,
+          "name": "bog-sinkhole-from-spoil-mines",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "bog-sinkhole-from-spoil-mines"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 736,
+          "y": 320
         }
       ],
       "opacity": 1,
@@ -7137,7 +7203,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 43,
+  "nextobjectid": 45,
   "orientation": "orthogonal",
   "properties": [
     {

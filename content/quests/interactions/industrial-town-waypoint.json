@@ -1,0 +1,18 @@
+{
+  "id": "industrial-town-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "industrial-town-waypoint",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "industrial-town"
+    }
+  },
+  "event": "enter",
+  "scriptId": "industrial-town-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "industrial-town-waypoint"
+    }
+  ]
+}

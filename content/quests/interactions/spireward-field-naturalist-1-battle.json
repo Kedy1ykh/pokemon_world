@@ -1,0 +1,13 @@
+{
+  "id": "spireward-field-naturalist-1-battle",
+  "target": {
+    "kind": "object",
+    "objectId": "spireward-field-naturalist-1",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "upper-range"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.trainer"
+}

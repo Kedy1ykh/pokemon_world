@@ -1,0 +1,9 @@
+{
+  "id": "crown-shop",
+  "target": {
+    "kind": "npc",
+    "castId": "crown-shopkeeper"
+  },
+  "event": "interact",
+  "handlerId": "world.shop"
+}

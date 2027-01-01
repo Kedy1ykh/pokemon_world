@@ -1,0 +1,18 @@
+{
+  "id": "crown-shrine-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "crown-shrine-waypoint",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "upper-range"
+    }
+  },
+  "event": "enter",
+  "scriptId": "crown-shrine-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "crown-shrine-waypoint"
+    }
+  ]
+}

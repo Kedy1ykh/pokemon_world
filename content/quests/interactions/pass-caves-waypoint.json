@@ -1,0 +1,18 @@
+{
+  "id": "pass-caves-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "pass-caves-waypoint",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "pass"
+    }
+  },
+  "event": "enter",
+  "scriptId": "pass-caves-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "pass-caves-waypoint"
+    }
+  ]
+}

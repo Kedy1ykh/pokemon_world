@@ -1,0 +1,13 @@
+{
+  "id": "starfall-sinkhole-field-heal",
+  "target": {
+    "kind": "object",
+    "objectId": "starfall-sinkhole-field-heal",
+    "site": {
+      "zoneId": "sunscar",
+      "subAreaId": "starfall-sinkhole"
+    }
+  },
+  "event": "enter",
+  "handlerId": "world.field-heal"
+}

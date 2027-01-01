@@ -1,0 +1,18 @@
+{
+  "id": "crown-climb-gate",
+  "target": {
+    "kind": "object",
+    "objectId": "crown-climb-gate",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "upper-range"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "not": {
+      "fieldAbility": "climb"
+    }
+  },
+  "scriptId": "crown-climb-gate-script"
+}

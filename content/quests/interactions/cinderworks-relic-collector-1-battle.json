@@ -1,0 +1,13 @@
+{
+  "id": "cinderworks-relic-collector-1-battle",
+  "target": {
+    "kind": "object",
+    "objectId": "cinderworks-relic-collector-1",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "spoil-mines"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.trainer"
+}

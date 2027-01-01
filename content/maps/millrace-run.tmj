@@ -9259,6 +9259,72 @@
      "width": 16,
      "x": 736,
      "y": 160
+    },
+    {
+     "height": 16,
+     "id": 106,
+     "name": "millrace-run-to-cinderworks",
+     "properties": [
+      {
+       "name": "trigger",
+       "type": "string",
+       "value": "enter"
+      },
+      {
+       "name": "targetZone",
+       "type": "string",
+       "value": "cinderworks"
+      },
+      {
+       "name": "targetSubArea",
+       "type": "string",
+       "value": "industrial-town"
+      },
+      {
+       "name": "targetAnchor",
+       "type": "string",
+       "value": "industrial-town-from-millrace"
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Cinderworks rail corridor"
+      }
+     ],
+     "rotation": 0,
+     "type": "transition",
+     "visible": true,
+     "width": 16,
+     "x": 752,
+     "y": 320
+    },
+    {
+     "height": 16,
+     "id": 107,
+     "name": "millrace-run-from-cinderworks",
+     "properties": [
+      {
+       "name": "role",
+       "type": "string",
+       "value": "entry"
+      },
+      {
+       "name": "anchorId",
+       "type": "string",
+       "value": "millrace-run-from-cinderworks"
+      },
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "left"
+      }
+     ],
+     "rotation": 0,
+     "type": "spawn",
+     "visible": true,
+     "width": 16,
+     "x": 736,
+     "y": 320
     }
    ],
    "opacity": 1,
@@ -9269,7 +9335,7 @@
   }
  ],
  "nextlayerid": 5,
- "nextobjectid": 106,
+ "nextobjectid": 108,
  "orientation": "orthogonal",
  "properties": [
   {

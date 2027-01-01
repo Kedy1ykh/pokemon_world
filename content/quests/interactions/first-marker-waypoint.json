@@ -1,0 +1,18 @@
+{
+  "id": "first-marker-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "first-marker-waypoint",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "south-foot"
+    }
+  },
+  "event": "enter",
+  "scriptId": "first-marker-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "first-marker-waypoint"
+    }
+  ]
+}

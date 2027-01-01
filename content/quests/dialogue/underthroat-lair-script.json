@@ -1,0 +1,17 @@
+{
+  "id": "underthroat-lair-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Underthroat's lair opens at the foot of the descent."
+        },
+        {
+          "kind": "line",
+          "text": "You mark the climb in your notes."
+        }
+      ]
+    }
+  ]
+}

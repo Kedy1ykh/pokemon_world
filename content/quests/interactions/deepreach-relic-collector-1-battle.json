@@ -1,0 +1,13 @@
+{
+  "id": "deepreach-relic-collector-1-battle",
+  "target": {
+    "kind": "object",
+    "objectId": "deepreach-relic-collector-1",
+    "site": {
+      "zoneId": "deepreach",
+      "subAreaId": "crystal-gallery"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.trainer"
+}

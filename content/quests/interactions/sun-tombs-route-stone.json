@@ -1,0 +1,18 @@
+{
+  "id": "sun-tombs-route-stone",
+  "target": {
+    "kind": "object",
+    "objectId": "sun-tombs-route-stone",
+    "site": {
+      "zoneId": "sunscar",
+      "subAreaId": "sun-tombs"
+    }
+  },
+  "event": "enter",
+  "scriptId": "sun-tombs-route-stone-script",
+  "effects": [
+    {
+      "setFlag": "world.sunscar.sun-tombs-route-read"
+    }
+  ]
+}

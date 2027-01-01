@@ -1,0 +1,18 @@
+{
+  "id": "written-stair-route-stone",
+  "target": {
+    "kind": "object",
+    "objectId": "written-stair-route-stone",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "written-stair"
+    }
+  },
+  "event": "enter",
+  "scriptId": "written-stair-route-stone-script",
+  "effects": [
+    {
+      "setFlag": "world.wayfarer.written-stair-script-read"
+    }
+  ]
+}
