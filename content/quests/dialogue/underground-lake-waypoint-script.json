@@ -1,0 +1,13 @@
+{
+  "id": "underground-lake-waypoint-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Underground Lake waypoint settles onto your map.\nWater remembers the cave ceiling."
+        }
+      ]
+    }
+  ]
+}
