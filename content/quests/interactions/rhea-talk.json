@@ -1,0 +1,10 @@
+{
+  "id": "rhea-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "rhea"
+  },
+  "event": "interact",
+  "handlerId": "world.gym",
+  "scriptId": "rhea-talk-script"
+}

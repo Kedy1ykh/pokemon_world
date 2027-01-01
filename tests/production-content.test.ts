@@ -842,6 +842,8 @@ describe('production bundle and loader', () => {
     expectBoot('glasshouse-exhibits', 'rhyhorn', false);
 
     expect(Object.keys(familyRecords('discoveries'))).toEqual([
+      'canopy-planters-promise',
+      'cinder-caldera-bathhouse-token',
       'cinderworks-second-gauge',
       'frostveil-first-lantern',
       'harborline-low-water-table',
@@ -852,6 +854,7 @@ describe('production bundle and loader', () => {
     ]);
     expect(Object.keys(familyRecords('quests'))).toEqual([
       'mythical.diancie',
+      'side.bathhouse-spring',
       'side.cold-joint',
       'side.counting-posts',
       'side.harborline-low-water-ledger',
@@ -859,16 +862,19 @@ describe('production bundle and loader', () => {
       'side.high-walk',
       'side.lantern-in-the-flower-glade',
       'side.lock-keepers-float',
+      'side.mist-trail',
       'side.moss-clock',
       'side.naming-the-winter',
       'side.net-house',
       'side.orchard-second-harvest',
+      'side.planters-promise',
       'side.press-stones-hollow',
       'side.siding-signal',
       'side.star-roof-chart',
       'side.star-socket',
       'side.steamheart-second-gauge',
       'side.the-first-lantern',
+      'side.unclaimed-token',
     ]);
     for (const chunkId of Object.values(familyRecords('quests'))) {
       expect(bootChunks.has(chunkId), chunkId).toBe(false);

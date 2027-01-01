@@ -4,18 +4,28 @@
     {
       "id": "changed",
       "condition": {
-        "flag": "world.cinder-caldera.ash-shrine-route-read"
+        "any": [
+          {
+            "questStatus": "side.unclaimed-token",
+            "status": "active"
+          },
+          {
+            "questStatus": "side.unclaimed-token",
+            "status": "complete"
+          }
+        ]
       },
+      "budgetFor": [{ "questId": "side.unclaimed-token" }],
       "statements": [
         {
           "kind": "line",
           "speakerId": "nell",
-          "text": "You found the Ash Shrine stone!"
+          "text": "That token on the tale-board has been waiting ages for its mate. If you find it, I want the whole tale first."
         },
         {
           "kind": "line",
           "speakerId": "nell",
-          "text": "I have been saving that tale for someone who would come back from the old road. Tell me how the ash looked first."
+          "text": "Every traveller leaves a token and takes a tale. You have just given the bathhouse both."
         }
       ]
     },

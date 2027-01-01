@@ -1,0 +1,17 @@
+{
+  "id": "ash-shrine-pilgrim-token",
+  "target": {
+    "kind": "object",
+    "objectId": "ash-shrine-pilgrim-token",
+    "site": { "zoneId": "cinder-caldera", "subAreaId": "ash-shrine" }
+  },
+  "event": "interact",
+  "condition": {
+    "all": [
+      { "flag": "world.cinder-caldera.tale-token-read" },
+      { "not": { "flag": "world.cinder-caldera.matching-token-found" } }
+    ]
+  },
+  "scriptId": "ash-shrine-pilgrim-token-script",
+  "effects": [{ "setFlag": "world.cinder-caldera.matching-token-found" }]
+}

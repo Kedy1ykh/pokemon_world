@@ -1,0 +1,18 @@
+{
+  "id": "overgrown-temple-planters-carving-script",
+  "variants": [
+    {
+      "budgetFor": [{ "questId": "side.planters-promise" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The jungle carvings run in a long band around the court, planters carrying seeds in baskets."
+        },
+        {
+          "kind": "line",
+          "text": "Beneath a mossed-over relief of a sapling, the last line is left open: set a cutting back in the first bed."
+        }
+      ]
+    }
+  ]
+}

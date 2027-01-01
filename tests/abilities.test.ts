@@ -488,6 +488,8 @@ describe('production abilities bundle and loader', () => {
     expect(bootChunks.has(recordChunk('species', 'caterpie'))).toBe(true);
     expect(bootChunks.has(recordChunk('species', 'mew'))).toBe(false);
     expect(Object.keys(family('discoveries'))).toEqual([
+      'canopy-planters-promise',
+      'cinder-caldera-bathhouse-token',
       'cinderworks-second-gauge',
       'frostveil-first-lantern',
       'harborline-low-water-table',
@@ -498,6 +500,7 @@ describe('production abilities bundle and loader', () => {
     ]);
     expect(Object.keys(family('quests'))).toEqual([
       'mythical.diancie',
+      'side.bathhouse-spring',
       'side.cold-joint',
       'side.counting-posts',
       'side.harborline-low-water-ledger',
@@ -505,16 +508,19 @@ describe('production abilities bundle and loader', () => {
       'side.high-walk',
       'side.lantern-in-the-flower-glade',
       'side.lock-keepers-float',
+      'side.mist-trail',
       'side.moss-clock',
       'side.naming-the-winter',
       'side.net-house',
       'side.orchard-second-harvest',
+      'side.planters-promise',
       'side.press-stones-hollow',
       'side.siding-signal',
       'side.star-roof-chart',
       'side.star-socket',
       'side.steamheart-second-gauge',
       'side.the-first-lantern',
+      'side.unclaimed-token',
     ]);
     for (const chunkId of Object.values(family('quests'))) {
       expect(bootChunks.has(chunkId), chunkId).toBe(false);

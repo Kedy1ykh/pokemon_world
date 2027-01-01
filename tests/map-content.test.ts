@@ -129,6 +129,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'pass',
       'quarry-stair',
       'quarry-stair-heart-cut',
+      'rhea-gym',
       'root-caves',
       'sealed-ruin',
       'sewers-works',
@@ -158,7 +159,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'underground-lake',
       'underthroat',
       'upper-range',
-      'written-stair',
+      'written-stair'
     ];
     const outDir = makeTempDir('map-build');
     const manifest = buildContent(outDir);

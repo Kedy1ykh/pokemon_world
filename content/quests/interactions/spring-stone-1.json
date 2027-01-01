@@ -1,0 +1,11 @@
+{
+  "id": "spring-stone-1",
+  "target": {
+    "kind": "object",
+    "objectId": "spring-stone-1",
+    "site": { "zoneId": "cinder-caldera", "subAreaId": "hot-springs-town" }
+  },
+  "event": "interact",
+  "scriptId": "spring-stone-script",
+  "effects": [{ "setFlag": "world.cinder-caldera.spring-stone.1" }]
+}
