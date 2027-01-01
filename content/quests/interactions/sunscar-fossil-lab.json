@@ -1,0 +1,18 @@
+{
+  "id": "sunscar-fossil-lab",
+  "target": {
+    "kind": "object",
+    "objectId": "sunscar-fossil-lab",
+    "site": {
+      "zoneId": "sunscar",
+      "subAreaId": "oasis-town"
+    }
+  },
+  "event": "enter",
+  "scriptId": "sunscar-fossil-lab-script",
+  "effects": [
+    {
+      "setFlag": "world.sunscar.fossil-lab-labelled"
+    }
+  ]
+}

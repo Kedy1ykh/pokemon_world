@@ -1,0 +1,18 @@
+{
+  "id": "sealed-ruin-route-stone",
+  "target": {
+    "kind": "object",
+    "objectId": "sealed-ruin-route-stone",
+    "site": {
+      "zoneId": "deepreach",
+      "subAreaId": "sealed-ruin"
+    }
+  },
+  "event": "enter",
+  "scriptId": "sealed-ruin-route-stone-script",
+  "effects": [
+    {
+      "setFlag": "world.deepreach.sealed-ruin-route-read"
+    }
+  ]
+}

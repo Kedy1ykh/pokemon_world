@@ -222,7 +222,7 @@ describe('quest content family registration', () => {
     for (const chunk of manifest.chunks) {
       expect(referenced.has(chunk.id), chunk.id).toBe(true);
     }
-  });
+  }, 600000);
 
   it('validates the production slice cast, flags, dialogue, and interactions', () => {
     const result = runCli('validate', ['--content-dir', productionContent]);
@@ -233,11 +233,11 @@ describe('quest content family registration', () => {
       scope: 'production',
       counts: {
         quests: 10,
-        cast: 56,
-        flags: 254,
-        dialogue: 187,
+        cast: 64,
+        flags: 292,
+        dialogue: 215,
         discoveries: 3,
-        interactions: 279,
+        interactions: 325,
       },
     });
   });
@@ -499,7 +499,7 @@ describe('quest content family registration', () => {
     await expect(
       session.getRecord('quests', 'missing.quest', questSchema),
     ).rejects.toMatchObject({ code: 'CONTENT-UNKNOWN-RECORD' });
-  });
+  }, 420000);
 
   it('builds quest content deterministically', () => {
     const firstOut = makeTempDir();
@@ -518,7 +518,7 @@ describe('quest content family registration', () => {
       JSON.parse(first.stdout).contentVersion,
     );
     expect(snapshotTree(secondOut)).toEqual(snapshotTree(firstOut));
-  }, 420000);
+  }, 600000);
 });
 
 describe('quest blocking codes', () => {

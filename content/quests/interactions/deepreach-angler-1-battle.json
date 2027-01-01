@@ -1,0 +1,13 @@
+{
+  "id": "deepreach-angler-1-battle",
+  "target": {
+    "kind": "object",
+    "objectId": "deepreach-angler-1",
+    "site": {
+      "zoneId": "deepreach",
+      "subAreaId": "underground-lake"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.trainer"
+}

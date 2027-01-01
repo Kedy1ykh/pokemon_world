@@ -1,0 +1,9 @@
+{
+  "id": "tobin-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "tobin"
+  },
+  "event": "interact",
+  "scriptId": "tobin-talk-script"
+}

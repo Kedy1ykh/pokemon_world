@@ -1,0 +1,13 @@
+{
+  "id": "sunscar-quarry-concord-surveyor-1-battle",
+  "target": {
+    "kind": "object",
+    "objectId": "sunscar-quarry-concord-surveyor-1",
+    "site": {
+      "zoneId": "sunscar",
+      "subAreaId": "bone-quarry"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.trainer"
+}

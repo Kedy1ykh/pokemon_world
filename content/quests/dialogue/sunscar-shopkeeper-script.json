@@ -1,0 +1,14 @@
+{
+  "id": "sunscar-shopkeeper-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "sunscar-shopkeeper",
+          "text": "The Sunscar shelves carry T2 stock: balls, medicine, TMs, and the desert’s travel goods."
+        }
+      ]
+    }
+  ]
+}

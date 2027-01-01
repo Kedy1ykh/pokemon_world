@@ -1,0 +1,17 @@
+{
+  "id": "sealed-ruin-route-stone-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Sealed Ruin waystone is scored with deep-reach marks."
+        },
+        {
+          "kind": "line",
+          "text": "You copy the marks and mark the ruin in your notes."
+        }
+      ]
+    }
+  ]
+}

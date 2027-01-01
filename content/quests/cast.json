@@ -385,6 +385,66 @@
       "scriptId": "fishing-hamlet-healer-script"
     },
     {
+      "id": "vesper",
+      "name": "Vesper",
+      "kind": "supporting",
+      "supportingRole": "zone-local",
+      "overworldSpriteRow": 3,
+      "scriptId": "vesper-talk-script"
+    },
+    {
+      "id": "tobin",
+      "name": "Tobin",
+      "kind": "supporting",
+      "supportingRole": "site-resident",
+      "overworldSpriteRow": 2,
+      "scriptId": "tobin-talk-script"
+    },
+    {
+      "id": "sunscar-shopkeeper",
+      "name": "Sunscar shopkeeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 6,
+      "scriptId": "sunscar-shopkeeper-script"
+    },
+    {
+      "id": "sunscar-healer",
+      "name": "Sunscar healer",
+      "kind": "one-off",
+      "overworldSpriteRow": 7,
+      "scriptId": "sunscar-healer-script"
+    },
+    {
+      "id": "emrys",
+      "name": "Emrys",
+      "kind": "supporting",
+      "supportingRole": "zone-local",
+      "overworldSpriteRow": 3,
+      "scriptId": "emrys-talk-script"
+    },
+    {
+      "id": "garnet",
+      "name": "Garnet",
+      "kind": "supporting",
+      "supportingRole": "site-resident",
+      "overworldSpriteRow": 2,
+      "scriptId": "garnet-talk-script"
+    },
+    {
+      "id": "entrance-post-shopkeeper",
+      "name": "Deepreach shopkeeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 6,
+      "scriptId": "entrance-post-shopkeeper-script"
+    },
+    {
+      "id": "entrance-post-healer",
+      "name": "Deepreach healer",
+      "kind": "one-off",
+      "overworldSpriteRow": 7,
+      "scriptId": "entrance-post-healer-script"
+    },
+    {
       "id": "nim",
       "name": "Nim",
       "kind": "supporting",
