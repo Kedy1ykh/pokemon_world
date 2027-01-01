@@ -1,0 +1,18 @@
+{
+  "id": "crystal-gallery-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "crystal-gallery-waypoint",
+    "site": {
+      "zoneId": "deepreach",
+      "subAreaId": "crystal-gallery"
+    }
+  },
+  "event": "enter",
+  "scriptId": "crystal-gallery-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "crystal-gallery-waypoint"
+    }
+  ]
+}

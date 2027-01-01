@@ -257,6 +257,70 @@
       "objectId": "frostveil-storyteller-1",
       "trainerClassId": "storyteller",
       "tier": "T3"
+    },
+    {
+      "id": "deepreach-ridgewalker-1",
+      "zoneId": "deepreach",
+      "subAreaId": "entrance-post",
+      "objectId": "deepreach-ridgewalker-1",
+      "trainerClassId": "ridgewalker",
+      "tier": "T4"
+    },
+    {
+      "id": "deepreach-storyteller-1",
+      "zoneId": "deepreach",
+      "subAreaId": "entrance-post",
+      "objectId": "deepreach-storyteller-1",
+      "trainerClassId": "storyteller",
+      "tier": "T4"
+    },
+    {
+      "id": "deepreach-tinker-1",
+      "zoneId": "deepreach",
+      "subAreaId": "underthroat",
+      "objectId": "deepreach-tinker-1",
+      "trainerClassId": "tinker",
+      "tier": "T4"
+    },
+    {
+      "id": "deepreach-field-naturalist-1",
+      "zoneId": "deepreach",
+      "subAreaId": "crystal-gallery",
+      "objectId": "deepreach-field-naturalist-1",
+      "trainerClassId": "field-naturalist",
+      "tier": "T4"
+    },
+    {
+      "id": "deepreach-relic-collector-1",
+      "zoneId": "deepreach",
+      "subAreaId": "crystal-gallery",
+      "objectId": "deepreach-relic-collector-1",
+      "trainerClassId": "relic-collector",
+      "tier": "T4"
+    },
+    {
+      "id": "deepreach-angler-1",
+      "zoneId": "deepreach",
+      "subAreaId": "underground-lake",
+      "objectId": "deepreach-angler-1",
+      "trainerClassId": "angler",
+      "tier": "T4"
+    },
+    {
+      "id": "deepreach-duelist-1",
+      "zoneId": "deepreach",
+      "subAreaId": "sealed-ruin",
+      "objectId": "deepreach-duelist-1",
+      "trainerClassId": "duelist",
+      "tier": "T4"
+    },
+    {
+      "id": "deepreach-shrine-pilgrim-1",
+      "zoneId": "deepreach",
+      "subAreaId": "sealed-ruin",
+      "objectId": "deepreach-shrine-pilgrim-1",
+      "trainerClassId": "shrine-pilgrim",
+      "tier": "T4"
     }
   ]
 }

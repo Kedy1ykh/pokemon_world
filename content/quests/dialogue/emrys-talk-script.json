@@ -1,0 +1,99 @@
+{
+  "id": "emrys-talk-script",
+  "variants": [
+    {
+      "id": "world",
+      "condition": {
+        "all": [
+          {
+            "flag": "world.deepreach.underthroat-climbed"
+          },
+          {
+            "flag": "world.deepreach.sealed-ruin-route-read"
+          }
+        ]
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "emrys",
+          "text": "You climbed the Underthroat and read the Sealed Ruin stone."
+        },
+        {
+          "kind": "line",
+          "speakerId": "emrys",
+          "text": "The research post will be logging those tremors for a long while."
+        }
+      ]
+    },
+    {
+      "id": "mystery",
+      "condition": {
+        "all": [
+          {
+            "flag": "world.deepreach.sealed-ruin-route-read"
+          },
+          {
+            "not": {
+              "flag": "world.deepreach.underthroat-climbed"
+            }
+          }
+        ]
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "emrys",
+          "text": "So you read the Sealed Ruin waystone."
+        },
+        {
+          "kind": "line",
+          "speakerId": "emrys",
+          "text": "The ruin keeps its own hours down there. Mind the chasm before you cross it."
+        }
+      ]
+    },
+    {
+      "id": "request",
+      "condition": {
+        "all": [
+          {
+            "flag": "world.deepreach.underthroat-climbed"
+          },
+          {
+            "not": {
+              "flag": "world.deepreach.sealed-ruin-route-read"
+            }
+          }
+        ]
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "emrys",
+          "text": "You made the Underthroat descent. Good — the post needed that measured."
+        },
+        {
+          "kind": "line",
+          "speakerId": "emrys",
+          "text": "The Crystal Gallery lies beyond, and the Sealed Ruin beyond that. Bring back what the stones say."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "emrys",
+          "text": "Watchful at the post, I log every tremor the Underthroat sends up."
+        },
+        {
+          "kind": "line",
+          "speakerId": "emrys",
+          "text": "If you are headed down, the descent wants Climb and the lower lake wants Swim/Dive."
+        }
+      ]
+    }
+  ]
+}

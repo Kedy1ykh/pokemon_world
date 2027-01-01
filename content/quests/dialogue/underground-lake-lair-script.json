@@ -1,0 +1,17 @@
+{
+  "id": "underground-lake-lair-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The flooded levels open around you, cold and clear."
+        },
+        {
+          "kind": "line",
+          "text": "The Underground Lake lair lies below the waterline."
+        }
+      ]
+    }
+  ]
+}

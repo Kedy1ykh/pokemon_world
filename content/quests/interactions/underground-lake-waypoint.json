@@ -1,0 +1,18 @@
+{
+  "id": "underground-lake-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "underground-lake-waypoint",
+    "site": {
+      "zoneId": "deepreach",
+      "subAreaId": "underground-lake"
+    }
+  },
+  "event": "enter",
+  "scriptId": "underground-lake-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "underground-lake-waypoint"
+    }
+  ]
+}

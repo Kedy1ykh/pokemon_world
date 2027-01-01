@@ -71,7 +71,11 @@ describe('authored map sources compile to runtime scene data', () => {
       'bog-sinkhole',
       'boiling-crown',
       'canopy-cave',
+      'crystal-gallery',
       'drowned-bell',
+      'entrance-post',
+      'entrance-post-healing',
+      'entrance-post-shop',
       'harborlight',
       'haunted-grove',
       'hollowheart',
@@ -96,6 +100,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'quarry-stair',
       'quarry-stair-heart-cut',
       'root-caves',
+      'sealed-ruin',
       'sewers-works',
       'snowbound-ruins',
       'starter-archive',
@@ -111,6 +116,8 @@ describe('authored map sources compile to runtime scene data', () => {
       'terraced-camp',
       'terraced-camp-healing',
       'terraced-camp-shop',
+      'underground-lake',
+      'underthroat',
     ];
     const outDir = makeTempDir('map-build');
     const manifest = buildContent(outDir);

@@ -1,0 +1,38 @@
+{
+  "id": "garnet-talk-script",
+  "variants": [
+    {
+      "id": "changed",
+      "condition": {
+        "flag": "world.deepreach.crystal-gallery-seen"
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "garnet",
+          "text": "You saw the hour-crystals. Tell me they are not as regular as the samples say."
+        },
+        {
+          "kind": "line",
+          "speakerId": "garnet",
+          "text": "Every crystal in that gallery argues with its neighbours. I catalogue the arguments."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "garnet",
+          "text": "The Crystal Gallery catalogues itself, if you give it long enough."
+        },
+        {
+          "kind": "line",
+          "speakerId": "garnet",
+          "text": "Mind the hour-crystals when you go down. They do not keep surface time."
+        }
+      ]
+    }
+  ]
+}
