@@ -10526,6 +10526,72 @@
           "width": 16,
           "x": 672,
           "y": 48
+        },
+        {
+          "height": 16,
+          "id": 136,
+          "name": "oasis-town-to-hot-springs-town",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "cinder-caldera"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "hot-springs-town"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "hot-springs-town-from-oasis-town"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Cinder Caldera Hot-Springs Town"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 16,
+          "y": 224
+        },
+        {
+          "height": 16,
+          "id": 137,
+          "name": "oasis-town-from-hot-springs-town",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "oasis-town-from-hot-springs-town"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "right"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 48,
+          "y": 224
         }
       ],
       "opacity": 1,
@@ -10536,7 +10602,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 136,
+  "nextobjectid": 138,
   "orientation": "orthogonal",
   "properties": [
     {
