@@ -1,0 +1,9 @@
+{
+  "id": "hot-springs-town-shop",
+  "target": {
+    "kind": "npc",
+    "castId": "hot-springs-town-shopkeeper"
+  },
+  "event": "interact",
+  "handlerId": "world.shop"
+}

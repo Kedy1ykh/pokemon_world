@@ -1,0 +1,18 @@
+{
+  "id": "boiling-crown-climb-gate",
+  "target": {
+    "kind": "object",
+    "objectId": "boiling-crown-climb-gate",
+    "site": {
+      "zoneId": "cinder-caldera",
+      "subAreaId": "boiling-crown"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "not": {
+      "fieldAbility": "climb"
+    }
+  },
+  "scriptId": "boiling-crown-climb-gate-script"
+}
