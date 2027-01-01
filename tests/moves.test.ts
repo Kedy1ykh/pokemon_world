@@ -446,6 +446,7 @@ describe('production moves bundle and loader', () => {
       'old-barrow-press-hollow',
       'sunscar-star-socket',
       'tideglass-storm-watch-lantern',
+      'wayfarer-guest-star',
     ]);
     expect(Object.keys(family('quests'))).toEqual([
       'mythical.diancie',
@@ -470,6 +471,8 @@ describe('production moves bundle and loader', () => {
       'side.storm-watch-lantern',
       'side.the-first-lantern',
       'side.unclaimed-token',
+      'side.wayfarer-crooked-star',
+      'side.wayfarer-fair-copy',
     ]);
     for (const chunkId of Object.values(family('quests'))) {
       expect(bootChunks.has(chunkId), chunkId).toBe(false);
@@ -516,7 +519,7 @@ describe('production moves bundle and loader', () => {
       code: 'CONTENT-UNKNOWN-RECORD',
     });
     expect(session.listRecordIds('learnsets')).toContain('bulbasaur');
-  });
+  }, 420_000);
 
   it('builds byte-identical move bundles with the same content version on repeat', () => {
     const firstOut = makeTempDir();

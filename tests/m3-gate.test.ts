@@ -97,7 +97,7 @@ describe('M3 content-complete gate', () => {
         lairs: 42,
         seamLayers: 0,
         waypoints: 60,
-        quests: { legendaryMythical: 1, side: 21, main: 0, mainBeats: 0, miniBosses: 3 },
+        quests: { legendaryMythical: 1, side: 23, main: 0, mainBeats: 0, miniBosses: 3 },
         cast: { supporting: 30, supportingStates: 94, battle: 6 },
         trainers: { rosterRows: 288 },
         assets: { forms: 1143, starters: 312 },
@@ -129,7 +129,7 @@ describe('M3 content-complete gate', () => {
     // categories, the merged zone story families close their side-quest gaps,
     // and the arc roles close the remaining supporting-cast gaps. Gyms, the
     // remaining side quests, League, rival, Seam, and the battle cast remain open.
-    expect(report.gaps.length).toBe(15);
+    expect(report.gaps.length).toBe(14);
   });
 
   it('rejects every pair of gate modes', () => {

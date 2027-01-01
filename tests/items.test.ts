@@ -726,6 +726,7 @@ describe('production items bundle and loader', () => {
       'old-barrow-press-hollow',
       'sunscar-star-socket',
       'tideglass-storm-watch-lantern',
+      'wayfarer-guest-star',
     ]);
     expect(Object.keys(family('quests'))).toEqual([
       'mythical.diancie',
@@ -750,6 +751,8 @@ describe('production items bundle and loader', () => {
       'side.storm-watch-lantern',
       'side.the-first-lantern',
       'side.unclaimed-token',
+      'side.wayfarer-crooked-star',
+      'side.wayfarer-fair-copy',
     ]);
     for (const chunkId of Object.values(family('quests'))) {
       expect(bootChunks.has(chunkId), chunkId).toBe(false);
