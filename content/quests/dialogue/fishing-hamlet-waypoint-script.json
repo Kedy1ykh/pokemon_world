@@ -1,0 +1,13 @@
+{
+  "id": "fishing-hamlet-waypoint-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The fishing hamlet's waypoint settles onto your map.\nGulls wheel over the grey water."
+        }
+      ]
+    }
+  ]
+}

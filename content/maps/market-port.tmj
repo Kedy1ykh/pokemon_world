@@ -8801,6 +8801,120 @@
           "width": 16,
           "x": 48,
           "y": 464
+        },
+        {
+          "height": 16,
+          "id": 137,
+          "name": "market-port-to-tideglass",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "tideglass"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "fishing-hamlet"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "fishing-hamlet-from-market-port"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Tideglass open-sea crossing"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "world.swim-dive.complete"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 624,
+          "y": 352
+        },
+        {
+          "height": 16,
+          "id": 138,
+          "name": "market-port-from-fishing-hamlet",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "market-port-from-fishing-hamlet"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 592,
+          "y": 352
+        },
+        {
+          "height": 16,
+          "id": 139,
+          "name": "market-port-tideglass-gate",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Tideglass open-sea crossing"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "gate"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.swim-dive.complete"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "market-port-tideglass-gate"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 608,
+          "y": 352
         }
       ],
       "opacity": 1,
@@ -8811,7 +8925,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 137,
+  "nextobjectid": 140,
   "orientation": "orthogonal",
   "properties": [
     {

@@ -451,6 +451,70 @@
       "tier": "T3"
     },
     {
+      "id": "tideglass-angler-1",
+      "zoneId": "tideglass",
+      "subAreaId": "fishing-hamlet",
+      "objectId": "tideglass-angler-1",
+      "trainerClassId": "angler",
+      "tier": "T3"
+    },
+    {
+      "id": "tideglass-storyteller-1",
+      "zoneId": "tideglass",
+      "subAreaId": "fishing-hamlet",
+      "objectId": "tideglass-storyteller-1",
+      "trainerClassId": "storyteller",
+      "tier": "T3"
+    },
+    {
+      "id": "tideglass-field-naturalist-1",
+      "zoneId": "tideglass",
+      "subAreaId": "tideglass-deep",
+      "objectId": "tideglass-field-naturalist-1",
+      "trainerClassId": "field-naturalist",
+      "tier": "T3"
+    },
+    {
+      "id": "tideglass-ridgewalker-1",
+      "zoneId": "tideglass",
+      "subAreaId": "tideglass-deep",
+      "objectId": "tideglass-ridgewalker-1",
+      "trainerClassId": "ridgewalker",
+      "tier": "T3"
+    },
+    {
+      "id": "tideglass-shrine-pilgrim-1",
+      "zoneId": "tideglass",
+      "subAreaId": "island-shrines",
+      "objectId": "tideglass-shrine-pilgrim-1",
+      "trainerClassId": "shrine-pilgrim",
+      "tier": "T3"
+    },
+    {
+      "id": "tideglass-relic-collector-1",
+      "zoneId": "tideglass",
+      "subAreaId": "island-shrines",
+      "objectId": "tideglass-relic-collector-1",
+      "trainerClassId": "relic-collector",
+      "tier": "T3"
+    },
+    {
+      "id": "tideglass-duelist-1",
+      "zoneId": "tideglass",
+      "subAreaId": "storm-wreck",
+      "objectId": "tideglass-duelist-1",
+      "trainerClassId": "duelist",
+      "tier": "T3"
+    },
+    {
+      "id": "tideglass-campsite-keeper-1",
+      "zoneId": "tideglass",
+      "subAreaId": "storm-wreck",
+      "objectId": "tideglass-campsite-keeper-1",
+      "trainerClassId": "campsite-keeper",
+      "tier": "T3"
+    },
+    {
       "id": "skyreach-archive-student-1",
       "zoneId": "skyreach",
       "subAreaId": "cloudspire-observatory",

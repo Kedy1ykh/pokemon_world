@@ -1,0 +1,16 @@
+{
+  "id": "tideglass-deep-lair-gate",
+  "target": {
+    "kind": "object",
+    "objectId": "tideglass-deep-lair",
+    "site": {
+      "zoneId": "tideglass",
+      "subAreaId": "tideglass-deep"
+    }
+  },
+  "event": "enter",
+  "condition": {
+    "fieldAbility": "swim-dive"
+  },
+  "scriptId": "tideglass-deep-lair-script"
+}

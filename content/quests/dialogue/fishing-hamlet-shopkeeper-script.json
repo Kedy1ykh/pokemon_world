@@ -1,0 +1,14 @@
+{
+  "id": "fishing-hamlet-shopkeeper-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "fishing-hamlet-shopkeeper",
+          "text": "The Tideglass shelves carry T3 stock: balls, medicine, TMs, and the rare battle goods from open-sea trade."
+        }
+      ]
+    }
+  ]
+}
