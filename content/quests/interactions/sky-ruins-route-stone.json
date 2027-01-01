@@ -1,0 +1,18 @@
+{
+  "id": "sky-ruins-route-stone",
+  "target": {
+    "kind": "object",
+    "objectId": "sky-ruins-route-stone",
+    "site": {
+      "zoneId": "skyreach",
+      "subAreaId": "sky-ruins"
+    }
+  },
+  "event": "enter",
+  "scriptId": "sky-ruins-route-stone-script",
+  "effects": [
+    {
+      "setFlag": "world.skyreach.sky-ruins-route-read"
+    }
+  ]
+}

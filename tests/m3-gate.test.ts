@@ -52,7 +52,7 @@ describe('M3 content-complete gate', () => {
         code: 'M3-GAP',
         location: 'm3.maps.subAreas',
         expected: 57,
-        actual: 53,
+        actual: 57,
       }),
     );
     expect(report.issues).toContainEqual(
@@ -104,9 +104,9 @@ describe('M3 content-complete gate', () => {
         maps: { subAreas: 53, confrontationRooms: 1 },
         lairs: 39,
         seamLayers: 0,
-        waypoints: 56,
+        waypoints: 60,
         quests: { legendaryMythical: 1, side: 11, main: 0, mainBeats: 0, miniBosses: 3 },
-        cast: { supporting: 25, supportingStates: 76, battle: 3 },
+        cast: { supporting: 27, supportingStates: 82, battle: 3 },
         trainers: { rosterRows: 288 },
         assets: { forms: 1143, starters: 312 },
       },
@@ -134,9 +134,10 @@ describe('M3 content-complete gate', () => {
       ok: false,
     });
     // The full cry corpus closes the assets.audioSlots category, and the
-    // merged Mirewood and Glimmerwood field and story families (#167-#170)
-    // close the remaining side-quest gaps.
-    expect(report.gaps.length).toBe(25);
+    // The merged wave-1/2 field zones now close the maps, lairs, and waypoint
+    // categories, and the merged story families close their side-quest gaps.
+    // Gyms, side quests, League, rival, Seam, and battle-cast families remain open.
+    expect(report.gaps.length).toBe(22);
   });
 
   it('rejects every pair of gate modes', () => {

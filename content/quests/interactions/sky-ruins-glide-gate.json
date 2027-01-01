@@ -1,0 +1,18 @@
+{
+  "id": "sky-ruins-glide-gate",
+  "target": {
+    "kind": "object",
+    "objectId": "sky-ruins-glide-gate",
+    "site": {
+      "zoneId": "skyreach",
+      "subAreaId": "sky-ruins"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "not": {
+      "fieldAbility": "glide"
+    }
+  },
+  "scriptId": "sky-ruins-glide-gate-script"
+}

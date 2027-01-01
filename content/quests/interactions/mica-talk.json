@@ -1,0 +1,9 @@
+{
+  "id": "mica-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "mica"
+  },
+  "event": "interact",
+  "scriptId": "mica-talk-script"
+}

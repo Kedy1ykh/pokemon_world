@@ -1,0 +1,99 @@
+{
+  "id": "nim-talk-script",
+  "variants": [
+    {
+      "id": "world",
+      "condition": {
+        "all": [
+          {
+            "flag": "world.skyreach.sky-ruins-route-read"
+          },
+          {
+            "flag": "world.skyreach.cloudspire-lair-reached"
+          }
+        ]
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "nim",
+          "text": "You have read the Sky Ruins stone and stood on the Cloudspire."
+        },
+        {
+          "kind": "line",
+          "speakerId": "nim",
+          "text": "Then the tallies will hold. The sky still will not."
+        }
+      ]
+    },
+    {
+      "id": "mystery",
+      "condition": {
+        "all": [
+          {
+            "flag": "world.skyreach.sky-ruins-route-read"
+          },
+          {
+            "not": {
+              "flag": "world.skyreach.cloudspire-lair-reached"
+            }
+          }
+        ]
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "nim",
+          "text": "So you read the Sky Ruins stone."
+        },
+        {
+          "kind": "line",
+          "speakerId": "nim",
+          "text": "The old marks outlast every tally I keep. The Cloudspire is still waiting."
+        }
+      ]
+    },
+    {
+      "id": "request",
+      "condition": {
+        "all": [
+          {
+            "flag": "world.skyreach.cloudspire-lair-reached"
+          },
+          {
+            "not": {
+              "flag": "world.skyreach.sky-ruins-route-read"
+            }
+          }
+        ]
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "nim",
+          "text": "You came down from the Cloudspire."
+        },
+        {
+          "kind": "line",
+          "speakerId": "nim",
+          "text": "The spire's wind keeps a sharper temper than the stars. Now you know why we count from the base."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "nim",
+          "text": "The observatory counts every star that moves."
+        },
+        {
+          "kind": "line",
+          "speakerId": "nim",
+          "text": "The sky never holds still, whatever the tallies say."
+        }
+      ]
+    }
+  ]
+}

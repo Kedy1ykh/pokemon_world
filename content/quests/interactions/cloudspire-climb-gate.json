@@ -1,0 +1,18 @@
+{
+  "id": "cloudspire-climb-gate",
+  "target": {
+    "kind": "object",
+    "objectId": "cloudspire-climb-gate",
+    "site": {
+      "zoneId": "skyreach",
+      "subAreaId": "cloudspire"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "not": {
+      "fieldAbility": "climb"
+    }
+  },
+  "scriptId": "cloudspire-climb-gate-script"
+}
