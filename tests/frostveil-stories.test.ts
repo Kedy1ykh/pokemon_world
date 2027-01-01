@@ -867,10 +867,13 @@ describe('Frostveil ticket boundaries', () => {
         .filter((quest) => quest.kind === 'legendary-mythical')
         .map((quest) => quest.id),
     ).toEqual([
+      'legendary.articuno',
       'legendary.cobalion',
       'legendary.mewtwo',
+      'legendary.moltres',
       'legendary.terrakion',
       'legendary.virizion',
+      'legendary.zapdos',
       'mythical.diancie',
       'mythical.mew',
       'mythical.victini',

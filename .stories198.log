@@ -1,0 +1,56 @@
+$ vitest run tests/canopy-stories.test.ts tests/cinder-caldera-stories.test.ts tests/cinderworks-stories.test.ts tests/deepreach-stories.test.ts tests/frostveil-stories.test.ts tests/glimmerwood-stories.test.ts tests/harborline-stories.test.ts tests/hearthplain-stories.test.ts tests/mirewood-stories.test.ts tests/skyreach-stories.test.ts tests/spireward-stories.test.ts tests/sunscar-stories.test.ts tests/tideglass-stories.test.ts tests/wayfarer-stories.test.ts --maxWorkers=1 --testTimeout=600000 --hookTimeout=600000
+
+ RUN  v5.1.2 /home/willis/Documents/pokemon_world/.work/worktrees/m3-198
+
+ ❯ tests/canopy-stories.test.ts (7 tests | 1 failed) 70328ms
+   ✓ The Mist Trail (Request) (1)
+     ✓ is led by Merrin, walked along Thistle’s trail, set at the upper cairn, journals, pays once, and survives save/load 3714ms
+   ✓ The Mist Trail content (1)
+     ✓ authors the social lead, two beats, reward, and supporting dialogue on its own world facts 8ms
+   ✓ The Planters’ Promise (Mystery) (1)
+     ✓ is discovered from the temple waystone, read in the carvings, kept at the orchards, journals the lore, pays an item once, and survives save/load 3184ms
+   ✓ The Planters’ Promise content (1)
+     ✓ authors the environmental lead, two beats, lore discovery, reward, and supporting dialogue 12ms
+   ❯ Canopy Reach story boundaries (3)
+     × adds no Site trial, gym, field task, Legendary/Mythical, main, League, or rival content 25ms
+     ✓ keeps both stories independent of quests, badges, League, completion marks, and unique slots 2ms
+     ✓ links Terraced Camp to Sunscar Oasis Town as R16 in both directions 19ms
+ ❯ tests/harborline-stories.test.ts (4 tests | 1 failed) 72704ms
+   ✓ The Vow-Post's Ribbons (Harborline Request) (1)
+     ✓ is discovered from Tilda, gathers three ribbons, rehangs them, and pays once 1922ms
+   ❯ The Low-Water Ledger (Harborline Mystery) (1)
+     × is found at the library ledger, recovers the page at the tidepools, and restores the tide table without another quest 1302ms
+   ✓ Harborline story content (1)
+     ✓ authors the Request and Mystery under the side-quest contract 12ms
+   ✓ Maren gym content (1)
+     ✓ authors the Water gym with the accepted four Pokémon, level 18 moves, badge, venue and pre/post lines 36ms
+ ✓ tests/cinder-caldera-stories.test.ts (6 tests) 79704ms
+   ✓ The Bathhouse Spring (Request) (1)
+     ✓ is led by Yarrow, seats three stones across the zone, restores the bathhouse spring, and pays once 3618ms
+   ✓ The Unclaimed Token (Mystery) (1)
+     ✓ is discovered from the bathhouse tale-board without Yarrow and pairs the token at the Ash Shrine 2025ms
+ ❯ tests/tideglass-stories.test.ts (6 tests | 2 failed) 71131ms
+   ✓ The Ebb-Tide Offerings (Tideglass Request) (1)
+     ✓ is led by Isla, gathers three offerings, restores the shrine bowl, journals, pays once, and survives save/load 2814ms
+   ✓ Tideglass Request content (1)
+     ✓ authors the Request lead and beats on its own world facts 5ms
+   ❯ The Storm-Watch Lantern (Tideglass Mystery) (1)
+     × is found from the moorings tally, recovers the lantern at Storm-Wreck, relights it with Heron, journals the lore, pays an item once, and survives save/load 2311ms
+   ✓ Tideglass Mystery content (1)
+     ✓ authors the Mystery lead, beats, and lore discovery on its own world facts 1ms
+   ❯ Tideglass ticket boundaries (1)
+     × adds only the zone Request and Mystery, with no Site trial, gym, badge, rival, or extra trainer class 13ms
+   ✓ Tideglass supporting cast story states (1)
+     ✓ keys Isla to the Request and Mystery and Heron to the Mystery at the accepted state keys 10ms
+ ✓ tests/spireward-stories.test.ts (7 tests) 70859ms
+   ✓ The Pass Way-Cairn (Request) (1)
+     ✓ is led by Kestrel, recovers three stones, resets the cairn, journals, pays once, and survives save/load 2475ms
+   ✓ The Warden's Bell (Mystery) (1)
+     ✓ is discovered from the bell without Kestrel, rehangs the clapper once, journals the lore, pays an item, and survives save/load 1434ms
+   ✓ Spireward story fail-safe discovery (1)
+     ✓ advances a story whose pickups were already in hand before its lead was found 947ms
+ ✓ tests/cinderworks-stories.test.ts (8 tests) 61197ms
+   ✓ The Cold Joint (Request) (1)
+     ✓ is led by Hollis, recovers three clips, is forged by Gorse, pays once, and survives save/load 2821ms
+   ✓ The Steamheart's Second Gauge (Mystery) (1)
+     ✓ is discovered from the lab-car ledger without Hollis and trues the gauge once 1321ms

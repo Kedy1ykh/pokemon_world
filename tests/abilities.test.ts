@@ -508,10 +508,13 @@ describe('production abilities bundle and loader', () => {
       'wayfarer-guest-star',
     ]);
     expect(Object.keys(family('quests'))).toEqual([
+      'legendary.articuno',
       'legendary.cobalion',
       'legendary.mewtwo',
+      'legendary.moltres',
       'legendary.terrakion',
       'legendary.virizion',
+      'legendary.zapdos',
       'mythical.diancie',
       'mythical.mew',
       'mythical.victini',
