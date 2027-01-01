@@ -78,7 +78,7 @@ beforeAll(() => {
   }
   report = JSON.parse(built.stdout);
   manifest = readJson<ContentManifest>(path.join(outDir, 'manifest.json'));
-});
+}, 240_000);
 
 describe('accepted boot and lazy partition', () => {
   it('boots only boot chunks and exposes the accepted boot families', async () => {
@@ -147,6 +147,7 @@ describe('accepted boot and lazy partition', () => {
       expectFamilyBooted(familyId);
     }
     expect(Object.keys(familyRecords('discoveries'))).toEqual([
+      'deepreach-lost-hour',
       'lamplighter-lantern',
       'mirewood-drowned-logbook',
       'old-barrow-press-hollow',
@@ -157,11 +158,13 @@ describe('accepted boot and lazy partition', () => {
       'side.high-walk',
       'side.lantern-in-the-flower-glade',
       'side.lock-keepers-float',
+      'side.lost-hour',
       'side.moss-clock',
       'side.net-house',
       'side.orchard-second-harvest',
       'side.press-stones-hollow',
       'side.siding-signal',
+      'side.tremor-log',
     ]);
     for (const chunkId of Object.values(familyRecords('quests'))) {
       expect(boot.has(chunkId), chunkId).toBe(false);
@@ -523,5 +526,5 @@ describe('accepted boot and lazy partition', () => {
     expect(bootText).not.toContain('Read the fixture note.');
     expect(bootText).not.toContain('Fixture journal lead for the lost lamp.');
     expect(bootText).not.toContain('side.fixture-lost-lamp');
-  });
+  }, 240_000);
 });

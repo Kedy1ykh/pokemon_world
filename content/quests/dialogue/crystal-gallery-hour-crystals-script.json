@@ -2,6 +2,8 @@
   "id": "crystal-gallery-hour-crystals-script",
   "variants": [
     {
+      "id": "hour-crystals",
+      "budgetFor": [{ "questId": "side.lost-hour" }],
       "statements": [
         {
           "kind": "line",

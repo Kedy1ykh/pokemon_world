@@ -4,18 +4,20 @@
     {
       "id": "changed",
       "condition": {
-        "flag": "world.deepreach.crystal-gallery-seen"
+        "questStatus": "side.lost-hour",
+        "status": "complete"
       },
+      "budgetFor": [{ "questId": "side.lost-hour" }],
       "statements": [
         {
           "kind": "line",
           "speakerId": "garnet",
-          "text": "You saw the hour-crystals. Tell me they are not as regular as the samples say."
+          "text": "The south shelf keeps the count now. The gallery's hours finally agree with each other."
         },
         {
           "kind": "line",
           "speakerId": "garnet",
-          "text": "Every crystal in that gallery argues with its neighbours. I catalogue the arguments."
+          "text": "I shall have to find a new argument. Perhaps the rock samples will oblige."
         }
       ]
     },

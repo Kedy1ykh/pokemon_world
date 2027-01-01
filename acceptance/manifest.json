@@ -1,6 +1,6 @@
 {
   "manifestVersion": 1,
-  "contentVersion": "sha256-859d4bab7909c6dc31de38ca5d43621e593edc8eb98f8e4ef2060f6910763cfd",
+  "contentVersion": "sha256-472c00d6005d50ff5aecc168e76949ab7881f853dc24d2998556a0e5c5ab6e50",
   "contentFormatVersion": 1,
   "saveSchemaVersion": 2,
   "seeds": {
@@ -9,13 +9,13 @@
     "uniqueness": 1592590339,
     "save-integrity": 1592590340
   },
-  "planHash": "sha256-0733d4d80e8ab7117a2fa73420d0a8676ff5eee0ff208be2d38c2ee73540bb6e",
+  "planHash": "sha256-443f588d0f694c07ef1e7dfd954147db6cb57208f569a05cc86d8a57f718161b",
   "plan": {
-    "contentVersion": "sha256-859d4bab7909c6dc31de38ca5d43621e593edc8eb98f8e4ef2060f6910763cfd",
+    "contentVersion": "sha256-472c00d6005d50ff5aecc168e76949ab7881f853dc24d2998556a0e5c5ab6e50",
     "counts": {
       "quests": 1,
-      "species": 71,
-      "steps": 73,
+      "species": 72,
+      "steps": 74,
       "variantFlags": 0
     },
     "schemaVersion": 1,
@@ -29,9 +29,9 @@
       ]
     },
     "starter": {
-      "formKey": "bidoof",
-      "speciesId": "bidoof",
-      "stepId": "starter:bidoof"
+      "formKey": "gligar",
+      "speciesId": "gligar",
+      "stepId": "starter:gligar"
     },
     "steps": [
       {
@@ -42,20 +42,20 @@
         "consumes": [],
         "covers": [
           {
-            "id": "bidoof",
+            "id": "gligar",
             "kind": "species"
           }
         ],
         "dependsOn": [],
         "handlerIds": [],
-        "id": "starter:bidoof",
+        "id": "starter:gligar",
         "kind": "starter",
         "questId": null,
         "requires": [],
         "routeId": "new-game",
         "target": {
-          "formKey": "bidoof",
-          "speciesId": "bidoof",
+          "formKey": "gligar",
+          "speciesId": "gligar",
           "variantFlag": false
         }
       },
@@ -170,6 +170,37 @@
         "target": {
           "formKey": "azurill",
           "speciesId": "azurill",
+          "variantFlag": false
+        }
+      },
+      {
+        "acquisition": null,
+        "commandPath": [
+          "battle.start",
+          "battle.throwBall"
+        ],
+        "consumes": [
+          {
+            "itemId": "poke-ball",
+            "quantity": 1
+          }
+        ],
+        "covers": [
+          {
+            "id": "bidoof",
+            "kind": "species"
+          }
+        ],
+        "dependsOn": [],
+        "handlerIds": [],
+        "id": "species:bidoof",
+        "kind": "wild",
+        "questId": null,
+        "requires": [],
+        "routeId": "sp-0399",
+        "target": {
+          "formKey": "bidoof",
+          "speciesId": "bidoof",
           "variantFlag": false
         }
       },
@@ -1216,7 +1247,7 @@
           }
         ],
         "dependsOn": [
-          "starter:bidoof"
+          "species:bidoof"
         ],
         "handlerIds": [],
         "id": "species:bibarel",
@@ -2252,6 +2283,7 @@
         "fletchling",
         "floette",
         "floragato",
+        "gligar",
         "gossifleur",
         "greedent",
         "happiny",

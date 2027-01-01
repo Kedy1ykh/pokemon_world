@@ -1451,6 +1451,51 @@
       "owner": "world",
       "initial": false,
       "refreshOnRest": true
+    },
+    {
+      "id": "side.tremor-log.readings-taken",
+      "owner": "side.tremor-log",
+      "initial": false
+    },
+    {
+      "id": "side.tremor-log.log-filed",
+      "owner": "side.tremor-log",
+      "initial": false
+    },
+    {
+      "id": "world.deepreach.tremor-sounder.1",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.deepreach.tremor-sounder.2",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.deepreach.tremor-sounder.3",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.deepreach.tremor-log-filed",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "side.lost-hour.clue-found",
+      "owner": "side.lost-hour",
+      "initial": false
+    },
+    {
+      "id": "side.lost-hour.gallery-retimed",
+      "owner": "side.lost-hour",
+      "initial": false
+    },
+    {
+      "id": "world.deepreach.slow-hour-found",
+      "owner": "world",
+      "initial": false
     }
   ]
 }
