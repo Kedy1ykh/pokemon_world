@@ -1,0 +1,72 @@
+{
+  "id": "side.cold-joint",
+  "kind": "side",
+  "shape": "request",
+  "zoneId": "cinderworks",
+  "title": "The Cold Joint on the Dead Line",
+  "journal": {
+    "lead": "Hollis says the Dead Line's cold joint has cracked at the old trestle. Three rail clips have worked loose along the abandoned line, and Gorse's forge can re-seat the joint."
+  },
+  "leads": [
+    {
+      "id": "hollis-cold-joint",
+      "kind": "social",
+      "source": { "interactionId": "hollis-talk" }
+    }
+  ],
+  "beats": [
+    {
+      "id": "recover-clips",
+      "title": "Recover the loose rail clips",
+      "goal": "Find the three rail clips that worked loose along the Dead Line.",
+      "objectives": [
+        {
+          "id": "recover-clips",
+          "text": "Recover the rail clips",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.cinderworks.rail-clip.1",
+                "world.cinderworks.rail-clip.2",
+                "world.cinderworks.rail-clip.3"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.cinderworks.rail-clip.1",
+              "world.cinderworks.rail-clip.2",
+              "world.cinderworks.rail-clip.3"
+            ],
+            "target": 3
+          },
+          "assistHint": "Check the abandoned lab-car, the Dead Line railhead, and the old trestle."
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.cold-joint.clips-recovered" }
+      ]
+    },
+    {
+      "id": "forge-joint",
+      "title": "Re-seat the joint at Gorse's forge",
+      "goal": "Bring the three rail clips to Gorse in the Industrial Town and have him re-seat the joint.",
+      "objectives": [
+        {
+          "id": "forge-joint",
+          "text": "Bring the clips to Gorse",
+          "doneWhen": { "flag": "world.cinderworks.dead-line-joint-seated" },
+          "assistHint": "Gorse's forge stands beside the Cinderworks square."
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.cold-joint.joint-forged" }
+      ]
+    }
+  ],
+  "rewards": [
+    { "grantMoney": 1500 },
+    { "grantItem": { "itemId": "metal-coat", "quantity": 1 } }
+  ]
+}

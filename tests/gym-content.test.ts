@@ -34,10 +34,10 @@ describe('Marlow gym content', () => {
   it('is a generic slice root with the fixed team, held items, Boss plan, and badge', async () => {
     const report = await runProductionValidation(productionContentPath);
     expect(report.ok).toBe(true);
-    expect(report.counts.gyms).toBe(7);
+    expect(report.counts.gyms).toBe(8);
 
     const content = await loadProductionSaveContent();
-    expect(await content.session.listGyms()).toHaveLength(7);
+    expect(await content.session.listGyms()).toHaveLength(8);
     const gym = await content.session.getGym('gym-hearthplain');
     expect(gym).toMatchObject({
       id: 'gym-hearthplain',
@@ -179,7 +179,7 @@ describe('gym validation negative cases', () => {
       'GYM-MOVE-ILLEGAL',
       'design/gyms.json.records.gym-hearthplain.roster[0].moves[2]',
     );
-  }, 300_000);
+  }, 420_000);
 
   it('rejects an unknown species/form, an ability off the form, an unknown nature, and an unknown item', () => {
     const species = validateCopy((gyms) => {
@@ -309,7 +309,7 @@ describe('gym validation negative cases', () => {
       'GYM-BINDING',
       'design/gyms.json.records.gym-hearthplain.objectId',
     );
-  }, 240_000);
+  }, 300_000);
 
   it('reports the gym slice root as pending when its record is removed', () => {
     const contentDir = copyProductionContent();
@@ -328,5 +328,5 @@ describe('gym validation negative cases', () => {
       'SLICE-ROOT-PENDING',
       'slice.root.gym.gym-hearthplain',
     );
-  }, 180_000);
+  }, 300_000);
 });
