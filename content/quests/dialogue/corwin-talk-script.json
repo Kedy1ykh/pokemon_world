@@ -1,0 +1,107 @@
+{
+  "id": "corwin-talk-script",
+  "variants": [
+    {
+      "id": "arc-done",
+      "condition": {
+        "all": [
+          { "flag": "world.arc.maskwright.claim-heard" },
+          { "flag": "world.harborline.old-cemetery-route-read" }
+        ]
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "corwin",
+          "text": "You have heard the old story and walked the Old Cemetery stone."
+        },
+        {
+          "kind": "line",
+          "speakerId": "corwin",
+          "text": "Then the festival's praises and the truth can stand side by side. That is all I keep this workshop for."
+        }
+      ]
+    },
+    {
+      "id": "arc-late",
+      "condition": {
+        "all": [
+          { "flag": "world.harborline.old-cemetery-route-read" },
+          { "not": { "flag": "world.arc.maskwright.claim-heard" } }
+        ]
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "corwin",
+          "text": "You walked the Old Cemetery waystone."
+        },
+        {
+          "kind": "line",
+          "speakerId": "corwin",
+          "text": "You have seen the hero-statue's plinth-seam for yourself. Will you hear the story I keep?"
+        },
+        {
+          "kind": "prompt",
+          "prompt": "Hear the Maskwright's old story?",
+          "options": [
+            {
+              "label": "Listen",
+              "effects": [
+                { "setFlag": "world.arc.maskwright.claim-heard" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arc-early",
+      "condition": {
+        "all": [
+          { "flag": "world.arc.maskwright.claim-heard" },
+          { "not": { "flag": "world.harborline.old-cemetery-route-read" } }
+        ]
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "corwin",
+          "text": "You have heard the old story I keep."
+        },
+        {
+          "kind": "line",
+          "speakerId": "corwin",
+          "text": "The festival's heroes were not all heroes. The Old Cemetery waystone still holds the rest."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "corwin",
+          "text": "I carve masks for the festival's statues and keep the old workshop's door open."
+        },
+        {
+          "kind": "line",
+          "speakerId": "corwin",
+          "text": "The praises on the plinths are loud. The truth is quieter."
+        },
+        {
+          "kind": "prompt",
+          "prompt": "Hear the Maskwright's old story?",
+          "options": [
+            {
+              "label": "Listen",
+              "effects": [
+                { "setFlag": "world.arc.maskwright.claim-heard" }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

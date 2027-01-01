@@ -98,7 +98,7 @@ describe('M3 content-complete gate', () => {
         seamLayers: 0,
         waypoints: 60,
         quests: { legendaryMythical: 1, side: 17, main: 0, mainBeats: 0, miniBosses: 3 },
-        cast: { supporting: 27, supportingStates: 82, battle: 6 },
+        cast: { supporting: 30, supportingStates: 94, battle: 6 },
         trainers: { rosterRows: 288 },
         assets: { forms: 1143, starters: 312 },
       },
@@ -125,12 +125,11 @@ describe('M3 content-complete gate', () => {
       scope: 'm3-corpus',
       ok: false,
     });
-    // The full cry corpus closes the assets.audioSlots category, the merged
-    // field zones close the maps, lairs, and waypoint categories, and the
-    // merged zone story families close their side-quest gaps. Gyms, the
-    // remaining side quests, League, rival, Seam, and the rest of the cast
-    // families remain open.
-    expect(report.gaps.length).toBe(19);
+    // The merged wave-1/2 field zones close the maps, lairs, and waypoint
+    // categories, the merged zone story families close their side-quest gaps,
+    // and the arc roles close the remaining supporting-cast gaps. Gyms, the
+    // remaining side quests, League, rival, Seam, and the battle cast remain open.
+    expect(report.gaps.length).toBe(17);
   });
 
   it('rejects every pair of gate modes', () => {
@@ -362,7 +361,10 @@ describe('M2 gate pin', () => {
       'ACQUISITION-PLAN-HASH',
       'design/m2-gate.json.acceptance.planHash',
     );
-  }, 180_000);
+    // The merged wave-2 story content makes three full content validations
+    // exceed the old 180s budget under a loaded parallel host; the assertions
+    // are unchanged.
+  }, 600_000);
 
   it('retains the M1 pin and keeps the pinned M1 gate green', () => {
     const result = runCli('validate', [
