@@ -1,0 +1,7 @@
+{
+  "id": "maren-talk",
+  "target": { "kind": "npc", "castId": "maren" },
+  "event": "interact",
+  "handlerId": "world.gym",
+  "scriptId": "maren-talk-script"
+}

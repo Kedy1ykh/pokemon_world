@@ -1,0 +1,81 @@
+{
+  "id": "side.harborline-low-water-ledger",
+  "kind": "side",
+  "shape": "mystery",
+  "zoneId": "harborline",
+  "title": "The Low-Water Ledger",
+  "journal": {
+    "lead": "A tide-ledger in the Harborline Library has been rebound without its low-water page. The old keepers chalked their lowest marks at the Harborlight tidepools, where the missing page was last carried."
+  },
+  "leads": [
+    {
+      "id": "academy-tide-ledger",
+      "kind": "environmental",
+      "source": { "interactionId": "academy-tide-ledger" }
+    }
+  ],
+  "beats": [
+    {
+      "id": "read-ledger",
+      "title": "Read the tide-ledger",
+      "goal": "Examine the rebounded tide-ledger in the Harborline Library and find which page is missing.",
+      "objectives": [
+        {
+          "id": "read-ledger",
+          "text": "Read the rebounded tide-ledger",
+          "doneWhen": { "flag": "world.harborline.tide-ledger-read" },
+          "assistHint": "The tide-ledger sits on the Library shelves beside Cora."
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.harborline-low-water-ledger.page-missing" }
+      ]
+    },
+    {
+      "id": "find-page",
+      "title": "Find the missing low-water page",
+      "goal": "Search the Harborlight tidepools for the page the old keepers carried to the low-water marks.",
+      "objectives": [
+        {
+          "id": "find-page",
+          "text": "Find the missing low-water page",
+          "doneWhen": {
+            "all": [
+              { "flag": "side.harborline-low-water-ledger.page-missing" },
+              { "flag": "world.harborline.low-water-page-found" }
+            ]
+          },
+          "assistHint": "The tidepools lie below the Harborlight's beach."
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.harborline-low-water-ledger.page-found" }
+      ]
+    },
+    {
+      "id": "return-page",
+      "title": "Return the page to Cora",
+      "goal": "Bring the low-water page back to Cora at the Academy Library.",
+      "objectives": [
+        {
+          "id": "return-page",
+          "text": "Return the low-water page to Cora",
+          "doneWhen": {
+            "all": [
+              { "flag": "side.harborline-low-water-ledger.page-found" },
+              { "flag": "world.harborline.tide-table-restored" }
+            ]
+          },
+          "assistHint": "Cora keeps the Academy's shelves and its tide-ledger."
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.harborline-low-water-ledger.tide-table-restored" }
+      ]
+    }
+  ],
+  "rewards": [
+    { "recordDiscovery": "harborline-low-water-table" },
+    { "grantItem": { "itemId": "mystic-water", "quantity": 1 } }
+  ]
+}

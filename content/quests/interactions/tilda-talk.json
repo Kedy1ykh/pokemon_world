@@ -5,5 +5,10 @@
     "castId": "tilda"
   },
   "event": "interact",
-  "scriptId": "tilda-talk-script"
+  "scriptId": "tilda-talk-script",
+  "effects": [
+    {
+      "discoverQuest": "side.harborline-vow-post"
+    }
+  ]
 }

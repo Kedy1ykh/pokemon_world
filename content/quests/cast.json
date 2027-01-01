@@ -482,6 +482,13 @@
       "scriptId": "cloudspire-observatory-healer-script"
     },
     {
+      "id": "maren",
+      "name": "Maren",
+      "kind": "battle",
+      "overworldSpriteRow": 4,
+      "scriptId": "maren-talk-script"
+    },
+    {
       "id": "corwin",
       "name": "Corwin",
       "kind": "supporting",

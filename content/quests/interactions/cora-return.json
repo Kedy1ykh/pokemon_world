@@ -1,0 +1,11 @@
+{
+  "id": "cora-return",
+  "target": { "kind": "npc", "castId": "cora" },
+  "event": "interact",
+  "condition": {
+    "questStatus": "side.harborline-low-water-ledger",
+    "status": "active",
+    "beatId": "return-page"
+  },
+  "scriptId": "cora-return-script"
+}
