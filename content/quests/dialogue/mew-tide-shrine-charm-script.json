@@ -1,0 +1,13 @@
+{
+  "id": "mew-tide-shrine-charm-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A Mew-shaped mirage watches from beside the neglected shrine. You set the tide-charm in its niche; the mirage bows as one tide-mark fills with light on the chart."
+        }
+      ]
+    }
+  ]
+}

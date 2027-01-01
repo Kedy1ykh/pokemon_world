@@ -1,0 +1,13 @@
+{
+  "id": "mewtwo-annex-door-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A double-helix plate is set into the sealed annex door. The plate is cold, and the seam beneath it breathes a faint psychic hum."
+        }
+      ]
+    }
+  ]
+}

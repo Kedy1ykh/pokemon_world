@@ -852,7 +852,9 @@ describe('production bundle and loader', () => {
       'wayfarer-guest-star',
     ]);
     expect(Object.keys(familyRecords('quests'))).toEqual([
+      'legendary.mewtwo',
       'mythical.diancie',
+      'mythical.mew',
       'side.bathhouse-spring',
       'side.counting-posts',
       'side.ebb-tide-offerings',
